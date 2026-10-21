@@ -1,0 +1,75 @@
+# ⚔️ Middle-earth Duels
+
+Type in two fighters, hit **FIGHT**, and watch one of them vanish in smoke.
+200 Middle-earth warriors (LOTR / The Hobbit / The Silmarillion) live in a
+SQLite database with combat stats and species-aware aging.
+
+## Quick start
+
+Requires [Bun](https://bun.sh) (no other dependencies):
+
+```bash
+bun run seed   # build the database from the 200-warrior roster (db/duels.db)
+bun start      # serve the app at http://localhost:3000
+```
+
+(`bun start` also auto-seeds an empty database, so the seed step is optional.)
+
+## Adding pictures
+
+Drop an image into `images/` named after the fighter's slug:
+
+```
+images/gandalf.jpg
+images/durin-s-bane.png
+images/theoden.webp
+```
+
+Supported: `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.svg`. If no picture
+exists yet, the app renders a generated monogram placeholder. Find any
+fighter's slug by searching them in the app and checking the URL of their
+portrait (`/api/portrait/<slug>`).
+
+## How the winner is decided
+
+Each fighter's **effective power** is computed from six stats stored in SQLite:
+
+| Stat | Weight |
+|---|---|
+| Physical strength | 24% |
+| Mental strength | 18% |
+| Weapon strength | 22% |
+| Agility | 16% |
+| Experience | 20% |
+
+…then multiplied by an **age factor** based on their species' lifespan rules:
+
+- **Immortals** (Elves, Maiar, Valar, Ents, Dragons…) — power only *grows*
+  with age, never declines. Young elves are weaker; Círdan is terrifying.
+- **Tough-bred** (Dwarves — total lifespan 700 and they usually die fighting,
+  so old age barely slows them; also trolls, orcs, eagles) — rise to a long
+  plateau and barely fade at the very end.
+- **Mortals** (Men, Hobbits) — peak around 30% of their expected lifespan,
+  then decline. Númenóreans simply have far longer lifespans (500) than
+  common Men (90), so their peak lasts decades longer.
+
+When you click FIGHT, each fighter rolls `power × (0.75–1.25)` and the higher
+roll wins — the underdog can always land a lucky blow (ask Smaug). Every duel
+is recorded in the `fights` table and shown in "Recent Duels".
+
+## API
+
+| Route | Description |
+|---|---|
+| `GET /api/search?q=gan` | Search fighters by name or alias (diacritic-insensitive) |
+| `GET /api/character/:slug` | Full stat block for one fighter |
+| `GET /api/portrait/:slug` | Real picture from `images/` or generated placeholder |
+| `POST /api/fight {a, b}` | Resolve a duel and record it |
+| `GET /api/fights` | Last 8 duels |
+| `GET /api/stats` | Roster & duel counts |
+
+## Notes
+
+- Ages are best canon estimates where the books give them and reasonable
+  approximations elsewhere.
+- Reset the database any time with `bun run seed`.

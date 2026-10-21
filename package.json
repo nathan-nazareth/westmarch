@@ -1,0 +1,12 @@
+{
+  "name": "middle-earth-duels",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Type two Middle-earth fighters, hit FIGHT, let SQLite decide who walks away.",
+  "scripts": {
+    "seed": "bun src/seed.ts",
+    "start": "bun server.ts",
+    "dev": "bun --watch server.ts"
+  }
+}

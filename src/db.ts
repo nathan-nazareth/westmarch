@@ -1,0 +1,56 @@
+// ─── SQLite database handle & schema ────────────────────────────────────────
+import { Database } from "bun:sqlite";
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { seedDatabase } from "./seed";
+
+export const DB_PATH = join(import.meta.dir, "..", "db", "duels.db");
+mkdirSync(join(import.meta.dir, "..", "db"), { recursive: true });
+
+export const db = new Database(DB_PATH);
+db.exec("PRAGMA journal_mode = WAL;");
+
+export function createSchema() {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS characters (
+      id          INTEGER PRIMARY KEY AUTOINCREMENT,
+      name        TEXT NOT NULL UNIQUE,
+      slug        TEXT NOT NULL UNIQUE,
+      aliases     TEXT NOT NULL DEFAULT '',
+      name_norm   TEXT NOT NULL,
+      aliases_norm TEXT NOT NULL DEFAULT '',
+      species     TEXT NOT NULL,
+      faction     TEXT NOT NULL DEFAULT '',
+      strength    INTEGER NOT NULL,
+      mental      INTEGER NOT NULL,
+      weapon      INTEGER NOT NULL,
+      agility     INTEGER NOT NULL,
+      experience  INTEGER NOT NULL,
+      age         INTEGER NOT NULL,
+      max_age     INTEGER NOT NULL,
+      vigor       TEXT NOT NULL,
+      power       REAL NOT NULL,
+      blurb       TEXT NOT NULL DEFAULT ''
+    );
+    CREATE INDEX IF NOT EXISTS idx_characters_name ON characters(name_norm);
+  `);
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS fights (
+      id           INTEGER PRIMARY KEY AUTOINCREMENT,
+      winner_id    INTEGER NOT NULL REFERENCES characters(id),
+      loser_id     INTEGER NOT NULL REFERENCES characters(id),
+      winner_power REAL NOT NULL,
+      loser_power  REAL NOT NULL,
+      winner_roll  REAL NOT NULL,
+      loser_roll   REAL NOT NULL,
+      fought_at    TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+  `);
+}
+
+/** Open-time bootstrap: create tables and seed if the roster is missing. */
+export function ensureSeeded() {
+  createSchema();
+  const row = db.query("SELECT COUNT(*) AS n FROM characters").get() as { n: number };
+  if (row.n === 0) seedDatabase(false);
+}

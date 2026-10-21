@@ -1,0 +1,51 @@
+// ─── Seed the roster into SQLite ────────────────────────────────────────────
+import { db, createSchema } from "./db";
+import { ROSTER } from "./roster";
+import { SPECIES, normalize, slugify } from "./species";
+import { powerScore } from "./combat";
+import type { Vigor } from "./species";
+
+export function seedDatabase(force: boolean) {
+  if (force) {
+    db.exec("DROP TABLE IF EXISTS fights");
+    db.exec("DROP TABLE IF EXISTS characters");
+  }
+  createSchema();
+
+  const insert = db.prepare(`
+    INSERT INTO characters
+      (name, slug, aliases, name_norm, aliases_norm, species, faction,
+       strength, mental, weapon, agility, experience, age, max_age, vigor, power, blurb)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+
+  const rows = ROSTER.map((r) => {
+    const [name, aliases, species, faction, s, m, w, a, e, age, blurb, ov] = r;
+    const def = SPECIES[species] ?? { maxAge: 100, vigor: "M" as Vigor };
+    const maxAge = ov?.[0] ?? def.maxAge;
+    const vigor = (ov?.[1] ?? def.vigor) as Vigor;
+    if (age > maxAge) throw new Error(`${name}: age ${age} exceeds maxAge ${maxAge}`);
+    const power = powerScore({ strength: s, mental: m, weapon: w, agility: a, experience: e, age, maxAge, vigor });
+    return [
+      name, slugify(name), aliases, normalize(name), normalize(aliases),
+      species, faction, s, m, w, a, e, age, maxAge, vigor, power, blurb,
+    ];
+  });
+
+  const tx = db.transaction(() => rows.forEach((row) => insert.run(...row)));
+  tx();
+
+  const n = (db.query("SELECT COUNT(*) AS n FROM characters").get() as { n: number }).n;
+  if (n !== 200) throw new Error(`Expected 200 characters, got ${n}`);
+
+  console.log(`⚔️  Seeded ${n} warriors into db/duels.db`);
+  const top = db.query("SELECT name, power FROM characters ORDER BY power DESC LIMIT 12").all() as any[];
+  console.log("\nTop 12 by effective power:");
+  top.forEach((t, i) => console.log(`  ${String(i + 1).padStart(2)}. ${t.name.padEnd(28)} ${t.power}`));
+}
+
+// `bun run seed` rebuilds the database from scratch.
+if (import.meta.main) {
+  seedDatabase(true);
+  console.log("\nDone. Start the server with: bun start");
+}

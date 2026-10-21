@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Middle-earth Duels</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>⚔️ Middle-earth Duels</h1>
+      <p class="tagline">Type two names. One walks away. SQLite decides.</p>
+    </header>
+
+    <main>
+      <section class="arena" id="arena">
+        <canvas id="sparks"></canvas>
+        <div class="flash" id="flash"></div>
+
+        <!-- Fighter A -->
+        <div class="fighter" id="side-a">
+          <div class="searchbox">
+            <input id="input-a" type="text" placeholder="Type a fighter's name…" autocomplete="off" spellcheck="false" aria-label="First fighter" />
+            <div class="dropdown" id="drop-a"></div>
+          </div>
+          <div class="card" id="card-a" hidden>
+            <div class="portrait-wrap">
+              <canvas class="fx" id="fx-a"></canvas>
+              <img class="portrait" id="img-a" alt="Portrait of fighter one" />
+              <div class="crown" id="crown-a">👑</div>
+            </div>
+            <h2 class="fname" id="name-a"></h2>
+            <p class="fmeta" id="meta-a"></p>
+            <p class="blurb" id="blurb-a"></p>
+            <div class="stats" id="stats-a"></div>
+          </div>
+          <div class="empty-hint" id="hint-a">Fighter One</div>
+        </div>
+
+        <!-- Center -->
+        <div class="center">
+          <div class="vs">VS</div>
+          <button id="fight-btn" class="fight-btn" disabled>⚔️ FIGHT ⚔️</button>
+          <div class="result" id="result" hidden>
+            <h2 id="result-title"></h2>
+            <p id="result-detail"></p>
+          </div>
+          <div class="buttons" id="again-buttons" hidden>
+            <button id="rematch-btn" class="ghost-btn">🔁 Rematch</button>
+            <button id="new-btn" class="ghost-btn">✨ New Duel</button>
+          </div>
+        </div>
+
+        <!-- Fighter B -->
+        <div class="fighter" id="side-b">
+          <div class="searchbox">
+            <input id="input-b" type="text" placeholder="Type a fighter's name…" autocomplete="off" spellcheck="false" aria-label="Second fighter" />
+            <div class="dropdown" id="drop-b"></div>
+          </div>
+          <div class="card" id="card-b" hidden>
+            <div class="portrait-wrap">
+              <canvas class="fx" id="fx-b"></canvas>
+              <img class="portrait" id="img-b" alt="Portrait of fighter two" />
+              <div class="crown" id="crown-b">👑</div>
+            </div>
+            <h2 class="fname" id="name-b"></h2>
+            <p class="fmeta" id="meta-b"></p>
+            <p class="blurb" id="blurb-b"></p>
+            <div class="stats" id="stats-b"></div>
+          </div>
+          <div class="empty-hint" id="hint-b">Fighter Two</div>
+        </div>
+      </section>
+
+      <section class="history">
+        <h3>Recent Duels</h3>
+        <ul id="history-list"><li class="quiet">None yet. The chronicle awaits.</li></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p id="roster-count"></p>
+      <p class="quiet">Add pictures by dropping <code>images/&lt;name&gt;.jpg</code> into the images folder.</p>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
