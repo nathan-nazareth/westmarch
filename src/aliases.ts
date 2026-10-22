@@ -72,6 +72,8 @@ export const EXTRA_ALIASES: Record<string, string> = {
   "gwindor": "gwindor of nargothrond,escaped thrall of angband",
 
   // Second & Third Age Elves
+  "earendil": "earendil the mariner,earendil halfelven,star of earendil,the star,star of high hope,most fair of stars,vingelot",
+  "elwing": "lady elwing,elwing starspray,starspray,white bird,swan,lady of the havens of sirion",
   "elrond": "elrond halfelven,half elven,lord of rivendell,master of rivendell,elrond of rivendell,keeper of vilya,vilya,herald of gil galad",
   "galadriel": "lady of light,lady galadriel,the white lady,lady of lothlorien,lady of the golden wood,artanis,nerwen,keeper of nenya,golden lady",
   "celeborn": "celeborn the wise,lord celeborn,lord of lothlorien",
