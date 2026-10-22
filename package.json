@@ -6,6 +6,7 @@
   "description": "Type two Middle-earth fighters, hit FIGHT, let SQLite decide who walks away.",
   "scripts": {
     "seed": "bun src/seed.ts",
+    "lore": "bun src/lore.ts",
     "start": "bun server.ts",
     "dev": "bun --watch server.ts"
   }
