@@ -140,6 +140,8 @@ const MEN_FIRST: Row[] = [
   ["Uldor the Accursed", "Uldor", "Man", "the Easterlings", 74, 50, 72, 70, 58, 34, "Whose betrayal doomed the Nirnaeth Arnoediad; Ulmo cursed his name."],
   ["Nienor", "Níniel", "Man", "Dor-lómin", 30, 45, 15, 35, 5, 21, "Daughter of Húrin; the dragon's spell and the black sword's doom."],
   ["Andróg", "", "Man", "the Gaurwaith", 68, 55, 72, 70, 55, 36, "Hunter of the outlaw band; Mîm cursed his bow for the slaying of Khîm, and an orc-arrow found him on Amon Rûdh."],
+  ["Finduilas", "Fael-ivrin", "Elf", "Nargothrond", 45, 70, 40, 60, 30, 180, "Daughter of Orodreth; loved Túrin, and died speared to a tree at the Fall of Nargothrond — the Mound of the Elf-maid."],
+  ["Saeros", "Orgof", "Elf", "Doriath", 60, 55, 62, 60, 45, 2500, "Proud counselor of Thingol who mocked Morwen; fled bare before Túrin's sword-point and fell to his death in the ravine."],
 ];
 
 // ── Númenóreans & Second Age Men ──
