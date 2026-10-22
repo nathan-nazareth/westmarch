@@ -32,6 +32,8 @@ export const SPECIES: Record<string, SpeciesDef> = {
   "Huorn":        { maxAge: 13000, vigor: "I" },
   "Dragon":       { maxAge: 3000,  vigor: "I" },
   "Hound":        { maxAge: 3000,  vigor: "I" },
+  "Petty-dwarf": { maxAge: 250,  vigor: "T" },
+  "Drúedain":    { maxAge: 80,   vigor: "T" },
   "Dwarf":        { maxAge: 700,   vigor: "T" },  // per the lore keeper: total 700
   "Orc":          { maxAge: 200,   vigor: "T" },
   "Uruk":         { maxAge: 200,   vigor: "T" },

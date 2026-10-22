@@ -25,6 +25,7 @@ const VALAR: Row[] = [
   ["Vairë", "the Weaver", "Vala", "Valinor", 45, 96, 30, 70, 98, 60000, "The Weaver; all of history is her endless tapestry."],
   ["Nessa", "the Dancer", "Vala", "Valinor", 70, 80, 45, 99, 88, 60000, "Dancer of the Valar; swifter than the deer of Oromë."],
   ["Vána", "the Ever-young", "Vala", "Valinor", 55, 90, 35, 82, 90, 60000, "The Ever-young; flowers spring where her feet pass."],
+  ["Estë", "the Gentle", "Vala", "Valinor", 40, 92, 25, 65, 98, 60000, "Healer of hurts and weariness; wife of Irmo."],
   ["Ungoliant", "the Unlight", "Spirit", "Angband", 92, 70, 90, 80, 92, 35000, "Spider of the void; devoured the light of the Two Trees."],
   ["Tom Bombadil", "Iarwain Ben-adar,Forn,Orald", "Spirit", "the Old Forest", 70, 99, 60, 85, 99, 39000, "Eldest; the Ring has no power over him in his own land."],
   ["Goldberry", "", "Spirit", "the Old Forest", 50, 85, 25, 70, 80, 30000, "River-daughter; Tom Bombadil's fair wife."],
@@ -46,6 +47,8 @@ const MAIAR: Row[] = [
   ["Ossë", "the Storm-Maia", "Maia", "Valinor", 88, 78, 86, 82, 92, 40000, "Storm-Maia of the coastlands; loves the roar of waves."],
   ["Uinen", "Lady of the Seas", "Maia", "Valinor", 62, 92, 55, 78, 90, 40000, "Lady of the Seas; her hair lies through all the waters."],
   ["Ilmarë", "Handmaid of Varda", "Maia", "Valinor", 68, 88, 74, 80, 88, 40000, "Handmaid of Varda; the Elven-titles call her the Brilliant."],
+  ["Salmar", "Noldorin", "Maia", "Valinor", 60, 85, 62, 75, 85, 40000, "Ulmo's herald; forger of the great horns Ulumúri."],
+  ["Thuringwethil", "the Vampire Bat", "Maia", "Tol-in-Gaurhoth", 62, 70, 74, 92, 78, 40000, "Sauron's bat-winged messenger; cloak of shadows between the towers."],
 ];
 
 // ── Nazgûl & undead ──
@@ -92,6 +95,9 @@ const ELF_FIRST: Row[] = [
   ["Angrod", "", "Elf", "Noldor", 83, 80, 87, 84, 84, 3200, "Elder brother of Aegnor; burned in the Dagor Bragollach."],
   ["Orodreth", "", "Elf", "Nargothrond", 72, 80, 78, 74, 78, 3300, "Reluctant king of Nargothrond; fell at Tumhalad."],
   ["Gwindor", "", "Elf", "Nargothrond", 75, 70, 80, 70, 74, 800, "Escaped Angband in the dark; freed Túrin from a curse of thraldom."],
+  ["Dior Eluchíl", "Dior,Eluchíl,the Fair", "Half-elf", "Doriath", 80, 88, 90, 82, 78, 36, "Thingol's heir; slew three sons of Fëanor before he fell at Menegroth."],
+  ["Olwë", "", "Elf", "Alqualondë", 72, 85, 68, 72, 80, 14000, "King of Alqualondë, lord of the swan-ships; Thingol's brother."],
+  ["Voronwë", "the Steadfast", "Elf", "Gondolin", 55, 78, 58, 74, 66, 3000, "The steadfast mariner who guided Tuor to Gondolin."],
 ];
 
 // ── Elves of the Second & Third Ages ──
@@ -111,6 +117,7 @@ const ELF_LATE: Row[] = [
   ["Nimrodel", "", "Elf", "Lothlórien", 50, 78, 55, 80, 70, 3000, "Maiden of the wood; lost on the road to the sea."],
   ["Gildor Inglorion", "Gildor", "Elf", "Eriador", 74, 82, 84, 82, 76, 2000, "Lord of a Wandering Company; kind to hobbits on the road."],
   ["Erestor", "", "Elf", "Rivendell", 68, 90, 70, 70, 84, 6000, "Elrond's chief counsellor at the Council."],
+  ["Amdír", "Malgalad", "Elf", "Lothlórien", 80, 78, 84, 78, 82, 7000, "King of Lórien before its fall; died leading his host at Dagorlad."],
 ];
 
 // ── Men of the First Age ──
@@ -125,6 +132,13 @@ const MEN_FIRST: Row[] = [
   ["Haleth", "", "Man", "the Haladin", 70, 82, 75, 76, 75, 45, "Held her people together through Nan Dungortheb; they took her name."],
   ["Morwen", "Elfsheen", "Man", "House of Hador", 55, 85, 55, 55, 65, 40, "Proud lady of Dor-lómin; Túrin's stern mother."],
   ["Brandir", "the Lame", "Man", "the Haladin", 35, 75, 40, 30, 50, 35, "Healer who could not fight; slain by the Black Sword."],
+  ["Hador Lórindol", "Hador,Lórindol,Goldenhead", "Man", "House of Hador", 90, 78, 88, 80, 80, 50, "Goldenheaded lord of Dor-lómin; the whole House bears his name."],
+  ["Galdor the Tall", "Galdor", "Man", "House of Hador", 86, 78, 88, 82, 80, 62, "The Tall of Dor-lómin; father of Húrin and Huor."],
+  ["Marach", "", "Man", "House of Hador", 75, 75, 75, 70, 75, 88, "Chief of the Third House; first patriarch of the Hadorians."],
+  ["Bor the Faithful", "Bor", "Man", "the Easterlings", 80, 62, 78, 70, 70, 52, "Swore to Maedhros and kept his word; his sons died for the Elven-kings."],
+  ["Ulfang the Black", "Ulfang", "Man", "the Easterlings", 78, 55, 76, 68, 66, 58, "Swore to Morgoth and dragged Maedhros into ruin at the Nirnaeth."],
+  ["Uldor the Accursed", "Uldor", "Man", "the Easterlings", 74, 50, 72, 70, 58, 34, "Whose betrayal doomed the Nirnaeth Arnoediad; Ulmo cursed his name."],
+  ["Nienor", "Níniel", "Man", "Dor-lómin", 30, 45, 15, 35, 5, 21, "Daughter of Húrin; the dragon's spell and the black sword's doom."],
 ];
 
 // ── Númenóreans & Second Age Men ──
@@ -176,6 +190,10 @@ const MEN_THIRD: Row[] = [
   ["Bill Ferny", "", "Man", "Bree", 45, 40, 48, 50, 35, 40, "Bree ruffian; sold them a pony at highwayman prices."],
   ["Harry Goatleaf", "", "Man", "Bree", 40, 38, 42, 44, 35, 45, "Bree's south-gate watchman; half ruffian, all sneak."],
   ["Master of Lake-town", "", "Man", "Esgaroth", 45, 60, 40, 45, 50, 50, "Slipped away with the treasury when Smaug fell."],
+  ["Halbarad", "", "Dúnedan", "the Dúnedain", 84, 78, 88, 80, 76, 36, "Aragorn's kinsman; bore the banner of the Grey Company to Pelennor and died there."],
+  ["Théodred", "", "Man", "Rohan", 84, 72, 86, 80, 70, 41, "Théoden's son; Second Marshal, fell defending the Fords of Isen."],
+  ["Bergil", "", "Man", "Gondor", 25, 45, 28, 40, 8, 10, "Beregond's son; a boy of Minas Tirith who raced Pippin to the gates."],
+  ["Ghân-buri-Ghân", "", "Drúedain", "Drúadan Forest", 68, 62, 60, 70, 70, 55, "Chieftain of the Woses; led the Rohirrim by hidden paths to the Pelennor."],
 ];
 
 // ── Hobbits ──
@@ -220,6 +238,7 @@ const DWARVES: Row[] = [
   ["Gimli", "Gimli son of Glóin", "Dwarf", "the Fellowship", 86, 72, 90, 74, 76, 139, "Beat Legolas by one orc at Helm's Deep; walked the Paths of the Dead."],
   ["Azaghâl", "", "Dwarf", "Belegost", 84, 76, 86, 74, 80, 400, "Stabbed Glaurung in the belly with his last strength as he died."],
   ["Telchar", "", "Dwarf", "Nogrod", 58, 85, 70, 50, 72, 350, "Greatest of dwarf-smiths; forged Angrist and Narsil."],
+  ["Mîm", "", "Petty-dwarf", "Amon Rûdh", 55, 70, 62, 55, 62, 180, "The last petty-dwarf; sold Túrin's band to orcs for gold."],
 ];
 
 // ── Orcs & goblins ──
