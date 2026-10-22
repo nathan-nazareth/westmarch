@@ -52,8 +52,10 @@ Each fighter's **effective power** is computed from six stats stored in SQLite:
 | Agility | 16% |
 
 No single stat decides a duel — the weights are shown on every stat bar in
-the UI. The winner also gets a generated explanation of *why* they won,
-comparing the two fighters' actual numbers.
+the UI. **Outcomes are deterministic**: the higher effective power always
+wins, so any matchup resolves the same way every time (ties break by raw
+talent, then strength, then name). The winner also gets a generated
+explanation of *why* they won, comparing the two fighters' actual numbers.
 
 …then multiplied by an **age factor** based on their species' lifespan rules:
 
@@ -66,9 +68,9 @@ comparing the two fighters' actual numbers.
   then decline. Númenóreans simply have far longer lifespans (500) than
   common Men (90), so their peak lasts decades longer.
 
-When you click FIGHT, each fighter rolls `power × (0.75–1.25)` and the higher
-roll wins — the underdog can always land a lucky blow (ask Smaug). Every duel
-is recorded in the `fights` table and shown in "Recent Duels".
+When you click FIGHT, the fighter with the higher effective power wins —
+every time, no luck involved. Every duel is recorded in the `fights` table
+and shown in "Recent Duels".
 
 ## API
 

@@ -60,7 +60,6 @@ export interface FightSide {
   slug: string;
   name: string;
   power: number;
-  roll: number;
   effect: number; // age multiplier used
 }
 
@@ -82,7 +81,7 @@ const STAT_LABELS: Record<string, string> = {
 export function explainFight(
   winner: Stats & { name: string },
   loser: Stats & { name: string },
-  wp: number, lp: number, upset: boolean
+  wp: number, lp: number
 ): string {
   const keys = Object.keys(STAT_LABELS) as (keyof Stats)[];
   const edges = keys
@@ -94,16 +93,15 @@ export function explainFight(
   const wEff = ageEffect(winner.age, winner.maxAge, winner.vigor);
   const lEff = ageEffect(loser.age, loser.maxAge, loser.vigor);
   const ageGap = wEff - lEff;
+  const powerGap = wp - lp;
 
   let s: string;
-  if (upset && best.diff <= 0) {
-    s = `${loser.name} was the favourite on paper and even held the edge in every stat, but battle is chaos — fate rolled against ${loser.name} and ${winner.name} seized the day`;
-  } else if (upset) {
-    s = `${loser.name} was the favourite on paper (⚡${lp} to ⚡${wp}), but the rolls of battle went against it — ${winner.name}'s ${best.label} (${best.wv} to ${best.lv}) told in the clutch`;
-  } else if (best.diff <= 0) {
+  if (best.diff <= 0) {
     s = `${winner.name} never led on a single stat, yet fought at ${Math.round(wEff * 100)}% of full vigour against ${loser.name}'s ${Math.round(lEff * 100)}% — the long years carried the day (⚡${wp} to ⚡${lp})`;
   } else if (worst.diff <= -6) {
     s = `Even though ${loser.name}'s ${worst.label} was the better (${worst.lv} to ${worst.wv}), ${winner.name}'s ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) was too much for it to make a difference`;
+  } else if (powerGap < 3) {
+    s = `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winner.name}'s ${best.label} (${best.wv} to ${best.lv}) tipped the balance`;
   } else {
     s = `${winner.name} matched or beat ${loser.name} almost everywhere — ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) decided it`;
   }
@@ -114,25 +112,26 @@ export function explainFight(
   return s + ".";
 }
 
-/** Each fighter rolls power ×(0.75–1.25) — the underdog can always land a lucky blow. */
+/** Deterministic: the higher effective power ALWAYS wins.
+ * Ties (identical fighters don't exist, but equal scores can) break
+ * deterministically: raw score, then strength, then name. */
 export function resolveFight(a: Stats & { slug: string; name: string },
                              b: Stats & { slug: string; name: string }): FightResult {
   const pa = powerScore(a);
   const pb = powerScore(b);
-  const ra = pa * (0.75 + Math.random() * 0.5);
-  const rb = pb * (0.75 + Math.random() * 0.5);
-  const sideA: FightSide = { slug: a.slug, name: a.name, power: pa, roll: Math.round(ra * 10) / 10, effect: Math.round(ageEffect(a.age, a.maxAge, a.vigor) * 100) / 100 };
-  const sideB: FightSide = { slug: b.slug, name: b.name, power: pb, roll: Math.round(rb * 10) / 10, effect: Math.round(ageEffect(b.age, b.maxAge, b.vigor) * 100) / 100 };
+  const sideA: FightSide = { slug: a.slug, name: a.name, power: pa, effect: Math.round(ageEffect(a.age, a.maxAge, a.vigor) * 100) / 100 };
+  const sideB: FightSide = { slug: b.slug, name: b.name, power: pb, effect: Math.round(ageEffect(b.age, b.maxAge, b.vigor) * 100) / 100 };
 
+  let cmp = pb - pa;                       // higher power wins
+  if (cmp === 0) cmp = rawScore(b) - rawScore(a);  // tiebreak: raw talent
+  if (cmp === 0) cmp = b.strength - a.strength;    // tiebreak: muscle
   let aWins: boolean;
-  if (Math.abs(ra - rb) > 1e-9) aWins = ra > rb;
-  else if (Math.abs(pa - pb) > 1e-9) aWins = pa > pb; // tiebreak: pure skill
-  else aWins = Math.random() < 0.5;                   // perfect stalemate
+  if (cmp === 0) aWins = a.name < b.name;          // final: alphabetical
+  else aWins = cmp < 0;
 
   return {
     winner: aWins ? sideA : sideB,
     loser: aWins ? sideB : sideA,
-    why: explainFight(aWins ? a : b, aWins ? b : a,
-      aWins ? pa : pb, aWins ? pb : pa, (aWins ? pb : pa) > (aWins ? pa : pb)),
+    why: explainFight(aWins ? a : b, aWins ? b : a, aWins ? pa : pb, aWins ? pb : pa),
   };
 }

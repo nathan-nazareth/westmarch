@@ -189,11 +189,11 @@ Bun.serve({
         const result = resolveFight(toStats(a), toStats(b));
 
         db.query(
-          "INSERT INTO fights (winner_id, loser_id, winner_power, loser_power, winner_roll, loser_roll) VALUES (?,?,?,?,?,?)"
+          "INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES (?,?,?,?)"
         ).run(
           result.winner.slug === a.slug ? a.id : b.id,
           result.winner.slug === a.slug ? b.id : a.id,
-          result.winner.power, result.loser.power, result.winner.roll, result.loser.roll
+          result.winner.power, result.loser.power
         );
 
         return json(result);

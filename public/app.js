@@ -171,8 +171,7 @@ async function duel() {
   $("result-title").textContent = `🏆 ${result.winner.name} is victorious!`;
   $("result-why").textContent = result.why;
   $("result-detail").textContent =
-    `${result.winner.name}: power ${result.winner.power} → roll ${result.winner.roll}   ·   ` +
-    `${result.loser.name}: power ${result.loser.power} → roll ${result.loser.roll}`;
+    `⚡ ${result.winner.name} ${result.winner.power}  ·  ${result.loser.name} ${result.loser.power}  ·  decided by ${Math.round((result.winner.power - result.loser.power) * 10) / 10}`;
   $("again-buttons").hidden = false;
 
   await wait(1200);

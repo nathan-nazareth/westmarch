@@ -41,8 +41,6 @@ export function createSchema() {
       loser_id     INTEGER NOT NULL REFERENCES characters(id),
       winner_power REAL NOT NULL,
       loser_power  REAL NOT NULL,
-      winner_roll  REAL NOT NULL,
-      loser_roll   REAL NOT NULL,
       fought_at    TEXT NOT NULL DEFAULT (datetime('now'))
     );
   `);
