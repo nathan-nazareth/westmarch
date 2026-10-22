@@ -24,7 +24,7 @@ export const SPECIES: Record<string, SpeciesDef> = {
   "Maia":         { maxAge: 50000, vigor: "I" },
   "Spirit":       { maxAge: 40000, vigor: "I" },
   "Half-Maia":    { maxAge: 12000, vigor: "I" },
-  "Elf":          { maxAge: 15000, vigor: "I" },
+  "Elf":          { maxAge: 4500,  vigor: "I" },  // curve reference: First Age heroes are near-full vigour; only the green are weak
   "Half-elf":     { maxAge: 12000, vigor: "I" },
   "Undead":       { maxAge: 15000, vigor: "I" },
   "Nazgûl":       { maxAge: 15000, vigor: "I" },

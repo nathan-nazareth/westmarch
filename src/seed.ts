@@ -25,7 +25,9 @@ export function seedDatabase(force: boolean) {
     const def = SPECIES[species] ?? { maxAge: 100, vigor: "M" as Vigor };
     const maxAge = ov?.[0] ?? def.maxAge;
     const vigor = (ov?.[1] ?? def.vigor) as Vigor;
-    if (age > maxAge) throw new Error(`${name}: age ${age} exceeds maxAge ${maxAge}`);
+    // For mortals & tough-bred, max_age is a true lifespan. For immortals it
+    // is only the vigour-curve reference — being older simply means full power.
+    if (vigor !== "I" && age > maxAge) throw new Error(`${name}: age ${age} exceeds maxAge ${maxAge}`);
     const power = powerScore({ strength: s, mental: m, weapon: w, agility: a, experience: e, age, maxAge, vigor });
     const slug = slugify(name);
     const aliasStr = [aliases, EXTRA_ALIASES[slug] ?? ""].filter(Boolean).join(",");
