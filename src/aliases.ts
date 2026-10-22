@@ -19,6 +19,7 @@ export const EXTRA_ALIASES: Record<string, string> = {
   "ulfang-the-black": "ulfang,the black,ulfang the swart,easterling traitor",
   "uldor-the-accursed": "uldor,the accursed,the traitor,betrayer of the nirnaeth",
   "nienor": "nienor,niniel,nienor niniel,daughter of hurin,sister of turin",
+  "androg": "androg the hunter,hunter of the gaurwaith,outlaw of turins band,wolf man of the gaurwaith",
   "halbarad": "halbarad the ranger,ranger of the north,leader of the grey company,the standard bearer,standard bearer",
   "theodred": "son of theoden,second marshal,second marshal of the mark,prince of rohan,theodred son of theoden",
   "bergil": "son of beregond,boy of minas tirith,the boy of the city",
