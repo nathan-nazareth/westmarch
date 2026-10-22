@@ -36,7 +36,7 @@ export function seedDatabase(force: boolean) {
   tx();
 
   const n = (db.query("SELECT COUNT(*) AS n FROM characters").get() as { n: number }).n;
-  if (n !== 200) throw new Error(`Expected 200 characters, got ${n}`);
+  if (n !== ROSTER.length) throw new Error(`Expected ${ROSTER.length} characters, got ${n}`);
 
   console.log(`⚔️  Seeded ${n} warriors into db/duels.db`);
   const top = db.query("SELECT name, power FROM characters ORDER BY power DESC LIMIT 12").all() as any[];

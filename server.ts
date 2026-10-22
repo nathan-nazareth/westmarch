@@ -106,11 +106,13 @@ Bun.serve({
         const slug = decodeURIComponent(path.slice("/api/portrait/".length));
         const c = db.query("SELECT * FROM characters WHERE slug = ?").get(slug) as Char | undefined;
         if (!c) return new Response("Not found", { status: 404 });
-        // Match images by slug or plain fighter name — case/space/apostrophe insensitive.
-        const variants = new Set([
-          c.slug.replace(/[^a-z0-9]+/g, ""),
-          normalize(c.name).replace(/[^a-z0-9]+/g, ""),
-        ]);
+        // Match images by slug, full name, or any alias — case/space/apostrophe insensitive.
+        const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
+        const variants = new Set<string>([clean(c.slug), clean(normalize(c.name))]);
+        for (const a of (c.aliases_norm ?? "").split(",")) {
+          const t = clean(a.trim());
+          if (t) variants.add(t);
+        }
         let served: Response | null = null;
         for (const f of readdirSync(IMAGES)) {
           if (!IMG_EXTS.includes(extname(f).toLowerCase())) continue;
