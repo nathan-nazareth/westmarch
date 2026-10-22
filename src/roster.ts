@@ -21,6 +21,10 @@ const VALAR: Row[] = [
   ["Varda", "Elbereth", "Vala", "Valinor", 75, 100, 90, 90, 100, 60000, "Queen of the Stars; the Elves cry her name in the dark."],
   ["Yavanna", "", "Vala", "Valinor", 78, 95, 80, 75, 98, 60000, "Giver of fruits; all growing things are hers."],
   ["Nienna", "", "Vala", "Valinor", 60, 100, 70, 70, 100, 60000, "Lady of pity and mourning; Gandalf learned mercy from her."],
+  ["Irmo", "Lórien", "Vala", "Valinor", 55, 98, 60, 75, 98, 60000, "Master of dreams and visions; his garden is Lórien."],
+  ["Vairë", "the Weaver", "Vala", "Valinor", 50, 96, 55, 70, 98, 60000, "The Weaver; all of history is her endless tapestry."],
+  ["Nessa", "the Dancer", "Vala", "Valinor", 72, 80, 70, 99, 88, 60000, "Dancer of the Valar; swifter than the deer of Oromë."],
+  ["Vána", "the Ever-young", "Vala", "Valinor", 60, 90, 65, 82, 90, 60000, "The Ever-young; flowers spring where her feet pass."],
   ["Ungoliant", "the Unlight", "Spirit", "Angband", 92, 70, 90, 80, 92, 35000, "Spider of the void; devoured the light of the Two Trees."],
   ["Tom Bombadil", "Iarwain Ben-adar,Forn,Orald", "Spirit", "the Old Forest", 70, 99, 60, 85, 99, 39000, "Eldest; the Ring has no power over him in his own land."],
   ["Goldberry", "", "Spirit", "the Old Forest", 55, 85, 40, 70, 80, 30000, "River-daughter; Tom Bombadil's fair wife."],
@@ -36,6 +40,12 @@ const MAIAR: Row[] = [
   ["Pallando", "Romestamo", "Maia", "the Istari", 70, 88, 80, 82, 88, 40000, "One of the Blue Wizards; he never returned West."],
   ["Gothmog", "Lord of Balrogs", "Maia", "Angband", 98, 78, 96, 75, 95, 40000, "Captain of Balrogs; twice besieged Gondolin."],
   ["Durin's Bane", "the Balrog of Moria", "Maia", "Moria", 96, 80, 92, 78, 95, 40000, "Slept under Khazad-dûm for millennia; woke to fire."],
+  ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 90, 86, 99, 93, 97, 40000, "Herald of Manwë; mightiest in arms in all of Arda."],
+  ["Arien", "the Sun-maiden", "Maia", "Valinor", 70, 92, 88, 88, 92, 40000, "Sun-maiden; too bright for Morgoth to gaze upon."],
+  ["Tilion", "the Moon's Steersman", "Maia", "Valinor", 75, 80, 84, 85, 85, 40000, "Steersman of the Moon; wayward hunter of the stars."],
+  ["Ossë", "the Storm-Maia", "Maia", "Valinor", 88, 78, 86, 82, 92, 40000, "Storm-Maia of the coastlands; loves the roar of waves."],
+  ["Uinen", "Lady of the Seas", "Maia", "Valinor", 65, 92, 72, 78, 90, 40000, "Lady of the Seas; her hair lies through all the waters."],
+  ["Ilmarë", "Handmaid of Varda", "Maia", "Valinor", 68, 88, 74, 80, 88, 40000, "Handmaid of Varda; the Elven-titles call her the Brilliant."],
 ];
 
 // ── Nazgûl & undead ──
