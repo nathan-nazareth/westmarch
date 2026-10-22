@@ -237,12 +237,12 @@ const ORCS: Row[] = [
 
 // ── Trolls ──
 const TROLLS: Row[] = [
-  ["Bert", "", "Troll", "the Wild Wood", 90, 22, 48, 30, 52, 300, "Wanted to roast the dwarves; argued till dawn caught him."],
-  ["Tom", "", "Troll", "the Wild Wood", 90, 20, 50, 32, 52, 300, "Recommended a slow oven; stayed for sunrise."],
-  ["William Huggins", "Bill Huggins", "Troll", "the Wild Wood", 88, 28, 45, 30, 52, 300, "Owned a purse that squealed 'Old thief!'; debated stuffing for hours."],
-  ["Cave-troll of Moria", "the Cave-troll", "Troll", "Moria", 94, 12, 40, 25, 54, 250, "Pale and soft-footed; stabbed through the foot in Balin's tomb."],
-  ["Olog-hai", "", "Olog", "Black Gate", 92, 38, 70, 50, 65, 150, "Sauron's new breed of troll; bears the sun without turning to stone."],
-  ["Mountain-troll of Gorgoroth", "Hammer-troll of the Black Gate", "Troll", "Gorgoroth", 95, 25, 72, 35, 64, 200, "Swung a great hammer at the Black Gate; felled by a halfling."],
+  ["Bert", "", "Troll", "the Wild Wood", 90, 25, 70, 32, 55, 300, "Wanted to roast the dwarves; argued till dawn caught him."],
+  ["Tom", "", "Troll", "the Wild Wood", 90, 20, 72, 34, 55, 300, "Recommended a slow oven; stayed for sunrise."],
+  ["William Huggins", "Bill Huggins", "Troll", "the Wild Wood", 88, 28, 65, 30, 55, 300, "Owned a purse that squealed 'Old thief!'; debated stuffing for hours."],
+  ["Cave-troll of Moria", "the Cave-troll", "Troll", "Moria", 94, 15, 68, 25, 58, 200, "Pale and soft-footed; stabbed through the foot in Balin's tomb."],
+  ["Olog-hai", "", "Olog", "Black Gate", 92, 40, 84, 60, 78, 200, "Sauron's new breed of troll; bears the sun without turning to stone."],
+  ["Mountain-troll of Gorgoroth", "Hammer-troll of the Black Gate", "Troll", "Gorgoroth", 95, 30, 82, 45, 78, 250, "Swung a great hammer at the Black Gate; felled by a halfling."],
 ];
 
 // ── Dragons ──
