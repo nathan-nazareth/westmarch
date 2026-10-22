@@ -41,7 +41,7 @@ const MAIAR: Row[] = [
 // ── Nazgûl & undead ──
 const UNDEAD: Row[] = [
   ["Witch-king of Angmar", "Lord of the Nazgûl,Black Captain,Captain of Despair", "Nazgûl", "Mordor", 85, 88, 95, 80, 93, 4200, "Captain of the Nine; fell at last to a woman and a hobbit."],
-  ["Khamûl", "the Easterling,Shadow of the East", "Nazgûl", "Mordor", 80, 78, 88, 78, 88, 4100, "Second of the Nine; cruelest of the wraiths."],
+  ["Nazgûl", "Ringwraith,Ulairi,Black Rider", "Nazgûl", "Mordor", 78, 75, 86, 75, 85, 4100, "One of the Nine; faceless terror under a black cloak."],
   ["Mouth of Sauron", "Lieutenant of Barad-dûr", "Númenórean", "Mordor", 70, 85, 90, 70, 80, 850, "His old name is forgotten; only Sauron's will speaks in him.", [900, "T"]],
   ["King of the Dead", "Oathbreaker,King of the Mountains", "Undead", "Dunharrow", 82, 80, 88, 78, 84, 3000, "Broke his oath to Isildur; paid it off at Pelennor."],
   ["Barrow-wight", "", "Undead", "the Barrow-downs", 70, 75, 80, 65, 80, 1600, "Cold hands and a cold song on the Barrow-downs."],
