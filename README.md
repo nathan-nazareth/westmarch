@@ -45,11 +45,15 @@ Each fighter's **effective power** is computed from six stats stored in SQLite:
 
 | Stat | Weight |
 |---|---|
-| Physical strength | 24% |
-| Mental strength | 18% |
-| Weapon strength | 22% |
-| Agility | 16% |
+| Weapon skill | 24% |
+| Physical strength | 21% |
 | Experience | 20% |
+| Mental strength | 19% |
+| Agility | 16% |
+
+No single stat decides a duel — the weights are shown on every stat bar in
+the UI. The winner also gets a generated explanation of *why* they won,
+comparing the two fighters' actual numbers.
 
 …then multiplied by an **age factor** based on their species' lifespan rules:
 

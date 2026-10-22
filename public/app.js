@@ -5,6 +5,7 @@ const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const state = { a: null, b: null, animating: false };
+let WEIGHTS = { weapon: 0.24, strength: 0.21, experience: 0.2, mental: 0.19, agility: 0.16 }; // refreshed from /api/stats
 
 /* ── Search & autocomplete ──
    Fuzzy, case-insensitive; auto-loads the closest match while typing. */
@@ -71,21 +72,24 @@ function renderCard(side, c) {
   $(`akas-${side}`).textContent = akas.length ? `aka ${akas.join(" · ")}` : "";
   $(`blurb-${side}`).textContent = c.blurb;
   const lifeFrac = Math.min(1, c.age / c.max_age);
+  const raw = ["weapon", "strength", "experience", "mental", "agility"].reduce((sum, k) => sum + c[k] * WEIGHTS[k], 0);
+  const vigour = Math.max(0, Math.min(100, Math.round((c.power / raw) * 100))); // how much of their stats the years leave them
   const stats = [
-    ["💪 Strength", c.strength, "str"],
-    ["🧠 Mental", c.mental, "str"],
-    ["🗡️ Weapon", c.weapon, "str"],
-    ["🤸 Agility", c.agility, "str"],
-    ["⭐ Experience", c.experience, "str"],
-    ["⏳ Life used", Math.round(lifeFrac * 100), "lifeline"],
-    ["⚡ Power", Math.round(c.power), "power"],
+    ["🗡️ Weapon", c.weapon, WEIGHTS.weapon, "str"],
+    ["💪 Strength", c.strength, WEIGHTS.strength, "str"],
+    ["⭐ Experience", c.experience, WEIGHTS.experience, "str"],
+    ["🧠 Mental", c.mental, WEIGHTS.mental, "str"],
+    ["🤸 Agility", c.agility, WEIGHTS.agility, "str"],
+    ["🌿 Vigour", vigour, null, "lifeline"],
+    ["⚡ Power", Math.round(c.power), null, "power"],
   ];
   const box = $(`stats-${side}`);
   box.innerHTML = "";
-  for (const [label, val, cls] of stats) {
+  for (const [label, val, weight, cls] of stats) {
     const row = document.createElement("div");
     row.className = `stat ${cls}`;
-    row.innerHTML = `<span class="label">${label}</span><span class="bar"><span class="fill"></span></span><span class="val">${val}${cls === "lifeline" ? "%" : ""}</span>`;
+    const labelHtml = weight != null ? `${label} <span class="wt">×${weight.toFixed(2)}</span>` : label;
+    row.innerHTML = `<span class="label">${labelHtml}</span><span class="bar"><span class="fill"></span></span><span class="val">${val}${cls === "lifeline" ? "%" : ""}</span>`;
     box.appendChild(row);
     requestAnimationFrame(() => setTimeout(() => (row.querySelector(".fill").style.width = `${Math.min(100, val)}%`), 30));
   }
@@ -165,6 +169,7 @@ async function duel() {
   const r = $("result");
   r.hidden = false;
   $("result-title").textContent = `🏆 ${result.winner.name} is victorious!`;
+  $("result-why").textContent = result.why;
   $("result-detail").textContent =
     `${result.winner.name}: power ${result.winner.power} → roll ${result.winner.roll}   ·   ` +
     `${result.loser.name}: power ${result.loser.power} → roll ${result.loser.roll}`;
@@ -305,6 +310,7 @@ async function loadHistory() {
 
 async function loadStats() {
   const s = await (await fetch("/api/stats")).json();
+  if (s.weights) WEIGHTS = s.weights;
   $("roster-count").textContent = `${s.characters} warriors in the chronicle · ${s.fights} duels fought`;
 }
 

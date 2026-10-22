@@ -2,7 +2,7 @@
 import { join, extname } from "node:path";
 import { existsSync, readdirSync } from "node:fs";
 import { db, ensureSeeded } from "./src/db";
-import { resolveFight, powerScore, ageEffect } from "./src/combat";
+import { resolveFight, powerScore, ageEffect, WEIGHTS } from "./src/combat";
 import { normalize } from "./src/species";
 import type { Vigor } from "./src/species";
 
@@ -212,7 +212,7 @@ Bun.serve({
       if (path === "/api/stats") {
         const n = (db.query("SELECT COUNT(*) AS n FROM characters").get() as { n: number }).n;
         const f = (db.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n;
-        return json({ characters: n, fights: f });
+        return json({ characters: n, fights: f, weights: WEIGHTS });
       }
 
       // ── Static files ──
