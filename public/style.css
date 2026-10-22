@@ -138,6 +138,12 @@ h1 {
   transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
   filter: drop-shadow(0 2px 6px rgba(230, 199, 90, .6));
 }
+.skull {
+  position: absolute; top: -18px; left: 50%; transform: translateX(-50%) scale(0) rotate(-30deg);
+  font-size: 2rem; z-index: 6;
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+  filter: drop-shadow(0 2px 6px rgba(160, 51, 37, .6));
+}
 
 .fname { margin: 12px 0 2px; font-size: 1.3rem; color: var(--gold-bright); }
 .fmeta { margin: 0 0 6px; color: var(--quiet); font-size: .85rem; font-style: italic; }
@@ -172,8 +178,10 @@ h1 {
   90% { transform: translate(-2px, 1px); }
 }
 
-.card.defeated { filter: saturate(.2); }
-.card.defeated .portrait { opacity: 0; filter: blur(6px); }
+.card.defeated { filter: saturate(.25) brightness(.65); border-color: #5a2a22; }
+.card.defeated .portrait { transform: rotate(-1.5deg) scale(.97); }
+.card.defeated .skull { transform: translateX(-50%) scale(1) rotate(-14deg); }
+.card.defeated .fname { color: #b06a5a; text-decoration: line-through; }
 
 .card.victorious { border-color: var(--gold); box-shadow: 0 0 34px rgba(201, 162, 39, .35); }
 .card.victorious .portrait { transform: scale(1.05); }

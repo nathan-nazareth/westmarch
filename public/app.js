@@ -63,6 +63,12 @@ function pick(side, c, opts = {}) {
 }
 
 function renderCard(side, c) {
+  // A new fighter invalidates any previous result — auto-reset the arena
+  // so you can change names and immediately fight again.
+  document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
+  $("result").hidden = true;
+  $("again-buttons").hidden = true;
+
   $(`card-${side}`).hidden = false;
   $(`hint-${side}`).hidden = true;
   $(`img-${side}`).src = `/api/portrait/${c.slug}?v=${Date.now()}`;
@@ -162,7 +168,6 @@ async function duel() {
   const winnerSide = state.a.slug === result.winner.slug ? "a" : "b";
   const loserSide = winnerSide === "a" ? "b" : "a";
 
-  smokeOut(loserSide);
   $(`card-${winnerSide}`).classList.add("victorious");
   $(`card-${loserSide}`).classList.add("defeated");
 
@@ -234,60 +239,6 @@ function burstSparks() {
     ctx.globalAlpha = 1;
     if (alive && now - t0 < 900) requestAnimationFrame(tick);
     else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  })(performance.now());
-}
-
-/* ── Smoke (loser vanishes) ── */
-function smokeOut(side) {
-  const canvas = $(`fx-${side}`);
-  const img = $(`img-${side}`);
-  const w = img.clientWidth || 200;
-  const h = img.clientHeight || 240;
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = w * dpr;
-  canvas.height = h * dpr;
-  const ctx = canvas.getContext("2d");
-  ctx.scale(dpr, dpr);
-
-  const puffs = [];
-  for (let i = 0; i < 130; i++) {
-    puffs.push({
-      x: w / 2 + (Math.random() - 0.5) * w * 0.8,
-      y: h * (0.55 + Math.random() * 0.5),
-      r: 6 + Math.random() * 16,
-      grow: 0.35 + Math.random() * 0.75,
-      vy: -(0.4 + Math.random() * 1.1),
-      vx: (Math.random() - 0.5) * 0.7,
-      alpha: 0.16 + Math.random() * 0.22,
-      delay: Math.random() * 900,
-    });
-  }
-
-  const t0 = performance.now();
-  (function tick(now) {
-    const t = now - t0;
-    ctx.clearRect(0, 0, w, h);
-    let alive = false;
-    for (const p of puffs) {
-      const pt = t - p.delay;
-      if (pt < 0) { alive = true; continue; }
-      const fade = Math.max(0, 1 - pt / 1800);
-      if (fade <= 0) continue;
-      alive = true;
-      const x = p.x + p.vx * pt * 0.06;
-      const y = p.y + p.vy * pt * 0.06;
-      const r = p.r + p.grow * pt * 0.02;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      const a = p.alpha * fade;
-      g.addColorStop(0, `rgba(190,180,170,${a})`);
-      g.addColorStop(1, "rgba(120,110,100,0)");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    if (alive && t < 2700) requestAnimationFrame(tick);
-    else ctx.clearRect(0, 0, w, h);
   })(performance.now());
 }
 
