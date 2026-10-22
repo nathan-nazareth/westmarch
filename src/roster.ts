@@ -40,7 +40,7 @@ const MAIAR: Row[] = [
 
 // ── Nazgûl & undead ──
 const UNDEAD: Row[] = [
-  ["Witch-king of Angmar", "Lord of the Nazgûl,Black Captain,Captain of Despair", "Nazgûl", "Mordor", 85, 88, 95, 80, 93, 4200, "No living man may hinder him — so a woman and a hobbit did."],
+  ["Witch-king of Angmar", "Lord of the Nazgûl,Black Captain,Captain of Despair", "Nazgûl", "Mordor", 85, 88, 95, 80, 93, 4200, "Captain of the Nine; fell at last to a woman and a hobbit."],
   ["Khamûl", "the Easterling,Shadow of the East", "Nazgûl", "Mordor", 80, 78, 88, 78, 88, 4100, "Second of the Nine; cruelest of the wraiths."],
   ["Mouth of Sauron", "Lieutenant of Barad-dûr", "Númenórean", "Mordor", 70, 85, 90, 70, 80, 850, "His old name is forgotten; only Sauron's will speaks in him.", [900, "T"]],
   ["King of the Dead", "Oathbreaker,King of the Mountains", "Undead", "Dunharrow", 82, 80, 88, 78, 84, 3000, "Broke his oath to Isildur; paid it off at Pelennor."],
@@ -97,7 +97,7 @@ const ELF_LATE: Row[] = [
   ["Arwen", "Undómiel,Evenstar", "Half-elf", "Rivendell", 60, 90, 70, 84, 75, 2900, "The Evenstar; chose mortality for love of Aragorn."],
   ["Amroth", "", "Elf", "Lothlórien", 74, 80, 80, 80, 78, 5000, "King of Lórien; drowned swimming after Nimrodel's ship."],
   ["Nimrodel", "", "Elf", "Lothlórien", 50, 78, 55, 80, 70, 3000, "Maiden of the wood; lost on the road to the sea."],
-  ["Gildor Inglorion", "Gildor", "Elf", "Eriador", 74, 82, 84, 82, 76, 2000, "Lord of a Wandering Company; 'a star rests on the bearer.'"],
+  ["Gildor Inglorion", "Gildor", "Elf", "Eriador", 74, 82, 84, 82, 76, 2000, "Lord of a Wandering Company; kind to hobbits on the road."],
   ["Erestor", "", "Elf", "Rivendell", 68, 90, 70, 70, 84, 6000, "Elrond's chief counsellor at the Council."],
 ];
 
@@ -137,7 +137,7 @@ const MEN_THIRD: Row[] = [
   ["Denethor II", "", "Dúnedan", "Gondor", 72, 92, 84, 68, 80, 84, "Steward who looked too long into the palantír and despaired."],
   ["Théoden", "King of Rohan", "Man", "Rohan", 80, 70, 88, 72, 78, 71, "Rose from his chair at last and charged at dawn."],
   ["Éomer", "", "Man", "Rohan", 86, 75, 90, 84, 70, 28, "Third Marshal of the Mark; came back in the nick of time."],
-  ["Éowyn", "Dernhelm,the White Lady of Rohan", "Man", "Rohan", 62, 82, 80, 82, 48, 24, "'I am no man!' — sword through the Witch-king's crown."],
+  ["Éowyn", "Dernhelm,the White Lady of Rohan", "Man", "Rohan", 62, 82, 80, 82, 48, 24, "Shieldmaiden of Rohan; slew the Witch-king herself."],
   ["Erkenbrand", "", "Man", "Rohan", 80, 72, 84, 74, 72, 60, "Lord of the Westfold; arrived at Helm's Deep with the horn."],
   ["Elfhelm", "", "Man", "Rohan", 78, 70, 82, 78, 70, 45, "Marshal of Rohan; led the éored at the Pelennor."],
   ["Gamling", "the Old", "Man", "Rohan", 76, 70, 82, 70, 74, 65, "Old soldier of the Hornburg; held the Deep to the end."],
@@ -178,7 +178,7 @@ const HOBBITS: Row[] = [
   ["Gerontius Took", "the Old Took", "Hobbit", "the Shire", 48, 68, 45, 40, 60, 130, "Thain for seventy-two years; had a thing for Gandalf's fireworks."],
   ["Lobelia Sackville-Baggins", "Lobelia", "Hobbit", "the Shire", 38, 45, 48, 42, 25, 78, "Umbrella-wielder; defied ruffians with spoons in the end."],
   ["Farmer Maggot", "Maggot", "Hobbit", "the Shire", 66, 62, 60, 52, 48, 55, "His dogs bite, his mushrooms are famous, and Frodo fears all three."],
-  ["Hamfast Gamgee", "the Gaffer", "Hobbit", "the Shire", 55, 58, 48, 42, 50, 72, "Gaffer of Bag End; 'there's never nothing to beat cabbages and taters.'"],
+  ["Hamfast Gamgee", "the Gaffer", "Hobbit", "the Shire", 55, 58, 48, 42, 50, 72, "Gaffer of Bag End; gardener with firm opinions."],
   ["Fredegar Bolger", "Fatty", "Hobbit", "the Shire", 40, 50, 38, 40, 20, 30, "Held the decoy house at Crickhollow; terrified by the Nazgûl."],
   ["Rosie Cotton", "Rosie", "Hobbit", "the Shire", 40, 60, 42, 50, 20, 28, "Danced with Sam in the Party Field; the Shire's First Lady after."],
 ];
@@ -261,7 +261,7 @@ const BEASTS: Row[] = [
 
 // ── Ents & trees ──
 const ENTS: Row[] = [
-  ["Treebeard", "Fangorn,Eldest", "Ent", "Fangorn", 95, 88, 90, 40, 95, 13000, "'I am not altogether on anybody's side, because nobody is altogether on my side.'"],
+  ["Treebeard", "Fangorn,Eldest", "Ent", "Fangorn", 95, 88, 90, 40, 95, 13000, "Eldest of the Ents; takes nobody's side, for nobody takes his."],
   ["Quickbeam", "Bregalorn", "Ent", "Fangorn", 88, 76, 82, 55, 80, 9000, "The hasty Ent; sang the rowan-song and guarded the hobbits."],
   ["Skinbark", "", "Ent", "Fangorn", 90, 78, 84, 45, 84, 11000, "Wounded by orcs with axes and fire; lives highest on the slopes."],
   ["Leaflock", "", "Ent", "Fangorn", 88, 74, 82, 42, 82, 12000, "Grown sleepy and tree-ish; barely walks these days."],

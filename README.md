@@ -17,18 +17,27 @@ bun start      # serve the app at http://localhost:3000
 
 ## Adding pictures
 
-Drop an image into `images/` named after the fighter's slug:
+Drop an image into `images/` named after the fighter — matching is forgiving
+(case, spaces, apostrophes, accents all ignored):
 
 ```
 images/gandalf.jpg
-images/durin-s-bane.png
-images/theoden.webp
+images/Durins Bane.png
+images/Éowyn.webp
 ```
 
-Supported: `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.svg`. If no picture
-exists yet, the app renders a generated monogram placeholder. Find any
-fighter's slug by searching them in the app and checking the URL of their
-portrait (`/api/portrait/<slug>`).
+Supported: `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.svg`. Background-removed
+PNGs look best. No restart needed — the portrait updates on the next page
+refresh. If no picture exists yet, the app renders a generated monogram
+placeholder. Any fighter's slug shows in the URL of their portrait
+(`/api/portrait/<slug>`).
+
+## Legal
+
+Middle-earth Duels is an **unofficial, non-commercial fan project**. It is not
+affiliated with, endorsed by, or connected to the Tolkien Estate, Middle-earth
+Enterprises, or any rights holder. Only use artwork you created, own, or have
+permission to use.
 
 ## How the winner is decided
 

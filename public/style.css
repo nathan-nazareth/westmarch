@@ -228,6 +228,7 @@ h1 {
 footer { text-align: center; margin-top: 34px; color: var(--quiet); font-size: .85rem; }
 footer code { color: var(--gold); background: #1d1813; padding: 1px 6px; border-radius: 4px; }
 .quiet { color: var(--quiet); }
+.disclaimer { max-width: 640px; margin: 10px auto 0; font-size: .72rem; color: #5d5344; line-height: 1.5; }
 
 /* ── Responsive ── */
 @media (max-width: 860px) {

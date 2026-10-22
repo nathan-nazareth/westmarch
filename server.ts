@@ -1,8 +1,9 @@
 // ─── Middle-earth Duels server (Bun, zero dependencies) ────────────────────
 import { join, extname } from "node:path";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { db, ensureSeeded } from "./src/db";
 import { resolveFight, powerScore, ageEffect } from "./src/combat";
+import { normalize } from "./src/species";
 import type { Vigor } from "./src/species";
 
 ensureSeeded();
@@ -20,6 +21,10 @@ type Char = {
 
 // ── Portrait: real image if the user dropped one in images/, else a generated SVG ──
 const IMG_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"];
+const IMG_MIME: Record<string, string> = {
+  ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
+  ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml",
+};
 
 const SVG_PALETTES: Record<string, [string, string]> = {
   Vala: ["#2c1e4a", "#7c6bd9"], Maia: ["#2f2b14", "#d9c76b"], Spirit: ["#123a35", "#6bd9b3"],
@@ -101,10 +106,23 @@ Bun.serve({
         const slug = decodeURIComponent(path.slice("/api/portrait/".length));
         const c = db.query("SELECT * FROM characters WHERE slug = ?").get(slug) as Char | undefined;
         if (!c) return new Response("Not found", { status: 404 });
-        for (const ext of IMG_EXTS) {
-          const file = join(IMAGES, c.slug + ext);
-          if (existsSync(file)) return new Response(Bun.file(file));
+        // Match images by slug or plain fighter name — case/space/apostrophe insensitive.
+        const variants = new Set([
+          c.slug.replace(/[^a-z0-9]+/g, ""),
+          normalize(c.name).replace(/[^a-z0-9]+/g, ""),
+        ]);
+        let served: Response | null = null;
+        for (const f of readdirSync(IMAGES)) {
+          if (!IMG_EXTS.includes(extname(f).toLowerCase())) continue;
+          const stem = normalize(f.replace(/\.[^.]+$/, "")).replace(/[^a-z0-9]+/g, "");
+          if (variants.has(stem)) {
+            served = new Response(Bun.file(join(IMAGES, f)), {
+              headers: { "content-type": IMG_MIME[extname(f).toLowerCase()] },
+            });
+            break;
+          }
         }
+        if (served) return served;
         return new Response(portraitSVG(c), {
           headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "public, max-age=60" },
         });
