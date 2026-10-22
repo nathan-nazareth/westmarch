@@ -1,6 +1,7 @@
 // ─── Seed the roster into SQLite ────────────────────────────────────────────
 import { db, createSchema } from "./db";
 import { ROSTER } from "./roster";
+import { EXTRA_ALIASES } from "./aliases";
 import { SPECIES, normalize, slugify } from "./species";
 import { powerScore } from "./combat";
 import type { Vigor } from "./species";
@@ -26,11 +27,18 @@ export function seedDatabase(force: boolean) {
     const vigor = (ov?.[1] ?? def.vigor) as Vigor;
     if (age > maxAge) throw new Error(`${name}: age ${age} exceeds maxAge ${maxAge}`);
     const power = powerScore({ strength: s, mental: m, weapon: w, agility: a, experience: e, age, maxAge, vigor });
+    const slug = slugify(name);
+    const aliasStr = [aliases, EXTRA_ALIASES[slug] ?? ""].filter(Boolean).join(",");
     return [
-      name, slugify(name), aliases, normalize(name), normalize(aliases),
+      name, slug, aliasStr, normalize(name), normalize(aliasStr),
       species, faction, s, m, w, a, e, age, maxAge, vigor, power, blurb,
     ];
   });
+
+  // Fail fast if any extra-alias key doesn't correspond to a roster slug.
+  const slugs = new Set(rows.map((r) => r[1]));
+  const unknown = Object.keys(EXTRA_ALIASES).filter((k) => !slugs.has(k));
+  if (unknown.length) throw new Error(`EXTRA_ALIASES has unknown slugs: ${unknown.join(", ")}`);
 
   const tx = db.transaction(() => rows.forEach((row) => insert.run(...row)));
   tx();

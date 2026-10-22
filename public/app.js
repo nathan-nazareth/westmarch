@@ -6,25 +6,37 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const state = { a: null, b: null, animating: false };
 
-/* ── Search & autocomplete ── */
+/* ── Search & autocomplete ──
+   Fuzzy, case-insensitive; auto-loads the closest match while typing. */
+const searchTokens = { a: 0, b: 0 };
+
 for (const side of ["a", "b"]) {
   const input = $(`input-${side}`);
   const drop = $(`drop-${side}`);
 
-  input.addEventListener("input", async () => {
+  input.addEventListener("input", () => {
     const q = input.value.trim();
-    clearSide(side === "a" ? "a" : "b"); // deselect current fighter when typing
-    if (!q) { drop.innerHTML = ""; return; }
-    const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
-    const list = await res.json();
-    drop.innerHTML = "";
-    list.forEach((c, i) => {
-      const div = document.createElement("div");
-      div.className = "opt" + (i === 0 ? " active" : "");
-      div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.species)} · ⚡${c.power}</span>`;
-      div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c); });
-      drop.appendChild(div);
-    });
+    const token = ++searchTokens[side];
+    if (!q) { drop.innerHTML = ""; clearSide(side); return; }
+
+    // Debounced search; top result auto-loads as the closest match.
+    setTimeout(async () => {
+      if (searchTokens[side] !== token) return;
+      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+      const list = await res.json();
+      if (searchTokens[side] !== token) return;
+
+      drop.innerHTML = "";
+      list.forEach((c, i) => {
+        const div = document.createElement("div");
+        div.className = "opt" + (i === 0 ? " active" : "");
+        div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.species)} · ⚡${c.power}</span>`;
+        div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c); });
+        drop.appendChild(div);
+      });
+
+      if (list.length) pick(side, list[0], { auto: true }); // always load closest
+    }, 180);
   });
 
   input.addEventListener("keydown", (e) => {
@@ -36,9 +48,10 @@ for (const side of ["a", "b"]) {
   input.addEventListener("blur", () => setTimeout(() => (drop.innerHTML = ""), 150));
 }
 
-function pick(side, c) {
-  $(`input-${side}`).value = c.name;
+function pick(side, c, opts = {}) {
+  if (!opts.auto) $(`input-${side}`).value = c.name; // canonicalize only on explicit pick
   $(`drop-${side}`).innerHTML = "";
+  if (state[side] && state[side].slug === c.slug) return; // already shown — no flicker
   fetch(`/api/character/${c.slug}`)
     .then((r) => r.json())
     .then((full) => {
@@ -54,6 +67,8 @@ function renderCard(side, c) {
   $(`img-${side}`).src = `/api/portrait/${c.slug}?v=${Date.now()}`;
   $(`name-${side}`).textContent = c.name;
   $(`meta-${side}`).textContent = `${c.species} · ${c.faction} · age ${fmtAge(c.age)}`;
+  const akas = (c.aliases || "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 4);
+  $(`akas-${side}`).textContent = akas.length ? `aka ${akas.join(" · ")}` : "";
   $(`blurb-${side}`).textContent = c.blurb;
   const lifeFrac = Math.min(1, c.age / c.max_age);
   const stats = [

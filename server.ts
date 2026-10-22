@@ -74,6 +74,46 @@ function portraitSVG(c: Char): string {
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
+// ── Fuzzy search scoring ──
+// Ranks each fighter's name/alias tokens against the query: exact > prefix >
+// word match > substring > Levenshtein similarity (typo tolerance).
+function lev(a: string, b: string): number {
+  const m = a.length, n = b.length;
+  if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+
+function scoreMatch(c: { name_norm: string; aliases_norm: string }, qn: string): number {
+  const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
+  const qc = clean(qn);
+  const tokens = [c.name_norm, ...(c.aliases_norm || "").split(",")]
+    .map((t) => t.trim()).filter(Boolean);
+  let best = 0;
+  for (const t of tokens) {
+    const tc = clean(t);
+    if (!tc || !qc) continue;
+    let s = 0;
+    if (tc === qc) s = 100;
+    else if (tc.startsWith(qc)) s = 85;
+    else if (t.split(/[^a-z0-9]+/).includes(qn)) s = 80;
+    else if (tc.includes(qc)) s = 70;
+    else if (qc.length >= 3) {
+      const sim = 1 - lev(qc, tc) / Math.max(qc.length, tc.length);
+      if (sim >= 0.55) s = Math.round(sim * 60);
+    }
+    if (s > best) best = s;
+  }
+  return best;
+}
+
 Bun.serve({
   port: PORT,
   async fetch(req) {
@@ -83,16 +123,20 @@ Bun.serve({
     try {
       // ── API ──
       if (path === "/api/search") {
-        const q = url.searchParams.get("q") ?? "";
-        const nq = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-        if (nq.length < 1) return json([]);
-        const like = `%${nq}%`;
-        const rows = db.query(
-          `SELECT name, slug, species, faction, power FROM characters
-           WHERE name_norm LIKE ? OR aliases_norm LIKE ?
-           ORDER BY power DESC LIMIT 8`
-        ).all(like, like);
-        return json(rows);
+        const raw = (url.searchParams.get("q") ?? "").trim();
+        const qn = normalize(raw);
+        if (!qn) return json([]);
+        const all = db.query(
+          "SELECT name, slug, species, faction, power, name_norm, aliases_norm FROM characters"
+        ).all() as any[];
+
+        const scored = all.map((c) => ({ c, score: scoreMatch(c, qn) }))
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score || b.c.power - a.c.power);
+
+        return json(scored.slice(0, 8).map(({ c }) => ({
+          name: c.name, slug: c.slug, species: c.species, faction: c.faction, power: c.power,
+        })));
       }
 
       if (path.startsWith("/api/character/")) {
