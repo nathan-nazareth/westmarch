@@ -9,5 +9,8 @@
     "lore": "bun src/lore.ts",
     "start": "bun server.ts",
     "dev": "bun --watch server.ts"
+  },
+  "engines": {
+    "node": ">=22.5"
   }
 }
