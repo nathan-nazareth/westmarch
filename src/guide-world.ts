@@ -139,7 +139,7 @@ export const RELATIONS: [string, string, string, string?][] = [
   ["beleg", "turin", "companion", "his dearest friend, slain by mischance"],
   ["androg", "turin", "companion", "of the Gaurwaith outlaws"],
   ["mim", "turin", "enemy", "sold his band to the orcs of Morgoth"],
-  ["turin", "mim", "slayer"],
+  ["hurin", "mim", "slayer", "in the ruined halls of Nargothrond"],
   ["mim", "androg", "enemy", "cursed the bow that slew his son Khîm"],
   ["turin", "brandir", "slayer", "the doom of the Children of Húrin"],
   ["azog", "thror", "slayer", "beheaded him in Moria — the war began"],
