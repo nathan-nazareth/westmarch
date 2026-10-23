@@ -1,4 +1,4 @@
-/* ── Middle-earth Duels ── */
+/* ── Westmarch · the arena ── */
 "use strict";
 
 const $ = (id) => document.getElementById(id);
@@ -277,7 +277,7 @@ async function loadStats() {
   const s = await (await fetch("/api/stats")).json();
   if (s.weights) WEIGHTS = s.weights;
   const fights = s.fights + (s.readonly ? localFights().length : 0);
-  $("roster-count").textContent = `${s.characters} warriors in the chronicle · ${fights} duels fought`;
+  $("roster-count").textContent = `${s.characters} warriors in the chronicle · ${fights} settled arguments`;
 }
 
 loadStats();

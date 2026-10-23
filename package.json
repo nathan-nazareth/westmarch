@@ -1,9 +1,9 @@
 {
-  "name": "middle-earth-duels",
+  "name": "westmarch",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Type two Middle-earth fighters, hit FIGHT, let SQLite decide who walks away.",
+  "description": "Westmarch \u2014 a Tolkien lore guide (the Red Book) and a deterministic who-would-win arena, powered by SQLite.",
   "scripts": {
     "seed": "bun src/seed.ts",
     "lore": "bun src/lore.ts",

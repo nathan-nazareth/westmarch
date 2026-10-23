@@ -1,4 +1,4 @@
-# ⚔️ Middle-earth Duels
+# Westmarch
 
 Type in two fighters, hit **FIGHT**, and watch one of them vanish in smoke.
 200 Middle-earth warriors (LOTR / The Hobbit / The Silmarillion) live in a
@@ -34,7 +34,7 @@ placeholder. Any fighter's slug shows in the URL of their portrait
 
 ## Legal
 
-Middle-earth Duels is an **unofficial, non-commercial fan project**. It is not
+Westmarch is an **unofficial, non-commercial fan project**. It is not
 affiliated with, endorsed by, or connected to the Tolkien Estate, Middle-earth
 Enterprises, or any rights holder. Only use artwork you created, own, or have
 permission to use.

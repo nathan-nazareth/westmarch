@@ -1,4 +1,4 @@
-// ─── Middle-earth Duels server (Bun, zero dependencies) ────────────────────
+// ─── Westmarch server (Bun, zero dependencies) ─────────────────────────────
 import { join, extname } from "node:path";
 import { existsSync, readdirSync } from "node:fs";
 import { db, ensureSeeded } from "./src/db";
@@ -306,5 +306,5 @@ Bun.serve({
   },
 });
 
-console.log(`⚔️  Middle-earth Duels — http://localhost:${PORT}`);
+console.log(`⚔️📖 Westmarch — arena & Red Book — http://localhost:${PORT}`);
 console.log(`   Drop fighter pictures into images/ (e.g. images/gandalf.jpg)`);

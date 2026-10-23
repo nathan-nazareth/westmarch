@@ -39,7 +39,7 @@ async function getJson(url) {
   const r = await fetch(url);
   return r.ok ? r.json() : null;
 }
-const setTitle = (t) => { document.title = t ? `${t} — The Red Book` : "Middle-earth — The Red Book"; };
+const setTitle = (t) => { document.title = t ? `${t} — The Red Book` : "Westmarch · The Red Book"; };
 
 // deep section — the rubric
 function deepBlock(deepHtml) {
