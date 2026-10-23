@@ -21,7 +21,11 @@ let relRows: RelationRow[] = [];
 
 function init() {
   if (db) return;
-  for (const p of [join(process.cwd(), "db/duels.db"), join(__dirname, "..", "db", "duels.db")]) {
+  for (const p of [
+    join(process.cwd(), "db/duels.db"),
+    join(__dirname, "..", "db", "duels.db"),
+    join(__dirname, "db", "duels.db")
+  ]) {
     if (existsSync(p)) {
       db = new DatabaseSync(p, { readOnly: true });
       break;
