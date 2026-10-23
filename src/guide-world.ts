@@ -192,7 +192,7 @@ export const PLACES: [string, string, string, string, string][] =
     ["dor-lomin", "Dor-lómin", "region", "s", "Húrin's own country within Hithlum, given to his House. After the Nirnaeth, Easterlings took it, and Morwen and Nienor lived there unbowed."],
     ["dorthonion", "Dorthonion", "region", "s", "The pine-forest highland that burned in the Battle of Sudden Flame. Its ruined fastness, Tarn Aeluin, is where Barahir's outlaws made their last stand."],
     ["anfauglith", "Anfauglith", "plain", "s", "The Gasping Dust — the green plain before Angband, burned to desert by dragon-fire in a single night. Húrin sat chained on a stone hill above it and watched the world go wrong."],
-    ["nan-elmotn", "Nan Elmoth", "forest", "s", "The dark, tall forest where the smith Eöl lived and Aredhel wandered lost — where Maeglin was born."],
+    ["nan-elmoth", "Nan Elmoth", "forest", "s", "The dark, tall forest where the smith Eöl lived and Aredhel wandered lost — where Maeglin was born."],
     ["tol-in-gaurhoth", "Tol-in-Gaurhoth", "fortress", "s", "The Isle of Werewolves — once Finrod's watchtower Minas Tirith of the First Age, corrupted by Sauron. Lúthien and Huan threw it down."],
     ["amon-rudh", "Amon Rûdh", "hill", "s", "The bald hill of the petty-dwarf Mîm, where Túrin's outlaws hid in his caverns — 'the house of ransom' — until the orcs came."],
     ["brethil", "Brethil", "forest", "s", "The birch-forest of the House of Haleth, where Brandir the Lame healed, and where the Children of Húrin ended at the ravine of Cabed-en-Aras."],
@@ -262,6 +262,7 @@ export const ARTICLES: { slug: string; title: string; body: string }[] = [
   {
     slug: "start-here",
     title: "Start Here: Which Tolkien Book First?",
+    kicker: "for the first-time reader",
     body: `If you have never read Tolkien, welcome. Here is the honest reading order — and why.
 
 **1. The Hobbit.** A children's book in the best sense: a cosy start, one dragon, one ring nobody understands yet. It teaches you the world's basics — wizards, dwarves, elves, goblins — while staying small and warm. Read it first. It is short.
@@ -277,6 +278,7 @@ After that: Unfinished Tales (more depth on Númenor and the First Age), and The
   {
     slug: "the-three-ages",
     title: "The Three Ages, In One Page",
+    kicker: "the whole history, briefly",
     body: `Tolkien's history is enormous, but the frame is simple.
 
 **Before the sun and moon:** the world is made. The gods dwell in Valinor; the Two Trees light the age. Morgoth, the first Dark Lord, destroys the Trees with the spider Ungoliant and steals the Silmarils — three jewels of that lost light.

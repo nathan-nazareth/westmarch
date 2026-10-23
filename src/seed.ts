@@ -4,6 +4,7 @@ import { ROSTER } from "./roster";
 import { EXTRA_ALIASES } from "./aliases";
 import { GUIDE } from "./guide-chars";
 import { RELATIONS, GROUPS, PLACES, ARTICLES } from "./guide-world";
+import { DEEP_PLACES } from "./guide-places-deep";
 import { SPECIES, normalize, slugify } from "./species";
 import { powerScore } from "./combat";
 import type { Vigor } from "./species";
@@ -57,7 +58,7 @@ export function seedDatabase(force: boolean) {
 
   // Guide content: places, relations (+ group companions), articles
   const insPlace = db.prepare("INSERT INTO places (slug, name, type, books, description, deep) VALUES (?,?,?,?,?,?)");
-  for (const p of PLACES) insPlace.run(p[0], p[1], p[2], p[3], p[4], p[5] ?? "");
+  for (const p of PLACES) insPlace.run(p[0], p[1], p[2], p[3], p[4], p[5] ?? DEEP_PLACES[p[0]] ?? "");
 
   const insRel = db.prepare("INSERT INTO relations (owner, other, relation, note) VALUES (?,?,?,?)");
   const slugSet = new Set(rows.map((r) => r[1]));
