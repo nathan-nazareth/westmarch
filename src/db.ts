@@ -30,16 +30,12 @@ export function createSchema() {
       max_age     INTEGER NOT NULL,
       vigor       TEXT NOT NULL,
       power       REAL NOT NULL,
-      blurb       TEXT NOT NULL DEFAULT ''
+      blurb       TEXT NOT NULL DEFAULT '',
+      guide_desc  TEXT NOT NULL DEFAULT '',
+      books       TEXT NOT NULL DEFAULT ''
     );
     CREATE INDEX IF NOT EXISTS idx_characters_name ON characters(name_norm);
   `);
-  // Self-heal: if the fights table predates the current schema (e.g. an old
-  // winner_roll column), rebuild it. Duel history is throwaway anyway.
-  const cols = (db.query("PRAGMA table_info(fights)").all() as { name: string }[]).map((c) => c.name);
-  if (cols.length && (cols.includes("winner_roll") || !cols.includes("winner_power"))) {
-    db.exec("DROP TABLE fights");
-  }
   db.exec(`
     CREATE TABLE IF NOT EXISTS fights (
       id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -48,6 +44,34 @@ export function createSchema() {
       winner_power REAL NOT NULL,
       loser_power  REAL NOT NULL,
       fought_at    TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+  `);
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS places (
+      id          INTEGER PRIMARY KEY AUTOINCREMENT,
+      slug        TEXT NOT NULL UNIQUE,
+      name        TEXT NOT NULL,
+      type        TEXT NOT NULL DEFAULT '',
+      books       TEXT NOT NULL DEFAULT '',
+      description TEXT NOT NULL DEFAULT ''
+    );
+  `);
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS relations (
+      id          INTEGER PRIMARY KEY AUTOINCREMENT,
+      owner       TEXT NOT NULL,
+      other       TEXT NOT NULL,
+      relation    TEXT NOT NULL,
+      note        TEXT NOT NULL DEFAULT ''
+    );
+    CREATE INDEX IF NOT EXISTS idx_relations_owner ON relations(owner);
+  `);
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS articles (
+      id          INTEGER PRIMARY KEY AUTOINCREMENT,
+      slug        TEXT NOT NULL UNIQUE,
+      title       TEXT NOT NULL,
+      body        TEXT NOT NULL
     );
   `);
 }

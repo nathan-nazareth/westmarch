@@ -266,3 +266,19 @@ async function loadStats() {
 
 loadStats();
 loadHistory();
+
+// Guide handoff: /?a=slug (&b=slug) prefills fighters from the Guide.
+(async () => {
+  const params = new URLSearchParams(location.search);
+  for (const side of ["a", "b"]) {
+    const slug = params.get(side);
+    if (!slug) continue;
+    const c = await (await fetch(`/api/character/${slug}`)).json();
+    if (c && c.slug) {
+      $(`input-${side}`).value = c.name;
+      state[side] = c;
+      renderCard(side, c);
+      updateFightButton();
+    }
+  }
+})();

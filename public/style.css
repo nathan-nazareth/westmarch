@@ -35,6 +35,9 @@ h1 {
   text-shadow: 0 2px 12px rgba(201, 162, 39, 0.25);
 }
 .tagline { margin: 8px 0 0; color: var(--quiet); font-style: italic; }
+.guide-cta { margin: 10px 0 0; }
+.guide-cta a { color: var(--gold); text-decoration: none; font-size: .9rem; }
+.guide-cta a:hover { color: var(--gold-bright); }
 
 /* ── Arena ── */
 .arena {

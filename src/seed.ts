@@ -2,6 +2,8 @@
 import { db, createSchema } from "./db";
 import { ROSTER } from "./roster";
 import { EXTRA_ALIASES } from "./aliases";
+import { GUIDE } from "./guide-chars";
+import { RELATIONS, GROUPS, PLACES, ARTICLES } from "./guide-world";
 import { SPECIES, normalize, slugify } from "./species";
 import { powerScore } from "./combat";
 import type { Vigor } from "./species";
@@ -16,8 +18,8 @@ export function seedDatabase(force: boolean) {
   const insert = db.prepare(`
     INSERT INTO characters
       (name, slug, aliases, name_norm, aliases_norm, species, faction,
-       strength, mental, weapon, agility, experience, age, max_age, vigor, power, blurb)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       strength, mental, weapon, agility, experience, age, max_age, vigor, power, blurb, guide_desc, books)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   const rows = ROSTER.map((r) => {
@@ -31,9 +33,11 @@ export function seedDatabase(force: boolean) {
     const power = powerScore({ strength: s, mental: m, weapon: w, agility: a, experience: e, age, maxAge, vigor });
     const slug = slugify(name);
     const aliasStr = [aliases, EXTRA_ALIASES[slug] ?? ""].filter(Boolean).join(",");
+    const guide = GUIDE[slug];
     return [
       name, slug, aliasStr, normalize(name), normalize(aliasStr),
       species, faction, s, m, w, a, e, age, maxAge, vigor, power, blurb,
+      guide ? guide[1] : blurb, guide ? guide[0] : "",
     ];
   });
 
@@ -47,6 +51,25 @@ export function seedDatabase(force: boolean) {
 
   const n = (db.query("SELECT COUNT(*) AS n FROM characters").get() as { n: number }).n;
   if (n !== ROSTER.length) throw new Error(`Expected ${ROSTER.length} characters, got ${n}`);
+
+  // Guide content: places, relations (+ group companions), articles
+  const insPlace = db.prepare("INSERT INTO places (slug, name, type, books, description) VALUES (?,?,?,?,?)");
+  for (const [slug, name, type, books, desc] of PLACES) insPlace.run(slug, name, type, books, desc);
+
+  const insRel = db.prepare("INSERT INTO relations (owner, other, relation, note) VALUES (?,?,?,?)");
+  const slugSet = new Set(rows.map((r) => r[1]));
+  for (const [owner, other, relation, note] of RELATIONS) {
+    if (!slugSet.has(owner) || !slugSet.has(other)) throw new Error(`bad relation slugs: ${owner}/${other}`);
+    insRel.run(owner, other, relation, note ?? "");
+  }
+  for (const g of GROUPS) {
+    for (const a of g.members) for (const b of g.members) {
+      if (a !== b) insRel.run(a, b, "companion", g.name);
+    }
+  }
+
+  const insArt = db.prepare("INSERT INTO articles (slug, title, body) VALUES (?,?,?)");
+  for (const a of ARTICLES) insArt.run(a.slug, a.title, a.body);
 
   console.log(`⚔️  Seeded ${n} warriors into db/duels.db`);
   const top = db.query("SELECT name, power FROM characters ORDER BY power DESC LIMIT 12").all() as any[];
