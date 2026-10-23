@@ -1,0 +1,43 @@
+// ─── Relations graph (runtime-agnostic) ────────────────────────────────────
+export interface RelationRow { owner: string; other: string; relation: string; note: string }
+
+const REVERSE: Record<string, string> = {
+  father: "child", mother: "child", child: "parent", ancestor: "kin", uncle: "kin",
+  nephew: "kin", grandfather: "kin", spouse: "spouse", sibling: "sibling", cousin: "kin",
+  kin: "kin", mentor: "student", student: "mentor", servant: "master", master: "servant",
+  companion: "companion", ally: "ally", enemy: "enemy", slayer: "slain-by",
+};
+
+/**
+ * All relations for one character, including reverse edges and siblings
+ * auto-derived from shared parents. `nameOf` maps a slug to a display name
+ * (or null if unknown).
+ */
+export function relationsFor(
+  slug: string,
+  rows: RelationRow[],
+  nameOf: (slug: string) => string | null,
+): { other: string; name: string; relation: string; note: string }[] {
+  const parents = (s: string) =>
+    new Set(rows.filter((r) => r.owner === s && (r.relation === "father" || r.relation === "mother")).map((r) => r.other));
+  const mine = parents(slug);
+
+  const out: { other: string; name: string; relation: string; note: string }[] = [];
+  const push = (other: string, relation: string, note: string) => {
+    const name = nameOf(other);
+    if (name) out.push({ other, name, relation, note });
+  };
+
+  for (const r of rows) {
+    if (r.owner === slug) push(r.other, r.relation, r.note);
+    else if (r.other === slug) push(r.owner, REVERSE[r.relation] ?? r.relation, r.note);
+  }
+  // auto siblings: anyone sharing a parent with slug
+  for (const r of rows) {
+    if (r.owner !== slug && (r.relation === "father" || r.relation === "mother")
+        && mine.has(r.other) && parents(r.owner).size && !out.some((o) => o.other === r.owner)) {
+      push(r.owner, "sibling", "");
+    }
+  }
+  return out;
+}

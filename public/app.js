@@ -183,6 +183,7 @@ async function duel() {
   $("arena").classList.remove("clash");
   state.animating = false;
   updateFightButton();
+  saveLocalFight(result.winner.name, result.loser.name);
   loadHistory();
   loadStats();
 }
@@ -243,8 +244,22 @@ function burstSparks() {
 }
 
 /* ── History & stats ── */
+/* ── History & stats ──
+   On serverless (Vercel) the server can't record duels, so history also
+   lives in this browser. Server history wins when present. */
+const localFights = () => {
+  try { return JSON.parse(localStorage.getItem("duels-history") || "[]"); } catch { return []; }
+};
+const saveLocalFight = (winner, loser) => {
+  const list = localFights();
+  list.unshift({ winner, loser, fought_at: new Date().toISOString().slice(0, 19).replace("T", " ") });
+  localStorage.setItem("duels-history", JSON.stringify(list.slice(0, 12)));
+};
+
 async function loadHistory() {
-  const list = await (await fetch("/api/fights")).json();
+  let list = [];
+  try { list = await (await fetch("/api/fights")).json(); } catch {}
+  if (!Array.isArray(list) || !list.length) list = localFights();
   const ul = $("history-list");
   if (!list.length) {
     ul.innerHTML = '<li class="quiet">None yet. The chronicle awaits.</li>';
@@ -261,7 +276,8 @@ async function loadHistory() {
 async function loadStats() {
   const s = await (await fetch("/api/stats")).json();
   if (s.weights) WEIGHTS = s.weights;
-  $("roster-count").textContent = `${s.characters} warriors in the chronicle · ${s.fights} duels fought`;
+  const fights = s.fights + (s.readonly ? localFights().length : 0);
+  $("roster-count").textContent = `${s.characters} warriors in the chronicle · ${fights} duels fought`;
 }
 
 loadStats();

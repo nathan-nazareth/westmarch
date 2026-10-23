@@ -8,18 +8,21 @@
   <link rel="stylesheet" href="/guide.css" />
 </head>
 <body>
-  <div class="guide-page">
+  <div class="book-page">
     <header class="guide-header">
-      <a class="brand" href="/guide">📖 The Guide</a>
-      <form id="search-form" class="guide-search">
+      <a class="brand" href="/guide">The Red Book</a>
+      <form id="search-form" class="guide-search" onsubmit="return false;">
         <input id="search-input" type="text" placeholder="Search people &amp; places…" autocomplete="off" spellcheck="false" />
         <div id="search-drop"></div>
       </form>
+      <button id="spoiler-toggle" class="spoiler-toggle" title="Show endings, deaths and final fates">
+        <span class="lamp">🕯️</span><span class="spoiler-label">Endings: off</span>
+      </button>
       <a class="arena-link" href="/">⚔️ Arena</a>
     </header>
 
     <main id="content" class="guide-main">
-      <p class="quiet center">Loading…</p>
+      <p class="center quiet">Loading…</p>
     </main>
 
     <footer class="guide-footer">

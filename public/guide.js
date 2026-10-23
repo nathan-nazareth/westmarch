@@ -1,66 +1,101 @@
-/* ── The Guide: SPA router & rendering ── */
+/* ── The Guide — Red Book edition ── */
 "use strict";
 
 const $ = (id) => document.getElementById(id);
 const content = () => $("content");
 const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
-const REL_GROUPS = [
-  ["Parents & Children", ["father", "mother", "child"]],
-  ["Spouse", ["spouse"]],
-  ["Siblings", ["sibling"]],
-  ["Kin", ["kin", "cousin", "uncle", "ancestor"]],
-  ["Mentors & Masters", ["mentor", "student", "master"]],
-  ["Companions & Allies", ["companion", "ally", "servant"]],
-  ["Foes & Fates", ["enemy", "slayer", "slain-by"]],
-];
-
-function relLabel(r) {
-  return { father: "father", mother: "mother", child: "child", spouse: "spouse", sibling: "sibling",
-    cousin: "cousin", uncle: "uncle", ancestor: "ancestor", kin: "kin", mentor: "mentor", student: "taught",
-    master: "master of", servant: "servant of", companion: "companion", ally: "ally", enemy: "foe",
-    slayer: "slew", "slain-by": "slain by" }[r] || r;
+// ── spoiler state (off by default, persisted) ──
+let spoilersOn = localStorage.getItem("redbook-endings") === "on";
+const spoilerToggle = () => $("spoiler-toggle");
+function paintToggle() {
+  spoilerToggle().classList.toggle("on", spoilersOn);
+  spoilerToggle().querySelector(".spoiler-label").textContent = `Endings: ${spoilersOn ? "on" : "off"}`;
+  document.querySelectorAll(".deep-body").forEach((el) => el.classList.toggle("open", spoilersOn));
 }
+spoilerToggle().addEventListener("click", () => {
+  spoilersOn = !spoilersOn;
+  localStorage.setItem("redbook-endings", spoilersOn ? "on" : "off");
+  paintToggle();
+});
+
+const REL_GROUPS = [
+  ["Parents & children", ["father", "mother", "child"]],
+  ["Marriage", ["spouse"]],
+  ["Brothers & sisters", ["sibling"]],
+  ["Kin & ancestors", ["kin", "cousin", "uncle", "ancestor"]],
+  ["Mentors & masters", ["mentor", "student", "master"]],
+  ["Companions & allies", ["companion", "ally", "servant"]],
+  ["Foes & fates", ["enemy", "slayer", "slain-by"]],
+];
+const relLabel = (r) => ({
+  father: "father", mother: "mother", child: "child", spouse: "married", sibling: "sibling",
+  cousin: "cousin", uncle: "uncle", ancestor: "descends from", kin: "kin", mentor: "taught by",
+  student: "taught", master: "master of", servant: "served", companion: "companion", ally: "ally",
+  enemy: "foe", slayer: "slew", "slain-by": "slain by",
+}[r] || r);
 
 async function getJson(url) {
   const r = await fetch(url);
-  if (!r.ok) return null;
-  return r.json();
+  return r.ok ? r.json() : null;
+}
+const setTitle = (t) => { document.title = t ? `${t} — The Red Book` : "Middle-earth — The Red Book"; };
+
+// deep section — the rubric
+function deepBlock(deepHtml) {
+  if (!deepHtml) return "";
+  return `
+    <button class="deep-gate" onclick="this.nextElementSibling.classList.toggle('open')">the ending is hidden — tap to read it now</button>
+    <div class="deep-body ${spoilersOn ? "open" : ""}">
+      <div class="deep-inner"><h4>What came after</h4>${deepHtml}</div>
+    </div>`;
+}
+function paragraphs(html) {
+  return html.split(/\n\n+/).map((p) => `<p>${p}</p>`).join("");
 }
 
-function setTitle(t) { document.title = t ? `${t} — Middle-earth Guide` : "Middle-earth — The Guide"; }
-
-// ── Home ──
+// ── Home: contents page ──
 async function renderHome() {
   setTitle(null);
   content().innerHTML = `
-    <a class="article-card" href="/guide/article/start-here">
-      <h2>🗺️ Start Here: Which Tolkien Book First?</h2>
-      <p>Never read Tolkien? The honest reading order, and why — in one short page.</p>
-      <span class="go">Read →</span>
-    </a>
-    <a class="article-card" href="/guide/article/the-three-ages">
-      <h2>⏳ The Three Ages, In One Page</h2>
-      <p>The whole history of the world — from the Two Trees to the One Ring — on a single page.</p>
-      <span class="go">Read →</span>
-    </a>
-    <p class="home-h">Or search anyone, above — from Gandalf to Golfimbul.</p>
-    <p class="home-h">Try</p>
-    <p class="quiet" style="line-height:2">
-      <a href="/guide/character/luthien">Lúthien</a> ·
-      <a href="/guide/character/turin">Túrin</a> ·
-      <a href="/guide/character/eowyn">Éowyn</a> ·
-      <a href="/guide/place/gondolin">Gondolin</a> ·
-      <a href="/guide/place/moria-gate">The West-gate of Moria</a> ·
-      <a href="/guide/character/gollum">Gollum</a> ·
-      <a href="/guide/place/minas-tirith">Minas Tirith</a>
-    </p>`;
+    <div class="toc">
+      <h1>The Red Book of Westmarch</h1>
+      <p class="subtitle">Being a guide to the persons, peoples and places of Middle-earth — written plainly, and correct.</p>
+      <a class="toc-row" href="/guide/article/start-here">
+        <span class="toc-name">Where to begin reading</span><span class="leader"></span><span class="toc-sub">two minutes</span>
+      </a>
+      <a class="toc-row" href="/guide/article/the-three-ages">
+        <span class="toc-name">The Three Ages of the world</span><span class="leader"></span><span class="toc-sub">one page</span>
+      </a>
+      <a class="toc-row" href="/guide/character/bilbo-baggins">
+        <span class="toc-name">Bilbo Baggins</span><span class="leader"></span><span class="toc-sub">where it starts</span>
+      </a>
+      <a class="toc-row" href="/guide/character/luthien">
+        <span class="toc-name">Lúthien Tinúviel</span><span class="leader"></span><span class="toc-sub">the greatest tale</span>
+      </a>
+      <a class="toc-row" href="/guide/place/gondolin">
+        <span class="toc-name">Gondolin</span><span class="leader"></span><span class="toc-sub">the hidden city</span>
+      </a>
+      <div class="home-try">
+        <h2>…or search for anyone, from Gandalf to Golfimbul —</h2>
+        <p>
+          <a href="/guide/character/turin">Túrin</a> ·
+          <a href="/guide/character/eowyn">Éowyn</a> ·
+          <a href="/guide/character/galadriel">Galadriel</a> ·
+          <a href="/guide/character/gollum">Gollum</a> ·
+          <a href="/guide/place/moria-gate">the West-gate of Moria</a> ·
+          <a href="/guide/place/minas-tirith">Minas Tirith</a> ·
+          <a href="/guide/place/lothlorien">Lothlórien</a>
+        </p>
+        <p class="quiet" style="font-size:.88rem">Endings and fates sit behind the lamp above — off until you light it, so nothing is spoiled before its page.</p>
+      </div>
+    </div>`;
 }
 
-// ── Character profile ──
+// ── Character ──
 async function renderCharacter(slug) {
   const d = await getJson(`/api/guide/character/${slug}`);
-  if (!d) { content().innerHTML = `<p class="quiet center">No such character. <a href="/guide">Back to the guide.</a></p>`; return; }
+  if (!d) { content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents.</a></p>`; return; }
   setTitle(d.name);
   const badges = d.books.map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
   const grouped = REL_GROUPS.map(([title, kinds]) => {
@@ -72,45 +107,51 @@ async function renderCharacter(slug) {
     ).join("");
   }).join("");
   content().innerHTML = `
-    <a class="backlink" href="/guide">← The Guide</a>
+    <a class="backlink" href="/guide">← contents</a>
     <div class="profile">
-      <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" />
+      <div class="plate">
+        <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" />
+        <div class="caption">${esc(d.species)}</div>
+      </div>
       <div>
         <h1>${esc(d.name)}</h1>
-        <p class="meta">${esc(d.species)} · ${esc(d.faction)}</p>
+        <p class="meta">${esc(d.faction)}</p>
         <div class="badges">${badges}</div>
-        <div class="desc">${d.desc_html}</div>
-        <a class="arena-cta" href="/?a=${d.slug}">⚔️ Think you know who'd win? Settle it in the arena →</a>
+        <div class="desc">${paragraphs(d.desc_html)}</div>
+        ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
+        <a class="arena-cta" href="/?a=${d.slug}">⚔️ settle who would win, in the arena</a>
         ${grouped ? `<div class="rels">${grouped}</div>` : ""}
       </div>
     </div>`;
 }
 
-// ── Place profile ──
+// ── Place ──
 async function renderPlace(slug) {
   const d = await getJson(`/api/guide/place/${slug}`);
-  if (!d) { content().innerHTML = `<p class="quiet center">No such place. <a href="/guide">Back to the guide.</a></p>`; return; }
+  if (!d) { content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents.</a></p>`; return; }
   setTitle(d.name);
   content().innerHTML = `
-    <a class="backlink" href="/guide">← The Guide</a>
-    <div class="article">
-      <h1>📍 ${esc(d.name)}</h1>
+    <a class="backlink" href="/guide">← contents</a>
+    <div class="place-page article">
+      <h1>${esc(d.name)}</h1>
       <p class="meta">${esc(d.type)}</p>
       <div class="badges">${(d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("")}</div>
-      <div class="desc">${d.desc_html}</div>
+      <div class="desc">${paragraphs(d.desc_html)}</div>
+      ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
     </div>`;
 }
 
 // ── Article ──
 async function renderArticle(slug) {
   const d = await getJson(`/api/guide/article/${slug}`);
-  if (!d) { content().innerHTML = `<p class="quiet center">No such article. <a href="/guide">Back.</a></p>`; return; }
+  if (!d) { content().innerHTML = `<p class="quiet">No such article. <a href="/guide">Contents.</a></p>`; return; }
   setTitle(d.title);
   content().innerHTML = `
-    <a class="backlink" href="/guide">← The Guide</a>
+    <a class="backlink" href="/guide">← contents</a>
     <div class="article">
+      <p class="kicker">${esc(d.kicker || "")}</p>
       <h1>${esc(d.title)}</h1>
-      ${d.html}
+      <div class="body">${d.html}</div>
     </div>`;
 }
 
@@ -125,6 +166,7 @@ function route() {
   return renderArticle(m[2]);
 }
 route();
+paintToggle();
 
 document.body.addEventListener("click", (e) => {
   const a = e.target.closest("a");
@@ -152,7 +194,7 @@ input.addEventListener("input", () => {
     for (const r of res) {
       const div = document.createElement("div");
       div.className = "opt";
-      div.innerHTML = `<span>${esc(r.name)} <span class="sub">${esc(r.sub || "")}</span></span><span class="kind">${r.kind}</span>`;
+      div.innerHTML = `<span>${esc(r.name)} <span class="sub">${esc(r.sub || "")}</span></span><span class="kind">${r.kind === "place" ? "place" : "person"}</span>`;
       div.addEventListener("mousedown", (e) => {
         e.preventDefault();
         input.value = "";

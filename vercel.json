@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "rewrites": [
+    { "source": "/guide", "destination": "/guide.html" },
+    { "source": "/guide/:path*", "destination": "/guide.html" }
+  ],
+  "functions": {
+    "api/[...path].ts": { "memory": 512, "maxDuration": 10 }
+  },
+  "outputFileTracingIncludes": {
+    "api/[...path].ts": ["./db/duels.db", "./data/images.json"]
+  }
+}

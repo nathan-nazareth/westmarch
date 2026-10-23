@@ -32,6 +32,7 @@ export function createSchema() {
       power       REAL NOT NULL,
       blurb       TEXT NOT NULL DEFAULT '',
       guide_desc  TEXT NOT NULL DEFAULT '',
+      guide_deep  TEXT NOT NULL DEFAULT '',
       books       TEXT NOT NULL DEFAULT ''
     );
     CREATE INDEX IF NOT EXISTS idx_characters_name ON characters(name_norm);
@@ -53,7 +54,8 @@ export function createSchema() {
       name        TEXT NOT NULL,
       type        TEXT NOT NULL DEFAULT '',
       books       TEXT NOT NULL DEFAULT '',
-      description TEXT NOT NULL DEFAULT ''
+      description TEXT NOT NULL DEFAULT '',
+      deep        TEXT NOT NULL DEFAULT ''
     );
   `);
   db.exec(`
@@ -71,6 +73,7 @@ export function createSchema() {
       id          INTEGER PRIMARY KEY AUTOINCREMENT,
       slug        TEXT NOT NULL UNIQUE,
       title       TEXT NOT NULL,
+      kicker      TEXT NOT NULL DEFAULT '',
       body        TEXT NOT NULL
     );
   `);

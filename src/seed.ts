@@ -12,14 +12,17 @@ export function seedDatabase(force: boolean) {
   if (force) {
     db.exec("DROP TABLE IF EXISTS fights");
     db.exec("DROP TABLE IF EXISTS characters");
+    db.exec("DROP TABLE IF EXISTS places");
+    db.exec("DROP TABLE IF EXISTS relations");
+    db.exec("DROP TABLE IF EXISTS articles");
   }
   createSchema();
 
   const insert = db.prepare(`
     INSERT INTO characters
       (name, slug, aliases, name_norm, aliases_norm, species, faction,
-       strength, mental, weapon, agility, experience, age, max_age, vigor, power, blurb, guide_desc, books)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       strength, mental, weapon, agility, experience, age, max_age, vigor, power, blurb, guide_desc, guide_deep, books)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   const rows = ROSTER.map((r) => {
@@ -37,7 +40,7 @@ export function seedDatabase(force: boolean) {
     return [
       name, slug, aliasStr, normalize(name), normalize(aliasStr),
       species, faction, s, m, w, a, e, age, maxAge, vigor, power, blurb,
-      guide ? guide[1] : blurb, guide ? guide[0] : "",
+      guide ? guide[1] : blurb, Array.isArray(guide) && guide[2] ? guide[2] : "", guide ? guide[0] : "",
     ];
   });
 
@@ -53,8 +56,8 @@ export function seedDatabase(force: boolean) {
   if (n !== ROSTER.length) throw new Error(`Expected ${ROSTER.length} characters, got ${n}`);
 
   // Guide content: places, relations (+ group companions), articles
-  const insPlace = db.prepare("INSERT INTO places (slug, name, type, books, description) VALUES (?,?,?,?,?)");
-  for (const [slug, name, type, books, desc] of PLACES) insPlace.run(slug, name, type, books, desc);
+  const insPlace = db.prepare("INSERT INTO places (slug, name, type, books, description, deep) VALUES (?,?,?,?,?,?)");
+  for (const p of PLACES) insPlace.run(p[0], p[1], p[2], p[3], p[4], p[5] ?? "");
 
   const insRel = db.prepare("INSERT INTO relations (owner, other, relation, note) VALUES (?,?,?,?)");
   const slugSet = new Set(rows.map((r) => r[1]));
@@ -68,8 +71,8 @@ export function seedDatabase(force: boolean) {
     }
   }
 
-  const insArt = db.prepare("INSERT INTO articles (slug, title, body) VALUES (?,?,?)");
-  for (const a of ARTICLES) insArt.run(a.slug, a.title, a.body);
+  const insArt = db.prepare("INSERT INTO articles (slug, title, kicker, body) VALUES (?,?,?,?)");
+  for (const a of ARTICLES) insArt.run(a.slug, a.title, a.kicker ?? "", a.body);
 
   console.log(`⚔️  Seeded ${n} warriors into db/duels.db`);
   const top = db.query("SELECT name, power FROM characters ORDER BY power DESC LIMIT 12").all() as any[];

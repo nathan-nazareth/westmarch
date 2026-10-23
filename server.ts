@@ -4,6 +4,9 @@ import { existsSync, readdirSync } from "node:fs";
 import { db, ensureSeeded } from "./src/db";
 import { resolveFight, powerScore, ageEffect, WEIGHTS } from "./src/combat";
 import { normalize } from "./src/species";
+import { scoreMatch } from "./src/matcher";
+import { makeLinker, BOOK_NAMES } from "./src/linker";
+import { relationsFor as relationsForRows, type RelationRow } from "./src/relations";
 import type { Vigor } from "./src/species";
 
 ensureSeeded();
@@ -47,80 +50,31 @@ function hashCode(s: string): number {
   return Math.abs(h);
 }
 
-// ── Guide: auto-linker ──
-// Every known name (and long alias) in a description becomes a link to its
-// guide page. Built once at startup; first occurrence per entity per text.
-type Entity = { slug: string; kind: "character" | "place" };
-let linkRe: RegExp | null = null;
-let linkMap: Map<string, Entity> | null = null;
-
-function buildLinker() {
-  linkMap = new Map();
-  const add = (phrase: string, e: Entity) => {
-    const p = phrase.trim();
-    if (p.length < 3) return;
-    if (!linkMap!.has(p)) linkMap!.set(p, e);
-  };
-  for (const c of db.query("SELECT slug, name, aliases_norm FROM characters").all() as any[]) {
-    add(c.name, { slug: c.slug, kind: "character" });
-    for (const a of (c.aliases_norm || "").split(",")) {
-      const t = a.trim();
-      if (t.length >= 6) add(t, { slug: c.slug, kind: "character" }); // skip nicknames like 'sam', 'tom'
-    }
-  }
-  for (const p of db.query("SELECT slug, name FROM places").all() as any[]) {
-    add(p.name, { slug: p.slug, kind: "place" });
-  }
-  const phrases = [...linkMap.keys()].sort((a, b) => b.length - a.length);
-  linkRe = new RegExp("(" + phrases.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
-}
-
-function esc(s: string): string {
-  return s.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m] as string));
-}
-
+// ── Guide glue: DB-backed linker & relations (shared logic in src/) ──
+let linkifyFn: ((t: string) => string) | null = null;
 function linkify(text: string): string {
-  if (!linkRe || !linkMap) buildLinker();
-  const seen = new Set<string>();
-  return esc(text).replace(linkRe!, (m) => {
-    const e = linkMap!.get(m);
-    if (!e || seen.has(e.slug)) return m;
-    seen.add(e.slug);
-    return `<a href="/guide/${e.kind}/${e.slug}">${m}</a>`;
-  });
+  if (!linkifyFn) {
+    const entities: { slug: string; kind: "character" | "place"; phrase: string }[] = [];
+    for (const c of db.query("SELECT slug, name, aliases_norm FROM characters").all() as any[]) {
+      entities.push({ slug: c.slug, kind: "character", phrase: c.name });
+      for (const a of (c.aliases_norm || "").split(",")) {
+        const t = a.trim();
+        if (t.length >= 6) entities.push({ slug: c.slug, kind: "character", phrase: t });
+      }
+    }
+    for (const p of db.query("SELECT slug, name FROM places").all() as any[]) {
+      entities.push({ slug: p.slug, kind: "place", phrase: p.name });
+    }
+    linkifyFn = makeLinker(entities);
+  }
+  return linkifyFn(text);
 }
 
-const BOOK_NAMES: Record<string, string> = { h: "The Hobbit", l: "The Lord of the Rings", s: "The Silmarillion" };
-
-// ── Guide: relations graph ──
-const REVERSE: Record<string, string> = {
-  father: "child", mother: "child", child: "parent", ancestor: "kin", uncle: "kin",
-  nephew: "kin", grandfather: "kin", spouse: "spouse", sibling: "sibling", cousin: "kin",
-  kin: "kin", mentor: "student", student: "mentor", servant: "master", master: "servant",
-  companion: "companion", ally: "ally", enemy: "enemy", slayer: "slain-by",
-};
-
+const nameOf = (slug: string) =>
+  (db.query("SELECT name FROM characters WHERE slug = ?").get(slug) as any)?.name ?? null;
 function relationsFor(slug: string) {
-  const rows = db.query("SELECT owner, other, relation, note FROM relations").all() as any[];
-  const parents = (s: string) => new Set(rows.filter((r) => r.owner === s && (r.relation === "father" || r.relation === "mother")).map((r) => r.other));
-  const out: { other: string; name: string; relation: string; note: string }[] = [];
-  const push = (other: string, relation: string, note: string) => {
-    const c = db.query("SELECT name FROM characters WHERE slug = ?").get(other) as any;
-    if (c) out.push({ other, name: c.name, relation, note });
-  };
-  for (const r of rows) {
-    if (r.owner === slug) push(r.other, r.relation, r.note);
-    else if (r.other === slug) push(r.owner, REVERSE[r.relation] ?? r.relation, r.note);
-  }
-  // auto siblings: anyone sharing a parent with slug
-  const mine = parents(slug);
-  for (const r of rows) {
-    if (r.owner !== slug && (r.relation === "father" || r.relation === "mother") && mine.has(r.other)
-        && parents(r.owner).size && !out.some((o) => o.other === r.owner)) {
-      push(r.owner, "sibling", "");
-    }
-  }
-  return out;
+  const rows = db.query("SELECT owner, other, relation, note FROM relations").all() as RelationRow[];
+  return relationsForRows(slug, rows, nameOf);
 }
 
 function portraitSVG(c: Char): string {
@@ -296,24 +250,25 @@ Bun.serve({
         const rest = path.slice("/api/guide/".length);
         if (rest.startsWith("character/")) {
           const slug = decodeURIComponent(rest.slice("character/".length));
-          const c = db.query("SELECT slug, name, species, faction, guide_desc, books FROM characters WHERE slug = ?").get(slug) as any;
+          const c = db.query("SELECT slug, name, species, faction, guide_desc, guide_deep, books FROM characters WHERE slug = ?").get(slug) as any;
           if (!c) return json({ error: "Unknown character." }, 404);
           return json({
             slug: c.slug, name: c.name, species: c.species, faction: c.faction,
             books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
             desc_html: linkify(c.guide_desc || c.blurb),
+            deep_html: c.guide_deep ? linkify(c.guide_deep) : "",
             relations: relationsFor(c.slug),
           });
         }
         if (rest.startsWith("place/")) {
           const slug = decodeURIComponent(rest.slice("place/".length));
-          const p = db.query("SELECT slug, name, type, books, description FROM places WHERE slug = ?").get(slug) as any;
+          const p = db.query("SELECT slug, name, type, books, description, deep FROM places WHERE slug = ?").get(slug) as any;
           if (!p) return json({ error: "Unknown place." }, 404);
-          return json({ ...p, desc_html: linkify(p.description), books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) });
+          return json({ ...p, desc_html: linkify(p.description), deep_html: p.deep ? linkify(p.deep) : "", books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) });
         }
         if (rest.startsWith("article/")) {
           const slug = decodeURIComponent(rest.slice("article/".length));
-          const a = db.query("SELECT slug, title, body FROM articles WHERE slug = ?").get(slug) as any;
+          const a = db.query("SELECT slug, title, kicker, body FROM articles WHERE slug = ?").get(slug) as any;
           if (!a) return json({ error: "Unknown article." }, 404);
           const html = linkify(a.body)
             .split(/\n\n+/).map((p: string) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");
