@@ -11,8 +11,5 @@
       "maxDuration": 10
     }
   },
-  "buildCommand": "node scripts/prepare-vercel.mjs",
-  "outputFileTracingIncludes": {
-    "api/[...path].ts": ["./db/duels.db", "./data/images.json", "./api/db/duels.db"]
-  }
+  "buildCommand": "node scripts/prepare-vercel.mjs"
 }
