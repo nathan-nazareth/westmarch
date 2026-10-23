@@ -54,6 +54,8 @@ const CHECKS: [string, string, ">" | "~", string][] = [
   ["glorfindel", "aragorn", "~", "The Balrog-slayer and the King"],
   ["galadriel", "elrond", ">", "Mightiest and fairest of the Eldar remaining"],
   ["galadriel", "celeborn", ">", "The Lady of Light"],
+  ["melian", "galadriel", ">", "Galadriel learned at Melian's feet in Doriath"],
+  ["melian", "thingol", ">", "The Maia queen edges the Elf-king"],
 
   // ── Third Age: the War of the Ring ──
   ["witch-king-of-angmar", "eowyn", ">", "No living man — she needed Merry's dagger"],

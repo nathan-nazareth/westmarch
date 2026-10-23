@@ -1,0 +1,292 @@
+// ─── Guide: relations, groups, places, articles ─────────────────────────────
+
+// [viewer, other, relation, note?] — read as "other is viewer's {relation}".
+// Reverse relations are derived automatically (father ↔ child, slayer ↔ slain-by…).
+export const RELATIONS: [string, string, string, string?][] = [
+  // House of Finwë
+  ["feanor", "finwe", "father"],
+  ["fingolfin", "finwe", "father"],
+  ["finarfin", "finwe", "father"],
+  ["maedhros", "feanor", "father"], ["maglor", "feanor", "father"], ["celegorm", "feanor", "father"],
+  ["caranthir", "feanor", "father"], ["curufin", "feanor", "father"], ["amrod", "feanor", "father"], ["amras", "feanor", "father"],
+  ["fingon", "fingolfin", "father"], ["turgon", "fingolfin", "father"], ["aredhel", "fingolfin", "father"],
+  ["finrod-felagund", "finarfin", "father"], ["aegnor", "finarfin", "father"], ["angrod", "finarfin", "father"],
+  ["orodreth", "finarfin", "father"], ["galadriel", "finarfin", "father"],
+  ["idril", "turgon", "father"],
+  ["maeglin", "eol", "father"], ["maeglin", "aredhel", "mother"],
+  ["celebrimbor", "curufin", "father"],
+  ["gil-galad", "fingon", "father"],
+  ["elrond", "earendil", "father"], ["elros", "earendil", "father"],
+  ["elrond", "elwing", "mother"], ["elros", "elwing", "mother"],
+  ["elwing", "dior-eluchil", "father"],
+  ["dior-eluchil", "beren", "father"], ["dior-eluchil", "luthien", "mother"],
+  ["luthien", "thingol", "father"], ["luthien", "melian", "mother"],
+  ["beren", "barahir", "father"],
+  ["finduilas", "orodreth", "father"],
+  ["thranduil", "oropher", "father"], ["legolas", "thranduil", "father"],
+  ["amroth", "amdir", "father"],
+  ["arwen", "elrond", "father"], ["elladan", "elrond", "father"], ["elrohir", "elrond", "father"],
+  ["olwe", "thingol", "sibling", "Thingol's brother, king of Alqualondë"],
+  ["galadriel", "celeborn", "spouse"],
+  ["arwen", "aragorn", "spouse"],
+  ["idril", "tuor", "spouse"],
+  ["luthien", "beren", "spouse"],
+  ["earendil", "elwing", "spouse"],
+  ["melian", "thingol", "spouse"],
+  ["galadriel", "melian", "mentor", "studied in Doriath under her Girdle"],
+  ["maeglin", "turgon", "kin", "his sister's son — trusted, then betrayed him"],
+
+  // Houses of Men (First Age)
+  ["hurin", "galdor-the-tall", "father"], ["huor", "galdor-the-tall", "father"],
+  ["galdor-the-tall", "hador-lorindol", "father"],
+  ["hador-lorindol", "marach", "ancestor"],
+  ["turin", "hurin", "father"], ["nienor", "hurin", "father"],
+  ["turin", "morwen", "mother"], ["nienor", "morwen", "mother"],
+  ["hurin", "morwen", "spouse"],
+  ["tuor", "huor", "father"],
+  ["barahir", "beor", "ancestor"],
+  ["brandir", "haleth", "kin", "of the House of Haleth"],
+  ["ulfang-the-black", "uldor-the-accursed", "father"],
+
+  // Númenor & Gondor
+  ["isildur", "elendil", "father"], ["anarion", "elendil", "father"],
+  ["aragorn", "isildur", "ancestor", "heir of the line, many generations on"],
+  ["boromir", "denethor-ii", "father"], ["faramir", "denethor-ii", "father"],
+  ["eowyn", "faramir", "spouse"],
+  ["faramir", "imrahil", "uncle", "his mother's brother"],
+  ["beregond", "bergil", "father"],
+  ["brand", "bard-the-bowman", "ancestor"],
+  ["bard-the-bowman", "girion", "ancestor"],
+  ["theodred", "theoden", "father"],
+  ["eomer", "theoden", "uncle", "his sister's children"],
+  ["eowyn", "theoden", "uncle"],
+  ["helm-hammerhand", "eorl", "ancestor"],
+  ["wulf", "helm-hammerhand", "enemy", "took Edoras in the Long Winter"],
+
+  // Dwarves of Durin's line
+  ["thorin-oakenshield", "thrain-ii", "father"], ["thrain-ii", "thror", "father"],
+  ["fili", "thorin-oakenshield", "uncle", "sons of his sister Dís"],
+  ["kili", "thorin-oakenshield", "uncle"],
+  ["dain-ironfoot", "nain", "father"], ["nain", "gror", "father"],
+  ["gror", "thror", "sibling"],
+  ["dain-ironfoot", "thorin-oakenshield", "cousin"],
+  ["dwalin", "balin", "sibling"],
+  ["gloin", "oin", "sibling"],
+  ["gimli", "gloin", "father"],
+  ["nori", "dori", "sibling"], ["ori", "dori", "sibling"],
+  ["bombur", "bofur", "sibling"], ["bifur", "bofur", "cousin"],
+  ["azog", "bolg", "father"],
+  ["thorin-oakenshield", "thranduil", "enemy", "imprisoned his whole company in Mirkwood"],
+
+  // Hobbits
+  ["frodo-baggins", "bilbo-baggins", "kin", "cousin and adopted heir"],
+  ["peregrin-took", "meriadoc-brandybuck", "cousin", "first cousins both descended from the Old Took"],
+  ["samwise-gamgee", "hamfast-gamgee", "father"],
+  ["samwise-gamgee", "rosie-cotton", "spouse"],
+  ["gollum", "deagol", "kin"],
+  ["gollum", "deagol", "slayer", "murdered him for the Ring on his birthday"],
+  ["bilbo-baggins", "gerontius-took", "grandfather", "his mother Belladonna was the Old Took's daughter"],
+  ["peregrin-took", "gerontius-took", "ancestor"],
+  ["peregrin-took", "bandobras-took", "ancestor", "of the Took line"],
+  ["lobelia-sackville-baggins", "bilbo-baggins", "kin", "coveted Bag End for decades"],
+  ["fredegar-bolger", "frodo-baggins", "companion", "held the decoy house at Crickhollow"],
+
+  // Beornings, wild men & Easterlings
+  ["grimbeorn", "beorn", "father"],
+  ["ulfang-the-black", "bor-the-faithful", "enemy", "the Easterlings' oath and its betrayal"],
+  ["haleth", "brandir", "kin"],
+
+  // Servants & foes of the Enemy
+  ["sauron", "morgoth", "servant", "greatest lieutenant of the first Dark Lord"],
+  ["witch-king-of-angmar", "sauron", "servant", "greatest of the Nine"],
+  ["nazgul", "sauron", "servant"],
+  ["mouth-of-sauron", "sauron", "servant"],
+  ["thuringwethil", "sauron", "servant", "his messenger at Tol-in-Gaurhoth"],
+  ["saruman", "sauron", "servant", "in thrall by the War of the Ring"],
+  ["grima", "saruman", "servant", "Wormtongue, his agent in Rohan"],
+  ["grima", "theoden", "enemy", "whispered a great king into decline"],
+  ["shagrat", "sauron", "servant"],
+  ["gorbag", "sauron", "servant"],
+  ["morgoth", "fingolfin", "enemy", "their duel at Angband's gate"],
+  ["morgoth", "feanor", "enemy", "thief of the Silmarils"],
+  ["hurin", "morgoth", "enemy", "defied him from the chair for twenty-eight years"],
+  ["luthien", "morgoth", "enemy", "sang his whole court to sleep"],
+  ["sauron", "luthien", "enemy", "yielded his isle to her and Huan"],
+  ["sauron", "isildur", "enemy"],
+  ["isildur", "sauron", "slayer", "cut the Ring from his hand"],
+  ["sauron", "gil-galad", "slayer", "the king burned in his grasp"],
+  ["sauron", "elendil", "slayer", "fell beneath him as he fell"],
+  ["sauron", "celebrimbor", "slayer", "shot him with arrows after Annatar's deception"],
+  ["gandalf", "sauron", "enemy", "sent to Middle-earth to oppose him"],
+  ["gandalf", "saruman", "enemy"],
+  ["saruman", "theoden", "enemy"],
+  ["glorfindel", "witch-king-of-angmar", "enemy", "the wraith fled from him at Fornost"],
+  ["eowyn", "witch-king-of-angmar", "slayer", "as foretold — with Merry's aid"],
+  ["meriadoc-brandybuck", "eowyn", "companion", "stood with her against the Witch-king"],
+  ["gandalf", "durins-bane", "slayer", "fell on the Bridge, victorious"],
+  ["durins-bane", "glorfindel", "slayer", "they fell together at Gondolin"],
+  ["gothmog", "feanor", "slayer", "surrounded him with Balrogs at Dagor-nuin-Giliath"],
+  ["gothmog", "fingon", "slayer", "at the Nirnaeth Arnoediad"],
+  ["ecthelion", "gothmog", "slayer", "drove his helm-spike home as they fell into the fountain"],
+  ["turin", "glaurung", "slayer", "the black sword in the ravine at Cabed-en-Aras"],
+  ["azaghal", "glaurung", "enemy", "stabbed him unto death as he died"],
+  ["huan", "carcharoth", "slayer", "fated duel — both died of it"],
+  ["huan", "draugluin", "slayer"],
+  ["carcharoth", "beren", "enemy", "bit off the hand holding the Silmaril"],
+  ["huan", "beren", "companion"], ["huan", "luthien", "companion"],
+  ["finrod-felagund", "beren", "ally", "died shielding him from the werewolf"],
+  ["maedhros", "fingon", "ally", "rescued from Thangorodrim"],
+  ["beleg", "turin", "companion", "his dearest friend, slain by mischance"],
+  ["androg", "turin", "companion", "of the Gaurwaith outlaws"],
+  ["mim", "turin", "enemy", "sold his band to the orcs of Morgoth"],
+  ["turin", "mim", "slayer"],
+  ["mim", "androg", "enemy", "cursed the bow that slew his son Khîm"],
+  ["turin", "brandir", "slayer", "the doom of the Children of Húrin"],
+  ["azog", "thror", "slayer", "beheaded him in Moria — the war began"],
+  ["dain-ironfoot", "azog", "slayer", "at Azanulbizar, aged thirty-two"],
+  ["azog", "thorin-oakenshield", "enemy"],
+  ["beorn", "bolg", "slayer", "in bear-shape at the Five Armies"],
+  ["bandobras-took", "golfimbul", "slayer", "the head went down a rabbit-hole"],
+  ["smaug", "girion", "slayer", "the ruin of Dale"],
+  ["bard-the-bowman", "smaug", "slayer", "the Black Arrow to the bare patch"],
+  ["smaug", "thorin-oakenshield", "enemy", "took his Mountain and his gold"],
+  ["shelob", "samwise-gamgee", "enemy", "stung and driven off by the Phial and Sting"],
+  ["gollum", "shelob", "servant", "worshipped her as Her Ladyship"],
+
+  // Wizards, eagles, horses
+  ["frodo-baggins", "gandalf", "mentor"],
+  ["aragorn", "gandalf", "mentor"],
+  ["bilbo-baggins", "gandalf", "mentor"],
+  ["gandalf", "cirdan", "ally", "Círdan gave him Narya, the Ring of fire"],
+  ["gandalf", "gwaihir", "ally", "rescued from Orthanc and from Zirakzigil"],
+  ["gandalf", "shadowfax", "companion", "bore him and no other"],
+  ["gandalf", "radagast", "kin", "fellow Istari"],
+  ["bilbo-baggins", "beorn", "ally"],
+  ["treebeard", "quickbeam", "kin"], ["treebeard", "skinbark", "kin"], ["treebeard", "leaflock", "kin"],
+  ["aragorn", "elrond", "kin", "fostered in Rivendell from childhood"],
+];
+
+// Groups whose members all become companions of one another.
+export const GROUPS: { name: string; members: string[] }[] = [
+  { name: "The Fellowship of the Ring", members: ["frodo-baggins", "samwise-gamgee", "meriadoc-brandybuck", "peregrin-took", "gandalf", "aragorn", "boromir", "legolas", "gimli"] },
+  { name: "Thorin and Company", members: ["thorin-oakenshield", "fili", "kili", "balin", "dwalin", "oin", "gloin", "dori", "nori", "ori", "bifur", "bofur", "bombur", "bilbo-baggins", "gandalf"] },
+];
+
+// ─── Places ──
+export const PLACES: [string, string, string, string, string][] =
+  // [slug, name, type, books, description]
+  [
+    ["valinor", "Valinor", "the Blessed Realm", "s", "The home of the gods across the western sea — the Undying Lands. Elves can sail there; mortals who try just sail around the world and come back. Frodo goes there at the end, and it is not heaven, but it is close."],
+    ["tirion", "Tirion", "city", "s", "The city of the High-Elves in Valinor, built on a green hill beneath the Two Trees. Fëanor's people left it in anger, and the light of the Trees never fell on it again."],
+    ["alqualonde", "Alqualondë", "city", "s", "The haven of the swan-ships, home of the Sea-Elves. Here the Kinslaying — Elves murdering Elves for their ships — began the Noldor's long curse."],
+    ["formenos", "Formenos", "fortress", "s", "Fëanor's northern stronghold in Valinor, where he hoarded the Silmarils after his quarrel with the gods. Morgoth came, killed Finwë at its doors, and took them."],
+    ["helcaraxe", "Helcaraxë", "region", "s", "The Grinding Ice — the deadly strait between Valinor and Middle-earth, which Fingolfin's people crossed on foot when the ships were gone. Many did not make it."],
+    ["angband", "Angband", "fortress", "s", "Morgoth's iron hell under the mountains — dungeons, forges, and armies of orcs. His captain Sauron ran it when the master was away. The whole First Age is the story of the Elves trying, and failing, to shut it."],
+    ["thangorodrim", "Thangorodrim", "mountains", "s", "The three towers of slag Morgoth piled above Angband. Maedhros hung from its cliffs by one hand until Fingon flew up on Thorondor's eagle to cut him free."],
+    ["beleriand", "Beleriand", "region", "s", "The whole drowned country of the First Age — realms of Elves and Men between the sea and the Blue Mountains, where nearly everything in The Silmarillion happens. It lies beneath the ocean now."],
+    ["doriath", "Doriath", "realm", "s", "The hidden forest-kingdom of Thingol and Melian, walled by her enchantment so no enemy could enter uninvited. Within it, Menegroth, the Thousand Caves. Dwarves from Nogrod brought about its ruin."],
+    ["menegroth", "Menegroth", "city", "s", "The Thousand Caves — Thingol's city inside the hills of Doriath, carved by Dwarves, lit with starlight crystals, and holding a Silmaril in its treasury at the end."],
+    ["nargothrond", "Nargothrond", "city", "s", "Finrod's hidden realm in the banks of the river Narog — a whole city in caverns. Túrin talked it into building a bridge, which is exactly what let the dragon Glaurung find it."],
+    ["gondolin", "Gondolin", "city", "s", "The hidden city of the White Flower — Turgon's secret mountain-ring kingdom, the last great Elven stronghold of the First Age. Its location died with those who fled its burning; Ecthelion and Glorfindel fell at its gates."],
+    ["hithlum", "Hithlum", "region", "s", "The misty northern land where the House of Hador held the marches against Angband — Húrin's homeland, and after the great defeat, a prison-land for its conquered people."],
+    ["dor-lomin", "Dor-lómin", "region", "s", "Húrin's own country within Hithlum, given to his House. After the Nirnaeth, Easterlings took it, and Morwen and Nienor lived there unbowed."],
+    ["dorthonion", "Dorthonion", "region", "s", "The pine-forest highland that burned in the Battle of Sudden Flame. Its ruined fastness, Tarn Aeluin, is where Barahir's outlaws made their last stand."],
+    ["anfauglith", "Anfauglith", "plain", "s", "The Gasping Dust — the green plain before Angband, burned to desert by dragon-fire in a single night. Húrin sat chained on a stone hill above it and watched the world go wrong."],
+    ["nan-elmotn", "Nan Elmoth", "forest", "s", "The dark, tall forest where the smith Eöl lived and Aredhel wandered lost — where Maeglin was born."],
+    ["tol-in-gaurhoth", "Tol-in-Gaurhoth", "fortress", "s", "The Isle of Werewolves — once Finrod's watchtower Minas Tirith of the First Age, corrupted by Sauron. Lúthien and Huan threw it down."],
+    ["amon-rudh", "Amon Rûdh", "hill", "s", "The bald hill of the petty-dwarf Mîm, where Túrin's outlaws hid in his caverns — 'the house of ransom' — until the orcs came."],
+    ["brethil", "Brethil", "forest", "s", "The birch-forest of the House of Haleth, where Brandir the Lame healed, and where the Children of Húrin ended at the ravine of Cabed-en-Aras."],
+    ["havens-of-sirion", "Havens of Sirion", "city", "s", "The last refuge at the river-mouth, where Elwing held a Silmaril and the survivors of two kinslayings gathered — the cradle of Eärendil's voyage."],
+    ["ered-luin", "The Blue Mountains", "mountains", "h,s,l", "Ered Luin — the western wall of the old world. Behind them lay Beleriand, which drowned. The Dwarf-cities of Nogrod and Belegost emptied into them; Thorin's folk wandered them in exile."],
+    ["nogrod", "Nogrod", "city", "s", "One of the two great Dwarf-cities of the Blue Mountains — home of Telchar the smith, and of the Dwarves who broke Doriath."],
+    ["belegost", "Belegost", "city", "s", "The other Dwarf-city of the Blue Mountains — Azaghâl's people, who marched with the Elves and wounded the dragon Glaurung to death."],
+    ["numenor", "Númenor", "island", "s", "The great island given to Men who fought against Morgoth — the height of mortal power, with ships that out-ran the wind. Its kings grew proud, took Sauron's counsel, sailed against the gods, and the sea folded over it. Only Elendil's family escaped."],
+    ["khazad-dum", "Moria (Khazad-dûm)", "city", "h,l,s", "The greatest Dwarf-city ever delved, under the Misty Mountains — halls, stairways and mithril beyond price. They dug too deep, woke the Balrog, and a thousand years later the Fellowship walks in with torches and finds Balin's tomb. 'They have taken the bridge.'"],
+    ["mirkwood", "Mirkwood", "forest", "h,l", "The great forest of The Hobbit — dark, spider-hung, and rotten at its heart with Dol Guldur's shadow. Thranduil's Elves hold its north; Bilbo got lost in its middle."],
+    ["dol-guldur", "Dol Guldur", "fortress", "h,l", "The hill of sorcery in southern Mirkwood where Sauron hid for centuries, calling himself the Necromancer, before revealing himself and returning to Mordor."],
+    ["erebor", "Erebor (The Lonely Mountain)", "mountain", "h,l", "The Lonely Mountain — the Dwarf-kingdom under the Mountain, rich past counting, taken by Smaug, reclaimed by Thorin, defended again by Dáin in the War of the Ring."],
+    ["dale", "Dale", "city", "h,l", "The city of Men beneath Erebor's gates, burned by Smaug, rebuilt by Bard the Bowman, and held by his grandson Brand at the very end of the age."],
+    ["esgaroth", "Laketown (Esgaroth)", "city", "h", "The trading town on stilts in the Long Lake, last stop before the Mountain. Its people's Master cares mainly for the treasury, and the town burns when Smaug falls on it."],
+    ["iron-hills", "The Iron Hills", "region", "h,s", "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
+    ["grey-mountains", "The Grey Mountains", "mountains", "s,l", "Ered Mithrin — the cold northern range where Scatha the Worm had her hoard, and Dwarves stopped mining because of dragons."],
+    ["mount-gundabad", "Mount Gundabad", "mountain", "h,s", "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies."],
+    ["the-shire", "The Shire", "region", "h,l", "The hobbits' country — green, comfortable, oblivious, with its own police (they carry no swords) and its own politics (mostly about mushrooms and family trees). Gandalf knows it is worth all the towers in the world."],
+    ["hobbiton", "Hobbiton", "town", "h,l", "The hobbit-village at the Shire's heart, with Bag End on the Hill above it. Every great and terrible story of the age starts at a door here."],
+    ["bag-end", "Bag End", "dwelling", "h,l", "Bilbo's hole in the Hill — the most famous front door in literature. 'Not a nasty, dirty, wet hole... it means comfort.' It is inherited, lost to Lobelia, raided by Saruman, and swept out at the end."],
+    ["bywater", "Bywater", "town", "l", "The Shire's second town, home of the Green Dragon inn and, at the very end, of the Battle of Bywater — the hobbits' own small and complete war."],
+    ["bree", "Bree", "town", "l,h", "The crossroads town of Men and hobbits at the meeting of the great roads, where the Prancing Pony stands and a hooded Ranger watches the door."],
+    ["prancing-pony", "The Prancing Pony", "inn", "l,h", "Barliman Butterbur's inn at Bree — the finest beer between the Shire and the mountains, and the place where a letter that would have explained everything sat forgotten in a drawer."],
+    ["old-forest", "The Old Forest", "forest", "l", "The hostile wood beyond the Shire's hedge, where the trees watch and Old Man Willow sings travelers to sleep. Tom Bombadil is its master, which is its problem and its blessing."],
+    ["barrow-downs", "The Barrow-downs", "region", "l", "The grassy graves of old kings east of the Old Forest. A barrow-wight traps the hobbits here, and the swords they take from the mound matter much later — one kills the Witch-king."],
+    ["weathertop", "Weathertop (Amon Sûl)", "hill", "l", "The watch-hill where a great tower once held the chief Palantír. Frodo is stabbed here by the Witch-king's Morgul-knife, and Aragorn's fire holds the Nine off until dawn."],
+    ["rivendell", "Rivendell (Imladris)", "city", "h,l,s", "Elrond's valley — the Last Homely House, hidden in a cleft of the mountains, where food is good, songs run late, and councils decide the fate of rings. Bilbo retires here; Frodo recovers here twice."],
+    ["misty-mountains", "The Misty Mountains", "mountains", "h,l", "The great spine of the age — goblins under, giants on top, eagles above, and the High Pass where Bilbo got lost and found the Ring."],
+    ["moria-gate", "The West-gate of Moria", "landmark", "l", "The elven doors on the dark lake that open with a single word — 'speak, friend, and enter' — which Merry solves on a bad night when something is already stirring in the water."],
+    ["lothlorien", "Lothlórien", "realm", "h,l", "The golden wood of Galadriel and Celeborn, where time runs slow and the trees hold memory like light. The Fellowship rests here between Moria and the river, and leaves changed."],
+    ["anduin", "The Anduin", "river", "h,l", "The Great River — the whole story sails down it for weeks: the Argonath, the Falls of Rauros, the choices at Amon Hen. Gollum follows its banks, and the Breaking of the Fellowship happens on it."],
+    ["argonath", "The Argonath", "landmark", "l", "The Pillars of the Kings — two colossal statues of Isildur and Anárion facing north down the river, swords raised. The frontier of old Gondor; nobody passes them unmoved."],
+    ["amon-hen", "Amon Hen", "hill", "l", "The Hill of the Eye, with the Seat of Seeing on top. Boromir falls defending the hobbits in its woods, and Frodo chooses to go on alone from its slopes."],
+    ["rauros", "Rauros", "landmark", "l", "The great falls of the Anduin, whose roar covers a funeral: Boromir in an elven boat, down the river to the sea."],
+    ["rohan", "Rohan", "realm", "l", "The kingdom of the Horse-lords — the Riddermark, grass to the horizon, given to Eorl by Gondor a thousand years before. Its cavalry wins the war's biggest battles; its capital is Edoras."],
+    ["edoras", "Edoras", "city", "l", "Rohan's hill-top capital, with the golden hall of Meduseld and the mounds of the first kings. 'Where now the horse and the rider?'"],
+    ["meduseld", "Meduseld", "hall", "l", "The golden hall of the Kings of Rohan, where a dazed old Théoden sits listening to Wormtongue until Gandalf wakes him with lightning in his voice."],
+    ["helms-deep", "Helm's Deep", "fortress", "l", "The fortress in the gorge of the White Mountains named for Helm Hammerhand — where a night-long siege of ten thousand orcs breaks at dawn on the horns of Erkenbrand, the Ents' Huorns, and old-fashioned courage."],
+    ["fangorn", "Fangorn Forest", "forest", "l", "The old forest of the Ents — Treebeard's country, older than memory, where the trees have opinions. Merry and Pippin walk in as firewood and walk out as a war council."],
+    ["isengard", "Isengard", "fortress", "h,l", "The ring of walls at the south end of the Misty Mountains, where the wizard Saruman sits in the tower of Orthanc, breeding orcs and tearing down forests — until the Ents pull it all apart."],
+    ["gondor", "Gondor", "realm", "l,s", "The great southern kingdom of the Dúnedain — the west's bulwark against Mordor for three thousand years, ruled by Stewards since the last king rode away. 'The banners of the kings returned.'"],
+    ["minas-tirith", "Minas Tirith", "city", "l", "The White City — seven circles carved into a mountain-wall, the Tower of Guard, with the Hall of the Kings and a dead tree in its courtyard. The siege it survives is the centre of The Return of the King."],
+    ["osgiliath", "Osgiliath", "city", "l", "Gondor's old capital between its two tower-cities, ruined and retaken again and again as the border slides west. Its bridges are gone; its stone remembers."],
+    ["minas-morgul", "Minas Morgul", "fortress", "l,s", "The Tower of Sorcery — once Minas Ithil, the twin of Minas Tirith, taken by the Nazgûl. A city that glows wrong. Frodo and Sam pass under its gate to climb to the spider's pass."],
+    ["ithilien", "Ithilien", "region", "l", "The garden-land between the river and Mordor's mountains — overrun, ambush-ridden, still beautiful. Faramir's Rangers hold it, and Gollum catches fish in its pools."],
+    ["cirith-ungol", "Cirith Ungol", "pass", "l", "The spider's stair — the secret way into Mordor, past Shelob's lair and the tower where orcs quarrel over Frodo's mithril-shirt. 'The Tower of the Moon.' Sam's finest and worst hour."],
+    ["mordor", "Mordor", "realm", "l", "The Black Land — three mountain ranges around an ash-plain, with the Dark Tower at its heart. Nothing green grows; the sky is its own weather. One road in, one road out, and two exhausted hobbits walking it."],
+    ["barad-dur", "Barad-dûr", "fortress", "l,s", "The Dark Tower — Sauron's fortress of iron and shadow, rebuilt with the Ring's power and falling when it falls. The Eye on its summit sees everything except the one small thing that ends it."],
+    ["mount-doom", "Mount Doom (Orodruin)", "mountain", "l,s", "The fire-mountain where the Ring was made — 'one Ring to rule them all' — and the only fire hot enough to unmake it. The whole War of the Ring is a very long walk to this crater."],
+    ["black-gate", "The Black Gate (Morannon)", "landmark", "l", "Mordor's iron front door, two towers flanking an unbreachable wall. Aragorn brings seven thousand men here to die as a distraction — and then the sky opens."],
+    ["dagorlad", "Dagorlad", "plain", "l,s", "The battle-plain before the Black Gate, where the Last Alliance broke Sauron's host three thousand years before Frodo's story. Its Dead Marshes hold the drowned dead, still visible below the water."],
+    ["dead-marshes", "The Dead Marshes", "region", "l", "The fen between Dagorlad and Mordor, where bog-pools show ancient faces. Gollum knows the safe paths; 'don't follow the lights.'"],
+    ["pelennor", "The Pelennor Fields", "plain", "l", "Gondor's farmland under Minas Tirith's walls — and the field of the greatest battle of the age: the charge of the Rohirrim at dawn, the death of Théoden, Éowyn and the Witch-king, and the black sails that turn out to be friends."],
+    ["dol-amroth", "Dol Amroth", "city", "l", "The swan-knight city on Gondor's southern coast, Imrahil's princedom — sea-bells, silver banners, and the closest thing to Camelot the south has."],
+    ["dunharrow", "Dunharrow", "fortress", "l", "The refuge in the hills above Rohan, where the Dead wait beneath the Dark Door — and where Éowyn is told, for the last time, to stay behind."],
+    ["paths-of-the-dead", "The Paths of the Dead", "pass", "l", "The haunted road under the White Mountains that Aragorn dares to take with the Grey Company — summoning the Dead to fulfil their ancient oath at the stone of Erech."],
+    ["grey-havens", "The Grey Havens (Mithlond)", "city", "h,l,s", "Círdan's harbours at the edge of the world, where the ships leave for Valinor. The last scene of the whole story happens on its quay, and if you don't cry, read it again."],
+    ["harad", "Harad", "region", "l", "The sun-scorched south — the Haradrim with their mûmakil and serpent banners, who march in Sauron's wars and fall like everyone else. Gondor's old rival."],
+    ["umbar", "Umbar", "city", "l,s", "The great haven of the southern corsairs — Black Númenórean in origin, pirate in practice, and Aragorn's private war before the Ring War."],
+    ["khand", "Khand", "region", "l", "The south-eastern land of the Variags, another of Sauron's far allies at the Pelennor."],
+    ["rhun", "Rhûn", "region", "l,s", "The empty east, whence the Easterlings and the two Blue Wizards — a horizon Tolkien deliberately left mostly dark."],
+    ["forodwaith", "Forodwaith", "region", "l,s", "The icy waste of the far north, remnant of Morgoth's old cold. Snow-trolls, if anything."],
+  ];
+
+// ─── Articles ──
+export const ARTICLES: { slug: string; title: string; body: string }[] = [
+  {
+    slug: "start-here",
+    title: "Start Here: Which Tolkien Book First?",
+    body: `If you have never read Tolkien, welcome. Here is the honest reading order — and why.
+
+**1. The Hobbit.** A children's book in the best sense: a cosy start, one dragon, one ring nobody understands yet. It teaches you the world's basics — wizards, dwarves, elves, goblins — while staying small and warm. Read it first. It is short.
+
+**2. The Lord of the the Rings.** The masterpiece, and a direct sequel to The Hobbit. Six books in three volumes: The Fellowship of the Ring, The Two Towers, The Return of the King. Do not stop at the movies' ending — the books have a sixth of their length still to go, and the last chapter is the point of everything.
+
+**3. The Silmarillion.** The deep lore: the creation of the world, the gods, the First Age of heroes like Fëanor, Lúthien and Húrin. It reads more like myth than novel — chapters, not scenes. Most people fail on the first try and succeed on the second. Start with the chapter 'Of Beren and Lúthien' or 'Of Túrin Turambar' if the early chapters feel slow; they are the most novel-like.
+
+After that: Unfinished Tales (more depth on Númenor and the First Age), and The Children of Húrin as a standalone book.
+
+**One warning:** this guide is written to be spoiler-gentle, but the fight arena is not. Play it after reading, or accept that some duels will tell you who dies.`
+  },
+  {
+    slug: "the-three-ages",
+    title: "The Three Ages, In One Page",
+    body: `Tolkien's history is enormous, but the frame is simple.
+
+**Before the sun and moon:** the world is made. The gods dwell in Valinor; the Two Trees light the age. Morgoth, the first Dark Lord, destroys the Trees with the spider Ungoliant and steals the Silmarils — three jewels of that lost light.
+
+**Years of the Trees in Middle-earth:** the Elves who rebel leave paradise to pursue Morgoth. This is The Silmarillion's heart: Fëanor's oath, Lúthien and Beren, the hidden cities of Gondolin and Nargothrond, the dragon Glaurung, and the drowning of Beleriand at the war's end.
+
+**The Second Age:** Morgoth is gone; his lieutenant Sauron rises. In the west, the island of Númenor grows mighty and drowns in pride. In Middle-earth, Elves and Sauron forge the Rings of Power — and Sauron makes the One Ring to rule them. The Last Alliance of Elves and Men defeats him, but Isildur keeps the Ring, and everything after follows from that choice.
+
+**The Third Age:** three thousand quiet years while the Ring waits. Then a hobbit finds it, a wizard learns what it is, and the story you know begins: The Hobbit is the doorstep, The Lord of the Rings is the house.
+
+Everything in this guide is tagged with where it appears — so you can read about anything here without jumping ahead of the books, mostly.`
+  },
+];
