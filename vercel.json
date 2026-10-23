@@ -10,8 +10,5 @@
       "memory": 512,
       "maxDuration": 10
     }
-  },
-  "outputFileTracingIncludes": {
-    "api/[...path].ts": ["./db/duels.db", "./data/images.json"]
   }
 }
