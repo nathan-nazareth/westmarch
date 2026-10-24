@@ -53,9 +53,17 @@ mkdirSync(join(root, "data"), { recursive: true });
 writeFileSync(MANIFEST, JSON.stringify(map, null, 2));
 console.log(`data/images.json: ${Object.keys(map).length} portraits mapped`);
 
-// 3. Copy the database into api/ so the serverless function bundles it.
+// 3. Copy the database into api/ so the serverless function bundles it, and
+//    make sure it opens in a mode that survives Vercel's read-only runtime.
+//    WAL mode needs write access to the directory (for -wal/-shm files), so we
+//    checkpoint WAL into the main file and switch to the rollback journal
+//    (DELETE) mode that works from a read-only mount.
 mkdirSync(join(root, "api", "db"), { recursive: true });
-copyFileSync(DB_SRC, DB_DST);
-console.log("Copied db/duels.db -> api/db/duels.db");
+// Read-write copy first so we can set the journal mode.
+const writable = new DatabaseSync(DB_DST, { readOnly: false });
+writable.exec("PRAGMA wal_checkpoint(TRUNCATE);");
+writable.exec("PRAGMA journal_mode = DELETE;");
+writable.close();
+console.log("Copied db/duels.db -> api/db/duels.db (DELETE journal mode)");
 
 console.log("Vercel preparation complete");

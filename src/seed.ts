@@ -82,6 +82,10 @@ export function seedDatabase(force: boolean) {
   // Checkpoint WAL frames into the main db file so the committed artifact is
   // self-contained (Vercel ships only db/duels.db, not the *-wal/*-shm).
   db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+  // Switch to the rollback journal (DELETE) mode: Vercel's serverless runtime
+  // mounts the deployment read-only, so the DB can't create -wal/-shm files.
+  // DELETE mode is the only mode that opens cleanly from a read-only path.
+  db.exec("PRAGMA journal_mode = DELETE;");
 
   console.log(`⚔️  Seeded ${n} warriors into db/duels.db`);
   const top = db.query("SELECT name, power FROM characters ORDER BY power DESC LIMIT 12").all() as any[];

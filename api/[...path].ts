@@ -21,10 +21,14 @@ let relRows: RelationRow[] = [];
 
 function init() {
   if (db) return;
+  // Look in several locations for the pre-seeded DB. On Vercel the function
+  // runs from a read-only mount, so the DB must be in DELETE (rollback
+  // journal) mode — WAL needs write access to the directory. We prefer the
+  // bundled copy at api/db/duels.db (placed there by scripts/prepare-vercel.mjs).
   for (const p of [
-    join(process.cwd(), "db/duels.db"),
+    join(__dirname, "db", "duels.db"),
     join(__dirname, "..", "db", "duels.db"),
-    join(__dirname, "db", "duels.db")
+    join(process.cwd(), "db", "duels.db"),
   ]) {
     if (existsSync(p)) {
       db = new DatabaseSync(p, { readOnly: true });
