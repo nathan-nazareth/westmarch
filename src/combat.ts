@@ -95,6 +95,10 @@ export function explainFight(
   const ageGap = wEff - lEff;
   const powerGap = wp - lp;
 
+  // Count how many of the five stats the winner leads, trails, or ties.
+  const led = edges.filter((e) => e.diff > 0).length;
+  const trailed = edges.filter((e) => e.diff < 0).length;
+
   let s: string;
   if (best.diff <= 0) {
     s = `${winner.name} never led on a single stat, yet fought at ${Math.round(wEff * 100)}% of full vigour against ${loser.name}'s ${Math.round(lEff * 100)}% — the long years carried the day (⚡${wp} to ⚡${lp})`;
@@ -102,8 +106,12 @@ export function explainFight(
     s = `Even though ${loser.name}'s ${worst.label} was the better (${worst.lv} to ${worst.wv}), ${winner.name}'s ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) was too much for it to make a difference`;
   } else if (powerGap < 3) {
     s = `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winner.name}'s ${best.label} (${best.wv} to ${best.lv}) tipped the balance`;
-  } else {
+  } else if (led >= 4 && trailed === 0) {
     s = `${winner.name} matched or beat ${loser.name} almost everywhere — ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) decided it`;
+  } else if (led >= 3) {
+    s = `${winner.name} took ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) — leading on ${led} of the stats to ${loser.name}'s ${trailed}`;
+  } else {
+    s = `${winner.name}'s edge on ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) were enough despite trailing on ${trailed} stats`;
   }
 
   if (ageGap >= 0.15) s += `, and age stood with ${winner.name} (${Math.round(wEff * 100)}% vigour to ${Math.round(lEff * 100)}%)`;

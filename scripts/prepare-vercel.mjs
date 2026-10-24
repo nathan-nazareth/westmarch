@@ -1,30 +1,61 @@
 // ── Prepare files for Vercel deployment ────────────────────────────────────
-import { copyFileSync, mkdirSync, existsSync } from "node:fs";
+// The Bun server (server.ts) serves portraits from ./images at runtime, but
+// the Vercel serverless function (api/[...path].ts) can only redirect
+// portraits to files under ./public — Vercel's only static root. So here we:
+//   1. mirror ./images into ./public/images (so redirects resolve),
+//   2. refresh the slug → filename manifest,
+//   3. copy the seeded DB into api/ so the function bundles it.
+import { copyFileSync, mkdirSync, existsSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 
 const root = process.cwd();
+const IMAGES = join(root, "images");
+const PUBLIC_IMAGES = join(root, "public", "images");
+const DB_SRC = join(root, "db", "duels.db");
+const DB_DST = join(root, "api", "db", "duels.db");
+const MANIFEST = join(root, "data", "images.json");
+const IMG_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"]);
 
-// Copy database to api directory so it's guaranteed to be bundled
-const dbSrc = join("db", "duels.db");
-const dbDstDir = join("api", "db");
-const dbDst = join(dbDstDir, "duels.db");
-
-if (existsSync(dbSrc)) {
-  mkdirSync(dbDstDir, { recursive: true });
-  copyFileSync(dbSrc, join(dbDstDir, "duels.db"));
-  console.log("Copied db/duels.db -> api/db/duels.db");
-} else {
-  console.error("Source database not found:", dbSrc);
-  process.exit(1);
+// 1. Mirror images/ → public/images/ so the serverless redirect resolves.
+if (!existsSync(IMAGES)) throw new Error("images/ directory not found");
+if (!existsSync(DB_SRC)) throw new Error("db/duels.db not found — run `bun run seed` first");
+mkdirSync(PUBLIC_IMAGES, { recursive: true });
+let copied = 0;
+for (const f of readdirSync(IMAGES)) {
+  const ext = "." + f.split(".").pop().toLowerCase();
+  if (IMG_EXTS.has(ext)) {
+    copyFileSync(join(IMAGES, f), join(PUBLIC_IMAGES, f));
+    copied++;
+  }
 }
+console.log(`Synced ${copied} images from images/ -> public/images/`);
 
-// Ensure images manifest is in data folder (already committed)
-const manifestSrc = join("data", "images.json");
-if (existsSync(manifestSrc)) {
-  console.log("images.json manifest found");
-} else {
-  console.error("images.json manifest not found");
-  process.exit(1);
+// 2. Refresh the slug → filename manifest.
+const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
+const stem = (f) => f.replace(/\.[^.]+$/, "");
+const db = new DatabaseSync(DB_SRC, { readOnly: true });
+const chars = db.prepare("SELECT slug, name, aliases_norm FROM characters").all();
+const files = readdirSync(IMAGES).filter((f) => IMG_EXTS.has("." + f.split(".").pop().toLowerCase()));
+const map = {};
+for (const c of chars) {
+  const variants = new Set([clean(c.slug), clean(normalize(c.name))]);
+  for (const a of (c.aliases_norm || "").split(",")) {
+    const t = clean(a.trim());
+    if (t) variants.add(t);
+  }
+  for (const f of files) {
+    if (variants.has(clean(normalize(stem(f))))) { map[c.slug] = f; break; }
+  }
 }
+mkdirSync(join(root, "data"), { recursive: true });
+writeFileSync(MANIFEST, JSON.stringify(map, null, 2));
+console.log(`data/images.json: ${Object.keys(map).length} portraits mapped`);
+
+// 3. Copy the database into api/ so the serverless function bundles it.
+mkdirSync(join(root, "api", "db"), { recursive: true });
+copyFileSync(DB_SRC, DB_DST);
+console.log("Copied db/duels.db -> api/db/duels.db");
 
 console.log("Vercel preparation complete");

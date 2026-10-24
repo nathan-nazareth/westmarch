@@ -23,9 +23,14 @@ export function relationsFor(
   const mine = parents(slug);
 
   const out: { other: string; name: string; relation: string; note: string }[] = [];
+  const seen = new Set<string>();
   const push = (other: string, relation: string, note: string) => {
+    // One row per person, ever. A warrior who rode with both the Fellowship
+    // and Thorin's Company must not render twice — the first relation wins.
     const name = nameOf(other);
-    if (name) out.push({ other, name, relation, note });
+    if (!name || seen.has(other)) return;
+    seen.add(other);
+    out.push({ other, name, relation, note });
   };
 
   for (const r of rows) {

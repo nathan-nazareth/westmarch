@@ -10,6 +10,7 @@ let WEIGHTS = { weapon: 0.24, strength: 0.21, experience: 0.2, mental: 0.19, agi
 /* ── Search & autocomplete ──
    Fuzzy, case-insensitive; auto-loads the closest match while typing. */
 const searchTokens = { a: 0, b: 0 };
+const pendingPick = { a: 0, b: 0 };
 
 for (const side of ["a", "b"]) {
   const input = $(`input-${side}`);
@@ -36,7 +37,10 @@ for (const side of ["a", "b"]) {
         drop.appendChild(div);
       });
 
-      if (list.length) pick(side, list[0], { auto: true }); // always load closest
+      if (list.length) {
+        pendingPick[side] = searchTokens[side]; // gate this auto-pick against newer keystrokes
+        pick(side, list[0], { auto: true }); // load closest match
+      }
     }, 180);
   });
 
@@ -53,13 +57,17 @@ function pick(side, c, opts = {}) {
   if (!opts.auto) $(`input-${side}`).value = c.name; // canonicalize only on explicit pick
   $(`drop-${side}`).innerHTML = "";
   if (state[side] && state[side].slug === c.slug) return; // already shown — no flicker
+  if (opts.auto && pendingPick[side] !== searchTokens[side]) return; // a newer keystroke supersedes this
   fetch(`/api/character/${c.slug}`)
     .then((r) => r.json())
     .then((full) => {
+      if (!full || !full.slug) return; // 404 -> nothing
+      if (opts.auto && pendingPick[side] !== searchTokens[side]) return; // stale, dropped
       state[side] = full;
       renderCard(side, full);
       updateFightButton();
-    });
+    })
+    .catch(() => {}); // ignore: user moved on to a new search
 }
 
 function renderCard(side, c) {

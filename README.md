@@ -1,7 +1,7 @@
 # Westmarch
 
 Type in two fighters, hit **FIGHT**, and watch one of them vanish in smoke.
-200 Middle-earth warriors (LOTR / The Hobbit / The Silmarillion) live in a
+235 Middle-earth warriors (LOTR / The Hobbit / The Silmarillion) live in a
 SQLite database with combat stats and species-aware aging.
 
 ## Quick start
@@ -9,7 +9,7 @@ SQLite database with combat stats and species-aware aging.
 Requires [Bun](https://bun.sh) (no other dependencies):
 
 ```bash
-bun run seed   # build the database from the 200-warrior roster (db/duels.db)
+bun run seed   # build the database from the 235-warrior roster (db/duels.db)
 bun start      # serve the app at http://localhost:3000
 ```
 

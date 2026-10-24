@@ -67,13 +67,21 @@ export function seedDatabase(force: boolean) {
     insRel.run(owner, other, relation, note ?? "");
   }
   for (const g of GROUPS) {
-    for (const a of g.members) for (const b of g.members) {
-      if (a !== b) insRel.run(a, b, "companion", g.name);
+    // Store each symmetric companion edge once; `relationsFor` reverses
+    // companion ↔ companion, so storing both a→b and b→a would double them.
+    for (let i = 0; i < g.members.length; i++) {
+      for (let j = i + 1; j < g.members.length; j++) {
+        insRel.run(g.members[i], g.members[j], "companion", g.name);
+      }
     }
   }
 
   const insArt = db.prepare("INSERT INTO articles (slug, title, kicker, body) VALUES (?,?,?,?)");
   for (const a of ARTICLES) insArt.run(a.slug, a.title, a.kicker ?? "", a.body);
+
+  // Checkpoint WAL frames into the main db file so the committed artifact is
+  // self-contained (Vercel ships only db/duels.db, not the *-wal/*-shm).
+  db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
 
   console.log(`⚔️  Seeded ${n} warriors into db/duels.db`);
   const top = db.query("SELECT name, power FROM characters ORDER BY power DESC LIMIT 12").all() as any[];
@@ -84,5 +92,9 @@ export function seedDatabase(force: boolean) {
 // `bun run seed` rebuilds the database from scratch.
 if (import.meta.main) {
   seedDatabase(true);
+  // Keep the portrait manifest in sync with the freshly-seeded roster.
+  const { spawnSync } = await import("node:child_process");
+  const r = spawnSync("node", ["scripts/gen-manifest.mjs"], { stdio: "inherit", cwd: import.meta.dir + "/.." });
+  if (r.exitCode) throw new Error("gen-manifest failed");
   console.log("\nDone. Start the server with: bun start");
 }
