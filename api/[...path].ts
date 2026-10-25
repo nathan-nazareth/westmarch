@@ -38,9 +38,15 @@ function init() {
     join(__dirname, "db", "duels.db"),
     join(__dirname, "..", "db", "duels.db"),
   ]) {
-    if (existsSync(p)) {
+    if (!existsSync(p)) continue;
+    // A WAL-mode file cannot open read-only (no -wal/-shm sidecars on the
+    // read-only mount) — fall through to the next candidate (api/db ships in
+    // DELETE mode from the build) instead of taking the whole function down.
+    try {
       db = new DatabaseSync(p, { readOnly: true });
       break;
+    } catch (err) {
+      console.error(`could not open ${p}:`, err instanceof Error ? err.message : err);
     }
   }
   if (!db) throw new Error("duels.db not found in deployment");

@@ -62,12 +62,16 @@ mkdirSync(join(root, "api", "db"), { recursive: true });
 // Copy the seeded DB into api/ so the serverless function bundles it.
 // (api/db/ is gitignored, so this must happen at build time, not be shipped.)
 copyFileSync(DB_SRC, DB_DST);
-// Now switch to DELETE journal mode: WAL needs write access to the directory
-// (for -wal/-shm sidecars), which Vercel's runtime mount doesn't provide.
-const writable = new DatabaseSync(DB_DST, { readOnly: false });
-writable.exec("PRAGMA wal_checkpoint(TRUNCATE);");
-writable.exec("PRAGMA journal_mode = DELETE;");
-writable.close();
+// Also enforce DELETE journal mode on the REPO db file itself: the function
+// prefers process.cwd()/db/duels.db on the read-only mount, and a dev server
+// (src/db.ts opens WAL) may have flipped the header back to WAL after the
+// last local seed. WAL cannot create its -wal/-shm sidecars read-only.
+for (const target of [DB_SRC, DB_DST]) {
+  const w = new DatabaseSync(target, { readOnly: false });
+  w.exec("PRAGMA wal_checkpoint(TRUNCATE);");
+  w.exec("PRAGMA journal_mode = DELETE;");
+  w.close();
+}
 console.log("Copied db/duels.db -> api/db/duels.db (DELETE journal mode)");
 
 console.log("Vercel preparation complete");
