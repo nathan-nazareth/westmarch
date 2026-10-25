@@ -79,7 +79,7 @@ function renderCard(side, c) {
 
   $(`card-${side}`).hidden = false;
   $(`hint-${side}`).hidden = true;
-  $(`img-${side}`).src = `/api/portrait/${c.slug}?v=${Date.now()}`;
+  $(`img-${side}`).src = `/api/portrait/${c.slug}`;
   $(`name-${side}`).textContent = c.name;
   $(`meta-${side}`).textContent = `${c.species} · ${c.faction} · age ${fmtAge(c.age)}`;
   const akas = (c.aliases || "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 4);
