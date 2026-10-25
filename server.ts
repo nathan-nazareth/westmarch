@@ -1,13 +1,13 @@
 // ─── Westmarch server (Bun, zero dependencies) ─────────────────────────────
 import { join, extname } from "node:path";
 import { existsSync, readdirSync } from "node:fs";
-import { db, ensureSeeded } from "./src/db";
-import { resolveFight, powerScore, ageEffect, WEIGHTS } from "./src/combat";
-import { normalize } from "./src/species";
-import { scoreMatch } from "./src/matcher";
-import { makeLinker, BOOK_NAMES } from "./src/linker";
-import { relationsFor as relationsForRows, type RelationRow } from "./src/relations";
-import type { Vigor } from "./src/species";
+import { db, ensureSeeded } from "./src/db.js";
+import { resolveFight, powerScore, ageEffect, WEIGHTS } from "./src/combat.js";
+import { normalize } from "./src/species.js";
+import { scoreMatch } from "./src/matcher.js";
+import { makeLinker, BOOK_NAMES } from "./src/linker.js";
+import { relationsFor as relationsForRows, type RelationRow } from "./src/relations.js";
+import type { Vigor } from "./src/species.js";
 
 ensureSeeded();
 

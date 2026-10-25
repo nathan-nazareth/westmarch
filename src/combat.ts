@@ -1,5 +1,5 @@
 // ─── Combat model ───────────────────────────────────────────────────────────
-import type { Vigor } from "./species";
+import type { Vigor } from "./species.js";
 
 export interface Stats {
   strength: number;     // physical strength

@@ -1,13 +1,13 @@
 // ─── Seed the roster into SQLite ────────────────────────────────────────────
-import { db, createSchema } from "./db";
-import { ROSTER } from "./roster";
-import { EXTRA_ALIASES } from "./aliases";
-import { GUIDE } from "./guide-chars";
-import { RELATIONS, GROUPS, PLACES, ARTICLES } from "./guide-world";
-import { DEEP_PLACES } from "./guide-places-deep";
-import { SPECIES, normalize, slugify } from "./species";
-import { powerScore } from "./combat";
-import type { Vigor } from "./species";
+import { db, createSchema } from "./db.js";
+import { ROSTER } from "./roster.js";
+import { EXTRA_ALIASES } from "./aliases.js";
+import { GUIDE } from "./guide-chars.js";
+import { RELATIONS, GROUPS, PLACES, ARTICLES } from "./guide-world.js";
+import { DEEP_PLACES } from "./guide-places-deep.js";
+import { SPECIES, normalize, slugify } from "./species.js";
+import { powerScore } from "./combat.js";
+import type { Vigor } from "./species.js";
 
 export function seedDatabase(force: boolean) {
   if (force) {

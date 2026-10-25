@@ -2,7 +2,7 @@
 import { Database } from "bun:sqlite";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { seedDatabase } from "./seed";
+import { seedDatabase } from "./seed.js";
 
 export const DB_PATH = join(import.meta.dir, "..", "db", "duels.db");
 mkdirSync(join(import.meta.dir, "..", "db"), { recursive: true });
