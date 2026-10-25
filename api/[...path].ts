@@ -200,8 +200,10 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
           .sort((a, b) => b.score - a.score).slice(0, 8)
           .map(({ c }) => ({ kind: "character", name: c.name, slug: c.slug, sub: c.species }));
         const places = (db.prepare("SELECT slug, name, type FROM places").all() as any[])
-          .filter((p) => normalize(p.name).includes(nq) || nq.includes(normalize(p.name)))
-          .slice(0, 6).map((p) => ({ kind: "place", name: p.name, slug: p.slug, sub: p.type }));
+          .map((p) => ({ p, score: scoreMatch({ name_norm: normalize(p.name), aliases_norm: "" }, nq) }))
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score).slice(0, 6)
+          .map(({ p }) => ({ kind: "place", name: p.name, slug: p.slug, sub: p.type }));
         return json([...chars, ...places]);
       }
     }

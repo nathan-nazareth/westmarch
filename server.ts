@@ -272,7 +272,7 @@ Bun.serve({
           if (!a) return json({ error: "Unknown article." }, 404);
           const html = linkify(a.body)
             .split(/\n\n+/).map((p: string) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");
-          return json({ slug: a.slug, title: a.title, html });
+          return json({ slug: a.slug, title: a.title, kicker: a.kicker, html });
         }
         if (rest.startsWith("search")) {
           const raw = (url.searchParams.get("q") ?? "").trim();
@@ -283,8 +283,10 @@ Bun.serve({
             .sort((a, b) => b.score - a.score).slice(0, 8)
             .map(({ c }) => ({ kind: "character", name: c.name, slug: c.slug, sub: c.species }));
           const places = (db.query("SELECT slug, name, type FROM places").all() as any[])
-            .filter((p) => normalize(p.name).includes(nq) || nq.includes(normalize(p.name)))
-            .slice(0, 6).map((p) => ({ kind: "place", name: p.name, slug: p.slug, sub: p.type }));
+            .map((p) => ({ p, score: scoreMatch({ name_norm: normalize(p.name), aliases_norm: "" }, nq) }))
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score).slice(0, 6)
+            .map(({ p }) => ({ kind: "place", name: p.name, slug: p.slug, sub: p.type }));
           return json([...chars, ...places]);
         }
       }

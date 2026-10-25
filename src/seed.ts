@@ -36,7 +36,16 @@ export function seedDatabase(force: boolean) {
     if (vigor !== "I" && age > maxAge) throw new Error(`${name}: age ${age} exceeds maxAge ${maxAge}`);
     const power = powerScore({ strength: s, mental: m, weapon: w, agility: a, experience: e, age, maxAge, vigor });
     const slug = slugify(name);
-    const aliasStr = [aliases, EXTRA_ALIASES[slug] ?? ""].filter(Boolean).join(",");
+    // Merge roster aliases with extra aliases, deduplicating case-insensitively.
+    const allAliases = [aliases, EXTRA_ALIASES[slug] ?? ""].filter(Boolean).join(",");
+    const seen = new Set();
+    const uniqueAliases = allAliases.split(",").map((t) => t.trim()).filter((t) => {
+      const key = t.toLowerCase();
+      if (seen.has(key) || !t) return false;
+      seen.add(key);
+      return true;
+    });
+    const aliasStr = uniqueAliases.join(",");
     const guide = GUIDE[slug];
     return [
       name, slug, aliasStr, normalize(name), normalize(aliasStr),

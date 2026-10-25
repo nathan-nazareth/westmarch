@@ -130,11 +130,6 @@ h1 {
   padding: 6px;
   transition: opacity 1.6s, filter .8s, transform .4s;
 }
-.fx {
-  position: absolute; inset: -8%;
-  width: 116%; height: 116%;
-  pointer-events: none; z-index: 5;
-}
 .crown {
   position: absolute; top: -18px; left: 50%; transform: translateX(-50%) scale(0);
   font-size: 2rem; z-index: 6;

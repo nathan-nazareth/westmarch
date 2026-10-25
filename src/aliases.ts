@@ -21,7 +21,7 @@ export const EXTRA_ALIASES: Record<string, string> = {
   "nienor": "nienor,niniel,nienor niniel,daughter of hurin,sister of turin",
   "androg": "androg the hunter,hunter of the gaurwaith,outlaw of turins band,wolf man of the gaurwaith",
   "finduilas": "finduilas of nargothrond,faelivrin,fael ivrin,elf maiden of nargothrond,daughter of orodreth",
-  "saeros": "orgof,counselor of thingol,the proud counselor,the proud elf of thingol? no,saeros of doriath",
+  "saeros": "orgof,counselor of thingol",
   "halbarad": "halbarad the ranger,ranger of the north,leader of the grey company,the standard bearer,standard bearer",
   "theodred": "son of theoden,second marshal,second marshal of the mark,prince of rohan,theodred son of theoden",
   "bergil": "son of beregond,boy of minas tirith,the boy of the city",
@@ -43,8 +43,8 @@ export const EXTRA_ALIASES: Record<string, string> = {
 
   // Maiar
   "sauron": "the dark lord,dark lord sauron,sauron the deceiver,annatar,lord of gifts,the necromancer,necromancer,the eye,eye of sauron,second dark lord,gorthaur",
-  "gandalf": "gandalf the grey,gandalf the white,olórin,mithrandir,greyhame,incanus,the grey pilgrim,grey pilgrim,white rider,the white rider,the grey wanderer,stormcrow,the wizard,gandalf stormcrow",
-  "saruman": "saruman the white,curunir,sharkey,man of skill,head of the order,chief of the wizards,curunir leng",
+  "gandalf": "mithrandir,olórin,greyhame,incanus,gandalf the grey,gandalf the white,the grey pilgrim,white rider,stormcrow",
+  "saruman": "curunir,sharkey,man of skill,head of the order,chief of the wizards",
   "radagast": "radagast the brown,the brown,bird tamer,friend of beasts,radagast the bird tamer",
   "alatar": "morinehtar,blue wizard,the second blue wizard",
   "pallando": "romestamo,blue wizard,the third blue wizard",
@@ -116,7 +116,7 @@ export const EXTRA_ALIASES: Record<string, string> = {
   "turin": "turin turambar,turambar,mormegil,neithan,the black sword,black sword,turin son of hurin,agarwaen",
   "tuor": "tuor of dor lomin,tuor the mighty,herald of ulmo",
   "huor": "huor of dor lomin,brother of hurin",
-  "barahir": "barahir of dorthonion,father of beren,barahir the bold",
+  "barahir": "barahir of dorthonion,father of beren,barahir the goldenhanded",
   "beor": "beor,balan,first of the edain,vassal of finrod",
   "haleth": "lady haleth,haleth the huntress,chief of the haladin",
   "morwen": "morwen elfsheen,elfsheen,lady of dor lomin,morwen of dor lomin",
@@ -125,7 +125,7 @@ export const EXTRA_ALIASES: Record<string, string> = {
   // Númenor
   "elros": "elros tar minyatur,tar minyatur,first king of numenor,elros halfelven,king of numenor,twin of elrond",
   "elendil": "elendil the tall,the tall,high king elendil,high king,elendil of andunie,faithful",
-  "isildur": "king isildur,isildur of gondor,son of elendil,cutter of the ring",
+  "isildur": "king isildur,isildur of gondor,son of elendil",
   "anarion": "king anarion,anarion of gondor,son of elendil",
   "tar-ancalime": "ancalime,first ruling queen,queen of numenor,ruling queen of numenor",
   "tar-minastir": "minastir,king of numenor,sender of the great fleet",
@@ -229,7 +229,7 @@ export const EXTRA_ALIASES: Record<string, string> = {
   "mountain-troll-of-gorgoroth": "hammer troll,gorgoroth troll,the mountain troll,black gate troll,troll chieftain",
 
   // Dragons
-  "glaurung": "glaurung the golden,father of dragons,the worm of greed,first dragon,first of dragons,glaurung the deceiver",
+  "glaurung": "glaurung the great worm,father of dragons,first of dragons",
   "ancalagon": "ancalagon the black,black dragon,the mightiest dragon,mightiest of dragons",
   "smaug": "smaug the golden,smaug the magnificent,the dragon,dragon of erebor,dragon under the mountain,the great dragon,chiefest and greatest of calamities",
   "scatha": "scatha the worm,the worm,great worm of the grey mountains,worm of the grey mountains",
@@ -240,7 +240,7 @@ export const EXTRA_ALIASES: Record<string, string> = {
   "watcher-in-the-water": "watcher,the watcher,kraken,the kraken,kraken of moria,lake monster,monster of the dark lake",
   "carcharoth": "the red maw,red maw,wolf of angband,greatest of wolves,anfauglir,the wolf",
   "draugluin": "lord of werewolves,first werewolf,were lord",
-  "huan": "huan the hound,hound of valinor,the great hound,good boy,wolf hound",
+  "huan": "huan the hound,hound of valinor,the great hound,wolf hound",
   "gwaihir": "gwaihir the windlord,the windlord,windlord,great eagle",
   "landroval": "broad wing,wide wing,elder eagle",
   "meneldor": "meneldor the swift,swift eagle",
