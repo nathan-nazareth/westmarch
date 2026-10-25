@@ -59,7 +59,11 @@ console.log(`data/images.json: ${Object.keys(map).length} portraits mapped`);
 //    checkpoint WAL into the main file and switch to the rollback journal
 //    (DELETE) mode that works from a read-only mount.
 mkdirSync(join(root, "api", "db"), { recursive: true });
-// Read-write copy first so we can set the journal mode.
+// Copy the seeded DB into api/ so the serverless function bundles it.
+// (api/db/ is gitignored, so this must happen at build time, not be shipped.)
+copyFileSync(DB_SRC, DB_DST);
+// Now switch to DELETE journal mode: WAL needs write access to the directory
+// (for -wal/-shm sidecars), which Vercel's runtime mount doesn't provide.
 const writable = new DatabaseSync(DB_DST, { readOnly: false });
 writable.exec("PRAGMA wal_checkpoint(TRUNCATE);");
 writable.exec("PRAGMA journal_mode = DELETE;");
