@@ -1,6 +1,13 @@
 // ─── Guide auto-linker (runtime-agnostic) ──────────────────────────────────
 // Every known name in a description becomes a link to its guide page.
-// First occurrence per entity per text.
+// First occurrence per entity per text, and never a page's own subject.
+//
+// Matching rules (these keep the book readable):
+//   1. Whole-word boundaries only — "Fëanor" must not land inside
+//      "Fëanorian", "Huor" inside "Huorns", "Bard" inside "Brandywine".
+//   2. Self-exclusion — a page never links to itself.
+//   3. A poison-list of generic epithet aliases ("the old", "the fat",
+//      "the dark"…) that read as ordinary English and would misfire.
 
 export interface Entity { slug: string; kind: "character" | "place"; phrase: string }
 
@@ -8,22 +15,66 @@ export function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m] as string));
 }
 
-export function makeLinker(entities: Entity[]): (text: string) => string {
+// Epithet aliases fine for SEARCH but wrong for LINKING: they collide with
+// everyday prose ("the oldest hobbit", "the fate of Men", "the wise"). The
+// map is matched against the normalised (NFD-stripped, lowercased) phrase.
+const LINK_POISON = new Set([
+  "the old", "the young", "the youngest", "the tall", "the fat", "the dark",
+  "the fair", "the lame", "the star", "the black", "the wise", "the faithful",
+  "the mariner", "the spider", "the creature", "the master", "the eye",
+  "the brown", "the defiler", "the fell", "the traitor", "the accursed",
+  "the golden", "the wrestler", "the huntsman", "the maker", "the weeper",
+  "the gentle", "the dancer", "the fearless", "the usurper", "the steadfast",
+  "the magnificent", "the burglar", "the bullroarer", "the deathless",
+  "the nine", "the wight", "the balrog", "the eldest", "the ancient",
+  "the swift", "the enemy", "the crafty", "the elfstone", "the white lady",
+  "eldest", "of lórien", "black sword", "faithful", "the dragon",
+  "the great dragon", "the wolf", "one hand", "king of rohan",
+  // generic role phrases that would misfire outside their own tale:
+  "dark lord", "high king", "dead king", "king of dale", "lord of dale",
+  "king bard", "king dain", "king helm", "ship king", "bear man", "wild man",
+  "stone troll", "great eagle", "lorien", // "Lórien" the Vala vs the wood
+]);
+
+export const normalizePhrase = (s: string): string =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+// The poison set, normalized once — members may be written with accents.
+const LINK_POISON_NORM = new Set([...LINK_POISON].map(normalizePhrase));
+
+const escRe = (p: string) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export function makeLinker(entities: Entity[]): (text: string, selfSlug?: string) => string {
   // Longest phrases first so "Elrond Half-elven" beats "Elrond".
   const map = new Map<string, Entity>();
-  for (const e of entities) {
-    const p = e.phrase.trim();
-    if (p.length >= 3 && !map.has(p)) map.set(p, e);
-  }
+  const register = (phrase: string, e: Entity) => {
+    const p = phrase.trim();
+    if (p.length < 3) return;
+    if (LINK_POISON_NORM.has(normalizePhrase(p))) return;
+    if (!map.has(p)) map.set(p, e);
+    // Text is HTML-escaped before matching, so a phrase with an apostrophe
+    // ("Durin's Bane") can only link via its escaped form ("Durin&#39;s Bane").
+    const escaped = p.replace(/'/g, "&#39;");
+    if (escaped !== p && !map.has(escaped)) map.set(escaped, e);
+    // Prose writes "the Shire", "the Anduin" — places named "The …" need the
+    // lowercase-initial variant too.
+    if (p.startsWith("The ")) {
+      const lower = "the" + p.slice(3);
+      if (!map.has(lower)) map.set(lower, e);
+    }
+  };
+  for (const e of entities) register(e.phrase, e);
   const phrases = [...map.keys()].sort((a, b) => b.length - a.length);
   if (!phrases.length) return (t) => escapeHtml(t);
-  const re = new RegExp("(" + phrases.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+  // \p{L}/\p{N} boundaries (with the u flag) keep links whole-word across
+  // accented names like Éowyn as well as plain ASCII.
+  const re = new RegExp("(?<![\\p{L}\\p{N}])(" + phrases.map(escRe).join("|") + ")(?![\\p{L}\\p{N}])", "gu");
 
-  return (text: string) => {
+  return (text: string, selfSlug?: string) => {
     const seen = new Set<string>();
     return escapeHtml(text).replace(re, (m) => {
       const e = map.get(m);
-      if (!e || seen.has(e.slug)) return m;
+      if (!e || e.slug === selfSlug || seen.has(e.slug)) return m;
       seen.add(e.slug);
       return `<a href="/guide/${e.kind}/${e.slug}">${m}</a>`;
     });

@@ -48,6 +48,8 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 1. Run `bun run lore` to check the canonical outcomes.
 2. Ensure all outcomes are green.
+3. For guide-content edits, also run `bun run guide:qa` (checks the auto-linker,
+   book tags and contents-page regions across every Red Book page).
 
 ### Deploying to Vercel
 

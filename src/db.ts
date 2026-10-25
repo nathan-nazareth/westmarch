@@ -55,9 +55,13 @@ export function createSchema() {
       type        TEXT NOT NULL DEFAULT '',
       books       TEXT NOT NULL DEFAULT '',
       description TEXT NOT NULL DEFAULT '',
-      deep        TEXT NOT NULL DEFAULT ''
+      deep        TEXT NOT NULL DEFAULT '',
+      region      TEXT NOT NULL DEFAULT ''
     );
   `);
+  // Older databases may predate the region column (contents-page grouping).
+  const placeCols = (db.query("PRAGMA table_info(places)").all() as { name: string }[]).map((c) => c.name);
+  if (!placeCols.includes("region")) db.exec("ALTER TABLE places ADD COLUMN region TEXT NOT NULL DEFAULT ''");
   db.exec(`
     CREATE TABLE IF NOT EXISTS relations (
       id          INTEGER PRIMARY KEY AUTOINCREMENT,

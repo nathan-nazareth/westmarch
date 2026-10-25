@@ -6,6 +6,7 @@ import { resolveFight, powerScore, ageEffect, WEIGHTS } from "./src/combat.js";
 import { normalize } from "./src/species.js";
 import { scoreMatch } from "./src/matcher.js";
 import { makeLinker, BOOK_NAMES } from "./src/linker.js";
+import { PLACE_LINK_ALIASES } from "./src/guide-world.js";
 import { relationsFor as relationsForRows, type RelationRow } from "./src/relations.js";
 import type { Vigor } from "./src/species.js";
 
@@ -66,6 +67,9 @@ function linkify(text: string, selfSlug?: string): string {
     }
     for (const p of db.query("SELECT slug, name FROM places").all() as any[]) {
       entities.push({ slug: p.slug, kind: "place", phrase: p.name });
+      for (const t of PLACE_LINK_ALIASES[p.slug] || []) {
+        entities.push({ slug: p.slug, kind: "place", phrase: t });
+      }
     }
     linkifyFn = makeLinker(entities);
   }

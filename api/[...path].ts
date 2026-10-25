@@ -14,6 +14,7 @@ import { resolveFight, WEIGHTS } from "../src/combat.js";
 import { normalize } from "../src/species.js";
 import { scoreMatch } from "../src/matcher.js";
 import { makeLinker, BOOK_NAMES } from "../src/linker.js";
+import { PLACE_LINK_ALIASES } from "../src/guide-world.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../src/relations.js";
 import type { Vigor } from "../src/species.js";
 
@@ -55,6 +56,9 @@ function init() {
   }
   for (const p of db.prepare("SELECT slug, name FROM places").all() as any[]) {
     entities.push({ slug: p.slug, kind: "place", phrase: p.name });
+    for (const t of PLACE_LINK_ALIASES[p.slug] || []) {
+      entities.push({ slug: p.slug, kind: "place", phrase: t });
+    }
   }
   linkify = makeLinker(entities);
 
@@ -204,11 +208,14 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
     if (path === "/api/fights") return json([]); // history is client-side on serverless
     if (path === "/api/stats") {
       const n = (db.prepare("SELECT COUNT(*) AS n FROM characters").get() as any).n;
+      // Deterministic read-only payloads cache safely at the edge.
+      res.setHeader("cache-control", "public, max-age=120, s-maxage=600, stale-while-revalidate=86400");
       return json({ characters: n, fights: 0, weights: WEIGHTS, readonly: true });
     }
 
     // ── Guide ──
     if (path.startsWith("/api/guide/")) {
+      res.setHeader("cache-control", "public, max-age=120, s-maxage=600, stale-while-revalidate=86400");
       const rest = path.slice("/api/guide/".length);
       if (rest.startsWith("character/")) {
         const c = db.prepare("SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, books FROM characters WHERE slug = ?")

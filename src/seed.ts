@@ -3,7 +3,7 @@ import { db, createSchema } from "./db.js";
 import { ROSTER } from "./roster.js";
 import { EXTRA_ALIASES } from "./aliases.js";
 import { GUIDE } from "./guide-chars.js";
-import { RELATIONS, GROUPS, PLACES, ARTICLES } from "./guide-world.js";
+import { RELATIONS, GROUPS, PLACES, ARTICLES, PLACE_REGIONS, PLACE_LINK_ALIASES } from "./guide-world.js";
 import { DEEP_PLACES } from "./guide-places-deep.js";
 import { SPECIES, normalize, slugify } from "./species.js";
 import { powerScore } from "./combat.js";
@@ -47,10 +47,13 @@ export function seedDatabase(force: boolean) {
     });
     const aliasStr = uniqueAliases.join(",");
     const guide = GUIDE[slug];
+    // Book tags must be a clean subset of h/l/s — they become the badges.
+    const bookTag = guide ? guide[0] : "";
+    if (bookTag && /[^hls,]/.test(bookTag)) throw new Error(`${name}: bad books tag "${bookTag}"`);
     return [
       name, slug, aliasStr, normalize(name), normalize(aliasStr),
       species, faction, s, m, w, a, e, age, maxAge, vigor, power, blurb,
-      guide ? guide[1] : blurb, Array.isArray(guide) && guide[2] ? guide[2] : "", guide ? guide[0] : "",
+      guide ? guide[1] : blurb, Array.isArray(guide) && guide[2] ? guide[2] : "", bookTag,
     ];
   });
 
@@ -66,8 +69,23 @@ export function seedDatabase(force: boolean) {
   if (n !== ROSTER.length) throw new Error(`Expected ${ROSTER.length} characters, got ${n}`);
 
   // Guide content: places, relations (+ group companions), articles
-  const insPlace = db.prepare("INSERT INTO places (slug, name, type, books, description, deep) VALUES (?,?,?,?,?,?)");
-  for (const p of PLACES) insPlace.run(p[0], p[1], p[2], p[3], p[4], p[5] ?? DEEP_PLACES[p[0]] ?? "");
+  // Every place must be filed under a contents-page region — fail fast if not.
+  const regionOf: Record<string, string> = {};
+  for (const [region, slugs] of Object.entries(PLACE_REGIONS)) {
+    for (const s of slugs) {
+      if (regionOf[s]) throw new Error(`place ${s} filed under two regions`);
+      regionOf[s] = region;
+    }
+  }
+  const unfiled = PLACES.map((p) => p[0]).filter((s) => !regionOf[s]);
+  if (unfiled.length) throw new Error(`places missing from PLACE_REGIONS: ${unfiled.join(", ")}`);
+
+  const insPlace = db.prepare("INSERT INTO places (slug, name, type, books, description, deep, region) VALUES (?,?,?,?,?,?,?)");
+  for (const p of PLACES) insPlace.run(p[0], p[1], p[2], p[3], p[4], p[5] ?? DEEP_PLACES[p[0]] ?? "", regionOf[p[0]] ?? "");
+  // Fail fast if a link-alias points at a slug that isn't a place.
+  const placeSet = new Set(PLACES.map((p) => p[0]));
+  const unknownAliasSlugs = Object.keys(PLACE_LINK_ALIASES).filter((k) => !placeSet.has(k));
+  if (unknownAliasSlugs.length) throw new Error(`PLACE_LINK_ALIASES has unknown slugs: ${unknownAliasSlugs.join(", ")}`);
 
   const insRel = db.prepare("INSERT INTO relations (owner, other, relation, note) VALUES (?,?,?,?)");
   const slugSet = new Set(rows.map((r) => r[1]));

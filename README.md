@@ -73,6 +73,21 @@ Click **Resolve**, and the fighter with the higher effective power wins — ever
 time, no luck involved. Each matchup is recorded and shown in "Recent
 Matchups".
 
+## The Red Book (the guide)
+
+`/guide` is an in-world reading room: a plain, correct guide to the people and
+places of the books, for newcomers and Tolkien experts alike.
+
+- **235 people and 79 places**, each with a safe description, an optional
+  ending behind the spoiler lamp (🕯️ off by default), and book tags showing
+  where you meet them (The Hobbit / The Lord of the Rings / The Silmarillion).
+- **Related people are clickable** — descriptions auto-link every name, and
+  each page groups family, companions and foes at the foot.
+- **The contents page** lists everything: people by kind, places by region,
+  plus short articles (where to start, the Three Ages, how to say the names).
+- Names are written plainly; epithet aliases never mislink, and a page never
+  links to itself. Run `bun run guide:qa` after editing any guide text.
+
 ## API
 
 | Route | Description |
@@ -83,6 +98,11 @@ Matchups".
 | `POST /api/fight {a, b}` | Resolve a matchup and record the result |
 | `GET /api/fights` | Last 8 matchups |
 | `GET /api/stats` | Roster & matchup counts |
+| `GET /api/guide/index` | Every person, place and article — builds the contents page |
+| `GET /api/guide/character/:slug` | Guide entry: description, endings, relations, book tags |
+| `GET /api/guide/place/:slug` | Guide entry for a place (with its contents-page region) |
+| `GET /api/guide/article/:slug` | Long-form guide article (reading order, pronunciation…) |
+| `GET /api/guide/search?q=gor` | People *and* places for the guide's search box |
 
 ## Notes
 
