@@ -1,16 +1,128 @@
-/* ── Westmarch · the arena ── */
+/* ── Westmarch · the arena ──
+   Boots from a single /api/roster payload (sessionStorage-cached), so search,
+   picks, the tale of the tape and stats render instantly, client-side. */
 "use strict";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const state = { a: null, b: null, resolving: false };
-let WEIGHTS = { weapon: 0.24, strength: 0.21, experience: 0.2, mental: 0.19, agility: 0.16 }; // refreshed from /api/stats
+const bySlug = new Map();
+let ROSTER = null; // { v, weights, characters, fights, fights_total, readonly }
+let WEIGHTS = { weapon: 0.24, strength: 0.21, experience: 0.2, mental: 0.19, agility: 0.16 };
 
-/* ── Search & autocomplete ──
-   Fuzzy, case-insensitive; auto-loads the closest match while typing. */
-const searchTokens = { a: 0, b: 0 };
-const pendingPick = { a: 0, b: 0 };
+/* ── Search: same fuzzy scoring as the server (src/matcher.ts) ── */
+const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
+
+function lev(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+
+// Exact > prefix > whole word > substring > Levenshtein similarity.
+function scoreTokens(tokens, qn) {
+  const qc = clean(qn);
+  if (!qc) return 0;
+  let best = 0;
+  for (const t of tokens) {
+    const tc = clean(t);
+    if (!tc) continue;
+    let s = 0;
+    if (tc === qc) s = 100;
+    else if (tc.startsWith(qc)) s = 85;
+    else if (t.split(/[^a-z0-9]+/).includes(qn)) s = 80;
+    else if (tc.includes(qc)) s = 70;
+    else if (qc.length >= 3) {
+      const sim = 1 - lev(qc, tc) / Math.max(qc.length, tc.length);
+      if (sim >= 0.55) s = Math.round(sim * 60);
+    }
+    if (s > best) best = s;
+  }
+  return best;
+}
+
+let SEARCH_INDEX = []; // [{ slug, name, species, faction, power, tokens }]
+function searchRoster(q) {
+  const qn = normalize(q);
+  if (!qn) return [];
+  return SEARCH_INDEX
+    .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
+    .slice(0, 8)
+    .map((x) => x.c);
+}
+
+/* ── Roster bootstrap: one request, then everything is local ── */
+const STORE_KEY = "westmarch:roster";
+let booted = false;
+
+function applyRoster(data) {
+  ROSTER = data;
+  if (data.weights) WEIGHTS = data.weights;
+  bySlug.clear();
+  SEARCH_INDEX = [];
+  for (const c of data.characters) {
+    bySlug.set(c.slug, c);
+    const tokens = [normalize(c.name)];
+    for (const a of (c.aliases || "").split(",")) {
+      const t = normalize(a);
+      if (t) tokens.push(t);
+    }
+    SEARCH_INDEX.push({ slug: c.slug, name: c.name, species: c.species, faction: c.faction, power: c.power, tokens });
+  }
+  setFooter();
+  loadHistory();
+  if (!booted) {
+    booted = true;
+    prefill();
+  }
+}
+
+async function boot() {
+  let cached = null;
+  try { cached = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null"); } catch {}
+  if (cached && Array.isArray(cached.characters) && cached.characters.length) applyRoster(cached);
+
+  try {
+    const res = await fetch("/api/roster");
+    const data = res.ok ? await res.json() : null;
+    if (!data || !Array.isArray(data.characters) || !data.characters.length) return;
+    if (cached && cached.v === data.v) return; // unchanged since the cached copy
+    applyRoster(data);
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch {}
+  } catch { /* offline: the cached roster (if any) still runs the arena */ }
+}
+
+/* Featured matchup when arriving without ?a=&b= — the classic on the bridge. */
+function prefill() {
+  const params = new URLSearchParams(location.search);
+  const pa = params.get("a"), pb = params.get("b");
+  if (pa || pb) {
+    if (pa && bySlug.has(pa)) pick("a", bySlug.get(pa), { setInput: true });
+    if (pb && bySlug.has(pb)) pick("b", bySlug.get(pb), { setInput: true });
+    return;
+  }
+  const featA = bySlug.get("gandalf") ?? ROSTER.characters[0];
+  const featB = bySlug.get("durins-bane") ?? ROSTER.characters[1];
+  if (featA) pick("a", featA, { setInput: true, quiet: true });
+  if (featB && featB.slug !== featA?.slug) pick("b", featB, { setInput: true, quiet: true });
+}
+
+/* ── Search box wiring (instant, keyboard-navigable) ── */
+const opts = { a: [], b: [] };
+const activeIdx = { a: -1, b: -1 };
 
 for (const side of ["a", "b"]) {
   const input = $(`input-${side}`);
@@ -18,94 +130,96 @@ for (const side of ["a", "b"]) {
 
   input.addEventListener("input", () => {
     const q = input.value.trim();
-    const token = ++searchTokens[side];
-    if (!q) { drop.innerHTML = ""; clearSide(side); return; }
-
-    // Debounced search; top result auto-loads as the closest match.
-    setTimeout(async () => {
-      if (searchTokens[side] !== token) return;
-      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
-      const list = await res.json();
-      if (searchTokens[side] !== token) return;
-
-      drop.innerHTML = "";
-      list.forEach((c, i) => {
-        const div = document.createElement("div");
-        div.className = "opt" + (i === 0 ? " active" : "");
-        div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.species)} · ⚡${c.power}</span>`;
-        div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c); });
-        drop.appendChild(div);
-      });
-
-      if (list.length) {
-        pendingPick[side] = searchTokens[side]; // gate this auto-pick against newer keystrokes
-        pick(side, list[0], { auto: true }); // load closest match
-      }
-    }, 180);
+    if (!q) { closeDrop(side); clearSide(side); return; }
+    const list = searchRoster(q); // local & instant — no debounce needed
+    renderOptions(side, list);
   });
 
   input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      const first = drop.querySelector(".opt");
-      if (first) first.dispatchEvent(new MouseEvent("mousedown", { cancelable: true }));
-    } else if (e.key === "Escape") drop.innerHTML = "";
+    const list = opts[side];
+    if (e.key === "ArrowDown" && list.length) { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
+    else if (e.key === "ArrowUp" && list.length) { e.preventDefault(); setActive(side, Math.max(activeIdx[side] - 1, 0)); }
+    else if (e.key === "Enter") {
+      e.preventDefault();
+      if (list.length) pick(side, list[Math.max(activeIdx[side], 0)], { setInput: true });
+    } else if (e.key === "Escape") closeDrop(side);
   });
-  input.addEventListener("blur", () => setTimeout(() => (drop.innerHTML = ""), 150));
+  input.addEventListener("blur", () => {
+    setTimeout(() => {
+      closeDrop(side);
+      // Tabbing away from a fully-typed name loads it (exact match only).
+      const q = normalize(input.value.trim());
+      if (q && (!state[side] || normalize(state[side].name) !== q)) {
+        const hit = SEARCH_INDEX.find((c) => c.tokens.some((t) => t === q));
+        if (hit) pick(side, bySlug.get(hit.slug), { setInput: true });
+      }
+    }, 150);
+  });
 }
 
-function pick(side, c, opts = {}) {
-  if (!opts.auto) $(`input-${side}`).value = c.name; // canonicalize only on explicit pick
+function renderOptions(side, list) {
+  const drop = $(`drop-${side}`);
+  opts[side] = list;
+  activeIdx[side] = list.length ? 0 : -1;
+  drop.innerHTML = "";
+  list.forEach((c, i) => {
+    const div = document.createElement("div");
+    div.className = "opt" + (i === 0 ? " active" : "");
+    div.id = `opt-${side}-${i}`;
+    div.setAttribute("role", "option");
+    div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.species)} · ⚡${c.power}</span>`;
+    div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
+    div.addEventListener("mouseenter", () => setActive(side, i));
+    drop.appendChild(div);
+  });
+  const input = $(`input-${side}`);
+  input.setAttribute("aria-expanded", String(list.length > 0));
+  if (list.length) input.setAttribute("aria-activedescendant", `opt-${side}-0`);
+  else input.removeAttribute("aria-activedescendant");
+}
+
+function setActive(side, i) {
+  activeIdx[side] = i;
+  const kids = $(`drop-${side}`).querySelectorAll(".opt");
+  kids.forEach((el, k) => el.classList.toggle("active", k === i));
+  const el = kids[i];
+  if (el) {
+    el.scrollIntoView({ block: "nearest" });
+    $(`input-${side}`).setAttribute("aria-activedescendant", el.id);
+  }
+}
+
+function closeDrop(side) {
   $(`drop-${side}`).innerHTML = "";
-  if (state[side] && state[side].slug === c.slug) return; // already loaded
-  if (opts.auto && pendingPick[side] !== searchTokens[side]) return; // superseded by newer keystrokes
-  fetch(`/api/character/${c.slug}`)
-    .then((r) => r.json())
-    .then((full) => {
-      if (!full || !full.slug) return; // 404 -> nothing
-      if (opts.auto && pendingPick[side] !== searchTokens[side]) return; // stale, dropped
-      state[side] = full;
-      renderCard(side, full);
-      updateFightButton();
-    })
-    .catch(() => {}); // ignore: user moved on to a new search
+  opts[side] = [];
+  activeIdx[side] = -1;
+  $(`input-${side}`).removeAttribute("aria-activedescendant");
+  $(`input-${side}`).setAttribute("aria-expanded", "false");
+}
+
+/* ── Selection & rendering (all local data — instant) ── */
+function pick(side, c, { setInput = false, quiet = false } = {}) {
+  if (setInput) $(`input-${side}`).value = c.name;
+  closeDrop(side);
+  if (state[side] && state[side].slug === c.slug) return;
+  if (!quiet) clearResult();
+  state[side] = c;
+  renderCard(side, c);
+  updateCenter();
 }
 
 function renderCard(side, c) {
-  // Loading a new fighter cancels any in-progress resolution and hides its result.
-  document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
-  $("result").hidden = true;
-  $("again-buttons").hidden = true;
-
   $(`card-${side}`).hidden = false;
   $(`hint-${side}`).hidden = true;
-  $(`img-${side}`).src = `/api/portrait/${c.slug}`;
+  const img = $(`img-${side}`);
+  img.src = `/api/portrait/${c.slug}`;
+  img.alt = `Portrait of ${c.name}`;
   $(`name-${side}`).textContent = c.name;
   $(`meta-${side}`).textContent = `${c.species} · ${c.faction} · age ${fmtAge(c.age)}`;
   const akas = (c.aliases || "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 4);
   $(`akas-${side}`).textContent = akas.length ? `aka ${akas.join(" · ")}` : "";
   $(`blurb-${side}`).textContent = c.blurb;
-  const lifeFrac = Math.min(1, c.age / c.max_age);
-  const raw = ["weapon", "strength", "experience", "mental", "agility"].reduce((sum, k) => sum + c[k] * WEIGHTS[k], 0);
-  const vigour = Math.max(0, Math.min(100, Math.round((c.power / raw) * 100))); // how much of their stats the years leave them
-  const stats = [
-    ["Weapon", c.weapon, WEIGHTS.weapon, "str"],
-    ["Strength", c.strength, WEIGHTS.strength, "str"],
-    ["Experience", c.experience, WEIGHTS.experience, "str"],
-    ["Mental", c.mental, WEIGHTS.mental, "str"],
-    ["Agility", c.agility, WEIGHTS.agility, "str"],
-    ["Vigour", vigour, null, "lifeline"],
-    ["Power", Math.round(c.power), null, "power"],
-  ];
-  const box = $(`stats-${side}`);
-  box.innerHTML = "";
-  for (const [label, val, weight, cls] of stats) {
-    const row = document.createElement("div");
-    row.className = `stat ${cls}`;
-    const labelHtml = weight != null ? `${label} <span class="wt">×${weight.toFixed(2)}</span>` : label;
-    row.innerHTML = `<span class="label">${labelHtml}</span><span class="bar"><span class="fill"></span></span><span class="val">${val}${cls === "lifeline" ? "%" : ""}</span>`;
-    box.appendChild(row);
-    requestAnimationFrame(() => setTimeout(() => (row.querySelector(".fill").style.width = `${Math.min(100, val)}%`), 30));
-  }
+  $(`power-${side}`).textContent = `⚡ ${c.power}`;
 }
 
 function fmtAge(age) {
@@ -116,148 +230,220 @@ function clearSide(side) {
   state[side] = null;
   $(`card-${side}`).hidden = true;
   $(`hint-${side}`).hidden = false;
-  $(`crown-${side}`).parentElement.parentElement.classList.remove("victorious", "defeated");
+  $(`badge-${side}`).hidden = true;
+  $(`card-${side}`).classList.remove("victorious", "defeated");
+  clearResult();
+  updateCenter();
+}
+
+/* ── The tale of the tape ── */
+const rawOf = (c) =>
+  c.strength * WEIGHTS.strength + c.mental * WEIGHTS.mental + c.weapon * WEIGHTS.weapon +
+  c.agility * WEIGHTS.agility + c.experience * WEIGHTS.experience;
+const vigourOf = (c) => { const raw = rawOf(c); return raw > 0 ? Math.max(0, Math.min(100, Math.round((c.power / raw) * 100))) : 0; };
+
+const TAPE = [
+  { key: "power", label: "Power", get: (c) => c.power, fmt: (v) => v.toFixed(1), isPower: true },
+  { key: "weapon", label: "Weapon", weight: "weapon", get: (c) => c.weapon },
+  { key: "strength", label: "Strength", weight: "strength", get: (c) => c.strength },
+  { key: "experience", label: "Experience", weight: "experience", get: (c) => c.experience },
+  { key: "mental", label: "Mental", weight: "mental", get: (c) => c.mental },
+  { key: "agility", label: "Agility", weight: "agility", get: (c) => c.agility },
+  { key: "vigour", label: "Vigour", get: vigourOf, fmt: (v) => `${Math.round(v)}` },
+];
+
+function updateCenter() {
+  const both = !!(state.a && state.b);
+  $("tape").hidden = !both;
+  $("tape-label").hidden = !both;
   updateFightButton();
+  if (both) renderTape();
 }
 
-function updateFightButton() {
-  $("fight-btn").disabled = !(state.a && state.b) || state.resolving;
+function renderTape() {
+  const tape = $("tape");
+  tape.innerHTML = "";
+  for (const row of TAPE) {
+    const va = row.get(state.a), vb = row.get(state.b);
+    const div = document.createElement("div");
+    div.className = "tape-row" + (row.isPower ? " is-power" : "");
+    div.dataset.key = row.key;
+    const wt = row.weight ? `<span class="wt">×${WEIGHTS[row.weight].toFixed(2)}</span>` : "";
+    const fmt = row.fmt ?? ((v) => Math.round(v));
+    div.innerHTML =
+      `<span class="tv left">${fmt(va)}</span>` +
+      `<span class="tbar left"><span class="tfill"></span></span>` +
+      `<span class="tlabel">${row.label}${wt}</span>` +
+      `<span class="tbar right"><span class="tfill"></span></span>` +
+      `<span class="tv right">${fmt(vb)}</span>`;
+    tape.appendChild(div);
+    const wl = div.querySelector(".tbar.left .tfill").style;
+    const wr = div.querySelector(".tbar.right .tfill").style;
+    requestAnimationFrame(() => setTimeout(() => {
+      wl.width = `${Math.min(100, va)}%`;
+      wr.width = `${Math.min(100, vb)}%`;
+    }, 20));
+  }
 }
 
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+function markTapeLeads() {
+  for (const div of $("tape").querySelectorAll(".tape-row")) {
+    const row = TAPE.find((r) => r.key === div.dataset.key);
+    const va = row.get(state.a), vb = row.get(state.b);
+    div.classList.toggle("lead-a", va > vb);
+    div.classList.toggle("lead-b", vb > va);
+  }
 }
 
 /* ── Resolve a matchup ── */
-$("fight-btn").addEventListener("click", () => resolveMatchup());
-$("rematch-btn").addEventListener("click", () => resolveMatchup());
-$("new-btn").addEventListener("click", () => reset());
+function updateFightButton() {
+  const btn = $("fight-btn");
+  const both = !!(state.a && state.b);
+  const same = both && state.a.slug === state.b.slug;
+  btn.disabled = !both || same || state.resolving;
+  if (same) showError("Choose two different warriors — no warrior duels himself.");
+  else hideError();
+}
 
 async function resolveMatchup() {
   if (!state.a || !state.b || state.resolving) return;
   state.resolving = true;
   updateFightButton();
-  $("result").hidden = true;
-  $("again-buttons").hidden = true;
-  document.querySelectorAll(".card").forEach((c) => c.classList.remove("victorious", "defeated"));
-  document.querySelectorAll(".crown").forEach((c) => (c.style.transform = ""));
+  clearResult();
+  const btn = $("fight-btn");
+  btn.textContent = "Resolving…";
+  btn.classList.add("is-resolving");
 
-  const fightPromise = fetch("/api/fight", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ a: state.a.slug, b: state.b.slug }),
-  }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(rJsonError(r)))));
-
-  // The two warriors close to meet in the centre.
-  $("arena").classList.add("clash");
-  await wait(620);
-
-  // Impact.
-  $("arena").classList.add("shake");
-  $("flash").classList.add("on");
-  burstSparks();
-  setTimeout(() => $("flash").classList.remove("on"), 130);
-  await wait(430);
-  $("arena").classList.remove("shake");
-
-  // The verdict.
-  let result;
   try {
-    result = await fightPromise;
+    const [result] = await Promise.all([
+      fetch("/api/fight", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ a: state.a.slug, b: state.b.slug }),
+      }).then(async (r) => {
+        if (!r.ok) {
+          const e = await r.json().catch(() => null);
+          throw new Error((e && e.error) || `The duel could not be resolved (${r.status}).`);
+        }
+        return r.json();
+      }),
+      wait(REDUCED ? 0 : 700),
+    ]);
+    showVerdict(result);
   } catch (e) {
-    $("arena").classList.remove("clash");
-    alert(e.message || "Could not resolve the matchup.");
+    showError(e.message || "Could not resolve the matchup.");
+  } finally {
     state.resolving = false;
+    btn.textContent = "Resolve the duel";
+    btn.classList.remove("is-resolving");
     updateFightButton();
-    return;
   }
+}
 
+function showVerdict(result) {
   const winnerSide = state.a.slug === result.winner.slug ? "a" : "b";
   const loserSide = winnerSide === "a" ? "b" : "a";
 
-  $(`card-${winnerSide}`).classList.add("victorious");
-  $(`card-${loserSide}`).classList.add("defeated");
+  const wCard = $(`card-${winnerSide}`), lCard = $(`card-${loserSide}`);
+  wCard.classList.add("victorious");
+  lCard.classList.add("defeated");
+  const wBadge = $(`badge-${winnerSide}`), lBadge = $(`badge-${loserSide}`);
+  wBadge.textContent = "Victor";
+  wBadge.className = "badge win";
+  lBadge.textContent = "Vanquished";
+  lBadge.className = "badge loss";
+  wBadge.hidden = false;
+  lBadge.hidden = false;
 
-  const r = $("result");
-  r.hidden = false;
-  $("result-title").textContent = `${result.winner.name} prevails`;
-  $("result-subhead").textContent = `Effective power: ${result.winner.name} ${result.winner.power} to ${result.loser.name} ${result.loser.power}`;
-  $("result-why").textContent = result.why;
-  $("result-detail").textContent =
-    `⚡ ${result.winner.name} ${result.winner.power}  ·  ${result.loser.name} ${result.loser.power}  ·  margin ${Math.round((result.winner.power - result.loser.power) * 10) / 10}`;
+  markTapeLeads();
+
+  const wp = result.winner.power, lp = result.loser.power;
+  const gap = wp - lp;
+  const margin =
+    gap < 2 ? "A duel decided by a hair's breadth" :
+    gap < 5 ? "A narrow verdict" :
+    gap < 12 ? "A clear verdict" :
+    gap < 25 ? "A decisive victory" :
+    "No contest";
+
+  $("verdict-title").textContent = `${result.winner.name} prevails`;
+  $("verdict-scores").innerHTML =
+    `<span class="sw">${esc(result.winner.name)} ⚡${wp}</span><span class="sl">⚡${lp} ${esc(result.loser.name)}</span>`;
+  $("verdict-margin").textContent = `${margin} — margin ${(Math.round(gap * 10) / 10).toFixed(1)}.`;
+  $("verdict-why").textContent = result.why;
+  $("verdict").hidden = false;
   $("again-buttons").hidden = false;
 
-  await wait(1200);
-  $("arena").classList.remove("clash");
-  state.resolving = false;
-  updateFightButton();
+  // The power bar settles to the winner's share of total strength.
+  const wFill = $("vfill-w"), lFill = $("vfill-l");
+  wFill.style.width = lFill.style.width = "50%";
+  const wShare = (wp / (wp + lp)) * 100;
+  requestAnimationFrame(() => setTimeout(() => {
+    wFill.style.width = `${wShare}%`;
+    lFill.style.width = `${100 - wShare}%`;
+  }, 30));
+
   recordMatchup(result.winner.name, result.loser.name);
   loadHistory();
-  loadStats();
+  refreshFooter();
 }
 
-function rJsonError(r) {
-  return `Matchup failed (${r.status}).`;
+function clearResult() {
+  $("verdict").hidden = true;
+  $("again-buttons").hidden = true;
+  hideError();
+  document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
+  document.querySelectorAll(".badge").forEach((el) => (el.hidden = true));
+  $("tape").querySelectorAll(".tape-row").forEach((el) => el.classList.remove("lead-a", "lead-b"));
 }
+
+function showError(msg) { const el = $("arena-error"); el.textContent = msg; el.hidden = false; }
+function hideError() { $("arena-error").hidden = true; }
+
+/* ── Tools ── */
+$("fight-btn").addEventListener("click", resolveMatchup);
+$("rematch-btn").addEventListener("click", resolveMatchup);
+$("new-btn").addEventListener("click", reset);
+$("swap-btn").addEventListener("click", () => {
+  if (!state.a || !state.b) return;
+  [state.a, state.b] = [state.b, state.a];
+  $("input-a").value = state.a.name;
+  $("input-b").value = state.b.name;
+  clearResult();
+  renderCard("a", state.a);
+  renderCard("b", state.b);
+  updateCenter();
+});
+$("random-btn").addEventListener("click", () => {
+  if (!ROSTER || ROSTER.characters.length < 2) return;
+  clearResult();
+  let i = Math.floor(Math.random() * ROSTER.characters.length);
+  let j = Math.floor(Math.random() * (ROSTER.characters.length - 1));
+  if (j >= i) j++;
+  pick("a", ROSTER.characters[i], { setInput: true, quiet: true });
+  pick("b", ROSTER.characters[j], { setInput: true, quiet: true });
+});
 
 function reset() {
+  clearResult();
   for (const side of ["a", "b"]) {
     $(`input-${side}`).value = "";
-    clearSide(side);
+    state[side] = null;
+    $(`card-${side}`).hidden = true;
+    $(`hint-${side}`).hidden = false;
   }
-  $("arena").classList.remove("clash", "shake");
-  $("result").hidden = true;
-  $("again-buttons").hidden = true;
+  updateCenter();
+  $("input-a").focus();
 }
 
-/* ── Sparks (brief impact burst over the arena canvas) ── */
-function burstSparks() {
-  const canvas = $("sparks");
-  const arena = $("arena");
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = arena.clientWidth * dpr;
-  canvas.height = arena.clientHeight * dpr;
-  const ctx = canvas.getContext("2d");
-  ctx.scale(dpr, dpr);
-  const cx = arena.clientWidth / 2;
-  const cy = arena.clientHeight * 0.42;
-  const parts = [];
-  for (let i = 0; i < 46; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const speed = 3 + Math.random() * 9;
-    parts.push({
-      x: cx, y: cy,
-      vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed - 2,
-      life: 1, decay: 0.02 + Math.random() * 0.03,
-      size: 1.5 + Math.random() * 2.5,
-      color: Math.random() < 0.6 ? "#ffb347" : "#fff3d6",
-    });
-  }
-  const t0 = performance.now();
-  (function tick(now) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    let alive = false;
-    for (const p of parts) {
-      if (p.life <= 0) continue;
-      alive = true;
-      p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life -= p.decay;
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(p.x, p.y, p.size, p.size);
-    }
-    ctx.globalAlpha = 1;
-    if (alive && now - t0 < 900) requestAnimationFrame(tick);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  })(performance.now());
-}
-
-/* ── History & stats ──
-   On serverless (Vercel) the server can't record matchups, so they're kept in
-   this browser, keyed by winner/loser name. */
+/* ── History & footer ──
+   On serverless (Vercel, readonly roster) matchups live in this browser's
+   localStorage; on the Bun server the chronicle is authoritative. */
 const localMatches = () => {
   try { return JSON.parse(localStorage.getItem("matchups") || "[]"); } catch { return []; }
 };
 const recordMatchup = (winner, loser) => {
+  if (!ROSTER?.readonly) return; // the Bun server records it in the fights table
   const list = localMatches();
   list.unshift({ winner, loser, fought_at: new Date().toISOString().slice(0, 19).replace("T", " ") });
   localStorage.setItem("matchups", JSON.stringify(list.slice(0, 12)));
@@ -265,7 +451,9 @@ const recordMatchup = (winner, loser) => {
 
 async function loadHistory() {
   let list = [];
-  try { list = await (await fetch("/api/fights")).json(); } catch {}
+  if (ROSTER && !ROSTER.readonly) {
+    try { list = await (await fetch("/api/fights")).json(); } catch {}
+  }
   if (!Array.isArray(list) || !list.length) list = localMatches();
   const ul = $("history-list");
   if (!list.length) {
@@ -280,28 +468,23 @@ async function loadHistory() {
   }
 }
 
-async function loadStats() {
-  const s = await (await fetch("/api/stats")).json();
-  if (s.weights) WEIGHTS = s.weights;
-  const fights = s.fights + (s.readonly ? localMatches().length : 0);
-  $("roster-count").textContent = `${s.characters} warriors in the chronicle · ${fights} matchups resolved`;
+function setFooter() {
+  if (!ROSTER) return;
+  const fights = (ROSTER.fights_total ?? 0) + (ROSTER.readonly ? localMatches().length : 0);
+  $("roster-count").textContent = `${ROSTER.characters.length} warriors in the chronicle · ${fights} matchups resolved`;
+}
+async function refreshFooter() {
+  if (ROSTER && !ROSTER.readonly) {
+    try {
+      const s = await (await fetch("/api/stats")).json();
+      if (typeof s.fights === "number") ROSTER.fights_total = s.fights;
+    } catch {}
+  }
+  setFooter();
 }
 
-loadStats();
-loadHistory();
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
 
-// Guide handoff: /?a=slug (&b=slug) prefills fighters from the Guide.
-(async () => {
-  const params = new URLSearchParams(location.search);
-  for (const side of ["a", "b"]) {
-    const slug = params.get(side);
-    if (!slug) continue;
-    const c = await (await fetch(`/api/character/${slug}`)).json();
-    if (c && c.slug) {
-      $(`input-${side}`).value = c.name;
-      state[side] = c;
-      renderCard(side, c);
-      updateFightButton();
-    }
-  }
-})();
+boot();

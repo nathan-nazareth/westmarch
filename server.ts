@@ -51,13 +51,15 @@ function hashCode(s: string): number {
 }
 
 // ── Guide glue: DB-backed linker & relations (shared logic in src/) ──
-let linkifyFn: ((t: string) => string) | null = null;
-function linkify(text: string): string {
+// Link phrases use the RAW (properly capitalised) name and aliases — the
+// linker matches case-sensitively, so "Mithrandir" in text must be a phrase.
+let linkifyFn: ((t: string, selfSlug?: string) => string) | null = null;
+function linkify(text: string, selfSlug?: string): string {
   if (!linkifyFn) {
     const entities: { slug: string; kind: "character" | "place"; phrase: string }[] = [];
-    for (const c of db.query("SELECT slug, name, aliases_norm FROM characters").all() as any[]) {
+    for (const c of db.query("SELECT slug, name, aliases FROM characters").all() as any[]) {
       entities.push({ slug: c.slug, kind: "character", phrase: c.name });
-      for (const a of (c.aliases_norm || "").split(",")) {
+      for (const a of (c.aliases || "").split(",")) {
         const t = a.trim();
         if (t.length >= 6) entities.push({ slug: c.slug, kind: "character", phrase: t });
       }
@@ -67,7 +69,7 @@ function linkify(text: string): string {
     }
     linkifyFn = makeLinker(entities);
   }
-  return linkifyFn(text);
+  return linkifyFn(text, selfSlug);
 }
 
 const nameOf = (slug: string) =>
@@ -104,6 +106,47 @@ function portraitSVG(c: Char): string {
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8" } });
+
+// ── /api/roster: the whole arena in one ETag-cached payload ──
+// The client bootstraps from this single request (further session loads come
+// from sessionStorage) so every search, pick and stat render is instant.
+const rosterHash = (s: string): string => {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+};
+let rosterCache: { etag: string; body: string } | null = null;
+
+function rosterPayload(): { etag: string; body: string } {
+  const characters = (
+    db.query(`SELECT slug, name, aliases, species, faction, strength, mental, weapon, agility,
+                     experience, age, max_age, vigor, power, blurb FROM characters ORDER BY name_norm`)
+      .all() as any[]
+  ).map((c) => ({
+    slug: c.slug, name: c.name, aliases: c.aliases, species: c.species, faction: c.faction,
+    strength: c.strength, mental: c.mental, weapon: c.weapon, agility: c.agility,
+    experience: c.experience, age: c.age, maxAge: c.max_age, vigor: c.vigor,
+    power: c.power, blurb: c.blurb,
+  }));
+  const fights = db.query(`
+    SELECT w.name AS winner, l.name AS loser, f.fought_at
+    FROM fights f
+    JOIN characters w ON w.id = f.winner_id
+    JOIN characters l ON l.id = f.loser_id
+    ORDER BY f.id DESC LIMIT 8`).all();
+  const fightsTotal = (db.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n;
+  const body = JSON.stringify({
+    v: rosterHash(`${characters.length}:${fightsTotal}:${characters.map((c) => c.power).join(",")}`),
+    weights: WEIGHTS,
+    characters,
+    fights,
+    fights_total: fightsTotal,
+    readonly: false,
+  });
+  const etag = `"${rosterHash(body)}"`;
+  if (!rosterCache || rosterCache.etag !== etag) rosterCache = { etag, body };
+  return rosterCache;
+}
 
 // ── Fuzzy search scoring ──
 // Ranks each fighter's name/alias tokens against the query: exact > prefix >
@@ -153,6 +196,14 @@ Bun.serve({
 
     try {
       // ── API ──
+      if (path === "/api/roster") {
+        const { etag, body } = rosterPayload();
+        if (req.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers: { etag } });
+        return new Response(body, {
+          headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300", etag },
+        });
+      }
+
       if (path === "/api/search") {
         const raw = (url.searchParams.get("q") ?? "").trim();
         const qn = normalize(raw);
@@ -194,14 +245,14 @@ Bun.serve({
           const stem = normalize(f.replace(/\.[^.]+$/, "")).replace(/[^a-z0-9]+/g, "");
           if (variants.has(stem)) {
             served = new Response(Bun.file(join(IMAGES, f)), {
-              headers: { "content-type": IMG_MIME[extname(f).toLowerCase()] },
+              headers: { "content-type": IMG_MIME[extname(f).toLowerCase()], "cache-control": "public, max-age=86400" },
             });
             break;
           }
         }
         if (served) return served;
         return new Response(portraitSVG(c), {
-          headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "public, max-age=60" },
+          headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "public, max-age=86400" },
         });
       }
 
@@ -250,21 +301,22 @@ Bun.serve({
         const rest = path.slice("/api/guide/".length);
         if (rest.startsWith("character/")) {
           const slug = decodeURIComponent(rest.slice("character/".length));
-          const c = db.query("SELECT slug, name, species, faction, guide_desc, guide_deep, books FROM characters WHERE slug = ?").get(slug) as any;
+          const c = db.query("SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, books FROM characters WHERE slug = ?").get(slug) as any;
           if (!c) return json({ error: "Unknown character." }, 404);
           return json({
             slug: c.slug, name: c.name, species: c.species, faction: c.faction,
+            aliases: (c.aliases || "").split(",").map((a: string) => a.trim()).filter(Boolean),
             books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
-            desc_html: linkify(c.guide_desc || c.blurb),
-            deep_html: c.guide_deep ? linkify(c.guide_deep) : "",
+            desc_html: linkify(c.guide_desc || c.blurb, c.slug),
+            deep_html: c.guide_deep ? linkify(c.guide_deep, c.slug) : "",
             relations: relationsFor(c.slug),
           });
         }
         if (rest.startsWith("place/")) {
           const slug = decodeURIComponent(rest.slice("place/".length));
-          const p = db.query("SELECT slug, name, type, books, description, deep FROM places WHERE slug = ?").get(slug) as any;
+          const p = db.query("SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?").get(slug) as any;
           if (!p) return json({ error: "Unknown place." }, 404);
-          return json({ ...p, desc_html: linkify(p.description), deep_html: p.deep ? linkify(p.deep) : "", books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) });
+          return json({ ...p, desc_html: linkify(p.description, p.slug), deep_html: p.deep ? linkify(p.deep, p.slug) : "", books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) });
         }
         if (rest.startsWith("article/")) {
           const slug = decodeURIComponent(rest.slice("article/".length));
@@ -273,6 +325,14 @@ Bun.serve({
           const html = linkify(a.body)
             .split(/\n\n+/).map((p: string) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");
           return json({ slug: a.slug, title: a.title, kicker: a.kicker, html });
+        }
+        if (rest === "index") {
+          // One call to build the contents page: every person, place, article.
+          return json({
+            characters: db.query("SELECT slug, name, species FROM characters ORDER BY name").all(),
+            places: db.query("SELECT slug, name, type, region FROM places ORDER BY name").all(),
+            articles: db.query("SELECT slug, title, kicker FROM articles ORDER BY id").all(),
+          });
         }
         if (rest.startsWith("search")) {
           const raw = (url.searchParams.get("q") ?? "").trim();

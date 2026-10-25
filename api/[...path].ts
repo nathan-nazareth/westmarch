@@ -19,7 +19,7 @@ import type { Vigor } from "../src/species.js";
 
 // ── cold-start singletons ──
 let db: any = null;
-let linkify: (t: string) => string;
+let linkify: (t: string, selfSlug?: string) => string;
 let portraitMap: Record<string, string> = {};
 let relRows: RelationRow[] = [];
 
@@ -45,9 +45,10 @@ function init() {
   if (!db) throw new Error("duels.db not found in deployment");
 
   const entities: { slug: string; kind: "character" | "place"; phrase: string }[] = [];
-  for (const c of db.prepare("SELECT slug, name, aliases_norm FROM characters").all() as any[]) {
+  // Raw (capitalised) names & aliases — the linker matches case-sensitively.
+  for (const c of db.prepare("SELECT slug, name, aliases FROM characters").all() as any[]) {
     entities.push({ slug: c.slug, kind: "character", phrase: c.name });
-    for (const a of (c.aliases_norm || "").split(",")) {
+    for (const a of (c.aliases || "").split(",")) {
       const t = a.trim();
       if (t.length >= 6) entities.push({ slug: c.slug, kind: "character", phrase: t });
     }
@@ -65,6 +66,34 @@ function init() {
 }
 
 const nameOf = (slug: string) => (db.prepare("SELECT name FROM characters WHERE slug = ?").get(slug) as any)?.name ?? null;
+
+// ── /api/roster: the whole arena in one ETag-cached payload ──
+// Read-only DB, so the payload is stable per deployment; the ETag is a
+// content hash and repeat visits revalidate for free (304).
+const rosterHash = (s: string): string => {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+};
+let rosterCache: { etag: string; body: string } | null = null;
+
+function rosterPayload(): { etag: string; body: string } {
+  if (rosterCache) return rosterCache;
+  const characters = (
+    db.prepare(`SELECT slug, name, aliases, species, faction, strength, mental, weapon, agility,
+                      experience, age, max_age, vigor, power, blurb FROM characters ORDER BY name_norm`)
+      .all() as any[]
+  ).map((c) => ({
+    slug: c.slug, name: c.name, aliases: c.aliases, species: c.species, faction: c.faction,
+    strength: c.strength, mental: c.mental, weapon: c.weapon, agility: c.agility,
+    experience: c.experience, age: c.age, maxAge: c.max_age, vigor: c.vigor,
+    power: c.power, blurb: c.blurb,
+  }));
+  const body = JSON.stringify({ v: rosterHash(`${characters.length}:${characters.map((c) => c.power).join(",")}`), weights: WEIGHTS, characters, fights: [], fights_total: 0, readonly: true });
+  const etag = `"${rosterHash(body)}"`;
+  rosterCache = { etag, body };
+  return rosterCache;
+}
 
 const IMG_MIME: Record<string, string> = {
   ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
@@ -122,6 +151,15 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
 
     const json = (data: unknown, status = 200) => res.status(status).json(data);
 
+    if (path === "/api/roster") {
+      const { etag, body } = rosterPayload();
+      if (req.headers["if-none-match"] === etag) { res.setHeader("etag", etag); return res.status(304).end(); }
+      res.setHeader("content-type", "application/json; charset=utf-8");
+      res.setHeader("cache-control", "public, max-age=300");
+      res.setHeader("etag", etag);
+      return res.end(body);
+    }
+
     if (path === "/api/search") {
       const nq = normalize((url.searchParams.get("q") ?? "").trim());
       if (!nq) return json([]);
@@ -145,7 +183,7 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
       const file = portraitMap[slug];
       if (file) return res.redirect(308, `/images/${encodeURIComponent(file)}`);
       res.setHeader("content-type", "image/svg+xml; charset=utf-8");
-      res.setHeader("cache-control", "public, max-age=60");
+      res.setHeader("cache-control", "public, max-age=86400");
       return res.end(portraitSVG(c));
     }
 
@@ -173,22 +211,23 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
     if (path.startsWith("/api/guide/")) {
       const rest = path.slice("/api/guide/".length);
       if (rest.startsWith("character/")) {
-        const c = db.prepare("SELECT slug, name, species, faction, guide_desc, guide_deep, blurb, books FROM characters WHERE slug = ?")
+        const c = db.prepare("SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, books FROM characters WHERE slug = ?")
           .get(decodeURIComponent(rest.slice("character/".length))) as any;
         if (!c) return json({ error: "Unknown character." }, 404);
         return json({
           slug: c.slug, name: c.name, species: c.species, faction: c.faction,
+          aliases: (c.aliases || "").split(",").map((a: string) => a.trim()).filter(Boolean),
           books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
-          desc_html: linkify(c.guide_desc || c.blurb),
-          deep_html: c.guide_deep ? linkify(c.guide_deep) : "",
+          desc_html: linkify(c.guide_desc || c.blurb, c.slug),
+          deep_html: c.guide_deep ? linkify(c.guide_deep, c.slug) : "",
           relations: relationsForRows(c.slug, relRows, nameOf),
         });
       }
       if (rest.startsWith("place/")) {
-        const p = db.prepare("SELECT slug, name, type, books, description, deep FROM places WHERE slug = ?")
+        const p = db.prepare("SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?")
           .get(decodeURIComponent(rest.slice("place/".length))) as any;
         if (!p) return json({ error: "Unknown place." }, 404);
-        return json({ ...p, desc_html: linkify(p.description), deep_html: p.deep ? linkify(p.deep) : "",
+        return json({ ...p, desc_html: linkify(p.description, p.slug), deep_html: p.deep ? linkify(p.deep, p.slug) : "",
           books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) });
       }
       if (rest.startsWith("article/")) {
@@ -198,6 +237,14 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
         const html = linkify(a.body)
           .split(/\n\n+/).map((p: string) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");
         return json({ slug: a.slug, title: a.title, kicker: a.kicker, html });
+      }
+      if (rest === "index") {
+        // One call to build the contents page: every person, place, article.
+        return json({
+          characters: db.prepare("SELECT slug, name, species FROM characters ORDER BY name").all(),
+          places: db.prepare("SELECT slug, name, type, region FROM places ORDER BY name").all(),
+          articles: db.prepare("SELECT slug, title, kicker FROM articles ORDER BY id").all(),
+        });
       }
       if (rest.startsWith("search")) {
         const nq = normalize((url.searchParams.get("q") ?? "").trim());
