@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/[...path]" },
     { "source": "/guide", "destination": "/guide.html" },
     { "source": "/guide/:path*", "destination": "/guide.html" }
   ],
@@ -9,7 +10,7 @@
     "api/[...path].ts": {
       "memory": 512,
       "maxDuration": 10,
-      "includeFiles": ["db/duels.db", "data/images.json", "api/db/duels.db"]
+      "includeFiles": "{db/duels.db,data/images.json,api/db/duels.db}"
     }
   },
   "buildCommand": "node scripts/prepare-vercel.mjs"

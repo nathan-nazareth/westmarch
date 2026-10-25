@@ -1,8 +1,9 @@
 # Westmarch
 
-Type in two fighters, hit **FIGHT**, and watch one of them vanish in smoke.
-235 Middle-earth warriors (LOTR / The Hobbit / The Silmarillion) live in a
-SQLite database with combat stats and species-aware aging.
+Enter two Middle-earth fighters, click **Resolve**, and see who prevails — a
+fair, deterministic verdict every time. 235 warriors (The Silmarillion, The
+Hobbit, the LOTR trilogy) live in a SQLite database with combat stats and
+species-aware aging.
 
 ## Quick start
 
@@ -68,9 +69,9 @@ explanation of *why* they won, comparing the two fighters' actual numbers.
   then decline. Númenóreans simply have far longer lifespans (500) than
   common Men (90), so their peak lasts decades longer.
 
-When you click FIGHT, the fighter with the higher effective power wins —
-every time, no luck involved. Every duel is recorded in the `fights` table
-and shown in "Recent Duels".
+Click **Resolve**, and the fighter with the higher effective power wins — every
+time, no luck involved. Each matchup is recorded and shown in "Recent
+Matchups".
 
 ## API
 
@@ -79,9 +80,9 @@ and shown in "Recent Duels".
 | `GET /api/search?q=gan` | Search fighters by name or alias (diacritic-insensitive) |
 | `GET /api/character/:slug` | Full stat block for one fighter |
 | `GET /api/portrait/:slug` | Real picture from `images/` or generated placeholder |
-| `POST /api/fight {a, b}` | Resolve a duel and record it |
-| `GET /api/fights` | Last 8 duels |
-| `GET /api/stats` | Roster & duel counts |
+| `POST /api/fight {a, b}` | Resolve a matchup and record the result |
+| `GET /api/fights` | Last 8 matchups |
+| `GET /api/stats` | Roster & matchup counts |
 
 ## Notes
 

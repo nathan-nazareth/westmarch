@@ -7,3 +7,5 @@ db/*.db-wal
 
 # Build artifacts (Vercel ships only db/duels.db; seed checkpoints WAL into it)
 api/db/
+.vercel
+.env*.local

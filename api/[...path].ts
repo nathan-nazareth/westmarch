@@ -6,12 +6,16 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { resolveFight, WEIGHTS } from "../src/combat";
-import { normalize } from "../src/species";
-import { scoreMatch } from "../src/matcher";
-import { makeLinker, BOOK_NAMES } from "../src/linker";
-import { relationsFor as relationsForRows, type RelationRow } from "../src/relations";
-import type { Vigor } from "../src/species";
+import { fileURLToPath } from "node:url";
+// ESM (the emitted function has "type": "module") has no __dirname, so derive
+// it from the module URL. On Vercel this resolves to <func>/api.
+const __dirname = fileURLToPath(new URL(".", import.meta.url));
+import { resolveFight, WEIGHTS } from "../src/combat.js";
+import { normalize } from "../src/species.js";
+import { scoreMatch } from "../src/matcher.js";
+import { makeLinker, BOOK_NAMES } from "../src/linker.js";
+import { relationsFor as relationsForRows, type RelationRow } from "../src/relations.js";
+import type { Vigor } from "../src/species.js";
 
 // ── cold-start singletons ──
 let db: any = null;
@@ -25,10 +29,13 @@ function init() {
   // runs from a read-only mount, so the DB must be in DELETE (rollback
   // journal) mode — WAL needs write access to the directory. We prefer the
   // bundled copy at api/db/duels.db (placed there by scripts/prepare-vercel.mjs).
+  // process.cwd() is the function root on Vercel (<func>/), where the
+  // includeFiles land: api/db, db, and data are all siblings of api/.
   for (const p of [
+    join(process.cwd(), "db", "duels.db"),
+    join(process.cwd(), "api", "db", "duels.db"),
     join(__dirname, "db", "duels.db"),
     join(__dirname, "..", "db", "duels.db"),
-    join(process.cwd(), "db", "duels.db"),
   ]) {
     if (existsSync(p)) {
       db = new DatabaseSync(p, { readOnly: true });
