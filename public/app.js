@@ -4,7 +4,7 @@
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const state = { a: null, b: null, animating: false };
+const state = { a: null, b: null, resolving: false };
 let WEIGHTS = { weapon: 0.24, strength: 0.21, experience: 0.2, mental: 0.19, agility: 0.16 }; // refreshed from /api/stats
 
 /* ── Search & autocomplete ──
@@ -56,8 +56,8 @@ for (const side of ["a", "b"]) {
 function pick(side, c, opts = {}) {
   if (!opts.auto) $(`input-${side}`).value = c.name; // canonicalize only on explicit pick
   $(`drop-${side}`).innerHTML = "";
-  if (state[side] && state[side].slug === c.slug) return; // already shown — no flicker
-  if (opts.auto && pendingPick[side] !== searchTokens[side]) return; // a newer keystroke supersedes this
+  if (state[side] && state[side].slug === c.slug) return; // already loaded
+  if (opts.auto && pendingPick[side] !== searchTokens[side]) return; // superseded by newer keystrokes
   fetch(`/api/character/${c.slug}`)
     .then((r) => r.json())
     .then((full) => {
@@ -71,8 +71,7 @@ function pick(side, c, opts = {}) {
 }
 
 function renderCard(side, c) {
-  // A new fighter invalidates any previous result — auto-reset the arena
-  // so you can change names and immediately fight again.
+  // Loading a new fighter cancels any in-progress resolution and hides its result.
   document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
   $("result").hidden = true;
   $("again-buttons").hidden = true;
@@ -89,13 +88,13 @@ function renderCard(side, c) {
   const raw = ["weapon", "strength", "experience", "mental", "agility"].reduce((sum, k) => sum + c[k] * WEIGHTS[k], 0);
   const vigour = Math.max(0, Math.min(100, Math.round((c.power / raw) * 100))); // how much of their stats the years leave them
   const stats = [
-    ["🗡️ Weapon", c.weapon, WEIGHTS.weapon, "str"],
-    ["💪 Strength", c.strength, WEIGHTS.strength, "str"],
-    ["⭐ Experience", c.experience, WEIGHTS.experience, "str"],
-    ["🧠 Mental", c.mental, WEIGHTS.mental, "str"],
-    ["🤸 Agility", c.agility, WEIGHTS.agility, "str"],
-    ["🌿 Vigour", vigour, null, "lifeline"],
-    ["⚡ Power", Math.round(c.power), null, "power"],
+    ["Weapon", c.weapon, WEIGHTS.weapon, "str"],
+    ["Strength", c.strength, WEIGHTS.strength, "str"],
+    ["Experience", c.experience, WEIGHTS.experience, "str"],
+    ["Mental", c.mental, WEIGHTS.mental, "str"],
+    ["Agility", c.agility, WEIGHTS.agility, "str"],
+    ["Vigour", vigour, null, "lifeline"],
+    ["Power", Math.round(c.power), null, "power"],
   ];
   const box = $(`stats-${side}`);
   box.innerHTML = "";
@@ -122,21 +121,21 @@ function clearSide(side) {
 }
 
 function updateFightButton() {
-  $("fight-btn").disabled = !(state.a && state.b) || state.animating;
+  $("fight-btn").disabled = !(state.a && state.b) || state.resolving;
 }
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 }
 
-/* ── The duel ── */
-$("fight-btn").addEventListener("click", () => duel());
-$("rematch-btn").addEventListener("click", () => duel());
+/* ── Resolve a matchup ── */
+$("fight-btn").addEventListener("click", () => resolveMatchup());
+$("rematch-btn").addEventListener("click", () => resolveMatchup());
 $("new-btn").addEventListener("click", () => reset());
 
-async function duel() {
-  if (!state.a || !state.b || state.animating) return;
-  state.animating = true;
+async function resolveMatchup() {
+  if (!state.a || !state.b || state.resolving) return;
+  state.resolving = true;
   updateFightButton();
   $("result").hidden = true;
   $("again-buttons").hidden = true;
@@ -149,11 +148,11 @@ async function duel() {
     body: JSON.stringify({ a: state.a.slug, b: state.b.slug }),
   }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(rJsonError(r)))));
 
-  // 1. Charge!
+  // The two warriors close to meet in the centre.
   $("arena").classList.add("clash");
   await wait(620);
 
-  // 2. Impact!
+  // Impact.
   $("arena").classList.add("shake");
   $("flash").classList.add("on");
   burstSparks();
@@ -161,14 +160,14 @@ async function duel() {
   await wait(430);
   $("arena").classList.remove("shake");
 
-  // 3. The result
+  // The verdict.
   let result;
   try {
     result = await fightPromise;
   } catch (e) {
     $("arena").classList.remove("clash");
-    alert(e.message || "The duel failed.");
-    state.animating = false;
+    alert(e.message || "Could not resolve the matchup.");
+    state.resolving = false;
     updateFightButton();
     return;
   }
@@ -181,23 +180,24 @@ async function duel() {
 
   const r = $("result");
   r.hidden = false;
-  $("result-title").textContent = `🏆 ${result.winner.name} is victorious!`;
+  $("result-title").textContent = `${result.winner.name} prevails`;
+  $("result-subhead").textContent = `Effective power: ${result.winner.name} ${result.winner.power} to ${result.loser.name} ${result.loser.power}`;
   $("result-why").textContent = result.why;
   $("result-detail").textContent =
-    `⚡ ${result.winner.name} ${result.winner.power}  ·  ${result.loser.name} ${result.loser.power}  ·  decided by ${Math.round((result.winner.power - result.loser.power) * 10) / 10}`;
+    `⚡ ${result.winner.name} ${result.winner.power}  ·  ${result.loser.name} ${result.loser.power}  ·  margin ${Math.round((result.winner.power - result.loser.power) * 10) / 10}`;
   $("again-buttons").hidden = false;
 
   await wait(1200);
   $("arena").classList.remove("clash");
-  state.animating = false;
+  state.resolving = false;
   updateFightButton();
-  saveLocalFight(result.winner.name, result.loser.name);
+  recordMatchup(result.winner.name, result.loser.name);
   loadHistory();
   loadStats();
 }
 
 function rJsonError(r) {
-  return `Duel failed (${r.status}).`;
+  return `Matchup failed (${r.status}).`;
 }
 
 function reset() {
@@ -210,7 +210,7 @@ function reset() {
   $("again-buttons").hidden = true;
 }
 
-/* ── Sparks (impact burst on the arena canvas) ── */
+/* ── Sparks (brief impact burst over the arena canvas) ── */
 function burstSparks() {
   const canvas = $("sparks");
   const arena = $("arena");
@@ -251,32 +251,31 @@ function burstSparks() {
   })(performance.now());
 }
 
-/* ── History & stats ── */
 /* ── History & stats ──
-   On serverless (Vercel) the server can't record duels, so history also
-   lives in this browser. Server history wins when present. */
-const localFights = () => {
-  try { return JSON.parse(localStorage.getItem("duels-history") || "[]"); } catch { return []; }
+   On serverless (Vercel) the server can't record matchups, so they're kept in
+   this browser, keyed by winner/loser name. */
+const localMatches = () => {
+  try { return JSON.parse(localStorage.getItem("matchups") || "[]"); } catch { return []; }
 };
-const saveLocalFight = (winner, loser) => {
-  const list = localFights();
+const recordMatchup = (winner, loser) => {
+  const list = localMatches();
   list.unshift({ winner, loser, fought_at: new Date().toISOString().slice(0, 19).replace("T", " ") });
-  localStorage.setItem("duels-history", JSON.stringify(list.slice(0, 12)));
+  localStorage.setItem("matchups", JSON.stringify(list.slice(0, 12)));
 };
 
 async function loadHistory() {
   let list = [];
   try { list = await (await fetch("/api/fights")).json(); } catch {}
-  if (!Array.isArray(list) || !list.length) list = localFights();
+  if (!Array.isArray(list) || !list.length) list = localMatches();
   const ul = $("history-list");
   if (!list.length) {
-    ul.innerHTML = '<li class="quiet">None yet. The chronicle awaits.</li>';
+    ul.innerHTML = '<li class="quiet">No matchups yet. The chronicle awaits.</li>';
     return;
   }
   ul.innerHTML = "";
   for (const f of list) {
     const li = document.createElement("li");
-    li.innerHTML = `<span><span class="w">${esc(f.winner)}</span> defeated <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span>`;
+    li.innerHTML = `<span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span>`;
     ul.appendChild(li);
   }
 }
@@ -284,8 +283,8 @@ async function loadHistory() {
 async function loadStats() {
   const s = await (await fetch("/api/stats")).json();
   if (s.weights) WEIGHTS = s.weights;
-  const fights = s.fights + (s.readonly ? localFights().length : 0);
-  $("roster-count").textContent = `${s.characters} warriors in the chronicle · ${fights} settled arguments`;
+  const fights = s.fights + (s.readonly ? localMatches().length : 0);
+  $("roster-count").textContent = `${s.characters} warriors in the chronicle · ${fights} matchups resolved`;
 }
 
 loadStats();
