@@ -9,7 +9,7 @@ import { SPECIES, normalize, slugify } from "./species.js";
 import { powerScore } from "./combat.js";
 import type { Vigor } from "./species.js";
 
-export function seedDatabase(force: boolean) {
+export async function seedDatabase(force: boolean) {
   if (force) {
     db.exec("DROP TABLE IF EXISTS fights");
     db.exec("DROP TABLE IF EXISTS characters");
@@ -108,11 +108,32 @@ export function seedDatabase(force: boolean) {
 
   // Checkpoint WAL frames into the main db file so the committed artifact is
   // self-contained (Vercel ships only db/duels.db, not the *-wal/*-shm).
-  db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
   // Switch to the rollback journal (DELETE) mode: Vercel's serverless runtime
   // mounts the deployment read-only, so the DB can't create -wal/-shm files.
   // DELETE mode is the only mode that opens cleanly from a read-only path.
-  db.exec("PRAGMA journal_mode = DELETE;");
+  // Both steps need exclusive access — a running dev server (or any other
+  // open connection) makes them fail with SQLITE_BUSY, so retry briefly and
+  // then fail LOUDLY: silently leaving db/duels.db in WAL mode gets committed
+  // and breaks the Vercel build (prepare-vercel.mjs) for everyone downstream.
+  let sealed = false;
+  for (let attempt = 1; attempt <= 5 && !sealed; attempt++) {
+    try {
+      db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+      db.exec("PRAGMA journal_mode = DELETE;");
+      sealed = true;
+    } catch (err) {
+      if (attempt === 5) {
+        console.error(
+          "\n⚠️  Could not seal db/duels.db (database is locked): " + err.message + "\n" +
+          "   Another process holds the database open (stop dev servers: `pkill -f 'bun server.ts'`)\n" +
+          "   and re-run `bun run seed`. DO NOT commit db/duels.db in this state —\n" +
+          "   a WAL-mode or un-checkpointed database breaks the Vercel build.\n"
+        );
+        process.exit(1);
+      }
+      await new Promise((r) => setTimeout(r, 300 * attempt));
+    }
+  }
 
   console.log(`⚔️  Seeded ${n} warriors into db/duels.db`);
   const top = db.query("SELECT name, power FROM characters ORDER BY power DESC LIMIT 12").all() as any[];
@@ -122,7 +143,7 @@ export function seedDatabase(force: boolean) {
 
 // `bun run seed` rebuilds the database from scratch.
 if (import.meta.main) {
-  seedDatabase(true);
+  await seedDatabase(true);
   // Keep the portrait manifest in sync with the freshly-seeded roster.
   const { spawnSync } = await import("node:child_process");
   const r = spawnSync("node", ["scripts/gen-manifest.mjs"], { stdio: "inherit", cwd: import.meta.dir + "/.." });

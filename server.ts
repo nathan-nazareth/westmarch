@@ -10,7 +10,7 @@ import { PLACE_LINK_ALIASES } from "./src/guide-world.js";
 import { relationsFor as relationsForRows, type RelationRow } from "./src/relations.js";
 import type { Vigor } from "./src/species.js";
 
-ensureSeeded();
+await ensureSeeded();
 
 const PORT = Number(process.env.PORT ?? 3000);
 const ROOT = import.meta.dir;

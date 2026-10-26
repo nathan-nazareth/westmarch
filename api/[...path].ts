@@ -31,14 +31,14 @@ function init() {
   if (db) return;
   // Look in several locations for the pre-seeded DB. On Vercel the function
   // runs from a read-only mount, so the DB must be in DELETE (rollback
-  // journal) mode — WAL needs write access to the directory. We prefer the
-  // bundled copy at api/db/duels.db (placed there by scripts/prepare-vercel.mjs).
-  // process.cwd() is the function root on Vercel (<func>/), where the
-  // includeFiles land: api/db, db, and data are all siblings of api/.
+  // journal) mode — WAL needs write access to the directory. We PREFER the
+  // build-verified snapshot at api/db/duels.db (scripts/prepare-vercel.mjs
+  // seals it with VACUUM INTO); the repo's db/duels.db is only a fallback,
+  // since a dev server may have committed it in WAL mode.
   for (const p of [
-    join(process.cwd(), "db", "duels.db"),
     join(process.cwd(), "api", "db", "duels.db"),
     join(__dirname, "db", "duels.db"),
+    join(process.cwd(), "db", "duels.db"),
     join(__dirname, "..", "db", "duels.db"),
   ]) {
     if (!existsSync(p)) continue;
