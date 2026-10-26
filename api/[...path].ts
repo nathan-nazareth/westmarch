@@ -22,6 +22,9 @@ let db: any = null;
 let linkify: (t: string) => string;
 let portraitMap: Record<string, string> = {};
 let relRows: RelationRow[] = [];
+// In-memory cache for generated SVG portraits (Vercel is single-process per
+// instance, so a warm instance serves these in O(1) — no DB hit, re-render).
+const svgCache = new Map<string, string>();
 
 function init() {
   if (db) return;
@@ -144,9 +147,17 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
       if (!c) return res.status(404).end("Not found");
       const file = portraitMap[slug];
       if (file) return res.redirect(308, `/images/${encodeURIComponent(file)}`);
+      // Serve cached SVG if we already rendered this one this instance.
+      if (svgCache.has(slug)) {
+        res.setHeader("content-type", "image/svg+xml; charset=utf-8");
+        res.setHeader("cache-control", "public, max-age=31536000"); // cached forever: slug+seed are stable
+        return res.end(svgCache.get(slug));
+      }
+      const svg = portraitSVG(c);
+      svgCache.set(slug, svg);
       res.setHeader("content-type", "image/svg+xml; charset=utf-8");
       res.setHeader("cache-control", "public, max-age=60");
-      return res.end(portraitSVG(c));
+      return res.end(svg);
     }
 
     if (path === "/api/fight" && req.method === "POST") {
