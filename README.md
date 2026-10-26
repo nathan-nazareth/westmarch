@@ -108,4 +108,9 @@ places of the books, for newcomers and Tolkien experts alike.
 
 - Ages are best canon estimates where the books give them and reasonable
   approximations elsewhere.
+- Run `bun run test` for the unit suite (matcher, combat, linker, place join,
+  canon-duel integrity) — `bun run lore` remains the canon contract (59 checks),
+  and `bun run guide:qa` scans the guide content itself.
+- When the books record an actual duel between the two picks, the verdict
+  quotes it — tagged with the book it comes from.
 - Reset the database any time with `bun run seed`.
