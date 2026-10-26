@@ -69,6 +69,12 @@ export const LORE_CHECKS: LoreCheck[] = [
   ["smaug", "bard-the-bowman", ">", "It took the Black Arrow and a bare patch"],
   ["smaug", "girion", ">", "Girion's arrows bounced off"],
 
+  // ── Attested single combats (canon-duel feature) ──
+  ["gothmog", "fingon", ">", "Gothmog's axe came through the fire at the Nirnaeth"],
+  ["azog", "nain", ">", "Azog slew Náin at Azanulbizar"],
+  ["glaurung", "azaghal", ">", "Azaghâl wounded him; the Worm left the field"],
+  ["tom-bombadil", "barrow-wight", ">", "He only had to sing"],
+
   // ── Spiders, beasts & hobbitry ──
   ["shelob", "samwise-gamgee", ">", "Sam's sting drove her off, but she favored no one"],
   ["shelob", "gollum", ">", "Gollum worshipped her and feared her"],

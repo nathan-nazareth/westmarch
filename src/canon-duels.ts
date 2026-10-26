@@ -1,0 +1,146 @@
+// DRAFT — canon duel notes (src/canon-duels.ts at execution)
+// Key: "slug-a|slug-b" (alphabetical by convention; lookup tries both orders).
+// RULES: books only (Silm/h/l appendices/Letters). No movie "facts".
+// Conservative phrasing — no invented quotes. Where the chronicle's power
+// order differs from the book's outcome, the note says so honestly.
+
+export interface CanonDuel { note: string; src: "h" | "l" | "s" }
+
+export const CANON_DUELS: Record<string, CanonDuel> = {
+  "gandalf|durins-bane": {
+    note: "Gandalf broke the Bridge of Khazad-dûm, and the Balrog's whip dragged him down with it. On the peak of Zirakzigil he threw the Balrog down in its ruin — then died of the winning, and came back.",
+    src: "l",
+  },
+  "eowyn|witch-king-of-angmar": {
+    note: "At the Pelennor she was no man, and Merry's barrow-blade had already broken the spell that knit the Captain's unseen sinews to his will. The chronicle scores him the stronger — and agrees she did not do it alone.",
+    src: "l",
+  },
+  "gandalf|witch-king-of-angmar": {
+    note: "They faced each other across the broken gate of Minas Tirith as the cock crowed and the horns of Rohan came — the duel the book never finishes.",
+    src: "l",
+  },
+  "turin|glaurung": {
+    note: "Gurthang found the Worm's soft belly as the Worm lay in the ravine of Cabed-en-Aras — and Glaurung's dying eyes did more harm than all his fire.",
+    src: "s",
+  },
+  "fingolfin|morgoth": {
+    note: "Seven wounds Fingolfin gave him before Grond the Hammer of the Underworld came down at the last. Morgoth limped from that duel ever after, and Thorondor scarred his face rescuing the body.",
+    src: "s",
+  },
+  "feanor|gothmog": {
+    note: "At Eithel Sirion he fought alone against a host of Balrogs until Gothmog, their captain, smote him down. The chronicle scores him the mightiest of the Noldor — but no one stands alone against a host.",
+    src: "s",
+  },
+  "fingon|gothmog": {
+    note: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames — and the High King of the Noldor fell there.",
+    src: "s",
+  },
+  "ecthelion|gothmog": {
+    note: "Gondolin's last great duel: wounded, Ecthelion drove his spiked helm into the Balrog's breast and held him — and both drowned in the King's fountain.",
+    src: "s",
+  },
+  "draugluin|huan": {
+    note: "First and lord of the werewolves, and he fled the hound to die at Sauron's feet.",
+    src: "s",
+  },
+  "carcharoth|huan": {
+    note: "The Red Maw had a Silmaril burning in his belly and madness driving him on. Huan met him at the gates of Angband, and both died of that fight — as the Valar had long decreed.",
+    src: "s",
+  },
+  "huan|sauron": {
+    note: "Sauron came out himself in the greatest wolf-shape, and Huan held him by the throat until he yielded the tower itself. The chronicle scores the Maia's might; the book records the hound's grip.",
+    src: "s",
+  },
+  "luthien|sauron": {
+    note: "Wolves went out to take her, one after another, and did not come back. When Sauron himself took shape to meet them, he met Huan's grip; the pits opened, and Beren came out of them.",
+    src: "s",
+  },
+  "luthien|morgoth": {
+    note: "She danced before Morgoth's throne until all Angband slept — Morgoth, who hated her, deepest of all — and down he slid from it. Then Beren cut a Silmaril from the Iron Crown. Armed might is not everything.",
+    src: "s",
+  },
+  "finrod-felagund|sauron": {
+    note: "In the pits of the isle they fought with songs of power, each straining to pierce the other's veil. Sauron took that contest — and Finrod paid for it with his life, buying Beren's way out.",
+    src: "s",
+  },
+  "beren|curufin": {
+    note: "Beren wrestled Curufin from the saddle and took Angrist from his belt — sparing his life, which the tale has never quite forgiven.",
+    src: "s",
+  },
+  "azaghal|glaurung": {
+    note: "The Dwarf-lord of Belegost ran his last at the Father of Dragons and stabbed him in the belly — so grievously that the Worm left the field. Azaghâl did not live to see it.",
+    src: "s",
+  },
+  "ancalagon|earendil": {
+    note: "Mightiest of dragon-kind, he came out of Angband's storms at the War of Wrath. Eärendil came against him out of the West in his shining ship, and cast him down — and Thangorodrim broke beneath his fall.",
+    src: "s",
+  },
+  "elendil|sauron": {
+    note: "With Gil-galad he overthrew Sauron on the slopes of Orodruin — and died of the winning. The chronicle scores the Dark Lord the stronger alone; it took two kings to bring him down.",
+    src: "l",
+  },
+  "gil-galad|sauron": {
+    note: "The last High King of the Eldar helped overthrow the Dark Lord — and died of it, burned by the very heat of Sauron's hand, spear Aeglos in his fist to the last.",
+    src: "l",
+  },
+  "isildur|sauron": {
+    note: "He only did the taking: the Ring came from a hand already overthrown, its owner beaten by the kings who died doing it.",
+    src: "l",
+  },
+  "azog|dain-ironfoot": {
+    note: "At Azanulbizar, before the East-gate of Moria, young Dáin hewed off Azog's head — payment for Thrór's.",
+    src: "l",
+  },
+  "azog|nain": {
+    note: "Azog slew Náin at that same gate — and before the day was out, Náin's son slew him.",
+    src: "l",
+  },
+  "beorn|bolg": {
+    note: "At the Battle of Five Armies the bear came down alone through the goblin lines, carried Thorin out of the press, and returned to crush Bolg in his arms.",
+    src: "h",
+  },
+  "bard-the-bowman|smaug": {
+    note: "The last of Girion's Black Arrows found the bare patch under the dragon's left breast that the thrush had told him of. He had one arrow left, and he did not miss.",
+    src: "h",
+  },
+  "samwise-gamgee|shelob": {
+    note: "No blade had ever touched her before. Sting and the Phial drove her off into the outer dark — and no more is told of her.",
+    src: "l",
+  },
+  "deagol|gollum": {
+    note: "Murder on the bank of the Anduin: Déagol found the Ring in the silt, and Sméagol wanted it. That was the beginning of all of it.",
+    src: "l",
+  },
+  "frodo-baggins|gollum": {
+    note: "At the Crack of Doom the Ring was taken by teeth, not by choice: Gollum won the finger and lost his footing, and went into the Fire with his Precious.",
+    src: "l",
+  },
+  "gimli|legolas": {
+    note: "Helm's Deep, the running count: forty-two to forty-one. The chronicle gives the elf the edge by a hair; the dwarf keeps the argument.",
+    src: "l",
+  },
+  "mountain-troll-of-gorgoroth|peregrin-took": {
+    note: "The last stroke of a halfling at the Black Gate: Pippin's sword found the great troll-chief, and the troll fell on him. But the tale was not done with him yet.",
+    src: "l",
+  },
+  "grima|saruman": {
+    note: "The fallen wizard, chief of the Five, undone at last by his own creature's knife at the door of Bag End. Power is not fate.",
+    src: "l",
+  },
+  "barrow-wight|tom-bombadil": {
+    note: "No duel at all. Tom sang, and the barrow was emptied, the wight gone wailing into the night. In his own country, the oldest one simply commands.",
+    src: "l",
+  },
+};
+
+/** The book-attested note for a pairing, if the books record one.
+ *  Order-independent both ways: keys are normalized to "a|b" (sorted) at
+ *  module load, so authoring order never matters. */
+const LOOKUP: Map<string, CanonDuel> = new Map(
+  Object.entries(CANON_DUELS).map(([k, v]) => [k.split("|").sort().join("|"), v] as const),
+);
+
+export function canonNote(a: string, b: string): CanonDuel | null {
+  if (!a || !b || a === b) return null;
+  return LOOKUP.get([a, b].sort().join("|")) ?? null;
+}
