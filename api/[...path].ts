@@ -14,6 +14,7 @@ import { resolveFight, WEIGHTS } from "../src/combat.js";
 import { normalize } from "../src/species.js";
 import { scoreMatch } from "../src/matcher.js";
 import { canonNote } from "../src/canon-duels.js";
+import { deliverRequest, mailtoLink, type RequestPayload } from "../src/request-mail.js";
 import { placeJoin, topNotables } from "../src/places.js";
 import { makeLinker, BOOK_NAMES } from "../src/linker.js";
 import { PLACE_LINK_ALIASES } from "../src/guide-world.js";
@@ -165,7 +166,7 @@ function portraitSVG(c: any): string {
 </svg>`;
 }
 
-export default function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     init();
     const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
@@ -242,6 +243,25 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     // ── Guide ──
+    // ── Reader addition requests (no DB on serverless: email or mailto) ──
+    if (path === "/api/request" && req.method === "POST") {
+      const body: Partial<RequestPayload> = typeof req.body === "object" && req.body ? req.body : JSON.parse(req.body || "{}");
+      const p: RequestPayload = {
+        kind: String(body.kind ?? "other").trim().slice(0, 20) || "other",
+        name: String(body.name ?? "").trim().replace(/\s+/g, " "),
+        meaning: String(body.meaning ?? "").trim(),
+        book: String(body.book ?? "").trim(),
+        email: String(body.email ?? "").trim(),
+      };
+      if (!p.name || p.name.length > 80) return json({ error: "A name of 1–80 letters, if you please." }, 400);
+      if (!p.meaning || p.meaning.length > 1200) return json({ error: "Say a little about it — up to 1200 letters." }, 400);
+      if (p.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) return json({ error: "That reply address doesn't look right." }, 400);
+      const how = await deliverRequest(p);
+      if (!how && !process.env.REQUEST_EMAIL)
+        return json({ error: "The post is not running yet — no email is configured on this deployment." }, 503);
+      return json({ ok: true, delivered: !!how, how, mailto: mailtoLink(p, process.env.REQUEST_EMAIL || "") }, 201);
+    }
+
     if (path.startsWith("/api/guide/")) {
       res.setHeader("cache-control", "public, max-age=120, s-maxage=600, stale-while-revalidate=86400");
       const rest = path.slice("/api/guide/".length);

@@ -2,6 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "rewrites": [
+    { "source": "/", "destination": "/guide.html" },
+    { "source": "/arena", "destination": "/arena.html" },
     { "source": "/api/:path*", "destination": "/api/[...path]" },
     { "source": "/guide", "destination": "/guide.html" },
     { "source": "/guide/:path*", "destination": "/guide.html" }

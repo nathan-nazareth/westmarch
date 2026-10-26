@@ -9,6 +9,7 @@ import { canonNote } from "./src/canon-duels.js";
 import { placeJoin, topNotables } from "./src/places.js";
 import { makeLinker, BOOK_NAMES } from "./src/linker.js";
 import { PLACE_LINK_ALIASES } from "./src/guide-world.js";
+import { deliverRequest, mailtoLink, type RequestPayload } from "./src/request-mail.js";
 import { relationsFor as relationsForRows, type RelationRow } from "./src/relations.js";
 import type { Vigor } from "./src/species.js";
 
@@ -271,6 +272,26 @@ Bun.serve({
         return json({ characters: n, fights: f, weights: WEIGHTS });
       }
 
+      // ── Reader addition requests ──
+      if (path === "/api/request" && req.method === "POST") {
+        const body = (await req.json().catch(() => null)) as Partial<RequestPayload> | null;
+        const p: RequestPayload = {
+          kind: (body?.kind ?? "other").trim().slice(0, 20) || "other",
+          name: (body?.name ?? "").trim().replace(/\s+/g, " "),
+          meaning: (body?.meaning ?? "").trim(),
+          book: (body?.book ?? "").trim(),
+          email: (body?.email ?? "").trim(),
+        };
+        if (!p.name || p.name.length > 80) return json({ error: "A name of 1–80 letters, if you please." }, 400);
+        if (!p.meaning || p.meaning.length > 1200) return json({ error: "Say a little about it — up to 1200 letters." }, 400);
+        if (p.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) return json({ error: "That reply address doesn't look right." }, 400);
+        const how = await deliverRequest(p);
+        // The local book keeps a log of every request, sent or not.
+        db.query("INSERT INTO requests (kind, name, meaning, book, email, delivered) VALUES (?,?,?,?,?,?)")
+          .run(p.kind, p.name, p.meaning, p.book, p.email, how ?? "");
+        return json({ ok: true, delivered: !!how, how, mailto: mailtoLink(p, process.env.REQUEST_EMAIL || "") }, 201);
+      }
+
       if (path.startsWith("/api/guide/")) {
         const rest = path.slice("/api/guide/".length);
         if (rest.startsWith("character/")) {
@@ -367,7 +388,10 @@ Bun.serve({
         return new Response(Bun.file(join(PUBLIC, "guide.html")));
       }
       if (path.startsWith("/api/")) return json({ error: "Not found." }, 404);
-      const safe = path === "/" ? "/index.html" : path;
+      // The Red Book is the front door; the arena lives one door down.
+      if (path === "/") return new Response(Bun.file(join(PUBLIC, "guide.html")));
+      if (path === "/arena" || path === "/arena/") return new Response(Bun.file(join(PUBLIC, "arena.html")));
+      const safe = path;
       const file = join(PUBLIC, safe);
       if (file.startsWith(PUBLIC) && existsSync(file)) return new Response(Bun.file(file));
 

@@ -85,6 +85,18 @@ export function createSchema() {
     CREATE INDEX IF NOT EXISTS idx_dictionary_norm ON dictionary(word_norm);
   `);
   db.exec(`
+    CREATE TABLE IF NOT EXISTS requests (
+      id        INTEGER PRIMARY KEY AUTOINCREMENT,
+      kind      TEXT NOT NULL,
+      name      TEXT NOT NULL,
+      meaning   TEXT NOT NULL,
+      book      TEXT NOT NULL DEFAULT '',
+      email     TEXT NOT NULL DEFAULT '',
+      delivered TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+  `);
+  db.exec(`
     CREATE TABLE IF NOT EXISTS articles (
       id          INTEGER PRIMARY KEY AUTOINCREMENT,
       slug        TEXT NOT NULL UNIQUE,

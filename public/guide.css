@@ -310,3 +310,28 @@ body {
 .dict-add input:focus, .dict-add textarea:focus { outline: none; border-color: var(--rubric-soft); }
 .dict-add button { align-self: flex-start; cursor: pointer; }
 #dict-add-note { margin: 0; font-size: .85rem; min-height: 1.2em; }
+
+/* ── Request-an-addition page & search option ── */
+#search-drop .opt.request {
+  border-top: 1px dotted var(--paper-edge);
+  color: var(--blue-ink); font-style: italic; font-size: .88rem;
+}
+#search-drop .opt.request .sub { color: var(--blue-ink); font-style: italic; }
+#search-drop .opt.request:hover, #search-drop .opt.request.active { color: var(--blue-ink-hover); background: rgba(44,74,110,.08); }
+#search-drop .opt.request:hover .sub { color: var(--blue-ink-hover); }
+#search-drop .opt.request .kind { font-size: .8rem; }
+
+.request-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 66ch; margin: 0 0 22px; }
+.request-page form { display: flex; flex-direction: column; gap: 14px; max-width: 66ch; }
+.request-page label { display: flex; flex-direction: column; gap: 5px; flex: 1 1 220px;
+  font-size: .82rem; color: var(--ink-soft); font-style: italic; }
+.request-page .req-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.request-page input, .request-page textarea, .request-page select {
+  font-family: inherit; font-size: .95rem; color: var(--ink); padding: 9px 12px;
+  background: rgba(255,252,242,.85); border: 1px solid var(--paper-edge); border-radius: 2px; resize: vertical;
+}
+.request-page input:focus, .request-page textarea:focus, .request-page select:focus {
+  outline: none; border-color: var(--rubric-soft);
+}
+.request-page button { align-self: flex-start; cursor: pointer; }
+#request-note { margin: 0; font-size: .9rem; min-height: 1.3em; line-height: 1.6; }
