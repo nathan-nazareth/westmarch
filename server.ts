@@ -2,9 +2,11 @@
 import { join, extname } from "node:path";
 import { existsSync, readdirSync } from "node:fs";
 import { db, ensureSeeded } from "./src/db.js";
-import { resolveFight, powerScore, ageEffect, WEIGHTS } from "./src/combat.js";
+import { resolveFight, WEIGHTS } from "./src/combat.js";
 import { normalize } from "./src/species.js";
 import { scoreMatch } from "./src/matcher.js";
+import { canonNote } from "./src/canon-duels.js";
+import { placeJoin, topNotables } from "./src/places.js";
 import { makeLinker, BOOK_NAMES } from "./src/linker.js";
 import { PLACE_LINK_ALIASES } from "./src/guide-world.js";
 import { relationsFor as relationsForRows, type RelationRow } from "./src/relations.js";
@@ -83,6 +85,20 @@ function relationsFor(slug: string) {
   return relationsForRows(slug, rows, nameOf);
 }
 
+// ── Place ↔ faction join (lazy, shared logic in src/places.ts) ──
+let placesData: { home: Map<string, string>; notables: Map<string, any[]> } | null = null;
+function placeData() {
+  if (!placesData) {
+    const places = db.query("SELECT slug, name FROM places").all() as any[];
+    const chars = db.query("SELECT slug, name, species, faction, power FROM characters").all() as any[];
+    const j = placeJoin(places, chars);
+    placesData = { home: j.homeByChar, notables: j.notablesByPlace };
+  }
+  return placesData;
+}
+const placeNameOf = (slug: string) =>
+  (db.query("SELECT name FROM places WHERE slug = ?").get(slug) as any)?.name ?? null;
+
 function portraitSVG(c: Char): string {
   const [dark, light] = SVG_PALETTES[c.species] ?? ["#222", "#999"];
   const hue = hashCode(c.slug) % 36 - 18; // slight per-character variation
@@ -132,19 +148,10 @@ function rosterPayload(): { etag: string; body: string } {
     experience: c.experience, age: c.age, maxAge: c.max_age, vigor: c.vigor,
     power: c.power, blurb: c.blurb,
   }));
-  const fights = db.query(`
-    SELECT w.name AS winner, l.name AS loser, f.fought_at
-    FROM fights f
-    JOIN characters w ON w.id = f.winner_id
-    JOIN characters l ON l.id = f.loser_id
-    ORDER BY f.id DESC LIMIT 8`).all();
-  const fightsTotal = (db.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n;
   const body = JSON.stringify({
-    v: rosterHash(`${characters.length}:${fightsTotal}:${characters.map((c) => c.power).join(",")}`),
+    v: rosterHash(`${characters.length}:${characters.map((c) => c.power).join(",")}`),
     weights: WEIGHTS,
     characters,
-    fights,
-    fights_total: fightsTotal,
     readonly: false,
   });
   const etag = `"${rosterHash(body)}"`;
@@ -152,45 +159,7 @@ function rosterPayload(): { etag: string; body: string } {
   return rosterCache;
 }
 
-// ── Fuzzy search scoring ──
-// Ranks each fighter's name/alias tokens against the query: exact > prefix >
-// word match > substring > Levenshtein similarity (typo tolerance).
-function lev(a: string, b: string): number {
-  const m = a.length, n = b.length;
-  if (!m) return n; if (!n) return m;
-  let prev = Array.from({ length: n + 1 }, (_, i) => i);
-  for (let i = 1; i <= m; i++) {
-    const cur = [i];
-    for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    }
-    prev = cur;
-  }
-  return prev[n];
-}
-
-function scoreMatch(c: { name_norm: string; aliases_norm: string }, qn: string): number {
-  const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
-  const qc = clean(qn);
-  const tokens = [c.name_norm, ...(c.aliases_norm || "").split(",")]
-    .map((t) => t.trim()).filter(Boolean);
-  let best = 0;
-  for (const t of tokens) {
-    const tc = clean(t);
-    if (!tc || !qc) continue;
-    let s = 0;
-    if (tc === qc) s = 100;
-    else if (tc.startsWith(qc)) s = 85;
-    else if (t.split(/[^a-z0-9]+/).includes(qn)) s = 80;
-    else if (tc.includes(qc)) s = 70;
-    else if (qc.length >= 3) {
-      const sim = 1 - lev(qc, tc) / Math.max(qc.length, tc.length);
-      if (sim >= 0.55) s = Math.round(sim * 60);
-    }
-    if (s > best) best = s;
-  }
-  return best;
-}
+// ── Fuzzy search scoring lives in src/matcher.ts (shared with the Vercel handler) ──
 
 Bun.serve({
   port: PORT,
@@ -273,6 +242,7 @@ Bun.serve({
           agility: c.agility, experience: c.experience, age: c.age, maxAge: c.max_age, vigor: c.vigor as Vigor,
         });
         const result = resolveFight(toStats(a), toStats(b));
+        const canon = canonNote(a.slug, b.slug);
 
         db.query(
           "INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES (?,?,?,?)"
@@ -282,7 +252,7 @@ Bun.serve({
           result.winner.power, result.loser.power
         );
 
-        return json(result);
+        return json(canon ? { ...result, canon } : result);
       }
 
       if (path === "/api/fights") {
@@ -314,13 +284,15 @@ Bun.serve({
             desc_html: linkify(c.guide_desc || c.blurb, c.slug),
             deep_html: c.guide_deep ? linkify(c.guide_deep, c.slug) : "",
             relations: relationsFor(c.slug),
+            home: (() => { const s = placeData().home.get(c.slug); return s ? { slug: s, name: placeNameOf(s) } : null; })(),
           });
         }
         if (rest.startsWith("place/")) {
           const slug = decodeURIComponent(rest.slice("place/".length));
           const p = db.query("SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?").get(slug) as any;
           if (!p) return json({ error: "Unknown place." }, 404);
-          return json({ ...p, desc_html: linkify(p.description, p.slug), deep_html: p.deep ? linkify(p.deep, p.slug) : "", books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) });
+          return json({ ...p, desc_html: linkify(p.description, p.slug), deep_html: p.deep ? linkify(p.deep, p.slug) : "", books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
+            notables: topNotables(placeData().notables.get(slug) ?? []).map((c: any) => ({ slug: c.slug, name: c.name, species: c.species, power: c.power })) });
         }
         if (rest.startsWith("article/")) {
           const slug = decodeURIComponent(rest.slice("article/".length));
@@ -351,7 +323,12 @@ Bun.serve({
             .filter((x) => x.score > 0)
             .sort((a, b) => b.score - a.score).slice(0, 6)
             .map(({ p }) => ({ kind: "place", name: p.name, slug: p.slug, sub: p.type }));
-          return json([...chars, ...places]);
+          const articles = (db.query("SELECT slug, title, kicker FROM articles").all() as any[])
+            .map((a) => ({ a, score: scoreMatch({ name_norm: normalize(a.title), aliases_norm: "" }, nq) }))
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score).slice(0, 4)
+            .map(({ a }) => ({ kind: "article", name: a.title, slug: a.slug, sub: a.kicker }));
+          return json([...chars, ...places, ...articles]);
         }
       }
 
@@ -360,6 +337,7 @@ Bun.serve({
       if (path === "/guide" || path.startsWith("/guide/")) {
         return new Response(Bun.file(join(PUBLIC, "guide.html")));
       }
+      if (path.startsWith("/api/")) return json({ error: "Not found." }, 404);
       const safe = path === "/" ? "/index.html" : path;
       const file = join(PUBLIC, safe);
       if (file.startsWith(PUBLIC) && existsSync(file)) return new Response(Bun.file(file));

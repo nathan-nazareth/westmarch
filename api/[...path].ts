@@ -13,6 +13,8 @@ const __dirname = fileURLToPath(new URL(".", import.meta.url));
 import { resolveFight, WEIGHTS } from "../src/combat.js";
 import { normalize } from "../src/species.js";
 import { scoreMatch } from "../src/matcher.js";
+import { canonNote } from "../src/canon-duels.js";
+import { placeJoin, topNotables } from "../src/places.js";
 import { makeLinker, BOOK_NAMES } from "../src/linker.js";
 import { PLACE_LINK_ALIASES } from "../src/guide-world.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../src/relations.js";
@@ -23,6 +25,7 @@ let db: any = null;
 let linkify: (t: string, selfSlug?: string) => string;
 let portraitMap: Record<string, string> = {};
 let relRows: RelationRow[] = [];
+let pjData: { home: Map<string, string>; notables: Map<string, any[]>; names: Map<string, string> } | null = null;
 // In-memory cache for generated SVG portraits (Vercel is single-process per
 // instance, so a warm instance serves these in O(1) — no DB hit, re-render).
 const svgCache = new Map<string, string>();
@@ -76,6 +79,12 @@ function init() {
   if (manifest) portraitMap = JSON.parse(readFileSync(manifest, "utf-8"));
 
   relRows = db.prepare("SELECT owner, other, relation, note FROM relations").all() as RelationRow[];
+
+  // Place ↔ faction join (lazy, shared logic in src/places.ts)
+  const places = db.prepare("SELECT slug, name FROM places").all() as any[];
+  const chars = db.prepare("SELECT slug, name, species, faction, power FROM characters").all() as any[];
+  const j = placeJoin(places, chars);
+  pjData = { home: j.homeByChar, notables: j.notablesByPlace, names: new Map(places.map((p: any) => [p.slug, p.name])) };
 }
 
 const nameOf = (slug: string) => (db.prepare("SELECT name FROM characters WHERE slug = ?").get(slug) as any)?.name ?? null;
@@ -219,7 +228,9 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
         slug: c.slug, name: c.name, strength: c.strength, mental: c.mental, weapon: c.weapon,
         agility: c.agility, experience: c.experience, age: c.age, maxAge: c.max_age, vigor: c.vigor as Vigor,
       });
-      return json(resolveFight(toStats(a), toStats(b)));
+      const result = resolveFight(toStats(a), toStats(b));
+      const canon = canonNote(a.slug, b.slug);
+      return json(canon ? { ...result, canon } : result);
     }
 
     if (path === "/api/fights") return json([]); // history is client-side on serverless
@@ -245,6 +256,7 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
           desc_html: linkify(c.guide_desc || c.blurb, c.slug),
           deep_html: c.guide_deep ? linkify(c.guide_deep, c.slug) : "",
           relations: relationsForRows(c.slug, relRows, nameOf),
+          home: (() => { const s = pjData?.home.get(c.slug); return s ? { slug: s, name: pjData?.names.get(s) ?? s } : null; })(),
         });
       }
       if (rest.startsWith("place/")) {
@@ -252,7 +264,8 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
           .get(decodeURIComponent(rest.slice("place/".length))) as any;
         if (!p) return json({ error: "Unknown place." }, 404);
         return json({ ...p, desc_html: linkify(p.description, p.slug), deep_html: p.deep ? linkify(p.deep, p.slug) : "",
-          books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) });
+          books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
+          notables: topNotables(pjData?.notables.get(p.slug) ?? []).map((c: any) => ({ slug: c.slug, name: c.name, species: c.species, power: c.power })) });
       }
       if (rest.startsWith("article/")) {
         const a = db.prepare("SELECT slug, title, kicker, body FROM articles WHERE slug = ?")
@@ -282,7 +295,12 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
           .filter((x) => x.score > 0)
           .sort((a, b) => b.score - a.score).slice(0, 6)
           .map(({ p }) => ({ kind: "place", name: p.name, slug: p.slug, sub: p.type }));
-        return json([...chars, ...places]);
+        const articles = (db.prepare("SELECT slug, title, kicker FROM articles").all() as any[])
+          .map((a) => ({ a, score: scoreMatch({ name_norm: normalize(a.title), aliases_norm: "" }, nq) }))
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score).slice(0, 4)
+          .map(({ a }) => ({ kind: "article", name: a.title, slug: a.slug, sub: a.kicker }));
+        return json([...chars, ...places, ...articles]);
       }
     }
 
