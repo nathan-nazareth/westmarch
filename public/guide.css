@@ -274,3 +274,39 @@ body {
 .notables .chips a { display: inline-block; padding: 3px 12px; background: rgba(44, 74, 110, .07); border: 1px solid var(--paper-edge); border-radius: 999px; color: var(--blue-ink); text-decoration: none; font-size: .92rem; }
 .notables .chips a:hover { border-color: var(--blue-ink); background: rgba(44, 74, 110, .12); }
 .notables .chips .pw { color: var(--ink-faint); font-size: .78em; font-variant-numeric: oldstyle-nums; }
+
+/* ── Dictionary page ── */
+.dict-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 66ch; margin: 0 0 20px; }
+#dict-filter {
+  width: 100%; max-width: 66ch; padding: 11px 16px;
+  font-family: inherit; font-size: 1rem; color: var(--ink);
+  background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: 2px;
+}
+#dict-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+.dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
+.dict-letter {
+  color: var(--rubric); font-size: .85rem; letter-spacing: .2em; font-weight: 700;
+  border-bottom: 1px solid var(--paper-edge); padding-bottom: 4px; margin: 26px 0 4px;
+}
+.dict-entry { padding: 12px 2px 10px; border-bottom: 1px dotted var(--paper-edge); max-width: 72ch; }
+.dict-word { font-weight: 700; font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.dict-origin {
+  color: var(--blue-ink); font-size: .78rem; font-style: italic; font-weight: 400;
+  border: 1px solid rgba(44,74,110,.25); border-radius: 999px; padding: 1px 9px;
+}
+.dict-mine {
+  color: var(--rubric-soft); font-size: .72rem; font-style: italic; font-weight: 400;
+  border: 1px dashed rgba(169,86,63,.4); border-radius: 999px; padding: 1px 9px;
+}
+.dict-gloss { margin-top: 4px; font-size: .98rem; line-height: 1.65; color: var(--ink-soft); max-width: 66ch; }
+.dict-add { margin-top: 34px; border: 1px solid var(--paper-edge); border-radius: 2px; background: rgba(255,252,242,.5); padding: 14px 18px; max-width: 66ch; }
+.dict-add summary { cursor: pointer; color: var(--rubric); font-style: italic; font-size: .95rem; }
+.dict-add summary:hover { color: var(--rubric-soft); }
+.dict-add form { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.dict-add input, .dict-add textarea {
+  font-family: inherit; font-size: .95rem; color: var(--ink); padding: 9px 12px;
+  background: rgba(255,252,242,.85); border: 1px solid var(--paper-edge); border-radius: 2px; resize: vertical;
+}
+.dict-add input:focus, .dict-add textarea:focus { outline: none; border-color: var(--rubric-soft); }
+.dict-add button { align-self: flex-start; cursor: pointer; }
+#dict-add-note { margin: 0; font-size: .85rem; min-height: 1.2em; }

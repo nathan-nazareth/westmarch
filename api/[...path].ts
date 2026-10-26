@@ -275,6 +275,13 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
           .split(/\n\n+/).map((p: string) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");
         return json({ slug: a.slug, title: a.title, kicker: a.kicker, html });
       }
+      if (rest === "dictionary") {
+        // Read-only deployment: GET only — the client keeps reader-added words
+        // in localStorage when the server answers anything but a fresh entry.
+        if (req.method !== "GET") return json({ error: "The library is locked — additions are kept in your browser." }, 405);
+        return json((db.prepare("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all() as any[])
+          .map((d) => ({ ...d, books: (d.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) })));
+      }
       if (rest === "index") {
         // One call to build the contents page: every person, place, article.
         return json({
@@ -300,7 +307,12 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
           .filter((x) => x.score > 0)
           .sort((a, b) => b.score - a.score).slice(0, 4)
           .map(({ a }) => ({ kind: "article", name: a.title, slug: a.slug, sub: a.kicker }));
-        return json([...chars, ...places, ...articles]);
+        const words = (db.prepare("SELECT word, origin FROM dictionary").all() as any[])
+          .map((d) => ({ d, score: scoreMatch({ name_norm: normalize(d.word), aliases_norm: "" }, nq) }))
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score).slice(0, 3)
+          .map(({ d }) => ({ kind: "dictionary", name: d.word, slug: "dictionary", sub: `dictionary · ${d.origin || "a word of the books"}` }));
+        return json([...chars, ...places, ...articles, ...words]);
       }
     }
 

@@ -302,6 +302,30 @@ Bun.serve({
             .split(/\n\n+/).map((p: string) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");
           return json({ slug: a.slug, title: a.title, kicker: a.kicker, html });
         }
+        if (rest === "dictionary") {
+          if (req.method === "POST") {
+            // A reader adds a word to the book. Local server only — the
+            // read-only serverless build answers 405 and the client keeps
+            // the entry in localStorage instead.
+            const body = (await req.json().catch(() => null)) as { word?: string; gloss?: string; origin?: string } | null;
+            const word = (body?.word ?? "").trim().replace(/\s+/g, " ");
+            const gloss = (body?.gloss ?? "").trim();
+            const origin = (body?.origin ?? "").trim();
+            if (!word || word.length > 60) return json({ error: "A word of 1–60 letters, if you please." }, 400);
+            if (!gloss || gloss.length > 400) return json({ error: "A meaning of 1–400 letters, if you please." }, 400);
+            if (origin.length > 40) return json({ error: "The origin label is too long." }, 400);
+            const norm = normalize(word).replace(/[^a-z0-9]/g, "");
+            if (db.query("SELECT 1 FROM dictionary WHERE word_norm = ?").get(norm))
+              return json({ error: "That word is already in the dictionary." }, 409);
+            db.query("INSERT INTO dictionary (word, word_norm, gloss, origin, books, source) VALUES (?,?,?,?,?,'reader')")
+              .run(word, norm, gloss, origin, "");
+            return json({ word, gloss, origin, books: [], source: "reader" }, 201);
+          }
+          return json(
+            (db.query("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all() as any[])
+              .map((d) => ({ ...d, books: (d.books || "").split(",").filter(Boolean).map((b) => BOOK_NAMES[b]).filter(Boolean) }))
+          );
+        }
         if (rest === "index") {
           // One call to build the contents page: every person, place, article.
           return json({
@@ -328,7 +352,12 @@ Bun.serve({
             .filter((x) => x.score > 0)
             .sort((a, b) => b.score - a.score).slice(0, 4)
             .map(({ a }) => ({ kind: "article", name: a.title, slug: a.slug, sub: a.kicker }));
-          return json([...chars, ...places, ...articles]);
+          const words = (db.query("SELECT word, origin FROM dictionary").all() as any[])
+            .map((d) => ({ d, score: scoreMatch({ name_norm: normalize(d.word), aliases_norm: "" }, nq) }))
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score).slice(0, 3)
+            .map(({ d }) => ({ kind: "dictionary", name: d.word, slug: "dictionary", sub: `dictionary · ${d.origin || "a word of the books"}` }));
+          return json([...chars, ...places, ...articles, ...words]);
         }
       }
 

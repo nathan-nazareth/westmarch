@@ -73,6 +73,18 @@ export function createSchema() {
     CREATE INDEX IF NOT EXISTS idx_relations_owner ON relations(owner);
   `);
   db.exec(`
+    CREATE TABLE IF NOT EXISTS dictionary (
+      id        INTEGER PRIMARY KEY AUTOINCREMENT,
+      word      TEXT NOT NULL UNIQUE,
+      word_norm TEXT NOT NULL,
+      gloss     TEXT NOT NULL,
+      origin    TEXT NOT NULL DEFAULT '',
+      books     TEXT NOT NULL DEFAULT '',
+      source    TEXT NOT NULL DEFAULT 'book'
+    );
+    CREATE INDEX IF NOT EXISTS idx_dictionary_norm ON dictionary(word_norm);
+  `);
+  db.exec(`
     CREATE TABLE IF NOT EXISTS articles (
       id          INTEGER PRIMARY KEY AUTOINCREMENT,
       slug        TEXT NOT NULL UNIQUE,

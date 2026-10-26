@@ -5,6 +5,7 @@ import { EXTRA_ALIASES } from "./aliases.js";
 import { GUIDE } from "./guide-chars.js";
 import { RELATIONS, GROUPS, PLACES, ARTICLES, PLACE_REGIONS, PLACE_LINK_ALIASES } from "./guide-world.js";
 import { DEEP_PLACES } from "./guide-places-deep.js";
+import { DICTIONARY } from "./guide-dictionary.js";
 import { CANON_DUELS } from "./canon-duels.js";
 import { SPECIES, normalize, slugify } from "./species.js";
 import { powerScore } from "./combat.js";
@@ -17,6 +18,7 @@ export async function seedDatabase(force: boolean) {
     db.exec("DROP TABLE IF EXISTS places");
     db.exec("DROP TABLE IF EXISTS relations");
     db.exec("DROP TABLE IF EXISTS articles");
+    db.exec("DROP TABLE IF EXISTS dictionary");
   }
   createSchema();
 
@@ -116,6 +118,18 @@ export async function seedDatabase(force: boolean) {
 
   const insArt = db.prepare("INSERT INTO articles (slug, title, kicker, body) VALUES (?,?,?,?)");
   for (const a of ARTICLES) insArt.run(a.slug, a.title, a.kicker ?? "", a.body);
+
+  // Dictionary of Middle-earth: the books' own words (readers add more at /guide/dictionary).
+  const seenWords = new Set();
+  const insWord = db.prepare("INSERT INTO dictionary (word, word_norm, gloss, origin, books, source) VALUES (?,?,?,?,?,'book')");
+  for (const [word, gloss, origin, books] of DICTIONARY) {
+    const norm = normalize(word).replace(/[^a-z0-9]/g, "");
+    if (seenWords.has(norm)) throw new Error(`duplicate dictionary word: ${word}`);
+    if (!gloss || gloss.length < 10) throw new Error(`dictionary word "${word}" needs a proper gloss`);
+    if (/[^hls,]/.test(books)) throw new Error(`dictionary word "${word}": bad books tag "${books}"`);
+    seenWords.add(norm);
+    insWord.run(word, norm, gloss, origin, books);
+  }
 
   // Checkpoint WAL frames into the main db file so the committed artifact is
   // self-contained (Vercel ships only db/duels.db, not the *-wal/*-shm).
