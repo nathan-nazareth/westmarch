@@ -208,12 +208,16 @@ body {
 /* ── the spoiler rubric ── */
 .deep { margin-top: 8px; max-width: 66ch; }
 .deep-gate {
-  display: flex; align-items: center; gap: 12px;
-  color: var(--ink-faint); font-size: .8rem; font-style: italic; margin: 26px 0 0;
-  cursor: pointer; border: none; background: none; padding: 0; font-family: inherit;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; margin: 30px 0 0; padding: 15px 20px;
+  color: var(--rubric); font-size: .95rem; font-style: italic;
+  cursor: pointer; font-family: inherit; text-align: center;
+  background: rgba(138,47,31,.05);
+  border: 1.5px dashed rgba(138,47,31,.5); border-radius: 3px;
+  transition: background .2s ease, border-color .2s ease;
 }
-.deep-gate:hover { color: var(--rubric); }
-.deep-gate::before, .deep-gate::after { content: ""; flex: 1; border-top: 1px solid var(--paper-edge); }
+.deep-gate:hover { background: rgba(138,47,31,.13); border-color: var(--rubric); }
+.deep-gate:active { transform: translateY(1px); }
 .deep-body {
   overflow: hidden; max-height: 0; opacity: 0; transition: max-height .6s ease, opacity .5s ease;
 }

@@ -402,18 +402,7 @@ function hideError() { $("arena-error").hidden = true; }
 
 /* ── Tools ── */
 $("fight-btn").addEventListener("click", resolveMatchup);
-$("rematch-btn").addEventListener("click", resolveMatchup);
 $("new-btn").addEventListener("click", reset);
-$("swap-btn").addEventListener("click", () => {
-  if (!state.a || !state.b) return;
-  [state.a, state.b] = [state.b, state.a];
-  $("input-a").value = state.a.name;
-  $("input-b").value = state.b.name;
-  clearResult();
-  renderCard("a", state.a);
-  renderCard("b", state.b);
-  updateCenter();
-});
 $("random-btn").addEventListener("click", () => {
   if (!ROSTER || ROSTER.characters.length < 2) return;
   clearResult();
