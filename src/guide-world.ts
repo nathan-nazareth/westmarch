@@ -357,4 +357,50 @@ Everything in this guide is tagged with where it appears — so you can read abo
 
 And **Smaug** rhymes with house (SMOWG), never SMOG. Say it right and the dragon stirs.`
   },
+  {
+    slug: "the-rings-of-power",
+    title: "The Rings of Power, Briefly",
+    kicker: "the one subject everyone thinks they know",
+    body: `Long before the story you know, Elven-smiths in Eregion made rings of power — Sauron teaching them the craft in a fair shape, calling himself Annatar, Lord of Gifts.
+
+**Three** were made last, and in secret, by Celebrimbor alone: Narya, Nenya and Vilya — fire, water and air. Untouched by Sauron, they could heal and preserve, never rule or ruin. **Seven** went to the Dwarf-lords in their halls of stone. **Nine** went to kings and lords of mortal Men.
+
+Then Sauron went back to Mordor and forged the **One Ring** in the fires of Orodruin, pouring a great part of his own former power into it. While he wore it he could see and govern the thoughts of the other ring-bearers. The Elves heard him the moment it was on his finger, and hid the Three; war followed, and Eregion was destroyed.
+
+The Nine bound their bearers. The great Men of old faded into wraiths — the Nazgûl, shadows whose lives ran out a thousand years before their shapes did.
+
+The Seven fared otherwise. Dwarves prove hard to master or to unmake: the rings multiplied their gold and their greed, but made no ghosts of them. Dragon-fire consumed some of the Seven in the long wars, and Sauron gathered the rest — the last he took from Thráin in the pits of Dol Guldur.
+
+Through the Third Age the Three were worn in hiding: Nenya by Galadriel, Vilya by Elrond, Narya given by Círdan to Gandalf. When the One fell, they lost their power too, and what they had long preserved began to fade.
+
+Two things worth keeping straight. The One was not evil magic in itself — it was Sauron's own strength, set outside him, which is why undoing it undid him. And the Three, though made by Elves, were never his: that is why they could preserve Lothlórien and Rivendell, and why their passing is a grief rather than a relief.`,
+  },
+  {
+    slug: "little-dictionary",
+    title: "A Little Dictionary of the Deep Words",
+    kicker: "small keys to the deep words",
+    body: `The words the tales keep using, in one place. Each is a door; every name here links to its own page.
+
+**Arda** — the whole world, made by the Valar for the Children of Ilúvatar.
+**Valar** — the Powers; the great spirits who shaped Arda and govern it.
+**Maia** (plural Maiar) — the lesser spirits who serve the Valar. Sauron, the Balrogs, and the five Wizards are all Maiar.
+**Eldar** — the Elves; properly, those who set out on the Great Journey toward the West at the world's beginning.
+**Edain** — the Three Houses of Men who were friends of the Elves in the First Age; their descendants are the Dúnedain.
+**Dúnedain** — the Men of the West: Númenor's descendants, long-lived and tall, Aragorn's people.
+**Númenórean** — of Númenor, the great island-kingdom of Men that drowned.
+**Silmarils** — the three jewels Fëanor made, holding the light of the Two Trees. Most of the First Age is fought over them.
+**Two Trees** — Telperion the silver and Laurelin the gold, the lights of Valinor before the Sun and Moon.
+**Melkor** (Morgoth) — the first Dark Lord; the Vala who marred the world. Sauron was his servant.
+**Balrog** — a Maia of fire and shadow corrupted by Morgoth; they were in the host that broke Gondolin, and one woke under Moria.
+**Nazgûl** — the Ringwraiths: the nine Men who wore the Nine rings until they faded.
+**Istari** — the Wizards: five Maiar sent in the Third Age to counsel and resist Sauron — Gandalf, Saruman, Radagast, and the two who went East.
+**Palantír** — the seven seeing-stones, brought out of drowned Númenor by Elendil's folk, by which far-off places could be spied and wills could touch.
+**Mithril** — the true-silver of Moria, lighter than a feather and harder than dragon-scale, worth more than gold.
+**Half-elven** — the lines in which Elf and Man mingled: Eärendil's children, given the choice of which kindred to belong to.
+**Halfling** — the name in Gondor for the hobbits.
+**Kinslaying** — the Noldor's first and greatest crime: the slaying of Elf for Elf at Alqualondë, for the swan-ships.
+**First Age** — the age of the Silmarils and Beleriand, ended by the War of Wrath.
+**Second Age** — Númenor rises and drowns; the rings are made and Sauron falls to the Last Alliance.
+**Third Age** — the long watch of the Wizards and the Rings, ending with the War of the Ring.`,
+  },
 ];
