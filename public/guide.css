@@ -266,3 +266,11 @@ body {
 
 .guide-footer { margin-top: 44px; border-top: 1px solid var(--paper-edge); padding-top: 14px; }
 .disclaimer { font-size: .72rem; color: var(--ink-faint); line-height: 1.55; text-align: center; margin: 0; }
+
+/* ── Place notables (appended) ── */
+.notables { margin: 26px 0 6px; }
+.notables h3 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--rubric); margin: 0 0 8px; }
+.notables .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.notables .chips a { display: inline-block; padding: 3px 12px; background: rgba(44, 74, 110, .07); border: 1px solid var(--paper-edge); border-radius: 999px; color: var(--blue-ink); text-decoration: none; font-size: .92rem; }
+.notables .chips a:hover { border-color: var(--blue-ink); background: rgba(44, 74, 110, .12); }
+.notables .chips .pw { color: var(--ink-faint); font-size: .78em; font-variant-numeric: oldstyle-nums; }

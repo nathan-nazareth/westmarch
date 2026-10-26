@@ -136,6 +136,7 @@ async function renderHome() {
     tocRow("/guide/article/start-here", "Where to begin reading", "two minutes"),
     tocRow("/guide/article/the-three-ages", "The Three Ages of the world", "one page"),
     tocRow("/guide/article/how-to-say-the-names", "How to say the names", "one minute"),
+    tocRow("/guide/article/the-rings-of-power", "The Rings of Power, briefly", "one page"),
     tocRow("/guide/character/bilbo-baggins", "Bilbo Baggins", "where it starts"),
     tocRow("/guide/character/luthien", "Lúthien Tinúviel", "the greatest tale"),
     tocRow("/guide/place/gondolin", "Gondolin", "the hidden city"),
@@ -172,6 +173,10 @@ async function renderHome() {
         <p><button id="random-btn" class="retry-btn random-btn">📖 Open the book at random</button></p>
         <p class="quiet" style="font-size:.88rem">Endings and fates sit behind the lamp above — off until you light it, so nothing is spoiled before its page.</p>
       </div>
+      <section class="toc-group">
+        <h3>Articles &amp; aids <span class="count">${idx.articles.length}</span></h3>
+        <div class="toc-links">${idx.articles.map((a) => `<a href="/guide/article/${esc(a.slug)}">${esc(a.title)}</a>`).join("")}</div>
+      </section>
       <div class="index-head"><h2>The whole book, page by page</h2></div>
       ${peopleHtml}
       <div class="index-head"><h2>The lands &amp; the places</h2></div>
@@ -200,7 +205,8 @@ async function renderCharacter(slug) {
   if (notFound(d) || !d || !d.name) { content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents.</a></p>`; return; }
   setTitle(d.name);
   const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
-  const akas = (d.aliases || []).slice(0, 6);
+  const disp = (a) => /\p{Lu}/u.test(a);
+  const akas = (d.aliases || []).filter(disp).slice(0, 6);
   const akasLine = akas.length ? `<p class="akas">also called <span>${akas.map(esc).join(" · ")}</span></p>` : "";
   const grouped = REL_GROUPS.map(([title, kinds]) => {
     const rows = (d.relations || []).filter((r) => kinds.includes(r.relation));
@@ -219,7 +225,9 @@ async function renderCharacter(slug) {
       </div>
       <div>
         <h1>${esc(d.name)}</h1>
-        <p class="meta">${esc(d.faction)}</p>
+        ${d.home
+          ? `<p class="meta">of <a href="/guide/place/${d.home.slug}">${esc(d.home.name)}</a></p>`
+          : `<p class="meta">${esc(d.faction)}</p>`}
         <div class="badges">${badges}</div>
         <div class="desc">${paragraphs(d.desc_html || "")}</div>
         ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
@@ -245,6 +253,9 @@ async function renderPlace(slug) {
       <div class="badges">${(d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("")}</div>
       <div class="desc">${paragraphs(d.desc_html || "")}</div>
       ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
+      ${(d.notables && d.notables.length)
+        ? `<div class="notables"><h3>In the arena</h3><p class="chips">${d.notables.map((n) => `<a href="/guide/character/${n.slug}">${esc(n.name)} <span class="pw">⚡${n.power}</span></a>`).join("")}</p></div>`
+        : ""}
     </div>`;
 }
 
@@ -323,7 +334,7 @@ input.addEventListener("input", () => {
     for (const r of res) {
       const div = document.createElement("div");
       div.className = "opt";
-      div.innerHTML = `<span>${esc(r.name)} <span class="sub">${esc(r.sub || "")}</span></span><span class="kind">${r.kind === "place" ? "place" : "person"}</span>`;
+      div.innerHTML = `<span>${esc(r.name)} <span class="sub">${esc(r.sub || "")}</span></span><span class="kind">${({ character: "person", place: "place", article: "article" })[r.kind] || "page"}</span>`;
       div.addEventListener("mousedown", (e) => {
         e.preventDefault();
         input.value = "";
