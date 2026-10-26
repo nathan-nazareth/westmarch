@@ -199,6 +199,10 @@ function closeDrop(side) {
 
 /* ── Selection & rendering (all local data — instant) ── */
 function pick(side, c, { setInput = false, quiet = false } = {}) {
+  // Dropdown/Enter passes the lean search-index entry; always upgrade to the
+  // full roster record so stats, age and blurb are present.
+  const full = bySlug.get(c.slug);
+  if (full) c = full;
   if (setInput) $(`input-${side}`).value = c.name;
   closeDrop(side);
   if (state[side] && state[side].slug === c.slug) return;
@@ -215,14 +219,15 @@ function renderCard(side, c) {
   img.src = `/api/portrait/${c.slug}`;
   img.alt = `Portrait of ${c.name}`;
   $(`name-${side}`).textContent = c.name;
-  $(`meta-${side}`).textContent = `${c.species} · ${c.faction} · age ${fmtAge(c.age)}`;
+  $(`meta-${side}`).textContent = `${c.species} · ${c.faction} · age ${fmtAge(c.age ?? "—")}`;
   const akas = (c.aliases || "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 4);
   $(`akas-${side}`).textContent = akas.length ? `aka ${akas.join(" · ")}` : "";
-  $(`blurb-${side}`).textContent = c.blurb;
+  $(`blurb-${side}`).textContent = c.blurb || "";
   $(`power-${side}`).textContent = `⚡ ${c.power}`;
 }
 
 function fmtAge(age) {
+  if (typeof age !== "number") return String(age);
   return age >= 10000 ? `${(age / 1000).toFixed(0)},000+ yrs` : age >= 1000 ? `${(age / 1000).toFixed(1)}k yrs` : age;
 }
 
