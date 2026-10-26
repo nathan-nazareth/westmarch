@@ -269,7 +269,7 @@ const TROLLS: Row[] = [
 
 // ── Dragons ──
 const DRAGONS: Row[] = [
-  ["Glaurung", "Father of Dragons,the Great Worm", "Dragon", "Angband", 97, 90, 88, 60, 90, 2500, "First and father of dragons; cursed the children of Húrin with his eyes."],
+  ["Glaurung", "Father of Dragons,the Great Worm", "Dragon", "Angband", 97, 94, 88, 60, 92, 2500, "First and father of dragons; cursed the children of Húrin with his eyes."],
   ["Ancalagon", "the Black,Ancalagon the Black", "Dragon", "Angband", 100, 75, 96, 80, 98, 1500, "Mightiest of dragon-kind; broke the towers of Thangorodrim when he fell."],
   ["Smaug", "Smaug the Golden,Smaug the Magnificent", "Dragon", "the Lonely Mountain", 96, 80, 92, 76, 85, 2500, "Vast, old, and clever; all but one bare patch beneath the left foreleg."],
   ["Scatha", "Scatha the Worm", "Dragon", "Grey Mountains", 92, 60, 88, 66, 80, 3000, "Long-worm of the Grey Mountains; slain by Fram of the Éothéod."],
