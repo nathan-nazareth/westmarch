@@ -37,7 +37,7 @@ export const PART5: Record<string, [string, string, string]> = {
   "hamfast-gamgee": ["l",
     "The Gaffer — Sam's father, gardener of Bag End, and a barstool philosopher of the old school.",
     "He taught Sam the growing of things and the minding of one's own business, and watched Bag End pass from Bilbo to Frodo to ruffians \u2014 and get it all back. He lived just long enough to see his son the Mayor and the trees come again; the old root-cuttings and the Gaffer's sayings outlasted the war."],
-  "fredegar-bolger": ["l",
+  "fatty-bolger": ["l",
     "Fatty — the hobbit who stays behind to decoy the Black Riders, is terrified of the Old Forest, and endures a stint in the Lockholes for the resistance anyway.",
     "He held the house at Crickhollow with a horn-call plan that fooled the Nine for a night. In the Scouring he was seized by ruffians and starved in the Lockholes for the resistance's work; the hobbits pulled him out in the rising, thinner than anyone had ever seen Fatty, and alive."],
   "rosie-cotton": ["l",

@@ -182,7 +182,7 @@ export const EXTRA_ALIASES: Record<string, string> = {
   "lobelia-sackville-baggins": "lobelia,sackville baggins,umbrella lady",
   "farmer-maggot": "maggot,old maggot,mushroom farmer,keeper of bamfurlong,bamfurlong",
   "hamfast-gamgee": "hamfast,ham,gaffer,gaffer gamgee,the gaffer,old gaffer,hamfast the gaffer",
-  "fredegar-bolger": "fredegar,fatty,fatty bolger,fredegar fatty bolger",
+  "fatty-bolger": "fredegar,fredegar bolger,fredegar fatty bolger,fatty",
   "rosie-cotton": "rosie,rose cotton,rose",
 
   // Dwarves

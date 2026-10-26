@@ -89,7 +89,7 @@ export const RELATIONS: [string, string, string, string?][] = [
   ["peregrin-took", "gerontius-took", "ancestor"],
   ["peregrin-took", "bandobras-took", "ancestor", "of the Took line"],
   ["lobelia-sackville-baggins", "bilbo-baggins", "kin", "coveted Bag End for decades"],
-  ["fredegar-bolger", "frodo-baggins", "companion", "held the decoy house at Crickhollow"],
+  ["fatty-bolger", "frodo-baggins", "companion", "held the decoy house at Crickhollow"],
 
   // Beornings, wild men & Easterlings
   ["grimbeorn", "beorn", "father"],

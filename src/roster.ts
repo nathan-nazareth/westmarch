@@ -213,7 +213,7 @@ const HOBBITS: Row[] = [
   ["Lobelia Sackville-Baggins", "Lobelia", "Hobbit", "the Shire", 38, 45, 48, 42, 25, 78, "Umbrella-wielder; defied ruffians with spoons in the end."],
   ["Farmer Maggot", "Maggot", "Hobbit", "the Shire", 66, 62, 60, 52, 48, 55, "His dogs bite, his mushrooms are famous, and Frodo fears all three."],
   ["Hamfast Gamgee", "the Gaffer,Gaffer Gamgee", "Hobbit", "the Shire", 55, 58, 48, 42, 50, 72, "Gaffer of Bag End; gardener with firm opinions."],
-  ["Fredegar Bolger", "Fatty", "Hobbit", "the Shire", 40, 50, 38, 40, 20, 30, "Held the decoy house at Crickhollow; terrified by the Nazgûl."],
+  ["Fatty Bolger", "Fredegar,Fredegar Bolger", "Hobbit", "the Shire", 40, 50, 38, 40, 20, 30, "Held the decoy house at Crickhollow; terrified by the Nazgûl."],
   ["Rosie Cotton", "Rosie", "Hobbit", "the Shire", 40, 60, 42, 50, 20, 28, "Danced with Sam in the Party Field; the Shire's First Lady after."],
 ];
 
