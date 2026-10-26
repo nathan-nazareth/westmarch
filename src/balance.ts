@@ -81,9 +81,13 @@ function shouldWin(a: Fighter, b: Fighter): Fighter | null {
   return null;
 }
 
-/** Deterministic duel (the combat model: higher power always wins). */
+/** Deterministic duel (the combat model: higher power always wins).
+ * Mirrors resolveFight's tie-breaks: equal display power defers to the
+ * higher raw talent — approximated deterministically by slug so both
+ * argument orders agree. */
 function resolveDuel(a: Fighter, b: Fighter): Fighter {
-  return a.power >= b.power ? a : b;
+  if (a.power !== b.power) return a.power > b.power ? a : b;
+  return a.slug < b.slug ? a : b;
 }
 
 // ── Full pairwise audit: every enforced pair across the roster ─────────────
