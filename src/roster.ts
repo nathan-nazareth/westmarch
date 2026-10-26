@@ -12,11 +12,11 @@ type Row =
 // ── Valar & great spirits ──
 const VALAR: Row[] = [
   ["Morgoth", "Melkor,Bauglir,the Enemy", "Vala", "Angband", 100, 95, 98, 80, 100, 60000, "The first Dark Lord; marrer of Arda itself."],
-  ["Manwë", "", "Vala", "Valinor", 99, 99, 85, 92, 100, 60000, "King of the Valar; elder brother of Morgoth."],
-  ["Tulkas", "", "Vala", "Valinor", 100, 70, 85, 95, 98, 60000, "Wrestled Morgoth to the ground with his bare hands."],
+  ["Manwë", "Súlimo", "Vala", "Valinor", 99, 99, 85, 92, 100, 60000, "King of the Valar; elder brother of Morgoth."],
+  ["Tulkas", "Astaldo", "Vala", "Valinor", 100, 70, 85, 95, 98, 60000, "Wrestled Morgoth to the ground with his bare hands."],
   ["Oromë", "", "Vala", "Valinor", 98, 85, 93, 90, 98, 60000, "The great hunter; first Vala to find the Elves."],
-  ["Ulmo", "", "Vala", "Valinor", 99, 98, 90, 85, 100, 60000, "Lord of Waters; never wholly forsook Middle-earth."],
-  ["Aulë", "", "Vala", "Valinor", 99, 92, 88, 70, 98, 60000, "The smith of the Valar; teacher of crafts."],
+  ["Ulmo", "Lord of Waters", "Vala", "Valinor", 99, 98, 90, 85, 100, 60000, "Lord of Waters; never wholly forsook Middle-earth."],
+  ["Aulë", "the Smith", "Vala", "Valinor", 99, 92, 88, 70, 98, 60000, "The smith of the Valar; teacher of crafts."],
   ["Mandos", "Námo", "Vala", "Valinor", 92, 100, 70, 75, 100, 60000, "The Doomsman; his word cannot be undone."],
   ["Varda", "Elbereth", "Vala", "Valinor", 88, 100, 70, 90, 100, 60000, "Queen of the Stars; the Elves cry her name in the dark."],
   ["Yavanna", "", "Vala", "Valinor", 86, 95, 72, 75, 98, 60000, "Giver of fruits; all growing things are hers."],
@@ -62,7 +62,7 @@ const UNDEAD: Row[] = [
 
 // ── Elves of the First Age ──
 const ELF_FIRST: Row[] = [
-  ["Fëanor", "", "Elf", "Noldor", 90, 98, 99, 88, 97, 3200, "Made the Silmarils; the greatest and proudest of the Elves."],
+  ["Fëanor", "the Spirit of Fire", "Elf", "Noldor", 90, 98, 99, 88, 97, 3200, "Made the Silmarils; the greatest and proudest of the Elves."],
   ["Fingolfin", "", "Elf", "Noldor", 90, 92, 97, 88, 92, 3500, "Rode to Angband alone and wounded Morgoth seven times."],
   ["Finarfin", "", "Elf", "Noldor", 75, 94, 85, 78, 88, 4000, "The gentlest of Fëanor's kin; stayed in Valinor."],
   ["Finwë", "", "Elf", "Noldor", 80, 90, 88, 80, 88, 3000, "First High King of the Noldor; slain by Morgoth."],
@@ -78,7 +78,7 @@ const ELF_FIRST: Row[] = [
   ["Turgon", "", "Elf", "Gondolin", 76, 92, 86, 78, 84, 3400, "King of the hidden city of Gondolin."],
   ["Aredhel", "Ar-Feiniel,the White Lady of the Noldor", "Elf", "Noldor", 78, 80, 84, 90, 84, 1800, "Wild and wilful; strayed into Eöl's dark woods."],
   ["Idril", "Celebrindal", "Elf", "Gondolin", 79, 100, 85, 99, 90, 300, "Wed the mortal Tuor; dug Gondolin's secret way out."],
-  ["Glorfindel", "", "Elf", "Rivendell", 82, 86, 89, 87, 80, 6500, "Slew a Balrog in Gondolin's fall; sent back from death."],
+  ["Glorfindel", "Lord of the Golden Flower", "Elf", "Rivendell", 82, 86, 89, 87, 80, 6500, "Slew a Balrog in Gondolin's fall; sent back from death."],
   ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down."],
   ["Beleg", "Strongbow", "Elf", "Doriath", 76, 82, 92, 90, 84, 3500, "Greatest archer of his age; slain by his dearest friend."],
   ["Mablung", "of the Heavy Hand,Mablung of Doriath", "Elf", "Doriath", 82, 80, 88, 82, 86, 3400, "Chief huntsman of Thingol; hunted the wolf Carcharoth."],
@@ -87,7 +87,7 @@ const ELF_FIRST: Row[] = [
   ["Melian", "", "Maia", "Doriath", 78, 99, 90, 80, 98, 40000, "Maia of the gardens of Lórien; wove the Girdle of Doriath."],
   ["Eöl", "the Dark Elf", "Elf", "Nan Elmoth", 78, 80, 86, 76, 80, 3200, "Forged the black sword Anglachel in a starlit forge."],
   ["Maeglin", "Lómion", "Elf", "Gondolin", 92, 94, 100, 89, 89, 190, "Sold Gondolin's gates for Idril; thrown from the walls."],
-  ["Celebrimbor", "", "Elf", "Eregion", 77, 89, 91, 77, 85, 4600, "Forger of the Three Rings; shot full of arrows by Sauron."],
+  ["Celebrimbor", "Lord of Eregion", "Elf", "Eregion", 77, 89, 91, 77, 85, 4600, "Forger of the Three Rings; shot full of arrows by Sauron."],
   ["Gil-galad", "Ereinion", "Elf", "Lindon", 85, 90, 95, 86, 90, 3500, "Last High King; fell against Sauron beside Elendil."],
   ["Círdan", "the Shipwright", "Elf", "Mithlond", 70, 92, 82, 72, 96, 13000, "Oldest Elf in Middle-earth; bore Narya before Gandalf."],
   ["Oropher", "", "Elf", "Mirkwood", 74, 76, 79, 74, 79, 7500, "King of the Woodland Realm; fell in the Last Alliance."],
@@ -239,7 +239,7 @@ const DWARVES: Row[] = [
   ["Náin", "", "Dwarf", "Erebor", 84, 72, 86, 76, 76, 134, "Felled by Azog at Azanulbizar moments before his son's charge."],
   ["Grór", "", "Dwarf", "Iron Hills", 72, 70, 74, 66, 74, 250, "Founded the realm of the Iron Hills; Dáin's grandfather."],
   ["Gimli", "Gimli son of Glóin", "Dwarf", "the Fellowship", 99, 79, 100, 81, 88, 139, "Beat Legolas by one orc at Helm's Deep; walked the Paths of the Dead."],
-  ["Azaghâl", "", "Dwarf", "Belegost", 84, 76, 86, 74, 80, 400, "Stabbed Glaurung in the belly with his last strength as he died."],
+  ["Azaghâl", "Lord of Belegost", "Dwarf", "Belegost", 84, 76, 86, 74, 80, 400, "Stabbed Glaurung in the belly with his last strength as he died."],
   ["Telchar", "", "Dwarf", "Nogrod", 58, 85, 70, 50, 72, 350, "Greatest of dwarf-smiths; forged Angrist and Narsil."],
   ["Mîm", "", "Petty-dwarf", "Amon Rûdh", 55, 70, 62, 55, 62, 180, "The last petty-dwarf; sold Túrin's band to orcs for gold."],
 ];

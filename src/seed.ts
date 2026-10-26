@@ -5,6 +5,7 @@ import { EXTRA_ALIASES } from "./aliases.js";
 import { GUIDE } from "./guide-chars.js";
 import { RELATIONS, GROUPS, PLACES, ARTICLES, PLACE_REGIONS, PLACE_LINK_ALIASES } from "./guide-world.js";
 import { DEEP_PLACES } from "./guide-places-deep.js";
+import { CANON_DUELS } from "./canon-duels.js";
 import { SPECIES, normalize, slugify } from "./species.js";
 import { powerScore } from "./combat.js";
 import type { Vigor } from "./species.js";
@@ -61,6 +62,16 @@ export async function seedDatabase(force: boolean) {
   const slugs = new Set(rows.map((r) => r[1]));
   const unknown = Object.keys(EXTRA_ALIASES).filter((k) => !slugs.has(k));
   if (unknown.length) throw new Error(`EXTRA_ALIASES has unknown slugs: ${unknown.join(", ")}`);
+
+  // Fail fast if guide or place-deep text references an unknown slug —
+  // otherwise a typo silently falls back to the blurb.
+  const unknownGuide = Object.keys(GUIDE).filter((k) => !slugs.has(k));
+  if (unknownGuide.length) throw new Error(`GUIDE has unknown slugs: ${unknownGuide.join(", ")}`);
+  const placeSlugSet = new Set(PLACES.map((p) => p[0]));
+  const unknownDeep = Object.keys(DEEP_PLACES).filter((k) => !placeSlugSet.has(k));
+  if (unknownDeep.length) throw new Error(`DEEP_PLACES has unknown slugs: ${unknownDeep.join(", ")}`);
+  const unknownCanon = [...new Set(Object.keys(CANON_DUELS).flatMap((k) => k.split("|")))].filter((s) => !slugs.has(s));
+  if (unknownCanon.length) throw new Error(`CANON_DUELS references unknown slugs: ${unknownCanon.join(", ")}`);
 
   const tx = db.transaction(() => rows.forEach((row) => insert.run(...row)));
   tx();
