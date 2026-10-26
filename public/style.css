@@ -114,14 +114,15 @@ h1 {
 
 .portrait-wrap { position: relative; display: inline-block; }
 .portrait {
-  width: min(100%, 220px);
-  aspect-ratio: 5 / 6;
+  width: min(100%, 240px);
+  height: auto;
+  max-height: 82vh;
   object-fit: contain; /* show the whole picture, never crop */
   border-radius: 10px;
   border: 2px solid var(--panel-edge);
   background: radial-gradient(circle at 50% 38%, #241d16 0%, #171310 75%);
   display: block;
-  padding: 6px;
+  padding: 5px;
   transition: filter .5s, transform .5s;
 }
 .badge {

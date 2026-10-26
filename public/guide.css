@@ -128,12 +128,12 @@ body {
 .home-try p { line-height: 2.1; font-size: .95rem; }
 
 /* ── profile ── */
-.profile { display: grid; grid-template-columns: 172px 1fr; gap: 30px; align-items: start; }
+.profile { display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: start; }
 .profile .plate { position: sticky; top: 16px; }
 .profile img.portrait {
-  width: 100%; aspect-ratio: 5/6; object-fit: contain;
+  width: 100%; height: auto; max-height: 82vh; object-fit: contain;
   background: radial-gradient(circle at 50% 40%, #241d16 0%, #171310 80%);
-  border: 3px double var(--paper-edge); border-radius: 2px; padding: 10px;
+  border: 3px double var(--paper-edge); border-radius: 2px; padding: 6px;
   display: block;
 }
 .plate .caption {
@@ -254,7 +254,7 @@ body {
 @media (max-width: 640px) {
   .profile { grid-template-columns: 1fr; }
   .profile .plate { position: static; display: flex; gap: 14px; align-items: center; }
-  .profile img.portrait { width: 120px; }
+  .profile img.portrait { width: 140px; }
 }
 
 /* article */
