@@ -10,3 +10,4 @@ api/db/
 .vercel
 .env*.local
 .env*
+data/duel-watchdog.status.json
