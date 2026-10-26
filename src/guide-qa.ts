@@ -1,0 +1,100 @@
+// ─── Guide QA — static checks for the Red Book content ─────────────────────
+// Runs without a server: rebuilds the linker exactly as both servers do and
+// renders every character, place and article. Catches:
+//   • self-links (a page linking to its own subject)
+//   • mid-word link mangling ("the <a>the fat</a>e of Men")
+//   • empty descriptions / endings
+//   • books tags outside h/l/s
+//   • places missing a contents-page region
+// Run: `bun run guide:qa`
+import { Database } from "bun:sqlite";
+import { join } from "node:path";
+import { makeLinker, normalizePhrase } from "./linker.js";
+import { PLACE_LINK_ALIASES, PLACE_REGIONS } from "./guide-world.js";
+import { ROSTER } from "./roster.js";
+import { slugify } from "./species.js";
+
+const db = new Database(join(import.meta.dir, "..", "db", "duels.db"), { readonly: true });
+
+// Build entities the same way server.ts and api/[...path].ts do.
+const entities: { slug: string; kind: "character" | "place"; phrase: string }[] = [];
+for (const c of db.query("SELECT slug, name, aliases FROM characters").all() as any[]) {
+  entities.push({ slug: c.slug, kind: "character", phrase: c.name });
+  for (const a of (c.aliases || "").split(",")) {
+    const t = a.trim();
+    if (t.length >= 6) entities.push({ slug: c.slug, kind: "character", phrase: t });
+  }
+}
+for (const p of db.query("SELECT slug, name FROM places").all() as any[]) {
+  entities.push({ slug: p.slug, kind: "place", phrase: p.name });
+  for (const t of PLACE_LINK_ALIASES[p.slug] || []) {
+    entities.push({ slug: p.slug, kind: "place", phrase: t });
+  }
+}
+const linkify = makeLinker(entities);
+
+const MID_WORD = /[A-Za-zÀ-ÿ]<a |<\/a>[A-Za-zÀ-ÿ]/;
+let fails = 0;
+const fail = (msg: string) => { fails++; console.log(`✗ FAIL ${msg}`); };
+
+const scan = (kind: string, slug: string, field: string, text: string) => {
+  if (!text) { fail(`${kind}/${slug}: empty ${field}`); return; }
+  const html = linkify(text, kind === "articles" ? undefined : slug);
+  const self = new RegExp(`<a href="/guide/${kind === "articles" ? "article" : kind}/${slug}"`);
+  if (kind !== "articles" && self.test(html)) fail(`${slug}: ${field} links to itself`);
+  if (MID_WORD.test(html)) {
+    const at = html.search(MID_WORD);
+    fail(`${slug}: ${field} has a mid-word link …${html.slice(Math.max(0, at - 40), at + 40)}…`);
+  }
+};
+
+console.log("── Guide QA ──");
+const chars = db.query("SELECT slug, name, guide_desc, guide_deep, books FROM characters").all() as any[];
+if (chars.length !== ROSTER.length) fail(`characters in DB (${chars.length}) != roster (${ROSTER.length})`);
+for (const c of chars) {
+  scan("character", c.slug, "desc", c.guide_desc || c.blurb);
+  if (c.guide_desc) scan("character", c.slug, "deep", c.guide_deep);
+  if (c.books && /[^hls,]/.test(c.books)) fail(`${c.slug}: bad books tag "${c.books}"`);
+}
+const places = db.query("SELECT slug, name, description, deep, region, books FROM places").all() as any[];
+for (const p of places) {
+  scan("place", p.slug, "desc", p.description);
+  scan("place", p.slug, "deep", p.deep);
+  if (!p.region || ![...Object.values(PLACE_REGIONS)].some((slugs) => slugs.includes(p.slug))) {
+    fail(`${p.slug}: missing contents-page region`);
+  }
+  if (p.books && /[^hls,]/.test(p.books)) fail(`${p.slug}: bad books tag "${p.books}"`);
+}
+const articles = db.query("SELECT slug, title, body FROM articles").all() as any[];
+for (const a of articles) scan("articles", a.slug, "body", a.body);
+
+// Every roster name must have a page (guards against seed drift).
+for (const r of ROSTER) {
+  const slug = slugify(r[0]);
+  const row = db.query("SELECT slug FROM characters WHERE slug = ?").get(slug);
+  if (!row) fail(`roster name missing from DB: ${r[0]}`);
+}
+
+// Unit tests for the linker's known bug classes — these must never regress.
+const UNIT: [string, string | undefined, RegExp | null, string][] = [
+  // [input, selfSlug, must-match regex (null = must contain no link), label]
+  ["talked into burglary by thirteen Dwarves", "bilbo-baggins", null, "alias inside a word must not link"],
+  ["the fate of Men, the oldest hobbit, the lament, the Brandywine", undefined, null, "generic epithets + mid-word names must not link"],
+  ["the Huorns marched; Fëanorian banners flew", undefined, null, "plurals and derived forms must not link"],
+  ["Balin ruled Moria for five years", undefined, /place\/khazad-dum">Mora?/, "place link-aliases fire"],
+  ["the Necromancer's pits in Dol Guldur", undefined, /character\/sauron">Necromancer/, "distinctive epithets still link"],
+  ["Beleg Strongbow crossed a continent", "beleg", null, "a page never links to itself (name or alias)"],
+  ["Gandalf woke Théoden at Meduseld", undefined, /character\/gandalf">Gandalf/, "names still link"],
+];
+for (const [input, self, want, label] of UNIT) {
+  const html = linkify(input, self);
+  if (want === null) {
+    if (/<a href=/i.test(html)) fail(`linker unit: ${label} → ${html}`);
+  } else if (!want.test(html)) {
+    fail(`linker unit: ${label} → ${html}`);
+  }
+}
+
+console.log(`\n${chars.length} characters · ${places.length} places · ${articles.length} articles scanned`);
+console.log(fails === 0 ? "All guide checks pass" : `${fails} guide checks FAILED`);
+if (fails > 0) process.exit(1);

@@ -68,6 +68,7 @@ const CHECKS: [string, string, ">" | "~", string][] = [
   ["beorn", "bolg", ">", "The bear broke the goblin lines and slew Bolg"],
   ["dain-ironfoot", "azog", ">", "He took Azog's head at Azanulbizar"],
   ["azog", "thorin-oakenshield", ">", "Thorin shielded himself with oak; Dáin finished it"],
+  ["glaurung", "smaug", ">", "Father of Dragons — the first flame outburns the last heir"],
   ["smaug", "bard-the-bowman", ">", "It took the Black Arrow and a bare patch"],
   ["smaug", "girion", ">", "Girion's arrows bounced off"],
 

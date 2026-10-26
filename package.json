@@ -9,6 +9,7 @@
     "seed:full": "bun src/seed.ts && node scripts/gen-manifest.mjs",
     "images": "node scripts/gen-manifest.mjs",
     "lore": "bun src/lore.ts",
+    "guide:qa": "bun src/guide-qa.ts",
     "start": "bun server.ts",
     "dev": "bun --watch server.ts"
   },

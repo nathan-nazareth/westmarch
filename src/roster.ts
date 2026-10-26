@@ -207,7 +207,7 @@ const HOBBITS: Row[] = [
   ["Meriadoc Brandybuck", "Merry", "Hobbit", "the Fellowship", 48, 78, 66, 64, 40, 37, "Knelt the Witch-king low with a dagger of Westernesse."],
   ["Peregrin Took", "Pippin", "Hobbit", "the Fellowship", 46, 72, 62, 66, 35, 29, "Saved Faramir from the pyre; slew a troll at the Black Gate."],
   ["Gollum", "Sméagol", "Hobbit", "the Anduin", 55, 60, 62, 70, 60, 560, "Kept the Ring five hundred years; danced into the Fire with it.", [600, "T"]],
-  ["Déagol", "", "Hobbit", "the Anduin", 50, 50, 50, 60, 20, 30, "Found the Ring fishing on his birthday; his best friend killed him."],
+  ["Déagol", "", "Hobbit", "the Anduin", 50, 50, 50, 60, 20, 30, "Found the Ring fishing; his best friend killed him for it, claiming it was his own birthday."],
   ["Bandobras Took", "Bullroarer Took,Bullroarer", "Hobbit", "the Shire", 72, 60, 78, 68, 55, 75, "Four foot five and rode a horse; knocked Golfimbul's head into a hole."],
   ["Gerontius Took", "the Old Took", "Hobbit", "the Shire", 48, 68, 45, 40, 60, 130, "Thain for seventy-two years; had a thing for Gandalf's fireworks."],
   ["Lobelia Sackville-Baggins", "Lobelia", "Hobbit", "the Shire", 38, 45, 48, 42, 25, 78, "Umbrella-wielder; defied ruffians with spoons in the end."],
@@ -269,7 +269,7 @@ const TROLLS: Row[] = [
 
 // ── Dragons ──
 const DRAGONS: Row[] = [
-  ["Glaurung", "Father of Dragons,the Great Worm", "Dragon", "Angband", 97, 90, 88, 60, 90, 2500, "First and father of dragons; cursed the children of Húrin with his eyes."],
+  ["Glaurung", "Father of Dragons,the Great Worm", "Dragon", "Angband", 97, 94, 88, 60, 92, 2500, "First and father of dragons; cursed the children of Húrin with his eyes."],
   ["Ancalagon", "the Black,Ancalagon the Black", "Dragon", "Angband", 100, 75, 96, 80, 98, 1500, "Mightiest of dragon-kind; broke the towers of Thangorodrim when he fell."],
   ["Smaug", "Smaug the Golden,Smaug the Magnificent", "Dragon", "the Lonely Mountain", 96, 80, 92, 76, 85, 2500, "Vast, old, and clever; all but one bare patch beneath the left foreleg."],
   ["Scatha", "Scatha the Worm", "Dragon", "Grey Mountains", 92, 60, 88, 66, 80, 3000, "Long-worm of the Grey Mountains; slain by Fram of the Éothéod."],
@@ -297,7 +297,7 @@ const BEASTS: Row[] = [
 // ── Ents & trees ──
 const ENTS: Row[] = [
   ["Treebeard", "Fangorn,Eldest", "Ent", "Fangorn", 95, 88, 90, 40, 95, 13000, "Eldest of the Ents; takes nobody's side, for nobody takes his."],
-  ["Quickbeam", "Bregalorn", "Ent", "Fangorn", 88, 76, 82, 55, 80, 9000, "The hasty Ent; sang the rowan-song and guarded the hobbits."],
+  ["Quickbeam", "Bregalad", "Ent", "Fangorn", 88, 76, 82, 55, 80, 9000, "The hasty Ent; sang the rowan-song and guarded the hobbits."],
   ["Skinbark", "", "Ent", "Fangorn", 90, 78, 84, 45, 84, 11000, "Wounded by orcs with axes and fire; lives highest on the slopes."],
   ["Leaflock", "", "Ent", "Fangorn", 88, 74, 82, 42, 82, 12000, "Grown sleepy and tree-ish; barely walks these days."],
   ["Great Huorn", "the Great Huorn of Fangorn", "Huorn", "Fangorn", 90, 60, 80, 30, 85, 11000, "Marched all night; left Isengard's orc-host as a single dark mound."],

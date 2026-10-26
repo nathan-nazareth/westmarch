@@ -193,7 +193,7 @@ export const PLACES: [string, string, string, string, string][] =
     ["dorthonion", "Dorthonion", "region", "s", "The pine-forest highland that burned in the Battle of Sudden Flame. Its ruined fastness, Tarn Aeluin, is where Barahir's outlaws made their last stand."],
     ["anfauglith", "Anfauglith", "plain", "s", "The Gasping Dust — the green plain before Angband, burned to desert by dragon-fire in a single night. Húrin sat chained on a stone hill above it and watched the world go wrong."],
     ["nan-elmoth", "Nan Elmoth", "forest", "s", "The dark, tall forest where the smith Eöl lived and Aredhel wandered lost — where Maeglin was born."],
-    ["tol-in-gaurhoth", "Tol-in-Gaurhoth", "fortress", "s", "The Isle of Werewolves — once Finrod's watchtower Minas Tirith of the First Age, corrupted by Sauron. Lúthien and Huan threw it down."],
+    ["tol-in-gaurhoth", "Tol-in-Gaurhoth", "fortress", "s", "The Isle of Werewolves — once Finrod's watchtower on Tol Sirion, the first of the many towers called Minas Tirith, long before Gondor built its own. Corrupted by Sauron, thrown down at last by Lúthien and Huan."],
     ["amon-rudh", "Amon Rûdh", "hill", "s", "The bald hill of the petty-dwarf Mîm, where Túrin's outlaws hid in his caverns — 'the house of ransom' — until the orcs came."],
     ["brethil", "Brethil", "forest", "s", "The birch-forest of the House of Haleth, where Brandir the Lame healed, and where the Children of Húrin ended at the ravine of Cabed-en-Aras."],
     ["havens-of-sirion", "Havens of Sirion", "city", "s", "The last refuge at the river-mouth, where Elwing held a Silmaril and the survivors of two kinslayings gathered — the cradle of Eärendil's voyage."],
@@ -221,7 +221,7 @@ export const PLACES: [string, string, string, string, string][] =
     ["weathertop", "Weathertop (Amon Sûl)", "hill", "l", "The watch-hill where a great tower once held the chief Palantír. Frodo is stabbed here by the Witch-king's Morgul-knife, and Aragorn's fire holds the Nine off until dawn."],
     ["rivendell", "Rivendell (Imladris)", "city", "h,l,s", "Elrond's valley — the Last Homely House, hidden in a cleft of the mountains, where food is good, songs run late, and councils decide the fate of rings. Bilbo retires here; Frodo recovers here twice."],
     ["misty-mountains", "The Misty Mountains", "mountains", "h,l", "The great spine of the age — goblins under, giants on top, eagles above, and the High Pass where Bilbo got lost and found the Ring."],
-    ["moria-gate", "The West-gate of Moria", "landmark", "l", "The elven doors on the dark lake that open with a single word — 'speak, friend, and enter' — which Merry solves on a bad night when something is already stirring in the water."],
+    ["moria-gate", "The West-gate of Moria", "landmark", "l", "The elven doors on the dark lake that open with a single word — 'speak, friend, and enter' — which Gandalf finally solves on a bad night, laughing at his own blindness, just as something stirs in the water."],
     ["lothlorien", "Lothlórien", "realm", "h,l", "The golden wood of Galadriel and Celeborn, where time runs slow and the trees hold memory like light. The Fellowship rests here between Moria and the river, and leaves changed."],
     ["anduin", "The Anduin", "river", "h,l", "The Great River — the whole story sails down it for weeks: the Argonath, the Falls of Rauros, the choices at Amon Hen. Gollum follows its banks, and the Breaking of the Fellowship happens on it."],
     ["argonath", "The Argonath", "landmark", "l", "The Pillars of the Kings — two colossal statues of Isildur and Anárion facing north down the river, swords raised. The frontier of old Gondor; nobody passes them unmoved."],
@@ -257,6 +257,54 @@ export const PLACES: [string, string, string, string, string][] =
     ["forodwaith", "Forodwaith", "region", "l,s", "The icy waste of the far north, remnant of Morgoth's old cold. Snow-trolls, if anything."],
   ];
 
+// Editorial grouping for the contents page (region → place slugs).
+// Every place MUST appear here; seed throws if a slug is missing.
+export const PLACE_REGIONS: Record<string, string[]> = {
+  "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos"],
+  "Beleriand — the Drowned West": [
+    "helcaraxe", "angband", "thangorodrim", "beleriand", "doriath", "menegroth",
+    "nargothrond", "gondolin", "hithlum", "dor-lomin", "dorthonion", "anfauglith",
+    "nan-elmoth", "tol-in-gaurhoth", "amon-rudh", "brethil", "havens-of-sirion",
+    "ered-luin", "nogrod", "belegost",
+  ],
+  "Númenor, Harad & the East": ["numenor", "umbar", "harad", "khand", "rhun"],
+  "The Shire & Eriador": [
+    "the-shire", "hobbiton", "bag-end", "bywater", "bree", "prancing-pony",
+    "old-forest", "barrow-downs", "weathertop", "rivendell", "grey-havens",
+  ],
+  "The Misty Mountains & the North": [
+    "misty-mountains", "moria-gate", "khazad-dum", "fangorn", "isengard",
+    "lothlorien", "mirkwood", "dol-guldur", "mount-gundabad", "grey-mountains",
+    "forodwaith", "erebor", "dale", "esgaroth", "iron-hills",
+  ],
+  "Rohan & Gondor": [
+    "rohan", "edoras", "meduseld", "helms-deep", "dunharrow", "paths-of-the-dead",
+    "gondor", "minas-tirith", "osgiliath", "minas-morgul", "ithilien",
+    "cirith-ungol", "dol-amroth", "pelennor", "anduin", "argonath", "amon-hen", "rauros",
+  ],
+  "Mordor": ["mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes"],
+};
+
+// Extra LINK phrases for places whose common names differ from their display
+// name. Only unambiguous names belong here — these appear constantly in prose
+// and deserve to link ("Balin ruled Moria…", "the Dark Tower", "Orodruin").
+export const PLACE_LINK_ALIASES: Record<string, string[]> = {
+  "khazad-dum": ["Moria", "Khazad-dûm"],
+  "erebor": ["the Lonely Mountain"],
+  "rivendell": ["Imladris"],
+  "grey-havens": ["Mithlond"],
+  "minas-tirith": ["the White City"],
+  "minas-morgul": ["Minas Ithil"],
+  "barad-dur": ["the Dark Tower"],
+  "mount-doom": ["Orodruin"],
+  "black-gate": ["Morannon"],
+  "weathertop": ["Amon Sûl"],
+  "moria-gate": ["the Doors of Durin"],
+  "helms-deep": ["the Hornburg"],
+  "lothlorien": ["the Golden Wood"],
+  "anduin": ["the Great River"],
+};
+
 // ─── Articles ──
 export const ARTICLES: { slug: string; title: string; body: string }[] = [
   {
@@ -267,7 +315,7 @@ export const ARTICLES: { slug: string; title: string; body: string }[] = [
 
 **1. The Hobbit.** A children's book in the best sense: a cosy start, one dragon, one ring nobody understands yet. It teaches you the world's basics — wizards, dwarves, elves, goblins — while staying small and warm. Read it first. It is short.
 
-**2. The Lord of the the Rings.** The masterpiece, and a direct sequel to The Hobbit. Six books in three volumes: The Fellowship of the Ring, The Two Towers, The Return of the King. Do not stop at the movies' ending — the books have a sixth of their length still to go, and the last chapter is the point of everything.
+**2. The Lord of the Rings.** The masterpiece, and a direct sequel to The Hobbit. Six books in three volumes: The Fellowship of the Ring, The Two Towers, The Return of the King. Do not stop at the movies' ending — the books have a sixth of their length still to go, and the last chapter is the point of everything.
 
 **3. The Silmarillion.** The deep lore: the creation of the world, the gods, the First Age of heroes like Fëanor, Lúthien and Húrin. It reads more like myth than novel — chapters, not scenes. Most people fail on the first try and succeed on the second. Start with the chapter 'Of Beren and Lúthien' or 'Of Túrin Turambar' if the early chapters feel slow; they are the most novel-like.
 
@@ -290,5 +338,23 @@ After that: Unfinished Tales (more depth on Númenor and the First Age), and The
 **The Third Age:** three thousand quiet years while the Ring waits. Then a hobbit finds it, a wizard learns what it is, and the story you know begins: The Hobbit is the doorstep, The Lord of the Rings is the house.
 
 Everything in this guide is tagged with where it appears — so you can read about anything here without jumping ahead of the books, mostly.`
+  },
+  {
+    slug: "how-to-say-the-names",
+    title: "How to Say the Names",
+    kicker: "a minute of pronunciation, from Appendix E",
+    body: `Nobody is born knowing how to say Eärendil. Tolkien left exact guidance in the appendices of The Lord of the Rings, and it boils down to a few rules.
+
+**The golden rules.** Stress the FIRST syllable of most names, unless they begin with a light word (the, ere, a). In Elvish, C is always hard (K), G is always hard (as in gold), and AI rhymes with pie. AE is two quick vowels run together (eye-ah). OE is oy. EI is ey (as in grey).
+
+**Names you will actually say out loud:** the trickiest are the Elves and the places.
+
+**Aragorn** (AIR-a-gorn). **Fëanor** (FAY-ah-nor) — the great smith. **Lúthien** (LOO-thee-en). **Tinúviel** (ti-NOO-vee-el), her song-name. **Eärendil** (ay-ah-REN-dil) — stress the third syllable here, an exception worth learning. **Galadriel** (ga-LAD-ree-el). **Glorfindel** (GLOR-fin-del). **Thingol** (THING-ol). **Maedhros** (MY-thros) — dh is a soft th as in this. **Húrin** (HOO-rin) and **Túrin** (TOO-rin). **Éowyn** (EH-oh-win) — three syllables, never YO-win. **Éomer** (EH-oh-mer).
+
+**Places:** **Númenor** (NOO-men-or). **Beleriand** (bel-EE-ree-and). **Gondolin** (GON-do-lin). **Angband** (ANG-band). **Khazad-dûm** (KHAH-zah-doom) — kh is a rough, throaty k. **Erebor** (ERR-e-bor). **Lothlórien** (loth-LOR-ee-en).
+
+**The one everybody argues about:** **Sauron** — THOUR-on, rhyming with tower, is the closest reading of Tolkien's own notes (OW as in loud). SOW-ron or SOR-on are common; the professor's own reading leans THOUR-on.
+
+And **Smaug** rhymes with house (SMOWG), never SMOG. Say it right and the dragon stirs.`
   },
 ];

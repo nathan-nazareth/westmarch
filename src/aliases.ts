@@ -253,7 +253,7 @@ export const EXTRA_ALIASES: Record<string, string> = {
 
   // Ents & trees
   "treebeard": "fangorn,eldest,the eldest,oldest ent,oldest living thing,ent lord,shepherd of trees",
-  "quickbeam": "bregalarn,the hasty ent,hasty,rowan ent",
+  "quickbeam": "bregalad,the hasty ent,hasty,rowan ent",
   "skinbark": "wounded ent,ent of the high slopes",
   "leaflock": "sleepy ent,ent grown treeish",
   "great-huorn": "huorn,the great huorn,huorn of fangorn,half tree half ent",
