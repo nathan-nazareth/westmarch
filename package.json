@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Westmarch \u2014 a Tolkien lore guide (the Red Book) and a deterministic who-would-win arena, powered by SQLite.",
+  "description": "Westmarch — a Tolkien lore guide (the Red Book) and a deterministic who-would-win arena, powered by SQLite.",
   "scripts": {
     "seed": "bun src/seed.ts",
     "seed:full": "bun src/seed.ts && node scripts/gen-manifest.mjs",
@@ -15,5 +15,9 @@
   },
   "engines": {
     "node": "24.x"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@vercel/node": "^27.0.2"
   }
 }

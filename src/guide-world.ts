@@ -306,7 +306,7 @@ export const PLACE_LINK_ALIASES: Record<string, string[]> = {
 };
 
 // ─── Articles ──
-export const ARTICLES: { slug: string; title: string; body: string }[] = [
+export const ARTICLES: { slug: string; title: string; kicker?: string; body: string }[] = [
   {
     slug: "start-here",
     title: "Start Here: Which Tolkien Book First?",

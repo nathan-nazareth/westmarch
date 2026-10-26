@@ -9,3 +9,4 @@ db/*.db-wal
 api/db/
 .vercel
 .env*.local
+.env*
