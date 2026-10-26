@@ -6,6 +6,7 @@
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const disp = (a) => /\p{Lu}/u.test(a); // display aliases contain a capital; lowercase ones are search helpers
 
 const state = { a: null, b: null, resolving: false };
 const bySlug = new Map();
@@ -53,6 +54,7 @@ function scoreTokens(tokens, qn) {
 }
 
 let SEARCH_INDEX = []; // [{ slug, name, species, faction, power, tokens }]
+const nameToSlug = new Map(); // normalized name → slug (history rows reload matchups)
 function searchRoster(q) {
   const qn = normalize(q);
   if (!qn) return [];
@@ -73,8 +75,10 @@ function applyRoster(data) {
   if (data.weights) WEIGHTS = data.weights;
   bySlug.clear();
   SEARCH_INDEX = [];
+  nameToSlug.clear();
   for (const c of data.characters) {
     bySlug.set(c.slug, c);
+    nameToSlug.set(normalize(c.name), c.slug);
     const tokens = [normalize(c.name)];
     for (const a of (c.aliases || "").split(",")) {
       const t = normalize(a);
@@ -83,6 +87,7 @@ function applyRoster(data) {
     SEARCH_INDEX.push({ slug: c.slug, name: c.name, species: c.species, faction: c.faction, power: c.power, tokens });
   }
   setFooter();
+  renderRanks();
   loadHistory();
   if (!booted) {
     booted = true;
@@ -99,10 +104,12 @@ async function boot() {
     const res = await fetch("/api/roster");
     const data = res.ok ? await res.json() : null;
     if (!data || !Array.isArray(data.characters) || !data.characters.length) return;
-    if (cached && cached.v === data.v) return; // unchanged since the cached copy
-    applyRoster(data);
-    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch {}
+    if (!cached || cached.v !== data.v) { // unchanged since the cached copy
+      applyRoster(data);
+      try { sessionStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch {}
+    }
   } catch { /* offline: the cached roster (if any) still runs the arena */ }
+  refreshFooter(); // the fight count is no longer part of the roster payload
 }
 
 /* Featured matchup when arriving without ?a=&b= — the classic on the bridge. */
@@ -142,7 +149,10 @@ for (const side of ["a", "b"]) {
     else if (e.key === "Enter") {
       e.preventDefault();
       if (list.length) pick(side, list[Math.max(activeIdx[side], 0)], { setInput: true });
-    } else if (e.key === "Escape") closeDrop(side);
+    } else if (e.key === "Escape") {
+      closeDrop(side);
+      if (!opts[side].length && input.value) { input.value = ""; clearSide(side); }
+    }
   });
   input.addEventListener("blur", () => {
     setTimeout(() => {
@@ -162,6 +172,15 @@ function renderOptions(side, list) {
   opts[side] = list;
   activeIdx[side] = list.length ? 0 : -1;
   drop.innerHTML = "";
+  if (!list.length) {
+    const none = document.createElement("div");
+    none.className = "opt none";
+    none.innerHTML = `<span class="what">no warrior by that name — <a href="/guide">try the Red Book</a></span>`;
+    drop.appendChild(none);
+    $(`input-${side}`).setAttribute("aria-expanded", "false");
+    $(`input-${side}`).removeAttribute("aria-activedescendant");
+    return;
+  }
   list.forEach((c, i) => {
     const div = document.createElement("div");
     div.className = "opt" + (i === 0 ? " active" : "");
@@ -210,6 +229,7 @@ function pick(side, c, { setInput = false, quiet = false } = {}) {
   state[side] = c;
   renderCard(side, c);
   updateCenter();
+  syncUrl();
 }
 
 function renderCard(side, c) {
@@ -220,10 +240,24 @@ function renderCard(side, c) {
   img.alt = `Portrait of ${c.name}`;
   $(`name-${side}`).textContent = c.name;
   $(`meta-${side}`).textContent = `${c.species} · ${c.faction} · age ${fmtAge(c.age ?? "—")}`;
-  const akas = (c.aliases || "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 4);
+  const akas = (c.aliases || "").split(",").map((t) => t.trim()).filter(disp).slice(0, 4);
   $(`akas-${side}`).textContent = akas.length ? `aka ${akas.join(" · ")}` : "";
   $(`blurb-${side}`).textContent = c.blurb || "";
+  const gl = $(`guide-${side}`);
+  if (gl) gl.href = `/guide/character/${c.slug}`;
   $(`power-${side}`).textContent = `⚡ ${c.power}`;
+}
+
+/* ── URL & title stay in step with the matchup, so any duel is shareable ── */
+function syncUrl() {
+  const p = new URLSearchParams();
+  if (state.a) p.set("a", state.a.slug);
+  if (state.b) p.set("b", state.b.slug);
+  const q = p.toString();
+  history.replaceState(null, "", q ? `/?${q}` : "/");
+  document.title = state.a && state.b
+    ? `${state.a.name} vs ${state.b.name} — Westmarch`
+    : "Westmarch · The Arena";
 }
 
 function fmtAge(age) {
@@ -376,6 +410,17 @@ function showVerdict(result) {
     `<span class="sw">${esc(result.winner.name)} ⚡${wp}</span><span class="sl">⚡${lp} ${esc(result.loser.name)}</span>`;
   $("verdict-margin").textContent = `${margin} — margin ${(Math.round(gap * 10) / 10).toFixed(1)}.`;
   $("verdict-why").textContent = result.why;
+
+  // The book's own account, when the books record this duel.
+  const canon = result.canon;
+  const canonWrap = $("verdict-canon-wrap");
+  if (canonWrap) {
+    if (canon) {
+      $("verdict-canon").textContent = `📖 ${canon.note}`;
+      $("verdict-canon-src").textContent = "— " + ({ h: "The Hobbit", l: "The Lord of the Rings", s: "The Silmarillion" })[canon.src];
+      canonWrap.hidden = false;
+    } else canonWrap.hidden = true;
+  }
   $("verdict").hidden = false;
   $("again-buttons").hidden = false;
 
@@ -391,11 +436,17 @@ function showVerdict(result) {
   recordMatchup(result.winner.name, result.loser.name);
   loadHistory();
   refreshFooter();
+
+  // On a phone the verdict lands below the fold — bring it into view.
+  if (matchMedia("(max-width: 900px)").matches)
+    $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
 function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
+  const cw = $("verdict-canon-wrap");
+  if (cw) cw.hidden = true;
   hideError();
   document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
   document.querySelectorAll(".badge").forEach((el) => (el.hidden = true));
@@ -427,6 +478,8 @@ function reset() {
     $(`hint-${side}`).hidden = false;
   }
   updateCenter();
+  history.replaceState(null, "", "/");
+  document.title = "Westmarch · The Arena";
   $("input-a").focus();
 }
 
@@ -456,8 +509,19 @@ async function loadHistory() {
   }
   ul.innerHTML = "";
   for (const f of list) {
+    const wa = nameToSlug.get(normalize(f.winner));
+    const lb = nameToSlug.get(normalize(f.loser));
     const li = document.createElement("li");
-    li.innerHTML = `<span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span>`;
+    if (wa && lb && bySlug.has(wa) && bySlug.has(lb)) {
+      li.innerHTML = `<button class="hist-row" type="button" title="Load this matchup"><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
+      li.querySelector("button").addEventListener("click", () => {
+        clearResult();
+        pick("a", bySlug.get(wa), { setInput: true, quiet: true });
+        pick("b", bySlug.get(lb), { setInput: true, quiet: true });
+      });
+    } else {
+      li.innerHTML = `<span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span>`;
+    }
     ul.appendChild(li);
   }
 }
@@ -479,6 +543,32 @@ async function refreshFooter() {
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+/* ── "/" focuses the first search from anywhere (parity with the guide) ── */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  e.preventDefault();
+  $("input-a").focus();
+  $("input-a").select();
+});
+
+/* ── The leaderboard: the roster's strongest and humblest, by its own measure ── */
+function renderRanks() {
+  if (!ROSTER) return;
+  const top = $("rank-top"), bottom = $("rank-bottom");
+  if (!top || !bottom) return;
+  const sorted = [...ROSTER.characters].sort((a, b) => b.power - a.power);
+  const row = (c) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<a href="/?a=${c.slug}">${esc(c.name)}</a> <span class="p">${esc(c.species)} · ⚡${c.power}</span>`;
+    return li;
+  };
+  top.innerHTML = bottom.innerHTML = "";
+  for (const c of sorted.slice(0, 15)) top.appendChild(row(c));
+  for (const c of [...sorted].reverse().slice(0, 5)) bottom.appendChild(row(c));
 }
 
 boot();
