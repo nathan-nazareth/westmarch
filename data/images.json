@@ -71,7 +71,6 @@
   "tuor": "Tuor.png",
   "huor": "Huor.png",
   "elros": "Elros.png",
-  "elendil": "Elendil.jpg",
   "isildur": "Isildur.jpg",
   "anarion": "Anarion.png",
   "tar-ancalime": "Tar-Ancalime.jpeg",
@@ -79,7 +78,6 @@
   "ar-pharazon": "Ar-Pharazon.png",
   "tar-aldarion": "Tar-Aldarion.png",
   "herumor": "Herumor.png",
-  "beruthiel": "Beruthiel.jpg",
   "aragorn": "Aragorn.png",
   "boromir": "Boromir.png",
   "faramir": "Faramir.png",
@@ -89,10 +87,7 @@
   "eowyn": "Eowyn.png",
   "imrahil": "Imrahil.png",
   "beregond": "Beregond.png",
-  "forlong": "Forlong.png",
   "angbor": "Angbor.png",
-  "damrod": "Damrod.png",
-  "mablung-of-ithilien": "Mablung of Ithilien.png",
   "grima": "Grima.png",
   "barliman-butterbur": "Barliman Butterbur.webp",
   "harry-goatleaf": "Harry Goatleaf.png",
@@ -124,5 +119,5 @@
   "shelob": "Shelob.png",
   "carcharoth": "Carcharoth.png",
   "draugluin": "Draugluin.jpeg",
-  "huan": "huan.png"
+  "huan": "huan.jpeg"
 }
