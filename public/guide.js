@@ -68,7 +68,7 @@ const setTitle = (t) => { document.title = t ? `${t} — The Red Book` : "Westma
 function deepBlock(deepHtml) {
   if (!deepHtml) return "";
   return `
-    <button class="deep-gate" aria-expanded="false" onclick="var b=this.nextElementSibling; b.classList.toggle('open'); this.setAttribute('aria-expanded', b.classList.contains('open'))">🕯️ The ending is hidden — tap to read it now</button>
+    <button class="deep-gate" aria-expanded="false" onclick="var b=this.nextElementSibling; var open=b.classList.toggle('open'); this.setAttribute('aria-expanded', open); this.innerHTML=open?'🕯️ Hide ending':'🕯️ The ending is hidden — tap to read it now'">🕯️ The ending is hidden — tap to read it now</button>
     <div class="deep-body ${spoilersOn ? "open" : ""}">
       <div class="deep-inner"><h4>What came after</h4>${deepHtml}</div>
     </div>`;
