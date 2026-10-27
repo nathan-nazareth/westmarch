@@ -118,6 +118,7 @@ async function renderHome() {
   const idx = await getIndex();
   if (!idx) return errorPanel("The contents");
   setTitle(null);
+  saveHub("/guide", "Contents");
 
   const peopleGroups = new Map();
   for (const c of idx.characters) {
@@ -219,6 +220,7 @@ async function renderCharacter(slug) {
   }).join("");
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
+    ${hubBackLink()}
     <div class="profile">
       <div class="plate">
         <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" loading="lazy" />
@@ -247,6 +249,7 @@ async function renderPlace(slug) {
   setTitle(d.name);
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
+    ${hubBackLink()}
     <div class="place-page article">
       <p class="kicker">${esc(d.region || "")}</p>
       <h1>${esc(d.name)}</h1>
@@ -266,6 +269,7 @@ async function renderArticle(slug) {
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.title) { content().innerHTML = `<p class="quiet">No such article. <a href="/guide">Contents.</a></p>`; return; }
   setTitle(d.title);
+  saveHub(`/guide/article/${slug}`, d.title);
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
     <div class="article">
@@ -295,6 +299,7 @@ async function renderDictionary(presetQuery = "") {
     .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
 
   setTitle("Dictionary of Middle-earth");
+  saveHub("/guide/dictionary", "Dictionary of Middle-earth");
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
     <div class="article dict-page">
@@ -472,6 +477,27 @@ function route() {
 window.route = route; // the retry button uses it
 route();
 paintToggle();
+
+// ── Referrer tracking for contextual back-links ──
+// Hub pages (contents, articles, dictionary) remember themselves so that
+// character/place pages can offer "back to <that page>".
+const HUB_KEY = "redbook-hub";
+function saveHub(pathname, title) {
+  try { sessionStorage.setItem(HUB_KEY, JSON.stringify({ path: pathname, title: title })); } catch {}
+}
+function getHub() {
+  try { return JSON.parse(sessionStorage.getItem(HUB_KEY) || "null"); } catch { return null; }
+}
+function clearHub() {
+  try { sessionStorage.removeItem(HUB_KEY); } catch {}
+}
+function hubBackLink() {
+  const hub = getHub();
+  if (!hub) return "";
+  return `<a class="backlink hub-back" href="${hub.path}">← back to ${esc(hub.title)}</a>`;
+}
+
+// Attach hub-saving to the existing router targets
 
 document.body.addEventListener("click", (e) => {
   const a = e.target.closest("a");

@@ -335,3 +335,21 @@ body {
 }
 .request-page button { align-self: flex-start; cursor: pointer; }
 #request-note { margin: 0; font-size: .9rem; min-height: 1.3em; line-height: 1.6; }
+
+/* ── Hub back-link (contextual return) ── */
+.backlink.hub-back {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 8px;
+  font-size: .8rem;
+  color: var(--blue-ink);
+  border: 1px solid rgba(44,74,110,.25);
+  border-radius: 999px;
+  background: rgba(44,74,110,.06);
+  text-decoration: none;
+}
+.backlink.hub-back:hover {
+  color: var(--blue-ink-hover);
+  border-color: var(--blue-ink-hover);
+  background: rgba(44,74,110,.12);
+}
