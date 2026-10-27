@@ -335,3 +335,239 @@ body {
 }
 .request-page button { align-self: flex-start; cursor: pointer; }
 #request-note { margin: 0; font-size: .9rem; min-height: 1.3em; line-height: 1.6; }
+
+/* ── Hub back-link (contextual return) ── */
+.backlink.hub-back {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 8px;
+  font-size: .8rem;
+  color: var(--blue-ink);
+  border: 1px solid rgba(44,74,110,.25);
+  border-radius: 999px;
+  background: rgba(44,74,110,.06);
+  text-decoration: none;
+}
+.backlink.hub-back:hover {
+  color: var(--blue-ink-hover);
+  border-color: var(--blue-ink-hover);
+  background: rgba(44,74,110,.12);
+}
+
+/* ============================================================================
+   RESPONSIVE IMPROVEMENTS — Mobile-first enhancements
+   ============================================================================ */
+
+/* ---- Base mobile adjustments ---- */
+@media (max-width: 560px) {
+  /* Page container: less horizontal padding, more vertical breathing room */
+  .book-page {
+    padding: clamp(16px, 4vw, 24px) clamp(12px, 3vw, 16px) 32px;
+    border-radius: 0;
+    max-width: 100%;
+  }
+
+  /* Header: tighter, better stacking */
+  .guide-header {
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+  .brand { font-size: 1rem; }
+  .arena-link { font-size: .85rem; }
+  .spoiler-toggle { font-size: .78rem; padding: 5px 10px; }
+  .spoiler-toggle .lamp { font-size: .85rem; }
+  
+  /* Search: full width below brand on very small screens */
+  .guide-search { 
+    order: 3; 
+    flex: 1 1 100%; 
+    max-width: none; 
+    min-width: 0; 
+    margin-top: 8px; 
+  }
+  .guide-search input { 
+    font-size: 16px; /* prevents iOS zoom on focus */ 
+    padding: 12px 14px; 
+  }
+  #search-drop { 
+    left: 0; right: 0; 
+    max-height: 50vh; 
+    border-radius: 0 0 2px 2px;
+  }
+
+  /* Main content area */
+  .guide-main { min-height: auto; }
+
+  /* Body text: larger for readability, full measure */
+  .desc,
+  .article .body,
+  .dict-page .intro,
+  .dict-gloss,
+  .request-page .intro,
+  .place-page .meta {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: none;
+  }
+
+  /* Headings: scaled down but still clear */
+  .toc h1, .article h1 { font-size: 1.6rem; }
+  .profile h1 { font-size: 1.7rem; }
+  .place-page h1 { font-size: 1.5rem; }
+  .dict-page h1 { font-size: 1.6rem; }
+  .request-page h1 { font-size: 1.6rem; }
+  .dict-letter { font-size: .8rem; margin-top: 20px; }
+  .index-head h2 { font-size: 1.1rem; }
+
+  /* Portrait: smaller, not sticky */
+  .profile .plate { 
+    position: static; 
+    display: flex; 
+    gap: 12px; 
+    align-items: flex-start; 
+    margin-bottom: 16px; 
+  }
+  .profile img.portrait { 
+    width: 100px; 
+    height: 120px; 
+    object-fit: cover; 
+    border-radius: 2px; 
+    flex-shrink: 0; 
+  }
+  .profile .caption { font-size: .75rem; }
+  .profile .meta { font-size: .85rem; margin-top: 2px; }
+  .badges { gap: 4px; }
+  .badge { font-size: .65rem; padding: 2px 8px; }
+
+  /* Deep block button */
+  .deep-gate { 
+    font-size: .85rem; 
+    padding: 10px 12px; 
+    text-align: left;
+  }
+
+  /* Dictionary page */
+  #dict-filter { 
+    padding: 12px 14px; 
+    font-size: 16px; 
+  }
+  .dict-entry { 
+    padding: 10px 0 8px; 
+    max-width: none; 
+  }
+  .dict-word { 
+    font-size: 1rem; 
+    flex-direction: column; 
+    align-items: flex-start; 
+    gap: 4px; 
+  }
+  .dict-origin, .dict-mine { font-size: .7rem; padding: 1px 8px; }
+  .dict-gloss { font-size: .95rem; line-height: 1.6; max-width: none; }
+  .dict-add { padding: 12px 14px; }
+  .dict-add input, .dict-add textarea, .dict-add select { 
+    font-size: 16px; 
+    padding: 12px 12px; 
+  }
+
+  /* Request page */
+  .request-page form { gap: 12px; }
+  .request-page .req-row { flex-direction: column; gap: 12px; }
+  .request-page label { font-size: .8rem; }
+  .request-page input, .request-page textarea, .request-page select { 
+    font-size: 16px; 
+    padding: 12px 12px; 
+  }
+  .request-page button { width: 100%; text-align: center; }
+
+  /* TOC / index: single column, larger tap targets */
+  .toc-links { columns: 1 !important; }
+  .toc-links a { 
+    display: block; 
+    padding: 10px 8px; 
+    font-size: .95rem; 
+    border-bottom: 1px dotted var(--paper-edge); 
+  }
+  .toc-row { padding: 10px 0; }
+  .toc-row .leader { display: none; }
+  .toc-row .toc-sub { font-size: .75rem; }
+  .toc-group h3 { font-size: .85rem; }
+  .home-try a { 
+    display: inline-block; 
+    margin: 4px 8px 4px 0; 
+    font-size: .9rem; 
+  }
+
+  /* Notables chips: wrap nicely */
+  .notables .chips a { 
+    font-size: .85rem; 
+    padding: 6px 12px; 
+  }
+
+  /* Footer */
+  .guide-footer { margin-top: 32px; padding-top: 12px; }
+  .disclaimer { font-size: .7rem; padding: 0 8px; }
+
+  /* Backlinks: stacked on very small screens */
+  .backlink { display: inline-block; margin-bottom: 8px; }
+  .backlink.hub-back { margin-left: 0; margin-top: 6px; }
+
+  /* Arena CTA button */
+  .arena-cta { 
+    display: block; 
+    width: 100%; 
+    text-align: center; 
+    padding: 12px; 
+    font-size: .9rem; 
+  }
+}
+
+/* ---- Tablet (560px - 800px) ---- */
+@media (min-width: 561px) and (max-width: 800px) {
+  .book-page { padding: clamp(20px, 4vw, 32px) clamp(16px, 4vw, 24px) 40px; }
+  .guide-search { max-width: 320px; }
+  .desc, .article .body { max-width: 60ch; }
+  .toc-links { columns: 2; }
+  .profile img.portrait { width: 120px; }
+}
+
+/* ---- Desktop (800px+) ---- */
+@media (min-width: 801px) {
+  .book-page { max-width: 780px; }
+  .guide-search { max-width: 400px; }
+  .desc, .article .body { max-width: 66ch; }
+}
+
+/* ---- Search dropdown: always full-width on mobile ---- */
+@media (max-width: 480px) {
+  #search-drop { left: -12px; right: -12px; }
+}
+
+/* ---- Reduced motion: already handled, but ensure deep-body works ---- */
+@media (prefers-reduced-motion: reduce) {
+  .deep-body { transition: none; }
+  .deep-gate { transition: none; }
+}
+
+/* ---- High contrast / print friendliness ---- */
+@media (prefers-contrast: high) {
+  :root {
+    --ink: #000;
+    --ink-soft: #333;
+    --ink-faint: #555;
+    --paper: #fff;
+    --paper-deep: #f5f5f5;
+    --paper-edge: #ccc;
+    --rubric: #800;
+    --rubric-soft: #a33;
+    --blue-ink: #004;
+    --blue-ink-hover: #006;
+  }
+}
+
+/* ---- Landscape phones: prevent huge fonts ---- */
+@media (max-height: 480px) and (orientation: landscape) {
+  .book-page { padding-top: 12px; padding-bottom: 12px; }
+  .guide-header { padding-bottom: 10px; margin-bottom: 16px; }
+  .desc, .article .body { font-size: 1rem; line-height: 1.6; }
+}
