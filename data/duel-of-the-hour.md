@@ -129,6 +129,12 @@ Out of Belegost under Mount Dolmed comes Azaghâl, lord of the Broadbeams, who a
 
 *Engine: Azaghâl ⚡80.4 def. Carcharoth ⚡79.8 — "Even though Carcharoth's agility was the better (97 to 74), Azaghâl's mental strength (76 to 35) and overall power (⚡80.4 to ⚡79.8) was too much for it to make a difference."*
 
+## 2026-10-29 06:59 UTC — Great Huorn (Fangorn) vs Gildor Inglorion (Eriador)
+
+Out of Eriador comes Gildor Inglorion, lord of a wandering company, the first Elf Frodo ever met properly, whose folk sang the hymn of Varda on the Shire roads. Against him stands the Great Huorn of Fangorn, half tree and half Ent, who came down with the Ents upon Isengard and left the orc-host a dark mound by morning. The crowd fears this pairing: ⚡68.7 against ⚡67.7, an elf's foot set against a tree's shoulders, one point between them. Long the field was Gildor's, the far swifter (agility 82 to 30) and the deeper mind (mental 82 to 60). But a duel is not a chase: the Huorn's strength (90 to 74) and long experience (85 to 76) held where quickness could not — eleven thousand years at ninety-six parts in a hundred of vigour. The verdict stands: the Great Huorn, by a narrow count.
+
+*Engine: Great Huorn ⚡68.7 def. Gildor Inglorion ⚡67.7 — "Even though Gildor Inglorion's agility was the better (82 to 30), Great Huorn's strength (90 to 74) and overall power (⚡68.7 to ⚡67.7) was too much for it to make a difference."*
+
 ## 2026-10-29 12:23:58 UTC — Círdan (Mithlond) vs Isildur (Númenor)
 
 Out of Mithlond comes Círdan, the Shipwright, the oldest Elf still walking in Middle-earth, whom the Great Journey held by the sea; keeper of the Grey Havens, he bore Narya, the Ring of Fire, and gave it to Gandalf. Against him stands Isildur, Elendil's eldest son, who cut the One Ring from Sauron's hand at the storming of Barad-dûr and took it as weregild, from whom descends the long line of the North. The crowd fears this pairing: ⚡82.6 against ⚡81.7, a hand's breadth between the eldest Elf and Sauron's undoer. For a while the field belonged to Isildur, whose strength was the greater thing (88 to 70), and his arm drove the Shipwright back. But the old Elf had watched three Ages pass, and his experience (96 to 84) told where the arm could not. The verdict stands: Círdan, by a narrow count — ⚡82.6 to ⚡81.7.

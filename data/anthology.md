@@ -90,3 +90,23 @@ A tenth of a point between them — as close as these lists ever count — a kin
 Twice in two days the lord of Belegost has stood in these pages, and twice he has felled what Angband bred. Here the Red Maw — the wolf that took the Silmaril from Beren's hand — came near perfect, strength and speed both at 97, and still it failed. A beast has no craft to hold one purpose; Azaghâl's has outlasted a dragon. What the bout revealed: Angband's breeding has a ceiling, and the Broadbeam's will does not.
 
 ---
+
+## Chapter — 2026-10-29 (V)
+
+> **"Great Huorn (Fangorn) vs Gildor Inglorion (Eriador)"** — 2026-10-29 06:59 UTC
+
+*Editor's introduction:*
+
+The first Elf Frodo ever met properly stood against a thing eleven thousand years old, and the lists judged as history does, by the body. Gildor had the swifter foot (82 to 30) and the deeper mind (82 to 60); the Great Huorn had the shoulders of Fangorn (90 to 74) and Isengard's orc-host left as a dark mound by morning. What the bout revealed: some adversaries cannot be outwitted, only outlasted.
+
+---
+
+## Chapter — 2026-10-29 (VI)
+
+> **"Círdan (Mithlond) vs Isildur (Númenor)"** — 2026-10-29 12:23:58 UTC
+
+*Editor's introduction:*
+
+Two ring-bearers met here, and no war-history could ask for more. Círdan, the Shipwright, oldest Elf in Middle-earth, bore Narya and gave it away; Isildur, Elendil's eldest son, cut the One Ring from Sauron's hand and took it as weregild, and the Anduin took it back. They met at a hand's breadth, and the gentler choice won: the older, slower fighter outlasted the stronger arm, and a Ring given away is safer than one taken.
+
+---
