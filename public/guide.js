@@ -143,7 +143,7 @@ async function renderHome() {
             <span class="living-tag live">📜 Living Chronicles</span>
           </div>
           <span class="living-title">Riddles in the Dark &amp; The Living Chronicles</span>
-          <p class="living-desc">Play Bilbo &amp; Gollum's riddle game, read hourly war chronicles, and explore living histories.</p>
+          <p class="living-desc">Play Bilbo &amp; Gollum's riddle game, read chronicled war duels, and explore living histories.</p>
         </div>
         <span class="living-arrow">→</span>
       </a>
@@ -548,7 +548,7 @@ function verseDocHtml(doc) {
           </div>
         </div>
         <div class="riddle-disclaimer">
-          <strong>📜 Note on origins:</strong> These riddles are modern fan-composed verses written hourly in the manner of Bilbo and Gollum’s contest beneath the Misty Mountains, grounded strictly in Tolkien’s books. They are not original verses by J.R.R. Tolkien.
+          <strong>📜 Note on origins:</strong> These riddles are modern fan-composed verses written in the manner of Bilbo and Gollum’s contest beneath the Misty Mountains, grounded strictly in Tolkien’s books. They are not original verses by J.R.R. Tolkien.
         </div>
       </div>`;
     return caveHeader + `<div class="riddles-list">${chunks.map((c, i) => riddleHtml(c, i)).join("")}</div>`;
@@ -579,7 +579,7 @@ async function renderVerse() {
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
     <div class="article verse-page">
-      <p class="kicker">pages the keepers add to, hour by hour</p>
+      <p class="kicker">pages the keepers add to over time</p>
       <h1>Riddles &amp; Chronicles</h1>
       <p class="desc intro">The Red Book keeps a few pages that grow of their own accord — riddles in the old manner, the bouts the arena has witnessed, portraits of the lands, the curator's chosen chapters, and an almanac of remembered deeds. All from the books alone.</p>
       <div class="verse-tabs" role="group" aria-label="Choose a page">
