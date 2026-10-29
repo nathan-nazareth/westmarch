@@ -114,8 +114,8 @@ h1 {
 
 .portrait-wrap { position: relative; display: block; }
 .portrait {
-  width: 100%;
-  max-width: 400px;
+  width: auto;
+  max-width: min(100%, 400px);
   margin: 0 auto;
   height: auto;
   max-height: 82vh;
@@ -288,7 +288,7 @@ footer code { color: var(--gold); background: #1d1813; padding: 1px 6px; border-
   .fighter:first-child { order: 1; }
   .fighter:last-of-type { order: 2; }
   .empty-hint { margin-top: 20px; }
-  .portrait { max-width: 420px; }
+  .portrait { max-width: min(100%, 420px); }
   .tape-row { grid-template-columns: 38px 1fr 78px 1fr 38px; }
 }
 
@@ -419,7 +419,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
 /* Tablet */
 @media (min-width: 561px) and (max-width: 900px) {
   .page { padding: 20px 16px 40px; }
-  .portrait { max-width: 420px; }
+  .portrait { max-width: min(100%, 420px); }
   .duel-btn { padding: 14px 24px; }
 }
 
