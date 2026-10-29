@@ -55,16 +55,22 @@ function scoreTokens(tokens, qn) {
 
 let SEARCH_INDEX = []; // [{ slug, name, species, faction, power, tokens }]
 const nameToSlug = new Map(); // normalized name → slug (history rows reload matchups)
-function searchRoster(q) {
+// excludeSlug drops the warrior already standing on the other side of the
+// duel — a fighter cannot be matched against themselves.
+function searchRoster(q, excludeSlug) {
   const qn = normalize(q);
   if (!qn) return [];
   return SEARCH_INDEX
+    .filter((c) => c.slug !== excludeSlug)
     .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
     .slice(0, 8)
     .map((x) => x.c);
 }
+
+// The warrior picked on the other side, if any.
+const opponentOf = (side) => state[side === "a" ? "b" : "a"];
 
 /* ── Roster bootstrap: one request, then everything is local ── */
 const STORE_KEY = "westmarch:roster";
@@ -138,8 +144,12 @@ for (const side of ["a", "b"]) {
   input.addEventListener("input", () => {
     const q = input.value.trim();
     if (!q) { closeDrop(side); clearSide(side); return; }
-    const list = searchRoster(q); // local & instant — no debounce needed
-    renderOptions(side, list);
+    const opponent = opponentOf(side);
+    const list = searchRoster(q, opponent?.slug); // local & instant — no debounce needed
+    // If the only match is the warrior already in this duel, say so plainly
+    // rather than the usual "no warrior by that name".
+    const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
+    renderOptions(side, list, onlyTheOpponent ? opponent : null);
   });
 
   input.addEventListener("keydown", (e) => {
@@ -160,14 +170,18 @@ for (const side of ["a", "b"]) {
       // Tabbing away from a fully-typed name loads it (exact match only).
       const q = normalize(input.value.trim());
       if (q && (!state[side] || normalize(state[side].name) !== q)) {
-        const hit = SEARCH_INDEX.find((c) => c.tokens.some((t) => t === q));
+        const opponent = opponentOf(side);
+        // The warrior already on the other side resolves to nothing — clear
+        // the box, so an empty side never looks chosen.
+        if (opponent && normalize(opponent.name) === q) { input.value = ""; return; }
+        const hit = SEARCH_INDEX.find((c) => c.slug !== opponent?.slug && c.tokens.some((t) => t === q));
         if (hit) pick(side, bySlug.get(hit.slug), { setInput: true });
       }
     }, 150);
   });
 }
 
-function renderOptions(side, list) {
+function renderOptions(side, list, opponent) {
   const drop = $(`drop-${side}`);
   opts[side] = list;
   activeIdx[side] = list.length ? 0 : -1;
@@ -175,7 +189,9 @@ function renderOptions(side, list) {
   if (!list.length) {
     const none = document.createElement("div");
     none.className = "opt none";
-    none.innerHTML = `<span class="what">no warrior by that name — <a href="/guide">try the Red Book</a></span>`;
+    none.innerHTML = opponent
+      ? `<span class="what">${esc(opponent.name)} is already in this duel — choose another warrior</span>`
+      : `<span class="what">no warrior by that name — <a href="/guide">try the Red Book</a></span>`;
     drop.appendChild(none);
     $(`input-${side}`).setAttribute("aria-expanded", "false");
     $(`input-${side}`).removeAttribute("aria-activedescendant");
@@ -222,6 +238,15 @@ function pick(side, c, { setInput = false, quiet = false } = {}) {
   // full roster record so stats, age and blurb are present.
   const full = bySlug.get(c.slug);
   if (full) c = full;
+  // A warrior cannot stand on both sides of the duel. The dropdown already
+  // hides the opponent, so this guards the other doors in — Enter on a stale
+  // list, and a hand-edited or shared ?a=&b= URL naming the same fighter twice.
+  const opponent = opponentOf(side);
+  if (opponent && opponent.slug === c.slug) {
+    closeDrop(side);
+    if (setInput) $(`input-${side}`).value = state[side] ? state[side].name : "";
+    return;
+  }
   if (setInput) $(`input-${side}`).value = c.name;
   closeDrop(side);
   if (state[side] && state[side].slug === c.slug) return;
