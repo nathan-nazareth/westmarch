@@ -133,12 +133,27 @@ async function renderHome() {
     placeGroups.get(reg).push(p);
   }
 
+  const livingBanner = `
+    <div class="living-banner">
+      <a class="living-card" href="/guide/verse">
+        <div class="living-icon">🔮</div>
+        <div class="living-body">
+          <div class="living-badge-row">
+            <span class="living-tag">🔮 Riddles Game</span>
+            <span class="living-tag live">📜 Living Chronicles</span>
+          </div>
+          <span class="living-title">Riddles in the Dark &amp; The Living Chronicles</span>
+          <p class="living-desc">Play Bilbo &amp; Gollum's riddle game, read hourly war chronicles, and explore living histories.</p>
+        </div>
+        <span class="living-arrow">→</span>
+      </a>
+    </div>`;
+
   const featured = [
     tocRow("/guide/article/start-here", "Where to begin reading", "two minutes"),
     tocRow("/guide/article/the-three-ages", "The Three Ages of the world", "one page"),
     tocRow("/guide/article/how-to-say-the-names", "How to say the names", "one minute"),
     tocRow("/guide/glossary", "Glossary of Middle-earth", "every name, place and word"),
-    tocRow("/guide/verse", "Riddles & Chronicles", "pages that grow by themselves"),
     tocRow("/guide/dictionary", "Dictionary of Middle-earth", `every word Tolkien made`),
     tocRow("/guide/article/the-rings-of-power", "The Rings of Power, briefly", "one page"),
     tocRow("/guide/character/bilbo-baggins", "Bilbo Baggins", "where it starts"),
@@ -162,6 +177,7 @@ async function renderHome() {
     <div class="toc">
       <h1>The Red Book of Westmarch</h1>
       <p class="subtitle">Being a guide to the persons, peoples and places of Middle-earth — written plainly, and correct.</p>
+      ${livingBanner}
       ${featured}
       <div class="home-try">
         <h2>…or search for anyone, from Gandalf to Golfimbul —</h2>
@@ -449,9 +465,40 @@ function verseEntries(body, reverse) {
   return { preamble, entries };
 }
 
-// A riddle: its number, the verse, and the answer kept out of sight until the
-// reader asks — the same courtesy the endings get.
-function riddleHtml(chunk) {
+// Clean text for guessing riddles
+function cleanRiddleToken(s) {
+  return String(s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function checkRiddleGuess(rawGuess, rawAnswer) {
+  const g = cleanRiddleToken(rawGuess);
+  const a = cleanRiddleToken(rawAnswer);
+  if (!g || !a) return false;
+  if (g === a) return true;
+
+  const stopWords = new Set(["the", "a", "an", "of", "lord", "king", "queen", "lady"]);
+  const gWords = g.split(" ").filter((w) => !stopWords.has(w) && w.length > 1);
+  const aWords = a.split(" ").filter((w) => !stopWords.has(w) && w.length > 1);
+
+  if (gWords.length === 0 || aWords.length === 0) return false;
+
+  const aSet = new Set(aWords);
+  const matchesAllG = gWords.every((w) => aSet.has(w) || aWords.some((aw) => aw.includes(w) || w.includes(aw)));
+  if (matchesAllG && gWords.length >= Math.min(1, aWords.length - 1)) return true;
+
+  if (aWords.length === 1 && gWords.length === 1 && (aWords[0].includes(gWords[0]) || gWords[0].includes(aWords[0]))) {
+    if (gWords[0].length >= 3) return true;
+  }
+  return false;
+}
+
+// A riddle: interactive game card with guessing box and Gollum-style reveals.
+function riddleHtml(chunk, idx) {
   const nl = chunk.indexOf("\n");
   const head = chunk.slice(0, nl).trim();
   const rest = chunk.slice(nl + 1).trim();
@@ -462,11 +509,21 @@ function riddleHtml(chunk) {
     .map((s) => s.split(/\n/).map(mdInline).join("<br />"))
     .map((s) => `<span class="riddle-stanza">${s}</span>`)
     .join("");
-  return `<div class="riddle">
-    <h4 class="verse-h">${mdInline(head)}</h4>
+  return `<div class="riddle-card" data-answer="${esc(answer)}" data-idx="${idx}">
+    <div class="riddle-card-head">
+      <h4 class="verse-h">${mdInline(head)}</h4>
+      <span class="riddle-badge">Unsolved</span>
+    </div>
     <p class="riddle-verse">${stanzas}</p>
-    <button type="button" class="riddle-gate">🕯️ Reveal the answer</button>
-    <div class="riddle-answer"><span>${mdInline(answer)}</span></div>
+    <form class="riddle-guess-form" onsubmit="return false;">
+      <div class="riddle-input-group">
+        <input type="text" class="riddle-input" placeholder="What is it, precious? Type your guess..." autocomplete="off" spellcheck="false" />
+        <button type="submit" class="riddle-check-btn">Guess</button>
+        <button type="button" class="riddle-gate">🕯️ Reveal</button>
+      </div>
+      <div class="riddle-feedback"></div>
+    </form>
+    <div class="riddle-answer"><span>Answer: ${mdInline(answer)}</span></div>
   </div>`;
 }
 
@@ -477,7 +534,24 @@ function verseDocHtml(doc) {
   if (doc.slug === "riddles") {
     const chunks = doc.body.split(/^### /m).slice(1);
     if (!chunks.length) return `<p class="quiet">No riddles yet.</p>`;
-    return chunks.map(riddleHtml).join("");
+    const caveHeader = `
+      <div class="riddle-cave-banner">
+        <div class="riddle-cave-top">
+          <span class="cave-icon">👁️‍🗨️</span>
+          <div class="cave-headings">
+            <h2>Riddles in the Dark</h2>
+            <p class="cave-quote">“What has it got in its pocketses? Ask us, yes, ask us!”</p>
+          </div>
+          <div class="riddle-score-pill">
+            <span class="score-num" id="riddles-score">0 / ${chunks.length}</span>
+            <span class="score-lbl">solved</span>
+          </div>
+        </div>
+        <div class="riddle-disclaimer">
+          <strong>📜 Note on origins:</strong> These riddles are modern verses composed hourly by our automated AI loremaster in Bilbo and Gollum’s rhyming style, grounded strictly in Tolkien’s books. They are not original verses written by J.R.R. Tolkien.
+        </div>
+      </div>`;
+    return caveHeader + `<div class="riddles-list">${chunks.map((c, i) => riddleHtml(c, i)).join("")}</div>`;
   }
   const { preamble, entries } = verseEntries(doc.body, doc.slug === "duels" || doc.slug === "anthology");
   const intro = preamble.split(/\n{2,}/).map(mdBlock).join("");
@@ -532,15 +606,64 @@ async function renderVerse() {
     });
   }
 
+  function updateRiddleScore() {
+    const scoreEl = $("riddles-score");
+    if (!scoreEl) return;
+    const cards = bodyEl.querySelectorAll(".riddle-card");
+    const solved = bodyEl.querySelectorAll(".riddle-card.solved").length;
+    scoreEl.textContent = `${solved} / ${cards.length}`;
+  }
+
   // The reveal gate: one click, one answer.
   bodyEl.addEventListener("click", (e) => {
     const gate = e.target.closest(".riddle-gate");
     if (!gate) return;
-    const answer = gate.nextElementSibling;
+    const card = gate.closest(".riddle-card");
+    const answer = card ? card.querySelector(".riddle-answer") : gate.nextElementSibling;
     if (!answer) return;
     const open = answer.classList.toggle("open");
-    gate.textContent = open ? "🕯️ Hide the answer" : "🕯️ Reveal the answer";
+    gate.textContent = open ? "🕯️ Hide" : "🕯️ Reveal";
     gate.classList.toggle("on", open);
+  });
+
+  // The guess gate: type a name, hit Guess, and see if it matches the verse.
+  bodyEl.addEventListener("submit", (e) => {
+    const form = e.target.closest(".riddle-guess-form");
+    if (!form) return;
+    e.preventDefault();
+    const card = form.closest(".riddle-card");
+    if (!card) return;
+    const answer = card.dataset.answer || "";
+    const input = form.querySelector(".riddle-input");
+    const feedback = form.querySelector(".riddle-feedback");
+    const badge = card.querySelector(".riddle-badge");
+    const guess = input.value.trim();
+
+    if (!guess) return;
+
+    if (checkRiddleGuess(guess, answer)) {
+      card.classList.add("solved");
+      if (badge) {
+        badge.textContent = "✓ Solved";
+      }
+      if (feedback) {
+        feedback.className = "riddle-feedback correct";
+        feedback.innerHTML = `✨ Correct, my preciousss! It is <strong>${esc(answer)}</strong>.`;
+      }
+      const ansDiv = card.querySelector(".riddle-answer");
+      if (ansDiv) ansDiv.classList.add("open");
+      const gate = form.querySelector(".riddle-gate");
+      if (gate) {
+        gate.textContent = "🕯️ Hide";
+        gate.classList.add("on");
+      }
+      updateRiddleScore();
+    } else {
+      if (feedback) {
+        feedback.className = "riddle-feedback incorrect";
+        feedback.textContent = "❌ Not what's in our pocketses... try another guess or click Reveal!";
+      }
+    }
   });
 
   show(docs[0]?.slug || "riddles");

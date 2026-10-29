@@ -18,11 +18,11 @@ export interface VerseDoc {
 }
 
 export const VERSE_DOCS: VerseDoc[] = [
-  { slug: "riddles", title: "Riddles", kicker: "guess, then reveal the answer", file: "riddles.md" },
-  { slug: "duels", title: "Duels", kicker: "the arena's chronicled bouts", file: "duel-of-the-hour.md" },
-  { slug: "places", title: "Places", kicker: "one land, one portrait", file: "place-chronicles.md" },
-  { slug: "anthology", title: "Anthology", kicker: "the curator's chosen chapters", file: "anthology.md" },
-  { slug: "almanac", title: "Almanac", kicker: "deeds the loremasters remember", file: "almanac.md" },
+  { slug: "riddles", title: "🔮 Riddles", kicker: "a game of riddles in the dark — test your lore & guess", file: "riddles.md" },
+  { slug: "duels", title: "⚔️ Duels", kicker: "the arena's chronicled bouts — written as they occur", file: "duel-of-the-hour.md" },
+  { slug: "places", title: "🏰 Places", kicker: "one land, one portrait — book-verified lore", file: "place-chronicles.md" },
+  { slug: "anthology", title: "📜 Anthology", kicker: "the curator's chosen chapters", file: "anthology.md" },
+  { slug: "almanac", title: "📅 Almanac", kicker: "deeds the loremasters remember", file: "almanac.md" },
 ];
 
 /** Read every doc's Markdown body from the first data/ directory that has it. */
