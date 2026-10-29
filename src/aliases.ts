@@ -163,7 +163,7 @@ export const EXTRA_ALIASES: Record<string, string> = {
   "wulf": "wulf of dunland,dunlending lord,wulf the usurper",
   "castamir": "castamir the usurper,the usurper,captain of ships",
   "earnur": "king earnur,last king of gondor",
-  "grima": "grima son of galmod,wormtongue,the kings counselor,counselor of theoden,spy of saruman",
+  "grima": "grima son of galmod,grima wormtongue,wormtongue,the kings counselor,counselor of theoden,spy of saruman",
   "barliman-butterbur": "barliman,butterbur,innkeeper,fat barliman,host of the prancing pony,keeper of the prancing pony",
   "bill-ferny": "ferny,bill ferny of bree,southerner",
   "harry-goatleaf": "harry,goatleaf,watchman of the south gate,south gate watchman",
