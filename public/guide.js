@@ -548,7 +548,7 @@ function verseDocHtml(doc) {
           </div>
         </div>
         <div class="riddle-disclaimer">
-          <strong>📜 Note on origins:</strong> These riddles are modern verses composed hourly by our automated AI loremaster in Bilbo and Gollum’s rhyming style, grounded strictly in Tolkien’s books. They are not original verses written by J.R.R. Tolkien.
+          <strong>📜 Note on origins:</strong> These riddles are modern fan-composed verses written hourly in the manner of Bilbo and Gollum’s contest beneath the Misty Mountains, grounded strictly in Tolkien’s books. They are not original verses by J.R.R. Tolkien.
         </div>
       </div>`;
     return caveHeader + `<div class="riddles-list">${chunks.map((c, i) => riddleHtml(c, i)).join("")}</div>`;
