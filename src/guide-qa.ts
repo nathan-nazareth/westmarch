@@ -13,6 +13,7 @@ import { makeLinker, normalizePhrase } from "./linker.js";
 import { PLACE_LINK_ALIASES, PLACE_REGIONS } from "./guide-world.js";
 import { ROSTER } from "./roster.js";
 import { slugify } from "./species.js";
+import { buildGlossary, searchGlossary } from "./glossary.js";
 
 const db = new Database(join(import.meta.dir, "..", "db", "duels.db"), { readonly: true });
 
@@ -36,6 +37,7 @@ const linkify = makeLinker(entities);
 const MID_WORD = /[A-Za-zÀ-ÿ]<a |<\/a>[A-Za-zÀ-ÿ]/;
 let fails = 0;
 const fail = (msg: string) => { fails++; console.log(`✗ FAIL ${msg}`); };
+const slugsOf = (rows: { slug: string }[]) => new Set(rows.map((r) => r.slug));
 
 const scan = (kind: string, slug: string, field: string, text: string) => {
   if (!text) { fail(`${kind}/${slug}: empty ${field}`); return; }
@@ -74,6 +76,25 @@ for (const r of ROSTER) {
   const row = db.query("SELECT slug FROM characters WHERE slug = ?").get(slug);
   if (!row) fail(`roster name missing from DB: ${r[0]}`);
 }
+
+// The glossary must index every page the book has — no dead links, no gaps.
+const glossChars = db.query("SELECT slug, name, aliases, species, faction, guide_desc, blurb, books FROM characters").all() as any[];
+const glossPlaces = db.query("SELECT slug, name, type, region, description, deep, books FROM places").all() as any[];
+const glossWords = db.query("SELECT word, gloss, origin, books, source FROM dictionary").all() as any[];
+const glossArts = db.query("SELECT slug, title, kicker, body FROM articles").all() as any[];
+const glossary = buildGlossary({ characters: glossChars, places: glossPlaces, words: glossWords, articles: glossArts });
+for (const e of glossary) {
+  if (e.kind === "character" && !slugsOf(glossChars).has(e.slug)) fail(`glossary: dead character link ${e.href}`);
+  if (e.kind === "place" && !slugsOf(glossPlaces).has(e.slug)) fail(`glossary: dead place link ${e.href}`);
+  if (e.kind === "article" && !slugsOf(glossArts).has(e.slug)) fail(`glossary: dead article link ${e.href}`);
+  if (!e.gloss) fail(`glossary: ${e.name} has no gloss`);
+}
+// The search must find every character by their own name.
+let unsearchable = 0;
+for (const c of glossChars) {
+  if (!searchGlossary(glossary, c.name, 40).some((h) => h.slug === c.slug)) unsearchable++;
+}
+if (unsearchable) fail(`glossary: ${unsearchable} characters cannot be found by their own name`);
 
 // Unit tests for the linker's known bug classes — these must never regress.
 const UNIT: [string, string | undefined, RegExp | null, string][] = [

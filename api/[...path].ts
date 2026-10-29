@@ -19,6 +19,7 @@ import { placeJoin, topNotables } from "../src/places.js";
 import { makeLinker, BOOK_NAMES } from "../src/linker.js";
 import { PLACE_LINK_ALIASES } from "../src/guide-world.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../src/relations.js";
+import { buildGlossary, searchGlossary, type GlossaryEntry } from "../src/glossary.js";
 import type { Vigor } from "../src/species.js";
 
 // ── cold-start singletons ──
@@ -89,6 +90,21 @@ function init() {
 }
 
 const nameOf = (slug: string) => (db.prepare("SELECT name FROM characters WHERE slug = ?").get(slug) as any)?.name ?? null;
+
+// ── Glossary of Middle-earth (one index of everything worth looking up) ────
+// Built once per warm instance from the read-only tables.
+let glossaryCache: GlossaryEntry[] | null = null;
+function glossary(): GlossaryEntry[] {
+  if (!glossaryCache) {
+    glossaryCache = buildGlossary({
+      characters: db.prepare("SELECT slug, name, aliases, species, faction, guide_desc, blurb, books FROM characters").all() as any[],
+      places: db.prepare("SELECT slug, name, type, region, description, deep, books FROM places").all() as any[],
+      words: db.prepare("SELECT word, gloss, origin, books, source FROM dictionary").all() as any[],
+      articles: db.prepare("SELECT slug, title, kicker, body FROM articles").all() as any[],
+    });
+  }
+  return glossaryCache;
+}
 
 // ── /api/roster: the whole arena in one ETag-cached payload ──
 // Read-only DB, so the payload is stable per deployment; the ETag is a
@@ -310,29 +326,24 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           articles: db.prepare("SELECT slug, title, kicker FROM articles ORDER BY id").all(),
         });
       }
+      if (rest === "glossary") {
+        // The whole index in one call: every person, place, word and article.
+        // The search haystack stays on the server — the client filters on
+        // name, aliases and gloss alone, so shipping it would double the payload.
+        return json(glossary().map(({ text, ...e }) => e));
+      }
       if (rest.startsWith("search")) {
-        const nq = normalize((url.searchParams.get("q") ?? "").trim());
-        if (!nq) return json([]);
-        const chars = (db.prepare("SELECT name, slug, species, name_norm, aliases_norm FROM characters").all() as any[])
-          .map((c) => ({ c, score: scoreMatch(c, nq) })).filter((x) => x.score > 0)
-          .sort((a, b) => b.score - a.score).slice(0, 8)
-          .map(({ c }) => ({ kind: "character", name: c.name, slug: c.slug, sub: c.species }));
-        const places = (db.prepare("SELECT slug, name, type FROM places").all() as any[])
-          .map((p) => ({ p, score: scoreMatch({ name_norm: normalize(p.name), aliases_norm: "" }, nq) }))
-          .filter((x) => x.score > 0)
-          .sort((a, b) => b.score - a.score).slice(0, 6)
-          .map(({ p }) => ({ kind: "place", name: p.name, slug: p.slug, sub: p.type }));
-        const articles = (db.prepare("SELECT slug, title, kicker FROM articles").all() as any[])
-          .map((a) => ({ a, score: scoreMatch({ name_norm: normalize(a.title), aliases_norm: "" }, nq) }))
-          .filter((x) => x.score > 0)
-          .sort((a, b) => b.score - a.score).slice(0, 4)
-          .map(({ a }) => ({ kind: "article", name: a.title, slug: a.slug, sub: a.kicker }));
-        const words = (db.prepare("SELECT word, origin FROM dictionary").all() as any[])
-          .map((d) => ({ d, score: scoreMatch({ name_norm: normalize(d.word), aliases_norm: "" }, nq) }))
-          .filter((x) => x.score > 0)
-          .sort((a, b) => b.score - a.score).slice(0, 3)
-          .map(({ d }) => ({ kind: "dictionary", name: d.word, slug: "dictionary", sub: `dictionary · ${d.origin || "a word of the books"}` }));
-        return json([...chars, ...places, ...articles, ...words]);
+        // One search over the whole glossary — names, aliases and glosses.
+        const raw = (url.searchParams.get("q") ?? "").trim();
+        if (!raw) return json([]);
+        const hits = searchGlossary(glossary(), raw, 14);
+        return json(hits.map((h) => ({
+          kind: h.kind === "word" ? "dictionary" : h.kind,
+          name: h.name,
+          slug: h.slug,
+          sub: h.sub,
+          via: h.via,
+        })));
       }
     }
 

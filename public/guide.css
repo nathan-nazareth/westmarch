@@ -311,6 +311,64 @@ body {
 .dict-add button { align-self: flex-start; cursor: pointer; }
 #dict-add-note { margin: 0; font-size: .85rem; min-height: 1.2em; }
 
+/* ── Glossary page ──
+   One index of everything: people, places, words, articles. The letter rail
+   sits under the controls; entries are one line each, the gloss tucked under. */
+.gloss-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 66ch; margin: 0 0 20px; }
+.gloss-controls { display: flex; flex-direction: column; gap: 12px; max-width: 66ch; }
+#gloss-filter {
+  width: 100%; padding: 11px 16px;
+  font-family: inherit; font-size: 1rem; color: var(--ink);
+  background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: 2px;
+}
+#gloss-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+.gloss-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.gloss-kind {
+  font-family: inherit; font-size: .86rem; color: var(--ink-soft); cursor: pointer;
+  background: rgba(255,252,242,.55); border: 1px solid var(--paper-edge); border-radius: 999px;
+  padding: 4px 13px; transition: border-color .18s, color .18s, background .18s;
+}
+.gloss-kind .n { color: var(--ink-faint); font-size: .78rem; font-variant-numeric: oldstyle-nums; }
+.gloss-kind:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.gloss-kind.on {
+  color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.07);
+  font-weight: 700;
+}
+.gloss-kind.on .n { color: var(--rubric-soft); }
+.gloss-page #gloss-count { margin: 12px 2px 8px; font-size: .85rem; }
+.gloss-letters {
+  display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 6px;
+  border-bottom: 1px solid var(--paper-edge); padding-bottom: 8px;
+}
+.gloss-letters a {
+  font-size: .8rem; color: var(--blue-ink); text-decoration: none; padding: 2px 7px;
+  border-radius: 2px; font-variant-numeric: oldstyle-nums;
+}
+.gloss-letters a:hover { color: var(--rubric); background: var(--paper-deep); }
+.gloss-letter {
+  color: var(--rubric); font-size: .85rem; letter-spacing: .2em; font-weight: 700;
+  border-bottom: 1px solid var(--paper-edge); padding-bottom: 4px; margin: 22px 0 2px;
+  scroll-margin-top: 12px;
+}
+.gloss-entry {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+  padding: 9px 2px 8px; border-bottom: 1px dotted var(--paper-edge); max-width: 78ch;
+}
+.gloss-name { font-weight: 700; font-size: 1.02rem; color: var(--blue-ink); border-bottom: none !important; }
+.gloss-name:hover { color: var(--rubric); }
+.gloss-kind-tag {
+  font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--rubric-soft); border: 1px solid rgba(138,47,31,.3); border-radius: 999px;
+  padding: 1px 8px; white-space: nowrap;
+}
+.gloss-sub { color: var(--ink-faint); font-size: .82rem; font-style: italic; }
+.gloss-aka { color: var(--ink-faint); font-size: .8rem; font-style: italic; }
+.gloss-def {
+  flex-basis: 100%; margin-top: 2px; font-size: .92rem; line-height: 1.6;
+  color: var(--ink-soft); max-width: 70ch;
+}
+.gloss-foot { margin-top: 30px; font-size: .9rem; }
+
 /* ── Request-an-addition page & search option ── */
 #search-drop .opt.request {
   border-top: 1px dotted var(--paper-edge);
@@ -469,6 +527,14 @@ body {
     font-size: 16px; 
     padding: 12px 12px; 
   }
+
+  /* Glossary page */
+  #gloss-filter { padding: 12px 14px; font-size: 16px; }
+  .gloss-kinds { gap: 6px; }
+  .gloss-kind { font-size: .82rem; padding: 6px 11px; }
+  .gloss-entry { padding: 10px 0 8px; max-width: none; }
+  .gloss-name { font-size: 1rem; }
+  .gloss-def { font-size: .95rem; max-width: none; }
 
   /* Request page */
   .request-page form { gap: 12px; }

@@ -7,6 +7,7 @@ import { scoreMatch } from "./matcher.js";
 import { makeLinker } from "./linker.js";
 import { CANON_DUELS, canonNote } from "./canon-duels.js";
 import { placeJoin, topNotables, factionKey } from "./places.js";
+import { buildGlossary, searchGlossary, firstLine } from "./glossary.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -92,6 +93,40 @@ ok(misplaced === 0, "place-join: notables filed consistently with their homeland
 const rohan = topNotables(notablesByPlace.get("rohan") ?? []);
 ok(rohan.length > 0 && rohan.length <= 12, "place-join: notables capped at 12");
 ok(homeByChar.get("eowyn") === "rohan", "place-join: Éowyn rides with Rohan");
+
+// 8. Glossary of Middle-earth — one index of everything worth looking up
+const gChars = db.query("SELECT slug, name, aliases, species, faction, guide_desc, blurb, books FROM characters").all() as any[];
+const gPlaces = db.query("SELECT slug, name, type, region, description, deep, books FROM places").all() as any[];
+const gWords = db.query("SELECT word, gloss, origin, books, source FROM dictionary").all() as any[];
+const gArts = db.query("SELECT slug, title, kicker, body FROM articles").all() as any[];
+const gloss = buildGlossary({ characters: gChars, places: gPlaces, words: gWords, articles: gArts });
+ok(gloss.length === gChars.length + gPlaces.length + gWords.length + gArts.length,
+  `glossary: indexes every entry (${gloss.length})`);
+ok(new Set(gloss.map((e) => e.kind)).size === 4, "glossary: holds people, places, words and articles");
+ok(gloss.every((e) => e.name && e.href && e.text), "glossary: every entry has a name, a link and search text");
+ok(gloss.every((e) => !e.text.includes("guide_deep")), "glossary: never indexes spoiler text");
+
+// Sorted A–Z, accents folded.
+const sorted = gloss.map((e) => e.name.toLowerCase());
+ok(sorted.join("|") === [...sorted].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).join("|"),
+  "glossary: sorted A–Z");
+
+// The search finds a person by any of their other names.
+const byAlias = searchGlossary(gloss, "mithrandir", 5);
+ok(byAlias[0]?.name === "Gandalf" && byAlias[0].via === "alias", "glossary: finds a person by alias");
+const byPlaceAlias = searchGlossary(gloss, "Moria", 5);
+ok(byPlaceAlias[0]?.name.startsWith("Moria") || byPlaceAlias.some((h) => h.name.includes("Moria")),
+  "glossary: finds a place by its other name");
+const byTypo = searchGlossary(gloss, "lazgul", 5);
+ok(byTypo[0]?.name === "Nazgûl", "glossary: tolerates a typo");
+const byWord = searchGlossary(gloss, "lembas", 5);
+ok(byWord[0]?.kind === "word", "glossary: finds a word of the books");
+ok(searchGlossary(gloss, "", 5).length === 0, "glossary: empty query finds nothing");
+ok(searchGlossary(gloss, "zzzzqqqq", 5).length === 0, "glossary: nonsense query finds nothing");
+
+// A gloss is one short, spoiler-free line.
+ok(firstLine("One. Two. Three.") === "One.", "glossary: firstLine takes the first sentence");
+ok(firstLine("").length === 0, "glossary: firstLine of nothing is nothing");
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
 if (fails > 0) process.exit(1);

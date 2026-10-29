@@ -379,7 +379,7 @@ Two things worth keeping straight. The One was not evil magic in itself — it w
     slug: "little-dictionary",
     title: "A Little Dictionary of the Deep Words",
     kicker: "small keys to the deep words",
-    body: `The words the tales keep using, in one place. Each is a door; every name here links to its own page.
+    body: `The words the tales keep using, in one place. Each is a door; every name here links to its own page. For the full index of every person, place and word in the book, see the Glossary.
 
 **Arda** — the whole world, made by the Valar for the Children of Ilúvatar.
 **Valar** — the Powers; the great spirits who shaped Arda and govern it.

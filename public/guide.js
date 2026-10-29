@@ -137,6 +137,7 @@ async function renderHome() {
     tocRow("/guide/article/start-here", "Where to begin reading", "two minutes"),
     tocRow("/guide/article/the-three-ages", "The Three Ages of the world", "one page"),
     tocRow("/guide/article/how-to-say-the-names", "How to say the names", "one minute"),
+    tocRow("/guide/glossary", "Glossary of Middle-earth", "every name, place and word"),
     tocRow("/guide/dictionary", "Dictionary of Middle-earth", `every word Tolkien made`),
     tocRow("/guide/article/the-rings-of-power", "The Rings of Power, briefly", "one page"),
     tocRow("/guide/character/bilbo-baggins", "Bilbo Baggins", "where it starts"),
@@ -279,6 +280,131 @@ async function renderArticle(slug) {
     </div>`;
 }
 
+// ── Glossary ──
+// The whole of Middle-earth in one index: every person (with their other
+// names), every place, every word the books invented, every article.
+// Filter by kind, or type to narrow it — the same search the header box uses.
+const GLOSS_KINDS = [
+  { key: "all", label: "Everything", match: () => true },
+  { key: "character", label: "People", match: (e) => e.kind === "character" },
+  { key: "place", label: "Places", match: (e) => e.kind === "place" },
+  { key: "word", label: "Words", match: (e) => e.kind === "word" },
+  { key: "article", label: "Articles", match: (e) => e.kind === "article" },
+];
+const GLOSS_KIND_LABEL = { character: "person", place: "place", word: "word", article: "article" };
+const glossNorm = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+let glossaryCache = null;
+async function getGlossary() {
+  if (glossaryCache) return glossaryCache;
+  const d = await getJson("/api/guide/glossary");
+  if (!d || failed(d) || !Array.isArray(d)) return null;
+  glossaryCache = d;
+  return glossaryCache;
+}
+
+async function renderGlossary(presetQuery = "") {
+  setTitle("Glossary of Middle-earth");
+  content().innerHTML = `<p class="center quiet">Opening the glossary…</p>`;
+  const entries = await getGlossary();
+  if (!entries) return errorPanel("The glossary");
+  saveHub("/guide/glossary", "Glossary of Middle-earth");
+
+  // Words a reader added in this browser are part of their book too.
+  const readerWords = dictLocal().map((w) => ({
+    kind: "word", name: w.word, slug: "dictionary",
+    href: `/guide/dictionary?q=${encodeURIComponent(w.word)}`,
+    sub: w.origin || "", aliases: [], gloss: w.gloss || "",
+    text: glossNorm([w.word, w.origin || "", w.gloss || ""].join(" ")),
+    books: "", mine: true,
+  }));
+  const all = [...entries, ...readerWords]
+    .sort((a, b) => glossNorm(a.name).localeCompare(glossNorm(b.name), "en", { sensitivity: "base" }));
+
+  const counts = { all: all.length, character: 0, place: 0, word: 0, article: 0 };
+  for (const e of all) counts[e.kind]++;
+
+  content().innerHTML = `
+    <a class="backlink" href="/guide">← contents</a>
+    <div class="article gloss-page">
+      <p class="kicker">every name, every place, every word</p>
+      <h1>Glossary of Middle-earth</h1>
+      <p class="desc intro">The whole of the book in one index — the people and their other names, the lands and their older names, the words the books invented, and the articles. Filter by kind, or type to narrow it down.</p>
+
+      <div class="gloss-controls">
+        <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <div class="gloss-kinds" role="group" aria-label="Filter by kind">
+          ${GLOSS_KINDS.map((k, i) => `<button type="button" class="gloss-kind${i === 0 ? " on" : ""}" data-kind="${k.key}">${k.label} <span class="n">${counts[k.key]}</span></button>`).join("")}
+        </div>
+      </div>
+      <p id="gloss-count" class="quiet"></p>
+      <nav id="gloss-letters" class="gloss-letters" aria-label="Jump to letter"></nav>
+      <div id="gloss-list"></div>
+
+      <p class="quiet gloss-foot">The words live in the <a href="/guide/dictionary">Dictionary of Middle-earth</a>, where readers may add more.</p>
+    </div>`;
+
+  const filterInput = $("gloss-filter");
+  const listEl = $("gloss-list");
+  const countEl = $("gloss-count");
+  const lettersEl = $("gloss-letters");
+  let kind = "all";
+
+  function current() {
+    const q = glossNorm(filterInput.value.trim());
+    const kf = GLOSS_KINDS.find((k) => k.key === kind).match;
+    return all.filter((e) => {
+      if (!kf(e)) return false;
+      if (!q) return true;
+      const hay = glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" "));
+      return hay.includes(q);
+    });
+  }
+
+  function paint() {
+    const shown = current();
+    const q = filterInput.value.trim();
+    countEl.textContent = q
+      ? `${shown.length} entr${shown.length === 1 ? "y" : "ies"} for “${q}”`
+      : `${shown.length} entries in the glossary`;
+
+    // Letter rail — only letters that actually have entries.
+    const letters = [...new Set(shown.map((e) => (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase()))].sort();
+    lettersEl.innerHTML = letters.map((L) => `<a href="#gloss-${L}">${esc(L)}</a>`).join("");
+
+    let letter = null, html = "";
+    for (const e of shown) {
+      const L = (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
+      if (L !== letter) {
+        letter = L;
+        html += `<h3 class="gloss-letter" id="gloss-${esc(L)}">${esc(L)}</h3>`;
+      }
+      const aliases = (e.aliases || []).filter((a) => a.length > 1).slice(0, 5);
+      const akas = aliases.length ? `<span class="gloss-aka">also ${aliases.map(esc).join(" · ")}</span>` : "";
+      html += `<div class="gloss-entry">` +
+        `<a class="gloss-name" href="${esc(e.href)}">${esc(e.name)}</a>` +
+        `<span class="gloss-kind-tag">${GLOSS_KIND_LABEL[e.kind]}</span>` +
+        (e.sub ? `<span class="gloss-sub">${esc(e.sub)}</span>` : "") +
+        (akas ? akas : "") +
+        (e.gloss ? `<span class="gloss-def">${esc(e.gloss)}</span>` : "") +
+        `</div>`;
+    }
+    listEl.innerHTML = html || `<p class="quiet">Nothing under that name. <a href="/guide/request">Ask the book-keepers for it.</a></p>`;
+  }
+
+  filterInput.addEventListener("input", paint);
+  for (const btn of document.querySelectorAll(".gloss-kind")) {
+    btn.addEventListener("click", () => {
+      kind = btn.dataset.kind;
+      for (const b of document.querySelectorAll(".gloss-kind")) b.classList.toggle("on", b === btn);
+      paint();
+    });
+  }
+
+  paint();
+  if (presetQuery) filterInput.focus();
+}
+
 // ── Dictionary ──
 // Every word the books invented — searchable, and extendable: readers add
 // their own words, which go to the server's database where it is writable
@@ -305,7 +431,7 @@ async function renderDictionary(presetQuery = "") {
     <div class="article dict-page">
       <p class="kicker">the words the books invented</p>
       <h1>Dictionary of Middle-earth</h1>
-      <p class="desc intro">Every name here is Tolkien's own coinage — things, peoples, languages, plants and sayings that exist in no other book. Persons and places have their own pages; this is for the rest of the vocabulary. And like any good dictionary, it can grow: add a word of the books below.</p>
+      <p class="desc intro">Every name here is Tolkien's own coinage — things, peoples, languages, plants and sayings that exist in no other book. Persons and places have their own pages (find them all in the <a href="/guide/glossary">Glossary</a>); this is for the rest of the vocabulary. And like any good dictionary, it can grow: add a word of the books below.</p>
       <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
       <p id="dict-count" class="quiet"></p>
       <div id="dict-list"></div>
@@ -464,6 +590,8 @@ function renderRequest(presetQuery = "") {
 function route() {
   const p = location.pathname;
   if (p === "/guide" || p === "/guide/") return renderHome();
+  if (p === "/guide/glossary" || p === "/guide/glossary/")
+    return renderGlossary(new URLSearchParams(location.search).get("q") || "");
   if (p === "/guide/dictionary" || p === "/guide/dictionary/")
     return renderDictionary(new URLSearchParams(location.search).get("q") || "");
   if (p === "/guide/request" || p === "/guide/request/")
@@ -544,7 +672,8 @@ input.addEventListener("input", () => {
     for (const r of res) {
       const div = document.createElement("div");
       div.className = "opt";
-      div.innerHTML = `<span>${esc(r.name)} <span class="sub">${esc(r.sub || "")}</span></span><span class="kind">${({ character: "person", place: "place", article: "article", dictionary: "word" })[r.kind] || "page"}</span>`;
+      const kindLabel = ({ character: "person", place: "place", article: "article", dictionary: "word" })[r.kind] || "page";
+      div.innerHTML = `<span>${esc(r.name)} <span class="sub">${esc(r.sub || "")}</span></span><span class="kind">${kindLabel}</span>`;
       div.addEventListener("mousedown", (e) => {
         e.preventDefault();
         input.value = "";
@@ -558,6 +687,20 @@ input.addEventListener("input", () => {
       });
       drop.appendChild(div);
     }
+    // …then the full index, for anything the short list missed.
+    const all = document.createElement("div");
+    all.className = "opt request";
+    all.innerHTML = `<span class="sub">See all ${res.length + 1}+ matches in the glossary</span><span class="kind">📖</span>`;
+    all.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      input.value = "";
+      closeDrop();
+      const href = `/guide/glossary?q=${encodeURIComponent(q)}`;
+      history.pushState(null, "", href);
+      route();
+      window.scrollTo(0, 0);
+    });
+    drop.appendChild(all);
     // …and always, at the bottom of the list, the open door:
     const req = document.createElement("div");
     req.className = "opt request";

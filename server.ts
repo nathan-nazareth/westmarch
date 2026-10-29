@@ -11,6 +11,7 @@ import { makeLinker, BOOK_NAMES } from "./src/linker.js";
 import { PLACE_LINK_ALIASES } from "./src/guide-world.js";
 import { deliverRequest, mailtoLink, type RequestPayload } from "./src/request-mail.js";
 import { relationsFor as relationsForRows, type RelationRow } from "./src/relations.js";
+import { buildGlossary, searchGlossary, type GlossaryEntry } from "./src/glossary.js";
 import type { Vigor } from "./src/species.js";
 
 await ensureSeeded();
@@ -99,6 +100,22 @@ function placeData() {
 }
 const placeNameOf = (slug: string) =>
   (db.query("SELECT name FROM places WHERE slug = ?").get(slug) as any)?.name ?? null;
+
+// ── Glossary of Middle-earth (one index of everything worth looking up) ────
+// Built once from the live tables and cached; the reader-added words from the
+// dictionary are folded in too, so a word inked in tonight is searchable now.
+let glossaryCache: GlossaryEntry[] | null = null;
+function glossary(): GlossaryEntry[] {
+  if (!glossaryCache) {
+    glossaryCache = buildGlossary({
+      characters: db.query("SELECT slug, name, aliases, species, faction, guide_desc, blurb, books FROM characters").all() as any[],
+      places: db.query("SELECT slug, name, type, region, description, deep, books FROM places").all() as any[],
+      words: db.query("SELECT word, gloss, origin, books, source FROM dictionary").all() as any[],
+      articles: db.query("SELECT slug, title, kicker, body FROM articles").all() as any[],
+    });
+  }
+  return glossaryCache;
+}
 
 function portraitSVG(c: Char): string {
   const [dark, light] = SVG_PALETTES[c.species] ?? ["#222", "#999"];
@@ -340,6 +357,7 @@ Bun.serve({
               return json({ error: "That word is already in the dictionary." }, 409);
             db.query("INSERT INTO dictionary (word, word_norm, gloss, origin, books, source) VALUES (?,?,?,?,?,'reader')")
               .run(word, norm, gloss, origin, "");
+            glossaryCache = null; // a new word is searchable at once
             return json({ word, gloss, origin, books: [], source: "reader" }, 201);
           }
           return json(
@@ -355,30 +373,24 @@ Bun.serve({
             articles: db.query("SELECT slug, title, kicker FROM articles ORDER BY id").all(),
           });
         }
+        if (rest === "glossary") {
+          // The whole index in one call: every person, place, word and article.
+          // The search haystack stays on the server — the client filters on
+          // name, aliases and gloss alone, so shipping it would double the payload.
+          return json(glossary().map(({ text, ...e }) => e));
+        }
         if (rest.startsWith("search")) {
+          // One search over the whole glossary — names, aliases and glosses.
           const raw = (url.searchParams.get("q") ?? "").trim();
-          const nq = normalize(raw);
-          if (!nq) return json([]);
-          const chars = (db.query("SELECT name, slug, species, name_norm, aliases_norm FROM characters").all() as any[])
-            .map((c) => ({ c, score: scoreMatch(c, nq) })).filter((x) => x.score > 0)
-            .sort((a, b) => b.score - a.score).slice(0, 8)
-            .map(({ c }) => ({ kind: "character", name: c.name, slug: c.slug, sub: c.species }));
-          const places = (db.query("SELECT slug, name, type FROM places").all() as any[])
-            .map((p) => ({ p, score: scoreMatch({ name_norm: normalize(p.name), aliases_norm: "" }, nq) }))
-            .filter((x) => x.score > 0)
-            .sort((a, b) => b.score - a.score).slice(0, 6)
-            .map(({ p }) => ({ kind: "place", name: p.name, slug: p.slug, sub: p.type }));
-          const articles = (db.query("SELECT slug, title, kicker FROM articles").all() as any[])
-            .map((a) => ({ a, score: scoreMatch({ name_norm: normalize(a.title), aliases_norm: "" }, nq) }))
-            .filter((x) => x.score > 0)
-            .sort((a, b) => b.score - a.score).slice(0, 4)
-            .map(({ a }) => ({ kind: "article", name: a.title, slug: a.slug, sub: a.kicker }));
-          const words = (db.query("SELECT word, origin FROM dictionary").all() as any[])
-            .map((d) => ({ d, score: scoreMatch({ name_norm: normalize(d.word), aliases_norm: "" }, nq) }))
-            .filter((x) => x.score > 0)
-            .sort((a, b) => b.score - a.score).slice(0, 3)
-            .map(({ d }) => ({ kind: "dictionary", name: d.word, slug: "dictionary", sub: `dictionary · ${d.origin || "a word of the books"}` }));
-          return json([...chars, ...places, ...articles, ...words]);
+          if (!raw) return json([]);
+          const hits = searchGlossary(glossary(), raw, 14);
+          return json(hits.map((h) => ({
+            kind: h.kind === "word" ? "dictionary" : h.kind,
+            name: h.name,
+            slug: h.slug,
+            sub: h.sub,
+            via: h.via,
+          })));
         }
       }
 
