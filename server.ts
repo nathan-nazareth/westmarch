@@ -12,6 +12,7 @@ import { PLACE_LINK_ALIASES } from "./src/guide-world.js";
 import { deliverRequest, mailtoLink, type RequestPayload } from "./src/request-mail.js";
 import { relationsFor as relationsForRows, type RelationRow } from "./src/relations.js";
 import { buildGlossary, searchGlossary, type GlossaryEntry } from "./src/glossary.js";
+import { kindOf } from "./src/gender.js";
 import type { Vigor } from "./src/species.js";
 
 await ensureSeeded();
@@ -162,6 +163,7 @@ function rosterPayload(): { etag: string; body: string } {
       .all() as any[]
   ).map((c) => ({
     slug: c.slug, name: c.name, aliases: c.aliases, species: c.species, faction: c.faction,
+    kind: kindOf(c.slug, c.species),
     strength: c.strength, mental: c.mental, weapon: c.weapon, agility: c.agility,
     experience: c.experience, age: c.age, maxAge: c.max_age, vigor: c.vigor,
     power: c.power, blurb: c.blurb,
@@ -317,6 +319,7 @@ Bun.serve({
           if (!c) return json({ error: "Unknown character." }, 404);
           return json({
             slug: c.slug, name: c.name, species: c.species, faction: c.faction,
+            kind: kindOf(c.slug, c.species),
             aliases: (c.aliases || "").split(",").map((a: string) => a.trim()).filter(Boolean),
             books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
             desc_html: linkify(c.guide_desc || c.blurb, c.slug),

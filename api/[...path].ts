@@ -20,6 +20,7 @@ import { makeLinker, BOOK_NAMES } from "../src/linker.js";
 import { PLACE_LINK_ALIASES } from "../src/guide-world.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../src/relations.js";
 import { buildGlossary, searchGlossary, type GlossaryEntry } from "../src/glossary.js";
+import { kindOf } from "../src/gender.js";
 import type { Vigor } from "../src/species.js";
 
 // ── cold-start singletons ──
@@ -124,6 +125,7 @@ function rosterPayload(): { etag: string; body: string } {
       .all() as any[]
   ).map((c) => ({
     slug: c.slug, name: c.name, aliases: c.aliases, species: c.species, faction: c.faction,
+    kind: kindOf(c.slug, c.species),
     strength: c.strength, mental: c.mental, weapon: c.weapon, agility: c.agility,
     experience: c.experience, age: c.age, maxAge: c.max_age, vigor: c.vigor,
     power: c.power, blurb: c.blurb,
@@ -178,7 +180,7 @@ function portraitSVG(c: any): string {
   <circle cx="200" cy="210" r="105" fill="none" stroke="${light}" stroke-opacity="0.5" stroke-width="3"/>
   <text x="200" y="252" text-anchor="middle" font-family="Georgia, serif" font-size="120" fill="${light}" fill-opacity="0.9">${initials}</text>
   <text x="200" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#f0e6d2">${c.name}</text>
-  <text x="200" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-style="italic" fill="${light}" fill-opacity="0.8">${c.species} · ${c.faction}</text>
+  <text x="200" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-style="italic" fill="${light}" fill-opacity="0.8">${kindOf(c.slug, c.species)} · ${c.faction}</text>
 </svg>`;
 }
 
@@ -287,6 +289,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         if (!c) return json({ error: "Unknown character." }, 404);
         return json({
           slug: c.slug, name: c.name, species: c.species, faction: c.faction,
+          kind: kindOf(c.slug, c.species),
           aliases: (c.aliases || "").split(",").map((a: string) => a.trim()).filter(Boolean),
           books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
           desc_html: linkify(c.guide_desc || c.blurb, c.slug),

@@ -14,6 +14,7 @@ import { PLACE_LINK_ALIASES, PLACE_REGIONS } from "./guide-world.js";
 import { ROSTER } from "./roster.js";
 import { slugify } from "./species.js";
 import { buildGlossary, searchGlossary } from "./glossary.js";
+import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "./gender.js";
 
 const db = new Database(join(import.meta.dir, "..", "db", "duels.db"), { readonly: true });
 
@@ -77,6 +78,34 @@ for (const r of ROSTER) {
   if (!row) fail(`roster name missing from DB: ${r[0]}`);
 }
 
+// Gender labels: every name in the female set must exist and be human, and the
+// label must be right — "Woman" for a woman of Men, the species unchanged for
+// the unmarked people-names. A typo'd slug or a wrongly-filed name fails here
+// rather than quietly mislabelling a reader's page.
+const warns: string[] = [];
+for (const slug of Object.keys(FEMALE_HUMANS)) {
+  const c = db.query("SELECT slug, name, species FROM characters WHERE slug = ?").get(slug) as any;
+  if (!c) { fail(`gender: "${slug}" is not a character`); continue; }
+  if (!HUMAN_SPECIES.has(c.species)) fail(`gender: ${c.name} (${c.species}) is not human`);
+  const want = c.species === "Man" ? "Woman" : c.species;
+  if (kindOf(slug, c.species) !== want) fail(`gender: ${c.name} should be labelled ${want}`);
+}
+// A character may only ever read "Woman" if they are a woman of Men.
+for (const c of db.query("SELECT slug, name, species FROM characters").all() as any[]) {
+  const k = kindOf(c.slug, c.species);
+  if (k !== c.species && k !== "Woman") fail(`gender: ${c.name} got unexpected label ${k}`);
+  if (k === "Woman" && !FEMALE_HUMANS[c.slug]) warns.push(`gender: ${c.name} reads Woman but is unlisted`);
+}
+// Heuristic only — these blurb/text mentions of women may be the character or
+// someone else (Beren's father, Brandir's Nienor), so they are flagged for a
+// human to check, never auto-failed.
+const FEMININE = /\b(she|her|hers|herself|daughter|mother|lady|queen|woman|shieldmaiden|wife|sister)\b/i;
+for (const c of db.query("SELECT slug, name, blurb, guide_desc FROM characters WHERE species = 'Man'").all() as any[]) {
+  if (!FEMALE_HUMANS[c.slug] && FEMININE.test(`${c.blurb} ${c.guide_desc}`)) {
+    warns.push(`gender: review ${c.name} — text mentions a woman but they read "Man"`);
+  }
+}
+
 // The glossary must index every page the book has — no dead links, no gaps.
 const glossChars = db.query("SELECT slug, name, aliases, species, faction, guide_desc, blurb, books FROM characters").all() as any[];
 const glossPlaces = db.query("SELECT slug, name, type, region, description, deep, books FROM places").all() as any[];
@@ -117,5 +146,9 @@ for (const [input, self, want, label] of UNIT) {
 }
 
 console.log(`\n${chars.length} characters · ${places.length} places · ${articles.length} articles scanned`);
+if (warns.length) {
+  console.log("\n── For review (not failures) ──");
+  for (const w of warns) console.log(`  • ${w}`);
+}
 console.log(fails === 0 ? "All guide checks pass" : `${fails} guide checks FAILED`);
 if (fails > 0) process.exit(1);

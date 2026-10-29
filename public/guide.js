@@ -83,7 +83,7 @@ function paragraphs(html) {
 const SPECIES_CATS = [
   ["Powers, Maiar & spirits", ["Vala", "Maia", "Spirit"]],
   ["Elves & the Half-elven", ["Elf", "Halfelf", "HalfMaia"]],
-  ["Men", ["Man", "Dunedan", "Numenorean", "Druedain"]],
+  ["Men & Women", ["Man", "Woman", "Dunedan", "Numenorean", "Druedain"]],
   ["Hobbits", ["Hobbit"]],
   ["Dwarves", ["Dwarf", "Pettydwarf"]],
   ["Orcs & goblins", ["Orc", "Uruk"]],
@@ -225,7 +225,7 @@ async function renderCharacter(slug) {
     <div class="profile">
       <div class="plate">
         <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" loading="lazy" />
-        <div class="caption">${esc(d.species)}</div>
+        <div class="caption">${esc(d.kind ?? d.species)}</div>
       </div>
       <div>
         <h1>${esc(d.name)}</h1>

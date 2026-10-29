@@ -8,6 +8,7 @@ import { makeLinker } from "./linker.js";
 import { CANON_DUELS, canonNote } from "./canon-duels.js";
 import { placeJoin, topNotables, factionKey } from "./places.js";
 import { buildGlossary, searchGlossary, firstLine } from "./glossary.js";
+import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "./gender.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -127,6 +128,26 @@ ok(searchGlossary(gloss, "zzzzqqqq", 5).length === 0, "glossary: nonsense query 
 // A gloss is one short, spoiler-free line.
 ok(firstLine("One. Two. Three.") === "One.", "glossary: firstLine takes the first sentence");
 ok(firstLine("").length === 0, "glossary: firstLine of nothing is nothing");
+
+// 9. Gender labels — a woman of Men reads "Woman", not "Man"
+ok(kindOf("eowyn", "Man") === "Woman", "gender: Éowyn reads Woman");
+ok(kindOf("haleth", "Man") === "Woman", "gender: Haleth reads Woman");
+ok(kindOf("morwen", "Man") === "Woman", "gender: Morwen reads Woman");
+ok(kindOf("nienor", "Man") === "Woman", "gender: Nienor reads Woman");
+ok(kindOf("eomer", "Man") === "Man", "gender: Éomer still reads Man");
+ok(kindOf("turin", "Man") === "Man", "gender: Túrin still reads Man");
+ok(kindOf("tar-ancalime", "Númenórean") === "Númenórean", "gender: a Númenórean woman keeps her people-name");
+ok(kindOf("galadriel", "Elf") === "Elf", "gender: an Elf is unmarked");
+ok(kindOf("gimli", "Dwarf") === "Dwarf", "gender: a Dwarf is unmarked");
+ok(kindOf("eowyn", "Elf") === "Elf", "gender: the swap needs species Man, not just a name");
+// Every listed woman is human, and the list is not empty.
+ok(Object.keys(FEMALE_HUMANS).length > 0, "gender: the female list is populated");
+let nonHuman = 0;
+for (const slug of Object.keys(FEMALE_HUMANS)) {
+  const row = db.query("SELECT species FROM characters WHERE slug = ?").get(slug) as any;
+  if (!row || !HUMAN_SPECIES.has(row.species)) nonHuman++;
+}
+ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
 if (fails > 0) process.exit(1);

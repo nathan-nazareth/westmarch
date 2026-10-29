@@ -84,7 +84,7 @@ function applyRoster(data) {
       const t = normalize(a);
       if (t) tokens.push(t);
     }
-    SEARCH_INDEX.push({ slug: c.slug, name: c.name, species: c.species, faction: c.faction, power: c.power, tokens });
+    SEARCH_INDEX.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens });
   }
   setFooter();
   renderRanks();
@@ -186,7 +186,7 @@ function renderOptions(side, list) {
     div.className = "opt" + (i === 0 ? " active" : "");
     div.id = `opt-${side}-${i}`;
     div.setAttribute("role", "option");
-    div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.species)} · ⚡${c.power}</span>`;
+    div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
     div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
     div.addEventListener("mouseenter", () => setActive(side, i));
     drop.appendChild(div);
@@ -239,7 +239,7 @@ function renderCard(side, c) {
   img.src = `/api/portrait/${c.slug}`;
   img.alt = `Portrait of ${c.name}`;
   $(`name-${side}`).textContent = c.name;
-  $(`meta-${side}`).textContent = `${c.species} · ${c.faction} · age ${fmtAge(c.age ?? "—")}`;
+  $(`meta-${side}`).textContent = `${c.kind ?? c.species} · ${c.faction} · age ${fmtAge(c.age ?? "—")}`;
   const akas = (c.aliases || "").split(",").map((t) => t.trim()).filter(disp).slice(0, 4);
   $(`akas-${side}`).textContent = akas.length ? `aka ${akas.join(" · ")}` : "";
   $(`blurb-${side}`).textContent = c.blurb || "";
@@ -563,7 +563,7 @@ function renderRanks() {
   const sorted = [...ROSTER.characters].sort((a, b) => b.power - a.power);
   const row = (c) => {
     const li = document.createElement("li");
-    li.innerHTML = `<a href="/?a=${c.slug}">${esc(c.name)}</a> <span class="p">${esc(c.species)} · ⚡${c.power}</span>`;
+    li.innerHTML = `<a href="/?a=${c.slug}">${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";

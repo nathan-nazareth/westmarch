@@ -15,6 +15,7 @@
 // never spoil a page.
 import { lev } from "./matcher.js";
 import { PLACE_LINK_ALIASES } from "./guide-world.js";
+import { kindOf } from "./gender.js";
 
 export type GlossaryKind = "character" | "place" | "word" | "article";
 
@@ -81,7 +82,8 @@ export function buildGlossary(input: GlossaryInput): GlossaryEntry[] {
   for (const c of input.characters) {
     const aliases = splitAliases(c.aliases);
     const gloss = firstLine(c.guide_desc || c.blurb || "");
-    const sub = [c.species, c.faction].filter(Boolean).join(" · ");
+    const kind = kindOf(c.slug, c.species);
+    const sub = [kind, c.faction].filter(Boolean).join(" · ");
     out.push({
       kind: "character",
       name: c.name,
