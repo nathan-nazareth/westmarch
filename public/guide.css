@@ -128,7 +128,7 @@ body {
 .home-try p { line-height: 2.1; font-size: .95rem; }
 
 /* ── profile ── */
-.profile { display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: start; }
+.profile { display: grid; grid-template-columns: 320px 1fr; gap: 30px; align-items: start; }
 .profile .plate { position: sticky; top: 16px; }
 .profile img.portrait {
   width: 100%; height: auto; max-height: 82vh; object-fit: contain;
@@ -254,7 +254,7 @@ body {
 @media (max-width: 640px) {
   .profile { grid-template-columns: 1fr; }
   .profile .plate { position: static; display: flex; gap: 14px; align-items: center; }
-  .profile img.portrait { width: 140px; }
+  .profile img.portrait { width: 180px; }
 }
 
 /* article */
@@ -429,8 +429,8 @@ body {
     margin-bottom: 16px; 
   }
   .profile img.portrait { 
-    width: 100px; 
-    height: 120px; 
+    width: 150px; 
+    height: 190px; 
     object-fit: cover; 
     border-radius: 2px; 
     flex-shrink: 0; 
@@ -528,7 +528,8 @@ body {
   .guide-search { max-width: 320px; }
   .desc, .article .body { max-width: 60ch; }
   .toc-links { columns: 2; }
-  .profile img.portrait { width: 120px; }
+  .profile { grid-template-columns: 200px 1fr; }
+  .profile img.portrait { width: 100%; }
 }
 
 /* ---- Desktop (800px+) ---- */
