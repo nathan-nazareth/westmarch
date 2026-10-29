@@ -25,7 +25,7 @@ body {
   min-height: 100vh;
 }
 
-.page { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+.page { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
 
 header { text-align: center; margin: 12px 0 28px; }
 h1 {
@@ -112,9 +112,11 @@ h1 {
 }
 @keyframes cardIn { from { transform: scale(.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-.portrait-wrap { position: relative; display: inline-block; }
+.portrait-wrap { position: relative; display: block; }
 .portrait {
-  width: min(100%, 240px);
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
   height: auto;
   max-height: 82vh;
   object-fit: contain; /* show the whole picture, never crop */
@@ -286,7 +288,7 @@ footer code { color: var(--gold); background: #1d1813; padding: 1px 6px; border-
   .fighter:first-child { order: 1; }
   .fighter:last-of-type { order: 2; }
   .empty-hint { margin-top: 20px; }
-  .portrait { width: min(100%, 200px); }
+  .portrait { max-width: 420px; }
   .tape-row { grid-template-columns: 38px 1fr 78px 1fr 38px; }
 }
 
@@ -362,7 +364,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
     padding: 12px 12px; 
   }
   .card { padding: 12px; }
-  .portrait { width: min(100%, 160px); }
+  .portrait { max-width: 100%; }
   .name { font-size: 1rem; }
   .meta { font-size: .8rem; }
   .badge { font-size: .7rem; padding: 3px 8px; }
@@ -417,7 +419,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
 /* Tablet */
 @media (min-width: 561px) and (max-width: 900px) {
   .page { padding: 20px 16px 40px; }
-  .portrait { width: min(100%, 180px); }
+  .portrait { max-width: 420px; }
   .duel-btn { padding: 14px 24px; }
 }
 
