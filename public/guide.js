@@ -138,6 +138,7 @@ async function renderHome() {
     tocRow("/guide/article/the-three-ages", "The Three Ages of the world", "one page"),
     tocRow("/guide/article/how-to-say-the-names", "How to say the names", "one minute"),
     tocRow("/guide/glossary", "Glossary of Middle-earth", "every name, place and word"),
+    tocRow("/guide/verse", "Riddles & Chronicles", "pages that grow by themselves"),
     tocRow("/guide/dictionary", "Dictionary of Middle-earth", `every word Tolkien made`),
     tocRow("/guide/article/the-rings-of-power", "The Rings of Power, briefly", "one page"),
     tocRow("/guide/character/bilbo-baggins", "Bilbo Baggins", "where it starts"),
@@ -405,6 +406,146 @@ async function renderGlossary(presetQuery = "") {
   if (presetQuery) filterInput.focus();
 }
 
+// ── Riddles & Chronicles ──
+// The book's growing pages: riddles with their answers hidden, the arena's
+// chronicled duels, place portraits, the anthology and the almanac. One fetch
+// of /api/guide/verse; the tabs are drawn from the files themselves.
+let verseCache = null;
+async function getVerse() {
+  if (verseCache) return verseCache;
+  const d = await getJson("/api/guide/verse");
+  if (!Array.isArray(d)) return null;
+  verseCache = d;
+  return verseCache;
+}
+
+// Inline markdown: bold, then italic. Everything else is escaped first.
+const mdInline = (s) => esc(s)
+  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+  .replace(/\*(.+?)\*/g, "<em>$1</em>");
+
+// One block of the file: a heading, a quote, a rule, a lone italic note, or
+// a paragraph of prose.
+function mdBlock(block) {
+  const flat = block.trim();
+  if (!flat) return "";
+  if (flat === "---") return `<hr class="verse-hr" />`;
+  if (flat.startsWith("### ")) return `<h4 class="verse-h">${mdInline(flat.slice(4))}</h4>`;
+  if (flat.startsWith("## ")) return `<h3 class="verse-h">${mdInline(flat.slice(3))}</h3>`;
+  if (flat.startsWith("# ")) return "";
+  if (flat.startsWith("> ")) return `<blockquote class="verse-quote">${mdInline(flat.slice(2))}</blockquote>`;
+  const one = flat.replace(/\n/g, " ");
+  if (/^\*[^*]+\*$/.test(one)) return `<p class="verse-note">${mdInline(one)}</p>`;
+  return `<p>${one.split(/\s{2,}/).map(mdInline).join(" ")}</p>`;
+}
+
+// The file split into its entries: everything before the first "## " is the
+// preamble, each "## " starts an entry. Newest first for the chronicles.
+function verseEntries(body, reverse) {
+  const parts = body.split(/^## /m);
+  const preamble = parts[0];
+  let entries = parts.slice(1).map((p) => "## " + p);
+  if (reverse) entries = entries.reverse();
+  return { preamble, entries };
+}
+
+// A riddle: its number, the verse, and the answer kept out of sight until the
+// reader asks — the same courtesy the endings get.
+function riddleHtml(chunk) {
+  const nl = chunk.indexOf("\n");
+  const head = chunk.slice(0, nl).trim();
+  const rest = chunk.slice(nl + 1).trim();
+  const m = rest.match(/\n\n\*([^*]+)\*\s*$/);
+  const answer = m ? m[1].trim() : "";
+  const verse = (m ? rest.slice(0, m.index) : rest).trim();
+  const stanzas = verse.split(/\n{2,}/)
+    .map((s) => s.split(/\n/).map(mdInline).join("<br />"))
+    .map((s) => `<span class="riddle-stanza">${s}</span>`)
+    .join("");
+  return `<div class="riddle">
+    <h4 class="verse-h">${mdInline(head)}</h4>
+    <p class="riddle-verse">${stanzas}</p>
+    <button type="button" class="riddle-gate">🕯️ Reveal the answer</button>
+    <div class="riddle-answer"><span>${mdInline(answer)}</span></div>
+  </div>`;
+}
+
+function verseDocHtml(doc) {
+  if (!doc.body.trim()) {
+    return `<p class="quiet">Nothing written here yet — the keepers are still at work.</p>`;
+  }
+  if (doc.slug === "riddles") {
+    const chunks = doc.body.split(/^### /m).slice(1);
+    if (!chunks.length) return `<p class="quiet">No riddles yet.</p>`;
+    return chunks.map(riddleHtml).join("");
+  }
+  const { preamble, entries } = verseEntries(doc.body, doc.slug === "duels" || doc.slug === "anthology");
+  const intro = preamble.split(/\n{2,}/).map(mdBlock).join("");
+  const body = entries.map((e) => {
+    const blocks = e.split(/\n{2,}/);
+    return `<div class="verse-entry">${blocks.map(mdBlock).join("")}</div>`;
+  }).join("");
+  return intro + body;
+}
+
+async function renderVerse() {
+  setTitle("Riddles & Chronicles");
+  content().innerHTML = `<p class="center quiet">Opening the chronicles…</p>`;
+  const docs = await getVerse();
+  if (!docs) return errorPanel("The chronicles");
+  saveHub("/guide/verse", "Riddles & Chronicles");
+
+  const counts = {};
+  for (const d of docs) {
+    counts[d.slug] = d.slug === "riddles"
+      ? d.body.split(/^### /m).length - 1
+      : d.body.split(/^## /m).length - 1;
+  }
+
+  content().innerHTML = `
+    <a class="backlink" href="/guide">← contents</a>
+    <div class="article verse-page">
+      <p class="kicker">pages the keepers add to, hour by hour</p>
+      <h1>Riddles &amp; Chronicles</h1>
+      <p class="desc intro">The Red Book keeps a few pages that grow of their own accord — riddles in the old manner, the bouts the arena has witnessed, portraits of the lands, the curator's chosen chapters, and an almanac of remembered deeds. All from the books alone.</p>
+      <div class="verse-tabs" role="group" aria-label="Choose a page">
+        ${docs.map((d, i) => `<button type="button" class="verse-tab${i === 0 ? " on" : ""}" data-slug="${d.slug}">${esc(d.title)} <span class="n">${counts[d.slug]}</span></button>`).join("")}
+      </div>
+      <p id="verse-kicker" class="verse-kicker"></p>
+      <div id="verse-body"></div>
+    </div>`;
+
+  const bodyEl = $("verse-body");
+  const kickerEl = $("verse-kicker");
+
+  function show(slug) {
+    const doc = docs.find((d) => d.slug === slug) || docs[0];
+    kickerEl.textContent = doc.kicker;
+    bodyEl.innerHTML = verseDocHtml(doc);
+    bodyEl.scrollIntoView({ block: "nearest" });
+  }
+
+  for (const btn of document.querySelectorAll(".verse-tab")) {
+    btn.addEventListener("click", () => {
+      for (const b of document.querySelectorAll(".verse-tab")) b.classList.toggle("on", b === btn);
+      show(btn.dataset.slug);
+    });
+  }
+
+  // The reveal gate: one click, one answer.
+  bodyEl.addEventListener("click", (e) => {
+    const gate = e.target.closest(".riddle-gate");
+    if (!gate) return;
+    const answer = gate.nextElementSibling;
+    if (!answer) return;
+    const open = answer.classList.toggle("open");
+    gate.textContent = open ? "🕯️ Hide the answer" : "🕯️ Reveal the answer";
+    gate.classList.toggle("on", open);
+  });
+
+  show(docs[0]?.slug || "riddles");
+}
+
 // ── Dictionary ──
 // Every word the books invented — searchable, and extendable: readers add
 // their own words, which go to the server's database where it is writable
@@ -592,6 +733,7 @@ function route() {
   if (p === "/guide" || p === "/guide/") return renderHome();
   if (p === "/guide/glossary" || p === "/guide/glossary/")
     return renderGlossary(new URLSearchParams(location.search).get("q") || "");
+  if (p === "/guide/verse" || p === "/guide/verse/") return renderVerse();
   if (p === "/guide/dictionary" || p === "/guide/dictionary/")
     return renderDictionary(new URLSearchParams(location.search).get("q") || "");
   if (p === "/guide/request" || p === "/guide/request/")

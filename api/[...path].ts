@@ -21,6 +21,7 @@ import { PLACE_LINK_ALIASES } from "../src/guide-world.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../src/relations.js";
 import { buildGlossary, searchGlossary, type GlossaryEntry } from "../src/glossary.js";
 import { kindOf } from "../src/gender.js";
+import { readVerseDocs } from "../src/verse.js";
 import type { Vigor } from "../src/species.js";
 
 // ── cold-start singletons ──
@@ -334,6 +335,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         // The search haystack stays on the server — the client filters on
         // name, aliases and gloss alone, so shipping it would double the payload.
         return json(glossary().map(({ text, ...e }) => e));
+      }
+      if (rest === "verse") {
+        // The book's growing pages: riddles, chronicles, anthology, almanac.
+        return json(readVerseDocs([join(process.cwd(), "data"), join(__dirname, "..", "data")]));
       }
       if (rest.startsWith("search")) {
         // One search over the whole glossary — names, aliases and glosses.

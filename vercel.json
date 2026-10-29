@@ -12,7 +12,7 @@
     "api/[...path].ts": {
       "memory": 512,
       "maxDuration": 10,
-      "includeFiles": "{db/duels.db,data/images.json,api/db/duels.db}"
+      "includeFiles": "{db/duels.db,data/images.json,data/riddles.md,data/duel-of-the-hour.md,data/place-chronicles.md,data/anthology.md,data/almanac.md,api/db/duels.db}"
     }
   },
   "buildCommand": "node scripts/prepare-vercel.mjs"
