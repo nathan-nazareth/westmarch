@@ -98,7 +98,7 @@ export const PART5: Record<string, [string, string, string]> = {
     "On 17 March 3019, the same week as the Pelennor, Sauron's eastern hosts came down on Dale. Brand the King of Dale fell at Erebor's gate, and D\u00e1in stood over his friend's body as a hill of iron, and died there aged two hundred and fifty-two, axe in hand as a Dwarf hopes to. The news came west to Minas Tirith with the first messengers of spring."],
   "nain": ["s",
     "Dáin's father, who fell to Azog moments before his young son charged in and settled it.",
-    "Old and wrathful at the end of that terrible day at Azanulbizar, Nain fought to Moria's very gates and called Azog out; wearied at the last, he staggered, and the orc hewed his neck. Then his son D\u00e1in came up over the field, a Dwarf of thirty-two \u2014 and what D\u00e1in did was remembered in song from the Misty Mountains to the Iron Hills."],
+    "Old and wrathful at the end of that terrible day at Azanulbizar, Náin fought to Moria's very gates and called Azog out; wearied at the last, he staggered, and the orc hewed his neck. Then his son D\u00e1in came up over the field, a Dwarf of thirty-two \u2014 and what D\u00e1in did was remembered in song from the Misty Mountains to the Iron Hills."],
   "gror": ["s",
     "The founder of the Dwarf-kingdom of the Iron Hills, Dáin's grandfather.",
     "Younger son of D\u00e1in I, he led his people east after his father's death by dragon-fire and made the Iron Hills a realm. He grew old ruling it, and his line answered every war of Durin's folk until Erebor was won again."],

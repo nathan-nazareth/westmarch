@@ -35,10 +35,10 @@ const VALAR: Row[] = [
 const MAIAR: Row[] = [
   ["Sauron", "Necromancer,Annatar,Lord of Gifts,Dark Lord", "Maia", "Mordor", 85, 100, 92, 82, 100, 40000, "The second Dark Lord; forger of the One Ring."],
   ["Gandalf", "Mithrandir,Olórin,Greyhame,Incanus,Gandalf the Grey,Gandalf the White", "Maia", "the Fellowship", 75, 98, 93, 88, 96, 40000, "Wizard with a secret fire; fell fighting the Balrog — and returned."],
-  ["Saruman", "Curunir,Sharkey,Man of Skill", "Maia", "Isengard", 78, 95, 91, 80, 94, 40000, "Chief of the Five Wizards; undone by envy of the Ring."],
+  ["Saruman", "Curunír,Sharkey,Man of Skill", "Maia", "Isengard", 78, 95, 91, 80, 94, 40000, "Chief of the Five Wizards; undone by envy of the Ring."],
   ["Radagast", "Radagast the Brown", "Maia", "the Istari", 71, 86, 76, 79, 90, 40000, "Friend of birds and beasts; servant of Yavanna."],
   ["Alatar", "Morinehtar", "Maia", "the Istari", 72, 86, 82, 80, 88, 40000, "One of the Blue Wizards; went into the East."],
-  ["Pallando", "Romestamo", "Maia", "the Istari", 70, 88, 80, 82, 88, 40000, "One of the Blue Wizards; he never returned West."],
+  ["Pallando", "Rómestámo", "Maia", "the Istari", 70, 88, 80, 82, 88, 40000, "One of the Blue Wizards; he never returned West."],
   ["Gothmog", "Lord of Balrogs", "Maia", "Angband", 98, 68, 100, 80, 98, 40000, "Captain of Balrogs; twice besieged Gondolin."],
   ["Durin's Bane", "the Balrog of Moria", "Maia", "Moria", 97, 74, 96, 79, 97, 40000, "Slept under Khazad-dûm for millennia; woke to fire."],
   ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 90, 86, 99, 93, 97, 40000, "Herald of Manwë; mightiest in arms in all of Arda."],

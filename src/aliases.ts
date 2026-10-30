@@ -44,10 +44,10 @@ export const EXTRA_ALIASES: Record<string, string> = {
   // Maiar
   "sauron": "the dark lord,dark lord sauron,sauron the deceiver,annatar,lord of gifts,the necromancer,necromancer,the eye,eye of sauron,second dark lord,gorthaur",
   "gandalf": "mithrandir,olórin,greyhame,incanus,gandalf the grey,gandalf the white,the grey pilgrim,white rider,stormcrow",
-  "saruman": "curunir,sharkey,man of skill,head of the order,chief of the wizards",
+  "saruman": "curunír,sharkey,man of skill,head of the order,chief of the wizards",
   "radagast": "radagast the brown,the brown,bird tamer,friend of beasts,radagast the bird tamer",
   "alatar": "morinehtar,blue wizard,the second blue wizard",
-  "pallando": "romestamo,blue wizard,the third blue wizard",
+  "pallando": "rómestámo,blue wizard,the third blue wizard",
   "gothmog": "gothmog the balrog,lord of balrogs,captain of balrogs,balrog lord",
   "durins-bane": "durins bane,durin s bane,durin's bane,the balrog,balrog,balrog of moria,nameless terror,demon of might,flame of udun",
 
