@@ -72,3 +72,70 @@ Mirkwood — once Greenwood the Great, the broad forest that covered the world's
 Alqualondë — the Haven of the Swans, raised by the Teleri on the shores of Eldamar in the years of the Two Trees. Under Olwë their lord the sea-Elves built its walls of pearl and carved its arches in the likeness of waves and of the wings of the great white swans, and their ships were shaped as those birds, so that they seemed to sail on living wings. Here they dwelt in peace until Fëanor, sworn to pursue Morgoth into Middle-earth and refused the ships he demanded, fell upon the haven with the Noldor. In that first Kinslaying the Teleri were slain upon their own white quays and their swan-ships taken, and Alqualondë's beauty became the grave of Elves murdered by Elves. Finarfin's host, sickened at the deed, turned back to Valinor and pardon; Fingolfin's pressed on into the north. The Teleri never forgot: they mourned their dead through all the ages after, and the swords of the exiles carried that grief back to them at the end.
 
 ---
+
+## Khand
+
+*2026-10-29T06:28:12Z*
+
+Khand — the south-eastern land of the Variags, lying south-east of Mordor: a country the maps mark and the tales barely enter. No founding is recorded; its horsemen ride out of the East's long silence into the history of the West at the very hour the West seems ended. Sauron's reach was long, and the Variags answered it: they marched in the great host the Witch-king brought against Minas Tirith — Easterlings, Southrons, and Variags of Khand, aliens sworn to Mordor. On the Pelennor Fields their fortune broke. Théoden came down from the north at dawn with the Rohirrim singing behind him, and the shock of that charge swept the far allies like chaff; by the time Aragorn's black sails came up the River they were flying from the gates they had entered in triumph. Khand's fate afterward is one late sentence: when the Dark Tower fell, the Variags made peace with King Elessar, and kept it as far east as his writ ran.
+
+---
+
+## Havens of Sirion
+
+*2026-10-29T11:34:03Z*
+
+Havens of Sirion — the last Grey-Elf city of Beleriand, at the river's mouth where the Sirion ran into the western sea, its watch-fires kept on Tol Sirion. The Sindar built it early, and the eldest of the Noldor was the first to be welcomed there. When Doriath fell, Elwing came south with the Nauglamír and the Silmaril it held; there she was wedded, and there her son Eärendil was born, the mariner who would sail west with a shard of the Light on his brow. The haven filled with the hunted. Then the sons of Fëanor came for that jewel, and the haven was sacked in the last Kinslaying: the two youngest of the seven fell at the river's mouth, Elwing leapt into the sea rather than yield it, and the Lord of Waters bore her up as a white bird to Eärendil's ship. Maedhros carried off her twin sons captive; Maglor took pity and fostered them. In the War of Wrath the sea closed over the last refuge of the old world.
+
+---
+
+## The Paths of the Dead
+
+*2026-10-29T12:03:00Z*
+
+The Paths of the Dead — a secret road beneath the White Mountains, where the old Dwarf-road of Nogrod runs out into the Dimroad and the stair climbs under Dwimorberg in a light of no sun. Its keepers were the Men of the Mountain, whose king had broken his oath to the High King in the Last Alliance; his folk could never rest. For three thousand years the Dead Men of Dunharrow walked these halls, unable to lie down or die.
+
+Then Aragorn came with the Grey Company — thirty Dúnedain Rangers under Halbarad, who bore the banner the Lady of Imladris wrought — and Gimli and Legolas. The Oathbreakers rose at their king's call, came out by the Dimroad, passed the Black Gate, and took the corsair fleet at Pelargir by terror alone; they broke at the field of Cormallen, and the oath was paid before the black sails reached the City. Aragorn would not lay them in the Barrow of Dunharrow, but gave them rest at the Stone of Erceldan, and the door was shut behind them.
+
+---
+
+## Doriath
+
+*2026-10-29T20:14:52Z*
+
+Doriath — the hidden forest-kingdom of Thingol and Melian in eastern Beleriand, warded by her enchantment so that no enemy might enter uninvited; within the ward stood Menegroth, the Thousand Caves, where the Sindar king held his halls while the Two Trees shone. Thingol, called Elwë in the old tales, strayed in Nan Elmoth and stayed for love of the Maia who sang beside him; she wove the Girdle of Melian, and Lúthien was born in the halls where her father judged his people. Here Lúthien was wedded, and here her son Dior Eluchíl took up his grandfather's crown and the mantle of yellow. Then came greed: the Nauglamír of the Dwarves of Nogrod, holding the Silmaril, drew an army up out of the east, and Thingol was slain in his own treasury. Melian's lament unmade the Girdle; then the Oath-bound Noldor came for the jewel, and Dior slew three of them before he fell in the halls of his fathers. At the last the sea took Beleriand, and the Thousand Caves went dark under the water.
+
+---
+
+## Dale
+
+*2026-10-29T21:03:00Z*
+
+Dale — the town of Men beneath the Lonely Mountain, last of the old North-men, whose kindred wandered east. It grew rich on the river trade that fed three peoples: iron from Erebor, timber from the Wood-elves, fish and grain from the Long Lake. Smaug came down in 2770 of the Third Age and Dale burned in a night; Girion, its lord, loosed his arrows at the scaled belly and fell with his walls, and for a hundred and seventy years it stood empty. A thrush told a hobbit the bare patch, and the word came at last to Bard the Bowman, bargeman of the Lake and Girion's descendant, whose last Black Arrow found it and brought the Worm down burning into the shallows. Dale was rebuilt, Bard crowned its king, his grandson Brand after him. In 3019 the eastern hosts came down on Dale and Erebor; Brand fell fighting at his gates, and the Dwarf-king who came to his aid stood over him like a hill of iron. Dale was built a third time, and its bells rang on.
+
+---
+
+## Harad
+
+*2026-10-30T00:03:00Z*
+
+Harad — the South, the sun-scorched land beyond the river Harnen, whose peoples the West knew as the Haradrim, or Southrons: Near Harad along the coast, Far Harad in the hot lands beyond, where the mûmakil are bred for war as horses are bred in Rohan. No founding is told. It is older than Gondor and was its rival for an age, and for a while its lords were not its own: after Númenor drowned, the Black Númenórean renegades Herumor and Fuinur scattered south and east, took thrones among the wild men, and lent their old pride to Sauron's wars. So when the Shadow rose again the South answered. The Haradrim marched under serpent banners, and Samwise Gamgee, crouched in the ruined pools of Ithilien, watched a mûmak crash past and remembered an old hobbit rhyme. At the Pelennor their host was broken and a tower-bearing mûmak brought down by Legolas. After the Ring, the humbled South sent embassies where it had sent armies, and made its peace with King Elessar; old hatreds cooled by inches.
+
+---
+
+## Númenor
+
+*2026-10-30T04:39:02Z*
+
+Númenor — Elenna, the Land of Gift, the star-shaped isle raised by the Valar out of the Great Sea for the Edain who had fought Morgoth. Elros Tar-Minyatur, first of the Half-elven to choose the doom of Men, became its first king, and his long-lived line ruled from Armenelos beneath the Meneltarma, whose summit held the Hallow where the kings spoke with Eru. For an age it was the height of mortal power: ships that outran the wind, havens at Pelargir and Umbar, a wealth unmatched in Middle-earth. But the shadow fell on its kings. Ar-Pharazôn the Golden took Sauron captive and kept him as a counsellor, and the Enemy turned the island to a temple of Morgoth and a terror of death. At last the old king built the Great Armament, broke the Ban, and sailed to take Valinor by force. The Valar laid down their guardianship; Ilúvatar bent the world, and the deep folded over Númenor in a single day. Elendil and the Faithful escaped in nine ships, and the island passed into legend.
+
+---
+
+## The Prancing Pony
+
+*2026-10-30T06:50:40Z*
+
+The Prancing Pony — Barliman Butterbur's great house at Bree, where the Great East Road out of the Shire crosses the road north, a prancing pony on its sign above the door. It lived off the crossroads: travellers' news, stabled ponies, good ale. Gandalf knew the common room well, and there he first spoke plainly to Aragorn, the dark Ranger in the corner, of the Ring and the road it must travel. Butterbur's forgetfulness nearly cost the Fellowship its warning: a letter left for Gandalf by a rider out of the North lay in his drawer for weeks, and came to light only when Gandalf asked. A dwarven company bound for the Lonely Mountain slept there, and a small hobbit rode out of the yard on Bill Ferny's sick pony — the same beast that bore the Fellowship to Moria's doors and walked home to Bree through a hundred leagues of winter. After the War the King drank there, and Butterbur was granted a yearly pipe of the best leaf from the King's gardens, which he counted the crown of his innkeeping.
+
+---
+

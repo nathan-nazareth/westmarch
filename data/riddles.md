@@ -117,3 +117,79 @@ I never saw the Star that rose, nor Ship, nor Isle of foam —
 yet from my mortal seed the Kings of the Land of Gift were born.
 
 *Marach*
+
+### Riddle 12
+
+I came down last from the Iron Hills, old and grey,
+and named the orc-foe loud at Moria's gate.
+Wrathful and wearied, I staggered, I fell,
+and he who felled me was exulting in hate.
+But my son came up over the field, thirty-two and fierce,
+and the Iron Hills sing still of what was done there.
+
+*Náin*
+
+### Riddle 13
+
+First of the thirteen to a hobbit's round green door came I,
+blue-bearded, gold-belted, with a viol as tall as I.
+Through goblin-dark and spider-web I came at last to the stone,
+and I alone knew that our lord was taken to the Elvenking's throne.
+I fought in the last battle and lived, and won my fourteenth share of the hoard,
+but my elder brother's bones lie cold in Moria's deep — I died of old age, not the sword.
+
+*Dwalin*
+
+### Riddle 14
+
+A hunter was I of the Great Rider's band,
+who set my heart on silver, not on gold in my hand.
+They gave me the last pale rose of the Tree to bear,
+and I wheel it in a globe of glass through the dark air.
+Wayward I steer; I chase the flame-maiden bright —
+and at my first rising, the exiles marched into the night.
+
+*Tilion*
+
+### Riddle 15
+
+Not born was I, but heaped — of slag and of broken stone,
+three towers over an iron gate, where a maimed prince hung alone.
+His friend came singing through the clouds, on the eagle-king he flew,
+cut the ruined hand away, and bore him toward the blue.
+In the world's last battle a winged worm came down out of the sky,
+and in its dying fall it broke me — there was no stone left, not I.
+
+*Thangorodrim*
+
+### Riddle 16
+
+Two towers of iron flank an arch of stone,
+where the Lord of Gifts once parleyed alone.
+No key unlocks it; only doom swings wide
+when the captains challenge the Dark Lord's pride.
+An army stood before it, the Ring-bearer's lure —
+the earth swallowed it when the Tower fell, secure.
+
+*The Black Gate (Morannon)*
+### Riddle 17
+
+We were never alive, yet we wear the crown;
+we lift up our palms, yet we make not a sound.
+An axe in the right, a warning in the left,
+we watch where the Great River runs to the cleft.
+Nine in small boats once slid under our stare —
+who are we, dead kings standing there?
+
+*The Argonath*
+
+### Riddle 18
+
+A gardener's lad behind a round green door,
+I hoed and clipped, and asked for nothing more.
+An elven rope sprang loose to my low call,
+and a star in glass made the great she-spider crawl.
+The burthen was his, and never mine to bear —
+I bore the bearer up the fiery stair.
+
+*Samwise Gamgee*

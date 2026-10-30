@@ -140,3 +140,39 @@ Out of Eriador comes Gildor Inglorion, lord of a wandering company, the first El
 Out of Mithlond comes Círdan, the Shipwright, the oldest Elf still walking in Middle-earth, whom the Great Journey held by the sea; keeper of the Grey Havens, he bore Narya, the Ring of Fire, and gave it to Gandalf. Against him stands Isildur, Elendil's eldest son, who cut the One Ring from Sauron's hand at the storming of Barad-dûr and took it as weregild, from whom descends the long line of the North. The crowd fears this pairing: ⚡82.6 against ⚡81.7, a hand's breadth between the eldest Elf and Sauron's undoer. For a while the field belonged to Isildur, whose strength was the greater thing (88 to 70), and his arm drove the Shipwright back. But the old Elf had watched three Ages pass, and his experience (96 to 84) told where the arm could not. The verdict stands: Círdan, by a narrow count — ⚡82.6 to ⚡81.7.
 
 *Engine: Círdan ⚡82.6 def. Isildur ⚡81.7 — "Even though Isildur's strength was the better (88 to 70), Círdan's experience (96 to 84) and overall power (⚡82.6 to ⚡81.7) was too much for it to make a difference."*
+
+## 2026-10-29 13:07 UTC — Farmer Maggot (the Shire) vs Tom (the Wild Wood)
+
+Out of the Wild Wood comes Tom, the troll who proposed the slow oven for the dwarves and stayed to watch the sunrise that turned him to stone. Against him wades Farmer Maggot of the Shire, whose mushrooms are famous, whose dogs bite, and who drove a Black Rider from his lane with a blunderbuss. The crowd doubts the match: ⚡54.6 to ⚡53.9, and the troll's shoulders are the greater thing — strength 90 to 66, the axe-hand 72 to 60. At first the yard was Tom's, the vast arm swinging low. But a troll's mind is a slow oven indeed (62 to 20), and the farmer was quicker on his feet (52 to 34). Maggot held his ground as Tom held the dark, and 300 years of stubbornness could not carry that mind past a sharper one. The verdict stands: Farmer Maggot, by seven-tenths of a point.
+
+*Engine: Farmer Maggot ⚡54.6 def. Tom ⚡53.9 — "Even though Tom's strength was the better (90 to 66), Farmer Maggot's mental strength (62 to 20) and overall power (⚡54.6 to ⚡53.9) was too much for it to make a difference."*
+
+## 2026-10-29 20:21 UTC — Maglor (Noldor) vs Huor (House of Hador)
+
+Out of the Gap he once held comes Maglor, second son of Fëanor, mightiest singer of the Noldor, who bore a burned hand and cast his Silmaril into the sea. Against him comes Huor of the House of Hador, who stood in chains before Morgoth's throne with his brother Húrin and spoke no craven word, and fell at the Nirnaeth Arnoediad covering Turgon's retreat. The crowd fears this pairing: ⚡82 against ⚡81.1, nine parts in ten between an Oath-bound prince and the boldest spear of the Edain. For a while the field was Huor's, the stronger arm (86 to 78) and the swifter foot (84 to 80) in the rush. But a mind bound by the Oath through three kinslayings does not bend in an hour; Maglor's will (92 to 78) turned the song, and the singer's stroke found its rest. The verdict stands: Maglor, by nine-tenths of a point.
+
+*Engine: Maglor ⚡82 def. Huor ⚡81.1 — "Even though Huor's strength was the better (86 to 78), Maglor's mental strength (92 to 78) and overall power (⚡82 to ⚡81.1) was too much for it to make a difference."*
+
+## 2026-10-29 23:52 UTC — Great Goblin (Goblin-town) vs Shagrat (Cirith Ungol)
+
+Out of the Tower of Cirith Ungol comes Shagrat, captain of Mordor, who slew Frodo in the dark and bore the mithril coat up toward Lugdun; against him stands the Great Goblin of Goblin-town, the huge-headed lord of a stone throne, who bellowed at Thorin's company and died on Glamdring's edge. The crowd doubts the match: ⚡68.4 to ⚡67.9, half a point between a tower-captain and a mountain-king, and the Goblin's shoulders the greater thing (88 to 80). For a while the field was Shagrat's, the swifter foot (70 to 56) and the sharper mind (45 to 38) in the dark. But a quarrelsome orc fights for a prize, and a great goblin fights for his hall: strength and long experience (72 to 66) held where quickness could not, and the Goblin's blow crushed the captain's helm. The verdict stands: the Great Goblin, by half a point.
+
+*Engine: Great Goblin ⚡68.4 def. Shagrat ⚡67.9 — "Even though Shagrat's agility was the better (70 to 56), Great Goblin's strength (88 to 80) and overall power (⚡68.4 to ⚡67.9) was too much for it to make a difference."*
+
+## 2026-10-30 03:02 UTC — Celegorm (Noldor) vs Tuor (House of Hador)
+
+Out of Himlad comes Celegorm the Fair, third son of Fëanor, whom Oromë himself taught to ride and to hunt, master of Huan the hound and of the darkest of the seven oaths. Out of the House of Hador comes Tuor, son of Huor, whom Ulmo chose out of all mortal Men, who walked through the Gate of the Noldor to warn Gondolin of its doom. The crowd falls quiet at such a pairing: ⚡82.6 set against ⚡83.2, the hunter's craft against the sea's chosen. For a while the craft was the finer thing — hand and eye and the long hunting years (92 to 90, and 88 to 83). But Tuor bore Ulmo's errand as armour, and his arm was the heavier (89 to 85), his will the quieter. The verdict stands: Tuor, whom no oath could bend.
+
+*Engine: Tuor ⚡83.2 def. Celegorm ⚡82.6 — "A near-even duel on paper (⚡83.2 to ⚡82.6) — Tuor's strength (89 to 85) tipped the balance."*
+
+## 2026-10-30 04:49 UTC — Ecthelion (Gondolin) vs Mablung (Doriath)
+
+Out of the hidden city of Gondolin comes Ecthelion of the Fountain, captain of the silver flute-players, who grappled Gothmog, lord of Balrogs, into the King's Square fountain and slew him there, dying with him in the water. Against him comes Mablung of the Heavy Hand, chief huntsman of Thingol, who stood in the Hunting of the Wolf and cut the Silmaril from Carcharoth's belly. The crowd falls quiet: two Elf-lords of the oldest wars, ⚡80 against ⚡78.9, and the huntsman the elder of the two (experience 86 to 82). For a while the field was Mablung's, the long hunting years reading his rival's step. But Ecthelion's hand was the finer (weapons 92 to 88), his foot the quicker (86 to 82), and the will that had stood through the burning of Gondolin did not waver (85 to 80). The verdict stands: Ecthelion, by a narrow count.
+
+*Engine: Ecthelion ⚡80 def. Mablung ⚡78.9 — "A near-even duel on paper (⚡80 to ⚡78.9) — Ecthelion's mental strength (85 to 80) tipped the balance."*
+
+## 2026-10-30 05:07 UTC — Arien (Valinor) vs Azaghâl (Belegost)
+
+Out of the gardens of Vána comes Arien, the Sun-maiden, who tended the flowers of the Trees in Valinor and whose brightness Morgoth himself could not endure to gaze upon. Against her stands Azaghâl, lord of the Dwarves of Belegost, whose masked warriors stood against dragon-fire at the Nirnaeth, and whose last knife-thrust drove the Father of Dragons from the field as he died. The odds are narrow: ⚡81.7 against ⚡80.4. The Dwarf is by far the stronger (84 to 70) — the arm that wounded Glaurung. But Arien has burned for forty thousand years; craft, long mastery, and the unbending will (92 to 76) that daunted Morgoth's gaze outlast iron. The verdict stands: Arien, whose light no darkness could abide.
+
+*Engine: Arien ⚡81.7 def. Azaghâl ⚡80.4 — "Even though Azaghâl's strength was the better (84 to 70), Arien's mental strength (92 to 76) and overall power (⚡81.7 to ⚡80.4) was too much for it to make a difference."*
