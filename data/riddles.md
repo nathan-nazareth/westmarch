@@ -204,3 +204,15 @@ My own steed bore me down on a field of flame;
 I went to my fathers unashamed — now speak my name.
 
 *Théoden*
+
+### Riddle 20
+
+No bit, no bridle, no saddle for me —
+I bear whom I will, and I carry him free.
+Chief of the Mearas, most precious of the king's steeds,
+I outstripped the black horses of the Nine at speed.
+Before the broken Gate, when the Terror came and all else fled,
+I alone of the free horses stood. Now speak my name instead.
+
+*Shadowfax*
+
