@@ -110,3 +110,63 @@ The first Elf Frodo ever met properly stood against a thing eleven thousand year
 Two ring-bearers met here, and no war-history could ask for more. Círdan, the Shipwright, oldest Elf in Middle-earth, bore Narya and gave it away; Isildur, Elendil's eldest son, cut the One Ring from Sauron's hand and took it as weregild, and the Anduin took it back. They met at a hand's breadth, and the gentler choice won: the older, slower fighter outlasted the stronger arm, and a Ring given away is safer than one taken.
 
 ---
+
+## Chapter — 2026-10-29 (VII)
+
+> **"Farmer Maggot (the Shire) vs Tom (the Wild Wood)"** — 2026-10-29 13:07 UTC
+
+*Editor's introduction:*
+
+Here the chronicle's low comedy turns earnest: the troll who proposed the slow oven for Thorin's dwarves met the one Shire farmer too stubborn to be cooked. This bout mattered because it set bulk against neighbourhood nerve — Tom had the shoulders (90 to 66) and the axe-hand; Maggot the quicker foot, the sharper mind (62 to 20), and the record of facing a Black Rider down his own lane. What it revealed: stone endures, but will keeps ground.
+
+---
+
+## Chapter — 2026-10-29 (VIII)
+
+> **"Maglor (Noldor) vs Huor (House of Hador)"** — 2026-10-29 20:21 UTC
+
+*Editor's introduction:*
+
+Here the war-history turns on nine-tenths of a point. Maglor, second son of Fëanor, mightiest singer of the Noldor, who bore a burned hand and cast his Silmaril into the sea, against Huor of the House of Hador, who stood before Morgoth's throne speaking no craven word and fell at the Nirnaeth covering Turgon's retreat. Huor had the arm (86 to 78) and the swifter foot; Maglor had the will (92 to 78), and the song turned.
+
+---
+
+## Chapter — 2026-10-30
+
+> **"Great Goblin (Goblin-town) vs Shagrat (Cirith Ungol)"** — 2026-10-29 23:52 UTC
+
+*Editor's introduction:*
+
+Two darknesses met here: the Eye's discipline and the mountains' old hunger. Shagrat, captain of Cirith Ungol, kept Sauron's chain of command and bore the mithril coat from the fallen Frodo toward the Dark Tower; the Great Goblin, king under the High Pass, already beaten once in these pages, answered to no eye at all. Half a point apart, the bout asked which dark commands more — and revealed the orc as the better soldier, the goblin as the greater power.
+
+---
+
+## Chapter — 2026-10-30 (II)
+
+> **"Celegorm (Noldor) vs Tuor (House of Hador)"** — 2026-10-30 03:02 UTC
+
+*Editor's introduction:*
+
+Every war-history keeps a page for the chosen against the oath-bound. Celegorm, taught by Oromë, hunter with Huan at his heel, carried the darkest of the seven oaths; Tuor bore only Ulmo's errand — and wore it as armour. For a while the hunter's craft was the finer thing, hand and eye over the long years; but the errand proved heavier than the oath. What it revealed: skill serves purpose, and the quieter will ends the hunt.
+
+---
+
+## Chapter — 2026-10-30 (III)
+
+> **"Ecthelion (Gondolin) vs Mablung (Doriath)"** — 2026-10-30 04:49 UTC
+
+*Editor's introduction:*
+
+Here the chronicle pairs two keepers of lost realms: the captain of Gondolin's fountains, who closed with the Lord of Balrogs in the King's Square, and Thingol's huntsman, who read a wolf's belly for the Silmaril it had swallowed. It mattered because neither owed his name to strength alone — craft on both sides, a hand's breadth in the count. What it revealed: the huntsman's eye grows old, but a will forged in a burning city does not waver.
+
+---
+
+## Chapter — 2026-10-30 (IV)
+
+> **"Arien (Valinor) vs Azaghâl (Belegost)"** — 2026-10-30 05:07 UTC
+
+*Editor's introduction:*
+
+Here the war-history sets the eldest light of Arda against the arm that opened Glaurung’s belly: Arien, the Sun-maiden whose light Morgoth himself could not gaze upon, against Azaghâl of Belegost, whose masked host stood against dragon-fire at the Nirnaeth and who died under the drake for the wound he gave it. It mattered because iron should not outlast fire. What it revealed: the Maia’s advantage was the memory of darkness; the dwarf’s was a knife that outlived its wielder.
+
+---
