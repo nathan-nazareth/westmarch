@@ -170,3 +170,24 @@ Here the chronicle pairs two keepers of lost realms: the captain of Gondolin's f
 Here the war-history sets the eldest light of Arda against the arm that opened Glaurung’s belly: Arien, the Sun-maiden whose light Morgoth himself could not gaze upon, against Azaghâl of Belegost, whose masked host stood against dragon-fire at the Nirnaeth and who died under the drake for the wound he gave it. It mattered because iron should not outlast fire. What it revealed: the Maia’s advantage was the memory of darkness; the dwarf’s was a knife that outlived its wielder.
 
 ---
+
+## Chapter — 2026-10-30 (V)
+
+> **"Ungoliant (Angband) vs Glorfindel (Rivendell)"** — 2026-10-30 11:51 UTC
+
+*Editor's introduction:*
+
+Here the anthology keeps its darkest pairing: the Unlight that drank the Two Trees to their death, against the Elf who slew a Balrog at Cirith Thoronath and was himself sent back from death. A tenth of a point divided them. It mattered because appetite met resolve returned from death; it revealed Glorfindel as light the Nine could not face, and Ungoliant as the elder darkness — and star by star the web drew him in.
+
+---
+
+## Chapter — 2026-10-30 (VI)
+
+> **"Old Man Willow (the Old Forest) vs Meriadoc Brandybuck (the Fellowship)"** — 2026-10-30 16:26 UTC
+
+*Editor's introduction:*
+
+Every war-history keeps a page for the rematch the slow one won. Old Man Willow had taken Meriadoc before, shut the crack of his trunk upon him and Pippin, and only Bombadil’s song had loosed them; here the hobbit came back armoured in Rohan, with a barrow-blade and his own fleet foot, and found the sleep-song waiting. It mattered because the quick cannot outlast what drinks rivers. What it revealed: patience is dominion, and the forest keeps what it takes.
+
+---
+
