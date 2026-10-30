@@ -193,3 +193,14 @@ The burthen was his, and never mine to bear —
 I bore the bearer up the fiery stair.
 
 *Samwise Gamgee*
+
+### Riddle 19
+
+An old king stooped on a throne of gold,
+sapped by a soft-tongued worm's slow hold;
+a staff of thunder set me on my feet,
+and I paid Eorl's old oath with dawn, horse, and horn complete.
+My own steed bore me down on a field of flame;
+I went to my fathers unashamed — now speak my name.
+
+*Théoden*
