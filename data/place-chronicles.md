@@ -139,3 +139,11 @@ The Prancing Pony — Barliman Butterbur's great house at Bree, where the Great 
 
 ---
 
+## Dor-lómin
+
+*2026-10-30T11:42:51Z*
+
+Dor-lómin — the northern land of the House of Hador in Beleriand, the largest of the Three Houses of the Edain and the last to cross the Blue Mountains, golden-haired and fierce, set in Hithlum by grant of the High King of the Noldor to hold the marches of Ered Wethrin against Angband. Then came the Unnumbered Tears: the rearguard broke, the house was given to bondage in its own land, and Húrin was set upon a stone chair to watch the field below. Morgoth gave Hithlum to the Easterlings who had betrayed the host, and the land became a thrall-country. Morwen would not bow to them; she kept her household unbowed beneath the strangers while her daughter Nienor grew to womanhood there. Its one treasure was the Dragon-helm of Dor-lómin, dwarf-wrought and crowned with a gold dragon, which Túrin wore, and should not have worn. At the end the sea took Hithlum entire, and the halls where Túrin was born are a seabed.
+
+---
+
