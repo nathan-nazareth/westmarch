@@ -1,0 +1,82 @@
+/* ── Shared foundations ────────────────────────────────────────────────────
+   Both pages are the same book in two rooms: the Red Book (a light parchment
+   manuscript) and the Arena (a dark lamplit hall). The palette differs, but
+   the craft is the same — so the reset, the type stacks and the measures
+   live here, once, and each page's own stylesheet keeps only its colours.
+
+   Loaded before guide.css / style.css. */
+
+:root {
+  /* ── Type ──
+     The manuscript stack for reading matter, and the plainer one for the
+     arena's card labels. Both are serif: this is a book, not a dashboard. */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-serif-plain: Georgia, "Times New Roman", serif;
+
+  /* ── The measure: how wide a page of text may run ── */
+  --measure: 68ch;
+
+  /* ── Radii ──
+     The workshop's three corners: a hairline for rules and chips, a soft
+     corner for cards, and the full pill for anything that reads as a button
+     or a lozenge. */
+  --radius-hair: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-pill: 999px;
+
+  /* ── Space ──
+     One scale for the whole book, so a gap here means the same as a gap
+     there. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* ── Motion ──
+     One easing curve and one honest duration for everything that moves. */
+  --ease: cubic-bezier(.2, .7, .3, 1);
+  --duration: 180ms;
+}
+
+/* ── The reset ── */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  -webkit-text-size-adjust: 100%; /* iOS must not inflate the type */
+}
+
+/* ── Keyboard focus must always be visible ──
+   The pages style their own controls, but the ring that says "you are here"
+   belongs to the book, not to either room. */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: var(--radius-hair);
+}
+
+/* ── Respect the reader's wish for stillness ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Long words (Eärendil, Nienor) must not burst their column ── */
+p, li, td, th, h1, h2, h3, h4, dd, dt {
+  overflow-wrap: break-word;
+}

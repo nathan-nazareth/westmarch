@@ -33,7 +33,7 @@ export function errorPanel(what) {
     <div class="load-error">
       <p><strong>${esc(what)} could not be loaded.</strong></p>
       <p class="quiet">The page lost its way between the shelves — usually a momentary thing.</p>
-      <button class="retry-btn" onclick="route()">Try again</button>
+      <button class="retry-btn" data-retry>Try again</button>
     </div>`;
 }
 
@@ -55,7 +55,7 @@ spoilerToggle().addEventListener("click", () => {
 export function deepBlock(deepHtml) {
   if (!deepHtml) return "";
   return `
-    <button class="deep-gate" aria-expanded="false" onclick="var b=this.nextElementSibling; var open=b.classList.toggle('open'); this.setAttribute('aria-expanded', open); this.innerHTML=open?'🕯️ Hide ending':'🕯️ The ending is hidden — tap to read it now'">🕯️ The ending is hidden — tap to read it now</button>
+    <button class="deep-gate" aria-expanded="false">🕯️ The ending is hidden — tap to read it now</button>
     <div class="deep-body ${spoilersOn ? "open" : ""}">
       <div class="deep-inner"><h4>What came after</h4>${deepHtml}</div>
     </div>`;

@@ -1,0 +1,173 @@
+// ── Picking a warrior: the search box, the dropdown, the duel cards ───────
+import { $, disp, esc, normalize, opponentOf, state, store } from "./core.js";
+import { searchRoster } from "./search.js";
+import { clearResult } from "./fight.js";
+import { updateCenter } from "./tape.js";
+
+const opts = { a: [], b: [] };
+const activeIdx = { a: -1, b: -1 };
+
+export function pick(side, c, { setInput = false, quiet = false } = {}) {
+  // Dropdown/Enter passes the lean search-index entry; always upgrade to the
+  // full roster record so stats, age and blurb are present.
+  const full = store.bySlug.get(c.slug);
+  if (full) c = full;
+  // A warrior cannot stand on both sides of the duel. The dropdown already
+  // hides the opponent, so this guards the other doors in — Enter on a stale
+  // list, and a hand-edited or shared ?a=&b= URL naming the same fighter twice.
+  const opponent = opponentOf(side);
+  if (opponent && opponent.slug === c.slug) {
+    closeDrop(side);
+    if (setInput) $(`input-${side}`).value = state[side] ? state[side].name : "";
+    return;
+  }
+  if (setInput) $(`input-${side}`).value = c.name;
+  closeDrop(side);
+  if (state[side] && state[side].slug === c.slug) return;
+  if (!quiet) clearResult();
+  state[side] = c;
+  renderCard(side, c);
+  updateCenter();
+  syncUrl();
+}
+
+export function renderCard(side, c) {
+  $(`card-${side}`).hidden = false;
+  $(`hint-${side}`).hidden = true;
+  const img = $(`img-${side}`);
+  img.src = `/api/portrait/${c.slug}`;
+  img.alt = `Portrait of ${c.name}`;
+  $(`name-${side}`).textContent = c.name;
+  $(`meta-${side}`).textContent = `${c.kind ?? c.species} · ${c.faction} · age ${fmtAge(c.age ?? "—")}`;
+  const akas = (c.aliases || "").split(",").map((t) => t.trim()).filter(disp).slice(0, 4);
+  $(`akas-${side}`).textContent = akas.length ? `aka ${akas.join(" · ")}` : "";
+  $(`blurb-${side}`).textContent = c.blurb || "";
+  const gl = $(`guide-${side}`);
+  if (gl) gl.href = `/guide/character/${c.slug}`;
+  $(`power-${side}`).textContent = `⚡ ${c.power}`;
+}
+
+/* ── URL & title stay in step with the matchup, so any duel is shareable ── */
+export function syncUrl() {
+  const p = new URLSearchParams();
+  if (state.a) p.set("a", state.a.slug);
+  if (state.b) p.set("b", state.b.slug);
+  const q = p.toString();
+  history.replaceState(null, "", q ? `/?${q}` : "/");
+  document.title = state.a && state.b
+    ? `${state.a.name} vs ${state.b.name} — Westmarch`
+    : "Westmarch · The Arena";
+}
+
+export function fmtAge(age) {
+  if (typeof age !== "number") return String(age);
+  return age >= 10000 ? `${(age / 1000).toFixed(0)},000+ yrs` : age >= 1000 ? `${(age / 1000).toFixed(1)}k yrs` : age;
+}
+
+export function clearSide(side) {
+  state[side] = null;
+  $(`card-${side}`).hidden = true;
+  $(`hint-${side}`).hidden = false;
+  $(`badge-${side}`).hidden = true;
+  $(`card-${side}`).classList.remove("victorious", "defeated");
+  clearResult();
+  updateCenter();
+}
+
+export function closeDrop(side) {
+  $(`drop-${side}`).innerHTML = "";
+  opts[side] = [];
+  activeIdx[side] = -1;
+  $(`input-${side}`).removeAttribute("aria-activedescendant");
+  $(`input-${side}`).setAttribute("aria-expanded", "false");
+}
+
+function renderOptions(side, list, opponent) {
+  const drop = $(`drop-${side}`);
+  opts[side] = list;
+  activeIdx[side] = list.length ? 0 : -1;
+  drop.innerHTML = "";
+  if (!list.length) {
+    const none = document.createElement("div");
+    none.className = "opt none";
+    none.innerHTML = opponent
+      ? `<span class="what">${esc(opponent.name)} is already in this duel — choose another warrior</span>`
+      : `<span class="what">no warrior by that name — <a href="/guide">try the Red Book</a></span>`;
+    drop.appendChild(none);
+    $(`input-${side}`).setAttribute("aria-expanded", "false");
+    $(`input-${side}`).removeAttribute("aria-activedescendant");
+    return;
+  }
+  list.forEach((c, i) => {
+    const div = document.createElement("div");
+    div.className = "opt" + (i === 0 ? " active" : "");
+    div.id = `opt-${side}-${i}`;
+    div.setAttribute("role", "option");
+    div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
+    div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
+    div.addEventListener("mouseenter", () => setActive(side, i));
+    drop.appendChild(div);
+  });
+  const input = $(`input-${side}`);
+  input.setAttribute("aria-expanded", String(list.length > 0));
+  if (list.length) input.setAttribute("aria-activedescendant", `opt-${side}-0`);
+  else input.removeAttribute("aria-activedescendant");
+}
+
+function setActive(side, i) {
+  activeIdx[side] = i;
+  const kids = $(`drop-${side}`).querySelectorAll(".opt");
+  kids.forEach((el, k) => el.classList.toggle("active", k === i));
+  const el = kids[i];
+  if (el) {
+    el.scrollIntoView({ block: "nearest" });
+    $(`input-${side}`).setAttribute("aria-activedescendant", el.id);
+  }
+}
+
+/* ── Search box wiring (instant, keyboard-navigable) ── */
+export function wireSearchBoxes() {
+  for (const side of ["a", "b"]) {
+    const input = $(`input-${side}`);
+    const drop = $(`drop-${side}`);
+
+    input.addEventListener("input", () => {
+      const q = input.value.trim();
+      if (!q) { closeDrop(side); clearSide(side); return; }
+      const opponent = opponentOf(side);
+      const list = searchRoster(q, opponent?.slug); // local & instant — no debounce needed
+      // If the only match is the warrior already in this duel, say so plainly
+      // rather than the usual "no warrior by that name".
+      const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
+      renderOptions(side, list, onlyTheOpponent ? opponent : null);
+    });
+
+    input.addEventListener("keydown", (e) => {
+      const list = opts[side];
+      if (e.key === "ArrowDown" && list.length) { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
+      else if (e.key === "ArrowUp" && list.length) { e.preventDefault(); setActive(side, Math.max(activeIdx[side] - 1, 0)); }
+      else if (e.key === "Enter") {
+        e.preventDefault();
+        if (list.length) pick(side, list[Math.max(activeIdx[side], 0)], { setInput: true });
+      } else if (e.key === "Escape") {
+        closeDrop(side);
+        if (!opts[side].length && input.value) { input.value = ""; clearSide(side); }
+      }
+    });
+    input.addEventListener("blur", () => {
+      setTimeout(() => {
+        closeDrop(side);
+        // Tabbing away from a fully-typed name loads it (exact match only).
+        const q = normalize(input.value.trim());
+        if (q && (!state[side] || normalize(state[side].name) !== q)) {
+          const opponent = opponentOf(side);
+          // The warrior already on the other side resolves to nothing — clear
+          // the box, so an empty side never looks chosen.
+          if (opponent && normalize(opponent.name) === q) { input.value = ""; return; }
+          const hit = store.searchIndex.find((c) => c.slug !== opponent?.slug && c.tokens.some((t) => t === q));
+          if (hit) pick(side, store.bySlug.get(hit.slug), { setInput: true });
+        }
+      }, 150);
+    });
+  }
+}

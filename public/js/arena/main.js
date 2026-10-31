@@ -1,0 +1,69 @@
+/* ── Westmarch · the arena ──
+   Boots from a single /api/roster payload (sessionStorage-cached), so search,
+   picks, the tale of the tape and stats render instantly, client-side.
+
+   Split into modules by concern:
+     core.js     — shared helpers and the mutable store
+     search.js   — fuzzy scoring (mirrors src/domain/matcher.ts)
+     roster.js   — bootstrap from /api/roster
+     prefill.js  — the featured matchup
+     picker.js   — search boxes, dropdowns, the duel cards
+     tape.js     — the tale of the tape and the Resolve button
+     fight.js    — resolving a duel and the verdict
+     history.js  — matchup history, footer, leaderboard
+     main.js     — wiring and start-up
+*/
+import { $, hooks, state, store } from "./core.js";
+import { clearResult, resolveMatchup } from "./fight.js";
+import { pick, wireSearchBoxes } from "./picker.js";
+import { boot } from "./roster.js";
+import { updateCenter } from "./tape.js";
+
+/* ── Tools ── */
+$("fight-btn").addEventListener("click", resolveMatchup);
+$("new-btn").addEventListener("click", reset);
+$("random-btn").addEventListener("click", () => {
+  if (!store.roster || store.roster.characters.length < 2) return;
+  clearResult();
+  let i = Math.floor(Math.random() * store.roster.characters.length);
+  let j = Math.floor(Math.random() * (store.roster.characters.length - 1));
+  if (j >= i) j++;
+  pick("a", store.roster.characters[i], { setInput: true, quiet: true });
+  pick("b", store.roster.characters[j], { setInput: true, quiet: true });
+});
+
+function reset() {
+  clearResult();
+  for (const side of ["a", "b"]) {
+    $(`input-${side}`).value = "";
+    state[side] = null;
+    $(`card-${side}`).hidden = true;
+    $(`hint-${side}`).hidden = false;
+  }
+  updateCenter();
+  history.replaceState(null, "", "/");
+  document.title = "Westmarch · The Arena";
+  $("input-a").focus();
+}
+
+/* ── "/" focuses the first search from anywhere (parity with the guide) ── */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  e.preventDefault();
+  $("input-a").focus();
+  $("input-a").select();
+});
+
+/* ── Start ── */
+// A history row reloads its matchup onto the board. Wired here to keep the
+// module graph free of import cycles.
+hooks.loadMatchup = (wa, lb) => {
+  clearResult();
+  pick("a", store.bySlug.get(wa), { setInput: true, quiet: true });
+  pick("b", store.bySlug.get(lb), { setInput: true, quiet: true });
+};
+
+wireSearchBoxes();
+boot();

@@ -6,43 +6,58 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 ## Architecture
 
+### Source layout (`src/`)
+
+| Folder | Holds |
+|---|---|
+| `src/content/` | The canon: roster, aliases, guide text, canon duels, lore checks. Pure data — no logic. |
+| `src/domain/` | Pure domain logic: combat, species, matcher, linker, glossary, places, relations. No I/O. |
+| `src/db/` | Database handle (`index.ts`) and seeding (`seed.ts`). Bun-only (`bun:sqlite`). |
+| `src/tools/` | CLI tools run by `bun run …`: lore, test, guide-qa, balance. |
+| `src/api/` | The HTTP layer: `router.ts` (every route, once), `platform.ts` (the seam), `portrait.ts` (SVG placeholder). |
+
 ### Server
 
-- **Local Development**: Bun server (`server.ts`) serves the app with SQLite database.
-- **Production**: Vercel serverless handler (`api/[...path].ts`) for deployment, read-only DB, client-side duel history via localStorage.
+- **Local Development**: Bun server (`server.ts`) — a thin adapter over `src/api/router.ts`.
+- **Production**: Vercel serverless handler (`api/[...path].ts`) — the other thin adapter over the same router; read-only DB, client-side duel history via localStorage.
+- **One implementation, two adapters**: all route logic lives in `src/api/router.ts`. The two servers differ only in database driver, writability, portrait delivery and where `data/` lives — all expressed through the `Platform` interface in `src/api/platform.ts`. Never duplicate a route in an adapter.
 
 ### Database
 
-- **Schema**: `characters`, `fights`, `places`, `relations`, `articles`.
-- **Combat Model**: 5 weighted stats → raw score → × age effect → effective power (⚡). Deterministic winner, generated explanation. Three vigor curves (Immortal/Tough/Mortal) in `src/species.ts`.
+- **Schema**: `characters`, `fights`, `places`, `relations`, `articles`, `dictionary`, `requests`.
+- **Combat Model**: 5 weighted stats → raw score → × age effect → effective power (⚡). Deterministic winner, generated explanation. Three vigour curves (Immortal/Tough/Mortal) in `src/domain/species.ts`.
 
 ### Roster
 
-- **Data**: 235 rows of `[name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb, [maxAge, vigor]]` in `src/roster.ts`.
-- **Canon Duels**: `src/canon-duels.ts` — 31 book-attested duel notes surfaced under arena verdicts (`canonNote(a, b)`, order-independent). Books only.
-- **Place Join**: `src/places.ts` — faction ↔ place matching for place-page "In the arena" casts and character homeland links (pure, shared by both servers).
+- **Data**: 235 rows of `[name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb, [maxAge, vigour]]` in `src/content/roster.ts`.
+- **Canon Duels**: `src/content/canon-duels.ts` — book-attested duel notes surfaced under arena verdicts (`canonNote(a, b)`, order-independent). Books only.
+- **Place Join**: `src/domain/places.ts` — faction ↔ place matching for place-page "In the arena" casts and character homeland links.
+- **Portrait matching**: `src/portrait.js` — the single canonical rule for which image belongs to whom (slug, name or any alias; case/accent/space insensitive). Used by the servers, the manifest generator and the build script. Plain JS so every runtime can import it.
 
 ### Lore Regression Suite
 
-- **Suite**: 59 canonical outcomes in `src/lore-checks.ts` that must stay green; `src/guide-qa.ts` scans every guide page, and `src/test.ts` runs the unit tests.
+- **Suite**: 59 canonical outcomes in `src/content/lore-checks.ts` that must stay green; `src/tools/guide-qa.ts` scans every guide page, and `src/tools/test.ts` runs the unit tests.
 
 ### Frontend
 
-- **Arena**: Vanilla JS arena (`public/app.js`).
-- **Guide**: Guide SPA (`public/guide.js`), generated SVG portraits when no image is dropped in `images/`.
+- **Guide SPA**: ES modules under `public/js/guide/` (`core`, `home`, `pages`, `glossary`, `verse`, `dictionary`, `request`, `main`). Entry point `main.js`.
+- **Arena SPA**: ES modules under `public/js/arena/` (`core`, `search`, `roster`, `prefill`, `picker`, `tape`, `fight`, `history`, `main`). Entry point `main.js`.
+- **Styling**: `public/theme.css` holds the shared foundations (reset, type stacks, radius scale); `guide.css` and `style.css` hold each page's own palette.
+- **Portraits**: a generated SVG monogram when no image is dropped in `images/`.
+- **No inline handlers**: the Content-Security-Policy is strict (`script-src 'self'`), so no `onclick=` attributes and no `style=` attributes. Use delegated listeners (see `public/js/guide/main.js`) and CSS classes.
 
 ## Workflows
 
 ### Adding a Fighter
 
-1. Add the fighter to `src/roster.ts`.
+1. Add the fighter to `src/content/roster.ts`.
 2. Run `bun run seed` to update the database.
 3. Add a portrait image to `images/` named after the fighter.
 4. Run `bun run lore` to ensure the fighter fits canon.
 
 ### Changing Stats
 
-1. Update the stats in `src/roster.ts`.
+1. Update the stats in `src/content/roster.ts`.
 2. Run `bun run seed` to update the database.
 3. Run `bun run lore` to ensure the changes fit canon.
 
@@ -53,33 +68,37 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 ### Adding a Canon Duel Note
 
-1. Add the note to `src/canon-duels.ts` (key `"slug-a|slug-b"` in any order). Source the wording from the books only; cite `src: h | l | s`. If the book's outcome contradicts the power order, keep the note but do NOT add a `lore-checks.ts` check — the note carries the nuance.
+1. Add the note to `src/content/canon-duels.ts` (key `"slug-a|slug-b"` in any order). Source the wording from the books only; cite `src: h | l | s`. If the book's outcome contradicts the power order, keep the note but do NOT add a `lore-checks.ts` check — the note carries the nuance.
 2. Run `bun run test` (key/slug integrity is checked). No reseed needed — the map ships via the API handlers, not the database.
 
 ### Running All Checks
 
 1. `bun run seed && bun run lore && bun run test && bun run guide:qa` — all four must be green before finishing any change.
-3. For guide-content edits, also run `bun run guide:qa` (checks the auto-linker,
-   book tags and contents-page regions across every Red Book page).
+2. `bun run typecheck` — the TypeScript compiler must be clean.
+3. `bun run smoke` — drives the real app in headless Chrome (needs the server running: `bun start` in another shell). Checks every guide page, the spoiler gate, search, a full duel, and every portrait.
+4. For guide-content edits, also run `bun run guide:qa` (checks the auto-linker, book tags and contents-page regions across every Red Book page).
 
 ### Deploying to Vercel
 
 1. Run `bun run seed` to update the database.
 2. Run `npx vercel build` to build the project.
 3. Run `npx vercel --prod` to deploy the project.
+4. Run `node scripts/smoke-test.mjs https://westmarch.vercel.app` against the live site.
 
 ## Rules
 
 1. **Commit and Push**: Always commit and push after making changes.
 2. **Verify on Vercel**: Verify the build passes on Vercel before pushing.
 3. **Canon Source**: Never add things based on biases or movies, only books and letters.
-4. **Images**: Always commit and push after adding images to `images/`.
+4. **Images**: Always commit and push after adding images to `images/`. (`public/images/` is a build artifact — do not commit it; `scripts/prepare-vercel.mjs` mirrors it at build time.)
 5. **Lore Suite**: Run `bun run lore` before finishing any character edit.
 6. **Guide Content**: new guide text must respect the spoiler split — safe summary in `guide_desc`, endings and fates in `guide_deep`.
+7. **One route, one place**: never re-implement a route in `server.ts` or `api/[...path].ts` — change `src/api/router.ts`.
 
 ## Additional Information
 
 - **Guide Content**: Make the Red Book content simple, mention related people with clickable words, and structure it well.
+- **Line endings**: `.gitattributes` keeps `data/*.md` and all source files LF. The verse parsers split on `\n\n`, so CRLF would break them.
 - **Vercel CLI**: Ensure the Vercel CLI is installed and run `vercel --prod` to verify the build passes.
 
 ## Conclusion

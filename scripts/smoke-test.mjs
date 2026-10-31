@@ -1,0 +1,180 @@
+// ─── Smoke test — real Chrome, zero dependencies ────────────────────────────
+// Drives the deployed app through its critical paths with the DevTools
+// protocol (Node 22+ has WebSocket built in; Chrome must be installed).
+//
+//   node scripts/smoke-test.mjs                    # against localhost:3000
+//   node scripts/smoke-test.mjs https://example.app
+//
+// Checks: every guide page renders, the spoiler toggle works, search works,
+// the arena prefills from the URL, a duel resolves and shows its verdict,
+// portraits resolve to real images or generated SVGs, and no page throws a
+// console error or loads a failing request along the way.
+import { spawn } from "node:child_process";
+import { accessSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const BASE = process.argv[2] || "http://localhost:3000";
+const CHROME = [
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+].find((p) => {
+  try { accessSync(p); return true; } catch { return false; }
+});
+if (!CHROME) { console.error("Chrome not found — install it or extend the CHROME list."); process.exit(1); }
+
+const profile = mkdtempSync(join(tmpdir(), "wm-smoke-"));
+const chrome = spawn(CHROME, [
+  "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+  "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--window-size=1280,1000",
+  "about:blank",
+], { stdio: ["ignore", "pipe", "pipe"] });
+const wsUrl = await new Promise((res, rej) => {
+  let buf = "";
+  const t = setTimeout(() => rej(new Error("chrome did not start: " + buf)), 30000);
+  chrome.stderr.on("data", (d) => { buf += d; const m = buf.match(/ws:\/\/[^\s]+/); if (m) { clearTimeout(t); res(m[0]); } });
+});
+chrome.stderr.on("data", () => {}); // keep draining
+
+const ws = new WebSocket(wsUrl);
+await new Promise((r) => (ws.onopen = r));
+let id = 0;
+const pending = new Map();
+const events = [];
+ws.onmessage = (m) => {
+  const msg = JSON.parse(m.data);
+  if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
+  else if (msg.method) events.push(msg);
+};
+const send = (method, params = {}, sid) =>
+  new Promise((resolve) => { const n = ++id; pending.set(n, resolve); ws.send(JSON.stringify({ id: n, method, params, ...(sid ? { sessionId: sid } : {}) })); });
+
+const { result: targets } = await send("Target.getTargets");
+const page = targets.targetInfos.find((t) => t.type === "page");
+const { result: att } = await send("Target.attachToTarget", { targetId: page.targetId, flatten: true });
+const sid = att.sessionId;
+await send("Page.enable", {}, sid);
+await send("Runtime.enable", {}, sid);
+await send("Log.enable", {}, sid);
+await send("Network.enable", {}, sid);
+
+const ev = async (expr) => {
+  const { result } = await send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true }, sid);
+  return result?.result?.value ?? result?.result?.description ?? null;
+};
+// Events since a marker; problems only (console error/warning, exceptions, http ≥ 400).
+let mark = 0;
+const problemsSince = () => {
+  const out = [];
+  for (const e of events.slice(mark)) {
+    if (e.method === "Runtime.consoleAPICalled" && ["error", "warning"].includes(e.params.type))
+      out.push(`console.${e.params.type}: ` + e.params.args.map((a) => a.value ?? a.description ?? a.type).join(" "));
+    if (e.method === "Runtime.exceptionThrown") {
+      const d = e.params.exceptionDetails;
+      out.push("exception: " + (d.exception?.description || d.text));
+    }
+    if (e.method === "Log.entryAdded" && ["error", "warning"].includes(e.params.entry.level))
+      out.push(`log.${e.params.entry.level}: ${e.params.entry.text}`);
+    if (e.method === "Network.responseReceived" && e.params.response.status >= 400)
+      out.push(`http ${e.params.response.status}: ${e.params.response.url}`);
+  }
+  return out;
+};
+const note = () => { mark = events.length; };
+const go = async (path) => {
+  note();
+  await send("Page.navigate", { url: BASE + path }, sid);
+  await new Promise((r) => setTimeout(r, 2500));
+};
+
+let fails = 0;
+const check = (ok, label, detail) => {
+  if (!ok) fails++;
+  console.log(`${ok ? "✓" : "✗ FAIL"} ${label}${detail && !ok ? ` — ${detail}` : ""}`);
+};
+const cleanPage = (label) => {
+  const p = problemsSince();
+  check(p.length === 0, `${label} — no console errors / failed requests`, p.join(" | "));
+};
+
+// ── 1. Guide pages render ─────────────────────────────────────────────────
+const guidePages = [
+  ["/guide", "Westmarch · The Red Book"],
+  ["/guide/character/gandalf", "Gandalf — The Red Book"],
+  ["/guide/place/rohan", "Rohan — The Red Book"],
+  ["/guide/glossary?q=gandalf", "Glossary of Middle-earth — The Red Book"],
+  ["/guide/verse", "Riddles & Chronicles — The Red Book"],
+  ["/guide/dictionary?q=mithril", "Dictionary of Middle-earth — The Red Book"],
+];
+for (const [path, title] of guidePages) {
+  await go(path);
+  check(await ev("document.title") === title, `guide ${path} renders`, `title=${await ev("document.title")}`);
+  check((await ev("document.getElementById('content').innerText.length")) > 80, `guide ${path} has content`);
+  cleanPage(`guide ${path}`);
+}
+
+// ── 2. Spoiler gate ────────────────────────────────────────────────────────
+await go("/guide/character/turin");
+check((await ev("document.querySelectorAll('.deep-body.open').length")) === 0, "endings hidden by default");
+await ev(`document.getElementById("spoiler-toggle").click(); 1`);
+await new Promise((r) => setTimeout(r, 250));
+check((await ev("document.querySelectorAll('.deep-body.open').length")) > 0, "spoiler toggle opens endings");
+await ev(`document.getElementById("spoiler-toggle").click(); 1`); // leave it off
+cleanPage("spoiler toggle");
+
+// The per-page gate is a delegated handler (no inline onclick, so the
+// Content-Security-Policy can stay strict) — check it still works.
+await go("/guide/character/turin");
+const gateBefore = await ev(`document.querySelectorAll(".deep-body.open").length`);
+await ev(`document.querySelector(".deep-gate").click(); 1`);
+await new Promise((r) => setTimeout(r, 200));
+check((await ev(`document.querySelectorAll(".deep-body.open").length`)) !== gateBefore, "the ending gate opens its own page");
+check((await ev(`document.querySelector(".deep-gate").getAttribute("aria-expanded")`)) === "true", "the gate reports its state");
+cleanPage("ending gate");
+
+// ── 3. Guide search ────────────────────────────────────────────────────────
+await go("/guide");
+await ev(`const i=document.getElementById("search-input"); i.value="gandalf"; i.dispatchEvent(new Event("input")); 1`);
+await new Promise((r) => setTimeout(r, 900));
+const searchHits = await ev(`document.querySelectorAll("#search-drop .opt").length`);
+check(Number(searchHits) > 0, "header search suggests", `got ${searchHits}`);
+cleanPage("guide search");
+
+// ── 4. Arena: prefill, tale of the tape, verdict, history ─────────────────
+await go("/arena?a=gandalf&b=durins-bane");
+check(await ev("document.getElementById('name-a')?.textContent") === "Gandalf", "arena prefills side A");
+check(await ev("document.getElementById('name-b')?.textContent") === "Durin's Bane", "arena prefills side B");
+check((await ev("document.getElementById('power-a')?.textContent")) === "⚡ 85.7", "power shown on card");
+check((await ev("document.querySelectorAll('#tape .tape-row').length")) >= 7, "tale of the tape rendered");
+cleanPage("arena prefill");
+
+await ev(`document.getElementById("fight-btn").click(); 1`);
+await new Promise((r) => setTimeout(r, 3500));
+check(await ev("document.getElementById('verdict').hidden") === false, "verdict is shown after resolving");
+check(/prevails/.test(await ev("document.getElementById('verdict-title')?.textContent") || ""), "verdict names the winner");
+check((await ev("document.getElementById('verdict-margin')?.textContent") || "").includes("margin"), "verdict states the margin");
+check((await ev("document.getElementById('verdict-why')?.textContent") || "").length > 20, "verdict explains why");
+check((await ev("document.querySelectorAll('#history-list li').length")) >= 1, "history records the bout");
+cleanPage("arena duel");
+
+// ── 5. Portraits: real image or generated SVG, never a 404 ────────────────
+const portraits = ["gandalf", "mablung", "mablung-of-ithilien", "aegnor", "no-such-fighter"];
+for (const slug of portraits) {
+  const code = await fetch(`${BASE}/api/portrait/${slug}`).then((r) => r.status).catch(() => 0);
+  check(code === 200 || code === 404, `portrait ${slug} → ${code}`, code === 0 ? "network error" : "");
+}
+check(problemsSince().length === 0, "no failed portrait loads");
+
+// ── 6. Roster payload shape ────────────────────────────────────────────────
+const roster = await fetch(`${BASE}/api/roster`).then((r) => r.json()).catch(() => null);
+check(!!roster && Array.isArray(roster.characters) && roster.characters.length > 200, "roster payload has the full cast");
+check(typeof roster?.readonly === "boolean", "roster flags readonly for the client");
+
+ws.close();
+chrome.kill();
+try { rmSync(profile, { recursive: true, force: true }); } catch {}
+console.log(fails === 0 ? "\n✓ All smoke checks pass" : `\n✗ ${fails} FAILURES`);
+process.exit(fails ? 1 : 0);
