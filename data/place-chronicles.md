@@ -147,3 +147,28 @@ Dor-lómin — the northern land of the House of Hador in Beleriand, the largest
 
 ---
 
+## Rohan
+
+*2026-10-30T16:01:37Z*
+
+Rohan — the Riddermark, a kingdom of grass and horse, given to Eorl the Young when he answered Gondor's call and rode out of the North with seven thousand riders; for that aid the Steward gave him the Mark as fief and free gift, and on Elendil's mound they swore the oath that the Riders would come when Gondor called. Eorl fell fighting the Easterlings, and his son raised Meduseld, the golden hall, above Edoras. The long wars came after, with the Dunlendings in the west, and Helm Hammerhand, ninth king, held the Hornburg through the Long Winter and froze to death standing upright, hammer in fist; the Deep took his name, and his mound still wears the white flowers. Then came the Shadow again: a grey-cloaked wizard woke the king that flattery had withered, dawn broke the siege of the Deep, and ten thousand riders rode the Stonewain road down onto the Pelennor, where Théoden fell in the charge and the debt was paid at last. Éomer, the eighteenth king, followed him home, and the two oaths stood renewed.
+
+---
+
+
+## Menegroth
+
+*2026-10-31T16:44:14Z*
+
+Menegroth — the Thousand Caves, the hall of stone in the wooded hills of Doriath. Beside the river Esgalduin Thingol and Melian held court in a mansion carved by Dwarves of Belegost: pillars hewn in the likeness of beeches, birds of enamelled wing, and crystal lamps that caught the light of stars deep underground. Within the Girdle of Melian no servant of Morgoth walked unbidden; here Lúthien grew up, fairest of the Children of Ilúvatar, and here the Silmaril came home at last, set in a Dwarven necklace. From that jewel came ruin: Thingol was slain in his own halls by the craftsmen of Nogrod, and their kin returned up the river with an army to plunder the caves. Dior Eluchíl reigned briefly in the wreck of his grandfather's house, until the sons of Fëanor fell upon it in the second kinslaying. So ended the hidden kingdom: the Thousand Caves emptied, the forest silenced, the river running on over its bones.
+
+---
+
+
+## The Anduin
+
+*2026-10-31T19:42:48Z*
+
+The Anduin — the Great River, rising in the grey fells of the Misty Mountains and running the whole length of Middle-earth to the western sea. Never built, never held: a road, a border, the oldest thing on any map. The Nandor turned aside at its waters, and the Stoors dwelt long in its vales. It was in this river that the Ring lay longest: Isildur lost it in the Gladden Fields, and well over two thousand years afterwards Déagol the Stoor drew it up from the silt while fishing, and his friend Sméagol — whom they called Gollum — strangled him for it upon the bank. That was the beginning of all of it. The Fellowship came down it for weeks, past the Argonath and the Seat of Seeing at Amon Hen, where the Company broke; and at the Falls of Rauros they laid Boromir in an elven boat, and the water carried him down to the sea. The river endures still, the spine of the reunited Kingdom, and only the mood of its banks has changed.
+
+---
