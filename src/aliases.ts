@@ -152,7 +152,9 @@ export const EXTRA_ALIASES: Record<string, string> = {
   "forlong": "forlong,lord of lossarnach,forlong of lossarnach",
   "angbor": "angbor,lord of lamedon,the fearless",
   "damrod": "ranger damrod,ranger of ithilien,damrod of ithilien",
-  "mablung-of-ithilien": "mablung,ranger mablung,mablung of gondor",
+  // No bare "mablung" here: the First-Age elf owns that name, and a shared
+  // alias made the ranger's portrait and links resolve to the wrong Mablung.
+  "mablung-of-ithilien": "ranger mablung,mablung of gondor",
   "bard-the-bowman": "bard,bowman,bard of dale,king bard,bard the dragon slayer,dragon slayer,dragonslayer",
   "girion": "lord girion,lord of dale,girion of dale",
   "brand": "king brand,king of dale,brand of dale",

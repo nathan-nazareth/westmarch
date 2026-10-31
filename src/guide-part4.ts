@@ -50,7 +50,7 @@ export const PART4: Record<string, [string, string, string]> = {
     "The Dead passed Angbor's men like a cold wind through reeds, and Angbor did not break \u2014 alone of the lords at the fords. Aragorn left him to bring the rest up after, and he came with his hillmen to the last muster; his own ending is not told."],
   "damrod": ["l",
     "A Ranger of Ithilien — camouflage, ambushes, and the last free men holding the borderlands of Gondor.",
-    "He and Mablung trapped a Harad column in the ruined pools of Ithilien and shot it to pieces before Frodo's astonished eyes. He guarded the crossroads and the staired falls until the war came home to Mordor; his end is not told, only that the Rangers held."],
+    "He and Mablung of Ithilien trapped a Harad column in the ruined pools of Ithilien and shot it to pieces before Frodo's astonished eyes. He guarded the crossroads and the staired falls until the war came home to Mordor; his end is not told, only that the Rangers held."],
   "mablung-of-ithilien": ["l",
     "Another Ranger of Ithilien, named after the hero of the First Age. Ambushes Haradrim with Faramir's company.",
     "His father gave him the name of Mablung of the Heavy Hand, and he carried it in the green war of the borderlands. Last seen at the Black Gate's parley and the charge that followed, he vanishes from the book victorious; the rangers' service under the new Prince of Ithilien was his after."],
