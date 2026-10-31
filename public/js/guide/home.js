@@ -1,0 +1,140 @@
+// ── The contents page ──────────────────────────────────────────────────────
+// One fetch of /api/guide/index builds the whole book's table of contents:
+// every person grouped by kind, every place grouped by region.
+import { $, content, esc, setTitle, getJson, failed, errorPanel, saveHub } from "./core.js";
+
+const SPECIES_CATS = [
+  ["Powers, Maiar & spirits", ["Vala", "Maia", "Spirit"]],
+  ["Elves & the Half-elven", ["Elf", "Halfelf", "HalfMaia"]],
+  ["Men & Women", ["Man", "Woman", "Dunedan", "Numenorean", "Druedain"]],
+  ["Hobbits", ["Hobbit"]],
+  ["Dwarves", ["Dwarf", "Pettydwarf"]],
+  ["Orcs & goblins", ["Orc", "Uruk"]],
+  ["Trolls", ["Troll", "Olog"]],
+  ["Dragons", ["Dragon"]],
+  ["Ents", ["Ent", "Huorn"]],
+  ["Wraiths & the undead", ["Nazgul", "Undead"]],
+  ["Beasts & wild things", ["Spider", "Wolf", "Warg", "Hound", "Eagle", "Creature", "Raven", "Mearas", "Pony", "Fellbeast", "Skinchanger"]],
+];
+const normWord = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z]/g, "");
+const catOf = (species) => {
+  const n = normWord(species || "");
+  for (const [cat, list] of SPECIES_CATS) if (list.includes(n)) return cat;
+  return "Beasts & wild things";
+};
+
+let indexCache = null;
+async function getIndex() {
+  if (indexCache) return indexCache;
+  const d = await getJson("/api/guide/index");
+  if (!d || failed(d)) return null;
+  indexCache = d;
+  return d;
+}
+
+const tocRow = (href, name, sub) =>
+  `<a class="toc-row" href="${href}"><span class="toc-name">${esc(name)}</span><span class="leader"></span><span class="toc-sub">${esc(sub || "")}</span></a>`;
+
+export async function renderHome(navigate) {
+  setTitle(null);
+  content().innerHTML = `<p class="center quiet">Opening the book…</p>`;
+  const idx = await getIndex();
+  if (!idx) return errorPanel("The contents");
+  setTitle(null);
+  saveHub("/guide", "Contents");
+
+  const peopleGroups = new Map();
+  for (const c of idx.characters) {
+    const cat = catOf(c.species);
+    if (!peopleGroups.has(cat)) peopleGroups.set(cat, []);
+    peopleGroups.get(cat).push(c);
+  }
+  const placeGroups = new Map();
+  for (const p of idx.places) {
+    const reg = p.region || "Other lands";
+    if (!placeGroups.has(reg)) placeGroups.set(reg, []);
+    placeGroups.get(reg).push(p);
+  }
+
+  const livingBanner = `
+    <div class="living-banner">
+      <a class="living-card" href="/guide/verse">
+        <div class="living-icon">🔮</div>
+        <div class="living-body">
+          <div class="living-badge-row">
+            <span class="living-tag">🔮 Riddles Game</span>
+            <span class="living-tag live">📜 Living Chronicles</span>
+          </div>
+          <span class="living-title">Riddles in the Dark &amp; The Living Chronicles</span>
+          <p class="living-desc">Play Bilbo &amp; Gollum's riddle game, read chronicled war duels, and explore living histories.</p>
+        </div>
+        <span class="living-arrow">→</span>
+      </a>
+    </div>`;
+
+  const featured = [
+    tocRow("/guide/article/start-here", "Where to begin reading", "two minutes"),
+    tocRow("/guide/article/the-three-ages", "The Three Ages of the world", "one page"),
+    tocRow("/guide/article/how-to-say-the-names", "How to say the names", "one minute"),
+    tocRow("/guide/glossary", "Glossary of Middle-earth", "every name, place and word"),
+    tocRow("/guide/dictionary", "Dictionary of Middle-earth", `every word Tolkien made`),
+    tocRow("/guide/article/the-rings-of-power", "The Rings of Power, briefly", "one page"),
+    tocRow("/guide/character/bilbo-baggins", "Bilbo Baggins", "where it starts"),
+    tocRow("/guide/character/luthien", "Lúthien Tinúviel", "the greatest tale"),
+    tocRow("/guide/place/gondolin", "Gondolin", "the hidden city"),
+  ].join("");
+
+  const peopleHtml = [...peopleGroups.entries()].map(([cat, list]) => `
+    <section class="toc-group">
+      <h3>${esc(cat)} <span class="count">${list.length}</span></h3>
+      <div class="toc-links">${list.map((c) => `<a href="/guide/character/${esc(c.slug)}">${esc(c.name)}</a>`).join("")}</div>
+    </section>`).join("");
+
+  const placesHtml = [...placeGroups.entries()].map(([reg, list]) => `
+    <section class="toc-group">
+      <h3>${esc(reg)} <span class="count">${list.length}</span></h3>
+      <div class="toc-links">${list.map((p) => `<a href="/guide/place/${esc(p.slug)}">${esc(p.name)}</a>`).join("")}</div>
+    </section>`).join("");
+
+  content().innerHTML = `
+    <div class="toc">
+      <h1>The Red Book of Westmarch</h1>
+      <p class="subtitle">Being a guide to the persons, peoples and places of Middle-earth — written plainly, and correct.</p>
+      ${livingBanner}
+      ${featured}
+      <div class="home-try">
+        <h2>…or search for anyone, from Gandalf to Golfimbul —</h2>
+        <p>
+          <a href="/guide/character/turin">Túrin</a> ·
+          <a href="/guide/character/eowyn">Éowyn</a> ·
+          <a href="/guide/character/galadriel">Galadriel</a> ·
+          <a href="/guide/character/gollum">Gollum</a> ·
+          <a href="/guide/place/moria-gate">the West-gate of Moria</a> ·
+          <a href="/guide/place/minas-tirith">Minas Tirith</a> ·
+          <a href="/guide/place/lothlorien">Lothlórien</a>
+        </p>
+        <p><button id="random-btn" class="retry-btn random-btn">📖 Open the book at random</button></p>
+        <p class="quiet" style="font-size:.88rem">Endings and fates sit behind the lamp above — off until you light it, so nothing is spoiled before its page.</p>
+      </div>
+      <section class="toc-group">
+        <h3>Articles &amp; aids <span class="count">${idx.articles.length}</span></h3>
+        <div class="toc-links">${idx.articles.map((a) => `<a href="/guide/article/${esc(a.slug)}">${esc(a.title)}</a>`).join("")}</div>
+      </section>
+      <div class="index-head"><h2>The whole book, page by page</h2></div>
+      ${peopleHtml}
+      <div class="index-head"><h2>The lands &amp; the places</h2></div>
+      ${placesHtml}
+    </div>`;
+
+  $("random-btn").addEventListener("click", async () => {
+    const d = await getIndex();
+    if (!d) return;
+    const pool = [
+      ...d.characters.map((c) => `/guide/character/${c.slug}`),
+      ...d.places.map((p) => `/guide/place/${p.slug}`),
+      ...d.articles.map((a) => `/guide/article/${a.slug}`),
+    ];
+    const href = pool[Math.floor(Math.random() * pool.length)];
+    navigate(href);
+  });
+}

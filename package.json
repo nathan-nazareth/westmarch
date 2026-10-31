@@ -5,21 +5,26 @@
   "type": "module",
   "description": "Westmarch — a Tolkien lore guide (the Red Book) and a deterministic who-would-win arena, powered by SQLite.",
   "scripts": {
-    "seed": "bun src/seed.ts",
-    "seed:full": "bun src/seed.ts && node scripts/gen-manifest.mjs",
+    "seed": "bun src/db/seed.ts",
+    "seed:full": "bun src/db/seed.ts && node scripts/gen-manifest.mjs",
     "images": "node scripts/gen-manifest.mjs",
-    "lore": "bun src/lore.ts",
-    "test": "bun src/test.ts",
-    "balance": "bun src/balance.ts",
+    "lore": "bun src/tools/lore.ts",
+    "test": "bun src/tools/test.ts",
+    "balance": "bun src/tools/balance.ts",
     "watchdog": "bun scripts/duel-watchdog.ts",
-    "guide:qa": "bun src/guide-qa.ts",
+    "guide:qa": "bun src/tools/guide-qa.ts",
+    "drift": "bun scripts/roster-drift.ts",
+    "repower": "bun scripts/repower.ts",
     "start": "bun server.ts",
-    "dev": "bun --watch server.ts"
+    "dev": "bun --watch server.ts",
+    "typecheck": "tsc --noEmit",
+    "verify": "bun run seed && bun run lore && bun run test && bun run guide:qa"
   },
   "engines": {
     "node": "24.x"
   },
   "devDependencies": {
+    "@types/bun": "^1.4.4",
     "@types/node": "^26.6.5",
     "@vercel/node": "^27.0.2"
   }

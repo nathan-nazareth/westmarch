@@ -14,6 +14,7 @@
 import { copyFileSync, mkdirSync, existsSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { portraitKeys, matchPortraitFile } from "../src/portrait.js";
 
 const root = process.cwd();
 const IMAGES = join(root, "images");
@@ -39,23 +40,16 @@ console.log(`Synced ${copied} images from images/ -> public/images/`);
 
 // 2. Refresh the slug → filename manifest. (Connection is closed when done —
 //    a lingering handle on the source is what used to break step 3.)
-const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
-const stem = (f) => f.replace(/\.[^.]+$/, "");
+//    The matching rule comes from src/portrait.js — the same module the
+//    servers use — so the manifest can never disagree with a live lookup.
 const manifestDb = new DatabaseSync(DB_SRC, { readOnly: true });
 const chars = manifestDb.prepare("SELECT slug, name, aliases_norm FROM characters").all();
 manifestDb.close();
-const files = readdirSync(IMAGES).filter((f) => IMG_EXTS.has("." + f.split(".").pop().toLowerCase()));
+const files = readdirSync(IMAGES);
 const map = {};
 for (const c of chars) {
-  const variants = new Set([clean(c.slug), clean(normalize(c.name))]);
-  for (const a of (c.aliases_norm || "").split(",")) {
-    const t = clean(a.trim());
-    if (t) variants.add(t);
-  }
-  for (const f of files) {
-    if (variants.has(clean(normalize(stem(f))))) { map[c.slug] = f; break; }
-  }
+  const file = matchPortraitFile(files, portraitKeys(c));
+  if (file) map[c.slug] = file;
 }
 mkdirSync(join(root, "data"), { recursive: true });
 writeFileSync(MANIFEST, JSON.stringify(map, null, 2));

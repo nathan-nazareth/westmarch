@@ -1,0 +1,78 @@
+// ── The three page kinds: a person, a place, an article ───────────────────
+import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
+
+export async function renderCharacter(slug) {
+  const d = await getJson(`/api/guide/character/${slug}`);
+  if (failed(d)) return errorPanel("This page");
+  if (notFound(d) || !d || !d.name) { content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents.</a></p>`; return; }
+  setTitle(d.name);
+  const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
+  const disp = (a) => /\p{Lu}/u.test(a);
+  const akas = (d.aliases || []).filter(disp).slice(0, 6);
+  const akasLine = akas.length ? `<p class="akas">also called <span>${akas.map(esc).join(" · ")}</span></p>` : "";
+  const grouped = REL_GROUPS.map(([title, kinds]) => {
+    const rows = (d.relations || []).filter((r) => kinds.includes(r.relation));
+    if (!rows.length) return "";
+    return `<h3>${title}</h3>` + rows.map((r) =>
+      `<div class="rel-row"><span class="rel">${relLabel(r.relation)}</span>` +
+      `<span><a href="/guide/character/${r.other}">${esc(r.name)}</a>${r.note ? ` <span class="note">— ${esc(r.note)}</span>` : ""}</span></div>`
+    ).join("");
+  }).join("");
+  content().innerHTML = `
+    <a class="backlink" href="/guide">← contents</a>
+    ${hubBackLink()}
+    <div class="profile">
+      <div class="plate">
+        <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" loading="lazy" />
+        <div class="caption">${esc(d.kind ?? d.species)}</div>
+      </div>
+      <div>
+        <h1>${esc(d.name)}</h1>
+        ${d.home
+          ? `<p class="meta">of <a href="/guide/place/${d.home.slug}">${esc(d.home.name)}</a></p>`
+          : `<p class="meta">${esc(d.faction)}</p>`}
+        <div class="badges">${badges}</div>
+        <div class="desc">${paragraphs(d.desc_html || "")}</div>
+        ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
+        <a class="arena-cta" href="/arena?a=${d.slug}">⚔️ settle who would win, in the arena</a>
+        ${akasLine}
+        ${grouped ? `<div class="rels">${grouped}</div>` : ""}
+      </div>
+    </div>`;
+}
+
+export async function renderPlace(slug) {
+  const d = await getJson(`/api/guide/place/${slug}`);
+  if (failed(d)) return errorPanel("This page");
+  if (notFound(d) || !d || !d.name) { content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents.</a></p>`; return; }
+  setTitle(d.name);
+  content().innerHTML = `
+    <a class="backlink" href="/guide">← contents</a>
+    ${hubBackLink()}
+    <div class="place-page article">
+      <p class="kicker">${esc(d.region || "")}</p>
+      <h1>${esc(d.name)}</h1>
+      <p class="meta">${esc(d.type || "")}</p>
+      <div class="badges">${(d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("")}</div>
+      <div class="desc">${paragraphs(d.desc_html || "")}</div>
+      ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
+      ${(d.notables && d.notables.length)
+        ? `<div class="notables"><h3>In the arena</h3><p class="chips">${d.notables.map((n) => `<a href="/guide/character/${n.slug}">${esc(n.name)} <span class="pw">⚡${n.power}</span></a>`).join("")}</p></div>`
+        : ""}
+    </div>`;
+}
+
+export async function renderArticle(slug) {
+  const d = await getJson(`/api/guide/article/${slug}`);
+  if (failed(d)) return errorPanel("This page");
+  if (notFound(d) || !d || !d.title) { content().innerHTML = `<p class="quiet">No such article. <a href="/guide">Contents.</a></p>`; return; }
+  setTitle(d.title);
+  saveHub(`/guide/article/${slug}`, d.title);
+  content().innerHTML = `
+    <a class="backlink" href="/guide">← contents</a>
+    <div class="article">
+      <p class="kicker">${esc(d.kicker || "")}</p>
+      <h1>${esc(d.title)}</h1>
+      <div class="body">${d.html}</div>
+    </div>`;
+}
