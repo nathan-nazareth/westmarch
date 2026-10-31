@@ -237,3 +237,14 @@ The fairest child that ever lived I bore beneath my guard;
 when Dwarf-blades felled my king, I sailed home — and the shadow-wall stood unbarred.
 
 *Melian*
+
+### Riddle 23
+
+The Steward's eldest son, and the White City's pride,
+I bore a great horn, and a broad sword at my side.
+A dream of the broken blade bade me ride from the gate,
+And a gold band won me — I strove, and repented too late.
+On the Hill of the Eye I fell, and the arrows found me,
+While two small friends lived; my horn burst. Now speak my name and see.
+
+*Boromir*
