@@ -172,3 +172,12 @@ Menegroth — the Thousand Caves, the hall of stone in the wooded hills of Doria
 The Anduin — the Great River, rising in the grey fells of the Misty Mountains and running the whole length of Middle-earth to the western sea. Never built, never held: a road, a border, the oldest thing on any map. The Nandor turned aside at its waters, and the Stoors dwelt long in its vales. It was in this river that the Ring lay longest: Isildur lost it in the Gladden Fields, and well over two thousand years afterwards Déagol the Stoor drew it up from the silt while fishing, and his friend Sméagol — whom they called Gollum — strangled him for it upon the bank. That was the beginning of all of it. The Fellowship came down it for weeks, past the Argonath and the Seat of Seeing at Amon Hen, where the Company broke; and at the Falls of Rauros they laid Boromir in an elven boat, and the water carried him down to the sea. The river endures still, the spine of the reunited Kingdom, and only the mood of its banks has changed.
 
 ---
+
+
+## Mordor
+
+*2026-10-31T21:01:17Z*
+
+Mordor — the Black Land, ringed by three mountain ranges and founded by nothing but choice. About the year 1000 of the Second Age, Sauron — worsted in the west — looked east and saw what he needed: walls of rock, a plain of ash, and at its heart a fire-mountain that answered his forge. On the Ring’s power he raised Barad-dûr, and ruled from it twice: until the Last Alliance cast him down, and again until two exhausted hobbits crossed Gorgoroth to the Cracks of Doom. Nothing green grows there; the sky brews its own weather. Its halls were walked by the Nazgûl and their Witch-king, riding down from Minas Morgul; by the Lieutenant of the Tower, the Mouth of Sauron, speaking insolent words for his master at the Black Gate; by orcs such as Grishnákh of Lugbûrz. It ended as it deserved: the Ring in the fire, the towers down, Gorgoroth dead ash forever — while the slave-fields of Núrn passed to their own freed people.
+
+---
