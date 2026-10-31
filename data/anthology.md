@@ -191,3 +191,51 @@ Every war-history keeps a page for the rematch the slow one won. Old Man Willow 
 
 ---
 
+## Chapter — 2026-10-30 (VII)
+
+> **"Legolas (the Fellowship) vs Dwalin (Erebor)"** — 2026-10-30 20:32 UTC
+
+*Editor's introduction:*
+
+Here the war-history opens its oldest account-book: the Elf who counted forty-one orcs at Helm's Deep against the Dwarf who lived three hundred and forty years — son of the Elvenking against one his father once caged in Mirkwood. It mattered because the ledger of long craft met the ledger of light feet, three-tenths of storm between them. What it revealed: Dwalin's years made the axe sure, but sureness slows, and the bow does not.
+
+---
+## Chapter — 2026-10-31
+
+> **"Sauron (Mordor) vs Húrin (House of Hador)"** — 2026-10-31 19:29 UTC
+
+*Editor's introduction:*
+
+Here the anthology opens its grimmest page: the second Dark Lord against the Steadfast, forger of the One Ring against the man Morgoth could not bend. It mattered because it replayed Thangorodrim — Húrin's strength the greater thing (92 to 85), and again made nothing; the Maia struck no blow, only waited, as his master had with the stone chair. What it revealed: no mortal outlasts a Maia — but unbowed is not defeated.
+
+---
+
+## Chapter — 2026-10-31 (II)
+
+> **"Uinen (Valinor) vs Thrór (Erebor)"** — 2026-10-31 18:36 UTC
+
+*Editor's introduction:*
+
+Here the anthology meets its strangest tide: the Maia of all oceans against a Dwarf-king in his stone halls — water against the mountain's answer. Uinen bound, weighted, and sang him toward yielding, and it mattered because each element met its perfect opposite. Thrór revealed the mountain's law: grip failing, feet unmoved, the axe falling anyway. Uinen revealed that the sea takes time, not stone. The stroke ended mid-verse.
+
+---
+
+## Chapter — 2026-10-31 (III)
+
+> **“Maglor (Noldor) vs Celeborn (Lothlórien)”** — 2026-10-31 16:52 UTC
+
+*Editor’s introduction:*
+
+Here the anthology records its quietest siege: the mightiest voice of the Noldor against the lord who outlived Doriath, Eregion, and Sauron. Maglor’s blade wove the harper’s measures and the Sindar gave ground — but eight thousand years had taught Celeborn that every song has verses, and verses end. It mattered because melody met patience and patience kept the field. It revealed the minstrel’s fire undimmed, the grey lord’s stillness: measure broken, Maglor bowed and passed on, singing still.
+
+---
+
+## Chapter — 2026-10-31 (IV)
+
+> **"Celebrimbor (Eregion) vs Glaurung (Angband)"** — 2026-10-31 23:01 UTC
+
+*Editor's introduction:*
+
+Here the anthology closes the month with its most terrible symmetry: the maker of the Three against the hoarder of Nargothrond, craft against appetite given scales. It mattered because Celebrimbor had watched Annatar lie for three centuries and knew this enemy's kin — and still the tail broke his guard. It revealed the smith's grace unbowed to the last, and the elder truth of Glaurung: that Morgoth's strength, made flesh, answers craft with fire.
+
+---
