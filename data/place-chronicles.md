@@ -181,3 +181,22 @@ The Anduin — the Great River, rising in the grey fells of the Misty Mountains 
 Mordor — the Black Land, ringed by three mountain ranges and founded by nothing but choice. About the year 1000 of the Second Age, Sauron — worsted in the west — looked east and saw what he needed: walls of rock, a plain of ash, and at its heart a fire-mountain that answered his forge. On the Ring’s power he raised Barad-dûr, and ruled from it twice: until the Last Alliance cast him down, and again until two exhausted hobbits crossed Gorgoroth to the Cracks of Doom. Nothing green grows there; the sky brews its own weather. Its halls were walked by the Nazgûl and their Witch-king, riding down from Minas Morgul; by the Lieutenant of the Tower, the Mouth of Sauron, speaking insolent words for his master at the Black Gate; by orcs such as Grishnákh of Lugbûrz. It ended as it deserved: the Ring in the fire, the towers down, Gorgoroth dead ash forever — while the slave-fields of Núrn passed to their own freed people.
 
 ---
+
+---
+
+## Edoras
+
+*2026-10-31T22:17:47Z*
+
+Edoras — the citadel of the Mark, on a green rise in the upper valley of the White River where the White Mountains come down to the northern plain. Eorl the Young set the Mark's seat here; above the town stood Meduseld, the Golden Hall, and beside it the Mound of the Kings, where the first king lies with his horse. From that hall the Rohirrim rode out. In the Long Winter the city was taken from under them by raiders out of the west, and the ninth king held the northern fastness instead. Between, the hall fell quiet: a poison whispered into an old king's ear kept him from his own table, until Gandalf came up the road and gave the old man back his will. Then Éowyn's voice rang down the hall — where now the horse and the rider? — and at dawn the horn of the Mark sounded from the walls of the Deep. Théoden was borne home to the eighth mound, the first of two new barrows after the war. Meduseld rang again, richer and sadder and free.
+
+---
+
+---
+
+
+## Dorthonion
+
+*2026-10-31T23:02:39Z*
+
+Dorthonion — the Land of Pines, a green highland lifted above the plains of Beleriand, facing Angband across the northern dark. No hand built it; it was grown when the world was young, and it kept the last warmth of the long siege of the Enemy. Angrod and Aegnor held its slopes, and beneath them dwelt the Men of the House of Bëor, first of the Elf-friends. In the Dagor Bragollach, the Battle of Sudden Flame, Morgoth’s fire broke the siege and the pines burned from wall to wall: both brothers fell, and the highland turned to Taur-nu-Fuin, Forest-under-Nightshade. Barahir’s outlaws held the lake Tarn Aeluin until treachery brought the hunters down upon them; Beren alone of the twelve escaped, wandering that haunted wood until he saw Lúthien dancing, and lived. So the last light the Land of Pines ever knew was hers. In the War of Wrath it drowned with all Beleriand beneath the Great Sea.
