@@ -25,6 +25,40 @@ const router = createRouter({
   requestEmail: process.env.REQUEST_EMAIL || "",
 });
 
+// ── Security headers ───────────────────────────────────────────────────────
+// The same policy the Vercel deployment sends (see vercel.json), so a
+// Content-Security-Policy mistake shows up on localhost rather than in
+// production. Kept in one place to keep the two in step.
+const CSP = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "img-src 'self' data:",
+  "style-src 'self'",
+  "script-src 'self'",
+  "connect-src 'self'",
+  "font-src 'self'",
+  "manifest-src 'self'",
+].join("; ");
+
+const SECURITY_HEADERS: Record<string, string> = {
+  "content-security-policy": CSP,
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+  "cross-origin-opener-policy": "same-origin",
+};
+
+/** Attach the security headers to a response. */
+function secure(res: Response): Response {
+  const headers = new Headers(res.headers);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 /** Translate a platform-neutral ApiResult into a Bun Response. */
 function toResponse(result: ApiResult): Response {
   const headers = result.headers ?? {};
@@ -69,14 +103,14 @@ Bun.serve({
 
       // Guide SPA — every /guide path serves the same shell
       if (path === "/guide" || path.startsWith("/guide/")) {
-        return new Response(Bun.file(join(PUBLIC, "guide.html")));
+        return secure(new Response(Bun.file(join(PUBLIC, "guide.html"))));
       }
       // The Red Book is the front door; the arena lives one door down.
-      if (path === "/") return new Response(Bun.file(join(PUBLIC, "guide.html")));
-      if (path === "/arena" || path === "/arena/") return new Response(Bun.file(join(PUBLIC, "arena.html")));
+      if (path === "/") return secure(new Response(Bun.file(join(PUBLIC, "guide.html"))));
+      if (path === "/arena" || path === "/arena/") return secure(new Response(Bun.file(join(PUBLIC, "arena.html"))));
 
       const file = join(PUBLIC, path);
-      if (file.startsWith(PUBLIC) && existsSync(file)) return new Response(Bun.file(file));
+      if (file.startsWith(PUBLIC) && existsSync(file)) return secure(new Response(Bun.file(file)));
 
       return new Response("Not found", { status: 404 });
     } catch (err) {

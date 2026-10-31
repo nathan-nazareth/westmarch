@@ -16,6 +16,19 @@ bun start      # serve the app at http://localhost:3000
 
 (`bun start` also auto-seeds an empty database, so the seed step is optional.)
 
+### Checks
+
+```bash
+bun run verify      # seed + lore + unit tests + guide QA
+bun run typecheck   # tsc --noEmit
+bun run smoke       # drives the real app in headless Chrome (start the server first)
+```
+
+`bun run smoke` opens every guide page, flips the spoiler gate, searches,
+resolves a duel, and checks every portrait — reporting any console error or
+failed request. Point it at a deployed site with
+`node scripts/smoke-test.mjs https://westmarch.vercel.app`.
+
 ## Adding pictures
 
 Drop an image into `images/` named after the fighter — matching is forgiving
@@ -88,6 +101,21 @@ places of the books, for newcomers and Tolkien experts alike.
 - Names are written plainly; epithet aliases never mislink, and a page never
   links to itself. Run `bun run guide:qa` after editing any guide text.
 
+## How the code is laid out
+
+```
+src/content/   the canon — roster, aliases, guide text, canon duels
+src/domain/    pure logic — combat, matcher, linker, glossary, places
+src/db/        database handle and seeding
+src/tools/     command-line checks — lore, test, guide-qa, balance
+src/api/       the HTTP layer: one router, two adapters (Bun and Vercel)
+public/js/     the two front ends, as ES modules (guide/ and arena/)
+public/theme.css  shared foundations: reset, type stacks, radius scale
+```
+
+Both servers — the local Bun one and the Vercel function — are thin adapters
+over the same router in `src/api/router.ts`, so a route is written once.
+
 ## API
 
 | Route | Description |
@@ -114,3 +142,6 @@ places of the books, for newcomers and Tolkien experts alike.
 - When the books record an actual duel between the two picks, the verdict
   quotes it — tagged with the book it comes from.
 - Reset the database any time with `bun run seed`.
+- The site is served with a strict Content-Security-Policy (`script-src 'self'`,
+  no inline scripts or styles), plus HSTS, `nosniff`, `X-Frame-Options: DENY`
+  and a restrictive Permissions-Policy.

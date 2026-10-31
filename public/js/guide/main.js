@@ -36,6 +36,19 @@ window.route = route; // the retry button uses it
 
 // Links inside the book are handled in place, not by reloading the page.
 document.body.addEventListener("click", (e) => {
+  // The retry button on a failed page.
+  if (e.target.closest("[data-retry]")) { route(); return; }
+  // The spoiler gate: one click, one ending.
+  const gate = e.target.closest(".deep-gate");
+  if (gate) {
+    const body = gate.nextElementSibling;
+    if (body) {
+      const open = body.classList.toggle("open");
+      gate.setAttribute("aria-expanded", String(open));
+      gate.textContent = open ? "🕯️ Hide ending" : "🕯️ The ending is hidden — tap to read it now";
+    }
+    return;
+  }
   const a = e.target.closest("a");
   if (!a) return;
   const href = a.getAttribute("href");
@@ -44,6 +57,9 @@ document.body.addEventListener("click", (e) => {
   navigate(href);
 });
 window.addEventListener("popstate", route);
+
+// The header search form must never submit — it searches as you type.
+document.getElementById("search-form")?.addEventListener("submit", (e) => e.preventDefault());
 
 // ── Header search ─────────────────────────────────────────────────────────
 const input = $("search-input"), drop = $("search-drop");

@@ -93,7 +93,7 @@ function riddleHtml(chunk, idx) {
       <span class="riddle-badge">Unsolved</span>
     </div>
     <p class="riddle-verse">${stanzas}</p>
-    <form class="riddle-guess-form" onsubmit="return false;">
+    <form class="riddle-guess-form">
       <div class="riddle-input-group">
         <input type="text" class="riddle-input" placeholder="What is it, precious? Type your guess..." autocomplete="off" spellcheck="false" />
         <button type="submit" class="riddle-check-btn">Guess</button>
