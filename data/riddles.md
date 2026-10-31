@@ -216,3 +216,24 @@ I alone of the free horses stood. Now speak my name instead.
 
 *Shadowfax*
 
+### Riddle 21
+
+Beyond the hedge the hungry trees
+Sing sleep to travellers on the breeze.
+A willow leans where dark water flows,
+And roots entrap the traveller's toes.
+The Eldest holds the reins of wood —
+Yet hunger waits the quiet good.
+
+*The Old Forest*
+
+### Riddle 22
+
+I walked out of the dream-gardens with my nightingales in song;
+a strayed lord heard me in a dark wood, and the standing years grew long.
+Hand-fast we stood while his folk sailed West; I wove a maze of shade
+about a realm no unbidden foot might enter, nor a blade.
+The fairest child that ever lived I bore beneath my guard;
+when Dwarf-blades felled my king, I sailed home — and the shadow-wall stood unbarred.
+
+*Melian*
