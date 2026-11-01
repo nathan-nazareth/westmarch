@@ -1,5 +1,7 @@
 # Westmarch
 
+[![CI](https://github.com/nathan-nazareth/westmarch/actions/workflows/ci.yml/badge.svg)](https://github.com/nathan-nazareth/westmarch/actions/workflows/ci.yml)
+
 Enter two Middle-earth fighters, click **Resolve**, and see who prevails — a
 fair, deterministic verdict every time. 235 warriors (The Silmarillion, The
 Hobbit, the LOTR trilogy) live in a SQLite database with combat stats and

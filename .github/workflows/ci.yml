@@ -1,0 +1,60 @@
+# Westmarch CI — the four checks AGENTS.md requires, plus a typecheck.
+#
+#   bun run seed      reseeds db/duels.db from src/content (roster + packs)
+#   bun run lore      the canonical-outcome suite (must stay green)
+#   bun run test      unit tests
+#   bun run guide:qa  guide-page QA (auto-linker, book tags, contents regions)
+#   bun run typecheck tsc --noEmit
+#
+# Everything runs in one job on one runner: this account shares a small
+# monthly GitHub Actions minute allowance, so no matrices and no caching
+# churn. Node deps come from package-lock.json (npm ci); the scripts
+# themselves run under bun.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Seed database
+        run: bun run seed
+
+      - name: Lore suite
+        run: bun run lore
+
+      - name: Unit tests
+        run: bun run test
+
+      - name: Guide QA
+        run: bun run guide:qa
+
+      - name: Typecheck
+        run: bun run typecheck
