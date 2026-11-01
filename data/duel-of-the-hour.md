@@ -117,3 +117,26 @@ Out of Khazad-dûm comes Durin the Deathless, eldest of the Seven Fathers, who w
 
 *Engine: Dáin Ironfoot ⚡78.1 def. Durin the Deathless ⚡76.7 — "Even though Durin the Deathless's mental strength was the better (88 to 80), Dáin Ironfoot's weapon skill (94 to 92) and overall power (⚡78.1 to ⚡76.7) was too much for it to make a difference."*
 
+## 2026-11-01 12:03 UTC — Eöl (Nan Elmoth) vs Olwë (Alqualondë)
+
+Out of the black pines of Nan Elmoth comes Eöl, the Dark Elf, smith of the black sword Anglachel, forged from a fallen star's iron, who loved twilight and hated the Noldor. Against him stands Olwë, Thingol's brother, lord of the Swanhaven, who has dwelt fourteen thousand years in the light of the Trees and once refused Fëanor himself: our white ships we will not give, nor lend. The odds are close: ⚡74.7 against ⚡75.1. Eöl's sword-arm is finer (weapon 86 to 68); the Teleri bore no swords even at the Kinslaying, only light bows. But the smith's long twilight had thinned him (93% vigour to Olwë's full), and the mariner's will is the older thing: a will that refused the swan-ships to an armed host does not yield to star-iron. The dark edge found no opening; Eöl melted back into his trees. Olwë, by four-tenths.
+
+*Engine: Olwë ⚡75.1 def. Eöl ⚡74.7 — "Even though Eöl's weapon skill was the better (86 to 68), Olwë's mental strength (85 to 80) and overall power (⚡75.1 to ⚡74.7) was too much for it to make a difference."*
+
+## 2026-11-01 13:01 UTC — Herumor (Harad) vs Bard the Bowman (Dale)
+
+Out of the sun-lands comes Herumor, a Black Númenórean of the King's Men — when Westernesse drowned, he and Fuinur scattered south and took thrones among the Haradrim, ruling wild Men with the pride of lost glory; no tale tells his end. Against him stands Bard the Bowman of Dale, descendant of Girion, whose one black arrow found the hollow under Smaug's left breast when the thrush had told him of it. The odds are close: ⚡73.3 against ⚡72.4. The bow is the finer craft (93 to 78) and the Bowman quicker, stronger — dragon-slayer's gifts. But Herumor was old when Bard's grandfathers were unborn (experience 76 to 65, vigour 97% to 89%), and three centuries of guile do not loose arrows; they wait. The Southron tyrant outlasted the archer's hour.
+
+*Engine: Herumor ⚡73.3 def. Bard the Bowman ⚡72.4 — "Even though Bard the Bowman's weapon skill was the better (93 to 78), Herumor's experience (76 to 65) and overall power (⚡73.3 to ⚡72.4) was too much for it to make a difference."*
+
+## 2026-11-01 14:01 UTC — Frodo Baggins (the Fellowship) vs Farmer Maggot (the Shire)
+
+From Bag End comes Frodo Baggins, Ring-bearer, who walked from the Shire to Orodruin, stabbed at Weathertop, stung by Shelob, and cast the Ring into the Fire. Against him stands Farmer Maggot of Bamfurlong, stout Shire-hobbit whose mushrooms Frodo and his cousins stole by night in the old days, whose dogs — Grip, Fang, and Wolf — once treed young Merry and Pippin in a thicket, and who later drove the Ring-bearer to the Bucklebury Ferry in his wagon, mushrooms and all, with a gruff kindness no Ranger could match. The odds are a hair's breadth: ⚡55 against ⚡54.6. The farmer's arm is the stronger (66 to 40), forged by decades of plough and fork. But Frodo bore a burden no muscle could lift, and his mind was tempered in Mordor's dark (88 to 62): he had faced the Eye and not broken. Maggot's dogs circled, baying; the hobbit stood still, the Phial of Galadriel bright in his hand, and the farmer knew — as Tom Bombadil knew, as Goldberry knew — that this small thing carried a weight no strength could overthrow. The wagon creaked away; the Ring went on.
+
+*Engine: Frodo Baggins ⚡55 def. Farmer Maggot ⚡54.6 — "Even though Farmer Maggot's strength was the better (66 to 40), Frodo Baggins's mental strength (88 to 62) and overall power (⚡55 to ⚡54.6) was too much for it to make a difference."*
+
+## 2026-11-01 15:01 UTC — Great Goblin (Goblin-town) vs Shelob (Cirith Ungol)
+
+Out of Goblin-town under the Misty Mountains comes the Great Goblin, the fat king who ate ponies and questioned Thorin's company over Erebor's gold, who knew Glamdring and Orcrist on sight and hated them for three thousand years. Against him from the Pass of Cirith Ungol comes Shelob, last great child of Ungoliant, who drank the light of the Two Trees: terror of the Tower's orcs, driven off at last by Sam's Sting and the Phial, alive still in her darkness. The odds are a hair's breadth: ⚡69.7 against ⚡68.4. The Goblin came fresher, at ninety-nine parts of a hundred vigour to her ninety-one. But the spider led on every count, and experience (90 to 72) is a well seven thousand years of hunger filled. He struck once, found only shadow, and the web took him.
+
+*Engine: Shelob ⚡69.7 def. Great Goblin ⚡68.4 — "A near-even duel on paper (⚡69.7 to ⚡68.4) — Shelob's experience (90 to 72) tipped the balance."*
