@@ -429,3 +429,12 @@ This war-history returns to its origin: at Alqualondë Olwë refused Fëanor the
 The ledger's first dead level at its summit: ⚡84.8 apiece, strength and mind matched. Estë the Gentle, whose fountains in Irmo's gardens wash grief away, met Elwë Thingol of Doriath — who saw the Trees before the Sun and died in his own treasury for the Nauglamír. Melian, a Maia of those same gardens, had been his queen. It mattered because the king's quicker hand availed nothing. What it revealed: rest is the older thing; avarice had felled him before.
 
 ---
+## Chapter — 2026-11-01 (XX)
+
+> **"Bolg (Mount Gundabad) vs Quickbeam (Fangorn)"** — 2026-11-01 20:01 UTC
+
+*Editor's introduction:*
+
+Two griefs met under the trees: Bolg, who spent fifty years rebuilding his father's orcs and one morning spending them all at the Five Armies, against Bregalad the hasty Ent, who came out alone for the rowans the axes had taken. It mattered because grief wore both shapes. The verdict revealed haste turned inside out — mind 76 to 43, agility 71 to 55: the Ent was deepest and slowest, and the black blade found the heartwood.
+
+---
