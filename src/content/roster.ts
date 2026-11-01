@@ -7,7 +7,7 @@
 
 import { PACK_ROSTER } from "./packs/index.js";
 
-type Row =
+export type Row =
   | [string, string, string, string, number, number, number, number, number, number, string]
   | [string, string, string, string, number, number, number, number, number, number, string, [number, string]];
 
