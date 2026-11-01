@@ -11,6 +11,11 @@ public/images/
 # Watchdog/log output
 data/watchdog-run.*
 
+# Arena duel tapes and server logs — run artifacts, not content.
+data/arena-duels*.jsonl
+data/arena-duels.*
+data/arena-server.*
+
 # Build artifacts (Vercel ships only db/duels.db; seed checkpoints WAL into it)
 api/db/
 .vercel

@@ -6,6 +6,8 @@ import { WEIGHTS, ageEffect, powerScore, rawScore, resolveFight } from "../domai
 import { scoreMatch } from "../domain/matcher.js";
 import { makeLinker } from "../domain/linker.js";
 import { CANON_DUELS, canonNote } from "../content/canon-duels.js";
+import { BOOK_OUTCOMES, bookOutcome } from "../content/book-outcomes.js";
+import { LORE_CHECKS } from "../content/lore-checks.js";
 import { placeJoin, topNotables, factionKey } from "../domain/places.js";
 import { buildGlossary, searchGlossary, firstLine } from "../domain/glossary.js";
 import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
@@ -79,6 +81,59 @@ ok(badKeys === 0, `canon-duels: all ${Object.keys(CANON_DUELS).length} pairs ref
 ok(canonNote("gandalf", "durins-bane") === canonNote("durins-bane", "gandalf"), "canon-duels: symmetric lookup");
 ok(canonNote("gandalf", "durins-bane") !== null, "canon-duels: flagship pair resolves");
 ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns null");
+
+// 6b. Book-attested duel outcomes — the books' own verdicts.
+//
+// Every pairing the books settle must either be won by the book's fighter in
+// the arena, or carry a canon-duel note saying the chronicle scores it the
+// other way. A silent disagreement is a fault: either the stats are wrong or
+// the note is missing.
+{
+  const roster = db.query("SELECT slug, name, species, faction, strength, mental, weapon, agility, experience, age, max_age, vigor FROM characters").all() as any[];
+  const bySlug = new Map(roster.map((c) => [c.slug, c]));
+  const battle = (a: string, b: string) => {
+    const A = bySlug.get(a)!, B = bySlug.get(b)!;
+    return resolveFight(
+      { slug: A.slug, name: A.name, strength: A.strength, mental: A.mental, weapon: A.weapon, agility: A.agility, experience: A.experience, age: A.age, maxAge: A.max_age, vigor: A.vigor },
+      { slug: B.slug, name: B.name, strength: B.strength, mental: B.mental, weapon: B.weapon, agility: B.agility, experience: B.experience, age: B.age, maxAge: B.max_age, vigor: B.vigor },
+    ).winner.slug;
+  };
+
+  let unknown = 0, silent = 0, unmarked = 0;
+  for (const [key, outcome] of Object.entries(BOOK_OUTCOMES)) {
+    const [a, b] = key.split("|");
+    if (!bySlug.has(a) || !bySlug.has(b)) { unknown++; continue; }
+    const winner = battle(a, b);
+    const noted = canonNote(a, b) !== null;
+    if (winner !== outcome.winner) {
+      // The arena disagrees with the books. Allowed only with a note.
+      if (!noted) silent++;
+      else if (outcome.kind !== "override") unmarked++;
+    }
+  }
+  ok(unknown === 0, `book-outcomes: all ${Object.keys(BOOK_OUTCOMES).length} pairings reference roster slugs`);
+  ok(silent === 0, "book-outcomes: no arena verdict contradicts the books without a canon-duel note");
+  ok(unmarked === 0, "book-outcomes: every contradiction is marked kind=override");
+  ok(Object.values(BOOK_OUTCOMES).every((o) => ["h", "l", "s"].includes(o.src)), "book-outcomes: every entry cites a book");
+  ok(Object.values(BOOK_OUTCOMES).every((o) => o.how.length > 20), "book-outcomes: every entry says how");
+  ok(bookOutcome("smaug", "bard-the-bowman")?.winner === "bard-the-bowman", "book-outcomes: symmetric lookup");
+  ok(bookOutcome("gandalf", "gandalf") === null, "book-outcomes: a fighter cannot duel himself");
+
+  // A lore check may assert the opposite of a book outcome — that is exactly
+  // what a deliberate override is. What must never happen is a *silent*
+  // contradiction: the lore suite says one thing, the books say another, and
+  // nothing in the canon-duel notes explains the difference.
+  let unexplained = 0;
+  for (const [key, outcome] of Object.entries(BOOK_OUTCOMES)) {
+    const check = LORE_CHECKS.find(([x, y, k]) =>
+      k === ">" && [x, y].sort().join("|") === key);
+    if (!check) continue;
+    if (check[0] === outcome.winner) continue;          // lore agrees with the book
+    if (outcome.kind !== "override") { unexplained++; continue; }
+    if (canonNote(key.split("|")[0], key.split("|")[1]) === null) unexplained++;
+  }
+  ok(unexplained === 0, "book-outcomes: every contradiction of the books is marked override and carries a note");
+}
 
 // 7. Place join
 const places = db.query("SELECT slug, name FROM places").all() as { slug: string; name: string }[];

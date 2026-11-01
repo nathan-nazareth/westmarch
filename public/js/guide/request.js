@@ -38,6 +38,7 @@ export function renderRequest(presetQuery = "") {
             <input name="email" type="email" placeholder="you@example.com" maxlength="80" />
           </label>
         </div>
+        <p class="quiet quiet-small">Your email travels only to the keeper's inbox, is used for no other purpose, is never published or shared, and is struck from the record at your word.</p>
         <button type="submit" class="retry-btn">Send the request</button>
         <p id="request-note" class="quiet"></p>
       </form>

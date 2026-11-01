@@ -37,6 +37,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 ### Lore Regression Suite
 
 - **Suite**: 59 canonical outcomes in `src/content/lore-checks.ts` that must stay green; `src/tools/guide-qa.ts` scans every guide page, and `src/tools/test.ts` runs the unit tests.
+- **Book outcomes**: `src/content/book-outcomes.ts` records who the books say won each fight the books settle, so the arena can be checked against Tolkien rather than against our own opinions.
 
 ### Frontend
 
@@ -78,6 +79,21 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 1. Add the note to `src/content/canon-duels.ts` (key `"slug-a|slug-b"` in any order). Source the wording from the books only; cite `src: h | l | s`. If the book's outcome contradicts the power order, keep the note but do NOT add a `lore-checks.ts` check — the note carries the nuance.
 2. Run `bun run test` (key/slug integrity is checked). No reseed needed — the map ships via the API handlers, not the database.
+
+### Recording a Book-Attested Outcome
+
+`src/content/book-outcomes.ts` records who the books say won each fight the books settle. It is the oracle the duel audit uses.
+
+1. Add the pairing with `winner`, `how` (the books' own words, paraphrased conservatively), `src` and `kind`.
+2. `kind: "winner"` — the arena should agree with the book.
+3. `kind: "override"` — the chronicle deliberately scores the other side stronger (a Maia above the hound that held him). A `canon-duels.ts` note must exist for the pairing; the audit rejects a silent contradiction.
+4. `bun run test` enforces: every pairing resolves to a roster slug, no arena verdict contradicts the books without a note, and every contradiction is marked `override`.
+
+### Auditing a Duel Run
+
+1. `bun run arena 45 data/arena-duels-run.jsonl` — drives the live arena with random matchups for 45 minutes and tapes every verdict as JSONL.
+2. `bun run audit data/arena-duels-run.jsonl` — re-resolves every verdict and checks it against the lore suite, the transitive canon, and the book outcomes. Exit code is non-zero on any fault.
+3. `bun run watchdog 0.75` — the balance harness: one sweep a minute, each sweep seeded differently so successive sweeps explore new pairings.
 
 ### Running All Checks
 
