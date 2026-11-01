@@ -4,9 +4,9 @@
 // Flags any fighter whose power shifted >0.5%, plus new/removed fighters.
 // Writes the new snapshot after each run.
 
-import { ROSTER } from "../src/roster.js";
-import { SPECIES, slugify, type Vigor } from "../src/species.js";
-import { powerScore, rawScore, type Stats } from "../src/combat.js";
+import { ROSTER } from "../src/content/roster.js";
+import { SPECIES, slugify, type Vigor } from "../src/domain/species.js";
+import { powerScore, rawScore, type Stats } from "../src/domain/combat.js";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -34,7 +34,7 @@ interface FighterSnapshot {
 
 interface Snapshot {
   generated: string;
-  weights: typeof import("../src/combat.js").WEIGHTS;
+  weights: typeof import("../src/domain/combat.js").WEIGHTS;
   fighters: Record<string, FighterSnapshot>;
 }
 
