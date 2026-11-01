@@ -9,6 +9,9 @@ mkdirSync(join(import.meta.dir, "..", "..", "db"), { recursive: true });
 
 export const db = new Database(DB_PATH);
 db.exec("PRAGMA journal_mode = WAL;");
+// Wait for a held write lock (concurrent arena runs, watchdog sweeps) instead
+// of failing mid-seed with SQLITE_BUSY.
+db.exec("PRAGMA busy_timeout = 30000;");
 
 export function createSchema() {
   db.exec(`

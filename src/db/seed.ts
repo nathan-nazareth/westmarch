@@ -141,13 +141,13 @@ export async function seedDatabase(force: boolean) {
   // then fail LOUDLY: silently leaving db/duels.db in WAL mode gets committed
   // and breaks the Vercel build (prepare-vercel.mjs) for everyone downstream.
   let sealed = false;
-  for (let attempt = 1; attempt <= 5 && !sealed; attempt++) {
+  for (let attempt = 1; attempt <= 40 && !sealed; attempt++) {
     try {
       db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
       db.exec("PRAGMA journal_mode = DELETE;");
       sealed = true;
     } catch (err) {
-      if (attempt === 5) {
+      if (attempt === 40) {
         console.error(
           "\n⚠️  Could not seal db/duels.db (database is locked): " + (err instanceof Error ? err.message : String(err)) + "\n" +
           "   Another process holds the database open (stop dev servers: `pkill -f 'bun server.ts'`)\n" +
@@ -156,7 +156,7 @@ export async function seedDatabase(force: boolean) {
         );
         process.exit(1);
       }
-      await new Promise((r) => setTimeout(r, 300 * attempt));
+      await new Promise((r) => setTimeout(r, Math.min(1000 * attempt, 5000)));
     }
   }
 
