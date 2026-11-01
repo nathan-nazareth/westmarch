@@ -30,6 +30,7 @@
   "devDependencies": {
     "@types/bun": "^1.4.4",
     "@types/node": "^26.6.5",
-    "@vercel/node": "^27.0.2"
+    "@vercel/node": "^27.0.2",
+    "sharp": "^0.35.5"
   }
 }
