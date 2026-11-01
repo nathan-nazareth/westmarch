@@ -32,3 +32,81 @@ Down from Minas Morgul comes Gorbag, orc-captain of the dead city, who kept the 
 Out of the hills of Dunharrow comes the King of the Dead, last of the oath-breakers, who in the Last Alliance swore to Isildur and did not come, so was bound to walk the Paths of the Dead until his oath was paid. Against him stands Castamir the Usurper, the sea-captain who took Osgiliath and the crown, slew Eldacar's son Ornendil, and taxed a bleeding Gondor for ten years. The crowd counts it near-even: ⚡62.2 against ⚡61.1, and the living usurper is the fresher thing. But the Dead King's mind was the harder (mental strength 80 to 65), and that told: where Castamir ruled by the taxman's hand, the oath-breaker had held one purpose through three ages and still held it. The Usurper fell at the Crossings of Erui; the oath-breaker's host broke like mist and was gone at last.
 
 *Engine: King of the Dead ⚡62.2 def. Castamir ⚡61.1 — "A near-even duel on paper (⚡62.2 to ⚡61.1) — King of the Dead's mental strength (80 to 65) tipped the balance."*
+
+## 2026-10-31 23:01 UTC — Celebrimbor (Eregion) vs Glaurung (Angband)
+
+Out of Eregion comes Celebrimbor, son of Curufin, who repudiated his father's deeds and stayed in Nargothrond, greatest of the Gwaith-i-Mírdain, whose hands alone wrought the Three. Against him out of Angband comes Glaurung, first of the Urulóki, golden Father of Dragons, who led Morgoth's host at the Nirnaeth and slept on Nargothrond's hoard. The crowd counts it near-even: ⚡84.2 against ⚡84.7 — maker of treasures against hoarder of them. The smith knew this enemy's kin; he had watched Annatar lie for three centuries, and the Elf was the lighter thing, blade weaving past the furnace maw where the worm was slow. But Glaurung was Morgoth's strength given scales: one sweep of the tail broke his guard, the dragon-spell pressed his mind, and fire answered craft. Celebrimbor fell as Eregion fell, unbowed.
+
+*Engine: Glaurung ⚡84.7 def. Celebrimbor ⚡84.2 — "Even though Celebrimbor's agility was the better (77 to 60), Glaurung's strength (98 to 77) and overall power (⚡84.7 to ⚡84.2) was too much for it to make a difference."*
+
+## 2026-11-01 00:02 UTC — King of the Dead (Dunharrow) vs Halbarad (the Dúnedain)
+
+From Dunharrow's dark door come two who once marched one road: the King of the Dead, last of the oath-breakers, who swore to Isildur upon the Stone of Erech and did not come, bound to walk until the oath was paid; and Halbarad, kinsman of Aragorn, who brought the Grey Company through and bore the standard Arwen wrought. The odds are near-even: ⚡62.2 against ⚡63. The Dead King's weapon was ever terror, honed through three ages (experience 84 to 76), and whole companies broke before it. But Halbarad had already read his own end at the Dark Door — "my death lies beyond it," he said, and walked in anyway — so terror found no man to break. His strength held (84 to 82), the standard did not dip, and the living man who never broke faith outfaced the dead king who broke his oath.
+
+*Engine: Halbarad ⚡63 def. King of the Dead ⚡62.2 — "Even though King of the Dead's experience was the better (84 to 76), Halbarad's strength (84 to 82) and overall power (⚡63 to ⚡62.2) was too much for it to make a difference."*
+
+## 2026-11-01 01:01 UTC — Finwë (Noldor) vs Scatha (Grey Mountains)
+
+Out of Cuiviénen's first dawn comes Finwë, eldest of kings, who led the Noldor out of the east to Tirion upon Túna and died at Formenos' doors — the first death in the Blessed Realm, by Melkor's own hand. Against him from the Grey Mountains comes Scatha the Worm, whose hoard Fram won by the sword, and whose silver horn rode south at last to a hobbit's saddle. The odds are level as a blade: ⚡78.4 against ⚡78.4. The worm was the stronger thing (92 to 80), its coils falling like hammer-strokes; but the elder king's blade answered in silver measure after measure, the quicker weapon (80 to 66), and did not break. Scatha's mind was a hoard-room, appetite and nothing else (60 to 90), and Finwë had heard Melkor's lies unblinking in Valinor's light. No worm's will would bend him. The king stood; the worm broke first.
+
+*Engine: Finwë ⚡78.4 def. Scatha ⚡78.4 — "Even though Scatha's strength was the better (92 to 80), Finwë's mental strength (90 to 60) and overall power (⚡78.4 to ⚡78.4) was too much for it to make a difference."*
+
+## 2026-11-01 02:01 UTC — Elladan (Rivendell) vs Dori (Erebor)
+
+From Rivendell comes Elladan, twin of Elrohir, son of Elrond — who with his brother hunted the orcs that took Celebrían in the Redhorn Pass, and rode the Dark Door's shadowed road behind Aragorn. Against him comes Dori of Thorin's thirteen, the flautist, a decent fellow who carried the burglar up from the goblin-tunnels and came back down the tree for him. The crowd makes it near-even: ⚡63.8 against ⚡63.9. On paper the Elf led everywhere — quicker blade (86 to 80), lighter foot (86 to 72). But near three thousand years are a boy's years among the Firstborn, still growing into their strength, while two hundred are a dwarf's prime: iron out of the mountain, and no fatigue in it. The son of Elrond faded where a dwarf of Durin's folk did not. The flautist struck the last blow; then, being a decent fellow, helped him up.
+
+*Engine: Dori ⚡63.9 def. Elladan ⚡63.8 — "Dori never led on a single stat, yet fought at 86% of full vigour against Elladan's 77% — the long years carried the day (⚡63.9 to ⚡63.8)."*
+
+## 2026-11-01 03:02 UTC — Vána (Valinor) vs Galadriel (Lothlórien)
+
+From the gardens of Valinor comes Vána the Ever-young, sister of Yavanna and spouse of Oromë, at whose passing flowers open and all birds sing — she who would not leave the murdered Trees, but washed Ungoliant's defilement away with her tears. Against her stands Galadriel of Lothlórien, daughter of Finarfin, born in Tirion under the light of those same Trees, the only woman of the Noldor tall among the princes at their going forth, and keeper of Nenya through the long defeat. The odds all but match: ⚡84.7 against ⚡84.3. Galadriel fought the finer fight, blade-quick (82 to 73), eight thousand years of war in her wrists. But a Valië's strength is the year turning (86 to 75): Vána turned each stroke aside like wind through blossom, unhurried, unspent. At last Galadriel knelt — and where she knelt, the grass flowered.
+
+*Engine: Vána ⚡84.7 def. Galadriel ⚡84.3 — "Even though Galadriel's weapon skill was the better (82 to 73), Vána's strength (86 to 75) and overall power (⚡84.7 to ⚡84.3) was too much for it to make a difference."*
+
+## 2026-11-01 04:01 UTC — Angbor (Gondor) vs Shagrat (Cirith Ungol)
+
+Up from the coastlands comes Angbor, Lord of Lamedon, the only man at Pelargir with heart to stand before the Grey Host of the Dead and await Aragorn's word, bidden to muster his folk and follow the ships. Against him, out of the tower of Cirith Ungol, comes Shagrat, orc-captain of the high pass, who quarrelled with Gorbag over a mithril-coat, survived the slaughter of his own garrison, and fled shrieking news of spies toward Lugbúrz, tokens bundled under his arm. The crowd counts it near-even: ⚡67.6 against ⚡67.9. The Man was the wiser (mental 72 to 45), and for a while the hill-lord who had faced the Dead unblinking held the high ground. But the Uruk was the stronger (80 to 78), and a hundred and thirty years in the Eye's service teach their trade. Shagrat's blade came down; Angbor fell. The tower kept its trinkets.
+
+*Engine: Shagrat ⚡67.9 def. Angbor ⚡67.6 — "Even though Angbor's mental strength was the better (72 to 45), Shagrat's strength (80 to 78) and overall power (⚡67.9 to ⚡67.6) was too much for it to make a difference."*
+
+## 2026-11-01 05:01 UTC — Beren (House of Bëor) vs Anárion (Númenor)
+
+From the First Age's darkness comes Beren Erchamion, outlaw of Dorthonion with Morgoth's price on his head, who lay in Sauron's pits while his comrades were devoured, cut a Silmaril from the Iron Crown with Angrist, and came away one hand lighter. Against him comes Anárion, younger son of Elendil, who with Isildur raised Osgiliath's towers and held Minas Anor against Sauron's assault. The crowd counts it all but level: ⚡80.5 against ⚡80.4. The king was the finer soldier, sword-honed (92 to 90) and siege-tempered (experience 86 to 80), and his long discipline told. But Beren had died before and been sung back by love out of Mandos; despair was a country he had already left. He turned the last stroke on Curufin's knife and Anárion's sword went into the dust. Barad-dûr's stone would find that helm another day; tonight a mortal's will bowed its wearer first.
+
+*Engine: Beren ⚡80.5 def. Anárion ⚡80.4 — "Even though Anárion's experience was the better (86 to 80), Beren's mental strength (88 to 80) and overall power (⚡80.5 to ⚡80.4) was too much for it to make a difference."*
+
+## 2026-11-01 06:01 UTC — Lúthien (Doriath) vs Boromir (the Fellowship)
+
+Out of Doriath comes Lúthien Tinúviel, daughter of Thingol and Melian the Maia, whom the lay names fairest of all the Children of Ilúvatar — she who sang Morgoth's throne into sleep, to whose word Sauron yielded his tower, and whose song moved Mandos himself. Against her comes Boromir of Gondor, Captain of the White Tower, who held the bridge at Osgiliath until it was broken behind him, and died at Amon Hen beneath many arrows, still shielding the hobbits. The odds stand dead level: ⚡74.4 against ⚡74.4. The Man was the stronger (88 to 76) and fought at 92% of his vigour to her 81%. But four thousand years against forty-one is no arithmetic of Men: Lúthien had patience older than Númenor. She sang, as she sang in Angband; the horn-call died half-blown; Boromir slept where he stood — unbeaten, unbowed, and mercifully dreaming of Minas Tirith.
+
+*Engine: Lúthien ⚡74.4 def. Boromir ⚡74.4 — "Even though Boromir's strength was the better (88 to 76), Lúthien's experience (100 to 70) and overall power (⚡74.4 to ⚡74.4) was too much for it to make a difference."*
+
+## 2026-11-01 07:02 UTC — Ulfang the Black (the Easterlings) vs Gollum (the Anduin)
+
+From Hithlum comes Ulfang the Black, the Easterling chief who took Morgoth's gold in secret league with Angband — whose sons turned the eastern flank at the Nirnaeth Arnoediad and broke the battle of Unnumbered Tears. Against him out of the Anduin's shallows creeps Gollum, Sméagol, who strangled Déagol on the riverbank and called the golden thing a birthday-present, then spent five hundred years in the dark under the mountains, throttling goblins when the fish ran short. The crowd counts it near-even: ⚡54 against ⚡53.8 — an old traitor against a younger one. The creature was quicker (agility 70 to 68) and fresher, fighting at 88% of his vigour to the Man's 78%. But Ulfang was a war-lord of the First Age: strength 78 to 55 is no goblin's neck. The black grip broke the paler one, and Gollum went hissing into the reeds, cursing his lost birthday.
+
+*Engine: Ulfang the Black ⚡54 def. Gollum ⚡53.8 — "A near-even duel on paper (⚡54 to ⚡53.8) — Ulfang the Black's strength (78 to 55) tipped the balance."*
+
+## 2026-11-01 08:01 UTC — Fingon (Noldor) vs Celebrimbor (Eregion)
+
+Two of Finwë's house cross blades: from Mithrim comes Fingon the Valiant, Fingolfin's son, who scaled the cliffs of Thangorodrim alone to free Maedhros and reconcile the sundered princes; from Eregion comes Celebrimbor, Curufin's son, greatest of the Gwaith-i-Mírdain, whose hands alone wrought the Three. The odds are a hair's breadth, ⚡84.5 to ⚡84.2 — the smith fighting at his full vigour, the king at ninety-four parts of a hundred. Craft matched craft (weapons 97 to 91, wills even at 88 and 89). But Fingon's footing was legend earned under Angband's eyes: he had climbed a mountain no road reached, and against agility 89 to 77 the smith's measured strokes could not turn. Celebrimbor fell unbowed — arrows would find him yet, in another war — and the Valiant passed on toward his own.
+
+*Engine: Fingon ⚡84.5 def. Celebrimbor ⚡84.2 — "A near-even duel on paper (⚡84.5 to ⚡84.2) — Fingon's agility (89 to 77) tipped the balance."*
+
+## 2026-11-01 09:01 UTC — Ossë (Valinor) vs Beleg (Doriath)
+
+From the outer seas comes Ossë, storm-Maia of Ulmo, who delights in the roaring of waves and was once half-won by Melkor's lawlessness before Uinen wept him back — he who anchored Tol Eressëa in Eldamar's bay. Against him steps Beleg Cúthalion, Strongbow of Doriath, chief of Thingol's marchwardens and greatest woodsman of Beleriand, who trailed Túrin's captors under Taur-nu-Fuin and cut his bonds in the dark. The crowd holds it a hair apart: ⚡81.4 against ⚡80.3. The Elf was quicker (agility 90 to 82) and the finer archer (weapons 92 to 86). But a Maia's strength is the sea's own (88 to 76): Ossë came on like weather, wave upon wave, and the deep woods could not outlast the tide. Strongbow fell with an arrow drawn — for no storm was ever fated to end him.
+
+*Engine: Ossë ⚡81.4 def. Beleg ⚡80.3 — "Even though Beleg's agility was the better (90 to 82), Ossë's strength (88 to 76) and overall power (⚡81.4 to ⚡80.3) was too much for it to make a difference."*
+
+## 2026-11-01 10:01 UTC — Tom (the Wild Wood) vs Fell Beast (Mordor)
+
+Out of the Wild Wood comes Tom Bombadil in blue coat and yellow boots, Eldest of the free things of Arda — Tom was here before the river and the trees, and no ring has power over him. Against him wheels the last of the fell beasts, a creature of an older world: naked, serpent-necked, feeder on the fallen at the gates of Minas Tirith. The crowd counts them near-kin in power: ⚡53.9 against ⚡53.4. The beast was swifter (agility 84 to 34), stooping from the dark like a thrown shadow. But Tom was older than its oldest ancestor and stronger by far (90 to 78), his singing at ninety-six parts of vigour to the creature's seventy-nine. Hey dol! merry dol! came the song; the wings faltered; the elder will outmatched the hungry dark. The beast folded to earth and slept, and Tom danced over its shadow homeward.
+
+*Engine: Tom ⚡53.9 def. Fell Beast ⚡53.4 — "Even though Fell Beast's agility was the better (84 to 34), Tom's strength (90 to 78) and overall power (⚡53.9 to ⚡53.4) was too much for it to make a difference, and age stood with Tom (96% vigour to 79%)."*
+
+## 2026-11-01 11:01 UTC — Durin the Deathless (Khazad-dûm) vs Dáin Ironfoot (Erebor)
+
+Out of Khazad-dûm comes Durin the Deathless, eldest of the Seven Fathers, who woke alone beneath Mount Gundabad and walked south to the Mirrormere, seeing a crown of stars about his reflection — the seven stars on his own door. His folk called him the Deathless; he died at last of mere age, the only Father of Dwarves of whom that is told. Against him stands Dáin Ironfoot of Erebor, son of Náin, of Durin's own line — the folk Durin's Bane drove out of Moria. He paid Azog his head-price at Azanulbizar at thirty-two. The crowd counts it close: ⚡78.1 against ⚡76.7. Durin's mind was the deeper (88 to 80), 2,400 years of lore behind it. But his span was nearly done (87% vigour to 90%), and Dáin's axe the finer (94 to 92). The founder fell in his own halls, and his own line stood over him.
+
+*Engine: Dáin Ironfoot ⚡78.1 def. Durin the Deathless ⚡76.7 — "Even though Durin the Deathless's mental strength was the better (88 to 80), Dáin Ironfoot's weapon skill (94 to 92) and overall power (⚡78.1 to ⚡76.7) was too much for it to make a difference."*
