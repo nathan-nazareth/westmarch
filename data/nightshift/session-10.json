@@ -1,0 +1,12 @@
+{
+  "id": "session-10",
+  "title": "Verification & tooling",
+  "scope": "Deeper checks: new invariant tests, a content-audit script, stronger QA guards.",
+  "state": "idle",
+  "summary": "",
+  "startedAt": "",
+  "updatedAt": "",
+  "notes": [],
+  "checks": {},
+  "commits": 0
+}

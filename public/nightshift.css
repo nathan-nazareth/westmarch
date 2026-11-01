@@ -1,0 +1,85 @@
+/* ── Night-shift board ────────────────────────────────────────────────── */
+/* Dark lamplit theme — shares radii & type scale with theme.css via the
+   same variables. The board must be readable at a glance from across the
+   room: large type, clear colour coding, no clutter. */
+
+@import "/theme.css";
+
+:root {
+  --bg: #0a0805;
+  --panel: #14100a;
+  --panel-edge: #2a2216;
+  --ink: #f0e6d2;
+  --ink-soft: #b8a890;
+  --ink-faint: #8a7a5f;
+  --gold: #c9a227;
+  --gold-bright: #e6c75a;
+  --blood: #a03325;
+  --moss: #6b8e4b;
+  --slate: #4a5a6a;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); background: var(--bg); color: var(--ink); }
+.board-page { max-width: 1400px; margin: 0 auto; padding: var(--space-6) var(--space-4); }
+
+/* ── Header ── */
+.board-header { text-align: center; margin-bottom: var(--space-5); padding-bottom: var(--space-4); border-bottom: 1px solid var(--panel-edge); }
+.board-header h1 { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 var(--space-2); color: var(--gold-bright); }
+.board-header .subtitle { font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--ink-soft); margin: 0; }
+#timer { color: var(--gold-bright); font-weight: 600; }
+.backlink { display: inline-block; margin-top: var(--space-3); color: var(--ink-faint); text-decoration: none; font-size: .9rem; }
+
+/* ── Main ── */
+.board-main { display: grid; gap: var(--space-4); }
+.session { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-lg); padding: var(--space-4); transition: box-shadow var(--duration) var(--ease); }
+.session:hover { box-shadow: 0 0 0 1px var(--gold); }
+
+.session-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-2); }
+.session-title { font-family: var(--font-serif); font-size: 1.25rem; color: var(--ink); }
+.session-scope { color: var(--ink-faint); font-size: .9rem; max-width: 40ch; }
+
+/* State pills */
+.state { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .6rem; border-radius: var(--radius-pill); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.state.working { background: rgba(201,162,39,.15); color: var(--gold-bright); }
+.state.done { background: rgba(107,142,75,.15); color: var(--moss); }
+.state.blocked { background: rgba(160,51,37,.15); color: var(--blood); }
+.state.idle { background: rgba(138,122,95,.15); color: var(--ink-soft); }
+.state.stale { outline: 2px dashed var(--blood); }
+
+.session-summary { color: var(--ink-soft); line-height: 1.5; margin: var(--space-2) 0; }
+.session-checks { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .8rem; margin-top: var(--space-2); }
+.check { background: var(--panel-edge); color: var(--ink-soft); padding: .2rem .5rem; border-radius: var(--radius-sm); }
+.check-key { color: var(--gold-bright); }
+.check-value { color: var(--ink); }
+
+.session-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: .8rem; color: var(--ink-faint); margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--panel-edge); }
+.session-meta > * { display: flex; align-items: center; gap: .35rem; }
+.session-meta .label { color: var(--ink-faint); }
+.session-meta .value { color: var(--ink); font-weight: 500; }
+
+.session-notes { margin: .5rem 0 0 1.5rem; font-size: .85rem; color: var(--ink-soft); }
+
+/* Summary row at top */
+.board-summary { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; align-items: center; padding: var(--space-4); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-lg); margin-bottom: var(--space-5); }
+.summary-item { display: flex; align-items: center; gap: .5rem; font-size: 1.1rem; }
+.summary-item .num { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; }
+.summary-item.working .num { color: var(--gold-bright); }
+.summary-item.done .num { color: var(--moss); }
+.summary-item.blocked .num { color: var(--blood); }
+.summary-item.idle .num { color: var(--ink-soft); }
+.summary-item.stale .num { color: var(--blood); }
+.summary-item .label { color: var(--ink-soft); text-transform: uppercase; font-size: .75rem; letter-spacing: .05em; }
+
+/* Timer bar */
+.timer-bar { position: sticky; top: 0; z-index: 10; background: var(--panel); border-bottom: 1px solid var(--panel-edge); padding: var(--space-3) var(--space-4); text-align: center; font-family: var(--font-serif); font-size: 1.5rem; color: var(--gold-bright); }
+
+/* Empty state */
+.empty { text-align: center; color: var(--ink-faint); padding: var(--space-6); }
+
+/* Responsive */
+@media (max-width: 700px) {
+  .session-head { flex-direction: column; align-items: flex-start; }
+  .session-scope { max-width: none; }
+  .board-summary { flex-direction: column; }
+}

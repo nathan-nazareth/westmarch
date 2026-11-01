@@ -42,9 +42,17 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 - **Guide SPA**: ES modules under `public/js/guide/` (`core`, `home`, `pages`, `glossary`, `verse`, `dictionary`, `request`, `main`). Entry point `main.js`.
 - **Arena SPA**: ES modules under `public/js/arena/` (`core`, `search`, `roster`, `prefill`, `picker`, `tape`, `fight`, `history`, `main`). Entry point `main.js`.
+- **Night-shift board**: `public/nightshift.html` + `public/nightshift.js` — the live board for a parallel shift, at `/nightshift`.
 - **Styling**: `public/theme.css` holds the shared foundations (reset, type stacks, radius scale); `guide.css` and `style.css` hold each page's own palette.
 - **Portraits**: a generated SVG monogram when no image is dropped in `images/`.
 - **No inline handlers**: the Content-Security-Policy is strict (`script-src 'self'`), so no `onclick=` attributes and no `style=` attributes. Use delegated listeners (see `public/js/guide/main.js`) and CSS classes.
+
+### Content packs
+
+- **One file per contributor**: `src/content/packs/session-NN.ts` holds a `Pack` (see `src/content/packs/types.ts`). `src/content/packs/index.ts` merges them into the collections the app reads, so ten sessions can add content in parallel without ever touching the same file.
+- **Fields**: `places`, `placeRegions`, `placeDeep`, `placeAliases`, `characters`, `dictionary`, `articles`, `roster`, `aliases`, `females`, `relations`, `groups`, `canonDuels`, `loreChecks`.
+- **Merge order**: keyed collections let a later pack override an earlier one — that is how a session deepens an existing character's page rather than duplicating it.
+- The seed's fail-fast checks reject anything that does not resolve (a relation naming a fighter who does not exist, a place with no region, a canon duel naming an unknown slug).
 
 ## Workflows
 
@@ -75,8 +83,24 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 1. `bun run seed && bun run lore && bun run test && bun run guide:qa` — all four must be green before finishing any change.
 2. `bun run typecheck` — the TypeScript compiler must be clean.
-3. `bun run smoke` — drives the real app in headless Chrome (needs the server running: `bun start` in another shell). Checks every guide page, the spoiler gate, search, a full duel, and every portrait.
+3. `bun run smoke` — drives the real app in headless Chrome (needs the server running: `bun start` in another shell). Checks every guide page, the spoiler gate, search, a full duel, every portrait, and the night-shift board.
 4. For guide-content edits, also run `bun run guide:qa` (checks the auto-linker, book tags and contents-page regions across every Red Book page).
+
+### Running a Parallel Night Shift
+
+Ten sessions can add content at once without colliding, because each owns one
+pack file. See **`docs/NIGHT-SHIFT.md`** for the full runbook and the ten
+prompts.
+
+```bash
+bun run shift:start 8    # set the shift window and create the ten status files
+bun start                # serve the app
+# open http://localhost:3000/nightshift — the live board and countdown
+```
+
+Each session writes `data/nightshift/session-NN.json`; the board reads those
+files, so progress is visible without any polling. A session is "done" only
+when it says so and its checks pass — the board never assumes.
 
 ### Deploying to Vercel
 

@@ -9,6 +9,7 @@
 // depend on them, so change them deliberately.
 
 import { resolveFight, WEIGHTS } from "../domain/combat.js";
+import { join } from "node:path";
 import { normalize } from "../domain/species.js";
 import { scoreMatch } from "../domain/matcher.js";
 import { canonNote } from "../content/canon-duels.js";
@@ -18,6 +19,7 @@ import { relationsFor as relationsForRows, type RelationRow } from "../domain/re
 import { buildGlossary, searchGlossary, type GlossaryEntry } from "../domain/glossary.js";
 import { kindOf } from "../domain/gender.js";
 import { readVerseDocs } from "../domain/verse.js";
+import { shiftWindow, readNightShift } from "../domain/nightshift.js";
 import { deliverRequest, mailtoLink, type RequestPayload } from "../domain/request-mail.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
 import { portraitKeys, matchPortraitFile, IMG_MIME } from "../portrait.js";
@@ -202,6 +204,25 @@ export function createRouter(platform: Platform) {
                       JOIN characters l ON l.id = f.loser_id
                       ORDER BY f.id DESC LIMIT 8`).all();
       return json(rows);
+    }
+
+    if (path === "/api/fights") {
+      if (!platform.writable) return json([]); // history is client-side on serverless
+      const rows = q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
+                      FROM fights f
+                      JOIN characters w ON w.id = f.winner_id
+                      JOIN characters l ON l.id = f.loser_id
+                      ORDER BY f.id DESC LIMIT 8`).all();
+      return json(rows);
+    }
+
+    if (path === "/api/nightshift") {
+      // Read the shift window and all session reports from data/nightshift/.
+      // verseDirs points at the data/ directory the platform can see.
+      const dataDir = platform.verseDirs[0] ?? ".";
+      const window = shiftWindow(dataDir);
+      const shift = readNightShift(join(dataDir, "nightshift"), window);
+      return json(shift, 200, { "cache-control": "public, max-age=5" });
     }
 
     if (path === "/api/stats") {

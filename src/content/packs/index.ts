@@ -1,0 +1,63 @@
+// ─── Night-shift packs — the merge point ──────────────────────────────────
+// Ten sessions fill in one file each (session-01.ts … session-10.ts); this
+// module merges them into the collections the rest of the app reads. Because
+// every session owns a private file, ten parallel agents never collide.
+//
+// The merge is deliberately shallow and additive: later packs override
+// earlier ones for keyed collections, so a session may deepen an existing
+// character (characters) as well as add new ones.
+import type { Pack } from "./types.js";
+
+import { pack as s01 } from "./session-01.js";
+import { pack as s02 } from "./session-02.js";
+import { pack as s03 } from "./session-03.js";
+import { pack as s04 } from "./session-04.js";
+import { pack as s05 } from "./session-05.js";
+import { pack as s06 } from "./session-06.js";
+import { pack as s07 } from "./session-07.js";
+import { pack as s08 } from "./session-08.js";
+import { pack as s09 } from "./session-09.js";
+import { pack as s10 } from "./session-10.js";
+
+export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10];
+
+const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>
+  PACKS.flatMap((p) => pick(p) ?? []);
+
+const keyed = <K extends string, V>(pick: (p: Pack) => Record<K, V> | undefined): Record<K, V> =>
+  Object.assign({} as Record<K, V>, ...PACKS.map((p) => pick(p) ?? {}));
+
+export const PACK_ROSTER = list((p) => p.roster);
+export const PACK_PLACES = list((p) => p.places);
+export const PACK_PLACE_REGIONS = keyed((p) => p.placeRegions);
+export const PACK_PLACE_DEEP = keyed((p) => p.placeDeep);
+export const PACK_PLACE_ALIASES = keyed((p) => p.placeAliases);
+export const PACK_CHARACTERS = keyed((p) => p.characters);
+export const PACK_DICTIONARY = list((p) => p.dictionary);
+export const PACK_ARTICLES = list((p) => p.articles);
+export const PACK_ALIASES = keyed((p) => p.aliases);
+export const PACK_FEMALES = list((p) => p.females);
+export const PACK_RELATIONS = list((p) => p.relations);
+export const PACK_GROUPS = list((p) => p.groups);
+export const PACK_CANON_DUELS = keyed((p) => p.canonDuels);
+export const PACK_LORE_CHECKS = list((p) => p.loreChecks);
+
+/** How much each pack has actually contributed — for the night-shift board. */
+export const PACK_SIZES = PACKS.map((p) => ({
+  id: p.id,
+  title: p.title,
+  scope: p.scope,
+  counts: {
+    places: p.places?.length ?? 0,
+    characters: Object.keys(p.characters ?? {}).length,
+    dictionary: p.dictionary?.length ?? 0,
+    articles: p.articles?.length ?? 0,
+    roster: p.roster?.length ?? 0,
+    relations: p.relations?.length ?? 0,
+    groups: p.groups?.length ?? 0,
+    canonDuels: Object.keys(p.canonDuels ?? {}).length,
+    loreChecks: p.loreChecks?.length ?? 0,
+    aliases: Object.keys(p.aliases ?? {}).length,
+    females: p.females?.length ?? 0,
+  },
+}));

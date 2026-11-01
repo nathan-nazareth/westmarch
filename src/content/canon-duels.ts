@@ -4,9 +4,11 @@
 // Conservative phrasing — no invented quotes. Where the chronicle's power
 // order differs from the book's outcome, the note says so honestly.
 
+import { PACK_CANON_DUELS } from "./packs/index.js";
+
 export interface CanonDuel { note: string; src: "h" | "l" | "s" }
 
-export const CANON_DUELS: Record<string, CanonDuel> = {
+const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "gandalf|durins-bane": {
     note: "Gandalf broke the Bridge of Khazad-dûm, and the Balrog's whip dragged him down with it. On the peak of Zirakzigil he threw the Balrog down in its ruin — then died of the winning, and came back.",
     src: "l",
@@ -132,6 +134,9 @@ export const CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
 };
+
+/** The canon-duel map: the hand-written notes plus the night-shift packs'. */
+export const CANON_DUELS: Record<string, CanonDuel> = { ...BASE_CANON_DUELS, ...PACK_CANON_DUELS };
 
 /** The book-attested note for a pairing, if the books record one.
  *  Order-independent both ways: keys are normalized to "a|b" (sorted) at

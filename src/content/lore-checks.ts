@@ -4,10 +4,12 @@
 // ">"  — the named fighter must win.
 // "~"  — near-equal (within 1.5 power): either may win the deterministic
 //        roll, reflecting mutual-destruction duels or contested rankings.
+import { PACK_LORE_CHECKS } from "./packs/index.js";
+
 export type LoreKind = ">" | "~";
 export type LoreCheck = [string, string, LoreKind, string];
 
-export const LORE_CHECKS: LoreCheck[] = [
+const BASE_LORE_CHECKS: LoreCheck[] = [
   // ── Powers & Maiar ──
   ["morgoth", "sauron", ">", "The first Dark Lord outmatches the second"],
   ["morgoth", "fingolfin", ">", "Fingolfin wounded him but fell"],
@@ -83,3 +85,6 @@ export const LORE_CHECKS: LoreCheck[] = [
   ["shadowfax", "bill-the-pony", ">", "Chief of the Mearas"],
   ["bergil", "bill-the-pony", "~", "The boy and the pony — a comedy bout"],
 ];
+
+/** The canon contract: the hand-written checks plus the night-shift packs'. */
+export const LORE_CHECKS: LoreCheck[] = [...BASE_LORE_CHECKS, ...PACK_LORE_CHECKS];

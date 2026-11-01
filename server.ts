@@ -108,6 +108,7 @@ Bun.serve({
       // The Red Book is the front door; the arena lives one door down.
       if (path === "/") return secure(new Response(Bun.file(join(PUBLIC, "guide.html"))));
       if (path === "/arena" || path === "/arena/") return secure(new Response(Bun.file(join(PUBLIC, "arena.html"))));
+      if (path === "/nightshift" || path === "/nightshift/") return secure(new Response(Bun.file(join(PUBLIC, "nightshift.html"))));
 
       const file = join(PUBLIC, path);
       if (file.startsWith(PUBLIC) && existsSync(file)) return secure(new Response(Bun.file(file)));

@@ -3,7 +3,9 @@
 // Combined with the roster's own aliases at seed time. Search is
 // case/accent/space-insensitive and fuzzy-tolerant.
 
-export const EXTRA_ALIASES: Record<string, string> = {
+import { PACK_ALIASES } from "./packs/index.js";
+
+const BASE_ALIASES: Record<string, string> = {
   // Valar & spirits
   "este": "este the gentle,este the healer,the gentle,healer of hurts,wife of irmo",
   "vana": "the ever young,ever young,vana the ever young,queen of flowers",
@@ -261,3 +263,6 @@ export const EXTRA_ALIASES: Record<string, string> = {
   "great-huorn": "huorn,the great huorn,huorn of fangorn,half tree half ent",
   "old-man-willow": "old willow,the willow,spirit of the old forest,willow of the withywindle",
 };
+
+/** Search aliases for every warrior: the hand-written set plus the packs'. */
+export const EXTRA_ALIASES: Record<string, string> = { ...BASE_ALIASES, ...PACK_ALIASES };

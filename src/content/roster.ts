@@ -5,6 +5,8 @@
 //
 // Stats 1–100. Ages are best canon estimates (approximate where unknown).
 
+import { PACK_ROSTER } from "./packs/index.js";
+
 type Row =
   | [string, string, string, string, number, number, number, number, number, number, string]
   | [string, string, string, string, number, number, number, number, number, number, string, [number, string]];
@@ -304,8 +306,11 @@ const ENTS: Row[] = [
   ["Old Man Willow", "", "Huorn", "the Old Forest", 74, 79, 53, 21, 83, 9000, "A grey thirsty spirit with a heart of rotten wood."],
 ];
 
-export const ROSTER: Row[] = [
+export const BASE_ROSTER: Row[] = [
   ...VALAR, ...MAIAR, ...UNDEAD, ...ELF_FIRST, ...ELF_LATE, ...MEN_FIRST,
   ...MEN_NUMENOR, ...MEN_THIRD, ...HOBBITS, ...DWARVES, ...ORCS, ...TROLLS,
   ...DRAGONS, ...BEASTS, ...ENTS,
 ];
+
+/** The roster as shipped: the hand-written rows plus any night-shift packs. */
+export const ROSTER: Row[] = [...BASE_ROSTER, ...PACK_ROSTER];

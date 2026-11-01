@@ -116,6 +116,21 @@ public/theme.css  shared foundations: reset, type stacks, radius scale
 Both servers — the local Bun one and the Vercel function — are thin adapters
 over the same router in `src/api/router.ts`, so a route is written once.
 
+### Adding content in parallel
+
+Ten sessions can add content at once without colliding: each owns one file in
+`src/content/packs/`, and `src/content/packs/index.ts` merges them into the
+collections the app reads.
+
+```bash
+bun run shift:start 8   # start an 8-hour shift: sets the window, creates the ten status files
+bun start               # serve the app
+```
+
+Open **http://localhost:3000/nightshift** — the live board shows the
+countdown and each session's progress. The runbook with the ten prompts is in
+[`docs/NIGHT-SHIFT.md`](docs/NIGHT-SHIFT.md).
+
 ## API
 
 | Route | Description |

@@ -8,7 +8,10 @@ import { MEN_FIRST_AGE } from "./men-first-age.js";
 import { MEN_THIRD_AGE } from "./men-third-age.js";
 import { HOBBITS_DWARVES } from "./hobbits-dwarves.js";
 import { CREATURES } from "./creatures.js";
+import { PACK_CHARACTERS } from "../packs/index.js";
 
 export const GUIDE: Record<string, [string, string, string]> = {
   ...POWERS, ...ELVES, ...MEN_FIRST_AGE, ...MEN_THIRD_AGE, ...HOBBITS_DWARVES, ...CREATURES,
+  // Night-shift packs may add new pages or deepen existing ones.
+  ...PACK_CHARACTERS,
 };

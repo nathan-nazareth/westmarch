@@ -1,5 +1,7 @@
 // ─── Guide: place endings & fates (spoiler-gated) ───────────────────────────
-export const DEEP_PLACES: Record<string, string> = {
+import { PACK_PLACE_DEEP } from "../packs/index.js";
+
+const BASE_DEEP_PLACES: Record<string, string> = {
   "valinor": "It endures beyond the world's edge, road of the Elves and barred to mortals — with a bare handful of exceptions the gods granted: Eärendil, Tuor, and at the last a wounded Ring-bearer and his devoted friend.",
   "tirion": "Slowly emptied as the ages passed, its people leaving for Middle-earth or exile; Finarfin's remnant keeps it still, a city of white walls waiting for the end of days.",
   "alqualonde": "The haven of the swan-ships never forgot the Kinslaying; Olwë's people mourned their dead through all the ages after, and the swords of the Noldor carried that grief back to them in the end.",
@@ -80,3 +82,6 @@ export const DEEP_PLACES: Record<string, string> = {
   "rhun": "The empty east received the King's messengers in the Fourth Age and gave back silence and treaties; the Blue Wizards' work there, if any, is untold.",
   "forodwaith": "The icy waste keeps its secrets; nothing in the tales goes there and comes back except weather.",
 };
+
+/** The endings behind the lamp: the hand-written set plus the packs'. */
+export const DEEP_PLACES: Record<string, string> = { ...BASE_DEEP_PLACES, ...PACK_PLACE_DEEP };

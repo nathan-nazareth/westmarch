@@ -18,6 +18,7 @@
     "start": "bun server.ts",
     "dev": "bun --watch server.ts",
     "smoke": "node scripts/smoke-test.mjs",
+    "shift:start": "node scripts/shift-start.mjs",
     "typecheck": "tsc --noEmit",
     "verify": "bun run seed && bun run lore && bun run test && bun run guide:qa"
   },

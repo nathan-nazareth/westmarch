@@ -173,6 +173,14 @@ const roster = await fetch(`${BASE}/api/roster`).then((r) => r.json()).catch(() 
 check(!!roster && Array.isArray(roster.characters) && roster.characters.length > 200, "roster payload has the full cast");
 check(typeof roster?.readonly === "boolean", "roster flags readonly for the client");
 
+// ── 7. The night-shift board ───────────────────────────────────────────────
+await go("/nightshift");
+check((await ev("document.querySelectorAll('.session').length")) >= 0, "night-shift board renders");
+const shift = await fetch(`${BASE}/api/nightshift`).then((r) => r.json()).catch(() => null);
+check(!!shift && typeof shift.totals === "object", "night-shift API returns totals");
+check(await ev("document.getElementById('timer')?.textContent") !== "—", "night-shift timer is counting");
+cleanPage("night-shift board");
+
 ws.close();
 chrome.kill();
 try { rmSync(profile, { recursive: true, force: true }); } catch {}

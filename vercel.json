@@ -6,7 +6,8 @@
     { "source": "/arena", "destination": "/arena.html" },
     { "source": "/api/:path*", "destination": "/api/[...path]" },
     { "source": "/guide", "destination": "/guide.html" },
-    { "source": "/guide/:path*", "destination": "/guide.html" }
+    { "source": "/guide/:path*", "destination": "/guide.html" },
+    { "source": "/nightshift", "destination": "/nightshift.html" }
   ],
   "headers": [
     {

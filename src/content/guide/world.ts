@@ -2,7 +2,9 @@
 
 // [viewer, other, relation, note?] — read as "other is viewer's {relation}".
 // Reverse relations are derived automatically (father ↔ child, slayer ↔ slain-by…).
-export const RELATIONS: [string, string, string, string?][] = [
+import { PACK_RELATIONS, PACK_GROUPS, PACK_PLACES, PACK_PLACE_REGIONS, PACK_PLACE_ALIASES, PACK_ARTICLES } from "../packs/index.js";
+
+const BASE_RELATIONS: [string, string, string, string?][] = [
   // House of Finwë
   ["feanor", "finwe", "father"],
   ["fingolfin", "finwe", "father"],
@@ -167,13 +169,13 @@ export const RELATIONS: [string, string, string, string?][] = [
 ];
 
 // Groups whose members all become companions of one another.
-export const GROUPS: { name: string; members: string[] }[] = [
+const BASE_GROUPS: { name: string; members: string[] }[] = [
   { name: "The Fellowship of the Ring", members: ["frodo-baggins", "samwise-gamgee", "meriadoc-brandybuck", "peregrin-took", "gandalf", "aragorn", "boromir", "legolas", "gimli"] },
   { name: "Thorin and Company", members: ["thorin-oakenshield", "fili", "kili", "balin", "dwalin", "oin", "gloin", "dori", "nori", "ori", "bifur", "bofur", "bombur", "bilbo-baggins", "gandalf"] },
 ];
 
 // ─── Places ──
-export const PLACES: [string, string, string, string, string][] =
+const BASE_PLACES: [string, string, string, string, string][] =
   // [slug, name, type, books, description]
   [
     ["valinor", "Valinor", "the Blessed Realm", "s", "The home of the gods across the western sea — the Undying Lands. Elves can sail there; mortals who try just sail around the world and come back. Frodo goes there at the end, and it is not heaven, but it is close."],
@@ -259,7 +261,7 @@ export const PLACES: [string, string, string, string, string][] =
 
 // Editorial grouping for the contents page (region → place slugs).
 // Every place MUST appear here; seed throws if a slug is missing.
-export const PLACE_REGIONS: Record<string, string[]> = {
+const BASE_PLACE_REGIONS: Record<string, string[]> = {
   "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos"],
   "Beleriand — the Drowned West": [
     "helcaraxe", "angband", "thangorodrim", "beleriand", "doriath", "menegroth",
@@ -288,7 +290,7 @@ export const PLACE_REGIONS: Record<string, string[]> = {
 // Extra LINK phrases for places whose common names differ from their display
 // name. Only unambiguous names belong here — these appear constantly in prose
 // and deserve to link ("Balin ruled Moria…", "the Dark Tower", "Orodruin").
-export const PLACE_LINK_ALIASES: Record<string, string[]> = {
+const BASE_PLACE_LINK_ALIASES: Record<string, string[]> = {
   "khazad-dum": ["Moria", "Khazad-dûm"],
   "erebor": ["the Lonely Mountain"],
   "rivendell": ["Imladris"],
@@ -306,7 +308,7 @@ export const PLACE_LINK_ALIASES: Record<string, string[]> = {
 };
 
 // ─── Articles ──
-export const ARTICLES: { slug: string; title: string; kicker?: string; body: string }[] = [
+const BASE_ARTICLES: { slug: string; title: string; kicker?: string; body: string }[] = [
   {
     slug: "start-here",
     title: "Start Here: Which Tolkien Book First?",
@@ -404,3 +406,21 @@ Two things worth keeping straight. The One was not evil magic in itself — it w
 **Third Age** — the long watch of the Wizards and the Rings, ending with the War of the Ring.`,
   },
 ];
+
+/** Relations: the hand-written set plus the night-shift packs'. */
+export const RELATIONS: [string, string, string, string?][] = [...BASE_RELATIONS, ...PACK_RELATIONS];
+
+/** Companion groups: the hand-written set plus the packs'. */
+export const GROUPS: { name: string; members: string[] }[] = [...BASE_GROUPS, ...PACK_GROUPS];
+
+/** Places: the hand-written set plus the packs'. */
+export const PLACES: [string, string, string, string, string][] = [...BASE_PLACES, ...PACK_PLACES];
+
+/** Contents-page regions: the hand-written set plus the packs'. */
+export const PLACE_REGIONS: Record<string, string[]> = { ...BASE_PLACE_REGIONS, ...PACK_PLACE_REGIONS };
+
+/** Place link-aliases: the hand-written set plus the packs'. */
+export const PLACE_LINK_ALIASES: Record<string, string[]> = { ...BASE_PLACE_LINK_ALIASES, ...PACK_PLACE_ALIASES };
+
+/** Articles: the hand-written set plus the packs'. */
+export const ARTICLES: { slug: string; title: string; kicker?: string; body: string }[] = [...BASE_ARTICLES, ...PACK_ARTICLES];
