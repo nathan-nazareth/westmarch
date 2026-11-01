@@ -95,8 +95,10 @@ export function readNightShift(dir: string, window: { startedAt: string; endsAt:
     done: sessions.filter((s) => s.state === "done").length,
     blocked: sessions.filter((s) => s.state === "blocked").length,
     idle: sessions.filter((s) => s.state === "idle").length,
+    // Stale means "was working and has gone quiet" — a session that never
+    // started is idle, not stale.
     stale: sessions.filter((s) => {
-      if (s.state === "done") return false;
+      if (s.state === "done" || s.state === "idle") return false;
       const t = Date.parse(s.updatedAt);
       return !t || now - t > STALE_AFTER_MS;
     }).length,

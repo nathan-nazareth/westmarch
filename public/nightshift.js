@@ -29,8 +29,10 @@ function formatDuration(ms) {
 
 function renderSession(s) {
   const ageMs = s.updatedAt ? Date.now() - Date.parse(s.updatedAt) : null;
-  const stale = s.state !== "done" && s.updatedAt && (Date.now() - Date.parse(s.updatedAt) > 45 * 60 * 1000);
-  const pill = s.state === "idle" ? "" : `<span class="state ${s.state} ${stale ? "stale" : ""}">${s.state.toUpperCase()}</span>`;
+  // Stale means "was working and went quiet" — a session that never started
+  // is idle, not stale.
+  const stale = s.state !== "done" && s.state !== "idle" && s.updatedAt && (Date.now() - Date.parse(s.updatedAt) > 45 * 60 * 1000);
+  const pill = `<span class="state ${s.state} ${stale ? "stale" : ""}">${s.state.toUpperCase()}</span>`;
   const checks = s.checks && Object.keys(s.checks).length
     ? `<div class="session-checks">${Object.entries(s.checks).map(([k, v]) => `<span class="check"><span class="check-key">${esc(k)}</span> <span class="check-value">${esc(v)}</span></span>`).join("")}</div>`
     : "";
