@@ -448,3 +448,13 @@ Two griefs met under the trees: Bolg, who spent fifty years rebuilding his fathe
 Here the war-history sets a king's impatience against a counsellor's warning. Oropher of Greenwood would not wait upon Gil-galad's order at Dagorlad and fell with two-thirds of his host in the Dead Marshes; Erestor, chief counsellor of Rivendell, weighed the Ring's two courses at Elrond's Council. It mattered because counsel lost by four-tenths: mind 90 to 76 against weapon 79 to 70. What it revealed: the king who never waited struck first; the man who warned was never heard.
 
 ---
+
+## Chapter — 2026-11-01 (XXII)
+
+> **"Alatar (the Istari) vs Angrod (Noldor)"** — 2026-11-01 17:01 UTC
+
+*Editor's introduction:*
+
+The war-history turns east to its narrowest margin: one-tenth of a point, 77.8 to 77.7. Angrod, first of the Exiles to bring tidings to Menegroth, held Dorthonion's marches nearest Angband and burned in the Sudden Flame; Alatar, of the two Blue Wizards, passed into the East and no tale tells his end. It mattered because the deeper mind lost to the harder arm (86 to 80, then 83 to 72). What it revealed: the recorded prince outlasted the unrecorded wizard.
+
+---
