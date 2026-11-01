@@ -260,3 +260,23 @@ Here the anthology opens on the eldest of the Noldor: Finwë, first High King, s
 
 ---
 
+
+## Chapter — 2026-11-01 (III)
+
+> **"King of the Dead (Dunharrow) vs Halbarad (the Dúnedain)"** — 2026-11-01 00:02 UTC
+
+*Editor's introduction:*
+
+Here the anthology records night against night: the Shadow Host's king, terror honed through three ages, against the Dúnedain who read his own death at the Dark Door and walked in anyway. It mattered because terror was weighed and found its limit — fear cannot break a man who has accepted the price. The Dead King revealed the hollowness of the oath-breaker's only weapon; Halbarad revealed why the Grey Company followed: faith unbought, the standard undipped.
+
+---
+
+## Chapter — 2026-11-01 (IV)
+
+> **"Vána (Valinor) vs Galadriel (Lothlórien)"** — 2026-11-01 03:02 UTC
+
+*Editor's introduction:*
+
+Here the anthology sets its two lights of the Trees against each other: Vána, who wept over their murder and washed Ungoliant's defilement away, against Galadriel, born under that same light and its last keeper in exile. It mattered because the long defeat met the year turning — blade-quick grief against unhurried, unspent seasons. The bout revealed Galadriel unbowed at eight thousand years, and Vána's terrible gentleness: strength that turns strokes aside like wind through blossom.
+
+---
