@@ -419,3 +419,13 @@ Here wood met wind, and the war's two unthanked saviours crossed — the Wild Ma
 This war-history returns to its origin: at Alqualondë Olwë refused Fëanor the ships, and the Noldor paid. Fourteen thousand years on, he meets Eöl of Nan Elmoth, smith of Anglachel — the blade that drank Beleg's blood, and Túrin's. It mattered: the Teleri bore only light bows, yet Olwë's will (85 to 80) outlasted star-iron (86 to 68). The dark edge found no opening; refusal held, and the grandfather of the lady who knelt where grass flowered kept his shore.
 
 ---
+
+## Chapter — 2026-11-01 (XIX)
+
+> **"Estë (Valinor) vs Thingol (Doriath)"** — 2026-11-01 18:01 UTC
+
+*Editor's introduction:*
+
+The ledger's first dead level at its summit: ⚡84.8 apiece, strength and mind matched. Estë the Gentle, whose fountains in Irmo's gardens wash grief away, met Elwë Thingol of Doriath — who saw the Trees before the Sun and died in his own treasury for the Nauglamír. Melian, a Maia of those same gardens, had been his queen. It mattered because the king's quicker hand availed nothing. What it revealed: rest is the older thing; avarice had felled him before.
+
+---
