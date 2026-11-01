@@ -389,3 +389,13 @@ Here the anthology records its most ancient encounter: the Eldest, who was here 
 Two lines of Men the West forgot met here, and their ledger runs from a drowned island to a burning field. Herumor, a Black Númenórean who rose among the Haradrim and served Sauron's shadow, against Bard the Bowman of Dale, whose one black arrow brought Smaug down. It mattered because both lines fell in the last war — the South at the Pelennor, the North at Dale's own gates. The bout revealed that patience outlasts craft.
 
 ---
+
+## Chapter — 2026-11-01 (XVI)
+
+> **"Frodo Baggins (the Fellowship) vs Farmer Maggot (the Shire)"** — 2026-11-01 14:01 UTC
+
+*Editor’s introduction:*
+
+Here the anthology keeps its quietest page: the Ring-bearer and the mushroom farmer, both Shiremen. It mattered because the count was a hair’s breadth, ⚡55 against ⚡54.6: the farmer’s arm was the stronger thing, but the hobbit’s mind bore what no muscle could. What it revealed: strength is not the measure of what is carried. Maggot had shut his gate on a Black Rider; his dogs bayed now, and the wagon creaked away with the Ring still on.
+
+---
