@@ -239,3 +239,24 @@ Here the anthology records its quietest siege: the mightiest voice of the Noldor
 Here the anthology closes the month with its most terrible symmetry: the maker of the Three against the hoarder of Nargothrond, craft against appetite given scales. It mattered because Celebrimbor had watched Annatar lie for three centuries and knew this enemy's kin — and still the tail broke his guard. It revealed the smith's grace unbowed to the last, and the elder truth of Glaurung: that Morgoth's strength, made flesh, answers craft with fire.
 
 ---
+
+## Chapter — 2026-11-01
+
+> **"King of the Dead (Dunharrow) vs Castamir (Gondor)"** — 2026-10-31 22:41 UTC
+
+*Editor's introduction:*
+
+Here the anthology opens November with a trial of two broken faiths: the lord who forswore Isildur against the kinsman who seized Osgiliath and the crown. It mattered because each combatant was the other's mirror — a king crowned by betrayal facing a soldier bound three ages by one unpaid oath. The bout revealed Castamir as Gondor's cunning, mortal and fleet; the Dead King as its conscience, unhurried and terrible. Where the taxman's hand ruled, purpose held: mist outlasted blood.
+
+---
+
+## Chapter — 2026-11-01 (II)
+
+> **"Finwë (Noldor) vs Scatha (Grey Mountains)"** — 2026-11-01 01:01 UTC
+
+*Editor's introduction:*
+
+Here the anthology opens on the eldest of the Noldor: Finwë, first High King, slain at Formenos' doors by Melkor's own hand, against Scatha, the long-worm of the Grey Mountains whose hoard Fram would win by the sword. It mattered because the scales came level to the decimal, ⚡78.4 apiece, and the bout was settled in the mind alone: the king had heard Melkor's lies unblinking, and appetite is no mind. The king stood; the worm broke first.
+
+---
+
