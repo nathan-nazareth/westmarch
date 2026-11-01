@@ -280,3 +280,83 @@ Here the anthology records night against night: the Shadow Host's king, terror h
 Here the anthology sets its two lights of the Trees against each other: Vána, who wept over their murder and washed Ungoliant's defilement away, against Galadriel, born under that same light and its last keeper in exile. It mattered because the long defeat met the year turning — blade-quick grief against unhurried, unspent seasons. The bout revealed Galadriel unbowed at eight thousand years, and Vána's terrible gentleness: strength that turns strokes aside like wind through blossom.
 
 ---
+
+
+## Chapter — 2026-11-01 (V)
+
+> **"Elladan (Rivendell) vs Dori (Erebor)"** — 2026-11-01 02:01 UTC
+
+*Editor's introduction:*
+
+Every war-book keeps a page for the bout the ledger called wrong. On parchment the son of Elrond led at every measure — blade, foot, arm — yet the hours had worn him to three-quarters vigour, while two hundred years sat on the flautist as a mountain's iron. Here the chronicle learned that among the Firstborn, millennia are a youth; among Durin's folk, a prime. The last blow fell — then a hand raised the fallen. Endurance, and decency, carried the day.
+
+---
+
+## Chapter — 2026-11-01 (VI)
+
+> **"Gorbag (Minas Morgul) vs Watcher in the Water (Moria)"** — 2026-10-31 20:38 UTC
+
+*Editor's introduction:*
+
+Every war-book needs its marginal horror, and here is ours: the dead city's last captain against the thing beneath the West-gate that took Óin of Balin's folk, and that Gandalf named older and fouler than orcs. It mattered because cunning was weighed against waiting — six thousand years of still water — and cunning drowned. Gorbag revealed the limits of the orc's trade; the Watcher revealed that the deep keeps its own ledger. The lake, at least, kept the loot.
+
+---
+
+## Chapter — 2026-11-01 (VII)
+
+> **"Beren (House of Bëor) vs Anárion (Númenor)"** — 2026-11-01 05:01 UTC
+
+*Editor's introduction:*
+
+Every war-history keeps a page for the bout decided by a tenth of a point; here is ours. ⚡80.5 against ⚡80.4, Gondor's finest soldier against Dorthonion's outlaw — and discipline itself on the lists. It mattered because Anárion's siege-honed craft was the finer thing, and discipline could not answer a man whom death had already given back. The bout revealed the king unbowed; and Beren proved that a mortal will, once sung back from Mandos, cannot be commanded to fall.
+
+---
+
+## Chapter — 2026-11-01 (VIII)
+
+> **"Lúthien (Doriath) vs Boromir (the Fellowship)"** — 2026-11-01 06:01 UTC
+
+*Editor's introduction:*
+
+Here the anthology sets song against steel: the horn of Gondor against the voice that stilled Morgoth's throne — and the ledger dead-level at ⚡74.4. It mattered because the age's finest mortal soldiery met power older than Númenor, and the horn-call died half-blown. The bout revealed Boromir unbowed even in sleep, still dreaming of Minas Tirith; and Lúthien revealed the anthology's strangest truth, that the mightiest weapon in Middle-earth is mercy.
+
+---
+
+## Chapter — 2026-11-01 (IX)
+
+> **"Ulfang the Black (the Easterlings) vs Gollum (the Anduin)"** — 2026-11-01 07:02 UTC
+
+*Editor's introduction:*
+
+Every war-book keeps a page for treachery, and here the anthology sets its two traitors face to face: he who sold the Nirnaeth to Morgoth's gold, against the creature who strangled his kinsman for a 'birthday-present.' It mattered because betrayal met its own lineage — five hundred years of cunning against a war-lord's iron. Gollum revealed the limits of the sneak's trade; Ulfang revealed why Angband paid him: strength bought, and a black grip that never loosened.
+
+---
+## Chapter — 2026-11-01 (X)
+
+> **"Fingon (Noldor) vs Celebrimbor (Eregion)"** — 2026-11-01 08:01 UTC
+
+*Editor's introduction:*
+
+Here the anthology turns to kin: two of Finwë's house, the rescuer of Maedhros and the forger of the Three, set at a hair's breadth, ⚡84.5 against ⚡84.2. It mattered because the house that feuded through the First Age met itself sword to sword, and the hand of reconciliation proved the quicker blade. The bout revealed Fingon's footing, earned beneath Thangorodrim where no road ran; and Celebrimbor unbowed before his hour — arrows were waiting for them both.
+
+---
+
+## Chapter — 2026-11-01 (XI)
+
+> **"Ossë (Valinor) vs Beleg (Doriath)"** — 2026-11-01 09:01 UTC
+
+*Editor's introduction:*
+
+Every war-history keeps a page for the elements at war, and here the sea took the field against the deep woods: Ossë, storm-Maia of Ulmo, against Beleg Cúthalion, Doriath's Strongbow. It mattered because the First Age's finest archer met power older than Beleriand itself, and craft could not outlast weather. Strongbow revealed a soldier complete, falling with an arrow drawn; Ossë revealed the tide's patient arithmetic. No storm was ever fated to end him — but no elf outlasts the sea.
+
+---
+
+## Chapter — 2026-11-01 (XII)
+
+> **"Angbor (Gondor) vs Shagrat (Cirith Ungol)"** — 2026-11-01 04:01 UTC
+
+*Editor's introduction:*
+
+Every war-history keeps a page for the irony of the steadfast captain: Angbor of Lamedon, whose men did not break when the Dead came, set against the Eye's servant out of the high pass. It mattered because the ledger was near-even — ⚡67.6 against ⚡67.9 — and the Man led on mind, holding the high ground first. The bout revealed courage's limit and the Eye's trade: the blade came down, and the tower kept its trinkets.
+
+---
