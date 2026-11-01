@@ -438,3 +438,13 @@ The ledger's first dead level at its summit: ⚡84.8 apiece, strength and mind m
 Two griefs met under the trees: Bolg, who spent fifty years rebuilding his father's orcs and one morning spending them all at the Five Armies, against Bregalad the hasty Ent, who came out alone for the rowans the axes had taken. It mattered because grief wore both shapes. The verdict revealed haste turned inside out — mind 76 to 43, agility 71 to 55: the Ent was deepest and slowest, and the black blade found the heartwood.
 
 ---
+
+## Chapter — 2026-11-01 (XXI)
+
+> **"Oropher (Mirkwood) vs Erestor (Rivendell)"** — 2026-11-01 21:01 UTC
+
+*Editor's introduction:*
+
+Here the war-history sets a king's impatience against a counsellor's warning. Oropher of Greenwood would not wait upon Gil-galad's order at Dagorlad and fell with two-thirds of his host in the Dead Marshes; Erestor, chief counsellor of Rivendell, weighed the Ring's two courses at Elrond's Council. It mattered because counsel lost by four-tenths: mind 90 to 76 against weapon 79 to 70. What it revealed: the king who never waited struck first; the man who warned was never heard.
+
+---
