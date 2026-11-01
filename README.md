@@ -52,8 +52,8 @@ placeholder. Any fighter's slug shows in the URL of their portrait
 
 Westmarch is an **unofficial, non-commercial fan project**. It is not
 affiliated with, endorsed by, or connected to the Tolkien Estate, Middle-earth
-Enterprises, or any rights holder. Only use artwork you created, own, or have
-permission to use.
+Enterprises, or any rights holder. All original artwork belongs to the site
+author. Only use artwork you created, own, or have permission to use.
 
 ## How the winner is decided
 
