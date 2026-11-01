@@ -399,3 +399,13 @@ Two lines of Men the West forgot met here, and their ledger runs from a drowned 
 Here the anthology keeps its quietest page: the Ring-bearer and the mushroom farmer, both Shiremen. It mattered because the count was a hair’s breadth, ⚡55 against ⚡54.6: the farmer’s arm was the stronger thing, but the hobbit’s mind bore what no muscle could. What it revealed: strength is not the measure of what is carried. Maggot had shut his gate on a Black Rider; his dogs bayed now, and the cart creaked away with the Ring still on.
 
 ---
+
+## Chapter — 2026-11-01 (XVII)
+
+> **"Ghân-buri-Ghân (Drúadan Forest) vs Landroval (the North)"** — 2026-11-01 16:01 UTC
+
+*Editor's introduction:*
+
+Here wood met wind, and the war's two unthanked saviours crossed — the Wild Man who led the Rohirrim by the lost road of the Stonewain Valley to the Pelennor, and Landroval, Gwaihir's elder kin, who dove at the Morannon. It mattered because both fought for no crown's pay. The thrown stone clipped a feather; wings (92 to 70) ended the argument. Both were revealed unbowed — wild men are wise, and eagles are old.
+
+---
