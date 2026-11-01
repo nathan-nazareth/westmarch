@@ -1,9 +1,9 @@
 // ─── Repower helper ──────────────────────────────────────────────────────────
 // Suggest stat values that hit a target power for a fighter.
 // Usage: bun scripts/repower.ts <slug> <targetPower>
-import { ROSTER } from "../src/roster.js";
-import { SPECIES, slugify, type Vigor } from "../src/species.js";
-import { powerScore, ageEffect, rawScore } from "../src/combat.js";
+import { ROSTER } from "../src/content/roster.js";
+import { SPECIES, slugify, type Vigor } from "../src/domain/species.js";
+import { powerScore, ageEffect, rawScore } from "../src/domain/combat.js";
 
 const [slugArg, targetArg] = process.argv.slice(2);
 if (!slugArg || !targetArg) {

@@ -15,11 +15,11 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROSTER } from "../src/roster.js";
-import { SPECIES, slugify } from "../src/species.js";
-import { powerScore, resolveFight } from "../src/combat.js";
-import { LORE_CHECKS } from "../src/lore-checks.js";
-import type { Vigor } from "../src/species.js";
+import { ROSTER } from "../src/content/roster.js";
+import { SPECIES, slugify } from "../src/domain/species.js";
+import { powerScore, resolveFight } from "../src/domain/combat.js";
+import { LORE_CHECKS } from "../src/content/lore-checks.js";
+import type { Vigor } from "../src/domain/species.js";
 
 const ROOT = join(import.meta.dir, "..");
 const DATA = join(ROOT, "data");
@@ -108,7 +108,7 @@ interface SweepResult {
   contradictions: string[];
 }
 
-function sweep(sampleSize: number): SweepResult {
+function sweep(sampleSize: number, sweepSeed = 0): SweepResult {
   const F = fighters();
   const list = [...F.values()];
   const EXP = expectations(F);
@@ -130,7 +130,9 @@ function sweep(sampleSize: number): SweepResult {
     }
   }
   // Random duels — the long-run random matching the watchdog exists for.
-  let seed = 0x2f6e2b1 ^ (sampleSize * 2654435761);
+  // The seed varies per sweep, so successive sweeps explore NEW pairings
+  // instead of replaying the same random walk 45 times.
+  let seed = (0x2f6e2b1 ^ (sampleSize * 2654435761) ^ (sweepSeed * 0x9e3779b1)) >>> 0;
   const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 0x100000000; };
   for (let i = 0; i < sampleSize; i++) {
     const a = list[Math.floor(rnd() * list.length)];
@@ -150,7 +152,10 @@ function sweep(sampleSize: number): SweepResult {
 // ── Child mode: one sweep, JSON to stdout ──────────────────────────────────
 const args = process.argv.slice(2);
 if (args[0] === "--sweep" || args[0] === "--quick") {
-  const r = sweep(Number(args[1] ?? 5000));
+  // --seed N lets the caller drive a distinct random walk per sweep.
+  const seedIdx = args.indexOf("--seed");
+  const sweepSeed = seedIdx >= 0 ? Number(args[seedIdx + 1] ?? 0) : 0;
+  const r = sweep(Number(args[1] ?? 5000), sweepSeed);
   if (args[0] === "--sweep") {
     console.log(JSON.stringify(r));
   } else {
@@ -186,7 +191,7 @@ let sweeps = 0, totalDuels = 0, totalFails = 0, sweepN = 0;
 while (Date.now() < deadline) {
   sweepN++;
   const t0 = Date.now();
-  const child = spawnSync("bun", [import.meta.path.replace(process.cwd() + "/", ""), "--sweep", "3000"], {
+  const child = spawnSync("bun", [import.meta.path, "--sweep", "3000", "--seed", String(sweepN)], {
     cwd: ROOT, encoding: "utf8",
   });
   const r: SweepResult | null = (() => {

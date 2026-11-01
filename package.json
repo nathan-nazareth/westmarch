@@ -12,6 +12,8 @@
     "test": "bun src/tools/test.ts",
     "balance": "bun src/tools/balance.ts",
     "watchdog": "bun scripts/duel-watchdog.ts",
+    "arena": "bun scripts/arena-duels.ts",
+    "audit": "bun scripts/audit-duels.ts",
     "guide:qa": "bun src/tools/guide-qa.ts",
     "drift": "bun scripts/roster-drift.ts",
     "repower": "bun scripts/repower.ts",
