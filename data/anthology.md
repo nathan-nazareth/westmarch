@@ -409,3 +409,13 @@ Here the anthology keeps its quietest page: the Ring-bearer and the mushroom far
 Here wood met wind, and the war's two unthanked saviours crossed — the Wild Man who led the Rohirrim by the lost road of the Stonewain Valley to the Pelennor, and Landroval, Gwaihir's elder kin, who dove at the Morannon. It mattered because both fought for no crown's pay. The thrown stone clipped a feather; wings (92 to 70) ended the argument. Both were revealed unbowed — wild men are wise, and eagles are old.
 
 ---
+
+## Chapter — 2026-11-01 (XVIII)
+
+> **"Eöl (Nan Elmoth) vs Olwë (Alqualondë)"** — 2026-11-01 12:03 UTC
+
+*Editor's introduction:*
+
+This war-history returns to its origin: at Alqualondë Olwë refused Fëanor the ships, and the Noldor paid. Fourteen thousand years on, he meets Eöl of Nan Elmoth, smith of Anglachel — the blade that drank Beleg's blood, and Túrin's. It mattered: the Teleri bore only light bows, yet Olwë's will (85 to 80) outlasted star-iron (86 to 68). The dark edge found no opening; refusal held, and the grandfather of the lady who knelt where grass flowered kept his shore.
+
+---
