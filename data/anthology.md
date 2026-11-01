@@ -360,3 +360,32 @@ Every war-history keeps a page for the elements at war, and here the sea took th
 Every war-history keeps a page for the irony of the steadfast captain: Angbor of Lamedon, whose men did not break when the Dead came, set against the Eye's servant out of the high pass. It mattered because the ledger was near-even — ⚡67.6 against ⚡67.9 — and the Man led on mind, holding the high ground first. The bout revealed courage's limit and the Eye's trade: the blade came down, and the tower kept its trinkets.
 
 ---
+## Chapter — 2026-11-01 (XIII)
+
+> **"Durin the Deathless (Khazad-dûm) vs Dáin Ironfoot (Erebor)"** — 2026-11-01 11:01 UTC
+
+*Editor's introduction:*
+
+Every war-history keeps a page for the founder who falls to his heir. Durin the Deathless, eldest of the Seven Fathers, met Dáin Ironfoot of that same line, who paid Azog a head-price at thirty-two. The bout mattered because lineage itself took the field: Durin's mind held the deeper lore, but his span was nearly spent, and Dáin's axe was the finer thing. The founder fell in his own halls, his own line standing over him.
+
+---
+
+## Chapter — 2026-11-01 (XIV)
+
+> **"Tom (the Wild Wood) vs Fell Beast (Mordor)"** — 2026-11-01 10:01 UTC
+
+*Editor's introduction:*
+
+Here the anthology records its most ancient encounter: the Eldest, who was here before the river and the trees, against the last fell beast of Mordor. It mattered because power was not the question — the beast had the swifter wing — but authority. Tom's song, older than any Ring's dominion, turned the hunt to lullaby. The bout revealed the fell beast as a shadow with teeth, and Tom as the ground no shadow can hold: the beast slept, and the master of the Wild Wood danced homeward.
+
+---
+
+## Chapter — 2026-11-01 (XV)
+
+> **"Herumor (Harad) vs Bard the Bowman (Dale)"** — 2026-11-01 13:01 UTC
+
+*Editor's introduction:*
+
+Two lines of Men the West forgot met here, and their ledger runs from a drowned island to a burning field. Herumor, a Black Númenórean who rose among the Haradrim and served Sauron's shadow, against Bard the Bowman of Dale, whose one black arrow brought Smaug down. It mattered because both lines fell in the last war — the South at the Pelennor, the North at Dale's own gates. The bout revealed that patience outlasts craft.
+
+---
