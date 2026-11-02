@@ -546,3 +546,13 @@ The war-history sets the North's greatest wing against what waits before the Wes
 *Editor's introduction:*
 
 Every war-history keeps a page for the two who went east together and neither returned. The Blue Wizards, Alatar and Pallando, came separately to Angrod of Dorthonion; Pallando, named Rómestámo, the east-helper, stood where his companion had stood, and the deeper mind (88 to 80) again lost to the surer sword-arm (83 to 70). What it revealed: the prince who watched Angband dwelt in the tale, the wizard in the silence.
+
+---
+
+## Chapter — 2026-11-02 (VIII)
+
+> **"Forlong (Gondor) vs Frodo Baggins (the Fellowship)"** — 2026-11-02 07:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Lossarnach's lord against the Ring-bearer. Forlong the Fat answered the call — huge of girth, bearing a heavy spear — and the City hailed him: 'True heart, true friend.' Frodo bore the Ring to the Sammath Naur, mithril coat beneath a stained jacket. It mattered that Forlong's strength (82 to 40) overcame the keener mind (88 to 70) and kinder years (96% to 76%). What it revealed: the spear that saved the City was his last.
