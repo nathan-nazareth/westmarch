@@ -1,10 +1,6 @@
+# Place Chronicles — Westmarch
+
 One atmospheric portrait per run, books-only canon. Places drawn at random from `src/places.ts` until all 79 are covered (see `data/place-samples.json`).
-
-## Isengard
-
-*2026-11-02T17:32:34Z*
-
-Isengard — the ringed valley at the southern end of the Misty Mountains, walled by stone and guarded by the tower of Orthanc, carved by the Men of Gondor in the Second Age and sealed with a seeing-stone. For long ages it kept its watch until the Wizard Curunír (Saruman) was given its wardenship in TA 2759. He dwelt there, studied the palantír, and fell under Sauron's eye; the gardens of his early keeping became a forge of war. Forests were felled, the land scored with pits, and the valley bred the Uruk-hai. In the War of the Ring, Treebeard roused the Ents of Fangorn; they came with water and wrath, breaking the dam, drowning the pits, levelling the walls. Orthanc alone stood, its dark stone impervious even to Entish fury. Saruman was cast down from its summit by Gandalf; Gríma died at its foot. After the King's return, the valley was given to the Ents, who made it a garden once more, and the palantír was returned to the White Tower.
 
 ## Rhûn
 
@@ -22,6 +18,462 @@ Angband — the Iron Hells, delved beneath the Iron Mountains in the eldest ages
 
 *2026-10-28T15:03:00Z*
 
+Minas Morgul — the Tower of Sorcery, once Minas Ithil, the sister-city of Minas Tirith raised by Isildur upon the Ephel Dúath to guard the passes into Mordor. For a thousand years it shone white in the valley of the Morgulduin, a watchtower of the Dúnedain against the shadows stirring beyond the mountains. Then came the plague and the long decay of Gondor's guard; the Nazgûl returned from their long hiding in the East, and in the year 2002 of the Third Age the Witch-king of Angmar stormed its gates. The palantír within was captured, and the city was renamed: Minas Morgul, the Tower of Black Sorcery. Its walls no longer held white stone but a pale, corpse-light that sickened all who looked upon it; the very flowers in its gardens grew twisted and poisonous. From this fastness the Lord of the Nazgûl marshalled the hosts that besieged Minas Tirith, and beneath its archway Frodo and Sam felt the dread summons of the Ring. At the last, when the Dark Tower fell, the armies of the West razed Minas Morgul to its foundations, and no stone was left upon another.
+
+---
+
+## Helcaraxë
+
+*2026-10-28T20:36:37Z*
+
+Helcaraxë — the Grinding Ice, the strait of shifting floe and black water that once narrowed the sea between Aman and Middle-earth at the world's cold roof. It was never built and never held; it was a passage and a grave. When the swan-ships were taken and burned at Losgar, the host that would not turn back was left in Araman with the Doom upon it. Fingolfin led them out onto the ice, and for long years they laboured north in fog and darkness, hauling their goods, losing the weak and the unlucky to the cracks and the cold. Turgon's wife Elenwë went into the water and was not saved; he came to Gondolin carrying that grief. Galadriel walked that road too, proud and eager for a realm of her own. At last they came down into Middle-earth, and the first Moon rose over them and Fingolfin sounded his trumpets. When the world was bent and Númenor drowned, the grinding ice passed out of mortal reach, and only the oldest maps remember the strait.
+
+---
+
+## Mount Gundabad
+
+*2026-10-28T21:44:32Z*
+
+Mount Gundabad — the grey northern fastness at the meeting of the Misty Mountains and the cold, where the eldest of all Dwarf-halls was not delved but woken. Durin the Deathless, first of the seven Fathers, opened his eyes alone beneath its rock and walked south to the Mirrormere; the mountain was holy before it was ever a fortress. Then the orcs took it, and through the Third Age it was the capital of the North — the stronghold from which Azog's line drew the goblin-hosts. His son Bolg ruled there and remembered his father, and gathered the whole northern world against Erebor. At the Battle of the Five Armies his host had the field all but won until the eagles came and Beorn in bear-shape broke his guard and crushed him; and where Thorin fell, Bolg's pride fell with him. After that morning the northern goblins never truly recovered; when Sauron was overthrown their hosts scattered, and the Dwarves of Durin's line counted the mountain an old grievance. What holds it beyond the book's end, no tale says.
+
+---
+
+
+## Cirith Ungol
+
+*2026-10-28T22:50:55Z*
+
+Cirith Ungol — the Cleft of the Spider, the hidden pass into Mordor that Gondor's Dúnedain once watched from a tower on the southern shoulder of the mountains. For an age that tower was a guard against the Black Land; when Gondor's watch failed, orcs held it for the Dark Tower, and beneath the stair a greater evil denned — Shelob, last daughter of Ungoliant, who fed on the pass's travellers and its orcs alike. Gollum guided Frodo and Samwise Gamgee into her tunnels, hoping she would take them and leave him the Ring. She stung Frodo; Sam drove her shrieking into the dark with Sting and the Phial of Galadriel. Orc-captains Shagrat and Gorbag found him helpless and quarrelled over the mithril-coat until their bands cut each other to ruin. Sam climbed the tower, freed his master, and the pass kept its prisoners no more. The tower stands empty, its malice unbroken, and Shelob's fate the tale does not tell.
+
+---
+
+## The Shire
+
+*2026-10-29T00:09:14Z*
+
+The Shire — the green, well-tended country between the Brandywine and the Far Downs, granted to the hobbits in the year 1601 of the Third Age by the King at Fornost, when Marcho and Blanco led their people west from Bree. For fourteen hundred years it lay forgotten by the great world; its politics were mushrooms and family trees, and its police carried no swords. 'Bullroarer' Bandobras Took saved it at the Battle of Greenfields, unhorsing the goblin Golfimbul with a club. From a door in Hobbiton, Bilbo Baggins walked out in 2941 and came back with a Ring; sixty years later Frodo carried it away, and the Shire paid for it. In 3019 Saruman's ruffians spoiled the land, and the hobbits scoured it themselves at the Battle of Bywater, Samwise Gamgee among them. Afterwards the King forbade Men entry by his edict, and the Shire flourished, keeping its own counsel.
+
+---
+
+## Formenos
+
+*2026-10-29T01:39:02Z*
+
+Formenos — the northern fastness of Fëanor, raised in the cold reaches of Aman beyond the light of the Two Trees: a treasure-house rather than a home. It was built to hold what the Valar had asked him to surrender, the Silmarils, and the pride that made them. Here Fëanor brooded after his exile from Tirion, and here his father Finwë came to dwell with him, keeping the High King's dignity in a fortress of frost. Then Morgoth came in the dark beneath the Trees, Ungoliant at his back; the Light was devoured, and the Enemy passed the doors of Formenos. Finwë stood against him and was slain there, first of the Noldor to fall. The Silmarils were taken; Maedhros and his six brothers would spend an age trying to win them back. Formenos itself was abandoned to the snow — a hollow hall whose only remaining lesson is that even the mightiest door opens to the Dark.
+
+---
+
+## Mirkwood
+
+*2026-10-29T03:05:40Z*
+
+Mirkwood — once Greenwood the Great, the broad forest that covered the world's middle from the Grey Mountains to the southern hills. For ages the Wood-elves dwelt there under Thranduil and his father Oropher, who had led them east from Lindon and was slain in the Last Alliance. Then a shadow crept into the southern woods, and Men gave the wood a new name; at Dol Guldur the Necromancer — Sauron himself — gathered his strength, and spiders and dread spread north. When Thorin's company crossed it in 2941, Bilbo Baggins wandered wondering among its boughs, was lost and starved and wrapped in spider-silk, and the Elvenking cast him into his halls. Not long after, Gandalf's White Council drove the Necromancer out, and the wood drew easier breath. At the last, when the Dark Tower fell, Celeborn's host razed Dol Guldur and the shadow drained away; the wood was renamed Eryn Lasgalen, the Wood of Greenleaves, and thrived again under Thranduil's crown.
+
+---
+
+## Alqualondë
+
+*2026-10-29T04:15:10Z*
+
+Alqualondë — the Haven of the Swans, raised by the Teleri on the shores of Eldamar in the years of the Two Trees. Under Olwë their lord the sea-Elves built its walls of pearl and carved its arches in the likeness of waves and of the wings of the great white swans, and their ships were shaped as those birds, so that they seemed to sail on living wings. Here they dwelt in peace until Fëanor, sworn to pursue Morgoth into Middle-earth and refused the ships he demanded, fell upon the haven with the Noldor. In that first Kinslaying the Teleri were slain upon their own white quays and their swan-ships taken, and Alqualondë's beauty became the grave of Elves murdered by Elves. Finarfin's host, sickened at the deed, turned back to Valinor and pardon; Fingolfin's pressed on into the north. The Teleri never forgot: they mourned their dead through all the ages after, and the swords of the exiles carried that grief back to them at the end.
+
+---
+
+## Khand
+
+*2026-10-29T06:28:12Z*
+
+Khand — the south-eastern land of the Variags, lying south-east of Mordor: a country the maps mark and the tales barely enter. No founding is recorded; its horsemen ride out of the East's long silence into the history of the West at the very hour the West seems ended. Sauron's reach was long, and the Variags answered it: they marched in the great host the Witch-king brought against Minas Tirith — Easterlings, Southrons, and Variags of Khand, aliens sworn to Mordor. On the Pelennor Fields their fortune broke. Théoden came down from the north at dawn with the Rohirrim singing behind him, and the shock of that charge swept the far allies like chaff; by the time Aragorn's black sails came up the River they were flying from the gates they had entered in triumph. Khand's fate afterward is one late sentence: when the Dark Tower fell, the Variags made peace with King Elessar, and kept it as far east as his writ ran.
+
+---
+
+## Havens of Sirion
+
+*2026-10-29T11:34:03Z*
+
+Havens of Sirion — the last Grey-Elf city of Beleriand, at the river's mouth where the Sirion ran into the western sea, its watch-fires kept on Tol Sirion. The Sindar built it early, and the eldest of the Noldor was the first to be welcomed there. When Doriath fell, Elwing came south with the Nauglamír and the Silmaril it held; there she was wedded, and there her son Eärendil was born, the mariner who would sail west with a shard of the Light on his brow. The haven filled with the hunted. Then the sons of Fëanor came for that jewel, and the haven was sacked in the last Kinslaying: the two youngest of the seven fell at the river's mouth, Elwing leapt into the sea rather than yield it, and the Lord of Waters bore her up as a white bird to Eärendil's ship. Maedhros carried off her twin sons captive; Maglor took pity and fostered them. In the War of Wrath the sea closed over the last refuge of the old world.
+
+---
+
+## The Paths of the Dead
+
+*2026-10-29T12:03:00Z*
+
+The Paths of the Dead — a secret road beneath the White Mountains, where the old Dwarf-road of Nogrod runs out into the Dimroad and the stair climbs under Dwimorberg in a light of no sun. Its keepers were the Men of the Mountain, whose king had broken his oath to the High King in the Last Alliance; his folk could never rest. For three thousand years the Dead Men of Dunharrow walked these halls, unable to lie down or die.
+
+Then Aragorn came with the Grey Company — thirty Dúnedain Rangers under Halbarad, who bore the banner the Lady of Imladris wrought — and Gimli and Legolas. The Oathbreakers rose at their king's call, came out by the Dimroad, passed the Black Gate, and took the corsair fleet at Pelargir by terror alone; they broke at the field of Cormallen, and the oath was paid before the black sails reached the City. Aragorn would not lay them in the Barrow of Dunharrow, but gave them rest at the Stone of Erceldan, and the door was shut behind them.
+
+---
+
+## Doriath
+
+*2026-10-29T20:14:52Z*
+
+Doriath — the hidden forest-kingdom of Thingol and Melian in eastern Beleriand, warded by her enchantment so that no enemy might enter uninvited; within the ward stood Menegroth, the Thousand Caves, where the Sindar king held his halls while the Two Trees shone. Thingol, called Elwë in the old tales, strayed in Nan Elmoth and stayed for love of the Maia who sang beside him; she wove the Girdle of Melian, and Lúthien was born in the halls where her father judged his people. Here Lúthien was wedded, and here her son Dior Eluchíl took up his grandfather's crown and the mantle of yellow. Then came greed: the Nauglamír of the Dwarves of Nogrod, holding the Silmaril, drew an army up out of the east, and Thingol was slain in his own treasury. Melian's lament unmade the Girdle; then the Oath-bound Noldor came for the jewel, and Dior slew three of them before he fell in the halls of his fathers. At the last the sea took Beleriand, and the Thousand Caves went dark under the water.
+
+---
+
+## Dale
+
+*2026-10-29T21:03:00Z*
+
+Dale — the town of Men beneath the Lonely Mountain, last of the old North-men, whose kindred wandered east. It grew rich on the river trade that fed three peoples: iron from Erebor, timber from the Wood-elves, fish and grain from the Long Lake. Smaug came down in 2770 of the Third Age and Dale burned in a night; Girion, its lord, loosed his arrows at the scaled belly and fell with his walls, and for a hundred and seventy years it stood empty. A thrush told a hobbit the bare patch, and the word came at last to Bard the Bowman, bargeman of the Lake and Girion's descendant, whose last Black Arrow found it and brought the Worm down burning into the shallows. Dale was rebuilt, Bard crowned its king, his grandson Brand after him. In 3019 the eastern hosts came down on Dale and Erebor; Brand fell fighting at his gates, and the Dwarf-king who came to his aid stood over him like a hill of iron. Dale was built a third time, and its bells rang on.
+
+---
+
+## Harad
+
+*2026-10-30T00:03:00Z*
+
+Harad — the South, the sun-scorched land beyond the river Harnen, whose peoples the West knew as the Haradrim, or Southrons: Near Harad along the coast, Far Harad in the hot lands beyond, where the mûmakil are bred for war as horses are bred in Rohan. No founding is told. It is older than Gondor and was its rival for an age, and for a while its lords were not its own: after Númenor drowned, the Black Númenórean renegades Herumor and Fuinur scattered south and east, took thrones among the wild men, and lent their old pride to Sauron's wars. So when the Shadow rose again the South answered. The Haradrim marched under serpent banners, and Samwise Gamgee, crouched in the ruined pools of Ithilien, watched a mûmak crash past and remembered an old hobbit rhyme. At the Pelennor their host was broken and a tower-bearing mûmak brought down by Legolas. After the Ring, the humbled South sent embassies where it had sent armies, and made its peace with King Elessar; old hatreds cooled by inches.
+
+---
+
+## Númenor
+
+*2026-10-30T04:39:02Z*
+
+Númenor — Elenna, the Land of Gift, the star-shaped isle raised by the Valar out of the Great Sea for the Edain who had fought Morgoth. Elros Tar-Minyatur, first of the Half-elven to choose the doom of Men, became its first king, and his long-lived line ruled from Armenelos beneath the Meneltarma, whose summit held the Hallow where the kings spoke with Eru. For an age it was the height of mortal power: ships that outran the wind, havens at Pelargir and Umbar, a wealth unmatched in Middle-earth. But the shadow fell on its kings. Ar-Pharazôn the Golden took Sauron captive and kept him as a counsellor, and the Enemy turned the island to a temple of Morgoth and a terror of death. At last the old king built the Great Armament, broke the Ban, and sailed to take Valinor by force. The Valar laid down their guardianship; Ilúvatar bent the world, and the deep folded over Númenor in a single day. Elendil and the Faithful escaped in nine ships, and the island passed into legend.
+
+---
+
+## The Prancing Pony
+
+*2026-10-30T06:50:40Z*
+
+The Prancing Pony — Barliman Butterbur's great house at Bree, where the Great East Road out of the Shire crosses the road north, a prancing pony on its sign above the door. It lived off the crossroads: travellers' news, stabled ponies, good ale. Gandalf knew the common room well, and there he first spoke plainly to Aragorn, the dark Ranger in the corner, of the Ring and the road it must travel. Butterbur's forgetfulness nearly cost the Fellowship its warning: a letter left for Gandalf by a rider out of the North lay in his drawer for weeks, and came to light only when Gandalf asked. A dwarven company bound for the Lonely Mountain slept there, and a small hobbit rode out of the yard on Bill Ferny's sick pony — the same beast that bore the Fellowship to Moria's doors and walked home to Bree through a hundred leagues of winter. After the War the King drank there, and Butterbur was granted a yearly pipe of the best leaf from the King's gardens, which he counted the crown of his innkeeping.
+
+---
+
+## Dor-lómin
+
+*2026-10-30T11:42:51Z*
+
+Dor-lómin — the northern land of the House of Hador in Beleriand, the largest of the Three Houses of the Edain and the last to cross the Blue Mountains, golden-haired and fierce, set in Hithlum by grant of the High King of the Noldor to hold the marches of Ered Wethrin against Angband. Then came the Unnumbered Tears: the rearguard broke, the house was given to bondage in its own land, and Húrin was set upon a stone chair to watch the field below. Morgoth gave Hithlum to the Easterlings who had betrayed the host, and the land became a thrall-country. Morwen would not bow to them; she kept her household unbowed beneath the strangers while her daughter Nienor grew to womanhood there. Its one treasure was the Dragon-helm of Dor-lómin, dwarf-wrought and crowned with a gold dragon, which Túrin wore, and should not have worn. At the end the sea took Hithlum entire, and the halls where Túrin was born are a seabed.
+
+---
+
+## Rohan
+
+*2026-10-30T16:01:37Z*
+
+Rohan — the Riddermark, a kingdom of grass and horse, given to Eorl the Young when he answered Gondor's call and rode out of the North with seven thousand riders; for that aid the Steward gave him the Mark as fief and free gift, and on Elendil's mound they swore the oath that the Riders would come when Gondor called. Eorl fell fighting the Easterlings, and his son raised Meduseld, the golden hall, above Edoras. The long wars came after, with the Dunlendings in the west, and Helm Hammerhand, ninth king, held the Hornburg through the Long Winter and froze to death standing upright, hammer in fist; the Deep took his name, and his mound still wears the white flowers. Then came the Shadow again: a grey-cloaked wizard woke the king that flattery had withered, dawn broke the siege of the Deep, and ten thousand riders rode the Stonewain road down onto the Pelennor, where Théoden fell in the charge and the debt was paid at last. Éomer, the eighteenth king, followed him home, and the two oaths stood renewed.
+
+---
+
+
+## Menegroth
+
+*2026-10-31T16:44:14Z*
+
+Menegroth — the Thousand Caves, the hall of stone in the wooded hills of Doriath. Beside the river Esgalduin Thingol and Melian held court in a mansion carved by Dwarves of Belegost: pillars hewn in the likeness of beeches, birds of enamelled wing, and crystal lamps that caught the light of stars deep underground. Within the Girdle of Melian no servant of Morgoth walked unbidden; here Lúthien grew up, fairest of the Children of Ilúvatar, and here the Silmaril came home at last, set in a Dwarven necklace. From that jewel came ruin: Thingol was slain in his own halls by the craftsmen of Nogrod, and their kin returned up the river with an army to plunder the caves. Dior Eluchíl reigned briefly in the wreck of his grandfather's house, until the sons of Fëanor fell upon it in the second kinslaying. So ended the hidden kingdom: the Thousand Caves emptied, the forest silenced, the river running on over its bones.
+
+---
+
+
+## The Anduin
+
+*2026-10-31T19:42:48Z*
+
+The Anduin — the Great River, rising in the grey fells of the Misty Mountains and running the whole length of Middle-earth to the western sea. Never built, never held: a road, a border, the oldest thing on any map. The Nandor turned aside at its waters, and the Stoors dwelt long in its vales. It was in this river that the Ring lay longest: Isildur lost it in the Gladden Fields, and well over two thousand years afterwards Déagol the Stoor drew it up from the silt while fishing, and his friend Sméagol — whom they called Gollum — strangled him for it upon the bank. That was the beginning of all of it. The Fellowship came down it for weeks, past the Argonath and the Seat of Seeing at Amon Hen, where the Company broke; and at the Falls of Rauros they laid Boromir in an elven boat, and the water carried him down to the sea. The river endures still, the spine of the reunited Kingdom, and only the mood of its banks has changed.
+
+---
+
+
+## Mordor
+
+*2026-10-31T21:01:17Z*
+
+Mordor — the Black Land, ringed by three mountain ranges and founded by nothing but choice. About the year 1000 of the Second Age, Sauron — worsted in the west — looked east and saw what he needed: walls of rock, a plain of ash, and at its heart a fire-mountain that answered his forge. On the Ring’s power he raised Barad-dûr, and ruled from it twice: until the Last Alliance cast him down, and again until two exhausted hobbits crossed Gorgoroth to the Cracks of Doom. Nothing green grows there; the sky brews its own weather. Its halls were walked by the Nazgûl and their Witch-king, riding down from Minas Morgul; by the Lieutenant of the Tower, the Mouth of Sauron, speaking insolent words for his master at the Black Gate; by orcs such as Grishnákh of Lugbúrz. It ended as it deserved: the Ring in the fire, the towers down, Gorgoroth dead ash forever — while the slave-fields of Núrn passed to their own freed people.
+
+---
+
+---
+
+## Edoras
+
+*2026-10-31T22:17:47Z*
+
+Edoras — the citadel of the Mark, on a green rise in the upper valley of the White River where the White Mountains come down to the northern plain. Eorl the Young set the Mark's seat here; above the town stood Meduseld, the Golden Hall, and beside it the Mound of the Kings, where the first king lies with his horse. From that hall the Rohirrim rode out. In the Long Winter the city was taken from under them by raiders out of the west, and the ninth king held the northern fastness instead. Between, the hall fell quiet: a poison whispered into an old king's ear kept him from his own table, until Gandalf came up the road and gave the old man back his will. Then Éowyn's voice rang down the hall — where now the horse and the rider? — and at dawn the horn of the Mark sounded from the walls of the Deep. Théoden was borne home to the eighth mound, the first of two new barrows after the war. Meduseld rang again, richer and sadder and free.
+
+---
+
+---
+
+
+## Dorthonion
+
+*2026-10-31T23:02:39Z*
+
+Dorthonion — the Land of Pines, a green highland lifted above the plains of Beleriand, facing Angband across the northern dark. No hand built it; it was grown when the world was young, and it kept the last warmth of the long siege of the Enemy. Angrod and Aegnor held its slopes, and beneath them dwelt the Men of the House of Bëor, first of the Elf-friends. In the Dagor Bragollach, the Battle of Sudden Flame, Morgoth’s fire broke the siege and the pines burned from wall to wall: both brothers fell, and the highland turned to Taur-nu-Fuin, Forest-under-Nightshade. Barahir’s outlaws held the lake Tarn Aeluin until treachery brought the hunters down upon them; Beren alone of the twelve escaped, wandering that haunted wood until he saw Lúthien dancing, and lived. So the last light the Land of Pines ever knew was hers. In the War of Wrath it drowned with all Beleriand beneath the Great Sea.
+
+---
+
+## Moria (Khazad-dûm)
+
+*2026-10-31T23:33:33Z*
+
+Moria (Khazad-dûm) — the Dwarf-mansions under the Misty Mountains, hewn in the Elder Days beneath Zirakzigil and Caradhras. Durin the Deathless woke beside its dark mirrormere and raised halls beyond reckoning; for ages its mithril was the wonder of the world, and the Elven-smiths of Eregion traded at its West-gate. Then the delvers cut too deep, and out of a nameless pit rose Durin's Bane. The Balrog drove the Longbeards out; Orcs and darker things kept the deeps after. Balin came back to reclaim the mansions — his tomb stands in the Chamber of Mazarbul, beside a Book that ends mid-sentence. A generation later the Fellowship walked the dark stair with torches; at the Bridge of Khazad-dûm Gandalf stood alone against the Bane and fell, sword in hand. The hammers of Durin lie silent still, waiting on a seventh Durin beyond the book's end.
+
+---
+
+## Gondor
+
+*2026-11-01T00:34:59Z*
+
+Gondor — the great southern kingdom of the Dúnedain, founded by Isildur and Anárion when Númenor drowned beneath the Wave. Twin thrones stood in Osgiliath between the White Tower and Minas Ithil, and for an age its kings humbled the East and held the crossings of Anduin. Then the long waning: the Kin-strife spilled kindred blood in the streets, the Great Plague emptied Osgiliath, and when King Eärnur rode to the Morgul-king's challenge he never returned. Nearly a thousand years the Stewards ruled in the King's name while the realm shrank behind its walls. In that last dusk walked Denethor II, grim in his tower above the river; Faramir his younger son, ranging the lost woods of Ithilien; and Imrahil of Dol Amroth, captain of the swan-knights. Then the Siege was broken, the banners of the King returned, and under Elessar the White Tree flowered on the Citadel once more.
+
+---
+
+## Dagorlad
+
+*2026-11-01T02:08:32Z*
+
+Dagorlad — the battle-plain before the Black Gate. No city, no wall: only a name written in the dead. Here the Last Alliance of Elves and Men drew up its line in the Second Age's last war — Gil-galad with his spear, Elendil with Narsil, Elrond his herald beside them — and broke Sauron's host, at a price the ground itself remembers. Oropher, King of Greenwood, charged before the signal and fell with two-thirds of his people; in after ages the plain sank and drowned into the Dead Marshes, where pale faces lie deep under dark water and corpse-candles burn. Gil-galad and Elendil won that day and died at Orodruin; Isildur cut the Ring from Sauron's hand and would not surrender it, so the victory stayed unfinished. The plain drank again in 1944, when the Wainriders' chariots broke King Ondoher before the Black Gate. In Frodo's night Gollum led him and Samwise through the rotting meres by candle-light. Under King Elessar it lies quiet — the oldest grave-ground of the King's realm.
+
+---
+
+## Fangorn
+
+*2026-11-01T03:10:01Z*
+
+Fangorn — the Entwood, oldest of forests, a green country under the southern eaves of the Misty Mountains where the trees are awake and some are not kind. Here the last Ents keep the memory of the elder woods, growing slow and fewer; their wives, who loved gardens and open ground, walked away ages ago and were never found, leaving only the wasted Brown Lands behind. Into this country stumbled Meriadoc Brandybuck and Peregrin Took, escaped from orcs, and were lifted up by Treebeard, the Eldest — fourteen feet of bark, brow, and slow deep laughter. He carried them to Wellinghall, gave them Ent-draughts that made them grow taller, and called the Entmoot. Three days the old voices rumbled; then the Ents marched on Isengard and threw its gates down. Quickbeam the hasty went ahead singing rowan-songs; behind him came the Huorns, a moving dark that buried Saruman’s orc-host at Helm’s Deep. When the King came after the War, Treebeard said the forest would keep itself now. So it does.
+
+---
+
+## Weathertop (Amon Sûl)
+
+*2026-11-01T04:13:55Z*
+
+Weathertop (Amon Sûl) — the lonely crown of the Weather Hills, where the old road climbs highest over Eriador. Here the kings of Arnor raised a watch-tower to hold the chief palantír of the North; when that realm splintered, the hill lay at the meeting of three warring kingdoms, and in 1409 the host of Angmar burned the tower down to its bare ring-foundations. The seeing-stone was carried away, only to be lost in a frozen northern sea. Nothing walks the summit now but wind and sheep. Yet in one October it was not empty: Gandalf, hunted by the Nine, stood there and flung light into the darkness — a flare glimpsed from far down the road. Three nights later Aragorn built a fire in the ruined ring for four hobbits. The Witch-king came up the slope at dusk, and his Morgul-knife left its splinter buried in Frodo’s shoulder; brands and flame held the hilltop until dawn, when the Nine drew off and the long flight to the Ford began.
+
+---
+
+## Bywater
+
+*2026-11-01T04:35:58Z*
+
+Bywater — the Shire’s second town, straddling the road where the Water broadens into a pool a mile below Hobbiton’s lanes. It grew with the Shire itself, raised by the first hobbit settlers of the Westfarthing, and by the late Third Age its lanes, mill, and inn made it as near a market-town as the Shire possessed. The Green Dragon kept its gossip: it was there that Sam Gamgee listened while the miller’s son Ted Sandyman sneered at tales of Elves and walking trees. The town’s name passed into legend on 3 November 3019, when Meriadoc Brandybuck and Peregrin Took — back from Rohan and Gondor taller, armoured, and unbowed — drew seventy hobbits into the hedges at the road’s bend and broke a hundred and twenty of Sharkey’s ruffians in an hour. Frodo begged that quarter be given; nineteen hobbits fell anyway, and were laid together in one grave. The War of the Ring ended, as it began, in a garden country.
+
+---
+
+## Gondolin
+
+*2026-11-01T05:33:07Z*
+
+Hidden in a mountain ring that no map named, Gondolin was raised in the First Age’s early years by Turgon, whom Ulmo guided through a secret way into the Encircling Mountains. White towers and fair fountains rose behind unguessable walls; its people bore the White Flower as their token, and the city’s seven names were sung wherever its exiles wandered. For centuries it stood untouched while Beleriand burned — until Maeglin, the king’s kin, taken by Morgoth’s spies, sold its location for a promise of lordship and the king’s daughter. In one night of flame and dragons the hidden kingdom fell: Ecthelion of the Fountain drowned Gothmog, lord of Balrogs, in the king’s own waters, and Glorfindel gave his life at the Eagles’ Cleft so the last exiles could win through. From that remnant came the Havens of Sirion — and, ages on, Rivendell’s white-walled echo.
+
+---
+
+## The Grey Havens (Mithlond)
+
+*2026-11-01T06:34:44Z*
+
+Mithlond, the Grey Havens — grey quays under grey skies at the head of the Gulf of Lune, raised by Círdan the Shipwright when the drowning of Beleriand drove the last shore-dwellers east into new-made Lindon. Oldest Elvish habitation in the North, and the Elves’ door out of the world: here the Shipwright still bends timber into vessels for a people thinning year by year, each hull waiting for its last passenger. On this strand Círdan met Gandalf, latest come of the Istari, and gave him Narya, the ring of fire, hiding his own faith in a grey sleeve. Ages wore past; the ships kept sailing. Then on one autumn morning the last White Ship rode the firth — Frodo and old Bilbo stood at the rail, a ring-bearer’s price paid in passage — and passed down the long water into the West. The Havens remain, the one door out of Middle-earth, held open by a patient Shipwright who will sail the last ship of all.
+
+## Dol Amroth
+
+*2026-11-01T07:33:55Z*
+
+Dol Amroth — the white city on its hill above the Bay of Belfalas, blue banners bearing the silver swan-ship. Its very name remembers Amroth, Elf-lord of Lórien, drowned off this coast in the founding ages; and by legend its princes carry Elven blood from their first forefather, Númenórean and fair beyond other Men. Beside its walls the sea-bells ring, as they rang when the Elven-ships still put out from neighbouring Edhellond. In the War of the Ring Prince Imrahil rode north with his swan-knights before the siege closed; when the Steward burned in his despair Imrahil took the city's command, and on the Pelennor he knelt where Éowyn of Rohan lay by her fallen king, perceived that she still breathed, and turned her brother's grief from ruin. After the war his daughter Lothíriel wed the King of the Riddermark, binding Belfalas to the horse-plains. The princedom flourished through the Fourth Age, sea-bells ringing still.
+
+---
+
+## Helm's Deep
+
+*2026-11-01T08:44:09Z*
+
+Helm's Deep — the gorge-fortress of the White Mountains: the Hornburg keep above, and beneath it halls dug into the living rock, the Glittering Caves of Aglarond behind. Helm Hammerhand, ninth King of the Mark, held it as a refuge in the Long Winter, when Dunlendings took his throne and hall; he went out by night to kill with his bare hands until the cold took him, and the place keeps his name. In March 3019 it earned the name again. Saruman's host came up the valley at dusk, and Théoden's Riders held the Hornburg wall through a night of fire, ladders and blasting devices; at dawn Erkenbrand's horn sounded, a wood that had not been there before rose at the valley's mouth, and the host of Isengard was never seen again. After the War Gimli of the Fellowship was made Lord of the Glittering Caves, and the Deep endures a fortress still.
+
+---
+
+## The Old Forest
+
+*2026-11-01T09:43:49Z*
+
+The Old Forest — the hostile wood beyond the Shire's hedge, older than the roads that skirt it. No law reached into it, and the Shire's folk were taught to keep away. One February night of 3019 the Ring-bearer and his companions lost themselves there, taken by Old Man Willow, who sang them into his roots to sleep and would have devoured them had they stayed. Samwise Gamgee called out for Tom Bombadil, and a voice answered out of the dark; Tom broke the willow's hold, supped them at his house beside the Withywindle, and set them on the road to Bree. Tom is master of wood, water and hill, older than the Old Forest itself, and the Ring has no power over him and he none over it — which is why it was never thought fit to send it to him. His wife Goldberry, the river's daughter, keeps house with him. The wood's one kindness was Tom's; its malice stayed. It stands yet beyond the hedge, hungry and awake, waiting for travellers sensible enough not to come.
+
+---
+
+## Tol-in-Gaurhoth
+
+*2026-11-01T10:32:01Z*
+
+Tol-in-Gaurhoth — the Isle of Werewolves, a watch-tower Finrod Felagund raised on Tol Sirion in the first age of the Noldor's coming to Beleriand: the first of the many towers that would bear the name Minas Tirith, long before Gondor built its own. For a while it kept the western marches, and Finrod's people dwelt there in peace. Then Sauron took the isle, made it his own, and filled it with wolves; Thuringwethil, the bat-winged Maia, was his messenger there, passing between the towers in a cloak of shadow. Into its pits Sauron's servants flung Beren and Finrod both, with a great werewolf among them — and Finrod broke his chains and wrestled the beast to death, dying over Beren's body. At the last Lúthien and Huan drove the master out; he fled the isle in bat-shape, the green grass came back for a while, and then the sea took Tol-in-Gaurhoth down with all Beleriand.
+
+---
+
+## Amon Rûdh
+
+*2026-11-01T11:30:00Z*
+
+Amon Rûdh — the bald hill that stood alone between Brethil and the Sirion, its bare stone crown clothed only in red seregon, so that from afar it seemed a crown of blood. Beneath it lay the hidden house of Mîm, last of the petty-dwarves, until Túrin's outlaw band took him on its slopes and Andróg's arrow slew his son Khîm. Mîm ransomed his life with the house itself — Bar-en-Danwedh, the House of Ransom — and the Gaurwaith dwelt there in hiding, outlaws no more. Beleg Strongbow came out of Doriath to Túrin there, bearing the Dragon-helm of Dor-lómin, and the Two Captains held that country, so that men spoke of the Land of Helm and Bow. But Mîm's grief outlasted his hospitality: he sold the house to Morgoth's orcs, the outlaws were slain at its doors, and Túrin was led away bound. The halls stand burned and empty; Mîm fled at last to ruined Nargothrond, where Húrin Thalion slew him. And when the War of Wrath broke Beleriand, the sea took the petty-dwarves' last home down with it.
+
+## Nargothrond
+
+*2026-11-01T12:32:00Z*
+
+Nargothrond — the hidden stronghold that Finrod Felagund delved into the west bank of the river Narog, its craft taught him by the Dwarves who gave him his name, Felagund, lord of caves. A whole city of pillared halls beneath the hills, lit as by stars, its doors unseen: the richest realm of the exiled Noldor, and for a time the safest. Finrod kept his oath when Beren came, and left crown and realm to Orodreth, never to return; Celegorm and Curufin schemed in his halls, and would have sold Lúthien. Then came Túrin, the Mormegil, who bade the Elves cast aside stealth and bridge the Narog — and Glaurung found the doors. At Tumhalad the host was broken: Orodreth slain, Gwindor dying, Finduilas dragged away to her death while Túrin lay dragon-spelled. The Worm fired the emptied halls and lay on the gold. Last of all came Húrin, who slew the petty-dwarf Mîm among the ashes and bore the treasure out — a curse to Doriath. Then the sea took it.
+
+## Anfauglith
+
+*2026-11-01T13:50:00Z*
+
+Anfauglith — the Gasping Dust, once Ard-galen, the green plain that lay fair before the gates of Angband. In a single night of the Dagor Bragollach, Glaurung the Father of Dragons passed over it breathing fire, and the grass withered to ash and charnel; no blade of green returned. The Noldor renamed it Anfauglith, "Gasping Dust," and for four hundred years it was the killing ground of the Siege. Then came the Nirnaeth Arnoediad, the Battle of Unnumbered Tears, where the host of the West was broken upon its burning flats: Fingon the Valiant, High King of the Noldor, fell there with his banner; Húrin Thalion of the House of Hador was taken alive and chained upon a stone hill above the plain, forced by Morgoth to watch the ruin of his people and his kin. The dust drank the blood of three wars. When the War of Wrath broke Beleriand, the sea swallowed the Gasping Dust with all the north, and the graves of the Eldar and the Edain lie now beneath grey shipping lanes.
+
+## Erebor (The Lonely Mountain)
+
+*2026-11-01T14:33:48Z*
+
+Erebor — the Lonely Mountain, standing solitary between the Grey Mountains and Iron Hills, where Durin's folk reached their greatest splendour. Thrór brought his people from the cold-drakes' wrath; for two centuries the halls rang with Longbeard hammers, the Arkenstone gleaming above Dale and Esgaroth. Then Smaug the Golden came in TA 2770; fire consumed the gates, and the dragon coiled on the hoard for 171 years. Thorin Oakenshield returned in 2941 with twelve companions and a hobbit, and the Quest broke the Worm's reign; yet Thorin fell at the Battle of Five Armies. His cousin Dáin Ironfoot, who slew Azog at Azanulbizar aged thirty-two, took the crown and held the mountain through the War of the Ring. In the Fourth Age Erebor endures, the greatest Dwarf-hold, with late tales whispering of a second flowering under Durin VII.
+
+## Thangorodrim
+
+*2026-11-01T15:34:20Z*
+
+Thangorodrim — the three black towers of slag Morgoth piled above the gates of Angband, reared from the wreck of his delvings, smoking by day and glowing by night. Four hundred years they stood as the visible threat of the north: the besieging Noldor camped in their shadow and could not shut them. The towers knew their cruelest hour early — Maedhros, taken in parley after Losgar, nailed by the wrist to a cliff-face and hung there, until Fingon climbed the dark alone on an eagle’s wings, cut the hand free rather than the chain, and carried him home. Their fall came out of the sky itself: in the War of Wrath the winged dragons darkened the heavens, until a Silmaril’s light came against them out of the dawn and Ancalagon the Black was slain — and the mightiest of dragon-kind dropped burning upon the towers and broke them. Where three mountains stood, a broken heave of slag lies under the later sea.
+## The Iron Hills
+
+*2026-11-01T16:36:21Z*
+
+The Iron Hills — the eastern realm of Durin's folk, beyond the Grey Mountains, where the ground runs red with rust and the forges never went cold. The kingdom was made in TA 2589, when cold-drakes slew King Dáin I at his hall doors and his younger son Grór led the remnant east to hills rich in iron. There the Longbeards kept their own smithies while their kin grew splendid beneath Erebor; and when Smaug burned that mountain-kingdom in 2770, the Iron Hills alone of Durin's holds stood unbroken, a refuge and a reproach. From them in 2941 came Dáin Ironfoot, Grór's grandson, marching to the Mountain at the head of Dwarves in mail with mattocks; and when Thorin Oakenshield fell before his gate, Dáin took both crowns. Yet the hills never emptied. Their host stood again at Erebor's gate in the last war, where Dáin, two hundred and fifty-two, died over his friend's body, and the forges of the East hammered on into the Fourth Age.
+
+## The Pelennor Fields
+
+*2026-11-01T19:00:33Z*
+
+The Pelennor — the field between the Anduin and the Riven Sea, lying in the shadow of Minas Tirith's walls, and Gondor's best farmland. Here the Dark Lord brought his last host: the Lord of Morgul, the siege-towers, Grond the great ram, and the Haradrim with their armoured beasts. From the ramparts men watched the enemy camp grow. At dawn the horn of the Mark sounded and the Rohirrim came over the ridge; the line broke and the field was remade by horse. Théoden went down beneath his horse Snowmane, and Éowyn, kept from the fight she had longed for, drove her blade into the throat of the Lord of Morgul while Merry held his arm. The tide turned only when the black sails on the river turned white and Aragorn came up from the Harlond with the Host of the West, the Silver-banner of Dol Amroth among them. By evening the field was won, and that night the Mounds of Mundburg were raised there, where the singers gave each people a verse and each king a stone.
+
+## The Misty Mountains
+
+*2026-11-01T19:34:21Z*
+
+The Misty Mountains — Hithaeglir, the grey spine of Middle-earth, reared by Melkor in the Elder Days to hinder the riding of Oromë across the young lands. A wall between Eriador and the Wilderland ever since: beneath its roots run the delvings of Khazad-dûm; goblins hold its deep halls, wargs hunted its skirts, stone-giants hurl rock from its shoulders, and the eagles keep the highest crags. In 2941 a storm drove a company of Dwarves to shelter on the High Pass, and goblins carried them down: in that darkness Bilbo Baggins riddled with Gollum and rose to the light with a golden ring. In the last war the Fellowship was beaten back from Caradhras into the long dark of Moria, where Gandalf broke the Bridge before Durin’s doors and fought the Balrog upon the Silvertine’s peak, until Gwaihir the Windlord bore him away. The goblins never recovered from the Five Armies; after Sauron fell they dwindled to nothing, and the High Pass grew quiet enough for Dwarves to trade again.
+
+## Ithilien
+
+*2026-11-01T20:32:26Z*
+
+Ithilien, the moon-land: the garden-country Gondor kept between the Great River and the mountains of the Enemy. Isildur planted its first towers when the realm was young, and his city Minas Ithil stood white above its streams until the Ringwraiths took it and the moon-land slowly emptied. Yet nothing could quite ruin it — under burned thickets and broken terraces the water still ran clear, and after a thousand years of raids it flowered again in the spring of the last war. In that spring Faramir’s Rangers haunted its pools and sunken roads, holding a waterfall-cave for their Window on the West, while two small wanderers were led through it by a starveling guide who caught fish in its shallows. Its ending is a beginning: made a princedom under Faramir and Éowyn, who ruled from Emyn Arnen, it kept Elves in its woods when Legolas brought his folk south from the Woodland Realm — a garden between river and shadow, blooming again as it had in the elders’ day.
+
+## Belegost
+
+*2026-11-01T21:34:05Z*
+
+Belegost — Gabilgathol, "the great fortress" — delved into the eastern shoulders of the Blue Mountains by Broadbeam Dwarves who crossed Ered Luin in the Years of the Trees, before ever the Eldar came over the mountains into Beleriand. From its gates ran the trade-roads of the northwest: its craftsmen helped Thingol carve the Thousand Caves of Menegroth, and its work went down into Doriath and the Falas. War made its name. In the Nirnaeth Arnoediad its host stood with the Elves in great masks and long shields, withstanding fire as no Elf or Man could; when Glaurung came upon them, Lord Azaghâl stabbed the Father of Dragons from beneath his shield, and the dragon left the field. Azaghâl died of that hurt, and his people bore him home in slow procession no enemy dared to stay. Many of Belegost refused Nogrod's sack of Doriath; and when the War of Wrath drowned Beleriand, the trade-roads went under. The folk moved east to Erebor and the Misty Mountains, and the halls stand empty behind falls of stone.
+
+## Barad-dûr
+
+*2026-11-01T22:33:58Z*
+
+Barad-dûr, the Dark Tower — Lugbúrz in the Black Speech — raised by Sauron over the plain of Gorgoroth when the Second Age was young, its foundations wrought with the power of the One Ring so that it could not be overthrown while the Ring endured. Yet the Last Alliance came: for seven years its walls were besieged, and a son of the western kings was slain by a stone from its battlements. At the last Sauron himself came forth and was overthrown by Gil-galad and Elendil, who perished in the contest; Isildur cut the Ring from his hand, and the Ring's own power went out of the tower's foundations. Its ruin stood open to the sky for an Age — until the Necromancer of Dol Guldur returned to it, rebuilt it blacker than before, and set the Great Eye upon its summit. Its Lieutenant spoke for it before the Black Gate. When the Ring burned in Orodruin, the Dark Tower folded into ruin in one long groan of stone, and the Eye's place knows no light worth having.
+
+## Amon Hen
+
+*2026-11-01T23:32:17Z*
+
+Amon Hen, the Hill of Sight, rises above the falls of Rauros on Anduin's western bank, facing its twin Amon Lhaw, the Hill of Hearing, across the river. In the days of Gondor's greatness the kings set their watch upon these hills, crowning Amon Hen with a great carved Seat of Seeing from which a watcher might look far into every land. Frodo climbed to it alone as the Fellowship broke apart below him, and from that seat felt the Eye itself turn and grope for him; there he chose to walk on toward Mordor by himself. Below in the woods Boromir, redeemed of his madness for the Ring, fell pierced with orc-arrows defending the two younger hobbits, whom Uglúk's Uruks of Isengard bore away north. Aragorn came too late, and gave him to the river over the falls in a funeral boat. The Seat has stood unused since Boromir's fall, and the trees close slowly over the old battleground.
+
+## Rivendell
+
+*2026-11-02T00:33:01Z*
+
+Rivendell — Imladris, the Last Homely House east of the Sea — hides in a cloven valley beneath the western Misty Mountains, where the Bruinen falls loud and evil things do not easily come. Elrond Half-elven founded it as a refuge in the Second Age, when Sauron broke Eriador and besieged its first folk in vain; through two ages more the Enemy never found the way in. Its halls held the whole age: Bilbo Baggins had his map’s moon-letters read by Elrond’s candle, and came back to grow old there in ink and poetry; Frodo came twice to its mercy, first after the Morgul-knife, when the Elf-lord Glorfindel set him on Asfaloth and the river rose on the Nine. There the Council of Elrond spoke the Ring’s doom and named the Fellowship. When the Ring-bearers sailed, Elrond went with them; Celeborn dwelt in the emptying house a while, and then it stood quiet — a house of memories.
+
+## Osgiliath
+
+*2026-11-02T01:40:47Z*
+
+Osgiliath — Gondor's old capital, straddling the Anduin between its two tower-cities. Anárion raised its towers with his brother in the Second Age, after Númenor drowned, and held the city through Sauron's war before a stone from Barad-dûr found his helm. In the Dome of Stars above its streets sat the realm's master seeing-stone. Pride broke the city before any enemy did: in the Kin-strife, Castamir the Usurper, Captain of Ships, seized Osgiliath and the crown, burned it, and slew the rightful heir's son; the Dome fell, and the master-stone slid into Anduin, where it lies yet. Eldacar came back out of exile with the Northmen, and Castamir fell at the Crossings of Erui, though his sons carried the fleet to Umbar. Ruin and retaking followed as the border slid west, until Uruk-hai out of Mordor took the ruin in 2475. In the last war Faramir led the rearguard of Gondor home over its broken bridge. At the end the bridges were relaid, and the city of stars rose slowly from its own ashes.
+
+## The Dead Marshes
+
+*2026-11-02T02:35:55Z*
+
+The Dead Marshes spread as a grey-green fen between the Dagorlad and the ash-plains of Mordor, where the waters of Anduin once slipped northward. In the pools lie the faces of the drowned -- Men and Elves of the Last Alliance who fell when Sauron's host was broken, and Oropher of the Woodland Realm who charged too soon against Gil-galad's order, perishing with two-thirds of his folk; beside him Amdír of Lórien went down when the marshland swallowed the Silvan charge. The candles of those corpses still float as pale green lights above the water, and the saying of the fen holds: do not follow them. In the War of the Ring Gollum knew the hidden paths and led Frodo and Sam across at night, saving Frodo from a bog-pool that beckoned with a false candle; Faramir's Rangers had used the ancient road of the marsh before them, but by the quest's end the road was lost and only the dead remained.
+
+---
+
+## Bag End
+
+*2026-11-02T03:42:46Z*
+
+Bag End — the Bagginses' hole in the Hill at Hobbiton, with its round green door and hall, kitchen, buttery, and study beneath the round table. Bilbo Baggins made it famous: on his hundred-and-first birthday he gave a party there, and when he walked out with thirteen dwarves, the Shire talked for a year. He came home with a Ring, wrote his book in red ink, sold the house to the Sackville-Bagginses, and Frodo Baggins bought it back. To Frodo he left the house, the Ring, and the road the Fellowship walked. Samwise Gamgee married Rosie Cotton there, and Bag End passed to Sam with Frodo's books when the Ring-bearer sailed. The house was sacked in the Scouring of the Shire; afterwards the King forbade Men entry. Three generations of the Gardners, the Mayor's line, kept the round green door and its fire.
+
+## Lothlórien
+
+*2026-11-02T04:30:00Z*
+
+Lothlórien — the Golden Wood, the last flowering of the Elder Days east of the Sea, where the mallorn-trees wore gold in autumn and did not let it fall until spring. Amroth, its last king of the old line, kept court on the hill of Cerin Amroth before he leapt into the sea for lost Nimrodel; after him came Galadriel and Celeborn, and the Lady bore Nenya, the Ring of Adamant, whose power time could not touch. Within the fences of the Galadhrim, in Caras Galadhon the city in the trees, the Fellowship rested after Moria and was changed by it: Frodo looked in Galadriel's Mirror, and when he offered her the One Ring she refused it — "I pass the test" — and the Doom that had barred the Noldor from the West for six thousand years lifted at last. Haldir the marchwarden guided them in. When the ships sailed, Galadriel went over Sea, Celeborn lingered in the emptying trees and followed; Cerin Amroth kept one green grave and a memory, and Arwen came home to it at the last.
+
+
+## Rauros
+
+*2026-11-02T05:37:04Z*
+
+Rauros — the great falls of Anduin, where the river leaves Nen Hithoel and breaks in a long roar around Tol Brandir, the sheer island between the channels that no man has ever climbed. Below the watching kings of the Argonath and the seat of seeing on Amon Hen, the falls marked the end of the Fellowship's water, and here the Company broke. Boromir, riddled with orc-arrows defending Merry and Pippin, was laid by Aragorn, Legolas, and Gimli in a grey boat of Lórien — sword at his side, cloven horn and helm beside him — and sent at dusk over the falls while Aragorn's lament faded over the spray. Frodo and Sam slipped away in the second boat, east into shadow. The river remembered: far downstream at night Faramir watched a glimmering craft pass, bearing his brother laid at peace, hands folded on his breast, and only in Ithilien learned it was no dream. The falls still roar; the boat went over them golden in the songs of Gondor.
+
+## Nogrod
+
+*2026-11-02T07:36:19Z*
+
+Nogrod — Tumunzahar, the Hollowbold — one of the two great Dwarf-cities of the Blue Mountains, delved by Broadbeam Dwarves who crossed Ered Luin in the Years of the Trees, before the Eldar ever came over the mountains into Beleriand. Its smiths had no rivals in the Elder Days: from Nogrod's forges came Angrist, the knife that cut the Silmaril from Morgoth's crown, and the Dragon-helm of Dor-lómin, wrought by Telchar, whose Narsil would become Andúril. Nogrod traded with the Elves as equals, and its work went down into Doriath and the Falas. Then the jewels turned them: with the Nauglamír after Thingol's murder, the Dwarves of Nogrod mustered and sacked the Thousand Caves, and Melian's Girdle failed with its king dead. Beren and Lúthien met them at the Aros and destroyed them; the necklace came back to Doriath. When the War of Wrath drowned Beleriand, the trade-roads went under; the folk went east to Erebor and the Misty Mountains. The halls stand ruined under the western slopes, the forges cold six thousand years.
+
+## Bree
+
+*2026-11-02T09:07:29Z*
+
+Bree — the chief village of the Bree-land, half-timbered stone houses clinging to Bree-hill where the Great East Road meets the North Road to Arnor, last town of Men before the wild. The Shire was born here: in TA 1601 Marcho and Blanco led their folk west from Bree to found the Shire. The Prancing Pony has seen every age. Barliman Butterbur forgot Gandalf's letter dated the twentieth of March and nearly lost the Ring; Bill Ferny, a ruffian in league with the Black Riders, sold the hobbits a starved pony; Harry Goatleaf, the South-gate watchman, sold the Riders' servants the southern gate. Frodo slipped on the Ring in the taproom and vanished; the Black Riders' servants struck at the inn by night until the Rangers of the North, led by Aragorn Strider, drove them off. After the War the King returned to the Prancing Pony, and the Master of Bree sent pipe-weed as tribute; Butterbur still counts the yearly pipe of the King's own tobacco the crown of his innkeeping. Bree endures at its crossroads, as it always has.
+
+## Dol Guldur
+
+*2026-11-02T09:30:00Z*
+
+Dol Guldur — the Hill of Sorcery — rose in southern Greenwood the Great as a watch-fortress against the shadow that had already begun to stir east of the Anduin. Yet the shadow moved *into* it. Sauron came quietly around TA 1000, naming himself the Necromancer, and for nearly two thousand years the fortress was the seat of his slow return. Gandalf the Grey entered its pits twice: first in 2063, when the darkness fled before him; again in 2850, where he found Thráin II dying in the dungeons and took from him the map and key to Erebor. The White Council — Galadriel, Saruman, Elrond, Gandalf — assailed the hill in 2941, driving Sauron out, but he had already prepared his return to Barad-dûr. After the Ring's unmaking, Galadriel herself crossed the Anduin, threw down the walls, and cleansed the forest with her power. No tower stands there now; only a bare hill where the trees grow straight again, and the name Dol Guldur is a memory of dread.
+
+
+## Brethil
+
+*2026-11-02T10:41:10Z*
+
+Brethil — the birch-forest between the Teiglin and the Dwarf-road, no kingdom but a warden-country. Haleth led the Second House of the Edain through the spider-haunted vale of Nan Dungortheb and settled her people there as vassals of Doriath's hidden king, on condition they guard the Crossings of Teiglin against orcs. She ruled to her death; they raised over her the green mound Tûr Haretha, the Ladybarrow. On Amon Obel the lame healer Brandir kept the stockade of Ephel Brandir. To him came Túrin Turambar as the wood's champion: in the ravine of Cabed-en-Aras he slew the dragon Glaurung — and lost all else. Nienor, called Níniel, had wedded her own brother unknowing; when the dragon's death unbound his spell she leapt into the gorge, renamed Cabed Naeramarth, the Leap of Dreadful Doom. Túrin fell on his black sword; the woodmen raised the Stone of the Hapless over the graves. Angband's broken captive came seeking his children and found only the stone. Then the War of Wrath drowned birch and barrow with all the west.
+
+## Minas Tirith
+
+*2026-11-02T11:30:00Z*
+
+Minas Tirith — the Tower of Guard, on Mindolluin's shoulder above the Anduin: seven walls, the innermost holding the White Tower, the Hall of the Kings where the King sat in judgement, and the Court of the Fountain with its dead White Tree. The sons of Elendil raised the twin towers in the Second Age — Minas Ithil of the Rising Moon, Minas Anor of the Setting Sun — and when the Nazgûl took Ithil in 2002 and made it Minas Morgul, its sister took the name of its vigil. Boromir gave the gloss at Rivendell: a white tower very tall and fair, and its eye upon many lands. The Anor-stone showed Denethor II the Enemy's hosts and his despair; he died clutching it on his pyre. Grond broke the Great Gate, and the beacons of Anórien burned to call the Rohirrim over the Pelennor at dawn. Then Aragorn was crowned in the Hall of the Kings, set the White Tree's sapling in the Court of the Fountain, and renewed Faramir's Stewardship.
+
+## The Grey Mountains
+
+*2026-11-02T13:37:49Z*
+
+North of Mirkwood, the last bones of Morgoth’s ancient Iron Mountains lie broken and grey: the Ered Mithrin, cold ridges under a colourless sky, with the Withered Heath beyond them where the great dragons breed. Durin’s folk mined them for centuries — until TA 2589, when cold-drakes came down and slew King Dáin I at the doors of his own hall. The remnant split and fled: Thrór back to Erebor, Grór east to found the Iron Hills; the Grey Mountains were left to the worms. Long before, the long-worm Scatha had coiled on her hoard in those fastnesses, until Fram of the Éothéod slew her and claimed the treasure. The Dwarves called it theirs by old right; Fram sent them her teeth, saying such jewels were beyond their purse, and they killed him for it. The quarrel outlived both peoples — yet a horn out of Scatha’s hoard came down the ages to Rohan’s kings, and was given at the world’s parting to a small knight of the Mark.
+
+## Tirion
+
+*2026-11-02T14:30:00Z*
+
+Tirion upon Túna, the White City of the Noldor in Valinor, rose on the green hill of Túna in the Calacirya, the Pass of Light where the Two Trees' radiance streamed upon its terraces. The Vanyar and Noldor built it together, its walls of white marble and its tower the Mindon Eldaliéva — Ingwë's high watch-tower whose silver lamp shone far across the sea. The Silmarillion glosses Tirion "Great Watch-tower." Here the Noldor achieved the height of their craft: Rúmil devised the first Elvish alphabet, and Fëanor perfected the Tengwar and wrought the Silmarils. On this hill, by torchlight, Fëanor swore the terrible Oath that drove his house to ruin. When the Darkening came and the Noldor fled, Finarfin turned back and was forgiven, ruling the remnant of his people through the long ages of exile — a quiet crown, the only son of Finwë to keep one. Slowly the city emptied; Finarfin's folk keep it still, a city of white walls waiting for the end of days, where the light of the Trees never fell again.
+
+## The Barrow-downs
+
+*2026-11-02T15:40:37Z*
+
+The Barrow-downs — the long green swells east of the Old Forest, where the road from Bree climbs toward Rivendell across the burial ground of Arnor, the North-kingdom the Witch-king of Angmar unmade. The old kings of the Dúnedain raised their mounds there; after their realm fell, wights were set to keep the graves, cold spirits singing over the dead, and their voices drew travellers down into the barrows. One night four hobbits were taken and laid on cold stone within a king's tomb, and a wight's cold hand closed on them. Tom Bombadil came out of the Wood and the trees themselves rose with him, and the wight went wailing; the hoard was scattered on the grass so the spell could never be remade. From it they took two blades of Westernesse — a sword that shattered at Weathertop, and Merry's dagger, which on the Pelennor broke the Witch-king's binding, so Éowyn's stroke could fall. The downs stand silent now, grave-goods glinting under the turf.
+
+## Hobbiton
+
+*2026-11-02T16:35:00Z*
+
+Hobbiton — the Westfarthing village where Bag End stands on the Hill above Bagshot Row and the old Party Tree watched the field. Granted with the Shire in TA 1601 by the King at Fornost, the Bagginses dug their smials into the hillside, the spoil of Bag End thrown up the slope to make the Row. There Bilbo Baggins gave his hundred-and-first birthday party and walked out with Gandalf and thirteen dwarves, returning with a Ring. The Ring came back to Bag End for Frodo Baggins in 3018; Frodo left that September night by boat down the Water for the ferry at Bucklebury. Then came Sharkey's ruffians, who felled the Party Tree and dug up the Row, until the hobbits drove them out. Samwise Gamgee set the Lady of Lórien's gift in the Party Field, and it grew into the only mallorn west of the mountains and east of the sea. Frodo sailed over Sea; Bag End and the Red Book passed to Sam, whose daughter carried the book west to the Tower Hills, giving the Westmarch its name.
+
+## Isengard
+
+*2026-11-02T17:32:34Z*
+
+Isengard — the ringed valley at the southern end of the Misty Mountains, walled by stone and guarded by the tower of Orthanc, carved by the Men of Gondor in the Second Age and sealed with a seeing-stone. For long ages it kept its watch until the Wizard Curunír (Saruman) was given its wardenship in TA 2759. He dwelt there, studied the palantír, and fell under Sauron's eye; the gardens of his early keeping became a forge of war. Forests were felled, the land scored with pits, and the valley bred the Uruk-hai. In the War of the Ring, Treebeard roused the Ents of Fangorn; they came with water and wrath, breaking the dam, drowning the pits, levelling the walls. Orthanc alone stood, its dark stone impervious even to Entish fury. Saruman was cast down from its summit by Gandalf; Gríma died at its foot. After the King's return, the valley was given to the Ents, who made it a garden once more, and the palantír was returned to the White Tower.
+
 ## The Black Gate (Morannon)
 
 *2026-11-02T18:30:00Z*
@@ -33,3 +485,9 @@ The Morannon — Sindarin *mor* "dark" + *annon* "gate" — was raised by Sauron
 *2026-11-02T19:34:00Z*
 
 The Argonath — the Pillars of the Kings — stand sentinel on either bank of the Anduin where the river narrows between the Emyn Muil. Two colossal statues of Isildur and Anárion, sons of Elendil, face northward with swords raised and axes cradled in their stone arms, the ancient northern boundary of Gondor carved into living rock. Built in the early Third Age when the realm's power still reached the Emyn Muil, they marked the frontier beyond which no enemy of the Dúnedain passed unmoved. The Fellowship drifted beneath them in elven boats on the morning of 25 February 3019, Aragorn recognizing the likeness of his ancestor Isildur and Anárion, the brother who fell in the siege of Barad-dûr. Boromir's funeral boat passed them days later, borne over Rauros to the sea. Through the long centuries the river wore at their feet and the years dimmed their features, yet they endured the War of the Ring and the passing of the Age. In the Fourth Age, under King Elessar's peace, the Pillars still face north — no longer a warning, but a memory of the kings who held the line.
+
+## Hithlum
+
+*2026-11-02T20:35:35Z*
+
+Hithlum — the misty northern march of Beleriand, where the House of Hador held the passes above the Sirion against the East: high halls of grey stone, and the kindreds of the Mark dwelling beneath them in ordered homesteads. There Húrin was raised among the Edain of the March, and there his son Túrin was fostered in his grandfather's house and loved like a fire in the hearth. Tuor the Fair was reared among them too, that the old lord might have comfort in his age. In the year of the Nirnaeth the people of the Mark were broken, and Morgoth gave their land to the surrendered Easterlings; the halls of Hithlum became a prison-land of thralls, its people dwindling under the yoke. Húrin, taken in the ruin of the host, was bound in Angband and set to watch the road of Morgoth, and Morgoth showed him his son's death before his own. Last of all the sea took the land: with the rest of Beleriand, Hithlum went under entire, and the March of Hador is now open ocean.

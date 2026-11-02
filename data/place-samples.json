@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-02T19:36:43.260Z",
+  "lastRun": "2026-11-02T20:36:06.779Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -69,7 +69,8 @@
     "hobbiton",
     "isengard",
     "black-gate",
-    "argonath"
+    "argonath",
+    "hithlum"
   ],
   "runs": [
     {
@@ -964,12 +965,25 @@
         "Éomer",
         "Imrahil"
       ]
+    },
+    {
+      "date": "2026-11-02T20:35:35Z",
+      "place": "hithlum",
+      "notables": [],
+      "notablesNote": "no faction joins hithlum; the Edain of the March (Húrin, Túrin, Tuor, Huor, Morwen, Hador Lórindol, Galdor the Tall, Marach) file under House of Hador / their own factions",
+      "mentioned": [
+        "Húrin",
+        "Túrin",
+        "Tuor",
+        "Morgoth"
+      ]
     }
   ],
   "notes": {
     "grey-mountains": "No faction joins grey-mountains besides Scatha (Dragon, Grey Mountains) — the notable filed there. Portrait covers Dáin I’s death (TA 2589), Thrór/Grór split, Scatha’s hoard & Fram’s teeth-message, horn to Rohan.",
     "barrow-downs": "Barrows of the North-kingdom of Arnor on the Bree-Rivendell road, east of the Old Forest. Hobbits taken by the barrow-wight; Tom Bombadil and the trees break the spell. The blades taken from the hoard: Frodo's sword (shattered at Weathertop) and Merry's dagger of Westernesse (broke the Witch-king's binding at the Pelennor). Only notable filed there: Barrow-wight (faction 'the Barrow-downs'); Bombadil and Goldberry file under the Old Forest.",
     "hobbiton": "No faction joins hobbiton; the Shire-folk (Bilbo Baggins, Frodo Baggins, Samwise Gamgee, Gaffer Gamgee, etc.) file under 'the Shire' (the-shire). The Fellowship members (Bilbo, Frodo, Sam, Gandalf) file under 'the Fellowship'. Portrait covers Hobbiton's founding with the Shire (TA 1601), Bilbo's 111th birthday party, the Ring's return to Bag End and Frodo's departure, the Scouring (Party Tree felled, Row torn up), Sam's planting of Galadriel's mallorn seed in the Party Field, and the Red Book's journey west to the Tower Hills giving Westmarch its name.",
-    "black-gate": "Morannon built by Sauron in Second Age as Mordor's iron gate; Last Alliance siege 7 years (Gil-galad, Elendil fall); rebuilt in Third Age; Aragorn's feint with 7000 men; Mouth of Sauron parley; falls in earthquake when Ring unmade. Notables: Sauron, Mouth of Sauron, Aragorn, Gandalf, Gil-galad, Elendil, Isildur, Éomer, Imrahil."
+    "black-gate": "Morannon built by Sauron in Second Age as Mordor's iron gate; Last Alliance siege 7 years (Gil-galad, Elendil fall); rebuilt in Third Age; Aragorn's feint with 7000 men; Mouth of Sauron parley; falls in earthquake when Ring unmade. Notables: Sauron, Mouth of Sauron, Aragorn, Gandalf, Gil-galad, Elendil, Isildur, Éomer, Imrahil.",
+    "hithlum": "Northern march of Beleriand held by the House of Hador against Angband. After the Nirnaeth Arnoediad Morgoth gave it to the traitor Easterlings and its people became thralls; Húrin was bound and set on Thangorodrim. Drowned entire with Beleriand at the War of Wrath — Húrin’s homeland is open ocean now."
   }
 }
