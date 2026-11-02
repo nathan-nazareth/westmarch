@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-02T09:33:59.992Z",
+  "lastRun": "2026-11-02T10:41:21.402Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -59,7 +59,8 @@
     "rauros",
     "nogrod",
     "bree",
-    "dol-guldur"
+    "dol-guldur",
+    "brethil"
   ],
   "runs": [
     {
@@ -841,6 +842,18 @@
     {
       "place": "dol-guldur",
       "timestamp": "2026-11-02T09:33:59.992Z"
+    },
+    {
+      "date": "2026-11-02T10:41:10Z",
+      "place": "brethil",
+      "notables": [],
+      "notablesNote": "no faction joins brethil; the Haladin chief Haleth files under her own faction in the roster",
+      "mentioned": [
+        "Haleth",
+        "Brandir",
+        "Túrin",
+        "Nienor"
+      ]
     }
   ]
 }
