@@ -516,3 +516,13 @@ The war-history sets a king's blood against the mind that judged the Ring. Erest
 *Editor's introduction:*
 
 The war-history sets an Elf-maiden of Nargothrond against the rose of Bywater. Finduilas, Orodreth's daughter, whom Gwindor named Faelivrin, died at the Fall of Nargothrond, where the Haudh-en-Elleth rose over her; Rosie Cotton, Sam's bride, became the Shire's First Lady. It mattered because the Elf led on every stat — mind 78 to 60, strength 55 to 40 — and fell by a tenth of a bolt, 64% vigour to 86%. What it revealed: the greater name came worn out.
+
+---
+
+## Chapter — 2026-11-02 (V)
+
+> **"Yavanna (Valinor) vs Aragorn (the Fellowship)"** — 2026-11-02 05:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets a goddess of growth against the king who planted her trees. Yavanna sang the Two Trees into flower; the last blossom became the Sun and Moon. Aragorn set the White Tree in the Kings' court, its line running back through Nimloth to Telperion of her making. It mattered that the sword-arm (94 to 72) outweighed her experience (98 to 88) and mind (95 to 88). What it revealed: growth lost to the man who kept her trees alive.
