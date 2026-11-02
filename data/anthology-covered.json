@@ -468,6 +468,13 @@
       "timestamp": "2026-11-02 19:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-02T20:04:41.760Z"
+    },
+    {
+      "chapter": "2026-11-02 (XX)",
+      "bout": "Shelob (Cirith Ungol) vs Thorondor (Crissaegrim)",
+      "timestamp": "2026-11-02 20:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T21:01:00.000Z"
     }
   ]
 }

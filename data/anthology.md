@@ -666,3 +666,13 @@ The war-history sets the Easterling who kept faith against the gardener who bore
 *Editor's introduction:*
 
 The Fair one who learned the tongues of beasts from Oromë himself against the Elvenking who watched his forest darken for five thousand years. Celegorm's Valinorian chase-memory read Thranduil's guard-stance like a trail; the king's blade, honed in the long watch against Dol Guldur, could not match the hunter's rhythm. It mattered because the Noldor's exile and the Sindar's endurance met here in a single exchange — and the hound's short bay reminded all that Carcharoth's hour still waits. Both revealed: the hunter who strikes by instinct, the king who yields ground but never realm.
+
+---
+
+## Chapter — 2026-11-02 (XX)
+
+> **"Shelob (Cirith Ungol) vs Thorondor (Crissaegrim)"** — 2026-11-02 20:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the last child of Ungoliant against the King of Eagles. Shelob held Cirith Ungol's pass for seven thousand years, and only the Phial of Galadriel's light ever drove her back. Thorondor bore Fingon up to Thangorodrim's cliffs and carried Fingolfin's body from Angband, scarring Morgoth's face. It mattered that the Eagle's mind (75 to 40) overcame the Spider's reach (88 to 65). What it revealed: the oldest hunger looks up, and finds the sky watching back.
