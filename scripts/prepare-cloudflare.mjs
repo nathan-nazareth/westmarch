@@ -1,0 +1,100 @@
+// ── Prepare the files a Cloudflare deploy needs ────────────────────────────
+// A Worker has no filesystem: everything it serves must be bundled into its
+// script. This script builds that bundle, and runs before every deploy:
+//
+//   1. mirror ./images into ./public/images — the portraits are static
+//      assets, and the Worker redirects portrait requests to /images/<file>;
+//   2. refresh data/images.json — the slug → filename manifest, built with
+//      the same matching rule the servers use (src/portrait.js), so the
+//      manifest and a live lookup can never disagree;
+//   3. write public/data/index.json — the data/ directory (verse markdown,
+//      the night-shift board) as one static asset the Worker reads through
+//      its assets binding.
+//
+// The database needs no copying: wrangler bundles db/duels.db straight into
+// the script, where the Worker opens it through SQLite-in-WebAssembly.
+import { copyFileSync, mkdirSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { portraitKeys, matchPortraitFile } from "../src/portrait.js";
+
+const root = process.cwd();
+const IMAGES = join(root, "images");
+const PUBLIC_IMAGES = join(root, "public", "images");
+const DB = join(root, "db", "duels.db");
+const DATA = join(root, "data");
+const MANIFEST = join(DATA, "images.json");
+const OUT_DIR = join(root, "public", "data");
+const OUT = join(OUT_DIR, "index.json");
+const IMG_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"]);
+
+// ── 1. The database must be seeded ─────────────────────────────────────────
+if (!existsSync(DB)) {
+  console.error("db/duels.db not found — run `bun run seed` first");
+  process.exit(1);
+}
+const probe = new DatabaseSync(DB, { readOnly: true });
+const roster = probe.prepare("SELECT COUNT(*) AS n FROM characters").get();
+probe.close();
+if (!roster || roster.n === 0) {
+  console.error("db/duels.db has no characters — run `bun run seed` first");
+  process.exit(1);
+}
+
+// ── 2. Mirror images/ → public/images/ so the redirects resolve ────────────
+if (!existsSync(IMAGES)) {
+  console.error("images/ directory not found");
+  process.exit(1);
+}
+mkdirSync(PUBLIC_IMAGES, { recursive: true });
+let copied = 0;
+for (const f of readdirSync(IMAGES)) {
+  if (!IMG_EXTS.has("." + f.split(".").pop().toLowerCase())) continue;
+  copyFileSync(join(IMAGES, f), join(PUBLIC_IMAGES, f));
+  copied++;
+}
+console.log(`Synced ${copied} images from images/ -> public/images/`);
+
+// ── 3. Refresh the portrait manifest ───────────────────────────────────────
+const manifestDb = new DatabaseSync(DB, { readOnly: true });
+const chars = manifestDb.prepare("SELECT slug, name, aliases_norm FROM characters").all();
+manifestDb.close();
+const files = readdirSync(IMAGES);
+const images = {};
+for (const c of chars) {
+  const file = matchPortraitFile(files, portraitKeys(c));
+  if (file) images[c.slug] = file;
+}
+writeFileSync(MANIFEST, JSON.stringify(images, null, 2));
+console.log(`data/images.json: ${Object.keys(images).length} portraits mapped`);
+
+// ── 4. Bundle the data/ directory for the Worker ───────────────────────────
+// Every markdown file and every session report, keyed by its path under
+// data/. The roster power snapshot is left out: it is a tool's scratch file,
+// not content the book serves.
+const SKIP = new Set(["roster-power-snapshot.json"]);
+
+/** Every file under data/ that the book reads, keyed by its relative path. */
+function collect(dir, prefix = "") {
+  const out = {};
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      Object.assign(out, collect(join(dir, entry.name), rel));
+      continue;
+    }
+    if (!/\.(md|json)$/i.test(entry.name)) continue;
+    if (SKIP.has(rel)) continue;
+    out[rel] = readFileSync(join(dir, entry.name), "utf-8");
+  }
+  return out;
+}
+
+const content = { files: collect(DATA), images };
+mkdirSync(OUT_DIR, { recursive: true });
+writeFileSync(OUT, JSON.stringify(content));
+console.log(
+  `public/data/index.json: ${(readFileSync(OUT).length / 1024).toFixed(1)} kB — ` +
+  `${Object.keys(content.files).length} data files bundled for the Worker`,
+);
+console.log("Cloudflare preparation complete");

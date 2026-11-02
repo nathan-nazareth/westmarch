@@ -29,7 +29,7 @@ bun run smoke       # drives the real app in headless Chrome (start the server f
 `bun run smoke` opens every guide page, flips the spoiler gate, searches,
 resolves a duel, and checks every portrait — reporting any console error or
 failed request. Point it at a deployed site with
-`node scripts/smoke-test.mjs https://westmarch.vercel.app`.
+`node scripts/smoke-test.mjs https://westmarch.pages.dev`.
 
 ## Adding pictures
 
@@ -110,13 +110,41 @@ src/content/   the canon — roster, aliases, guide text, canon duels
 src/domain/    pure logic — combat, matcher, linker, glossary, places
 src/db/        database handle and seeding
 src/tools/     command-line checks — lore, test, guide-qa, balance
-src/api/       the HTTP layer: one router, two adapters (Bun and Vercel)
+src/api/       the HTTP layer: one router, three adapters (Bun, Cloudflare, tests)
 public/js/     the two front ends, as ES modules (guide/ and arena/)
 public/theme.css  shared foundations: reset, type stacks, radius scale
 ```
 
-Both servers — the local Bun one and the Vercel function — are thin adapters
+Every server — the local Bun one, the Cloudflare Worker — is a thin adapter
 over the same router in `src/api/router.ts`, so a route is written once.
+
+## Deployment (Cloudflare Workers)
+
+The site lives on Cloudflare: the pages, styles and portraits are served from
+the Workers asset pipeline, and `/api/*` runs in a Worker.
+
+```bash
+bun run seed       # the database is committed, but reseed after roster changes
+npm run prepare:cf # mirror images/ → public/images/, refresh the portrait
+                   # manifest, bundle data/ for the Worker
+npm run deploy     # prepare, then wrangler deploy
+npm run dev:cf     # run the Worker locally against workerd
+```
+
+The Worker has no filesystem, so everything it serves is bundled into its
+script: `db/duels.db` (opened through SQLite compiled to WebAssembly) and the
+`data/` directory (the verse pages and the night-shift board) are packaged at
+build time by `scripts/prepare-cloudflare.mjs`. The deployment is read-only, so
+duel history lives in the visitor's browser — as it did before.
+
+`wrangler.jsonc` holds the Worker configuration: the asset directory, the
+`/api/*` routing, and the module rules that read the database and the SQLite
+WebAssembly binary as bytes. `public/_headers` carries the security headers
+for the static pages and `public/_redirects` maps `/`, `/guide/…`, `/arena`
+and `/nightshift` onto their pages.
+
+Set the Cloudflare project's **deploy command** to `npm run deploy` and leave
+the build command empty (the deploy script prepares the assets itself).
 
 ### Adding content in parallel
 

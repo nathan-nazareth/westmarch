@@ -2,13 +2,13 @@
 // A thin adapter over the shared API (src/api/router.ts). Everything the app
 // actually does lives in one place; this file only supplies the platform
 // bits Bun provides: a writable database, image bytes off disk, and the
-// static frontend. The Vercel function (api/[...path].ts) is the other
+// static frontend. The Cloudflare Worker (worker/index.ts) is the other
 // adapter for the same routes.
 import { join, extname } from "node:path";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { db, ensureSeeded } from "./src/db/index.js";
 import { createRouter } from "./src/api/router.js";
-import { dbFromQuery, stmtFrom, type ApiRequest, type ApiResult } from "./src/api/platform.js";
+import { dbFromQuery, stmtFrom, type ApiRequest, type ApiResult, type DataFs } from "./src/api/platform.js";
 
 await ensureSeeded();
 
@@ -16,12 +16,24 @@ const PORT = Number(process.env.PORT ?? 3000);
 const ROOT = import.meta.dir;
 const IMAGES = join(ROOT, "images");
 const PUBLIC = join(ROOT, "public");
+const DATA = join(ROOT, "data");
+
+/** The data/ directory, read live off disk. */
+const dataFs: DataFs = {
+  readText: (name) => {
+    const p = join(DATA, name);
+    try { return existsSync(p) ? readFileSync(p, "utf-8") : null; } catch { return null; }
+  },
+  listDir: (dir) => {
+    try { return readdirSync(join(DATA, dir)); } catch { return []; }
+  },
+};
 
 const router = createRouter({
   db: dbFromQuery((sql) => stmtFrom(db.query(sql))),
   writable: true,
   imageFiles: () => readdirSync(IMAGES),
-  verseDirs: [join(ROOT, "data")],
+  dataFs,
   requestEmail: process.env.REQUEST_EMAIL || "",
 });
 

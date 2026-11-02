@@ -16,12 +16,15 @@ import { join } from "node:path";
 
 const BASE = process.argv[2] || "http://localhost:3000";
 const CHROME = [
+  // CHROME_PATH wins, so a browser somewhere unusual can still be used.
+  process.env.CHROME_PATH,
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
   "/usr/bin/google-chrome",
   "/usr/bin/chromium",
+  "/snap/bin/chromium",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-].find((p) => {
+].filter(Boolean).find((p) => {
   try { accessSync(p); return true; } catch { return false; }
 });
 if (!CHROME) { console.error("Chrome not found — install it or extend the CHROME list."); process.exit(1); }
@@ -67,9 +70,15 @@ const ev = async (expr) => {
 };
 // Events since a marker; problems only (console error/warning, exceptions, http ≥ 400).
 let mark = 0;
+// Requests seen, so a failed load can be reported with the URL that failed.
+const requestUrls = new Map();
 const problemsSince = () => {
   const out = [];
   for (const e of events.slice(mark)) {
+    if (e.method === "Network.requestWillBeSent")
+      requestUrls.set(e.params.requestId, e.params.request.url);
+    if (e.method === "Network.loadingFailed")
+      out.push(`load failed: ${requestUrls.get(e.params.requestId) ?? "?"} (${e.params.errorText})`);
     if (e.method === "Runtime.consoleAPICalled" && ["error", "warning"].includes(e.params.type))
       out.push(`console.${e.params.type}: ` + e.params.args.map((a) => a.value ?? a.description ?? a.type).join(" "));
     if (e.method === "Runtime.exceptionThrown") {

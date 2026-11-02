@@ -1,11 +1,11 @@
-// ─── Platform seam — one API implementation, two adapters ──────────────────
-// The Bun dev server and the Vercel serverless function speak the same
-// routes but differ in exactly four ways:
+// ─── Platform seam — one API implementation, three adapters ────────────────
+// The Bun dev server, the Cloudflare Worker and the (retired) Vercel
+// serverless function speak the same routes but differ in exactly four ways:
 //
-//   1. database driver   (bun:sqlite vs node:sqlite)
-//   2. writability       (the dev server records fights; serverless is read-only)
-//   3. portrait delivery (Bun streams the file; Vercel redirects to /images/)
-//   4. where data/ lives (verse markdown documents)
+//   1. database driver   (bun:sqlite vs node:sqlite vs SQLite-in-WebAssembly)
+//   2. writability       (the dev server records fights; the deployed ones are read-only)
+//   3. portrait delivery (Bun streams the file; the deployed ones redirect to /images/)
+//   4. where data/ lives (verse markdown documents, read through a DataFs)
 //
 // Everything else — route logic, payload shapes, caches, the portrait
 // matching rule — is shared in src/api/router.ts. The adapters below
@@ -26,9 +26,25 @@ export interface Db {
 export type Headers = Record<string, string>;
 
 /**
+ * The data/ directory, as the routes need to see it.
+ *
+ * The deployed Worker has no filesystem at all: its markdown is bundled into
+ * the script at build time. The Bun server reads the same files live off
+ * disk. Both speak this little interface, so the routes never learn which
+ * one they are running on.
+ */
+export interface DataFs {
+  /** Read a UTF-8 file under data/ by name ("riddles.md"); null if absent. */
+  readText(name: string): string | null;
+  /** List the entries of a directory under data/ ("nightshift"); [] if absent. */
+  listDir(dir: string): string[];
+}
+
+/**
  * The result of one API call, expressed in no platform's terms.
  * `portrait` is delivered as bytes by Bun and as a 308 redirect to the
- * static copy by Vercel — the adapter decides, the route does not care.
+ * static copy by the deployed platforms — the adapter decides, the route
+ * does not care.
  */
 export type ApiResult =
   | { type: "json"; status: number; data: unknown; headers?: Headers }
@@ -52,8 +68,8 @@ export interface Platform {
   writable: boolean;
   /** Every portrait filename this deployment can serve. */
   imageFiles(): string[];
-  /** Directories holding the verse markdown, first match wins. */
-  verseDirs: string[];
+  /** The data/ directory — verse markdown and the night-shift board. */
+  dataFs: DataFs;
   /** Where reader-addition requests are sent, when configured. */
   requestEmail: string;
 }

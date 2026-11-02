@@ -1,6 +1,6 @@
 // ─── Portrait-file matching — the single canonical rule ────────────────────
 // Plain JavaScript on purpose: this one rule is needed by the Bun server, the
-// Vercel function AND the build scripts, which run under both runtimes.
+// Cloudflare Worker AND the build scripts, which run under both runtimes.
 // Every consumer resolves portraits through these two functions, so a change
 // here (like the Mablung alias collision) is a change everywhere at once.
 //

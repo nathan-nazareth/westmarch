@@ -6,8 +6,11 @@
 //
 // A session's file is the single source of truth for "is this one done?".
 // It is written by the session itself, never assumed by the board.
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+//
+// The files are read through a DataFs (see src/api/platform.ts): the Bun
+// server reads them off disk, the Cloudflare Worker reads the copies bundled
+// into its script.
+import type { DataFs } from "../api/platform.js";
 
 export type SessionState = "working" | "done" | "blocked" | "idle";
 
@@ -52,20 +55,20 @@ export interface NightShift {
 export const STALE_AFTER_MS = 45 * 60 * 1000;
 
 /**
- * Read every session report in `dir`. A missing or malformed file is reported
- * as an idle session rather than an error — the board must never break
- * because one session wrote its file badly.
+ * Read every session report in `data/nightshift/`. A missing or malformed file
+ * is reported as an idle session rather than an error — the board must never
+ * break because one session wrote its file badly.
  */
-export function readNightShift(dir: string, window: { startedAt: string; endsAt: string }): NightShift {
+export function readNightShift(dataFs: DataFs, window: { startedAt: string; endsAt: string }): NightShift {
   const sessions: SessionReport[] = [];
   let files: string[] = [];
   try {
-    files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+    files = dataFs.listDir("nightshift").filter((f) => f.endsWith(".json")).sort();
   } catch { /* no shift running yet */ }
 
   for (const f of files) {
     try {
-      const raw = JSON.parse(readFileSync(join(dir, f), "utf-8")) as Partial<SessionReport>;
+      const raw = JSON.parse(dataFs.readText(`nightshift/${f}`) ?? "null") as Partial<SessionReport>;
       sessions.push({
         id: String(raw.id ?? f.replace(/\.json$/, "")),
         title: String(raw.title ?? f.replace(/\.json$/, "")),
@@ -108,20 +111,11 @@ export function readNightShift(dir: string, window: { startedAt: string; endsAt:
 }
 
 /** The shift window — when the night began and when it should end. */
-export function shiftWindow(dataDir: string): { startedAt: string; endsAt: string } {
+export function shiftWindow(dataFs: DataFs): { startedAt: string; endsAt: string } {
   try {
-    const raw = JSON.parse(readFileSync(join(dataDir, "nightshift.json"), "utf-8"));
-    return { startedAt: String(raw.startedAt ?? ""), endsAt: String(raw.endsAt ?? "") };
+    const raw = JSON.parse(dataFs.readText("nightshift.json") ?? "null");
+    return { startedAt: String(raw?.startedAt ?? ""), endsAt: String(raw?.endsAt ?? "") };
   } catch {
     return { startedAt: "", endsAt: "" };
-  }
-}
-
-/** When a session file was last touched, for the board's staleness column. */
-export function fileAge(dir: string, id: string): number | null {
-  try {
-    return Date.now() - statSync(join(dir, `${id}.json`)).mtimeMs;
-  } catch {
-    return null;
   }
 }

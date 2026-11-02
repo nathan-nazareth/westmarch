@@ -1,0 +1,24 @@
+# ── Security and caching headers for the static pages ─────────────────────
+# The Worker sends the same policy for its own (API) responses; this file
+# covers the pages, styles, scripts and portraits the edge serves directly.
+#
+# HSTS is what keeps the site on https in production. The CSP's
+# upgrade-insecure-requests directive is deliberately left out: every
+# subresource here is same-origin and relative, and the directive would make
+# a local (plain http) wrangler dev server upgrade its own image requests to
+# https, which no local server can answer.
+
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=3600

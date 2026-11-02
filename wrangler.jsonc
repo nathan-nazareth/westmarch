@@ -1,0 +1,41 @@
+{
+  // ── Westmarch on Cloudflare Workers ────────────────────────────────────
+  // The static half of the app (the Red Book, the arena, the portraits) is
+  // served straight from the Workers asset pipeline; only /api/* reaches the
+  // Worker, which runs the same routes the Bun dev server runs.
+  //
+  //   npm run deploy      — prepare the bundled content, then deploy
+  //   npm run dev:cf      — run it locally against workerd
+  //
+  // The public/_redirects file maps the site's friendly paths (/, /guide/x,
+  // /arena) onto their pages, and public/_headers carries the security
+  // headers the Worker sends for its own responses.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "westmarch",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  // "nodejs_compat" — process.env for the reader requests.
+  "compatibility_flags": ["nodejs_compat"],
+
+  "assets": {
+    "directory": "./public",
+    // The Worker reads the bundled data/ directory through this binding.
+    "binding": "ASSETS",
+    // The pages are guide.html, arena.html and nightshift.html — not
+    // index.html files — so no automatic directory handling, and no
+    // canonicalising of "/guide.html" to "/guide" (which would fight the
+    // rewrites below).
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // Everything except the API is a static file, served by the edge.
+    "run_worker_first": ["/api/*"]
+  },
+
+  "rules": [
+    // The pre-seeded database is read as bytes, not as text.
+    { "type": "Data", "globs": ["**/*.db"], "fallthrough": true },
+    // SQLite itself is compiled to WebAssembly at build time: a Worker may
+    // not compile WebAssembly at runtime.
+    { "type": "CompiledWasm", "globs": ["**/*.wasm"], "fallthrough": true }
+  ]
+}

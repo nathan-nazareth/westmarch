@@ -7,8 +7,11 @@
 //
 // A missing file is not an error — the page simply shows that it is empty and
 // waits for the first entry.
-import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+//
+// The files are read through a DataFs (see src/api/platform.ts): the Bun
+// server reads them off disk, the Cloudflare Worker reads the copy bundled
+// into its script. Neither the route nor this module knows which.
+import type { DataFs } from "../api/platform.js";
 
 export interface VerseDoc {
   slug: string;   // tab key
@@ -26,16 +29,16 @@ export const VERSE_DOCS: VerseDoc[] = [
 ];
 
 /**
- * Read every doc's Markdown body from the first data/ directory that has it.
+ * Read every doc's Markdown body from the data/ directory the platform sees.
  *
  * Line endings are normalised to LF. Git's `core.autocrlf=true` (the Windows
  * default) checks these markdown files out with CRLF endings, and the
  * parsers downstream split on "\n\n" — so without this, riddle answers come
  * out empty and paragraphs run together on a Windows checkout.
  */
-export function readVerseDocs(dataDirs: string[]): (VerseDoc & { body: string })[] {
-  return VERSE_DOCS.map((d) => {
-    const p = dataDirs.map((b) => join(b, d.file)).find((x) => existsSync(x));
-    return { ...d, body: p ? readFileSync(p, "utf-8").replace(/\r\n/g, "\n") : "" };
-  });
+export function readVerseDocs(dataFs: DataFs): (VerseDoc & { body: string })[] {
+  return VERSE_DOCS.map((d) => ({
+    ...d,
+    body: (dataFs.readText(d.file) ?? "").replace(/\r\n/g, "\n"),
+  }));
 }

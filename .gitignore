@@ -5,8 +5,9 @@ db/*.db-wal
 *.log
 .DS_Store
 
-# Build artifacts (prepare-vercel.mjs regenerates these from images/)
+# Build artifacts (prepare-cloudflare.mjs regenerates these from images/ and data/)
 public/images/
+public/data/
 
 # Watchdog/log output
 data/watchdog-run.*
@@ -16,9 +17,9 @@ data/arena-duels*.jsonl
 data/arena-duels.*
 data/arena-server.*
 
-# Build artifacts (Vercel ships only db/duels.db; seed checkpoints WAL into it)
-api/db/
-.vercel
+# Local Cloudflare state (wrangler dev, caches, logs)
+.wrangler/
+
 .env*.local
 .env*
 data/duel-watchdog.status.json

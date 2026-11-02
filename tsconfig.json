@@ -13,6 +13,6 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["node", "bun"]
   },
-  "include": ["server.ts", "api/**/*.ts", "src/**/*.ts", "src/**/*.js", "scripts/**/*.ts", "scripts/**/*.mjs"],
-  "exclude": ["node_modules", ".vercel", "public"]
+  "include": ["server.ts", "src/**/*.ts", "src/**/*.js", "scripts/**/*.ts", "scripts/**/*.mjs", "worker/**/*.ts"],
+  "exclude": ["node_modules", ".vercel", ".wrangler", "public"]
 }

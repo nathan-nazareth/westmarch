@@ -1,0 +1,277 @@
+// ─── Westmarch — Cloudflare Workers adapter ────────────────────────────────
+// The deployed adapter over the shared API (src/api/router.ts). The Bun dev
+// server (server.ts) is the other one; both speak the same routes.
+//
+// Three things differ from the dev server, and only three:
+//
+//   1. the database — a Worker has no filesystem and no SQLite, so the
+//      pre-seeded db/duels.db is bundled into the script and opened through
+//      SQLite compiled to WebAssembly (sql.js). It is read-only: the
+//      deployment never writes, so duel history lives in the visitor's
+//      browser, exactly as it did on Vercel.
+//   2. the data/ directory — the verse markdown and the night-shift board
+//      are bundled as one static asset (public/data/index.json, written by
+//      scripts/prepare-cloudflare.mjs) and read through the assets binding,
+//      so the Worker never touches a disk.
+//   3. portraits — the pictures are static assets, so a portrait request
+//      redirects to /images/<file> instead of streaming bytes.
+//
+// Everything else — routes, payload shapes, caches, the portrait matching
+// rule — lives in src/api/router.ts and is shared with the dev server.
+import initSqlJs from "sql.js/dist/sql-wasm-browser.js";
+import sqlWasm from "sql.js/dist/sql-wasm-browser.wasm";
+import dbFile from "../db/duels.db";import { createRouter } from "../src/api/router.js";
+import { dbFromQuery, type ApiRequest, type ApiResult, type DataFs, type Stmt } from "../src/api/platform.js";
+
+export interface Env {
+  /** The static assets (public/), read through the binding of the same name. */
+  ASSETS: Fetcher;
+  /** Where reader-addition requests are sent, if anywhere. */
+  REQUEST_EMAIL?: string;
+  /** Formspree endpoint — the simplest way to receive reader requests. */
+  FORMSPREE_ENDPOINT?: string;
+  /** Resend API key — the fuller way, with REQUEST_FROM as the sender. */
+  RESEND_API_KEY?: string;
+  /** The verified sender used with Resend. */
+  REQUEST_FROM?: string;
+}
+
+/** The asset binding, as far as this adapter is concerned. */
+interface Fetcher {
+  fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
+}
+
+// ── The bundled data/ directory ────────────────────────────────────────────
+interface Content {
+  /** Every data/ file the book reads, keyed by its path under data/. */
+  files: Record<string, string>;
+  /** The portrait manifest: character slug → filename. */
+  images: Record<string, string>;
+}
+
+let content: Content | null = null;
+
+/**
+ * Read the bundled content once per isolate.
+ *
+ * It ships as a static asset rather than as an import so that the Worker
+ * source stays free of generated files — `tsc` must pass on a fresh clone,
+ * before anything has been prepared for a deploy.
+ */
+async function loadContent(env: Env, origin: string): Promise<Content> {
+  if (content) return content;
+  const empty: Content = { files: {}, images: {} };
+  try {
+    const res = await env.ASSETS.fetch(new URL("/data/index.json", origin));
+    if (res.ok) content = (await res.json()) as Content;
+    else console.error(`data/index.json: ${res.status}`);
+  } catch (err) {
+    console.error("data/index.json could not be read:", err);
+  }
+  if (!content) content = empty;
+  return content;
+}
+
+const dataFs = (): DataFs => ({
+  readText: (name) => content?.files[name] ?? null,
+  listDir: (dir) => {
+    const prefix = `${dir}/`;
+    return Object.keys(content?.files ?? {})
+      .filter((k) => k.startsWith(prefix))
+      .map((k) => k.slice(prefix.length));
+  },
+});
+
+// ── The bundled database, opened through SQLite-in-WebAssembly ─────────────
+let opening: Promise<void> | null = null;
+let database: import("sql.js/dist/sql-wasm-browser.js").Database | null = null;
+
+/** Bundled files arrive as bytes — accept either shape. */
+function toBytes(file: Uint8Array | ArrayBuffer): Uint8Array {
+  return file instanceof Uint8Array ? file : new Uint8Array(file);
+}
+
+/**
+ * Emscripten's web build works out where its WebAssembly binary lives by
+ * reading `self.location.href`. workerd has a `self` (the global scope) but
+ * no `location`, so that read throws before SQLite is even compiled. The
+ * binary is handed to sql.js directly and never fetched, so the address only
+ * has to exist.
+ */
+function shimLocation(): void {
+  const scope = globalThis as unknown as { self?: { location?: { href: string } } };
+  if (!scope.self) scope.self = scope as unknown as { location?: { href: string } };
+  if (!scope.self.location) scope.self.location = { href: "https://assets.local/sql-wasm.wasm" };
+}
+
+/** Open the bundled database once per isolate. */
+function openDatabase(): Promise<void> {
+  if (!opening) {
+    shimLocation();
+    opening = initSqlJs({
+      // A Worker may not compile WebAssembly at runtime, so the SQLite module
+      // is compiled when the Worker is built and only instantiated here.
+      instantiateWasm: (imports, callback) => {
+        callback(new WebAssembly.Instance(sqlWasm, imports as WebAssembly.Imports));
+      },
+    }).then((SQL) => {
+      database = new SQL.Database(toBytes(dbFile));
+    });
+  }
+  return opening;
+}
+
+// Prepared statements are cached per SQL string: the routes ask for the same
+// handful of queries over and over, and compiling them once keeps the
+// read-only deployment quick.
+const statements = new Map<string, import("sql.js/dist/sql-wasm-browser.js").Statement>();
+
+function statementFor(sql: string) {
+  let stmt = statements.get(sql);
+  if (!stmt) {
+    stmt = database!.prepare(sql);
+    statements.set(sql, stmt);
+  }
+  return stmt;
+}
+
+/** The platform's Db surface, over sql.js's synchronous statements. */
+function sqliteDb() {
+  return {
+    prepare(sql: string): Stmt {
+      return {
+        all: (...params: any[]) => {
+          const stmt = statementFor(sql);
+          stmt.bind(params);
+          const rows: any[] = [];
+          while (stmt.step()) rows.push(stmt.getAsObject());
+          stmt.reset();
+          return rows;
+        },
+        get: (...params: any[]) => {
+          const stmt = statementFor(sql);
+          stmt.bind(params);
+          const row = stmt.step() ? stmt.getAsObject() : undefined;
+          stmt.reset();
+          return row;
+        },
+        run: (...params: any[]) => {
+          const stmt = statementFor(sql);
+          stmt.bind(params);
+          stmt.step();
+          stmt.reset();
+          return { changes: database!.getRowsModified() };
+        },
+      };
+    },
+  };
+}
+
+// ── The router ─────────────────────────────────────────────────────────────
+let router: ReturnType<typeof createRouter> | null = null;
+
+async function getRouter(env: Env, origin: string) {
+  if (!router) {
+    await openDatabase();
+    await loadContent(env, origin);
+    // The dev server reads these from the environment; a Worker keeps them
+    // in its bindings. Mirroring them into process.env keeps the shared
+    // request-mail module happy on both platforms.
+    for (const key of ["REQUEST_EMAIL", "FORMSPREE_ENDPOINT", "RESEND_API_KEY", "REQUEST_FROM"] as const) {
+      const value = env[key];
+      if (value) {
+        try { process.env[key] = value; } catch { /* read-only in some runtimes */ }
+      }
+    }
+    router = createRouter({
+      db: dbFromQuery((sql) => sqliteDb().prepare(sql)),
+      writable: false,
+      imageFiles: () => Object.values(content?.images ?? {}),
+      dataFs: dataFs(),
+      requestEmail: env.REQUEST_EMAIL || "",
+    });
+  }
+  return router;
+}
+
+// ── Responses ──────────────────────────────────────────────────────────────
+// The same policy the dev server sends (see server.ts) and the Vercel
+// deployment used (vercel.json). The static pages get theirs from
+// public/_headers; these cover the API's own responses.
+const SECURITY_HEADERS: Record<string, string> = {
+  "content-security-policy": [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "form-action 'self'",
+    "img-src 'self' data:",
+    "style-src 'self'",
+    "script-src 'self'",
+    "connect-src 'self'",
+    "font-src 'self'",
+    "manifest-src 'self'",
+  ].join("; "),
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+  "cross-origin-opener-policy": "same-origin",
+  "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+};
+
+/** Attach the security headers to a response. */
+function secure(res: Response): Response {
+  const headers = new Headers(res.headers);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
+/** Translate a platform-neutral ApiResult into a Worker response. */
+function toResponse(result: ApiResult): Response {
+  const headers = result.headers ?? {};
+  switch (result.type) {
+    case "json":
+      return new Response(JSON.stringify(result.data), {
+        status: result.status,
+        headers: { "content-type": "application/json; charset=utf-8", ...headers },
+      });
+    case "body":
+      return new Response(result.body as BodyInit, {
+        status: result.status,
+        headers: { "content-type": result.mime, ...headers },
+      });
+    case "portrait":
+      // The picture is a static asset — redirect to it rather than pushing
+      // megabytes through a Worker invocation.
+      return new Response(null, {
+        status: 308,
+        headers: { location: `/images/${encodeURIComponent(result.file)}`, ...headers },
+      });
+    case "redirect":
+      return new Response(null, { status: result.status, headers: { location: result.location, ...headers } });
+  }
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    try {
+      const handle = await getRouter(env, url.origin);
+      const apiReq: ApiRequest = {
+        method: request.method,
+        path: url.pathname,
+        query: url.searchParams,
+        body: request.method === "POST" ? await request.json().catch(() => null) : null,
+        headers: Object.fromEntries(request.headers),
+      };
+      return secure(toResponse(await handle(apiReq)));
+    } catch (err) {
+      console.error(err);
+      return secure(new Response(JSON.stringify({ error: "The Eye is watching. Try again." }), {
+        status: 500,
+        headers: { "content-type": "application/json; charset=utf-8" },
+      }));
+    }
+  },
+};

@@ -1,5 +1,5 @@
 // ── Generate data/images.json: character slug → portrait filename ──────────
-// Runs locally (Node 22+) against the seeded database; the Vercel function
+// Runs locally (Node 22+) against the seeded database; the Cloudflare Worker
 // uses the manifest to redirect portrait requests to static /images files.
 //
 // The matching rule itself lives in src/portrait.js — the same module the

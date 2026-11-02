@@ -1,7 +1,7 @@
 // ─── The API — one implementation of every route ───────────────────────────
-// Both servers (Bun dev server, Vercel serverless function) dispatch requests
+// The Bun dev server and the Cloudflare Worker both dispatch requests
 // through createRouter(). The routes know nothing about Response objects or
-// VercelRequest; they return ApiResult values and the adapters translate.
+// request objects; they return ApiResult values and the adapters translate.
 // All behavioural differences between the deployments are expressed through
 // the Platform's `writable` flag and portrait/image hooks.
 //
@@ -9,7 +9,6 @@
 // depend on them, so change them deliberately.
 
 import { resolveFight, WEIGHTS } from "../domain/combat.js";
-import { join } from "node:path";
 import { normalize } from "../domain/species.js";
 import { scoreMatch } from "../domain/matcher.js";
 import { canonNote } from "../content/canon-duels.js";
@@ -206,22 +205,11 @@ export function createRouter(platform: Platform) {
       return json(rows);
     }
 
-    if (path === "/api/fights") {
-      if (!platform.writable) return json([]); // history is client-side on serverless
-      const rows = q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
-                      FROM fights f
-                      JOIN characters w ON w.id = f.winner_id
-                      JOIN characters l ON l.id = f.loser_id
-                      ORDER BY f.id DESC LIMIT 8`).all();
-      return json(rows);
-    }
-
     if (path === "/api/nightshift") {
       // Read the shift window and all session reports from data/nightshift/.
-      // verseDirs points at the data/ directory the platform can see.
-      const dataDir = platform.verseDirs[0] ?? ".";
-      const window = shiftWindow(dataDir);
-      const shift = readNightShift(join(dataDir, "nightshift"), window);
+      // dataFs is the platform's view of the data/ directory.
+      const window = shiftWindow(platform.dataFs);
+      const shift = readNightShift(platform.dataFs, window);
       return json(shift, 200, { "cache-control": "public, max-age=5" });
     }
 
@@ -356,7 +344,7 @@ export function createRouter(platform: Platform) {
       if (rest === "verse") {
         // The book's growing pages: riddles, chronicles, anthology, almanac.
         // Read fresh each time, so a new entry shows without a restart.
-        return json(readVerseDocs(platform.verseDirs), 200, cache);
+        return json(readVerseDocs(platform.dataFs), 200, cache);
       }
 
       if (rest.startsWith("search")) {

@@ -1,0 +1,14 @@
+# ── Friendly paths → pages ─────────────────────────────────────────────────
+# The Red Book is the front door; the arena lives one door down. A 200 rule
+# rewrites the path and keeps the URL in the address bar.
+#
+# The exact paths come before the splat, so the edge can match them without
+# walking the wildcard rules.
+
+/            /guide.html      200
+/guide       /guide.html      200
+/arena       /arena.html      200
+/arena/      /arena.html      200
+/nightshift  /nightshift.html 200
+/nightshift/ /nightshift.html 200
+/guide/*     /guide.html      200

@@ -132,14 +132,15 @@ export async function seedDatabase(force: boolean) {
   }
 
   // Checkpoint WAL frames into the main db file so the committed artifact is
-  // self-contained (Vercel ships only db/duels.db, not the *-wal/*-shm).
-  // Switch to the rollback journal (DELETE) mode: Vercel's serverless runtime
-  // mounts the deployment read-only, so the DB can't create -wal/-shm files.
+  // self-contained (the Worker bundles only db/duels.db, not the *-wal/*-shm).
+  // Switch to the rollback journal (DELETE) mode: the deployment opens the
+  // database read-only, so the DB can't create -wal/-shm files.
   // DELETE mode is the only mode that opens cleanly from a read-only path.
   // Both steps need exclusive access — a running dev server (or any other
   // open connection) makes them fail with SQLITE_BUSY, so retry briefly and
   // then fail LOUDLY: silently leaving db/duels.db in WAL mode gets committed
-  // and breaks the Vercel build (prepare-vercel.mjs) for everyone downstream.
+  // and breaks the deploy (scripts/prepare-cloudflare.mjs) for everyone
+  // downstream.
   let sealed = false;
   for (let attempt = 1; attempt <= 40 && !sealed; attempt++) {
     try {
@@ -152,7 +153,7 @@ export async function seedDatabase(force: boolean) {
           "\n⚠️  Could not seal db/duels.db (database is locked): " + (err instanceof Error ? err.message : String(err)) + "\n" +
           "   Another process holds the database open (stop dev servers: `pkill -f 'bun server.ts'`)\n" +
           "   and re-run `bun run seed`. DO NOT commit db/duels.db in this state —\n" +
-          "   a WAL-mode or un-checkpointed database breaks the Vercel build.\n"
+          "   a WAL-mode or un-checkpointed database breaks the deploy.\n"
         );
         process.exit(1);
       }

@@ -1,7 +1,7 @@
 // ─── Reader addition requests → the editor's inbox ─────────────────────────
 // A request arrives at POST /api/request; this module turns it into email.
 // Provider is chosen by environment variables (set either locally or in the
-// Vercel dashboard), in this order:
+// Cloudflare dashboard), in this order:
 //
 //   1. Formspree  — easiest: make a free account, point a form at your email,
 //                   copy the endpoint (https://formspree.io/f/xxxxxxxx), and

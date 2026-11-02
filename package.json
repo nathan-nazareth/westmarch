@@ -22,7 +22,10 @@
     "smoke": "node scripts/smoke-test.mjs",
     "shift:start": "node scripts/shift-start.mjs",
     "typecheck": "tsc --noEmit",
-    "verify": "bun run seed && bun run lore && bun run test && bun run guide:qa"
+    "verify": "bun run seed && bun run lore && bun run test && bun run guide:qa",
+    "prepare:cf": "node scripts/prepare-cloudflare.mjs",
+    "dev:cf": "node scripts/prepare-cloudflare.mjs && npx wrangler dev",
+    "deploy": "node scripts/prepare-cloudflare.mjs && npx wrangler deploy"
   },
   "engines": {
     "node": "24.x"
@@ -30,7 +33,11 @@
   "devDependencies": {
     "@types/bun": "^1.4.4",
     "@types/node": "^26.6.5",
-    "@vercel/node": "^27.0.2",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.156.1"
+  },
+  "dependencies": {
+    "sql.js": "^1.15.2"
   }
 }

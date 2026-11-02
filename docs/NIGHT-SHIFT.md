@@ -461,5 +461,5 @@ Each session owns exactly one file. They cannot conflict.
 5. `bun run smoke` — the app still works end to end
 6. `node scripts/shift-start.mjs` (again) to reset the board, or just
    delete `data/nightshift/` to clear it
-7. `npx vercel build && npx vercel --prod` — deploy
-8. Verify: `node scripts/smoke-test.mjs https://westmarch.vercel.app`
+7. `npm run deploy` — prepare and deploy to Cloudflare
+8. Verify: `node scripts/smoke-test.mjs https://<your-worker-host>`

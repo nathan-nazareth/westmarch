@@ -19,8 +19,9 @@ This file provides guidance for coding agents working on the Westmarch project. 
 ### Server
 
 - **Local Development**: Bun server (`server.ts`) — a thin adapter over `src/api/router.ts`.
-- **Production**: Vercel serverless handler (`api/[...path].ts`) — the other thin adapter over the same router; read-only DB, client-side duel history via localStorage.
+- **Production**: Cloudflare Worker (`worker/index.ts`) — the other thin adapter over the same router; read-only DB, client-side duel history via localStorage. The pages, styles and portraits are served by the Workers asset pipeline (`public/`), not the Worker.
 - **One implementation, two adapters**: all route logic lives in `src/api/router.ts`. The two servers differ only in database driver, writability, portrait delivery and where `data/` lives — all expressed through the `Platform` interface in `src/api/platform.ts`. Never duplicate a route in an adapter.
+- **The Worker has no filesystem**: `db/duels.db` is bundled into the script and opened through SQLite compiled to WebAssembly (sql.js, compiled at build time — a Worker may not compile WebAssembly at runtime); the `data/` directory is bundled as `public/data/index.json` by `scripts/prepare-cloudflare.mjs` and read through the assets binding.
 
 ### Database
 
@@ -118,19 +119,21 @@ Each session writes `data/nightshift/session-NN.json`; the board reads those
 files, so progress is visible without any polling. A session is "done" only
 when it says so and its checks pass — the board never assumes.
 
-### Deploying to Vercel
+### Deploying to Cloudflare
 
-1. Run `bun run seed` to update the database.
-2. Run `npx vercel build` to build the project.
-3. Run `npx vercel --prod` to deploy the project.
-4. Run `node scripts/smoke-test.mjs https://westmarch.vercel.app` against the live site.
+1. Run `bun run seed` to update the database (it is committed, and the Worker bundles it).
+2. Run `npm run prepare:cf` to mirror the portraits and bundle the `data/` directory.
+3. Run `npm run deploy` (prepare + `wrangler deploy`) to deploy the Worker.
+4. Run `node scripts/smoke-test.mjs https://<your-worker-host>` against the live site.
+
+The Cloudflare project's **deploy command** should be `npm run deploy` and its **build command** left empty — the deploy script prepares the assets itself. Set the reader-request secrets (`FORMSPREE_ENDPOINT` or `RESEND_API_KEY` + `REQUEST_EMAIL`) as Worker secrets or vars.
 
 ## Rules
 
 1. **Commit and Push**: Always commit and push after making changes.
-2. **Verify on Vercel**: Verify the build passes on Vercel before pushing.
+2. **Verify on Cloudflare**: Verify the build passes (`npx wrangler deploy --dry-run`) before pushing.
 3. **Canon Source**: Never add things based on biases or movies, only books and letters.
-4. **Images**: Always commit and push after adding images to `images/`. (`public/images/` is a build artifact — do not commit it; `scripts/prepare-vercel.mjs` mirrors it at build time.)
+4. **Images**: Always commit and push after adding images to `images/`. (`public/images/` is a build artifact — do not commit it; `scripts/prepare-cloudflare.mjs` mirrors it at build time.)
 5. **Lore Suite**: Run `bun run lore` before finishing any character edit.
 6. **Guide Content**: new guide text must respect the spoiler split — safe summary in `guide_desc`, endings and fates in `guide_deep`.
 7. **One route, one place**: never re-implement a route in `server.ts` or `api/[...path].ts` — change `src/api/router.ts`.
@@ -139,7 +142,7 @@ when it says so and its checks pass — the board never assumes.
 
 - **Guide Content**: Make the Red Book content simple, mention related people with clickable words, and structure it well.
 - **Line endings**: `.gitattributes` keeps `data/*.md` and all source files LF. The verse parsers split on `\n\n`, so CRLF would break them.
-- **Vercel CLI**: Ensure the Vercel CLI is installed and run `vercel --prod` to verify the build passes.
+- **Wrangler CLI**: `wrangler` is a dev dependency; run `npm run deploy` to verify the build passes.
 
 ## Conclusion
 
