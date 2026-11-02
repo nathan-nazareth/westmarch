@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-02T13:37:49Z",
+  "lastRun": "2026-11-02T15:40:37Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -63,7 +63,9 @@
     "brethil",
     "minas-tirith",
     "rhun",
-    "grey-mountains"
+    "grey-mountains",
+    "tirion",
+    "barrow-downs"
   ],
   "runs": [
     {
@@ -880,9 +882,35 @@
         "Oromë",
         "Aragorn"
       ]
+    },
+    {
+      "date": "2026-11-02T14:35:25.458Z",
+      "place": "tirion",
+      "notables": [],
+      "notablesNote": "no faction joins tirion; the Valar and Noldor file under Valinor or their own kindred factions",
+      "mentioned": [
+        "Fëanor",
+        "Finarfin",
+        "Ingwë",
+        "Rúmil"
+      ]
+    },
+    {
+      "date": "2026-11-02T15:40:37Z",
+      "place": "barrow-downs",
+      "notables": [
+        "Barrow-wight"
+      ],
+      "mentioned": [
+        "Tom Bombadil",
+        "Merry Brandybuck",
+        "Éowyn",
+        "Witch-king of Angmar"
+      ]
     }
   ],
   "notes": {
-    "grey-mountains": "No faction joins grey-mountains besides Scatha (Dragon, Grey Mountains) — the notable filed there. Portrait covers Dáin I’s death (TA 2589), Thrór/Grór split, Scatha’s hoard & Fram’s teeth-message, horn to Rohan."
+    "grey-mountains": "No faction joins grey-mountains besides Scatha (Dragon, Grey Mountains) — the notable filed there. Portrait covers Dáin I’s death (TA 2589), Thrór/Grór split, Scatha’s hoard & Fram’s teeth-message, horn to Rohan.",
+    "barrow-downs": "Barrows of the North-kingdom of Arnor on the Bree-Rivendell road, east of the Old Forest. Hobbits taken by the barrow-wight; Tom Bombadil and the trees break the spell. The blades taken from the hoard: Frodo's sword (shattered at Weathertop) and Merry's dagger of Westernesse (broke the Witch-king's binding at the Pelennor). Only notable filed there: Barrow-wight (faction 'the Barrow-downs'); Bombadil and Goldberry file under the Old Forest."
   }
 }

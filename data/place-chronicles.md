@@ -449,3 +449,15 @@ Minas Tirith — the Tower of Guard, on Mindolluin's shoulder above the Anduin: 
 *2026-11-02T13:37:49Z*
 
 North of Mirkwood, the last bones of Morgoth’s ancient Iron Mountains lie broken and grey: the Ered Mithrin, cold ridges under a colourless sky, with the Withered Heath beyond them where the great dragons breed. Durin’s folk mined them for centuries — until TA 2589, when cold-drakes came down and slew King Dáin I at the doors of his own hall. The remnant split and fled: Thrór back to Erebor, Grór east to found the Iron Hills; the Grey Mountains were left to the worms. Long before, the long-worm Scatha had coiled on her hoard in those fastnesses, until Fram of the Éothéod slew her and claimed the treasure. The Dwarves called it theirs by old right; Fram sent them her teeth, saying such jewels were beyond their purse, and they killed him for it. The quarrel outlived both peoples — yet a horn out of Scatha’s hoard came down the ages to Rohan’s kings, and was given at the world’s parting to a small knight of the Mark.
+
+## Tirion
+
+*2026-11-02T14:30:00Z*
+
+Tirion upon Túna, the White City of the Noldor in Valinor, rose on the green hill of Túna in the Calacirya, the Pass of Light where the Two Trees' radiance streamed upon its terraces. The Vanyar and Noldor built it together, its walls of white marble and its tower the Mindon Eldaliéva — Ingwë's high watch-tower whose silver lamp shone far across the sea. The Silmarillion glosses Tirion "Great Watch-tower." Here the Noldor achieved the height of their craft: Rúmil devised the first Elvish alphabet, and Fëanor perfected the Tengwar and wrought the Silmarils. On this hill, by torchlight, Fëanor swore the terrible Oath that drove his house to ruin. When the Darkening came and the Noldor fled, Finarfin turned back and was forgiven, ruling the remnant of his people through the long ages of exile — a quiet crown, the only son of Finwë to keep one. Slowly the city emptied; Finarfin's folk keep it still, a city of white walls waiting for the end of days, where the light of the Trees never fell again.
+
+## The Barrow-downs
+
+*2026-11-02T15:40:37Z*
+
+The Barrow-downs — the long green swells east of the Old Forest, where the road from Bree climbs toward Rivendell across the burial ground of Arnor, the North-kingdom the Witch-king of Angmar unmade. The old kings of the Dúnedain raised their mounds there; after their realm fell, wights were set to keep the graves, cold spirits singing over the dead, and their voices drew travellers down into the barrows. One night four hobbits were taken and laid on cold stone within a king's tomb, and a wight's cold hand closed on them. Tom Bombadil came out of the Wood and the trees themselves rose with him, and the wight went wailing; the hoard was scattered on the grass so the spell could never be remade. From it they took two blades of Westernesse — a sword that shattered at Weathertop, and Merry's dagger, which on the Pelennor broke the Witch-king's binding, so Éowyn's stroke could fall. The downs stand silent now, grave-goods glinting under the turf.
