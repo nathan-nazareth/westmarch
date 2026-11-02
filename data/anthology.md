@@ -636,3 +636,23 @@ The war-history sets the Evenstar against Balin's last scribe. Arwen Undómiel, 
 *Editor's introduction:*
 
 The war-history sets Haleth of Brethil against Tar-Ancalimë, Númenor's Ruling Queen. Haleth held her people seven days under siege and led them through Nan Dungortheb; Aldarion's daughter rewrote the succession and held the sceptre four hundred years. It mattered that the Queen's experience (80 to 75) held the bridge while Haleth's arm (70 to 60) failed in the birch-shade. What it revealed: the lawmaker who turned suitors like tides outlasted the leader who walked the dread road.
+
+---
+
+## Chapter — 2026-11-02 (XVII)
+
+> **"Uinen (Valinor) vs Thorondor (Crissaegrim)"** — 2026-11-02 17:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Lady of Waters against the King of Eagles. Uinen, wife of Ossë, whose hair lies through all seas and who taught mariners the ocean's paths, met Thorondor, mightiest bird of Arda, who bore Fingon from Thangorodrim and Fingolfin's body from Grond's dust. It mattered that the Maia's mind (92 to 75) outlasted the eagle's talons (84 to 62). What it revealed: the sea that taught flight's paths still swallows what stoops.
+
+---
+
+## Chapter — 2026-11-02 (XVIII)
+
+> **"Bor the Faithful (the Easterlings) vs Samwise Gamgee (the Fellowship)"** — 2026-11-02 18:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Easterling who kept faith against the gardener who bore the Ring. Bor the Faithful died with Maedhros at the Nirnaeth; Samwise slew Shelob, carried Frodo up Orodruin, gave the Ring back. It mattered that Bor's war-years (experience 70 to 42, strength 80 to 64) overcame Sam's harder will (80 to 62) and fresher vigour (99% to 83%). What it revealed: the Faithful do not yield — and the victor knelt for courage even Shadow could not break.

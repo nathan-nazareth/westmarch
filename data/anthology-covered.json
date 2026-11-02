@@ -447,6 +447,20 @@
       "timestamp": "2026-11-02 16:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-02T17:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-02 (XVII)",
+      "bout": "Uinen (Valinor) vs Thorondor (Crissaegrim)",
+      "timestamp": "2026-11-02 17:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T18:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-02 (XVIII)",
+      "bout": "Bor the Faithful (the Easterlings) vs Samwise Gamgee (the Fellowship)",
+      "timestamp": "2026-11-02 18:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T19:01:00.000Z"
     }
   ]
 }
