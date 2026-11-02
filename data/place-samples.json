@@ -921,6 +921,21 @@
         "Frodo Baggins",
         "Samwise Gamgee"
       ]
+    },
+    {
+      "date": "2026-11-02T17:32:34Z",
+      "place": "isengard",
+      "notables": [
+        "Saruman",
+        "Gríma",
+        "Treebeard"
+      ],
+      "mentioned": [
+        "Saruman",
+        "Gríma",
+        "Treebeard",
+        "Gandalf"
+      ]
     }
   ],
   "notes": {
