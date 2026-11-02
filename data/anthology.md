@@ -516,3 +516,43 @@ The war-history sets a king's blood against the mind that judged the Ring. Erest
 *Editor's introduction:*
 
 The war-history sets an Elf-maiden of Nargothrond against the rose of Bywater. Finduilas, Orodreth's daughter, whom Gwindor named Faelivrin, died at the Fall of Nargothrond, where the Haudh-en-Elleth rose over her; Rosie Cotton, Sam's bride, became the Shire's First Lady. It mattered because the Elf led on every stat — mind 78 to 60, strength 55 to 40 — and fell by a tenth of a bolt, 64% vigour to 86%. What it revealed: the greater name came worn out.
+
+---
+
+## Chapter — 2026-11-02 (V)
+
+> **"Yavanna (Valinor) vs Aragorn (the Fellowship)"** — 2026-11-02 05:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets a goddess of growth against the king who planted her trees. Yavanna sang the Two Trees into flower; the last blossom became the Sun and Moon. Aragorn set the White Tree in the Kings' court, its line running back through Nimloth to Telperion she made. It mattered that the sword-arm (94 to 72) outweighed her experience (98 to 88) and mind (95 to 88). What it revealed: growth lost to the man who kept her trees alive.
+
+---
+
+## Chapter — 2026-11-02 (VI)
+
+> **"Watcher in the Water (Moria) vs Landroval (the North)"** — 2026-11-02 00:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the North's greatest wing against what waits before the West-gate. Landroval, brother of Gwaihir, held the sky at the Black Gate; the Watcher took Óin at Durin's Doors and waited six thousand years in the black pool. It mattered because the keener mind and quicker flight (62 to 20, 92 to 60) lost to the stronger arm and grip (88 to 68, 85 to 52). What it revealed: the airs lose to what waits below.
+
+---
+
+## Chapter — 2026-11-02 (VII)
+
+> **"Pallando (the Istari) vs Angrod (Noldor)"** — 2026-11-02 08:01 UTC
+
+*Editor's introduction:*
+
+Every war-history keeps a page for the two who went east together and neither returned. The Blue Wizards, Alatar and Pallando, came separately to Angrod of Dorthonion; Pallando, named Rómestámo, the east-helper, stood where his companion had stood, and the deeper mind (88 to 80) again lost to the surer sword-arm (83 to 70). What it revealed: the prince who watched Angband dwelt in the tale, the wizard in the silence.
+
+---
+
+## Chapter — 2026-11-02 (VIII)
+
+> **"Forlong (Gondor) vs Frodo Baggins (the Fellowship)"** — 2026-11-02 07:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Lossarnach's lord against the Ring-bearer. Forlong the Fat answered the call — huge of girth, bearing a heavy spear — and the City hailed him: 'True heart, true friend.' Frodo bore the Ring to the Sammath Naur, mithril coat beneath a stained jacket. It mattered that Forlong's strength (82 to 40) overcame the keener mind (88 to 70) and kinder years (96% to 76%). What it revealed: the spear that saved the City was his last.

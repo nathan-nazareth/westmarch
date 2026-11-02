@@ -1,0 +1,840 @@
+{
+  "lastRun": "2026-11-02T07:36:47Z",
+  "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
+  "totalPlaces": 79,
+  "covered": [
+    "angband",
+    "minas-morgul",
+    "helcaraxe",
+    "mount-gundabad",
+    "cirith-ungol",
+    "the-shire",
+    "formenos",
+    "mirkwood",
+    "alqualonde",
+    "khand",
+    "havens-of-sirion",
+    "paths-of-the-dead",
+    "doriath",
+    "dale",
+    "harad",
+    "numenor",
+    "prancing-pony",
+    "dor-lomin",
+    "rohan",
+    "menegroth",
+    "anduin",
+    "mordor",
+    "edoras",
+    "dorthonion",
+    "khazad-dum",
+    "gondor",
+    "dagorlad",
+    "fangorn",
+    "weathertop",
+    "bywater",
+    "gondolin",
+    "grey-havens",
+    "dol-amroth",
+    "helms-deep",
+    "old-forest",
+    "tol-in-gaurhoth",
+    "amon-rudh",
+    "nargothrond",
+    "anfauglith",
+    "erebor",
+    "thangorodrim",
+    "iron-hills",
+    "pelennor",
+    "misty-mountains",
+    "ithilien",
+    "belegost",
+    "barad-dur",
+    "amon-hen",
+    "rivendell",
+    "osgiliath",
+    "dead-marshes",
+    "bag-end",
+    "lothlorien",
+    "rauros",
+    "nogrod"
+  ],
+  "runs": [
+    {
+      "date": "2026-10-28T14:19:56Z",
+      "place": "angband",
+      "notables": [
+        "Morgoth",
+        "Gothmog",
+        "Glaurung",
+        "Ungoliant",
+        "Carcharoth",
+        "Ancalagon",
+        "Draugluin",
+        "Fire-drake of Gondolin"
+      ],
+      "mentioned": [
+        "Morgoth",
+        "Sauron",
+        "Glaurung",
+        "Gothmog"
+      ]
+    },
+    {
+      "date": "2026-10-28T15:03:00Z",
+      "place": "minas-morgul",
+      "notables": [
+        "Witch-king of Angmar",
+        "Nazgûl",
+        "Sauron",
+        "Frodo Baggins",
+        "Samwise Gamgee"
+      ],
+      "mentioned": [
+        "Isildur",
+        "Witch-king of Angmar",
+        "Frodo Baggins",
+        "Samwise Gamgee"
+      ]
+    },
+    {
+      "date": "2026-10-28T20:36:37Z",
+      "place": "helcaraxe",
+      "notables": [],
+      "mentioned": [
+        "Fingolfin",
+        "Turgon",
+        "Elenwë",
+        "Galadriel"
+      ]
+    },
+    {
+      "date": "2026-10-28T21:44:32Z",
+      "place": "mount-gundabad",
+      "notables": [
+        "Bolg"
+      ],
+      "mentioned": [
+        "Durin",
+        "Azog",
+        "Bolg",
+        "Beorn",
+        "Thorin"
+      ]
+    },
+    {
+      "date": "2026-10-28T22:50:55Z",
+      "place": "cirith-ungol",
+      "notables": [
+        "Shagrat",
+        "Shelob"
+      ],
+      "mentioned": [
+        "Shelob",
+        "Samwise Gamgee",
+        "Shagrat",
+        "Gorbag"
+      ]
+    },
+    {
+      "date": "2026-10-29T00:09:14Z",
+      "place": "the-shire",
+      "notables": [
+        "Bandobras Took",
+        "Farmer Maggot",
+        "Hamfast Gamgee",
+        "Rosie Cotton",
+        "Bilbo Baggins",
+        "Fatty Bolger",
+        "Lobelia Sackville-Baggins",
+        "Gerontius Took"
+      ],
+      "mentioned": [
+        "Bandobras Took",
+        "Bilbo Baggins",
+        "Frodo Baggins",
+        "Samwise Gamgee"
+      ]
+    },
+    {
+      "date": "2026-10-29T01:39:02Z",
+      "place": "formenos",
+      "notables": [],
+      "mentioned": [
+        "Fëanor",
+        "Finwë",
+        "Morgoth",
+        "Maedhros"
+      ]
+    },
+    {
+      "date": "2026-10-29T03:05:40Z",
+      "place": "mirkwood",
+      "notables": [
+        "Thranduil",
+        "Oropher"
+      ],
+      "mentioned": [
+        "Thranduil",
+        "Oropher",
+        "Bilbo Baggins",
+        "Gandalf",
+        "Celeborn"
+      ]
+    },
+    {
+      "date": "2026-10-29T04:15:10Z",
+      "place": "alqualonde",
+      "notables": [
+        "Olwë"
+      ],
+      "mentioned": [
+        "Olwë",
+        "Fëanor",
+        "Finarfin",
+        "Fingolfin"
+      ]
+    },
+    {
+      "date": "2026-10-29T06:28:12Z",
+      "place": "khand",
+      "notables": [],
+      "mentioned": [
+        "Sauron",
+        "Witch-king of Angmar",
+        "Théoden",
+        "Aragorn"
+      ]
+    },
+    {
+      "date": "2026-10-29T11:34:03Z",
+      "place": "havens-of-sirion",
+      "notables": [],
+      "mentioned": [
+        "Elwing",
+        "Eärendil",
+        "Maedhros",
+        "Maglor"
+      ]
+    },
+    {
+      "date": "2026-10-29T12:03:00Z",
+      "place": "paths-of-the-dead",
+      "notables": [],
+      "mentioned": [
+        "Aragorn",
+        "Halbarad",
+        "Gimli",
+        "Legolas"
+      ]
+    },
+    {
+      "date": "2026-10-29T20:14:52Z",
+      "place": "doriath",
+      "notables": [
+        "Beleg",
+        "Mablung",
+        "Thingol",
+        "Lúthien",
+        "Melian",
+        "Dior Eluchíl",
+        "Saeros"
+      ],
+      "mentioned": [
+        "Thingol",
+        "Melian",
+        "Lúthien",
+        "Dior Eluchíl"
+      ]
+    },
+    {
+      "date": "2026-10-29T21:03:00Z",
+      "place": "dale",
+      "notables": [
+        "Bard the Bowman",
+        "Girion",
+        "Brand"
+      ],
+      "mentioned": [
+        "Smaug",
+        "Girion",
+        "Bard the Bowman",
+        "Brand"
+      ]
+    },
+    {
+      "date": "2026-10-30T00:03:00Z",
+      "place": "harad",
+      "notables": [
+        "Herumor"
+      ],
+      "mentioned": [
+        "Herumor",
+        "Fuinur",
+        "Samwise Gamgee",
+        "Legolas"
+      ]
+    },
+    {
+      "date": "2026-10-30T04:39:02Z",
+      "place": "numenor",
+      "notables": [
+        "Elendil",
+        "Isildur",
+        "Anárion",
+        "Tar-Minastir",
+        "Tar-Aldarion",
+        "Ar-Pharazôn",
+        "Elros",
+        "Tar-Ancalimë"
+      ],
+      "mentioned": [
+        "Elros Tar-Minyatur",
+        "Ar-Pharazôn",
+        "Elendil",
+        "Sauron"
+      ]
+    },
+    {
+      "date": "2026-10-30T06:50:40Z",
+      "place": "prancing-pony",
+      "notables": [],
+      "mentioned": [
+        "Barliman Butterbur",
+        "Gandalf",
+        "Aragorn",
+        "Bill Ferny"
+      ]
+    },
+    {
+      "date": "2026-10-30T11:42:51Z",
+      "place": "dor-lomin",
+      "notables": [
+        "Nienor"
+      ],
+      "mentioned": [
+        "Húrin",
+        "Morwen",
+        "Nienor",
+        "Túrin"
+      ]
+    },
+    {
+      "date": "2026-10-30T16:01:37Z",
+      "place": "rohan",
+      "notables": [
+        "Théoden",
+        "Éomer",
+        "Éowyn",
+        "Erkenbrand",
+        "Elfhelm",
+        "Gamling",
+        "Háma",
+        "Déorwine",
+        "Eorl",
+        "Helm Hammerhand",
+        "Gríma",
+        "Théodred",
+        "Shadowfax"
+      ],
+      "mentioned": [
+        "Eorl the Young",
+        "Helm Hammerhand",
+        "Théoden",
+        "Éomer"
+      ]
+    },
+    {
+      "date": "2026-10-31T16:44:14Z",
+      "place": "menegroth",
+      "notables": [],
+      "notablesNote": "no fighters join menegroth directly; its people file under doriath: Thingol, Melian, Lúthien, Dior Eluchíl, Beleg, Mablung",
+      "mentioned": [
+        "Thingol",
+        "Melian",
+        "Lúthien",
+        "Dior Eluchíl"
+      ]
+    },
+    {
+      "date": "2026-10-31T19:42:48Z",
+      "place": "anduin",
+      "notables": [
+        "Gollum",
+        "Déagol"
+      ],
+      "mentioned": [
+        "Isildur",
+        "Déagol",
+        "Sméagol (Gollum)",
+        "Boromir"
+      ]
+    },
+    {
+      "date": "2026-10-31T21:01:17Z",
+      "place": "mordor",
+      "notables": [
+        "Sauron",
+        "Witch-king of Angmar",
+        "Nazgûl",
+        "Mouth of Sauron",
+        "Grishnákh",
+        "Fell Beast"
+      ],
+      "mentioned": [
+        "Sauron",
+        "Witch-king",
+        "Mouth of Sauron",
+        "Grishnákh"
+      ]
+    },
+    {
+      "date": "2026-10-31T22:17:47Z",
+      "place": "edoras",
+      "notables": [],
+      "notablesNote": "no fighters join edoras directly; Rohan’s people file under rohan: Eorl, Éomer, Helm Hammerhand, Théoden, Éowyn, Gríma, Shadowfax",
+      "mentioned": [
+        "Eorl the Young",
+        "Gandalf",
+        "Éowyn",
+        "Théoden"
+      ]
+    },
+    {
+      "date": "2026-10-31T23:33:33Z",
+      "place": "khazad-dum",
+      "notables": [
+        "Durin's Bane",
+        "Durin the Deathless",
+        "Azog",
+        "Cave-troll of Moria",
+        "Watcher in the Water"
+      ],
+      "mentioned": [
+        "Durin the Deathless",
+        "Durin's Bane",
+        "Balin",
+        "Gandalf"
+      ]
+    },
+    {
+      "date": "2026-11-01T00:34:59Z",
+      "place": "gondor",
+      "notables": [
+        "Eärnur",
+        "Imrahil",
+        "Forlong",
+        "Castamir",
+        "Faramir",
+        "Beregond",
+        "Angbor",
+        "Damrod",
+        "Mablung of Ithilien",
+        "Denethor II",
+        "Berúthiel",
+        "Bergil"
+      ],
+      "mentioned": [
+        "Isildur",
+        "Anárion",
+        "Eärnur",
+        "Denethor II",
+        "Faramir",
+        "Imrahil"
+      ]
+    },
+    {
+      "date": "2026-11-01T02:08:32Z",
+      "place": "dagorlad",
+      "notables": [],
+      "notablesNote": "no fighters join dagorlad by faction; battle participants Gil-galad, Elendil, Isildur, Elrond, Oropher file under their own factions",
+      "mentioned": [
+        "Gil-galad",
+        "Elendil",
+        "Isildur",
+        "Oropher",
+        "Frodo Baggins",
+        "Samwise Gamgee",
+        "Gollum"
+      ]
+    },
+    {
+      "date": "2026-11-01T03:10:01Z",
+      "place": "fangorn",
+      "notables": [
+        "Treebeard",
+        "Quickbeam",
+        "Skinbark",
+        "Leaflock",
+        "Great Huorn"
+      ],
+      "notablesNote": "Ents file under Fangorn faction; all five are roster fighters",
+      "mentioned": [
+        "Treebeard",
+        "Quickbeam",
+        "Meriadoc Brandybuck",
+        "Peregrin Took",
+        "Saruman"
+      ]
+    },
+    {
+      "date": "2026-11-01T04:13:55Z",
+      "place": "weathertop",
+      "notables": [],
+      "notablesNote": "no faction files under Weathertop; the Five have no single homeland place",
+      "mentioned": [
+        "Gandalf",
+        "Aragorn",
+        "Frodo",
+        "Witch-king"
+      ]
+    },
+    {
+      "date": "2026-11-01T04:35:58Z",
+      "place": "bywater",
+      "notables": [],
+      "notablesNote": "no faction files under Bywater itself; Shire folk file under the-shire",
+      "mentioned": [
+        "Samwise Gamgee",
+        "Ted Sandyman",
+        "Meriadoc Brandybuck",
+        "Peregrin Took",
+        "Frodo Baggins"
+      ]
+    },
+    {
+      "date": "2026-11-01T05:33:07Z",
+      "place": "gondolin",
+      "notables": [
+        "Turgon",
+        "Idril",
+        "Ecthelion",
+        "Maeglin",
+        "Voronwë"
+      ],
+      "mentioned": [
+        "Turgon",
+        "Maeglin",
+        "Ecthelion",
+        "Glorfindel"
+      ]
+    },
+    {
+      "date": "2026-11-01T06:34:44Z",
+      "place": "grey-havens",
+      "notables": [
+        "Círdan"
+      ],
+      "mentioned": [
+        "Círdan",
+        "Gandalf",
+        "Frodo",
+        "Bilbo"
+      ]
+    },
+    {
+      "date": "2026-11-01T07:33:55Z",
+      "place": "dol-amroth",
+      "notables": [],
+      "notablesNote": "faction join files Imrahil under Gondor, so the place page cast is empty for this one",
+      "mentioned": [
+        "Amroth",
+        "Imrahil",
+        "Éowyn",
+        "Lothíriel"
+      ]
+    },
+    {
+      "date": "2026-11-01T08:44:09Z",
+      "place": "helms-deep",
+      "notables": [],
+      "notablesNote": "faction join files Rohan fighters (Théoden, Éomer, Erkenbrand, Gamling…) under the rohan place, so the place page cast is empty for this one",
+      "mentioned": [
+        "Helm Hammerhand",
+        "Théoden",
+        "Erkenbrand",
+        "Gimli"
+      ]
+    },
+    {
+      "date": "2026-11-01T09:43:49Z",
+      "place": "old-forest",
+      "notables": [
+        "Tom Bombadil",
+        "Old Man Willow",
+        "Goldberry"
+      ],
+      "mentioned": [
+        "Samwise Gamgee",
+        "Tom Bombadil",
+        "Old Man Willow",
+        "Goldberry"
+      ]
+    },
+    {
+      "date": "2026-11-01T10:32:01Z",
+      "place": "tol-in-gaurhoth",
+      "notables": [
+        "Thuringwethil"
+      ],
+      "notablesNote": "faction join files Thuringwethil alone under Tol-in-Gaurhoth; the isle's other famous occupants (Finrod, Beren, Sauron) file under their own factions",
+      "mentioned": [
+        "Finrod Felagund",
+        "Beren",
+        "Thuringwethil",
+        "Sauron"
+      ]
+    },
+    {
+      "date": "2026-11-01T11:30:00Z",
+      "place": "amon-rudh",
+      "notables": [],
+      "notablesNote": "faction join files no one under Amon Rûdh (petty-dwarves are not fighters in the roster); its cast — Mîm, Túrin, Beleg, Andróg — files under Gaurwaith/Doriath factions",
+      "mentioned": [
+        "Mîm",
+        "Túrin",
+        "Beleg",
+        "Andróg"
+      ]
+    },
+    {
+      "date": "2026-11-01T12:32:00Z",
+      "place": "nargothrond",
+      "notables": [
+        "Finrod Felagund",
+        "Gwindor",
+        "Orodreth",
+        "Finduilas"
+      ],
+      "mentioned": [
+        "Finrod Felagund",
+        "Orodreth",
+        "Gwindor",
+        "Finduilas",
+        "Túrin",
+        "Glaurung",
+        "Mîm",
+        "Beren",
+        "Húrin"
+      ]
+    },
+    {
+      "date": "2026-11-01T13:50:00Z",
+      "place": "anfauglith",
+      "notables": [],
+      "notablesNote": "no faction joins under anfauglith; key actors Morgoth, Glaurung, Gothmog, Sauron, Húrin, Fingon file under Angband or their own factions",
+      "mentioned": [
+        "Glaurung",
+        "Fingon",
+        "Húrin",
+        "Morgoth"
+      ]
+    },
+    {
+      "date": "2026-11-01T14:33:48Z",
+      "place": "erebor",
+      "notables": [
+        "Thorin Oakenshield",
+        "Dáin Ironfoot",
+        "Balin",
+        "Dwalin",
+        "Thrór",
+        "Thráin II",
+        "Glóin",
+        "Dori",
+        "Náin",
+        "Smaug"
+      ],
+      "mentioned": [
+        "Thorin Oakenshield",
+        "Dáin Ironfoot",
+        "Thrór",
+        "Thráin II",
+        "Smaug",
+        "Azog",
+        "Bilbo Baggins"
+      ]
+    },
+    {
+      "date": "2026-11-01T15:34:20Z",
+      "place": "thangorodrim",
+      "notables": [],
+      "notablesNote": "no faction joins under thangorodrim; key actors Morgoth, Maedhros, Fingon, Thorondor, Ancalagon, Eärendil file under Angband or their own factions",
+      "mentioned": [
+        "Morgoth",
+        "Maedhros",
+        "Fingon",
+        "Ancalagon"
+      ]
+    },
+    {
+      "date": "2026-11-01T16:36:21Z",
+      "place": "iron-hills",
+      "notables": [
+        "Grór"
+      ],
+      "mentioned": [
+        "Grór",
+        "Dáin I",
+        "Dáin Ironfoot",
+        "Thorin Oakenshield"
+      ]
+    },
+    {
+      "date": "2026-11-01T19:00:33Z",
+      "place": "pelennor",
+      "notables": [],
+      "notablesNote": "no faction joins under pelennor; the battle's names file under rohan (Théoden, Éowyn), gondor (Imrahil) and mordor (the Lord of Morgul)",
+      "mentioned": [
+        "Théoden",
+        "Éowyn",
+        "Merry",
+        "Aragorn"
+      ]
+    },
+    {
+      "date": "2026-11-01T19:34:21Z",
+      "place": "misty-mountains",
+      "notables": [
+        "Gwaihir",
+        "Great Warg"
+      ],
+      "mentioned": [
+        "Bilbo Baggins",
+        "Gollum",
+        "Gandalf",
+        "Gwaihir"
+      ]
+    },
+    {
+      "date": "2026-11-01T20:32:26Z",
+      "place": "ithilien",
+      "notables": [],
+      "notablesNote": "no faction joins under ithilien; Faramir, Damrod and Mablung of Ithilien file under gondor",
+      "mentioned": [
+        "Isildur",
+        "Faramir",
+        "Éowyn",
+        "Legolas"
+      ]
+    },
+    {
+      "date": "2026-11-01T22:33:58Z",
+      "place": "barad-dur",
+      "notables": [],
+      "notablesNote": "no faction joins under barad-dur; Sauron, the Nazgûl and the Mouth of Sauron file under mordor",
+      "mentioned": [
+        "Sauron",
+        "Gil-galad",
+        "Elendil",
+        "Isildur"
+      ]
+    },
+    {
+      "date": "2026-11-02T00:33:01Z",
+      "place": "rivendell",
+      "notables": [
+        "Glorfindel",
+        "Elrond",
+        "Elladan",
+        "Elrohir",
+        "Erestor",
+        "Arwen"
+      ],
+      "mentioned": [
+        "Elrond",
+        "Glorfindel",
+        "Bilbo Baggins",
+        "Frodo"
+      ]
+    },
+    {
+      "date": "2026-11-02T01:40:47Z",
+      "place": "osgiliath",
+      "notables": [],
+      "notablesNote": "no faction joins under osgiliath; Gondor's fighters (Castamir, Denethor II, Faramir, Imrahil…) file under gondor",
+      "mentioned": [
+        "Anárion",
+        "Castamir",
+        "Eldacar",
+        "Faramir"
+      ]
+    },
+    {
+      "date": "2026-11-02T02:35:55Z",
+      "place": "dead-marshes",
+      "notables": [],
+      "notablesNote": "no faction joins under dead-marshes; the Last Alliance dead (Oropher, Amdír) file under Lindon and Lothlórien, and Gollum files under the Anduin",
+      "mentioned": [
+        "Oropher",
+        "Gil-galad",
+        "Amdír",
+        "Gollum",
+        "Frodo Baggins",
+        "Samwise Gamgee",
+        "Faramir"
+      ]
+    },
+    {
+      "date": "2026-11-02T03:42:46Z",
+      "place": "bag-end",
+      "notables": [],
+      "notablesNote": "no faction joins bag-end; the Shire's hobbits (Bilbo, Lobelia, the Gaffer, Rosie Cotton…) file under the-shire, and Frodo and Sam under the Fellowship",
+      "mentioned": [
+        "Bilbo Baggins",
+        "Frodo Baggins",
+        "Samwise Gamgee",
+        "Rosie Cotton"
+      ]
+    },
+    {
+      "date": "2026-11-02T04:30:00Z",
+      "place": "lothlorien",
+      "notables": [
+        "Galadriel",
+        "Celeborn",
+        "Haldir",
+        "Amroth"
+      ],
+      "mentioned": [
+        "Galadriel",
+        "Celeborn",
+        "Haldir",
+        "Amroth",
+        "Frodo Baggins",
+        "Arwen",
+        "Nimrodel"
+      ]
+    },
+    {
+      "date": "2026-11-02T05:37:04Z",
+      "place": "rauros",
+      "notables": [],
+      "mentioned": [
+        "Boromir",
+        "Aragorn",
+        "Legolas",
+        "Gimli",
+        "Frodo Baggins",
+        "Samwise Gamgee",
+        "Faramir"
+      ],
+      "note": "no faction joins rauros in the notables map — the Fellowship fighters file under the Fellowship; Gollum/Déagol under the Anduin"
+    },
+    {
+      "date": "2026-11-02T07:36:47Z",
+      "place": "nogrod",
+      "notables": [
+        "Telchar"
+      ],
+      "notablesNote": "notable Telchar (faction Nogrod) has empty name field in roster",
+      "mentioned": [
+        "Telchar",
+        "Thingol",
+        "Melian",
+        "Beren",
+        "Lúthien"
+      ]
+    }
+  ]
+}

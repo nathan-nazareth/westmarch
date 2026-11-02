@@ -1,0 +1,396 @@
+{
+  "covered": [
+    {
+      "chapter": "2026-10-28",
+      "bout": "Durin's Bane (Moria) vs Elendil (Númenor)",
+      "timestamp": "2026-10-27 20:37 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-28T14:23:20Z"
+    },
+    {
+      "chapter": "2026-10-28 (II)",
+      "bout": "Fëanor (Noldor) vs Mandos (Valinor)",
+      "timestamp": "2026-10-28 15:22 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-28T18:15:37Z"
+    },
+    {
+      "chapter": "2026-10-28 (III)",
+      "bout": "Arien (Valinor) vs Isildur (Númenor)",
+      "timestamp": "2026-10-28 05:00 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-28T20:52:29Z"
+    },
+    {
+      "chapter": "2026-10-28 (IV)",
+      "bout": "Háma (Rohan) vs Mauhúr (Isengard)",
+      "timestamp": "2026-10-28 21:55 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-28T22:03:40Z"
+    },
+    {
+      "chapter": "2026-10-28 (V)",
+      "bout": "Azaghâl (Belegost) vs Elrond (Rivendell)",
+      "timestamp": "2026-10-28 23:07 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-28T23:14:30Z"
+    },
+    {
+      "chapter": "2026-10-29",
+      "bout": "Shelob (Cirith Ungol) vs Great Goblin (Goblin-town)",
+      "timestamp": "2026-10-29 00:07 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-29T00:47:36Z"
+    },
+    {
+      "chapter": "2026-10-29 (II)",
+      "bout": "Eärnur (Gondor) vs Boromir (the Fellowship)",
+      "timestamp": "2026-10-28 20:50 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-29T02:01:10Z"
+    },
+    {
+      "chapter": "2026-10-29 (III)",
+      "bout": "Turgon (Gondolin) vs Scatha (Grey Mountains)",
+      "timestamp": "2026-10-29 03:15 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-29T03:25:00Z"
+    },
+    {
+      "chapter": "2026-10-29 (IV)",
+      "bout": "Azaghâl (Belegost) vs Carcharoth (Angband)",
+      "timestamp": "2026-10-29 04:07 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-29T04:40:17Z"
+    },
+    {
+      "chapter": "2026-10-29 (V)",
+      "bout": "Great Huorn (Fangorn) vs Gildor Inglorion (Eriador)",
+      "timestamp": "2026-10-29 06:59 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-29T07:36:20Z"
+    },
+    {
+      "chapter": "2026-10-29 (VI)",
+      "bout": "Círdan (Mithlond) vs Isildur (Númenor)",
+      "timestamp": "2026-10-29 12:23:58 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-29T13:07:11Z"
+    },
+    {
+      "chapter": "2026-10-29 (VII)",
+      "bout": "Farmer Maggot (the Shire) vs Tom (the Wild Wood)",
+      "timestamp": "2026-10-29 13:07 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-29T17:26:37Z"
+    },
+    {
+      "chapter": "2026-10-29 (VIII)",
+      "bout": "Maglor (Noldor) vs Huor (House of Hador)",
+      "timestamp": "2026-10-29 20:21 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-29T20:41:55Z"
+    },
+    {
+      "chapter": "2026-10-30",
+      "bout": "Great Goblin (Goblin-town) vs Shagrat (Cirith Ungol)",
+      "timestamp": "2026-10-29 23:52 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-30T00:45:57Z"
+    },
+    {
+      "chapter": "2026-10-30 (II)",
+      "bout": "Celegorm (Noldor) vs Tuor (House of Hador)",
+      "timestamp": "2026-10-30 03:02 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-30T03:14:42Z"
+    },
+    {
+      "chapter": "2026-10-30 (III)",
+      "bout": "Ecthelion (Gondolin) vs Mablung (Doriath)",
+      "timestamp": "2026-10-30 04:49 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-30T05:04:53Z"
+    },
+    {
+      "chapter": "2026-10-30 (IV)",
+      "bout": "Arien (Valinor) vs Azaghâl (Belegost)",
+      "timestamp": "2026-10-30 05:07 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-30T08:01:56Z"
+    },
+    {
+      "chapter": "2026-10-30 (V)",
+      "bout": "Ungoliant (Angband) vs Glorfindel (Rivendell)",
+      "timestamp": "2026-10-30 11:51 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-30T12:15:13Z"
+    },
+    {
+      "chapter": "2026-10-30 (VI)",
+      "bout": "Old Man Willow (the Old Forest) vs Meriadoc Brandybuck (the Fellowship)",
+      "timestamp": "2026-10-30 16:26 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-30T17:19:47Z"
+    },
+    {
+      "chapter": "2026-10-30 (VII)",
+      "bout": "Legolas (the Fellowship) vs Dwalin (Erebor)",
+      "timestamp": "2026-10-30 20:32 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-31T08:54:32Z"
+    },
+    {
+      "chapter": "2026-10-31",
+      "bout": "Sauron (Mordor) vs Húrin (House of Hador)",
+      "timestamp": "2026-10-31 19:29 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-31T20:21:10Z"
+    },
+    {
+      "chapter": "2026-10-31 (II)",
+      "bout": "Uinen (Valinor) vs Thrór (Erebor)",
+      "timestamp": "2026-10-31 18:36 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-31T21:44:22Z"
+    },
+    {
+      "chapter": "2026-10-31 (III)",
+      "bout": "Maglor (Noldor) vs Celeborn (Lothlórien)",
+      "timestamp": "2026-10-31 16:52 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-31T22:51:28.033Z"
+    },
+    {
+      "chapter": "2026-10-31 (IV)",
+      "bout": "Celebrimbor (Eregion) vs Glaurung (Angband)",
+      "timestamp": "2026-10-31 23:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-10-31T23:21:39Z"
+    },
+    {
+      "chapter": "2026-11-01",
+      "bout": "King of the Dead (Dunharrow) vs Castamir (Gondor)",
+      "timestamp": "2026-10-31 22:41 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T00:05:00Z"
+    },
+    {
+      "chapter": "2026-11-01 (II)",
+      "bout": "Finwë (Noldor) vs Scatha (Grey Mountains)",
+      "timestamp": "2026-11-01 01:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T01:36:09Z"
+    },
+    {
+      "chapter": "2026-11-01 (III)",
+      "bout": "King of the Dead (Dunharrow) vs Halbarad (the Dúnedain)",
+      "timestamp": "2026-11-01 00:02 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T02:31:29.096Z"
+    },
+    {
+      "chapter": "2026-11-01 (IV)",
+      "bout": "Vána (Valinor) vs Galadriel (Lothlórien)",
+      "timestamp": "2026-11-01 03:02 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T03:44:17.002Z"
+    },
+    {
+      "chapter": "2026-11-01 (V)",
+      "bout": "Elladan (Rivendell) vs Dori (Erebor)",
+      "timestamp": "2026-11-01 02:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T04:31:00Z"
+    },
+    {
+      "chapter": "2026-11-01 (VI)",
+      "bout": "Gorbag (Minas Morgul) vs Watcher in the Water (Moria)",
+      "timestamp": "2026-10-31 20:38 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T05:04:12Z"
+    },
+    {
+      "chapter": "2026-11-01 (VII)",
+      "bout": "Beren (House of Bëor) vs Anárion (Númenor)",
+      "timestamp": "2026-11-01 05:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T06:03:31Z"
+    },
+    {
+      "chapter": "2026-11-01 (VIII)",
+      "bout": "Lúthien (Doriath) vs Boromir (the Fellowship)",
+      "timestamp": "2026-11-01 06:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T07:06:01.320Z"
+    },
+    {
+      "chapter": "2026-11-01 (IX)",
+      "bout": "Ulfang the Black (the Easterlings) vs Gollum (the Anduin)",
+      "timestamp": "2026-11-01 07:02 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T08:02:48.641Z"
+    },
+    {
+      "chapter": "2026-11-01 (X)",
+      "bout": "Fingon (Noldor) vs Celebrimbor (Eregion)",
+      "timestamp": "2026-11-01 08:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T09:03:43Z"
+    },
+    {
+      "chapter": "2026-11-01 (XI)",
+      "bout": "Ossë (Valinor) vs Beleg (Doriath)",
+      "timestamp": "2026-11-01 09:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T10:12:26Z"
+    },
+    {
+      "chapter": "2026-11-01 (XII)",
+      "bout": "Angbor (Gondor) vs Shagrat (Cirith Ungol)",
+      "timestamp": "2026-11-01 04:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T11:13:16Z"
+    },
+    {
+      "chapter": "2026-11-01 (XIII)",
+      "bout": "Durin the Deathless (Khazad-dûm) vs Dáin Ironfoot (Erebor)",
+      "timestamp": "2026-11-01 11:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T12:11:41Z"
+    },
+    {
+      "chapter": "2026-11-01 (XIV)",
+      "bout": "Tom (the Wild Wood) vs Fell Beast (Mordor)",
+      "timestamp": "2026-11-01 10:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T13:25:00Z"
+    },
+    {
+      "chapter": "2026-11-01 (XV)",
+      "bout": "Herumor (Harad) vs Bard the Bowman (Dale)",
+      "timestamp": "2026-11-01 13:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T15:20:29Z"
+    },
+    {
+      "chapter": "2026-11-01 (XVI)",
+      "bout": "Frodo Baggins (the Fellowship) vs Farmer Maggot (the Shire)",
+      "timestamp": "2026-11-01 14:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T16:04:19Z"
+    },
+    {
+      "chapter": "2026-11-01 (XVII)",
+      "bout": "Ghân-buri-Ghân (Drúadan Forest) vs Landroval (the North)",
+      "timestamp": "2026-11-01 16:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T17:06:25.107Z"
+    },
+    {
+      "chapter": "2026-11-01 (XVIII)",
+      "bout": "Eöl (Nan Elmoth) vs Olwë (Alqualondë)",
+      "timestamp": "2026-11-01 12:03 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T19:11:00Z"
+    },
+    {
+      "chapter": "2026-11-01 (XIX)",
+      "bout": "Estë (Valinor) vs Thingol (Doriath)",
+      "timestamp": "2026-11-01 18:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T20:13:49Z"
+    },
+    {
+      "chapter": "2026-11-01 (XX)",
+      "bout": "Bolg (Mount Gundabad) vs Quickbeam (Fangorn)",
+      "timestamp": "2026-11-01 20:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T21:04:41.529Z"
+    },
+    {
+      "chapter": "2026-11-01 (XXI)",
+      "bout": "Oropher (Mirkwood) vs Erestor (Rivendell)",
+      "timestamp": "2026-11-01 21:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T22:03:23Z"
+    },
+    {
+      "chapter": "2026-11-01 (XXII)",
+      "bout": "Alatar (the Istari) vs Angrod (Noldor)",
+      "timestamp": "2026-11-01 17:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-01T23:07:00Z"
+    },
+    {
+      "chapter": "2026-11-01 (XXIII)",
+      "bout": "Frodo Baggins (the Fellowship) vs Bandobras Took (the Shire)",
+      "timestamp": "2026-11-01 23:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T00:04:11Z"
+    },
+    {
+      "chapter": "2026-11-01 (XXIV)",
+      "bout": "Bard the Bowman (Dale) vs Balin (Erebor)",
+      "timestamp": "2026-11-01 09:31 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T01:10:09.588Z"
+    },
+    {
+      "chapter": "2026-11-02",
+      "bout": "Helm Hammerhand (Rohan) vs Dwalin (Erebor)",
+      "timestamp": "2026-11-02 01:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T02:05:00Z"
+    },
+    {
+      "chapter": "2026-11-02 (II)",
+      "bout": "Maeglin (Gondolin) vs Gwindor (Nargothrond)",
+      "timestamp": "2026-11-02 02:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T03:02:00Z"
+    },
+    {
+      "chapter": "2026-11-02 (III)",
+      "bout": "Erestor (Rivendell) vs Elros (Númenor)",
+      "timestamp": "2026-11-02 03:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T04:05:31Z"
+    },
+    {
+      "chapter": "2026-11-02 (IV)",
+      "bout": "Finduilas (Nargothrond) vs Rosie Cotton (the Shire)",
+      "timestamp": "2026-11-02 04:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T05:03:41Z"
+    },
+    {
+      "chapter": "2026-11-02 (V)",
+      "bout": "Yavanna (Valinor) vs Aragorn (the Fellowship)",
+      "timestamp": "2026-11-02 05:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T06:10:38.776Z"
+    },
+    {
+      "chapter": "2026-11-02 (VI)",
+      "bout": "Watcher in the Water (Moria) vs Landroval (the North)",
+      "timestamp": "2026-11-02 00:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T07:09:03.271Z"
+    },
+    {
+      "chapter": "2026-11-02 (VII)",
+      "bout": "Pallando (the Istari) vs Angrod (Noldor)",
+      "timestamp": "2026-11-02 08:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T08:06:46Z"
+    },
+    {
+      "chapter": "2026-11-02 (VIII)",
+      "bout": "Forlong (Gondor) vs Frodo Baggins (the Fellowship)",
+      "timestamp": "2026-11-02 07:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T09:06:35.263Z"
+    }
+  ]
+}
