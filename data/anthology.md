@@ -486,3 +486,13 @@ The war-history sets a bow of Dale against axe of Moria. Bard the Bowman, whose 
 *Editor's introduction:*
 
 The war-history sets a fist against a bearded axe. Helm Hammerhand, ninth king of Rohan, smote Freca with one blow and held the Hornburg through the Long Winter, going out by night like a great bear; Dwalin, first Dwarf at Bag End, fought at Five Armies and died aged three hundred and forty. It mattered because deeper mind lost to harder arm — mental 70 to 62, strength 98 to 81. What it revealed: the bare hand outlasted the axe.
+
+---
+
+## Chapter — 2026-11-02 (II)
+
+> **"Maeglin (Gondolin) vs Gwindor (Nargothrond)"** — 2026-11-02 02:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Gondolin's betrayer against the only Elf to walk out of Angband. Maeglin, Eöl's dark son, sold his city for Idril and was hurled from its walls; Gwindor, taken at the Nirnaeth, toiled fourteen years in the North's mines and came home to warn against the bridge. It mattered because keener mind and truer sword (94 to 75, 100 to 85) outweighed the elder's vigour, 74 to 64. What it revealed: treachery reasons faster than endurance.
