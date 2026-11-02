@@ -23,3 +23,9 @@ Angband — the Iron Hells, delved beneath the Iron Mountains in the eldest ages
 ## Minas Morgul
 
 *2026-10-28T15:03:00Z*
+## The Black Gate (Morannon)
+
+*2026-11-02T18:30:00Z*
+
+The Morannon — Sindarin *mor* "dark" + *annon* "gate" — was raised by Sauron in the Second Age as the iron front door of Mordor, two massive towers flanking a wall no battering-ram could breach, where the Ephel Dúath and Ered Lithui meet. For seven years the Last Alliance camped before it, Gil-galad and Elendil falling in the siege until Isildur cut the Ring from Sauron's hand and the tower was levelled, though its foundations endured, bound by the Ring's power. Rebuilt when the Shadow returned in the Third Age, the Gate became the focus of the War's end: Aragorn led seven thousand men to its arches as a feint, the Mouth of Sauron parleyed with Frodo's mithril-coat as bait, and Gandalf stood unmoved until the Ring fell into the Fire. Then the earthquake took it — towers and wall collapsing into ruin, the passes opening under the King's peace. Éomer and Imrahil commanded there; the Nazgûl's winged steeds fell like arrows into the fire. Today the Morannon is rubble, and the road through it bears no shadow.
+
