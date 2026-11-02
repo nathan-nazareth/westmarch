@@ -616,3 +616,13 @@ The war-history sets the two Sindarin kings who chose exile over the West. Oroph
 *Editor's introduction:*
 
 The war-history sets the White Lady against Númenor's first Ruling Queen. Aredhel Ar-Feiniel, daughter of Fingolfin, strongest of the Noldor women and alone of them in white; Tar-Ancalimë, Aldarion's daughter, changed the law to make her reign possible and held the sceptre four hundred years and nine. It mattered that the Lady's feet (90 to 65) outran the Queen's mind (85 to 80). What it revealed: the lawmaker was unseated by the rider who could not abide walls.
+
+---
+
+## Chapter — 2026-11-02 (XV)
+
+> **"Arwen (Rivendell) vs Ori (Erebor)"** — 2026-11-02 15:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Evenstar against Balin's last scribe. Arwen Undómiel, in whom the likeness of Lúthien came again, chose the mortal life at Cerin Amroth; Ori of Thorin's company wrote Balin's last words — they are coming. It mattered that the Evenstar's mind (90 to 72) and foot (84 to 66) outran the Dwarf's arm (66 to 60) and his fuller vigour (85% to 77%). What it revealed: she chose her ending; he wrote down everyone else's.
