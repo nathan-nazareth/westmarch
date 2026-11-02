@@ -536,3 +536,13 @@ The war-history sets a goddess of growth against the king who planted her trees.
 *Editor's introduction:*
 
 The war-history sets the North's greatest wing against what waits before the West-gate. Landroval, brother of Gwaihir, held the sky at the Black Gate; the Watcher took Óin at Durin's Doors and waited six thousand years in the black pool. It mattered because the keener mind and quicker flight (62 to 20, 92 to 60) lost to the stronger arm and grip (88 to 68, 85 to 52). What it revealed: the airs lose to what waits below.
+
+---
+
+## Chapter — 2026-11-02 (VII)
+
+> **"Pallando (the Istari) vs Angrod (Noldor)"** — 2026-11-02 08:01 UTC
+
+*Editor's introduction:*
+
+Every war-history keeps a page for the two who went east together and neither returned. The Blue Wizards, Alatar and Pallando, came separately to Angrod of Dorthonion; Pallando, named Rómestámo, the east-helper, stood where his companion had stood, and the deeper mind (88 to 80) again lost to the surer sword-arm (83 to 70). What it revealed: the prince who watched Angband dwelt in the tale, the wizard in the silence.
