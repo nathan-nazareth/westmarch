@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-02T10:41:21.402Z",
+  "lastRun": "2026-11-02T13:37:49Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -60,7 +60,10 @@
     "nogrod",
     "bree",
     "dol-guldur",
-    "brethil"
+    "brethil",
+    "minas-tirith",
+    "rhun",
+    "grey-mountains"
   ],
   "runs": [
     {
@@ -854,6 +857,32 @@
         "Túrin",
         "Nienor"
       ]
+    },
+    {
+      "date": "2026-11-02T11:30:00Z",
+      "place": "minas-tirith",
+      "notables": [],
+      "mentioned": [
+        "Boromir",
+        "Denethor II",
+        "Aragorn",
+        "Faramir"
+      ]
+    },
+    {
+      "date": "2026-11-02T12:35:06Z",
+      "place": "rhun",
+      "notables": [],
+      "notablesNote": "no faction joins rhun; the Blue Wizards and Easterlings file under their own factions",
+      "mentioned": [
+        "Alatar",
+        "Pallando",
+        "Oromë",
+        "Aragorn"
+      ]
     }
-  ]
+  ],
+  "notes": {
+    "grey-mountains": "No faction joins grey-mountains besides Scatha (Dragon, Grey Mountains) — the notable filed there. Portrait covers Dáin I’s death (TA 2589), Thrór/Grór split, Scatha’s hoard & Fram’s teeth-message, horn to Rohan."
+  }
 }

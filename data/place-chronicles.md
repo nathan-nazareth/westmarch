@@ -2,6 +2,12 @@
 
 One atmospheric portrait per run, books-only canon. Places drawn at random from `src/places.ts` until all 79 are covered (see `data/place-samples.json`).
 
+## Rhûn
+
+*2026-11-02T12:35:06Z*
+
+Rhûn — the empty east, a horizon Tolkien deliberately left mostly dark. From this vast and unmapped region came the Easterlings who served Morgoth in the First Age and Sauron in the Third, wave after wave of horse-warriors and wagon-borne hosts whose names the West never learned. The Sea of Rhûn, an inland sea born of the fall of the Lamps, mirrors a sky no Vala ever walked beneath. Into this obscurity the two Blue Wizards, Alatar and Pallando, passed in the Third Age, sent by Oromë to kindle resistance in Sauron's own lands; their deeds are not told in these tales, and only the last notes name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at the Shadow's strength. In the Fourth Age, King Elessar's messengers rode east and returned with silence and treaties, the first the East had ever given. Rhûn remains the unwritten quarter of the legendarium: a land of wild men, were-worms in the Last Desert beyond, and the two Istari who walked into myth and never came back.
+
 ## Angband
 
 *2026-10-28T14:19:56Z*
@@ -431,3 +437,15 @@ Dol Guldur — the Hill of Sorcery — rose in southern Greenwood the Great as a
 *2026-11-02T10:41:10Z*
 
 Brethil — the birch-forest between the Teiglin and the Dwarf-road, no kingdom but a warden-country. Haleth led the Second House of the Edain through the spider-haunted vale of Nan Dungortheb and settled her people there as vassals of Doriath's hidden king, on condition they guard the Crossings of Teiglin against orcs. She ruled to her death; they raised over her the green mound Tûr Haretha, the Ladybarrow. On Amon Obel the lame healer Brandir kept the stockade of Ephel Brandir. To him came Túrin Turambar as the wood's champion: in the ravine of Cabed-en-Aras he slew the dragon Glaurung — and lost all else. Nienor, called Níniel, had wedded her own brother unknowing; when the dragon's death unbound his spell she leapt into the gorge, renamed Cabed Naeramarth, the Leap of Dreadful Doom. Túrin fell on his black sword; the woodmen raised the Stone of the Hapless over the graves. Angband's broken captive came seeking his children and found only the stone. Then the War of Wrath drowned birch and barrow with all the west.
+
+## Minas Tirith
+
+*2026-11-02T11:30:00Z*
+
+Minas Tirith — the Tower of Guard, on Mindolluin's shoulder above the Anduin: seven walls, the innermost holding the White Tower, the Hall of the Kings where the King sat in judgement, and the Court of the Fountain with its dead White Tree. The sons of Elendil raised the twin towers in the Second Age — Minas Ithil of the Rising Moon, Minas Anor of the Setting Sun — and when the Nazgûl took Ithil in 2002 and made it Minas Morgul, its sister took the name of its vigil. Boromir gave the gloss at Rivendell: a white tower very tall and fair, and its eye upon many lands. The Anor-stone showed Denethor II the Enemy's hosts and his despair; he died clutching it on his pyre. Grond broke the Great Gate, and the beacons of Anórien burned to call the Rohirrim over the Pelennor at dawn. Then Aragorn was crowned in the Hall of the Kings, set the White Tree's sapling in the Court of the Fountain, and renewed Faramir's Stewardship.
+
+## The Grey Mountains
+
+*2026-11-02T13:37:49Z*
+
+North of Mirkwood, the last bones of Morgoth’s ancient Iron Mountains lie broken and grey: the Ered Mithrin, cold ridges under a colourless sky, with the Withered Heath beyond them where the great dragons breed. Durin’s folk mined them for centuries — until TA 2589, when cold-drakes came down and slew King Dáin I at the doors of his own hall. The remnant split and fled: Thrór back to Erebor, Grór east to found the Iron Hills; the Grey Mountains were left to the worms. Long before, the long-worm Scatha had coiled on her hoard in those fastnesses, until Fram of the Éothéod slew her and claimed the treasure. The Dwarves called it theirs by old right; Fram sent them her teeth, saying such jewels were beyond their purse, and they killed him for it. The quarrel outlived both peoples — yet a horn out of Scatha’s hoard came down the ages to Rohan’s kings, and was given at the world’s parting to a small knight of the Mark.
