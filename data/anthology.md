@@ -496,3 +496,13 @@ The war-history sets a fist against a bearded axe. Helm Hammerhand, ninth king o
 *Editor's introduction:*
 
 The war-history sets Gondolin's betrayer against the only Elf to walk out of Angband. Maeglin, Eöl's dark son, sold his city for Idril and was hurled from its walls; Gwindor, taken at the Nirnaeth, toiled fourteen years in the North's mines and came home to warn against the bridge. It mattered because keener mind and truer sword (94 to 75, 100 to 85) outweighed the elder's vigour, 74 to 64. What it revealed: treachery reasons faster than endurance.
+
+---
+
+## Chapter — 2026-11-02 (III)
+
+> **"Erestor (Rivendell) vs Elros (Númenor)"** — 2026-11-02 03:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets a king's blood against the mind that judged the Ring. Erestor, Elrond's chief counsellor, counselled against the march to Mordor and was overruled; Elros Tar-Minyatur, fostered by Maglor, chose mortality and ruled four hundred and ten years, and his line bore the Ring. It mattered because the deeper mind won by a point and a half — mind 90 to 89 against weapon 70 to 89. What it revealed: judgement outlasted blood; its judge sailed West.
