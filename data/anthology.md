@@ -525,4 +525,4 @@ The war-history sets an Elf-maiden of Nargothrond against the rose of Bywater. F
 
 *Editor's introduction:*
 
-The war-history sets a goddess of growth against the king who planted her trees. Yavanna sang the Two Trees into flower; the last blossom became the Sun and Moon. Aragorn set the White Tree in the Kings' court, its line running back through Nimloth to Telperion of her making. It mattered that the sword-arm (94 to 72) outweighed her experience (98 to 88) and mind (95 to 88). What it revealed: growth lost to the man who kept her trees alive.
+The war-history sets a goddess of growth against the king who planted her trees. Yavanna sang the Two Trees into flower; the last blossom became the Sun and Moon. Aragorn set the White Tree in the Kings' court, its line running back through Nimloth to Telperion she made. It mattered that the sword-arm (94 to 72) outweighed her experience (98 to 88) and mind (95 to 88). What it revealed: growth lost to the man who kept her trees alive.
