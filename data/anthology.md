@@ -656,3 +656,13 @@ The war-history sets the Lady of Waters against the King of Eagles. Uinen, wife 
 *Editor's introduction:*
 
 The war-history sets the Easterling who kept faith against the gardener who bore the Ring. Bor the Faithful died with Maedhros at the Nirnaeth; Samwise slew Shelob, carried Frodo up Orodruin, gave the Ring back. It mattered that Bor's war-years (experience 70 to 42, strength 80 to 64) overcame Sam's harder will (80 to 62) and fresher vigour (99% to 83%). What it revealed: the Faithful do not yield — and the victor knelt for courage even Shadow could not break.
+
+---
+
+## Chapter — 2026-11-02 (XIX)
+
+> **"Celegorm (Noldor) vs Thranduil (Mirkwood)"** — 2026-11-02 19:01 UTC
+
+*Editor's introduction:*
+
+The Fair one who learned the tongues of beasts from Oromë himself against the Elvenking who watched his forest darken for five thousand years. Celegorm's Valinorian chase-memory read Thranduil's guard-stance like a trail; the king's blade, honed in the long watch against Dol Guldur, could not match the hunter's rhythm. It mattered because the Noldor's exile and the Sindar's endurance met here in a single exchange — and the hound's short bay reminded all that Carcharoth's hour still waits. Both revealed: the hunter who strikes by instinct, the king who yields ground but never realm.

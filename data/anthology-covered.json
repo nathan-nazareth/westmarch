@@ -461,6 +461,13 @@
       "timestamp": "2026-11-02 18:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-02T19:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-02 (XIX)",
+      "bout": "Celegorm (Noldor) vs Thranduil (Mirkwood)",
+      "timestamp": "2026-11-02 19:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T20:04:41.760Z"
     }
   ]
 }
