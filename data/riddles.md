@@ -683,8 +683,8 @@ and I snatched two weary halflings from the burning mountain's bed.
 
 ### Riddle 63
 
-I wore a crown I never sought, in halls beneath the stone;
-my father left it, went to die in a wolf-pit — left me alone.
+I wore a crown I never sought, in halls of hidden stone;
+my father left it, went to die in a wolf-pit far from home.
 Long I kept my hidden folk — till a dragon-helmed stranger came
 and counselled bridge and open war; I listened, to my shame.
 The Worm came up the water-road; there fell with me my host,
