@@ -458,3 +458,13 @@ Here the war-history sets a king's impatience against a counsellor's warning. Or
 The war-history turns east to its narrowest margin: one-tenth of a point, 77.8 to 77.7. Angrod, first of the Exiles to bring tidings to Menegroth, held Dorthonion's marches nearest Angband and burned in the Sudden Flame; Alatar, of the two Blue Wizards, passed into the East and no tale tells his end. It mattered because the deeper mind lost to the harder arm (86 to 80, then 83 to 72). What it revealed: the recorded prince outlasted the unrecorded wizard.
 
 ---
+
+## Chapter — 2026-11-01 (XXIII)
+
+> **"Frodo Baggins (the Fellowship) vs Bandobras Took (the Shire)"** — 2026-11-01 23:01 UTC
+
+*Editor's introduction:*
+
+Here the war-history comes home to the Shire: its oldest champion against the one who saved it. Bandobras the Bullroarer, four foot five, he rode a horse; at Greenfields in TA 2747 he put Golfimbul's head down a rabbit-hole. Frodo Baggins bore the Ring to Doom. It mattered because will lost to arm — mind 88 to 60 against strength 72 to 40 and a surer club, 78 to 55 — and the Shire's oldest hero kept the field.
+
+---
