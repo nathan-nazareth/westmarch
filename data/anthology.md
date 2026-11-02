@@ -606,3 +606,13 @@ The war-history sets the Star's son against Varda's handmaid. Ilmarë, chief of 
 *Editor's introduction:*
 
 The war-history sets the two Sindarin kings who chose exile over the West. Oropher founded the Woodland Realm in Greenwood, grandfather to Legolas; Amdír ruled Lórien before the Lady came. Both fell at Dagorlad with two-thirds of their hosts, the marsh swallowing their graves. It mattered that the Lórien lord's strength (76 to 74) tipped the arena's closest bout yet (⚡76.7 to ⚡76.6). What it revealed: the crown that held the wood longest still breaks at the same ford.
+
+---
+
+## Chapter — 2026-11-02 (XIV)
+
+> **"Aredhel (Noldor) vs Tar-Ancalimë (Númenor)"** — 2026-11-02 14:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the White Lady against Númenor's first Ruling Queen. Aredhel Ar-Feiniel, daughter of Fingolfin, strongest of the Noldor women and alone of them in white; Tar-Ancalimë, Aldarion's daughter, changed the law to make her reign possible and held the sceptre four hundred years and nine. It mattered that the Lady's feet (90 to 65) outran the Queen's mind (85 to 80). What it revealed: the lawmaker was unseated by the rider who could not abide walls.

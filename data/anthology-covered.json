@@ -426,6 +426,13 @@
       "timestamp": "2026-11-02 13:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-02T14:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-02 (XIV)",
+      "bout": "Aredhel (Noldor) vs Tar-Ancalimë (Númenor)",
+      "timestamp": "2026-11-02 14:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T15:01:00.000Z"
     }
   ]
 }
