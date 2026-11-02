@@ -398,6 +398,13 @@
       "timestamp": "2026-11-02 09:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-02T10:16:17Z"
+    },
+    {
+      "chapter": "2026-11-02 (X)",
+      "bout": "Celegorm (Noldor) vs Huan (Valinor)",
+      "timestamp": "2026-11-02 11:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T11:30:12.973Z"
     }
   ]
 }

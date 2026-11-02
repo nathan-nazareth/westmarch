@@ -566,3 +566,13 @@ The war-history sets Lossarnach's lord against the Ring-bearer. Forlong the Fat 
 *Editor's introduction:*
 
 The war-history sets the Tower's lieutenant against the White Lady of the Noldor. The Mouth of Sauron, lieutenant of Barad-dûr, wore a dead Ring-bearer's mithril coat as his trophy, his name forgotten. Aredhel Ar-Feiniel died taking the javelin meant for her son — and her son betrayed Gondolin to Morgoth. It mattered that the surer weapon (90 to 84) beat the quicker foot (90 to 70). What it revealed: the nameless servant outlived the named lady by three thousand years.
+
+---
+
+## Chapter — 2026-11-02 (X)
+
+> **"Celegorm (Noldor) vs Huan (Valinor)"** — 2026-11-02 11:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the master against the hound Oromë gave him. Celegorm, Fëanor's third son, lord of Himlad, sent Huan to bring Lúthien to him; the hound spoke three times, and once broke service to spare a doomed man. It mattered that the Elf's mind (82 to 70) and sword-arm (92 to 80) carried past the hound's strength (93 to 85). What it revealed: his death was spoken for a wolf, not an Elf's blade.
