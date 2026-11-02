@@ -676,3 +676,13 @@ The Fair one who learned the tongues of beasts from Oromë himself against the E
 *Editor's introduction:*
 
 The war-history sets the last child of Ungoliant against the King of Eagles. Shelob held Cirith Ungol's pass for seven thousand years, and only the Phial of Galadriel's light ever drove her back. Thorondor bore Fingon up to Thangorodrim's cliffs and carried Fingolfin's body from Angband, scarring Morgoth's face. It mattered that the Eagle's mind (75 to 40) overcame the Spider's reach (88 to 65). What it revealed: the oldest hunger looks up, and finds the sky watching back.
+
+---
+
+## Chapter — 2026-11-02 (XXI)
+
+> **"Gamling (Rohan) vs Tom (the Wild Wood)"** — 2026-11-02 21:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets a troll of the Wild Wood against the old man of the Hornburg. Tom took Thorin's company and argued the night through over cooking it; Gamling held the Deeping Wall and watched the Dike. It mattered that the troll's mountain strength (90 to 76) and three centuries outweighed the old soldier's keener mind (70 to 20) and steadier sword-arm (82 to 72). What it revealed: steel bites no troll's hide, and the sun keeps its own counsel.

@@ -475,6 +475,13 @@
       "timestamp": "2026-11-02 20:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-02T21:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-02 (XXI)",
+      "bout": "Gamling (Rohan) vs Tom (the Wild Wood)",
+      "timestamp": "2026-11-02 21:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T22:01:00.000Z"
     }
   ]
 }
