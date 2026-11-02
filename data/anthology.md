@@ -626,3 +626,13 @@ The war-history sets the White Lady against Númenor's first Ruling Queen. Aredh
 *Editor's introduction:*
 
 The war-history sets the Evenstar against Balin's last scribe. Arwen Undómiel, in whom the likeness of Lúthien came again, chose the mortal life at Cerin Amroth; Ori of Thorin's company wrote Balin's last words — they are coming. It mattered that the Evenstar's mind (90 to 72) and foot (84 to 66) outran the Dwarf's arm (66 to 60) and his fuller vigour (85% to 77%). What it revealed: she chose her ending; he wrote down everyone else's.
+
+---
+
+## Chapter — 2026-11-02 (XVI)
+
+> **"Haleth (the Haladin) vs Tar-Ancalimë (Númenor)"** — 2026-11-02 16:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Haleth of Brethil against Tar-Ancalimë, Númenor's Ruling Queen. Haleth held her people seven days under siege and led them through Nan Dungortheb; Aldarion's daughter rewrote the succession and held the sceptre four hundred years. It mattered that the Queen's experience (80 to 75) held the bridge while Haleth's arm (70 to 60) failed in the birch-shade. What it revealed: the lawmaker who turned suitors like tides outlasted the leader who walked the dread road.
