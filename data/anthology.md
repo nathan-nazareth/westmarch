@@ -468,3 +468,11 @@ The war-history turns east to its narrowest margin: one-tenth of a point, 77.8 t
 Here the war-history comes home to the Shire: its oldest champion against the one who saved it. Bandobras the Bullroarer, four foot five, he rode a horse; at Greenfields in TA 2747 he put Golfimbul's head down a rabbit-hole. Frodo Baggins bore the Ring to Doom. It mattered because will lost to arm — mind 88 to 60 against strength 72 to 40 and a surer club, 78 to 55 — and the Shire's oldest hero kept the field.
 
 ---
+
+## Chapter — 2026-11-01 (XXIV)
+
+> **"Bard the Bowman (Dale) vs Balin (Erebor)"** — 2026-11-01 09:31 UTC
+
+*Editor's introduction:*
+
+The war-history sets a bow of Dale against axe of Moria. Bard the Bowman, whose black arrow found the hollow the thrush had told of and brought down Smaug, against Balin who with Gandalf found secret door and ruled the deep five years before an orc arrow found him at Mirrormere. It mattered because the lighter thing won — agility 84 to 74 against experience 80 to 65, by nine-tenths. What it revealed: the deep's years lost to the bow.
