@@ -17,6 +17,15 @@
   // "nodejs_compat" — process.env for the reader requests.
   "compatibility_flags": ["nodejs_compat"],
 
+  // Run before every deploy and before wrangler dev: mirror the portraits
+  // into public/, refresh the portrait manifest and bundle data/ for the
+  // Worker. Doing it here means any deploy command works — `wrangler
+  // deploy`, `npm run deploy`, or the Cloudflare dashboard's own — because
+  // the assets are always prepared first.
+  "build": {
+    "command": "node scripts/prepare-cloudflare.mjs"
+  },
+
   "assets": {
     "directory": "./public",
     // The Worker reads the bundled data/ directory through this binding.

@@ -130,7 +130,6 @@ npm run prepare:cf # mirror images/ → public/images/, refresh the portrait
 npm run deploy     # prepare, then wrangler deploy
 npm run dev:cf     # run the Worker locally against workerd
 ```
-
 The Worker has no filesystem, so everything it serves is bundled into its
 script: `db/duels.db` (opened through SQLite compiled to WebAssembly) and the
 `data/` directory (the verse pages and the night-shift board) are packaged at
@@ -138,13 +137,15 @@ build time by `scripts/prepare-cloudflare.mjs`. The deployment is read-only, so
 duel history lives in the visitor's browser — as it did before.
 
 `wrangler.jsonc` holds the Worker configuration: the asset directory, the
-`/api/*` routing, and the module rules that read the database and the SQLite
-WebAssembly binary as bytes. `public/_headers` carries the security headers
-for the static pages and `public/_redirects` maps `/`, `/guide/…`, `/arena`
-and `/nightshift` onto their pages.
+`/api/*` routing, the module rules that read the database and the SQLite
+WebAssembly binary as bytes, and the `build` command that prepares the assets
+before every deploy. `public/_headers` carries the security headers for the
+static pages and `public/_redirects` maps `/`, `/guide/…`, `/arena` and
+`/nightshift` onto their pages.
 
-Set the Cloudflare project's **deploy command** to `npm run deploy` and leave
-the build command empty (the deploy script prepares the assets itself).
+Because wrangler runs the preparation itself, the Cloudflare project's
+**deploy command** can simply be `npx wrangler deploy` (or `npm run deploy`,
+which prepares first and then deploys).
 
 ### Adding content in parallel
 

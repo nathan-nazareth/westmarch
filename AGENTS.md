@@ -123,10 +123,10 @@ when it says so and its checks pass — the board never assumes.
 
 1. Run `bun run seed` to update the database (it is committed, and the Worker bundles it).
 2. Run `npm run prepare:cf` to mirror the portraits and bundle the `data/` directory.
-3. Run `npm run deploy` (prepare + `wrangler deploy`) to deploy the Worker.
+3. Run `npm run deploy` (prepare + `npx wrangler deploy`) to deploy the Worker.
 4. Run `node scripts/smoke-test.mjs https://<your-worker-host>` against the live site.
 
-The Cloudflare project's **deploy command** should be `npm run deploy` and its **build command** left empty — the deploy script prepares the assets itself. Set the reader-request secrets (`FORMSPREE_ENDPOINT` or `RESEND_API_KEY` + `REQUEST_EMAIL`) as Worker secrets or vars.
+`wrangler.jsonc` carries a `build` command (`node scripts/prepare-cloudflare.mjs`), so wrangler prepares the assets before every deploy — the Cloudflare project's **deploy command** can simply be `npx wrangler deploy`. Set the reader-request secrets (`FORMSPREE_ENDPOINT` or `RESEND_API_KEY` + `REQUEST_EMAIL`) as Worker secrets or vars.
 
 ## Rules
 
