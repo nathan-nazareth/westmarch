@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-02T22:51:31Z",
+  "lastRun": "2026-11-02T23:33:40.486Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -72,7 +72,8 @@
     "argonath",
     "hithlum",
     "esgaroth",
-    "mount-doom"
+    "mount-doom",
+    "beleriand"
   ],
   "runs": [
     {
