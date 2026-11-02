@@ -586,3 +586,13 @@ The war-history sets the master against the hound Oromë gave him. Celegorm, Fë
 *Editor's introduction:*
 
 The war-history sets the Ever-young against the High King of the Noldor. Vána, sister of Yavanna and wife of Oromë, walks and flowers spring; Gil-galad Ereinion, son of Fingon, bore Aeglos in the Last Alliance and fell wrestling Sauron. It mattered that the king's spear-arm (95 to 73) overcame the Valië's deeper mind (92 to 90) and fuller years (100% to 78%). What it revealed: the spear that broke the Last Alliance still answers when the flowers fall.
+
+---
+
+## Chapter — 2026-11-02 (XII)
+
+> **"Ilmarë (Valinor) vs Elros (Númenor)"** — 2026-11-02 10:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Star's son against Varda's handmaid. Ilmarë, chief of the Maiar of Valinor, serves in the Ilmarin on Taniquetil; Elros Tar-Minyatur, brother to Elrond, chose mortal kingship and five hundred years. His arm (89 to 74) and strength (83 to 68) outmatched hers — but could not outlast her. What it revealed: the choice that won him a throne won him also a term; overhead his father's Star shone on regardless.
