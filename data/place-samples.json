@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-02T20:36:06.779Z",
+  "lastRun": "2026-11-02T21:44:57Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -70,7 +70,8 @@
     "isengard",
     "black-gate",
     "argonath",
-    "hithlum"
+    "hithlum",
+    "esgaroth"
   ],
   "runs": [
     {
@@ -976,6 +977,19 @@
         "Túrin",
         "Tuor",
         "Morgoth"
+      ]
+    },
+    {
+      "date": "2026-11-02T21:44:57Z",
+      "place": "esgaroth",
+      "notables": [
+        "Master of Lake-town"
+      ],
+      "mentioned": [
+        "Bard the Bowman",
+        "Thorin Oakenshield",
+        "Smaug",
+        "Master of Lake-town"
       ]
     }
   ],
