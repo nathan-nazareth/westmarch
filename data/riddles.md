@@ -637,3 +637,57 @@ My helm-spike found the fire-fiend's breast; we toppled in the spray —
 each slew the other in the deep. Now speak my name, I pray.
 
 *Ecthelion*
+### Riddle 59
+
+Upon the Pelennor's green and terrible plain,
+Where Rohirrim thundered through the enemy's rain,
+A knight of the King with his banner held high,
+Rode into the darkness, to conquer or die.
+No song tells his name, though the white towers stand —
+A captain of horses, lost in the land.
+
+*Déorwine*
+
+### Riddle 60
+
+Three of us sat by a fire in the desolate wood at night;
+a soft-footed burrow-thief I caught — his bones would roast just right.
+"Boil him!" "Mince him!" we bawled — but a grey voice mimicked each,
+till our quarrel outlasted the stars and dawn’s first light did reach.
+The sun’s finger found us frozen in mid-roar, and evermore
+the far roads mark us standing there, three stones for evermore.
+
+*Bert*
+
+### Riddle 61
+
+A queen wove a shadow to girdle my trees,
+so the foe who would find me strayed blind through the leas;
+my grey-cloaked king held court in a thousand-caves hall,
+till a star-stone in a necklace brought Dwarves to his fall.
+The queen passed over Sea, her woven twilight undone —
+the sons of an Oath swept in; my hidden days were done.
+
+*Doriath*
+
+### Riddle 62
+
+From twilight I dropped upon a tower where a white-robed traitor reigned,
+and carried off a grey pilgrim whose trust that wizard feigned.
+When fire and shadow perished on the mountain's topmost stair,
+I lifted up the fallen one, sent back to breathe the air.
+At the last black gate my kindred met the screaming wings of dread,
+and I snatched two weary halflings from the burning mountain's bed.
+
+*Gwaihir*
+
+### Riddle 63
+
+I wore a crown I never sought, in halls beneath the stone;
+my father left it, went to die in a wolf-pit — left me alone.
+Long I kept my hidden folk — till a dragon-helmed stranger came
+and counselled bridge and open war; I listened, to my shame.
+The Worm came up the water-road; there fell with me my host,
+and my daughter to a tree was nailed — her mound keeps her ghost.
+
+*Orodreth*
