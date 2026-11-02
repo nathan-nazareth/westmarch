@@ -576,3 +576,13 @@ The war-history sets the Tower's lieutenant against the White Lady of the Noldor
 *Editor's introduction:*
 
 The war-history sets the master against the hound Oromë gave him. Celegorm, Fëanor's third son, lord of Himlad, sent Huan to bring Lúthien to him; the hound spoke three times, and once broke service to spare a doomed man. It mattered that the Elf's mind (82 to 70) and sword-arm (92 to 80) carried past the hound's strength (93 to 85). What it revealed: his death was spoken for a wolf, not an Elf's blade.
+
+---
+
+## Chapter — 2026-11-02 (XI)
+
+> **"Vána (Valinor) vs Gil-galad (Lindon)"** — 2026-11-02 12:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Ever-young against the High King of the Noldor. Vána, sister of Yavanna and wife of Oromë, walks and flowers spring; Gil-galad Ereinion, son of Fingon, bore Aeglos in the Last Alliance and fell wrestling Sauron. It mattered that the king's spear-arm (95 to 73) overcame the Valië's deeper mind (92 to 90) and fuller years (100% to 78%). What it revealed: the spear that broke the Last Alliance still answers when the flowers fall.

@@ -405,6 +405,13 @@
       "timestamp": "2026-11-02 11:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-02T11:30:12.973Z"
+    },
+    {
+      "chapter": "2026-11-02 (XI)",
+      "bout": "Vána (Valinor) vs Gil-galad (Lindon)",
+      "timestamp": "2026-11-02 12:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T12:01:00.000Z"
     }
   ]
 }
