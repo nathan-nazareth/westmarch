@@ -412,3 +412,16 @@ Rauros — the great falls of Anduin, where the river leaves Nen Hithoel and bre
 *2026-11-02T07:36:19Z*
 
 Nogrod — Tumunzahar, the Hollowbold — one of the two great Dwarf-cities of the Blue Mountains, delved by Broadbeam Dwarves who crossed Ered Luin in the Years of the Trees, before the Eldar ever came over the mountains into Beleriand. Its smiths had no rivals in the Elder Days: from Nogrod's forges came Angrist, the knife that cut the Silmaril from Morgoth's crown, and the Dragon-helm of Dor-lómin, wrought by Telchar, whose Narsil would become Andúril. Nogrod traded with the Elves as equals, and its work went down into Doriath and the Falas. Then the jewels turned them: with the Nauglamír after Thingol's murder, the Dwarves of Nogrod mustered and sacked the Thousand Caves, and Melian's Girdle failed with its king dead. Beren and Lúthien met them at the Aros and destroyed them; the necklace came back to Doriath. When the War of Wrath drowned Beleriand, the trade-roads went under; the folk went east to Erebor and the Misty Mountains. The halls stand ruined under the western slopes, the forges cold six thousand years.
+
+## Bree
+
+*2026-11-02T09:07:29Z*
+
+Bree — the chief village of the Bree-land, half-timbered stone houses clinging to Bree-hill where the Great East Road meets the North Road to Arnor, last town of Men before the wild. The Shire was born here: in TA 1601 Marcho and Blanco led their folk west from Bree to found the Shire. The Prancing Pony has seen every age. Barliman Butterbur forgot Gandalf's letter dated the twentieth of March and nearly lost the Ring; Bill Ferny, a ruffian in league with the Black Riders, sold the hobbits a starved pony; Harry Goatleaf, the South-gate watchman, sold the Riders' servants the southern gate. Frodo slipped on the Ring in the taproom and vanished; the Black Riders' servants struck at the inn by night until the Rangers of the North, led by Aragorn Strider, drove them off. After the War the King returned to the Prancing Pony, and the Master of Bree sent pipe-weed as tribute; Butterbur still counts the yearly pipe of the King's own tobacco the crown of his innkeeping. Bree endures at its crossroads, as it always has.
+
+## Dol Guldur
+
+*2026-11-02T09:30:00Z*
+
+Dol Guldur — the Hill of Sorcery — rose in southern Greenwood the Great as a watch-fortress against the shadow that had already begun to stir east of the Anduin. Yet the shadow moved *into* it. Sauron came quietly around TA 1000, naming himself the Necromancer, and for nearly two thousand years the fortress was the seat of his slow return. Gandalf the Grey entered its pits twice: first in 2063, when the darkness fled before him; again in 2850, where he found Thráin II dying in the dungeons and took from him the map and key to Erebor. The White Council — Galadriel, Saruman, Elrond, Gandalf — assailed the hill in 2941, driving Sauron out, but he had already prepared his return to Barad-dûr. After the Ring's unmaking, Galadriel herself crossed the Anduin, threw down the walls, and cleansed the forest with her power. No tower stands there now; only a bare hill where the trees grow straight again, and the name Dol Guldur is a memory of dread.
+
