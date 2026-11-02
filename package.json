@@ -14,6 +14,7 @@
     "watchdog": "bun scripts/duel-watchdog.ts",
     "arena": "bun scripts/arena-duels.ts",
     "audit": "bun scripts/audit-duels.ts",
+    "coverage": "bun scripts/arena-coverage.ts",
     "guide:qa": "bun src/tools/guide-qa.ts",
     "drift": "bun scripts/roster-drift.ts",
     "repower": "bun scripts/repower.ts",

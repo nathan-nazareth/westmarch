@@ -19,8 +19,8 @@ import { ROSTER } from "../src/content/roster.js";
 import { SPECIES, slugify } from "../src/domain/species.js";
 import { powerScore, resolveFight } from "../src/domain/combat.js";
 import { LORE_CHECKS } from "../src/content/lore-checks.js";
-import { CANON_DUELS } from "../src/content/canon-duels.js";
-import { BOOK_OUTCOMES } from "../src/content/book-outcomes.js";
+import { CANON_DUELS, canonNote } from "../src/content/canon-duels.js";
+import { BOOK_OUTCOMES, bookOutcome } from "../src/content/book-outcomes.js";
 import type { Vigor } from "../src/domain/species.js";
 
 const ROOT = join(import.meta.dir, "..");
@@ -93,7 +93,7 @@ function expectations(): Map<string, Expectation> {
 
 const EXP = expectations();
 
-const hasNote = (a: string, b: string) => !!CANON_DUELS[[a, b].sort().join("|")];
+const hasNote = (a: string, b: string) => canonNote(a, b) !== null;
 
 // ── Read the tape ──────────────────────────────────────────────────────────
 interface Line { at: string; a: string; b: string; winner: string; winnerPower: number; loserPower: number; why: string }
@@ -147,8 +147,7 @@ for (const l of lines) {
   }
 
   // 3. Book-attested duels.
-  const bookKey = [l.a, l.b].sort().join("|");
-  const book = BOOK_OUTCOMES[bookKey];
+  const book = bookOutcome(l.a, l.b);
   if (book) {
     bookJudged++;
     if (l.winner !== book.winner) {

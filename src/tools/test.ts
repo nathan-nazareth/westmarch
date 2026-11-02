@@ -125,14 +125,38 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
   // nothing in the canon-duel notes explains the difference.
   let unexplained = 0;
   for (const [key, outcome] of Object.entries(BOOK_OUTCOMES)) {
+    // Compare in normalized form: a book's key may be written in either order,
+    // and the lore check in either order.
+    const norm = key.split("|").sort().join("|");
     const check = LORE_CHECKS.find(([x, y, k]) =>
-      k === ">" && [x, y].sort().join("|") === key);
+      k === ">" && [x, y].sort().join("|") === norm);
     if (!check) continue;
     if (check[0] === outcome.winner) continue;          // lore agrees with the book
     if (outcome.kind !== "override") { unexplained++; continue; }
     if (canonNote(key.split("|")[0], key.split("|")[1]) === null) unexplained++;
   }
   ok(unexplained === 0, "book-outcomes: every contradiction of the books is marked override and carries a note");
+
+  // Every book-attested pairing must be reachable from either side, whatever
+  // order its key was written in. A key that only resolves one way round is a
+  // book outcome the audit would silently never check.
+  const unreachable = Object.keys(BOOK_OUTCOMES).filter((key) => {
+    const [a, b] = key.split("|");
+    return bookOutcome(a, b) === null || bookOutcome(b, a) === null;
+  });
+  ok(unreachable.length === 0,
+    `book-outcomes: all ${Object.keys(BOOK_OUTCOMES).length} pairings resolve in both orders`
+    + (unreachable.length ? ` — unreachable: ${unreachable.join(", ")}` : ""));
+
+  // The same must hold for the canon-duel notes: a note the arena cannot find
+  // cannot explain a disagreement with the books.
+  const unreachableNotes = Object.keys(CANON_DUELS).filter((key) => {
+    const [a, b] = key.split("|");
+    return canonNote(a, b) === null || canonNote(b, a) === null;
+  });
+  ok(unreachableNotes.length === 0,
+    `canon-duels: all ${Object.keys(CANON_DUELS).length} notes resolve in both orders`
+    + (unreachableNotes.length ? ` — unreachable: ${unreachableNotes.join(", ")}` : ""));
 }
 
 // 7. Place join

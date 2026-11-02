@@ -196,11 +196,24 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   },
 };
 
+/**
+ * The book outcomes, keyed order-independently. Keys are normalized to
+ * "a|b" (sorted) at module load, so the authoring order of a key never
+ * matters — a pairing the books settle always resolves, whichever way round
+ * the fighters are written.
+ */
+const LOOKUP: Map<string, BookOutcome> = new Map(
+  Object.entries(BOOK_OUTCOMES).map(([k, v]) => [k.split("|").sort().join("|"), v] as const),
+);
+
 /** Look up a book outcome for a pairing, order-independent. */
 export function bookOutcome(a: string, b: string): BookOutcome | null {
   if (!a || !b || a === b) return null;
-  return BOOK_OUTCOMES[[a, b].sort().join("|")] ?? null;
+  return LOOKUP.get([a, b].sort().join("|")) ?? null;
 }
+
+/** Every book-attested pairing, in its normalized "a|b" form. */
+export const BOOK_OUTCOME_KEYS: string[] = [...LOOKUP.keys()];
 
 /**
  * Every pairing the lore suite asserts a strict (">") outcome for. Kept as a
