@@ -526,3 +526,13 @@ The war-history sets an Elf-maiden of Nargothrond against the rose of Bywater. F
 *Editor's introduction:*
 
 The war-history sets a goddess of growth against the king who planted her trees. Yavanna sang the Two Trees into flower; the last blossom became the Sun and Moon. Aragorn set the White Tree in the Kings' court, its line running back through Nimloth to Telperion she made. It mattered that the sword-arm (94 to 72) outweighed her experience (98 to 88) and mind (95 to 88). What it revealed: growth lost to the man who kept her trees alive.
+
+---
+
+## Chapter — 2026-11-02 (VI)
+
+> **"Watcher in the Water (Moria) vs Landroval (the North)"** — 2026-11-02 00:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the North's greatest wing against what waits before the West-gate. Landroval, brother of Gwaihir, held the sky at the Black Gate; the Watcher took Óin at Durin's Doors and waited six thousand years in the black pool. It mattered because the keener mind and quicker flight (62 to 20, 92 to 60) lost to the stronger arm and grip (88 to 68, 85 to 52). What it revealed: the airs lose to what waits below.
