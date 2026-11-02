@@ -1,5 +1,3 @@
-# Place Chronicles — Westmarch
-
 One atmospheric portrait per run, books-only canon. Places drawn at random from `src/places.ts` until all 79 are covered (see `data/place-samples.json`).
 
 ## Isengard
@@ -23,9 +21,15 @@ Angband — the Iron Hells, delved beneath the Iron Mountains in the eldest ages
 ## Minas Morgul
 
 *2026-10-28T15:03:00Z*
+
 ## The Black Gate (Morannon)
 
 *2026-11-02T18:30:00Z*
 
 The Morannon — Sindarin *mor* "dark" + *annon* "gate" — was raised by Sauron in the Second Age as the iron front door of Mordor, two massive towers flanking a wall no battering-ram could breach, where the Ephel Dúath and Ered Lithui meet. For seven years the Last Alliance camped before it, Gil-galad and Elendil falling in the siege until Isildur cut the Ring from Sauron's hand and the tower was levelled, though its foundations endured, bound by the Ring's power. Rebuilt when the Shadow returned in the Third Age, the Gate became the focus of the War's end: Aragorn led seven thousand men to its arches as a feint, the Mouth of Sauron parleyed with Frodo's mithril-coat as bait, and Gandalf stood unmoved until the Ring fell into the Fire. Then the earthquake took it — towers and wall collapsing into ruin, the passes opening under the King's peace. Éomer and Imrahil commanded there; the Nazgûl's winged steeds fell like arrows into the fire. Today the Morannon is rubble, and the road through it bears no shadow.
 
+## The Argonath
+
+*2026-11-02T19:34:00Z*
+
+The Argonath — the Pillars of the Kings — stand sentinel on either bank of the Anduin where the river narrows between the Emyn Muil. Two colossal statues of Isildur and Anárion, sons of Elendil, face northward with swords raised and axes cradled in their stone arms, the ancient northern boundary of Gondor carved into living rock. Built in the early Third Age when the realm's power still reached the Emyn Muil, they marked the frontier beyond which no enemy of the Dúnedain passed unmoved. The Fellowship drifted beneath them in elven boats on the morning of 25 February 3019, Aragorn recognizing the likeness of his ancestor Isildur and Anárion, the brother who fell in the siege of Barad-dûr. Boromir's funeral boat passed them days later, borne over Rauros to the sea. Through the long centuries the river wore at their feet and the years dimmed their features, yet they endured the War of the Ring and the passing of the Age. In the Fourth Age, under King Elessar's peace, the Pillars still face north — no longer a warning, but a memory of the kings who held the line.

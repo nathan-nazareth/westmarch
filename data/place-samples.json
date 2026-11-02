@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-02T18:34:50.593Z",
+  "lastRun": "2026-11-02T19:36:43.260Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -68,7 +68,8 @@
     "barrow-downs",
     "hobbiton",
     "isengard",
-    "black-gate"
+    "black-gate",
+    "argonath"
   ],
   "runs": [
     {
