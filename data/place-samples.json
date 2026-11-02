@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-02T16:35:00Z",
+  "lastRun": "2026-11-02T17:33:11.088Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -66,7 +66,8 @@
     "grey-mountains",
     "tirion",
     "barrow-downs",
-    "hobbiton"
+    "hobbiton",
+    "isengard"
   ],
   "runs": [
     {
