@@ -419,6 +419,13 @@
       "timestamp": "2026-11-02 10:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-02T13:08:00.788Z"
+    },
+    {
+      "chapter": "2026-11-02 (XIII)",
+      "bout": "Oropher (Mirkwood) vs Amdír (Lothlórien)",
+      "timestamp": "2026-11-02 13:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T14:01:00.000Z"
     }
   ]
 }

@@ -596,3 +596,13 @@ The war-history sets the Ever-young against the High King of the Noldor. Vána, 
 *Editor's introduction:*
 
 The war-history sets the Star's son against Varda's handmaid. Ilmarë, chief of the Maiar of Valinor, serves in the Ilmarin on Taniquetil; Elros Tar-Minyatur, brother to Elrond, chose mortal kingship and five hundred years. His arm (89 to 74) and strength (83 to 68) outmatched hers — but could not outlast her. What it revealed: the choice that won him a throne won him also a term; overhead his father's Star shone on regardless.
+
+---
+
+## Chapter — 2026-11-02 (XIII)
+
+> **"Oropher (Mirkwood) vs Amdír (Lothlórien)"** — 2026-11-02 13:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the two Sindarin kings who chose exile over the West. Oropher founded the Woodland Realm in Greenwood, grandfather to Legolas; Amdír ruled Lórien before the Lady came. Both fell at Dagorlad with two-thirds of their hosts, the marsh swallowing their graves. It mattered that the Lórien lord's strength (76 to 74) tipped the arena's closest bout yet (⚡76.7 to ⚡76.6). What it revealed: the crown that held the wood longest still breaks at the same ford.
