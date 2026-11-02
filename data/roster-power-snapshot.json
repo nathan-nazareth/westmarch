@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T05:32:28.146Z",
+  "generated": "2026-11-02T05:59:11.356Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -309,7 +309,7 @@
       "maxAge": 40000,
       "vigor": "I",
       "rawScore": 87.4,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.971,
       "power": 84.9
     },
     "tom-bombadil": {
@@ -328,7 +328,7 @@
       "maxAge": 40000,
       "vigor": "I",
       "rawScore": 81.3,
-      "ageMultiplier": 0.99,
+      "ageMultiplier": 0.994,
       "power": 80.8
     },
     "goldberry": {
@@ -366,7 +366,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 92.1,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 87.7
     },
     "gandalf": {
@@ -385,7 +385,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 90,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 85.7
     },
     "saruman": {
@@ -404,7 +404,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 87.9,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 83.7
     },
     "radagast": {
@@ -423,7 +423,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 80.1,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 76.3
     },
     "alatar": {
@@ -442,7 +442,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 81.5,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 77.7
     },
     "pallando": {
@@ -461,7 +461,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 81.3,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 77.5
     },
     "gothmog": {
@@ -480,7 +480,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 89.9,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 85.6
     },
     "durins-bane": {
@@ -499,7 +499,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 89.5,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 85.3
     },
     "eonwe": {
@@ -518,7 +518,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 93.3,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 88.8
     },
     "arien": {
@@ -537,7 +537,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 85.8,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 81.7
     },
     "tilion": {
@@ -556,7 +556,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 81.7,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 77.8
     },
     "osse": {
@@ -575,7 +575,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 85.5,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 81.4
     },
     "uinen": {
@@ -594,7 +594,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 74.2,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 70.7
     },
     "ilmare": {
@@ -613,7 +613,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 79.2,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 75.4
     },
     "salmar": {
@@ -632,7 +632,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 72.6,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 69.2
     },
     "thuringwethil": {
@@ -651,7 +651,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 74.4,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 70.9
     },
     "witch-king-of-angmar": {
@@ -670,7 +670,7 @@
       "maxAge": 15000,
       "vigor": "I",
       "rawScore": 95.1,
-      "ageMultiplier": 0.79,
+      "ageMultiplier": 0.788,
       "power": 75
     },
     "nazgul": {
@@ -689,7 +689,7 @@
       "maxAge": 15000,
       "vigor": "I",
       "rawScore": 93.7,
-      "ageMultiplier": 0.79,
+      "ageMultiplier": 0.785,
       "power": 73.6
     },
     "mouth-of-sauron": {
@@ -708,7 +708,7 @@
       "maxAge": 900,
       "vigor": "T",
       "rawScore": 79.7,
-      "ageMultiplier": 0.88,
+      "ageMultiplier": 0.877,
       "power": 69.8
     },
     "king-of-the-dead": {
@@ -727,7 +727,7 @@
       "maxAge": 15000,
       "vigor": "I",
       "rawScore": 82.8,
-      "ageMultiplier": 0.75,
+      "ageMultiplier": 0.751,
       "power": 62.2
     },
     "barrow-wight": {
@@ -746,7 +746,7 @@
       "maxAge": 15000,
       "vigor": "I",
       "rawScore": 67.1,
-      "ageMultiplier": 0.7,
+      "ageMultiplier": 0.697,
       "power": 46.8
     },
     "feanor": {
@@ -765,7 +765,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 94.8,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.929,
       "power": 88.1
     },
     "fingolfin": {
@@ -784,7 +784,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 92.1,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.947,
       "power": 87.2
     },
     "finarfin": {
@@ -803,7 +803,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 84.1,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.974,
       "power": 81.9
     },
     "finwe": {
@@ -822,7 +822,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 85.4,
-      "ageMultiplier": 0.92,
+      "ageMultiplier": 0.917,
       "power": 78.4
     },
     "finrod-felagund": {
@@ -841,7 +841,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 86.1,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.935,
       "power": 80.6
     },
     "maedhros": {
@@ -860,7 +860,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 89.9,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 85.7
     },
     "maglor": {
@@ -879,7 +879,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 86.1,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 82
     },
     "celegorm": {
@@ -898,7 +898,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 87.2,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.947,
       "power": 82.6
     },
     "caranthir": {
@@ -917,7 +917,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 83.6,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.941,
       "power": 78.7
     },
     "curufin": {
@@ -936,7 +936,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 83.2,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.941,
       "power": 78.3
     },
     "amrod": {
@@ -955,7 +955,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 83,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.935,
       "power": 77.6
     },
     "amras": {
@@ -974,7 +974,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 83,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.935,
       "power": 77.6
     },
     "fingon": {
@@ -993,7 +993,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 90.3,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.935,
       "power": 84.5
     },
     "turgon": {
@@ -1012,7 +1012,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 83.4,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.941,
       "power": 78.5
     },
     "aredhel": {
@@ -1031,7 +1031,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 82.9,
-      "ageMultiplier": 0.83,
+      "ageMultiplier": 0.835,
       "power": 69.2
     },
     "idril": {
@@ -1050,7 +1050,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 89.8,
-      "ageMultiplier": 0.67,
+      "ageMultiplier": 0.666,
       "power": 59.8
     },
     "glorfindel": {
@@ -1088,7 +1088,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 86,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.929,
       "power": 80
     },
     "beleg": {
@@ -1107,7 +1107,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 84.8,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.947,
       "power": 80.3
     },
     "mablung": {
@@ -1126,7 +1126,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 83.9,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.941,
       "power": 78.9
     },
     "thingol": {
@@ -1183,7 +1183,7 @@
       "maxAge": 50000,
       "vigor": "I",
       "rawScore": 89.2,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 85
     },
     "eol": {
@@ -1202,7 +1202,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 80.4,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.929,
       "power": 74.7
     },
     "maeglin": {
@@ -1221,7 +1221,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 93.2,
-      "ageMultiplier": 0.64,
+      "ageMultiplier": 0.642,
       "power": 59.9
     },
     "celebrimbor": {
@@ -1259,7 +1259,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 89.5,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.947,
       "power": 84.8
     },
     "cirdan": {
@@ -1316,7 +1316,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 84.5,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.929,
       "power": 78.6
     },
     "angrod": {
@@ -1335,7 +1335,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 83.7,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.929,
       "power": 77.8
     },
     "orodreth": {
@@ -1354,7 +1354,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 76.5,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.935,
       "power": 71.5
     },
     "gwindor": {
@@ -1392,7 +1392,7 @@
       "maxAge": 12000,
       "vigor": "I",
       "rawScore": 98.6,
-      "ageMultiplier": 0.57,
+      "ageMultiplier": 0.575,
       "power": 56.6
     },
     "olwe": {
@@ -1430,7 +1430,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 65.3,
-      "ageMultiplier": 0.92,
+      "ageMultiplier": 0.917,
       "power": 59.9
     },
     "earendil": {
@@ -1449,7 +1449,7 @@
       "maxAge": 12000,
       "vigor": "I",
       "rawScore": 94.8,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.894,
       "power": 84.7
     },
     "elwing": {
@@ -1468,7 +1468,7 @@
       "maxAge": 12000,
       "vigor": "I",
       "rawScore": 74.3,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.894,
       "power": 66.4
     },
     "elrond": {
@@ -1487,7 +1487,7 @@
       "maxAge": 12000,
       "vigor": "I",
       "rawScore": 90.2,
-      "ageMultiplier": 0.88,
+      "ageMultiplier": 0.881,
       "power": 79.5
     },
     "galadriel": {
@@ -1601,7 +1601,7 @@
       "maxAge": 12000,
       "vigor": "I",
       "rawScore": 82.7,
-      "ageMultiplier": 0.77,
+      "ageMultiplier": 0.771,
       "power": 63.8
     },
     "elrohir": {
@@ -1620,7 +1620,7 @@
       "maxAge": 12000,
       "vigor": "I",
       "rawScore": 82.7,
-      "ageMultiplier": 0.77,
+      "ageMultiplier": 0.771,
       "power": 63.8
     },
     "arwen": {
@@ -1639,7 +1639,7 @@
       "maxAge": 12000,
       "vigor": "I",
       "rawScore": 74.9,
-      "ageMultiplier": 0.77,
+      "ageMultiplier": 0.771,
       "power": 57.8
     },
     "amroth": {
@@ -1677,7 +1677,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 65.3,
-      "ageMultiplier": 0.92,
+      "ageMultiplier": 0.917,
       "power": 59.9
     },
     "gildor-inglorion": {
@@ -1753,7 +1753,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 85.4,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.943,
       "power": 80.5
     },
     "hurin": {
@@ -1772,7 +1772,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 87.8,
-      "ageMultiplier": 0.98,
+      "ageMultiplier": 0.985,
       "power": 86.5
     },
     "turin": {
@@ -1791,7 +1791,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 87.7,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.974,
       "power": 85.4
     },
     "tuor": {
@@ -1810,7 +1810,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 86.5,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.962,
       "power": 83.2
     },
     "huor": {
@@ -1829,7 +1829,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 82.6,
-      "ageMultiplier": 0.98,
+      "ageMultiplier": 0.981,
       "power": 81.1
     },
     "barahir": {
@@ -1848,7 +1848,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 80.6,
-      "ageMultiplier": 0.85,
+      "ageMultiplier": 0.852,
       "power": 68.7
     },
     "beor": {
@@ -1867,7 +1867,7 @@
       "maxAge": 95,
       "vigor": "M",
       "rawScore": 68.3,
-      "ageMultiplier": 0.47,
+      "ageMultiplier": 0.471,
       "power": 32.2
     },
     "haleth": {
@@ -1886,7 +1886,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 75.4,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.892,
       "power": 67.3
     },
     "morwen": {
@@ -1905,7 +1905,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 62.7,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.929,
       "power": 58.3
     },
     "brandir": {
@@ -1924,7 +1924,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 46,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.962,
       "power": 44.3
     },
     "hador-lorindol": {
@@ -1943,7 +1943,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 83.6,
-      "ageMultiplier": 0.85,
+      "ageMultiplier": 0.852,
       "power": 71.2
     },
     "galdor-the-tall": {
@@ -1962,7 +1962,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 83.1,
-      "ageMultiplier": 0.74,
+      "ageMultiplier": 0.744,
       "power": 61.8
     },
     "marach": {
@@ -1981,7 +1981,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 74.2,
-      "ageMultiplier": 0.47,
+      "ageMultiplier": 0.473,
       "power": 35.1
     },
     "bor-the-faithful": {
@@ -2000,7 +2000,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 72.5,
-      "ageMultiplier": 0.83,
+      "ageMultiplier": 0.835,
       "power": 60.5
     },
     "ulfang-the-black": {
@@ -2019,7 +2019,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 69.1,
-      "ageMultiplier": 0.78,
+      "ageMultiplier": 0.781,
       "power": 54
     },
     "uldor-the-accursed": {
@@ -2038,7 +2038,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 65.1,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.968,
       "power": 63.1
     },
     "nienor": {
@@ -2057,7 +2057,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 25.1,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.889,
       "power": 22.3
     },
     "androg": {
@@ -2076,7 +2076,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 64.2,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.956,
       "power": 61.4
     },
     "finduilas": {
@@ -2114,7 +2114,7 @@
       "maxAge": 4500,
       "vigor": "I",
       "rawScore": 60,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.885,
       "power": 53.1
     },
     "elros": {
@@ -2152,7 +2152,7 @@
       "maxAge": 500,
       "vigor": "T",
       "rawScore": 85.1,
-      "ageMultiplier": 0.99,
+      "ageMultiplier": 0.986,
       "power": 83.9
     },
     "isildur": {
@@ -2171,7 +2171,7 @@
       "maxAge": 500,
       "vigor": "T",
       "rawScore": 85.7,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.953,
       "power": 81.7
     },
     "anarion": {
@@ -2190,7 +2190,7 @@
       "maxAge": 500,
       "vigor": "T",
       "rawScore": 85.3,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.942,
       "power": 80.4
     },
     "tar-ancalime": {
@@ -2209,7 +2209,7 @@
       "maxAge": 500,
       "vigor": "T",
       "rawScore": 71.9,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.952,
       "power": 68.5
     },
     "tar-minastir": {
@@ -2228,7 +2228,7 @@
       "maxAge": 500,
       "vigor": "T",
       "rawScore": 80.8,
-      "ageMultiplier": 0.99,
+      "ageMultiplier": 0.994,
       "power": 80.4
     },
     "ar-pharazon": {
@@ -2247,7 +2247,7 @@
       "maxAge": 500,
       "vigor": "T",
       "rawScore": 81.9,
-      "ageMultiplier": 0.92,
+      "ageMultiplier": 0.919,
       "power": 75.3
     },
     "tar-aldarion": {
@@ -2266,7 +2266,7 @@
       "maxAge": 500,
       "vigor": "T",
       "rawScore": 79.5,
-      "ageMultiplier": 0.99,
+      "ageMultiplier": 0.994,
       "power": 79.1
     },
     "herumor": {
@@ -2285,7 +2285,7 @@
       "maxAge": 500,
       "vigor": "T",
       "rawScore": 75.4,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.971,
       "power": 73.3
     },
     "beruthiel": {
@@ -2304,7 +2304,7 @@
       "maxAge": 500,
       "vigor": "T",
       "rawScore": 58.1,
-      "ageMultiplier": 0.92,
+      "ageMultiplier": 0.918,
       "power": 53.4
     },
     "aragorn": {
@@ -2323,7 +2323,7 @@
       "maxAge": 220,
       "vigor": "M",
       "rawScore": 89.5,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.959,
       "power": 85.8
     },
     "boromir": {
@@ -2342,7 +2342,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 80.7,
-      "ageMultiplier": 0.92,
+      "ageMultiplier": 0.922,
       "power": 74.4
     },
     "faramir": {
@@ -2361,7 +2361,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 80.5,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.956,
       "power": 77
     },
     "denethor-ii": {
@@ -2380,7 +2380,7 @@
       "maxAge": 220,
       "vigor": "M",
       "rawScore": 78.3,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.966,
       "power": 75.6
     },
     "theoden": {
@@ -2399,7 +2399,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 78.3,
-      "ageMultiplier": 0.66,
+      "ageMultiplier": 0.655,
       "power": 51.3
     },
     "eomer": {
@@ -2418,7 +2418,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 81.4,
-      "ageMultiplier": 1,
+      "ageMultiplier": 0.997,
       "power": 81.1
     },
     "eowyn": {
@@ -2437,7 +2437,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 70.5,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.944,
       "power": 66.6
     },
     "erkenbrand": {
@@ -2456,7 +2456,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 76.9,
-      "ageMultiplier": 0.76,
+      "ageMultiplier": 0.763,
       "power": 58.6
     },
     "elfhelm": {
@@ -2475,7 +2475,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 75.8,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.892,
       "power": 67.7
     },
     "gamling": {
@@ -2494,7 +2494,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 74.9,
-      "ageMultiplier": 0.71,
+      "ageMultiplier": 0.715,
       "power": 53.6
     },
     "hama": {
@@ -2513,7 +2513,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 73.4,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.929,
       "power": 68.2
     },
     "deorwine": {
@@ -2532,7 +2532,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 77,
-      "ageMultiplier": 0.87,
+      "ageMultiplier": 0.868,
       "power": 66.9
     },
     "imrahil": {
@@ -2551,7 +2551,7 @@
       "maxAge": 220,
       "vigor": "M",
       "rawScore": 84,
-      "ageMultiplier": 0.92,
+      "ageMultiplier": 0.917,
       "power": 77
     },
     "beregond": {
@@ -2570,7 +2570,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 76.3,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.929,
       "power": 70.9
     },
     "forlong": {
@@ -2589,7 +2589,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 73.7,
-      "ageMultiplier": 0.76,
+      "ageMultiplier": 0.763,
       "power": 56.2
     },
     "angbor": {
@@ -2608,7 +2608,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 75.8,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.892,
       "power": 67.6
     },
     "damrod": {
@@ -2627,7 +2627,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 73.6,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.962,
       "power": 70.9
     },
     "mablung-of-ithilien": {
@@ -2646,7 +2646,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 73.6,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.962,
       "power": 70.9
     },
     "bard-the-bowman": {
@@ -2665,7 +2665,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 81.1,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.892,
       "power": 72.4
     },
     "girion": {
@@ -2684,7 +2684,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 77.9,
-      "ageMultiplier": 0.85,
+      "ageMultiplier": 0.852,
       "power": 66.3
     },
     "brand": {
@@ -2703,7 +2703,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 76.2,
-      "ageMultiplier": 0.76,
+      "ageMultiplier": 0.763,
       "power": 58.1
     },
     "beorn": {
@@ -2722,7 +2722,7 @@
       "maxAge": 140,
       "vigor": "T",
       "rawScore": 85.3,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.934,
       "power": 79.6
     },
     "grimbeorn": {
@@ -2741,7 +2741,7 @@
       "maxAge": 140,
       "vigor": "T",
       "rawScore": 79.9,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.953,
       "power": 76.2
     },
     "eorl": {
@@ -2760,7 +2760,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 84.7,
-      "ageMultiplier": 0.99,
+      "ageMultiplier": 0.989,
       "power": 83.8
     },
     "helm-hammerhand": {
@@ -2779,7 +2779,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 83.7,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.892,
       "power": 74.7
     },
     "wulf": {
@@ -2798,7 +2798,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 75.1,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.962,
       "power": 72.3
     },
     "castamir": {
@@ -2817,7 +2817,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 75.6,
-      "ageMultiplier": 0.81,
+      "ageMultiplier": 0.808,
       "power": 61.1
     },
     "earnur": {
@@ -2836,7 +2836,7 @@
       "maxAge": 220,
       "vigor": "M",
       "rawScore": 88.7,
-      "ageMultiplier": 0.84,
+      "ageMultiplier": 0.841,
       "power": 74.6
     },
     "grima": {
@@ -2855,7 +2855,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 56.3,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.892,
       "power": 50.2
     },
     "barliman-butterbur": {
@@ -2874,7 +2874,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 46.9,
-      "ageMultiplier": 0.85,
+      "ageMultiplier": 0.852,
       "power": 40
     },
     "bill-ferny": {
@@ -2893,7 +2893,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 43.6,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.929,
       "power": 40.5
     },
     "harry-goatleaf": {
@@ -2912,7 +2912,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 39.7,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.892,
       "power": 35.5
     },
     "master-of-lake-town": {
@@ -2931,7 +2931,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 47.7,
-      "ageMultiplier": 0.85,
+      "ageMultiplier": 0.852,
       "power": 40.6
     },
     "halbarad": {
@@ -2950,7 +2950,7 @@
       "maxAge": 220,
       "vigor": "M",
       "rawScore": 81.6,
-      "ageMultiplier": 0.77,
+      "ageMultiplier": 0.773,
       "power": 63
     },
     "theodred": {
@@ -2969,7 +2969,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 78.8,
-      "ageMultiplier": 0.92,
+      "ageMultiplier": 0.922,
       "power": 72.6
     },
     "bergil": {
@@ -2988,7 +2988,7 @@
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 28.5,
-      "ageMultiplier": 0.69,
+      "ageMultiplier": 0.685,
       "power": 19.5
     },
     "ghan-buri-ghan": {
@@ -3007,7 +3007,7 @@
       "maxAge": 80,
       "vigor": "T",
       "rawScore": 65.7,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.975,
       "power": 64
     },
     "bilbo-baggins": {
@@ -3026,7 +3026,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 60.1,
-      "ageMultiplier": 0.59,
+      "ageMultiplier": 0.594,
       "power": 35.7
     },
     "frodo-baggins": {
@@ -3045,7 +3045,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 57.2,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.961,
       "power": 55
     },
     "samwise-gamgee": {
@@ -3064,7 +3064,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 61.2,
-      "ageMultiplier": 0.99,
+      "ageMultiplier": 0.987,
       "power": 60.4
     },
     "meriadoc-brandybuck": {
@@ -3083,7 +3083,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 59,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.974,
       "power": 57.5
     },
     "peregrin-took": {
@@ -3102,7 +3102,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 55.8,
-      "ageMultiplier": 0.87,
+      "ageMultiplier": 0.872,
       "power": 48.6
     },
     "gollum": {
@@ -3121,7 +3121,7 @@
       "maxAge": 600,
       "vigor": "T",
       "rawScore": 61,
-      "ageMultiplier": 0.88,
+      "ageMultiplier": 0.882,
       "power": 53.8
     },
     "deagol": {
@@ -3140,7 +3140,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 45.6,
-      "ageMultiplier": 0.88,
+      "ageMultiplier": 0.885,
       "power": 40.3
     },
     "bandobras-took": {
@@ -3159,7 +3159,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 67.1,
-      "ageMultiplier": 0.84,
+      "ageMultiplier": 0.835,
       "power": 56.1
     },
     "gerontius-took": {
@@ -3197,7 +3197,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 39.8,
-      "ageMultiplier": 0.82,
+      "ageMultiplier": 0.817,
       "power": 32.5
     },
     "farmer-maggot": {
@@ -3216,7 +3216,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 58,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.943,
       "power": 54.6
     },
     "hamfast-gamgee": {
@@ -3235,7 +3235,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 50.8,
-      "ageMultiplier": 0.85,
+      "ageMultiplier": 0.853,
       "power": 43.3
     },
     "fatty-bolger": {
@@ -3254,7 +3254,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 37.4,
-      "ageMultiplier": 0.88,
+      "ageMultiplier": 0.885,
       "power": 33.1
     },
     "rosie-cotton": {
@@ -3273,7 +3273,7 @@
       "maxAge": 130,
       "vigor": "M",
       "rawScore": 41.9,
-      "ageMultiplier": 0.86,
+      "ageMultiplier": 0.859,
       "power": 36
     },
     "durin-the-deathless": {
@@ -3311,7 +3311,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 85,
-      "ageMultiplier": 0.85,
+      "ageMultiplier": 0.852,
       "power": 72.4
     },
     "balin": {
@@ -3349,7 +3349,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 76.8,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.965,
       "power": 74.1
     },
     "fili": {
@@ -3368,7 +3368,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 73.6,
-      "ageMultiplier": 0.76,
+      "ageMultiplier": 0.764,
       "power": 56.3
     },
     "kili": {
@@ -3425,7 +3425,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 75.2,
-      "ageMultiplier": 0.88,
+      "ageMultiplier": 0.884,
       "power": 66.5
     },
     "dori": {
@@ -3444,7 +3444,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 74,
-      "ageMultiplier": 0.86,
+      "ageMultiplier": 0.864,
       "power": 63.9
     },
     "nori": {
@@ -3482,7 +3482,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 66.8,
-      "ageMultiplier": 0.85,
+      "ageMultiplier": 0.848,
       "power": 56.7
     },
     "bifur": {
@@ -3501,7 +3501,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 72,
-      "ageMultiplier": 0.86,
+      "ageMultiplier": 0.856,
       "power": 61.6
     },
     "bofur": {
@@ -3520,7 +3520,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 71.4,
-      "ageMultiplier": 0.85,
+      "ageMultiplier": 0.852,
       "power": 60.8
     },
     "bombur": {
@@ -3539,7 +3539,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 56.6,
-      "ageMultiplier": 0.86,
+      "ageMultiplier": 0.856,
       "power": 48.5
     },
     "thrain-ii": {
@@ -3558,7 +3558,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 80.1,
-      "ageMultiplier": 0.86,
+      "ageMultiplier": 0.863,
       "power": 69.1
     },
     "thror": {
@@ -3577,7 +3577,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 77.8,
-      "ageMultiplier": 0.92,
+      "ageMultiplier": 0.917,
       "power": 71.3
     },
     "dain-ironfoot": {
@@ -3596,7 +3596,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 87.1,
-      "ageMultiplier": 0.9,
+      "ageMultiplier": 0.896,
       "power": 78.1
     },
     "nain": {
@@ -3615,7 +3615,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 79.3,
-      "ageMultiplier": 0.8,
+      "ageMultiplier": 0.804,
       "power": 63.8
     },
     "gror": {
@@ -3634,7 +3634,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 71.5,
-      "ageMultiplier": 0.89,
+      "ageMultiplier": 0.895,
       "power": 64
     },
     "gimli": {
@@ -3653,7 +3653,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 90.4,
-      "ageMultiplier": 0.81,
+      "ageMultiplier": 0.808,
       "power": 73
     },
     "azaghal": {
@@ -3672,7 +3672,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 80.6,
-      "ageMultiplier": 1,
+      "ageMultiplier": 0.998,
       "power": 80.4
     },
     "telchar": {
@@ -3691,7 +3691,7 @@
       "maxAge": 700,
       "vigor": "T",
       "rawScore": 67.5,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.973,
       "power": 65.7
     },
     "mim": {
@@ -3710,7 +3710,7 @@
       "maxAge": 250,
       "vigor": "T",
       "rawScore": 60.9,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.965,
       "power": 58.8
     },
     "azog": {
@@ -3729,7 +3729,7 @@
       "maxAge": 200,
       "vigor": "T",
       "rawScore": 79.1,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.964,
       "power": 76.2
     },
     "bolg": {
@@ -3748,7 +3748,7 @@
       "maxAge": 200,
       "vigor": "T",
       "rawScore": 73.6,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.971,
       "power": 71.5
     },
     "great-goblin": {
@@ -3767,7 +3767,7 @@
       "maxAge": 200,
       "vigor": "T",
       "rawScore": 68.7,
-      "ageMultiplier": 0.99,
+      "ageMultiplier": 0.994,
       "power": 68.4
     },
     "golfimbul": {
@@ -3786,7 +3786,7 @@
       "maxAge": 200,
       "vigor": "T",
       "rawScore": 56.1,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.945,
       "power": 53.1
     },
     "grishnakh": {
@@ -3805,7 +3805,7 @@
       "maxAge": 200,
       "vigor": "T",
       "rawScore": 66.7,
-      "ageMultiplier": 0.99,
+      "ageMultiplier": 0.994,
       "power": 66.3
     },
     "ugluk": {
@@ -3843,7 +3843,7 @@
       "maxAge": 200,
       "vigor": "T",
       "rawScore": 68.4,
-      "ageMultiplier": 0.99,
+      "ageMultiplier": 0.986,
       "power": 67.5
     },
     "shagrat": {
@@ -3862,7 +3862,7 @@
       "maxAge": 200,
       "vigor": "T",
       "rawScore": 69,
-      "ageMultiplier": 0.98,
+      "ageMultiplier": 0.984,
       "power": 67.9
     },
     "gorbag": {
@@ -3881,7 +3881,7 @@
       "maxAge": 200,
       "vigor": "T",
       "rawScore": 67.1,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.971,
       "power": 65.1
     },
     "bert": {
@@ -3900,7 +3900,7 @@
       "maxAge": 400,
       "vigor": "T",
       "rawScore": 56.6,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.956,
       "power": 54.1
     },
     "tom": {
@@ -3919,7 +3919,7 @@
       "maxAge": 400,
       "vigor": "T",
       "rawScore": 56.4,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.956,
       "power": 53.9
     },
     "william-huggins": {
@@ -3938,7 +3938,7 @@
       "maxAge": 400,
       "vigor": "T",
       "rawScore": 55.2,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.956,
       "power": 52.7
     },
     "cave-troll-of-moria": {
@@ -3957,7 +3957,7 @@
       "maxAge": 400,
       "vigor": "T",
       "rawScore": 54.5,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.973,
       "power": 53
     },
     "olog-hai": {
@@ -3976,7 +3976,7 @@
       "maxAge": 450,
       "vigor": "T",
       "rawScore": 72.3,
-      "ageMultiplier": 0.94,
+      "ageMultiplier": 0.942,
       "power": 68.1
     },
     "mountain-troll-of-gorgoroth": {
@@ -4014,7 +4014,7 @@
       "maxAge": 3000,
       "vigor": "I",
       "rawScore": 88.2,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.961,
       "power": 84.7
     },
     "ancalagon": {
@@ -4033,7 +4033,7 @@
       "maxAge": 3000,
       "vigor": "I",
       "rawScore": 97.2,
-      "ageMultiplier": 0.87,
+      "ageMultiplier": 0.868,
       "power": 84.4
     },
     "smaug": {
@@ -4052,7 +4052,7 @@
       "maxAge": 3000,
       "vigor": "I",
       "rawScore": 86.6,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.961,
       "power": 83.2
     },
     "scatha": {
@@ -4090,7 +4090,7 @@
       "maxAge": 3000,
       "vigor": "I",
       "rawScore": 90.2,
-      "ageMultiplier": 0.92,
+      "ageMultiplier": 0.917,
       "power": 82.8
     },
     "shelob": {
@@ -4109,7 +4109,7 @@
       "maxAge": 8000,
       "vigor": "T",
       "rawScore": 76.8,
-      "ageMultiplier": 0.91,
+      "ageMultiplier": 0.908,
       "power": 69.7
     },
     "watcher-in-the-water": {
@@ -4128,7 +4128,7 @@
       "maxAge": 8000,
       "vigor": "T",
       "rawScore": 68.7,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.956,
       "power": 65.6
     },
     "carcharoth": {
@@ -4147,7 +4147,7 @@
       "maxAge": 600,
       "vigor": "T",
       "rawScore": 82,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.973,
       "power": 79.8
     },
     "draugluin": {
@@ -4166,7 +4166,7 @@
       "maxAge": 600,
       "vigor": "T",
       "rawScore": 73.2,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.925,
       "power": 67.7
     },
     "huan": {
@@ -4185,7 +4185,7 @@
       "maxAge": 3000,
       "vigor": "I",
       "rawScore": 85.4,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.961,
       "power": 82
     },
     "gwaihir": {
@@ -4204,7 +4204,7 @@
       "maxAge": 8000,
       "vigor": "T",
       "rawScore": 72.1,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.956,
       "power": 68.9
     },
     "landroval": {
@@ -4223,7 +4223,7 @@
       "maxAge": 8000,
       "vigor": "T",
       "rawScore": 69.7,
-      "ageMultiplier": 0.93,
+      "ageMultiplier": 0.933,
       "power": 65
     },
     "meneldor": {
@@ -4242,7 +4242,7 @@
       "maxAge": 8000,
       "vigor": "T",
       "rawScore": 68.1,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.975,
       "power": 66.3
     },
     "thorondor": {
@@ -4261,7 +4261,7 @@
       "maxAge": 8000,
       "vigor": "T",
       "rawScore": 81.5,
-      "ageMultiplier": 0.86,
+      "ageMultiplier": 0.856,
       "power": 69.8
     },
     "great-warg": {
@@ -4280,7 +4280,7 @@
       "maxAge": 400,
       "vigor": "T",
       "rawScore": 63.3,
-      "ageMultiplier": 0.84,
+      "ageMultiplier": 0.836,
       "power": 52.9
     },
     "fell-beast": {
@@ -4299,7 +4299,7 @@
       "maxAge": 500,
       "vigor": "T",
       "rawScore": 67.9,
-      "ageMultiplier": 0.79,
+      "ageMultiplier": 0.787,
       "power": 53.4
     },
     "roac": {
@@ -4318,7 +4318,7 @@
       "maxAge": 200,
       "vigor": "T",
       "rawScore": 46,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.956,
       "power": 44
     },
     "shadowfax": {
@@ -4337,7 +4337,7 @@
       "maxAge": 90,
       "vigor": "T",
       "rawScore": 60.2,
-      "ageMultiplier": 0.85,
+      "ageMultiplier": 0.852,
       "power": 51.2
     },
     "bill-the-pony": {
@@ -4356,7 +4356,7 @@
       "maxAge": 30,
       "vigor": "M",
       "rawScore": 24.9,
-      "ageMultiplier": 0.78,
+      "ageMultiplier": 0.778,
       "power": 19.3
     },
     "treebeard": {
@@ -4375,7 +4375,7 @@
       "maxAge": 14000,
       "vigor": "I",
       "rawScore": 83.7,
-      "ageMultiplier": 0.98,
+      "ageMultiplier": 0.984,
       "power": 82.3
     },
     "quickbeam": {
@@ -4394,7 +4394,7 @@
       "maxAge": 14000,
       "vigor": "I",
       "rawScore": 77.4,
-      "ageMultiplier": 0.91,
+      "ageMultiplier": 0.911,
       "power": 70.5
     },
     "skinbark": {
@@ -4413,7 +4413,7 @@
       "maxAge": 14000,
       "vigor": "I",
       "rawScore": 77.9,
-      "ageMultiplier": 0.95,
+      "ageMultiplier": 0.949,
       "power": 73.9
     },
     "leaflock": {
@@ -4432,7 +4432,7 @@
       "maxAge": 14000,
       "vigor": "I",
       "rawScore": 75.3,
-      "ageMultiplier": 0.97,
+      "ageMultiplier": 0.967,
       "power": 72.8
     },
     "great-huorn": {
@@ -4451,7 +4451,7 @@
       "maxAge": 13000,
       "vigor": "I",
       "rawScore": 71.3,
-      "ageMultiplier": 0.96,
+      "ageMultiplier": 0.964,
       "power": 68.7
     },
     "old-man-willow": {
@@ -4470,7 +4470,7 @@
       "maxAge": 13000,
       "vigor": "I",
       "rawScore": 63.2,
-      "ageMultiplier": 0.92,
+      "ageMultiplier": 0.924,
       "power": 58.5
     }
   }
