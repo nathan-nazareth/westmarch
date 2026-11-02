@@ -1,3 +1,392 @@
+### Riddle 1
+
+Pale feet that never felt the sun,
+Soft steps in halls where dwarves once spun.
+A chamber deep where records sleep —
+One blow, one scream, then stone to keep.
+No tongue to riddle, no crown to wear,
+Just darkness waking in the air.
+
+*Cave-troll of Moria*
+
+### Riddle 2
+
+Fair son of Eärnil, last to wear
+The winged crown of Gondor's kings.
+He rode to answer wraith's despair,
+Where Minas Morgul's shadow sings.
+No sword returned, no heir to claim —
+The White Tree waits, the Stewards reign.
+
+*Eärnur*
+
+### Riddle 3
+
+The dead of the deathless darken my door;
+I keep their candles on a far Western shore.
+A doom I dealt to a fire-sired brood —
+"unnumbered tears" — and none withstood.
+My bride binds all that ever was in thread;
+at the end of all, my word is said.
+
+*Mandos*
+
+### Riddle 4
+
+My trade was the fire when the embers were low;
+I was one of the thirteen on the road to the Mountain.
+I saw the hoard won and the crown come home,
+then followed an old lord back into the dark.
+The pool by the west-door had a long, cold arm —
+it took me, and the book still scratches: *we cannot get out*.
+
+*Óin*
+
+### Riddle 5
+
+Out of the North, at the head of an orc-band,
+I marched to trouble the Shire's green land.
+A hobbit with a club and no blade at all
+rose up at Greenfields to see my host fall.
+My head left my shoulders, down a burrow it rolled,
+and out of that tumble a pastime was told.
+
+*Golfimbul*
+### Riddle 6
+
+No ship ever sailed me, yet a host went over,
+treading my groaning spine beneath the stars.
+Behind them a stolen fleet burned on a far shore —
+a kinsman's betrayal left no way but me.
+I swallowed the hidden king's fair wife in my glass;
+the Moon's first rising lit their steps into Mithrim.
+
+*Helcaraxë*
+
+### Riddle 7
+
+The Smith's bride, I sang the living green,
+and set two Trees where none had ever been.
+When he in secret made a stone-born race,
+I feared for every forest's rooted place;
+I begged for shepherds of the wood to rise —
+and in three jewels my captured light still lies.
+
+*Yavanna*
+
+### Riddle 8
+
+I kept the Citadel's high door,
+and cherished a halfling from the Shire.
+When madness turned a father to fire,
+I broke my oath and cleared the Silent Street;
+and for that treason earned the thing I sought —
+Ithilien's green, and the lord I saved.
+
+*Beregond*
+
+### Riddle 9
+
+The Smith's best pupil, I forsook his art,
+and wore a fair face while I taught the lie.
+In secret fire I bound my malice in gold;
+a hound's grip tore me from my chosen shape.
+Two kings I burned upon the mountain's slope —
+till one clipped hand and the selfsame fire unmade me.
+
+*Sauron*
+
+### Riddle 10
+
+The wild was my larder, the bow was my trade,
+and with outlaws I ran, and a den I made.
+One arrow I loosed at a shadow in the trees,
+and a small son fell — and his father's curse seized
+my hand and my bow till I hated their art.
+An orc-arrow repaid me in the bald hill's heart.
+
+*Andróg*
+
+### Riddle 11
+
+Third of the three, I led the last and greatest o'er the Blue,
+a golden, tall, unnumbered folk whose wandering was long.
+In Estolad we raised our tents in the Long Peace's light,
+and there I set the root of Hador's tall and tragic line.
+I never saw the Star that rose, nor Ship, nor Isle of foam —
+yet from my mortal seed the Kings of the Land of Gift were born.
+
+*Marach*
+
+### Riddle 12
+
+I came down last from the Iron Hills, old and grey,
+and named the orc-foe loud at Moria's gate.
+Wrathful and wearied, I staggered, I fell,
+and he who felled me was exulting in hate.
+But my son came up over the field, thirty-two and fierce,
+and the Iron Hills sing still of what was done there.
+
+*Náin*
+
+### Riddle 13
+
+First of the thirteen to a hobbit's round green door came I,
+blue-bearded, gold-belted, with a viol as tall as I.
+Through goblin-dark and spider-web I came at last to the stone,
+and I alone knew that our lord was taken to the Elvenking's throne.
+I fought in the last battle and lived, and won my fourteenth share of the hoard,
+but my elder brother's bones lie cold in Moria's deep — I died of old age, not the sword.
+
+*Dwalin*
+
+### Riddle 14
+
+A hunter was I of the Great Rider's band,
+who set my heart on silver, not on gold in my hand.
+They gave me the last pale rose of the Tree to bear,
+and I wheel it in a globe of glass through the dark air.
+Wayward I steer; I chase the flame-maiden bright —
+and at my first rising, the exiles marched into the night.
+
+*Tilion*
+
+### Riddle 15
+
+Not born was I, but heaped — of slag and of broken stone,
+three towers over an iron gate, where a maimed prince hung alone.
+His friend came singing through the clouds, on the eagle-king he flew,
+cut the ruined hand away, and bore him toward the blue.
+In the world's last battle a winged worm came down out of the sky,
+and in its dying fall it broke me — there was no stone left, not I.
+
+*Thangorodrim*
+
+### Riddle 16
+
+Two towers of iron flank an arch of stone,
+where the Lord of Gifts once parleyed alone.
+No key unlocks it; only doom swings wide
+when the captains challenge the Dark Lord's pride.
+An army stood before it, the Ring-bearer's lure —
+the earth swallowed it when the Tower fell, secure.
+
+*The Black Gate (Morannon)*
+### Riddle 17
+
+We were never alive, yet we wear the crown;
+we lift up our palms, yet we make not a sound.
+An axe in the right, a warning in the left,
+we watch where the Great River runs to the cleft.
+Nine in small boats once slid under our stare —
+who are we, dead kings standing there?
+
+*The Argonath*
+
+### Riddle 18
+
+A gardener's lad behind a round green door,
+I hoed and clipped, and asked for nothing more.
+An elven rope sprang loose to my low call,
+and a star in glass made the great she-spider crawl.
+The burthen was his, and never mine to bear —
+I bore the bearer up the fiery stair.
+
+*Samwise Gamgee*
+
+### Riddle 19
+
+An old king stooped on a throne of gold,
+sapped by a soft-tongued worm's slow hold;
+a staff of thunder set me on my feet,
+and I paid Eorl's old oath with dawn, horse, and horn complete.
+My own steed bore me down on a field of flame;
+I went to my fathers unashamed — now speak my name.
+
+*Théoden*
+
+### Riddle 20
+
+No bit, no bridle, no saddle for me —
+I bear whom I will, and I carry him free.
+Chief of the Mearas, most precious of the king's steeds,
+I outstripped the black horses of the Nine at speed.
+Before the broken Gate, when the Terror came and all else fled,
+I alone of the free horses stood. Now speak my name instead.
+
+*Shadowfax*
+
+### Riddle 21
+
+Beyond the hedge the hungry trees
+Sing sleep to travellers on the breeze.
+A willow leans where dark water flows,
+And roots entrap the traveller's toes.
+The Eldest holds the reins of wood —
+Yet hunger waits the quiet good.
+
+*The Old Forest*
+
+### Riddle 22
+
+I walked out of the dream-gardens with my nightingales in song;
+a strayed lord heard me in a dark wood, and the standing years grew long.
+Hand-fast we stood while his folk sailed West; I wove a maze of shade
+about a realm no unbidden foot might enter, nor a blade.
+The fairest child that ever lived I bore beneath my guard;
+when Dwarf-blades felled my king, I sailed home — and the shadow-wall stood unbarred.
+
+*Melian*
+
+### Riddle 23
+
+The Steward's eldest son, and the White City's pride,
+I bore a great horn, and a broad sword at my side.
+A dream of the broken blade bade me ride from the gate,
+And a gold band won me — I strove, and repented too late.
+On the Hill of the Eye I fell, and the arrows found me,
+While two small friends lived; my horn burst. Now speak my name and see.
+
+*Boromir*
+
+### Riddle 24
+
+Grey walls in the hills above the Mark,
+Where the horn of the Riders once lay, cold and dark.
+Under my floor the oath-bound sleep,
+Who swore to a king and three thousand years they'd keep.
+A shield-maiden was bade to stay behind my wall,
+And the Dead rode out to war — now I stand empty, no ghost at all.
+
+*Dunharrow*
+
+### Riddle 25
+
+I was Greenwood, wide and green, before the shadow came;
+A hill of hidden sorcery has stained my heart and name.
+Stray from my path, and wake in webs of silver thread;
+Drink from my stream, and sleep will fall as though you were dead.
+A woodland king in halls of stone holds my northern trees,
+And barrels ride my river down — now name me, if you please.
+
+*Mirkwood*
+
+### Riddle 26
+
+I crossed the Grinding Ice where many fell behind,
+And hollowed halls beside the Narog, hidden and enshrined;
+First of the high folk to find the Second People, new,
+I taught them tongue and music — "wisdom" was the name they knew.
+A ring-debt, chains, a song-duel, and at last a wolf's dark den:
+I broke my bonds to buy a mortal life, and died like Men.
+
+*Finrod Felagund*
+
+### Riddle 27
+
+My brother took the swan-ships and burned them on the shore;
+I crossed the Grinding Ice afoot and brought my host to war.
+With watch and steel I hemmed his doors and held the dark at bay,
+Till sudden flame unmade my walls — then wrath rode me away.
+I named him coward at his gates, and seven wounds I gave,
+Before his hammer ended me — the Eagle scarred him at my grave.
+
+*Fingolfin*
+
+
+### Riddle 28
+
+A ring of stone in mountains' south, by mortal hands made strong;
+A tower black, unbreakable, its like in neither song
+Of dwarf or elf — I housed a snake in robes of shimmering white,
+Who hewed my trees for wheel and forge to feed his war and spite.
+Till shepherds of the forest came and cracked my circle wide,
+And river-flood and broken staff sealed up my master's pride.
+
+*Isengard*
+
+### Riddle 29
+
+I am a fortress old in the Wood's southern side,
+Where the great spiders swarmed and the shadows lay heavy inside.
+A Necromancer ruled me once with terrible might,
+And he who bore the last of the Seven lay dying in the night.
+Then the Wise drove out that master; and afterward there came
+A White Lady and her lord, who gave the Wood a new name.
+
+*Dol Guldur*
+
+### Riddle 30
+
+Two shapes are mine by turn to wear — a man, a great black bear;
+My hounds stand tall and serve my board, honey and cream my fare.
+I tore the goblin-captain down when five hosts met in war,
+And bore the wounded dwarf-king thence beyond the battle's roar.
+My son now holds the river-vales, the Carrock and the pass —
+So come a friend, or find a bear upon the grass.
+
+*Beorn*
+
+
+### Riddle 31
+
+Twin-born beneath the Trees of gold, the youngest of the seven,
+I swore my fire-souled father's oath with all its weight of heaven.
+A hunter on the East Marches, beside the hound-lord's side,
+I followed the bright jewels' doom through slaying, sword, and tide.
+At the river's mouth, when the third red morning burned,
+Twin brothers fell together — and neither twin returned.
+
+*Amras*
+
+
+### Riddle 32
+
+A lord of ships, of royal blood but not the eldest line,
+I wrested Gondor's crown away and named the throne-set mine.
+I starved the city of the Stars and spilled a young prince's blood,
+And dreamed to shift the king's high seat to ports of salt sea-flood.
+But ten years on, at Erui's ford, the true king's sword ran red —
+My sons sailed south to Umbar's walls, to trouble Gondor's head.
+
+*Castamir*
+
+
+### Riddle 33
+
+Iron that fell from heaven I forged into blades of night;
+One I gave a cloaked king; its twin my son took in his flight.
+The White Lady wandered to my wood and dwelt within my shade,
+And bore a sharp-glanced son who led her home — my trust betrayed.
+"None who finds the hidden city leaves," the grim king said;
+She caught the dart I cast, and the black cliff was my bed.
+
+*Eöl*
+
+### Riddle 34
+
+Tallest of mortal Men, I held the Faith when Light was banned,
+While temple-smoke of a darker lord rolled over sea and land.
+The great Wave came; my seven ships bore off a scion white,
+With seven stones of sight, to found two realms in exile's night.
+Then with the Elven-king I stormed the Black Land's smoking gloom:
+We wrestled the Dark Lord down in death — my broken blade sealed doom.
+
+*Elendil*
+
+### Riddle 35
+
+A golden king, cousin to the Thousand Caves' lord,
+Delved me in a riverbank — no bridge, no beacon-tall word.
+Mountain-Dwarves lent their hands, and named him "Hewer" for his pains;
+Yet a jewel-oath called him north with mortal blood in his veins.
+Then a doom-ridden man taught me open war and bridged my stream,
+And the great Worm followed the smell — and brooded on my gold in dream.
+
+*Nargothrond*
+
+### Riddle 36
+
 Grey stormcrow, one of five sent over sea in mortal guise,
 No crown, no realm, no army — only fire hidden from all eyes.
 At Khazad-dûm I stood my ground before a burning shade;
@@ -237,3 +626,14 @@ Now thrust beyond the doors of night, in the Timeless Void I'm pent,
 and on that door the guards of heaven stand till time is spent.
 
 *Morgoth*
+
+### Riddle 58
+
+My banner was a leaping spring in the white town out of sight;
+the last of seven gates was mine, till treason brought the night.
+Though wounded past all counting, I would not flee the flame,
+but grappled Angband's whip-lord, who had felled two kings of fame.
+My helm-spike found the fire-fiend's breast; we toppled in the spray —
+each slew the other in the deep. Now speak my name, I pray.
+
+*Ecthelion*
