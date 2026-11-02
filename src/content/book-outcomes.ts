@@ -73,7 +73,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   },
   "luthien|sauron": {
     winner: "luthien",
-    how: "When Sauron took shape to meet the wolves, he met Huan's grip, and Luthien's mastery over him.",
+    how: "When Sauron took shape to meet the wolves, he met Huan's grip, and Lúthien's mastery over him.",
     src: "s", kind: "override",
   },
   "luthien|morgoth": {
