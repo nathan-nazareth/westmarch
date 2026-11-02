@@ -476,3 +476,13 @@ Here the war-history comes home to the Shire: its oldest champion against the on
 *Editor's introduction:*
 
 The war-history sets a bow of Dale against axe of Moria. Bard the Bowman, whose black arrow found the hollow the thrush had told of and brought down Smaug, against Balin who with Gandalf found secret door and ruled the deep five years before an orc arrow found him at Mirrormere. It mattered because the lighter thing won — agility 84 to 74 against experience 80 to 65, by nine-tenths. What it revealed: the deep's years lost to the bow.
+
+---
+
+## Chapter — 2026-11-02
+
+> **"Helm Hammerhand (Rohan) vs Dwalin (Erebor)"** — 2026-11-02 01:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets a fist against a bearded axe. Helm Hammerhand, king of Rohan, smote Freca with one blow and held the Hornburg through the Long Winter, going out by night like a bear; Dwalin, first Dwarf at Bag End, fought at Five Armies, lived rich at Erebor, died at three forty. It mattered because deeper mind lost to harder arm — mental 70 to 62 against strength 98 to 81. What it revealed: the axe found nothing to bite on.
