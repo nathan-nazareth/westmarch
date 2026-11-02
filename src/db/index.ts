@@ -8,7 +8,13 @@ export const DB_PATH = join(import.meta.dir, "..", "..", "db", "duels.db");
 mkdirSync(join(import.meta.dir, "..", "..", "db"), { recursive: true });
 
 export const db = new Database(DB_PATH);
-db.exec("PRAGMA journal_mode = WAL;");
+// The committed db/duels.db artifact must stay sealed in rollback-journal
+// (DELETE) mode: a WAL header flips on every open of the shared file, and a
+// WAL-mode blob without its -wal/-shm sidecars breaks read-only mounts and
+// the Cloudflare/Vercel deploys. WAL is opt-in for heavy arena sessions via
+// WESTMARCH_DB_WAL=1; concurrent writers on the sealed file are serialized
+// by busy_timeout below.
+if (process.env.WESTMARCH_DB_WAL === "1") db.exec("PRAGMA journal_mode = WAL;");
 // Wait for a held write lock (concurrent arena runs, watchdog sweeps) instead
 // of failing mid-seed with SQLITE_BUSY.
 db.exec("PRAGMA busy_timeout = 30000;");
