@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-02T21:44:57Z",
+  "lastRun": "2026-11-02T22:51:31Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -71,7 +71,8 @@
     "black-gate",
     "argonath",
     "hithlum",
-    "esgaroth"
+    "esgaroth",
+    "mount-doom"
   ],
   "runs": [
     {
@@ -990,6 +991,19 @@
         "Thorin Oakenshield",
         "Smaug",
         "Master of Lake-town"
+      ]
+    },
+    {
+      "date": "2026-11-02T22:51:31Z",
+      "place": "mount-doom",
+      "notables": [],
+      "notablesNote": "no faction joins mount-doom; Sauron and his servants file under Mordor (the region place), and the mountain's walkers (Frodo, Sam, Gollum, Gil-galad, Elendil, Isildur, Gwaihir) belong to other factions",
+      "mentioned": [
+        "Sauron",
+        "Gil-galad",
+        "Frodo Baggins",
+        "Samwise Gamgee",
+        "Gollum"
       ]
     }
   ],
