@@ -556,3 +556,13 @@ Every war-history keeps a page for the two who went east together and neither re
 *Editor's introduction:*
 
 The war-history sets Lossarnach's lord against the Ring-bearer. Forlong the Fat answered the call — huge of girth, bearing a heavy spear — and the City hailed him: 'True heart, true friend.' Frodo bore the Ring to the Sammath Naur, mithril coat beneath a stained jacket. It mattered that Forlong's strength (82 to 40) overcame the keener mind (88 to 70) and kinder years (96% to 76%). What it revealed: the spear that saved the City was his last.
+
+---
+
+## Chapter — 2026-11-02 (IX)
+
+> **"Mouth of Sauron (Mordor) vs Aredhel (Noldor)"** — 2026-11-02 09:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Tower's lieutenant against the White Lady of the Noldor. The Mouth of Sauron, lieutenant of Barad-dûr, wore a dead Ring-bearer's mithril coat as his trophy, his name forgotten. Aredhel Ar-Feiniel died taking the javelin meant for her son — and her son betrayed Gondolin to Morgoth. It mattered that the surer weapon (90 to 84) beat the quicker foot (90 to 70). What it revealed: the nameless servant outlived the named lady by three thousand years.
