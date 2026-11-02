@@ -506,3 +506,13 @@ The war-history sets Gondolin's betrayer against the only Elf to walk out of Ang
 *Editor's introduction:*
 
 The war-history sets a king's blood against the mind that judged the Ring. Erestor, Elrond's chief counsellor, counselled against the march to Mordor and was overruled; Elros Tar-Minyatur, fostered by Maglor, chose mortality and ruled four hundred and ten years, and his line bore the Ring. It mattered because the deeper mind won by a point and a half — mind 90 to 89 against weapon 70 to 89. What it revealed: judgement outlasted blood; its judge sailed West.
+
+---
+
+## Chapter — 2026-11-02 (IV)
+
+> **"Finduilas (Nargothrond) vs Rosie Cotton (the Shire)"** — 2026-11-02 04:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets an Elf-maiden of Nargothrond against the rose of Bywater. Finduilas, Orodreth's daughter, whom Gwindor named Faelivrin, died at the Fall of Nargothrond, where the Haudh-en-Elleth rose over her; Rosie Cotton, Sam's bride, became the Shire's First Lady. It mattered because the Elf led on every stat — mind 78 to 60, strength 55 to 40 — and fell by a tenth of a bolt, 64% vigour to 86%. What it revealed: the greater name came worn out.
