@@ -686,3 +686,23 @@ The war-history sets the last child of Ungoliant against the King of Eagles. She
 *Editor's introduction:*
 
 The war-history sets a troll of the Wild Wood against the old man of the Hornburg. Tom took Thorin's company and argued the night through over cooking it; Gamling held the Deeping Wall and watched the Dike. It mattered that the troll's mountain strength (90 to 76) and three centuries outweighed the old soldier's keener mind (70 to 20) and steadier sword-arm (82 to 72). What it revealed: steel bites no troll's hide, and the sun keeps its own counsel.
+
+---
+
+## Chapter — 2026-11-02 (XXII)
+
+> **"Alatar (the Istari) vs Amrod (Noldor)"** — 2026-11-02 22:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Blue Wizard who went east and never returned against the youngest son of Fëanor who kept watch on Amon Ereb. Alatar's eastern mind read Amrod's hunter-swiftness; the twin's blade found only raiment, and the Istari turned east again, unrecorded. It mattered: the exile's grief and the wizard's silence met in a single exchange. What it revealed: the Noldor's fire still burns, and the Istari's counsel still turns from the West.
+
+---
+
+## Chapter — 2026-11-02 (XXIII)
+
+> **"Thuringwethil (Tol-in-Gaurhoth) vs Mablung of Ithilien (Gondor)"** — 2026-11-02 23:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Sauron's vampire-messenger against Faramir's Ranger captain. Thuringwethil wore the fell bat-shape on Angband's errands in the First Age's long night; Mablung held the Crossings of Poros and watched the Southron road in the Third. It mattered that the only exactly tied power in the window (⚡70.9 apiece) turned on the Ranger's steadier blade (80 to 74) against the bat-woman's ancient mind (78 to 62) and wings no foot could follow. What it revealed: the Shadow's messenger still flies, and mortal watch still answers.

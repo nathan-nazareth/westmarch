@@ -482,6 +482,20 @@
       "timestamp": "2026-11-02 21:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-02T22:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-02 (XXII)",
+      "bout": "Alatar (the Istari) vs Amrod (Noldor)",
+      "timestamp": "2026-11-02 22:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-02T23:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-02 (XXIII)",
+      "bout": "Thuringwethil (Tol-in-Gaurhoth) vs Mablung of Ithilien (Gondor)",
+      "timestamp": "2026-11-02 23:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T00:06:00.000Z"
     }
   ]
 }

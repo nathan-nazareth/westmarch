@@ -691,3 +691,47 @@ The Worm came up the water-road; there fell with me my host,
 and my daughter to a tree was nailed — her mound keeps her ghost.
 
 *Orodreth*
+
+### Riddle 64
+
+Old as the hills, before the Dark Lord came,
+I sing in the woods and know each tree by name.
+The Ring has no hold on my golden crown —
+I watch the world go up and down.
+No power of shadow can bind my feet,
+I am the Eldest, and my song is sweet.
+
+*Tom Bombadil*
+
+### Riddle 65
+
+A son of stewards, born to guard the white city's wall,
+My brother sought the golden ring, but I let the halflings fall.
+A poisoned dart from a winged shadow pierced my side,
+My father's madness bid me burn on a funeral pyre wide.
+A king's hands healed me in the houses of the slain,
+And a shieldmaiden's heart I won on the Pelennor plain.
+
+*Faramir*
+
+### Riddle 66
+
+I saw my brother maimed before the iron gates,
+And broke the doors of Hell in wrath that brooks no waits.
+Years chained in Angband's dark, I crawled forth lame and blind,
+Then roused the bowman where he lay, by outlaws left behind.
+The black sword's bonds I severed, but the bearer slew his friend —
+I fell at Tumhalad, and bade him save the maid ere end.
+
+*Gwindor*
+
+### Riddle 67
+
+When the iron Gate is barred, I am the other way in,
+A stair of broken steps up the Mountains of Shadow, thin.
+Long-gone Men of the West raised their watch-tower here of old;
+But the last of the great brood, all web and hunger, lay coiled in the cleft, dark and cold.
+Two little ones climbed me, and a star in a glass drove the horror back inside;
+And the tower's orcs slew one another for a shining coat, greed their only guide.
+
+*Cirith Ungol*

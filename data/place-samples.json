@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-03T01:06:11Z",
+  "lastRun": "2026-11-03T01:58:56Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -74,7 +74,8 @@
     "esgaroth",
     "mount-doom",
     "beleriand",
-    "umbar"
+    "umbar",
+    "forodwaith"
   ],
   "runs": [
     {
@@ -1019,6 +1020,18 @@
         "Castamir",
         "Aragorn"
       ]
+    },
+    {
+      "date": "2026-11-03T01:58:56Z",
+      "place": "forodwaith",
+      "notables": [],
+      "notablesNote": "no faction joins forodwaith — the place-page cast is empty; Arvedui and Aranarth are not on the roster, Círdan files under Mithlond, the Witch-king under Mordor, and Eärnur under Gondor",
+      "mentioned": [
+        "Arvedui",
+        "Círdan",
+        "Witch-king of Angmar",
+        "Morgoth"
+      ]
     }
   ],
   "notes": {
@@ -1027,6 +1040,7 @@
     "hobbiton": "No faction joins hobbiton; the Shire-folk (Bilbo Baggins, Frodo Baggins, Samwise Gamgee, Gaffer Gamgee, etc.) file under 'the Shire' (the-shire). The Fellowship members (Bilbo, Frodo, Sam, Gandalf) file under 'the Fellowship'. Portrait covers Hobbiton's founding with the Shire (TA 1601), Bilbo's 111th birthday party, the Ring's return to Bag End and Frodo's departure, the Scouring (Party Tree felled, Row torn up), Sam's planting of Galadriel's mallorn seed in the Party Field, and the Red Book's journey west to the Tower Hills giving Westmarch its name.",
     "black-gate": "Morannon built by Sauron in Second Age as Mordor's iron gate; Last Alliance siege 7 years (Gil-galad, Elendil fall); rebuilt in Third Age; Aragorn's feint with 7000 men; Mouth of Sauron parley; falls in earthquake when Ring unmade. Notables: Sauron, Mouth of Sauron, Aragorn, Gandalf, Gil-galad, Elendil, Isildur, Éomer, Imrahil.",
     "hithlum": "Northern march of Beleriand held by the House of Hador against Angband. After the Nirnaeth Arnoediad Morgoth gave it to the traitor Easterlings and its people became thralls; Húrin was bound and set on Thangorodrim. Drowned entire with Beleriand at the War of Wrath — Húrin’s homeland is open ocean now.",
-    "umbar": "The great natural haven of the Númenóreans south of the Bay of Belfalas; name of forgotten origin, older than Númenor (App. F). Ar-Pharazôn landed there in SA 3261 and Sauron came out of Barad-dûr to swear fealty; a white pillar crowned with a globe of crystal was raised on the headland above the Haven and thrown down when Sauron rose again. Black Númenóreans (King’s Men) held the cape after the Downfall; Herumor and Fuinur rose to power among the Haradrim. Gondor took it in 933 (Eärnil I) and by storm in 1810 (Telumehtar Umbardacil); the Kin-strife gave it to Castamir’s sons, who made it a corsair lordship; Thorongil (Aragorn) burned their ships in TA 2980; fifty great ships lay at Pelargir at the War’s end and the Dead drove their mariners overboard; never wholly subdued until Elessar. Notables: Herumor (Harad), Castamir (Gondor), Ar-Pharazôn (Númenor), Aragorn (Fellowship)."
+    "umbar": "The great natural haven of the Númenóreans south of the Bay of Belfalas; name of forgotten origin, older than Númenor (App. F). Ar-Pharazôn landed there in SA 3261 and Sauron came out of Barad-dûr to swear fealty; a white pillar crowned with a globe of crystal was raised on the headland above the Haven and thrown down when Sauron rose again. Black Númenóreans (King’s Men) held the cape after the Downfall; Herumor and Fuinur rose to power among the Haradrim. Gondor took it in 933 (Eärnil I) and by storm in 1810 (Telumehtar Umbardacil); the Kin-strife gave it to Castamir’s sons, who made it a corsair lordship; Thorongil (Aragorn) burned their ships in TA 2980; fifty great ships lay at Pelargir at the War’s end and the Dead drove their mariners overboard; never wholly subdued until Elessar. Notables: Herumor (Harad), Castamir (Gondor), Ar-Pharazôn (Númenor), Aragorn (Fellowship).",
+    "forodwaith": "The icy waste of the far north, a region not a town: the LOTR Appendix A (I, iii) note on the Lossoth names the Forodwaith as ancient inhabitants of the Northlands whose remnant are the Snowmen of Forochel, accustomed to the bitter colds of Morgoth’s realm — a cold that lingers there, hardly a hundred leagues north of the Shire. They live on the great Cape of Forochel, run on the ice with bones for feet and have carts without wheels. Portrait covers Melkor’s delving of Utumno in the far north and the desolation of those lands (Silmarillion), the Lossoth of Forochel and their snow-huts for Arvedui, the Witch-king’s winter pushing the last king of Arnor north out of Fornost, the chief’s warning against Círdan’s ship, and the ice crushing the ship so that Arvedui and the palantiri drowned in the Bay of Forochel (TA 1974). Christopher Tolkien (The War of the Jewels) notes Forodwaith occurs once in LOTR, and equates it on Tolkien’s sketch-maps with the Northern Waste / Northerland; (g)waith serves both for regions and peoples (cf. Enedwaith)."
   }
 }
