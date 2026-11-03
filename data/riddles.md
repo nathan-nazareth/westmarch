@@ -910,3 +910,14 @@ A great worm lay on a hoard of mine till a horseman's son came and took the priz
 He sent its teeth to the Dwarves for a taunt — and a horn went south to a small knight's eyes.
 
 *The Grey Mountains*
+
+### Riddle 84
+
+An oak-branch shield in the valley of bones won me a name that rang;
+My grandfather's crown I swore to win back from the worm's golden fang.
+Thirteen and a burglar stole through the dark to the Mountain's door;
+I claimed my birthright, gems and gold — but the Arkenstone bred war.
+Five armies clashed beneath my walls; I fell where the eagles cried,
+Buried deep with Orcrist and the white gem, the last of Thrór's line died.
+
+*Thorin Oakenshield*
