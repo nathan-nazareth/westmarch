@@ -295,7 +295,7 @@ Out of the deep comes Uinen, Maia of the waters, wife of Ossë, whose hair lies 
 
 Out of the East comes Bor the Faithful, chieftain of the Easterling folk who kept faith with the Noldor when Ulfang's sons sold theirs for Morgoth's gold. He and his three sons — Borlad, Borlach, and Borthand — stood with Maedhros at the Nirnaeth Arnoediad, and died where the battle broke, faithful to the end. Against him comes Samwise Gamgee, Frodo's gardener, who followed his master into Mordor's heart, slew Shelob with Sting and the Phial, bore the Ring a moment and gave it back, and carried Mr. Frodo up the mountain when his legs would go no further. The count is a whisper: ⚡60.5 against ⚡60.4. The hobbit's will was the harder (mental 80 to 62), and his years the fresher (99% vigour to 83%). But Bor had fifty-two years of war in his arm (strength 80 to 64, experience 70 to 42), and the Faithful do not yield. The gardener's blade found mail; the Easterling's axe found the opening. Sam fell, still clutching the Phial — and Bor knelt beside him, honouring the courage that even the Shadow could not break.
 
-*Engine: Bor the Faithful ⚡60.5 def. Samwise Gamgee ⚡60.4 — "Even though Samwise Gamgee's mental strength was the better (80 to 62), Bor the Faithful's experience (70 to 42) and overall power (⚡60.5 to ⚡60.4) was too much for it to make a difference, even though the years actually favoured Samwise Gamgee (99% vigour to 83%)."
+*Engine: Bor the Faithful ⚡60.5 def. Samwise Gamgee ⚡60.4 — "Even though Samwise Gamgee's mental strength was the better (80 to 62), Bor the Faithful's experience (70 to 42) and overall power (⚡60.5 to ⚡60.4) was too much for it to make a difference, even though the years actually favoured Samwise Gamgee (99% vigour to 83%)."*
 
 ## 2026-11-02 19:01 UTC — Celegorm (Noldor) vs Thranduil (Mirkwood)
 
@@ -325,7 +325,7 @@ Out of the East comes Alatar, one of the five Istari, the Blue Wizard Oromë sen
 
 From the Isle of Werewolves comes Thuringwethil, vampire-messenger of Sauron, who wore the fell shape of a great bat with fingered wings and carried tidings between Angband and Tol-in-Gaurhoth in the First Age's dark. Against her stands Mablung of Ithilien, captain of Faramir's Rangers, who held the Crossings of Poros and watched the Southron road, and at the Field of Cormallen saw the Ring-bearer honoured. The count is dead level: ⚡70.9 apiece. The Ranger's arm was the heavier (74 to 62) and his blade the steadier (80 to 74); he fought at the prime of his mortal years. But the bat-woman's mind was forged in the Long Night (experience 78 to 62), and her wings cut the air where no foot could follow (agility 92 to 80). Mablung's arrow sang true; she was not there. Her claws took his shoulder; he fell into the grass, and the messenger winged back toward the East, her errand done.
 
-*Engine: Thuringwethil ⚡70.9 def. Mablung of Ithilien ⚡70.9 — "Even though Mablung of Ithilien's strength was the better (74 to 62), Thuringwethil's experience (78 to 62) and overall power (⚡70.9 to ⚡70.9) was too much for it to make a difference."
+*Engine: Thuringwethil ⚡70.9 def. Mablung of Ithilien ⚡70.9 — "Even though Mablung of Ithilien's strength was the better (74 to 62), Thuringwethil's experience (78 to 62) and overall power (⚡70.9 to ⚡70.9) was too much for it to make a difference."*
 
 ## 2026-11-03 00:01 UTC — Gothmog (Angband) vs Durin's Bane (Moria)
 
