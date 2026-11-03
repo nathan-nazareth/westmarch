@@ -768,3 +768,14 @@ The Hound of Valinor broke the dark lord's hold,
 The tower fell, the isle's old name retold.
 
 *Tol-in-Gaurhoth*
+
+### Riddle 71
+
+First of the mortal race to meet the deathless, I was found;
+A harp-king sat among us, and he taught us speech and sound.
+I gave my birth-name up for one that means 'the servant's part,'
+And followed him to deep-delved halls with an undivided heart.
+I was one of few to die in bed, of age, in quiet peace —
+And from my stock came Beren, and the love that would not cease.
+
+*Bëor the Old*
