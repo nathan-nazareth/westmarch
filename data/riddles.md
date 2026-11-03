@@ -727,11 +727,11 @@ I fell at Tumhalad, and bade him save the maid ere end.
 
 ### Riddle 67
 
-When the iron Gate is barred, I am the other way in,
-A stair of broken steps up the Mountains of Shadow, thin.
+When the iron Gate is fast closed, I am the other way in,
+A stair of broken steps up the Mountains of Shadow, worn and thin.
 Long-gone Men of the West raised their watch-tower here of old;
-But the last of the great brood, all web and hunger, lay coiled in the cleft, dark and cold.
-Two little ones climbed me, and a star in a glass drove the horror back inside;
-And the tower's orcs slew one another for a shining coat, greed their only guide.
+But the brood's last child, all web and hunger, lay coiled in the cleft, dark and cold.
+Two little ones climbed me; a star in a glass made the great spider hide,
+And the tower's orcs slew one another for a shining coat, side by side.
 
 *Cirith Ungol*
