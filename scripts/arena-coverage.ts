@@ -61,7 +61,7 @@ for (const key of BOOK_OUTCOME_KEYS) {
     continue;
   }
   if (!seen.has(key)) {
-    const o = BOOK_OUTCOME_LOOKUP.get(key);
+    const o = LOOKUP.get(key);
     console.log(`  ✗ NOT EXERCISED: ${key} -> ${o!.winner} (${o!.src}) : ${o!.how.slice(0, 90)}`);
     missing++;
   }
