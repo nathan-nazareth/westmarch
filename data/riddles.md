@@ -932,3 +932,14 @@ At Losgar's shore the white ships burned to coal —
 A Balrog's whip claimed my fiery soul.
 
 *Fëanor*
+
+### Riddle 86
+
+No bow in all the age outdrew my own; I kept the marches of a girdled king,
+And of the swords the King could give, I chose the black one, warned of the dark-smith's sting.
+With a hound from Valinor I brought the red maw low, and the burning gem we bore out red with blood,
+Then out I rode to seek my dearest friend, and found him bound where the nightshade stood.
+I bore him from the camp-fire, stooped to loose his bonds; the black star-blade slipped and drew blood that night,
+He woke in torment, deemed me foe, and slew me with the steel I bore; there in the forest I lost the light.
+
+*Beleg*
