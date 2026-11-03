@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-03T10:47:08Z",
+  "lastRun": "2026-11-03T12:22:52Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -1186,6 +1186,26 @@
         "Elfhelm",
         "Théoden",
         "Éomer"
+      ]
+    },
+    {
+      "date": "2026-11-03T12:22:52Z",
+      "place": "nogrod",
+      "notables": [
+        "Telchar"
+      ],
+      "notablesNote": "faction join files only Telchar (faction Nogrod) under this place — the sole notable of the page; other related figures (Azaghâl of Belegost, Túrin, Elendil, Aragorn) file under other places",
+      "mentioned": [
+        "Telchar",
+        "Thingol",
+        "Mablung",
+        "Beren",
+        "Aragorn",
+        "Azaghâl",
+        "Túrin",
+        "Elendil",
+        "Morgoth",
+        "Sauron"
       ]
     }
   ],

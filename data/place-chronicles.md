@@ -580,3 +580,14 @@ Bywater — the Shire's second town, clustered about the Green Dragon inn where 
 Rohan — the Riddermark, the country of the Horsemen, given by Gondor to Eorl the Young out of the northern vales of the Anduin, where his people, the Éothéod, wandered as kin to the Woodmen. His father Léod died under a wild colt; Eorl tamed the horse and named it Felaróf, first of the mearas, which bear none but a king. When the Balchoth poured over the river, Cirion sent out seven errand-riders, and Eorl came unbidden, seven thousand strong. On the Mound of Elendil at Halifirien the oaths were sworn both ways, and the Mark was given as fief and free gift. Then the long trial: the Dunlendings took Edoras, and Helm Hammerhand held the Hornburg until he froze standing, hammer in fist. In March 3019 Théodred fell at the Fords of Isen, Gandalf woke the withered king, and the Muster gathered at Dunharrow. Éowyn rode as Dernhelm in Elfhelm's éored; at dawn on the Pelennor the Riders broke the siege; Théoden fell content. Éomer rode home; the Mark stands bound to the King's realm.
 
 **Eorl**, **Helm Hammerhand**, **Théoden**, **Éomer**.
+
+---
+
+## Nogrod
+
+*2026-11-03T12:22:52Z*
+
+Nogrod — Tumunzahar, the Hollowbold — lay in the eastern flank of the Blue Mountains, and the Eldar who came over the ice found the Dwarves already settled there, their forges smoking, their trade roads running south into Beleriand. It was a city of makers, and its craftsmen went down to Menegroth to build the Hall of Fëanor for Thingol, where lamps of crystal burned without flame. From Telchar's forge came Angrist, the knife that opened Morgoth's Iron Crown, and Narsil, Elendil's sword, broken before Sauron and reforged in Rivendell as Andúril, which Aragorn carried to the Black Gate. Then the greed: the Nauglamír, with the Silmaril set in it by a king's pride. The Dwarves slew Thingol in his own treasury, and Mablung died at the doors of the hall he guarded; Beren broke the avenging host on the Gelion and took the necklace back. Beleriand drowned, and the folk of the Hollowbold went east, their craft living on in Erebor and the Misty Mountains. The forges of Nogrod are cold these six thousand years.
+
+**Telchar**, **Thingol**, **Mablung**, **Beren**.
+
