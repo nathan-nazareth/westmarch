@@ -607,3 +607,27 @@ Dale — the city of bells beneath Erebor's shoulder, where the Running River po
 
 **Bard the Bowman**, **Girion**, **Brand**, **Dáin Ironfoot**.
 
+
+## Erebor (The Lonely Mountain)
+
+*2026-11-03T14:30:00Z*
+
+Erebor — the Lonely Mountain, standing solitary on the plains north-east of Mirkwood, its roots delved into the greatest Dwarf-kingdom of the Third Age. Thrór's folk returned from the Grey Mountains in TA 2590 after cold-drakes killed his father Dáin I, and for near two centuries the Mountain prospered, its halls filled with mithril and gold. Then Smaug came in TA 2770, burning the Front Gate and the secret Door, scattering Thrór's people. Thrór perished at Moria's gates; Thráin II died in Dol Guldur's pits, the last Ring of the Seven taken from him. Thorin Oakenshield returned with Gandalf, Bilbo, and twelve companions in 2941, opened the hidden Door on Durin's Day, and Smaug was slain by Bard above the lake. The Battle of Five Armies followed: Thorin fell, and Dáin Ironfoot took the crown. In the War of the Ring Erebor held fast — its halls a shield for Dale and a hinge for the North. In the Fourth Age the Mountain flowered anew, and late tales whisper of Durin VII returning to the mansions of his fathers.
+
+**Thorin Oakenshield**, **Dáin Ironfoot**, **Thrór**, **Smaug**.
+
+## Mirkwood
+
+*2026-11-03T15:30:00Z*
+
+Mirkwood — Greenwood the Great once, and after the Necromancer came, a country of three. In the north the Woodland Realm, where Oropher led the Silvan folk out of Doriath's ruin and east from Lindon into Greenwood to make a kingdom in the trees; his son Thranduil rebuilt it after the Last Alliance and held it three thousand years while the shadow crept inward from the south. In the middle country the Beornings kept the Carrock, where Beorn the Skin-changer had his hall, and the Woodmen dwelt beside them, shy of Men and open to Elves. Deeper in, the wood was dark and spider-hung, and Dol Guldur sat on its heart. The Fellowship crossed that southern country with Legolas among them; the Woodmen and the Beornings gave them bread and horses, and when the Wolves of Isengard drove them down the road, the wild men of the wood fought the wargs off. When Sauron fell, Celeborn's host razed the hill of the Necromancer, the shadow drained out, and the wood was named again Eryn Lasgalen, the Wood of Greenleaves.
+
+**Oropher**, **Thranduil**, **Beorn**, **Legolas**.
+
+## Mirkwood
+
+*2026-11-03T15:30:00Z*
+
+Mirkwood — Greenwood the Great once, and after the Necromancer came, a country of three. In the north the Woodland Realm, where Oropher led the Silvan folk out of Doriath's ruin and east from Lindon into Greenwood to make a kingdom in the trees; his son Thranduil rebuilt it after the Last Alliance and held it three thousand years while the shadow crept inward from the south. In the middle country the Beornings kept the Carrock on Anduin, where Beorn the Skin-changer had his hall, and the Woodmen dwelt along the skirts, nursing the sick and feeding wayfarers. Deeper in, the wood was dark and spider-hung, and Dol Guldur sat on its heart. The Fellowship passed along its southern fringe with Legolas among them, and the Woodmen of the eaves watched their boats pass. Southward the wolves of Isengard haunted the road, and the Woodmen of the west kept watch against the wargs. When Sauron fell, Celeborn's host razed the hill of the Necromancer, shadow drained out, and the wood was named again Eryn Lasgalen, the Wood of Greenleaves.
+
+**Oropher**, **Thranduil**, **Beorn**, **Legolas**.

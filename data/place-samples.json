@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-03T13:33:35.868Z",
+  "lastRun": "2026-11-03T15:30:00Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -1228,6 +1228,63 @@
       "cycle": 2,
       "entryNumber": 84,
       "note": "Second-cycle portrait of Dale — distinct from any prior cycle-1 entry; treats the city of bells from Girion through Smaug, Bard the Bowman, Bain, Brand, Dáin Ironfoot at the gates, to Bard the Second in the Fourth Age. Notables: Bard the Bowman, Girion, Brand, Dáin Ironfoot. Books-only canon (Hobbit, LOTR Appendices A/III)."
+    },
+    {
+      "date": "2026-11-03T14:30:00Z",
+      "place": "erebor",
+      "notables": [
+        "Thorin Oakenshield",
+        "Dáin Ironfoot",
+        "Thrór",
+        "Smaug"
+      ],
+      "mentioned": [
+        "Thorin Oakenshield",
+        "Dáin Ironfoot",
+        "Thrór",
+        "Thráin II",
+        "Smaug",
+        "Azog",
+        "Bilbo Baggins"
+      ]
+    },
+    {
+      "date": "2026-11-03T15:30:00Z",
+      "place": "mirkwood",
+      "cycle": 2,
+      "entryNumber": 86,
+      "notables": [
+        "Oropher",
+        "Thranduil"
+      ],
+      "notablesNote": "faction join files only Oropher and Thranduil under mirkwood (faction 'Mirkwood') — the Woodland Realm kings; Beorn and Grimbeorn file under the Beornings, Legolas under the Fellowship, Celeborn under Lothlórien",
+      "mentioned": [
+        "Oropher",
+        "Thranduil",
+        "Beorn",
+        "Legolas",
+        "Celeborn"
+      ],
+      "note": "Second-cycle portrait of Mirkwood — distinct from the 2026-10-29 entry (which ran Greenwood → Necromancer → Bilbo → White Council): treats the wood as a country of three — the Woodland Realm of Thranduil in the north, the Beornings and Woodmen of the middle country at the Carrock, and the shadowed south under Dol Guldur — with the Fellowship's crossing, the wargs of Isengard, and the fourth-age renaming to Eryn Lasgalen. Notables: Oropher, Thranduil, Beorn, Legolas. Books-only canon (Hobbit, LOTR Appendices, Unfinished Tales, The War of the Jewels)."
+    },
+    {
+      "date": "2026-11-03T15:30:00Z",
+      "place": "mirkwood",
+      "cycle": 2,
+      "entryNumber": 86,
+      "notables": [
+        "Oropher",
+        "Thranduil"
+      ],
+      "notablesNote": "faction join files only Oropher and Thranduil under mirkwood (faction 'Mirkwood') — the Woodland Realm kings; Beorn and Grimbeorn file under the Beornings, Legolas under the Fellowship, Celeborn under Lothlórien",
+      "mentioned": [
+        "Oropher",
+        "Thranduil",
+        "Beorn",
+        "Legolas",
+        "Celeborn"
+      ],
+      "note": "Second-cycle portrait of Mirkwood — distinct from the 2026-10-29 entry (which ran Greenwood → Necromancer → Bilbo → White Council): treats the wood as a country of three — the Woodland Realm of Thranduil in the north, the Beornings and Woodmen of the middle country at the Carrock, and the shadowed south under Dol Guldur — with the Fellowship's river passage, the wargs of Isengard, and the fourth-age renaming to Eryn Lasgalen. Notables: Oropher, Thranduil, Beorn, Legolas. Books-only canon (Hobbit, LOTR Appendices, Unfinished Tales, The War of the Jewels)."
     }
   ],
   "notes": {
