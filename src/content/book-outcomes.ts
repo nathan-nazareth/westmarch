@@ -215,6 +215,9 @@ export function bookOutcome(a: string, b: string): BookOutcome | null {
 /** Every book-attested pairing, in its normalized "a|b" form. */
 export const BOOK_OUTCOME_KEYS: string[] = [...LOOKUP.keys()];
 
+/** The lookup map itself, for tools that need the full object. */
+export const BOOK_OUTCOME_LOOKUP: Map<string, BookOutcome> = LOOKUP;
+
 /**
  * Every pairing the lore suite asserts a strict (">") outcome for. Kept as a
  * set so the audit can tell a hand-written check apart from a pack's.
