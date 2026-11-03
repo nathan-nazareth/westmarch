@@ -921,3 +921,14 @@ Five armies clashed beneath my walls; I fell where the eagles cried,
 Buried deep with Orcrist and the white gem, the last of Thrór's line died.
 
 *Thorin Oakenshield*
+
+### Riddle 85
+
+First in skill, in spirit, and in pride,
+Three deathless jewels my secret hands had tied.
+I swore an oath that seven sons must keep,
+And led my kin through ice where shadows sleep.
+At Losgar's shore the white ships burned to coal —
+A Balrog's whip claimed my fiery soul.
+
+*Fëanor*
