@@ -14,6 +14,12 @@ Rauros — the great falls of Anduin, where the River tears through the Emyn Mui
 
 Ered Luin — the Blue Mountains, the western wall that held Beleriand back from the Great Sea. In the First Age they rose sheer and starlit, and beneath their eastern slopes the two great Dwarf-cities delved deep: Nogrod, where Telchar forged Angrist and Narsil, and Belegost, where Azaghâl's people marched with the Elves and died stabbing Glaurung at the Nirnaeth. When Beleriand drowned in the War of Wrath, the mountains shattered; the Gulf of Lhûn split them, and Lindon the Elves built upon the broken shore. Gil-galad ruled the Grey Havens there, and Círdan the Shipwright kept his quays for six thousand years. The Dwarves emptied eastward — some to Khazad-dûm, some to the Iron Hills — leaving cold forges and a name that means only exile. In the Third Age Thorin's folk dwelt in the eastern spurs, wandering smiths with no kingdom, until Erebor called them home. The mountains stand yet, blue as bruised slate at dusk, the last bones of the drowned west.
 
+## The Blue Mountains (Ered Luin)
+
+*2026-11-03T23:32:34Z*
+
+Ered Luin — the ancient wall where the world bent. Before the First Age the mountains kept the seas at bay, and the Noldor returning from Valinor found them sheer and unbroken, the boundary between their new realms and the Straight Road west. Fingolfin's host marched south along their eastern feet, and Fingon built Barad Eithel at the sources of Sirion beneath their shadow; the Sons of Fëanor held the March of Maedhros eastward, and Thingol's Doriath lay snug against their southern shoulders. When the Host of Valinor broke Thangorodrim at the War of Wrath, the land west of the mountains fell — the Gulf of Lhûn tore through them, and the sea rushed in. On the broken shore the remnant of the Noldor and the Sindar founded Lindon, the last Elven kingdom in Middle-earth. **Gil-galad** took the High Kingship there, and **Círdan the Shipwright** kept the Grey Havens, whence the White Ships still sail the Straight Road. The Dwarves of **Nogrod** and **Belegost** had already fled eastward, their trade-roads drowned; **Telchar**'s forge and **Azaghâl**'s hall stood cold. The mountains endure, blue as old bruises in the evening light, the western hinge of the world.
+
 ## Rhûn
 
 *2026-11-02T12:35:06Z*

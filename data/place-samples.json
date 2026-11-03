@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-03T22:30:00Z",
+  "lastRun": "2026-11-03T23:32:34Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -1350,6 +1350,21 @@
         "Denethor II"
       ],
       "note": "Second-cycle portrait of Osgiliath — distinct from the 2026-11-02 entry (which ran founding -> Dome of Stars -> Castamir Kin-strife -> Eldacar return -> Uruk-hai 2475 -> Faramir rearguard -> bridges relaid): treats the city as a lived place — the Dome of Stars raised by Cirithastor holding the Stone of Elendil, the Great Bridge and lesser bridge, the King's House and Court of the Kings on the eastern shore, the Kin-strife burning and the master-stone loss in Anduin, the seat of the Kings moved north to Minas Anor (TA 1636), the Uruk-hai occupation of the ruin (2475), the rearguard crossing at the ford with Faramir's wounding and Denethor's refusal of rearguard entry, and the King's mending of the bridges and Faramir as Prince of Ithilien. Notables: Anárion, Cirithastor, Faramir, Denethor II. Books-only canon (LOTR Appendices, Silmarillion, Unfinished Tales, The War of the Jewels)."
+    },
+    {
+      "date": "2026-11-03T23:32:34Z",
+      "place": "ered-luin",
+      "cycle": 2,
+      "entryNumber": 91,
+      "notables": [],
+      "notablesNote": "no faction joins ered-luin — the place-page cast is empty; Telchar and Azaghâl file under nogrod and belegost; Gil-galad under the Grey Havens; Círdan under the Grey Havens; Thorin under the Lonely Mountain",
+      "mentioned": [
+        "Gil-galad",
+        "Círdan",
+        "Telchar",
+        "Azaghâl"
+      ],
+      "note": "Second-cycle portrait of Ered Luin — distinct from the 2026-11-03T04:31:36Z entry (which ran First Age Dwarf-cities -> War of Wrath -> Lindon -> Gil-galad & Círdan -> Thorin's folk): treats the mountains as the hinge of the world — the boundary the Noldor found on their return, Fingolfin's Barad Eithel and the March of Maedhros beneath their shadow, the Gulf of Lhûn splitting them at the War of Wrath, the founding of Lindon and the Grey Havens on the broken shore, the Dwarves' eastward flight, and the mountains enduring as the western hinge. Notables: Gil-galad, Círdan, Telchar, Azaghâl. Books-only canon (Silmarillion, LOTR Appendices, Unfinished Tales, The War of the Jewels)."
     }
   ],
   "notes": {
