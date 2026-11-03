@@ -84,6 +84,11 @@ console.log(`data/images.json: ${Object.keys(images).length} portraits mapped`);
 // this way makes a local deploy and a CI deploy produce the same bytes.
 const SKIP = new Set(["roster-power-snapshot.json"]);
 
+// The night-shift board is read at runtime, and a shift writes its session
+// files before they are committed — so these are always bundled, tracked or
+// not. They are small and few.
+const ALWAYS = ["nightshift/"];
+
 /** The data/ files git tracks, relative to data/. Empty if git is unavailable. */
 function trackedFiles() {
   try {
@@ -110,7 +115,7 @@ function collect(dir, prefix = "") {
     }
     if (!/\.(md|json)$/i.test(entry.name)) continue;
     if (SKIP.has(rel)) continue;
-    if (TRACKED && !TRACKED.has(rel)) continue;
+    if (TRACKED && !TRACKED.has(rel) && !ALWAYS.some((p) => rel.startsWith(p))) continue;
     out[rel] = readFileSync(join(dir, entry.name), "utf-8");
   }
   return out;
