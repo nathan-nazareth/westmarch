@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-03T07:51:41Z",
+  "lastRun": "2026-11-03T08:31:38Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -80,7 +80,8 @@
     "dunharrow",
     "ered-luin",
     "moria-gate",
-    "valinor"
+    "valinor",
+    "meduseld"
   ],
   "runs": [
     {
@@ -1128,6 +1129,20 @@
         "Tuor",
         "Frodo",
         "Sam"
+      ]
+    },
+    {
+      "date": "2026-11-03T08:31:38Z",
+      "place": "meduseld",
+      "notables": [],
+      "notablesNote": "no faction joins meduseld — the place-page cast is empty; Rohan fighters (Théoden, Éomer, Éowyn, Gríma, Helm Hammerhand, Eorl) file under the rohan place",
+      "mentioned": [
+        "Eorl",
+        "Helm Hammerhand",
+        "Théoden",
+        "Éomer",
+        "Gríma Wormtongue",
+        "Gandalf"
       ]
     }
   ],
