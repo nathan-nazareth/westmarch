@@ -801,3 +801,14 @@ I delved the mightiest mansion of the mountain-lords of old,
 And lived so long that 'Deathless' was the name the sagas told.
 
 *Durin the Deathless*
+
+### Riddle 74
+
+I danced in the Party Field when the fireworks flew,
+A simple lass with eyes of honest blue.
+The Gaffer's son came home from the Mountain's flame,
+And I was waiting, unchanged, the same.
+No ring, no quest, no sword, no crown —
+Just love that held when the shadows fell down.
+
+*Rosie Cotton*
