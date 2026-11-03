@@ -778,3 +778,13 @@ The war-history sets the Goldenhead of the First Age against the Dunlending who 
 *Editor's introduction:*
 
 The war-history sets the Wanderer against the Black Sword of Dor-lómin. Gandalf, Olórin the Maia, bore Narya from Círdan and on Zirakzigil threw down the Balrog and came back; Túrin, son of Húrin, slew Glaurung at Cabed-en-Aras with Gurthang, the one sword that speaks. It mattered that the Maia's mind was the deeper well (98 to 72) against the Man's heavier arm (94 to 75) — ⚡85.7 to ⚡85.4. What it revealed: counsel turned the edge no blade could.
+
+---
+
+## Chapter — 2026-11-03 (XXXII)
+
+> **"Maglor (Noldor) vs Fire-drake of Gondolin (Angband)"** — 2026-11-03 06:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Valinor's mightiest minstrel against the flame that broke Gondolin. Maglor, second son of Fëanor, held Maglor's Gap against Morgoth's host and cast his Silmaril into the sea; the Fire-drake came over the Hidden City's walls. It mattered that the Elf's mind ran deeper (92 to 72) while the drake's strength was absolute (100 to 78) — ⚡82.8 to ⚡82. What it revealed: the song bends but does not break; fire keeps the field.
