@@ -806,3 +806,13 @@ The war-history sets Valinor's mightiest minstrel against the flame that broke G
 *Editor's introduction:*
 
 The war-history sets the Ranger who bore the banner through the Paths of the Dead against the toy-carver from Thorin's company. Halbarad led the Grey Company thirty strong and fell beneath a Southron spear on the Pelennor; Bifur came to Bag End with a clarinet and left with a whittled dignity. It mattered that the Dúnadan led on every stat — arm, mind, blade, foot, cunning — yet two hundred winters of Erebor's iron (86%) closed the gap on his prime (77%) — ⚡63 to ⚡61.6. What it revealed: the toy-maker saluted the blade that read his moves three deep, and walked on unbowed.
+
+---
+
+## Chapter — 2026-11-03 (XXXV)
+
+> **"Olwë (Alqualondë) vs Boromir (the Fellowship)"** — 2026-11-03 09:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Teleri lord who refused Fëanor's host at Alqualondë against the Captain who held Osgiliath's bridge until it broke. Olwë's fourteen thousand years tempered calm deeper than any tide (mind 85 to 72); Boromir's blade was surer (weapon 92 to 68) and his arm heavier (88 to 72), forged at his mortal prime. It mattered: ⚡75.1 to ⚡74.4. What it revealed: the sea's patience turns fury aside, and the horn-call falters before the shore that has waited since before the Sun.

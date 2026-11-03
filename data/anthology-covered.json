@@ -573,6 +573,13 @@
       "timestamp": "2026-11-03 12:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-03T14:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXXV)",
+      "bout": "Olwë (Alqualondë) vs Boromir (the Fellowship)",
+      "timestamp": "2026-11-03 09:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T15:01:00.000Z"
     }
   ]
 }
