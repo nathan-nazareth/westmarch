@@ -965,3 +965,14 @@ I armed the wild hill-folk and the wolves, and my honeyed voice won their oath;
 Then my own servant's knife took my life, and the West wind breathed out my soul.
 
 *Saruman*
+
+### Riddle 89
+
+I stand where the rowan's red berries gleam,
+An ancient shepherd of the forest dream.
+My kin marched forth to break the wizard's tower,
+But I grow tree-ish with each passing hour.
+The years have made me sleepy, slow, and deep —
+I dream of leaves while others wake and weep.
+
+*Leaflock*
