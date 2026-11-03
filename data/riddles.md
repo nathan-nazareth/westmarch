@@ -846,6 +846,17 @@ I leapt into the waves to seek her, and the haven keeps my name to this day.
 
 *Amroth*
 
+### Riddle 79
+
+A hound of the Blessed Realm, with nose that never failed the trail,
+He held the gate when the Dark Lord raged and the Silmaril's light was pale.
+Two wolves he felled in the pits of death — the werewolf and the Red Maw,
+But the greatest wolf broke his body there, as the ancient doom foresaw.
+Three times only his voice was heard, then silence fell on the hill,
+Where Beren mourned the faithful beast who served his master's will.
+
+*Huan*
+
 ### Riddle 78
 
 I dwelt on Amon Rûdh's bare crown, the last of the Petty-dwarves' renown,
