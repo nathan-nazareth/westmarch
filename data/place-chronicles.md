@@ -591,3 +591,11 @@ Nogrod — Tumunzahar, the Hollowbold — lay in the eastern flank of the Blue M
 
 **Telchar**, **Thingol**, **Mablung**, **Beren**.
 
+
+## Minas Tirith
+
+*2026-11-03T12:35:02Z*
+
+Minas Tirith — the White City, seven circles of white stone carved into the mountain-wall of Mindolluin, the Tower of Guard rising three hundred feet above the Citadel where the dead White Tree stood in the Court of the Fountain. Founded as Minas Anor, the Tower of the Sun, by Anárion in SA 3320, twin to Minas Ithil across the Anduin, it became the King's city when Osgiliath fell to ruin and the last king, Eärnur, rode to his death at Minas Morgul's challenge. For nine hundred years the Stewards ruled from the Tower Hall, the throne empty, the White Tree dead since 2852. Then the War of the Ring: Denethor II sat in the high chamber with the Palantír, seeing only what Sauron permitted, and burned himself on the pyre he made for Faramir. Gandalf held the Gate against the Witch-king; Rohirrim horns blew at dawn; Imrahil of Dol Amroth brought his swan-knights; and Aragorn unfurled the standard of Elendil from the Harlond. The White Tree was replanted from the hidden sapling on the mountain's flank by the new King, the Steward's chair set beside the throne, and Minas Tirith became truly the Tower of Guard again — standing yet in the Fourth Age, greater than ever.
+
+**Denethor II**, **Faramir**, **Imrahil**, **Eärnur**.

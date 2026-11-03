@@ -845,3 +845,13 @@ The last ship fled the haven, and the gale blew her away —
 I leapt into the waves to seek her, and the haven keeps my name to this day.
 
 *Amroth*
+
+### Riddle 78
+
+I dwelt on Amon Rûdh's bare crown, the last of the Petty-dwarves' renown,
+No kin remained but Ibun and Khîm, beneath the hill in darkness dim.
+An outlaw's arrow slew my son, I cursed the bow that death had won.
+I sold the Gaurwaith to Orcs for gold, my home restored, so I was told.
+In Nargothrond's deep halls I claimed the prize, till Húrin came and closed my eyes.
+
+*Mîm*
