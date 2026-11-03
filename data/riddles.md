@@ -866,3 +866,14 @@ I sold the Gaurwaith to Orcs for gold, my home restored, so I was told.
 In Nargothrond's deep halls I claimed the prize, till Húrin came and closed my eyes.
 
 *Mîm*
+
+### Riddle 80
+
+I was lord of the town of bells beneath the Lonely Mountain,
+Where dwarven gold ran down to me as from a glowing fountain.
+The golden worm came in fire; I drew my bow, but all for naught —
+Our arrows snapped like summer reeds on the gems his armour wrought.
+My blood fled down the Running River while my city burned dark,
+Till my heir's last black arrow found beneath his wing the one bare mark.
+
+*Girion*
