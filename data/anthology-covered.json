@@ -615,6 +615,13 @@
       "timestamp": "2026-11-03 20:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-03T20:15:01.295Z"
+    },
+    {
+      "chapter": "2026-11-03 (XLI)",
+      "bout": "Beren (House of Bëor) vs Huor (House of Hador)",
+      "timestamp": "2026-11-03 22:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T23:15:00.000Z"
     }
   ]
 }

@@ -865,3 +865,12 @@ The war-history sets the Maia who wove the Girdle of Doriath against the Tall, w
 
 The war-history sets the Brown Wizard against the youngest Fëanorin. Radagast came to Rivendell for the Council, delayed by his eagles and sent away; Amras held the marches of Sirion against Morgoth's host and fell last of the seven at the Havens. It mattered the Wizard's mind ran keener (86 to 78) while the hunter's blade ran sharper (88 to 76) — ⚡77.6 to ⚡76.3. What it revealed: a Maia's kindness cost his errand; a Noldo's surety won the day.
 
+---
+
+## Chapter — 2026-11-03 (XLI)
+
+> **"Beren (House of Bëor) vs Huor (House of Hador)"** — 2026-11-03 22:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Silmaril's thief against the Star's grandfather. Beren cut Morgoth's crown with Angrist and lost hand and life; Huor held the Nirnaeth rearguard, and his line bore Tuor and Eärendil who carried that jewel West. The margin was a hair — ⚡81.1 to ⚡80.5 — Huor's arm and vigour against Beren's mind and blade. What it revealed: the Eldest Men stood where the tale turned, and one night's stubbornness made the Star.
