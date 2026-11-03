@@ -779,3 +779,14 @@ I was one of few to die in bed, of age, in quiet peace —
 And from my stock came Beren, and the love that would not cease.
 
 *Bëor the Old*
+
+### Riddle 72
+
+Where silver tree and golden tree
+Lit ages past for gods to see,
+No death, no age, no withering hour
+Till Morgoth came with spider-power.
+The Valar guard the western shore —
+The Blessed Realm forevermore.
+
+*Valinor*
