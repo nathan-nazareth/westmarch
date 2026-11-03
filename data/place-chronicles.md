@@ -2,6 +2,12 @@
 
 One atmospheric portrait per run, books-only canon. Places drawn at random from `src/places.ts` until all 79 are covered (see `data/place-samples.json`).
 
+## The Blue Mountains (Ered Luin)
+
+*2026-11-03T04:31:36Z*
+
+Ered Luin — the Blue Mountains, the western wall that held Beleriand back from the Great Sea. In the First Age they rose sheer and starlit, and beneath their eastern slopes the two great Dwarf-cities delved deep: Nogrod, where Telchar forged Angrist and Narsil, and Belegost, where Azaghâl's people marched with the Elves and died stabbing Glaurung at the Nirnaeth. When Beleriand drowned in the War of Wrath, the mountains shattered; the Gulf of Lhûn split them, and Lindon the Elves built upon the broken shore. Gil-galad ruled the Grey Havens there, and Círdan the Shipwright kept his quays for six thousand years. The Dwarves emptied eastward — some to Khazad-dûm, some to the Iron Hills — leaving cold forges and a name that means only exile. In the Third Age Thorin's folk dwelt in the eastern spurs, wandering smiths with no kingdom, until Erebor called them home. The mountains stand yet, blue as bruised slate at dusk, the last bones of the drowned west.
+
 ## Rhûn
 
 *2026-11-02T12:35:06Z*
@@ -536,4 +542,10 @@ Nan Elmoth — the dark wood east of Doriath, where no sunlight pierced the cano
 Dunharrow — the ancient refuge in the White Mountains above Harrowdale, where the Rohirrim fled when war pressed hard. The name means "dark hollow"; the Hold sits beneath towering Dwimorberg, the Haunted Mountain. Here the road ends at the Dark Door, entrance to the Paths of the Dead where the Oathbreakers dwelt since the Second Age. Isildur cursed the Men of the Mountains who swore at the Stone of Erech then fled rather than fight Sauron; they dwindled in darkness, awaiting the heir of Isildur. At the muster of March 3019 King Théoden came; Éowyn was commanded to remain while the riders rode east. Aragorn with the Grey Company entered the Dark Door, passed the bones of Baldor who had dared the Paths and never returned, and summoned the Dead to the Stone of Erech. They followed him to Pelargir, drove the corsairs into the sea, and were released — "Go now, and rest." The Hold emptied of its ghosts; the Dark Door stands shut, and no living man opens it.
 
 **Isildur**, **Aragorn**, **Théoden**, **Éowyn**.
+## The West-gate of Moria
 
+*2026-11-03T06:40:26Z*
+
+Durin's Gate — the Doors of Durin, Lord of Moria — stands in the western cliff above the black lake, invisible when shut, its ithildin devices waking only to starlight and moonlight. Narvi of Khazad-dûm made the doors; Celebrimbor of Hollin drew the signs: an anvil and hammer beneath a crown of seven stars, two trees with crescent moons, and the star of Fëanor. The arch read: speak, friend, and enter. In Durin's days the doors stood open; then Sauron's war laid Eregion waste and slew Celebrimbor, and the gates of Moria were shut, never to open for the Dark Lord. Balin's folk returned in 2989 and perished within five years; their last record tells how the pool rose to the wall at Westgate and the Watcher took Oin. In January 3019 the Company reached the gate at nightfall; Gandalf spoke the word, the doors swung wide — only for the Watcher to seize Frodo's ankle and slam the doors behind them. The Company passed through the East-gate and Durin's Bridge, and the West-gate has stood silent since.
+
+**Narvi**, **Celebrimbor**, **Balin**, **Gandalf**.

@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-03T03:30:00Z",
+  "lastRun": "2026-11-03T06:40:07Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -77,23 +77,9 @@
     "umbar",
     "forodwaith",
     "nan-elmoth",
-    {
-      "date": "2026-11-03T03:30:00Z",
-      "place": "dunharrow",
-      "notables": [
-        "Isildur",
-        "Aragorn",
-        "Théoden",
-        "Éowyn"
-      ],
-      "mentioned": [
-        "Baldor",
-        "Brego",
-        "Men of the Mountains",
-        "Grey Company",
-        "corsairs"
-      ]
-    }
+    "dunharrow",
+    "ered-luin",
+    "moria-gate"
   ],
   "runs": [
     {
@@ -1061,6 +1047,53 @@
         "Aredhel",
         "Maeglin",
         "Turgon"
+      ]
+    },
+    {
+      "date": "2026-11-03T03:30:00Z",
+      "place": "dunharrow",
+      "notables": [
+        "Isildur",
+        "Aragorn",
+        "Théoden",
+        "Éowyn"
+      ],
+      "notablesNote": "no faction joins dunharrow — the Paths of the Dead cast files under khazad-dum; Isildur and Aragorn file under the Fellowship; Théoden and Éowyn under rohan",
+      "mentioned": [
+        "Baldor",
+        "Brego",
+        "Men of the Mountains",
+        "Grey Company",
+        "corsairs"
+      ]
+    },
+    {
+      "date": "2026-11-03T04:31:36Z",
+      "place": "ered-luin",
+      "notables": [],
+      "notablesNote": "no faction joins ered-luin — the place-page cast is empty; Telchar and Azaghâl file under nogrod and belegost; Gil-galad under the Grey Havens; Círdan under the Grey Havens; Thorin under the Lonely Mountain",
+      "mentioned": [
+        "Telchar",
+        "Azaghâl",
+        "Glaurung",
+        "Gil-galad",
+        "Círdan",
+        "Thorin"
+      ]
+    },
+    {
+      "date": "2026-11-03T06:40:07Z",
+      "place": "moria-gate",
+      "notables": [],
+      "notablesNote": "no faction joins moria-gate — the Moria faction (Durin's Bane, Azog, Watcher in the Water, Cave-troll of Moria) files under khazad-dum",
+      "mentioned": [
+        "Narvi",
+        "Celebrimbor",
+        "Balin",
+        "Gandalf",
+        "Frodo",
+        "Oin",
+        "Watcher in the Water"
       ]
     }
   ],
