@@ -899,3 +899,14 @@ A dark elf's spell drew me to his halls in the northern wood, and I was his brid
 He flung the poisoned javelin at our son; I stepped before it, and I died that night.
 
 *Aredhel*
+
+### Riddle 83
+
+Grey of shoulder and cold of crown, I am the last of a broken iron wall;
+When a shadow of the Elder Days woke in their halls of stone, the bearded folk came to my hall.
+I kept them till a cold-drake came down and their king met a bitter fate,
+Two sons led them forth from my halls — one to the Mountain, one to the Iron Hills' gate.
+A great worm lay on a hoard of mine till a horseman's son came and took the prize,
+He sent its teeth to the Dwarves for a taunt — and a horn went south to a small knight's eyes.
+
+*The Grey Mountains*
