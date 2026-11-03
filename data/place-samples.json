@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-03T15:30:00Z",
+  "lastRun": "2026-11-03T20:30:00Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -1083,7 +1083,7 @@
         "Balin",
         "Gandalf",
         "Frodo",
-        "Oin",
+        "Óin",
         "Watcher in the Water"
       ]
     },
@@ -1285,12 +1285,62 @@
         "Celeborn"
       ],
       "note": "Second-cycle portrait of Mirkwood — distinct from the 2026-10-29 entry (which ran Greenwood → Necromancer → Bilbo → White Council): treats the wood as a country of three — the Woodland Realm of Thranduil in the north, the Beornings and Woodmen of the middle country at the Carrock, and the shadowed south under Dol Guldur — with the Fellowship's river passage, the wargs of Isengard, and the fourth-age renaming to Eryn Lasgalen. Notables: Oropher, Thranduil, Beorn, Legolas. Books-only canon (Hobbit, LOTR Appendices, Unfinished Tales, The War of the Jewels)."
+    },
+    {
+      "date": "2026-11-03T18:30:00Z",
+      "place": "rauros",
+      "cycle": 2,
+      "entryNumber": 87,
+      "notables": [],
+      "notablesNote": "no faction joins rauros in the notables map — the Fellowship fighters file under the Fellowship; Gollum/Déagol under the Anduin",
+      "mentioned": [
+        "Boromir",
+        "Aragorn",
+        "Faramir",
+        "Denethor"
+      ],
+      "note": "Second-cycle portrait of Rauros — distinct from the 2026-11-02 entry: treats the falls as the River's throat, the frontier of Gondor, the breaking of the Fellowship, Boromir's funeral boat, Faramir's witness from Henneth Annûn, and the falls' endurance beyond the Age. Notables: none filed directly. Books-only canon (LOTR, Appendices)."
+    },
+    {
+      "date": "2026-11-03T19:30:00Z",
+      "place": "gondolin",
+      "cycle": 2,
+      "entryNumber": 88,
+      "notables": [
+        "Turgon",
+        "Idril",
+        "Ecthelion",
+        "Maeglin",
+        "Voronwë"
+      ],
+      "mentioned": [
+        "Turgon",
+        "Maeglin",
+        "Ecthelion",
+        "Glorfindel"
+      ],
+      "note": "Second-cycle portrait of Gondolin — distinct from the 2026-11-01 entry: treats the Hidden City's founding by Turgon under Ulmo's guidance, its four-century concealment in the Encircling Mountains, the betrayal by Maeglin, the Fall with Ecthelion and Glorfindel's heroic ends, and the remnant's escape through Cirith Thoronath to the Havens of Sirion whence Eärendil sailed. Its memory shaped Rivendell and Lothlórien. Notables: Turgon, Maeglin, Ecthelion, Glorfindel. Books-only canon (Silmarillion, Unfinished Tales)."
+    },
+    {
+      "date": "2026-11-03T20:30:00Z",
+      "place": "hobbiton",
+      "cycle": 2,
+      "entryNumber": 89,
+      "notables": [],
+      "notablesNote": "no faction joins hobbiton in the notables map — the Shire-folk (Bilbo Baggins, the Gaffer, Farmer Maggot, Rosie Cotton) file under the-shire; the Fellowship members (Bilbo, Frodo, Sam, Gandalf) file under the Fellowship",
+      "mentioned": [
+        "Hamfast Gamgee",
+        "Samwise Gamgee",
+        "Rosie Cotton",
+        "Frodo Baggins"
+      ],
+      "note": "Second-cycle portrait of Hobbiton — distinct from the 2026-11-02 entry (which ran founding -> Bilbo party -> Ring returned -> Frodo departs -> Scouring -> mallorn -> Frodo sails -> Red Book west to the Tower Hills): treats the village as a lived place rather than the road of the Ring — the smials dug into the Hill, the Old Grange and Old Mill, the Gaffer tending Bag End's garden for forty years, Samwise taking the garden and the house, Rosie Cotton, Frodo as Deputy Mayor, the Scouring's wrecking of the Row and the Party Tree, the April 6 Party Field holiday of the Westfarthing, Samwise the Mayor and Elanor receiving the Red Book, and the King's gift of the Westmarch. Notables: Hamfast Gamgee, Samwise Gamgee, Rosie Cotton, Frodo Baggins. Books-only canon (Hobbit, LOTR, Appendices)."
     }
   ],
   "notes": {
     "grey-mountains": "No faction joins grey-mountains besides Scatha (Dragon, Grey Mountains) — the notable filed there. Portrait covers Dáin I’s death (TA 2589), Thrór/Grór split, Scatha’s hoard & Fram’s teeth-message, horn to Rohan.",
     "barrow-downs": "Barrows of the North-kingdom of Arnor on the Bree-Rivendell road, east of the Old Forest. Hobbits taken by the barrow-wight; Tom Bombadil and the trees break the spell. The blades taken from the hoard: Frodo's sword (shattered at Weathertop) and Merry's dagger of Westernesse (broke the Witch-king's binding at the Pelennor). Only notable filed there: Barrow-wight (faction 'the Barrow-downs'); Bombadil and Goldberry file under the Old Forest.",
-    "hobbiton": "No faction joins hobbiton; the Shire-folk (Bilbo Baggins, Frodo Baggins, Samwise Gamgee, Gaffer Gamgee, etc.) file under 'the Shire' (the-shire). The Fellowship members (Bilbo, Frodo, Sam, Gandalf) file under 'the Fellowship'. Portrait covers Hobbiton's founding with the Shire (TA 1601), Bilbo's 111th birthday party, the Ring's return to Bag End and Frodo's departure, the Scouring (Party Tree felled, Row torn up), Sam's planting of Galadriel's mallorn seed in the Party Field, and the Red Book's journey west to the Tower Hills giving Westmarch its name.",
+    "hobbiton": "No faction joins hobbiton; the Shire-folk (Bilbo Baggins, the Gaffer Hamfast Gamgee, Farmer Maggot, Rosie Cotton) file under the-shire. The Fellowship members (Bilbo, Frodo, Sam, Gandalf) file under the Fellowship. Cycle-1 portrait (2026-11-02) ran founding -> Bilbo's party -> the Ring returned -> Frodo departs by water -> the Scouring (Party Tree felled, Row dug up) -> Sam's mallorn -> Frodo sails over Sea -> the Red Book carried west to the Tower Hills, giving Westmarch its name. Cycle-2 portrait (2026-11-03T20:30:00Z) treats the village as a lived place: the smials dug into the Hill, the Old Grange and Old Mill, the Gaffer tending Bag End's garden for forty years, Samwise taking the garden and the house and marrying Rose Cotton, Frodo as Deputy Mayor, the Scouring's wrecking of Bagshot Row and the Party Tree, the April 6 Party Field holiday kept in the country round Hobbiton Hill, Samwise as Master Samwise the Mayor, Elanor receiving the Red Book, and the King's gift of the Westmarch in S.R. 1452.",
     "black-gate": "Morannon built by Sauron in Second Age as Mordor's iron gate; Last Alliance siege 7 years (Gil-galad, Elendil fall); rebuilt in Third Age; Aragorn's feint with 7000 men; Mouth of Sauron parley; falls in earthquake when Ring unmade. Notables: Sauron, Mouth of Sauron, Aragorn, Gandalf, Gil-galad, Elendil, Isildur, Éomer, Imrahil.",
     "hithlum": "Northern march of Beleriand held by the House of Hador against Angband. After the Nirnaeth Arnoediad Morgoth gave it to the traitor Easterlings and its people became thralls; Húrin was bound and set on Thangorodrim. Drowned entire with Beleriand at the War of Wrath — Húrin’s homeland is open ocean now.",
     "umbar": "The great natural haven of the Númenóreans south of the Bay of Belfalas; name of forgotten origin, older than Númenor (App. F). Ar-Pharazôn landed there in SA 3261 and Sauron came out of Barad-dûr to swear fealty; a white pillar crowned with a globe of crystal was raised on the headland above the Haven and thrown down when Sauron rose again. Black Númenóreans (King’s Men) held the cape after the Downfall; Herumor and Fuinur rose to power among the Haradrim. Gondor took it in 933 (Eärnil I) and by storm in 1810 (Telumehtar Umbardacil); the Kin-strife gave it to Castamir’s sons, who made it a corsair lordship; Thorongil (Aragorn) burned their ships in TA 2980; fifty great ships lay at Pelargir at the War’s end and the Dead drove their mariners overboard; never wholly subdued until Elessar. Notables: Herumor (Harad), Castamir (Gondor), Ar-Pharazôn (Númenor), Aragorn (Fellowship).",

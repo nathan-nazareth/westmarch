@@ -2,6 +2,12 @@
 
 One atmospheric portrait per run, books-only canon. Places drawn at random from `src/places.ts` until all 79 are covered (see `data/place-samples.json`).
 
+## Rauros
+
+*2026-11-03T18:30:00Z*
+
+Rauros — the great falls of Anduin, where the River tears through the Emyn Muil and thunders down into the Nindalf, a curtain of white water twenty fathoms high whose roar drowns all speech for miles. The Eldar called it the Roaring Falls; Men of Gondor knew it as the frontier of their realm, the last landmark before the river slipped beyond their watch into the brown flats of the Mouths. Here the Fellowship shattered: Boromir, son of Denethor, fell beneath the hill of Amon Hen defending Meriadoc and Peregrin from the Uruk-hai, and Aragorn, Legolas, and Gimli laid him in an elven boat with his cloven horn and the weapons of his foes, and set him upon the current. The falls took him, and the River bore the Captain of the White Tower down past the Argonath, past Osgiliath, past the Delta, out to the Sea — a funeral no king of Gondor had ever had. Faramir, watching from the Henneth Annûn, saw the boat pass and knew his brother was dead. The falls still roar, unchanged, indifferent to the grief they swallowed and the kingdom they marked.
+
 ## The Blue Mountains (Ered Luin)
 
 *2026-11-03T04:31:36Z*
@@ -546,7 +552,7 @@ Dunharrow — the ancient refuge in the White Mountains above Harrowdale, where 
 
 *2026-11-03T06:40:26Z*
 
-Durin's Gate — the Doors of Durin, Lord of Moria — stands in the western cliff above the black lake, invisible when shut, its ithildin devices waking only to starlight and moonlight. Narvi of Khazad-dûm made the doors; Celebrimbor of Hollin drew the signs: an anvil and hammer beneath a crown of seven stars, two trees with crescent moons, and the star of Fëanor. The arch read: speak, friend, and enter. In Durin's days the doors stood open; then Sauron's war laid Eregion waste and slew Celebrimbor, and the gates of Moria were shut, never to open for the Dark Lord. Balin's folk returned in 2989 and perished within five years; their last record tells how the pool rose to the wall at Westgate and the Watcher took Oin. In January 3019 the Company reached the gate at nightfall; Gandalf spoke the word, the doors swung wide — only for the Watcher to seize Frodo's ankle and slam the doors behind them. The Company passed through the East-gate and Durin's Bridge, and the West-gate has stood silent since.
+Durin's Gate — the Doors of Durin, Lord of Moria — stands in the western cliff above the black lake, invisible when shut, its ithildin devices waking only to starlight and moonlight. Narvi of Khazad-dûm made the doors; Celebrimbor of Hollin drew the signs: an anvil and hammer beneath a crown of seven stars, two trees with crescent moons, and the star of Fëanor. The arch read: speak, friend, and enter. In Durin's days the doors stood open; then Sauron's war laid Eregion waste and slew Celebrimbor, and the gates of Moria were shut, never to open for the Dark Lord. Balin's folk returned in 2989 and perished within five years; their last record tells how the pool rose to the wall at Westgate and the Watcher took Óin. In January 3019 the Company reached the gate at nightfall; Gandalf spoke the word, the doors swung wide — only for the Watcher to seize Frodo's ankle and slam the doors behind them. The Company passed through the East-gate and Durin's Bridge, and the West-gate has stood silent since.
 
 **Narvi**, **Celebrimbor**, **Balin**, **Gandalf**.
 
@@ -631,3 +637,19 @@ Mirkwood — Greenwood the Great once, and after the Necromancer came, a country
 Mirkwood — Greenwood the Great once, and after the Necromancer came, a country of three. In the north the Woodland Realm, where Oropher led the Silvan folk out of Doriath's ruin and east from Lindon into Greenwood to make a kingdom in the trees; his son Thranduil rebuilt it after the Last Alliance and held it three thousand years while the shadow crept inward from the south. In the middle country the Beornings kept the Carrock on Anduin, where Beorn the Skin-changer had his hall, and the Woodmen dwelt along the skirts, nursing the sick and feeding wayfarers. Deeper in, the wood was dark and spider-hung, and Dol Guldur sat on its heart. The Fellowship passed along its southern fringe with Legolas among them, and the Woodmen of the eaves watched their boats pass. Southward the wolves of Isengard haunted the road, and the Woodmen of the west kept watch against the wargs. When Sauron fell, Celeborn's host razed the hill of the Necromancer, shadow drained out, and the wood was named again Eryn Lasgalen, the Wood of Greenleaves.
 
 **Oropher**, **Thranduil**, **Beorn**, **Legolas**.
+
+## Gondolin
+
+*2026-11-03T19:30:00Z*
+
+Founded in the First Age's second century by **Turgon**, guided by Ulmo's vision, Gondolin the Hidden City lay encircled by the Encircling Mountains, accessible only through the Dry River's tunnel and the Orfalch Echor's guarded gate. For nearly four hundred years it stood as the Noldor's last secret citadel, its white walls and fountains untouched by Morgoth's shadow — seven houses with their lords and livery. The doom of the Noldor found it through **Maeglin**, Turgon's sister-son, who betrayed the city's way to the Dark Lord for desire of Idril. In the Fall, balrogs and dragons stormed the gates; **Ecthelion** of the Fountain slew Gothmog at the cost of his own life, and **Glorfindel** of the Golden Flower fell with a balrog from the cliff's edge. Tuor and Idril led the remnant through Cirith Thoronath to the Havens of Sirion, whence Eärendil would sail to Valinor and win the War of Wrath. The city's white walls burned and were drowned with Beleriand, but its memory shaped Rivendell and Lothlórien, and the echo of its seven gates lasted through the Ages.
+
+**Turgon**, **Maeglin**, **Ecthelion**, **Glorfindel**.
+
+## Hobbiton
+
+*2026-11-03T20:30:00Z*
+
+Hobbiton — the Westfarthing village on the Hill, where Bag End's smial was cut into the slope and Bagshot Row ran below its round green door. Granted with the Shire in TA 1601, when Marcho and Blanco crossed the Baranduin with the king's leave, its houses were dug into the hillside as smials. The Gaffer, Hamfast Gamgee, kept Bag End's garden for forty years and led the neighbourhood in roots and potatoes; his son Samwise Gamgee took the garden and the house and married Rosie Cotton. Frodo Baggins served as Deputy Mayor. Then came the Scouring: the Old Grange knocked flat, the Old Mill torn down for a red-brick one, the Party Tree lopped and dead, Bagshot Row a sand quarry. Sam set the silver nut in the Party Field where the tree had stood, and a mallorn grew. In the Fourth Age Sam was Master Samwise the Mayor; his daughter Elanor received the Red Book, and the King gave the Shire the Westmarch. Each April the folk of the Hill kept holiday and danced in the Party Field.
+
+**Hamfast Gamgee**, **Samwise Gamgee**, **Rosie Cotton**, **Frodo Baggins**.
