@@ -29,7 +29,7 @@ bun run smoke       # drives the real app in headless Chrome (start the server f
 `bun run smoke` opens every guide page, flips the spoiler gate, searches,
 resolves a duel, and checks every portrait — reporting any console error or
 failed request. Point it at a deployed site with
-`node scripts/smoke-test.mjs https://westmarch.pages.dev`.
+`node scripts/smoke-test.mjs https://<your-worker-host>`.
 
 ## Adding pictures
 
@@ -146,6 +146,14 @@ static pages and `public/_redirects` maps `/`, `/guide/…`, `/arena` and
 Because wrangler runs the preparation itself, the Cloudflare project's
 **deploy command** can simply be `npx wrangler deploy` (or `npm run deploy`,
 which prepares first and then deploys).
+
+To check a deployment against the repo — roster count, places, articles and
+the verse pages — run the parity script against its host:
+
+```bash
+bun run scripts/production-parity.ts https://<your-worker-host>
+# or: WESTMATCH_PROD_BASE=https://<your-worker-host> bun run scripts/production-parity.ts
+```
 
 ### Adding content in parallel
 
