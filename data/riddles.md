@@ -888,3 +888,14 @@ His name was branded on my brow, a purse of coppers thrown —
 My people made six years of war, and took his head for my own.
 
 *Thrór*
+
+### Riddle 82
+
+Pale of hue and dark of hair, and arrayed in silver and white,
+They named me the White Lady of the Noldor, and I loved the wide lands and the light.
+I was the High King's only daughter — I left with my father and my kin,
+Three brothers crossed the northern ice; my mother stayed in Valinor, safe within.
+A dark elf's spell drew me to his halls in the northern wood, and I was his bride;
+He flung the poisoned javelin at our son; I stepped before it, and I died that night.
+
+*Aredhel*
