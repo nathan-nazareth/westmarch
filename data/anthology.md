@@ -740,3 +740,13 @@ The war-history sets the Dark Elf of Nan Elmoth against the ancient Ent of Fango
 *Editor's introduction:*
 
 The war-history sets the White Lady of Rohan against the captain who did not break. Éowyn rode as Dernhelm and slew the Witch-king at the Pelennor; Angbor the Fearless, alone of the lords at the fords, stood firm when the Dead passed like a cold wind. It mattered that his longer war (68 to 48) and heavier arm (78 to 62) outlasted her keener mind (82 to 72). What it revealed: two whose craft held unbroken when others fled.
+
+---
+
+## Chapter — 2026-11-03 (XXVIII)
+
+> **"Beleg (Doriath) vs Isildur (Númenor)"** — 2026-11-03 05:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Doriath's Strongbow against the man who cut the Ring from Sauron's hand. Beleg bore Anglachel, the black star-iron blade that would be reforged as Gurthang and speak; Isildur bore the hilt-shard of Narsil, the fragment that hewed the Ruling Ring. It mattered that the Elf's feet were the swifter (90 to 80) while the Númenórean's arm was heavier (88 to 76). What it revealed: swiftness yields to stubborn weight, and both blades outlived their bearers.

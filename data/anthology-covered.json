@@ -524,6 +524,13 @@
       "timestamp": "2026-11-03 03:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-03T06:01:30.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXVIII)",
+      "bout": "Beleg (Doriath) vs Isildur (Númenor)",
+      "timestamp": "2026-11-03 05:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T07:01:30.000Z"
     }
   ]
 }
