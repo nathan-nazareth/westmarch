@@ -714,3 +714,29 @@ The war-history sets Sauron's vampire-messenger against Faramir's Ranger captain
 *Editor's introduction:*
 
 The war-history sets the Lord of Balrogs against his own lieutenant. Gothmog, who slew Fëanor and broke Fingon on Anfauglith, commanded the fire that drove Durin's folk from Khazad-dûm; Durin's Bane endured five thousand years in the deeps, slew Náin, and wrestled Gandalf from bridge to peak. It mattered that the Captain's axe-skill (100 to 96) overcame the Bane's hardened mind (74 to 68). What it revealed: evil knows its own order, and the whip remembers every hand it ruled.
+
+## Chapter — 2026-11-03 (XXV)
+
+> **"Fingon (Noldor) vs Eorl (Rohan)"** — 2026-11-03 01:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the rescuer of Maedhros against the founder of the Mark. Fingon, who scaled Thangorodrim alone, met Eorl, who rode from the Éothéod to break the Balchoth. Two kings crowned on horseback — one beneath Angband's peaks, one on Rohan's plains — crossed swords at ⚡84.5 to ⚡83.8; deeper mind (88 to 78) proved the finer lance. The Noldor's valour answers the Rohirrim's horn; the Oath of Eorl echoes in the High King who would not abandon kin.
+
+## Chapter — 2026-11-03 (XXVI)
+
+> **"Eöl (Nan Elmoth) vs Skinbark (Fangorn)"** — 2026-11-03 04:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Dark Elf of Nan Elmoth against the ancient Ent of Fangorn. Eöl, who shunned the Sun and forged Anglachel from star-iron — the blade that became Túrin's Gurthang — met Skinbark, who bears the Orcs' axes in his rind and dwells the slopes. It mattered that the smith's starlight-quick feet (76 to 45) found the old wound where roots turn slow. What it revealed: star-iron drinks its maker's dark heart, and the Ents remember every axe-stroke.
+
+---
+
+## Chapter — 2026-11-03 (XXVII)
+
+> **"Éowyn (Rohan) vs Angbor (Gondor)"** — 2026-11-03 03:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the White Lady of Rohan against the captain who did not break. Éowyn rode as Dernhelm and slew the Witch-king at the Pelennor; Angbor the Fearless, alone of the lords at the fords, stood firm when the Dead passed like a cold wind. It mattered that his longer war (68 to 48) and heavier arm (78 to 62) outlasted her keener mind (82 to 72). What it revealed: two whose craft held unbroken when others fled.

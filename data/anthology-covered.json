@@ -503,6 +503,27 @@
       "timestamp": "2026-11-03 00:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-03T03:03:36.892Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXV)",
+      "bout": "Fingon (Noldor) vs Eorl (Rohan)",
+      "timestamp": "2026-11-03 01:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T04:01:20.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXVI)",
+      "bout": "Eöl (Nan Elmoth) vs Skinbark (Fangorn)",
+      "timestamp": "2026-11-03 04:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T05:07:10.981Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXVII)",
+      "bout": "Éowyn (Rohan) vs Angbor (Gondor)",
+      "timestamp": "2026-11-03 03:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T06:01:30.000Z"
     }
   ]
 }
