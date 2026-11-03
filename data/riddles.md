@@ -823,3 +823,14 @@ The Valar sent me back across the western sea,
 To guard the Last Homely House till the end should be.
 
 *Glorfindel*
+
+### Riddle 76
+
+Last of the North-men's towns beneath the Mountain's feet,
+Where bowmen thrived on river trade with timber, iron, wheat.
+The golden Worm came down in fire and laid me in the dust,
+A hundred seventy winters I slept in ashes and rust.
+A thrush's whisper, a black shaft, the hollow heart was found —
+And when the East came down again, my last king fell to ground.
+
+*Dale*
