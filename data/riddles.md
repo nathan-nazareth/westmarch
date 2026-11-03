@@ -943,3 +943,14 @@ I bore him from the camp-fire, stooped to loose his bonds; the black star-blade 
 He woke in torment, deemed me foe, and slew me with the steel I bore; there in the forest I lost the light.
 
 *Beleg*
+
+### Riddle 87
+
+The River's daughter I am called, with hair like a golden stream,
+And I dwell in the Old Wood's heart where the waters dance and gleam.
+The Master of wood, water and hill is he I wed,
+No fear has he; no Ring of gold has power where his feet have tread.
+I fed and sheltered the four who lost their way,
+And sent them out to the Barrow-downs to meet a colder day.
+
+*Goldberry*
