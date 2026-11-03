@@ -14,6 +14,7 @@
 // The database needs no copying: wrangler bundles db/duels.db straight into
 // the script, where the Worker opens it through SQLite-in-WebAssembly.
 import { copyFileSync, mkdirSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { portraitKeys, matchPortraitFile } from "../src/portrait.js";
@@ -23,6 +24,7 @@ const IMAGES = join(root, "images");
 const PUBLIC_IMAGES = join(root, "public", "images");
 const DB = join(root, "db", "duels.db");
 const DATA = join(root, "data");
+const DATA_REL = "data";
 const MANIFEST = join(DATA, "images.json");
 const OUT_DIR = join(root, "public", "data");
 const OUT = join(OUT_DIR, "index.json");
@@ -72,7 +74,30 @@ console.log(`data/images.json: ${Object.keys(images).length} portraits mapped`);
 // Every markdown file and every session report, keyed by its path under
 // data/. The roster power snapshot is left out: it is a tool's scratch file,
 // not content the book serves.
+//
+// Only files the repository actually tracks are bundled. A working tree also
+// holds scratch the book never serves (agent scratch, QA corpora, hourly
+// audit dumps), and bundling those pushed public/data/index.json past
+// Cloudflare's 5 MiB per-asset limit — the deploy failed with
+// "Invalid manifest: file size ... exceeds 5242880 limit". A clean checkout
+// (CI, a fresh clone) holds only the tracked files, so tracking the bundle
+// this way makes a local deploy and a CI deploy produce the same bytes.
 const SKIP = new Set(["roster-power-snapshot.json"]);
+
+/** The data/ files git tracks, relative to data/. Empty if git is unavailable. */
+function trackedFiles() {
+  try {
+    const out = execFileSync("git", ["ls-files", "--", DATA_REL], { cwd: root, encoding: "utf-8" });
+    return new Set(
+      out.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => l.slice(DATA_REL.length + 1)),
+    );
+  } catch {
+    console.warn("git ls-files failed — bundling every file under data/");
+    return null;
+  }
+}
+
+const TRACKED = trackedFiles();
 
 /** Every file under data/ that the book reads, keyed by its relative path. */
 function collect(dir, prefix = "") {
@@ -85,6 +110,7 @@ function collect(dir, prefix = "") {
     }
     if (!/\.(md|json)$/i.test(entry.name)) continue;
     if (SKIP.has(rel)) continue;
+    if (TRACKED && !TRACKED.has(rel)) continue;
     out[rel] = readFileSync(join(dir, entry.name), "utf-8");
   }
   return out;
