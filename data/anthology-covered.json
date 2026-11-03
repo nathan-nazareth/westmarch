@@ -531,6 +531,13 @@
       "timestamp": "2026-11-03 05:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-03T07:01:30.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXIX)",
+      "bout": "Círdan (Mithlond) vs Smaug (the Lonely Mountain)",
+      "timestamp": "2026-11-03 08:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T08:31:37.313Z"
     }
   ]
 }

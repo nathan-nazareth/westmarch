@@ -750,3 +750,13 @@ The war-history sets the White Lady of Rohan against the captain who did not bre
 *Editor's introduction:*
 
 The war-history sets Doriath's Strongbow against the man who cut the Ring from Sauron's hand. Beleg bore Anglachel, the black star-iron blade that would be reforged as Gurthang and speak; Isildur bore the hilt-shard of Narsil, the fragment that hewed the Ruling Ring. It mattered that the Elf's feet were the swifter (90 to 80) while the Númenórean's arm was heavier (88 to 76). What it revealed: swiftness yields to stubborn weight, and both blades outlived their bearers.
+
+---
+
+## Chapter — 2026-11-03 (XXIX)
+
+> **"Círdan (Mithlond) vs Smaug (the Lonely Mountain)"** — 2026-11-03 08:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Shipwright of the Grey Havens against Smaug the Golden. Círdan, oldest Elf in Middle-earth, bore Narya the Ring of Fire and built the white ships that sailed West; the dragon broke the Lonely Mountain and Dale and coiled on the gold. It mattered that Smaug's weight (96 to 70) outweighed the Elf's mind (92 to 80). What it revealed: the Shipwright lost the field and kept his age; the dragon kept his gold till Bard's arrow.
