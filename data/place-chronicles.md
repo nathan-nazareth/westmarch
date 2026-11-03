@@ -573,3 +573,10 @@ Bywater — the Shire's second town, clustered about the Green Dragon inn where 
 
 **Meriadoc Brandybuck**, **Peregrin Took**, **Lobelia Sackville-Baggins**, **Farmer Maggot**.
 
+## Rohan
+
+*2026-11-03T10:47:08Z*
+
+Rohan — the Riddermark, the country of the Horsemen, given by Gondor to Eorl the Young out of the northern vales of the Anduin, where his people, the Éothéod, wandered as kin to the Woodmen. His father Léod died under a wild colt; Eorl tamed the horse and named it Felaróf, first of the mearas, which bear none but a king. When the Balchoth poured over the river, Cirion sent out seven errand-riders, and Eorl came unbidden, seven thousand strong. On the Mound of Elendil at Halifirien the oaths were sworn both ways, and the Mark was given as fief and free gift. Then the long trial: the Dunlendings took Edoras, and Helm Hammerhand held the Hornburg until he froze standing, hammer in fist. In March 3019 Théodred fell at the Fords of Isen, Gandalf woke the withered king, and the Muster gathered at Dunharrow. Éowyn rode as Dernhelm in Elfhelm's éored; at dawn on the Pelennor the Riders broke the siege; Théoden fell content. Éomer rode home; the Mark stands bound to the King's realm.
+
+**Eorl**, **Helm Hammerhand**, **Théoden**, **Éomer**.
