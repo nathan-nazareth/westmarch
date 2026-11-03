@@ -549,3 +549,11 @@ Dunharrow — the ancient refuge in the White Mountains above Harrowdale, where 
 Durin's Gate — the Doors of Durin, Lord of Moria — stands in the western cliff above the black lake, invisible when shut, its ithildin devices waking only to starlight and moonlight. Narvi of Khazad-dûm made the doors; Celebrimbor of Hollin drew the signs: an anvil and hammer beneath a crown of seven stars, two trees with crescent moons, and the star of Fëanor. The arch read: speak, friend, and enter. In Durin's days the doors stood open; then Sauron's war laid Eregion waste and slew Celebrimbor, and the gates of Moria were shut, never to open for the Dark Lord. Balin's folk returned in 2989 and perished within five years; their last record tells how the pool rose to the wall at Westgate and the Watcher took Oin. In January 3019 the Company reached the gate at nightfall; Gandalf spoke the word, the doors swung wide — only for the Watcher to seize Frodo's ankle and slam the doors behind them. The Company passed through the East-gate and Durin's Bridge, and the West-gate has stood silent since.
 
 **Narvi**, **Celebrimbor**, **Balin**, **Gandalf**.
+
+## Valinor
+
+*2026-11-03T07:51:41Z*
+
+Valinor — the Blessed Realm, the West the gods made for themselves, where the Eldar came out of the starlit dark of Cuiviénen and dwelt in the light of the Two Trees. Yavanna sang them into being before Valmar: Telperion the silver and Laurelin the gold, and Valinor had light, never darkness. Manwë dwelt in the high halls with Varda, who gathered the stars; Ulmo, lord of every water, came in thought to warn the Exiles. Then Melkor and Ungoliant broke the light: Melkor slew Finwë at Formenos and stole the Silmarils; Fëanor swore the Oath, and the Noldor went into exile. Yavanna sang the Trees anew, and their last flower and fruit were hallowed into the Moon and the Sun. Valinor endured, but its halls emptied. Eärendil the Mariner came over the Sea with a Silmaril; the Valar sent their host and won the war. Ulmo bade Tuor sail West, and he dwelt there. At the last the Eldar sailed home to the Undying Lands, and Frodo passed over the Sea in the last ship, Sam sailing after.
+
+**Yavanna**, **Manwë**, **Eärendil**, **Frodo**.
