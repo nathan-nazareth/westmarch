@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-02T23:33:40.486Z",
+  "lastRun": "2026-11-03T01:06:11Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -73,7 +73,8 @@
     "hithlum",
     "esgaroth",
     "mount-doom",
-    "beleriand"
+    "beleriand",
+    "umbar"
   ],
   "runs": [
     {
@@ -1006,6 +1007,18 @@
         "Samwise Gamgee",
         "Gollum"
       ]
+    },
+    {
+      "date": "2026-11-03T01:06:11Z",
+      "place": "umbar",
+      "notables": [],
+      "notablesNote": "no faction joins umbar; the place-page cast is empty — Herumor files under Harad, Castamir under Gondor, Ar-Pharazôn under Númenor, and Aragorn under the Fellowship",
+      "mentioned": [
+        "Ar-Pharazôn",
+        "Herumor",
+        "Castamir",
+        "Aragorn"
+      ]
     }
   ],
   "notes": {
@@ -1013,6 +1026,7 @@
     "barrow-downs": "Barrows of the North-kingdom of Arnor on the Bree-Rivendell road, east of the Old Forest. Hobbits taken by the barrow-wight; Tom Bombadil and the trees break the spell. The blades taken from the hoard: Frodo's sword (shattered at Weathertop) and Merry's dagger of Westernesse (broke the Witch-king's binding at the Pelennor). Only notable filed there: Barrow-wight (faction 'the Barrow-downs'); Bombadil and Goldberry file under the Old Forest.",
     "hobbiton": "No faction joins hobbiton; the Shire-folk (Bilbo Baggins, Frodo Baggins, Samwise Gamgee, Gaffer Gamgee, etc.) file under 'the Shire' (the-shire). The Fellowship members (Bilbo, Frodo, Sam, Gandalf) file under 'the Fellowship'. Portrait covers Hobbiton's founding with the Shire (TA 1601), Bilbo's 111th birthday party, the Ring's return to Bag End and Frodo's departure, the Scouring (Party Tree felled, Row torn up), Sam's planting of Galadriel's mallorn seed in the Party Field, and the Red Book's journey west to the Tower Hills giving Westmarch its name.",
     "black-gate": "Morannon built by Sauron in Second Age as Mordor's iron gate; Last Alliance siege 7 years (Gil-galad, Elendil fall); rebuilt in Third Age; Aragorn's feint with 7000 men; Mouth of Sauron parley; falls in earthquake when Ring unmade. Notables: Sauron, Mouth of Sauron, Aragorn, Gandalf, Gil-galad, Elendil, Isildur, Éomer, Imrahil.",
-    "hithlum": "Northern march of Beleriand held by the House of Hador against Angband. After the Nirnaeth Arnoediad Morgoth gave it to the traitor Easterlings and its people became thralls; Húrin was bound and set on Thangorodrim. Drowned entire with Beleriand at the War of Wrath — Húrin’s homeland is open ocean now."
+    "hithlum": "Northern march of Beleriand held by the House of Hador against Angband. After the Nirnaeth Arnoediad Morgoth gave it to the traitor Easterlings and its people became thralls; Húrin was bound and set on Thangorodrim. Drowned entire with Beleriand at the War of Wrath — Húrin’s homeland is open ocean now.",
+    "umbar": "The great natural haven of the Númenóreans south of the Bay of Belfalas; name of forgotten origin, older than Númenor (App. F). Ar-Pharazôn landed there in SA 3261 and Sauron came out of Barad-dûr to swear fealty; a white pillar crowned with a globe of crystal was raised on the headland above the Haven and thrown down when Sauron rose again. Black Númenóreans (King’s Men) held the cape after the Downfall; Herumor and Fuinur rose to power among the Haradrim. Gondor took it in 933 (Eärnil I) and by storm in 1810 (Telumehtar Umbardacil); the Kin-strife gave it to Castamir’s sons, who made it a corsair lordship; Thorongil (Aragorn) burned their ships in TA 2980; fifty great ships lay at Pelargir at the War’s end and the Dead drove their mariners overboard; never wholly subdued until Elessar. Notables: Herumor (Harad), Castamir (Gondor), Ar-Pharazôn (Númenor), Aragorn (Fellowship)."
   }
 }
