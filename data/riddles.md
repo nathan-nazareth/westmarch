@@ -834,3 +834,14 @@ A thrush's whisper, a black shaft, the hollow heart was found —
 And when the East came down again, my last king fell to ground.
 
 *Dale*
+
+### Riddle 77
+
+I was the king of the golden wood, and the mallorn my delight,
+Till the Shadow of the north grew black and drove us into flight.
+My love was a maiden of the wood, and we swore to cross the sea,
+But the road to the south divided us, and she was lost from me.
+The last ship fled the haven, and the gale blew her away —
+I leapt into the waves to seek her, and the haven keeps my name to this day.
+
+*Amroth*
