@@ -538,6 +538,20 @@
       "timestamp": "2026-11-03 08:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-03T08:31:37.313Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXX)",
+      "bout": "Hador Lórindol (House of Hador) vs Wulf (Dunland)",
+      "timestamp": "2026-11-03 07:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T09:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXXI)",
+      "bout": "Gandalf (the Fellowship) vs Túrin (House of Hador)",
+      "timestamp": "2026-11-03 10:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T10:01:00.000Z"
     }
   ]
 }

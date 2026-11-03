@@ -760,3 +760,21 @@ The war-history sets Doriath's Strongbow against the man who cut the Ring from S
 *Editor's introduction:*
 
 The war-history sets the Shipwright of the Grey Havens against Smaug the Golden. Círdan, oldest Elf in Middle-earth, bore Narya the Ring of Fire and built the white ships that sailed West; the dragon broke the Lonely Mountain and Dale and coiled on the gold. It mattered that Smaug's weight (96 to 70) outweighed the Elf's mind (92 to 80). What it revealed: the Shipwright lost the field and kept his age; the dragon kept his gold till Bard's arrow.
+
+## Chapter — 2026-11-03 (XXX)
+
+> **"Hador Lórindol (House of Hador) vs Wulf (Dunland)"** — 2026-11-03 07:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Goldenhead of the First Age against the Dunlending who seized Meduseld. Hador Lórindol slew a drake and gave his line the dragon-crest; Wulf drove the Rohirrim from Edoras and crowned himself. It mattered that Hador led on every stat — arm, blade, mind, foot, cunning — and fell because fifty winters dulled him (85%) while the Wolf at thirty-five burned at 96%. What it revealed: the founder's name outlasted the usurper's year.
+
+---
+
+## Chapter — 2026-11-03 (XXXI)
+
+> **"Gandalf (the Fellowship) vs Túrin (House of Hador)"** — 2026-11-03 10:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Wanderer against the Black Sword of Dor-lómin. Gandalf, Olórin the Maia, bore Narya from Círdan and on Zirakzigil threw down the Balrog and came back; Túrin, son of Húrin, slew Glaurung at Cabed-en-Aras with Gurthang, the one sword that speaks. It mattered that the Maia's mind was the deeper well (98 to 72) against the Man's heavier arm (94 to 75) — ⚡85.7 to ⚡85.4. What it revealed: counsel turned the edge no blade could.
