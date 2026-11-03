@@ -846,3 +846,11 @@ The war-history sets the daughter of the River against the Ring-bearer. Goldberr
 *Editor's introduction:*
 
 The war-history sets the White Bird of Sirion against the thing that slew Óin in Moria's black pool. Elwing leapt into the sea with the Silmaril rather than yield it; Ulmo gave her wings, and she flew to Eärendil. It mattered that the Watcher's arm was heavier (88 to 60) while her mind was keener (90 to 20) — ⚡66.4 to ⚡65.6. What it revealed: appetite has no answer to cunning, and the granddaughter of Lúthien cannot be gripped.
+
+## Chapter — 2026-11-03 (XXXIX)
+
+> **"Melian (Doriath) vs Elendil (Númenor)"** — 2026-11-03 18:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Maia who wove the Girdle of Doriath against the Tall, who fled the Downfall and founded the Realms in Exile. Melian's song turned armies to silence; Elendil's Narsil broke overthrowing Sauron. It mattered that the Maia's mind ran deeper (99 to 84) against the Númenórean's heavier arm (86 to 78) — ⚡85 to ⚡83.9. What it revealed: the Girdle held where steel would not, and the king knelt to a power that needed no voice.
