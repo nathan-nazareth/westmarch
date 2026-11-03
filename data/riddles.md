@@ -812,3 +812,14 @@ No ring, no quest, no sword, no crown —
 Just love that held when the shadows fell down.
 
 *Rosie Cotton*
+
+### Riddle 75
+
+Golden-haired beneath the White Flower's wall,
+I wrestled the shadow-flame and did not fall.
+Through fire we plunged from the mountain's high pass —
+Both fell to death on the stones and grass.
+The Valar sent me back across the western sea,
+To guard the Last Homely House till the end should be.
+
+*Glorfindel*
