@@ -877,3 +877,14 @@ My blood fled down the Running River while my city burned dark,
 Till my heir's last black arrow found beneath his wing the one bare mark.
 
 *Girion*
+
+### Riddle 81
+
+I was King beneath the Lonely Mountain, rich in gems and gold,
+Till the dragon came in fire and drove my folk to the cold.
+I gave my ring to my son, then walked with one old friend to the ancient gate,
+Where a great orc hewed my head from me and flung it out in hate.
+His name was branded on my brow, a purse of coppers thrown —
+My people made six years of war, and took his head for my own.
+
+*Thrór*
