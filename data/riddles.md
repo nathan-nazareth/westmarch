@@ -954,3 +954,14 @@ I fed and sheltered the four who lost their way,
 And sent them out to the Barrow-downs to meet a colder day.
 
 *Goldberry*
+
+### Riddle 88
+
+Out of the West I came with the Wise, and they made me the chief of the lore;
+I hungered for the lost making of Rings, and my pride grew evermore.
+I raised me a tower of black stone, and a burning glass I set there;
+And the Eye of the Dark looked back at me, and drew me in to its lair.
+I armed the wild hill-folk and the wolves, and my honeyed voice won their oath;
+Then my own servant's knife took my life, and the West wind breathed out my soul.
+
+*Saruman*
