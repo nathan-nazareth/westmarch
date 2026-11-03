@@ -757,3 +757,14 @@ Ulmo from the deep spoke a curse aloud —
 "Accursed" the name that wraps him like a shroud.
 
 *Uldor the Accursed*
+
+### Riddle 70
+
+The first Minas Tirith crowned my height,
+Till Sauron took me, drowned me in endless night.
+Werewolves prowled where light had fled away,
+A king gave all so one might live the day.
+The Hound of Valinor broke the dark lord's hold,
+The tower fell, the isle's old name retold.
+
+*Tol-in-Gaurhoth*
