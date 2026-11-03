@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-03T12:35:02Z",
+  "lastRun": "2026-11-03T13:33:35.868Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -1221,6 +1221,13 @@
         "Imrahil",
         "Eärnur"
       ]
+    },
+    {
+      "place": "dale",
+      "timestamp": "2026-11-03T13:33:35.868Z",
+      "cycle": 2,
+      "entryNumber": 84,
+      "note": "Second-cycle portrait of Dale — distinct from any prior cycle-1 entry; treats the city of bells from Girion through Smaug, Bard the Bowman, Bain, Brand, Dáin Ironfoot at the gates, to Bard the Second in the Fourth Age. Notables: Bard the Bowman, Girion, Brand, Dáin Ironfoot. Books-only canon (Hobbit, LOTR Appendices A/III)."
     }
   ],
   "notes": {
