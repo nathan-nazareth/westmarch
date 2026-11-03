@@ -14,7 +14,7 @@
 // tape (so a run that never tested the books' own duels cannot pass silently).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { BOOK_OUTCOMES, BOOK_OUTCOME_KEYS, bookOutcome } from "../src/content/book-outcomes.js";
+import { BOOK_OUTCOMES, BOOK_OUTCOME_KEYS, bookOutcome, BOOK_OUTCOME_LOOKUP as LOOKUP } from "../src/content/book-outcomes.js";
 import { CANON_DUELS, canonNote } from "../src/content/canon-duels.js";
 import { LORE_CHECKS } from "../src/content/lore-checks.js";
 
@@ -61,8 +61,8 @@ for (const key of BOOK_OUTCOME_KEYS) {
     continue;
   }
   if (!seen.has(key)) {
-    const o = BOOK_OUTCOMES[key] ?? BOOK_OUTCOMES[[a, b].sort().join("|")];
-    console.log(`  ✗ NOT EXERCISED: ${key} -> ${o.winner} (${o.src}) : ${o.how.slice(0, 90)}`);
+    const o = LOOKUP.get(key);
+    console.log(`  ✗ NOT EXERCISED: ${key} -> ${o!.winner} (${o!.src}) : ${o!.how.slice(0, 90)}`);
     missing++;
   }
 }
