@@ -790,3 +790,14 @@ The Valar guard the western shore —
 The Blessed Realm forevermore.
 
 *Valinor*
+
+### Riddle 73
+
+First of seven fathers, by a smith-god's secret hand,
+Doomed to sleep within the stone until the stars should stand.
+I woke beneath a northern peak and walked the misty spine,
+Where in a lake of mirrored glass a crown of stars did shine.
+I delved the mightiest mansion of the mountain-lords of old,
+And lived so long that 'Deathless' was the name the sagas told.
+
+*Durin the Deathless*
