@@ -594,6 +594,13 @@
       "timestamp": "2026-11-03 02:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-03T17:19:03.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXXVIII)",
+      "bout": "Elwing (the Heavens) vs Watcher in the Water (Moria)",
+      "timestamp": "2026-11-03 16:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T18:01:00.000Z"
     }
   ]
 }

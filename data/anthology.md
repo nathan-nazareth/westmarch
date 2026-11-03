@@ -836,3 +836,13 @@ The war-history sets the chief who sold the Nirnaeth against the Lady of Cats. U
 *Editor's introduction:*
 
 The war-history sets the daughter of the River against the Ring-bearer. Goldberry, Bombadil's wife, could have buried the hobbit under willow-roots; Frodo bore the Ring to Mount Doom. It mattered that the hobbit's blade was better (weapon 55 to 25) and the wood answered anyway — her years (experience 80 to 45), ⚡56.2 to ⚡55. What it revealed: she read the Ring in his eyes and chose mercy; the Ring-bearer yielded the wood and went north.
+
+---
+
+## Chapter — 2026-11-03 (XXXVIII)
+
+> **"Elwing (the Heavens) vs Watcher in the Water (Moria)"** — 2026-11-03 16:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the White Bird of Sirion against the thing that slew Óin in Moria's black pool. Elwing leapt into the sea with the Silmaril rather than yield it; Ulmo gave her wings, and she flew to Eärendil. It mattered that the Watcher's arm was heavier (88 to 60) while her mind was keener (90 to 20) — ⚡66.4 to ⚡65.6. What it revealed: appetite has no answer to cunning, and the granddaughter of Lúthien cannot be gripped.
