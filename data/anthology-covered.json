@@ -496,6 +496,13 @@
       "timestamp": "2026-11-02 23:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-03T00:06:00.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXIV)",
+      "bout": "Gothmog (Angband) vs Durin's Bane (Moria)",
+      "timestamp": "2026-11-03 00:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T03:03:36.892Z"
     }
   ]
 }

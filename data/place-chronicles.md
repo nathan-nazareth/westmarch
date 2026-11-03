@@ -529,3 +529,11 @@ Forodwaith — the icy waste of the far north, where the cold of Morgoth's old r
 Nan Elmoth — the dark wood east of Doriath, where no sunlight pierced the canopy and the trees grew tall and ancient as the world's first growth. Here Eöl the Dark Elf, a Sinda who shunned the Noldor and the Sun, dwelt in deep shadow after paying Thingol with the black sword Anglachel for leave to keep the forest. In FA 400 or thereabouts, Aredhel Ar-Feiniel, Turgon's sister, strayed from Gondolin into its gloom; Eöl ensnared her with enchantment and took her to wife. Their son Maeglin was born in the forest's heart, learning his father's smith-craft and his mother's proud silence. For eighty years they dwelt there until Aredhel, yearning for Gondolin, fled with Maeglin while Eöl was abroad. He pursued them to the Hidden City's gates, where Turgon gave him choice: remain or die. Eöl chose death, hurling a poisoned javelin at his son — but Aredhel stepped between and perished. Eöl was cast from the cliff Caragdûr, cursing Maeglin to the same end. The forest stood emptied at his fall, and drowned with all Beleriand beneath the waves at the War of Wrath.
 
 **Eöl**, **Aredhel**, **Maeglin**, **Turgon**.
+## Dunharrow
+
+*2026-11-03T03:30:00Z*
+
+Dunharrow — the ancient refuge in the White Mountains above Harrowdale, where the Rohirrim fled when war pressed hard. The name means "dark hollow"; the Hold sits beneath towering Dwimorberg, the Haunted Mountain. Here the road ends at the Dark Door, entrance to the Paths of the Dead where the Oathbreakers dwelt since the Second Age. Isildur cursed the Men of the Mountains who swore at the Stone of Erech then fled rather than fight Sauron; they dwindled in darkness, awaiting the heir of Isildur. At the muster of March 3019 King Théoden came; Éowyn was commanded to remain while the riders rode east. Aragorn with the Grey Company entered the Dark Door, passed the bones of Baldor who had dared the Paths and never returned, and summoned the Dead to the Stone of Erech. They followed him to Pelargir, drove the corsairs into the sea, and were released — "Go now, and rest." The Hold emptied of its ghosts; the Dark Door stands shut, and no living man opens it.
+
+**Isildur**, **Aragorn**, **Théoden**, **Éowyn**.
+

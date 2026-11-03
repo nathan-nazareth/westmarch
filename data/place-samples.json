@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-03T02:30:00Z",
+  "lastRun": "2026-11-03T03:30:00Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -76,7 +76,24 @@
     "beleriand",
     "umbar",
     "forodwaith",
-    "nan-elmoth"
+    "nan-elmoth",
+    {
+      "date": "2026-11-03T03:30:00Z",
+      "place": "dunharrow",
+      "notables": [
+        "Isildur",
+        "Aragorn",
+        "Théoden",
+        "Éowyn"
+      ],
+      "mentioned": [
+        "Baldor",
+        "Brego",
+        "Men of the Mountains",
+        "Grey Company",
+        "corsairs"
+      ]
+    }
   ],
   "runs": [
     {

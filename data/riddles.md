@@ -735,3 +735,25 @@ Two little ones climbed me; a star in a glass made the great spider hide,
 And the tower's orcs slew one another for a shining coat, side by side.
 
 *Cirith Ungol*
+
+### Riddle 68
+
+Grey wall that held the western light,
+Before the sea swallowed the land of night.
+Two dwarf-cities delved in the stone —
+One forged the sword that woke from sleep.
+The dragon-worm was wounded here,
+By mattock-folk who knew no fear.
+
+*The Blue Mountains*
+
+### Riddle 69
+
+An Easterling lord with a black father's name,
+Swore faith to Maedhros, then sold it to shame.
+At Unnumbered Tears he turned his host aside,
+The Noldor's last hope in the dust he dried.
+Ulmo from the deep spoke a curse aloud —
+"Accursed" the name that wraps him like a shroud.
+
+*Uldor the Accursed*

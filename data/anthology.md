@@ -706,3 +706,11 @@ The war-history sets the Blue Wizard who went east and never returned against th
 *Editor's introduction:*
 
 The war-history sets Sauron's vampire-messenger against Faramir's Ranger captain. Thuringwethil wore the fell bat-shape on Angband's errands in the First Age's long night; Mablung held the Crossings of Poros and watched the Southron road in the Third. It mattered that the only exactly tied power in the window (⚡70.9 apiece) turned on the Ranger's steadier blade (80 to 74) against the bat-woman's ancient mind (78 to 62) and wings no foot could follow. What it revealed: the Shadow's messenger still flies, and mortal watch still answers.
+
+## Chapter — 2026-11-03 (XXIV)
+
+> **"Gothmog (Angband) vs Durin's Bane (Moria)"** — 2026-11-03 00:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Lord of Balrogs against his own lieutenant. Gothmog, who slew Fëanor and broke Fingon on Anfauglith, commanded the fire that drove Durin's folk from Khazad-dûm; Durin's Bane endured five thousand years in the deeps, slew Náin, and wrestled Gandalf from bridge to peak. It mattered that the Captain's axe-skill (100 to 96) overcame the Bane's hardened mind (74 to 68). What it revealed: evil knows its own order, and the whip remembers every hand it ruled.
