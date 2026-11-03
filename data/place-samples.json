@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-03T20:30:00Z",
+  "lastRun": "2026-11-03T22:30:00Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": [
@@ -1335,6 +1335,21 @@
         "Frodo Baggins"
       ],
       "note": "Second-cycle portrait of Hobbiton — distinct from the 2026-11-02 entry (which ran founding -> Bilbo party -> Ring returned -> Frodo departs -> Scouring -> mallorn -> Frodo sails -> Red Book west to the Tower Hills): treats the village as a lived place rather than the road of the Ring — the smials dug into the Hill, the Old Grange and Old Mill, the Gaffer tending Bag End's garden for forty years, Samwise taking the garden and the house, Rosie Cotton, Frodo as Deputy Mayor, the Scouring's wrecking of the Row and the Party Tree, the April 6 Party Field holiday of the Westfarthing, Samwise the Mayor and Elanor receiving the Red Book, and the King's gift of the Westmarch. Notables: Hamfast Gamgee, Samwise Gamgee, Rosie Cotton, Frodo Baggins. Books-only canon (Hobbit, LOTR, Appendices)."
+    },
+    {
+      "date": "2026-11-03T22:30:00Z",
+      "place": "osgiliath",
+      "cycle": 2,
+      "entryNumber": 90,
+      "notables": [],
+      "notablesNote": "no faction joins osgiliath in the notables map — Gondor fighters (Castamir, Denethor II, Faramir, Imrahil, Beregond, Forlong, Angbor, Damrod, Mablung) file under gondor",
+      "mentioned": [
+        "Anárion",
+        "Cirithastor",
+        "Faramir",
+        "Denethor II"
+      ],
+      "note": "Second-cycle portrait of Osgiliath — distinct from the 2026-11-02 entry (which ran founding -> Dome of Stars -> Castamir Kin-strife -> Eldacar return -> Uruk-hai 2475 -> Faramir rearguard -> bridges relaid): treats the city as a lived place — the Dome of Stars raised by Cirithastor holding the Stone of Elendil, the Great Bridge and lesser bridge, the King's House and Court of the Kings on the eastern shore, the Kin-strife burning and the master-stone loss in Anduin, the seat of the Kings moved north to Minas Anor (TA 1636), the Uruk-hai occupation of the ruin (2475), the rearguard crossing at the ford with Faramir's wounding and Denethor's refusal of rearguard entry, and the King's mending of the bridges and Faramir as Prince of Ithilien. Notables: Anárion, Cirithastor, Faramir, Denethor II. Books-only canon (LOTR Appendices, Silmarillion, Unfinished Tales, The War of the Jewels)."
     }
   ],
   "notes": {

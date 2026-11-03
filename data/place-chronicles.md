@@ -653,3 +653,11 @@ Founded in the First Age's second century by **Turgon**, guided by Ulmo's vision
 Hobbiton — the Westfarthing village on the Hill, where Bag End's smial was cut into the slope and Bagshot Row ran below its round green door. Granted with the Shire in TA 1601, when Marcho and Blanco crossed the Baranduin with the king's leave, its houses were dug into the hillside as smials. The Gaffer, Hamfast Gamgee, kept Bag End's garden for forty years and led the neighbourhood in roots and potatoes; his son Samwise Gamgee took the garden and the house and married Rosie Cotton. Frodo Baggins served as Deputy Mayor. Then came the Scouring: the Old Grange knocked flat, the Old Mill torn down for a red-brick one, the Party Tree lopped and dead, Bagshot Row a sand quarry. Sam set the silver nut in the Party Field where the tree had stood, and a mallorn grew. In the Fourth Age Sam was Master Samwise the Mayor; his daughter Elanor received the Red Book, and the King gave the Shire the Westmarch. Each April the folk of the Hill kept holiday and danced in the Party Field.
 
 **Hamfast Gamgee**, **Samwise Gamgee**, **Rosie Cotton**, **Frodo Baggins**.
+
+## Osgiliath
+
+*2026-11-03T22:30:00Z*
+
+Osgiliath — the Star-fortress, Gondor's first capital, built by Isildur and Anárion on both banks of the Anduin in the Second Age. Cirithastor, the first Steward, raised the Dome of Stars in SA 3429 to hold the Stone of Elendil, the realm's master seeing-stone. The city straddled the river, wards linked by the Great Bridge and a lesser bridge, with the King's House and the Court of the Kings on the eastern shore. The Kin-strife shattered it: Castamir the Usurper seized the city, the Dome of Stars was broken, and the master palantír fell into Anduin; Eldacar returned with the Northmen and Castamir fell at the Crossings of Erui. After the seat of the Kings moved to Minas Anor in TA 1636, Osgiliath became a border market and garrison; Uruk-hai occupied the ruin in 2475. In the War of the Ring Faramir held the rearguard at the ford, struck down by a Black Captain's dart while Denethor II shut the City gates. The King relaid the bridges, the city of stars rose from its ashes, and Faramir became its Prince.
+
+**Anárion**, **Cirithastor**, **Faramir**, **Denethor II**.
