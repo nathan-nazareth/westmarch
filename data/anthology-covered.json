@@ -587,6 +587,13 @@
       "timestamp": "2026-11-03 15:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-03T16:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXXVII)",
+      "bout": "Goldberry (the Old Forest) vs Frodo Baggins (the Fellowship)",
+      "timestamp": "2026-11-03 02:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T17:19:03.000Z"
     }
   ]
 }

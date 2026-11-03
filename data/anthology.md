@@ -230,9 +230,9 @@ Here the anthology meets its strangest tide: the Maia of all oceans against a Dw
 
 ## Chapter — 2026-10-31 (III)
 
-> **“Maglor (Noldor) vs Celeborn (Lothlórien)”** — 2026-10-31 16:52 UTC
+> **"Maglor (Noldor) vs Celeborn (Lothlórien)"** — 2026-10-31 16:52 UTC
 
-*Editor’s introduction:*
+*Editor's introduction:*
 
 Here the anthology records its quietest siege: the mightiest voice of the Noldor against the lord who outlived Doriath, Eregion, and Sauron. Maglor’s blade wove the harper’s measures and the Sindar gave ground — but eight thousand years had taught Celeborn that every song has verses, and verses end. It mattered because melody met patience and patience kept the field. It revealed the minstrel’s fire undimmed, the grey lord’s stillness: measure broken, Maglor bowed and passed on, singing still.
 
@@ -402,7 +402,7 @@ Two lines of Men the West forgot met here, and their ledger runs from a drowned 
 
 > **"Frodo Baggins (the Fellowship) vs Farmer Maggot (the Shire)"** — 2026-11-01 14:01 UTC
 
-*Editor’s introduction:*
+*Editor's introduction:*
 
 Here the anthology keeps its quietest page: the Ring-bearer and the mushroom farmer, both Shiremen. It mattered because the count was a hair’s breadth, ⚡55 against ⚡54.6: the farmer’s arm was the stronger thing, but the hobbit’s mind bore what no muscle could. What it revealed: strength is not the measure of what is carried. Maggot had shut his gate on a Black Rider; his dogs bayed now, and the cart creaked away with the Ring still on.
 
@@ -826,3 +826,13 @@ The war-history sets the Teleri lord who refused Fëanor's host at Alqualondë a
 *Editor's introduction:*
 
 The war-history sets the chief who sold the Nirnaeth against the Lady of Cats. Ulfang's Easterlings turned their coats and broke Maedhros's host; Berúthiel kept ten cat-spies in Osgiliath, was set adrift past Umbar, a white cat at her masthead. It mattered that the Easterling's arm was heavier (78 to 45) against the Queen's mind (78 to 55) — ⚡54 to ⚡53.4. What it revealed: gold bought the traitor his ruin, but no gold bought the Queen her cats.
+
+---
+
+## Chapter — 2026-11-03 (XXXVII)
+
+> **"Goldberry (the Old Forest) vs Frodo Baggins (the Fellowship)"** — 2026-11-03 02:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the daughter of the River against the Ring-bearer. Goldberry, Bombadil's wife, could have buried the hobbit under willow-roots; Frodo bore the Ring to Mount Doom. It mattered that the hobbit's blade was better (weapon 55 to 25) and the wood answered anyway — her years (experience 80 to 45), ⚡56.2 to ⚡55. What it revealed: she read the Ring in his eyes and chose mercy; the Ring-bearer yielded the wood and went north.
