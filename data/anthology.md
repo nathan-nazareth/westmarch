@@ -816,3 +816,13 @@ The war-history sets the Ranger who bore the banner through the Paths of the Dea
 *Editor's introduction:*
 
 The war-history sets the Teleri lord who refused Fëanor's host at Alqualondë against the Captain who held Osgiliath's bridge until it broke. Olwë's fourteen thousand years tempered calm deeper than any tide (mind 85 to 72); Boromir's blade was surer (weapon 92 to 68) and his arm heavier (88 to 72), forged at his mortal prime. It mattered: ⚡75.1 to ⚡74.4. What it revealed: the sea's patience turns fury aside, and the horn-call falters before the shore that has waited since before the Sun.
+
+---
+
+## Chapter — 2026-11-03 (XXXVI)
+
+> **"Ulfang the Black (the Easterlings) vs Berúthiel (Gondor)"** — 2026-11-03 15:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the chief who sold the Nirnaeth against the Lady of Cats. Ulfang's Easterlings turned their coats and broke Maedhros's host; Berúthiel kept ten cat-spies in Osgiliath, was set adrift past Umbar, a white cat at her masthead. It mattered that the Easterling's arm was heavier (78 to 45) against the Queen's mind (78 to 55) — ⚡54 to ⚡53.4. What it revealed: gold bought the traitor his ruin, but no gold bought the Queen her cats.

@@ -580,6 +580,13 @@
       "timestamp": "2026-11-03 09:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-03T15:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXXVI)",
+      "bout": "Ulfang the Black (the Easterlings) vs Berúthiel (Gondor)",
+      "timestamp": "2026-11-03 15:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T16:01:00.000Z"
     }
   ]
 }
