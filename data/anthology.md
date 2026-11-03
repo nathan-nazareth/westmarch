@@ -2,6 +2,14 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-03 (XXXIII)
+
+> **"Aredhel (Noldor) vs Thráin II (Erebor)"** — 2026-11-03 11:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the White Lady of the Noldor against the Dwarf-king whom the Necromancer broke in Dol Guldur. Aredhel died shielding Maeglin from Eöl's javelin; Thráin lost the last Seven Ring to Sauron's torment. It mattered that the margin was a single tenth — 69.2 to 69.1. What it revealed: the princess's blade found the gap beneath the helm before the lord of Ered Luin could set his feet, and he fell in his own iron.
+
 ## Chapter — 2026-10-28
 
 > **"Durin's Bane (Moria) vs Elendil (Númenor)"** — 2026-10-27 20:37 UTC
@@ -788,3 +796,13 @@ The war-history sets the Wanderer against the Black Sword of Dor-lómin. Gandalf
 *Editor's introduction:*
 
 The war-history sets Valinor's mightiest minstrel against the flame that broke Gondolin. Maglor, second son of Fëanor, held Maglor's Gap against Morgoth's host and cast his Silmaril into the sea; the Fire-drake came over the Hidden City's walls. It mattered that the Elf's mind ran deeper (92 to 72) while the drake's strength was absolute (100 to 78) — ⚡82.8 to ⚡82. What it revealed: the song bends but does not break; fire keeps the field.
+
+---
+
+## Chapter — 2026-11-03 (XXXIV)
+
+> **"Halbarad (the Dúnedain) vs Bifur (Erebor)"** — 2026-11-03 12:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Ranger who bore the banner through the Paths of the Dead against the toy-carver from Thorin's company. Halbarad led the Grey Company thirty strong and fell beneath a Southron spear on the Pelennor; Bifur came to Bag End with a clarinet and left with a whittled dignity. It mattered that the Dúnadan led on every stat — arm, mind, blade, foot, cunning — yet two hundred winters of Erebor's iron (86%) closed the gap on his prime (77%) — ⚡63 to ⚡61.6. What it revealed: the toy-maker saluted the blade that read his moves three deep, and walked on unbowed.

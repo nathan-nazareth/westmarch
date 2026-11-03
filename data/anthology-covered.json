@@ -559,6 +559,20 @@
       "timestamp": "2026-11-03 06:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-03T11:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXXIII)",
+      "bout": "Aredhel (Noldor) vs Thráin II (Erebor)",
+      "timestamp": "2026-11-03 11:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T13:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XXXIV)",
+      "bout": "Halbarad (the Dúnedain) vs Bifur (Erebor)",
+      "timestamp": "2026-11-03 12:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-03T14:01:00.000Z"
     }
   ]
 }
