@@ -13,7 +13,7 @@ Maglor, second son of Fëanor, came singing — mightiest minstrel of the Noldor
 
 Maglor, second son of Fëanor, mightiest minstrel of the Noldor, held Maglor's Gap upon Himring against Morgoth's riders for forty-five years, and at the end took a Silmaril from Angband's crown — yet the jewel burned his hand, and he cast it into the Sea, wandering the shores ever after singing laments (*Silmarillion*, "Of the Return of the Noldor"). Against him rose a Fire-drake of Gondolin, the urulóki who poured from Angband's gates in the Fall of the Hidden City, their throats furnaced with the very fire that Glaurung fathered — wingless, terrible, instruments of ruin that smashed the Gate of the Noldor and drowned the Square of the Folk in flame (*Silmarillion*, "Of the Fall of Gondolin"). The minstrel's sword-craft (90) sang bright against the wyrm's brute strength (100) and crushing jaws (weapon 100); his deeper mind (92 to 72) sought the measure in the monster's rage. But dragon-fire knows no music, and the drake's primeval power (⚡82.8 to ⚡82) shattered the harper's final lay. The Noldor prince fell, his song unending — and the Sea received another grief.
 
-*Engine: Fire-drake of Gondolin ⚡82.8 def. Maglor ⚡82 — "Even though Maglor's mental strength was the better (92 to 72), Fire-drake of Gondolin's strength (100 to 78) and overall power (⚡82.8 to ⚡82) was too much for it to make a difference."
+*Engine: Fire-drake of Gondolin ⚡82.8 def. Maglor ⚡82 — "Even though Maglor's mental strength was the better (92 to 72), Fire-drake of Gondolin's strength (100 to 78) and overall power (⚡82.8 to ⚡82) was too much for it to make a difference."*
 
 ## 2026-10-31 18:36 UTC — Uinen (Valinor) vs Thrór (Erebor)
 
@@ -367,7 +367,7 @@ Out of Nan Elmoth, the darkest wood of Beleriand, comes Eöl the Dark Elf, the s
 
 Out of Menegroth comes Beleg Cúthalion, Strongbow, chief of the marchwardens of Doriath, the greatest hunter of his age, whose bow Belthronding of black yew never left his side and whose black sword Anglachel — forged by Eöl from a star of iron — bore the dark heart of its maker. Against him comes Isildur son of Elendil, who in the ruin of Númenor took a fruit of Nimloth the Fair by night and paid for it with wounds, and on Orodruin's side, when Gil-galad and Elendil fell, cut the Ruling Ring from Sauron's hand with the hilt-shard of Narsil. The count is near: ⚡81.7 to ⚡80.3. The Elf's feet were the swifter (90 to 80), his skill with the bow unmatched. But the Númenórean's arm was heavier (88 to 76), and the shard that hewed the Black Hand turned Anglachel's edge. Beleg the Strongbow yielded the field.
 
-*Engine: Isildur ⚡81.7 def. Beleg ⚡80.3 — "Even though Beleg's agility was the better (90 to 80), Isildur's strength (88 to 76) and overall power (⚡81.7 to ⚡80.3) was too much for it to make a difference."
+*Engine: Isildur ⚡81.7 def. Beleg ⚡80.3 — "Even though Beleg's agility was the better (90 to 80), Isildur's strength (88 to 76) and overall power (⚡81.7 to ⚡80.3) was too much for it to make a difference."*
 
 ## 2026-11-03 06:01 UTC — Maglor (Noldor) vs Fire-drake of Gondolin (Angband)
 
@@ -434,3 +434,15 @@ From her white tower by the sea comes Elwing, the White Bird, granddaughter of L
 Out of Doriath comes Melian, Maia of the gardens of Lórien, who wove the Girdle of Melian with her song — an unseen wall none could pass against her will; who taught Galadriel, and her voice given to the weave, spoke thereafter only with her eyes. Against her stands Elendil the Tall, who fled the Downfall in nine ships with the Star of the West, founded the Realms in Exile, and fell on Orodruin with Narsil breaking beneath him as he overthrew Sauron. The count is a hair: ⚡85 to ⚡83.9. The Númenórean's arm was heavier (86 to 78), his blade readier (91 to 90); but the Maia's mind was deeper (99 to 84). He charged like the Last Alliance; the Girdle did not yield. Silence met steel, and the Tall knelt in thought to a power that needed no voice.
 
 *Engine: Melian ⚡85 def. Elendil ⚡83.9 — "Even though Elendil's strength was the better (86 to 78), Melian's mental strength (99 to 84) and overall power (⚡85 to ⚡83.9) was too much for it to make a difference."*
+
+## 2026-11-03 19:01 UTC — Angbor (Gondor) vs Girion (Dale)
+
+From Lamedon's green hills comes Angbor, lord of that southern fief, who led his levies to Minas Tirith's defence, stood at the Pelennor when the black tide broke, and rode with the Host of the West to the Morannon's teeth (*Return of the King*, "The Last Debate"). Against him stands Girion, lord of Dale, father of Bard the Bowman, whose wealth was sung in the halls of Erebor — the Girion's Emerald among its treasures — until Smaug the Golden descended in TA 2770 and turned the town to ash and the king to memory (*Hobbit*, "Inside Information"). The count is a hair: ⚡67.6 to ⚡66.3. Girion's blade was keener (weapon 85 to 82), his mind the sharper (75 to 72), his war-craft the deeper (72 to 68); yet the Dúnedain blood in Angbor's veins burned slower and longer, and he fought at eighty-nine percent of his measure against the Dale-lord's eighty-five. The long years of the West carried the day: Girion's stroke fell short, and Lamedon's lord stood unbroken where the dragon's heir had fallen.
+
+*Engine: Angbor ⚡67.6 def. Girion ⚡66.3 — "Angbor never led on a single stat, yet fought at 89% of full vigour against Girion's 85% — the long years carried the day (⚡67.6 to ⚡66.3)."*
+
+## 2026-11-03 20:01 UTC — Radagast (the Istari) vs Amras (Noldor)
+
+From the south of Greenwood comes Radagast the Brown, Aiwendil, Maia of Yavanna, friend of bird and beast, who was delayed on the road to the Council of Isengard and sent home by Saruman with a word for Gandalf, and who told Gollum in the marshes the news of the hobbits (*Two Towers*, "Many Meetings"). Against him stands Amras, twin of Amrod, one of Fëanor's two youngest sons, who held the Pass of Sirion with his brother and fell last of the seven at the Havens of Sirion (*Silmarillion*). The wizard's mind was the keener (86 to 78) and his war-craft the deeper (90 to 84), but the Noldo's arm was heavier (80 to 71) and his sword-work the sharper (88 to 76); the count was ⚡77.6 to ⚡76.3. Where Radagast made peace with sparrows, Amras drove home a sword, and the Maia turned aside into the wood.
+
+*Engine: Amras ⚡77.6 def. Radagast ⚡76.3 — "Even though Radagast's mental strength was the better (86 to 78), Amras's weapon skill (88 to 76) and overall power (⚡77.6 to ⚡76.3) was too much for it to make a difference."*

@@ -854,3 +854,14 @@ The war-history sets the White Bird of Sirion against the thing that slew Óin i
 *Editor's introduction:*
 
 The war-history sets the Maia who wove the Girdle of Doriath against the Tall, who fled the Downfall and founded the Realms in Exile. Melian's song turned armies to silence; Elendil's Narsil broke overthrowing Sauron. It mattered that the Maia's mind ran deeper (99 to 84) against the Númenórean's heavier arm (86 to 78) — ⚡85 to ⚡83.9. What it revealed: the Girdle held where steel would not, and the king knelt to a power that needed no voice.
+
+---
+
+## Chapter — 2026-11-03 (XL)
+
+> **"Radagast (the Istari) vs Amras (Noldor)"** — 2026-11-03 20:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Brown Wizard against the youngest Fëanorin. Radagast came to Rivendell for the Council, delayed by his eagles and sent away; Amras held the marches of Sirion against Morgoth's host and fell last of the seven at the Havens. It mattered the Wizard's mind ran keener (86 to 78) while the hunter's blade ran sharper (88 to 76) — ⚡77.6 to ⚡76.3. What it revealed: a Maia's kindness cost his errand; a Noldo's surety won the day.
+
