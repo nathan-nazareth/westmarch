@@ -521,3 +521,11 @@ Umbar — the great natural haven of the Númenóreans south of the Bay of Belfa
 *2026-11-03T01:58:56Z*
 
 Forodwaith — the icy waste of the far north, where the cold of Morgoth's old realm lingers still. When Melkor delved Utumno beneath the northern mountains, its pits filled with fires and the lands about it were made desolate; that chill has never wholly left, though the region lies hardly a hundred leagues north of the Shire. The Forodwaith were Men of far-off days, ancient inhabitants of the Northlands, and their remnant are the Lossoth, the Snowmen of Forochel. They house in the snow on the great Cape that shuts off the immense bay to the north-west, running on the ice with bones for feet and dragging carts without wheels, and often camp on the bay's southern shores at the Mountains' feet. In the winter the Witch-king drove Arvedui, last king of Arnor, north out of Fornost; gaunt and starving, the Lossoth took him in and built him snow-huts, though their chief warned him against Círdan's ship. That ship came, was crushed by ice, and took Arvedui down with the palantiri in the Bay of Forochel.
+
+## Nan Elmoth
+
+*2026-11-03T02:30:00Z*
+
+Nan Elmoth — the dark wood east of Doriath, where no sunlight pierced the canopy and the trees grew tall and ancient as the world's first growth. Here Eöl the Dark Elf, a Sinda who shunned the Noldor and the Sun, dwelt in deep shadow after paying Thingol with the black sword Anglachel for leave to keep the forest. In FA 400 or thereabouts, Aredhel Ar-Feiniel, Turgon's sister, strayed from Gondolin into its gloom; Eöl ensnared her with enchantment and took her to wife. Their son Maeglin was born in the forest's heart, learning his father's smith-craft and his mother's proud silence. For eighty years they dwelt there until Aredhel, yearning for Gondolin, fled with Maeglin while Eöl was abroad. He pursued them to the Hidden City's gates, where Turgon gave him choice: remain or die. Eöl chose death, hurling a poisoned javelin at his son — but Aredhel stepped between and perished. Eöl was cast from the cliff Caragdûr, cursing Maeglin to the same end. The forest stood emptied at his fall, and drowned with all Beleriand beneath the waves at the War of Wrath.
+
+**Eöl**, **Aredhel**, **Maeglin**, **Turgon**.
