@@ -1029,3 +1029,14 @@ The Paths of the Dead I dared to walk through,
 The only Dwarf to sail West when the journey was through.
 
 *Gimli*
+
+### Riddle 95
+
+The King's own son of Rohan, I rode at his right hand,
+Second Marshal of the Mark, the shield of the western land.
+At the Fords of Isen the shield-wall broke, the crossing ran with red;
+All has gone evilly since I fell — so the bitter tidings said.
+No child was left the old King; his sister's son was heir;
+And when the grey King fell at last, my cousin took my father's chair.
+
+*Théodred*
