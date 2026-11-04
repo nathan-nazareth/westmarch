@@ -1075,3 +1075,14 @@ She stood at the stern as the shores faded from sight,
 The last Queen of Cats, lost to the cold starlight.
 
 *Berúthiel*
+
+### Riddle 99
+
+Brother to the Greycloak, I chose the western sea,
+And built the white havens where the swan-ships be.
+My people wove the hulls that Fëanor stole by force,
+And the first Kinslaying stained my pearl-white course.
+My daughter wed the third son of Finarfin's line —
+The Golden Wood's Lady carries blood of mine.
+
+*Olwë*
