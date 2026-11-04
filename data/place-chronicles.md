@@ -752,3 +752,16 @@ Lothlórien — the Land of Blossom, born in the First Age when Sindar fleeing B
 Minas Ithil, Tower of the Rising Moon, rose white on the Ephel Dúath as sister to Minas Anor, founded by Isildur and Anárion to watch the passes into Mordor. A palantír slept in its highest chamber; for a thousand years its light kept shadows honest. The Great Plague of 1636 thinned Gondor's guard. The Witch-king of Angmar returned from the North and laid siege in 2000; two years later the gates fell, the palantír passed to Barad-dûr, and the city became Minas Morgul, Tower of Black Sorcery. Its walls wept corpse-light; gardens bloomed night-poisons. Eärnur, last King of Gondor, rode to its gate in 2050 and was never seen; the Stewards began their rule. From this fastness the Nine marshalled the host that broke the Rammas Echor, and beneath its arch Frodo and Sam felt the Ring's summons. When the Dark Tower fell, King Elessar burned the valley and forbade it for seven years; no stone was left, and the poisoned light went out forever.
 
 ---
+
+## The Grey Mountains (Ered Mithrin)
+
+*2026-11-04T14:34:21Z*
+
+Ered Mithrin — the Grey Mountains, the cold northern range that birthed the Longbeards and kept them through ages. Durin's folk first delved here in the Years of the Trees, hewing halls beneath the snow-peaks before Khazad-dûm was founded; Scatha the Worm lay on the dwarf-hoard of Fram son of Frumgar, and the spear-point that killed him started the feud that still burns. Dáin I and his second son Frór fell at their hall doors to cold-drakes in TA 2589, and the remnant fled east — Thrór to Erebor, Grór to the Iron Hills — leaving the range to dragons and orcs. **Thrór** carried the memory of these halls to the Lonely Mountain; **Grór** founded the Iron Hills' great realm; **Dáin I** died defending the doors his fathers built; **Fram** won the hoard but earned the worm's curse. The mountains stand grey and empty still, their forges cold, their caves watched by things older than the Dwarves — a range where the Longbeards learned their craft and left it behind.
+
+
+## Isengard
+
+*2026-11-04T17:15:13Z*
+
+Isengard — the Ring of Isengard, the northern gate of Gondor, raised in the Second Age with the black tower of Orthanc and a seeing-stone in the summit. A road ran south to the Mark, and all the West's trade went that way: waggons of pipe-weed from the Shire coming south, ruffians riding out toward the Shire, the blight creeping up the new-made roads. Uglúk's company marched two hobbits toward the tower as prisoners; Mauhúr followed but was cut down at the eaves of Fangorn. They escaped and came to Isengard alone, finding two barrels of Saruman's own leaf in the stores and smoking it in the ruin of the gates that had paid for it. Then the Entmoot of Fangorn broke the valley: the flood drowned the pits, the Ring of walls fell, Orthanc alone standing. Once, while the Company lay in the ruins, Peregrin Took stole to the Orthanc-stone and looked in, and Sauron's gaze was wrenched from the peril to a fool in a tower. The valley was given to the Ents, the tower to the King's keeping, and the road south still runs.

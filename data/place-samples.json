@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-04T13:30:00Z",
+  "lastRun": "2026-11-04T17:15:13Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1633,6 +1633,49 @@
       "cycle": 2,
       "entryNumber": 102,
       "note": "Second-cycle portrait of Minas Morgul — distinct from the 2026-10-28T15:03:00Z entry (which ran founding by Isildur/Anárion → palantír → plague → Witch-king siege 2000-2002 → rename → corpse-light → Eärnur → Pelennor host → Frodo/Sam → King Elessar burns it). This one treats the city as Minas Ithil, Tower of the Rising Moon, sister to Minas Anor, its palantír answering Orthanc and Annúminas for a thousand years; the Great Plague of 1636 thinning the guard; the Witch-king returning from Angmar to besiege it in 2000, taking it in 2002, capturing the palantír for Barad-dûr, and renaming it Tower of Black Sorcery with corpse-light and night-poison gardens; Eärnur riding to its gate in 2050 and vanishing, ending the kings; the Nine marshalling the host that broke the Rammas Echor; Frodo and Sam feeling the Ring's summons beneath its arch; King Elessar burning the valley and forbidding it for seven years, no stone left and the poisoned light gone forever. Notables: Witch-king of Angmar, Eärnur, Isildur, Anárion, Gorbag, Frodo, Sam. Books-only canon (LOTR, Appendices, Silmarillion)."
+    },
+    {
+      "date": "2026-11-04T14:34:21Z",
+      "place": "grey-mountains",
+      "cycle": 2,
+      "entryNumber": 104,
+      "notables": [
+        "Scatha",
+        "Dáin I",
+        "Frór",
+        "Thrór",
+        "Grór",
+        "Fram"
+      ],
+      "notablesNote": "Notables from roster: Scatha(78.4). Dáin I, Frór, Thrór, Grór, Fram from deep lore — not in roster as separate fighters.",
+      "mentioned": [
+        "Thrór",
+        "Grór",
+        "Dáin I",
+        "Fram"
+      ],
+      "note": "Second-cycle portrait of the Grey Mountains — distinct from the 2026-11-02 entry (Scatha → Dáin I/Thrór/Grór flight → Durin VII). Books-only canon (Hobbit, LOTR Appendices, Silmarillion)."
+    },
+    {
+      "date": "2026-11-04T17:15:13Z",
+      "place": "isengard",
+      "cycle": 2,
+      "entryNumber": 105,
+      "notables": [
+        "Saruman",
+        "Uglúk",
+        "Mauhúr"
+      ],
+      "notablesNote": "Notables from roster: Saruman, Uglúk, Mauhúr (faction Isengard). Treebeard leads the Entmoot; Peregrin Took not filed under Isengard.",
+      "mentioned": [
+        "Saruman",
+        "Uglúk",
+        "Mauhúr",
+        "Peregrin Took",
+        "Treebeard",
+        "Sauron"
+      ],
+      "note": "Second-cycle portrait of Isengard — distinct from the 2026-11-02 entry (which ran founding → wardenship TA 2759 → forge of war → Uruk-hai → Ents' flood → Saruman cast down by Gandalf → Gríma died at foot → valley to Ents → palantír returned to White Tower). This second cycle treats Isengard as the northern gate and road south: the trade of pipe-weed waggons from the Shire, Saruman's ruffians and the blight creeping into the Shire, Uglúk's company bearing two hobbits as prisoners and Mauhúr's relief cut down at the eaves of Fangorn, the Entmoot flood drowning the pits and breaking the Ring of walls, Merry and Pippin finding Saruman's own leaf in the wreckage, Pippin's Peril in the Orthanc-stone diverting Sauron's gaze, and the valley given to the Ents as a garden with Orthanc to the King's keeping. Books-only canon (Hobbit, LOTR, Appendices, Silmarillion)."
     }
   ],
   "notes": {
@@ -1652,7 +1695,8 @@
     "amon-hen": "The Hill of Sight on Anduin's western bank above the Rauros falls, facing Amon Lhaw; the kings of Gondor crowned it with a carved Seat of Seeing. Frodo climbed it alone as the Fellowship broke apart and chose to go on by himself; below, Boromir fell defending the younger hobbits and was given to the river over the falls. The Seat has stood unused since. Notables filed here: none — the Fellowship members file under the Fellowship and Boromir's opponents under their own factions.",
     "bree": "The chief village of the Bree-land, half-timbered stone houses on Bree-hill where the Great East Road meets the North Road to Arnor — the last town of Men before the wild, and the birthplace of the Shire: in TA 1601 Marcho and Blanco led their folk west from Bree to found it. The Prancing Pony has seen every age, from Gandalf's forgotten letter to the Rangers of the North driving off the Black Riders' servants, and afterwards the King left pipe-weed and his own tobacco as tribute. Notables filed here: Barliman Butterbur, Bill Ferny, Harry Goatleaf, Bill the Pony.",
     "beleriand": "The drowned west of Middle-earth — the whole country of the First Age, where the Noldor returned under Fingolfin and Fëanor to find it empty of light and raised their realms: Doriath behind the Girdle of Melian, Nargothrond in the Narog's caves, Gondolin hidden in the Encircling Mountains, the Falas of Círdan, and Hithlum of the House of Hador. Men of the Three Houses of the Edain came later and were granted lands. Beren and Lúthien won a Silmaril from Morgoth's crown; the Nirnaeth Arnoediad broke the siege and left the north a thrall-land. The War of Wrath shattered Thangorodrim and drowned the land entire — kingdoms, caves, cities, and the bones of six wars — beneath the waves. Only the western slopes of Ered Luin remain above water, and the Grey Havens stand on what was Beleriand's coast. Notables filed here: none — the peoples file under their own realms and houses.",
-    "harad": "Harad — the South, called Southrons by the West. First-cycle portrait (2026-10-30) ran geography (Near/Far Harad, Harnen) → Herumor & Fuinur (Black Númenóreans who took thrones) → Sam's oliphaunt rhyme in Ithilien → Pelennor (Legolas downs tower-bearing mûmak) → peace with Elessar. Second-cycle (2026-11-04) treats Harad as the land whose wars were all fought abroad: Black Númenórean lordship in the Second Age (Herumor/Fuinur), host at Minas Tirith, Pelennor break, Ithilien ambush (Mablung, Damrod), Halbarad's death by Southron spear, and the South's own land never entered or burned. Peace by embassies; no Harad chronicle survives in the West's books."
+    "harad": "Harad — the South, called Southrons by the West. First-cycle portrait (2026-10-30) ran geography (Near/Far Harad, Harnen) → Herumor & Fuinur (Black Númenóreans who took thrones) → Sam's oliphaunt rhyme in Ithilien → Pelennor (Legolas downs tower-bearing mûmak) → peace with Elessar. Second-cycle (2026-11-04) treats Harad as the land whose wars were all fought abroad: Black Númenórean lordship in the Second Age (Herumor/Fuinur), host at Minas Tirith, Pelennor break, Ithilien ambush (Mablung, Damrod), Halbarad's death by Southron spear, and the South's own land never entered or burned. Peace by embassies; no Harad chronicle survives in the West's books.",
+    "isengard": "Second-cycle portrait focuses on the gate and road: the northern gate of Gondor, the road south to the Mark, the pipe-weed trade from the Shire, Saruman's ruffians and the blight creeping into the Shire, Uglúk's company bearing two hobbits as prisoners, Mauhúr's relief cut down at Fangorn, the Entmoot's flood breaking the Ring of walls, Merry and Pippin finding Saruman's pipe-weed in the ruins, Pippin's Peril in the Orthanc-stone diverting Sauron's gaze, and the valley given to the Ents with Orthanc to the King's keeping. Distinct from the 2026-11-02 cycle-1 entry (which ran founding → wardenship → forge → flood → Saruman's fall → palantír to White Tower)."
   },
-  "total": 79
+  "total": 105
 }
