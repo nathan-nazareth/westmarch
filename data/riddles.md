@@ -1163,3 +1163,36 @@ I bade them be dragged to dark holes full of snakes, never again to see the day,
 Till a sword flashed in its own light and drove through my belly — my folk fled away.
 
 *Great Goblin*
+
+### Riddle 107
+
+I wore a crown of gold and bore the Golden's name,
+I brought the Deceiver home in chains — then let him speak.
+He whispered of a deathless land beyond the western main,
+And I, the mightiest king of Men, grew proud and fell, not meek.
+I sailed my armada against the Gods' own shore,
+Till the sea swallowed all — my realm exists no more.
+
+*Ar-Pharazôn*
+
+### Riddle 108
+
+In gardens where the moon-dreamed fountain flows,
+I mend the hurts that no blade's edge bestows.
+The weary find their sleep beneath my hand,
+No grief too deep for my quiet land.
+My lord walks dreams, but I bind the fray —
+The Gentle heals what the night makes stay.
+
+*Estë*
+
+### Riddle 109
+
+I fished the Great River where the Gladden Fields lie,
+And a great fish drew me down with no help and no cry.
+In the river-bed mud a fair gold thing I spied;
+I washed off the mud, and my heart swelled with pride.
+My dearest friend pleaded — "‘Tis my birthday!" he said;
+He strangled me there, and he left me for dead.
+
+*Déagol*
