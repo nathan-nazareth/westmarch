@@ -8,7 +8,7 @@ A curate's selection of the duels of the hour, gathered into chapters.
 
 *Editor's introduction:*
 
-The war-history turns to the hour when Varda's handmaid met the Dwarf who walked through Bag End's round door first. Ilmarë, whose name the Elder Days kept beside Eönwë's, against Dwalin, who lived three hundred forty years and fought at Five Armies — starlight against deep-earth iron. It mattered because the Maia's mind, tempered in the Queen of Stars' own light, read the axe-stroke before it fell. What it revealed: the oldest Dwarf's strength could not reach a will forged before the Sun.
+The war-history turns to the hour when Varda's handmaid met the Dwarf who first walked through Bag End's door. Ilmarë, whose name the Elder Days kept beside Eönwë's, against Dwalin, who lived three hundred forty years and fought at Five Armies — starlight against deep-earth iron. It mattered because the Maia's mind, tempered in Varda's light, read the axe-stroke before it fell. What it revealed: the oldest Dwarf's strength could not reach a will forged before the Sun.
 
 ---
 
