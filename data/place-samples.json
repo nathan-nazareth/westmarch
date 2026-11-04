@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-04T19:35:38Z",
+  "lastRun": "2026-11-04T20:41:25Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1708,6 +1708,23 @@
         "Húrin"
       ],
       "note": "Second-cycle portrait of Amon Rûdh — distinct from the 2026-11-01T11:30:00Z entry (which ran Túrin's band -> Mîm's ransom -> Beleg -> betrayal -> orcs -> Húrin slays Mîm -> sea takes it). This second cycle treats the hill as the ancient home of the petty-dwarves from the Years of the Trees: their hewing of the halls, their withdrawal from Dorthonion, their long watching of the wars of Beleriand, the seregon that crowns it, the House of Ransom as a brief interruption, Húrin's slaying of Mîm in Nargothrond, and the sea taking the hill at the War of Wrath. Notables: none filed directly. Books-only canon (Silmarillion, Children of Húrin, Unfinished Tales)."
+    },
+    {
+      "date": "2026-11-04T20:41:25Z",
+      "place": "iron-hills",
+      "cycle": 2,
+      "entryNumber": 108,
+      "notables": [
+        "Grór"
+      ],
+      "notablesNote": "Grór is the only roster fighter whose faction joins the Iron Hills; Dáin Ironfoot and Náin file under Erebor, Brand under Dale, Thorin Oakenshield under Erebor",
+      "mentioned": [
+        "Grór",
+        "Dáin Ironfoot",
+        "Thorin Oakenshield",
+        "Brand of Dale"
+      ],
+      "note": "Second-cycle portrait of the Iron Hills — distinct from the 2026-11-01T16:36:21Z entry (which ran founding TA 2589 -> Longbeard smithies -> Smaug burns Erebor -> Dáin Ironfoot marches 2941 -> takes both crowns -> Dáin falls at Erebor's gate aged 252). This second cycle treats the hills as the eastern branch of Durin's folk and the long watch: the split after Dáin I's death (Grór east, Thrór west), the two kingdoms and the lesser outlasting the greater, the Iron Hills unbroken while the Mountain burned, and their host answering every later call — Thorin Oakenshield and the Battle of Five Armies, then Brand of Dale and Dáin Ironfoot falling together at the gate in the War of the Ring. Notables: Grór only. Books-only canon (Hobbit, LOTR Appendices)."
     }
   ],
   "notes": {
@@ -1730,7 +1747,8 @@
     "harad": "Harad — the South, called Southrons by the West. First-cycle portrait (2026-10-30) ran geography (Near/Far Harad, Harnen) → Herumor & Fuinur (Black Númenóreans who took thrones) → Sam's oliphaunt rhyme in Ithilien → Pelennor (Legolas downs tower-bearing mûmak) → peace with Elessar. Second-cycle (2026-11-04) treats Harad as the land whose wars were all fought abroad: Black Númenórean lordship in the Second Age (Herumor/Fuinur), host at Minas Tirith, Pelennor break, Ithilien ambush (Mablung, Damrod), Halbarad's death by Southron spear, and the South's own land never entered or burned. Peace by embassies; no Harad chronicle survives in the West's books.",
     "isengard": "Second-cycle portrait focuses on the gate and road: the northern gate of Gondor, the road south to the Mark, the pipe-weed trade from the Shire, Saruman's ruffians and the blight creeping into the Shire, Uglúk's company bearing two hobbits as prisoners, Mauhúr's relief cut down at Fangorn, the Entmoot's flood breaking the Ring of walls, Merry and Pippin finding Saruman's pipe-weed in the ruins, Pippin's Peril in the Orthanc-stone diverting Sauron's gaze, and the valley given to the Ents with Orthanc to the King's keeping. Distinct from the 2026-11-02 cycle-1 entry (which ran founding → wardenship → forge → flood → Saruman's fall → palantír to White Tower).",
     "pelennor": "Second-cycle portrait focuses on the field as farmland lost and regained: the standing crops trampled by the Morgul host, Grond at the City's gate, Forlong the Fat's death in the sortie, Halbarad falling with Arwen's banner, Ghân-buri-Ghân's hidden paths, the Mounds of Mundburg raised with a verse for each people and a stone for each king, the Field of Cormallen muster and the Halflings' praise after the Ring's unmaking, and the plough returning. Distinct from the 2026-11-01 cycle-1 entry (which ran the battle itself: host's arrival → dawn charge → the Witch-king's end → black sails → Aragorn → the mounds).",
-    "amon-rudh": "Second-cycle portrait treats the hill as the ancient home of the petty-dwarves (Bar-en-Nibin-noeg) from the Years of the Trees, their withdrawal from Dorthonion, the seregon that blooms blood-red on its crown, the brief House of Ransom under Túrin, Mîm's betrayal and death at Húrin's hand in Nargothrond, and the hill's drowning with Beleriand at the War of Wrath. Distinct from the 2026-11-01 cycle-1 entry focused on the outlaw band and betrayal."
+    "amon-rudh": "Second-cycle portrait treats the hill as the ancient home of the petty-dwarves (Bar-en-Nibin-noeg) from the Years of the Trees, their withdrawal from Dorthonion, the seregon that blooms blood-red on its crown, the brief House of Ransom under Túrin, Mîm's betrayal and death at Húrin's hand in Nargothrond, and the hill's drowning with Beleriand at the War of Wrath. Distinct from the 2026-11-01 cycle-1 entry focused on the outlaw band and betrayal.",
+    "iron-hills": "Second-cycle portrait treats the Iron Hills as the eastern branch of Durin's folk: the split after Dáin I's death when Grór led his people east to the iron-rich hills while Thrór went back to Erebor; the two kingdoms, the lesser outlasting the greater; the hills standing unbroken while Smaug burned the Mountain; Dáin Ironfoot marching south in TA 2941 to find Thorin Oakenshield dead and take both crowns; and the same host at Erebor in the War of the Ring, where Brand of Dale and Dáin fell together — the forges enduring into the Fourth Age. Distinct from the 2026-11-01 cycle-1 entry (founding -> smithies -> Smaug -> 2941 march -> crowns -> Dáin's death at the gate)."
   },
-  "total": 107
+  "total": 108
 }
