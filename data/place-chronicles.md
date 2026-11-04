@@ -642,45 +642,9 @@ Mirkwood — Greenwood the Great once, and after the Necromancer came, a country
 
 Mirkwood — Greenwood the Great once, and after the Necromancer came, a country of three. In the north the Woodland Realm, where Oropher led the Silvan folk out of Doriath's ruin and east from Lindon into Greenwood to make a kingdom in the trees; his son Thranduil rebuilt it after the Last Alliance and held it three thousand years while the shadow crept inward from the south. In the middle country the Beornings kept the Carrock on Anduin, where Beorn the Skin-changer had his hall, and the Woodmen dwelt along the skirts, nursing the sick and feeding wayfarers. Deeper in, the wood was dark and spider-hung, and Dol Guldur sat on its heart. The Fellowship passed along its southern fringe with Legolas among them, and the Woodmen of the eaves watched their boats pass. Southward the wolves of Isengard haunted the road, and the Woodmen of the west kept watch against the wargs. When Sauron fell, Celeborn's host razed the hill of the Necromancer, shadow drained out, and the wood was named again Eryn Lasgalen, the Wood of Greenleaves.
 
-**Oropher**, **Thranduil**, **Beorn**, **Legolas**.
+## Thangorodrim
+*2026-11-04T03:30:00Z*
 
-## Gondolin
+The three peaks were not raised by any king's hand but piled by the Enemy himself — slag and ash heaped century upon century above the iron gates of Angband until they scraped the clouds, a crown of waste visible from Himring to the coast. Their furnaces never cooled; the smoke from their cones was Morgoth's forge-breath, and by night their crests glowed with the Silmarils in his iron crown, burning like malevolent stars. From caves in their flanks **Gothmog** led the Balrog-host to the Nirnaeth Arnoediad, and **Glaurung** first uncoiled on their blackened slopes. **Maedhros** hung by his right hand from a precipice for forty years until **Fingon**, on **Thorondor**'s wings, climbed the sheer face and severed the binding wrist. In the War of Wrath **Ancalagon** the Black fell from the sky upon them, shattering the towers and drowning the ruin beneath the sea. Where three mountains stood, a broken heave of slag now lies under grey water, the iron crown lost. The peaks that pierced the sky are gone; only the deep remembers their weight.
 
-*2026-11-03T19:30:00Z*
-
-Founded in the First Age's second century by **Turgon**, guided by Ulmo's vision, Gondolin the Hidden City lay encircled by the Encircling Mountains, accessible only through the Dry River's tunnel and the Orfalch Echor's guarded gate. For nearly four hundred years it stood as the Noldor's last secret citadel, its white walls and fountains untouched by Morgoth's shadow — seven houses with their lords and livery. The doom of the Noldor found it through **Maeglin**, Turgon's sister-son, who betrayed the city's way to the Dark Lord for desire of Idril. In the Fall, balrogs and dragons stormed the gates; **Ecthelion** of the Fountain slew Gothmog at the cost of his own life, and **Glorfindel** of the Golden Flower fell with a balrog from the cliff's edge. Tuor and Idril led the remnant through Cirith Thoronath to the Havens of Sirion, whence Eärendil would sail to Valinor and win the War of Wrath. The city's white walls burned and were drowned with Beleriand, but its memory shaped Rivendell and Lothlórien, and the echo of its seven gates lasted through the Ages.
-
-**Turgon**, **Maeglin**, **Ecthelion**, **Glorfindel**.
-
-## Hobbiton
-
-*2026-11-03T20:30:00Z*
-
-Hobbiton — the Westfarthing village on the Hill, where Bag End's smial was cut into the slope and Bagshot Row ran below its round green door. Granted with the Shire in TA 1601, when Marcho and Blanco crossed the Baranduin with the king's leave, its houses were dug into the hillside as smials. The Gaffer, Hamfast Gamgee, kept Bag End's garden for forty years and led the neighbourhood in roots and potatoes; his son Samwise Gamgee took the garden and the house and married Rosie Cotton. Frodo Baggins served as Deputy Mayor. Then came the Scouring: the Old Grange knocked flat, the Old Mill torn down for a red-brick one, the Party Tree lopped and dead, Bagshot Row a sand quarry. Sam set the silver nut in the Party Field where the tree had stood, and a mallorn grew. In the Fourth Age Sam was Master Samwise the Mayor; his daughter Elanor received the Red Book, and the King gave the Shire the Westmarch. Each April the folk of the Hill kept holiday and danced in the Party Field.
-
-**Hamfast Gamgee**, **Samwise Gamgee**, **Rosie Cotton**, **Frodo Baggins**.
-
-## Osgiliath
-
-*2026-11-03T22:30:00Z*
-
-Osgiliath — the Star-fortress, Gondor's first capital, built by Isildur and Anárion on both banks of the Anduin in the Second Age. Cirithastor, the first Steward, raised the Dome of Stars in SA 3429 to hold the Stone of Elendil, the realm's master seeing-stone. The city straddled the river, wards linked by the Great Bridge and a lesser bridge, with the King's House and the Court of the Kings on the eastern shore. The Kin-strife shattered it: Castamir the Usurper seized the city, the Dome of Stars was broken, and the master palantír fell into Anduin; Eldacar returned with the Northmen and Castamir fell at the Crossings of Erui. After the seat of the Kings moved to Minas Anor in TA 1636, Osgiliath became a border market and garrison; Uruk-hai occupied the ruin in 2475. In the War of the Ring Faramir held the rearguard at the ford, struck down by a Black Captain's dart while Denethor II shut the City gates. The King relaid the bridges, the city of stars rose from its ashes, and Faramir became its Prince.
-
-**Anárion**, **Cirithastor**, **Faramir**, **Denethor II**.
-
-## The West-gate of Moria
-
-*2026-11-04T00:47:56Z*
-
-Durin's Doors — the West-gate of Moria, cut into the cliff above the black lake in the country later called Hollin. **Narvi** the Dwarf made them; **Celebrimbor** of Eregion drew their signs in ithildin, starmoon-metal that wakes only to starlight and moonlight. The riddle was written plain for every reader: speak, friend, and enter. It asked for no secret password but gave one, so the gate stood open to any who meant the word. It was the free gate of the great friendship of Eregion and Moria; when Sauron destroyed Eregion in 1697 the door fell shut, and the word passed out of the world's memory. On the night of 13 January 3019 **Gandalf** failed at it for hours, until **Merry** asked what the words meant and the answer lay on the door all along. 'Mellon,' he said, and the doors swung wide — only for the Watcher in the Water to slam them to and tear the hinges from the stone. They stand yet by the black lake, and the Watcher is not said ever to have left.
-
-**Narvi**, **Celebrimbor**, **Gandalf**, **Merry**.
-
-
-## Moria (Khazad-dûm)
-
-*2026-11-04T02:48:34Z*
-
-Khazad-dûm — the Dwarves' own name for their great city; Moria was the Elves' word for it, given without love, and it is the name the Wise know. **Durin the Deathless**, eldest of the Seven Fathers, woke at Mount Gundabad and walked south to the Mirrormere, where a crown of stars stood about his reflection in the water — the seven stars on his door. He raised halls beyond reckoning, its mithril the wonder of the world, the trade road running south to Eregion's elven-smiths. Then the delvers went too deep and **Durin's Bane** rose out of the pit; Durin's people fled in TA 1981, orcs, a pale cave-troll and the Watcher in the Water kept the halls after. **Thrór** came to the East-gate alone and was beheaded there by **Azog**; the war his death began was settled in blood at Azanulbizar. A colony of Durin's folk returned and held the mansions five years, leaving a book that ends mid-word. Latest tales say a seventh Durin led his folk back at last, and the halls rang again.
-
-**Durin the Deathless**, **Durin's Bane**, **Thrór**, **Azog**.
+**Notables:** **Morgoth**, **Gothmog**, **Ancalagon**, **Fingon**
