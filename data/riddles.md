@@ -1086,3 +1086,14 @@ My daughter wed the third son of Finarfin's line —
 The Golden Wood's Lady carries blood of mine.
 
 *Olwë*
+
+### Riddle 100
+
+Two of us were clad in the blue of the sea,
+And I with my friend went East, where the West knew nought of me.
+"Afar," they say, is the root of my name — and afar I did stray,
+Past Numenor's bounds, where the Shadow held sway.
+Sent to win men's hearts, we were told not to match power with might,
+And if I founded a faith there, it outlived his day and night.
+
+*Pallando*
