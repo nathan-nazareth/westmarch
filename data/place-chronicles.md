@@ -675,3 +675,12 @@ Osgiliath — the Star-fortress, Gondor's first capital, built by Isildur and An
 Durin's Doors — the West-gate of Moria, cut into the cliff above the black lake in the country later called Hollin. **Narvi** the Dwarf made them; **Celebrimbor** of Eregion drew their signs in ithildin, starmoon-metal that wakes only to starlight and moonlight. The riddle was written plain for every reader: speak, friend, and enter. It asked for no secret password but gave one, so the gate stood open to any who meant the word. It was the free gate of the great friendship of Eregion and Moria; when Sauron destroyed Eregion in 1697 the door fell shut, and the word passed out of the world's memory. On the night of 13 January 3019 **Gandalf** failed at it for hours, until **Merry** asked what the words meant and the answer lay on the door all along. 'Mellon,' he said, and the doors swung wide — only for the Watcher in the Water to slam them to and tear the hinges from the stone. They stand yet by the black lake, and the Watcher is not said ever to have left.
 
 **Narvi**, **Celebrimbor**, **Gandalf**, **Merry**.
+
+
+## Moria (Khazad-dûm)
+
+*2026-11-04T02:48:34Z*
+
+Khazad-dûm — the Dwarves' own name for their great city; Moria was the Elves' word for it, given without love, and it is the name the Wise know. **Durin the Deathless**, eldest of the Seven Fathers, woke at Mount Gundabad and walked south to the Mirrormere, where a crown of stars stood about his reflection in the water — the seven stars on his door. He raised halls beyond reckoning, its mithril the wonder of the world, the trade road running south to Eregion's elven-smiths. Then the delvers went too deep and **Durin's Bane** rose out of the pit; Durin's people fled in TA 1981, orcs, a pale cave-troll and the Watcher in the Water kept the halls after. **Thrór** came to the East-gate alone and was beheaded there by **Azog**; the war his death began was settled in blood at Azanulbizar. A colony of Durin's folk returned and held the mansions five years, leaving a book that ends mid-word. Latest tales say a seventh Durin led his folk back at last, and the halls rang again.
+
+**Durin the Deathless**, **Durin's Bane**, **Thrór**, **Azog**.
