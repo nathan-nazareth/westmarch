@@ -987,3 +987,14 @@ Before the White City's walls I fell, with the standard at my breast;
 It flew at last upon the wind, but I was laid to rest.
 
 *Halbarad*
+
+### Riddle 91
+
+Out of the North I flew with fire, and a dale of bells I burned entire;
+The stone-delvers I drove from their deep, and I lay on their gold in age-long sleep;
+My armour grew from the hoard I pressed: coin and gem in a golden breast;
+But one bare patch, as an old thrush heard, lay soft beneath my wing, unstirred;
+A bowman loosed his father's black dart, and it found the bare place over my heart;
+In ruin I fell on the lake-town's night, and quenched in the deep my burning light.
+
+*Smaug*
