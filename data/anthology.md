@@ -28,7 +28,7 @@ The war-history records kin against kin: Finarfin, third son of Finwë, wisest o
 
 *Editor's introduction:*
 
-The war-history sets the Iron Hills' king against a captain of Minas Morgul. Náin, Gror's son, died at Azanulbizar crying Azog's name, his mattock splintered; Gorbag lost the mithril-coat quarrel to Shagrat's knife. It mattered that the Dwarf led every measure of craft and mind, yet the orc fought at ninety-seven parts in a hundred to Náin's eighty — ⚡65.1 to ⚡63.8. What it revealed: the long years are a weapon, and Moria's gate keeps its grudge.
+The war-history sets the Iron Hills' king against a captain of Minas Morgul. Náin, Grór's son, died at Azanulbizar crying Azog's name, his mattock splintered; Gorbag lost the mithril-coat quarrel to Shagrat's knife. It mattered that the Dwarf led every measure of craft and mind, yet the orc fought at ninety-seven parts in a hundred to Náin's eighty — ⚡65.1 to ⚡63.8. What it revealed: the long years are a weapon, and Moria's gate keeps its grudge.
 
 ---
 
