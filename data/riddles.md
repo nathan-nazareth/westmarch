@@ -1119,3 +1119,14 @@ My son became the Mariner who bears a star on high —
 Alone of mortal kind, I sailed where death cannot die.
 
 *Tuor*
+
+### Riddle 103
+
+Son of Galdor, I held the rearguard where the Unnumbered Tears were shed,
+By Morgoth chained to Thangorodrim's stone, twenty-eight years I bled.
+A doom he spoke on all my kin — son, daughter, wife, and name,
+My son slew the Worm, my daughter died in waters wild with shame.
+The Nauglamír I bore to the King in the Thousand Caves' deep hall,
+Then cast myself into the Sea, answering the West's last call.
+
+*Húrin*
