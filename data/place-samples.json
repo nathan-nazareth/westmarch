@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-04T20:41:25Z",
+  "lastRun": "2026-11-04T22:11:41Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1725,6 +1725,23 @@
         "Brand of Dale"
       ],
       "note": "Second-cycle portrait of the Iron Hills — distinct from the 2026-11-01T16:36:21Z entry (which ran founding TA 2589 -> Longbeard smithies -> Smaug burns Erebor -> Dáin Ironfoot marches 2941 -> takes both crowns -> Dáin falls at Erebor's gate aged 252). This second cycle treats the hills as the eastern branch of Durin's folk and the long watch: the split after Dáin I's death (Grór east, Thrór west), the two kingdoms and the lesser outlasting the greater, the Iron Hills unbroken while the Mountain burned, and their host answering every later call — Thorin Oakenshield and the Battle of Five Armies, then Brand of Dale and Dáin Ironfoot falling together at the gate in the War of the Ring. Notables: Grór only. Books-only canon (Hobbit, LOTR Appendices)."
+    },
+    {
+      "date": "2026-11-04T22:11:41Z",
+      "place": "edoras",
+      "cycle": 2,
+      "entryNumber": 109,
+      "notables": [],
+      "notablesNote": "no faction joins edoras in the notables map — the Rohan faction (Théoden, Éomer, Éowyn, Helm Hammerhand, Eorl, Gríma, etc.) files under rohan; Helm Hammerhand and Wulf (Dunland) are the roster figures closest to the place, and Wulf has no place link of his own",
+      "mentioned": [
+        "Eorl the Young",
+        "Brego",
+        "Helm Hammerhand",
+        "Wulf",
+        "Théoden",
+        "Éomer"
+      ],
+      "note": "Second-cycle portrait of Edoras — distinct from the 2026-10-31T22:17:47Z cycle-1 entry (which ran founding under Eorl -> Meduseld above the town -> the Long Winter and the ninth king at the Deep -> Wormtongue's poison and Gandalf's waking -> Éowyn's cry -> Théoden's death and the eighth mound -> Meduseld ringing again). This second cycle treats Edoras as the burial-place and memory-place of the Mark: the mounds of the kings in two rows west of Meduseld's doors, simbelmynë blooming on them in every season and never wilting, the custom of keeping the dead in barrow and spoken memory rather than stone, Helm Hammerhand's mound and his frozen standing at the Hornburg, Wulf the Dunlending's seizure of the hall before him, and the two new barrows after the Pelennor (Théoden's green mound and Éomer's beside it), closing on the DEEP_PLACES line that Meduseld rang again under the third age of its own reckoning. Notables: none filed directly (the Rohan cast files under rohan). Books-only canon (LOTR Book III 'The King of the Golden Hall', Return of the King Appendices, Unfinished Tales 'The Mark' via Simbelmynë entry; no film detail)."
     }
   ],
   "notes": {
@@ -1748,7 +1765,8 @@
     "isengard": "Second-cycle portrait focuses on the gate and road: the northern gate of Gondor, the road south to the Mark, the pipe-weed trade from the Shire, Saruman's ruffians and the blight creeping into the Shire, Uglúk's company bearing two hobbits as prisoners, Mauhúr's relief cut down at Fangorn, the Entmoot's flood breaking the Ring of walls, Merry and Pippin finding Saruman's pipe-weed in the ruins, Pippin's Peril in the Orthanc-stone diverting Sauron's gaze, and the valley given to the Ents with Orthanc to the King's keeping. Distinct from the 2026-11-02 cycle-1 entry (which ran founding → wardenship → forge → flood → Saruman's fall → palantír to White Tower).",
     "pelennor": "Second-cycle portrait focuses on the field as farmland lost and regained: the standing crops trampled by the Morgul host, Grond at the City's gate, Forlong the Fat's death in the sortie, Halbarad falling with Arwen's banner, Ghân-buri-Ghân's hidden paths, the Mounds of Mundburg raised with a verse for each people and a stone for each king, the Field of Cormallen muster and the Halflings' praise after the Ring's unmaking, and the plough returning. Distinct from the 2026-11-01 cycle-1 entry (which ran the battle itself: host's arrival → dawn charge → the Witch-king's end → black sails → Aragorn → the mounds).",
     "amon-rudh": "Second-cycle portrait treats the hill as the ancient home of the petty-dwarves (Bar-en-Nibin-noeg) from the Years of the Trees, their withdrawal from Dorthonion, the seregon that blooms blood-red on its crown, the brief House of Ransom under Túrin, Mîm's betrayal and death at Húrin's hand in Nargothrond, and the hill's drowning with Beleriand at the War of Wrath. Distinct from the 2026-11-01 cycle-1 entry focused on the outlaw band and betrayal.",
-    "iron-hills": "Second-cycle portrait treats the Iron Hills as the eastern branch of Durin's folk: the split after Dáin I's death when Grór led his people east to the iron-rich hills while Thrór went back to Erebor; the two kingdoms, the lesser outlasting the greater; the hills standing unbroken while Smaug burned the Mountain; Dáin Ironfoot marching south in TA 2941 to find Thorin Oakenshield dead and take both crowns; and the same host at Erebor in the War of the Ring, where Brand of Dale and Dáin fell together — the forges enduring into the Fourth Age. Distinct from the 2026-11-01 cycle-1 entry (founding -> smithies -> Smaug -> 2941 march -> crowns -> Dáin's death at the gate)."
+    "iron-hills": "Second-cycle portrait treats the Iron Hills as the eastern branch of Durin's folk: the split after Dáin I's death when Grór led his people east to the iron-rich hills while Thrór went back to Erebor; the two kingdoms, the lesser outlasting the greater; the hills standing unbroken while Smaug burned the Mountain; Dáin Ironfoot marching south in TA 2941 to find Thorin Oakenshield dead and take both crowns; and the same host at Erebor in the War of the Ring, where Brand of Dale and Dáin fell together — the forges enduring into the Fourth Age. Distinct from the 2026-11-01 cycle-1 entry (founding -> smithies -> Smaug -> 2941 march -> crowns -> Dáin's death at the gate).",
+    "edoras": "Second-cycle portrait of Edoras, distinct from the 2026-10-31 cycle-1 entry (which ran founding -> Meduseld -> Long Winter -> Wormtongue -> Gandalf -> Éowyn's cry -> Théoden's death). This cycle treats Edoras as the barrow-place of the Mark: Eorl the Young taking the valley from Gondor and his son Brego raising Meduseld; the mounds of the kings laid in two rows on the western slope before the doors of Meduseld; simbelmynë blooming on them in every season and never wilting; the Rohirric custom of keeping the dead in barrow and spoken memory rather than stone; Helm Hammerhand's mound and his death frozen upright at the Hornburg in the Long Winter; Wulf the Dunlending's seizure of Edoras and the throne before him; the ninth king holding the Deep instead; and the two new barrows after the Pelennor — Théoden's green mound and Éomer's beside it — with Meduseld ringing again under the third age of its own reckoning. Notables: none filed under edoras (the Rohan faction files under rohan). Books-only canon."
   },
-  "total": 108
+  "total": 109
 }
