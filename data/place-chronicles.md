@@ -648,3 +648,11 @@ Mirkwood — Greenwood the Great once, and after the Necromancer came, a country
 The three peaks were not raised by any king's hand but piled by the Enemy himself — slag and ash heaped century upon century above the iron gates of Angband until they scraped the clouds, a crown of waste visible from Himring to the coast. Their furnaces never cooled; the smoke from their cones was Morgoth's forge-breath, and by night their crests glowed with the Silmarils in his iron crown, burning like malevolent stars. From caves in their flanks **Gothmog** led the Balrog-host to the Nirnaeth Arnoediad, and **Glaurung** first uncoiled on their blackened slopes. **Maedhros** hung by his right hand from a precipice for forty years until **Fingon**, on **Thorondor**'s wings, climbed the sheer face and severed the binding wrist. In the War of Wrath **Ancalagon** the Black fell from the sky upon them, shattering the towers and drowning the ruin beneath the sea. Where three mountains stood, a broken heave of slag now lies under grey water, the iron crown lost. The peaks that pierced the sky are gone; only the deep remembers their weight.
 
 **Notables:** **Morgoth**, **Gothmog**, **Ancalagon**, **Fingon**
+
+## Tol-in-Gaurhoth
+*2026-11-04T04:30:00Z*
+
+Tol-in-Gaurhoth — the Isle of Werewolves, set in the rushing Sirion where Finrod Felagund once raised the first tower of Minas Tirith to watch the Pass of Sirion. Sauron took it in the early First Age, corrupted its white walls into a den of shadows, and bred there the great werewolves that haunted Beleriand's borders; Draugluin the sire of their race, and Carcharoth the Red Maw, whelped in its pits. The tower's dungeons held Beren when he came for a Silmaril, and Finrod perished there defending him, slain by the wolf that guarded the door. Lúthien and Huan came at last: the hound fought and slew Draugluin, and Lúthien's enchantment stripped Sauron's mastery from the island. The Dark Lord fled in bat-shape to Taur-nu-Fuin, and the green isle stood free again for a brief while. But when the War of Wrath broke Beleriand, the Sirion's waters rose and Tol-in-Gaurhoth sank with all the west, its stones and its dark memory drowned beneath the waves.
+
+**Notables:** **Finrod Felagund**, **Sauron**, **Lúthien**, **Huan**
+

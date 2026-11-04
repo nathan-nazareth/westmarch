@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-04T03:30:00Z",
+  "lastRun": "2026-11-04T04:30:00Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1344,6 +1344,29 @@
       "cycle": 2,
       "entryNumber": 94,
       "note": "Second-cycle portrait of Thangorodrim — distinct from the 2026-11-01T16:36:21Z entry (which ran Maedhros hanging -> Ancalagon's fall -> towers shattered): treats the towers as the Enemy's own making, their forges never cooling, the Silmarils glowing in Morgoth's crown, Gothmog and Glaurung issuing from their flanks, Maedhros's rescue, and Ancalagon's fall drowning the ruin under the sea. Notables: Morgoth, Gothmog, Ancalagon, Fingon. Books-only canon (Silmarillion)."
+    },
+    {
+      "date": "2026-11-04T04:30:00Z",
+      "place": "tol-in-gaurhoth",
+      "notables": [
+        "Morgoth",
+        "Sauron",
+        "Gothmog",
+        "Glaurung",
+        "Ancalagon",
+        "Fire-drake of Gondolin",
+        "Carcharoth",
+        "Draugluin"
+      ],
+      "mentioned": [
+        "Finrod Felagund",
+        "Sauron",
+        "Lúthien",
+        "Huan"
+      ],
+      "cycle": 2,
+      "entryNumber": 95,
+      "note": "Second-cycle portrait of Tol-in-Gaurhoth (Isle of Werewolves) - distinct from any prior cycle-1 entry. Treats the island as Finrod's first Minas Tirith, Sauron's corruption into a werewolf den, the great wolves Draugluin and Carcharoth bred there, Beren's imprisonment and Finrod's death defending him, Luthien and Huan's overthrow of Sauron, and the island's drowning with Beleriand. Notables: Finrod Felagund, Sauron, Luthien, Huan. Books-only canon (Silmarillion)."
     }
   ],
   "notes": {
