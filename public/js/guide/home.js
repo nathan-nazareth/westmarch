@@ -6,20 +6,21 @@ import { $, content, esc, setTitle, getJson, failed, errorPanel, saveHub } from 
 const SPECIES_CATS = [
   ["Powers, Maiar & spirits", ["Vala", "Maia", "Spirit"]],
   ["Elves & the Half-elven", ["Elf", "Halfelf", "HalfMaia"]],
-  ["Men & Women", ["Man", "Woman", "Dunedan", "Numenorean", "Druedain"]],
+  ["Men & Women", ["Man", "Woman", "Dúnedan", "Númenórean", "Drúedain"]],
   ["Hobbits", ["Hobbit"]],
   ["Dwarves", ["Dwarf", "Pettydwarf"]],
   ["Orcs & goblins", ["Orc", "Uruk"]],
   ["Trolls", ["Troll", "Olog"]],
   ["Dragons", ["Dragon"]],
   ["Ents", ["Ent", "Huorn"]],
-  ["Wraiths & the undead", ["Nazgul", "Undead"]],
+  ["Wraiths & the undead", ["Nazgûl", "Undead"]],
   ["Beasts & wild things", ["Spider", "Wolf", "Warg", "Hound", "Eagle", "Creature", "Raven", "Mearas", "Pony", "Fellbeast", "Skinchanger"]],
 ];
 const normWord = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z]/g, "");
 const catOf = (species) => {
   const n = normWord(species || "");
-  for (const [cat, list] of SPECIES_CATS) if (list.includes(n)) return cat;
+  // keys carry the roster's accented spelling (Nazgûl, Dúnedan…); compare normalized
+  for (const [cat, list] of SPECIES_CATS) if (list.some((k) => normWord(k) === n)) return cat;
   return "Beasts & wild things";
 };
 
