@@ -2,6 +2,26 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (LIII)
+
+> **"Saeros (Doriath) vs Tom (the Wild Wood)"** — 2026-11-04 10:01 UTC
+
+*Editor's introduction:*
+
+The war-history pauses on a duel it cannot frame: Saeros of Doriath, who needled Túrin in the king's hall for a year and fled terror-mad to dash his head on the rocks, against Tom Bombadil, Master of wood, water, and hill, who wore the One Ring as a trinket, unmoved. It mattered: the margin was eight-tenths of a point, and the eldest of the free things takes no hurt. What it revealed: some men break on a sword-point.
+
+---
+
+## Chapter — 2026-11-04 (LII)
+
+> **"Orodreth (Nargothrond) vs Beregond (Gondor)"** — 2026-11-04 07:01 UTC
+
+*Editor's introduction:*
+
+The war-history turns on a mirror: two towers named Minas Tirith — First Age Tol Sirion, Third Age Gondor — and their wardens meet. Orodreth held the first until Sauron drove him out; Beregond held the Steward's door against Denethor and bore Faramir's bier. It mattered: the margin was six-tenths — ⚡71.5 to ⚡70.9 — three thousand Elf-years against forty mortal ones. What it revealed: the first tower's warden still grows; the second's sword-guard has passed his peak.
+
+---
+
 ## Chapter — 2026-11-04 (LI)
 
 > **"Tar-Ancalimë (Númenor) vs Great Huorn (Fangorn)"** — 2026-11-04 08:01 UTC

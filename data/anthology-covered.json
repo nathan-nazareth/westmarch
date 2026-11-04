@@ -692,6 +692,20 @@
       "timestamp": "2026-11-04 08:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-04T09:05:28.975Z"
+    },
+    {
+      "chapter": "2026-11-04 (LII)",
+      "bout": "Orodreth (Nargothrond) vs Beregond (Gondor)",
+      "timestamp": "2026-11-04 07:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-04T10:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-04 (LIII)",
+      "bout": "Saeros (Doriath) vs Tom (the Wild Wood)",
+      "timestamp": "2026-11-04 10:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-04T11:25:00.000Z"
     }
   ]
 }
