@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (XLVI)
+
+> **"Idril (Gondolin) vs Nimrodel (Lothlórien)"** — 2026-11-04 03:01 UTC
+
+*Editor's introduction:*
+
+War-history pauses at the hour the Gondolin princess met the Lórien wanderer. Idril, whose foresight carved the secret way that saved Eärendil, against Nimrodel, who would not sail while Shadow lay on the land and was lost in the White Mountains' snow. It mattered because the margin was a single tenth — 59.9 to 59.8 — and three thousand years of golden wood vigour outlasted the white flower's bright forge. What it revealed: the long watch endures where foresight falters.
+
+---
+
 ## Chapter — 2026-11-03 (XLV)
 
 > **"Ilmarë (Valinor) vs Dwalin (Erebor)"** — 2026-11-03 21:01 UTC
