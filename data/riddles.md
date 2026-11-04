@@ -976,3 +976,14 @@ The years have made me sleepy, slow, and deep —
 I dream of leaves while others wake and weep.
 
 *Leaflock*
+
+### Riddle 90
+
+Nameless the Bree-folk called my kind, grey watchers of the North;
+Thirty kin rode South with me to prove our hidden worth.
+I brought a sheath for the western flame, and a black flag, folded, kept;
+We rode the road beneath the hills where the Sleepless dead had slept.
+Before the White City's walls I fell, with the standard at my breast;
+It flew at last upon the wind, but I was laid to rest.
+
+*Halbarad*
