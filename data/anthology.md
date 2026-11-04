@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (LVIII)
+
+> **"Durin's Bane (Moria) vs Ancalagon (Angband)"** — 2026-11-04 18:01 UTC
+
+*Editor's introduction:*
+
+The war-history records the hour the Balrog of Moria met the mightiest dragon: Durin's Bane, who drove Durin's folk from Khazad-dûm and wrestled Gandalf on Zirakzigil, against Ancalagon the Black, who shattered Thangorodrim in the War of Wrath. It mattered: the dragon led every stat, yet the Balrog's four-millennia vigour prevailed — ⚡85.3 to ⚡84.4. What it revealed: fire answers fire, but the elder flame endures.
+
+---
+
 ## Chapter — 2026-11-04 (LVII)
 
 > **"Saeros (Doriath) vs Gamling (Rohan)"** — 2026-11-04 16:01 UTC
