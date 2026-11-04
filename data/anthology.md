@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (LXII)
+
+> **"Yavanna (Valinor) vs Glorfindel (Rivendell)"** — 2026-11-04 22:01 UTC
+
+*Editor's introduction:*
+
+The war-history records the hour the Queen of the Earth met the Elf who came back from death. Yavanna Kementári sang the Two Trees into leaf; Glorfindel died fighting a Balrog in Gondolin's fall and was sent back from Mandos. The Elf's blade was keener, 89 to 72, yet the Vala's years ran beyond reckoning, 98 to 80 — ⚡85 to ⚡84.8. What it revealed: the golden bough outlasts the bright blade.
+
+---
+
 ## Chapter — 2026-11-04 (LXI)
 
 > **"Thráin II (Erebor) vs Olog-hai (Black Gate)"** — 2026-11-04 15:01 UTC
