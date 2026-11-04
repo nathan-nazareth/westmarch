@@ -273,6 +273,12 @@ From Gondolin's hidden pavilion comes Idril Celebrindal, daughter of Turgon, who
 
 *Engine: Nimrodel ⚡59.9 def. Idril ⚡59.8 — "Nimrodel never led on a single stat, yet fought at 92% of full vigour against Idril's 67% — the long years carried the day (⚡59.9 to ⚡59.8), and age stood with Nimrodel (92% vigour to 67%)."*
 
+## 2026-11-04 04:01 UTC — Watcher in the Water (Moria) vs Meneldor (the North)
+
+From the black pool beneath Moria's West-gate rises the Watcher in the Water — that ancient thing Gandalf named older and fouler than Orcs, whose pale-green tentacles once took Óin of Balin's folk and would have taken Frodo but for the wizard's word (*Fellowship*, "A Journey in the Dark"). Against it from the northern eyries stoops Meneldor, mightiest of the Eagles of the First Age, who bore Beren and Lúthien from Angband's gates and carried word to Maedhros upon Thangorodrim (*Silmarillion*, "Of Beren and Lúthien"). The lake-creature's grip is iron (weapon 85) and six thousand years of waiting taught it patience; but the Eagle's mind is the keener (mental 60 to 20), his wings the swifter, and he has faced Morgoth's own fire. Talons meet tentacles above the black water; the Watcher rises, arms spread wide — but the lord of Eagles strikes from the sun's own height, and the deep water's master is driven back into its darkness.
+
+*Engine: Meneldor ⚡66.3 def. Watcher in the Water ⚡65.6 — gap 0.7*
+
 ## 2026-11-02 13:01 UTC — Oropher (Mirkwood) vs Amdír (Lothlórien)
 
 Out of the ruin of Doriath comes Oropher, lord of the Sindar, who led the Silvan folk east and made the Woodland Realm in Mirkwood — first of that name, grandfather of Legolas; his son Thranduil delved the great cave of stone doors after him. Against him comes Amdír, king of Lórien before its golden age, Malgalad in some tellings, lord of the Golden Wood before Galadriel's day. The count is the arena's closest yet: ⚡76.6 against ⚡76.7. Oropher's mind was the deeper (76 to 74) and his war-years the longer (79 to 78); the blades were all but even (79 to 80). But strength was the thing (74 to 76): the woodland charge broke upon the Lórien lord's arm, and Oropher yielded. Each kept his truer hour: both fell with two-thirds of their hosts upon Dagorlad, where the marsh swallowed the graves and candles of corpses light them still.
