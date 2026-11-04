@@ -667,3 +667,11 @@ Hobbiton — the Westfarthing village on the Hill, where Bag End's smial was cut
 Osgiliath — the Star-fortress, Gondor's first capital, built by Isildur and Anárion on both banks of the Anduin in the Second Age. Cirithastor, the first Steward, raised the Dome of Stars in SA 3429 to hold the Stone of Elendil, the realm's master seeing-stone. The city straddled the river, wards linked by the Great Bridge and a lesser bridge, with the King's House and the Court of the Kings on the eastern shore. The Kin-strife shattered it: Castamir the Usurper seized the city, the Dome of Stars was broken, and the master palantír fell into Anduin; Eldacar returned with the Northmen and Castamir fell at the Crossings of Erui. After the seat of the Kings moved to Minas Anor in TA 1636, Osgiliath became a border market and garrison; Uruk-hai occupied the ruin in 2475. In the War of the Ring Faramir held the rearguard at the ford, struck down by a Black Captain's dart while Denethor II shut the City gates. The King relaid the bridges, the city of stars rose from its ashes, and Faramir became its Prince.
 
 **Anárion**, **Cirithastor**, **Faramir**, **Denethor II**.
+
+## The West-gate of Moria
+
+*2026-11-04T00:47:56Z*
+
+Durin's Doors — the West-gate of Moria, cut into the cliff above the black lake in the country later called Hollin. **Narvi** the Dwarf made them; **Celebrimbor** of Eregion drew their signs in ithildin, starmoon-metal that wakes only to starlight and moonlight. The riddle was written plain for every reader: speak, friend, and enter. It asked for no secret password but gave one, so the gate stood open to any who meant the word. It was the free gate of the great friendship of Eregion and Moria; when Sauron destroyed Eregion in 1697 the door fell shut, and the word passed out of the world's memory. On the night of 13 January 3019 **Gandalf** failed at it for hours, until **Merry** asked what the words meant and the answer lay on the door all along. 'Mellon,' he said, and the doors swung wide — only for the Watcher in the Water to slam them to and tear the hinges from the stone. They stand yet by the black lake, and the Watcher is not said ever to have left.
+
+**Narvi**, **Celebrimbor**, **Gandalf**, **Merry**.
