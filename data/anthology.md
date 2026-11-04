@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (XLIX)
+
+> **"Turgon (Gondolin) vs Elrond (Rivendell)"** — 2026-11-04 06:01 UTC
+
+*Editor's introduction:*
+
+The war-history turns on a prophecy: from Turgon and Huor a new star would arise, and it did — Eärendil, and after him his son Elrond, founder of Rivendell, who faced his own great-grandson, the Hidden King of Gondolin. It mattered because the margin was a single point — ⚡79.5 to ⚡78.5 — and six thousand years of purpose outweighed four hundred. What it revealed: the founder of the first hidden refuge lost to the founder of the second.
+
+---
+
 ## Chapter — 2026-11-04 (XLVIII)
 
 > **"King of the Dead (Dunharrow) vs Uldor the Accursed (the Easterlings)"** — 2026-11-04 05:01 UTC
