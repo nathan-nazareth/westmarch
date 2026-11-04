@@ -1141,3 +1141,14 @@ A High King rode to me alone and smote upon my gate,
 Till the Host of Valinor tore down my halls and sealed my Master's fate.
 
 *Angband*
+
+### Riddle 105
+
+Of three envoys sent to the West's light,
+I alone of my Grey folk saw the Trees in their height.
+I barred the slayers' tongue from my gates,
+and the High Speech of the Noldor was never spoken in my halls.
+The stunted folk who forged my mail that never rusted nor grew pale,
+turned on me in my deep hall — my last sight was the star, my final veil.
+
+*Thingol*
