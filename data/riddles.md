@@ -1108,3 +1108,14 @@ But she sang the Dark Court to sleep, and she won us a second life to spend,
 And my son held Doriath, and my blood-line Westward does wend.
 
 *Beren*
+
+### Riddle 102
+
+Huor's son, by the Grey-elves fostered in caves deep and cold,
+The Lord of Waters set my feet on a hidden road.
+The White King's daughter I wed in the secret city's heart,
+And the dark passage saved us when fire played its part.
+My son became the Mariner who bears a star on high —
+Alone of mortal kind, I sailed where death cannot die.
+
+*Tuor*
