@@ -2,6 +2,26 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (LVI)
+
+> **"Amrod (Noldor) vs Imrahil (Gondor)"** — 2026-11-04 14:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets one house against another: Amrod, Fëanor's youngest, who warned the other Elves against the Oath, swore it anyway, and fell with Amras; against Imrahil, Prince of Dol Amroth, whose swan-knights rode to the Pelennor and whose line gave Elendil the Tall. It mattered: the margin was six-tenths — ⚡77.6 to ⚡77 — and three thousand years of war outweighed Gondor's steel. What it revealed: the doomed house kept its word; the enduring house won the age.
+
+---
+
+## Chapter — 2026-11-04 (LV)
+
+> **"Vána (Valinor) vs Ungoliant (Angband)"** — 2026-11-04 00:01 UTC
+
+*Editor's introduction:*
+
+The war-history records the hour the Ever-young met the Unlight: Vána, sister of Yavanna, wife of Oromë, whose steps blossom Valinor's woods, against Ungoliant, who drank the Two Trees' Light at Melkor's side, webs devouring Silmarils. It mattered: the margin was two-tenths — ⚡84.9 to ⚡84.7 — the window's closest. What it revealed: grace pierces gloom, the spider falters — Unlight drinks the light, claws that crushed Trees tear root and blossom. The Ever-young falls; Ungoliant feeds.
+
+---
+
 ## Chapter — 2026-11-04 (LIV)
 
 > **"Maedhros (Noldor) vs Glaurung (Angband)"** — 2026-11-04 12:01 UTC
@@ -99,16 +119,6 @@ War-history pauses at the hour the Gondolin princess met the Lórien wanderer. I
 *Editor's introduction:*
 
 The war-history turns to the hour when Varda's handmaid met the Dwarf who first walked through Bag End's door. Ilmarë, whose name the Elder Days kept beside Eönwë's, against Dwalin, who lived three hundred forty years and fought at Five Armies — starlight against deep-earth iron. It mattered because the Maia's mind, tempered in Varda's light, read the axe-stroke before it fell. What it revealed: the oldest Dwarf's strength could not reach a will forged before the Sun.
-
----
-
-## Chapter — 2026-11-04 (XLII)
-
-> **"Vána (Valinor) vs Ungoliant (Angband)"** — 2026-11-04 00:01 UTC
-
-*Editor's introduction:*
-
-War-history records few clashes more fundamental: the Ever-young, whose footsteps bloom, against the darkness that drank the Trees. Vána's song pierced the gloom and Ungoliant faltered — a moment only — before Unlight drank the light and claws that crushed Telperion and Laurelin tore blossom and root alike. It mattered because Valinor's grace was measured against the hunger that corrupted it. What it revealed: even the Queen of Flowers has no answer to the void that made the Trees fall.
 
 ---
 
