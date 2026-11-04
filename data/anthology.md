@@ -894,3 +894,13 @@ The war-history sets the Silmaril's thief against the Star's grandfather. Beren 
 *Editor's introduction:*
 
 The war-history sets Doriath's gate twice over: Curufin, third son of Fëanor, who stormed Menegroth's doors for the Silmaril and lost his knife Angrist to Beren; and Mablung of the Heavy Hand, Thingol's huntsman, who held those doors against the Naugrim and cut the Silmaril from Carcharoth's belly. It mattered because the jewel's whole road runs through that hall, and the margin was a hair — ⚡78.9 to ⚡78.3. What it revealed: the hunter outlasted the craftsman.
+
+---
+
+## Chapter — 2026-11-04 (XLIV)
+
+> **"Gwindor (Nargothrond) vs Erkenbrand (Rohan)"** — 2026-11-04 01:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets a thrall against a horn. Gwindor of Nargothrond, taken at the Nirnaeth, long in Angband's mines, who cut Túrin's bonds, buried Beleg, and died at Tumhalad bidding Túrin win Finduilas; against Erkenbrand of the Westfold, whose horn sounded at dawn and broke the orcs at the Hornburg. It mattered because the scales balanced exactly — ⚡58.6 to ⚡58.6 — and the Rohir's vigour could not answer the Elda's experience. What it revealed: the thrall outlasted the horn-blower.
