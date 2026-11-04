@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-03 (XLV)
+
+> **"Ilmarë (Valinor) vs Dwalin (Erebor)"** — 2026-11-03 21:01 UTC
+
+*Editor's introduction:*
+
+The war-history turns to the hour when Varda's handmaid met the Dwarf who walked through Bag End's round door first. Ilmarë, whose name the Elder Days kept beside Eönwë's, against Dwalin, who lived three hundred forty years and fought at Five Armies — starlight against deep-earth iron. It mattered because the Maia's mind, tempered in the Queen of Stars' own light, read the axe-stroke before it fell. What it revealed: the oldest Dwarf's strength could not reach a will forged before the Sun.
+
+---
+
 ## Chapter — 2026-11-04 (XLII)
 
 > **"Vána (Valinor) vs Ungoliant (Angband)"** — 2026-11-04 00:01 UTC
