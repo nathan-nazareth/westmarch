@@ -267,6 +267,12 @@ Out of Valinor comes Vána the Ever-young, one of the Valier, the younger sister
 
 *Engine: Gil-galad ⚡84.8 def. Vána ⚡84.7 — "A near-even duel on paper (⚡84.8 to ⚡84.7) — Gil-galad's weapon skill (95 to 73) tipped the balance."*
 
+## 2026-11-04 03:01 UTC — Idril (Gondolin) vs Nimrodel (Lothlórien)
+
+From Gondolin's hidden pavilion comes Idril Celebrindal, daughter of Turgon, whose foresight carved the secret way through the mountains that saved her husband Tuor and their son Eärendil when the Fire-drakes came (*Silmarillion*, "Of Tuor and the Fall of Gondolin"). Against her from Lórien's golden wood comes Nimrodel, the Elf-maid who loved Amroth the king yet would not sail while Shadow lay on the land, and fled when the Dwarves woke Durin's Bane, lost at last in the White Mountains' snow (*Unfinished Tales*, "The History of Galadriel and Celeborn"). The odds are a whisper apart: ⚡59.9 to ⚡59.8. Idril was the stronger (79 to 50), the keener blade (85 to 55), the sharper mind (100 to 78) — yet three thousand years in the Golden Wood had left Nimrodel at ninety-two parts of vigour to the Gondolin princess's sixty-seven. The long watch told. Nimrodel's foot did not falter where the younger elf's breath failed; the Lórien maiden stood, and the white flower of Gondolin fell.
+
+*Engine: Nimrodel ⚡59.9 def. Idril ⚡59.8 — "Nimrodel never led on a single stat, yet fought at 92% of full vigour against Idril's 67% — the long years carried the day (⚡59.9 to ⚡59.8), and age stood with Nimrodel (92% vigour to 67%)."*
+
 ## 2026-11-02 13:01 UTC — Oropher (Mirkwood) vs Amdír (Lothlórien)
 
 Out of the ruin of Doriath comes Oropher, lord of the Sindar, who led the Silvan folk east and made the Woodland Realm in Mirkwood — first of that name, grandfather of Legolas; his son Thranduil delved the great cave of stone doors after him. Against him comes Amdír, king of Lórien before its golden age, Malgalad in some tellings, lord of the Golden Wood before Galadriel's day. The count is the arena's closest yet: ⚡76.6 against ⚡76.7. Oropher's mind was the deeper (76 to 74) and his war-years the longer (79 to 78); the blades were all but even (79 to 80). But strength was the thing (74 to 76): the woodland charge broke upon the Lórien lord's arm, and Oropher yielded. Each kept his truer hour: both fell with two-thirds of their hosts upon Dagorlad, where the marsh swallowed the graves and candles of corpses light them still.
