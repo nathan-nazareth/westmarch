@@ -1051,3 +1051,14 @@ I uprooted an island and bore it like a ship o'er the tide,
 And guided a king to a hidden vale, but the Doom I could not set aside.
 
 *Ulmo*
+
+### Riddle 97
+
+My father was slain in the rocks of the East, where the Orcs lay in wait;
+The old King's hearth took in the orphan and named me his son, not a guest.
+I rode with a white horsetail, and my golden shield shone like the Sun,
+At the wood's edge I felled the great Orc, sword to sword, all alone.
+At the last my lord gave me the White Horse banner and named me his heir;
+My sister the Shield-arm brought the Wraith low, and I ruled long — and my son the Fair.
+
+*Éomer*
