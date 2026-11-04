@@ -2,6 +2,26 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (XLVIII)
+
+> **"King of the Dead (Dunharrow) vs Uldor the Accursed (the Easterlings)"** — 2026-11-04 05:01 UTC
+
+*Editor's introduction:*
+
+The war-history turns to the hour the King of the Dead met Uldor the Accursed, betrayer of the Nirnaeth. The oath-breaker of Dunharrow, bound to the Stone of Erech, against the man whose treachery unravelled Maedhros's host — both betrayers, one fettered by his word, the other cursed by Ulmo. It mattered: the Dead King's terror found no purchase on one who had already defied the Eldar. What it revealed: the living traitor's purpose outlasted the dead king's vigil.
+
+---
+
+## Chapter — 2026-11-03 (XLVII)
+
+> **"Aredhel (Noldor) vs Háma (Rohan)"** — 2026-11-03 14:01 UTC
+
+*Editor's introduction:*
+
+The war-history pauses at the hour the White Lady of the Noldor met the doorwarden of Meduseld. Aredhel Ar-Feiniel, daughter of Fingolfin, died shielding Maeglin from Eöl's javelin; Háma fell at the Deeping Wall. It mattered: the margin was a single point — 69.2 to 68.2 — and Valinor-forged steel found the seam in weathered Rohan mail. What it revealed: the high princess's blade strikes true, but the old shield-man's watch ended in honour.
+
+---
+
 ## Chapter — 2026-11-04 (XLVI)
 
 > **"Idril (Gondolin) vs Nimrodel (Lothlórien)"** — 2026-11-04 03:01 UTC

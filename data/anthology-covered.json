@@ -650,14 +650,27 @@
       "timestamp": "2026-11-03 21:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-04T03:01:00.000Z"
-    }
-  ,
+    },
     {
       "chapter": "2026-11-04 (XLVI)",
       "bout": "Idril (Gondolin) vs Nimrodel (Lothlórien)",
       "timestamp": "2026-11-04 03:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-04T04:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-03 (XLVII)",
+      "bout": "Aredhel (Noldor) vs Háma (Rohan)",
+      "timestamp": "2026-11-03 14:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-04T05:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-04 (XLVIII)",
+      "bout": "King of the Dead (Dunharrow) vs Uldor the Accursed (the Easterlings)",
+      "timestamp": "2026-11-04 05:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-04T06:01:00.000Z"
     }
   ]
 }
