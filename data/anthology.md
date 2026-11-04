@@ -2,6 +2,76 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (LI)
+
+> **"Tar-Ancalimë (Númenor) vs Great Huorn (Fangorn)"** — 2026-11-04 08:01 UTC
+
+*Editor's introduction:*
+
+The war-history opens on the tightest margin in the window — two-tenths between Númenor's first Ruling Queen and the ancient tree-kin that swallowed Saruman's Orc-hosts at Helm's Deep. It mattered: the sceptre's pride met the root's patience — Aldarion's daughter, crown-bearer four hundred years, against Fangorn's darkness manifest, strength a mountain's, hide no blade bites. What it revealed: no crown commands the wild wood; no sceptre stays the root. The Queen's mind was keener; the Huorn stood silent where the white tower's daughter fell.
+
+---
+
+## Chapter — 2026-11-04 (L)
+
+> **"Watcher in the Water (Moria) vs Meneldor (the North)"** — 2026-11-04 04:01 UTC
+
+*Editor's introduction:*
+
+The war-history descends to the hour the lake's ancient master met the lord of Eagles. The Watcher, older than orcs, whose tentacles took Óin, against Meneldor, mightiest of Thorondor's kin, who bore Beren and Lúthien from Angband. It mattered: the deep water's patience met the sun's own height — talons against tentacles, six thousand years of waiting against wings that faced Morgoth's fire. What it revealed: the creature of the deeps has no answer for the strike from above.
+
+---
+
+## Chapter — 2026-11-04 (XLIX)
+
+> **"Turgon (Gondolin) vs Elrond (Rivendell)"** — 2026-11-04 06:01 UTC
+
+*Editor's introduction:*
+
+The war-history turns on a prophecy: from Turgon and Huor a new star would arise, and it did — Eärendil, and after him his son Elrond, founder of Rivendell, who faced his own great-grandson, the Hidden King of Gondolin. It mattered because the margin was a single point — ⚡79.5 to ⚡78.5 — and six thousand years of purpose outweighed four hundred. What it revealed: the founder of the first hidden refuge lost to the founder of the second.
+
+---
+
+## Chapter — 2026-11-04 (XLVIII)
+
+> **"King of the Dead (Dunharrow) vs Uldor the Accursed (the Easterlings)"** — 2026-11-04 05:01 UTC
+
+*Editor's introduction:*
+
+The war-history turns to the hour the King of the Dead met Uldor the Accursed, betrayer of the Nirnaeth. The oath-breaker of Dunharrow, bound to the Stone of Erech, against the man whose treachery unravelled Maedhros's host — both betrayers, one fettered by his word, the other cursed by Ulmo. It mattered: the Dead King's terror found no purchase on one who had already defied the Eldar. What it revealed: the living traitor's purpose outlasted the dead king's vigil.
+
+---
+
+## Chapter — 2026-11-03 (XLVII)
+
+> **"Aredhel (Noldor) vs Háma (Rohan)"** — 2026-11-03 14:01 UTC
+
+*Editor's introduction:*
+
+The war-history pauses at the hour the White Lady of the Noldor met the doorwarden of Meduseld. Aredhel Ar-Feiniel, daughter of Fingolfin, died shielding Maeglin from Eöl's javelin; Háma fell at the Deeping Wall. It mattered: the margin was a single point — 69.2 to 68.2 — and Valinor-forged steel found the seam in weathered Rohan mail. What it revealed: the high princess's blade strikes true, but the old shield-man's watch ended in honour.
+
+---
+
+## Chapter — 2026-11-04 (XLVI)
+
+> **"Idril (Gondolin) vs Nimrodel (Lothlórien)"** — 2026-11-04 03:01 UTC
+
+*Editor's introduction:*
+
+War-history pauses at the hour the Gondolin princess met the Lórien wanderer. Idril, whose foresight carved the secret way that saved Eärendil, against Nimrodel, who would not sail while Shadow lay on the land and was lost in the White Mountains' snow. It mattered because the margin was a single tenth — 59.9 to 59.8 — and three thousand years of golden wood vigour outlasted the white flower's bright forge. What it revealed: the long watch endures where foresight falters.
+
+---
+
+## Chapter — 2026-11-03 (XLV)
+
+> **"Ilmarë (Valinor) vs Dwalin (Erebor)"** — 2026-11-03 21:01 UTC
+
+*Editor's introduction:*
+
+The war-history turns to the hour when Varda's handmaid met the Dwarf who first walked through Bag End's door. Ilmarë, whose name the Elder Days kept beside Eönwë's, against Dwalin, who lived three hundred forty years and fought at Five Armies — starlight against deep-earth iron. It mattered because the Maia's mind, tempered in Varda's light, read the axe-stroke before it fell. What it revealed: the oldest Dwarf's strength could not reach a will forged before the Sun.
+
+---
+
 ## Chapter — 2026-11-04 (XLII)
 
 > **"Vána (Valinor) vs Ungoliant (Angband)"** — 2026-11-04 00:01 UTC

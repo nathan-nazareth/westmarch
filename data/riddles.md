@@ -998,3 +998,91 @@ A bowman loosed his father's black dart, and it found the bare place over my hea
 In ruin I fell on the lake-town's night, and quenched in the deep my burning light.
 
 *Smaug*
+
+### Riddle 92
+
+A white hand on a black shield bore, the wizard's mark I wore with pride;
+Two halflings seized on the western shore, and drove them where the horse-lords ride.
+A whip cracked loud on the open plain, while Fangorn loomed at journey's end;
+The green-clad riders broke my reign — no dung-pit waits, but blade and friend.
+
+*Uglúk*
+
+### Riddle 93
+
+Fairest of all the Children born,
+Where starlight walks on grass at morn.
+I sang the Dark Lord's throne to sleep,
+And stole a jewel from iron deep.
+For love I chose a mortal's fate —
+No Elf returns from Death's cold gate.
+
+*Lúthien*
+
+### Riddle 94
+
+Three golden hairs from the Lady's own head,
+In the Golden Wood where the sun never fled.
+At Helm's Deep I felled two-and-forty,
+One more than the Elf — the tally was weighty.
+The Paths of the Dead I dared to walk through,
+The only Dwarf to sail West when the journey was through.
+
+*Gimli*
+
+### Riddle 95
+
+The King's own son of Rohan, I rode at his right hand,
+Second Marshal of the Mark, the shield of the western land.
+At the Fords of Isen the shield-wall broke, the crossing ran with red;
+All has gone evilly since I fell — so the bitter tidings said.
+No child was left the old King; his sister's son was heir;
+And when the grey King fell at last, my cousin took my father's chair.
+
+*Théodred*
+
+### Riddle 96
+
+Alone of all the Great Ones, next in might to the King of Air,
+No hall in the Golden Trees is mine, but the Outer Ocean's care.
+The snowflake and the rain were not in my song of old,
+Till the Maker showed me the waters, and their beauty I did behold.
+I uprooted an island and bore it like a ship o'er the tide,
+And guided a king to a hidden vale, but the Doom I could not set aside.
+
+*Ulmo*
+
+### Riddle 97
+
+My father was slain in the rocks of the East, where the Orcs lay in wait;
+The old King's hearth took in the orphan and named me his son, not a guest.
+I rode with a white horsetail, and my golden shield shone like the Sun,
+At the wood's edge I felled the great Orc, sword to sword, all alone.
+At the last my lord gave me the White Horse banner and named me his heir;
+My sister the Shield-arm brought the Wraith low, and I ruled long — and my son the Fair.
+
+*Éomer*
+
+### Riddle 98
+
+A Black Númenórean bride to a Ship-king of old,
+She loathed the salt sea and the city of gold.
+Ten cats she kept — nine to spy, one white to betray —
+They crept through the night and brought secrets by day.
+All Gondor trembled at her whispering court,
+Till the King cast her adrift on a ship with no port.
+She stood at the stern as the shores faded from sight,
+The last Queen of Cats, lost to the cold starlight.
+
+*Berúthiel*
+
+### Riddle 99
+
+Brother to the Greycloak, I chose the western sea,
+And built the white havens where the swan-ships be.
+My people wove the hulls that Fëanor stole by force,
+And the first Kinslaying stained my pearl-white course.
+My daughter wed the third son of Finarfin's line —
+The Golden Wood's Lady carries blood of mine.
+
+*Olwë*
