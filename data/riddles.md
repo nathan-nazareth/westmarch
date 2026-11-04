@@ -1196,3 +1196,14 @@ My dearest friend pleaded — "‘Tis my birthday!" he said;
 He strangled me there, and he left me for dead.
 
 *Déagol*
+
+### Riddle 110
+
+I am the maker of the horns that the Master of all waters does blow,
+Of white shell; and the sadness and the magic the Teleri know.
+No heart that has once heard me will be free of a longing for the sea:
+They carry me in the wind and the wave, wherever they go.
+I came with him into Arda before the Sun or the Moon,
+And my echo runs in the veins of the world, and I am never alone.
+
+*Salmar*
