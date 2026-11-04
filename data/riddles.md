@@ -998,3 +998,23 @@ A bowman loosed his father's black dart, and it found the bare place over my hea
 In ruin I fell on the lake-town's night, and quenched in the deep my burning light.
 
 *Smaug*
+
+### Riddle 92
+
+A white hand on a black shield bore, the wizard's mark I wore with pride;
+Two halflings seized on the western shore, and drove them where the horse-lords ride.
+A whip cracked loud on the open plain, while Fangorn loomed at journey's end;
+The green-clad riders broke my reign — no dung-pit waits, but blade and friend.
+
+*Uglúk*
+
+### Riddle 93
+
+Fairest of all the Children born,
+Where starlight walks on grass at morn.
+I sang the Dark Lord's throne to sleep,
+And stole a jewel from iron deep.
+For love I chose a mortal's fate —
+No Elf returns from Death's cold gate.
+
+*Lúthien*
