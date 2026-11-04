@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-04T12:22:46Z",
+  "lastRun": "2026-11-04T12:44:45Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1583,6 +1583,28 @@
       "cycle": 2,
       "entryNumber": 100,
       "note": "Second-cycle portrait of Harad — distinct from the 2026-10-30 entry (which ran geography → Herumor & Fuinur → Sam's rhyme in Ithilien → Pelennor → Legolas's mûmak shot → peace). This one treats Harad as the land whose armies fought entirely on foreign soil: the Black Númenórean lords who ruled the South for Sauron, the Ithilien ambush by Mablung and Damrod (noted), Halbarad's death at the hands of a Southron spear, and the South's own country never touched by the war. Ends on the silence of the West's records. Books-only canon (LOTR, Appendices, Unfinished Tales)."
+    },
+    {
+      "date": "2026-11-04T12:44:45Z",
+      "place": "lothlorien",
+      "notables": [
+        "Galadriel",
+        "Celeborn",
+        "Haldir",
+        "Amroth"
+      ],
+      "notablesNote": "faction join files Galadriel, Celeborn, Haldir and Amroth under Lothlorien (faction Lothlorien) — the full page cast",
+      "mentioned": [
+        "Galadriel",
+        "Celeborn",
+        "Haldir",
+        "Amroth",
+        "Nimrodel",
+        "Arwen"
+      ],
+      "cycle": 2,
+      "entryNumber": 101,
+      "note": "Second-cycle portrait of Lothlorien — distinct from the 2026-11-02T04:30:00Z entry (which ran Amroth → Nimrodel → Galadriel/Celeborn/Nenya → Fellowship → Mirror → Galadriel tests → ships sail → Cerin Amroth → Arwen). This one treats the realm as Lorinand founded by Sindar fleeing Beleriand, the Dwarven trade with Khazad-dum, Galadriel and Celeborn early dwelling before Eregion, Nenya from Celebrimbor after Eregion fall (SA 1697), the mallorn-trees as Gil-galad gift from Numenor remembering Laurelin light, Amroth son of Amdir rule and loss to Nimrodel, the Fellowship last bright hour with Haldir brothers on the northern fences, and the Golden Wood fading when Nenya power failed — Celeborn departing for Rivendell, Cerin Amroth empty beneath the mallorn-shadow. Notables: Galadriel, Celeborn, Haldir, Amroth. Books-only canon (Silmarillion, LOTR, Appendices, Unfinished Tales)."
     }
   ],
   "notes": {

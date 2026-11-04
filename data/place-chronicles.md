@@ -736,3 +736,11 @@ The Old Forest — last remnant of the primeval woods stretching from the Blue M
 *2026-11-04T11:35:00Z*
 
 Harad — the South, whose people the West knew only as Haradrim, or Southrons in Gondor's tongue. No founding is told of them, and no king of the South is named in the books save the Black Númenóreans Herumor and Fuinur, who took thrones among the wild men after the Downfall and served Sauron's shadow in the Second Age's wars; their proud line endured in Umbar and the south until the Return. That is Harad's whole part: armies sent north with the host that besieged Minas Tirith and the lines that broke on the Pelennor, while every battle the South fought was fought in the West. Harad itself was never entered, never burned, never fought over. In the ruined pools of Ithilien the Rangers cut a Harad column to pieces, and Halbarad of the Grey Company fell pierced by a Southron spear. Men of the South died by thousands in fields not their own, while their own country kept its peace. Humbled, it sent envoys north where it had sent armies, and the West wrote no chronicle of its kings.
+
+## Lothlórien
+
+*2026-11-04T12:44:45Z*
+
+Lothlórien — the Land of Blossom, born in the First Age when Sindar fleeing Beleriand settled east of the Misty Mountains and named it Lórinand for the golden leaves that never fell. The Dwarves of Khazad-dûm traded mithril for its herbs and rope; Galadriel and Celeborn dwelt there before Eregion. When Sauron sacked Eregion in SA 1697, Galadriel received Nenya from Celebrimbor and closed the realm behind her ring's girdle. The mallorn-trees — Gil-galad's gift from Númenor — alone remembered Laurelin's light. Amroth, son of Amdír, ruled until love of Nimrodel drew him to the sea and loss. The Fellowship's sojourn in TA 3019 was the realm's last bright hour: Haldir and his brothers guarded the northern fences, and the Lady's Mirror showed what was, is, and may be. When the Ring fell, Nenya's power failed, the golden leaves fell at last, and Celeborn departed for Rivendell, leaving Cerin Amroth empty beneath the mallorn-shadow. The Wood endures, but its gold is memory now.
+
+**Notables:** **Galadriel**, **Celeborn**, **Haldir**, **Amroth**
