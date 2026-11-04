@@ -120,5 +120,5 @@ export function createSchema() {
 export async function ensureSeeded() {
   createSchema();
   const row = db.query("SELECT COUNT(*) AS n FROM characters").get() as { n: number };
-  if (row.n === 0) await seedDatabase(false);
+  if (row.n === 0) await seedDatabase();
 }

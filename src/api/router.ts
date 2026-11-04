@@ -13,6 +13,7 @@ import { normalize } from "../domain/species.js";
 import { scoreMatch } from "../domain/matcher.js";
 import { canonNote } from "../content/canon-duels.js";
 import { placeJoin, topNotables } from "../domain/places.js";
+import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
 import { makeLinker, BOOK_NAMES } from "../domain/linker.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../domain/relations.js";
 import { buildGlossary, searchGlossary, type GlossaryEntry } from "../domain/glossary.js";
@@ -59,6 +60,9 @@ export function createRouter(platform: Platform) {
   }
 
   const nameOf = (slug: string) => q("SELECT name FROM characters WHERE slug = ?").get(slug)?.name ?? null;
+
+  // Duel counter since the last trim — the chronicle is trimmed in batches.
+  let fightsSinceTrim = 0;
 
   let placesData: { home: Map<string, string>; notables: Map<string, any[]> } | null = null;
   function placeData() {
@@ -191,6 +195,14 @@ export function createRouter(platform: Platform) {
           result.winner.slug === a.slug ? b.id : a.id,
           result.winner.power, result.loser.power,
         );
+        // The chronicle is bounded: db/duels.db is committed and bundled into
+        // the Worker, so it cannot carry every duel ever fought. Trim in
+        // batches so the duel path stays cheap. MAX(id) still counts them all.
+        fightsSinceTrim++;
+        if (fightsSinceTrim >= FIGHT_SLACK) {
+          fightsSinceTrim = 0;
+          trimFights(db);
+        }
       }
       return json(canon ? { ...result, canon } : result);
     }
@@ -216,7 +228,9 @@ export function createRouter(platform: Platform) {
     if (path === "/api/stats") {
       const n = q("SELECT COUNT(*) AS n FROM characters").get().n;
       if (platform.writable) {
-        const f = q("SELECT COUNT(*) AS n FROM fights").get().n;
+        // MAX(id), not COUNT(*): the rows are trimmed to keep the table
+        // bounded, but the highest id still counts every duel ever judged.
+        const f = fightTotal(db);
         return json({ characters: n, fights: f, weights: WEIGHTS });
       }
       // Deterministic read-only payloads cache safely at the edge.

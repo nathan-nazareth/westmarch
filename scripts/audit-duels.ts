@@ -12,7 +12,7 @@
 //      deliberate override), otherwise the verdict is wrong.
 //
 // Usage:
-//   bun scripts/audit-duels.ts data/arena-duels-run.jsonl
+//   bun scripts/audit-duels.ts data/arena-duels-run.jsonl [more.jsonl ...]
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROSTER } from "../src/content/roster.js";
@@ -24,7 +24,9 @@ import { BOOK_OUTCOMES, bookOutcome } from "../src/content/book-outcomes.js";
 import type { Vigor } from "../src/domain/species.js";
 
 const ROOT = join(import.meta.dir, "..");
-const TAPE = process.argv[2] ? join(ROOT, process.argv[2]) : join(ROOT, "data", "arena-duels-run.jsonl");
+const TAPES = process.argv.length > 2
+  ? process.argv.slice(2)
+  : ["data/arena-duels-run.jsonl"];
 
 interface Fighter {
   slug: string; name: string; species: string; faction: string;
@@ -99,14 +101,16 @@ const hasNote = (a: string, b: string) => canonNote(a, b) !== null;
 interface Line { at: string; a: string; b: string; winner: string; winnerPower: number; loserPower: number; why: string }
 const lines: Line[] = [];
 let malformed = 0;
-for (const raw of readFileSync(TAPE, "utf8").split("\n")) {
-  const t = raw.trim();
-  if (!t) continue;
-  try {
-    const j = JSON.parse(t);
-    if (!j?.a || !j?.b || !j?.winner) { malformed++; continue; }
-    lines.push(j as Line);
-  } catch { malformed++; }
+for (const tape of TAPES) {
+  for (const raw of readFileSync(join(ROOT, tape), "utf8").split("\n")) {
+    const t = raw.trim();
+    if (!t) continue;
+    try {
+      const j = JSON.parse(t);
+      if (!j?.a || !j?.b || !j?.winner) { malformed++; continue; }
+      lines.push(j as Line);
+    } catch { malformed++; }
+  }
 }
 
 // ── Audit ──────────────────────────────────────────────────────────────────
@@ -164,7 +168,7 @@ for (const l of lines) {
 }
 
 // ── Report ─────────────────────────────────────────────────────────────────
-console.log(`Tape: ${TAPE.replace(ROOT + "\\", "")}`);
+console.log(`Tapes: ${TAPES.length} (${TAPES.map((t) => t.replace(ROOT + "\\", "")).join(", ")})`);
 console.log(`  duels read: ${lines.length}   malformed: ${malformed}`);
 console.log(`  distinct pairings: ${pairCounts.size}   distinct winners: ${winners.size}`);
 console.log(`  canon-judged: ${canonJudged}   derived-judged: ${derivedJudged}   book-judged: ${bookJudged}`);

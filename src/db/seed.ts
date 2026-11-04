@@ -11,17 +11,33 @@ import { SPECIES, normalize, slugify } from "../domain/species.js";
 import { powerScore } from "../domain/combat.js";
 import type { Vigor } from "../domain/species.js";
 
-export async function seedDatabase(force: boolean) {
-  if (force) {
-    db.exec("DROP TABLE IF EXISTS fights");
-    db.exec("DROP TABLE IF EXISTS characters");
-    db.exec("DROP TABLE IF EXISTS places");
-    db.exec("DROP TABLE IF EXISTS relations");
-    db.exec("DROP TABLE IF EXISTS articles");
-    db.exec("DROP TABLE IF EXISTS dictionary");
-  }
+export async function seedDatabase() {
+  // The reseed is IDEMPOTENT and NON-DESTRUCTIVE.
+  //
+  // It used to DROP every table and rebuild it. That had three bad effects:
+  //
+  //   1. The fight chronicle (the `fights` table) was wiped on every reseed —
+  //      an hour of arena duels (~110,000 rows) vanished under a parallel
+  //      session's `bun run seed`, taking the audit trail with it.
+  //   2. `characters.id` was reassigned, so any surviving fight row could
+  //      name the wrong fighter.
+  //   3. While the tables were dropped, a live dev server saw
+  //      "no such table: characters" and answered 500 (SQLITE_SCHEMA).
+  //
+  // Now the roster is UPSERTED, keyed by slug, so every fighter keeps its id
+  // and the chronicle stays attached to the right names. The content tables
+  // (places, relations, articles, dictionary) are rebuilt in place — nothing
+  // references them by id.
   createSchema();
 
+  const update = db.prepare(`
+    UPDATE characters SET
+      name = ?, aliases = ?, name_norm = ?, aliases_norm = ?, species = ?,
+      faction = ?, strength = ?, mental = ?, weapon = ?, agility = ?,
+      experience = ?, age = ?, max_age = ?, vigor = ?, power = ?, blurb = ?,
+      guide_desc = ?, guide_deep = ?, books = ?
+    WHERE id = ?
+  `);
   const insert = db.prepare(`
     INSERT INTO characters
       (name, slug, aliases, name_norm, aliases_norm, species, faction,
@@ -29,7 +45,17 @@ export async function seedDatabase(force: boolean) {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
-  const rows = ROSTER.map((r) => {
+  // One character row, in the column order of the INSERT above:
+  //   name, slug, aliases, name_norm, aliases_norm, species, faction,
+  //   strength, mental, weapon, agility, experience, age, max_age, vigor,
+  //   power, blurb, guide_desc, guide_deep, books
+  type CharacterRow = [
+    string, string, string, string, string, string, string,
+    number, number, number, number, number, number, number,
+    string, number, string, string, string, string,
+  ];
+
+  const rows: CharacterRow[] = ROSTER.map((r) => {
     const [name, aliases, species, faction, s, m, w, a, e, age, blurb, ov] = r;
     const def = SPECIES[species] ?? { maxAge: 100, vigor: "M" as Vigor };
     const maxAge = ov?.[0] ?? def.maxAge;
@@ -57,7 +83,7 @@ export async function seedDatabase(force: boolean) {
       name, slug, aliasStr, normalize(name), normalize(aliasStr),
       species, faction, s, m, w, a, e, age, maxAge, vigor, power, blurb,
       guide ? guide[1] : blurb, Array.isArray(guide) && guide[2] ? guide[2] : "", bookTag,
-    ];
+    ] as CharacterRow;
   });
 
   // Fail fast if any extra-alias key doesn't correspond to a roster slug.
@@ -75,12 +101,40 @@ export async function seedDatabase(force: boolean) {
   const unknownCanon = [...new Set(Object.keys(CANON_DUELS).flatMap((k) => k.split("|")))].filter((s) => !slugs.has(s));
   if (unknownCanon.length) throw new Error(`CANON_DUELS references unknown slugs: ${unknownCanon.join(", ")}`);
 
-  const tx = db.transaction(() => rows.forEach((row) => insert.run(...row)));
+  // UPSERT the roster, keyed by slug, so every fighter KEEPS its row id.
+  // The `fights` chronicle points at characters(id); if ids moved, old fight
+  // rows would name the wrong fighter.
+  const existing = new Map<string, number>();
+  for (const row of db.query("SELECT id, slug FROM characters").all() as { id: number; slug: string }[]) {
+    existing.set(row.slug, row.id);
+  }
+
+  const tx = db.transaction(() => {
+    // A fighter removed from the roster takes its rows with it — but its
+    // fight history would then point at a missing fighter, so drop that too.
+    // Done FIRST, so a fighter that has taken over another's name does not
+    // collide with the row it is replacing.
+    for (const [slug, id] of existing) {
+      if (slugs.has(slug)) continue;
+      db.query("DELETE FROM fights WHERE winner_id = ? OR loser_id = ?").run(id, id);
+      db.query("DELETE FROM characters WHERE id = ?").run(id);
+    }
+    for (const row of rows) {
+      const slug = row[1];
+      const id = existing.get(slug);
+      if (id === undefined) {
+        insert.run(...row);
+      } else {
+        // name, slug and the norms are keyed by identity; the rest is data.
+        update.run(row[0], row[2], row[3], row[4], row[5], row[6], row[7], row[8], row[9], row[10],
+                   row[11], row[12], row[13], row[14], row[15], row[16], row[17], row[18], row[19], id);
+      }
+    }
+  });
   tx();
 
   const n = (db.query("SELECT COUNT(*) AS n FROM characters").get() as { n: number }).n;
   if (n !== ROSTER.length) throw new Error(`Expected ${ROSTER.length} characters, got ${n}`);
-
   // Guide content: places, relations (+ group companions), articles
   // Every place must be filed under a contents-page region — fail fast if not.
   const regionOf: Record<string, string> = {};
@@ -92,6 +146,15 @@ export async function seedDatabase(force: boolean) {
   }
   const unfiled = PLACES.map((p) => p[0]).filter((s) => !regionOf[s]);
   if (unfiled.length) throw new Error(`places missing from PLACE_REGIONS: ${unfiled.join(", ")}`);
+
+  // The content tables are rebuilt from source on every seed (nothing
+  // references them by id), so clear them first — they are no longer dropped.
+  const clearContent = db.transaction(() => {
+    db.query("DELETE FROM places").run();
+    db.query("DELETE FROM relations").run();
+    db.query("DELETE FROM articles").run();
+  });
+  clearContent();
 
   const insPlace = db.prepare("INSERT INTO places (slug, name, type, books, description, deep, region) VALUES (?,?,?,?,?,?,?)");
   for (const p of PLACES) insPlace.run(p[0], p[1], p[2], p[3], p[4], DEEP_PLACES[p[0]] ?? "", regionOf[p[0]] ?? "");
@@ -119,16 +182,25 @@ export async function seedDatabase(force: boolean) {
   const insArt = db.prepare("INSERT INTO articles (slug, title, kicker, body) VALUES (?,?,?,?)");
   for (const a of ARTICLES) insArt.run(a.slug, a.title, a.kicker ?? "", a.body);
 
-  // Dictionary of Middle-earth: the books' own words (readers add more at /guide/dictionary).
+  // Dictionary of Middle-earth: the books' own words (readers add more at
+  // /guide/dictionary). Only the book entries are rebuilt — a reader's own
+  // word is theirs, and the old DROP TABLE used to throw it away.
   const seenWords = new Set();
   const insWord = db.prepare("INSERT INTO dictionary (word, word_norm, gloss, origin, books, source) VALUES (?,?,?,?,?,'book')");
+  const updWord = db.prepare("UPDATE dictionary SET word = ?, gloss = ?, origin = ?, books = ? WHERE word_norm = ?");
+  db.query("DELETE FROM dictionary WHERE source = 'book'").run();
   for (const [word, gloss, origin, books] of DICTIONARY) {
     const norm = normalize(word).replace(/[^a-z0-9]/g, "");
     if (seenWords.has(norm)) throw new Error(`duplicate dictionary word: ${word}`);
     if (!gloss || gloss.length < 10) throw new Error(`dictionary word "${word}" needs a proper gloss`);
     if (/[^hls,]/.test(books)) throw new Error(`dictionary word "${word}": bad books tag "${books}"`);
     seenWords.add(norm);
-    insWord.run(word, norm, gloss, origin, books);
+    // A reader may have submitted this word first; the books' own gloss is
+    // the better one, so refresh that row rather than failing on the UNIQUE
+    // constraint.
+    const existing = db.query("SELECT id FROM dictionary WHERE word_norm = ?").get(norm);
+    if (existing) updWord.run(word, gloss, origin, books, norm);
+    else insWord.run(word, norm, gloss, origin, books);
   }
 
   // Checkpoint WAL frames into the main db file so the committed artifact is
@@ -169,7 +241,7 @@ export async function seedDatabase(force: boolean) {
 
 // `bun run seed` rebuilds the database from scratch.
 if (import.meta.main) {
-  await seedDatabase(true);
+  await seedDatabase();
   // Keep the portrait manifest in sync with the freshly-seeded roster.
   const { spawnSync } = await import("node:child_process");
   const r = spawnSync("node", ["scripts/gen-manifest.mjs"], { stdio: "inherit", cwd: import.meta.dir + "/../.." });
