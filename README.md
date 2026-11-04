@@ -129,7 +129,18 @@ npm run prepare:cf # mirror images/ → public/images/, refresh the portrait
                    # manifest, bundle data/ for the Worker
 npm run deploy     # prepare, then wrangler deploy
 npm run dev:cf     # run the Worker locally against workerd
+bun run parity     # compare the deployed site against the repo
+bun run deploy:prod # deploy the Worker and record the live host
 ```
+
+`bun run deploy:prod` is the one to use for production. It deploys the Worker
+under a Cloudflare *temporary* account, writes the resulting hostname and the
+account's expiry to `.westmarch-prod-host` (untracked), and is a no-op when
+production already answers and the account is still valid. That account's
+token expires about an hour after it is created, and when it does the
+`workers.dev` hostname stops resolving — so production needs a fresh account
+roughly hourly. `bun run deploy:prod --force` redeploys regardless.
+
 The Worker has no filesystem, so everything it serves is bundled into its
 script: `db/duels.db` (opened through SQLite compiled to WebAssembly) and the
 `data/` directory (the verse pages and the night-shift board) are packaged at
