@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (LX)
+
+> **"Finarfin (Noldor) vs Celeborn (Lothlórien)"** — 2026-11-04 20:01 UTC
+
+*Editor's introduction:*
+
+The war-history records kin against kin: Finarfin, third son of Finwë, wisest of the Noldor, who alone turned back from the Kinslaying and never marched to Middle-earth; against Celeborn, prince of Doriath, Lord of Lothlórien, husband of Finarfin's daughter Galadriel. It mattered: in Lórien the father met the son-by-marriage, and wisdom, mind 94 to 86, yielded to strength — ⚡82.7 to ⚡81.9. What it revealed: he who refused the war fell to him who waged it.
+
+---
+
 ## Chapter — 2026-11-04 (LIX)
 
 > **"Náin (Erebor) vs Gorbag (Minas Morgul)"** — 2026-11-04 11:01 UTC
