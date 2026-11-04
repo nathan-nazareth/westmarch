@@ -1,9 +1,65 @@
 {
-  "lastRun": "2026-11-04T04:30:00Z",
+  "lastRun": "2026-11-04T10:35:00Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
   "runs": [
+    {
+      "date": "2026-11-03T18:30:00Z",
+      "place": "rauros",
+      "cycle": 2,
+      "entryNumber": 87,
+      "notables": [],
+      "notablesNote": "no faction joins rauros in the notables map — the Fellowship fighters file under the Fellowship; Gollum/Déagol under the Anduin",
+      "mentioned": [
+        "Boromir",
+        "Aragorn",
+        "Faramir",
+        "Denethor"
+      ],
+      "note": "Second-cycle portrait of Rauros — distinct from the 2026-11-02 entry: treats the falls as the River's throat, the frontier of Gondor, the breaking of the Fellowship, Boromir's funeral boat, Faramir's witness from Henneth Annûn, and the falls' endurance beyond the Age. Notables: none filed directly. Books-only canon (LOTR, Appendices)."
+    },
+    {
+      "date": "2026-11-03T04:31:36Z",
+      "place": "ered-luin",
+      "notables": [],
+      "notablesNote": "no faction joins ered-luin — the place-page cast is empty; Telchar and Azaghâl file under nogrod and belegost; Gil-galad under the Grey Havens; Círdan under the Grey Havens; Thorin under the Lonely Mountain",
+      "mentioned": [
+        "Telchar",
+        "Azaghâl",
+        "Glaurung",
+        "Gil-galad",
+        "Círdan",
+        "Thorin"
+      ]
+    },
+    {
+      "date": "2026-11-03T23:32:34Z",
+      "place": "ered-luin",
+      "cycle": 2,
+      "entryNumber": 91,
+      "notables": [],
+      "notablesNote": "no faction joins ered-luin — the place-page cast is empty; Telchar and Azaghâl file under nogrod and belegost; Gil-galad under the Grey Havens; Círdan under the Grey Havens; Thorin under the Lonely Mountain",
+      "mentioned": [
+        "Gil-galad",
+        "Círdan",
+        "Telchar",
+        "Azaghâl"
+      ],
+      "note": "Second-cycle portrait of Ered Luin — distinct from the 2026-11-03T04:31:36Z entry (which ran First Age Dwarf-cities -> War of Wrath -> Lindon -> Gil-galad & Círdan -> Thorin's folk): treats the mountains as the hinge of the world — the boundary the Noldor found on their return, Fingolfin's Barad Eithel and the March of Maedhros beneath their shadow, the Gulf of Lhûn splitting them at the War of Wrath, the founding of Lindon and the Grey Havens on the broken shore, the Dwarves' eastward flight, and the mountains enduring as the western hinge. Notables: Gil-galad, Círdan, Telchar, Azaghâl. Books-only canon (Silmarillion, LOTR Appendices, Unfinished Tales, The War of the Jewels)."
+    },
+    {
+      "date": "2026-11-02T12:35:06Z",
+      "place": "rhun",
+      "notables": [],
+      "notablesNote": "no faction joins rhun; the Blue Wizards and Easterlings file under their own factions",
+      "mentioned": [
+        "Alatar",
+        "Pallando",
+        "Oromë",
+        "Aragorn"
+      ]
+    },
     {
       "date": "2026-10-28T14:19:56Z",
       "place": "angband",
@@ -345,6 +401,20 @@
       ]
     },
     {
+      "date": "2026-10-31T23:02:39Z",
+      "place": "dorthonion",
+      "notablesNote": "no faction joins dorthonion in the places-notables map",
+      "mentioned": [
+        "Morgoth",
+        "Lúthien",
+        "Aegnor",
+        "Angrod",
+        "Beren",
+        "Barahir"
+      ],
+      "note": "First-cycle portrait of Dorthonion — 2026-10-31T23:02:39Z. Log entry restored to match data/place-chronicles.md. Notables: none filed directly. Books-only canon."
+    },
+    {
       "date": "2026-10-31T23:33:33Z",
       "place": "khazad-dum",
       "notables": [
@@ -663,6 +733,19 @@
       ]
     },
     {
+      "date": "2026-11-01T21:34:05Z",
+      "place": "belegost",
+      "notables": [
+        "Azaghâl"
+      ],
+      "mentioned": [
+        "Thingol",
+        "Azaghâl",
+        "Glaurung"
+      ],
+      "note": "First-cycle portrait of Belegost — 2026-11-01T21:34:05Z. Log entry restored to match data/place-chronicles.md. Notables: Azaghâl. Books-only canon."
+    },
+    {
       "date": "2026-11-01T22:33:58Z",
       "place": "barad-dur",
       "notables": [],
@@ -673,6 +756,17 @@
         "Elendil",
         "Isildur"
       ]
+    },
+    {
+      "date": "2026-11-01T23:32:17Z",
+      "place": "amon-hen",
+      "notablesNote": "no faction joins amon-hen in the places-notables map",
+      "mentioned": [
+        "Aragorn",
+        "Boromir",
+        "Uglúk"
+      ],
+      "note": "First-cycle portrait of Amon Hen — 2026-11-01T23:32:17Z. Log entry restored to match data/place-chronicles.md. Notables: none filed directly. Books-only canon."
     },
     {
       "date": "2026-11-02T00:33:01Z",
@@ -766,23 +860,52 @@
       "note": "no faction joins rauros in the notables map — the Fellowship fighters file under the Fellowship; Gollum/Déagol under the Anduin"
     },
     {
-      "date": "2026-11-02T07:36:47Z",
+      "date": "2026-11-02T07:36:19Z",
       "place": "nogrod",
       "notables": [
         "Telchar"
       ],
-      "notablesNote": "notable Telchar (faction Nogrod) has empty name field in roster",
       "mentioned": [
-        "Telchar",
+        "Morgoth",
         "Thingol",
+        "Lúthien",
         "Melian",
         "Beren",
-        "Lúthien"
-      ]
+        "Telchar"
+      ],
+      "note": "First-cycle portrait of Nogrod — 2026-11-02T07:36:19Z. Log entry restored to match data/place-chronicles.md. Notables: Telchar. Books-only canon."
     },
     {
+      "date": "2026-11-02T09:07:29Z",
+      "place": "bree",
+      "notables": [
+        "Bill Ferny",
+        "Barliman Butterbur",
+        "Harry Goatleaf",
+        "Bill the Pony"
+      ],
+      "mentioned": [
+        "Gandalf",
+        "Aragorn",
+        "Barliman Butterbur",
+        "Bill Ferny",
+        "Harry Goatleaf"
+      ],
+      "note": "First-cycle portrait of Bree — 2026-11-02T09:07:29Z. Log entry restored to match data/place-chronicles.md. Notables: Bill Ferny, Barliman Butterbur, Harry Goatleaf, Bill the Pony. Books-only canon."
+    },
+    {
+      "date": "2026-11-02T09:30:00Z",
       "place": "dol-guldur",
-      "timestamp": "2026-11-02T09:33:59.992Z"
+      "notablesNote": "no faction joins dol-guldur in the places-notables map",
+      "mentioned": [
+        "Sauron",
+        "Gandalf",
+        "Saruman",
+        "Elrond",
+        "Galadriel",
+        "Thráin II"
+      ],
+      "note": "First-cycle portrait of Dol Guldur — 2026-11-02T09:30:00Z. Log entry restored to match data/place-chronicles.md. Notables: none filed directly. Books-only canon."
     },
     {
       "date": "2026-11-02T10:41:10Z",
@@ -797,28 +920,42 @@
       ]
     },
     {
-      "date": "2026-11-02T12:35:06Z",
-      "place": "rhun",
-      "notables": [],
-      "notablesNote": "no faction joins rhun; the Blue Wizards and Easterlings file under their own factions",
+      "date": "2026-11-02T11:30:00Z",
+      "place": "minas-tirith",
+      "notablesNote": "no faction joins minas-tirith in the places-notables map",
       "mentioned": [
-        "Alatar",
-        "Pallando",
-        "Oromë",
-        "Aragorn"
-      ]
+        "Nazgûl",
+        "Elendil",
+        "Aragorn",
+        "Boromir",
+        "Faramir",
+        "Denethor II"
+      ],
+      "note": "First-cycle portrait of Minas Tirith — 2026-11-02T11:30:00Z. Log entry restored to match data/place-chronicles.md. Notables: none filed directly. Books-only canon."
     },
     {
-      "date": "2026-11-02T14:35:25.458Z",
+      "date": "2026-11-02T13:37:49Z",
+      "place": "grey-mountains",
+      "notables": [
+        "Scatha"
+      ],
+      "mentioned": [
+        "Morgoth",
+        "Thrór",
+        "Scatha"
+      ],
+      "note": "First-cycle portrait of The Grey Mountains — 2026-11-02T13:37:49Z. Log entry restored to match data/place-chronicles.md. Notables: Scatha. Books-only canon."
+    },
+    {
+      "date": "2026-11-02T14:30:00Z",
       "place": "tirion",
-      "notables": [],
-      "notablesNote": "no faction joins tirion; the Valar and Noldor file under Valinor or their own kindred factions",
+      "notablesNote": "no faction joins tirion in the places-notables map",
       "mentioned": [
         "Fëanor",
         "Finarfin",
-        "Ingwë",
-        "Rúmil"
-      ]
+        "Finwë"
+      ],
+      "note": "First-cycle portrait of Tirion — 2026-11-02T14:30:00Z. Log entry restored to match data/place-chronicles.md. Notables: none filed directly. Books-only canon."
     },
     {
       "date": "2026-11-02T15:40:37Z",
@@ -861,30 +998,37 @@
       ]
     },
     {
-      "date": "2026-11-02T18:34:50.593Z",
+      "date": "2026-11-02T18:30:00Z",
       "place": "black-gate",
       "notables": [
-        "Sauron",
-        "Mouth of Sauron",
-        "Aragorn",
-        "Gandalf",
-        "Gil-galad",
-        "Elendil",
-        "Isildur",
-        "Éomer",
-        "Imrahil"
+        "Olog-hai"
       ],
       "mentioned": [
         "Sauron",
-        "Mouth of Sauron",
-        "Aragorn",
         "Gandalf",
+        "Nazgûl",
+        "Mouth of Sauron",
         "Gil-galad",
         "Elendil",
         "Isildur",
+        "Aragorn",
         "Éomer",
         "Imrahil"
-      ]
+      ],
+      "note": "First-cycle portrait of The Black Gate (Morannon) — 2026-11-02T18:30:00Z. Log entry restored to match data/place-chronicles.md. Notables: Olog-hai. Books-only canon."
+    },
+    {
+      "date": "2026-11-02T19:34:00Z",
+      "place": "argonath",
+      "notablesNote": "no faction joins argonath in the places-notables map",
+      "mentioned": [
+        "Elendil",
+        "Isildur",
+        "Anárion",
+        "Aragorn",
+        "Boromir"
+      ],
+      "note": "First-cycle portrait of The Argonath — 2026-11-02T19:34:00Z. Log entry restored to match data/place-chronicles.md. Notables: none filed directly. Books-only canon."
     },
     {
       "date": "2026-11-02T20:35:35Z",
@@ -923,6 +1067,24 @@
         "Samwise Gamgee",
         "Gollum"
       ]
+    },
+    {
+      "date": "2026-11-02T23:33:16Z",
+      "place": "beleriand",
+      "notablesNote": "no faction joins beleriand in the places-notables map",
+      "mentioned": [
+        "Morgoth",
+        "Fëanor",
+        "Fingolfin",
+        "Turgon",
+        "Thingol",
+        "Lúthien",
+        "Melian",
+        "Círdan",
+        "Beren",
+        "Húrin"
+      ],
+      "note": "First-cycle portrait of Beleriand — 2026-11-02T23:33:16Z. Log entry restored to match data/place-chronicles.md. Notables: none filed directly. Books-only canon."
     },
     {
       "date": "2026-11-03T01:06:11Z",
@@ -979,33 +1141,17 @@
       ]
     },
     {
-      "date": "2026-11-03T04:31:36Z",
-      "place": "ered-luin",
-      "notables": [],
-      "notablesNote": "no faction joins ered-luin — the place-page cast is empty; Telchar and Azaghâl file under nogrod and belegost; Gil-galad under the Grey Havens; Círdan under the Grey Havens; Thorin under the Lonely Mountain",
-      "mentioned": [
-        "Telchar",
-        "Azaghâl",
-        "Glaurung",
-        "Gil-galad",
-        "Círdan",
-        "Thorin"
-      ]
-    },
-    {
-      "date": "2026-11-03T06:40:07Z",
+      "date": "2026-11-03T06:40:26Z",
       "place": "moria-gate",
-      "notables": [],
-      "notablesNote": "no faction joins moria-gate — the Moria faction (Durin's Bane, Azog, Watcher in the Water, Cave-troll of Moria) files under khazad-dum",
+      "notablesNote": "no faction joins moria-gate in the places-notables map",
       "mentioned": [
-        "Narvi",
-        "Celebrimbor",
-        "Balin",
+        "Sauron",
         "Gandalf",
-        "Frodo",
-        "Óin",
-        "Watcher in the Water"
-      ]
+        "Fëanor",
+        "Celebrimbor",
+        "Balin"
+      ],
+      "note": "First-cycle portrait of The West-gate of Moria — 2026-11-03T06:40:26Z. Log entry restored to match data/place-chronicles.md. Notables: none filed directly. Books-only canon."
     },
     {
       "date": "2026-11-03T07:51:41Z",
@@ -1143,11 +1289,24 @@
       ]
     },
     {
+      "date": "2026-11-03T13:30:00Z",
       "place": "dale",
-      "timestamp": "2026-11-03T13:33:35.868Z",
+      "notables": [
+        "Bard the Bowman",
+        "Girion",
+        "Brand"
+      ],
+      "mentioned": [
+        "Sauron",
+        "Bard the Bowman",
+        "Girion",
+        "Brand",
+        "Dáin Ironfoot",
+        "Smaug"
+      ],
       "cycle": 2,
-      "entryNumber": 84,
-      "note": "Second-cycle portrait of Dale — distinct from any prior cycle-1 entry; treats the city of bells from Girion through Smaug, Bard the Bowman, Bain, Brand, Dáin Ironfoot at the gates, to Bard the Second in the Fourth Age. Notables: Bard the Bowman, Girion, Brand, Dáin Ironfoot. Books-only canon (Hobbit, LOTR Appendices A/III)."
+      "entryNumber": 96,
+      "note": "Second-cycle portrait of Dale — 2026-11-03T13:30:00Z. Distinct from the earlier portrait of the same place. Notables: Bard the Bowman, Girion, Brand. Books-only canon."
     },
     {
       "date": "2026-11-03T14:30:00Z",
@@ -1185,7 +1344,7 @@
         "Legolas",
         "Celeborn"
       ],
-      "note": "Second-cycle portrait of Mirkwood — distinct from the 2026-10-29 entry (which ran Greenwood → Necromancer → Bilbo → White Council): treats the wood as a country of three — the Woodland Realm of Thranduil in the north, the Beornings and Woodmen of the middle country at the Carrock, and the shadowed south under Dol Guldur — with the Fellowship's crossing, the wargs of Isengard, and the fourth-age renaming to Eryn Lasgalen. Notables: Oropher, Thranduil, Beorn, Legolas. Books-only canon (Hobbit, LOTR Appendices, Unfinished Tales, The War of the Jewels)."
+      "note": "Second-cycle portrait of Mirkwood — distinct from the 2026-10-29 entry (which ran Greenwood → Necromancer → Bilbo → White Council): treats the wood as a country of three — the Woodland Realm of Thranduil in the north, the Beornings and Woodmen of the middle country at the Carrock, and the shadowed south under Dol Guldur — with the Fellowship's river passage, the wargs of Isengard, and the fourth-age renaming to Eryn Lasgalen. Notables: Oropher, Thranduil, Beorn, Legolas. Books-only canon (Hobbit, LOTR Appendices, Unfinished Tales, The War of the Jewels)."
     },
     {
       "date": "2026-11-03T15:30:00Z",
@@ -1205,21 +1364,6 @@
         "Celeborn"
       ],
       "note": "Second-cycle portrait of Mirkwood — distinct from the 2026-10-29 entry (which ran Greenwood → Necromancer → Bilbo → White Council): treats the wood as a country of three — the Woodland Realm of Thranduil in the north, the Beornings and Woodmen of the middle country at the Carrock, and the shadowed south under Dol Guldur — with the Fellowship's river passage, the wargs of Isengard, and the fourth-age renaming to Eryn Lasgalen. Notables: Oropher, Thranduil, Beorn, Legolas. Books-only canon (Hobbit, LOTR Appendices, Unfinished Tales, The War of the Jewels)."
-    },
-    {
-      "date": "2026-11-03T18:30:00Z",
-      "place": "rauros",
-      "cycle": 2,
-      "entryNumber": 87,
-      "notables": [],
-      "notablesNote": "no faction joins rauros in the notables map — the Fellowship fighters file under the Fellowship; Gollum/Déagol under the Anduin",
-      "mentioned": [
-        "Boromir",
-        "Aragorn",
-        "Faramir",
-        "Denethor"
-      ],
-      "note": "Second-cycle portrait of Rauros — distinct from the 2026-11-02 entry: treats the falls as the River's throat, the frontier of Gondor, the breaking of the Fellowship, Boromir's funeral boat, Faramir's witness from Henneth Annûn, and the falls' endurance beyond the Age. Notables: none filed directly. Books-only canon (LOTR, Appendices)."
     },
     {
       "date": "2026-11-03T19:30:00Z",
@@ -1270,21 +1414,6 @@
         "Denethor II"
       ],
       "note": "Second-cycle portrait of Osgiliath — distinct from the 2026-11-02 entry (which ran founding -> Dome of Stars -> Castamir Kin-strife -> Eldacar return -> Uruk-hai 2475 -> Faramir rearguard -> bridges relaid): treats the city as a lived place — the Dome of Stars raised by Cirithastor holding the Stone of Elendil, the Great Bridge and lesser bridge, the King's House and Court of the Kings on the eastern shore, the Kin-strife burning and the master-stone loss in Anduin, the seat of the Kings moved north to Minas Anor (TA 1636), the Uruk-hai occupation of the ruin (2475), the rearguard crossing at the ford with Faramir's wounding and Denethor's refusal of rearguard entry, and the King's mending of the bridges and Faramir as Prince of Ithilien. Notables: Anárion, Cirithastor, Faramir, Denethor II. Books-only canon (LOTR Appendices, Silmarillion, Unfinished Tales, The War of the Jewels)."
-    },
-    {
-      "date": "2026-11-03T23:32:34Z",
-      "place": "ered-luin",
-      "cycle": 2,
-      "entryNumber": 91,
-      "notables": [],
-      "notablesNote": "no faction joins ered-luin — the place-page cast is empty; Telchar and Azaghâl file under nogrod and belegost; Gil-galad under the Grey Havens; Círdan under the Grey Havens; Thorin under the Lonely Mountain",
-      "mentioned": [
-        "Gil-galad",
-        "Círdan",
-        "Telchar",
-        "Azaghâl"
-      ],
-      "note": "Second-cycle portrait of Ered Luin — distinct from the 2026-11-03T04:31:36Z entry (which ran First Age Dwarf-cities -> War of Wrath -> Lindon -> Gil-galad & Círdan -> Thorin's folk): treats the mountains as the hinge of the world — the boundary the Noldor found on their return, Fingolfin's Barad Eithel and the March of Maedhros beneath their shadow, the Gulf of Lhûn splitting them at the War of Wrath, the founding of Lindon and the Grey Havens on the broken shore, the Dwarves' eastward flight, and the mountains enduring as the western hinge. Notables: Gil-galad, Círdan, Telchar, Azaghâl. Books-only canon (Silmarillion, LOTR Appendices, Unfinished Tales, The War of the Jewels)."
     },
     {
       "date": "2026-11-04T00:47:56Z",
@@ -1367,6 +1496,76 @@
       "cycle": 2,
       "entryNumber": 95,
       "note": "Second-cycle portrait of Tol-in-Gaurhoth (Isle of Werewolves) - distinct from any prior cycle-1 entry. Treats the island as Finrod's first Minas Tirith, Sauron's corruption into a werewolf den, the great wolves Draugluin and Carcharoth bred there, Beren's imprisonment and Finrod's death defending him, Lúthien and Huan's overthrow of Sauron, and the island's drowning with Beleriand. Notables: Finrod Felagund, Sauron, Lúthien, Huan. Books-only canon (Silmarillion)."
+    },
+    {
+      "date": "2026-11-04T05:30:00Z",
+      "place": "angband",
+      "notables": [
+        "Morgoth",
+        "Gothmog",
+        "Ungoliant",
+        "Glaurung",
+        "Ancalagon",
+        "Fire-drake of Gondolin",
+        "Carcharoth",
+        "Draugluin"
+      ],
+      "mentioned": [
+        "Morgoth",
+        "Húrin",
+        "Lúthien",
+        "Beren"
+      ],
+      "cycle": 2,
+      "entryNumber": 97,
+      "note": "Second-cycle portrait of Angband — 2026-11-04T05:30:00Z. Distinct from the earlier portrait of the same place. Notables: Morgoth, Gothmog, Ungoliant, Glaurung, Ancalagon, Fire-drake of Gondolin, Carcharoth, Draugluin. Books-only canon."
+    },
+    {
+      "date": "2026-11-04T08:35:03Z",
+      "place": "rhun",
+      "notablesNote": "no faction joins rhun in the places-notables map",
+      "mentioned": [
+        "Bor the Faithful",
+        "Ulfang the Black",
+        "Uldor the Accursed",
+        "Alatar"
+      ],
+      "cycle": 2,
+      "entryNumber": 98,
+      "note": "Second-cycle portrait of Rhûn — 2026-11-04T08:35:03Z. Distinct from the earlier portrait of the same place. Notables: none filed directly. Books-only canon."
+    },
+    {
+      "date": "2026-11-04T09:35:32Z",
+      "place": "argonath",
+      "notables": [
+        "Isildur",
+        "Anárion"
+      ],
+      "mentioned": [
+        "Isildur",
+        "Anárion",
+        "Elendil",
+        "Aragorn"
+      ],
+      "note": "First-cycle portrait of the Argonath — the Pillars of the Kings raised by Rómendacil II to mark Gondor's northern frontier, the colossal statues of Isildur and Anárion facing north, the Fellowship passing beneath them on 25 February 3019 with Aragorn bowing to his forefathers. Books-only canon (LOTR, Appendices)."
+    },
+    {
+      "date": "2026-11-04T10:35:00Z",
+      "place": "old-forest",
+      "notables": [
+        "Tom Bombadil",
+        "Old Man Willow",
+        "Goldberry"
+      ],
+      "mentioned": [
+        "Tom Bombadil",
+        "Goldberry",
+        "Old Man Willow",
+        "Merry Brandybuck"
+      ],
+      "cycle": 2,
+      "entryNumber": 99,
+      "note": "Second-cycle portrait of The Old Forest — 2026-11-04T10:35:00Z. Distinct from the earlier portrait of the same place. Notables: Tom Bombadil, Old Man Willow, Goldberry. Books-only canon."
     }
   ],
   "notes": {
@@ -1380,7 +1579,12 @@
     "valinor": "The Blessed Realm in the West — in Quenya Aman — the home of the Valar in the light of the Two Trees. Founded in the Years of the Trees: Yavanna sang Telperion and Laurelin into being on the green mound Ezellohar before Valmar, and the Eldar, newly woken at Cuiviénen, came thither at the summons and the sight of the Trees. Manwë the King dwelt in Ilmarë with Varda, who gathered the stars; Ulmo, lord of every water, never wholly forsook Middle-earth and came in thought to warn the Exiles. Its fate was the Darkening: Melkor slew Finwë at Formenos, stole the Silmarils, and with Ungoliant drank the light of the Trees; Fëanor swore the Oath and the Noldor went into exile. Yavanna sang the Trees anew, and Telperion's last flower and Laurelin's last fruit were hallowed into the Moon and the Sun. Since then Valinor has endured: Eärendil the Mariner came over the Sea with a Silmaril and won the Valar's aid for Middle-earth, Ulmo bade Tuor sail West and he dwelt there, and at the end of the Third Age the Eldar sailed home and Frodo passed over the Sea in the last ship, Sam sailing after. Notables filed here: the Valar and Maiar (Manwë, Ulmo, Oromë, Aulë, Tulkas, Varda, Yavanna, Mandos, Eönwë, Arien, Tilion, Ossë, Uinen, Nienna, Irmo, Estë, Vairë, Nessa, Vána, Salmar, Ilmarë) and Huan, the Hound of Valinor.",
     "rohan": "Cycle-2 portrait of the Riddermark, distinct from the 2026-10-30 entry: it treats the land rather than the hall — the Éothéod out of the northern vales of Anduin (kin to the Woodmen and Beornings), Léod's death under the wild colt, Eorl taming it as Felaróf, first of the mearas (Unfinished Tales, 'Cirion and Eorl'); the Balchoth incursion of 2510 and Cirion's seven errand-riders, Eorl's unbidden host of some seven thousand; the oath sworn on the Mound of Elendil at Halifirien, the Mark taken as fief and free gift; the Dunlendings under Wulf taking Edoras in the Long Winter and Helm Hammerhand's frozen watch of the Hornburg; Théodred's death at the Fords of Isen on 25 February 3019; the Muster at Dunharrow, Éowyn riding as Dernhelm in Elfhelm's éored with Merry as her squire, the Wild Men of Drúadan Forest guiding the host by the Stonewain road, the dawn charge on the Pelennor and Théoden's death; Éomer's return and the renewal of the oath under Elessar, with Elfwine the Fair after him. Notables filed here: the twelve-strong Rohan cast (Eorl, Éomer, Helm Hammerhand, Théodred, Háma, Elfhelm, Déorwine, Éowyn, Erkenbrand, Gamling, Théoden, Shadowfax).",
     "moria-gate": "The Doors of Durin on the west cliff of Khazad-dûm, above the black lake, in the country later called Hollin. Made by Narvi the Dwarf, signs drawn by Celebrimbor of Eregion in ithildin (starmoon-metal, mirrors only starlight and moonlight); the inscription reads 'Ennyn Durin aran Moria: pedo mellon a minno. Im Narvi hain echant. Celebrimbor o Eregion teithant i thiw hin.' — 'The Doors of Durin, Lord of Moria: speak, friend, and enter. I, Narvi, made them. Celebrimbor of Eregion drew these signs.' It was the free gate of the great friendship of Eregion and Moria in the Second Age; when Sauron destroyed Eregion in SA 1697 the West-door fell shut and the word passed out of the memory of the world. Cycle-1 portrait (2026-11-03T06:40:26Z) ran the gate's making -> the signs -> the sealing -> Balin's colony (TA 2989-2994) and the Watcher taking Óin -> the Company before the gate on 13 January 3019, Gandalf speaking 'mellon', the Watcher seizing Frodo and slamming the doors -> the crossing by the East-gate and Durin's Bridge. Cycle-2 portrait (2026-11-04T00:47:56Z) treats the gate as the friendship and the plain riddle: the open password written on the door for every reader, Eregion's ruin and the shutting of the gate, Gandalf's failure and Merry's question, the Watcher tearing the hinges, and the doors standing by the lake with the Watcher not said ever to have left.",
-    "khazad-dum": "Khazad-dûm — the Dwarrowdelf, the Dwarves' own name for their greatest city (the Elves called it Moria, given without love, and it is the name the Wise know). Founded by Durin the Deathless, eldest of the Seven Fathers, who woke at Mount Gundabad and saw a crown of stars about his reflection in the Mirrormere — the seven stars of Durin's door. Second-Age height: mithril beyond price, the trade road to Eregion's elven-smiths, the free gate cut by Narvi with Celebrimbor's signs. The delvers went too deep and Durin's Bane rose; Durin's people fled in TA 1981 and orcs, a cave-troll and the Watcher in the Water kept the halls. Thrór, king of the Lonely Mountain, took the East-gate of Moria alone and Azog beheaded him, beginning the War of the Dwarves and Orcs, settled at Azanulbizar (TA 2799) where Dáin Ironfoot took Azog's head. Balin's colony (TA 2989-2994) ended with the Book of Mazarbul and his tomb in the Chamber of Mazarbul; the Fellowship passed through in January 3019 and Durin's Bane fell with Gandalf on the Bridge. Notables filed here: Durin the Deathless (Khazad-dûm), Durin's Bane, Azog, the Watcher in the Water, the Cave-troll of Moria (Moria)."
+    "khazad-dum": "Khazad-dûm — the Dwarrowdelf, the Dwarves' own name for their greatest city (the Elves called it Moria, given without love, and it is the name the Wise know). Founded by Durin the Deathless, eldest of the Seven Fathers, who woke at Mount Gundabad and saw a crown of stars about his reflection in the Mirrormere — the seven stars of Durin's door. Second-Age height: mithril beyond price, the trade road to Eregion's elven-smiths, the free gate cut by Narvi with Celebrimbor's signs. The delvers went too deep and Durin's Bane rose; Durin's people fled in TA 1981 and orcs, a cave-troll and the Watcher in the Water kept the halls. Thrór, king of the Lonely Mountain, took the East-gate of Moria alone and Azog beheaded him, beginning the War of the Dwarves and Orcs, settled at Azanulbizar (TA 2799) where Dáin Ironfoot took Azog's head. Balin's colony (TA 2989-2994) ended with the Book of Mazarbul and his tomb in the Chamber of Mazarbul; the Fellowship passed through in January 3019 and Durin's Bane fell with Gandalf on the Bridge. Notables filed here: Durin the Deathless (Khazad-dûm), Durin's Bane, Azog, the Watcher in the Water, the Cave-troll of Moria (Moria).",
+    "dorthonion": "The Land of Pines — dor + thonion, the pine-forest highland of northern Beleriand held by the House of Bëor. Angrod and Aegnor kept its marches nearest Angband and fell together in the Dagor Bragollach (TA 455); the land became Taur-nu-Fuin, Forest-under-Nightshade. Barahir's twelve outlaws were betrayed by Gorlim and slain at Tarn Aeluin; Beren recovered his father's hand and Finrod's ring and lived to make it the heirloom of kings. Drowned with Beleriand at the War of Wrath. Notables filed here: none — Angrod and Aegnor file under the Noldor, Barahir under the House of Bëor.",
+    "belegost": "Gabilgathol, the great fortress — the eastern Dwarf-city of the Blue Mountains, home of Azaghâl's people, whose craftsmen helped Thingol carve the Thousand Caves. At the Nirnaeth Arnoediad the host stood with the Elves in great masks and long shields; Azaghâl stabbed Glaurung from beneath his shield and died of the wound, and his people bore him home in slow procession. The halls emptied eastward to Erebor and the Misty Mountains when the War of Wrath drowned the trade-roads. Notables filed here: Azaghâl.",
+    "amon-hen": "The Hill of Sight on Anduin's western bank above the Rauros falls, facing Amon Lhaw; the kings of Gondor crowned it with a carved Seat of Seeing. Frodo climbed it alone as the Fellowship broke apart and chose to go on by himself; below, Boromir fell defending the younger hobbits and was given to the river over the falls. The Seat has stood unused since. Notables filed here: none — the Fellowship members file under the Fellowship and Boromir's opponents under their own factions.",
+    "bree": "The chief village of the Bree-land, half-timbered stone houses on Bree-hill where the Great East Road meets the North Road to Arnor — the last town of Men before the wild, and the birthplace of the Shire: in TA 1601 Marcho and Blanco led their folk west from Bree to found it. The Prancing Pony has seen every age, from Gandalf's forgotten letter to the Rangers of the North driving off the Black Riders' servants, and afterwards the King left pipe-weed and his own tobacco as tribute. Notables filed here: Barliman Butterbur, Bill Ferny, Harry Goatleaf, Bill the Pony.",
+    "beleriand": "The drowned west of Middle-earth — the whole country of the First Age, where the Noldor returned under Fingolfin and Fëanor to find it empty of light and raised their realms: Doriath behind the Girdle of Melian, Nargothrond in the Narog's caves, Gondolin hidden in the Encircling Mountains, the Falas of Círdan, and Hithlum of the House of Hador. Men of the Three Houses of the Edain came later and were granted lands. Beren and Lúthien won a Silmaril from Morgoth's crown; the Nirnaeth Arnoediad broke the siege and left the north a thrall-land. The War of Wrath shattered Thangorodrim and drowned the land entire — kingdoms, caves, cities, and the bones of six wars — beneath the waves. Only the western slopes of Ered Luin remain above water, and the Grey Havens stand on what was Beleriand's coast. Notables filed here: none — the peoples file under their own realms and houses."
   },
   "total": 79
 }

@@ -642,6 +642,47 @@ Mirkwood — Greenwood the Great once, and after the Necromancer came, a country
 
 Mirkwood — Greenwood the Great once, and after the Necromancer came, a country of three. In the north the Woodland Realm, where Oropher led the Silvan folk out of Doriath's ruin and east from Lindon into Greenwood to make a kingdom in the trees; his son Thranduil rebuilt it after the Last Alliance and held it three thousand years while the shadow crept inward from the south. In the middle country the Beornings kept the Carrock on Anduin, where Beorn the Skin-changer had his hall, and the Woodmen dwelt along the skirts, nursing the sick and feeding wayfarers. Deeper in, the wood was dark and spider-hung, and Dol Guldur sat on its heart. The Fellowship passed along its southern fringe with Legolas among them, and the Woodmen of the eaves watched their boats pass. Southward the wolves of Isengard haunted the road, and the Woodmen of the west kept watch against the wargs. When Sauron fell, Celeborn's host razed the hill of the Necromancer, shadow drained out, and the wood was named again Eryn Lasgalen, the Wood of Greenleaves.
 
+## Gondolin
+
+*2026-11-03T19:30:00Z*
+
+Founded in the First Age's second century by **Turgon**, guided by Ulmo's vision, Gondolin the Hidden City lay encircled by the Encircling Mountains, accessible only through the Dry River's tunnel and the Orfalch Echor's guarded gate. For nearly four hundred years it stood as the Noldor's last secret citadel, its white walls and fountains untouched by Morgoth's shadow — seven houses with their lords and livery. The doom of the Noldor found it through **Maeglin**, Turgon's sister-son, who betrayed the city's way to the Dark Lord for desire of Idril. In the Fall, balrogs and dragons stormed the gates; **Ecthelion** of the Fountain slew Gothmog at the cost of his own life, and **Glorfindel** of the Golden Flower fell with a balrog from the cliff's edge. Tuor and Idril led the remnant through Cirith Thoronath to the Havens of Sirion, whence Eärendil would sail to Valinor and win the War of Wrath. The city's white walls burned and were drowned with Beleriand, but its memory shaped Rivendell and Lothlórien, and the echo of its seven gates lasted through the Ages.
+
+**Turgon**, **Maeglin**, **Ecthelion**, **Glorfindel**.
+
+## Hobbiton
+
+*2026-11-03T20:30:00Z*
+
+Hobbiton — the Westfarthing village on the Hill, where Bag End's smial was cut into the slope and Bagshot Row ran below its round green door. Granted with the Shire in TA 1601, when Marcho and Blanco crossed the Baranduin with the king's leave, its houses were dug into the hillside as smials. The Gaffer, Hamfast Gamgee, kept Bag End's garden for forty years and led the neighbourhood in roots and potatoes; his son Samwise Gamgee took the garden and the house and married Rosie Cotton. Frodo Baggins served as Deputy Mayor. Then came the Scouring: the Old Grange knocked flat, the Old Mill torn down for a red-brick one, the Party Tree lopped and dead, Bagshot Row a sand quarry. Sam set the silver nut in the Party Field where the tree had stood, and a mallorn grew. In the Fourth Age Sam was Master Samwise the Mayor; his daughter Elanor received the Red Book, and the King gave the Shire the Westmarch. Each April the folk of the Hill kept holiday and danced in the Party Field.
+
+**Hamfast Gamgee**, **Samwise Gamgee**, **Rosie Cotton**, **Frodo Baggins**.
+
+## Osgiliath
+
+*2026-11-03T22:30:00Z*
+
+Osgiliath — the Star-fortress, Gondor's first capital, built by Isildur and Anárion on both banks of the Anduin in the Second Age. Cirithastor, the first Steward, raised the Dome of Stars in SA 3429 to hold the Stone of Elendil, the realm's master seeing-stone. The city straddled the river, wards linked by the Great Bridge and a lesser bridge, with the King's House and the Court of the Kings on the eastern shore. The Kin-strife shattered it: Castamir the Usurper seized the city, the Dome of Stars was broken, and the master palantír fell into Anduin; Eldacar returned with the Northmen and Castamir fell at the Crossings of Erui. After the seat of the Kings moved to Minas Anor in TA 1636, Osgiliath became a border market and garrison; Uruk-hai occupied the ruin in 2475. In the War of the Ring Faramir held the rearguard at the ford, struck down by a Black Captain's dart while Denethor II shut the City gates. The King relaid the bridges, the city of stars rose from its ashes, and Faramir became its Prince.
+
+**Anárion**, **Cirithastor**, **Faramir**, **Denethor II**.
+
+## The West-gate of Moria
+
+*2026-11-04T00:47:56Z*
+
+Durin's Doors — the West-gate of Moria, cut into the cliff above the black lake in the country later called Hollin. **Narvi** the Dwarf made them; **Celebrimbor** of Eregion drew their signs in ithildin, starmoon-metal that wakes only to starlight and moonlight. The riddle was written plain for every reader: speak, friend, and enter. It asked for no secret password but gave one, so the gate stood open to any who meant the word. It was the free gate of the great friendship of Eregion and Moria; when Sauron destroyed Eregion in 1697 the door fell shut, and the word passed out of the world's memory. On the night of 13 January 3019 **Gandalf** failed at it for hours, until **Merry** asked what the words meant and the answer lay on the door all along. 'Mellon,' he said, and the doors swung wide — only for the Watcher in the Water to slam them to and tear the hinges from the stone. They stand yet by the black lake, and the Watcher is not said ever to have left.
+
+**Narvi**, **Celebrimbor**, **Gandalf**, **Merry**.
+
+
+## Moria (Khazad-dûm)
+
+*2026-11-04T02:48:34Z*
+
+Khazad-dûm — the Dwarves' own name for their great city; Moria was the Elves' word for it, given without love, and it is the name the Wise know. **Durin the Deathless**, eldest of the Seven Fathers, woke at Mount Gundabad and walked south to the Mirrormere, where a crown of stars stood about his reflection in the water — the seven stars on his door. He raised halls beyond reckoning, its mithril the wonder of the world, the trade road running south to Eregion's elven-smiths. Then the delvers went too deep and **Durin's Bane** rose out of the pit; Durin's people fled in TA 1981, orcs, a pale cave-troll and the Watcher in the Water kept the halls after. **Thrór** came to the East-gate alone and was beheaded there by **Azog**; the war his death began was settled in blood at Azanulbizar. A colony of Durin's folk returned and held the mansions five years, leaving a book that ends mid-word. Latest tales say a seventh Durin led his folk back at last, and the halls rang again.
+
+**Durin the Deathless**, **Durin's Bane**, **Thrór**, **Azog**.
+
 ## Thangorodrim
 *2026-11-04T03:30:00Z*
 
@@ -656,3 +697,36 @@ Tol-in-Gaurhoth — the Isle of Werewolves, set in the rushing Sirion where Finr
 
 **Notables:** **Finrod Felagund**, **Sauron**, **Lúthien**, **Huan**
 
+
+## Angband
+
+*2026-11-04T05:30:00Z*
+
+Angband — the Iron Hells, and less a fortress than a court: the throne was its heart. **Morgoth** raised it in the Iron Mountains north of Beleriand and sat in its deepest hall upon a seat of iron, the Iron Crown on his brow with the Silmarils burning in it, and from that seat he judged. Once **Lúthien** sang before that throne until the court of Angband slept, so that **Beren** might set the dwarf-knife Angrist to the Iron Crown and win a Silmaril away, his hand bitten off by a wolf as he ran. After the Nirnaeth Arnoediad broke his host, **Húrin** was dragged before that throne and offered the lordship of Dor-lómin if he would serve; he refused, so Morgoth laid his curse upon him and his children, and Húrin cursed Morgoth's line in return. At the last the hosts of Valinor broke its gates and filled its halls with earth; and beneath, they say, the deep places keep their own counsel, where things that fled the light still wait.
+
+**Notables:** **Morgoth**, **Húrin**, **Lúthien**, **Beren**
+
+## Rhûn
+
+*2026-11-04T08:35:03Z*
+
+Rhûn — the empty east, a horizon Tolkien deliberately left mostly dark. From this vast and unmapped region came the Easterlings who served Morgoth in the First Age and Sauron in the Third, wave after wave of horse-warriors and wagon-borne hosts whose names the West never learned. The Sea of Rhûn, an inland sea born of the fall of the Lamps, mirrors a sky no Vala ever walked beneath. **Bor the Faithful** kept his oath to the Elves at the Nirnaeth Arnoediad and died on Anfauglith beside the Edain; **Ulfang the Black** and **Uldor the Accursed** led their kin into treachery, selling the western host to Morgoth and sealing the doom of Hithlum. In the Third Age the two Blue Wizards, **Alatar** and **Pallando**, passed into this obscurity, sent by Oromë to kindle resistance in Sauron's own lands; their deeds are not told in these tales, and only the last notes name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at the Shadow's strength. In the Fourth Age, King Elessar's messengers rode east and returned with silence and treaties, the first the East had ever given. Rhûn remains the unwritten quarter of the legendarium: a land of wild men, were-worms in the Last Desert beyond, and the two Istari who walked into myth and never came back.
+
+**Notables:** **Bor the Faithful**, **Ulfang the Black**, **Uldor the Accursed**, **Alatar**, **Pallando
+
+
+## The Argonath
+
+*2026-11-04T09:35:32Z*
+
+The Argonath — the Pillars of the Kings — stand sentinel on either bank of the Anduin where the river narrows between the Emyn Muil, two colossal figures hewn from living rock: **Isildur** and **Anárion**, sons of **Elendil**, each crowned and helmed, left hand raised in warning, right hand upon a sword-hilt, facing north toward the ancient enemy. They were raised in the early Third Age by **Rómendacil II** to mark Gondor's northern frontier, the boundary beyond which no subject of the realm was bound to go. For two thousand years they watched the river traffic — tribute-barges, fishing skiffs, the White Ship of the Kings — and the slow retreat of Gondor's power as the border shrank from the Entwash to the Anduin itself. On 25 February 3019 the Fellowship passed beneath them in elven boats, **Aragorn** son of Arathorn bowing his head as he sailed under his forefathers' gaze, the heir returning to the land his line had held in trust. The statues stand yet, though the realm they guarded has dwindled; their stone eyes still face north, warning a darkness that no longer needs a river to cross.
+
+**Notables:** Isildur, Anárion, Elendil, Aragorn
+
+## The Old Forest
+
+*2026-11-04T10:35:00Z*
+
+The Old Forest — last remnant of the primeval woods stretching from the Blue Mountains to the Misty Mountains, old before the Elves woke at Cuiviénen. Númenóreans found it ancient; Hobbits settling the Shire in TA 1601 built the Hedge as ward, not boundary, for the Brandybucks knew the wood remembered every axe-stroke. Its trees do not merely grow — they remember. Old Man Willow by the Withywindle is the eldest and most wakeful, his roots drinking the river's cold blood, his song weaving sleep into trespassers' minds. **Tom Bombadil**, Master of wood, water and hill, walked its paths before the first acorn fell; **Goldberry**, the River-daughter, keeps house with him where neither age nor Shadow reaches. In the War of the Ring the forest stirred, but Bombadil's song held its malice; when the King returned the Hedge was lowered by courtesy, not force, and the Old Forest stood acknowledged — still hungry, still awake, still older than memory.
+
+**Notables:** **Tom Bombadil**, **Goldberry**, **Old Man Willow**, **Merry Brandybuck**
