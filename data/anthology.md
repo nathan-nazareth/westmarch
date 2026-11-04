@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (LXI)
+
+> **"Thráin II (Erebor) vs Olog-hai (Black Gate)"** — 2026-11-04 15:01 UTC
+
+*Editor’s introduction:*
+
+The war-history returns a broken king to the pit that broke him. Thráin II, last lord of Durin’s folk, whose Ring the Necromancer took in Dol Guldur and who gave Gandalf the map and key to Erebor, met an Olog-hai — Sauron’s new troll-folk, larger, stronger, sun-enduring while his will held. The troll led in strength, 92 to 82, and lost. What it revealed: the mind the dark had deepened, 76 to 40, was the weapon Sauron never took.
+
+---
+
 ## Chapter — 2026-11-04 (LX)
 
 > **"Finarfin (Noldor) vs Celeborn (Lothlórien)"** — 2026-11-04 20:01 UTC
