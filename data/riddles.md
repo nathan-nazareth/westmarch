@@ -1018,3 +1018,14 @@ For love I chose a mortal's fate —
 No Elf returns from Death's cold gate.
 
 *Lúthien*
+
+### Riddle 94
+
+Three golden hairs from the Lady's own head,
+In the Golden Wood where the sun never fled.
+At Helm's Deep I felled two-and-forty,
+One more than the Elf — the tally was weighty.
+The Paths of the Dead I dared to walk through,
+The only Dwarf to sail West when the journey was through.
+
+*Gimli*
