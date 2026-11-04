@@ -26,7 +26,9 @@
     "verify": "bun run seed && bun run lore && bun run test && bun run guide:qa",
     "prepare:cf": "node scripts/prepare-cloudflare.mjs",
     "dev:cf": "node scripts/prepare-cloudflare.mjs && npx wrangler dev",
-    "deploy": "node scripts/prepare-cloudflare.mjs && npx wrangler deploy"
+    "deploy": "node scripts/prepare-cloudflare.mjs && npx wrangler deploy",
+    "parity": "bun scripts/production-parity.ts",
+    "deploy:prod": "bun scripts/production-deploy.ts"
   },
   "engines": {
     "node": "24.x"
