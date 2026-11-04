@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-04T22:11:41Z",
+  "lastRun": "2026-11-04T22:58:53Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1742,6 +1742,23 @@
         "Éomer"
       ],
       "note": "Second-cycle portrait of Edoras — distinct from the 2026-10-31T22:17:47Z cycle-1 entry (which ran founding under Eorl -> Meduseld above the town -> the Long Winter and the ninth king at the Deep -> Wormtongue's poison and Gandalf's waking -> Éowyn's cry -> Théoden's death and the eighth mound -> Meduseld ringing again). This second cycle treats Edoras as the burial-place and memory-place of the Mark: the mounds of the kings in two rows west of Meduseld's doors, simbelmynë blooming on them in every season and never wilting, the custom of keeping the dead in barrow and spoken memory rather than stone, Helm Hammerhand's mound and his frozen standing at the Hornburg, Wulf the Dunlending's seizure of the hall before him, and the two new barrows after the Pelennor (Théoden's green mound and Éomer's beside it), closing on the DEEP_PLACES line that Meduseld rang again under the third age of its own reckoning. Notables: none filed directly (the Rohan cast files under rohan). Books-only canon (LOTR Book III 'The King of the Golden Hall', Return of the King Appendices, Unfinished Tales 'The Mark' via Simbelmynë entry; no film detail)."
+    },
+    {
+      "date": "2026-11-04T22:58:53Z",
+      "place": "esgaroth",
+      "cycle": 2,
+      "entryNumber": 110,
+      "notables": [
+        "Master of Lake-town"
+      ],
+      "notablesNote": "only faction-join for esgaroth is the Master of Lake-town (faction Esgaroth, power 45); the Dale fighters (Bard the Bowman, Girion, Brand) file under dale",
+      "mentioned": [
+        "Girion",
+        "Thorin Oakenshield",
+        "Bard the Bowman",
+        "Master of Lake-town"
+      ],
+      "note": "Second-cycle portrait of Esgaroth — distinct from the 2026-11-02T21:44:57Z cycle-1 entry (which ran the town on piles and its bay -> river trade and wine barrels -> Smaug guessing the hoard would stop there -> the dragon falling burning in TA 2941 -> Bard rising from the lake, his Black Arrow -> the people hailing him king while the Master kept his seat -> Thorin at the high table and the Master's flight with gold -> his death starving in the Waste -> the town refounded northward, wiser and prosperous). This second cycle treats Esgaroth as a water-town and the heir of Dale: the piles and bridge and lake economy, the people of Girion's kin keeping old songs of the Mountain, Thorin given a hearing, the Master's treasury-mindedness, the fire that splintered the town to piles and gledes, Bard of Girion's line and his Black Arrow, the Master's gold and death in the Waste, and the founding of the larger, fairer town farther north. Notables filed under esgaroth: only the Master of Lake-town (faction Esgaroth); Bard, Girion and Brand file under Dale. Books-only canon (The Hobbit 'A Warm Welcome', 'Fire and Water', 'Not at Home', 'The Gathering of the Clouds'; no film detail)."
     }
   ],
   "notes": {
@@ -1766,7 +1783,8 @@
     "pelennor": "Second-cycle portrait focuses on the field as farmland lost and regained: the standing crops trampled by the Morgul host, Grond at the City's gate, Forlong the Fat's death in the sortie, Halbarad falling with Arwen's banner, Ghân-buri-Ghân's hidden paths, the Mounds of Mundburg raised with a verse for each people and a stone for each king, the Field of Cormallen muster and the Halflings' praise after the Ring's unmaking, and the plough returning. Distinct from the 2026-11-01 cycle-1 entry (which ran the battle itself: host's arrival → dawn charge → the Witch-king's end → black sails → Aragorn → the mounds).",
     "amon-rudh": "Second-cycle portrait treats the hill as the ancient home of the petty-dwarves (Bar-en-Nibin-noeg) from the Years of the Trees, their withdrawal from Dorthonion, the seregon that blooms blood-red on its crown, the brief House of Ransom under Túrin, Mîm's betrayal and death at Húrin's hand in Nargothrond, and the hill's drowning with Beleriand at the War of Wrath. Distinct from the 2026-11-01 cycle-1 entry focused on the outlaw band and betrayal.",
     "iron-hills": "Second-cycle portrait treats the Iron Hills as the eastern branch of Durin's folk: the split after Dáin I's death when Grór led his people east to the iron-rich hills while Thrór went back to Erebor; the two kingdoms, the lesser outlasting the greater; the hills standing unbroken while Smaug burned the Mountain; Dáin Ironfoot marching south in TA 2941 to find Thorin Oakenshield dead and take both crowns; and the same host at Erebor in the War of the Ring, where Brand of Dale and Dáin fell together — the forges enduring into the Fourth Age. Distinct from the 2026-11-01 cycle-1 entry (founding -> smithies -> Smaug -> 2941 march -> crowns -> Dáin's death at the gate).",
-    "edoras": "Second-cycle portrait of Edoras, distinct from the 2026-10-31 cycle-1 entry (which ran founding -> Meduseld -> Long Winter -> Wormtongue -> Gandalf -> Éowyn's cry -> Théoden's death). This cycle treats Edoras as the barrow-place of the Mark: Eorl the Young taking the valley from Gondor and his son Brego raising Meduseld; the mounds of the kings laid in two rows on the western slope before the doors of Meduseld; simbelmynë blooming on them in every season and never wilting; the Rohirric custom of keeping the dead in barrow and spoken memory rather than stone; Helm Hammerhand's mound and his death frozen upright at the Hornburg in the Long Winter; Wulf the Dunlending's seizure of Edoras and the throne before him; the ninth king holding the Deep instead; and the two new barrows after the Pelennor — Théoden's green mound and Éomer's beside it — with Meduseld ringing again under the third age of its own reckoning. Notables: none filed under edoras (the Rohan faction files under rohan). Books-only canon."
+    "edoras": "Second-cycle portrait of Edoras, distinct from the 2026-10-31 cycle-1 entry (which ran founding -> Meduseld -> Long Winter -> Wormtongue -> Gandalf -> Éowyn's cry -> Théoden's death). This cycle treats Edoras as the barrow-place of the Mark: Eorl the Young taking the valley from Gondor and his son Brego raising Meduseld; the mounds of the kings laid in two rows on the western slope before the doors of Meduseld; simbelmynë blooming on them in every season and never wilting; the Rohirric custom of keeping the dead in barrow and spoken memory rather than stone; Helm Hammerhand's mound and his death frozen upright at the Hornburg in the Long Winter; Wulf the Dunlending's seizure of Edoras and the throne before him; the ninth king holding the Deep instead; and the two new barrows after the Pelennor — Théoden's green mound and Éomer's beside it — with Meduseld ringing again under the third age of its own reckoning. Notables: none filed under edoras (the Rohan faction files under rohan). Books-only canon.",
+    "esgaroth": "Second-cycle portrait of Esgaroth, distinct from the 2026-11-02 cycle-1 entry (town on piles -> wine trade -> Smaug -> burning -> Bard -> Master -> refounding). This cycle treats the Lake-town as a water-town and the heir of Dale: the piles and bridge and lake economy; the people of Girion's kin keeping old songs of the Mountain's wealth; Thorin Oakenshield given a hearing while the Master thought of the treasury; Smaug's fire in TA 2941 splintering the town to piles and gledes; Bard the Bowman of Girion's line and his Black Arrow into the one bare patch; the Master fleeing with gold and dying starving in the Waste; and the survivors refounding Esgaroth farther north, larger and fairer, still the lake-country's market under the Mountain. Notables: only the Master of Lake-town files under esgaroth (Bard, Girion, Brand file under dale). Books-only canon."
   },
-  "total": 109
+  "total": 110
 }
