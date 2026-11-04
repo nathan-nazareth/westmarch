@@ -5,16 +5,18 @@
 //
 // Usage:  bun run scripts/production-parity.ts [baseUrl]
 //
-// The base URL defaults to the Vercel deployment, which the repo retired in
-// "Move the deployment from Vercel to Cloudflare Workers" — its API answers
-// 500 on every route. The site's real home is the Cloudflare Worker; pass
-// its workers.dev host as the argument, or set WESTMATCH_PROD_BASE.
+// The site's home is the Cloudflare Worker. The base URL is taken from, in
+// order: the argument, WESTMATCH_PROD_BASE, the live host recorded in
+// .westmarch-prod-host (first line), and only then the Vercel URL the repo
+// retired in "Move the deployment from Vercel to Cloudflare Workers" — its
+// API answers 500 on every route, so it is a last resort, not a default.
 import { ROSTER } from "../src/content/roster.ts";
 import { EXTRA_ALIASES } from "../src/content/aliases.ts";
 import { PLACES, ARTICLES } from "../src/content/guide/world.ts";
 import { SPECIES, slugify, type Vigor } from "../src/domain/species.ts";
 import { powerScore } from "../src/domain/combat.ts";
 import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
 import { makeLinker } from "../src/domain/linker.ts";
 import { PLACE_LINK_ALIASES } from "../src/content/guide/world.ts";
 
@@ -36,9 +38,25 @@ for (const p of _linkDb.prepare("SELECT slug, name FROM places").all() as any[])
 }
 const linkify = makeLinker(_entities);
 
+// The live host lives in .westmarch-prod-host (untracked, first line). It
+// changes every time the temporary Cloudflare account is rotated, so read it
+// at run time instead of hard-coding a hostname.
+function readRecordedHost(): string | undefined {
+  try {
+    const line = readFileSync(".westmarch-prod-host", "utf8")
+      .split("\n")
+      .map((l) => l.trim())
+      .find((l) => l && !l.startsWith("#"));
+    return line ? `https://${line}` : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 const BASE = (
   process.argv[2] ??
   process.env.WESTMATCH_PROD_BASE ??
+  readRecordedHost() ??
   "https://westmarch.vercel.app"
 ).replace(/\/$/, "");
 const out: string[] = [];
@@ -264,7 +282,6 @@ if (verseRes.status !== 200) {
   flag(`/api/guide/verse returned HTTP ${verseRes.status}`);
 } else {
   const { execSync } = await import("node:child_process");
-  const { readFileSync } = await import("node:fs");
   for (const doc of verseRes.body as any[]) {
     const prod = doc.body ?? "";
     let head = "";
@@ -272,12 +289,28 @@ if (verseRes.status !== 200) {
     const local = readFileSync(`data/${doc.file}`, "utf8");
     const vsHead = prod === head;
     const vsLocal = prod === local;
-    const mark = vsHead ? "✓" : (vsLocal ? "~" : "✗");
+    // The chronicle writers (riddles, almanac, place-chronicles) append to
+    // these files on their own schedule, so prod legitimately trails the repo
+    // by the newest entry. A trailing doc is still in sync if prod is a
+    // prefix of the local file — it is the same document, minus the last
+    // entry. Only a doc that diverges from both is real drift.
+    const behindHead = head.startsWith(prod);
+    const behindLocal = local.startsWith(prod);
+    const mark = vsHead ? "✓" : (vsLocal ? "~" : (behindHead || behindLocal ? "~" : "✗"));
     log(`  ${mark} ${doc.file.padEnd(20)} prod=${String(prod.length).padEnd(6)} HEAD=${String(head.length).padEnd(6)} working=${String(local.length).padEnd(6)}  prod==HEAD:${vsHead} prod==working:${vsLocal}`);
-    if (!vsHead && !vsLocal)
+    if (vsHead) {
+      // prod is exactly HEAD — nothing to report.
+    } else if (!vsHead && !vsLocal && !behindHead && !behindLocal)
       flag(`${doc.file}: prod matches neither HEAD nor the working tree`);
-    else if (!vsHead)
-      log(`      → prod is behind HEAD on ${doc.file}; ${head.length - prod.length} char(s) undeployed (${execSync(`git show HEAD:data/${doc.file} | diff - data/${doc.file} | grep -c "^>" || true`, { encoding: "utf8" }).trim() || "?"} added lines in the working tree)`);
+    else if (vsLocal)
+      log(`      → prod matches the working tree, which is ${local.length - head.length} char(s) ahead of HEAD (uncommitted)`);
+    else {
+      const newest = behindLocal ? local : head;
+      const missing = newest.slice(prod.length).trim();
+      const entries = missing ? missing.split("\n").filter((l: string) => l.startsWith("## ")).length : 0;
+      log(`      → prod trails ${behindLocal ? "the working tree" : "HEAD"} on ${doc.file} by ${newest.length - prod.length} char(s)` +
+        (entries ? ` — ${entries} entry/entries not yet deployed` : ""));
+    }
   }
 }
 

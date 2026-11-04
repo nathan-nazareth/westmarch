@@ -1,0 +1,124 @@
+// ─── Keep production alive and record where it lives ───────────────────────
+// The site's home is a Cloudflare Worker deployed from a *temporary* preview
+// account. That account's token expires about an hour after it is created, and
+// when it does the workers.dev hostname stops resolving: prod goes down until
+// a new account is minted and the Worker is deployed again. Each new account
+// also gets a new hostname, so the live host has to be written down.
+//
+// This script does both jobs in one step:
+//
+//   1. read .westmarch-prod-host — the hostname prod currently answers on;
+//   2. check that hostname is alive and that the cached Cloudflare temporary
+//      account is still valid (its token has not expired);
+//   3. if either has failed, clear the cached account, redeploy the Worker
+//      (which mints a fresh account and a fresh hostname) and record it.
+//
+// Usage:  bun run scripts/production-deploy.ts [--force]
+//
+// --force redeploys even when prod is healthy and the account is still valid.
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const ROOT = process.cwd();
+const HOST_FILE = join(ROOT, ".westmarch-prod-host");
+const ACCOUNT_FILE = join(process.env.HOME ?? "", ".config/.wrangler/wrangler-temporary-account.toml");
+const FORCE = process.argv.includes("--force");
+
+/** The hostname prod answers on, or undefined if nothing is recorded. */
+function recordedHost(): string | undefined {
+  if (!existsSync(HOST_FILE)) return undefined;
+  const line = readFileSync(HOST_FILE, "utf8")
+    .split("\n")
+    .map((l) => l.trim())
+    .find((l) => l && !l.startsWith("#"));
+  return line || undefined;
+}
+
+/** When the cached temporary account's token expires, or undefined if there is none. */
+function accountExpiry(): string | undefined {
+  if (!existsSync(ACCOUNT_FILE)) return undefined;
+  const m = readFileSync(ACCOUNT_FILE, "utf8").match(/^expiresAt\s*=\s*"([^"]+)"/m);
+  return m?.[1];
+}
+
+async function hostAlive(host: string): Promise<boolean> {
+  try {
+    const res = await fetch(`https://${host}/api/roster`, {
+      headers: { "user-agent": "westmarch-deploy-check/1.0" },
+      signal: AbortSignal.timeout(20_000),
+    });
+    return res.status === 200;
+  } catch {
+    return false;
+  }
+}
+
+/** Mint a fresh temporary account (the cached one is stale or gone) and deploy. */
+function deploy(): string {
+  // A cached account is reused by wrangler only while it is still valid;
+  // removing the file forces a fresh one, and with it a fresh hostname.
+  if (existsSync(ACCOUNT_FILE)) {
+    execFileSync("rm", ["-f", ACCOUNT_FILE]);
+  }
+  // wrangler prints the deployed URL on stderr, and its asset log is far
+  // larger than a pipe buffer, so tee both streams to a file and read it back.
+  const logFile = join("/tmp", `wrangler-deploy-${Date.now()}.log`);
+  execFileSync("bash", [
+    "-lc",
+    `bun node_modules/wrangler/bin/wrangler.js deploy --temporary > "${logFile}" 2>&1`,
+  ], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"] });
+  const out = readFileSync(logFile, "utf8");
+  // The hostname is westmarch.<account-slug>.workers.dev — the slug may itself
+  // carry digits, and the worker name is separated from the slug by a dot.
+  const m = out.match(/https:\/\/([a-z0-9.-]+\.workers\.dev)/);
+  if (!m) throw new Error(`could not find the deployed host in wrangler output:\n${out.slice(-800)}`);
+  return m[1];
+}
+
+/** Write the host file: the hostname first (the parity script reads it), then notes. */
+function recordHost(host: string, expiry: string | undefined, previous: string | undefined): void {
+  const notes = [
+    host,
+    "# Live production = Cloudflare Worker (NOT westmarch.vercel.app, which 500s on every /api route).",
+    `# Deployed ${new Date().toISOString().replace(/\.\d+Z$/, "Z")} via: bun node_modules/wrangler/bin/wrangler.js deploy --temporary`,
+    "#   (needs a `node` on PATH for the build step; `node` is absent, so shim node -> /data/.bun/bin/bun)",
+    "# The temporary Cloudflare account's token expires ~1h after the account was created; when it",
+    "# expires the workers.dev hostname stops resolving and prod goes down until the next deploy.",
+    "# The account is cached in ~/.config/.wrangler/wrangler-temporary-account.toml — delete that file",
+    "# to force wrangler to mint a fresh account (and a new hostname) on the next deploy.",
+    expiry
+      ? `# Current temp-account token expires: ${expiry} (see the toml for the apiToken + the claim URL that turns this temp account into a permanent one).`
+      : "# No cached temporary account on disk — the next deploy will mint a fresh one.",
+    previous ? `# Previous host: ${previous}.` : null,
+    "# Parity check: bun run scripts/production-parity.ts",
+    "#   (the script reads this file when no base URL is passed on the command line)",
+  ].filter(Boolean);
+  writeFileSync(HOST_FILE, notes.join("\n") + "\n");
+}
+
+const host = recordedHost();
+const expiry = accountExpiry();
+const alive = host ? await hostAlive(host) : false;
+const accountValid = !!expiry && new Date(expiry).getTime() > Date.now();
+
+console.log(`recorded host: ${host ?? "(none)"}`);
+console.log(`host alive:    ${alive}`);
+console.log(`account until: ${expiry ?? "(none)"} (valid: ${accountValid})`);
+
+if (!FORCE && alive && accountValid) {
+  console.log("\nPRODUCTION IS UP — nothing to do.");
+  process.exit(0);
+}
+
+if (!FORCE && host && alive && !accountValid) {
+  console.log("\nThe cached Cloudflare account has expired; rotating to a fresh one.");
+}
+
+const next = deploy();
+const nextExpiry = accountExpiry();
+recordHost(next, nextExpiry, host);
+
+console.log(`\nDeployed: https://${next}`);
+console.log(`Account token expires: ${nextExpiry ?? "(unknown)"}`);
+console.log(`Recorded in ${HOST_FILE}`);

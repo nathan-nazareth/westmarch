@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (LVII)
+
+> **"Saeros (Doriath) vs Gamling (Rohan)"** — 2026-11-04 16:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the mocker of Menegroth against the old man of the Hornburg. Saeros, Thingol's proud counsellor, needled Túrin in the king's hall and fled terror-mad to the ravine; Gamling the Old held the Deeping Wall at Helm's Deep and outlived Saruman's fire. It mattered that the mortal led on every stat, yet the Elf's twenty-five centuries held the count to a whisper — ⚡53.6 to ⚡53.1. What it revealed: craft outlives both pride and age.
+
+---
+
 ## Chapter — 2026-11-04 (LVI)
 
 > **"Amrod (Noldor) vs Imrahil (Gondor)"** — 2026-11-04 14:01 UTC

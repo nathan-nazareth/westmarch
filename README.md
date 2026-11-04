@@ -155,6 +155,13 @@ bun run scripts/production-parity.ts https://<your-worker-host>
 # or: WESTMATCH_PROD_BASE=https://<your-worker-host> bun run scripts/production-parity.ts
 ```
 
+The script reads the live host from `.westmarch-prod-host` (first line) when
+neither the argument nor `WESTMATCH_PROD_BASE` is given, so a plain
+`bun run scripts/production-parity.ts` checks whatever is deployed now. That
+file is untracked on purpose: the temporary Cloudflare account it names
+expires about an hour after it is created, and every redeploy under a fresh
+account gets a new `workers.dev` hostname.
+
 ### Adding content in parallel
 
 Ten sessions can add content at once without colliding: each owns one file in
