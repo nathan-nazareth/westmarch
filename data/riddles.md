@@ -1130,3 +1130,14 @@ The Nauglamír I bore to the King in the Thousand Caves' deep hall,
 Then cast myself into the Sea, answering the West's last call.
 
 *Húrin*
+
+### Riddle 104
+
+Beneath the Mountains of Iron my roots run dark and deep,
+Great Utumno the Powers broke, yet I survived their sweep.
+Rebuilt anew, I heaped three black peaks above my iron door,
+And four hundred years of siege I outlasted — then burst with flame from my core.
+A High King rode to me alone and smote upon my gate,
+Till the Host of Valinor tore down my halls and sealed my Master's fate.
+
+*Angband*
