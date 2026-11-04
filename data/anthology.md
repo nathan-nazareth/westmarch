@@ -2,6 +2,26 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (LI)
+
+> **"Tar-Ancalimë (Númenor) vs Great Huorn (Fangorn)"** — 2026-11-04 08:01 UTC
+
+*Editor's introduction:*
+
+The war-history opens on the tightest margin in the window — two-tenths between Númenor's first Ruling Queen and the ancient tree-kin that swallowed Saruman's Orc-hosts at Helm's Deep. It mattered: the sceptre's pride met the root's patience — Aldarion's daughter, crown-bearer four hundred years, against Fangorn's darkness manifest, strength a mountain's, hide no blade bites. What it revealed: no crown commands the wild wood; no sceptre stays the root. The Queen's mind was keener; the Huorn stood silent where the white tower's daughter fell.
+
+---
+
+## Chapter — 2026-11-04 (L)
+
+> **"Watcher in the Water (Moria) vs Meneldor (the North)"** — 2026-11-04 04:01 UTC
+
+*Editor's introduction:*
+
+The war-history descends to the hour the lake's ancient master met the lord of Eagles. The Watcher, older than orcs, whose tentacles took Óin, against Meneldor, mightiest of Thorondor's kin, who bore Beren and Lúthien from Angband. It mattered: the deep water's patience met the sun's own height — talons against tentacles, six thousand years of waiting against wings that faced Morgoth's fire. What it revealed: the creature of the deeps has no answer for the strike from above.
+
+---
+
 ## Chapter — 2026-11-04 (XLIX)
 
 > **"Turgon (Gondolin) vs Elrond (Rivendell)"** — 2026-11-04 06:01 UTC

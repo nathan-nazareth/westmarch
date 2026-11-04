@@ -678,6 +678,20 @@
       "timestamp": "2026-11-04 06:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-04T07:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-04 (L)",
+      "bout": "Watcher in the Water (Moria) vs Meneldor (the North)",
+      "timestamp": "2026-11-04 04:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-04T08:01:00.000Z"
+    },
+    {
+      "chapter": "2026-11-04 (LI)",
+      "bout": "Tar-Ancalimë (Númenor) vs Great Huorn (Fangorn)",
+      "timestamp": "2026-11-04 08:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-04T09:05:28.975Z"
     }
   ]
 }
