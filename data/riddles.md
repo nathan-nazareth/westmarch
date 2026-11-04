@@ -1097,3 +1097,14 @@ Sent to win men's hearts, we were told not to match power with might,
 And if I founded a faith there, it outlived his day and night.
 
 *Pallando*
+
+### Riddle 101
+
+Outlaw of the Land of Pines, I wandered lonely and free,
+And the forest-king's daughter loved me — her father's harsh decree.
+For a Burning Jewel out of Morgoth's Iron Crown was the prize I must win,
+And a wolf of Angband bit off my hand, and my death did there begin.
+But she sang the Dark Court to sleep, and she won us a second life to spend,
+And my son held Doriath, and my blood-line Westward does wend.
+
+*Beren*
