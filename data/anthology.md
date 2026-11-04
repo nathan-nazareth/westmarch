@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (LIV)
+
+> **"Maedhros (Noldor) vs Glaurung (Angband)"** — 2026-11-04 12:01 UTC
+
+*Editor's introduction:*
+
+The war-history records the hour the left hand finished what the right began: Maedhros, who lost his sword-hand on Thangorodrim and mastered the reversed grip, against Glaurung, Father of Dragons, who sacked Nargothrond and spelled Túrin's doom. It mattered: the margin was a single point — ⚡85.7 to ⚡84.7 — and the dragon's furnace-hide proved no ward against a stroke no right hand could reach. What it revealed: the eldest Fëanorian's survival was no accident; his empty sleeve still held the deadlier edge.
+
+---
+
 ## Chapter — 2026-11-04 (LIII)
 
 > **"Saeros (Doriath) vs Tom (the Wild Wood)"** — 2026-11-04 10:01 UTC
