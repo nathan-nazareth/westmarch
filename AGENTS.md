@@ -12,7 +12,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 |---|---|
 | `src/content/` | The canon: roster, aliases, guide text, canon duels, lore checks. Pure data — no logic. |
 | `src/domain/` | Pure domain logic: combat, species, matcher, linker, glossary, places, relations. No I/O. |
-| `src/db/` | Database handle (`index.ts`) and seeding (`seed.ts`). Bun-only (`bun:sqlite`). |
+| `src/db/` | Database handle (`index.ts`), seeding (`seed.ts`) and the bounded fight chronicle (`chronicle.ts`). Bun-only (`bun:sqlite`). |
 | `src/tools/` | CLI tools run by `bun run …`: lore, test, guide-qa, balance. |
 | `src/api/` | The HTTP layer: `router.ts` (every route, once), `platform.ts` (the seam), `portrait.ts` (SVG placeholder). |
 
@@ -98,6 +98,29 @@ This file provides guidance for coding agents working on the Westmarch project. 
 3. `bun run coverage data/arena-duels-run.jsonl` — checks the tape itself: every pairing the books settle must have been run, and every book outcome and canon-duel note must be reachable from either fighter's side (an unreachable key is one the oracle silently never judges).
 4. `bun run watchdog 0.75` — the balance harness: one sweep a minute, each sweep seeded differently so successive sweeps explore new pairings.
 
+All four tools open `db/duels.db` read-only with a `busy_timeout`, so they can be run while the arena server is up and writing fight rows.
+
+### The Chronicle
+
+`db/duels.db` is committed to the repository and bundled into the Cloudflare
+Worker, so the `fights` table cannot be allowed to grow without bound: an hour
+of arena dueling writes ~110,000 rows. The chronicle is therefore bounded, and
+keeps two numbers apart (`src/domain/chronicle.ts`):
+
+- **the rows kept** — the newest `FIGHT_CAP` (5,000) fights, trimmed in
+  batches of `FIGHT_SLACK` (256) so the duel path stays cheap;
+- **the duels judged** — `MAX(id)`, because ids come from `AUTOINCREMENT` and
+  are never reused, so the highest id counts every duel ever fought even after
+  the old rows are gone. This is what `/api/stats` reports.
+
+`bun run seed` is **non-destructive**: it upserts the roster keyed by slug, so
+every fighter keeps their row id and the chronicle stays attached to the right
+names. It rebuilds the content tables (places, relations, articles, the
+book half of the dictionary) in place, and keeps a reader's own dictionary
+entries. It used to `DROP` every table, which wiped the chronicle, reassigned
+`characters.id` and made a live dev server answer 500 with
+`no such table: characters` until it was restarted.
+
 ### Running All Checks
 
 1. `bun run seed && bun run lore && bun run test && bun run guide:qa` — all four must be green before finishing any change.
@@ -123,7 +146,7 @@ when it says so and its checks pass — the board never assumes.
 
 ### Deploying to Cloudflare
 
-1. Run `bun run seed` to update the database (it is committed, and the Worker bundles it).
+1. Run `bun run seed` to update the database (it is committed, and the Worker bundles it). The seed is non-destructive — it keeps the fight chronicle and every fighter's row id.
 2. Run `npm run prepare:cf` to mirror the portraits and bundle the `data/` directory.
 3. Run `npm run deploy` (prepare + `npx wrangler deploy`) to deploy the Worker.
 4. Run `node scripts/smoke-test.mjs https://<your-worker-host>` against the live site.

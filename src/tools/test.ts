@@ -11,6 +11,7 @@ import { LORE_CHECKS } from "../content/lore-checks.js";
 import { placeJoin, topNotables, factionKey } from "../domain/places.js";
 import { buildGlossary, searchGlossary, firstLine } from "../domain/glossary.js";
 import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
+import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -71,6 +72,9 @@ ok(linker("<b>&").includes("&lt;b&gt;&amp;"), "linker escapes html");
 
 // 6. Canon-duel integrity against the live DB
 const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"), { readonly: true });
+// The arena server writes fight rows continuously; a read-only handle would
+// otherwise fail with SQLITE_BUSY the moment it wanted the lock. Wait it out.
+db.exec("PRAGMA busy_timeout = 30000;");
 const slugs = new Set((db.query("SELECT slug FROM characters").all() as { slug: string }[]).map((r) => r.slug));
 let badKeys = 0;
 for (const key of Object.keys(CANON_DUELS)) {
@@ -227,6 +231,38 @@ for (const slug of Object.keys(FEMALE_HUMANS)) {
   if (!row || !HUMAN_SPECIES.has(row.species)) nonHuman++;
 }
 ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
+
+// 10. The chronicle — the arena's bounded memory
+//
+// db/duels.db is committed and bundled into the Worker, so the fights table
+// cannot grow without bound; but the duel counter must not shrink when old
+// rows are trimmed away. The two numbers are kept apart on purpose.
+{
+  const rows = (db.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n;
+  const maxId = (db.query("SELECT MAX(id) AS m FROM fights").get() as { m: number | null }).m ?? 0;
+  ok(rows <= FIGHT_CAP + FIGHT_SLACK,
+    `chronicle: the fights table stays bounded (${rows} rows, cap ${FIGHT_CAP} + ${FIGHT_SLACK} overshoot)`);
+  ok(maxId >= rows,
+    `chronicle: the duel counter is monotonic (max id ${maxId} ≥ ${rows} rows)`);
+
+  // The trim keeps the newest rows and never touches the counter.
+  const mem = new Database(":memory:");
+  mem.exec(`CREATE TABLE fights (id INTEGER PRIMARY KEY AUTOINCREMENT,
+             winner_id INTEGER, loser_id INTEGER, winner_power REAL, loser_power REAL)`);
+  const memDb = { prepare: (sql: string) => mem.query(sql) as any };
+  for (let i = 0; i < FIGHT_CAP + 500; i++) {
+    mem.query("INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES (1,2,50,40)").run();
+  }
+  const before = fightTotal(memDb);
+  const trimmed = trimFights(memDb);
+  ok(before === FIGHT_CAP + 500, "chronicle: the counter counts every duel ever judged");
+  ok(trimmed === 500, `chronicle: the trim drops the 500 oldest rows (dropped ${trimmed})`);
+  ok((mem.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n === FIGHT_CAP,
+    "chronicle: the newest rows are kept");
+  ok(fightTotal(memDb) === before, "chronicle: the counter survives the trim");
+  ok(trimFights(memDb) === 0, "chronicle: the trim is idempotent");
+  mem.close();
+}
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
 if (fails > 0) process.exit(1);

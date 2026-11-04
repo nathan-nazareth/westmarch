@@ -10,6 +10,9 @@ import { Database } from "bun:sqlite";
 import { join } from "node:path";
 
 const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"), { readonly: true });
+// The arena server writes fight rows continuously; a read-only handle would
+// otherwise fail with SQLITE_BUSY the moment it wanted the lock. Wait it out.
+db.exec("PRAGMA busy_timeout = 30000;");
 
 interface Fighter { slug: string; name: string; species: string; power: number }
 
