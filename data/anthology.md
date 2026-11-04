@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (XLII)
+
+> **"Vána (Valinor) vs Ungoliant (Angband)"** — 2026-11-04 00:01 UTC
+
+*Editor's introduction:*
+
+War-history records few clashes more fundamental: the Ever-young, whose footsteps bloom, against the darkness that drank the Trees. Vána's song pierced the gloom and Ungoliant faltered — a moment only — before Unlight drank the light and claws that crushed Telperion and Laurelin tore blossom and root alike. It mattered because Valinor's grace was measured against the hunger that corrupted it. What it revealed: even the Queen of Flowers has no answer to the void that made the Trees fall.
+
+---
+
 ## Chapter — 2026-11-03 (XXXIII)
 
 > **"Aredhel (Noldor) vs Thráin II (Erebor)"** — 2026-11-03 11:01 UTC
