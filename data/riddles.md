@@ -1152,3 +1152,14 @@ The stunted folk who forged my mail that never rusted nor grew pale,
 turned on me in my deep hall — my last sight was the star, my final veil.
 
 *Thingol*
+
+### Riddle 106
+
+Beneath the Misty Mountains my cavern glowed red in the gloom,
+Huge-headed and fat, I held the deep halls and asked who came to their doom.
+'Who are these miserable persons?' I roared — my folk ate ponies in the den,
+The Elf-blade that had drunk my kin's blood made me howl; my soldiers gnashed to rend.
+I bade them be dragged to dark holes full of snakes, never again to see the day,
+Till a sword flashed in its own light and drove through my belly — my folk fled away.
+
+*Great Goblin*
