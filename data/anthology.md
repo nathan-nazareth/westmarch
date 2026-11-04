@@ -884,3 +884,13 @@ The war-history sets the Brown Wizard against the youngest Fëanorin. Radagast c
 *Editor's introduction:*
 
 The war-history sets the Silmaril's thief against the Star's grandfather. Beren cut Morgoth's crown with Angrist and lost hand and life; Huor held the Nirnaeth rearguard, and his line bore Tuor and Eärendil who carried that jewel West. The margin was a hair — ⚡81.1 to ⚡80.5 — Huor's arm and vigour against Beren's mind and blade. What it revealed: the Eldest Men stood where the tale turned, and one night's stubbornness made the Star.
+
+---
+
+## Chapter — 2026-11-03 (XLIII)
+
+> **"Curufin (Noldor) vs Mablung (Doriath)"** — 2026-11-03 23:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Doriath's gate twice over: Curufin, third son of Fëanor, who stormed Menegroth's doors for the Silmaril and lost his knife Angrist to Beren; and Mablung of the Heavy Hand, Thingol's huntsman, who held those doors against the Naugrim and cut the Silmaril from Carcharoth's belly. It mattered because the jewel's whole road runs through that hall, and the margin was a hair — ⚡78.9 to ⚡78.3. What it revealed: the hunter outlasted the craftsman.
