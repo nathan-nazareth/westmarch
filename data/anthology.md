@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-04 (LIX)
+
+> **"Náin (Erebor) vs Gorbag (Minas Morgul)"** — 2026-11-04 11:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Iron Hills' king against a captain of Minas Morgul. Náin, Gror's son, died at Azanulbizar crying Azog's name, his mattock splintered; Gorbag lost the mithril-coat quarrel to Shagrat's knife. It mattered that the Dwarf led every measure of craft and mind, yet the orc fought at ninety-seven parts in a hundred to Náin's eighty — ⚡65.1 to ⚡63.8. What it revealed: the long years are a weapon, and Moria's gate keeps its grudge.
+
+---
+
 ## Chapter — 2026-11-04 (LVIII)
 
 > **"Durin's Bane (Moria) vs Ancalagon (Angband)"** — 2026-11-04 18:01 UTC
