@@ -1092,7 +1092,7 @@ The Golden Wood's Lady carries blood of mine.
 Two of us were clad in the blue of the sea,
 And I with my friend went East, where the West knew nought of me.
 "Afar," they say, is the root of my name — and afar I did stray,
-Past Numenor's bounds, where the Shadow held sway.
+Past Númenor's bounds, where the Shadow held sway.
 Sent to win men's hearts, we were told not to match power with might,
 And if I founded a faith there, it outlived his day and night.
 
@@ -1207,3 +1207,14 @@ I came with him into Arda before the Sun or the Moon,
 And my echo runs in the veins of the world, and I am never alone.
 
 *Salmar*
+
+### Riddle 111
+
+I serve the Lord of Waters, yet shun the deeps he keeps;
+I laugh amid the breakers where the wind of Manwë sweeps.
+To a fair host on the shore I taught the sea's own lore,
+And grieved when their white ships bore them from my door.
+A darker power once wooed me with my lord's whole throne,
+But my lady's calm reclaimed me, and I am not his own.
+
+*Ossë*
