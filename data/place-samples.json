@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-04T10:35:00Z",
+  "lastRun": "2026-11-04T12:22:46Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1566,6 +1566,23 @@
       "cycle": 2,
       "entryNumber": 99,
       "note": "Second-cycle portrait of The Old Forest — 2026-11-04T10:35:00Z. Distinct from the earlier portrait of the same place. Notables: Tom Bombadil, Old Man Willow, Goldberry. Books-only canon."
+    },
+    {
+      "date": "2026-11-04T11:35:00Z",
+      "place": "harad",
+      "notables": [
+        "Herumor"
+      ],
+      "notablesNote": "only Herumor files under the Harad faction; the Haradrim themselves have no named fighters in the roster",
+      "mentioned": [
+        "Herumor",
+        "Fuinur",
+        "Halbarad",
+        "Mablung"
+      ],
+      "cycle": 2,
+      "entryNumber": 100,
+      "note": "Second-cycle portrait of Harad — distinct from the 2026-10-30 entry (which ran geography → Herumor & Fuinur → Sam's rhyme in Ithilien → Pelennor → Legolas's mûmak shot → peace). This one treats Harad as the land whose armies fought entirely on foreign soil: the Black Númenórean lords who ruled the South for Sauron, the Ithilien ambush by Mablung and Damrod (noted), Halbarad's death at the hands of a Southron spear, and the South's own country never touched by the war. Ends on the silence of the West's records. Books-only canon (LOTR, Appendices, Unfinished Tales)."
     }
   ],
   "notes": {
@@ -1584,7 +1601,8 @@
     "belegost": "Gabilgathol, the great fortress — the eastern Dwarf-city of the Blue Mountains, home of Azaghâl's people, whose craftsmen helped Thingol carve the Thousand Caves. At the Nirnaeth Arnoediad the host stood with the Elves in great masks and long shields; Azaghâl stabbed Glaurung from beneath his shield and died of the wound, and his people bore him home in slow procession. The halls emptied eastward to Erebor and the Misty Mountains when the War of Wrath drowned the trade-roads. Notables filed here: Azaghâl.",
     "amon-hen": "The Hill of Sight on Anduin's western bank above the Rauros falls, facing Amon Lhaw; the kings of Gondor crowned it with a carved Seat of Seeing. Frodo climbed it alone as the Fellowship broke apart and chose to go on by himself; below, Boromir fell defending the younger hobbits and was given to the river over the falls. The Seat has stood unused since. Notables filed here: none — the Fellowship members file under the Fellowship and Boromir's opponents under their own factions.",
     "bree": "The chief village of the Bree-land, half-timbered stone houses on Bree-hill where the Great East Road meets the North Road to Arnor — the last town of Men before the wild, and the birthplace of the Shire: in TA 1601 Marcho and Blanco led their folk west from Bree to found it. The Prancing Pony has seen every age, from Gandalf's forgotten letter to the Rangers of the North driving off the Black Riders' servants, and afterwards the King left pipe-weed and his own tobacco as tribute. Notables filed here: Barliman Butterbur, Bill Ferny, Harry Goatleaf, Bill the Pony.",
-    "beleriand": "The drowned west of Middle-earth — the whole country of the First Age, where the Noldor returned under Fingolfin and Fëanor to find it empty of light and raised their realms: Doriath behind the Girdle of Melian, Nargothrond in the Narog's caves, Gondolin hidden in the Encircling Mountains, the Falas of Círdan, and Hithlum of the House of Hador. Men of the Three Houses of the Edain came later and were granted lands. Beren and Lúthien won a Silmaril from Morgoth's crown; the Nirnaeth Arnoediad broke the siege and left the north a thrall-land. The War of Wrath shattered Thangorodrim and drowned the land entire — kingdoms, caves, cities, and the bones of six wars — beneath the waves. Only the western slopes of Ered Luin remain above water, and the Grey Havens stand on what was Beleriand's coast. Notables filed here: none — the peoples file under their own realms and houses."
+    "beleriand": "The drowned west of Middle-earth — the whole country of the First Age, where the Noldor returned under Fingolfin and Fëanor to find it empty of light and raised their realms: Doriath behind the Girdle of Melian, Nargothrond in the Narog's caves, Gondolin hidden in the Encircling Mountains, the Falas of Círdan, and Hithlum of the House of Hador. Men of the Three Houses of the Edain came later and were granted lands. Beren and Lúthien won a Silmaril from Morgoth's crown; the Nirnaeth Arnoediad broke the siege and left the north a thrall-land. The War of Wrath shattered Thangorodrim and drowned the land entire — kingdoms, caves, cities, and the bones of six wars — beneath the waves. Only the western slopes of Ered Luin remain above water, and the Grey Havens stand on what was Beleriand's coast. Notables filed here: none — the peoples file under their own realms and houses.",
+    "harad": "Harad — the South, called Southrons by the West. First-cycle portrait (2026-10-30) ran geography (Near/Far Harad, Harnen) → Herumor & Fuinur (Black Númenóreans who took thrones) → Sam's oliphaunt rhyme in Ithilien → Pelennor (Legolas downs tower-bearing mûmak) → peace with Elessar. Second-cycle (2026-11-04) treats Harad as the land whose wars were all fought abroad: Black Númenórean lordship in the Second Age (Herumor/Fuinur), host at Minas Tirith, Pelennor break, Ithilien ambush (Mablung, Damrod), Halbarad's death by Southron spear, and the South's own land never entered or burned. Peace by embassies; no Harad chronicle survives in the West's books."
   },
   "total": 79
 }
