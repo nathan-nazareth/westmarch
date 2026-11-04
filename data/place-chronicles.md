@@ -744,3 +744,11 @@ Harad — the South, whose people the West knew only as Haradrim, or Southrons i
 Lothlórien — the Land of Blossom, born in the First Age when Sindar fleeing Beleriand settled east of the Misty Mountains and named it Lórinand for the golden leaves that never fell. The Dwarves of Khazad-dûm traded mithril for its herbs and rope; Galadriel and Celeborn dwelt there before Eregion. When Sauron sacked Eregion in SA 1697, Galadriel received Nenya from Celebrimbor and closed the realm behind her ring's girdle. The mallorn-trees — Gil-galad's gift from Númenor — alone remembered Laurelin's light. Amroth, son of Amdír, ruled until love of Nimrodel drew him to the sea and loss. The Fellowship's sojourn in TA 3019 was the realm's last bright hour: Haldir and his brothers guarded the northern fences, and the Lady's Mirror showed what was, is, and may be. When the Ring fell, Nenya's power failed, the golden leaves fell at last, and Celeborn departed for Rivendell, leaving Cerin Amroth empty beneath the mallorn-shadow. The Wood endures, but its gold is memory now.
 
 **Notables:** **Galadriel**, **Celeborn**, **Haldir**, **Amroth**
+
+## Minas Morgul
+
+*2026-11-04T13:30:00Z*
+
+Minas Ithil, Tower of the Rising Moon, rose white on the Ephel Dúath as sister to Minas Anor, founded by Isildur and Anárion to watch the passes into Mordor. A palantír slept in its highest chamber; for a thousand years its light kept shadows honest. The Great Plague of 1636 thinned Gondor's guard. The Witch-king of Angmar returned from the North and laid siege in 2000; two years later the gates fell, the palantír passed to Barad-dûr, and the city became Minas Morgul, Tower of Black Sorcery. Its walls wept corpse-light; gardens bloomed night-poisons. Eärnur, last King of Gondor, rode to its gate in 2050 and was never seen; the Stewards began their rule. From this fastness the Nine marshalled the host that broke the Rammas Echor, and beneath its arch Frodo and Sam felt the Ring's summons. When the Dark Tower fell, King Elessar burned the valley and forbade it for seven years; no stone was left, and the poisoned light went out forever.
+
+---

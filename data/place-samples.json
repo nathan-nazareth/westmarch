@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-04T12:44:45Z",
+  "lastRun": "2026-11-04T13:30:00Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1605,6 +1605,34 @@
       "cycle": 2,
       "entryNumber": 101,
       "note": "Second-cycle portrait of Lothlorien — distinct from the 2026-11-02T04:30:00Z entry (which ran Amroth → Nimrodel → Galadriel/Celeborn/Nenya → Fellowship → Mirror → Galadriel tests → ships sail → Cerin Amroth → Arwen). This one treats the realm as Lorinand founded by Sindar fleeing Beleriand, the Dwarven trade with Khazad-dum, Galadriel and Celeborn early dwelling before Eregion, Nenya from Celebrimbor after Eregion fall (SA 1697), the mallorn-trees as Gil-galad gift from Numenor remembering Laurelin light, Amroth son of Amdir rule and loss to Nimrodel, the Fellowship last bright hour with Haldir brothers on the northern fences, and the Golden Wood fading when Nenya power failed — Celeborn departing for Rivendell, Cerin Amroth empty beneath the mallorn-shadow. Notables: Galadriel, Celeborn, Haldir, Amroth. Books-only canon (Silmarillion, LOTR, Appendices, Unfinished Tales)."
+    },
+    {
+      "date": "2026-11-04T13:30:00Z",
+      "place": "minas-morgul",
+      "notables": [
+        "Witch-king of Angmar",
+        "Nazgûl",
+        "Sauron",
+        "Frodo Baggins",
+        "Samwise Gamgee",
+        "Gorbag",
+        "Eärnur",
+        "Isildur",
+        "Anárion"
+      ],
+      "notablesNote": "faction join files Witch-king of Angmar, Nazgûl, Sauron, Frodo Baggins, Samwise Gamgee, Gorbag, Eärnur, Isildur, Anárion under Minas Morgul (faction Mordor/Minas Morgul) — plus relevant Gondor and Númenor entries",
+      "mentioned": [
+        "Isildur",
+        "Anárion",
+        "Witch-king of Angmar",
+        "Eärnur",
+        "Frodo Baggins",
+        "Samwise Gamgee",
+        "Gorbag"
+      ],
+      "cycle": 2,
+      "entryNumber": 102,
+      "note": "Second-cycle portrait of Minas Morgul — distinct from the 2026-10-28T15:03:00Z entry (which ran founding by Isildur/Anárion → palantír → plague → Witch-king siege 2000-2002 → rename → corpse-light → Eärnur → Pelennor host → Frodo/Sam → King Elessar burns it). This one treats the city as Minas Ithil, Tower of the Rising Moon, sister to Minas Anor, its palantír answering Orthanc and Annúminas for a thousand years; the Great Plague of 1636 thinning the guard; the Witch-king returning from Angmar to besiege it in 2000, taking it in 2002, capturing the palantír for Barad-dûr, and renaming it Tower of Black Sorcery with corpse-light and night-poison gardens; Eärnur riding to its gate in 2050 and vanishing, ending the kings; the Nine marshalling the host that broke the Rammas Echor; Frodo and Sam feeling the Ring's summons beneath its arch; King Elessar burning the valley and forbidding it for seven years, no stone left and the poisoned light gone forever. Notables: Witch-king of Angmar, Eärnur, Isildur, Anárion, Gorbag, Frodo, Sam. Books-only canon (LOTR, Appendices, Silmarillion)."
     }
   ],
   "notes": {
