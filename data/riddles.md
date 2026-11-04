@@ -1040,3 +1040,14 @@ No child was left the old King; his sister's son was heir;
 And when the grey King fell at last, my cousin took my father's chair.
 
 *Théodred*
+
+### Riddle 96
+
+Alone of all the Great Ones, next in might to the King of Air,
+No hall in the Golden Trees is mine, but the Outer Ocean's care.
+The snowflake and the rain were not in my song of old,
+Till the Maker showed me the waters, and their beauty I did behold.
+I uprooted an island and bore it like a ship o'er the tide,
+And guided a king to a hidden vale, but the Doom I could not set aside.
+
+*Ulmo*
