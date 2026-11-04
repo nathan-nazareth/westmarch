@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-04T17:15:13Z",
+  "lastRun": "2026-11-04T18:58:16Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1676,6 +1676,21 @@
         "Sauron"
       ],
       "note": "Second-cycle portrait of Isengard — distinct from the 2026-11-02 entry (which ran founding → wardenship TA 2759 → forge of war → Uruk-hai → Ents' flood → Saruman cast down by Gandalf → Gríma died at foot → valley to Ents → palantír returned to White Tower). This second cycle treats Isengard as the northern gate and road south: the trade of pipe-weed waggons from the Shire, Saruman's ruffians and the blight creeping into the Shire, Uglúk's company bearing two hobbits as prisoners and Mauhúr's relief cut down at the eaves of Fangorn, the Entmoot flood drowning the pits and breaking the Ring of walls, Merry and Pippin finding Saruman's own leaf in the wreckage, Pippin's Peril in the Orthanc-stone diverting Sauron's gaze, and the valley given to the Ents as a garden with Orthanc to the King's keeping. Books-only canon (Hobbit, LOTR, Appendices, Silmarillion)."
+    },
+    {
+      "date": "2026-11-04T18:58:16Z",
+      "place": "pelennor",
+      "cycle": 2,
+      "entryNumber": 106,
+      "notables": [],
+      "notablesNote": "no faction joins pelennor in the notables map — the battle's names file under rohan (Théoden, Éowyn, Déorwine), gondor (Forlong, Imrahil), the Dúnedain (Halbarad) and Drúadan Forest (Ghân-buri-Ghân)",
+      "mentioned": [
+        "Forlong the Fat",
+        "Halbarad",
+        "Ghân-buri-Ghân",
+        "Déorwine"
+      ],
+      "note": "Second-cycle portrait of the Pelennor — distinct from the 2026-11-01T19:00:33Z entry (which ran the host's arrival → the dawn charge → Théoden's death → Éowyn and Merry unmake the Witch-king → the black sails → Aragorn's arrival → the Mounds of Mundburg). This second cycle treats the field as Gondor's farmland and the West's grave-field: the standing crops trampled by the Morgul host, Grond at the City's gate, the sortie from the walls where Forlong the Fat of Lossarnach fell with his axe, Halbarad of the Dúnedain dying on the plain holding up Arwen's banner, Ghân-buri-Ghân's hidden paths bringing the Riders down to the ridge, the Mounds of Mundburg raised that night with a verse for each people and a stone for each king (Déorwine's knights given their own verse, the lament naming Forlong), the muster on the same ground at the Field of Cormallen after the Ring's unmaking where the lembas were laid on the caskets of the fallen and the Halflings hailed with great praise, and the field returning to the plough. Books-only canon (LOTR, Appendices)."
     }
   ],
   "notes": {
@@ -1696,7 +1711,8 @@
     "bree": "The chief village of the Bree-land, half-timbered stone houses on Bree-hill where the Great East Road meets the North Road to Arnor — the last town of Men before the wild, and the birthplace of the Shire: in TA 1601 Marcho and Blanco led their folk west from Bree to found it. The Prancing Pony has seen every age, from Gandalf's forgotten letter to the Rangers of the North driving off the Black Riders' servants, and afterwards the King left pipe-weed and his own tobacco as tribute. Notables filed here: Barliman Butterbur, Bill Ferny, Harry Goatleaf, Bill the Pony.",
     "beleriand": "The drowned west of Middle-earth — the whole country of the First Age, where the Noldor returned under Fingolfin and Fëanor to find it empty of light and raised their realms: Doriath behind the Girdle of Melian, Nargothrond in the Narog's caves, Gondolin hidden in the Encircling Mountains, the Falas of Círdan, and Hithlum of the House of Hador. Men of the Three Houses of the Edain came later and were granted lands. Beren and Lúthien won a Silmaril from Morgoth's crown; the Nirnaeth Arnoediad broke the siege and left the north a thrall-land. The War of Wrath shattered Thangorodrim and drowned the land entire — kingdoms, caves, cities, and the bones of six wars — beneath the waves. Only the western slopes of Ered Luin remain above water, and the Grey Havens stand on what was Beleriand's coast. Notables filed here: none — the peoples file under their own realms and houses.",
     "harad": "Harad — the South, called Southrons by the West. First-cycle portrait (2026-10-30) ran geography (Near/Far Harad, Harnen) → Herumor & Fuinur (Black Númenóreans who took thrones) → Sam's oliphaunt rhyme in Ithilien → Pelennor (Legolas downs tower-bearing mûmak) → peace with Elessar. Second-cycle (2026-11-04) treats Harad as the land whose wars were all fought abroad: Black Númenórean lordship in the Second Age (Herumor/Fuinur), host at Minas Tirith, Pelennor break, Ithilien ambush (Mablung, Damrod), Halbarad's death by Southron spear, and the South's own land never entered or burned. Peace by embassies; no Harad chronicle survives in the West's books.",
-    "isengard": "Second-cycle portrait focuses on the gate and road: the northern gate of Gondor, the road south to the Mark, the pipe-weed trade from the Shire, Saruman's ruffians and the blight creeping into the Shire, Uglúk's company bearing two hobbits as prisoners, Mauhúr's relief cut down at Fangorn, the Entmoot's flood breaking the Ring of walls, Merry and Pippin finding Saruman's pipe-weed in the ruins, Pippin's Peril in the Orthanc-stone diverting Sauron's gaze, and the valley given to the Ents with Orthanc to the King's keeping. Distinct from the 2026-11-02 cycle-1 entry (which ran founding → wardenship → forge → flood → Saruman's fall → palantír to White Tower)."
+    "isengard": "Second-cycle portrait focuses on the gate and road: the northern gate of Gondor, the road south to the Mark, the pipe-weed trade from the Shire, Saruman's ruffians and the blight creeping into the Shire, Uglúk's company bearing two hobbits as prisoners, Mauhúr's relief cut down at Fangorn, the Entmoot's flood breaking the Ring of walls, Merry and Pippin finding Saruman's pipe-weed in the ruins, Pippin's Peril in the Orthanc-stone diverting Sauron's gaze, and the valley given to the Ents with Orthanc to the King's keeping. Distinct from the 2026-11-02 cycle-1 entry (which ran founding → wardenship → forge → flood → Saruman's fall → palantír to White Tower).",
+    "pelennor": "Second-cycle portrait focuses on the field as farmland lost and regained: the standing crops trampled by the Morgul host, Grond at the City's gate, Forlong the Fat's death in the sortie, Halbarad falling with Arwen's banner, Ghân-buri-Ghân's hidden paths, the Mounds of Mundburg raised with a verse for each people and a stone for each king, the Field of Cormallen muster and the Halflings' praise after the Ring's unmaking, and the plough returning. Distinct from the 2026-11-01 cycle-1 entry (which ran the battle itself: host's arrival → dawn charge → the Witch-king's end → black sails → Aragorn → the mounds)."
   },
-  "total": 105
+  "total": 106
 }

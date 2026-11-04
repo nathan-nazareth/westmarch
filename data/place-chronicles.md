@@ -765,3 +765,13 @@ Ered Mithrin — the Grey Mountains, the cold northern range that birthed the Lo
 *2026-11-04T17:15:13Z*
 
 Isengard — the Ring of Isengard, the northern gate of Gondor, raised in the Second Age with the black tower of Orthanc and a seeing-stone in the summit. A road ran south to the Mark, and all the West's trade went that way: waggons of pipe-weed from the Shire coming south, ruffians riding out toward the Shire, the blight creeping up the new-made roads. Uglúk's company marched two hobbits toward the tower as prisoners; Mauhúr followed but was cut down at the eaves of Fangorn. They escaped and came to Isengard alone, finding two barrels of Saruman's own leaf in the stores and smoking it in the ruin of the gates that had paid for it. Then the Entmoot of Fangorn broke the valley: the flood drowned the pits, the Ring of walls fell, Orthanc alone standing. Once, while the Company lay in the ruins, Peregrin Took stole to the Orthanc-stone and looked in, and Sauron's gaze was wrenched from the peril to a fool in a tower. The valley was given to the Ents, the tower to the King's keeping, and the road south still runs.
+
+---
+
+## The Pelennor Fields
+
+*2026-11-04T18:58:16Z*
+
+The Pelennor — Gondor's best farmland, under the White City's walls between the Anduin and the Sea. For three thousand years its furrows fed the realm; in one March they were trampled into the West's grave-field. The Shadow's host camped over the standing corn; Grond broke the City's gate. The sortie ended in ruin: Forlong the Fat of Lossarnach fell there, and Halbarad of the Dúnedain died on the plain holding up Arwen's banner. Ghân-buri-Ghân of the Wild Men brought the Riders down by paths no map held, so dawn found them on the ridge.
+
+But the field's fate is what it became after. That night the Mounds of Mundburg were raised, each people its verse and each king a stone; Déorwine's knights have their own verse, and the lament names Forlong. When the Ring was unmade, the hosts mustered there — the field of Cormallen — and the waybread of Lothlórien was laid on the caskets of the fallen, and the Halflings were hailed with great praise. The mounds stand among the furrows still.
