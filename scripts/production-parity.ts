@@ -249,28 +249,63 @@ if (indexRes.status !== 200) {
     log(`  notables returned: ${(pr.body.notables ?? []).length}`);
   }
 
-  // ─── 5. Local db vs the Vercel snapshot (api/db/duels.db) ────────────────
-  log("\n═══ 5. DEPLOYED SNAPSHOT (api/db/duels.db) vs db/duels.db ═══");
-  try {
-    const snap = new DatabaseSync("api/db/duels.db", { readOnly: true });
-    const cn = (d: any, t: string) => d.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n;
-    for (const t of ["characters", "places", "articles", "relations", "dictionary"]) {
-      const a = cn(db, t), b = cn(snap, t);
-      const mark = a === b ? "✓" : "✗";
-      log(`  ${mark} ${t}: local ${a} vs snapshot ${b}`);
-      if (a !== b) flag(`snapshot table ${t} differs: local ${a} vs snapshot ${b}`);
+  // ─── 5. Deployed data vs db/duels.db ───────────────────────────────────
+  // The Worker bundles db/duels.db into the script and serves it through the
+  // API; there is no /api/db/duels.db endpoint. So check the tables through
+  // the routes production actually answers: the roster, the guide index and
+  // the dictionary. Each row in the local database must be reachable in the
+  // deployed copy.
+  log("\n═══ 5. DEPLOYED DATA vs db/duels.db ═══");
+  {
+    const rosterRows = db.prepare("SELECT slug, name, power FROM characters ORDER BY slug").all() as any[];
+    const placesRows = db.prepare("SELECT slug, name, type, region, books, description, deep FROM places ORDER BY slug").all() as any[];
+    const articlesRows = db.prepare("SELECT slug, title, kicker, body FROM articles ORDER BY slug").all() as any[];
+    const dictRows = db.prepare("SELECT word, gloss, origin, books FROM dictionary ORDER BY word").all() as any[];
+
+    const placeRes = await get("/api/guide/index");
+    const dictRes = await get("/api/guide/dictionary");
+
+    // Characters — the roster payload is the characters table, by slug.
+    const prodChars = new Map<string, any>(((rosterRes.body?.characters ?? []) as any[]).map((c) => [c.slug, c]));
+    const charDiff = rosterRows.filter((r) => {
+      const p = prodChars.get(r.slug);
+      return !p || p.name !== r.name || Number(p.power) !== Number(r.power);
+    }).map((r) => r.slug);
+    if (charDiff.length) flag(`${charDiff.length} character(s) differ between db/duels.db and the deployed roster: ${charDiff.slice(0, 20).join(", ")}`);
+    else log(`  ✓ all ${rosterRows.length} character rows in db/duels.db match the deployed roster`);
+
+    // Places — the guide index carries every place row.
+    if (placeRes.status !== 200) {
+      flag(`/api/guide/index returned HTTP ${placeRes.status}`);
+    } else {
+      const prodPlaces = new Map<string, any>(((placeRes.body?.places ?? []) as any[]).map((p) => [p.slug, p]));
+      const placeDiff = placesRows.filter((r) => {
+        const p = prodPlaces.get(r.slug);
+        return !p || p.name !== r.name || p.type !== r.type || p.region !== r.region;
+      }).map((r) => r.slug);
+      if (placeDiff.length) flag(`${placeDiff.length} place(s) differ between db/duels.db and the deployed guide index: ${placeDiff.slice(0, 20).join(", ")}`);
+      else log(`  ✓ all ${placesRows.length} place rows in db/duels.db match the deployed guide index`);
     }
-    const localChars = db.prepare("SELECT slug, name, power, aliases FROM characters ORDER BY slug").all();
-    const snapChars = snap.prepare("SELECT slug, name, power, aliases FROM characters ORDER BY slug").all();
-    const diff = localChars.filter((c: any, i: number) => {
-      const s: any = snapChars[i];
-      return !s || s.slug !== c.slug || s.name !== c.name || s.power !== c.power || s.aliases !== c.aliases;
-    }).map((c: any) => c.slug);
-    if (diff.length) flag(`${diff.length} character(s) differ between db/duels.db and the deployed snapshot: ${diff.slice(0, 20).join(", ")}`);
-    else log("  ✓ all character rows identical between local db and deployed snapshot");
-    snap.close();
-  } catch (e: any) {
-    log(`  (snapshot not readable: ${e.message})`);
+
+    // Articles — the guide index carries the titles; the bodies are checked
+    // in section 3 against the same table.
+    const prodArticleSlugs = new Set(((placeRes.body?.articles ?? []) as any[]).map((a) => a.slug));
+    const missingArticles = articlesRows.filter((a) => !prodArticleSlugs.has(a.slug)).map((a) => a.slug);
+    if (missingArticles.length) flag(`${missingArticles.length} article(s) missing from the deployed guide index: ${missingArticles.join(", ")}`);
+    else log(`  ✓ all ${articlesRows.length} article rows in db/duels.db appear in the deployed guide index`);
+
+    // Dictionary — every word in the local table must be served.
+    if (dictRes.status !== 200) {
+      flag(`/api/guide/dictionary returned HTTP ${dictRes.status}`);
+    } else {
+      const prodDict = new Map<string, any>(((dictRes.body ?? []) as any[]).map((d) => [d.word, d]));
+      const dictDiff = dictRows.filter((r) => {
+        const p = prodDict.get(r.word);
+        return !p || p.gloss !== r.gloss || (p.origin || "") !== (r.origin || "");
+      }).map((r) => r.word);
+      if (dictDiff.length) flag(`${dictDiff.length} dictionary word(s) differ between db/duels.db and the deployed dictionary: ${dictDiff.slice(0, 10).join(", ")}`);
+      else log(`  ✓ all ${dictRows.length} dictionary rows in db/duels.db match the deployed dictionary`);
+    }
   }
   db.close();
 }
