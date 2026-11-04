@@ -1062,3 +1062,16 @@ At the last my lord gave me the White Horse banner and named me his heir;
 My sister the Shield-arm brought the Wraith low, and I ruled long — and my son the Fair.
 
 *Éomer*
+
+### Riddle 98
+
+A Black Númenórean bride to a Ship-king of old,
+She loathed the salt sea and the city of gold.
+Ten cats she kept — nine to spy, one white to betray —
+They crept through the night and brought secrets by day.
+All Gondor trembled at her whispering court,
+Till the King cast her adrift on a ship with no port.
+She stood at the stern as the shores faded from sight,
+The last Queen of Cats, lost to the cold starlight.
+
+*Berúthiel*
