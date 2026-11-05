@@ -825,6 +825,13 @@
       "timestamp": "2026-11-05 07:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-05T12:47:30.469Z"
+    },
+    {
+      "chapter": "2026-11-05 (LXXII)",
+      "bout": "Bëor (House of Bëor) vs Fatty Bolger (the Shire)",
+      "timestamp": "2026-11-05 08:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-05T13:37:33.000Z"
     }
   ]
 }

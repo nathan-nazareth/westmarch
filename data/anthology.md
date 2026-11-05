@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXXII)
+
+> **"Bëor (House of Bëor) vs Fatty Bolger (the Shire)"** — 2026-11-05 08:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the eldest of the Edain against the Mayor's son: Bëor the Old, who crossed the Ered Luin and swore fealty to Finrod, against Fatty Bolger, who held Crickhollow's decoy. The margin was nine-tenths — ⚡32.2 to ⚡33.1 — and the old Man led on every line (arm 65 to 40, mind 75 to 50, blade 70 to 38). What it revealed: age, not valour, keeps the record, and the first of Men fell to a hobbit.
+
+---
+
 ## Chapter — 2026-11-05 (LXXI)
 
 > **"Haldir (Lothlórien) vs Andróg (the Gaurwaith)"** — 2026-11-05 07:01 UTC
