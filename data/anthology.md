@@ -1,3 +1,17 @@
+# The Westmarch Anthology
+
+A curate's selection of the duels of the hour, gathered into chapters.
+
+## Chapter — 2026-11-05 (LXIV)
+
+> **"Haleth (the Haladin) vs Mountain-troll of Gorgoroth"** — 2026-11-05 00:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Brethil's chieftain against Sauron's newest horror. Haleth, daughter of Haldad, held the stockade seven days; against her a Mountain-troll of Gorgoroth, an Olog-hai, sun-enduring while Sauron's will held. The count a hair: ⚡67.3 to ⚡67.4. Her mind the keener (82 to 30), his strength the mountain's (95 to 70); the black hide turned the edge, and the forest floor drank the Haladin's blood. What it revealed: the Second House of the Edain fell to the Dark's newest.
+
+---
+
 ## Chapter — 2026-11-04 (LXIII)
 
 > **"Uinen (Valinor) vs Bolg (Mount Gundabad)"** — 2026-11-04 13:01 UTC
@@ -7,10 +21,6 @@
 The war-history records the Lady of the Seas meeting Azog's son. Uinen, Maia whose hair threads all oceans, calms Ossë's storms with a word; against Bolg, who rebuilt his father's host fifty years for the Five Armies. The count a breath: ⚡71.5 to ⚡70.7. Her mind deeper, 92 to 43; his blade sharper, 85 to 55, strength heavier, 87 to 62. No song turned black steel; the wave broke on Gundabad's iron. What it revealed: eldest powers fall to Northern cruelty.
 
 ---
-
-# The Westmarch Anthology
-
-A curate's selection of the duels of the hour, gathered into chapters.
 
 ## Chapter — 2026-11-04 (LXII)
 
