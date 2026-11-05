@@ -1284,3 +1284,14 @@ Two kings on my flank in the Last Alliance died;
 Here the Ring and a creature were lost in my tide.
 
 *Mount Doom (Orodruin)*
+
+### Riddle 118
+
+My hair was lit with gold, as though it had caught Laurelin's ray;
+Tall among princes I stood, and I longed for a realm of my own to sway.
+A Ring of Adamant warded my golden-flowered land,
+And a star-glass of comfort I gave to the Ring-bearer's hand.
+The Ruling Ring came within my grasp; I passed the testing, and passed it by:
+I will diminish, and go into the West, and the light of my wood shall die.
+
+*Galadriel*
