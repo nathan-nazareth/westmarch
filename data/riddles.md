@@ -1328,3 +1328,14 @@ Greatest in strength is my spouse, gold-haired and ruddy, who laughs in the fray
 And I dance upon the green of Almaren in the Spring of Arda's day.
 
 *Nessa*
+
+### Riddle 122
+
+Of Finrod's house, an Exile, I came from the undying West;
+My kindred long have crossed the Sea, and I shall sail with the rest.
+A halfling hailed me in the Elder tongue: "A star shines on the hour";
+I laughed, and named him Elf-friend, and led him to a leafy bower.
+"Courage is found in unlikely places" — I sent my word through the lands;
+And at the Havens, with Elrond and the Lady, I sailed beyond the strands.
+
+*Gildor Inglorion*
