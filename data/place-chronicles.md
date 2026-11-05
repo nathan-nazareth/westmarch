@@ -878,3 +878,10 @@ Valinor was a court before it was a kingdom. Near the golden gates of Valimar th
 *2026-11-05T21:06:12Z*
 
 Umbar — the great cape and land-locked firth of the South, Númenórean land since days of old — was the price of Gondor's sea-power. Eärnil I took it by sea and land in 933, and it became a great harbour and fortress of Gondor; but the sea claimed him in a storm off the haven. His son Ciryandil built more ships, yet the Harad lords came up against it and he fell in battle in Haradwaith; it could not be retaken, Gondor's navy keeping it fed. His grandson crossed the Harnen, broke the Harad, and took the epithet South-victor; in his day Gondor stood at the height of its power, its bounds running to this haven, and Harad kings did homage. Then came kin-strife and plague, and Telumehtar Umbardacil, who stormed it in 1810 and saw the last of the rebel line perish. It slipped again to the Harad; in 2758 three great fleets came north out of it and Harad, and the quarrel outlasted every king who held it, till Elessar's war in the South stilled it.
+
+## Rivendell
+
+*2026-11-05T22:29:09Z*
+
+Rivendell — Imladris, the Last Homely House — was a workroom as much as a refuge. Elrond Half-elven founded it in SA 1697, when Sauron broke Eriador, and Gil-galad gave him Vilya, mightiest of the Three, so that where he abode mirth dwelt and nothing was stained by time. The house held a dead kingdom's proofs: the shards of Narsil, saved from the Gladden Fields, which Elrond said should not be forged anew until the Ring was found and Sauron returned; and the Sceptre of Annúminas, kept in trust through a thousand kingless years. There Elven-smiths made Andúril, seven stars between sun and moon; there the chieftains of the Dúnedain sheltered their heirs, the last called only Estel until his hour came; and there Elrond's word stood, that Arwen should not be bride of any Man less than King of both Gondor and Arnor. All was paid, and all passed: the Ring burned, Vilya failed, the master sailed, and the Last Homely House fell quiet — a house of memories the King did not forget.
+
