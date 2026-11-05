@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXVIII)
+
+> **"Amdír (Lothlórien) vs Durin the Deathless (Khazad-dûm)"** — 2026-11-05 04:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Golden Wood's king against the eldest of the Seven Fathers. Amdír Malgalad fell at the Last Alliance with two-thirds of his people, where the Dead Marshes spread; Durin the Deathless woke beneath Mount Gundabad and saw a crown of stars in the Mirrormere. The count was a whisper — ⚡76.7 to ⚡76.7, the chronicle's first dead heat. Amdír fought unfatigued; Durin came wearied, yet strength and memory carried him. The Silvan crown breaks; the Deathless endures.
+
+---
+
 ## Chapter — 2026-11-05 (LXVII)
 
 > **"Gimli (the Fellowship) vs Skinbark (Fangorn)"** — 2026-11-05 02:01 UTC
