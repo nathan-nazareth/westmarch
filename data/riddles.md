@@ -1317,3 +1317,14 @@ And she warned me of the gull's cry on the shore:
 "Thy heart shall then rest in the forest no more."
 
 *Legolas*
+
+### Riddle 121
+
+My brother's horn is thunder, and his steed of shining white;
+Lord of all the forests is he, and his hounds hunt through the night.
+The deer that love me follow me, wherever the wild winds blow,
+But I outrun them, swift as an arrow with the wind in my hair, I go.
+Greatest in strength is my spouse, gold-haired and ruddy, who laughs in the fray;
+And I dance upon the green of Almaren in the Spring of Arda's day.
+
+*Nessa*
