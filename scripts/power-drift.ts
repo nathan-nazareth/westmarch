@@ -247,10 +247,14 @@ function main() {
       mental: 0.19,
       agility: 0.16,
     },
-    fighters: Object.fromEntries(currentFighters),
+    // Write fighters slug-sorted (matching the committed snapshot format) so a
+    // no-drift run only changes the `generated` timestamp, not key order.
+    fighters: Object.fromEntries(
+      [...currentFighters.entries()].sort(([a], [b]) => a.localeCompare(b))
+    ),
   };
 
-  writeFileSync(SNAPSHOT_PATH, JSON.stringify(newSnapshot, null, 2));
+  writeFileSync(SNAPSHOT_PATH, JSON.stringify(newSnapshot, null, 2) + "\n");
   console.log(`\n💾 Snapshot written to data/roster-power-snapshot.json (${currentFighters.size} fighters)`);
 
   // Exit with non-zero if any flagged changes
