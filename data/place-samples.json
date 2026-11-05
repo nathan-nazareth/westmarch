@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-05T06:43:09Z",
+  "lastRun": "2026-11-05T09:42:39Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1879,6 +1879,25 @@
         "Calimehtar"
       ],
       "note": "Second-cycle portrait of Dagorlad — distinct from the 2026-11-01T02:08:32Z cycle-1 entry (which ran the Last Alliance line-up and its price: Gil-galad, Elendil and Elrond in the front, Oropher's charge, Isildur cutting the Ring, the Wainriders of 1944 breaking Ondoher, and Gollum leading Frodo and Sam through the meres). This second cycle takes the plain as a place named for what is done on it: dagor (battle) and lad (plain); the Last Alliance of 1944 SA and the fen of the Dead Marshes as the drowned dead of that battle; the lesser kings Oropher of Greenwood and Amdír of Lórien who charged into the marsh in the same battle; the Wainrider war of 1899 TA in which Calimehtar of Gondor was saved by the Northmen of the Anduin; and the plain's recurrence as the first gate of Mordor. Notables filed under dagorlad: none. Books-only canon (The Silmarillion 'Of the Rings of Power' and the tale of the Last Alliance; The Return of the King, Appendix B, Third Age entries 1899 and 1944; Unfinished Tales 'The Disaster of the Gladden Fields' for Oropher and Amdír; no film detail)."
+    },
+    {
+      "date": "2026-11-05T09:42:39Z",
+      "place": "nargothrond",
+      "cycle": 2,
+      "entryNumber": 118,
+      "notables": [
+        "Finrod Felagund",
+        "Orodreth",
+        "Gwindor",
+        "Finduilas"
+      ],
+      "notablesNote": "these four file under Nargothrond faction — Finrod Felagund, Orodreth, Gwindor, Finduilas",
+      "mentioned": [
+        "Finrod Felagund",
+        "Húrin",
+        "Mîm"
+      ],
+      "note": "Second-cycle portrait of Nargothrond — distinct from the 2026-11-01T12:32:00Z cycle-1 entry (which narrated the city's founding by Finrod, the dwarven craft and hidden doors, Finrod's oath for Beren, Celegorm and Curufin's scheming, Túrin's bridge and Glaurung's discovery, Tumhalad and the deaths of Orodreth, Gwindor, Finduilas, the Worm's sack and Húrin slaying Mîm, and the sea). This second cycle centers on the Gnomon's lamps and the doors that opened only from within; the Nauglamír, the Dwarves' necklace wrought for Finrod, as the city's lasting legacy; Húrin bearing it from the ruins and casting it at Thingol's feet in Menegroth; Mîm's dying curse waking, drawing the Dwarves of Nogrod to slay Thingol in his treasury, and Fëanor's sons coming for the Silmaril set in the Nauglamír — so Nargothrond died twice, by dragon-flame and by its own hoard's curse, before the sea rose. Notables filed under nargothrond: Finrod Felagund, Orodreth, Gwindor, Finduilas. Books-only canon."
     }
   ],
   "notes": {
@@ -1909,7 +1928,8 @@
     "tirion": "Second-cycle (entry #113, 2026-11-05): the city where the Noldor's peace broke — Fëanor's sword drawn on Fingolfin in the great square and his banishment to Formenos, the Darkening, Fëanor's summons and the march of the greater part of the Noldor out of the gate, Finarfin's turning back and pardon, Galadriel's exile, and the white walls waiting for the end of days. Notables: none.",
     "meduseld": "Second-cycle portrait of Meduseld, distinct from the 2026-11-03 cycle-1 entry (Brego's golden hall -> five centuries of kings and the Oath -> Gríma's whisper and the dimming hall -> Gandalf waking Théoden -> Théoden's death and the eighth mound -> Éomer's brightened hall). This cycle treats the hall as a place of custom and early grief: its name 'mead-hall', the golden thatch above the White River; the law that no stranger come armed before the king's seat and the cup carried along the benches; the grief of Brego's line — Baldor the Hapless swearing at a feast to walk the Paths of the Dead, going in and never returning, and Brego dying of sorrow; and the hall's later keepers, Háma the doorward who chose mercy over his orders to admit the armed strangers, and Éowyn who bore the cup before the king. Notables: none filed under meduseld. Books-only canon.",
     "bag-end": "Second-cycle portrait of Bag End, distinct from the 2026-11-02 cycle-1 entry (which listed the rooms and the house's changing hands: Bilbo's party -> the Ring -> the Sackville-Bagginses -> Frodo -> the Scouring -> Sam and the Gardeners). This cycle treats the hole as a threshold: its round green door as the beginning of the Red Book; Bungo Baggins building it with Belladonna Took's money; Gandalf's mark on the door and the unexpected party of thirteen dwarves; Bilbo leaving without a pocket-handkerchief and again at his 111th birthday, the Ring left on the mantelpiece for Frodo; Frodo's quiet departure by night; and Bag End passing to Samwise with the books and papers. Notables: none filed under bag-end. Books-only canon.",
-    "dagorlad": "Second-cycle portrait of Dagorlad, distinct from the 2026-11-01 cycle-1 entry (which ran the Last Alliance's line-up and its price: Gil-galad, Elendil and Elrond in the front, Oropher's charge, Isildur cutting the Ring, the Wainriders of 1944 breaking Ondoher, and Gollum leading Frodo and Sam through the meres). This cycle takes the plain as a place named for what is done on it: dagor (battle) and lad (plain); the Last Alliance of 1944 SA and the fen of the Dead Marshes as the drowned dead of that battle; the lesser kings Oropher of Greenwood and Amdír of Lórien who charged into the marsh in that same battle; the Wainrider war of 1899 TA in which Calimehtar of Gondor was saved by the Northmen of the Anduin; and the plain's recurrence as the first gate of Mordor. Notables: none filed under dagorlad. Books-only canon."
+    "dagorlad": "Second-cycle portrait of Dagorlad, distinct from the 2026-11-01 cycle-1 entry (which ran the Last Alliance's line-up and its price: Gil-galad, Elendil and Elrond in the front, Oropher's charge, Isildur cutting the Ring, the Wainriders of 1944 breaking Ondoher, and Gollum leading Frodo and Sam through the meres). This cycle takes the plain as a place named for what is done on it: dagor (battle) and lad (plain); the Last Alliance of 1944 SA and the fen of the Dead Marshes as the drowned dead of that battle; the lesser kings Oropher of Greenwood and Amdír of Lórien who charged into the marsh in that same battle; the Wainrider war of 1899 TA in which Calimehtar of Gondor was saved by the Northmen of the Anduin; and the plain's recurrence as the first gate of Mordor. Notables: none filed under dagorlad. Books-only canon.",
+    "nargothrond": "Second-cycle portrait of Nargothrond — distinct from the 2026-11-01T12:32:00Z cycle-1 entry (which narrated the city's founding by Finrod, the dwarven craft and hidden doors, Finrod's oath for Beren, Celegorm and Curufin's scheming, Túrin's bridge and Glaurung's discovery, Tumhalad and the deaths of Orodreth, Gwindor, Finduilas, the Worm's sack and Húrin slaying Mîm, and the sea). This second cycle centers on the Gnomon's lamps and the doors that opened only from within; the Nauglamír, the Dwarves' necklace wrought for Finrod, as the city's lasting legacy; Húrin bearing it from the ruins and casting it at Thingol's feet in Menegroth; Mîm's dying curse waking, drawing the Dwarves of Nogrod to slay Thingol in his treasury, and Fëanor's sons coming for the Silmaril set in the Nauglamír — so Nargothrond died twice, by dragon-flame and by its own hoard's curse, before the sea rose. Notables filed under nargothrond: Finrod Felagund, Orodreth, Gwindor, Finduilas. Books-only canon."
   },
-  "total": 117
+  "total": 118
 }
