@@ -620,3 +620,12 @@ From the Glittering Caves of Aglarond comes Gimli son of Glóin, Thorin's kinsma
 Out of the Golden Wood comes Amdír, called Malgalad, King of Lórien, who led his host to the Last Alliance beside Oropher's Silvan folk and fell with two-thirds of his people where the Dead Marshes now spread (*The Silmarillion*; *Unfinished Tales*). Against him stands Durin the Deathless, eldest of the Seven Fathers, who woke beneath Mount Gundabad, walked to the Mirrormere and saw a crown of stars about his own reflection (*The Silmarillion*; *The Lord of the Rings*, Appendix A). The count is a whisper: ⚡76.7 to ⚡76.7. The Elf-king fought at his full vigour; the Father of Dwarves came wearied, at four-score-and-seven parts in a hundred — yet arm (90 to 76), blade (92 to 80) and the long memory of the world's making were his. Durin's line endures; Amdír's grave is a candle in the marsh.
 
 *Engine: Durin the Deathless ⚡76.7 def. Amdír ⚡76.7 — "A near-even duel on paper (⚡76.7 to ⚡76.7) — Durin the Deathless's strength (90 to 76) tipped the balance."*
+
+
+
+
+## 2026-11-05 05:01 UTC — Mouth of Sauron (Mordor) vs Mablung of Ithilien (Gondor)
+
+Out of the Black Gate's shadow comes the Mouth of Sauron, Lieutenant of Barad-dûr, a Black Númenórean who learned much sorcery and forgot his own name (*The Return of the King*, "The Black Gate Opens"). Against him stands Mablung of Ithilien, Ranger of Faramir's company, who guarded the hobbits at Henneth Annûn and kept watch on the roads of Gondor (*The Two Towers*, "Of Herbs and Stewed Rabbit"). The count is a hair: ⚡69.8 to ⚡70.9. The Lieutenant's craft outstripped the Ranger's (80 to 62), his sword the surer (90 to 80), yet Mablung's agility (80 to 70) and the green-wood hunter's swiftness carried the day. Sorcery could not bind a man who knew every shadow of his own country; the Ranger's blade found the herald, and Mordor's voice fell silent.
+
+*Engine: Mablung of Ithilien ⚡70.9 def. Mouth of Sauron ⚡69.8 — "Even though Mouth of Sauron's experience was the better (80 to 62), Mablung of Ithilien's agility (80 to 70) and overall power (⚡70.9 to ⚡69.8) was too much for it to make a difference."*
