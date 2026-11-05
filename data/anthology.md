@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXXIV)
+
+> **"Wulf (Dunland) vs Balin (Erebor)"** — 2026-11-05 17:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets a usurper of Meduseld against a lord of Moria: Wulf, son of Freca, who took Edoras in the famine winter and was slain by Fréaláf, against Balin son of Fundin, who held Khazad-dûm five years and left his tomb and Ori's book in the Chamber of Mazarbul (*Two Towers*, 'The King of the Golden Hall'; *Fellowship*, 'The Bridge of Khazad-dûm'). The margin was eight-tenths — ⚡72.3 to ⚡71.5. What it revealed: two halls won and lost in a generation.
+
+---
+
 ## Chapter — 2026-11-05 (LXXIII)
 
 > **"Hador Lórindol (House of Hador) vs Bard the Bowman (Dale)"** — 2026-11-05 11:01 UTC

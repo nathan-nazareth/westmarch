@@ -839,6 +839,13 @@
       "timestamp": "2026-11-05 11:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-05T17:05:21Z"
+    },
+    {
+      "chapter": "2026-11-05 (LXXIV)",
+      "bout": "Wulf (Dunland) vs Balin (Erebor)",
+      "timestamp": "2026-11-05 17:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-05T19:28:48.964Z"
     }
   ]
 }
