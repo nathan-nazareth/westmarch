@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXIX)
+
+> **"Gothmog (Angband) vs Fingon (Noldor)"** — 2026-11-05 06:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the High King of the Noldor against the Lord of Balrogs: Fingon the Valiant, who climbed Thangorodrim to loose Maedhros and drove Glaurung back to Angband; against Gothmog, who smote Fëanor down before those gates. The count a hair: ⚡85.6 to ⚡84.5. Fingon's mind was the clearer (88 to 68), yet the Balrog's arm (98 to 87) and raw power told. What it revealed: the fall of the king broke the northern kingdoms for ever.
+
+---
+
 ## Chapter — 2026-11-05 (LXVIII)
 
 > **"Salmar (Valinor) vs Tar-Ancalimë (Númenor)"** — 2026-11-04 23:01 UTC
