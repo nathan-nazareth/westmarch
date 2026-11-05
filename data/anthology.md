@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXXV)
+
+> **"Beleg (Doriath) vs Beren (House of Bëor)"** — 2026-11-05 18:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Doriath's archer against the Silmaril's thief: Beleg Cúthalion, Strongbow, captain of the marchwardens, who with Mablung won back the Nauglamír, against Beren of the House of Bëor, who cut a Silmaril from Morgoth's crown and won a second life on Tol Galen (*Silmarillion*, 'Of the Ruin of Doriath'; 'Of Beren and Lúthien'). The margin was two-tenths — ⚡80.5 to ⚡80.3. What it revealed: the books keep Túrin's blade for the archer, a second life for the thief.
+
+---
+
 ## Chapter — 2026-11-05 (LXXIV)
 
 > **"Wulf (Dunland) vs Balin (Erebor)"** — 2026-11-05 17:01 UTC
