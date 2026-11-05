@@ -1350,3 +1350,14 @@ They lowered me down the cliff on ropes, to take a share of the guard below;
 And I fell with shield and body, defending my uncle from the goblin foe.
 
 *Kíli*
+
+### Riddle 124
+
+In the Elven King's counsel I sat, of the people of the Nandor, and I was proud;
+"If the Men of Hithlum are so wild and fell, of what sort are the women?" — I said it loud:
+"Do they run like deer clad only in their hair?" — and a drinking-vessel he cast, and it left me sore;
+The next day I waylaid him with a blade, but he mastered me, and I could do no more;
+He set me to run naked through the woods, a hunted beast, and I fled in my fear,
+And I fell in the chasm of a stream, and my body lay broken on a great rock in the water there.
+
+*Saeros*
