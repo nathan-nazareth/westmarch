@@ -1295,3 +1295,14 @@ The Ruling Ring came within my grasp; I passed the testing, and passed it by:
 I will diminish, and go into the West, and the light of my wood shall die.
 
 *Galadriel*
+
+### Riddle 119
+
+Fairest of my father's sons, and wisest of the wise,
+I spoke soft words to cool the oath, and was shouted down by cries.
+A swan-maiden of the havens gave me kindred with the king,
+And through her blood my house alone passed the girdle's ring.
+My children crossed the Grinding Ice; I went the other way,
+And rule the remnant of my folk in Tirion to this day.
+
+*Finarfin*
