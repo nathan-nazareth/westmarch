@@ -1262,3 +1262,14 @@ My golden hall stands high, where a king shook off a whisper's thrall,
 And my horns at dawn have broken hosts against the wall.
 
 *Rohan*
+
+### Riddle 116
+
+The Wind-hill am I, the highest of the grey Weather Hills,
+A North-king's watch-tower crowned me; a tumbled ring lies still.
+Elendil on my height watched for Gil-galad out of the West,
+And the chief Palantír of the North was mine above the rest.
+Rhudaur and Cardolan coveted me; in ruin my tower fell,
+And here was struck the Ring-bearer's wound that only the Sea could quell.
+
+*Weathertop*
