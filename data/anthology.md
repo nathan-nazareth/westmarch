@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXVII)
+
+> **"Gimli (the Fellowship) vs Skinbark (Fangorn)"** — 2026-11-05 02:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the two oldest keepers of Middle-earth against each other: Gimli son of Glóin, who loved the Glittering Caves, against Skinbark of Fangorn, the wounded Ent who will not come down. It mattered as axe against wood — ⚡73 to ⚡73.9. The Dwarf led arm, blade and foot, yet fought at eighty-one parts to the Ent's ninety-five; eleven thousand years had not touched that bark. What it revealed: the tree outlasts the hand that strikes it.
+
+---
+
 ## Chapter — 2026-11-05 (LXVI)
 
 > **"Idril (Gondolin) vs Nimrodel (Lothlórien)"** — 2026-11-04 03:01 UTC
