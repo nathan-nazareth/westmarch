@@ -1251,3 +1251,14 @@ The old King, unkinged for love of his son, within my walls did dwell,
 Till blind Dark brought the one my doors had shut out — first blood, and the lights gone as well.
 
 *Formenos*
+
+### Riddle 115
+
+Out of the North I came with Eorl, on Felaróf the fleet;
+For aid at Celebrant's field, old Calenardhon became my seat.
+My royal steeds are the Mearas, the lords of horses grey,
+Yet where now is the horse, the rider, and the horn of that day?
+My golden hall stands high, where a king shook off a whisper's thrall,
+And my horns at dawn have broken hosts against the wall.
+
+*Rohan*
