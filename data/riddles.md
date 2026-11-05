@@ -1273,3 +1273,14 @@ Rhudaur and Cardolan coveted me; in ruin my tower fell,
 And here was struck the Ring-bearer's wound that only the Sea could quell.
 
 *Weathertop*
+
+### Riddle 117
+
+I stand in the Black Land, a mountain of fire,
+The forge of the Ring and the Dark Lord's desire;
+My depths hold the only fire hot enough to melt
+The One, and to end the dark Power that dwelt.
+Two kings on my flank in the Last Alliance died;
+Here the Ring and a creature were lost in my tide.
+
+*Mount Doom (Orodruin)*
