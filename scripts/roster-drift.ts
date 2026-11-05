@@ -204,12 +204,17 @@ console.log(`New fighters:            ${newCount}`);
 console.log(`Removed fighters:        ${removedCount}`);
 
 // Write new snapshot
+// Write fighters slug-sorted (matching the committed snapshot format) so a
+// no-drift run only changes the `generated` timestamp, not key order.
+const sortedCurrent = Object.fromEntries(
+  Object.entries(current).sort(([a], [b]) => a.localeCompare(b))
+);
 const newSnapshot: Snapshot = {
   generated: new Date().toISOString(),
   weights: { weapon: 0.24, strength: 0.21, experience: 0.20, mental: 0.19, agility: 0.16 },
-  fighters: current,
+  fighters: sortedCurrent,
 };
-writeFileSync(SNAPSHOT_PATH, JSON.stringify(newSnapshot, null, 2));
+writeFileSync(SNAPSHOT_PATH, JSON.stringify(newSnapshot, null, 2) + "\n");
 console.log(`\n✅ New snapshot written to data/roster-power-snapshot.json`);
 
 // Exit with code 1 if any drift found (for CI)
