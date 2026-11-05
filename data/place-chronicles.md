@@ -829,3 +829,9 @@ Gondor was not built upon a hill but upon a promise. When Númenor went down, El
 *2026-11-05T04:33:26Z*
 
 Meduseld — the mead-hall, the Golden Hall of the Kings of the Mark, raised by Brego son of Eorl on the hill of Edoras with a golden thatch that caught the sun above the White River. For the kings who followed it was less a palace than a law: by custom no stranger came armed before the king, and the mead went round the benches while the lady of the hall carried the cup from hand to hand. Its early joy did not last. At a feast beneath that roof Brego's heir, Baldor the Hapless, swore he would walk the Paths of the Dead and be heard, and went in and never returned; his father died of grief. So Meduseld was always a hall where the Mark spoke its vows aloud, and where some of them came back to claim the speaker. Háma kept its door and let armed strangers in, choosing mercy over his orders, and Éowyn bore its cup before the king. The tapestries fade and brighten as the kings pass, and the hall keeps them all.
+
+## Bag End
+
+*2026-11-05T05:33:48Z*
+
+Bag End — the hole in the Hill above Hobbiton, its round green door the first page of every tale in the Red Book. Bungo Baggins built it with Belladonna Took's money, and his son Bilbo retired into it: panelled, provisioned, and content. Then Gandalf scored a mark on the door and thirteen dwarves came to supper, and a hobbit ran out of it without even a pocket-handkerchief. Years later Bilbo stepped out of that same door at his hundred-and-eleventh birthday and never came home, leaving the Ring on the mantelpiece for Frodo. Frodo carried it out again, quietly, on a night the Shire never noticed. When he sailed at last he left the hole to Samwise, with the books and papers and the garden to keep. The most comfortable door in the world is the one journeys start from.

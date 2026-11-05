@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-05T04:33:26Z",
+  "lastRun": "2026-11-05T05:33:48Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1849,6 +1849,21 @@
         "Éowyn"
       ],
       "note": "Second-cycle portrait of Meduseld — distinct from the 2026-11-03T08:31:38Z cycle-1 entry (which ran Brego's building of the hall -> five centuries of kings and the Oath to Gondor -> Gríma Wormtongue's whisper and the dimming hall -> Gandalf waking Théoden -> Théoden's death and the eighth mound -> Éomer's brightened hall). This second cycle treats the hall as a place of custom and early grief rather than of the war: its name 'mead-hall', the golden thatch above the White River, the law that no stranger come armed before the king's seat, the cup borne along the benches; then the grief that fell on Brego's line — his heir Baldor the Hapless swearing at a feast to walk the Paths of the Dead and never returning, and Brego dying of sorrow; and the hall's later keepers, Háma the doorward who chose mercy over his orders to admit the armed strangers, and Éowyn who bore the cup before the king. Notables filed under meduseld: none. Books-only canon (LOTR Book III 'The King of the Golden Hall', Appendix A 'The Kings of the Mark', Book V 'The Passing of the Grey Company' for Baldor; no film detail)."
+    },
+    {
+      "date": "2026-11-05T05:33:48Z",
+      "place": "bag-end",
+      "cycle": 2,
+      "entryNumber": 116,
+      "notables": [],
+      "notablesNote": "no faction joins bag-end — the place-page cast is empty; Bilbo Baggins files under the-shire (faction 'the Shire'), while Frodo, Samwise and Gandalf file under the Fellowship and take no homeland",
+      "mentioned": [
+        "Bilbo",
+        "Gandalf",
+        "Frodo",
+        "Samwise"
+      ],
+      "note": "Second-cycle portrait of Bag End — distinct from the 2026-11-02T03:42:46Z cycle-1 entry (which catalogued the hole's rooms and the chain of ownership: Bilbo's party and departure -> the Ring hidden in the house -> the sale to the Sackville-Bagginses -> Frodo buying it back -> the Scouring and the King's edict -> Sam and the Gardners). This second cycle treats Bag End as a threshold rather than an inventory: the round green door as the first page of the Red Book, Bungo Baggins building it with Belladonna Took's money, Gandalf's mark and the Unexpected Party of thirteen dwarves, Bilbo running out without a handkerchief and again at his hundred-and-eleventh birthday leaving the Ring for Frodo, Frodo's quiet departure, and the hole passing to Samwise with the books and papers. Notables filed under bag-end: none. Books-only canon (The Hobbit 'An Unexpected Party'; LOTR Prologue and Book I 'A Long-Expected Party' and 'Three is Company'; Book VI 'The Grey Havens'; the building of Bag End and Belladonna's money are in the Prologue / early chapters; no film detail)."
     }
   ],
   "notes": {
@@ -1877,7 +1892,8 @@
     "esgaroth": "Second-cycle portrait of Esgaroth, distinct from the 2026-11-02 cycle-1 entry (town on piles -> wine trade -> Smaug -> burning -> Bard -> Master -> refounding). This cycle treats the Lake-town as a water-town and the heir of Dale: the piles and bridge and lake economy; the people of Girion's kin keeping old songs of the Mountain's wealth; Thorin Oakenshield given a hearing while the Master thought of the treasury; Smaug's fire in TA 2941 splintering the town to piles and gledes; Bard the Bowman of Girion's line and his Black Arrow into the one bare patch; the Master fleeing with gold and dying starving in the Waste; and the survivors refounding Esgaroth farther north, larger and fairer, still the lake-country's market under the Mountain. Notables: only the Master of Lake-town files under esgaroth (Bard, Girion, Brand file under dale). Books-only canon.",
     "anfauglith": "Second-cycle portrait treats Anfauglith as the killing-ground of the North rather than a chronicle of its burning: Ard-galen's green grass and the Elf hunts that chased the Orcs to Angband's very doors; Glaurung taking the plain during the Siege and Fingon's mounted archers driving him back; the Dagor Bragollach's rivers of flame and poisonous gas, and the name Gasping Dust; the Nirnaeth Arnoediad and the Orcs' mound Haudh-en-Ndengin (Hill of Slain), the one spot where grass grew again in the whole waste, with Huor of Dor-lómin buried in it and Rían coming to seek him and dying there; the Dwarves of Belegost covering the Sons of Fëanor's retreat while Azaghâl drove a knife into Glaurung's belly; and Morgoth's last muster there at the War of Wrath before the sea took the plain. Distinct from the 2026-11-01 cycle-1 entry (founding -> Glaurung's fire -> renaming -> siege -> Nirnaeth -> Húrin's chain -> three wars of blood -> drowning). Notables filed under anfauglith: none. Books-only canon.",
     "tirion": "Second-cycle (entry #113, 2026-11-05): the city where the Noldor's peace broke — Fëanor's sword drawn on Fingolfin in the great square and his banishment to Formenos, the Darkening, Fëanor's summons and the march of the greater part of the Noldor out of the gate, Finarfin's turning back and pardon, Galadriel's exile, and the white walls waiting for the end of days. Notables: none.",
-    "meduseld": "Second-cycle portrait of Meduseld, distinct from the 2026-11-03 cycle-1 entry (Brego's golden hall -> five centuries of kings and the Oath -> Gríma's whisper and the dimming hall -> Gandalf waking Théoden -> Théoden's death and the eighth mound -> Éomer's brightened hall). This cycle treats the hall as a place of custom and early grief: its name 'mead-hall', the golden thatch above the White River; the law that no stranger come armed before the king's seat and the cup carried along the benches; the grief of Brego's line — Baldor the Hapless swearing at a feast to walk the Paths of the Dead, going in and never returning, and Brego dying of sorrow; and the hall's later keepers, Háma the doorward who chose mercy over his orders to admit the armed strangers, and Éowyn who bore the cup before the king. Notables: none filed under meduseld. Books-only canon."
+    "meduseld": "Second-cycle portrait of Meduseld, distinct from the 2026-11-03 cycle-1 entry (Brego's golden hall -> five centuries of kings and the Oath -> Gríma's whisper and the dimming hall -> Gandalf waking Théoden -> Théoden's death and the eighth mound -> Éomer's brightened hall). This cycle treats the hall as a place of custom and early grief: its name 'mead-hall', the golden thatch above the White River; the law that no stranger come armed before the king's seat and the cup carried along the benches; the grief of Brego's line — Baldor the Hapless swearing at a feast to walk the Paths of the Dead, going in and never returning, and Brego dying of sorrow; and the hall's later keepers, Háma the doorward who chose mercy over his orders to admit the armed strangers, and Éowyn who bore the cup before the king. Notables: none filed under meduseld. Books-only canon.",
+    "bag-end": "Second-cycle portrait of Bag End, distinct from the 2026-11-02 cycle-1 entry (which listed the rooms and the house's changing hands: Bilbo's party -> the Ring -> the Sackville-Bagginses -> Frodo -> the Scouring -> Sam and the Gardeners). This cycle treats the hole as a threshold: its round green door as the beginning of the Red Book; Bungo Baggins building it with Belladonna Took's money; Gandalf's mark on the door and the unexpected party of thirteen dwarves; Bilbo leaving without a pocket-handkerchief and again at his 111th birthday, the Ring left on the mantelpiece for Frodo; Frodo's quiet departure by night; and Bag End passing to Samwise with the books and papers. Notables: none filed under bag-end. Books-only canon."
   },
-  "total": 115
+  "total": 116
 }
