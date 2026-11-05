@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXV)
+
+> **"Caranthir (Noldor) vs Tar-Aldarion (Númenor)"** — 2026-11-05 01:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Fëanor's harshest son against Númenor's mariner-king: Caranthir, who traded with the Dwarves of Nogrod and fell at Menegroth for the Silmaril, against Tar-Aldarion, who felled Númenor's forests for his fleets and befriended Gil-galad. It mattered: the Elf led every measure of arm and blade, yet fought at ninety-four parts in a hundred to the king's ninety-nine — ⚡78.7 to ⚡79.1. What it revealed: the oldest sword was the least whole; the Mariner carried the day.
+
+---
+
 ## Chapter — 2026-11-05 (LXIV)
 
 > **"Haleth (the Haladin) vs Mountain-troll of Gorgoroth"** — 2026-11-05 00:01 UTC
