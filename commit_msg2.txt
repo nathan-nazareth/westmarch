@@ -1,0 +1,16 @@
+dictionary: merge expanded Elessar (Elfstone) entry with origin's expansion
+
+Merges the remote Elessar expansion (commit 0453f58) with additional lore:
+- The Third Elfstone: the Star of Elendil / Gil-Estel (Akallabêth, Appendices)
+- The 1964 letter to Eileen Elgar (Tolkien's own note on Elessar/Star-stone ambiguity)
+- Malbeth the Seer's Foretelling (Appendix A) — 'The Elfstone shall be the token of the King returned'
+- Explicit athelas rhyme and true-sight in the War of the Ring
+- Etymology section with primitive roots
+- Earlier versions (Book of Lost Tales II, 1954/1965 Fellowship editions)
+
+Entry expanded from ~1,650 (original stub) to ~5,300 (origin) to ~7,100 characters (merged).
+Verified against The Silmarillion, Unfinished Tales, The Fellowship of the Ring, The Return of the King,
+The Akallabêth, The Book of Lost Tales II, and Letter 1964 to Eileen Elgar.
+Book tag l,s (cites Lord of the Rings).
+
+All checks green: 59/59 lore, all unit tests, guide QA, typecheck, roster drift (235 stable), smoke tests.
