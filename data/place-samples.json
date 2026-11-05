@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-05T05:33:48Z",
+  "lastRun": "2026-11-05T06:43:09Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1864,6 +1864,21 @@
         "Samwise"
       ],
       "note": "Second-cycle portrait of Bag End — distinct from the 2026-11-02T03:42:46Z cycle-1 entry (which catalogued the hole's rooms and the chain of ownership: Bilbo's party and departure -> the Ring hidden in the house -> the sale to the Sackville-Bagginses -> Frodo buying it back -> the Scouring and the King's edict -> Sam and the Gardners). This second cycle treats Bag End as a threshold rather than an inventory: the round green door as the first page of the Red Book, Bungo Baggins building it with Belladonna Took's money, Gandalf's mark and the Unexpected Party of thirteen dwarves, Bilbo running out without a handkerchief and again at his hundred-and-eleventh birthday leaving the Ring for Frodo, Frodo's quiet departure, and the hole passing to Samwise with the books and papers. Notables filed under bag-end: none. Books-only canon (The Hobbit 'An Unexpected Party'; LOTR Prologue and Book I 'A Long-Expected Party' and 'Three is Company'; Book VI 'The Grey Havens'; the building of Bag End and Belladonna's money are in the Prologue / early chapters; no film detail)."
+    },
+    {
+      "date": "2026-11-05T06:43:09Z",
+      "place": "dagorlad",
+      "cycle": 2,
+      "entryNumber": 117,
+      "notables": [],
+      "notablesNote": "no faction joins dagorlad — the place-page cast is empty; Gil-galad, Elendil, Isildur, Elrond, Oropher and Amdír file under their own factions (or no place), and the Wainrider kings Calimehtar and Ondoher are not on the roster",
+      "mentioned": [
+        "Isildur",
+        "Oropher",
+        "Amdír",
+        "Calimehtar"
+      ],
+      "note": "Second-cycle portrait of Dagorlad — distinct from the 2026-11-01T02:08:32Z cycle-1 entry (which ran the Last Alliance line-up and its price: Gil-galad, Elendil and Elrond in the front, Oropher's charge, Isildur cutting the Ring, the Wainriders of 1944 breaking Ondoher, and Gollum leading Frodo and Sam through the meres). This second cycle takes the plain as a place named for what is done on it: dagor (battle) and lad (plain); the Last Alliance of 1944 SA and the fen of the Dead Marshes as the drowned dead of that battle; the lesser kings Oropher of Greenwood and Amdír of Lórien who charged into the marsh in the same battle; the Wainrider war of 1899 TA in which Calimehtar of Gondor was saved by the Northmen of the Anduin; and the plain's recurrence as the first gate of Mordor. Notables filed under dagorlad: none. Books-only canon (The Silmarillion 'Of the Rings of Power' and the tale of the Last Alliance; The Return of the King, Appendix B, Third Age entries 1899 and 1944; Unfinished Tales 'The Disaster of the Gladden Fields' for Oropher and Amdír; no film detail)."
     }
   ],
   "notes": {
@@ -1893,7 +1908,8 @@
     "anfauglith": "Second-cycle portrait treats Anfauglith as the killing-ground of the North rather than a chronicle of its burning: Ard-galen's green grass and the Elf hunts that chased the Orcs to Angband's very doors; Glaurung taking the plain during the Siege and Fingon's mounted archers driving him back; the Dagor Bragollach's rivers of flame and poisonous gas, and the name Gasping Dust; the Nirnaeth Arnoediad and the Orcs' mound Haudh-en-Ndengin (Hill of Slain), the one spot where grass grew again in the whole waste, with Huor of Dor-lómin buried in it and Rían coming to seek him and dying there; the Dwarves of Belegost covering the Sons of Fëanor's retreat while Azaghâl drove a knife into Glaurung's belly; and Morgoth's last muster there at the War of Wrath before the sea took the plain. Distinct from the 2026-11-01 cycle-1 entry (founding -> Glaurung's fire -> renaming -> siege -> Nirnaeth -> Húrin's chain -> three wars of blood -> drowning). Notables filed under anfauglith: none. Books-only canon.",
     "tirion": "Second-cycle (entry #113, 2026-11-05): the city where the Noldor's peace broke — Fëanor's sword drawn on Fingolfin in the great square and his banishment to Formenos, the Darkening, Fëanor's summons and the march of the greater part of the Noldor out of the gate, Finarfin's turning back and pardon, Galadriel's exile, and the white walls waiting for the end of days. Notables: none.",
     "meduseld": "Second-cycle portrait of Meduseld, distinct from the 2026-11-03 cycle-1 entry (Brego's golden hall -> five centuries of kings and the Oath -> Gríma's whisper and the dimming hall -> Gandalf waking Théoden -> Théoden's death and the eighth mound -> Éomer's brightened hall). This cycle treats the hall as a place of custom and early grief: its name 'mead-hall', the golden thatch above the White River; the law that no stranger come armed before the king's seat and the cup carried along the benches; the grief of Brego's line — Baldor the Hapless swearing at a feast to walk the Paths of the Dead, going in and never returning, and Brego dying of sorrow; and the hall's later keepers, Háma the doorward who chose mercy over his orders to admit the armed strangers, and Éowyn who bore the cup before the king. Notables: none filed under meduseld. Books-only canon.",
-    "bag-end": "Second-cycle portrait of Bag End, distinct from the 2026-11-02 cycle-1 entry (which listed the rooms and the house's changing hands: Bilbo's party -> the Ring -> the Sackville-Bagginses -> Frodo -> the Scouring -> Sam and the Gardeners). This cycle treats the hole as a threshold: its round green door as the beginning of the Red Book; Bungo Baggins building it with Belladonna Took's money; Gandalf's mark on the door and the unexpected party of thirteen dwarves; Bilbo leaving without a pocket-handkerchief and again at his 111th birthday, the Ring left on the mantelpiece for Frodo; Frodo's quiet departure by night; and Bag End passing to Samwise with the books and papers. Notables: none filed under bag-end. Books-only canon."
+    "bag-end": "Second-cycle portrait of Bag End, distinct from the 2026-11-02 cycle-1 entry (which listed the rooms and the house's changing hands: Bilbo's party -> the Ring -> the Sackville-Bagginses -> Frodo -> the Scouring -> Sam and the Gardeners). This cycle treats the hole as a threshold: its round green door as the beginning of the Red Book; Bungo Baggins building it with Belladonna Took's money; Gandalf's mark on the door and the unexpected party of thirteen dwarves; Bilbo leaving without a pocket-handkerchief and again at his 111th birthday, the Ring left on the mantelpiece for Frodo; Frodo's quiet departure by night; and Bag End passing to Samwise with the books and papers. Notables: none filed under bag-end. Books-only canon.",
+    "dagorlad": "Second-cycle portrait of Dagorlad, distinct from the 2026-11-01 cycle-1 entry (which ran the Last Alliance's line-up and its price: Gil-galad, Elendil and Elrond in the front, Oropher's charge, Isildur cutting the Ring, the Wainriders of 1944 breaking Ondoher, and Gollum leading Frodo and Sam through the meres). This cycle takes the plain as a place named for what is done on it: dagor (battle) and lad (plain); the Last Alliance of 1944 SA and the fen of the Dead Marshes as the drowned dead of that battle; the lesser kings Oropher of Greenwood and Amdír of Lórien who charged into the marsh in that same battle; the Wainrider war of 1899 TA in which Calimehtar of Gondor was saved by the Northmen of the Anduin; and the plain's recurrence as the first gate of Mordor. Notables: none filed under dagorlad. Books-only canon."
   },
-  "total": 116
+  "total": 117
 }

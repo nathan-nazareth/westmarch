@@ -835,3 +835,10 @@ Meduseld — the mead-hall, the Golden Hall of the Kings of the Mark, raised by 
 *2026-11-05T05:33:48Z*
 
 Bag End — the hole in the Hill above Hobbiton, its round green door the first page of every tale in the Red Book. Bungo Baggins built it with Belladonna Took's money, and his son Bilbo retired into it: panelled, provisioned, and content. Then Gandalf scored a mark on the door and thirteen dwarves came to supper, and a hobbit ran out of it without even a pocket-handkerchief. Years later Bilbo stepped out of that same door at his hundred-and-eleventh birthday and never came home, leaving the Ring on the mantelpiece for Frodo. Frodo carried it out again, quietly, on a night the Shire never noticed. When he sailed at last he left the hole to Samwise, with the books and papers and the garden to keep. The most comfortable door in the world is the one journeys start from.
+
+
+## Dagorlad
+
+*2026-11-05T06:43:09Z*
+
+Dagorlad — dagor, battle; lad, plain: a field that is only a field, named for what is done on it. No wall, no lord to whom it belonged; the ground itself is the monument, paid for in blood more than once. The Last Alliance broke Sauron's host here in 1944 of the Second Age, and Isildur cut the Ring from his hand; the ground drank so deeply that the fen now called the Dead Marshes is the drowned dead of that battle, their candles still burning under black water. Lesser kings died on it too: Oropher of Greenwood would not wait on the High King's order and charged into the marsh with two-thirds of his Silvan host, and Amdír of Lórien fell beside him. In 1899 of the Third Age the Wainriders came again, and King Calimehtar of Gondor met them on the same flat ground, saved only by Northmen of the Anduin who struck their flank. Twice the same number, twice the same plain: the oldest grave-yard of the western realm, and the first gate of Mordor.
