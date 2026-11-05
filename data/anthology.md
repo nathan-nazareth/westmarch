@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXX)
+
+> **"Elrond (Rivendell) vs Scatha (Grey Mountains)"** — 2026-11-05 03:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Master of Rivendell against the Worm of the Grey Mountains: Elrond Half-elven, who chose the Firstborn's doom and bore Vilya, against Scatha the long-worm, whose hoard was the Dwarves' grief until Fram's arrow ended him. The count: ⚡79.5 to ⚡78.4. Scatha's arm was the mountain's (92 to 80); Elrond's mind a fortress of six thousand years (100 to 60). What it revealed: no worm's will could bend the heir of Eärendil.
+
+---
+
 ## Chapter — 2026-11-05 (LXIX)
 
 > **"Gothmog (Angband) vs Fingon (Noldor)"** — 2026-11-05 06:01 UTC

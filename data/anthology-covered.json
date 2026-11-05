@@ -811,6 +811,13 @@
       "timestamp": "2026-11-05 06:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-05T08:55:00.000Z"
+    },
+    {
+      "chapter": "2026-11-05 (LXX)",
+      "bout": "Elrond (Rivendell) vs Scatha (Grey Mountains)",
+      "timestamp": "2026-11-05 03:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-05T10:54:54.971Z"
     }
   ]
 }
