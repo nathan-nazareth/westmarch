@@ -1306,3 +1306,14 @@ My children crossed the Grinding Ice; I went the other way,
 And rule the remnant of my folk in Tirion to this day.
 
 *Finarfin*
+
+### Riddle 120
+
+From the Woodland Realm I came, a messenger fair,
+Thranduil's son, and I stood for the Elves, a Ring to bear.
+The Lady of Lórien gave me a bow strung with elf-hair;
+And I felled a winged steed with a shaft through the night air.
+And she warned me of the gull's cry on the shore:
+"Thy heart shall then rest in the forest no more."
+
+*Legolas*
