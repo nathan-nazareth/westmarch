@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-05T02:55:49Z",
+  "lastRun": "2026-11-05T03:33:30Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1806,6 +1806,34 @@
         "Galadriel"
       ],
       "note": "Second-cycle portrait of Tirion — distinct from the 2026-11-02T14:30:00Z cycle-1 entry (which ran the city's building on Túna in the Calacirya -> Ingwë's tower Mindon Eldaliéva and its silver lamp -> Rúmil's alphabet and Fëanor's Tengwar -> the Silmarils -> the Oath sworn by torchlight -> the Darkening -> Finarfin's turning back and the city's slow emptying). This second cycle treats Tirion as the place where the Noldor's peace broke and from which the greater part of them marched into exile: its raising by the Vanyar and Noldor under the mingled light of the Two Trees and the Mindon's lamp; the great square where Fëanor drew his sword upon Fingolfin and was banished for it to Formenos; the Darkening and the theft of the Silmarils; Fëanor's summons to his people and the Noldor's departure through the gate in the dark; Finarfin's turning back after the Kinslaying and his pardon, keeping the city with the remnant of his folk while Galadriel went into exile; and the white walls waiting for the end of days, echoing the DEEP_PLACES line. Notables filed under tirion: none. Books-only canon (The Silmarillion, 'Of the Silmarils and the Unrest of the Noldor', 'Of the Darkening of Valinor', 'Of the Flight of the Noldor'; no film detail)."
+    },
+    {
+      "date": "2026-11-05T03:33:30Z",
+      "place": "gondor",
+      "cycle": 2,
+      "entryNumber": 114,
+      "notables": [
+        "Eärnur",
+        "Imrahil",
+        "Forlong",
+        "Castamir",
+        "Faramir",
+        "Beregond",
+        "Angbor",
+        "Damrod",
+        "Mablung of Ithilien",
+        "Denethor II",
+        "Berúthiel",
+        "Bergil"
+      ],
+      "mentioned": [
+        "Isildur",
+        "Anárion",
+        "Castamir",
+        "Eärnur"
+      ],
+      "cycle1Note": "first-cycle entry for the realm page; the earlier Gondor-adjacent portraits covered Dol Amroth, the Pelennor, Ithilien, Osgiliath, Minas Tirith and Umbar separately, so this one takes the kingdom itself — joint founding, Kin-strife, the end of the kings, the Stewards and the return.",
+      "note": "Realm-level portrait of Gondor, distinct from the city and field entries: treats the kingdom as an inheritance rather than a place — the twin thrones of Elendil’s sons at Osgiliath, the palantíri and the watch on Mordor, a thousand years as the southern wall, Castamir and the Kin-strife, the failure of the line with Eärnur, the Stewards ruling in a king’s name and refusing the throne, and the crown returning to the heir of Isildur. The 12 filed notables are the realm cast (Eärnur, Castamir, Denethor II, Faramir, Imrahil, Forlong, Beregond, Bergil, Angbor, Damrod, Mablung of Ithilien, Berúthiel); four are named in the text. Books-only canon (LOTR, Appendices)."
     }
   ],
   "notes": {
@@ -1835,5 +1863,5 @@
     "anfauglith": "Second-cycle portrait treats Anfauglith as the killing-ground of the North rather than a chronicle of its burning: Ard-galen's green grass and the Elf hunts that chased the Orcs to Angband's very doors; Glaurung taking the plain during the Siege and Fingon's mounted archers driving him back; the Dagor Bragollach's rivers of flame and poisonous gas, and the name Gasping Dust; the Nirnaeth Arnoediad and the Orcs' mound Haudh-en-Ndengin (Hill of Slain), the one spot where grass grew again in the whole waste, with Huor of Dor-lómin buried in it and Rían coming to seek him and dying there; the Dwarves of Belegost covering the Sons of Fëanor's retreat while Azaghâl drove a knife into Glaurung's belly; and Morgoth's last muster there at the War of Wrath before the sea took the plain. Distinct from the 2026-11-01 cycle-1 entry (founding -> Glaurung's fire -> renaming -> siege -> Nirnaeth -> Húrin's chain -> three wars of blood -> drowning). Notables filed under anfauglith: none. Books-only canon.",
     "tirion": "Second-cycle (entry #113, 2026-11-05): the city where the Noldor's peace broke — Fëanor's sword drawn on Fingolfin in the great square and his banishment to Formenos, the Darkening, Fëanor's summons and the march of the greater part of the Noldor out of the gate, Finarfin's turning back and pardon, Galadriel's exile, and the white walls waiting for the end of days. Notables: none."
   },
-  "total": 113
+  "total": 114
 }
