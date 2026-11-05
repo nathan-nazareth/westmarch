@@ -1229,3 +1229,14 @@ Our master's power is in us: by him we stand or fall,
 And the stab of our Morgul-knife would leave a wraith in thrall.
 
 *Nazgûl*
+
+### Riddle 113
+
+I serve the Star-Queen, who made new stars of Telperion's dew,
+And set them as signs in the heavens, for the Firstborn to view.
+I share my root with the high airs' mansion, where her light burns bright,
+And with the region above the air, where the stars wheel in their flight.
+Chief among the Maiar that the Elder Days' histories name,
+Her handmaid on the White Mountain, where the starlight is her flame.
+
+*Ilmarë*
