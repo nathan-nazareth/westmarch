@@ -376,7 +376,7 @@ Each session owns exactly one file. They cannot conflict.
 >
 > Fighters worth adding (find more in the books):
 > - First Age: Argon, Arminas, Ulbar, Brodda, Lorgan, Forweg, Algund,
->   Angrim, Andróg's companions, the sons of Bór, the sons of Ulfang
+>   Angrim, Andróg's companions, the sons of Bor, the sons of Ulfang
 > - Second Age: Tar-Ancalimë's kin, more Kings of Númenor, the Faithful lords
 > - Third Age: more Rangers of the North, more Men of Gondor (Hirluin,
 >   Ingold, the errand-riders), more Men of Rohan (Dúnhere, Elfhelm's men),
