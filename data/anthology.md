@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXXVI)
+
+> **"Lúthien (Doriath) vs Ar-Pharazôn (Númenor)"** — 2026-11-05 21:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Doriath's Nightingale against Númenor's last King: Lúthien Tinúviel, whose song put Morgoth's court asleep and who with Beren cut a Silmaril from the Iron Crown, against Ar-Pharazôn the Golden, who made Sauron kneel, broke the Ban, and set foot on Aman (*Silmarillion*, 'Of Beren and Lúthien'; 'Akallabêth'). The margin was nine-tenths — ⚡75.3 to ⚡74.4. What it revealed: the song failed before the King's steel; the books keep her for Beren, him in the Silent Land.
+
+---
+
 ## Chapter — 2026-11-05 (LXXV)
 
 > **"Beleg (Doriath) vs Beren (House of Bëor)"** — 2026-11-05 18:01 UTC
