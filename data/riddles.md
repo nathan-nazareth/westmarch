@@ -1218,3 +1218,14 @@ A darker power once wooed me with my lord's whole throne,
 But my lady's calm reclaimed me, and I am not his own.
 
 *Ossë*
+
+### Riddle 112
+
+Nine of us, mortal lords, were ensnared by Rings he gave,
+And shadows under Shadow we became — the Shadow's darkest slaves.
+We ride upon black horses, hooded, with no face and no breath,
+And the cry that goes before us is the very voice of death.
+Our master's power is in us: by him we stand or fall,
+And the stab of our Morgul-knife would leave a wraith in thrall.
+
+*Nazgûl*
