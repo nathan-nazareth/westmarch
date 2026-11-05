@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-05T03:33:30Z",
+  "lastRun": "2026-11-05T04:33:26Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -1834,6 +1834,21 @@
       ],
       "cycle1Note": "first-cycle entry for the realm page; the earlier Gondor-adjacent portraits covered Dol Amroth, the Pelennor, Ithilien, Osgiliath, Minas Tirith and Umbar separately, so this one takes the kingdom itself — joint founding, Kin-strife, the end of the kings, the Stewards and the return.",
       "note": "Realm-level portrait of Gondor, distinct from the city and field entries: treats the kingdom as an inheritance rather than a place — the twin thrones of Elendil’s sons at Osgiliath, the palantíri and the watch on Mordor, a thousand years as the southern wall, Castamir and the Kin-strife, the failure of the line with Eärnur, the Stewards ruling in a king’s name and refusing the throne, and the crown returning to the heir of Isildur. The 12 filed notables are the realm cast (Eärnur, Castamir, Denethor II, Faramir, Imrahil, Forlong, Beregond, Bergil, Angbor, Damrod, Mablung of Ithilien, Berúthiel); four are named in the text. Books-only canon (LOTR, Appendices)."
+    },
+    {
+      "date": "2026-11-05T04:33:26Z",
+      "place": "meduseld",
+      "cycle": 2,
+      "entryNumber": 115,
+      "notables": [],
+      "notablesNote": "no faction joins meduseld — the place-page cast is empty; the Rohan fighters (Théoden, Éomer, Éowyn, Háma, Gríma) all file under the rohan place, Brego and Baldor are not on the roster",
+      "mentioned": [
+        "Brego",
+        "Baldor",
+        "Háma",
+        "Éowyn"
+      ],
+      "note": "Second-cycle portrait of Meduseld — distinct from the 2026-11-03T08:31:38Z cycle-1 entry (which ran Brego's building of the hall -> five centuries of kings and the Oath to Gondor -> Gríma Wormtongue's whisper and the dimming hall -> Gandalf waking Théoden -> Théoden's death and the eighth mound -> Éomer's brightened hall). This second cycle treats the hall as a place of custom and early grief rather than of the war: its name 'mead-hall', the golden thatch above the White River, the law that no stranger come armed before the king's seat, the cup borne along the benches; then the grief that fell on Brego's line — his heir Baldor the Hapless swearing at a feast to walk the Paths of the Dead and never returning, and Brego dying of sorrow; and the hall's later keepers, Háma the doorward who chose mercy over his orders to admit the armed strangers, and Éowyn who bore the cup before the king. Notables filed under meduseld: none. Books-only canon (LOTR Book III 'The King of the Golden Hall', Appendix A 'The Kings of the Mark', Book V 'The Passing of the Grey Company' for Baldor; no film detail)."
     }
   ],
   "notes": {
@@ -1861,7 +1876,8 @@
     "edoras": "Second-cycle portrait of Edoras, distinct from the 2026-10-31 cycle-1 entry (which ran founding -> Meduseld -> Long Winter -> Wormtongue -> Gandalf -> Éowyn's cry -> Théoden's death). This cycle treats Edoras as the barrow-place of the Mark: Eorl the Young taking the valley from Gondor and his son Brego raising Meduseld; the mounds of the kings laid in two rows on the western slope before the doors of Meduseld; simbelmynë blooming on them in every season and never wilting; the Rohirric custom of keeping the dead in barrow and spoken memory rather than stone; Helm Hammerhand's mound and his death frozen upright at the Hornburg in the Long Winter; Wulf the Dunlending's seizure of Edoras and the throne before him; the ninth king holding the Deep instead; and the two new barrows after the Pelennor — Théoden's green mound and Éomer's beside it — with Meduseld ringing again under the third age of its own reckoning. Notables: none filed under edoras (the Rohan faction files under rohan). Books-only canon.",
     "esgaroth": "Second-cycle portrait of Esgaroth, distinct from the 2026-11-02 cycle-1 entry (town on piles -> wine trade -> Smaug -> burning -> Bard -> Master -> refounding). This cycle treats the Lake-town as a water-town and the heir of Dale: the piles and bridge and lake economy; the people of Girion's kin keeping old songs of the Mountain's wealth; Thorin Oakenshield given a hearing while the Master thought of the treasury; Smaug's fire in TA 2941 splintering the town to piles and gledes; Bard the Bowman of Girion's line and his Black Arrow into the one bare patch; the Master fleeing with gold and dying starving in the Waste; and the survivors refounding Esgaroth farther north, larger and fairer, still the lake-country's market under the Mountain. Notables: only the Master of Lake-town files under esgaroth (Bard, Girion, Brand file under dale). Books-only canon.",
     "anfauglith": "Second-cycle portrait treats Anfauglith as the killing-ground of the North rather than a chronicle of its burning: Ard-galen's green grass and the Elf hunts that chased the Orcs to Angband's very doors; Glaurung taking the plain during the Siege and Fingon's mounted archers driving him back; the Dagor Bragollach's rivers of flame and poisonous gas, and the name Gasping Dust; the Nirnaeth Arnoediad and the Orcs' mound Haudh-en-Ndengin (Hill of Slain), the one spot where grass grew again in the whole waste, with Huor of Dor-lómin buried in it and Rían coming to seek him and dying there; the Dwarves of Belegost covering the Sons of Fëanor's retreat while Azaghâl drove a knife into Glaurung's belly; and Morgoth's last muster there at the War of Wrath before the sea took the plain. Distinct from the 2026-11-01 cycle-1 entry (founding -> Glaurung's fire -> renaming -> siege -> Nirnaeth -> Húrin's chain -> three wars of blood -> drowning). Notables filed under anfauglith: none. Books-only canon.",
-    "tirion": "Second-cycle (entry #113, 2026-11-05): the city where the Noldor's peace broke — Fëanor's sword drawn on Fingolfin in the great square and his banishment to Formenos, the Darkening, Fëanor's summons and the march of the greater part of the Noldor out of the gate, Finarfin's turning back and pardon, Galadriel's exile, and the white walls waiting for the end of days. Notables: none."
+    "tirion": "Second-cycle (entry #113, 2026-11-05): the city where the Noldor's peace broke — Fëanor's sword drawn on Fingolfin in the great square and his banishment to Formenos, the Darkening, Fëanor's summons and the march of the greater part of the Noldor out of the gate, Finarfin's turning back and pardon, Galadriel's exile, and the white walls waiting for the end of days. Notables: none.",
+    "meduseld": "Second-cycle portrait of Meduseld, distinct from the 2026-11-03 cycle-1 entry (Brego's golden hall -> five centuries of kings and the Oath -> Gríma's whisper and the dimming hall -> Gandalf waking Théoden -> Théoden's death and the eighth mound -> Éomer's brightened hall). This cycle treats the hall as a place of custom and early grief: its name 'mead-hall', the golden thatch above the White River; the law that no stranger come armed before the king's seat and the cup carried along the benches; the grief of Brego's line — Baldor the Hapless swearing at a feast to walk the Paths of the Dead, going in and never returning, and Brego dying of sorrow; and the hall's later keepers, Háma the doorward who chose mercy over his orders to admit the armed strangers, and Éowyn who bore the cup before the king. Notables: none filed under meduseld. Books-only canon."
   },
-  "total": 114
+  "total": 115
 }
