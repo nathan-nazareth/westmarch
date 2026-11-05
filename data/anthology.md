@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXXI)
+
+> **"Haldir (Lothlórien) vs Andróg (the Gaurwaith)"** — 2026-11-05 07:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Marchwarden against the hunter under a curse: Haldir, who kept the fences of Lothlórien and turned the Fellowship at the Anduin, against Andróg of the Gaurwaith, who slew the petty-dwarf Khîm and took Mîm's curse upon his bow. It mattered: the margin was nine-tenths — ⚡62.3 to ⚡61.4 — and the Elder's mind, 75 to 55, held against a Man's fresher vigour. What it revealed: the warden's edge found the bow-arm, and Mîm's curse was paid.
+
+---
+
 ## Chapter — 2026-11-05 (LXX)
 
 > **"Elrond (Rivendell) vs Scatha (Grey Mountains)"** — 2026-11-05 03:01 UTC
