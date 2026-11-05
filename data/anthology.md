@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXVI)
+
+> **"Idril (Gondolin) vs Nimrodel (Lothlórien)"** — 2026-11-04 03:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Turgon's daughter against Lórien's lost maiden. Idril Celebrindal carved Gondolin's secret way, saving Tuor and Eärendil when fire-drakes fell; Nimrodel loved Amroth yet would not sail while Shadow lay on the land, lost in the White Mountains' snow. The count a whisper: ⚡59.8 to ⚡59.9. Idril led every measure — strength, blade, mind — yet fought at sixty-seven parts to Nimrodel's ninety-two; the long watch told. What it revealed: the white flower of Gondolin fell to the patience of the Golden Wood.
+
+---
+
 ## Chapter — 2026-11-05 (LXV)
 
 > **"Caranthir (Noldor) vs Tar-Aldarion (Númenor)"** — 2026-11-05 01:01 UTC
