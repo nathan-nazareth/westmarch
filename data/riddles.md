@@ -1361,3 +1361,14 @@ He set me to run naked through the woods, a hunted beast, and I fled in my fear,
 And I fell in the chasm of a stream, and my body lay broken on a great rock in the water there.
 
 *Saeros*
+
+### Riddle 125
+
+In Bree's yard a churl sold me for twelve silver pennies, thrice my worth;
+Bony, underfed, dispirited — yet the wild roads gave me back my mirth;
+I bore the gear, and bore the wounded, up the misty slopes along;
+An Elven valley worked a wonder on me: I came out glossy, young, and strong;
+At the Doors of Moria, with wolves a-howl, a wizard laid his hand on me, with words of guard and guiding;
+And I trotted the long leagues home to Bree-land, all alone — shaggy as an old dog, lean as a clothes-rail, still abiding.
+
+*Bill the Pony*
