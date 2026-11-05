@@ -1240,3 +1240,14 @@ Chief among the Maiar that the Elder Days' histories name,
 Her handmaid on the White Mountain, where the starlight is her flame.
 
 *Ilmarë*
+
+### Riddle 114
+
+In the North of the Blessed Realm, by a banned smith's seven-strong band,
+I stood, a treasury in the hills, the strongest hold in all that land;
+A multitude of gems, weapons of war, and — locked in iron fast —
+Three lights that held the Trees' own glow, the last light of the past.
+The old King, unkinged for love of his son, within my walls did dwell,
+Till blind Dark brought the one my doors had shut out — first blood, and the lights gone as well.
+
+*Formenos*
