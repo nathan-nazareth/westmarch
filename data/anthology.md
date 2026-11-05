@@ -4,6 +4,16 @@ A curate's selection of the duels of the hour, gathered into chapters.
 
 ## Chapter — 2026-11-05 (LXVIII)
 
+> **"Salmar (Valinor) vs Tar-Ancalimë (Númenor)"** — 2026-11-04 23:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Ulmo's herald against the first Ruling Queen of Númenor: Salmar, the Maia who made the great horns Ulumúri, whose music is the music of the sea, against Tar-Ancalimë, who out-stubborned her father Aldarion and changed the law of succession. The count a whisper: ⚡69.2 to ⚡68.5. Her blade readier (70 to 62), his feet fleeter (75 to 65). What it revealed: the Maia's swiftness outran a queen's stubborn steel.
+
+---
+
+## Chapter — 2026-11-05 (LXVII)
+
 > **"Amdír (Lothlórien) vs Durin the Deathless (Khazad-dûm)"** — 2026-11-05 04:01 UTC
 
 *Editor's introduction:*
@@ -12,23 +22,13 @@ The war-history sets the Golden Wood's king against the eldest of the Seven Fath
 
 ---
 
-## Chapter — 2026-11-05 (LXVII)
+## Chapter — 2026-11-05 (LXVI)
 
 > **"Gimli (the Fellowship) vs Skinbark (Fangorn)"** — 2026-11-05 02:01 UTC
 
 *Editor's introduction:*
 
 The war-history sets the two oldest keepers of Middle-earth against each other: Gimli son of Glóin, who loved the Glittering Caves, against Skinbark of Fangorn, the wounded Ent who will not come down. It mattered as axe against wood — ⚡73 to ⚡73.9. The Dwarf led arm, blade and foot, yet fought at eighty-one parts to the Ent's ninety-five; eleven thousand years had not touched that bark. What it revealed: the tree outlasts the hand that strikes it.
-
----
-
-## Chapter — 2026-11-05 (LXVI)
-
-> **"Idril (Gondolin) vs Nimrodel (Lothlórien)"** — 2026-11-04 03:01 UTC
-
-*Editor's introduction:*
-
-The war-history sets Turgon's daughter against Lórien's lost maiden. Idril Celebrindal carved Gondolin's secret way, saving Tuor and Eärendil when fire-drakes fell; Nimrodel loved Amroth yet would not sail while Shadow lay on the land, lost in the White Mountains' snow. The count a whisper: ⚡59.8 to ⚡59.9. Idril led every measure — strength, blade, mind — yet fought at sixty-seven parts to Nimrodel's ninety-two; the long watch told. What it revealed: the white flower of Gondolin fell to the patience of the Golden Wood.
 
 ---
 
