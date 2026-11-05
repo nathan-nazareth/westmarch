@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXXIII)
+
+> **"Hador Lórindol (House of Hador) vs Bard the Bowman (Dale)"** — 2026-11-05 11:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Goldenhead of the First Age against the bow that brought down Smaug: Hador Lórindol, first lord of the House of Hador, whose line gave Galdor and Húrin the Steadfast, against Bard the Bowman of Dale, whose black arrow found the hollow under the Worm's breast. The margin was twelve-tenths — ⚡72.4 to ⚡71.2. What it revealed: the arrow that felled a dragon felled also the Goldenhead, whose line gave Gondor its Stewards.
+
+---
+
 ## Chapter — 2026-11-05 (LXXII)
 
 > **"Bëor (House of Bëor) vs Fatty Bolger (the Shire)"** — 2026-11-05 08:01 UTC

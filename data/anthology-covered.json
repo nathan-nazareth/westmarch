@@ -832,6 +832,13 @@
       "timestamp": "2026-11-05 08:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-05T13:37:33.000Z"
+    },
+    {
+      "chapter": "2026-11-05 (LXXIII)",
+      "bout": "Hador Lórindol (House of Hador) vs Bard the Bowman (Dale)",
+      "timestamp": "2026-11-05 11:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-05T17:05:21Z"
     }
   ]
 }
