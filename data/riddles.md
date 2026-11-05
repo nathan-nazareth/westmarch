@@ -1339,3 +1339,14 @@ I laughed, and named him Elf-friend, and led him to a leafy bower.
 And at the Havens, with Elrond and the Lady, I sailed beyond the strands.
 
 *Gildor Inglorion*
+
+### Riddle 123
+
+A sister's son of the King under the Mountain, of Durin's line am I;
+We two were youngest of the dwarves, some fifty years, and sharp of eye.
+A little fiddle for the feast, and I found the goblin-hole;
+The Wood-Elves' blazing lights I saw, and the hidden door of old.
+They lowered me down the cliff on ropes, to take a share of the guard below;
+And I fell with shield and body, defending my uncle from the goblin foe.
+
+*Kíli*
