@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXXIX)
+
+> **"Alatar (the Istari) vs Oropher (Mirkwood)"** — 2026-11-05 10:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Woodland Realm's first king against a Wizard of the East: Oropher, who led the Silvan folk into Greenwood and fell at Dagorlad, against Alatar, Oromë's Istar, who walked east with Pallando and whose end no tale tells (*Unfinished Tales*, 'The Istari'; 'The Disaster of the Gladden Fields'). The margin was eleven-tenths — ⚡77.7 to ⚡76.6. What it revealed: the king's arm was heavier, but the Wizard's mind and lore ran deeper; patience outlasted haste.
+
+---
+
 ## Chapter — 2026-11-06 (LXXVIII)
 
 > **"Meriadoc Brandybuck (the Fellowship) vs Bandobras Took (the Shire)"** — 2026-11-06 00:01 UTC

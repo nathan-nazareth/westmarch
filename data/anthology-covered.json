@@ -874,6 +874,13 @@
       "timestamp": "2026-11-06 00:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-06T02:29:00Z"
+    },
+    {
+      "chapter": "2026-11-05 (LXXIX)",
+      "bout": "Alatar (the Istari) vs Oropher (Mirkwood)",
+      "timestamp": "2026-11-05 10:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-06T03:32:08.465Z"
     }
   ]
 }
