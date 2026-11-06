@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-06 (LXXXIV)
+
+> **"Nienna (Valinor) vs Melian (Doriath)"** — 2026-11-06 09:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Vala against Maia: Nienna, who mourns Arda's every wound and pleaded for Melkor's pardon, against Melian, who fenced Doriath with the Girdle and bore Lúthien (*The Silmarillion*, Valaquenta; 'Of Fëanor and the Unchaining of Melkor'; 'Of Thingol and Melian'; 'Of the Sindar'). The margin was two-tenths — ⚡85 to ⚡84.8. What it revealed: grief and guarding alike severed each from their kin; the books keep Nienna her tears and Melian her fence.
+
+---
+
 ## Chapter — 2026-11-06 (LXXXIII)
 
 > **"Beren (House of Bëor) vs Tar-Minastir (Númenor)"** — 2026-11-06 07:01 UTC
