@@ -881,6 +881,13 @@
       "timestamp": "2026-11-05 10:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-06T03:32:08.465Z"
+    },
+    {
+      "chapter": "2026-11-06 (LXXX)",
+      "bout": "Angbor (Gondor) vs Draugluin (Angband)",
+      "timestamp": "2026-11-06 03:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-06T04:29:41.000Z"
     }
   ]
 }

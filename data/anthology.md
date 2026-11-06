@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-06 (LXXX)
+
+> **"Angbor (Gondor) vs Draugluin (Angband)"** — 2026-11-06 03:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Angbor the Fearless, who held the fords of Linhir when the Dead passed, against Draugluin, lord of the werewolves of Tol-in-Gaurhoth, whose hide Beren wore on the Enemy's road (*Return of the King*, 'The Passing of the Grey Company'; *Silmarillion*, 'Of Beren and Lúthien'). The margin was one-tenth — ⚡67.7 to ⚡67.6. What it revealed: wisdom held the fords, but the wolf's strength and centuries of service broke his guard; Huan still waited at the bridge.
+
+---
+
 ## Chapter — 2026-11-05 (LXXIX)
 
 > **"Alatar (the Istari) vs Oropher (Mirkwood)"** — 2026-11-05 10:01 UTC
