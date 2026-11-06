@@ -920,3 +920,9 @@ The Anduin — the Great River, the spine of Middle-earth, running from the Mist
 *2026-11-06T09:26:40Z*
 
 Dor-lómin — the Land of Echoes: *dor* the land, *lómin* the echoes, for the noise of the great smithies and the shouting of warriors that ran in its valleys. Hador Lórindol, golden-haired, took the lordship there from the High King — the first of Men to stand so high among the Eldar — and the whole house took his name. When the rearguard broke at the Nirnaeth, Huor of Dor-lómin fell and spoke the last words of the Men of the North to the lord of the hidden city: "from you and from me a new star shall arise"; and Huor's grandson bore the Silmaril out before the Valar and shines now as the Star of High Hope. The echo that stayed was Morwen's: she kept her household unbowed under the Easterlings, in the halls where her firstborn drew his first breath, until her daughter Nienor walked out of it and never came back. Then the sea took the land, and the echoes of Dor-lómin are only water over drowned doors.
+
+## The Black Gate (Morannon)
+
+*2026-11-06T12:33:33Z*
+
+The Morannon was the road the Ring-bearer never took. Sauron raised the iron gate in the Second Age where the Ered Lithui and the Ephel Dúath meet, the northern throat of the Gorgoroth plain; its southern sister, the Isenmouthe (Carach Angren), barred the valley of Udûn on the other side. Frodo and Sam saw the towers from the northern road and turned away — Sam reasoned plainly that a shut gate manned by orcs was no way for a Ring-bearer — and they took the Pass of the Spider to Cirith Ungol instead. The war's last host marched on the gate; the Mouth of Sauron parleyed, then the gate gave up its last host: the Olog-hai, Sauron's new trolls, broke the first ranks of the West, and Pippin slew their hammer-chief before the eagle's shadow crossed the field. When the Ring failed the towers fell, and the passes stand open now under the King's peace.
