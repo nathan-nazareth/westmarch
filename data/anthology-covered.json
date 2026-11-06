@@ -860,6 +860,13 @@
       "timestamp": "2026-11-05 21:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-05T22:54:57.575Z"
+    },
+    {
+      "chapter": "2026-11-05 (LXXVII)",
+      "bout": "Witch-king of Angmar (Mordor) vs Skinbark (Fangorn)",
+      "timestamp": "2026-11-05 20:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-06T00:27:46.979Z"
     }
   ]
 }

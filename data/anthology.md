@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXXVII)
+
+> **"Witch-king of Angmar (Mordor) vs Skinbark (Fangorn)"** — 2026-11-05 20:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Lord of the Nazgûl against the Ent who would not come down: the Witch-king of Angmar, who broke Arnor and took Minas Morgul, where Gondor's last king perished, against Skinbark of Fangorn, flayed by Orcs, driven to the high slopes (*Two Towers*, 'Treebeard'; *Return of the King*, 'The Battle of the Pelennor Fields'; 'Appendix A'). The margin was eleven-tenths — ⚡75 to ⚡73.9. What it revealed: the Wraith rode on to a barrow-blade; the tree endured.
+
+---
+
 ## Chapter — 2026-11-05 (LXXVI)
 
 > **"Lúthien (Doriath) vs Ar-Pharazôn (Númenor)"** — 2026-11-05 21:01 UTC
