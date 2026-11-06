@@ -1472,3 +1472,14 @@ When ruffians ground the Shire, I raised a band to stand and fight,
 And in the Lockholes I was starved, plump made thin, till friends brought back the light.
 
 *Fatty Bolger*
+
+### Riddle 135
+
+I am the hill that watches, twin to the hill that hears;
+The old kings set a seat on me, and watch was kept for years.
+A stair of many steps, four carven pillars, and flags of mighty stone;
+There a little lord with a golden ring saw all the world, and all alone.
+And the Eye of the Dark Tower reached for him, and passed me by in flight;
+Beneath my slope a captain fell, and Rauros bore him out of sight.
+
+*Amon Hen*
