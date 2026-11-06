@@ -1505,3 +1505,14 @@ As Time runs on, my webs grow wide, and with the ages swell;
 And all that Time has ever held is woven, truth to tell.
 
 *Vairë*
+
+### Riddle 138
+
+I am the last of the Powers to come, and the strongest of them all;
+For I heard of a war in the North, and I came running at the call.
+No steed I ride and no sword I bear — my weapons are my hands;
+I wrestled Morgoth and cast him down, and bound him in the smith-wrought bands;
+My wife is swift as any arrow, and she dances on Valimar's green;
+And I laughed in his battles, before the Firstborn were seen.
+
+*Tulkas*
