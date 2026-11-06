@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-06 (LXXXVII)
+
+> **"Pallando (the Istari) vs Caranthir (Noldor)"** — 2026-11-06 21:01 UTC
+
+*Editor's introduction:*
+
+Two roads east meet here: Pallando the Blue, who passed into the East, of whom no tale tells (*Unfinished Tales*, 'The Istari'); and Caranthir, Fëanor's fourth son, the Dark, harshest of the brothers and quickest to wrath, who ruled Thargelion and fell in Menegroth (*The Silmarillion*, 'Of the Return of the Noldor'; 'Of the Ruin of Doriath'). The margin was twelve-tenths — ⚡78.7 to ⚡77.5. What it revealed: wrath outpaced counsel, and the East keeps what it takes.
+
+---
+
 ## Chapter — 2026-11-06 (LXXXVI)
 
 > **"Amdír (Lothlórien) vs Grimbeorn (the Beornings)"** — 2026-11-06 17:01 UTC
