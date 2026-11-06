@@ -1405,3 +1405,14 @@ I took their king, I held their halls, a shadow with a whip of fire;
 Till on the bridge the Grey One called, and cast me from the peak in ire.
 
 *Durin's Bane*
+
+### Riddle 129
+
+Between two rivers of the East my father's stockade held the orcs at bay;
+He fell beneath their blades, and then my brother over his body lay;
+A woman then, I held my people's hearts together in that place;
+The Dark Elf's offer of broad lands I spurned, and westward turned my face;
+Through the Vale of Dreadful Death I led them, where the spider-shadows loom,
+To a birch-wood home; my folk took my name, and on a green mound stands my tomb.
+
+*Haleth*
