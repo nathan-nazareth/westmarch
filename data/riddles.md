@@ -1439,3 +1439,14 @@ Gaunt through the Long Winter I stalked my foes, unarmed, in white,
 Like a snow-troll slaying; frozen, standing dead, upright.
 
 *Helm Hammerhand*
+
+### Riddle 132
+
+I kept the fences of the golden wood, and my brothers kept the border;
+The Ring-bearer and his folk I welcomed, at Elrond's word, and set them in order.
+A Dwarf I would not suffer in — blindfolded, I led him on the way,
+Then loosed his eyes upon the trees, the first his folk had seen since Durin's Day.
+The Lord and Lady bade them all go free, the Dwarf as well;
+I walked them to the water — and what became of me, no tale can tell.
+
+*Haldir*
