@@ -867,6 +867,13 @@
       "timestamp": "2026-11-05 20:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-06T00:27:46.979Z"
+    },
+    {
+      "chapter": "2026-11-06 (LXXVIII)",
+      "bout": "Meriadoc Brandybuck (the Fellowship) vs Bandobras Took (the Shire)",
+      "timestamp": "2026-11-06 00:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-06T02:29:00Z"
     }
   ]
 }

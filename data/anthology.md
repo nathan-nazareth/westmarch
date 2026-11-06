@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-06 (LXXVIII)
+
+> **"Meriadoc Brandybuck (the Fellowship) vs Bandobras Took (the Shire)"** — 2026-11-06 00:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Shire's own against the Bullroarer: Meriadoc Brandybuck, Éowyn's squire, whose barrow-blade broke the Witch-king's spell, against Bandobras Took, who at Greenfields knocked Golfimbul's head into a rabbit-hole (*Return of the King*, 'The Battle of the Pelennor Fields'; *The Hobbit*, Prologue). The margin was fourteen-tenths — ⚡57.5 to ⚡56.1. What it revealed: the great club swung wide, the small blade went under it; the books keep the Took's head on his shoulders.
+
+---
+
 ## Chapter — 2026-11-05 (LXXVII)
 
 > **"Witch-king of Angmar (Mordor) vs Skinbark (Fangorn)"** — 2026-11-05 20:01 UTC
