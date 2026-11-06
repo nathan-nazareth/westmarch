@@ -1450,3 +1450,14 @@ The Lord and Lady bade them all go free, the Dwarf as well;
 I walked them to the water — and what became of me, no tale can tell.
 
 *Haldir*
+
+### Riddle 133
+
+At Bag End I played a clarinet, and asked for raspberry jam and apple-tart;
+Three trolls caught me up in a sack, for I fought with all my heart.
+The Wood’s great spiders took me in their web; in barrels I sailed down the stream and up to the Dragon’s flame;
+It dreamed of a warrior with a bitter sword; I called my cousins from the valley by name.
+And now I sit in the halls of Erebor, where the Dragon’s treasure lay;
+The hobbit blessed us: “May your beards never grow thin!” — and I am here to stay.
+
+*Bifur*
