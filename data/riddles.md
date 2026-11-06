@@ -1483,3 +1483,14 @@ And the Eye of the Dark Tower reached for him, and passed me by in flight;
 Beneath my slope a captain fell, and Rauros bore him out of sight.
 
 *Amon Hen*
+
+### Riddle 136
+
+I am the highland of pines, sixty leagues of woodland and height;
+Two brothers of Finrod’s house kept watch upon me, and would not yield.
+The oldest of Men made me their home, and a ring was given to one;
+Betrayed by a friend, their lord was slain at the lake, and his hand and his ring were gone.
+Then fire drank my forests, and my pines grew black, with roots that reached like claws;
+And at the end of the Age, my valleys sank beneath the Great Sea’s jaws.
+
+*Dorthonion*
