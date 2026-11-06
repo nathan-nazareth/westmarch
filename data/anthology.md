@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-06 (LXXXVI)
+
+> **"Amdír (Lothlórien) vs Grimbeorn (the Beornings)"** — 2026-11-06 17:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the marsh-drowned king of the Golden Wood against the skin-changer's heir: Amdír Malgalad, who fell at Dagorlad with two-thirds of his host, against Grimbeorn, son of Beorn, whose land between the Mountains and Mirkwood no orc or wolf dares enter — the Beornings keep open the High Pass and the Ford of Carrock (*The Fellowship of the Ring*, 'Many Meetings'). The margin was five-tenths — ⚡76.7 to ⚡76.2. What it revealed: strength's rush broke on unfaded memory.
+
+---
+
 ## Chapter — 2026-11-06 (LXXXV)
 
 > **"Tar-Aldarion (Númenor) vs Scatha (Grey Mountains)"** — 2026-11-06 12:01 UTC
