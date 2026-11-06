@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-06T05:54:33Z",
+  "lastRun": "2026-11-06T06:28:41Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
@@ -2080,6 +2080,24 @@
         "Galadriel"
       ],
       "note": "Second-cycle portrait of Fangorn — distinct from the 2026-11-01 cycle-1 entry (which ran the Entwoods age, Treebeard meeting Merry and Pippin, the Ent-draughts and Entmoot, Quickbeams haste, the Huorns at Helms Deep, and Treebeards last word to the King that the forest would keep itself). This second cycle treats Fangorn as the last First-Age forest: the Shadow of Sauron withdrawing the woods eastward; Sarumans axes at the eaves burning rowans and wounding Skinbark; Éomers Riders destroying Uglúks and Grishnákhs orc-bands at the forests edge; the Huorns night march to Isengard; Aragorns gift of the valley as the Treegarth of Orthanc with Treebeard keeping the keys; Treebeards final bow to Celeborn and Galadriel — Not in Middle-earth, nor until the lands under the wave are lifted again. Then in the willow-meads of Tasarinan we may meet in the Spring; and the Ents dwindling — no Entings born for ages, the forest keeping itself now, older and fewer, its borders shrinking, its songs ending. Notables filed under fangorn: Treebeard, Quickbeam, Skinbark, Leaflock, Great Huorn. Books-only canon (LOTR Two Towers Treebeard, Flotsam and Jetsam, Return of the King Many Partings; no film detail)."
+    },
+    {
+      "date": "2026-11-06T06:28:41Z",
+      "place": "anduin",
+      "cycle": 2,
+      "entryNumber": 129,
+      "notables": [
+        "Gollum",
+        "Déagol"
+      ],
+      "notablesNote": "faction join files Gollum and Déagol (faction the Anduin) under this place — the two Stoor hobbits who found and fought over the Ring",
+      "mentioned": [
+        "Isildur",
+        "Déagol",
+        "Gollum",
+        "Aragorn"
+      ],
+      "note": "Second-cycle portrait of The Anduin — distinct from the 2026-10-31T19:42:48Z entry (which ran the Ring from Isildur to Déagol to Gollum, the Fellowship voyage past Argonath and Amon Hen, Boromir at Rauros, Faramir at Henneth Annûn, and the River as spine of the reunited Kingdom): treats the River as witness to the Gladden Fields tragedy — Isildur's ambush and the Ring's two-millennium sleep, Déagol fishing it from the silt and Gollum's murder on the bank, the Argonath's stone kings Isildur and Anárion still guarding the frontier, Lothlórien's mirror on its banks, the Fellowship's breaking at Amon Hen and Rauros, and the Fourth Age shift from Steward's fear to King's peace. Notables: Isildur, Déagol, Gollum, Aragorn. Books-only canon (LOTR, Silmarillion, Appendices)."
     }
   ],
   "notes": {
@@ -2117,5 +2135,5 @@
     "rivendell": "Imladris, the Last Homely House — Elrond Half-elven's valley in a cleft of the western Misty Mountains, founded as a refuge in SA 1697 in the war of the Elves and Sauron, when Eregion fell and the Exiles were penned in the hidden cloven valley of the Bruinen. Gil-galad gave Elrond Vilya, mightiest of the Three, and by its power mirth dwelt there and nothing was stained by the griefs of time; the Silmarillion names Imladris and Lothlórien the two domains where the bliss and beauty of the Elves remained undiminished through the Third Age. The house was also the North-kingdom's vault: the shards of Narsil, saved from the Gladden Fields and brought to Valandil there, were kept unforged on Elrond's word until the Ring was found and Sauron returned, then remade by its Elven-smiths as Andúril with seven stars between Sun and Moon; the Sceptre of Annúminas waited there through the kingless years until Elrond surrendered it to the King; and the heirs of the Dúnedain chieftains were fostered there in hiding, Aragorn called only Estel until his majority. There too the Council of Elrond judged the Ring; there Elrond's word stood that Arwen should not be bride of any Man less than King of both Gondor and Arnor; there Bilbo grew old in ink and poetry and Frodo was healed twice. Its fate was emptying: the Ring burned, Vilya failed, Elrond sailed with the Ring-bearers in 3021, Elladan and Elrohir lingered a while (their final choice unrecorded), Celeborn dwelt there in his widowhood of Lórien, and then it stood quiet — a house of memories the King did not forget; whether it endures past the last Elf's leaving, no tale tells. Cycle-1 portrait (2026-11-02) ran the valley, Bilbo's moon-letters, Frodo's two stays, Glorfindel and the Ford, the Council and the sailing. Cycle-2 portrait (entry #124, 2026-11-05) treats it as the workroom and vault of the North-kingdom: Vilya, the shards and the Sceptre, the fostering of the heirs, Arwen's bride-price, and the passing of all of it. Notables filed here: Glorfindel, Elrond, Erestor, Elladan, Elrohir, Arwen. Books-only canon.",
     "mount-gundabad": "Mount Gundabad — the great mountain of the North, the orcs' capital through the whole Third Age. No book tells who first delved its halls: cycle 1 drew on the guide's dwarves-lore of Durin waking alone beneath it and walking south to the Mirrormere. The books give it two firm moments: the closing summary of The Hobbit, in which messengers pass to and fro between all the orcs' cities, colonies and strongholds and a vast host is assembled 'around and beneath the great mountain Gundabad of the North, where was their capital... ready to sweep down in time of storm unawares upon the South' — the host that broke at the Five Armies when Beorn crushed Bolg; and Appendix A of the Return of the King, where the War of the Dwarves and Orcs (2793-9) reaches its northern term: after Azog slew Thrór at Moria and branded his name on the dead king's brow, Thráin sat seven days in silence, sent messengers north, east and west, and the Dwarves 'assailed and sacked one by one all the strongholds of the Orcs that they could find from Gundabad to the Gladden', driving the fugitives into Moria, where Dáin Ironfoot caught Azog before the doors and hewed off his head at Azanulbizar (2799). Cycle-1 portrait (2026-10-28) ran Durin's waking, Azog's line, Bolg's rally and the Five Armies. Cycle-2 portrait (entry #125, 2026-11-06) runs the capital of the North and the Dwarves' reckoning from Gundabad to the Gladden, ending on the deep-place fate: after Sauron's fall the hosts dwindled and scattered, the dwarves of Durin's line claimed old grievance against it, and the tales beyond the book's end do not say who holds it. Notables filed here: Bolg. Books-only canon (Hobbit, LOTR Appendices A and B, Silmarillion)."
   },
-  "total": 128
+  "total": 129
 }
