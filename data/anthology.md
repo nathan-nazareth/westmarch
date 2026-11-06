@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-06 (LXXXIII)
+
+> **"Beren (House of Bëor) vs Tar-Minastir (Númenor)"** — 2026-11-06 07:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the First Age's outlaw against the Second Age's sea-king: Beren, who cut a Silmaril from Morgoth's crown and lost his hand to Carcharoth, against Tar-Minastir, whose armada broke Sauron at the Gwathló (*The Silmarillion*, 'Of Beren and Lúthien'; *The Silmarillion*, 'Akallabêth'). The margin was one-tenth — ⚡80.5 to ⚡80.4. What it revealed: both men measured Sauron from opposite ends of time; the books keep Beren his Silmaril and the King his navy.
+
+---
+
 ## Chapter — 2026-11-06 (LXXXII)
 
 > **"Wulf (Dunland) vs Thorin Oakenshield (Erebor)"** — 2026-11-06 05:01 UTC
