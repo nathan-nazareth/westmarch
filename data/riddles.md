@@ -1383,3 +1383,14 @@ And we delved deep pits and dammed his stream, and we gathered the Isen's flood;
 At the Hornburg we stood rank on rank, and the Orc-host fled before the wood.
 
 *Great Huorn*
+
+### Riddle 127
+
+Of the short and stubborn mountain-folk, a lord I was of halls beneath the stone;
+To the Tears Unnumbered marched my masked folk, when the hosts of Elves were overthrown;
+Great masks of iron, grim to look upon, our ward against the dragon's flame;
+The golden Worm of Morgoth came in fire, and beneath his feet he crushed my frame;
+Yet with my last strength I drove my knife into his belly, and the Worm fled the field in dread,
+And his beasts fled after him in dismay, while my people bore me from the field with a dirge for their dead.
+
+*Azaghâl*
