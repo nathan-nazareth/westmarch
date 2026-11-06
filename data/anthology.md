@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-06 (LXXXV)
+
+> **"Tar-Aldarion (Númenor) vs Scatha (Grey Mountains)"** — 2026-11-06 12:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets a sea-king of Númenor against the worm of Ered Mithrin: Tar-Aldarion, the sixth king, whose only child Tar-Ancalimë was the first Ruling Queen, against Scatha the Worm, whom Fram of the Éothéod slew, whose hoard the Dwarves claimed (*The Lord of the Rings*, Appendix A; *The Return of the King*, 'Many Partings'). The margin was seven-tenths — ⚡79.1 to ⚡78.4. What it revealed: strength bent, a deeper mind held; the books keep that horn for Éowyn.
+
+---
+
 ## Chapter — 2026-11-06 (LXXXIV)
 
 > **"Nienna (Valinor) vs Melian (Doriath)"** — 2026-11-06 09:01 UTC
