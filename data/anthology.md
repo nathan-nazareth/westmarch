@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-06 (LXXXII)
+
+> **"Wulf (Dunland) vs Thorin Oakenshield (Erebor)"** — 2026-11-06 05:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Dunlending usurper against the King under the Mountain: Wulf, who seized Edoras and fell to Fréaláf (*Two Towers*), against Thorin Oakenshield, who won Erebor from Smaug and fell at the Five Armies (*The Hobbit*). Margin one-tenth — ⚡72.4 to ⚡72.3. The Dwarf led on every line — mind, blade, arm, foot — yet 195 winters held him to 85% against 96%; deeper mind told. The books keep Wulf for Fréaláf's hall, Thorin for his Mountain tomb.
+
+---
+
 ## Chapter — 2026-11-05 (LXXXI)
 
 > **"Mouth of Sauron (Mordor) vs Mablung of Ithilien (Gondor)"** — 2026-11-05 05:01 UTC
