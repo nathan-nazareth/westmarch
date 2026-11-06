@@ -926,3 +926,11 @@ Dor-lómin — the Land of Echoes: *dor* the land, *lómin* the echoes, for the 
 *2026-11-06T12:33:33Z*
 
 The Morannon was the road the Ring-bearer never took. Sauron raised the iron gate in the Second Age where the Ered Lithui and the Ephel Dúath meet, the northern throat of the Gorgoroth plain; its southern sister, the Isenmouthe (Carach Angren), barred the valley of Udûn on the other side. Frodo and Sam saw the towers from the northern road and turned away — Sam reasoned plainly that a shut gate manned by orcs was no way for a Ring-bearer — and they took the Pass of the Spider to Cirith Ungol instead. The war's last host marched on the gate; the Mouth of Sauron parleyed, then the gate gave up its last host: the Olog-hai, Sauron's new trolls, broke the first ranks of the West, and Pippin slew their hammer-chief before the eagle's shadow crossed the field. When the Ring failed the towers fell, and the passes stand open now under the King's peace.
+
+## The Prancing Pony
+
+*2026-11-06T15:56:00Z*
+
+The Prancing Pony — the great inn at the old crossroads, built when traffic ran heavier. The North Road is grass-grown, the Bree-folk call it the Greenway, but news from North, South, East is still heard there first. Barliman Butterbur's common room was the meeting place of the idle and inquisitive of the four villages, a resort of Rangers and wanderers, a halt for dwarves still journeying to the Mountains.
+
+The Pony kept the North's ledger. In the Ring's year its stables were robbed; one horse stolen. Merry's ponies wandered to the Downs, kept by Tom Bombadil, sent home to Butterbur. He paid Bill Ferny twelve silver pennies for a bony pony. Years later Butterbur reckoned his losses: three Big Folk and two Little dead in Bree's fight; Harry Goatleaf and Bill Ferny gone with the strangers; the Rangers gone. Then Sam said the Ranger of the corner was Strider, chief of the Rangers — and Butterbur gasped. A crown and golden cup.
