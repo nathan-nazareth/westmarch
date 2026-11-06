@@ -1416,3 +1416,15 @@ Through the Vale of Dreadful Death I led them, where the spider-shadows loom,
 To a birch-wood home; my folk took my name, and on a green mound stands my tomb.
 
 *Haleth*
+
+
+### Riddle 130
+
+Of Fingon's line the last was I, the Noldor's crown to bear;
+In Lindon by the Sundering Sea I made my kingdom there.
+My spear was named for snow; two Elven-rings I held in trust,
+Then gave to herald and to shipwright ere my halls were laid in dust.
+With Elendil I swore the Last Alliance, man and elf,
+And on the Fire-mountain I burned, and gave my life itself.
+
+*Gil-galad*
