@@ -1372,3 +1372,14 @@ At the Doors of Moria, with wolves a-howl, a wizard laid his hand on me, with wo
 And I trotted the long leagues home to Bree-land, all alone — shaggy as an old dog, lean as a clothes-rail, still abiding.
 
 *Bill the Pony*
+
+### Riddle 126
+
+Half tree and half old Ent am I, of Fangorn's deepest dales I spring;
+I speak with the tree-herds, and they name me for the speech I bring;
+Swift as a shadow I wrap me, and I move most swift when my wrath is stirred;
+By night I marched with the rustling host to the Wizard's vale, without a word,
+And we delved deep pits and dammed his stream, and we gathered the Isen's flood;
+At the Hornburg we stood rank on rank, and the Orc-host fled before the wood.
+
+*Great Huorn*
