@@ -1461,3 +1461,14 @@ And now I sit in the halls of Erebor, where the Dragon’s treasure lay;
 The hobbit blessed us: “May your beards never grow thin!” — and I am here to stay.
 
 *Bifur*
+
+### Riddle 134
+
+In the Shire I shared the secret of the burden that he bore;
+I carted off his pots and chairs, and kept his new front door;
+Till sable Riders came by night, and I fled out through the dark,
+And horns of Buckland blew behind me, like fire from a spark.
+When ruffians ground the Shire, I raised a band to stand and fight,
+And in the Lockholes I was starved, plump made thin, till friends brought back the light.
+
+*Fatty Bolger*
