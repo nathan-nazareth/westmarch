@@ -13,9 +13,10 @@
 //   3. if either has failed, clear the cached account, redeploy the Worker
 //      (which mints a fresh account and a fresh hostname) and record it.
 //
-// Usage:  bun run scripts/production-deploy.ts [--force]
+// Usage:  bun run scripts/production-deploy.ts [--force] [--dry-run]
 //
 // --force redeploys even when prod is healthy and the account is still valid.
+// --dry-run reports the decision without deploying.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -24,6 +25,7 @@ const ROOT = process.cwd();
 const HOST_FILE = join(ROOT, ".westmarch-prod-host");
 const ACCOUNT_FILE = join(process.env.HOME ?? "", ".config/.wrangler/wrangler-temporary-account.toml");
 const FORCE = process.argv.includes("--force");
+const DRY_RUN = process.argv.includes("--dry-run");
 
 /** The hostname prod answers on, or undefined if nothing is recorded. */
 function recordedHost(): string | undefined {
@@ -100,19 +102,43 @@ function recordHost(host: string, expiry: string | undefined, previous: string |
 const host = recordedHost();
 const expiry = accountExpiry();
 const alive = host ? await hostAlive(host) : false;
-const accountValid = !!expiry && new Date(expiry).getTime() > Date.now();
+// Rotate when the cached account is gone, expired, or close enough to expiry
+// that the next hourly check could land after the hostname stops resolving.
+// The token dies about an hour after the account was created and the checks
+// are an hour apart, so "still valid" is not the same as "valid when the next
+// run happens".
+const MIN_REMAINING_MS = 30 * 60 * 1000;
+const remaining = expiry ? new Date(expiry).getTime() - Date.now() : -Infinity;
+const accountValid = !!expiry && remaining > 0;
+const accountStale = !accountValid || remaining < MIN_REMAINING_MS;
 
 console.log(`recorded host: ${host ?? "(none)"}`);
 console.log(`host alive:    ${alive}`);
-console.log(`account until: ${expiry ?? "(none)"} (valid: ${accountValid})`);
+console.log(
+  `account until: ${expiry ?? "(none)"} (valid: ${accountValid}, ` +
+    `remaining: ${accountValid ? Math.round(remaining / 60000) + " min" : "none"})`,
+);
 
-if (!FORCE && alive && accountValid) {
+if (!FORCE && alive && !accountStale) {
   console.log("\nPRODUCTION IS UP — nothing to do.");
   process.exit(0);
 }
+if (!FORCE && host && alive) {
+  console.log(
+    `\nThe cached Cloudflare account expires in ${Math.round(remaining / 60000)} min, ` +
+      "before the next hourly check — rotating to a fresh one.",
+  );
+} else if (!FORCE && host && !alive) {
+  console.log("\nThe recorded host is not answering; rotating to a fresh account.");
+}
 
-if (!FORCE && host && alive && !accountValid) {
-  console.log("\nThe cached Cloudflare account has expired; rotating to a fresh one.");
+if (DRY_RUN) {
+  console.log(
+    `\n[dry run] would rotate to a fresh account (host ${host ?? "(none)"} ` +
+      `alive: ${alive}, account ${accountValid ? "valid" : "expired"}, ` +
+      `remaining ${accountValid ? Math.round(remaining / 60000) : 0} min).`,
+  );
+  process.exit(0);
 }
 
 const next = deploy();
