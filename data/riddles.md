@@ -1494,3 +1494,14 @@ Then fire drank my forests, and my pines grew black, with roots that reached lik
 And at the end of the Age, my valleys sank beneath the Great Sea’s jaws.
 
 *Dorthonion*
+
+### Riddle 137
+
+I spin no flax and no white wool, but all that Time has spun;
+And every deed of every kin is woven, every one.
+My spouse is he that dooms the dead, and keeps the Halls of stone;
+There Elves and Dwarves and Men must wait, each for a fate their own.
+As Time runs on, my webs grow wide, and with the ages swell;
+And all that Time has ever held is woven, truth to tell.
+
+*Vairë*
