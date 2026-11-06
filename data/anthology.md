@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-05 (LXXXI)
+
+> **"Mouth of Sauron (Mordor) vs Mablung of Ithilien (Gondor)"** — 2026-11-05 05:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Mordor's herald against Gondor's Ithilien ranger: the Mouth of Sauron, who bore a Ring-bearer's mithril coat as his trophy, against Mablung of Ithilien, who walked that Ring-bearer into Henneth Annûn (*Return of the King*, 'The Black Gate Opens'; *Two Towers*, 'Of Herbs and Stewed Rabbit'). The margin was eleven-tenths — ⚡70.9 to ⚡69.8. What it revealed: sorcery could not bind a man who knew every shadow of his country; the books keep no name for the herald.
+
+---
+
 ## Chapter — 2026-11-06 (LXXX)
 
 > **"Angbor (Gondor) vs Draugluin (Angband)"** — 2026-11-06 03:01 UTC

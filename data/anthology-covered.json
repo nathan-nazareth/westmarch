@@ -888,6 +888,13 @@
       "timestamp": "2026-11-06 03:01 UTC",
       "source": "data/duel-of-the-hour.md",
       "coveredAt": "2026-11-06T04:29:41.000Z"
+    },
+    {
+      "chapter": "2026-11-05 (LXXXI)",
+      "bout": "Mouth of Sauron (Mordor) vs Mablung of Ithilien (Gondor)",
+      "timestamp": "2026-11-05 05:01 UTC",
+      "source": "data/duel-of-the-hour.md",
+      "coveredAt": "2026-11-06T05:43:07Z"
     }
   ]
 }
