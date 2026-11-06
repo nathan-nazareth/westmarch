@@ -1394,3 +1394,14 @@ Yet with my last strength I drove my knife into his belly, and the Worm fled the
 And his beasts fled after him in dismay, while my people bore me from the field with a dirge for their dead.
 
 *Azaghâl*
+
+### Riddle 128
+
+A spirit of the elder flame, in Melkor's ancient service bound;
+Of Maiar ere the world began, I fell to darkness and was found;
+When Angband's thrones in ruin fell, I fled the Valar's wrath and light,
+And burrowed in the mountains old, where Dwarves delved mithril in the night;
+I took their king, I held their halls, a shadow with a whip of fire;
+Till on the bridge the Grey One called, and cast me from the peak in ire.
+
+*Durin's Bane*
