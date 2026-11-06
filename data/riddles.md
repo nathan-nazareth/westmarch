@@ -1428,3 +1428,14 @@ With Elendil I swore the Last Alliance, man and elf,
 And on the Fire-mountain I burned, and gave my life itself.
 
 *Gil-galad*
+
+### Riddle 131
+
+Before my throne a grasping lord demanded child of mine to wed;
+One blow of my bare fist, and at my feet he lay there dead;
+Then hill-men swarmed my realm, my sons both perished in its fall,
+I kept the horned stronghold still, and blew my horn through all;
+Gaunt through the Long Winter I stalked my foes, unarmed, in white,
+Like a snow-troll slaying; frozen, standing dead, upright.
+
+*Helm Hammerhand*
