@@ -2,6 +2,17 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+
+## Chapter — 2026-11-07 (XCVI)
+
+> "**Galdor the Tall (House of Hador) vs Halbarad (the Dúnedain)**" — 2026-11-07 15:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets a First Age father against Dúnedain of the North: Galdor the Tall, lord of Eithel Sirion, slain by an arrow, father of Húrin and Huor (*Silmarillion*, 'Of the Ruin of Beleriand'), against Halbarad Dunadan, Ranger of the North, who bore Rivendell's black standard and fell at Pelennor (*Return of the King*, 'The Passing of the Grey Company'). He led no stat, yet the long years carried the day — ⚡63 to ⚡61.8. What it revealed: blood outlives the house that made it.
+
+---
+
 ## Chapter — 2026-11-07 (XCV)
 
 > **"Glóin (Erebor) vs Draugluin (Angband)"** — 2026-11-07 13:01 UTC
