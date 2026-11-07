@@ -756,3 +756,9 @@ Out of Menegroth comes Dior Eluchíl, Thingol's heir, son of Beren and Lúthien,
 
 
 *Engine: Dior Eluchíl ⚡56.6 def. Forlong ⚡56.2 — "A near-even duel on paper (⚡56.6 to ⚡56.2) — Dior Eluchíl's agility (100 to 60) tipped the balance, even though the years actually favoured Forlong (76% vigour to 57%)."*
+
+## 2026-11-07 03:01 UTC — Tilion (Valinor) vs Finwë (Noldor)
+
+Down the path of the Moon comes Tilion, hunter of Oromë's company, bearing a bow of silver — the wayward steersman of Isil, who seeks to come near Arien though the flame of Anar scorches him and the Moon is darkened (*The Silmarillion*, 'Of the Sun and Moon and the Hiding of Valinor'). Against him stands Finwë, first High King of the Noldor, who crossed the mountains into Valinor, endured Míriel's passing and the strife of his own house, and fell at the last before the doors of Formenos when Melkor came for the Silmarils (*The Silmarillion*, 'Of Fëanor'; 'Of the Flight of the Noldor'). The count was a hair: ⚡78.4 to ⚡77.8. The Maia was fleeter (85 to 80) and fresher at ninety-five to ninety-two; but the King's arm was stronger (80 to 75), his blade surer (88 to 84), his mind above all the deeper well (90 to 80). Moonlight gave way; the books keep Finwë for Formenos.
+
+*Engine: Finwë ⚡78.4 def. Tilion ⚡77.8 — "A near-even duel on paper (⚡78.4 to ⚡77.8) — Finwë's mental strength (90 to 80) tipped the balance."*
