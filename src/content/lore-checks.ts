@@ -51,6 +51,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["aragorn", "eomer", ">", "Elessar over the Marshal"],
   ["eomer", "eowyn", ">", "The Third Marshal over the shieldmaiden"],
   ["glorfindel", "aragorn", "~", "The Balrog-slayer and the King"],
+  ["turin", "aragorn", ">", "The Bane of Glaurung over Elessar — the First Age's peak of mortal arms"],
   ["galadriel", "elrond", ">", "Mightiest and fairest of the Eldar remaining"],
   ["galadriel", "celeborn", ">", "The Lady of Light"],
   ["melian", "galadriel", ">", "Galadriel learned at Melian's feet in Doriath"],
