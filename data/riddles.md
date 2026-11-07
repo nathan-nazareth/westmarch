@@ -1571,3 +1571,14 @@ So I marched with the wood when the Moot had spoken,
 And the ring-wall of Isengard lay broken.
 
 *Quickbeam*
+
+### Riddle 144
+
+Dark-haired and tall, with beauty like the Elven-folk of old,
+I was wife to the Steadfast lord, and stern as he was bold;
+When the Unnumbered Tears were wept, and my lord to the dark was carried,
+I would not flee the foeman's yoke, however hard he harried.
+My son by secret ways I sent to a hidden king's deep hall,
+And at the deer-leap water, worn and grey, I ended all.
+
+*Morwen*
