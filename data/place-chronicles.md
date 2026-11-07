@@ -988,3 +988,13 @@ Menegroth — the Thousand Caves, delved in the rocky hill where the Esgalduin r
 *2026-11-07T12:25:34Z*
 
 Bree claims descent from the first Men that ever wandered into the West of the middle-world. Few survived the turmoils of the Elder Days; yet when the Kings returned over the Great Sea they found the Bree-men still there — and still there now, when the memory of the old Kings has faded into the grass. The village sits at an old meeting of ways, between the East Road and the grass-grown North Road its folk call the Greenway; its houses climb Bree-hill, Big Folk and Little Folk together in an arrangement found nowhere else in the world — Appledores, Heathertoes, Underhills of Staddle, all one Bree-folk. In the war's last winter ruffians broke the peace; five were killed, Mat Heathertoes among them, and the survivors pushed the strangers out at the gates. After, Barliman Butterbur kept his lights burning, and Nob tended Bill the pony, starved home from the wilds — until Sam rode out by the West-gate and Bill trotted beside him, well content.
+
+## The Paths of the Dead
+
+*2026-11-07T12:28:17Z*
+
+Long before Isildur came up the Morthond vale, the Men of the Mountains dwelt under the White Mountains, where the Dwarf-road of Nogrod turned inward and the Dimroad climbed beneath Dwimorberg into a light of no sun. Their king swore at the Stone of Erech to fight for the Last Alliance; but when the hosts gathered he held his folk back, fearing Sauron, and the oath-bound dead could not die. Three thousand years they walked the stair and dark halls; the living shunned Dunharrow's door.
+
+The paths are older than the oath: the old Dwarf-road from Nogrod, cut before the Downfall, passed under the mountain's root where the air is cold and no bird flies. Malbeth the Seer foretold the Dead would answer Isildur's heir at the Stone of Erech; when Aragorn came with the Grey Company — Halbarad bearing Arwen's banner, Legolas and Gimli — the Door opened. The Oathbreakers rode out by the Dimroad, took the corsair fleet at Pelargir by terror, and broke at Cormallen when the oath was paid. The door shut forever. No living man has gone beneath Dwimorberg since.
+
+
