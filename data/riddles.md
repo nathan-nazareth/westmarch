@@ -1538,3 +1538,14 @@ Then a mariner met me in the sky, with a gem of the Star on his brow;
 And I fell on the towers of the Iron Hills, and broke them in my overthrow.
 
 *Ancalagon*
+
+### Riddle 141
+
+My father ruled a hidden city no foe had ever found,
+And I, his daughter, Silver-foot, went lightly on the ground;
+My heart misgave me of my kin, so I made a secret way,
+And when fire fell upon the walls, a remnant saw the day.
+A mortal man I wed, and bore the mariner who rides the sky,
+Then West we sailed upon the Sea-Wing, my mortal lord and I.
+
+*Idril*
