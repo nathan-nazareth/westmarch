@@ -2,6 +2,20 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-07 (XCIV)
+
+> **"Ecthelion (Gondolin) vs Elrond (Rivendell)"** — 2026-11-07 10:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the fountain against the choice: Ecthelion of the Fountain, warden of Gondolin's gate, who slew Gothmog, Lord of Balrogs, and perished in the deed (*Silmarillion*, 'Of Tuor and the Fall of Gondolin'), against Elrond Half-elven, herald of Gil-galad at the Last Alliance (*Silmarillion*, 'Of the Voyage of Eärendil'). Blades and feet tied; mind and lore went to Elrond; the elder arm fell half a point heavier. What it revealed: lore foresees the war, strength holds the gate.
+
+---
+
+*Engine: Ecthelion ⚡80 def. Elrond ⚡79.5 — "Even though Elrond's mental strength was the better (100 to 85), Ecthelion's strength (84 to 80) and overall power (⚡80 to ⚡79.5) was too much for it to make a difference."*
+
+---
+
 ## Chapter — 2026-11-07 (XCII)
 
 > **"King of the Dead (Dunharrow) vs Galdor the Tall (House of Hador)"** — 2026-11-07 06:01 UTC
