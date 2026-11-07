@@ -150,5 +150,9 @@
   "Weathertop",
   "Witch-king of Angmar",
   "Wulf",
-  "Yavanna"
+  "Yavanna",
+  {
+    "subject": "Gerontius Took",
+    "displayName": "Gerontius Took"
+  }
 ]
