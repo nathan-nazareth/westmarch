@@ -1636,3 +1636,14 @@ No ring I wore to stretch my years, yet second-old I stood —
 One Halfling with a golden band outlived me in the wood.
 
 *Gerontius Took*
+
+### Riddle 150
+
+I keep the gate at Bree, where the great hedge runs round the town;
+I questioned four little travellers, and let them in with a frown.
+One Monday a rider in black had words with me, and left me white and shaking;
+"There's queer folk about," I warned the four; my lantern-hand was quaking.
+Then ruffians rode on Bree in the snow, and I fought on their side;
+Five of my neighbours lie dead in the town — now the wilds are where I hide.
+
+*Harry Goatleaf*
