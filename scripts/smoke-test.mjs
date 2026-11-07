@@ -93,35 +93,10 @@ const problemsSince = () => {
   return out;
 };
 const note = () => { mark = events.length; };
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-// Wait for the page to settle. A fixed sleep races the app: under load (the
-// arena hammering the same server) the guide's fetch can take longer than any
-// fixed wait, and the check then fails on a page that is merely slow. So poll
-// for the title the page is supposed to carry, and only fall back to the
-// timeout when it never arrives. With no expected title, wait for the document
-// to be complete and its content to be non-empty instead.
-const go = async (path, expectTitle) => {
+const go = async (path) => {
   note();
   await send("Page.navigate", { url: BASE + path }, sid);
-  const deadline = Date.now() + 15000;
-  while (Date.now() < deadline) {
-    await sleep(150);
-    const t = await ev("document.title");
-    if (expectTitle) {
-      if (t === expectTitle) {
-        // The page has rendered; give the last paint a moment to land.
-        await sleep(200);
-        return t;
-      }
-    } else {
-      const len = await ev("(document.getElementById('content')?.innerText.length) ?? 0");
-      if (len > 80) {
-        await sleep(200);
-        return t;
-      }
-    }
-  }
-  return await ev("document.title");
+  await new Promise((r) => setTimeout(r, 2500));
 };
 
 let fails = 0;
@@ -144,8 +119,8 @@ const guidePages = [
   ["/guide/dictionary?q=mithril", "Dictionary of Middle-earth — The Red Book"],
 ];
 for (const [path, title] of guidePages) {
-  const got = await go(path, title);
-  check(got === title, `guide ${path} renders`, `title=${got}`);
+  await go(path);
+  check(await ev("document.title") === title, `guide ${path} renders`, `title=${await ev("document.title")}`);
   check((await ev("document.getElementById('content').innerText.length")) > 80, `guide ${path} has content`);
   cleanPage(`guide ${path}`);
 }

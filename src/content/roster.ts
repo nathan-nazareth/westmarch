@@ -162,7 +162,7 @@ const MEN_NUMENOR: Row[] = [
 
 // ── Men of the Third Age ──
 const MEN_THIRD: Row[] = [
-  ["Aragorn", "Strider,Elessar,Estel,Thorongil,Wingfoot,Telcontar,Envinyatar,King Elessar", "Dúnedan", "the Fellowship", 90, 88, 94, 86, 88, 87, "Heir of Isildur; ranger for eighty years, king at last."],
+  ["Aragorn", "Strider,Elessar,Estel,Thorongil,Wingfoot", "Dúnedan", "the Fellowship", 90, 88, 94, 86, 88, 87, "Heir of Isildur; ranger for eighty years, king at last."],
   ["Boromir", "", "Man", "the Fellowship", 88, 72, 92, 78, 70, 41, "Captain of the White Tower; fell riddled with arrows at Amon Hen."],
   ["Faramir", "", "Man", "Gondor", 78, 90, 86, 80, 68, 36, "Captain of Ithilien; the Ring found no hold on him."],
   ["Denethor II", "", "Dúnedan", "Gondor", 70, 92, 80, 68, 80, 84, "Steward who looked too long into the palantír and despaired."],

@@ -23,4 +23,3 @@ data/arena-server.*
 .env*.local
 .env*
 data/duel-watchdog.status.json
-.vercel

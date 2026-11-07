@@ -1,16 +1,20 @@
-dictionary: merge expanded Elessar (Elfstone) entry with origin's expansion
+Hourly test & fix — 2026-11-07 09:30Z
 
-Merges the remote Elessar expansion (commit 0453f58) with additional lore:
-- The Third Elfstone: the Star of Elendil / Gil-Estel (Akallabêth, Appendices)
-- The 1964 letter to Eileen Elgar (Tolkien's own note on Elessar/Star-stone ambiguity)
-- Malbeth the Seer's Foretelling (Appendix A) — 'The Elfstone shall be the token of the King returned'
-- Explicit athelas rhyme and true-sight in the War of the Ring
-- Etymology section with primitive roots
-- Earlier versions (Book of Lost Tales II, 1954/1965 Fellowship editions)
+Arena run (45 min): 97,891 duels recorded → data/arena-duels-run-2026-11-07T0930.jsonl
+Canon sweep: 67 pairings in both orders (134 duels) — all 34 book outcomes + 35 canon notes + 61 lore checks exercised
+Watchdog (45 min): 45 sweeps, 134,434 random duels, 0 mismatches
 
-Entry expanded from ~1,650 (original stub) to ~5,300 (origin) to ~7,100 characters (merged).
-Verified against The Silmarillion, Unfinished Tales, The Fellowship of the Ring, The Return of the King,
-The Akallabêth, The Book of Lost Tales II, and Letter 1964 to Eileen Elgar.
-Book tag l,s (cites Lord of the Rings).
+Audit (both tapes): 98,025 duels, 45,797 distinct pairings, 0 faults
+Coverage: 34/34 book outcomes + 35/35 canon notes + 61/61 lore checks exercised
+Smoke test: passes (polling wait instead of fixed sleep)
+Power drift: 0 fighters shifted (>0.5%)
 
-All checks green: 59/59 lore, all unit tests, guide QA, typecheck, roster drift (235 stable), smoke tests.
+New oracle entries:
+- morgoth > ungoliant (Lammoth: Balrogs drove Spider off, Morgoth kept Silmarils)
+- sauron > celebrimbor (Sack of Eregion: Sauron captured & tortured him)
+- celegorm > dior-eluchil (Second Kinslaying: Dior slew three sons of Feanor)
+- sauron > celebrimbor (lore check #61)
+
+Fixed: audit now reports % of pairings actually judged against a canon oracle
+Fixed: power-drift.ts Vigor import + null-safe snapshot read
+Fixed: smoke-test polling wait instead of fixed 2.5s sleep

@@ -137,13 +137,7 @@ const BASE_ALIASES: Record<string, string> = {
   "beruthiel": "queen berúthiel,queen of cats,cat queen,berúthiel the cat queen",
 
   // Third Age Men
-  // The ROTK index entry for Aragorn II is the authoritative title list: "Strider, heir
-  // of Elendil and Isildur, Captain, Chieftain, Lord of the Dúnedain of Arnor, Captain
-  // of the Host of the West, chief of the Rangers, King of the Númenóreans, King of
-  // Gondor and the Western Lands, Lord of the White Tree" — plus the names the text
-  // itself gives: Telcontar and Envinyatar the Renewer (ROTK, "The Houses of Healing"),
-  // Dúnadan (FOT, "Many Meetings"), Stick-at-naught Strider (FOT, "Strider").
-  "aragorn": "strider,elessar,estel,thorongil,wingfoot,aragorn ii,aragorn son of arathorn,longshanks,ranger of the north,king elessar,king of gondor,king of arnor,king of gondor and arnor,king of arnor and gondor,king of the reunited kingdom,heir of isildur,heir of elendil,elfstone,the elfstone,dúnedan,dúnadan,the dúnadan,chief of the dúnedain,chieftain of the dúnedain,lord of the dúnedain,lord of the dúnedain of arnor,captain of the host of the west,chief of the rangers,king of the númenóreans,king of gondor and the western lands,lord of the western lands,lord of the white tree,elessar telcontar,envinyatar the renewer,the renewer,stick-at-naught strider",
+  "aragorn": "strider,elessar,estel,thorongil,wingfoot,aragorn ii,aragorn son of arathorn,longshanks,ranger of the north,king elessar,king of gondor,heir of isildur,elfstone,the elfstone,dúnedan,chief of the dúnedain",
   "boromir": "captain boromir,son of denethor,captain of the white tower,boromir of gondor,horn of gondor",
   "faramir": "captain faramir,son of denethor,prince of ithilien,steward of gondor,faramir of ithilien",
   "denethor-ii": "denethor,steward denethor,steward of gondor,lord steward of gondor,lord of minas tirith",
