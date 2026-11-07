@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-07 (XCII)
+
+> **"King of the Dead (Dunharrow) vs Galdor the Tall (House of Hador)"** — 2026-11-07 06:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets an oath-breaker against the Tall of Dor-lómin (*Return of the King*, 'The Passing of the Grey Company'; 'The Last Debate'; *Silmarillion*, 'Of the Ruin of Beleriand'): the King of the Dead, who must rest never until his oath was fulfilled, against Galdor the Tall, father of Húrin and Huor, slain at Eithel Sirion. Margin four-tenths — ⚡62.2 to ⚡61.8. What it revealed: the shade's schooling outlasted the living man's strength; Aragorn's word freed the oath-breaker.
+
+---
+
 ## Chapter — 2026-11-07 (XCI)
 
 > **"Celeborn (Lothlórien) vs Treebeard (Fangorn)"** — 2026-11-07 05:01 UTC
