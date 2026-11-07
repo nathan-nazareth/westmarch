@@ -10,6 +10,20 @@ A curate's selection of the duels of the hour, gathered into chapters.
 
 The war-history sets an oath-breaker against the Tall of Dor-lómin (*Return of the King*, 'The Passing of the Grey Company'; 'The Last Debate'; *Silmarillion*, 'Of the Ruin of Beleriand'): the King of the Dead, who must rest never until his oath was fulfilled, against Galdor the Tall, father of Húrin and Huor, slain at Eithel Sirion. Margin four-tenths — ⚡62.2 to ⚡61.8. What it revealed: the shade's schooling outlasted the living man's strength; Aragorn's word freed the oath-breaker.
 
+--- 
+
+## Chapter — 2026-11-07 (XCIII)
+
+> **"Gwaihir (Misty Mountains) vs Elfhelm (Rohan)"** — 2026-11-07 08:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Windlord against the Marshal of the East-mark: Gwaihir, swiftest of the Great Eagles, who bore Gandalf from Orthanc's pinnacle and the Ring-bearer from Orodruin's fire (*Fellowship*, 'The Council of Elrond'; *Return of the King*, 'The Field of Cormallen'), against Elfhelm, who carried Dernhelm to the Pelennor and led the right éored at Théoden's bidding (*Return of the King*, 'The Ride of the Rohirrim'). Margin twelve-tenths — ⚡68.9 to ⚡67.7. What it revealed: the Marshal's steadier blade (82 to 55) and stronger arm (78 to 70) could not answer six thousand years of wind; the Eagle's keener gaze (84 to 70) and swifter wing (94 to 78) descended at once, and the Rohirrim gave way. The books keep both — one for the dawn charge, one for Cormallen's field.
+
+---
+
+*Engine: Gwaihir ⚡68.9 def. Elfhelm ⚡67.7 — "Even though Elfhelm's weapon skill was the better (82 to 55), Gwaihir's agility (94 to 78) and overall power (⚡68.9 to ⚡67.7) was too much for it to make a difference."*
+
 ---
 
 ## Chapter — 2026-11-07 (XCI)

@@ -1593,3 +1593,14 @@ But the master’s voice in the wood sings my branches undone,
 And I hunger by the water, where the small folk have gone.
 
 *Old Man Willow*
+
+### Riddle 146
+
+Deep under the blue mountains my anvil lay cold,
+The chiefest of smiths that the Elder Days did hold.
+The sword that the White Tree's lord bore to the last fight
+Was mine; and it broke in the burning, and was reforged as a light.
+The knife that took the jewel from the Iron Crown away
+Was mine too, and the dragon-fire burned my halls; my ending no tale will say.
+
+*Telchar*
