@@ -1036,3 +1036,11 @@ Brethil — the birch-forest between the Teiglin and Sirion, no kingdom but a wa
 Amon Hen — the Hill of the Eye, southernmost of the Weather Hills where the Old Road passes below its western flank. In the first days of the North-kingdom **Isildur** and **Anárion** raised a great watch-tower on its crown and set the chief palantír of the North within it; the Seat of Seeing, carved from living stone, looked out over Emyn Muil, the Brown Lands, and the silver thread of Anduin to the very Gates of Argonath. Here **Elendil** stood watching for Gil-galad out of the West in the days of the Last Alliance, and the stone remembered his gaze. The tower burned in 1409 when the Witch-king came out of Angmar, and the Seeing-stone was lost in the ice of Forochel; only a tumbled ring of rough masonry crowns the hill now, and the Seat stands empty, its view unclaimed. The trees have closed over the dell where the Fellowship broke, and the roar of Rauros fills the silence where a horn once sounded.
 
 **Isildur**, **Anárion**, **Elendil**.
+
+## Númenor
+
+*2026-11-07T20:30:00Z*
+
+Númenor, seen again from the water: the Land of Gift as a nation of hulls. The Valar raised the island for the Edain on one condition — sail not west out of sight of your own shores — and the forbidden sea became their whole craft. Under **Tar-Aldarion** the shipwrights of Rómenna built ever greater vessels, venturing far down Middle-earth's coasts and felling its forests for masts the star-land could not grow. When Sauron overran Eriador, **Tar-Minastir** sent a great navy to Lindon, and Númenor's oars broke the Enemy's grip — the younger land saving the elder it had followed into the world. Then the kings turned the fleets to pride: strong towers and havens on Middle-earth's coasts, and at the last the Great Armament that broke the Ban and drowned in the world's bending. The sea-story ended in nine ships out of Rómenna: **Elendil**, his sons **Isildur** and **Anárion**, the palantíri, and the fruit of Nimloth that Isildur had won from the tree Sauron felled — root of the White Trees of the kingdoms in exile.
+
+**Tar-Aldarion**, **Tar-Minastir**, **Isildur**, **Anárion**.

@@ -1,9 +1,53 @@
 {
-  "lastRun": "2026-11-07T19:30:00Z",
+  "lastRun": "2026-11-07T20:30:00Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
   "runs": [
+    {
+      "date": "2026-11-07T20:30:00Z",
+      "place": "numenor",
+      "cycle": 2,
+      "entryNumber": 148,
+      "notables": [
+        {
+          "slug": "tar-aldarion",
+          "name": "Tar-Aldarion",
+          "faction": "Númenor",
+          "species": "Númenórean",
+          "power": 79
+        },
+        {
+          "slug": "tar-minastir",
+          "name": "Tar-Minastir",
+          "faction": "Númenor",
+          "species": "Númenórean",
+          "power": 80
+        },
+        {
+          "slug": "isildur",
+          "name": "Isildur",
+          "faction": "Númenor",
+          "species": "Númenórean",
+          "power": 82
+        },
+        {
+          "slug": "anarion",
+          "name": "Anárion",
+          "faction": "Númenor",
+          "species": "Númenórean",
+          "power": 80
+        }
+      ],
+      "notablesNote": "top 4 notables by power from the Númenor faction",
+      "mentioned": [
+        "Tar-Aldarion",
+        "Tar-Minastir",
+        "Isildur",
+        "Anárion"
+      ],
+      "note": "Second-cycle portrait of Númenor — distinct from the 2026-10-30 cycle-1 entry (Elros Tar-Minyatur founding, Ar-Pharazôn and Sauron, the Great Armament, Elendil's escape in nine ships). This cycle runs the sea-road thread: the Valar's Ban forbidding westward sail, Tar-Aldarion's shipwrights of Rómenna building ever greater hulls and felling Middle-earth's forests for masts, Tar-Minastir's great navy sent to Lindon to save Gil-galad from Sauron, the turning of the fleets to pride and the broken Ban, and the story narrowing to nine ships from Rómenna bearing Elendil, Isildur, Anárion, the palantíri, and the fruit of Nimloth that Isildur won from Sauron's axe — seed of the White Trees of the realms in exile. Notables: Tar-Aldarion, Tar-Minastir, Isildur, Anárion. Books-only canon (Silmarillion 'Akallabêth' and 'Of the Rings of Power', LOTR Appendices A and B, The Return of the King)."
+    },
     {
       "date": "2026-11-07T19:30:00Z",
       "place": "amon-hen",
@@ -2422,7 +2466,8 @@
     "paths-of-the-dead": "Second-cycle portrait (entry #142): ancient-roads-and-the-oath thread — the Dwarf-road of Nogrod cut before the Downfall, the Dimroad climbing beneath Dwimorberg into sunless air where no bird flies; the Men of the Mountains who swore at the Stone of Erech and held back from the Last Alliance, their king fearing Sauron, and the three thousand years the oath-bound dead walked the stair and dark halls while the living shunned Dunharrow's door; Malbeth the Seer's foretelling that the Dead would answer Isildur's heir at the Stone of Erech; Aragorn coming with the Grey Company — Halbarad bearing Arwen's banner, Legolas and Gimli beside him — and the Door opening at his call; the Oathbreakers riding out by the Dimroad, taking the corsair fleet at Pelargir by terror, and breaking at Cormallen when the oath was paid; the door shut forever, and no living man having gone beneath Dwimorberg since. Distinct from the 2026-10-29 cycle-1 entry (which ran the secret road, the Dead Men of Dunharrow, Aragorn and the Grey Company, the Dimroad and Pelargir, and the rest at the Stone of Erceldan). Books-only canon (The Return of the King, 'The Passing of the Grey Company', 'The Muster of Rohan', 'The Battle of the Pelennor Fields'; Appendix A); no film detail.",
     "ithilien": "undefined Cycle-2 portrait (entry #143, 2026-11-07) runs the garden thread: Gondor's garden, dryad loveliness, ilex/bay/myrtle/cistus/sage, forgotten terraces, streams from Ephel Dúath, Henneth Annûn cut by stone-wrights of old, Faramir's Rangers, Frodo and Sam led by Gollum, Gollum fishing, Sam's thyme and bay stew abandoned, mûmak grey as a mouse big as a house crashing through the trees. The garden outlasted them all.",
     "nan-elmoth": "Second-cycle portrait of Nan Elmoth — distinct from the 2026-11-03 cycle-1 entry (Eöl, Aredhel, Maeglin, Turgon). This cycle treats it as the twilit wood and the bargain: Melian's Girdle bending round it, the price Anglachel, Eöl's smokeless smithy, Aredhel's wandering, Maeglin's birth, the flight to Gondolin, Eöl's death from Caragdûr cursing his son, and the drowning with Beleriand. Notables: Eöl, Aredhel, Maeglin, Thingol. Books-only canon.",
-    "misty-mountains": "Second-cycle portrait of the Misty Mountains — distinct from the 2026-11-01 cycle-1 entry (Melkor rearing Hithaeglir, the High Pass and Bilbo's riddle-game, Caradhras and Moria, Gandalf versus the Balrog). This cycle treats the eyries and the packs: the Eagles' crags versus the wargs' skirts, the 2941 raid-council overheard by Bilbo and broken by the Lord of the Eagles, Gwaihir bearing Gandalf from Orthanc and from Zirakzigil, and Gwaihir, Landroval and Meneldor at the Black Gate. Notables: Gwaihir, Landroval, Meneldor, Gandalf. Books-only canon."
+    "misty-mountains": "Second-cycle portrait of the Misty Mountains — distinct from the 2026-11-01 cycle-1 entry (Melkor rearing Hithaeglir, the High Pass and Bilbo's riddle-game, Caradhras and Moria, Gandalf versus the Balrog). This cycle treats the eyries and the packs: the Eagles' crags versus the wargs' skirts, the 2941 raid-council overheard by Bilbo and broken by the Lord of the Eagles, Gwaihir bearing Gandalf from Orthanc and from Zirakzigil, and Gwaihir, Landroval and Meneldor at the Black Gate. Notables: Gwaihir, Landroval, Meneldor, Gandalf. Books-only canon.",
+    "numenor": "Second-cycle portrait of Númenor — distinct from the 2026-10-30 cycle-1 entry (Elros Tar-Minyatur founding, Ar-Pharazôn and Sauron, the Great Armament, Elendil's escape in nine ships). This cycle runs the sea-road thread: the Valar's Ban forbidding westward sail, Tar-Aldarion's shipwrights of Rómenna building ever greater hulls and felling Middle-earth's forests for masts, Tar-Minastir's great navy sent to Lindon to save Gil-galad from Sauron, the turning of the fleets to pride and the broken Ban, and the story narrowing to nine ships from Rómenna bearing Elendil, Isildur, Anárion, the palantíri, and the fruit of Nimloth that Isildur won from Sauron's axe — seed of the White Trees of the realms in exile. Notables: Tar-Aldarion, Tar-Minastir, Isildur, Anárion. Books-only canon (Silmarillion 'Akallabêth' and 'Of the Rings of Power', LOTR Appendices A and B, The Return of the King)."
   },
-  "total": 147
+  "total": 148
 }
