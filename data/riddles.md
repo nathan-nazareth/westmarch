@@ -1516,3 +1516,14 @@ My wife is swift as any arrow, and she dances on Valimar's green;
 And I laughed in his battles, before the Firstborn were seen.
 
 *Tulkas*
+
+### Riddle 139
+
+Where I ride the wild woods ring, and mountains shake before my horn;
+The beasts that serve the fallen foe go fleeing from my scorn.
+First of the Powers I found the Firstborn waking by the mere;
+The stars' own people I did name them, and I led them out of fear.
+Three envoys rode with me away across the sundering sea;
+And they returned and sang of bliss beneath the deathless Tree.
+
+*Oromë*
