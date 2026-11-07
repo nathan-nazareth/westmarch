@@ -1044,14 +1044,3 @@ Amon Hen — the Hill of the Eye, southernmost of the Weather Hills where the Ol
 Númenor, seen again from the water: the Land of Gift as a nation of hulls. The Valar raised the island for the Edain on one condition — sail not west out of sight of your own shores — and the forbidden sea became their whole craft. Under **Tar-Aldarion** the shipwrights of Rómenna built ever greater vessels, venturing far down Middle-earth's coasts and felling its forests for masts the star-land could not grow. When Sauron overran Eriador, **Tar-Minastir** sent a great navy to Lindon, and Númenor's oars broke the Enemy's grip — the younger land saving the elder it had followed into the world. Then the kings turned the fleets to pride: strong towers and havens on Middle-earth's coasts, and at the last the Great Armament that broke the Ban and drowned in the world's bending. The sea-story ended in nine ships out of Rómenna: **Elendil**, his sons **Isildur** and **Anárion**, the palantíri, and the fruit of Nimloth that Isildur had won from the tree Sauron felled — root of the White Trees of the kingdoms in exile.
 
 **Tar-Aldarion**, **Tar-Minastir**, **Isildur**, **Anárion**.
-
-## Dorthonion
-
-*2026-11-07T21:30:00Z*
-
-Once, men had called it the Land of Pines; after the fires it was Taur-nu-Fuin, the Forest under Nightshade, and Morgoth's hunters rode beneath its black boughs for their sport. Yet one man made the haunted wood his hunting-ground instead. **Beren** son of Barahir slept in its treetops like a fox in an earth, waylaid the Enemy's companies, and did deeds so daring that Morgoth set a price upon his head equal to a Noldorin king's, and the hunt passed at last into **Sauron**'s own hands. Years on, grief crossed that way again: **Beleg** Strongbow tracked the orc-band that bore Túrin captive, and in the wood's gloom found **Gwindor** of Nargothrond, a broken prince fled from Angband's mines, and with him cut Túrin free of the reeking camp. Three names the wood heard and gave back only echo. Then came the last renaming, worst of all: the War of Wrath, and the sea.
-
-**Beren**, **Sauron**, **Beleg**, **Gwindor**.
-
----
-
