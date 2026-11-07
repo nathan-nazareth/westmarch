@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-07 (XCI)
+
+> **"Celeborn (Lothlórien) vs Treebeard (Fangorn)"** — 2026-11-07 05:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets Lothlórien's silver lord against Fangorn's eldest shepherd (*Fellowship*, 'Mirror of Galadriel'; *Two Towers*, 'Treebeard'): Celeborn, who welcomed the Fellowship beneath the mellyrn and gave boats at the parting, against Treebeard, who called the Entmoot and shattered Isengard's ring. Margin four-tenths — ⚡82.7 to ⚡82.3. What it revealed: Ent's greater strength (95 to 80) and depth (90 to 83) could not catch lighter foot (78 to 40); wisdom years met eldest wood, and light feet outlasted timber.
+
+---
+
 ## Chapter — 2026-11-07 (XC)
 
 > **"Tilion (Valinor) vs Finwë (Noldor)"** — 2026-11-07 03:01 UTC
