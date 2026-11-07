@@ -13,6 +13,7 @@
     "balance": "bun src/tools/balance.ts",
     "watchdog": "bun scripts/duel-watchdog.ts",
     "arena": "bun scripts/arena-duels.ts",
+    "arena:sweep": "bun scripts/arena-canon-sweep.ts",
     "audit": "bun scripts/audit-duels.ts",
     "coverage": "bun scripts/arena-coverage.ts",
     "guide:qa": "bun src/tools/guide-qa.ts",

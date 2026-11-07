@@ -1,12 +1,12 @@
-// ─── Book-attested duel outcomes ─────────────────────────────────────────────
+// 📖 Book-attested duel outcomes 📖
 // The books settle some fights outright. This table records who the books say
 // won, with the volume that says so, so the arena's verdicts can be checked
 // against Tolkien rather than against our own opinions.
 //
 // Two kinds of entry:
 //
-//   winner   — the book records the outcome; the engine should agree.
-//   override — the book records the outcome, but the chronicle deliberately
+//   winner   - the book records the outcome; the engine should agree.
+//   override - the book records the outcome, but the chronicle deliberately
 //              scores the other side stronger (a Maia scoring above the hound
 //              that held him by the throat). The canon-duel note carries the
 //              nuance; the audit only requires that such a note exists.
@@ -27,10 +27,10 @@ export interface BookOutcome {
 }
 
 export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
-  // ── The Balrog of Moria ──
+  // 🌋 The Balrog of Moria 🌋
   "gandalf|durins-bane": {
     winner: "gandalf",
-    how: "Gandalf threw the Balrog down in the ruin of Zirakzigil — and died of the winning, and came back.",
+    how: "Gandalf threw the Balrog down in the ruin of Zirakzigil - and died of the winning, and came back.",
     src: "l", kind: "winner",
   },
   "gandalf|witch-king-of-angmar": {
@@ -38,13 +38,13 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At the broken gate of Minas Tirith Gandalf drove the Captain back and the horns of Rohan came.",
     src: "l", kind: "winner",
   },
-  // ── The Lord of the Nazgûl ──
+  // 👑 The Lord of the Nazgûl 👑
   "eowyn|witch-king-of-angmar": {
     winner: "eowyn",
     how: "Éowyn drew the last stroke, with Merry's barrow-blade already breaking the spell that knit the Captain's unseen sinews to his will.",
     src: "l", kind: "override",
   },
-  // ── The Balrogs of Morgoth ──
+  // 🔥 The Balrogs of Morgoth 🔥
   "feanor|gothmog": {
     winner: "gothmog",
     how: "At Eithel Sirion Gothmog, captain of the Balrogs, smote Fëanor down.",
@@ -57,10 +57,10 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   },
   "ecthelion|gothmog": {
     winner: "gothmog",
-    how: "Ecthelion drove his spiked helm into the Balrog's breast and held it — and both drowned in the King's fountain.",
+    how: "Ecthelion drove his spiked helm into the Balrog's breast and held it - and both drowned in the King's fountain.",
     src: "s", kind: "winner",
   },
-  // ── The Dark Lord ──
+  // 🌑 The Dark Lord 🌑
   "fingolfin|morgoth": {
     winner: "morgoth",
     how: "Seven wounds Fingolfin gave him before Grond came down at the last.",
@@ -83,7 +83,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   },
   "finrod-felagund|sauron": {
     winner: "sauron",
-    how: "In the pits of the isle they fought with songs of power, and Sauron took that contest — Finrod paid for it with his life.",
+    how: "In the pits of the isle they fought with songs of power, and Sauron took that contest - Finrod paid for it with his life.",
     src: "s", kind: "winner",
   },
   "gil-galad|sauron": {
@@ -93,7 +93,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   },
   "elendil|sauron": {
     winner: "elendil",
-    how: "With Gil-galad he overthrew Sauron on the slopes of Orodruin — and died of the winning.",
+    how: "With Gil-galad he overthrew Sauron on the slopes of Orodruin - and died of the winning.",
     src: "l", kind: "override",
   },
   "isildur|sauron": {
@@ -101,7 +101,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "He only did the taking: the Ring came from a hand already overthrown, its owner beaten by the kings who died doing it.",
     src: "l", kind: "override",
   },
-  // ── The Wolves of Sauron ──
+  // 🐺 The Wolves of Sauron 🐺
   "draugluin|huan": {
     winner: "huan",
     how: "First and lord of the werewolves, and he fled the hound to die at Sauron's feet.",
@@ -112,7 +112,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "The Red Maw had a Silmaril burning in his belly; Huan met him at the gates of Angband and both died of that fight.",
     src: "s", kind: "winner",
   },
-  // ── The First Age ──
+  // 🏰 The First Age 🏰
   "turin|glaurung": {
     winner: "turin",
     how: "Gurthang found the Worm's soft belly as the Worm lay in the ravine of Cabed-en-Aras.",
@@ -120,28 +120,28 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   },
   "azaghal|glaurung": {
     winner: "azaghal",
-    how: "The Dwarf-lord of Belegost ran his last at the Father of Dragons and stabbed him in the belly — so grievously that the Worm left the field.",
+    how: "The Dwarf-lord of Belegost ran his last at the Father of Dragons and stabbed him in the belly - so grievously that the Worm left the field.",
     src: "s", kind: "override",
   },
   "ancalagon|earendil": {
     winner: "earendil",
-    how: "Eärendil came against him out of the West in his shining ship, and cast him down — and Thangorodrim broke beneath his fall.",
+    how: "Eärendil came against him out of the West in his shining ship, and cast him down - and Thangorodrim broke beneath his fall.",
     src: "s", kind: "winner",
   },
   "beren|curufin": {
     winner: "beren",
-    how: "Beren wrestled Curufin from the saddle and took Angrist from his belt — sparing his life.",
+    how: "Beren wrestled Curufin from the saddle and took Angrist from his belt - sparing his life.",
     src: "s", kind: "winner",
   },
-  // ── Azanulbizar and the Five Armies ──
+  // ⚔️ Azanulbizar and the Five Armies ⚔️
   "azog|nain": {
     winner: "azog",
-    how: "Azog slew Náin at the East-gate of Moria — and before the day was out, Náin's son slew him.",
+    how: "Azog slew Náin at the East-gate of Moria - and before the day was out, Náin's son slew him.",
     src: "l", kind: "winner",
   },
   "azog|dain-ironfoot": {
     winner: "dain-ironfoot",
-    how: "At Azanulbizar young Dáin hewed off Azog's head — payment for Thrór's.",
+    how: "At Azanulbizar young Dáin hewed off Azog's head - payment for Thrór's.",
     src: "l", kind: "winner",
   },
   "beorn|bolg": {
@@ -154,7 +154,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "The last of Girion's Black Arrows found the bare patch under the dragon's left breast that the thrush had told him of.",
     src: "h", kind: "override",
   },
-  // ── The Shire and the Spider ──
+  // 🕷️ The Shire and the Spider 🕷️
   "samwise-gamgee|shelob": {
     winner: "samwise-gamgee",
     how: "No blade had ever touched her before. Sting and the Phial drove her off into the outer dark.",
@@ -162,7 +162,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   },
   "deagol|gollum": {
     winner: "gollum",
-    how: "Murder on the bank of the Anduin: Déagol found the Ring in the silt, and Sméagol wanted it.",
+    how: "Murder on the bank of the Anduin: Déagol found the Ring in the silt, and Sméagol wanted it. That was the beginning of all of it.",
     src: "l", kind: "winner",
   },
   "frodo-baggins|gollum": {
@@ -170,36 +170,73 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At the Crack of Doom the Ring was taken by teeth, not by choice: Gollum won the finger and lost his footing, and went into the Fire with his Precious.",
     src: "l", kind: "winner",
   },
-  // ── The Black Gate ──
+  // 🏰 The Black Gate 🏰
   "mountain-troll-of-gorgoroth|peregrin-took": {
     winner: "mountain-troll-of-gorgoroth",
     how: "The last stroke of a halfling at the Black Gate: Pippin's sword found the great troll-chief, and the troll fell on him.",
     src: "l", kind: "winner",
   },
-  // ── Isengard ──
+  // ⚔️ Isengard ⚔️
   "grima|saruman": {
     winner: "grima",
     how: "The fallen wizard, chief of the Five, undone at last by his own creature's knife at the door of Bag End. Power is not fate.",
     src: "l", kind: "override",
   },
-  // ── The Barrow ──
+  // 🏰 The Barrow 🏰
   "barrow-wight|tom-bombadil": {
     winner: "tom-bombadil",
     how: "No duel at all. Tom sang, and the barrow was emptied, the wight gone wailing into the night.",
     src: "l", kind: "winner",
   },
-  // ── A horn-blower's count ──
+  // 🏹 A horn-blower's count 🏹
   "gimli|legolas": {
     winner: "legolas",
     how: "Helm's Deep, the running count: forty-two to forty-one — the elf's edge by a hair.",
     src: "l", kind: "override",
+  },
+
+  // 🧝 The Great Goblin 🧝
+  "gandalf|great-goblin": {
+    winner: "gandalf",
+    how: "A flashing sword stabbed the Great Goblin fatally in the dark of Goblin-town, and it was Gandalf's blade Glamdring that did it.",
+    src: "h", kind: "winner",
+  },
+  // 👑 The Second Kinslaying 👑
+  "celegorm|dior-eluchil": {
+    winner: "dior-eluchil",
+    how: "In the Second Kinslaying Dior slew Celegorm with his own hand; Curufin and Caranthir also fell, and the kingdom of Doriath was destroyed.",
+    src: "s", kind: "override",
+  },
+  // 🌑 The Darkening of Valinor 🌑
+  "morgoth|ungoliant": {
+    winner: "morgoth",
+    how: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; but the cry he raised reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder and drove her off. Morgoth kept the Silmarils.",
+    src: "s", kind: "winner",
+  },
+  // ⚫ The Black Years ⚫
+  "celebrimbor|sauron": {
+    winner: "sauron",
+    how: "Sauron broke into Eregion and took Celebrimbor captive; he was put to the torture for the hiding of the Seven Rings, shot with arrows, and his body was set upon a pole.",
+    src: "s", kind: "winner",
+  },
+  // 🐺 The Wolf and the Hound 🐺
+  "beren|carcharoth": {
+    winner: "carcharoth",
+    how: "The Red Maw bit off Beren's hand at the wrist with the Silmaril in it; then Huan and Beren slew the wolf together, but the hound and the wolf took one another's lives - Beren died of the wound.",
+    src: "s", kind: "override",
+  },
+  // 🦅 Thorondor and the Dark Lord 🦅
+  "morgoth|thorondor": {
+    winner: "morgoth",
+    how: "At the Battle of Thangorodrim Thorondor pierced Morgoth's left shoulder with his sword, and later scarred his face rescuing Fingolfin's body; the Dark Lord was not defeated.",
+    src: "s", kind: "winner",
   },
 };
 
 /**
  * The book outcomes, keyed order-independently. Keys are normalized to
  * "a|b" (sorted) at module load, so the authoring order of a key never
- * matters — a pairing the books settle always resolves, whichever way round
+ * matters - a pairing the books settle always resolves, whichever way round
  * the fighters are written.
  */
 const LOOKUP: Map<string, BookOutcome> = new Map(

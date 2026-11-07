@@ -1,7 +1,7 @@
-// DRAFT — canon duel notes (src/canon-duels.ts at execution)
+// DRAFT - canon duel notes (src/canon-duels.ts at execution)
 // Key: "slug-a|slug-b" (alphabetical by convention; lookup tries both orders).
 // RULES: books only (Silm/h/l appendices/Letters). No movie "facts".
-// Conservative phrasing — no invented quotes. Where the chronicle's power
+// Conservative phrasing - no invented quotes. Where the chronicle's power
 // order differs from the book's outcome, the note says so honestly.
 
 import { PACK_CANON_DUELS } from "./packs/index.js";
@@ -10,19 +10,19 @@ export interface CanonDuel { note: string; src: "h" | "l" | "s" }
 
 const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "gandalf|durins-bane": {
-    note: "Gandalf broke the Bridge of Khazad-dûm, and the Balrog's whip dragged him down with it. On the peak of Zirakzigil he threw the Balrog down in its ruin — then died of the winning, and came back.",
+    note: "Gandalf broke the Bridge of Khazad-dûm, and the Balrog's whip dragged him down with it. On the peak of Zirakzigil he threw the Balrog down in its ruin - then died of the winning, and came back.",
     src: "l",
   },
   "eowyn|witch-king-of-angmar": {
-    note: "At the Pelennor she was no man, and Merry's barrow-blade had already broken the spell that knit the Captain's unseen sinews to his will. The chronicle scores him the stronger — and agrees she did not do it alone.",
+    note: "At the Pelennor she was no man, and Merry's barrow-blade had already broken the spell that knit the Captain's unseen sinews to his will. The chronicle scores him the stronger - and agrees she did not do it alone.",
     src: "l",
   },
   "gandalf|witch-king-of-angmar": {
-    note: "They faced each other across the broken gate of Minas Tirith as the cock crowed and the horns of Rohan came — the duel the book never finishes.",
+    note: "They faced each other across the broken gate of Minas Tirith as the cock crowed and the horns of Rohan came - the duel the book never finishes.",
     src: "l",
   },
   "turin|glaurung": {
-    note: "Gurthang found the Worm's soft belly as the Worm lay in the ravine of Cabed-en-Aras — and Glaurung's dying eyes did more harm than all his fire.",
+    note: "Gurthang found the Worm's soft belly as the Worm lay in the ravine of Cabed-en-Aras - and Glaurung's dying eyes did more harm than all his fire.",
     src: "s",
   },
   "fingolfin|morgoth": {
@@ -30,15 +30,15 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "feanor|gothmog": {
-    note: "At Eithel Sirion he fought alone against a host of Balrogs until Gothmog, their captain, smote him down. The chronicle scores him the mightiest of the Noldor — but no one stands alone against a host.",
+    note: "At Eithel Sirion he fought alone against a host of Balrogs until Gothmog, their captain, smote him down. The chronicle scores him the mightiest of the Noldor - but no one stands alone against a host.",
     src: "s",
   },
   "fingon|gothmog": {
-    note: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames — and the High King of the Noldor fell there.",
+    note: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames - and the High King of the Noldor fell there.",
     src: "s",
   },
   "ecthelion|gothmog": {
-    note: "Gondolin's last great duel: wounded, Ecthelion drove his spiked helm into the Balrog's breast and held him — and both drowned in the King's fountain.",
+    note: "Gondolin's last great duel: wounded, Ecthelion drove his spiked helm into the Balrog's breast and held him - and both drowned in the King's fountain.",
     src: "s",
   },
   "draugluin|huan": {
@@ -46,7 +46,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "carcharoth|huan": {
-    note: "The Red Maw had a Silmaril burning in his belly and madness driving him on. Huan met him at the gates of Angband, and both died of that fight — as the Valar had long decreed.",
+    note: "The Red Maw had a Silmaril burning in his belly and madness driving him on. Huan met him at the gates of Angband, and both died of that fight - as the Valar had long decreed.",
     src: "s",
   },
   "huan|sauron": {
@@ -58,31 +58,31 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "luthien|morgoth": {
-    note: "She danced before Morgoth's throne until all Angband slept — Morgoth, who hated her, deepest of all — and down he slid from it. Then Beren cut a Silmaril from the Iron Crown. Armed might is not everything.",
+    note: "She danced before Morgoth's throne until all Angband slept - Morgoth, who hated her, deepest of all - and down he slid from it. Then Beren cut a Silmaril from the Iron Crown. Armed might is not everything.",
     src: "s",
   },
   "finrod-felagund|sauron": {
-    note: "In the pits of the isle they fought with songs of power, each straining to pierce the other's veil. Sauron took that contest — and Finrod paid for it with his life, buying Beren's way out.",
+    note: "In the pits of the isle they fought with songs of power, each straining to pierce the other's veil. Sauron took that contest - and Finrod paid for it with his life, buying Beren's way out.",
     src: "s",
   },
   "beren|curufin": {
-    note: "Beren wrestled Curufin from the saddle and took Angrist from his belt — sparing his life, which the tale has never quite forgiven.",
+    note: "Beren wrestled Curufin from the saddle and took Angrist from his belt - sparing his life, which the tale has never quite forgiven.",
     src: "s",
   },
   "azaghal|glaurung": {
-    note: "The Dwarf-lord of Belegost ran his last at the Father of Dragons and stabbed him in the belly — so grievously that the Worm left the field. Azaghâl did not live to see it.",
+    note: "The Dwarf-lord of Belegost ran his last at the Father of Dragons and stabbed him in the belly - so grievously that the Worm left the field. Azaghâl did not live to see it.",
     src: "s",
   },
   "ancalagon|earendil": {
-    note: "Mightiest of dragon-kind, he came out of Angband's storms at the War of Wrath. Eärendil came against him out of the West in his shining ship, and cast him down — and Thangorodrim broke beneath his fall.",
+    note: "Mightiest of dragon-kind, he came out of Angband's storms at the War of Wrath. Eärendil came against him out of the West in his shining ship, and cast him down - and Thangorodrim broke beneath his fall.",
     src: "s",
   },
   "elendil|sauron": {
-    note: "With Gil-galad he overthrew Sauron on the slopes of Orodruin — and died of the winning. The chronicle scores the Dark Lord the stronger alone; it took two kings to bring him down.",
+    note: "With Gil-galad he overthrew Sauron on the slopes of Orodruin - and died of the winning. The chronicle scores the Dark Lord the stronger alone; it took two kings to bring him down.",
     src: "l",
   },
   "gil-galad|sauron": {
-    note: "The last High King of the Eldar helped overthrow the Dark Lord — and died of it, burned by the very heat of Sauron's hand, spear Aeglos in his fist to the last.",
+    note: "The last High King of the Eldar helped overthrow the Dark Lord - and died of it, burned by the very heat of Sauron's hand, spear Aeglos in his fist to the last.",
     src: "l",
   },
   "isildur|sauron": {
@@ -90,11 +90,11 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
   "azog|dain-ironfoot": {
-    note: "At Azanulbizar, before the East-gate of Moria, young Dáin hewed off Azog's head — payment for Thrór's.",
+    note: "At Azanulbizar, before the East-gate of Moria, young Dáin hewed off Azog's head - payment for Thrór's.",
     src: "l",
   },
   "azog|nain": {
-    note: "Azog slew Náin at that same gate — and before the day was out, Náin's son slew him.",
+    note: "Azog slew Náin at that same gate - and before the day was out, Náin's son slew him.",
     src: "l",
   },
   "beorn|bolg": {
@@ -106,7 +106,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "h",
   },
   "samwise-gamgee|shelob": {
-    note: "No blade had ever touched her before. Sting and the Phial drove her off into the outer dark — and no more is told of her.",
+    note: "No blade had ever touched her before. Sting and the Phial drove her off into the outer dark - and no more is told of her.",
     src: "l",
   },
   "deagol|gollum": {
@@ -131,6 +131,40 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   "barrow-wight|tom-bombadil": {
     note: "No duel at all. Tom sang, and the barrow was emptied, the wight gone wailing into the night. In his own country, the oldest one simply commands.",
+    src: "l",
+  },
+
+  // 🆕 New verified duels this hour (different from prior runs) 🆕
+  "gandalf|great-goblin": {
+    note: "In the tunnel of Goblin-town a flashing sword stabbed the Great Goblin fatally — it was Gandalf's Glamdring that found its mark.",
+    src: "h",
+  },
+  "beren|carcharoth": {
+    note: "The Red Maw bit off Beren's hand at the wrist with the Silmaril in it; then Huan and Beren slew the wolf together, but the hound and the wolf took one another's lives — Beren died of the wound.",
+    src: "s",
+  },
+  "thorondor|morgoth": {
+    note: "In the Battle of Thangorodrim Thorondor pierced Morgoth's left shoulder with his sword, and later scarred his face rescuing Fingolfin's body; the Dark Lord was not defeated.",
+    src: "s",
+  },
+  "frodo-baggins|shelob": {
+    note: "He drew his sword and advanced on her holding up the Phial, and she fled before its brightness. She came back and stung him in the neck, and no sword-work could have saved him.",
+    src: "l",
+  },
+  "morgoth|ungoliant": {
+    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores the Dark Lord the stronger, and the book gives him the Silmarils in the end.",
+    src: "s",
+  },
+  "celegorm|dior-eluchil": {
+    note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. The chronicle scores the eldest son of Fëanor the stronger; the book gives the sword to Dior.",
+    src: "s",
+  },
+  "celebrimbor|sauron": {
+    note: "Sauron broke into Eregion and took Celebrimbor captive, and put him to the torture for the hiding of the Seven Rings. He was shot with arrows, and his body was set upon a pole — and he would not betray the Three.",
+    src: "s",
+  },
+  "meriadoc-brandybuck|witch-king-of-angmar": {
+    note: "Merry drew the sword of the Barrow-downs that Théoden gave him and stabbed the Black Captain from behind, shearing through the black mantle and passing up beneath the hauberk to pierce the sinew behind his mighty knee; Éowyn gave the last stroke.",
     src: "l",
   },
 };

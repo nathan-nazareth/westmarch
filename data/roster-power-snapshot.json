@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T12:32:18.624Z",
+  "generated": "2026-11-07T12:39:51.496Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -4176,7 +4176,7 @@
       "faction": "House of Hador",
       "stats": {
         "strength": 94,
-        "mental": 72,
+        "mental": 80,
         "weapon": 98,
         "agility": 86,
         "experience": 85
@@ -4184,9 +4184,9 @@
       "age": 33,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 87.7,
+      "rawScore": 89.2,
       "ageMultiplier": 0.97,
-      "power": 85.4
+      "power": 86.9
     },
     "ugluk": {
       "name": "Uglúk",

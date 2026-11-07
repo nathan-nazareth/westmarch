@@ -126,7 +126,7 @@ const ELF_LATE: Row[] = [
 const MEN_FIRST: Row[] = [
   ["Beren", "Erchamion", "Man", "House of Bëor", 84, 88, 90, 84, 80, 38, "A mortal who wed an Elf and cut a Silmaril from Morgoth's crown."],
   ["Húrin", "Thalion", "Man", "House of Hador", 92, 85, 94, 80, 85, 31, "Mightiest mortal warrior; hewed a path of trolls before capture."],
-  ["Túrin", "Turambar,Mormegil,Neithan,the Black Sword", "Man", "House of Hador", 94, 72, 98, 86, 85, 33, "Slayer of Glaurung; doom followed him like a shadow."],
+  ["Túrin", "Turambar,Mormegil,Neithan,the Black Sword", "Man", "House of Hador", 94, 80, 98, 86, 85, 33, "Slayer of Glaurung; doom followed him like a shadow."],
   ["Tuor", "", "Man", "House of Hador", 89, 85, 90, 84, 83, 35, "Warned Gondolin, wed Idril; alone of Men sailed West."],
   ["Huor", "", "Man", "House of Hador", 86, 78, 88, 84, 76, 26, "Fell covering the retreat at the Nirnaeth Arnoediad."],
   ["Barahir", "", "Man", "House of Bëor", 80, 80, 84, 78, 80, 50, "Saved Finrod's life and received a king's ring for it."],
@@ -162,7 +162,7 @@ const MEN_NUMENOR: Row[] = [
 
 // ── Men of the Third Age ──
 const MEN_THIRD: Row[] = [
-  ["Aragorn", "Strider,Elessar,Estel,Thorongil,Wingfoot", "Dúnedan", "the Fellowship", 90, 88, 94, 86, 88, 87, "Heir of Isildur; ranger for eighty years, king at last."],
+  ["Aragorn", "Strider,Elessar,Estel,Thorongil,Wingfoot,Telcontar,Envinyatar,King Elessar", "Dúnedan", "the Fellowship", 90, 88, 94, 86, 88, 87, "Heir of Isildur; ranger for eighty years, king at last."],
   ["Boromir", "", "Man", "the Fellowship", 88, 72, 92, 78, 70, 41, "Captain of the White Tower; fell riddled with arrows at Amon Hen."],
   ["Faramir", "", "Man", "Gondor", 78, 90, 86, 80, 68, 36, "Captain of Ithilien; the Ring found no hold on him."],
   ["Denethor II", "", "Dúnedan", "Gondor", 70, 92, 80, 68, 80, 84, "Steward who looked too long into the palantír and despaired."],

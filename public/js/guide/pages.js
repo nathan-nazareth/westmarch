@@ -8,7 +8,9 @@ export async function renderCharacter(slug) {
   setTitle(d.name);
   const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
   const disp = (a) => /\p{Lu}/u.test(a);
-  const akas = (d.aliases || []).filter(disp).slice(0, 6);
+  // Every name he answers to, up to the eight the books give Aragorn; anyone
+  // with fewer simply shows fewer.
+  const akas = (d.aliases || []).filter(disp).slice(0, 8);
   const akasLine = akas.length ? `<p class="akas">also called <span>${akas.map(esc).join(" · ")}</span></p>` : "";
   const grouped = REL_GROUPS.map(([title, kinds]) => {
     const rows = (d.relations || []).filter((r) => kinds.includes(r.relation));
