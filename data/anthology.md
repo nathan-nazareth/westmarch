@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-07 (XCIX)
+
+> "**Hamfast Gamgee (the Shire) vs Roäc (Erebor)**" — 2026-11-07 14:01 UTC
+
+*Editor's introduction:*
+
+The war-history keeps a short chapter: the Gaffer of Bag End, Bagshot Row's authority on roots (*Fellowship*, 'A Long-Expected Party'), against Roäc, last of the great ravens of Erebor, who brought Thorin word of Smaug's fall and counselled terms with Bard — counsel refused, Five Armies followed (*The Hobbit*). Margin seven-tenths — ⚡44 to ⚡43.3. What it revealed: the Gaffer's arm (55 to 20) never reached the raven's wing (80 to 42); earthbound strength loses to the Mountain's memory.
+
+---
+
 
 ## Chapter — 2026-11-07 (XCVIII)
 
