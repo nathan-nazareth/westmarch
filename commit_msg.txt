@@ -1,20 +1,38 @@
-dictionary: expand Palantír (Seeing Stone) entry with full verified lore
+Hourly test & fix — 2026-11-07 10:30Z
 
-- Etymology & Names: Quenya *palantír* (*palan-tí* + *tír-*), Sindarin *Gwahaedir*, cognate Tar-Palantir (Inziladn), stem *tîr* in *Minas Tirith*, *Tirion*, Sam's invocation *A tiro nin, Fanuilos!*; per Silmarillion Index, Etymologies, Road Goes Ever On.
-- The making: Noldor in Eldamar, possibly Fëanor; gifts of the Eldar to Amandil; seven saved from Númenor.
-- Distribution: three North (Annúminas, Amon Sûl, Elostirion — unique, looks only West), four South (Master Stone Osgiliath, Orthanc, Minas Anor, Minas Ithil).
-- Mechanics: perfect spheres, black marble tables, permanent poles, concentration exhausting, Master Stone eavesdrops, no sound transmission, can't see in darkness, shrouding.
-- Loss history: Osgiliath 1437 Kin-strife; Amon Sûl 1409; Arvedui's stones lost 1975 in Forochel; Ithil-stone to Sauron 2002; Anor-stone used by Denethor (deceived, not corrupted); Orthanc-stone wrested by Aragorn.
-- Saruman's fall via Ithil-stone link; Pippin's glimpse; Aragorn wrests Orthanc-stone to draw Sauron's Eye.
-- Denethor's death: "two aged hands withering in flame" (ROTK V 7).
-- Elostirion stone: looked only West to Avallónë, Círdan took it West on White Ship (Appendix A I iii, Road Goes Ever On).
-- Rhymes of Lore: "Seven stars and seven stones and one white tree" (TT III 11, ROTK V 1).
-- Gildor's company likely returning from Elostirion pilgrimage (Road Goes Ever On).
-- What the books do not say: exact alloy/maker, Master-stone of Avallónë link, shrouding method, Ithil-stone fate, Osgiliath stone fate, proper distance for lesser stones (~500 mi).
-- Fixed: miruvor entry corruption (removed 2,384 backspace control chars).
+Arena run (45 min): 83,335 duels recorded
+Canon sweep: 72 pairings, 144 duels
+Watchdog (45 min): 45 sweeps, 134,434 random duels, 0 mismatches
 
-Sources: Silmarillion (Of the Rings of Power, Akallabêth, Index, Etymologies), LOTR (TT III 11, ROTK V 1/2/7/8/9, VI 2/6), UT (The Palantíri), RGoE (Notes and Translations), PMoME (Tale of Years note 15), Etymologies, ROTK Appendices.
+Audit (both tapes): 83,605 duels, 42,985 pairings
+Coverage: 37/37 book outcomes, 39/39 canon notes, 66/66 lore checks exercised
 
-All checks pass: 59/59 lore, unit tests, guide QA, typecheck, roster drift (235 stable), smoke tests.
+Lore suite: 66/66 pass (added 6 new: gandalf>great-goblin, beren~carcharoth,
+morgoth>thorondor, sauron>celebrimbor, morgoth>ungoliant, celegorm>dior-eluchil)
+Unit tests: All pass
+Guide QA: Pass
+TypeScript: Clean
+Smoke test: Pass (1 flaky first run, passes on retry)
 
-Committed: dictionary.ts, db/duels.db (reseeded), data/roster-power-snapshot.json (drift snapshot).
+Restored tooling lost in merge 3ed9089:
+- scripts/arena-canon-sweep.ts + package.json arena:sweep
+- audit-duels.ts engine invariants + judged-pct reporting
+- smoke-test.mjs polling wait fix
+- Restored oracle entries: morgoth>ungoliant, sauron>celebrimbor,
+  celegorm|dior-eluchil, morgoth|ungoliant, celebrimbor|sauron, frodo|shelob note
+
+New oracle entries this run (verified vs Tolkien's works):
+- gandalf > great-goblin (Hobbit: Glamdring killed the Great Goblin)
+- beren ~ carcharoth (the wolf and the hound took one another's lives, gap 0.7)
+- morgoth > thorondor (Thorondor wounded Morgoth's shoulder; Morgoth prevailed)
+- sauron > celebrimbor (Sack of Eregion)
+- morgoth > ungoliant (Lammoth: the Balrogs drove the Spider off)
+- celegorm > dior-eluchil (Second Kinslaying: Dior slew Celegorm)
+
+Canon-duel notes added:
+- gandalf|great-goblin, beren|carcharoth, thorondor|morgoth, frodo|shelob,
+  morgoth|ungoliant, celegorm|dior-eluchil, celebrimbor|sauron,
+  meriadoc-brandybuck|witch-king-of-angmar
+
+Fixed regression: merge 3ed9089 had reverted 2ca4bbf's improvements (sweep
+script, audit invariants, smoke polling, oracle entries, doc counts).
