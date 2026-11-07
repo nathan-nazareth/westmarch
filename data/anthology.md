@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-07 (LXXXIX)
+
+> **"Dior Eluchíl (Doriath) vs Forlong (Gondor)"** — 2026-11-07 01:01 UTC
+
+*Editor's introduction:*
+
+The war-history joins two doomed halls. Dior Eluchíl, Thingol's heir, wore the Nauglamír and in the Thousand Caves slew Celegorm, Curufin, and dark Caranthir before he fell (*Silmarillion*, 'Of the Ruin of Doriath'). Against him rode Forlong the Fat, black-helmed, hailed 'True heart, true friend' and hewn on the Pelennor (*Return of the King*, 'Minas Tirith'). What it revealed: grace led every art, foot above all (100 to 60), by four-tenths (⚡56.6 to ⚡56.2); and neither came home.
+
+---
+
 ## Chapter — 2026-11-06 (LXXXVIII)
 
 > **"Witch-king of Angmar (Mordor) vs Olwë (Alqualondë)"** — 2026-11-06 23:01 UTC
