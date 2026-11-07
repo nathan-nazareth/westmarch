@@ -1549,3 +1549,14 @@ A mortal man I wed, and bore the mariner who rides the sky,
 Then West we sailed upon the Sea-Wing, my mortal lord and I.
 
 *Idril*
+
+### Riddle 142
+
+The isle of kings sank under wave, yet on my ship I bore
+A sapling of the White Tree, to plant upon a further shore.
+By the great river's mouths I reigned, and the tower of the Moon was mine,
+Till the Shadow drove me forth to war, to my father's battle-line.
+I took the Ring as weregild when the Dark Lord was thrown down,
+But it slipped my finger in the river, and the reeds received my crown.
+
+*Isildur*
