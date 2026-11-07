@@ -5,11 +5,11 @@ A curate's selection of the duels of the hour, gathered into chapters.
 
 ## Chapter — 2026-11-07 (XCVIII)
 
-> "**Hamfast Gamgee (the Shire) vs Roäc (Erebor)**" — 2026-11-07 14:01 UTC
+> "**Wulf (Dunland) vs Thrór (Erebor)**" — 2026-11-07 20:01 UTC
 
 *Editor's introduction:*
 
-Even a war-history keeps interludes. Here, two humble elders: Hamfast the Gaffer, Bag End's gardener of forty years, the neighbourhood's authority on potatoes (*Fellowship*, 'A Long-Expected Party'), and Roäc son of Carc, chief of the great ravens of the Mountain, herald of Smaug's fall (*The Hobbit*). A whisker apart — ⚡44 to ⚡43.3. What it revealed: no strength of spade (55 to 20) holds the swifter wing (80 to 42). The Gaffer set down his tools; the potatoes waited.
+Two kings of ruin against each other: Wulf, son of Freca, took Edoras in the Long Winter and sat crowned in Meduseld until Fréaláf slew him there (*Return of the King*, Appendix A, 'The House of Eorl'); Thrór, King under the Mountain when Smaug came, took Moria's East-gate alone and was beheaded there (*The Hobbit*). Margin one — ⚡72.3 to ⚡71.3. What it revealed: the deeper mind lost to the quicker arm; both ended in ruin.
 
 ---
 
