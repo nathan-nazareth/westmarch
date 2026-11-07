@@ -1560,3 +1560,14 @@ I took the Ring as weregild when the Dark Lord was thrown down,
 But it slipped my finger in the river, and the reeds received my crown.
 
 *Isildur*
+
+### Riddle 143
+
+A herd of the trees, and the hasty of my kind,
+I laughed aloud where the slow made up their mind.
+The rowan-grove I loved, the fairest of my care,
+Was hewn by orcish axes and left all black and bare.
+So I marched with the wood when the Moot had spoken,
+And the ring-wall of Isengard lay broken.
+
+*Quickbeam*
