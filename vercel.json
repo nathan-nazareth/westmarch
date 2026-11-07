@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.app/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://westmarch.n8-nazareth.workers.dev/$1",
+      "permanent": true
+    }
+  ]
+}
