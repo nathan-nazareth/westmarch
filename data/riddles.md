@@ -1615,3 +1615,14 @@ No arrow nor spear could pierce my scaled hide —
 One black blade in the dark laid me low, and I died.
 
 *Glaurung*
+
+### Riddle 148
+
+Chief of the Nine, I ride the night on a black and dreadful steed;
+A sorcerer-lord in the North, I made the realms of kings to bleed;
+I won the tower of the moon, and with a hammer named of old
+I burst the gate of the white city; my hour was dark and bold;
+"Not by the hand of man will he fall," the Elf-lord prophesied —
+A woman and a halfling's western steel unmade me; so I died.
+
+*Witch-king of Angmar*
