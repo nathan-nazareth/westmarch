@@ -1691,3 +1691,14 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+Out of the East I brought my folk, and gave a binding word:
+To stand by the tall one-handed king till the last horn was heard.
+My brother-bands turned traitor then, to plunder and to slay;
+I kept the oath my tongue had sworn, and would not touch their prey.
+For the High King's banner I fell — a one-handed blade avenged my fall,
+And my three sons died shielding him; we faltered not at all.
+
+*Bor the Faithful*
