@@ -1,9 +1,23 @@
 {
-  "lastRun": "2026-11-07T17:30:00Z",
+  "lastRun": "2026-11-07T19:30:00Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
   "runs": [
+    {
+      "date": "2026-11-07T19:30:00Z",
+      "place": "amon-hen",
+      "cycle": 2,
+      "entryNumber": 147,
+      "notables": [],
+      "notablesNote": "no faction joins amon-hen in the places-notables map",
+      "mentioned": [
+        "Isildur",
+        "Anárion",
+        "Elendil"
+      ],
+      "note": "Second-cycle portrait of Amon Hen — distinct from the 2026-11-01T23:32:17Z cycle-1 entry (which ran Frodo and Boromir at the Seat of Seeing). This cycle treats the hill as the founding watch-hill of the North-kingdom: Isildur and Anárion raising the tower and setting the chief palantír, Elendil watching for Gil-galad, the tower's burning in 1409, the stone lost in the Ice of Forochel, and the Seat standing empty with trees closing over the broken fellowship-ground. Notables: Isildur, Anárion, Elendil. Books-only canon."
+    },
     {
       "date": "2026-11-07T17:30:00Z",
       "place": "brethil",
@@ -2410,5 +2424,5 @@
     "nan-elmoth": "Second-cycle portrait of Nan Elmoth — distinct from the 2026-11-03 cycle-1 entry (Eöl, Aredhel, Maeglin, Turgon). This cycle treats it as the twilit wood and the bargain: Melian's Girdle bending round it, the price Anglachel, Eöl's smokeless smithy, Aredhel's wandering, Maeglin's birth, the flight to Gondolin, Eöl's death from Caragdûr cursing his son, and the drowning with Beleriand. Notables: Eöl, Aredhel, Maeglin, Thingol. Books-only canon.",
     "misty-mountains": "Second-cycle portrait of the Misty Mountains — distinct from the 2026-11-01 cycle-1 entry (Melkor rearing Hithaeglir, the High Pass and Bilbo's riddle-game, Caradhras and Moria, Gandalf versus the Balrog). This cycle treats the eyries and the packs: the Eagles' crags versus the wargs' skirts, the 2941 raid-council overheard by Bilbo and broken by the Lord of the Eagles, Gwaihir bearing Gandalf from Orthanc and from Zirakzigil, and Gwaihir, Landroval and Meneldor at the Black Gate. Notables: Gwaihir, Landroval, Meneldor, Gandalf. Books-only canon."
   },
-  "total": 145
+  "total": 147
 }

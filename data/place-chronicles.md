@@ -1028,3 +1028,11 @@ The Misty Mountains — a second look, upward: past the goblin-halls to the eyri
 
 Brethil — the birch-forest between the Teiglin and Sirion, no kingdom but a warden-land. Haleth brought the Second House of the Edain here from the spider-haunted Nan Dungortheb, and Thingol of Doriath granted it as a vassal-holding on one condition: guard the Crossings of Teiglin against the orcs of Angband. The Haladin kept that charge, wood-folk of the Dwarf-road who dwelt in stockades and raised no towers. **Brandir** the Lame ruled from Ephel Brandir on Amon Obel, a healer-king who judged beneath the birches and kept the peace his people had won with arrows. When **Túrin** came as a fugitive from Nargothrond, the wood took him in; he drove the orcs from the Crossings and won the folk's love, but his shadow brought the dragon Glaurung to Cabed-en-Aras. **Nienor**'s leap into the gorge, **Glaurung**'s death unbinding his own spell, the Stone of the Hapless raised over brother and sister — the forest witnessed it all in silence. Then the War of Wrath drowned birch and barrow with all the west, and the Crossings are sea-floor now.
 
+
+## Amon Hen
+
+*2026-11-07T19:30:00Z*
+
+Amon Hen — the Hill of the Eye, southernmost of the Weather Hills where the Old Road passes below its western flank. In the first days of the North-kingdom **Isildur** and **Anárion** raised a great watch-tower on its crown and set the chief palantír of the North within it; the Seat of Seeing, carved from living stone, looked out over Emyn Muil, the Brown Lands, and the silver thread of Anduin to the very Gates of Argonath. Here **Elendil** stood watching for Gil-galad out of the West in the days of the Last Alliance, and the stone remembered his gaze. The tower burned in 1409 when the Witch-king came out of Angmar, and the Seeing-stone was lost in the ice of Forochel; only a tumbled ring of rough masonry crowns the hill now, and the Seat stands empty, its view unclaimed. The trees have closed over the dell where the Fellowship broke, and the roar of Rauros fills the silence where a horn once sounded.
+
+**Isildur**, **Anárion**, **Elendil**.
