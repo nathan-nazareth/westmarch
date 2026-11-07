@@ -1006,3 +1006,11 @@ The paths are older than the oath: the old Dwarf-road from Nogrod, cut before th
 Ithilien was a garden before it was a battlefield. Its kings made it the garden of Gondor, and long after it kept a dishevelled dryad loveliness: ilex and bay and myrtle leaning over cistus and wild sage, fern terraces cut by forgotten hands, streams running silver from the Ephel Dúath where trees stood felled and burned for ambush. The stone remembered craft: Henneth Annûn, the Window of the Sunset, a soldier's refuge cut into the cliff behind a veil of falling water — hidden that Faramir's Rangers alone kept its door, and the arches of its makers outlasted the wars above.
 
 In spring Frodo and Sam were led down its sunken lanes by Gollum, who haunted the pools for silver fish; Sam gathered thyme and bay for a rabbit stew his prudence never finished. Then the Southrons came down the old road, and after them a mûmak — grey as a mouse, big as a house — Sam's oldest rhyme made flesh, crashing through the trees. The garden outlasted them all.
+
+## Nan Elmoth
+
+*2026-11-07T14:30:00Z*
+
+Nan Elmoth — the forest east of Doriath where no sunlight pierced the canopy, trees tall as the world's first growth, shade absolute. The Sindar called it twilit wood and shunned it; Melian's Girdle bent round it, and Thingol gave it to Eöl the Dark Elf for the black sword Anglachel. Eöl dwelt there in deep shadow, hating the Noldor and the Sun, his smithy-fires smokeless. Aredhel Ar-Feiniel, Turgon's sister, wandered lost from Gondolin; Eöl ensnared her and took her to wife. Their son Maeglin was born in the forest's heart, learning his father's metal-craft and his mother's proud silence. Eighty years they dwelt until Aredhel fled with Maeglin while Eöl was abroad. He pursued them to Gondolin's gates; Turgon gave him choice — remain or die. Eöl chose death, hurling a poisoned javelin at his son; Aredhel stepped between and perished. Eöl was cast from Caragdûr, cursing Maeglin to the same end. The forest stood emptied at his fall, and drowned with Beleriand at the War of Wrath.
+
+**Eöl**, **Aredhel**, **Maeglin**, **Thingol**.
