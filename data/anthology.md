@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-07 (XCV)
+
+> **"Glóin (Erebor) vs Draugluin (Angband)"** — 2026-11-07 13:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Council dwarf against the wolf-lord of Angband: Glóin, who rode the barrels from Thranduil's halls and warned Elrond of Mordor's messenger (*The Hobbit*; *Fellowship*, 'The Council of Elrond'), against Draugluin, whom Huan slew and whose wolf-hame Beren wore (*Silmarillion*, 'Of Beren and Lúthien'). Glóin's mind ran deeper (74 to 35), but fang outran axe (agility 84 to 70). The dwarf fell unbowed, as at Five Armies. What it revealed: counsel cannot stay the swifter claw.
+
+---
+
 ## Chapter — 2026-11-07 (XCIV)
 
 > **"Ecthelion (Gondolin) vs Elrond (Rivendell)"** — 2026-11-07 10:01 UTC
