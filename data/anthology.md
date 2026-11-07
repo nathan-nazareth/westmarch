@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-06 (LXXXVIII)
+
+> **"Witch-king of Angmar (Mordor) vs Olwë (Alqualondë)"** — 2026-11-06 23:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Ringwraiths' chief against the Swan-haven's lord: the Witch-king, who ruined Arnor and cried that no living man might hinder him (*Return of the King*, 'The Battle of the Pelennor Fields'; 'Appendix A'), against Olwë, who refused Fëanor the white ships (*Silmarillion*, 'Of the Flight of the Noldor'). The margin was one-tenth — ⚡75.1 to ⚡75. What it revealed: the wraith led every stat but faded; the Elf led none and outlasted him.
+
+---
+
 ## Chapter — 2026-11-06 (LXXXVII)
 
 > **"Pallando (the Istari) vs Caranthir (Noldor)"** — 2026-11-06 21:01 UTC
