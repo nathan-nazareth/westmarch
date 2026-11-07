@@ -1604,3 +1604,14 @@ The knife that took the jewel from the Iron Crown away
 Was mine too, and the dragon-fire burned my halls; my ending no tale will say.
 
 *Telchar*
+
+### Riddle 147
+
+From Angband's deeps I crawled, wingless and gold,
+The first of my kind, or so it is told.
+I burned the hidden realm where the Narog runs,
+And trapped the son of Húrin in webs I had spun.
+No arrow nor spear could pierce my scaled hide —
+One black blade in the dark laid me low, and I died.
+
+*Glaurung*
