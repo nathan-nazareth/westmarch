@@ -1647,3 +1647,14 @@ Then ruffians rode on Bree in the snow, and I fought on their side;
 Five of my neighbours lie dead in the town — now the wilds are where I hide.
 
 *Harry Goatleaf*
+
+### Riddle 151
+
+I walk the garden-land where southron armies bleed,
+A captain of the Ranger-band, of Faramir's own breed.
+Two of us found the Halflings where the mûmak fell;
+One bore the mithril-shirt to Denethor's citadel.
+I stood at Pelennor when the black tide crashed the wall —
+Five thousand Gondorians fell that day; I answered every call.
+
+*Mablung of Ithilien*
