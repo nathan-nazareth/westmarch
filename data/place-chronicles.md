@@ -998,3 +998,11 @@ Long before Isildur came up the Morthond vale, the Men of the Mountains dwelt un
 The paths are older than the oath: the old Dwarf-road from Nogrod, cut before the Downfall, passed under the mountain's root where the air is cold and no bird flies. Malbeth the Seer foretold the Dead would answer Isildur's heir at the Stone of Erech; when Aragorn came with the Grey Company — Halbarad bearing Arwen's banner, Legolas and Gimli — the Door opened. The Oathbreakers rode out by the Dimroad, took the corsair fleet at Pelargir by terror, and broke at Cormallen when the oath was paid. The door shut forever. No living man has gone beneath Dwimorberg since.
 
 
+
+## Ithilien
+
+*2026-11-07T14:22:34Z*
+
+Ithilien was a garden before it was a battlefield. Its kings made it the garden of Gondor, and long after it kept a dishevelled dryad loveliness: ilex and bay and myrtle leaning over cistus and wild sage, fern terraces cut by forgotten hands, streams running silver from the Ephel Dúath where trees stood felled and burned for ambush. The stone remembered craft: Henneth Annûn, the Window of the Sunset, a soldier's refuge cut into the cliff behind a veil of falling water — hidden that Faramir's Rangers alone kept its door, and the arches of its makers outlasted the wars above.
+
+In spring Frodo and Sam were led down its sunken lanes by Gollum, who haunted the pools for silver fish; Sam gathered thyme and bay for a rabbit stew his prudence never finished. Then the Southrons came down the old road, and after them a mûmak — grey as a mouse, big as a house — Sam's oldest rhyme made flesh, crashing through the trees. The garden outlasted them all.
