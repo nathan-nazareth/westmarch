@@ -1680,3 +1680,14 @@ My son brought the remnant home to the wood, and his halls yet stand,
 And his son with a bow shall sail, at the last, to the western land.
 
 *Oropher*
+
+### Riddle 154
+
+Second through the round green door, the look-out of the band,
+Yet a halfling wrapped in shadow slipped right past my watching hand.
+Long after dragon-fire and war, I sought my fathers' stone,
+And five short years I ruled beneath where ancient kings were known.
+At the mere of mirrored stars I fell, an arrow out of the dark —
+My tomb still stands within the hall where the last words left their mark.
+
+*Balin*
