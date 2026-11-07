@@ -154,6 +154,24 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "The last of Girion's Black Arrows found the bare patch under the dragon's left breast that the thrush had told him of.",
     src: "h", kind: "override",
   },
+  // ── The Second Kinslaying ──
+  "celegorm|dior-eluchil": {
+    winner: "dior-eluchil",
+    how: "In the Second Kinslaying Dior slew Celegorm with his own hand, and the kingdom of Doriath was destroyed.",
+    src: "s", kind: "override",
+  },
+  // ── The Darkening of Valinor ──
+  "morgoth|ungoliant": {
+    winner: "morgoth",
+    how: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; but the cry he raised reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder and drove her off. Morgoth kept the Silmarils.",
+    src: "s", kind: "winner",
+  },
+  // ── The Black Years ──
+  "celebrimbor|sauron": {
+    winner: "sauron",
+    how: "Sauron broke into Eregion and took Celebrimbor captive; he was put to the torture for the hiding of the Seven Rings, shot with arrows, and his body was set upon a pole.",
+    src: "s", kind: "winner",
+  },
   // ── The Shire and the Spider ──
   "samwise-gamgee|shelob": {
     winner: "samwise-gamgee",

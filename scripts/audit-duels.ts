@@ -11,6 +11,17 @@
 //      pairing must carry a canon-duel note that says so in words (a
 //      deliberate override), otherwise the verdict is wrong.
 //
+// Four engine invariants, checked on every taped verdict:
+//
+//   4. Reproducibility — re-resolving the duel must give the taped winner.
+//   5. Order-independence — the same pairing must resolve the same way round
+//      whichever way the two fighters are written (a duel is not a coin toss
+//      that flips when you swap the sides).
+//   6. Arithmetic — the taped powers must be the ones the engine computes, and
+//      the winner must hold the higher power.
+//   7. Prose — the generated explanation must name the winner and quote both
+//      powers, so the sentence on the page can never contradict the verdict.
+//
 // Usage:
 //   bun scripts/audit-duels.ts data/arena-duels-run.jsonl [more.jsonl ...]
 import { readFileSync } from "node:fs";
@@ -120,6 +131,8 @@ let canonJudged = 0, derivedJudged = 0, bookJudged = 0, overrides = 0, noted = 0
 const pairCounts = new Map<string, number>();
 const winners = new Map<string, number>();
 const seenFault = new Set<string>();
+/** The pairings some canon oracle actually judges — the rest are unwitnessed. */
+const judgedPairs = new Set<string>();
 
 const fault = (kind: string, a: string, b: string, detail: string, at: string) => {
   const sig = `${kind}|${a}|${b}`;
@@ -140,10 +153,47 @@ for (const l of lines) {
     fault("engine-drift", l.a, l.b, `tape says ${l.winner}, engine now says ${re.winner.slug}`, l.at);
   }
 
+  // 5. Order-independence: the same pairing, the same verdict — which way
+  //    round the two fighters are written must never matter.
+  const swapped = resolveFight({ ...B }, { ...A });
+  if (swapped.winner.slug !== re.winner.slug) {
+    fault("order-dependent", l.a, l.b,
+      `${l.a} vs ${l.b} gives ${re.winner.slug}, but ${l.b} vs ${l.a} gives ${swapped.winner.slug}`, l.at);
+  }
+
+  // 6. Arithmetic: the taped powers are the engine's own, and the winner
+  //    holds the higher power.
+  if (typeof l.winnerPower === "number" && Math.abs(l.winnerPower - re.winner.power) > 0.05) {
+    fault("power-mismatch", l.a, l.b,
+      `tape says winner at ${l.winnerPower}, engine says ${re.winner.power}`, l.at);
+  }
+  if (typeof l.loserPower === "number" && Math.abs(l.loserPower - re.loser.power) > 0.05) {
+    fault("power-mismatch", l.a, l.b,
+      `tape says loser at ${l.loserPower}, engine says ${re.loser.power}`, l.at);
+  }
+  if (re.winner.power < re.loser.power) {
+    fault("power-inversion", l.a, l.b,
+      `${re.winner.slug} won at ${re.winner.power} against ${re.loser.power}`, l.at);
+  }
+
+  // 7. Prose: the sentence on the page must name the winner and quote both
+  //    powers, so the explanation can never contradict the verdict.
+  const why = typeof l.why === "string" ? l.why : "";
+  if (why) {
+    if (!why.includes(re.winner.name)) {
+      fault("prose-mismatch", l.a, l.b, `the explanation does not name the winner (${re.winner.name})`, l.at);
+    }
+    if (!why.includes(String(re.winner.power)) || !why.includes(String(re.loser.power))) {
+      fault("prose-mismatch", l.a, l.b,
+        `the explanation does not quote both powers (${re.winner.power} / ${re.loser.power})`, l.at);
+    }
+  }
+
   // 1 & 2. Canon and derived canon.
   const exp = EXP.get(`${l.a}|${l.b}`) ?? EXP.get(`${l.b}|${l.a}`);
   if (exp) {
     if (exp.kind === "canon") canonJudged++; else derivedJudged++;
+    judgedPairs.add([l.a, l.b].sort().join("|"));
     if (l.winner !== exp.expected) {
       fault(exp.kind === "canon" ? "canon-fail" : "derived-fail", l.a, l.b,
         `expected ${exp.expected}, got ${l.winner} (${exp.via})`, l.at);
@@ -154,6 +204,7 @@ for (const l of lines) {
   const book = bookOutcome(l.a, l.b);
   if (book) {
     bookJudged++;
+    judgedPairs.add([l.a, l.b].sort().join("|"));
     if (l.winner !== book.winner) {
       // The arena disagrees with the books. That is allowed ONLY when the
       // project has said so in words: a canon-duel note on the pairing.
@@ -174,6 +225,13 @@ console.log(`  distinct pairings: ${pairCounts.size}   distinct winners: ${winne
 console.log(`  canon-judged: ${canonJudged}   derived-judged: ${derivedJudged}   book-judged: ${bookJudged}`);
 console.log(`  deliberate overrides (book vs arena, explained by a note): ${overrides}`);
 console.log(`  duels with a canon-duel note: ${noted}`);
+console.log(`  engine invariants checked on every verdict: reproducibility, order-independence, power arithmetic, explanation prose`);
+// How much of the run was actually witnessed by a canon oracle. A pairing the
+// books never settle can only be checked for internal consistency, not for
+// agreement with Tolkien — the report must not overstate what was verified.
+const unjudged = pairCounts.size - judgedPairs.size;
+const judgedPct = pairCounts.size ? ((judgedPairs.size / pairCounts.size) * 100).toFixed(1) : "0.0";
+console.log(`  distinct pairings judged against a canon oracle: ${judgedPairs.size} (${judgedPct}%)   unjudged (engine-consistent only): ${unjudged}`);
 console.log(`  faults: ${faults.length}`);
 
 const byKind = new Map<string, number>();

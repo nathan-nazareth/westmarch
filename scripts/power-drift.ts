@@ -3,8 +3,8 @@
 // Flags any fighter whose power shifted more than 0.5%, plus new or missing entries.
 
 import { ROSTER } from "../src/content/roster.js";
-import { SPECIES, slugify, normalize } from "../src/domain/species.js";
-import { powerScore, rawScore, type Vigor, type Stats } from "../src/domain/combat.js";
+import { SPECIES, slugify, normalize, type Vigor } from "../src/domain/species.js";
+import { powerScore, rawScore, type Stats } from "../src/domain/combat.js";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -129,9 +129,10 @@ function main() {
   let previousSnapshot: Snapshot | null = null;
   if (existsSync(SNAPSHOT_PATH)) {
     const content = readFileSync(SNAPSHOT_PATH, "utf-8");
-    previousSnapshot = JSON.parse(content);
-    console.log(`  Loaded previous snapshot from ${new Date(previousSnapshot.generated).toISOString()}`);
-    console.log(`  Previous snapshot had ${Object.keys(previousSnapshot.fighters).length} fighters`);
+    const parsed = JSON.parse(content) as Snapshot;
+    previousSnapshot = parsed;
+    console.log(`  Loaded previous snapshot from ${new Date(parsed.generated).toISOString()}`);
+    console.log(`  Previous snapshot had ${Object.keys(parsed.fighters).length} fighters`);
   } else {
     console.log("  No previous snapshot found (first run)");
   }

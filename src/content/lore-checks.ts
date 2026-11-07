@@ -13,6 +13,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   // ── Powers & Maiar ──
   ["morgoth", "sauron", ">", "The first Dark Lord outmatches the second"],
   ["morgoth", "fingolfin", ">", "Fingolfin wounded him but fell"],
+  ["morgoth", "ungoliant", ">", "He kept the Silmarils; the Balrogs drove the Spider off"],
   ["morgoth", "feanor", ">", "Fëanor's fury was not enough"],
   ["eonwe", "sauron", ">", "Sauron surrendered to Eönwë rather than fight"],
   ["sauron", "gothmog", ">", "Greatest servant of Melkor over the Balrog-captain"],
@@ -70,6 +71,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["glaurung", "smaug", ">", "Father of Dragons — the first flame outburns the last heir"],
   ["smaug", "bard-the-bowman", ">", "It took the Black Arrow and a bare patch"],
   ["smaug", "girion", ">", "Girion's arrows bounced off"],
+  ["sauron", "celebrimbor", ">", "Sauron took Eregion and put Celebrimbor to the torture"],
 
   // ── Attested single combats (canon-duel feature) ──
   ["gothmog", "fingon", ">", "Gothmog's axe came through the fire at the Nirnaeth"],

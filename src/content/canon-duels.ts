@@ -109,6 +109,22 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "No blade had ever touched her before. Sting and the Phial drove her off into the outer dark — and no more is told of her.",
     src: "l",
   },
+  "frodo-baggins|shelob": {
+    note: "He drew his sword and advanced on her holding up the Phial, and she fled before its brightness. She came back and stung him in the neck, and no sword-work could have saved him.",
+    src: "l",
+  },
+  "celegorm|dior-eluchil": {
+    note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. The chronicle scores the eldest son of Fëanor the stronger; the book gives the sword to Dior.",
+    src: "s",
+  },
+  "morgoth|ungoliant": {
+    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs. His cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores the Dark Lord the stronger, and the book gives him the Silmarils in the end.",
+    src: "s",
+  },
+  "celebrimbor|sauron": {
+    note: "Sauron broke into Eregion and took Celebrimbor captive, and put him to the torture for the hiding of the Seven Rings. He was shot with arrows, and his body was set upon a pole — and he would not betray the Three.",
+    src: "s",
+  },
   "deagol|gollum": {
     note: "Murder on the bank of the Anduin: Déagol found the Ring in the silt, and Sméagol wanted it. That was the beginning of all of it.",
     src: "l",

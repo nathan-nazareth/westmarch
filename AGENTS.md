@@ -37,7 +37,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 ### Lore Regression Suite
 
-- **Suite**: 59 canonical outcomes in `src/content/lore-checks.ts` that must stay green; `src/tools/guide-qa.ts` scans every guide page, and `src/tools/test.ts` runs the unit tests.
+- **Suite**: 61 canonical outcomes in `src/content/lore-checks.ts` that must stay green; `src/tools/guide-qa.ts` scans every guide page, and `src/tools/test.ts` runs the unit tests.
 - **Book outcomes**: `src/content/book-outcomes.ts` records who the books say won each fight the books settle, so the arena can be checked against Tolkien rather than against our own opinions.
 - **Pairing keys are order-independent**: every lookup (`bookOutcome()`, `canonNote()`) normalises "a|b" to sorted order, so the order a key is written in never matters. The unit tests assert every pairing resolves both ways round — a key that only resolves one way is one the oracle silently never checks.
 
@@ -94,11 +94,12 @@ This file provides guidance for coding agents working on the Westmarch project. 
 ### Auditing a Duel Run
 
 1. `bun run arena 45 data/arena-duels-run.jsonl` — drives the live arena with random matchups for 45 minutes and tapes every verdict as JSONL.
-2. `bun run audit data/arena-duels-run.jsonl` — re-resolves every verdict and checks it against the lore suite, the transitive canon, and the book outcomes. Exit code is non-zero on any fault.
-3. `bun run coverage data/arena-duels-run.jsonl` — checks the tape itself: every pairing the books settle must have been run, and every book outcome and canon-duel note must be reachable from either fighter's side (an unreachable key is one the oracle silently never judges).
-4. `bun run watchdog 0.75` — the balance harness: one sweep a minute, each sweep seeded differently so successive sweeps explore new pairings.
+2. `bun run arena:sweep data/arena-duels-run.jsonl` — fights every pairing the books settle (plus every canon-duel note and every strict lore check) in both orders, so a rare matchup can never go unexercised. Run it against the same tape as the random run; the audit then reads both.
+3. `bun run audit data/arena-duels-run.jsonl` — re-resolves every verdict and checks it against the lore suite, the transitive canon, the book outcomes, and four engine invariants (reproducibility, order-independence, power arithmetic, and that the generated explanation names the winner and quotes both powers). Exit code is non-zero on any fault.
+4. `bun run coverage data/arena-duels-run.jsonl` — checks the tape itself: every pairing the books settle must have been run, and every book outcome and canon-duel note must be reachable from either fighter's side (an unreachable key is one the oracle silently never judges).
+5. `bun run watchdog 0.75` — the balance harness: one sweep a minute, each sweep seeded differently so successive sweeps explore new pairings.
 
-All four tools open `db/duels.db` read-only with a `busy_timeout`, so they can be run while the arena server is up and writing fight rows.
+All five tools open `db/duels.db` read-only with a `busy_timeout`, so they can be run while the arena server is up and writing fight rows.
 
 ### The Chronicle
 
