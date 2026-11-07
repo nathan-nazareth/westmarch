@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-07 (XC)
+
+> **"Tilion (Valinor) vs Finwë (Noldor)"** — 2026-11-07 03:01 UTC
+
+*Editor's introduction:*
+
+The war-history sets the Moon's steersman against the Noldor's first king (*Silmarillion*, 'Of the Sun and Moon'; 'Of the Flight of the Noldor'): Tilion, hunter of Oromë's company with his silver bow, scorched by Anar yet seeking Arien, against Finwë, who led the Noldor west from Cuiviénen, endured Míriel's passing, and alone did not flee the Dark at Formenos. The margin was six-tenths — ⚡78.4 to ⚡77.8. What it revealed: the fleeter, fresher Maia yielded to the deeper mind.
+
+---
+
 ## Chapter — 2026-11-07 (LXXXIX)
 
 > **"Dior Eluchíl (Doriath) vs Forlong (Gondor)"** — 2026-11-07 01:01 UTC
