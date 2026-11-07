@@ -3,6 +3,17 @@
 A curate's selection of the duels of the hour, gathered into chapters.
 
 
+## Chapter — 2026-11-07 (XCVIII)
+
+> "**Hamfast Gamgee (the Shire) vs Roäc (Erebor)**" — 2026-11-07 14:01 UTC
+
+*Editor's introduction:*
+
+Even a war-history keeps interludes. Here, two humble elders: Hamfast the Gaffer, Bag End's gardener of forty years, the neighbourhood's authority on potatoes (*Fellowship*, 'A Long-Expected Party'), and Roäc son of Carc, chief of the great ravens of the Mountain, herald of Smaug's fall (*The Hobbit*). A whisker apart — ⚡44 to ⚡43.3. What it revealed: no strength of spade (55 to 20) holds the swifter wing (80 to 42). The Gaffer set down his tools; the potatoes waited.
+
+---
+
+
 ## Chapter — 2026-11-07 (XCVII)
 
 > "**Maglor (Noldor) vs Tuor (House of Hador)**" — 2026-11-07 18:01 UTC
