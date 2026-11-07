@@ -12,6 +12,7 @@ import { placeJoin, topNotables, factionKey } from "../domain/places.js";
 import { buildGlossary, searchGlossary, firstLine } from "../domain/glossary.js";
 import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
+import { portraitKeys } from "../portrait.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -232,7 +233,67 @@ for (const slug of Object.keys(FEMALE_HUMANS)) {
 }
 ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
 
-// 10. The chronicle — the arena's bounded memory
+// 10. Aragorn's titles — every name and title the books give him must find him
+//
+// The Return of the King's index entry for Aragorn II is the book's own list
+// of his titles: "Strider, heir of Elendil and Isildur, Captain, Chieftain,
+// Lord of the Dúnedain of Arnor, Captain of the Host of the West, chief of the
+// Rangers, King of the Númenóreans, King of Gondor and the Western Lands,
+// Lord of the White Tree" — with the names the text itself gives: Telcontar
+// and Envinyatar the Renewer, Dúnadan, Stick-at-naught Strider. A title that
+// does not resolve to him is a title the search cannot answer, and a reader
+// who knows him by it finds nobody — or, worse, somebody else.
+{
+  const TITLES = [
+    // the names he went by
+    "Aragorn", "Aragorn II", "Aragorn son of Arathorn", "Strider", "Estel", "Elessar",
+    "Elfstone", "Telcontar", "Envinyatar", "Envinyatar the Renewer", "the Renewer",
+    "Dúnadan", "the Dúnadan", "Thorongil", "Wingfoot", "Longshanks",
+    "Stick-at-naught Strider", "Elessar Telcontar", "King Elessar",
+    // the titles he bore
+    "heir of Isildur", "heir of Elendil", "Captain of the Host of the West",
+    "Chieftain of the Dúnedain", "chief of the Dúnedain", "Lord of the Dúnedain",
+    "chief of the Rangers", "King of the Númenóreans", "King of Gondor",
+    "King of Gondor and the Western Lands", "Lord of the Western Lands",
+    "Lord of the White Tree", "King of Arnor", "King of Gondor and Arnor",
+    "King of the Reunited Kingdom", "Ranger of the North",
+  ];
+  const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const chars = db.query("SELECT slug, name, name_norm, aliases_norm, power FROM characters").all() as any[];
+  const aragorn = chars.find((c) => c.slug === "aragorn")!;
+  const arKeys = portraitKeys(aragorn);
+  let notExact = 0, notFirst = 0, noPortrait = 0;
+  for (const t of TITLES) {
+    const qn = fold(t);
+    if (scoreMatch(aragorn, qn) !== 100) notExact++;
+    const ranked = chars.map((c) => ({ c, s: scoreMatch(c, qn) })).filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || b.c.power - a.c.power);
+    if (ranked[0]?.c.slug !== "aragorn") notFirst++;
+    if (!arKeys.has(t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, ""))) noPortrait++;
+  }
+  ok(notExact === 0, `aragorn: every book title scores an exact match (${TITLES.length} titles, ${notExact} missed)`);
+  ok(notFirst === 0, `aragorn: every book title ranks him first in search (${notFirst} missed)`);
+  ok(noPortrait === 0, `aragorn: a portrait named after any title resolves to him (${noPortrait} missed)`);
+
+  // The guide's linker must reach him by the same titles, so a reader who
+  // follows "Telcontar" or "King Elessar" in the prose lands on his page.
+  // (The linker ignores aliases under six characters — the rule that keeps
+  // "Estel" and "Tom" from firing on ordinary prose.)
+  const entities: { slug: string; kind: "character"; phrase: string }[] = [];
+  for (const c of db.query("SELECT slug, name, aliases FROM characters").all() as any[]) {
+    entities.push({ slug: c.slug, kind: "character", phrase: c.name });
+    for (const a of String(c.aliases || "").split(",")) {
+      const t = a.trim();
+      if (t.length >= 6) entities.push({ slug: c.slug, kind: "character", phrase: t });
+    }
+  }
+  const arLinker = makeLinker(entities);
+  const linksToAragorn = ["Telcontar", "Envinyatar", "King Elessar", "Strider", "Thorongil", "Wingfoot"];
+  const unlinked = linksToAragorn.filter((t) => !arLinker(t).includes('href="/guide/character/aragorn"'));
+  ok(unlinked.length === 0, `aragorn: the linker reaches him by his names (${unlinked.join(", ") || "all"})`);
+}
+
+// 11. The chronicle — the arena's bounded memory
 //
 // db/duels.db is committed and bundled into the Worker, so the fights table
 // cannot grow without bound; but the duel counter must not shrink when old
