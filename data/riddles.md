@@ -1669,3 +1669,14 @@ My son's son's line bore Narsil down through ages to the last —
 Aragorn, who healed the land and wore the crown I cast.
 
 *Elros*
+
+### Riddle 153
+
+I was the first of the Greenwood's kings, where the great trees grew high,
+And I marched with the host of the West to the plain where the banners fly.
+But I would not wait for the High King's word — I charged, blind with pride,
+And two of my three parts lay drowned in the fen where the corpse-lights hide.
+My son brought the remnant home to the wood, and his halls yet stand,
+And his son with a bow shall sail, at the last, to the western land.
+
+*Oropher*
