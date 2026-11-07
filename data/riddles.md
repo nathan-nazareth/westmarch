@@ -1582,3 +1582,14 @@ My son by secret ways I sent to a hidden king's deep hall,
 And at the deer-leap water, worn and grey, I ended all.
 
 *Morwen*
+
+### Riddle 145
+
+Grey and gnarled I stand in the wood beyond the hedge,
+Hungry, and old, where the dark water winds through the sedge;
+I sing to the small folk, and I take them in my boughs,
+And I bind them in sleep and in root, and in grey-woven shrouds.
+But the master’s voice in the wood sings my branches undone,
+And I hunger by the water, where the small folk have gone.
+
+*Old Man Willow*
