@@ -1658,3 +1658,14 @@ I stood at Pelennor when the black tide crashed the wall —
 Five thousand Gondorians fell that day; I answered every call.
 
 *Mablung of Ithilien*
+
+### Riddle 152
+
+My brother chose the deathless path, the Starlit Host to keep;
+I chose the Gift of Men, and slept where mortals lie asleep.
+First to sit the Sun-throne in the West, where no King sat before;
+Four hundred years and ten I ruled, then walked the shadowed shore.
+My son's son's line bore Narsil down through ages to the last —
+Aragorn, who healed the land and wore the crown I cast.
+
+*Elros*
