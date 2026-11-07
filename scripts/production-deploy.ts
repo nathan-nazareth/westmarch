@@ -13,9 +13,12 @@
 //   3. if either has failed, clear the cached account, redeploy the Worker
 //      (which mints a fresh account and a fresh hostname) and record it.
 //
-// Usage:  bun run scripts/production-deploy.ts [--force] [--dry-run]
+// Usage:  bun run scripts/production-deploy.ts [--force] [--refresh] [--dry-run]
 //
 // --force redeploys even when prod is healthy and the account is still valid.
+// --refresh redeploys the current tree under the *cached* account, keeping the
+//           hostname — the right move when parity reports content drift and
+//           production still answers: no rotation, no new hostname, same token.
 // --dry-run reports the decision without deploying.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -26,6 +29,7 @@ const HOST_FILE = join(ROOT, ".westmarch-prod-host");
 const ACCOUNT_FILE = join(process.env.HOME ?? "", ".config/.wrangler/wrangler-temporary-account.toml");
 const FORCE = process.argv.includes("--force");
 const DRY_RUN = process.argv.includes("--dry-run");
+const REFRESH = process.argv.includes("--refresh");
 
 /** The hostname prod answers on, or undefined if nothing is recorded. */
 function recordedHost(): string | undefined {
@@ -119,7 +123,7 @@ console.log(
     `remaining: ${accountValid ? Math.round(remaining / 60000) + " min" : "none"})`,
 );
 
-if (!FORCE && alive && !accountStale) {
+if (!FORCE && !REFRESH && alive && !accountStale) {
   console.log("\nPRODUCTION IS UP — nothing to do.");
   process.exit(0);
 }
@@ -132,12 +136,47 @@ if (!FORCE && host && alive) {
   console.log("\nThe recorded host is not answering; rotating to a fresh account.");
 }
 
+if (REFRESH && !accountValid) {
+  console.error(
+    "\n--refresh needs a still-valid cached account; it has none (expired or missing). " +
+      "Run without --refresh to rotate to a fresh account.",
+  );
+  process.exit(1);
+}
+
 if (DRY_RUN) {
   console.log(
-    `\n[dry run] would rotate to a fresh account (host ${host ?? "(none)"} ` +
-      `alive: ${alive}, account ${accountValid ? "valid" : "expired"}, ` +
-      `remaining ${accountValid ? Math.round(remaining / 60000) : 0} min).`,
+    REFRESH
+      ? `\n[dry run] would redeploy under the cached account, keeping https://${host} ` +
+          `(account ${accountValid ? "valid" : "expired"}, ` +
+          `remaining ${accountValid ? Math.round(remaining / 60000) : 0} min).`
+      : `\n[dry run] would rotate to a fresh account (host ${host ?? "(none)"} ` +
+          `alive: ${alive}, account ${accountValid ? "valid" : "expired"}, ` +
+          `remaining ${accountValid ? Math.round(remaining / 60000) : 0} min).`,
   );
+  process.exit(0);
+}
+
+if (REFRESH) {
+  // Deploy under the cached account: same worker, same hostname, same token —
+  // only the content changes. Wrangler reuses the account while it is valid,
+  // and deploy() below is what removes it, so we simply never call it here.
+  const logFile = join("/tmp", `wrangler-refresh-${Date.now()}.log`);
+  execFileSync("bash", [
+    "-lc",
+    `bun node_modules/wrangler/bin/wrangler.js deploy --temporary > "${logFile}" 2>&1`,
+  ], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"] });
+  const out = readFileSync(logFile, "utf8");
+  const url = out.match(/https:\/\/([a-z0-9.-]+\.workers\.dev)/);
+  if (!url || url[1] !== host) {
+    console.error(
+      `\nUnexpected result: expected to redeploy to ${host}, got ${url?.[1] ?? "nothing"}.\n` +
+        out.slice(-600),
+    );
+    process.exit(1);
+  }
+  console.log(`\nRefreshed https://${host} under the cached account (token expires ${expiry}).`);
+  console.log("Hostname unchanged — no rotation.");
   process.exit(0);
 }
 

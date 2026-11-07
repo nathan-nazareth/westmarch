@@ -1,9 +1,25 @@
 {
-  "lastRun": "2026-11-07T14:22:34Z",
+  "lastRun": "2026-11-07T17:30:00Z",
   "purpose": "Place chronicle log — each run draws one random place from src/content/guide/world.ts (PLACES array); skip these until all 79 are covered, then reset.",
   "totalPlaces": 79,
   "covered": 79,
   "runs": [
+    {
+      "date": "2026-11-07T17:30:00Z",
+      "place": "brethil",
+      "cycle": 2,
+      "entryNumber": 146,
+      "notables": [],
+      "notablesNote": "no faction joins brethil — the Haladin chief Haleth files under her own faction in the roster",
+      "mentioned": [
+        "Haleth",
+        "Brandir",
+        "Túrin",
+        "Nienor",
+        "Glaurung"
+      ],
+      "note": "Second-cycle portrait of Brethil — distinct from the 2026-11-02T10:41:10Z entry (which ran Haleth's grant -> Brandir -> Túrin -> Glaurung -> Nienor -> drowning): treats the forest as a warden-land rather than a tale of the Children of Húrin — the Haladin's vassal-holding from Thingol, the Crossings of Teiglin they guarded, Brandir's healed rule at Ephel Brandir, Túrin's brief champion-ship bringing the dragon to Cabed-en-Aras, and the War of Wrath drowning the birch-wood with all the west. Notables: Haleth, Brandir, Túrin, Nienor, Glaurung. Books-only canon (Silmarillion, Unfinished Tales, Children of Húrin)."
+    },
     {
       "date": "2026-11-03T18:30:00Z",
       "place": "rauros",
