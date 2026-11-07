@@ -1527,3 +1527,14 @@ Three envoys rode with me away across the sundering sea;
 And they returned and sang of bliss beneath the deathless Tree.
 
 *Oromë*
+
+### Riddle 140
+
+Black are my wings, and my shadow lay over the towers of the North;
+The Gods' own host broke and gave way, and I drove their ranks forth.
+Morgoth's last hope was my coming, and I came with a hunger of fire;
+I led the winged swarm of the North to sate him with prey of my desire.
+Then a mariner met me in the sky, with a gem of the Star on his brow;
+And I fell on the towers of the Iron Hills, and broke them in my overthrow.
+
+*Ancalagon*
