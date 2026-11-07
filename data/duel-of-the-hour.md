@@ -787,3 +787,9 @@ From Gondolin's gate comes Ecthelion of the Fountain, gate warden, who slew Goth
 
 *Engine: Ecthelion ⚡80 def. Elrond ⚡79.5 — "Even though Elrond's mental strength was the better (100 to 85), Ecthelion's strength (84 to 80) and overall power (⚡80 to ⚡79.5) was too much for it to make a difference."*
 
+
+## 2026-11-07 13:01 UTC — Glóin (Erebor) vs Draugluin (Angband)
+
+From Erebor comes Glóin son of Gróin — one of Thorin's thirteen, who endured the Elvenking's dungeons and rode the barrels down the Forest River (*The Hobbit*), and who sat at the Council of Elrond beside Gimli his son to warn of the messenger from Mordor who came to Dáin offering rings (*The Fellowship of the Ring*, 'The Council of Elrond'). Against him springs Draugluin, lord and captain of the wolves of Angband, whom Huan the Hound of Valinor slew at Tol-in-Gaurhoth, and whose wolf-hame Beren afterwards wore (*The Silmarillion*, 'Of Beren and Lúthien'). The count: ⚡67.7 to ⚡66.5. Glóin's mind was the deeper (74 to 35) — he read the wolf as he had read the messenger — but fang outran axe (agility 84 to 70, strength 85 to 76), and the dwarf's guard gave way. He fell unbowed, as at Five Armies; the hour went to Angband.
+
+*Engine: Draugluin ⚡67.7 def. Glóin ⚡66.5 — "Even though Glóin's mental strength was the better (74 to 35), Draugluin's agility (84 to 70) and overall power (⚡67.7 to ⚡66.5) was too much for it to make a difference."*
