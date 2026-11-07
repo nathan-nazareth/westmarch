@@ -9,9 +9,11 @@ A curate's selection of the duels of the hour, gathered into chapters.
 
 *Editor's introduction:*
 
-The war-history sets a First Age father against Dúnedain of the North: Galdor the Tall, lord of Eithel Sirion, slain by an arrow, father of Húrin and Huor (*Silmarillion*, 'Of the Ruin of Beleriand'), against Halbarad Dunadan, Ranger of the North, who bore Rivendell's black standard and fell at Pelennor (*Return of the King*, 'The Passing of the Grey Company'). He led no stat, yet the long years carried the day — ⚡63 to ⚡61.8. What it revealed: blood outlives the house that made it.
+The war-history sets a First Age father against Dúnedain of the North: Galdor the Tall, lord of Eithel Sirion, slain by an arrow, father of Húrin and Huor (*Silmarillion*, 'Of the Ruin of Beleriand'), against Halbarad Dunadan, Ranger of the North, who bore Rivendell's black standard and fell at Pelennor (*Return of the King*). Halbarad led no stat, yet his long span carried the day — ⚡63 to ⚡61.8. What it revealed: blood outlives the house that made it.
 
 ---
+
+
 
 ## Chapter — 2026-11-07 (XCV)
 
