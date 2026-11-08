@@ -1,6 +1,5 @@
 // ── The tale of the tape: power, the five weighted stats, and vigour ─────
-import { $ } from "./core.js";
-import { state, store } from "./core.js";
+import { $, isEldest, state, store } from "./core.js";
 
 const rawOf = (c) =>
   c.strength * store.weights.strength + c.mental * store.weights.mental + c.weapon * store.weights.weapon +
@@ -35,15 +34,19 @@ function renderTape() {
     div.dataset.key = row.key;
     const wt = row.weight ? `<span class="wt">×${store.weights[row.weight].toFixed(2)}</span>` : "";
     const fmt = row.fmt ?? ((v) => Math.round(v));
+    // The Eldest is not measurable: his side of every line reads "?" and the
+    // bar refuses to settle, because the arena has nothing to weigh.
+    const unknownA = isEldest(state.a), unknownB = isEldest(state.b);
     div.innerHTML =
-      `<span class="tv left">${fmt(va)}</span>` +
-      `<span class="tbar left"><span class="tfill"></span></span>` +
+      `<span class="tv left${unknownA ? " unknown" : ""}">${unknownA ? "?" : fmt(va)}</span>` +
+      `<span class="tbar left"><span class="tfill${unknownA ? " unknown" : ""}"></span></span>` +
       `<span class="tlabel">${row.label}${wt}</span>` +
-      `<span class="tbar right"><span class="tfill"></span></span>` +
-      `<span class="tv right">${fmt(vb)}</span>`;
+      `<span class="tbar right"><span class="tfill${unknownB ? " unknown" : ""}"></span></span>` +
+      `<span class="tv right${unknownB ? " unknown" : ""}">${unknownB ? "?" : fmt(vb)}</span>`;
     tape.appendChild(div);
     const wl = div.querySelector(".tbar.left .tfill").style;
     const wr = div.querySelector(".tbar.right .tfill").style;
+    if (unknownA || unknownB) continue; // an unknowable bar is left to the CSS
     requestAnimationFrame(() => setTimeout(() => {
       wl.width = `${Math.min(100, va)}%`;
       wr.width = `${Math.min(100, vb)}%`;
@@ -55,6 +58,11 @@ export function markTapeLeads() {
   for (const div of $("tape").querySelectorAll(".tape-row")) {
     const row = TAPE.find((r) => r.key === div.dataset.key);
     const va = row.get(state.a), vb = row.get(state.b);
+    // Nothing leads when the Eldest is on the tape: "?" cannot be ahead.
+    if (isEldest(state.a) || isEldest(state.b)) {
+      div.classList.remove("lead-a", "lead-b");
+      continue;
+    }
     div.classList.toggle("lead-a", va > vb);
     div.classList.toggle("lead-b", vb > va);
   }

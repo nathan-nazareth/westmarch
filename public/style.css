@@ -433,3 +433,137 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
   outline: 2px solid var(--gold-bright); 
   outline-offset: 2px; 
 }
+
+/* ── The Eldest of the Forest ───────────────────────────────────────────────
+   Tom Bombadil stands outside the arena's arithmetic: the Ring had no power
+   over him in his own land, and the scale cannot weigh what will not be
+   measured. His numbers read "?", the tape refuses to settle, and when a
+   duel with him is resolved the whole page tears itself apart and answers
+   in song instead. */
+.tape-row .tv.unknown {
+  color: var(--gold-bright);
+  font-style: italic;
+  letter-spacing: .08em;
+}
+.tape-row .tfill.unknown {
+  width: 42%;
+  background: repeating-linear-gradient(90deg, rgba(201,162,39,.35) 0 6px, rgba(201,162,39,.08) 6px 12px);
+  animation: unknowable 2.6s ease-in-out infinite;
+}
+@keyframes unknowable {
+  0%, 100% { width: 28%; opacity: .5; }
+  50% { width: 78%; opacity: .95; }
+}
+
+/* ── The glitch ──────────────────────────────────────────────────────────── */
+body.is-glitching .page {
+  animation: tomGlitch .16s steps(2, end) infinite;
+  filter: hue-rotate(18deg) saturate(1.5) contrast(1.1);
+}
+@keyframes tomGlitch {
+  0%   { transform: translate(0, 0) skewX(0deg); clip-path: inset(0 0 0 0); }
+  20%  { transform: translate(-4px, 2px) skewX(-1.4deg); clip-path: inset(12% 0 62% 0); }
+  40%  { transform: translate(5px, -2px) skewX(1.1deg); clip-path: inset(58% 0 18% 0); }
+  60%  { transform: translate(-3px, -3px) skewX(-.7deg); clip-path: inset(32% 0 44% 0); }
+  80%  { transform: translate(3px, 3px) skewX(.9deg); clip-path: inset(76% 0 6% 0); }
+  100% { transform: translate(0, 0) skewX(0deg); clip-path: inset(0 0 0 0); }
+}
+body.is-glitching::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+  animation: scanlines 5s linear infinite;
+}
+@keyframes scanlines { from { background-position-y: 0; } to { background-position-y: 60px; } }
+body.is-glitching .verdict h2,
+body.is-glitching .fname,
+body.is-glitching .tape-row .tlabel {
+  text-shadow: 2px 0 rgba(200,40,30,.65), -2px 0 rgba(40,190,220,.65);
+}
+
+/* ── The song ────────────────────────────────────────────────────────────── */
+.bombadil {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  padding: 6vh 5vw;
+  overflow-y: auto;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(28,42,24,.96), rgba(6,8,5,.985) 70%),
+    #050704;
+  text-align: center;
+}
+.bombadil[hidden] { display: none; }
+.bombadil.is-open { animation: bombadilIn .5s ease-out; }
+@keyframes bombadilIn {
+  from { opacity: 0; transform: scale(1.04); filter: blur(6px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+.bombadil-inner { max-width: 62ch; }
+.bombadil-kicker {
+  margin: 0 0 5vh;
+  font-size: .8rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #7fa86a;
+  opacity: 0;
+  animation: verseIn .9s ease-out .1s forwards;
+}
+.bombadil-song {
+  margin: 0 0 4vh;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2.6vw, 1.6rem);
+  line-height: 1.85;
+  color: #f2e6bd;
+  text-shadow: 0 0 18px rgba(201,162,39,.45);
+  opacity: 0;
+  animation: verseIn 1s ease-out forwards;
+}
+.bombadil-song:nth-of-type(1) { animation-delay: .35s; }
+.bombadil-song:nth-of-type(2) { animation-delay: 1.5s; }
+.bombadil-answer { animation-delay: 3.1s !important; color: #ffd873; }
+@keyframes verseIn {
+  from { opacity: 0; transform: translateY(14px); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.bombadil-note {
+  margin: 0 0 1.2rem;
+  font-size: .92rem;
+  font-style: italic;
+  color: #9db08c;
+  opacity: 0;
+  animation: verseIn 1s ease-out 4.6s forwards;
+}
+.bombadil-src {
+  margin: 0 0 1.8rem;
+  font-size: .76rem;
+  color: #6d7a60;
+  opacity: 0;
+  animation: verseIn 1s ease-out 5.1s forwards;
+}
+.bombadil .ghost-btn {
+  opacity: 0;
+  animation: verseIn .8s ease-out 5.6s forwards;
+  border-color: #4d6b3f;
+  color: #cfe0b8;
+}
+.bombadil .ghost-btn:hover { border-color: #9db08c; }
+
+/* Readers who ask for stillness get the song without the shaking. */
+@media (prefers-reduced-motion: reduce) {
+  body.is-glitching .page { animation: none; filter: none; }
+  body.is-glitching::after { display: none; }
+  .bombadil-kicker, .bombadil-song, .bombadil-note, .bombadil-src, .bombadil .ghost-btn {
+    opacity: 1;
+    animation: none;
+    transform: none;
+    filter: none;
+  }
+  .tape-row .tfill.unknown { animation: none; width: 42%; opacity: .7; }
+}

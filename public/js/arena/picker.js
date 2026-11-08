@@ -1,5 +1,5 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
-import { $, disp, esc, normalize, opponentOf, state, store } from "./core.js";
+import { $, disp, esc, isEldest, normalize, opponentOf, state, store, UNKNOWN } from "./core.js";
 import { searchRoster } from "./search.js";
 import { clearResult } from "./fight.js";
 import { updateCenter } from "./tape.js";
@@ -38,13 +38,15 @@ export function renderCard(side, c) {
   img.src = `/api/portrait/${c.slug}`;
   img.alt = `Portrait of ${c.name}`;
   $(`name-${side}`).textContent = c.name;
-  $(`meta-${side}`).textContent = `${c.kind ?? c.species} · ${c.faction} · age ${fmtAge(c.age ?? "—")}`;
+  $(`meta-${side}`).textContent = isEldest(c)
+    ? `${c.kind ?? c.species} · ${c.faction} · age ${UNKNOWN}`
+    : `${c.kind ?? c.species} · ${c.faction} · age ${fmtAge(c.age ?? "—")}`;
   const akas = (c.aliases || "").split(",").map((t) => t.trim()).filter(disp).slice(0, 4);
   $(`akas-${side}`).textContent = akas.length ? `aka ${akas.join(" · ")}` : "";
   $(`blurb-${side}`).textContent = c.blurb || "";
   const gl = $(`guide-${side}`);
   if (gl) gl.href = `/guide/character/${c.slug}`;
-  $(`power-${side}`).textContent = `⚡ ${c.power}`;
+  $(`power-${side}`).textContent = isEldest(c) ? `⚡ ${UNKNOWN}` : `⚡ ${c.power}`;
 }
 
 /* ── URL & title stay in step with the matchup, so any duel is shareable ── */
@@ -103,7 +105,7 @@ function renderOptions(side, list, opponent) {
     div.className = "opt" + (i === 0 ? " active" : "");
     div.id = `opt-${side}-${i}`;
     div.setAttribute("role", "option");
-    div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
+    div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${isEldest(c) ? UNKNOWN : c.power}</span>`;
     div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
     div.addEventListener("mouseenter", () => setActive(side, i));
     drop.appendChild(div);
