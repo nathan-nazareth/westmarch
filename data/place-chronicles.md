@@ -1055,3 +1055,14 @@ Once, men had called it the Land of Pines; after the fires it was Taur-nu-Fuin, 
 
 ---
 
+
+## Helcaraxë
+
+*2026-11-07T23:30:00Z*
+
+Helcaraxë — the Grinding Ice, the strait at the cold roof of the world where the Outer Sea and the Great Sea met and ground together, filling the dark with groaning ice. It had no founding and no lord; it was a road, and the first to walk it was the Enemy. After the Darkening of Valinor, **Melkor** fled north through Araman with **Ungoliant** at his flank, and the two crossed the shuddering waste bearing the Silmarils, leaving the Trees dead behind them. Ages later the Noldor came to that same brink under the Doom of Mandos, and there the road divided them: **Finarfin**, grieving for the slain of Alqualondë, turned back to Valinor and was pardoned, while **Fingolfin** set his face north and led the host that would not return, trading the blessed realm for a waste of cracks and cold. Two choices at the ice edge, and the ice judged neither. When the world was bent and Númenor drowned, the strait passed out of mortal reach, and only the oldest maps remember where the Enemy road ran.
+
+**Melkor**, **Ungoliant**, **Finarfin**, **Fingolfin**.
+
+---
+
