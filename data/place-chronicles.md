@@ -1066,3 +1066,12 @@ Helcaraxë — the Grinding Ice, the strait at the cold roof of the world where 
 
 ---
 
+## Barad-dûr
+
+*2026-11-08T00:30:00Z*
+
+Barad-dûr, drawn a second time — now for its reach, not its walls. **Sauron** raised it on a spur of the Ered Lithui above the grey plain of Gorgoroth, delving pits beneath and rearing tower upon tower, and in its topmost window set the lidless Eye that saw far past its own shadow. From that high chamber the master reached where armies could not: the palantír of Minas Ithil, seized when that city fell to the Ringwraiths, gave him sight through far-off stones. **Gollum**, taken and tormented in his hold, cried out Shire! Baggins! — and the Nine went riding to the Shire. **Pippin**'s stolen glance into the Orthanc-stone drew the tower's voice; it questioned him and went away deceived, certain Saruman held a halfling. Not until **Frodo** stood in Sammath Naur and claimed the Ring did the Eye turn from its wars to its own door — too late. The mountain groaned, the deep roots let go, and the Dark Tower came down in a long rain of dust.
+
+**Sauron**, **Gollum**, **Pippin**, **Frodo**.
+
+---
