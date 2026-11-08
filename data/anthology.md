@@ -2,16 +2,6 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
-## Chapter — 2026-11-08 (CI)
-
-> "**Nienna (Valinor) vs Eorl (Rohan)**" — 2026-11-08 00:01 UTC
-
-*Editor's introduction:*
-
-The war-history sets sorrow against the Rider's sword: Nienna, sister of the Fëanturi, mourning Arda's wounds, her tears watering the mould of the Two Trees (*Silmarillion*, Valaquenta); against Eorl the Young, who tamed the colt that slew his father, named it Felaróf and rode it bridleless, then broke the Balchoth at Celebrant (*Return of the King*, Appendix A). Margin one — ⚡84.8 to ⚡83.8. Steel met sorrow: keener sword (90 to 70) against deeper mind (100 to 78).
-
----
-
 ## Chapter — 2026-11-07 (C)
 
 > "**Théodred (Rohan) vs Thorin Oakenshield (Erebor)**" — 2026-11-07 23:01 UTC

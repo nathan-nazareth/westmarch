@@ -1702,14 +1702,3 @@ For the High King's banner I fell — a one-handed blade avenged my fall,
 And my three sons died shielding him; we faltered not at all.
 
 *Bor the Faithful*
-
-### Riddle 156
-
-Of the gentle folk of round green doors I was a belovèd heir,
-Who took a gold circle from an uncle’s pocket — and it laid me bare.
-A wraith-king’s shard slept near my shoulder, a spider’s sting went true;
-Two aches that never wholly healed, though the years were tried anew.
-At the fiery seam my purpose failed — a wretch, once spared by me,
-Bit off the finger and the curse: the only end that could be.
-
-*Frodo Baggins*
