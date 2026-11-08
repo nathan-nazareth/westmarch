@@ -42,7 +42,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
 
   // ⚔️ Second Age ⚔️
   ["sauron", "gil-galad", ">", "The Elven-king died facing him (with Elendil)"],
-  ["gil-galad", "elendil", "~", "Fell together against Sauron, as peers"],
+  ["gil-galad", "elendil", ">", "Fell together against Sauron — the Elven-king above the Exile"],
   ["elendil", "isildur", ">", "The Tall outmatched his son"],
   ["isildur", "anarion", "~", "The two sons of Elendil"],
 
@@ -50,7 +50,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["aragorn", "boromir", ">", "The heir of Númenor over the Captain"],
   ["aragorn", "eomer", ">", "Elessar over the Marshal"],
   ["eomer", "eowyn", ">", "The Third Marshal over the shieldmaiden"],
-  ["glorfindel", "aragorn", "~", "The Balrog-slayer and the King"],
+  ["glorfindel", "aragorn", ">", "The Balrog-slayer above the King — the First Age stands taller"],
   ["turin", "aragorn", ">", "The Bane of Glaurung over Elessar — the First Age's peak of mortal arms"],
   ["galadriel", "elrond", ">", "Mightiest and fairest of the Eldar remaining"],
   ["galadriel", "celeborn", ">", "The Lady of Light"],

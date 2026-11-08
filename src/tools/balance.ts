@@ -35,40 +35,50 @@ const SPECIES_TIER: Record<string, number> = {
 
 // Per-fighter overrides: legends raised, non-warriors lowered.
 const TIER_OVERRIDES: Record<string, number> = {
-  // Great powers of Arda
-  sauron: 8.5, eonwe: 8.5, gandalf: 8.5, gothmog: 8.5, "durins-bane": 8.5,
-  ungoliant: 8.5, melian: 8.5, ancalagon: 8.5,
-  // Gentle Valar: powers of Arda, but not duelists — may lose to champion arms
-  nienna: 8.5, vaire: 8.5, este: 8.5, vana: 8.5, nessa: 8.5, irmo: 8.5,
-  yavanna: 8.5,
-  // Legendary champions
-  feanor: 8, fingolfin: 8, hurin: 8, turin: 8, glorfindel: 8, galadriel: 8,
-  glaurung: 8, fingon: 8,
-  // Great lords & heroes
-  maedhros: 7.5, "gil-galad": 7.5, thingol: 7.5, smaug: 7.5, earendil: 7.5,
-  aragorn: 7.5, huan: 7.5, elrond: 7,
-  tuor: 7, beleg: 7, ecthelion: 7, elendil: 7, beorn: 7, carcharoth: 7,
-  treebeard: 7, osse: 7,
-  luthien: 6.5, beren: 6.5, eorl: 6.5, celebrimbor: 6.5, azaghal: 6.5,
-  thranduil: 6.5, "dain-ironfoot": 6.5, "helm-hammerhand": 6.5, earnur: 6.5,
-  elros: 6.5, cirdan: 6.5, "finrod-felagund": 6.5, finarfin: 6.5,
-  mablung: 6.5, huor: 6.5, legolas: 6.5, arien: 6.5, tilion: 6.5,
-  alatar: 6.5, pallando: 6.5, radagast: 6.5,
-  // Sons of Fëanor & elder kings
-  celegorm: 6.5, maglor: 6.5, caranthir: 6.5, curufin: 6.5, turgon: 6.5,
-  finwe: 6.5, celeborn: 6.5, "durin-the-deathless": 6,
-  isildur: 6, anarion: 6, boromir: 6, faramir: 6, eomer: 6, gimli: 6,
-  "bard-the-bowman": 6, "denethor-ii": 6, imrahil: 6, "ar-pharazon": 6,
-  "tar-minastir": 6,
-  azog: 5.5, "mouth-of-sauron": 5.5, eowyn: 5.5,
-  // Lesser Ents and the long-worm (died to a Man's blade)
-  quickbeam: 5.75, leaflock: 5.75, skinbark: 5.75, scatha: 6.75,
-  // Non-warriors (gentle or gentle-ish spirits, messengers, healers)
-  goldberry: 4.25, thuringwethil: 5.5, uinen: 5.5, salmar: 5.5, ilmare: 6,
-  // Hobbit exceptions: those who actually fought
-  "samwise-gamgee": 4.75, "bandobras-took": 4.75, "bilbo-baggins": 4.75,
-  gollum: 4.75,
+// Per-fighter overrides — the four-band ladder:
+//   Valar 95–100 (species tier 9) · Top Maiar 8.5 (85–94) ·
+//   Peak First Age elves & lesser Maiar 8 (75–84) ·
+//   Third Age elven rulers & peak Men 7.5 (65–74).
+// Everyone below 65 falls back to their species tier, with a few
+// named exceptions (gentle spirits, the fighting hobbits, the
+// lesser Ents) that keep their own standing.
+  // Top Maiar (85–94)
+  "sauron": 8.5, "eonwe": 8.5, "gandalf": 8.5, "gothmog": 8.5, "melian": 8.5,
+  // Peak First Age elves & lesser Maiar (75–84)
+  "feanor": 8, "fingolfin": 8, "luthien": 8, "galadriel": 8, "glorfindel": 8, "durins-bane": 8,
+  "maedhros": 8, "thingol": 8, "gil-galad": 8, "fingon": 8, "celebrimbor": 8, "celeborn": 8,
+  "cirdan": 8, "turgon": 8, "finwe": 8, "finrod-felagund": 8, "finarfin": 8, "beleg": 8,
+  "mablung": 8, "ecthelion": 8, "angrod": 8, "amrod": 8, "amras": 8, "aegnor": 8, "amdir": 8,
+  "oropher": 8, "amroth": 8, "erestor": 8, "earendil": 8, "eol": 8, "olwe": 8, "saruman": 8,
+  "arien": 8, "osse": 8, "tilion": 8, "alatar": 8, "pallando": 8, "radagast": 8, "ilmare": 8,
+  "ungoliant": 8, "ancalagon": 8, "huan": 8, "tom-bombadil": 8, "durin-the-deathless": 8,
+  "beren": 8, "celegorm": 8, "maglor": 8, "caranthir": 8, "curufin": 8,
+  "witch-king-of-angmar": 8,
+  // Third Age elven rulers, peak Men & the great beasts (65–74)
+  "elrond": 7.5, "thranduil": 7.5, "hurin": 7.5, "turin": 7.5, "aragorn": 7.5, "glaurung": 7.5,
+  "smaug": 7.5, "elendil": 7.5, "isildur": 7.5, "anarion": 7.5, "tuor": 7.5, "huor": 7.5,
+  "boromir": 7.5, "eomer": 7.5, "eowyn": 7.5, "azaghal": 7.5, "dain-ironfoot": 7.5,
+  "faramir": 7.5, "imrahil": 7.5, "denethor-ii": 7.5, "ar-pharazon": 7.5, "tar-minastir": 7.5,
+  "tar-aldarion": 7.5, "elros": 7.5, "treebeard": 7.5, "beorn": 7.5,
+  "fire-drake-of-gondolin": 7.5, "scatha": 7.5, "carcharoth": 7.5, "legolas": 7.5, "gimli": 7.5,
+  "bolg": 7.5, "azog": 7.5, "dwalin": 7.5, "quickbeam": 7.5, "angbor": 7.5, "aredhel": 7.5,
+  "balin": 7.5, "barahir": 7.5, "bard-the-bowman": 7.5, "beregond": 7.5, "damrod": 7.5,
+  "deorwine": 7.5, "draugluin": 7.5, "earnur": 7.5, "elfhelm": 7.5, "elwing": 7.5, "eorl": 7.5,
+  "gildor-inglorion": 7.5, "girion": 7.5, "gloin": 7.5, "gorbag": 7.5, "great-goblin": 7.5,
+  "great-huorn": 7.5, "grimbeorn": 7.5, "grishnakh": 7.5, "gwaihir": 7.5, "hador-lorindol": 7.5,
+  "haleth": 7.5, "hama": 7.5, "helm-hammerhand": 7.5, "herumor": 7.5, "landroval": 7.5,
+  "leaflock": 7.5, "mablung-of-ithilien": 7.5, "mauhur": 7.5, "meneldor": 7.5,
+  "mountain-troll-of-gorgoroth": 7.5, "mouth-of-sauron": 7.5, "nazgul": 7.5, "olog-hai": 7.5,
+  "orodreth": 7.5, "salmar": 7.5, "shagrat": 7.5, "shelob": 7.5, "skinbark": 7.5,
+  "tar-ancalime": 7.5, "telchar": 7.5, "theodred": 7.5, "thorin-oakenshield": 7.5,
+  "thorondor": 7.5, "thrain-ii": 7.5, "thror": 7.5, "thuringwethil": 7.5, "ugluk": 7.5,
+  "uinen": 7.5, "watcher-in-the-water": 7.5, "wulf": 7.5,
+  // Named exceptions below the bands — the gentle river-daughter is no
+  // duelist, whatever her kin (the old table had her 4.25 for this reason).
+  "goldberry": 4.25,
+  "bandobras-took": 4.75, "bilbo-baggins": 4.75, "gollum": 4.75, "samwise-gamgee": 4.75,
 };
+
 
 function tierOf(f: Fighter): number {
   return TIER_OVERRIDES[f.slug] ?? SPECIES_TIER[f.species] ?? 5;
