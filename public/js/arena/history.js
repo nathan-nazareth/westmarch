@@ -70,6 +70,6 @@ export function renderRanks() {
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";
-  for (const c of sorted.slice(0, 15)) top.appendChild(row(c));
+  for (const c of sorted.slice(0, 5)) top.appendChild(row(c));
   for (const c of [...sorted].reverse().slice(0, 5)) bottom.appendChild(row(c));
 }
