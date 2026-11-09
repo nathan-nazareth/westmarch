@@ -121,12 +121,12 @@ input.addEventListener("input", () => {
     // …and always, at the bottom of the list, the open door:
     const req = document.createElement("div");
     req.className = "opt request";
-    req.innerHTML = `<span class="sub">Can't find what you want? Request an addition</span><span class="kind">✉️</span>`;
+    req.innerHTML = `<span class="sub">Can't find what you want? Give feedback</span><span class="kind">✉️</span>`;
     req.addEventListener("mousedown", (e) => {
       e.preventDefault();
       input.value = "";
       closeDrop();
-      navigate(`/guide/request?q=${encodeURIComponent(q)}`);
+      navigate(`/guide/request?q=${encodeURIComponent(q)}&type=other`);
     });
     drop.appendChild(req);
   }, 160);
