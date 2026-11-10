@@ -67,3 +67,23 @@ hooks.loadMatchup = (wa, lb) => {
 
 wireSearchBoxes();
 boot();
+
+/* ── Handle famous duel links ────────────────────────────────────── */
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a.famous-link");
+  if (!link) return;
+  
+  e.preventDefault();
+  const params = new URLSearchParams(link.href.split("?")[1]);
+  const pa = params.get("a");
+  const pb = params.get("b");
+  
+  if (pa && store.bySlug.has(pa)) {
+    pick("a", store.bySlug.get(pa), { setInput: true, quiet: true });
+  }
+  if (pb && store.bySlug.has(pb)) {
+    pick("b", store.bySlug.get(pb), { setInput: true, quiet: true });
+  }
+  updateCenter();
+  $("input-a").focus();
+});
