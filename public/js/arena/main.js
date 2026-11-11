@@ -41,7 +41,7 @@ function reset() {
     $(`hint-${side}`).hidden = false;
   }
   updateCenter();
-  history.replaceState(null, "", "/");
+  history.replaceState(null, "", "/arena");
   document.title = "Westmarch · The Arena";
   $("input-a").focus();
 }
@@ -86,4 +86,22 @@ document.addEventListener("click", (e) => {
   }
   updateCenter();
   $("input-a").focus();
+});
+
+/* ── Handle URL params on page load (fixes refresh navigating to guide) ──────── */
+document.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(location.search);
+  const pa = params.get("a");
+  const pb = params.get("b");
+  
+  if (pa || pb) {
+    if (pa && store.bySlug.has(pa)) {
+      pick("a", store.bySlug.get(pa), { setInput: true, quiet: true });
+    }
+    if (pb && store.bySlug.has(pb) && pb !== pa) {
+      pick("b", store.bySlug.get(pb), { setInput: true, quiet: true });
+    }
+    updateCenter();
+    $("input-a").focus();
+  }
 });

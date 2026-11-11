@@ -164,3 +164,12 @@ document.addEventListener("keydown", (e) => {
 // ── Start ─────────────────────────────────────────────────────────────────
 route();
 paintToggle();
+/* ── Redirect arena URL params from guide page ────────────────────────────── */
+if (location.pathname === "/" || location.pathname === "/index.html") {
+  const params = new URLSearchParams(location.search);
+  if (params.get("a") || params.get("b")) {
+    const arenaPath = "/arena?" + params.toString();
+    location.replace(arenaPath);
+    return;
+  }
+}
