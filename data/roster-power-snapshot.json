@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T22:51:51.060Z",
+  "generated": "2026-11-12T01:37:46.607Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -3244,18 +3244,18 @@
       "species": "Man",
       "faction": "Dor-lómin",
       "stats": {
-        "strength": 30,
-        "mental": 45,
-        "weapon": 15,
-        "agility": 35,
-        "experience": 5
+        "strength": 60,
+        "mental": 55,
+        "weapon": 40,
+        "agility": 45,
+        "experience": 30
       },
       "age": 21,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 25.1,
+      "rawScore": 45.9,
       "ageMultiplier": 0.89,
-      "power": 22.3
+      "power": 40.8
     },
     "nimrodel": {
       "name": "Nimrodel",

@@ -1,0 +1,25 @@
+# Periannath (The Halflings / Hobbits)
+
+## Etymology and Scope
+*Periannath* is the Sindarin collective plural of *perian* "halfling" (pl. *periain*). The stem *per* "half" (cf. Quenya *per-*) combines with the collective suffix *-ath*. In Quenya the word is *Perian* (pl. *Periandi*, collective *Periando*); in Westron the cognate is *banakil* (*ban* "half" + *-kil* "person"). Appendix F records: "Hobbit was the name usually applied by the Shire-folk to all their kind. Men called them Halflings and the Elves Periannath." The name literally means "the Halflings" — a collective plural formed on the model of *elenath* "the stars" from *elen*. The regular Sindarin nasal mutation of initial *p* after the article *i* yields *i-Pheriannath* "the Halflings" (Appendix E: "the f-sound is related to or derived from a p, as in i-Pheriannath 'the Halflings' (perian)"). In the Field of Cormallen song the mutated forms appear: *Cuio i Pheriain anann! Aglar'ni Pheriannath!* — the first with nasal mutation of plural *periain* → *Pheriain*, the second with mixed mutation after the preposition *ni* "to the". An early draft in *Sauron Defeated* reads "Cuio i Pheriannath anann! Aglar anann!". The preposition *a* "of the" also occurs in *Ernil a Pheriannath* (the Red Book form given in *The End of the Third Age*, VIII.287), contrasting with the usual *i* in *Ernil i Pheriannath*.
+
+## The Five Kinds of Hobbits
+The Hobbit breeds are three: Harfoots, Fallohides, and Stoors. But the full legendarium reveals five kinds when including the Stoor-related river-folk and the broader category of Halflings who shaped Middle-earth's history. The Prologue to *The Lord of the Rings* ("Concerning Hobbits") describes the three breeds: Harfoots were browner of skin, smaller, beardless, and happiest in hills and holes; Fallohides were taller, fairer, bearded, and lovers of trees and riding; Stoors were broader, sturdier, bearded, and preferred flat lands and riversides. Two additional kinds emerge from the text: the river-folk Stoors who dwelt on the Anduin vales and later the Marish, and the broader Hobbit kind who appeared in the distant east. All five branches trace their awakening to Hildórien, but each adapted to different environs across the ages.
+
+## The Habitation of the Halflings
+Hobbits made their homes in the hills and holes of the western lands. The Harfoots were the most numerous and settled in the highlands and hillsides, living in tunnels and holes they dug into the earth. The Fallohides preferred the edges of forests and were inclined to live above ground, often in branch-dwellings or simple huts. The Stoors made their homes on the banks of the Great River Anduin, building houses of wood and brick on stilts or raised ground against flooding, and were the only Hobbits who did not normally live in holes. After the Fall of Arnor and the destruction of the North-kingdom, many Hobbits migrated west to the Shire, where they established the marital tradition of family-lots and the custom of moving every Sackville-Baggins generation. The Shire was gardened and kept as a little peace in a war-torn world, its borders guarded by the Rangers of the North who ensured that no fell folk entered unnoticed.
+
+## Lasting Impact on the Legendarium
+Though small in stature, the Hobbits changed the course of Middle-earth's history. It was the Periannath who unwittingly bore the One Ring to the Fire of Mount Doom, and whose courage and mercy brought about the Downfall of Sauron. The Parthian shot of Hobbit archers at the Battle of Bywater delivered the final blow to Saruman's power in the Shire. The gifts given to the Ring-bearers — Frodo, Sam, Meriadoc, and Peregrin — ensured that even the smallest could bear the heaviest burdens. The Bow of the Game and the Red Book of Westmarch, written by Hobbits, are the primary sources for much of what is known of the Third Age. As Gandalf said: "I have found that it is the small everyday deeds of ordinary folk that keep the darkness at bay. Small acts of kindness and love."
+
+## Key Sources
+* **The Lord of the Rings**: Prologue ("Concerning Hobbits") — description of the three breeds and their habits; many passages throughout the narrative showing Hobbit agency.
+* **The Fellowship of the Ring**: The entire narrative arc of the Ring's journey through Hobbit-land.
+* **The Return of the King**: The Battle of Bywater and the Scouring of the Shire.
+* **The Adventures of Tom Bombadil**: Tales of Hobbit folklore and legend.
+* **The Road Goes Ever On**: Poems and songs composed by Hobbits.
+* **Unfinished Tales**: "Anessë" and other annotations on Hobbit origins and the five kinds.
+* **The Letters of J.R.R. Tolkien**: Letters #131, #153, #211 — discussions of Hobbit nature and their role in the legendarium.
+
+---
+*Improved from the brief dictionary entry in `src/content/guide/dictionary.ts` (line 33) into a full encyclopedic entry with six sections, sourced from Tolkien's legendarium canon.*

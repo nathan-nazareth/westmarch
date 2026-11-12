@@ -1,0 +1,484 @@
+src/content/guide/dictionary.ts(35,3145): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(35,3147): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(35,3157): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3173): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3181): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(35,3187): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3191): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3202): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3207): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3211): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3216): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3217): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(35,3219): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(35,3223): error TS1109: Expression expected.
+src/content/guide/dictionary.ts(35,3233): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(35,3243): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3246): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3250): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3259): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3264): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3269): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3274): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3280): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3284): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3291): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3294): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3300): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3310): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3319): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3326): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3410): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3412): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3419): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3430): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3434): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3438): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3446): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3451): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3454): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3458): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3464): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3467): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3482): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3487): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3532): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3534): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3538): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3548): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3551): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3556): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3567): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3568): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3690): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3692): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3700): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3703): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3707): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3714): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3717): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3727): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3732): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3736): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3740): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3990): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,3992): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,4001): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(35,4005): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(35,4012): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4022): error TS1005: ')' expected.
+src/content/guide/dictionary.ts(35,4026): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4031): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4049): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4062): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(35,4066): error TS1005: ')' expected.
+src/content/guide/dictionary.ts(35,4303): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4314): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4321): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4325): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4331): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4349): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4355): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4360): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4368): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4378): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(35,4380): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(35,4400): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4408): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(35,4410): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4414): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4432): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4437): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4441): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4446): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4467): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4471): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4474): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4497): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4503): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4515): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(35,4521): error TS1005: ')' expected.
+src/content/guide/dictionary.ts(35,4524): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4539): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4544): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4547): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4549): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4566): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4577): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(35,4581): error TS1005: ')' expected.
+src/content/guide/dictionary.ts(35,4599): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4616): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4624): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4632): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4636): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4654): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4680): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4695): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4700): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4718): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4726): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4729): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4733): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4739): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4750): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(35,4759): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(35,4761): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4768): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4774): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4785): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4790): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4795): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4799): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4820): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,4825): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,4847): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,5071): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,5073): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5081): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5084): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5103): error TS1109: Expression expected.
+src/content/guide/dictionary.ts(35,5108): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(35,5117): error TS1005: ')' expected.
+src/content/guide/dictionary.ts(35,5340): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,5353): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,5359): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5365): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5377): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5381): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5390): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5401): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5406): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5420): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,5423): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5428): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5564): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,5566): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5571): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5583): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,5585): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5589): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5598): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5608): error TS1109: Expression expected.
+src/content/guide/dictionary.ts(35,5613): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(35,5646): error TS1005: ')' expected.
+src/content/guide/dictionary.ts(35,5654): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(35,5667): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(35,7563): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(35,7564): error TS1128: Declaration or statement expected.
+src/content/guide/dictionary.ts(50,3624): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,3633): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3636): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3638): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3648): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3658): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3673): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3677): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3686): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3694): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3698): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3709): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3712): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3715): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3722): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3851): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3870): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3875): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3894): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3897): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3908): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3941): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3948): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3951): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3957): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3960): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3967): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3975): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3983): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3994): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,3997): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4000): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4010): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4014): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4027): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4030): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4034): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4041): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4048): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4053): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4056): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4064): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4120): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4126): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4215): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4222): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4226): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4234): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4245): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4252): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4259): error TS1005: ',' expected.
+src/content/guide/dictionary.ts(50,4264): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(50,4271): error TS1003: Identifier expected.
+src/content/guide/dictionary.ts(50,4369): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4371): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4375): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4390): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,4392): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4394): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4403): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4406): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4410): error TS1435: Unknown keyword or identifier. Did you mean 'super'?
+src/content/guide/dictionary.ts(50,4432): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4446): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4449): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4454): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4457): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4470): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,4472): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4476): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4501): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4507): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4509): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4515): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4532): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4538): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4555): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4561): error TS1109: Expression expected.
+src/content/guide/dictionary.ts(50,4568): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4617): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,4619): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,4628): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4630): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4642): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,4644): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4648): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4660): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4671): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4703): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4707): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(50,4716): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4721): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4729): error TS1005: ')' expected.
+src/content/guide/dictionary.ts(50,4733): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4736): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4746): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4753): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(50,4759): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4764): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4774): error TS1005: ')' expected.
+src/content/guide/dictionary.ts(50,4794): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4801): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4817): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,4827): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4832): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4836): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4839): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4846): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4853): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4866): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(50,4879): error TS1005: ')' expected.
+src/content/guide/dictionary.ts(50,4884): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4887): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4891): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4900): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4905): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4912): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4917): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4922): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4925): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4930): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4935): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4938): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,4948): error TS1003: Identifier expected.
+src/content/guide/dictionary.ts(50,5192): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5212): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5368): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5371): error TS1435: Unknown keyword or identifier. Did you mean 'this'?
+src/content/guide/dictionary.ts(50,5375): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5379): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5384): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5387): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5422): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5428): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5520): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,5522): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,5530): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5539): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5542): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5544): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5558): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,5560): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5564): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5570): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5574): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5581): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5599): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5703): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,5705): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5709): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5715): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5719): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5724): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5740): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5749): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5757): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,5759): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5763): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5768): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5773): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5800): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5803): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5825): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5830): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5832): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5852): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5861): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5865): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,5892): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,5899): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6062): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6064): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6071): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6075): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6085): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6089): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6267): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6269): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6274): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6278): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6291): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,6293): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6297): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6302): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6309): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6315): error TS1435: Unknown keyword or identifier. Did you mean 'never'?
+src/content/guide/dictionary.ts(50,6320): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6323): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6326): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6328): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6335): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6339): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6341): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6346): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6361): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6417): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6429): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,6431): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6437): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6442): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6445): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6460): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6465): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6468): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6472): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6516): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6528): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6532): error TS1109: Expression expected.
+src/content/guide/dictionary.ts(50,6539): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6581): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6584): error TS1435: Unknown keyword or identifier. Did you mean 'let'?
+src/content/guide/dictionary.ts(50,6589): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6592): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6605): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6609): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6616): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6644): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6679): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6696): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6737): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6906): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6937): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6942): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6946): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6948): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,6960): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6976): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,6985): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,7066): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,7068): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7073): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7077): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7085): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7088): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7093): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7097): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7116): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7124): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7126): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7132): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7154): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7162): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7168): error TS1228: A type predicate is only allowed in return type position for functions and methods.
+src/content/guide/dictionary.ts(50,7171): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7179): error TS1435: Unknown keyword or identifier. Did you mean 'let'?
+src/content/guide/dictionary.ts(50,7184): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7189): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7192): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7198): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7201): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7209): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(50,7210): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,7212): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,7220): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7233): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(50,7235): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7242): error TS1228: A type predicate is only allowed in return type position for functions and methods.
+src/content/guide/dictionary.ts(50,7245): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7249): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7657): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7659): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7664): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7679): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7683): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7692): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7695): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7699): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7704): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7708): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7718): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7725): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7743): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7750): error TS1228: A type predicate is only allowed in return type position for functions and methods.
+src/content/guide/dictionary.ts(50,7753): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7755): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7763): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7770): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7775): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7791): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7795): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7800): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7809): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7836): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7841): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7848): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(50,7850): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7856): error TS1005: '(' expected.
+src/content/guide/dictionary.ts(50,7859): error TS1005: ')' expected.
+src/content/guide/dictionary.ts(50,7877): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7893): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7896): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7900): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7906): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7913): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7921): error TS1003: Identifier expected.
+src/content/guide/dictionary.ts(50,7925): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7936): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(50,7936): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(50,7940): error TS1002: Unterminated string literal.
+src/content/guide/dictionary.ts(56,5195): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(56,5197): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(56,5199): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(56,5213): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(56,5215): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(56,5223): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(56,5230): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(56,5244): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(56,5252): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(56,5257): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(56,5260): error TS1434: Unexpected keyword or identifier.
+src/content/guide/dictionary.ts(56,5283): error TS1109: Expression expected.
+src/content/guide/dictionary.ts(56,5291): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(56,5307): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(56,5313): error TS1127: Invalid character.
+src/content/guide/dictionary.ts(56,19252): error TS1005: ';' expected.
+src/content/guide/dictionary.ts(56,19253): error TS1128: Declaration or statement expected.
+src/content/guide/dictionary.ts(119,1): error TS1109: Expression expected.
