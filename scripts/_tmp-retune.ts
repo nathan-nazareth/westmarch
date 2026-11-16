@@ -78,7 +78,7 @@ for (const s of BAND.B) target.set(s, bySlug.get(s)!.power); // unchanged
 /* ── Constraint repair ───────────────────────────────────────────────────── */
 const edges: [string, string][] = [];
 const pairs: [string, string][] = [];
-for (const [a, b, kind] of LORE_CHECKS as [string, string, string][]) {
+for (const [a, b, kind] of LORE_CHECKS) {
   if (kind === ">") edges.push([a, b]);
   else pairs.push([a, b]);
 }

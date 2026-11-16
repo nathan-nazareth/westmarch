@@ -107,18 +107,18 @@ const go = async (path, expectTitle) => {
   while (Date.now() < deadline) {
     await sleep(150);
     const t = await ev("document.title");
+    const len = await ev("(document.getElementById('content')?.innerText.length) ?? 0");
     if (expectTitle) {
-      if (t === expectTitle) {
-        // The page has rendered; give the last paint a moment to land.
+      // The title can land before the page's data does — the guide home keeps
+      // its static title, and the glossary and dictionary set theirs before
+      // their fetch — so wait for the content to actually render as well.
+      if (t === expectTitle && len > 80) {
         await sleep(200);
         return t;
       }
-    } else {
-      const len = await ev("(document.getElementById('content')?.innerText.length) ?? 0");
-      if (len > 80) {
-        await sleep(200);
-        return t;
-      }
+    } else if (len > 80) {
+      await sleep(200);
+      return t;
     }
   }
   return await ev("document.title");

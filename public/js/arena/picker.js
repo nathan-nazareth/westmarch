@@ -53,7 +53,7 @@ export function syncUrl() {
   if (state.a) p.set("a", state.a.slug);
   if (state.b) p.set("b", state.b.slug);
   const q = p.toString();
-  history.replaceState(null, "", q ? `/?${q}` : "/");
+  history.replaceState(null, "", q ? `/arena?${q}` : "/arena");
   document.title = state.a && state.b
     ? `${state.a.name} vs ${state.b.name} — Westmarch`
     : "Westmarch · The Arena";

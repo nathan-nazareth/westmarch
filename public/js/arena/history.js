@@ -66,7 +66,7 @@ export function renderRanks() {
   const sorted = [...store.roster.characters].sort((a, b) => b.power - a.power);
   const row = (c) => {
     const li = document.createElement("li");
-    li.innerHTML = `<a href="/?a=${c.slug}">${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
+    li.innerHTML = `<a href="/arena?a=${c.slug}">${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";

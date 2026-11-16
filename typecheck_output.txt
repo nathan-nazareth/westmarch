@@ -1,4 +1,0 @@
-$ tsc --noEmit
-scripts/_tmp-retune.ts(81,28): error TS2352: Conversion of type 'LoreCheck[]' to type '[string, string, string][]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
-  Type 'LoreCheck' is not comparable to type '[string, string, string]'.
-    Source has 4 element(s) but target allows only 3.

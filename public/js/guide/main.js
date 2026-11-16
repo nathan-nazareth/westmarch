@@ -1,21 +1,6 @@
 // ── The router, the header search, and the app entry point ────────────────
 // The guide is a single-page app: every /guide path renders into the same
 // shell, and links inside the book are intercepted rather than reloaded.
-// 
-// ✅ Fix: arena URL params (?a=...&b=...) are redirected to the arena immediately,
-//       so that visiting ?a=vana&b=sauron from the address bar lands on the arena.
-
-const arenaURLParamsRedirect = () => {
-  const params = new URLSearchParams(location.search);
-  if (params.get("a") || params.get("b")) {
-    location.replace("/arena?" + params.toString());
-    return true;
-  }
-  return false;
-};
-
-// ✅ End fix
-
 import { $, esc, getJson, paintToggle } from "./core.js";
 import { renderHome } from "./home.js";
 import { renderCharacter, renderPlace, renderArticle } from "./pages.js";
@@ -23,6 +8,19 @@ import { renderGlossary } from "./glossary.js";
 import { renderVerse } from "./verse.js";
 import { renderDictionary } from "./dictionary.js";
 import { renderRequest } from "./request.js";
+
+// A shared duel link (?a=…&b=…) belongs to the arena, not the book. Older
+// links point at the front door, so a guide that is handed one hands it on.
+function redirectArenaParams() {
+  const params = new URLSearchParams(location.search);
+  const a = params.get("a"), b = params.get("b");
+  if (!a && !b) return false;
+  const q = new URLSearchParams();
+  if (a) q.set("a", a);
+  if (b) q.set("b", b);
+  location.replace(`/arena?${q.toString()}`);
+  return true;
+}
 
 /** Go to a path inside the book, without a page load. */
 function navigate(href) {
@@ -32,8 +30,7 @@ function navigate(href) {
 }
 
 function route() {
-  // ✅ Redirect arena URL params to the arena before rendering the guide home
-  if (arenaURLParamsRedirect()) return;
+  if (redirectArenaParams()) return;
   const p = location.pathname;
   if (p === "/guide" || p === "/guide/") return renderHome(navigate);
   if (p === "/guide/glossary" || p === "/guide/glossary/")
@@ -73,6 +70,7 @@ document.body.addEventListener("click", (e) => {
   e.preventDefault();
   navigate(href);
 });
+window.addEventListener("popstate", route);
 
 // The header search form must never submit — it searches as you type.
 document.getElementById("search-form")?.addEventListener("submit", (e) => e.preventDefault());
@@ -94,3 +92,89 @@ function closeDrop() { drop.innerHTML = ""; highlight = -1; }
 input.addEventListener("input", () => {
   const q = input.value.trim();
   const t = ++token;
+  highlight = -1;
+  if (!q) { closeDrop(); return; }
+  setTimeout(async () => {
+    if (token !== t) return;
+    const res = await getJson(`/api/guide/search?q=${encodeURIComponent(q)}`);
+    if (token !== t || !Array.isArray(res)) return;
+    closeDrop();
+    if (!res.length) {
+      const div = document.createElement("div");
+      div.className = "opt none";
+      div.innerHTML = `<span class="sub">no such name in the book</span>`;
+      drop.appendChild(div);
+    }
+    for (const r of res) {
+      const div = document.createElement("div");
+      div.className = "opt";
+      const kindLabel = ({ character: "person", place: "place", article: "article", dictionary: "word" })[r.kind] || "page";
+      div.innerHTML = `<span>${esc(r.name)} <span class="sub">${esc(r.sub || "")}</span></span><span class="kind">${kindLabel}</span>`;
+      div.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        input.value = "";
+        closeDrop();
+        const href = r.kind === "dictionary"
+          ? `/guide/dictionary?q=${encodeURIComponent(r.name)}`
+          : `/guide/${r.kind}/${r.slug}`;
+        navigate(href);
+      });
+      drop.appendChild(div);
+    }
+    // …then the full index, for anything the short list missed.
+    const all = document.createElement("div");
+    all.className = "opt request";
+    all.innerHTML = `<span class="sub">See all ${res.length + 1}+ matches in the glossary</span><span class="kind">📖</span>`;
+    all.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      input.value = "";
+      closeDrop();
+      navigate(`/guide/glossary?q=${encodeURIComponent(q)}`);
+    });
+    drop.appendChild(all);
+    // …and always, at the bottom of the list, the open door:
+    const req = document.createElement("div");
+    req.className = "opt request";
+    req.innerHTML = `<span class="sub">Can't find what you want? Give feedback</span><span class="kind">✉️</span>`;
+    req.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      input.value = "";
+      closeDrop();
+      navigate(`/guide/request?q=${encodeURIComponent(q)}&type=other`);
+    });
+    drop.appendChild(req);
+  }, 160);
+});
+input.addEventListener("keydown", (e) => {
+  const list = opts();
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (!list.length) return;
+    e.preventDefault();
+    highlight = e.key === "ArrowDown"
+      ? (highlight + 1) % list.length
+      : (highlight - 1 + list.length) % list.length;
+    paintHighlight();
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    pickOpt(list[highlight] || list[0]);
+  } else if (e.key === "Escape") {
+    input.value = "";
+    closeDrop();
+    input.blur();
+  }
+});
+input.addEventListener("blur", () => setTimeout(() => closeDrop(), 150));
+
+// "/" focuses the search from anywhere.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  e.preventDefault();
+  input.focus();
+  input.select();
+});
+
+// ── Start ─────────────────────────────────────────────────────────────────
+route();
+paintToggle();

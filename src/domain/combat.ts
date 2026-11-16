@@ -17,11 +17,11 @@ export interface Stats {
 // you bring matters most, raw strength is second, veteran cunning close
 // behind, will and lore next, speed last (it only keeps you alive).
 export const WEIGHTS = {
-  weapon: 0.20,
-  strength: 0.22,
-  experience: 0.18,
-  mental: 0.17,
-  agility: 0.14,
+  weapon: 0.24,
+  strength: 0.21,
+  experience: 0.20,
+  mental: 0.19,
+  agility: 0.16,
 };
 
 /** Effect of age on combat power, 0..1 — see species.ts for the lore. */
