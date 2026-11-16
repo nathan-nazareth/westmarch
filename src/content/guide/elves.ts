@@ -154,9 +154,8 @@ export const ELVES: Record<string, [string, string, string]> = {
     "The first Elf Frodo ever meets properly — a wandering lord whose company lights the Road and sings away a Black Rider's evening. 'A star rests on the bearer.'",
     "His wandering companies kept the roads of Eriador through the last years of the Third Age. He met Frodo on the eve of everything, gave him word, song and warning, and passed on \u2014 over sea in time, like all his people, his own particular ending untold."],
   "erestor": ["l",
-    "Elrond's chief counsellor, at the table when the fate of the Ring was decided. In the Council of Elrond he speaks for the household — questioning whether Tom Bombadil could be trusted with the Ring ('It seems that he has a power even over the Ring'), and pressing the two courses Glorfindel named: to hide it for ever, or to unmake it. He names the path of despair: 'What strength have we for the finding of the Fire in which it was made?',
-    "He rode with the household of Rivendell to Minas Tirith on the Eve of Midsummer, beside Glorfindel and the sons of Elrond. He sailed West with them when the last ships left the Grey Havens."
-  ],
+    "Elrond's chief counsellor, at the table when the fate of the Ring was decided.",
+    "He counselled against the impossible march to Mordor, and was overruled by the young, the brave, and fate. He sailed West with Elrond's household when the last ships left."],
   "amdir": ["s",
     "The king of Lórien before its golden age, who fell with two-thirds of his army on the plain of Dagorlad fighting Sauron.",
     "Called Malgalad in some tellings, he led L\u00f3rien's host to the Last Alliance beside Oropher's Silvan folk, both eager and both unadvised in the ways of Sauron's war. The marshland trapped their charge; Amd\u00edr fell with the greater part of his people where the Dead Marshes now spread, and the candles of the dead light his grave-ground."],
