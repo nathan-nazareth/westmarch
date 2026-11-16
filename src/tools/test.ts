@@ -326,7 +326,7 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
 }
 
 // 12. Commit-style validator
-import { validateSubject, countErrors } from "../domain/commit-style.js";
+import { validateSubject, countErrors } from "../domain/commit-style.ts";
 
 const good = [
   "lore: Glorfindel vs Witch-king — books settle it at Fornost TA 1974",
