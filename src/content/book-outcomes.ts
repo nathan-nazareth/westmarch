@@ -165,6 +165,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "No blade had ever touched her before. Sting and the Phial drove her off into the outer dark.",
     src: "l", kind: "override",
   },
+  "frodo-baggins|shelob": {
+    winner: "shelob",
+    how: "Shelob came behind him and with one swift stroke stung him in the neck; he lay pale and did not move. Sam's Phial drove her off into the outer dark.",
+    src: "l", kind: "winner",
+  },
   "deagol|gollum": {
     winner: "gollum",
     how: "Murder on the bank of the Anduin: Déagol found the Ring in the silt, and Sméagol wanted it. That was the beginning of all of it.",
