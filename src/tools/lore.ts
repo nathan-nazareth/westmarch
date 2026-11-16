@@ -4,7 +4,7 @@
 // watchdog so both always test the exact same canon.
 import { Database } from "bun:sqlite";
 import { join } from "node:path";
-import { LORE_CHECKS } from "../content/lore-checks.js";
+import { LORE_CHECKS } from "../content/lore-checks.ts";
 
 const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"), { readonly: true });
 // The arena server writes fight rows continuously; a read-only handle would

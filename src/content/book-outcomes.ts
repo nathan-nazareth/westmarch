@@ -13,7 +13,7 @@
 //
 // Books only. src: h = The Hobbit, l = The Lord of the Rings, s = The
 // Silmarillion (with Unfinished Tales and Akallabêth where relevant).
-import { LORE_CHECKS } from "./lore-checks.js";
+import { LORE_CHECKS } from "../content/lore-checks.ts";
 
 export type OutcomeKind = "winner" | "override";
 
