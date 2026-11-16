@@ -242,9 +242,5 @@ export async function seedDatabase() {
 // `bun run seed` rebuilds the database from scratch.
 if (import.meta.main) {
   await seedDatabase();
-  // Keep the portrait manifest in sync with the freshly-seeded roster.
-  const { spawnSync } = await import("node:child_process");
-  const r = spawnSync("node", ["scripts/gen-manifest.mjs"], { stdio: "inherit", cwd: import.meta.dir + "/../.." });
-  if (r.status !== 0) throw new Error(`gen-manifest failed (exit ${r.status})`);
   console.log("\nDone. Start the server with: bun start");
 }
