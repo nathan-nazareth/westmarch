@@ -38,22 +38,22 @@ export const HOBBITS_DWARVES: Record<string, [string, string, string]> = {
     "The Gaffer — Sam's father, gardener of Bag End, and a barstool philosopher of the old school.",
     "He taught Sam the growing of things and the minding of one's own business, and watched Bag End pass from Bilbo to Frodo to ruffians \u2014 and get it all back. He lived just long enough to see his son the Mayor and the trees come again; the old root-cuttings and the Gaffer's sayings outlasted the war."],
   "fatty-bolger": ["l",
-    "Fatty — the hobbit who stays behind to decoy the Black Riders, is terrified of the Old Forest, and endures a stint in the Lockholes for the resistance anyway.",
-    "He held the house at Crickhollow with a horn-call plan that fooled the Nine for a night. In the Scouring he was seized by ruffians and starved in the Lockholes for the resistance's work; the hobbits pulled him out in the rising, thinner than anyone had ever seen Fatty, and alive."],
+    "Fredegar 'Fatty' Bolger — Frodo's friend from Budgeford who stayed behind at Crickhollow to decoy the Black Riders, led a rebel band in the Brockenbores, and was starved in the Lockholes until he was 'Fatty no longer'.",
+    "He was one of Frodo's special friends who came to help with the packing at Bag End, though his family came from the Bolgers of Budgeford and he was more afraid of the Old Forest — 'the old bogey-stories Fatty's nurses used to tell him' — than of anything else. At Crickhollow he held the house with a horn-call plan that fooled the Nine for a night, and when the ruffians smoked out the rebels he led from their hidings in the Brockenbores by the hills of Scary, he was taken and starved in the Lockholes. Frodo and his companions found him there, 'Fatty no longer', too weak to walk; Pippin carried him out, whispering, 'Not little Pippin! What's your size in hats now?' He opened an eye and tried gallantly to smile."],
   "rosie-cotton": ["l",
     "The barmaid Sam has been shy about for years, marries after the Quest, and raises the new generation of the Shire with. Sam's reward, in a way.",
     "She wed Sam in TA 3020 and ruled the kitchen of Bag End for sixty-one years and thirteen children; half the gardens of the Shire grew from her table-talk. She died on Mid-year's Day in the year 61 of the Fourth Age, and Sam followed her over Sea when the year was out."],
 
   "old-noakes": ["l",
-    "The Bywater gossip at the Ivy Bush, with a settled opinion on every Baggins and a theory about Drogo's boat that nobody cared to improve upon.",
-    "He it was who asked after 'this Frodo that lives with him' and who settled the drowning of the Bagginses with a single sentence — 'it was Drogo's weight as sunk the boat' — while the Gaffer told him not to go talking of causes, and Sandyman had his own version ready. The Red Book gives Old Noakes two speeches at the Ivy Bush and no more; the rest of Bywater's opinion of him is lost with the Shire itself."],
+    "Old Noakes — the Bywater gossip at the Ivy Bush who settled the drowning of Drogo Baggins with a single sentence: 'it was Drogo's weight as sunk the boat'.",
+    "He asked after 'this Frodo that lives with him' and pronounced on the Bagginses' drowning while the Gaffer told him not to go talking of causes, and Ted Sandyman had his own version ready. The Red Book gives Old Noakes two speeches at the Ivy Bush and no more; the rest of Bywater's opinion of him is lost with the Shire itself. His settled opinion on every Baggins made him the voice of the Ivy Bush, the inn where the Shire's news was weighed and found wanting."],
 
   "will-whitfoot": ["l",
     "Mayor of Michel Delving and the fattest hobbit in the Westfarthing — the first of the Shire-folk the Chief's Men dragged off to the Lockholes.",
     "He had been buried in chalk when the Town Hole's roof came down, and came out like a floured dumpling. When the ruffians came he was the first they took, and he stayed in the Lockholes longer than any — though, by the Chief's men's own reckoning, they treated him less harshly than some. He needed a great deal of feeding up before he could look the part of Mayor again, so Frodo served as his Deputy and cut the Shirriffs down to their proper functions and numbers; when old Will was fit again he had another seven years of presiding at banquets."],
   "ted-sandyman": ["l",
-    "The miller's son of Hobbiton, who told Sam in the Green Dragon that there was only one dragon in Bywater and that was Green — and who later cleaned wheels for the Boss in his father's mill.",
-    "It was he who jeered at Sam's talk of Elves and was not done jeering: 'Garn!' he said, when Sam came to settle the Shire's accounts, 'You can't touch me. I'm a friend o' the Boss's.' The mill was Pimple's by then, rebuilt bigger by dirty-looking Men, and Ted was pleased with that. The Red Book does not say what became of him in the Scouring."],
+    "Ted Sandyman — the miller's son of Hobbiton who told Sam in the Green Dragon that the only dragon in Bywater was Green, and who later cleaned wheels for the Boss in his father's rebuilt mill.",
+    "He jeered at Sam's talk of Elves — 'Garn!' — and when Sam came to settle the Shire's accounts, Ted sneered, 'You can't touch me. I'm a friend o' the Boss's.' The mill was Pimple's by then, rebuilt bigger by dirty-looking Men, and Ted was pleased with that. The Red Book does not say what became of him in the Scouring. At the Ivy Bush he had his own version of Drogo's boat ready when Old Noakes pronounced on it, and the Gaffer told him not to go talking of causes."],
 
   // ── Dwarves ──
   "durin-the-deathless": ["s",
