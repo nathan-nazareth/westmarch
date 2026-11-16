@@ -33,6 +33,7 @@ export const pack: Pack = {
     ["lithlad", "Lithlad (Ash-plain)", "plain", "l,s", "The arid plain south of the Ered Lithui in eastern Mordor, where the slave-camps of Sauron's armies lay."],
     ["lossarnach", "Lossarnach", "region", "l", "The Flower-vales of Gondor, southwest of Minas Tirith, famous for its flowers, fruit, and the White Tree's scion."],
     ["nurn", "Nurn (Núrn)", "region", "l,s", "The fertile southern region of Mordor around the Sea of Núrnen, worked by slaves to feed Sauron's armies."],
+    ["saurons-road", "Sauron's Road", "road", "l", "The road out of Barad-dûr's western gate to the Sammath Naur: an iron bridge over an abyss, a league between two smoking chasms, a sloping causeway onto Orodruin's eastern side, and a girdling road around the cone to the dark door of the Chambers of Fire. The orcs kept it mended whatever the Mountain's fires did to it."],
     ["orthanc", "Orthanc", "tower", "l,s", "The unbreakable black tower of four horns in the centre of Isengard, made by the Dúnedain, where Saruman dwelt."],
     ["pelargir", "Pelargir", "city", "l", "The great southern port of Gondor on the Anduin, ancient haven of the Faithful, where Aragorn captured the Corsair fleet."],
     ["pelennor-fields", "Pelennor Fields", "plain", "l", "The walled farmland surrounding Minas Tirith, site of the Battle of the Pelennor Fields."],
@@ -53,7 +54,7 @@ export const pack: Pack = {
     ],
     "Mordor": [
       "mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes",
-      "ered-lithui", "gorgoroth", "lithlad", "nurn", "udun"
+      "ered-lithui", "gorgoroth", "lithlad", "nurn", "udun", "saurons-road"
     ]
   },
   placeDeep: {
@@ -79,6 +80,7 @@ export const pack: Pack = {
     "lithlad": "The Ash-plain is empty; the slave-camps are gone, the Ered Lithui cast long shadows, and no whip cracks in the wind.",
     "lossarnach": "The Flower-vales bloom; the White Tree's scion grows, the fruit is sweet, and the people of Gondor love this land.",
     "nurn": "The slaves are free; the Sea of Núrnen is theirs, the fields feed their own folk, and Sauron's yoke is broken forever.",
+    "saurons-road": "The road's master fell when the Ring was unmade. The eastern side of the cone was riven open and a huge fiery vomit rolled down it, taking the road that girdled the Mountain with it. Barad-dûr's western gate stood open on nothing. The books do not say whether the iron bridge over the abyss survives; no road runs to the Sammath Naur now.",
     "orthanc": "The tower stands unbroken; the Ents made it a garden, the Palantír is recovered, and the crebain are gone.",
     "pelargir": "The great port is Gondor's again; the Corsairs are broken, the fleet of the King sails, and the Anduin flows to the Sea.",
     "pelennor-fields": "The Mounds of Mundburg stand; the fallen are honoured, the walls are rebuilt, and the grass grows over the battle.",
@@ -109,6 +111,7 @@ export const pack: Pack = {
     "lithlad": ["Ash-plain"],
     "lossarnach": ["Flower-vales"],
     "nurn": ["Núrn", "Sea of Núrnen"],
+    "saurons-road": [],
     "orthanc": [],
     "pelargir": [],
     "pelennor-fields": ["Pelennor Fields", "Mounds of Mundburg"],
