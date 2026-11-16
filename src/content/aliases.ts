@@ -62,7 +62,7 @@ const BASE_ALIASES: Record<string, string> = {
   // the books' own forms are kept ("Witch-king", "Ringwraith",
   // "Lieutenant of Barad-dûr"), and titles the roster already holds are left
   // to the roster, so no name is listed twice.
-  "witch-king-of-angmar": "witch-king,lord of the nine,the black captain,angmar,king of angmar,the witch king",
+  "witch-king-of-angmar": "Witch-king,Lord of the Nazgûl,the black captain,Angmar,King of Angmar",
   "nazgul": "one of the nine,the nine,wraith,faceless one",
   "mouth-of-sauron": "the mouth of sauron,mouth,herald of sauron,ambassador of mordor",
   "king-of-the-dead": "dead king,dead king of dunharrow,ghost king,army of the dead",
