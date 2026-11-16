@@ -160,7 +160,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "celegorm|dior-eluchil": {
-    note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. The chronicle scores the eldest son of Fëanor the stronger; the book gives the sword to Dior.",
+    note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. (Vigour corrected — Dior is mortal, not a near-immortal Elven youth.)",
     src: "s",
   },
   "celebrimbor|sauron": {

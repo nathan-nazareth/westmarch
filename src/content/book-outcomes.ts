@@ -215,7 +215,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "celegorm|dior-eluchil": {
     winner: "dior-eluchil",
     how: "In the Second Kinslaying Dior slew Celegorm with his own hand; Curufin and Caranthir also fell, and the kingdom of Doriath was destroyed.",
-    src: "s", kind: "override",
+    src: "s", kind: "winner",
   },
   // 🌑 The Darkening of Valinor 🌑
   "morgoth-diminished|ungoliant-hungry": {
