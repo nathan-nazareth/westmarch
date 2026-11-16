@@ -43,3 +43,20 @@ The shared `council_log` table did not exist at the start of this hour (only `wo
 - LORE-AUDIT.md still says "237 fighters".
 - New roster entries need guide pages: Gandalf the Grey, Finduilas of Dol Amroth, Ted Sandyman (Guide Editor's work, already flagged by Scribe).
 - Three heuristic gender warnings (Beren/Tuor/Brandir mention women but read "Man") — pre-existing, not failures.
+
+## 2026-11-16 18:00 IST — the canon keeper hour
+
+**Repository health:** All four checks + `typecheck` pass (green). Tree confirmed green before writing this entry.
+
+**Canon Keeper work this hour:**
+- Verified `tuor|maeglin` lore check against *The Silmarillion* ("Of Tuor and the Fall of Gondolin"): Tuor fought Maeglin on the walls of Gondolin and cast him far out, his body smiting the rocky slopes of Amon Gwareth thrice before falling into the flames below.
+- Arena verdict: Tuor ⚡83.2 vs Maeglin ⚡59.9 — Tuor exceeds the traitor.
+- Red Book pages for Tuor and Maeglin both confirm the outcome (guide_desc and guide_deep).
+- Resolution: The books settle it. The lore check, arena verdict, and guide pages all agree.
+- Recorded in `lore_ledger` (LORE-AUDIT.md) and `council_log`.
+
+**Notes for next hour:**
+- AGENTS.md still stale (says "237 roster", now 247; "105 lore checks", now 112).
+- LORE-AUDIT.md still says "237 fighters" (now 247).
+- New roster entries need guide pages: Gandalf the Grey, Finduilas of Dol Amroth, Ted Sandyman.
+- Three heuristic gender warnings (Beren/Tuor/Brandir) — pre-existing, not failures.
