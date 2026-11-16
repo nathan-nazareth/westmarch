@@ -325,5 +325,47 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
   mem.close();
 }
 
+// 12. Commit-style validator
+import { validateSubject, countErrors } from "../domain/commit-style.js";
+
+const good = [
+  "lore: Glorfindel vs Witch-king — books settle it at Fornost TA 1974",
+  "roster: Azog — drop the film epithets 'the Pale Orc'/'the Defiler'",
+  "seed: carry the rewritten Ilmarë guide text into db/duels.db",
+  "guide: Ilmarë — name the Silmarillion's 'Of the Maiar'",
+  "aliases: Nazgûl & undead — one spelling per name, in the books' form",
+  "dictionary: expand Eru Ilúvatar with fully verified lore from the Ainulindalë",
+  "sync: restore Duel of the Hour 23:01 UTC data files reverted by 79a620e",
+  "expand: Entwives entry with final chapter of search and symbolic resonance",
+];
+for (const s of good) {
+  const findings = validateSubject(s);
+  const errs = countErrors(findings);
+  ok(errs === 0, `commit-style: good subject passes — ${s.slice(0, 50)}...`);
+}
+
+const bad = [
+  "asdf",
+  "Add Gandalf the Grey as second form (Melkor/Ungoliant pattern)",
+  "Fix arena routing: URL params now land on arena",
+  "lore: Glorfindel vs Witch-king; books settle it at Fornost",
+  "lore: ",
+  "lore: asdf",
+  "lore: Glorfindel vs Witch-king — books settle it. Another clause here.",
+];
+for (const s of bad) {
+  const findings = validateSubject(s);
+  const errs = countErrors(findings);
+  ok(errs > 0, `commit-style: bad subject fails — ${s.slice(0, 50)}...`);
+}
+
+// Exempt commits should pass
+const exempt = ["Merge branch 'main'", "Revert \"lore: test\"", "fixup! roster: Azog", "squash! guide: Ilmarë"];
+for (const s of exempt) {
+  const findings = validateSubject(s);
+  const errs = countErrors(findings);
+  ok(errs === 0, `commit-style: exempt subject passes — ${s}`);
+}
+
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
 if (fails > 0) process.exit(1);
