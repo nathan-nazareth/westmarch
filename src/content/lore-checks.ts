@@ -30,7 +30,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["fingolfin", "hurin", ">", "The elf-king over the mightiest mortal"],
   ["feanor", "maedhros", ">", "The father over the eldest son"],
   ["maedhros", "celegorm", ">", "Greatest of the seven"],
-  ["glorfindel", "witch-king-of-angmar", ">", "The Lord of the Nazgûl fled before Glorfindel"],
+  ["glorfindel", "witch-king-of-angmar", ">", "At Fornost the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\" (LOTR App. A, iv)"]
   ["beleg", "mablung", "~", "The two great captains of Doriath"],
   ["beren", "curufin", ">", "Beren wrestled Curufin down and took his knife"],
   ["tuor", "maeglin", ">", "Tuor threw the traitor from the walls"],
