@@ -161,7 +161,7 @@ const MEN_NUMENOR: Row[] = [
   ["Tar-Minastir", "", "Númenórean", "Númenor", 80, 80, 85, 75, 82, 300, "Sent the great fleet that broke Sauron's first rise."],
   ["Ar-Pharazôn", "the Golden", "Númenórean", "Númenor", 88, 70, 90, 78, 80, 201, "The Golden; sailed against Aman and drowned the world."],
   ["Tar-Aldarion", "the Mariner", "Númenórean", "Númenor", 80, 78, 84, 76, 78, 300, "The Mariner; built Númenor's fleets and felled her forests."],
-  ["Erendis", "", "Númenórean", "Númenor", 33, 82, 12, 45, 40, 210, "The Mariner's wife of the Westlands; would not be left waiting by the sea."],
+  ["Erendis", "", "Númenórean", "Númenor", 33, 82, 12, 45, 40, 210, "The Mariner's wife of the westlands of Númenor; refused to be left waiting by a husband who loved the sea more than his house."],
   ["Herumor", "", "Númenórean", "Harad", 75, 75, 78, 72, 76, 350, "Black Númenórean who grew mighty among the Haradrim."],
   ["Berúthiel", "Queen of Cats", "Númenórean", "Gondor", 45, 78, 50, 54, 66, 200, "Queen of Gondor; her ten cats were her spies."],
 ];
