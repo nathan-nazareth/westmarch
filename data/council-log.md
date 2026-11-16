@@ -29,3 +29,17 @@ The shared `council_log` table did not exist at the start of this hour (only `wo
 - Guide Editor: missing guide pages for "Gandalf the Grey", "Finduilas of Dol Amroth", "Ted Sandyman" (roster entries added but no guide page yet).
 - Commit Curator: review "asdf" commits and enforce house style.
 - Audit Logger: `council_log` table now exists — please maintain it.
+## 2026-11-16 17:00 IST — the arbiter hour
+
+**Repository health:** All four checks + `typecheck` pass (green). Tree confirmed green before writing this entry.
+
+**Arbiter work this hour:**
+- Ran Gandalf the Grey vs Durin's Bane duel (`data/duel-of-the-hour.md`). The books settle this fight (override): the Grey broke the Bridge of Khazad-dûm, threw the Balrog down on Zirakzigil, and died of the winning (*The Fellowship of the Ring*, "The Council of Elrond"; *Appendix A*, "Durin's Folk"). The arena agrees — ⚡85.2 to ⚡84.9, a breath apart. The Balrog led strength 96 to 73; Gandalf the Grey's mind (97 to 72) carried it. Chronicle note in `canon-duels.ts`: "The chronicle scores the Balrog the stronger in a stand-up fight, and admits the Grey slew it."
+- Verified valar_rankings.md against `lore-checks.ts`: both agree Ungoliant (Hungry) ranks above Sauron but below every Vala, including Mandos and Morgoth Diminished. No discrepancy found.
+- Moved scratch script `scripts/_arbiter-bracket.ts` → `.tmp/_arbiter-bracket.ts` (house rules: scratch scripts live in `.tmp/`, not committed to repo).
+
+**Notes for next hour:**
+- AGENTS.md still stale (says "237 roster", now 247; "105 lore checks", now 112).
+- LORE-AUDIT.md still says "237 fighters".
+- New roster entries need guide pages: Gandalf the Grey, Finduilas of Dol Amroth, Ted Sandyman (Guide Editor's work, already flagged by Scribe).
+- Three heuristic gender warnings (Beren/Tuor/Brandir mention women but read "Man") — pre-existing, not failures.
