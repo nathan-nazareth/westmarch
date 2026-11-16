@@ -257,7 +257,7 @@ const BASE_PLACES: [string, string, string, string, string][] =
     ["grey-havens", "The Grey Havens (Mithlond)", "city", "h,l,s", "Círdan's harbours at the edge of the world, where the ships leave for Valinor. The last scene of the whole story happens on its quay, and if you don't cry, read it again."],
     ["harad", "Harad", "region", "l", "The sun-scorched south — the Haradrim with their mûmakil and serpent banners, who march in Sauron's wars and fall like everyone else. Gondor's old rival."],
     ["umbar", "Umbar", "city", "l,s", "The great haven of the southern corsairs — Black Númenórean in origin, pirate in practice, and Aragorn's private war before the Ring War."],
-    ["khand", "Khand", "region", "l", "The south-eastern land of the Variags, another of Sauron's far allies at the Pelennor."],
+    ["khand", "Khand", "region", "l", "The south-eastern land of the Variags, a horseman people who rode out of the East's long silence to serve Mordor. They allied with the Wainriders and Near Harad in 1944, crushing King Ondoher and his sons at the Morannon and nearly destroying Gondor; Eärnil's southern army drove them back. At the Pelennor Fields they fought alongside Easterlings and Southrons, and broke before the Rohirrim's charge. When Barad-dûr fell, the Variags made peace with King Elessar and kept it — as far east as his writ ran, which was never as far as their maps claimed."],
     ["rhun", "Rhûn", "region", "l,s", "The empty east, whence the Easterlings and the two Blue Wizards — a horizon Tolkien deliberately left mostly dark."],
     ["forodwaith", "Forodwaith", "region", "l,s", "The icy waste of the far north, remnant of Morgoth's old cold. Snow-trolls, if anything."],
   ];
@@ -308,6 +308,7 @@ const BASE_PLACE_LINK_ALIASES: Record<string, string[]> = {
   "helms-deep": ["the Hornburg"],
   "lothlorien": ["the Golden Wood"],
   "anduin": ["the Great River"],
+  "khand": ["Variag Lands", "Land of the Variags", "Khand Plains"],
 };
 
 // ─── Articles ──

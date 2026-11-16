@@ -1082,3 +1082,11 @@ Once, men had called it the Land of Pines; after the fires it was Taur-nu-Fuin, 
 
 ---
 
+
+## Khand (deepened)
+
+*2026-11-16T11:13:00Z*
+
+Khand — the south-eastern land of the Variags, a horseman people who rode out of the East's long silence to serve Mordor. No founding is recorded; their name first enters the tales in 1944 of the Third Age, when the Wainriders passed south of Mordor and made alliance with men of Khand and Near Harad. In that great assault from north and south, King Ondoher and both his sons fell at the Morannon, and Gondor came near to destruction — until Eärnil's southern host stormed the Wainrider camp at feast-time and won a victory that held the west for another thousand years. The Variags rode again in 3019 on the Pelennor Fields, ranked with Easterlings and Southrons under Gothmog's command, and broke before the Rohirrim's dawn charge. When the Dark Tower fell, their envoys came to King Elessar and swore peace — a peace the books say they kept, as far east as the King's writ ran. But the King's writ never reached the heart of Khand, and the maps the Variags drew for themselves showed borders far beyond what Gondor's scribes allowed. Whether the Variags ever turned from the Shadow of their own will, or merely waited for a new darkness to rise in the East, the tales do not tell. The Blue Wizards' work in those lands, if any, is likewise untold. The land endures, arid and horsed, beneath a sky no Vala ever walked beneath.
+
+**Variags**, **Gothmog**, **Eärnil**, **Elessar**, **Blue Wizards**.

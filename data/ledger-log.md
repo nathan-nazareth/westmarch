@@ -36,3 +36,9 @@ All nine ledgers resolve. No orphaned commit hashes; no missing subjects.
 - Agent naming in council_log varies: 'Westmarch place chronicler' lacks the 'Westmarch ' prefix in two rows (7a00f87, f3a8f97) — cosmetic.
 
 No corrections applied; the ledgers hold.
+## 2026-11-16T11:13:00Z — Place Chronicler
+
+**place_ledger** — **khand** — deepened by the Place Chronicler from *The Lord of the Rings* Appendices and LOTR text: Variags' alliance with the Wainriders in 1944 and their appearance at the Pelennor Fields in 3019. When the Dark Tower fell, the Variags made peace with King Elessar, kept as far east as his writ ran, which was never as far as their own maps claimed. The Blue Wizards' work in those lands, if any, is untold.
+
+Seeded entry:
+- **khand** — deepened from *The Lord of the Rings* Appendices ('Of the Istari', 'Of the Kings and Stewards', 'Annals of the Kings and Rulers') and LOTR text: Variags' alliance with the Wainriders and their appearance at the Pelennor Fields. Commit c636f60.
