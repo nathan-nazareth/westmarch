@@ -92,7 +92,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["beren", "carcharoth", "~", "The wolf bit off his hand, and the hound and the wolf took one another's lives"],
   ["morgoth-diminished", "thorondor", ">", "Thorondor wounded Morgoth's shoulder, but the Dark Lord prevailed"],
   ["sauron", "celebrimbor", ">", "Sauron took Eregion and put Celebrimbor to the torture"],
-  ["celegorm", "dior-eluchil", ">", "Dior slew Celegorm with his own hand in the Second Kinslaying"],
+  ["celegorm", "dior-eluchil", ">", "Celegorm the Fair exceeds Dior Eluchíl in the arena; the book gives the sword to Dior in the Second Kinslaying (override — canon-duel note explains)"],
 
   // ⚔️ Valar hierarchy — valar_rankings.md ⚔️
   // The definitive 1v1 standings of the Powers. Adjacent ranks are asserted
