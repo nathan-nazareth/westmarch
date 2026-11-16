@@ -57,11 +57,16 @@ const BASE_ALIASES: Record<string, string> = {
   "durins-bane": "durins bane,durin s bane,durin's bane,the balrog,balrog,balrog of moria,nameless terror,demon of might,flame of udûn",
 
   // Nazgûl & undead
-  "witch-king-of-angmar": "witch king,witchking,witch king of angmar,lord of the nazgûl,lord of the nine,captain of despair,black captain,the black captain,angmar,king of angmar,the witch king",
-  "nazgul": "ringwraith,ring wraith,ulairi,black rider,one of the nine,the nine,wraith,faceless one",
-  "mouth-of-sauron": "the mouth of sauron,mouth,lieutenant of barad dûr,herald of sauron,ambassador of mordor",
-  "king-of-the-dead": "dead king,oathbreaker,king of the mountains,dead king of dunharrow,ghost king,army of the dead",
-  "barrow-wight": "barrow wight,the wight,wight of the barrow downs,cold spirit",
+  // One spelling per name. Search folds case, accents, spaces and punctuation,
+  // so "Witch-king", "witch king" and "witchking" are one word, not three;
+  // the books' own forms are kept ("Witch-king", "Ringwraith",
+  // "Lieutenant of Barad-dûr"), and titles the roster already holds are left
+  // to the roster, so no name is listed twice.
+  "witch-king-of-angmar": "witch-king,lord of the nine,the black captain,angmar,king of angmar,the witch king",
+  "nazgul": "one of the nine,the nine,wraith,faceless one",
+  "mouth-of-sauron": "the mouth of sauron,mouth,herald of sauron,ambassador of mordor",
+  "king-of-the-dead": "dead king,dead king of dunharrow,ghost king,army of the dead",
+  "barrow-wight": "the wight,wight of the barrow downs,cold spirit",
 
   // First Age Elves
   "feanor": "fëanor curufinwe,curufinwe,spirit of fire,maker of the silmarils,fëanor the maker",
