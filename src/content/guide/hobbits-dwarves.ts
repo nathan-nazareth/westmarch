@@ -44,6 +44,10 @@ export const HOBBITS_DWARVES: Record<string, [string, string, string]> = {
     "The barmaid Sam has been shy about for years, marries after the Quest, and raises the new generation of the Shire with. Sam's reward, in a way.",
     "She wed Sam in TA 3020 and ruled the kitchen of Bag End for sixty-one years and thirteen children; half the gardens of the Shire grew from her table-talk. She died on Mid-year's Day in the year 61 of the Fourth Age, and Sam followed her over Sea when the year was out."],
 
+  "old-noakes": ["l",
+    "The Bywater gossip at the Ivy Bush, with a settled opinion on every Baggins and a theory about Drogo's boat that nobody cared to improve upon.",
+    "He it was who asked after 'this Frodo that lives with him' and who settled the drowning of the Bagginses with a single sentence — 'it was Drogo's weight as sunk the boat' — while the Gaffer told him not to go talking of causes, and Sandyman had his own version ready. The Red Book gives Old Noakes two speeches at the Ivy Bush and no more; the rest of Bywater's opinion of him is lost with the Shire itself."],
+
   // ── Dwarves ──
   "durin-the-deathless": ["s",
     "The eldest of the seven Fathers of the Dwarves, who woke beneath the mountains and founded Khazad-dûm — Moria in its glory days. Every later Dwarf-king claims his line.",

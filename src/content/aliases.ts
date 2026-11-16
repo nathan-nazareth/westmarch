@@ -165,6 +165,7 @@ const BASE_ALIASES: Record<string, string> = {
   // No bare "mablung" here: the First-Age elf owns that name, and a shared
   // alias made the ranger's portrait and links resolve to the wrong Mablung.
   "mablung-of-ithilien": "ranger mablung,mablung of gondor",
+  "ioreth": "ioreth of gondor,wise woman of gondor,eldest of the women,woman of the houses of healing,healer of minas tirith",
   "bard-the-bowman": "bard,bowman,bard of dale,king bard,bard the dragon slayer,dragon slayer,dragonslayer",
   "girion": "lord girion,lord of dale,girion of dale",
   "brand": "king brand,king of dale,brand of dale",
@@ -196,6 +197,7 @@ const BASE_ALIASES: Record<string, string> = {
   "hamfast-gamgee": "hamfast,ham,gaffer,gaffer gamgee,the gaffer,old gaffer,hamfast the gaffer",
   "fatty-bolger": "fredegar,fredegar bolger,fredegar fatty bolger,fatty",
   "rosie-cotton": "rosie,rose cotton,rose",
+  "old-noakes": "noakes,noakes of bywater,old noakes of bywater,bywater gossip,gossip of bywater",
 
   // Dwarves
   "durin-the-deathless": "durin,durin i,the deathless,durin the first,eldest father of the dwarves",

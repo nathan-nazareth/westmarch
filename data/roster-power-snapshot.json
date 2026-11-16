@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16T04:58:54.960Z",
+  "generated": "2026-11-16T07:01:37.956Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -242,18 +242,18 @@
       "species": "Dúnedan",
       "faction": "the Fellowship",
       "stats": {
-        "strength": 90,
-        "mental": 88,
-        "weapon": 94,
-        "agility": 86,
-        "experience": 88
+        "strength": 74,
+        "mental": 82,
+        "weapon": 82,
+        "agility": 80,
+        "experience": 94
       },
       "age": 87,
       "maxAge": 220,
       "vigor": "M",
-      "rawScore": 89.5,
+      "rawScore": 82.4,
       "ageMultiplier": 0.96,
-      "power": 85.8
+      "power": 79
     },
     "aredhel": {
       "name": "Aredhel",
@@ -1192,18 +1192,18 @@
       "species": "Maia",
       "faction": "Moria",
       "stats": {
-        "strength": 97,
-        "mental": 74,
-        "weapon": 96,
-        "agility": 79,
-        "experience": 97
+        "strength": 96,
+        "mental": 72,
+        "weapon": 95,
+        "agility": 78,
+        "experience": 100
       },
       "age": 40000,
       "maxAge": 50000,
       "vigor": "I",
-      "rawScore": 89.5,
+      "rawScore": 89.1,
       "ageMultiplier": 0.95,
-      "power": 85.3
+      "power": 84.9
     },
     "dwalin": {
       "name": "Dwalin",
@@ -1287,18 +1287,18 @@
       "species": "Númenórean",
       "faction": "Númenor",
       "stats": {
-        "strength": 86,
-        "mental": 84,
-        "weapon": 91,
-        "agility": 78,
-        "experience": 84
+        "strength": 73,
+        "mental": 82,
+        "weapon": 84,
+        "agility": 74,
+        "experience": 94
       },
       "age": 322,
       "maxAge": 500,
       "vigor": "T",
-      "rawScore": 85.1,
+      "rawScore": 81.7,
       "ageMultiplier": 0.99,
-      "power": 83.9
+      "power": 80.5
     },
     "elfhelm": {
       "name": "Elfhelm",
@@ -1458,18 +1458,18 @@
       "species": "Maia",
       "faction": "Valinor",
       "stats": {
-        "strength": 90,
-        "mental": 86,
-        "weapon": 99,
-        "agility": 93,
-        "experience": 97
+        "strength": 88,
+        "mental": 84,
+        "weapon": 98,
+        "agility": 90,
+        "experience": 99
       },
       "age": 40000,
       "maxAge": 50000,
       "vigor": "I",
-      "rawScore": 93.3,
+      "rawScore": 92.2,
       "ageMultiplier": 0.95,
-      "power": 88.8
+      "power": 87.8
     },
     "eorl": {
       "name": "Eorl",
@@ -1554,9 +1554,9 @@
       "faction": "Valinor",
       "stats": {
         "strength": 82,
-        "mental": 98,
-        "weapon": 86,
-        "agility": 78,
+        "mental": 99,
+        "weapon": 88,
+        "agility": 74,
         "experience": 100
       },
       "age": 60000,
@@ -1914,18 +1914,18 @@
       "species": "Maia",
       "faction": "the Fellowship",
       "stats": {
-        "strength": 75,
+        "strength": 73,
         "mental": 98,
         "weapon": 93,
-        "agility": 88,
-        "experience": 96
+        "agility": 87,
+        "experience": 98
       },
       "age": 40000,
       "maxAge": 50000,
       "vigor": "I",
-      "rawScore": 90,
+      "rawScore": 89.8,
       "ageMultiplier": 0.95,
-      "power": 85.7
+      "power": 85.5
     },
     "gerontius-took": {
       "name": "Gerontius Took",
@@ -2181,17 +2181,17 @@
       "faction": "Angband",
       "stats": {
         "strength": 98,
-        "mental": 68,
+        "mental": 66,
         "weapon": 100,
-        "agility": 80,
-        "experience": 98
+        "agility": 78,
+        "experience": 99
       },
       "age": 40000,
       "maxAge": 50000,
       "vigor": "I",
-      "rawScore": 89.9,
+      "rawScore": 89.4,
       "ageMultiplier": 0.95,
-      "power": 85.6
+      "power": 85.2
     },
     "great-goblin": {
       "name": "Great Goblin",
@@ -2649,6 +2649,25 @@
       "ageMultiplier": 0.92,
       "power": 77
     },
+    "ioreth": {
+      "name": "Ioreth",
+      "slug": "ioreth",
+      "species": "Man",
+      "faction": "Gondor",
+      "stats": {
+        "strength": 32,
+        "mental": 82,
+        "weapon": 14,
+        "agility": 30,
+        "experience": 52
+      },
+      "age": 65,
+      "maxAge": 90,
+      "vigor": "M",
+      "rawScore": 40.9,
+      "ageMultiplier": 0.71,
+      "power": 29.2
+    },
     "irmo": {
       "name": "Irmo",
       "slug": "irmo",
@@ -2657,8 +2676,8 @@
       "stats": {
         "strength": 86,
         "mental": 100,
-        "weapon": 78,
-        "agility": 85,
+        "weapon": 80,
+        "agility": 82,
         "experience": 100
       },
       "age": 60000,
@@ -2674,18 +2693,18 @@
       "species": "Númenórean",
       "faction": "Númenor",
       "stats": {
-        "strength": 88,
-        "mental": 82,
-        "weapon": 92,
-        "agility": 80,
-        "experience": 84
+        "strength": 75,
+        "mental": 84,
+        "weapon": 86,
+        "agility": 76,
+        "experience": 96
       },
       "age": 232,
       "maxAge": 500,
       "vigor": "T",
-      "rawScore": 85.7,
+      "rawScore": 83.7,
       "ageMultiplier": 0.95,
-      "power": 81.7
+      "power": 79.8
     },
     "kili": {
       "name": "Kíli",
@@ -2923,16 +2942,16 @@
       "stats": {
         "strength": 92,
         "mental": 100,
-        "weapon": 76,
-        "agility": 85,
+        "weapon": 77,
+        "agility": 81,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 90.2,
+      "rawScore": 89.8,
       "ageMultiplier": 1,
-      "power": 90.2
+      "power": 89.8
     },
     "manwe": {
       "name": "Manwë",
@@ -3016,18 +3035,18 @@
       "species": "Maia",
       "faction": "Doriath",
       "stats": {
-        "strength": 78,
-        "mental": 99,
-        "weapon": 90,
-        "agility": 80,
-        "experience": 98
+        "strength": 76,
+        "mental": 100,
+        "weapon": 78,
+        "agility": 84,
+        "experience": 100
       },
       "age": 40000,
       "maxAge": 50000,
       "vigor": "I",
-      "rawScore": 89.2,
+      "rawScore": 87.1,
       "ageMultiplier": 0.95,
-      "power": 85
+      "power": 83
     },
     "melkor-prime": {
       "name": "Melkor (Prime)",
@@ -3114,15 +3133,15 @@
         "strength": 90,
         "mental": 90,
         "weapon": 86,
-        "agility": 72,
+        "agility": 73,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 88.2,
+      "rawScore": 88.3,
       "ageMultiplier": 1,
-      "power": 88.2
+      "power": 88.3
     },
     "morwen": {
       "name": "Morwen",
@@ -3226,17 +3245,17 @@
       "faction": "Valinor",
       "stats": {
         "strength": 90,
-        "mental": 85,
+        "mental": 87,
         "weapon": 82,
         "agility": 99,
-        "experience": 100
+        "experience": 96
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 90.6,
+      "rawScore": 90.2,
       "ageMultiplier": 1,
-      "power": 90.6
+      "power": 90.2
     },
     "nienna": {
       "name": "Nienna",
@@ -3351,6 +3370,25 @@
       "rawScore": 63.2,
       "ageMultiplier": 0.92,
       "power": 58.5
+    },
+    "old-noakes": {
+      "name": "Old Noakes",
+      "slug": "old-noakes",
+      "species": "Hobbit",
+      "faction": "the Shire",
+      "stats": {
+        "strength": 24,
+        "mental": 45,
+        "weapon": 14,
+        "agility": 26,
+        "experience": 32
+      },
+      "age": 82,
+      "maxAge": 130,
+      "vigor": "M",
+      "rawScore": 27.5,
+      "ageMultiplier": 0.79,
+      "power": 21.8
     },
     "olog-hai": {
       "name": "Olog-hai",
@@ -3662,18 +3700,18 @@
       "species": "Maia",
       "faction": "Isengard",
       "stats": {
-        "strength": 78,
+        "strength": 76,
         "mental": 95,
         "weapon": 91,
-        "agility": 80,
-        "experience": 94
+        "agility": 79,
+        "experience": 96
       },
       "age": 40000,
       "maxAge": 50000,
       "vigor": "I",
-      "rawScore": 87.9,
+      "rawScore": 87.7,
       "ageMultiplier": 0.95,
-      "power": 83.7
+      "power": 83.5
     },
     "sauron": {
       "name": "Sauron",
@@ -3681,18 +3719,18 @@
       "species": "Maia",
       "faction": "Mordor",
       "stats": {
-        "strength": 85,
+        "strength": 83,
         "mental": 100,
         "weapon": 92,
-        "agility": 82,
+        "agility": 80,
         "experience": 100
       },
       "age": 40000,
       "maxAge": 50000,
       "vigor": "I",
-      "rawScore": 92.1,
+      "rawScore": 91.3,
       "ageMultiplier": 0.95,
-      "power": 87.7
+      "power": 87
     },
     "scatha": {
       "name": "Scatha",
@@ -4310,16 +4348,16 @@
       "stats": {
         "strength": 96,
         "mental": 76,
-        "weapon": 95,
-        "agility": 94,
-        "experience": 100
+        "weapon": 92,
+        "agility": 83,
+        "experience": 99
       },
       "age": 35000,
       "maxAge": 40000,
       "vigor": "I",
-      "rawScore": 92.4,
+      "rawScore": 89.8,
       "ageMultiplier": 0.97,
-      "power": 89.8
+      "power": 87.2
     },
     "ungoliant-unlight": {
       "name": "Ungoliant (Unlight)",
@@ -4327,18 +4365,18 @@
       "species": "Spirit",
       "faction": "Angband",
       "stats": {
-        "strength": 91,
+        "strength": 90,
         "mental": 84,
         "weapon": 93,
         "agility": 84,
-        "experience": 96
+        "experience": 100
       },
       "age": 35000,
       "maxAge": 40000,
       "vigor": "I",
-      "rawScore": 90,
+      "rawScore": 90.6,
       "ageMultiplier": 0.97,
-      "power": 87.4
+      "power": 88
     },
     "vaire": {
       "name": "Vairë",
@@ -4346,10 +4384,10 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 84,
+        "strength": 85,
         "mental": 99,
-        "weapon": 81,
-        "agility": 80,
+        "weapon": 82,
+        "agility": 77,
         "experience": 100
       },
       "age": 60000,

@@ -200,6 +200,7 @@ const MEN_THIRD: Row[] = [
   ["Halbarad", "", "Dúnedan", "the Dúnedain", 84, 78, 88, 80, 76, 36, "Aragorn's kinsman; bore the banner of the Grey Company to Pelennor and died there."],
   ["Théodred", "", "Man", "Rohan", 84, 72, 86, 80, 70, 41, "Théoden's son; Second Marshal, fell defending the Fords of Isen."],
   ["Bergil", "", "Man", "Gondor", 25, 45, 28, 40, 8, 10, "Beregond's son; a boy of Minas Tirith who raced Pippin to the gates."],
+  ["Ioreth", "", "Man", "Gondor", 32, 82, 14, 30, 52, 65, "Eldest of the women of the Houses of Healing; kept the rhyme of the king's hands and fetched the kingsfoil."],
   ["Ghân-buri-Ghân", "", "Drúedain", "Drúadan Forest", 68, 62, 60, 70, 70, 55, "Chieftain of the Woses; led the Rohirrim by hidden paths to the Pelennor."],
 ];
 
@@ -219,6 +220,7 @@ const HOBBITS: Row[] = [
   ["Hamfast Gamgee", "the Gaffer,Gaffer Gamgee", "Hobbit", "the Shire", 55, 58, 48, 42, 50, 72, "Gaffer of Bag End; gardener with firm opinions."],
   ["Fatty Bolger", "Fredegar,Fredegar Bolger", "Hobbit", "the Shire", 40, 50, 38, 40, 20, 30, "Held the decoy house at Crickhollow; terrified by the Nazgûl."],
   ["Rosie Cotton", "Rosie", "Hobbit", "the Shire", 40, 60, 42, 50, 20, 28, "Danced with Sam in the Party Field; the Shire's First Lady after."],
+  ["Old Noakes", "", "Hobbit", "the Shire", 24, 45, 14, 26, 32, 82, "Bywater's gossip at the Ivy Bush; had Drogo's drowning settled before the Gaffer could."],
 ];
 
 // ── Dwarves ──
