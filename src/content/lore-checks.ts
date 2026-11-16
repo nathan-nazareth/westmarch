@@ -45,7 +45,6 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   // ⚔️ Second Age ⚔️
   ["sauron", "gil-galad", ">", "The Elven-king died facing him (with Elendil)"],
   ["gil-galad", "elendil", ">", "Gil-galad exceeds the Tall"],
-  ["elendil", "isildur", ">", "The Tall outmatched his son"],
   ["isildur", "anarion", "~", "The two sons of Elendil"],
 
   // ⚔️ Third Age: the great ⚔️

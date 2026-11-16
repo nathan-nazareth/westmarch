@@ -683,6 +683,33 @@ Khazad-dûm — the Dwarves' own name for their great city; Moria was the Elves'
 
 **Durin the Deathless**, **Durin's Bane**, **Thrór**, **Azog**.
 
+## Azanulbizar (Nanduhirion)
+
+*2026-11-16T11:01:00Z*
+
+Azanulbizar — the Dimrill Dale, which the Elves call Nanduhirion, the great vale that lay between the arms of the Misty Mountains about the lake of Kheled-zâram, the Mirrormere where Durin first beheld his crown. Here in TA 2799 the War of the Dwarves and Orcs reached its end, the Battle of Azanulbizar, at the memory of which the Orcs still shudder and the Dwarves weep.
+
+**Order of Battle — Dwarves:**
+- **Thráin II**, son of Thrór, heir of Durin, commanded the vanguard of Durin's Folk.
+- **Thorin Oakenshield**, son of Thráin, fought in the vanguard, wounded.
+- **Frerin**, son of Thráin, fell in the wood of great trees near Kheled-zâram.
+- **Fundin**, kinsman of Thráin, fell in the same wood.
+- **Náin**, son of Grór of the Iron Hills, led the fresh host of the Iron Hills Dwarves, mailed warriors who came late to the field and turned the day. He stood before the East-gate and challenged Azog; Azog slew him, breaking his neck.
+- **Dáin Ironfoot**, son of Náin, a stripling of thirty-two, pursued Azog up the steps of the Gate and hewed off his head. This was held a great feat.
+- Forces of the other Six Houses of the Dwarves answered the call of vengeance, joining Durin's Folk from Gundabad to the Gladden.
+
+**Order of Battle — Orcs:**
+- **Azog**, a great Orc with a huge iron-clad head, agile and strong, commanded the host gathered in Moria, holding a multitude back for the last need. With him fought many like him, the fighters of his guard.
+- The Orc-host outnumbered the Dwarves and held the higher ground on the slopes above the dale.
+
+**Course of the Battle:**
+A dark winter day without sun. Thráin's vanguard assaulted first and was thrown back with loss; Thráin was driven into the woods near the lake, where Frerin and Fundin fell, and Thráin and Thorin were wounded. The battle swayed with great slaughter until the Iron Hills host arrived fresh and late. Náin drove through the Orcs to the very threshold of Moria, crying "Azog! Azog!" and hewed down all who stood in the way. He challenged Azog before the Gate; Azog came forth with his guard. Náin, half-blind with rage and weary, struck a great blow but Azog darted aside, kicked his leg, and hewed his neck — the mail withstood the edge but the neck was broken. Azog laughed and raised his head to yell triumph, but saw his host in rout and his guard dead. He fled back towards the Gate. Up the steps leaped Dáin Ironfoot, Náin's son, who caught Azog before the doors and slew him, hewing off his head.
+
+**Outcome:**
+Dwarvish victory, but at a cost beyond grief. Barely half the Dwarves could still stand or had hope of healing. Thráin stood before them with one eye blinded and a leg-wound, declaring "Khazad-dûm is ours!" But the Dwarves answered: "We fought this war for vengeance, and vengeance we have taken. But it is not sweet. If this is victory, then our hands are too small to hold it." The other Houses would not enter Moria, for Dáin had looked through the shadow of the Gate and seen Durin's Bane waiting beyond. The head of Azog was thrust with a purse of small money in its mouth and set on a stake. No feast nor song was there that night. The Orcs of the Misty Mountains were scattered and destroyed; the Dwarves stripped their dead with great labour but took no treasure. Thráin and Thorin returned to Dunland, and the Dwarves dispersed to their own lands.
+
+**Notables:** **Thráin II**, **Thorin Oakenshield**, **Frerin**, **Fundin**, **Náin**, **Dáin Ironfoot**, **Azog**.
+
 ## Thangorodrim
 *2026-11-04T03:30:00Z*
 
