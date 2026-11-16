@@ -42,3 +42,10 @@ No corrections applied; the ledgers hold.
 
 Seeded entry:
 - **khand** — deepened from *The Lord of the Rings* Appendices ('Of the Istari', 'Of the Kings and Stewards', 'Annals of the Kings and Rulers') and LOTR text: Variags' alliance with the Wainriders and their appearance at the Pelennor Fields. Commit c636f60.
+
+## 2026-11-16T11:51:00Z — Place Chronicler
+
+**place_ledger** — **forodwaith** — deepened by the Place Chronicler from *The Lord of the Rings* Appendices (Annals of the Kings and Rulers, Of the Rings of Power and the Third Age) and *The Silmarillion* (Of the Coming of the Elves and the Captivity of Melkor): the Forodwaith as Men of far-off days who awoke in the North under Morgoth's shadow; their remnant the Lossoth on the Cape of Forochel; Arvedui Last-king's death in the Bay of Forochel in 1974 with the loss of the palantíri; the cold enduring as a remnant of Morgoth's dominion.
+
+Seeded entry:
+- **forodwaith** — deepened from *The Lord of the Rings* Appendices and *The Silmarillion*: Forodwaith, Lossoth, Arvedui's death, palantíri lost. Commit pending.

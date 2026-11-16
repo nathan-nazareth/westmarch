@@ -1090,3 +1090,16 @@ Once, men had called it the Land of Pines; after the fires it was Taur-nu-Fuin, 
 Khand — the south-eastern land of the Variags, a horseman people who rode out of the East's long silence to serve Mordor. No founding is recorded; their name first enters the tales in 1944 of the Third Age, when the Wainriders passed south of Mordor and made alliance with men of Khand and Near Harad. In that great assault from north and south, King Ondoher and both his sons fell at the Morannon, and Gondor came near to destruction — until Eärnil's southern host stormed the Wainrider camp at feast-time and won a victory that held the west for another thousand years. The Variags rode again in 3019 on the Pelennor Fields, ranked with Easterlings and Southrons under Gothmog's command, and broke before the Rohirrim's dawn charge. When the Dark Tower fell, their envoys came to King Elessar and swore peace — a peace the books say they kept, as far east as the King's writ ran. But the King's writ never reached the heart of Khand, and the maps the Variags drew for themselves showed borders far beyond what Gondor's scribes allowed. Whether the Variags ever turned from the Shadow of their own will, or merely waited for a new darkness to rise in the East, the tales do not tell. The Blue Wizards' work in those lands, if any, is likewise untold. The land endures, arid and horsed, beneath a sky no Vala ever walked beneath.
 
 **Variags**, **Gothmog**, **Eärnil**, **Elessar**, **Blue Wizards**.
+
+## Forodwaith (deepened)
+
+*2026-11-16T11:51:00Z*
+
+Forodwaith — the Northern Waste, the land of the Forodwaith, Men of far-off days who awoke in the East and wandered into the bitter cold of Morgoth's realm. The First Age battles in the North desolated these lands: when the Valar assaulted Utumno and Angband, the shape of Middle-earth was changed, the Great Sea widened, and the lands of the far north were made desolate. The cold that Melkor bred there lingered. The Forodwaith and their descendants became the Lossoth, the Snowmen of Forochel, who dwell on the great Cape that shuts off the immense bay. They house in the snow, run on the ice with bones on their feet, and have carts without wheels that slide over the frozen surface.
+
+In 1974 of the Third Age, Arvedui Last-king of Arthedain fled north to the dwarf-mines and then to the Lossoth, driven by hunger. The Snowmen gave them food and snow-huts but counselled him to wait till summer, for "in summer his power wanes; but now his breath is deadly, and his cold arm is long." Arvedui would not listen; he boarded Círdan's ship, and a great storm out of the North drove the ice against the hull, crushing it. Arvedui perished, and the palantíri of Annúminas and Amon Sûl were lost in the Bay of Forochel.
+
+After the War of the Ring, the King's writ never reached this far. The Lossoth endure on their Cape, and the cold that Morgoth set in the North still lies on the land, a remnant of the First Dark Lord's dominion, untouched by any Vala's hand.
+
+**Lossoth**, **Arvedui**, **Círdan**, **Morgoth**, **Blue Wizards**.
+---
