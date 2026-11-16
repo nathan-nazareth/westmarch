@@ -36,7 +36,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["tuor", "maeglin", ">", "Tuor threw the traitor from the walls"],
 
   // ⚔️ First Age: men & beasts ⚔️
-  ["hurin", "turin", "~", "The mightiest warriors of mortal Men"],
+  ["turin", "hurin", ">", "Túrin of greater stature than his father; the Bane of Glaurung"],
   ["turin", "glaurung", ">", "Turambar slew the dragon and died of it"],
   ["huan", "carcharoth", ">", "The hound died winning his fated duel"],
   ["huan", "draugluin", ">", "First and greatest of the werewolves fell first"],
