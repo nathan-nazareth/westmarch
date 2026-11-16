@@ -232,7 +232,7 @@ const BASE_ALIASES: Record<string, string> = {
   "telchar": "telchar of nogrod,smith of nogrod,forger of narsil,forger of angrist",
 
   // Orcs
-  "azog": "azog the pale orc,azog the defiler,pale orc,the defiler",
+  "azog": "the great orc,the great orc of moria,iron-clad head,the iron clad head,azog of moria",
   "bolg": "bolg son of azog,goblin chieftain,son of azog",
   "great-goblin": "great goblin,goblin king,the great goblin,king of the goblins,ruler of goblin town",
   "golfimbul": "golfimbul of mount gram",
