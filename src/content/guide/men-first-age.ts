@@ -93,7 +93,7 @@ export const MEN_FIRST_AGE: Record<string, [string, string, string]> = {
   "tar-miriel": ["s",
     "The last Queen of Númenor — a daughter of the Elven-tongue who inherited the Sea-Kings' sceptre and was taken from it by marriage.",
     "Tar-Palantir had no son, only a daughter, and to her by right and by the laws of the Sea-Kings came the sceptre; Ar-Pharazôn took her to wife against her will (the law forbade the marriage of kin so near), seized the sceptre into his own hand, and renamed his queen Ar-Zimraphel. When the mountain broke and the green wave climbed over the island it took Tar-Míriel on the steep ways of the Meneltarma — fairer than silver or ivory or pearls — and her cry was lost in the roaring of the wind."],
-  "erendis": ["",
+  "erendis": ["s",
     "The proud wife of the Mariner-king of Númenor, who bore him a daughter and would not sit by the sea waiting for a husband who loved it more than her.",
     "She was of the Westlands of Númenor, and her husband Tar-Aldarion was away in Middle-earth with his fleets for years on end. When at last she heard he had returned, and saw him come from the East instead of coming home to her, she would not receive him; nor would she come to him when he lay dying, though the tale of her refusal is told in the Unfinished Tales. Their daughter was Tar-Ancalimë, the first Ruling Queen, who learned coldness from both of them."],
   "tar-aldarion": ["s",
