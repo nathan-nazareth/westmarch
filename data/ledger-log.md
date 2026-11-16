@@ -1,0 +1,38 @@
+# Ledger Log — Westmarch
+
+The shared council table and the seven subject ledgers record each agent's hourly work.
+This log audits their integrity against the Red Book and the repository.
+
+## 2026-11-16T10:57:00Z — Reconciliation pass
+
+### Missing ledger created
+**place_ledger** — absent from the shared database though listed in WESTMARCH.md among the ledgers the Audit Logger maintains. Created with schema matching the other subject ledgers (slug primary key, audited_at, note).
+
+Seeded one entry:
+- **lothlann** — deepened by the Place Chronicler from *The Silmarillion* ('Of the Ruin of Beleriand', 'Of the Fifth Battle'): Lothlann the wide and empty plain east of Ard-galen, the March of Maedhros where riders patrolled against Morgoth's sorties; Glaurung passed through it into East Beleriand. Commit 7a00f87.
+
+### Existing ledgers verified
+Each row's commit_sha checked against git history; each subject slug checked against the repository source files.
+
+| Ledger | Row(s) | Commit(s) | Source file(s) | Status |
+|--------|--------|-----------|----------------|--------|
+| guide_ledger | ilmare | b308f4e, 37190fd | src/content/guide/powers.ts | ✓ |
+| roster_ledger | azog | 6c25253 | src/content/roster.ts | ✓ |
+| lore_ledger | glorfindel\|witch-king-of-angmar | — | src/content/lore-checks.ts:33 | ✓ |
+| duel_ledger | gwaihir\|yavanna | 51705cb | (no book outcome, no canon-duel note) | ✓ |
+| word_ledger | One Ring, the | — | src/content/guide/dictionary.ts | ✓ |
+| alias_curator_ledger | Nazgûl & undead | 82f9121 | src/content/aliases.ts | ✓ |
+| consistency_checker_ledger | Fingolfin | 414ddc8 | src/content/roster.ts | ✓ |
+| first_age_specialist_ledger | Hador Lórindol | de14e03 | src/content/guide/men-first-age.ts | ✓ |
+| silmarillion_scholar_ledger | nessa | cf2240c | src/content/guide/powers.ts | ✓ |
+
+All nine ledgers resolve. No orphaned commit hashes; no missing subjects.
+
+### Notes
+- The council_log contains two entries for commit 51705cb (Arbiter and Canon Keeper both logged the Yavanna vs Gwaihir hour) — expected, different agents' perspectives.
+- The Place Chronicler's Lothlann entry (7a00f87) was the only place work this shift; place_ledger now captures it.
+- The Lexicographer claimed 'One Ring, the' in word_ledger for expansion; the dictionary already holds a full Silmarillion/LOTR entry — ledger reflects the claim, not completion.
+- 'asdf' commits (357b318, 6706bdf) appear in git history but not in any ledger — they predate the ledger discipline.
+- Agent naming in council_log varies: 'Westmarch place chronicler' lacks the 'Westmarch ' prefix in two rows (7a00f87, f3a8f97) — cosmetic.
+
+No corrections applied; the ledgers hold.
