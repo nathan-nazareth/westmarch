@@ -21,4 +21,8 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /js/*
-  Cache-Control: public, max-age=3600
+  # Deliberately not a long max-age: the filenames carry no content hash,
+  # so a browser that cached yesterday's picker.js for an hour would keep
+  # rewriting the arena's URL to the old shape after a deploy. Revalidating
+  # with the ETag is a cheap 304 and keeps every visitor on the current code.
+  Cache-Control: public, max-age=0, must-revalidate

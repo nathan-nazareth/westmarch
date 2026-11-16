@@ -194,6 +194,44 @@ check((await ev("document.getElementById('verdict-why')?.textContent") || "").le
 check((await ev("document.querySelectorAll('#history-list li').length")) >= 1, "history records the bout");
 cleanPage("arena duel");
 
+// ── 4b. A duel link handed to the book must reach the arena ───────────────
+// Older shared links point at the front door ("/?a=…&b=…"), and the arena's
+// own script could leave that shape in the address bar. Either way the book
+// must pass it on — and it must do so before the Red Book paints, or the
+// visitor sees the wrong page flash by for a second. The paint entries below
+// are recorded by every document, so a painted Red Book is visible in the trace.
+await send("Page.addScriptToEvaluateOnNewDocument", {
+  source: `
+    try {
+      const rec = (s) => { try { sessionStorage.setItem("__paints", JSON.stringify([...JSON.parse(sessionStorage.getItem("__paints") || "[]"), s])); } catch (e) {} };
+      const p = location.pathname + location.search;
+      // "interactive" means the document finished parsing: the body exists and
+      // the page is a real page that could have painted. A document that is
+      // handed on before that never gets there — which is the whole point.
+      const state = () => { if (document.readyState === "interactive") rec("INTERACTIVE " + p); };
+      document.addEventListener("readystatechange", state);
+      try {
+        new PerformanceObserver((list) => {
+          list.getEntries().forEach((e) => rec("PAINT " + p + " " + e.name));
+        }).observe({ type: "paint", buffered: true });
+      } catch (e) {}
+    } catch (e) {}
+  `,
+}, sid);
+await ev(`sessionStorage.removeItem("__paints"); 1`);
+// The hand-off must beat the book, whether or not the network is quick: the
+// book must never finish parsing, so it can never paint.
+await send("Page.navigate", { url: `${BASE}/?a=gandalf&b=durins-bane` }, sid);
+await new Promise((r) => setTimeout(r, 3000));
+const paints = JSON.parse((await ev(`sessionStorage.getItem("__paints")`)) || "[]");
+check(await ev("location.pathname") === "/arena", "a duel link at the front door reaches the arena", await ev("location.pathname + location.search"));
+check(
+  !paints.some((p) => /^INTERACTIVE \/(\?|$)/.test(p)),
+  "the Red Book never finishes loading on the way to the arena",
+  paints.join(" | "),
+);
+cleanPage("duel link hand-off");
+
 // ── 5. Portraits: real image or generated SVG, never a 404 ────────────────
 const portraits = ["gandalf", "mablung", "mablung-of-ithilien", "aegnor", "no-such-fighter"];
 for (const slug of portraits) {
