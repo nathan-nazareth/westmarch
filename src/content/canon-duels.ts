@@ -13,6 +13,10 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Gandalf broke the Bridge of Khazad-dûm, and the Balrog's whip dragged him down with it. On the peak of Zirakzigil he threw the Balrog down in its ruin - then died of the winning, and came back.",
     src: "l",
   },
+  "gandalf-the-grey|durins-bane": {
+    note: "The Grey broke the Bridge of Khazad-dûm and the Balrog's whip dragged him down with it. On the peak of Zirakzigil he threw the Balrog down in its ruin — and died of the winning. The chronicle scores the Balrog the stronger in a stand-up fight, and admits the Grey slew it.",
+    src: "l",
+  },
   "eowyn|witch-king-of-angmar": {
     note: "At the Pelennor she was no man, and Merry's barrow-blade had already broken the spell that knit the Captain's unseen sinews to his will. The chronicle scores him the stronger - and agrees she did not do it alone.",
     src: "l",

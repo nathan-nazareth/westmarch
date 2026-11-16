@@ -39,7 +39,8 @@ const VALAR: Row[] = [
 const MAIAR: Row[] = [
   ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 88, 84, 98, 90, 99, 40000, "Herald of Manwë; mightiest in arms in all of Arda."],
   ["Sauron", "Necromancer,Annatar,Lord of Gifts,Dark Lord", "Maia", "Mordor", 83, 100, 92, 80, 100, 40000, "The second Dark Lord; forger of the One Ring."],
-  ["Gandalf", "Mithrandir,Olórin,Greyhame,Incanus,Gandalf the Grey,Gandalf the White", "Maia", "the Fellowship", 73, 98, 93, 87, 98, 40000, "Wizard with a secret fire; fell fighting the Balrog — and returned."],
+  ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White,white rider,stormcrow", "Maia", "the Fellowship", 73, 98, 93, 87, 98, 40000, "Wizard with a secret fire; fell fighting the Balrog — and returned."],
+  ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey", "Maia", "the Fellowship", 73, 97, 93, 87, 97, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide."],
   ["Saruman", "Curunír,Sharkey,Man of Skill", "Maia", "Isengard", 76, 95, 91, 79, 96, 40000, "Chief of the Five Wizards; undone by envy of the Ring."],
   ["Radagast", "Radagast the Brown", "Maia", "the Istari", 71, 86, 76, 79, 90, 40000, "Friend of birds and beasts; servant of Yavanna."],
   ["Alatar", "Morinehtar", "Maia", "the Istari", 72, 86, 82, 80, 88, 40000, "One of the Blue Wizards; went into the East."],
@@ -135,6 +136,7 @@ const MEN_FIRST: Row[] = [
   ["Bëor", "the Old", "Man", "House of Bëor", 65, 75, 70, 60, 70, 93, "First Man to meet the Eldar; served Finrod to the end.", [95, "M"]],
   ["Haleth", "", "Man", "the Haladin", 70, 82, 75, 76, 75, 45, "Held her people together through Nan Dungortheb; they took her name."],
   ["Morwen", "Elfsheen", "Man", "House of Hador", 55, 85, 55, 55, 65, 40, "Proud lady of Dor-lómin; Túrin's stern mother."],
+  ["Aerin", "", "Man", "Dor-lómin", 35, 70, 25, 40, 30, 40, "Húrin's kinswoman, wedded to the Easterling Brodda; hid Morwen's bread from his own table."],
   ["Brandir", "the Lame", "Man", "the Haladin", 35, 75, 40, 30, 50, 35, "Healer who could not fight; slain by the Black Sword."],
   ["Hador Lórindol", "Hador,Lórindol,Goldenhead", "Man", "House of Hador", 90, 78, 88, 80, 80, 50, "Goldenheaded lord of Dor-lómin; the whole House bears his name."],
   ["Galdor the Tall", "Galdor", "Man", "House of Hador", 86, 78, 88, 82, 80, 62, "The Tall of Dor-lómin; father of Húrin and Huor."],
@@ -155,9 +157,11 @@ const MEN_NUMENOR: Row[] = [
   ["Isildur", "", "Númenórean", "Númenor", 75, 84, 86, 76, 96, 232, "Cut the Ring from Sauron's hand; lost it, and his life, in the Anduin."],
   ["Anárion", "", "Númenórean", "Númenor", 86, 80, 92, 80, 86, 222, "Second son of Elendil; slain in the siege of Barad-dûr."],
   ["Tar-Ancalimë", "", "Númenórean", "Númenor", 60, 85, 70, 65, 80, 380, "First Ruling Queen; out-stubborned her father Aldarion."],
+  ["Tar-Míriel", "Ar-Zimraphel", "Númenórean", "Númenor", 28, 78, 15, 42, 25, 180, "The last Queen of Númenor; the wave took her on the steep ways of the Meneltarma."],
   ["Tar-Minastir", "", "Númenórean", "Númenor", 80, 80, 85, 75, 82, 300, "Sent the great fleet that broke Sauron's first rise."],
   ["Ar-Pharazôn", "the Golden", "Númenórean", "Númenor", 88, 70, 90, 78, 80, 201, "The Golden; sailed against Aman and drowned the world."],
   ["Tar-Aldarion", "the Mariner", "Númenórean", "Númenor", 80, 78, 84, 76, 78, 300, "The Mariner; built Númenor's fleets and felled her forests."],
+  ["Erendis", "", "Númenórean", "Númenor", 33, 82, 12, 45, 40, 210, "The Mariner's wife of the Westlands; would not be left waiting by the sea."],
   ["Herumor", "", "Númenórean", "Harad", 75, 75, 78, 72, 76, 350, "Black Númenórean who grew mighty among the Haradrim."],
   ["Berúthiel", "Queen of Cats", "Númenórean", "Gondor", 45, 78, 50, 54, 66, 200, "Queen of Gondor; her ten cats were her spies."],
 ];
@@ -178,6 +182,8 @@ const MEN_THIRD: Row[] = [
   ["Déorwine", "", "Man", "Rohan", 80, 72, 85, 76, 70, 48, "Chief of the King's knights; fell on the fields of Pelennor."],
   ["Imrahil", "Prince of Dol Amroth", "Dúnedan", "Gondor", 86, 82, 90, 82, 78, 55, "Prince of the Swan-knights; elven blood in the line."],
   ["Beregond", "", "Man", "Gondor", 78, 78, 84, 76, 64, 40, "Left his post at the Citadel to save Faramir from the fire."],
+  ["Finduilas of Dol Amroth", "Denethor's wife", "Man", "Gondor", 25, 76, 10, 40, 18, 36, "Denethor's wife of Dol Amroth; a flower of the seaward vales set on a barren rock."],
+  ["Lothíriel", "of Dol Amroth", "Man", "Gondor", 30, 72, 28, 55, 20, 24, "Imrahil's daughter, wedded to Éomer in the last year of the Third Age."],
   ["Forlong", "the Fat", "Man", "Gondor", 82, 70, 80, 60, 72, 60, "Lord of Lossarnach; fell at the Pelennor with his great spear."],
   ["Angbor", "the Fearless", "Man", "Gondor", 78, 72, 82, 78, 68, 45, "The only captain whose men stood firm when the Dead came by."],
   ["Damrod", "", "Man", "Gondor", 74, 72, 80, 80, 62, 35, "Ranger of Ithilien; ambushed a mûmak in the wild."],
@@ -221,6 +227,8 @@ const HOBBITS: Row[] = [
   ["Fatty Bolger", "Fredegar,Fredegar Bolger", "Hobbit", "the Shire", 40, 50, 38, 40, 20, 30, "Held the decoy house at Crickhollow; terrified by the Nazgûl."],
   ["Rosie Cotton", "Rosie", "Hobbit", "the Shire", 40, 60, 42, 50, 20, 28, "Danced with Sam in the Party Field; the Shire's First Lady after."],
   ["Old Noakes", "", "Hobbit", "the Shire", 24, 45, 14, 26, 32, 82, "Bywater's gossip at the Ivy Bush; had Drogo's drowning settled before the Gaffer could."],
+  ["Will Whitfoot", "the Mayor", "Hobbit", "the Shire", 38, 52, 20, 26, 32, 70, "Mayor of Michel Delving and the fattest hobbit in the Westfarthing; first into the Lockholes."],
+  ["Ted Sandyman", "the miller's son", "Hobbit", "the Shire", 46, 38, 36, 44, 30, 38, "Laughed at Sam's dragons; later cleaned wheels for the Boss at his father's mill."],
 ];
 
 // ── Dwarves ──

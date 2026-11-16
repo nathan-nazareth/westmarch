@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16T07:01:37.956Z",
+  "generated": "2026-11-16T07:49:21.745Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -26,6 +26,25 @@
       "rawScore": 84.5,
       "ageMultiplier": 0.93,
       "power": 78.6
+    },
+    "aerin": {
+      "name": "Aerin",
+      "slug": "aerin",
+      "species": "Man",
+      "faction": "Dor-lómin",
+      "stats": {
+        "strength": 35,
+        "mental": 70,
+        "weapon": 25,
+        "agility": 40,
+        "experience": 30
+      },
+      "age": 40,
+      "maxAge": 90,
+      "vigor": "M",
+      "rawScore": 39.1,
+      "ageMultiplier": 0.93,
+      "power": 36.3
     },
     "alatar": {
       "name": "Alatar",
@@ -1509,6 +1528,25 @@
       "ageMultiplier": 0.94,
       "power": 66.6
     },
+    "erendis": {
+      "name": "Erendis",
+      "slug": "erendis",
+      "species": "Númenórean",
+      "faction": "Númenor",
+      "stats": {
+        "strength": 33,
+        "mental": 82,
+        "weapon": 12,
+        "agility": 45,
+        "experience": 40
+      },
+      "age": 210,
+      "maxAge": 500,
+      "vigor": "T",
+      "rawScore": 40.6,
+      "ageMultiplier": 0.93,
+      "power": 37.7
+    },
     "erestor": {
       "name": "Erestor",
       "slug": "erestor",
@@ -1718,6 +1756,25 @@
       "ageMultiplier": 0.64,
       "power": 35.9
     },
+    "finduilas-of-dol-amroth": {
+      "name": "Finduilas of Dol Amroth",
+      "slug": "finduilas-of-dol-amroth",
+      "species": "Man",
+      "faction": "Gondor",
+      "stats": {
+        "strength": 25,
+        "mental": 76,
+        "weapon": 10,
+        "agility": 40,
+        "experience": 18
+      },
+      "age": 36,
+      "maxAge": 90,
+      "vigor": "M",
+      "rawScore": 32.1,
+      "ageMultiplier": 0.96,
+      "power": 30.7
+    },
     "fingolfin": {
       "name": "Fingolfin",
       "slug": "fingolfin",
@@ -1926,6 +1983,25 @@
       "rawScore": 89.8,
       "ageMultiplier": 0.95,
       "power": 85.5
+    },
+    "gandalf-the-grey": {
+      "name": "Gandalf the Grey",
+      "slug": "gandalf-the-grey",
+      "species": "Maia",
+      "faction": "the Fellowship",
+      "stats": {
+        "strength": 73,
+        "mental": 97,
+        "weapon": 93,
+        "agility": 87,
+        "experience": 97
+      },
+      "age": 40000,
+      "maxAge": 50000,
+      "vigor": "I",
+      "rawScore": 89.4,
+      "ageMultiplier": 0.95,
+      "power": 85.2
     },
     "gerontius-took": {
       "name": "Gerontius Took",
@@ -2819,6 +2895,25 @@
       "rawScore": 39.8,
       "ageMultiplier": 0.82,
       "power": 32.5
+    },
+    "lothiriel": {
+      "name": "Lothíriel",
+      "slug": "lothiriel",
+      "species": "Man",
+      "faction": "Gondor",
+      "stats": {
+        "strength": 30,
+        "mental": 72,
+        "weapon": 28,
+        "agility": 55,
+        "experience": 20
+      },
+      "age": 24,
+      "maxAge": 90,
+      "vigor": "M",
+      "rawScore": 39.5,
+      "ageMultiplier": 0.94,
+      "power": 37.3
     },
     "luthien": {
       "name": "Lúthien",
@@ -3903,6 +3998,44 @@
       "ageMultiplier": 0.99,
       "power": 80.4
     },
+    "tar-miriel": {
+      "name": "Tar-Míriel",
+      "slug": "tar-miriel",
+      "species": "Númenórean",
+      "faction": "Númenor",
+      "stats": {
+        "strength": 28,
+        "mental": 78,
+        "weapon": 15,
+        "agility": 42,
+        "experience": 25
+      },
+      "age": 180,
+      "maxAge": 500,
+      "vigor": "T",
+      "rawScore": 36,
+      "ageMultiplier": 0.9,
+      "power": 32.3
+    },
+    "ted-sandyman": {
+      "name": "Ted Sandyman",
+      "slug": "ted-sandyman",
+      "species": "Hobbit",
+      "faction": "the Shire",
+      "stats": {
+        "strength": 46,
+        "mental": 38,
+        "weapon": 36,
+        "agility": 44,
+        "experience": 30
+      },
+      "age": 38,
+      "maxAge": 130,
+      "vigor": "M",
+      "rawScore": 38.6,
+      "ageMultiplier": 0.99,
+      "power": 38.1
+    },
     "telchar": {
       "name": "Telchar",
       "slug": "telchar",
@@ -4472,6 +4605,25 @@
       "rawScore": 68.7,
       "ageMultiplier": 0.96,
       "power": 65.6
+    },
+    "will-whitfoot": {
+      "name": "Will Whitfoot",
+      "slug": "will-whitfoot",
+      "species": "Hobbit",
+      "faction": "the Shire",
+      "stats": {
+        "strength": 38,
+        "mental": 52,
+        "weapon": 20,
+        "agility": 26,
+        "experience": 32
+      },
+      "age": 70,
+      "maxAge": 130,
+      "vigor": "M",
+      "rawScore": 33.2,
+      "ageMultiplier": 0.86,
+      "power": 28.7
     },
     "william-huggins": {
       "name": "William Huggins",

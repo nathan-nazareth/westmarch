@@ -48,6 +48,13 @@ export const HOBBITS_DWARVES: Record<string, [string, string, string]> = {
     "The Bywater gossip at the Ivy Bush, with a settled opinion on every Baggins and a theory about Drogo's boat that nobody cared to improve upon.",
     "He it was who asked after 'this Frodo that lives with him' and who settled the drowning of the Bagginses with a single sentence — 'it was Drogo's weight as sunk the boat' — while the Gaffer told him not to go talking of causes, and Sandyman had his own version ready. The Red Book gives Old Noakes two speeches at the Ivy Bush and no more; the rest of Bywater's opinion of him is lost with the Shire itself."],
 
+  "will-whitfoot": ["l",
+    "Mayor of Michel Delving and the fattest hobbit in the Westfarthing — the first of the Shire-folk the Chief's Men dragged off to the Lockholes.",
+    "He had been buried in chalk when the Town Hole's roof came down, and came out like a floured dumpling. When the ruffians came he was the first they took, and he stayed in the Lockholes longer than any — though, by the Chief's men's own reckoning, they treated him less harshly than some. He needed a great deal of feeding up before he could look the part of Mayor again, so Frodo served as his Deputy and cut the Shirriffs down to their proper functions and numbers; when old Will was fit again he had another seven years of presiding at banquets."],
+  "ted-sandyman": ["l",
+    "The miller's son of Hobbiton, who told Sam in the Green Dragon that there was only one dragon in Bywater and that was Green — and who later cleaned wheels for the Boss in his father's mill.",
+    "It was he who jeered at Sam's talk of Elves and was not done jeering: 'Garn!' he said, when Sam came to settle the Shire's accounts, 'You can't touch me. I'm a friend o' the Boss's.' The mill was Pimple's by then, rebuilt bigger by dirty-looking Men, and Ted was pleased with that. The Red Book does not say what became of him in the Scouring."],
+
   // ── Dwarves ──
   "durin-the-deathless": ["s",
     "The eldest of the seven Fathers of the Dwarves, who woke beneath the mountains and founded Khazad-dûm — Moria in its glory days. Every later Dwarf-king claims his line.",

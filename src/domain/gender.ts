@@ -23,6 +23,14 @@ const BASE_FEMALE_HUMANS: Record<string, true> = {
   "tar-ancalime": true,
   // Queen of Gondor
   "beruthiel": true,
+  // Eldest of the women of the Houses of Healing
+  "ioreth": true,
+  // Húrin's kinswoman, wife of Brodda
+  "aerin": true,
+  // Imrahil's daughter, Queen of Rohan
+  "lothiriel": true,
+  // Denethor's wife of Dol Amroth
+  "finduilas-of-dol-amroth": true,
 };
 
 // Human species in the roster.

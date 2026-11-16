@@ -33,6 +33,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Gandalf threw the Balrog down in the ruin of Zirakzigil - and died of the winning, and came back.",
     src: "l", kind: "winner",
   },
+  "gandalf-the-grey|durins-bane": {
+    winner: "gandalf-the-grey",
+    how: "The Grey broke the Bridge of Khazad-dûm and threw the Balrog down in its ruin on Zirakzigil, and died of the winning.",
+    src: "l", kind: "override",
+  },
   "gandalf|witch-king-of-angmar": {
     winner: "gandalf",
     how: "At the broken gate of Minas Tirith Gandalf drove the Captain back and the horns of Rohan came.",

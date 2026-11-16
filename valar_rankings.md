@@ -146,3 +146,24 @@ Her true form, before the light of the Trees. She dwells in the dark places of A
 
 Page 7 
 
+
+
+## **11. Gandalf M-bM-^@M-^T Two Forms**
+
+Gandalf is fought as two separate fighters, because the arena scores what each form actually is. The **Grey** is the restricted Istari form sent west in a grey robe, his power deliberately bounded by the Valar; the **White** is the same being after his death and return, elevated by Eru and freed from the Grey's bonds, carrying the Ring of Fire Narya as an open flame.
+
+### **Gandalf the Grey** M-bM-^@M-^T The Restricted Istari
+
+Sent west in a grey robe, his power deliberately bounded by the Valar. He carried Glamdring and Narya, wandered the West for two thousand years, and led the Fellowship to Moria. At the Bridge of Khazad-dM-bM-^@M-^Tm he broke the Balrog in its ruin M-bM-^@M-^T on the peak of Zirakzigil he threw it down in its ruin, and died of the winning.
+
+- **Wins Against:** Durin's Bane (Balrog of Moria) M-bM-^@M-^T on the peak of Zirakzigil he threw it down in its ruin, though he died of the winning. The Great Goblin of Goblin-town fell to Glamdring.
+- **Loses Against:** Gandalf the White (returned greater), Durin's Bane (if the Balrog's raw power outstrips the restricted form in a stand-up fight M-bM-^@M-^T the chronicle scores the Balrog the stronger), Saruman (head of the Order, his voice and staff-craft outrank the restricted Grey).
+
+### **Gandalf the White** M-bM-^@M-^T The Elevated Wizard
+
+Returned from death by Eru, greater than before, wearing Narya openly and freed from the Grey's restrictions. He shattered Saruman's staff with a word, overpowered the Balrog's memory, and orchestrated the War of the Ring's every turning.
+
+- **Wins Against:** Saruman (the White returns greater than the fallen head), Durin's Bane (the chronicle scores the White stronger than the Balrog), the Witch-king of Angmar (the White rider over the wraith), the Great Goblin (Glamdring killed the Great Goblin).
+- **Loses Against:** None of the Third Age combatants in a 1v1 duel. Ungoliant (Hungry) exceeds even the White Wizard. Saruman is beneath him.
+
+---

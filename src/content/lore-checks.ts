@@ -22,6 +22,8 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["gothmog", "ecthelion", ">", "Gothmog outlived Ecthelion in the fountain"],
   ["durins-bane", "glorfindel", ">", "Mutual fall — the Balrog barely outlived him"],
   ["gandalf", "durins-bane", ">", "Gandalf fell, but the Balrog fell first to blade"],
+  ["gandalf-the-grey", "durins-bane", ">", "The Grey broke the Bridge of Khazad-dûm and slew the Balrog on Zirakzigil, and died of the winning"],
+  ["gandalf", "gandalf-the-grey", ">", "The White returned greater than the Grey he had been"],
 
   // ⚔️ First Age: elves ⚔️
   ["feanor", "fingolfin", ">", "Mightiest of the Noldor in body and mind"],

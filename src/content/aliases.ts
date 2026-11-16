@@ -47,7 +47,8 @@ const BASE_ALIASES: Record<string, string> = {
 
   // Maiar
   "sauron": "the dark lord,dark lord sauron,sauron the deceiver,annatar,lord of gifts,the necromancer,necromancer,the eye,eye of sauron,second dark lord,gorthaur",
-  "gandalf": "mithrandir,olórin,greyhame,incanus,gandalf the grey,gandalf the white,the grey pilgrim,white rider,stormcrow",
+  "gandalf": "mithrandir,olórin,incanus,gandalf the white,white rider,stormcrow",
+  "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard",
   "saruman": "curunír,sharkey,man of skill,head of the order,chief of the wizards",
   "radagast": "radagast the brown,the brown,bird tamer,friend of beasts,radagast the bird tamer",
   "alatar": "morinehtar,blue wizard,the second blue wizard",
@@ -137,6 +138,13 @@ const BASE_ALIASES: Record<string, string> = {
   "tar-aldarion": "aldarion,the mariner,aldarion the mariner,ship king",
   "herumor": "herumor the black,black númenórean,lord of the harad",
   "beruthiel": "queen berúthiel,queen of cats,cat queen,berúthiel the cat queen",
+  "aerin": "aerin of dor-lómin,kinswoman of húrin,wife of brodda",
+  "tar-miriel": "míriel,tar-miriel,ar-zimraphel,daughter of tar-palantir,last queen of númenor",
+  "erendis": "erendis of númenor,lady of the westlands,wife of tar-aldarion",
+  "lothiriel": "lothíriel of dol amroth,daughter of imrahil,queen of rohan",
+  "finduilas-of-dol-amroth": "finduilas of dol amroth,denethor's wife,mother of boromir and faramir",
+  "will-whitfoot": "will whitfoot,mayor of michel delving,old will",
+  "ted-sandyman": "ted sandyman,miller's son,the miller",
 
   // Third Age Men
   // The ROTK index entry for Aragorn II is the authoritative title list: "Strider, heir
