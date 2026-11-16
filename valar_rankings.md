@@ -92,7 +92,7 @@ Operates entirely on an abstract and mental plane. While his foresight and menta
 
 - **Wins Against:** Morgoth. By the late First Age, Morgoth is bound to a physical form and heavily susceptible to the spiritual judgment and binding doom of Mandos. 
 
-- **Loses Against:** All other Valar in a direct 1v1 arena duel, as their physical or active elemental powers overwhelm his non-combative nature. 
+- **Loses Against:** All other Valar in a direct 1v1 arena duel, as their physical or active elemental powers overwhelm his non-combative nature. (Exception, forced by the Ungoliant tally below: the amped Spider loses to Mandos but overpowers Irmo, Estë and Vairë, so Mandos stands above those three as well — above Ungoliant, below every other Vala.)
 
 ## **9. Morgoth (Diminished)** 
 
@@ -125,4 +125,24 @@ Page 5
 
 
 Page 6 
+
+## **10. Ungoliant — Two Forms** 
+
+Ungoliant is fought as two separate fighters, because the arena scores what each form actually is. The **Hungry** form is the bloated Spider who drank the light of the Two Trees; the **Unlight** form is the shadow-weaver she was before that meal, spinning webs of darkness that drink light and hope alike.
+
+### **Ungoliant (Hungry)** — The Amped Spider 
+
+At her peak — bloated with the stolen light of Laurelin and Telperion — she is a mountain of living shadow and hunger. Even the diminished Morgoth ended up afraid of her.
+
+- **Wins Against (4):** Morgoth (Diminished), Lórien (Irmo), Estë, Vairë. The three non-combatants have no way to stop her physically; against Morgoth it is canon — at Lammoth she overpowered him and wrapped him in her webs, and only the Balrogs' fire drove her off.
+- **Toss-Up (1):** Nessa. The Dancer lacks the raw power to kill a light-bloated Spider, but her speed means she can never be caught or trapped.
+- **Loses Against (11):** Melkor (Prime), Tulkas, Oromë, Manwë, Varda, Ulmo, Aulë, Mandos, Yavanna, Nienna, Vána. Prime Melkor would crush her instantly; the Aratar hold authority over spirit and body; Yavanna's earth and colossal plant life would crush her; Nienna's despair-proof endurance outlasts her; Vána's life-force counters the void.
+
+### **Ungoliant (Unlight)** — The Shadow-Weaver 
+
+Her true form, before the light of the Trees. She dwells in the dark places of Arda and spins the Unlight itself. Strong beyond any beast of Middle-earth, but she does not yet carry the stolen light that makes the Hungry form a horror.
+
+- **Loses Against:** Morgoth (Diminished) — the Dark Lord drove the shadow-weaver off in the end — and every Valar of the standing order.
+
+Page 7 
 

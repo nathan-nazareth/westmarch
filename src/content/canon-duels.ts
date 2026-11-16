@@ -25,7 +25,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Gurthang found the Worm's soft belly as the Worm lay in the ravine of Cabed-en-Aras - and Glaurung's dying eyes did more harm than all his fire.",
     src: "s",
   },
-  "fingolfin|morgoth": {
+  "fingolfin|morgoth-diminished": {
     note: "Seven wounds Fingolfin gave him before Grond the Hammer of the Underworld came down at the last. Morgoth limped from that duel ever after, and Thorondor scarred his face rescuing the body.",
     src: "s",
   },
@@ -57,7 +57,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Wolves went out to take her, one after another, and did not come back. When Sauron himself took shape to meet them, he met Huan's grip; the pits opened, and Beren came out of them.",
     src: "s",
   },
-  "luthien|morgoth": {
+  "luthien|morgoth-diminished": {
     note: "She danced before Morgoth's throne until all Angband slept - Morgoth, who hated her, deepest of all - and down he slid from it. Then Beren cut a Silmaril from the Iron Crown. Armed might is not everything.",
     src: "s",
   },
@@ -143,7 +143,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "The Red Maw bit off Beren's hand at the wrist with the Silmaril in it; then Huan and Beren slew the wolf together, but the hound and the wolf took one another's lives — Beren died of the wound.",
     src: "s",
   },
-  "thorondor|morgoth": {
+  "thorondor|morgoth-diminished": {
     note: "In the Battle of Thangorodrim Thorondor pierced Morgoth's left shoulder with his sword, and later scarred his face rescuing Fingolfin's body; the Dark Lord was not defeated.",
     src: "s",
   },
@@ -151,8 +151,8 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "He drew his sword and advanced on her holding up the Phial, and she fled before its brightness. She came back and stung him in the neck, and no sword-work could have saved him.",
     src: "l",
   },
-  "morgoth|ungoliant": {
-    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores the Dark Lord the stronger, and the book gives him the Silmarils in the end.",
+  "morgoth-diminished|ungoliant-hungry": {
+    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores the bloated Spider the stronger in the duel, and the book gives Morgoth the Silmarils in the end.",
     src: "s",
   },
   "celegorm|dior-eluchil": {

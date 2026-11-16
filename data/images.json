@@ -1,5 +1,4 @@
 {
-  "morgoth": "Morgoth.jpg",
   "manwe": "Manwë.png",
   "tulkas": "Tulkas.png",
   "orome": "Oromë.png",
@@ -14,7 +13,6 @@
   "nessa": "Nessa.png",
   "vana": "Vána.png",
   "este": "Estë.png",
-  "ungoliant": "Ungoliant.png",
   "tom-bombadil": "Tom Bombadil.png",
   "goldberry": "Goldberry.png",
   "sauron": "Sauron.png",
@@ -233,5 +231,9 @@
   "skinbark": "Skinbark.png",
   "leaflock": "Leaflock.png",
   "great-huorn": "Great Huorn.png",
-  "old-man-willow": "Old Man Willow.png"
+  "old-man-willow": "Old Man Willow.png",
+  "melkor-prime": "Melkor (Prime).jpg",
+  "morgoth-diminished": "Morgoth.jpg",
+  "ungoliant-hungry": "Ungoliant.png",
+  "ungoliant-unlight": "Ungoliant (Unlight).png"
 }

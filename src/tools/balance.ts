@@ -37,7 +37,11 @@ const SPECIES_TIER: Record<string, number> = {
 const TIER_OVERRIDES: Record<string, number> = {
   // Great powers of Arda
   sauron: 8.5, eonwe: 8.5, gandalf: 8.5, gothmog: 8.5, "durins-bane": 8.5,
-  ungoliant: 8.5, melian: 8.5, ancalagon: 8.5,
+  melian: 8.5, ancalagon: 8.5,
+  // The two forms of the First Dark Lord
+  "melkor-prime": 10, "morgoth-diminished": 8.5,
+  // The two forms of Ungoliant
+  "ungoliant-hungry": 8.5, "ungoliant-unlight": 8,
   // Gentle Valar: powers of Arda, but not duelists — may lose to champion arms
   nienna: 8.5, vaire: 8.5, este: 8.5, vana: 8.5, nessa: 8.5, irmo: 8.5,
   yavanna: 8.5,

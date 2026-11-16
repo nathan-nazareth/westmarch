@@ -61,8 +61,8 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "s", kind: "winner",
   },
   // 🌑 The Dark Lord 🌑
-  "fingolfin|morgoth": {
-    winner: "morgoth",
+  "fingolfin|morgoth-diminished": {
+    winner: "morgoth-diminished",
     how: "Seven wounds Fingolfin gave him before Grond came down at the last.",
     src: "s", kind: "winner",
   },
@@ -76,8 +76,8 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "When Sauron took shape to meet the wolves, he met Huan's grip, and Lúthien's mastery over him.",
     src: "s", kind: "override",
   },
-  "luthien|morgoth": {
-    winner: "morgoth",
+  "luthien|morgoth-diminished": {
+    winner: "morgoth-diminished",
     how: "She danced before Morgoth's throne until all Angband slept, and Beren cut a Silmaril from the Iron Crown. Armed might is not everything.",
     src: "s", kind: "winner",
   },
@@ -208,10 +208,10 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "s", kind: "override",
   },
   // 🌑 The Darkening of Valinor 🌑
-  "morgoth|ungoliant": {
-    winner: "morgoth",
+  "morgoth-diminished|ungoliant-hungry": {
+    winner: "morgoth-diminished",
     how: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; but the cry he raised reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder and drove her off. Morgoth kept the Silmarils.",
-    src: "s", kind: "winner",
+    src: "s", kind: "override",
   },
   // ⚫ The Black Years ⚫
   "celebrimbor|sauron": {
@@ -226,8 +226,8 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "s", kind: "override",
   },
   // 🦅 Thorondor and the Dark Lord 🦅
-  "morgoth|thorondor": {
-    winner: "morgoth",
+  "morgoth-diminished|thorondor": {
+    winner: "morgoth-diminished",
     how: "At the Battle of Thangorodrim Thorondor pierced Morgoth's left shoulder with his sword, and later scarred his face rescuing Fingolfin's body; the Dark Lord was not defeated.",
     src: "s", kind: "winner",
   },

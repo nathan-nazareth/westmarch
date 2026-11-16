@@ -99,7 +99,7 @@ const BASE_RELATIONS: [string, string, string, string?][] = [
   ["haleth", "brandir", "kin"],
 
   // Servants & foes of the Enemy
-  ["sauron", "morgoth", "servant", "greatest lieutenant of the first Dark Lord"],
+  ["sauron", "melkor-prime", "servant", "greatest lieutenant of the first Dark Lord"],
   ["witch-king-of-angmar", "sauron", "servant", "greatest of the Nine"],
   ["nazgul", "sauron", "servant"],
   ["mouth-of-sauron", "sauron", "servant"],
@@ -109,10 +109,10 @@ const BASE_RELATIONS: [string, string, string, string?][] = [
   ["grima", "theoden", "enemy", "whispered a great king into decline"],
   ["shagrat", "sauron", "servant"],
   ["gorbag", "sauron", "servant"],
-  ["morgoth", "fingolfin", "enemy", "their duel at Angband's gate"],
-  ["morgoth", "feanor", "enemy", "thief of the Silmarils"],
-  ["hurin", "morgoth", "enemy", "defied him from the chair for twenty-eight years"],
-  ["luthien", "morgoth", "enemy", "sang his whole court to sleep"],
+  ["morgoth-diminished", "fingolfin", "enemy", "their duel at Angband's gate"],
+  ["melkor-prime", "feanor", "enemy", "thief of the Silmarils"],
+  ["hurin", "morgoth-diminished", "enemy", "defied him from the chair for twenty-eight years"],
+  ["luthien", "morgoth-diminished", "enemy", "sang his whole court to sleep"],
   ["sauron", "luthien", "enemy", "yielded his isle to her and Huan"],
   ["sauron", "isildur", "enemy"],
   ["isildur", "sauron", "slayer", "cut the Ring from his hand"],

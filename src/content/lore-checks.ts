@@ -11,9 +11,9 @@ export type LoreCheck = [string, string, LoreKind, string];
 
 const BASE_LORE_CHECKS: LoreCheck[] = [
   // ⚔️ Powers & Maiar ⚔️
-  ["morgoth", "sauron", ">", "The first Dark Lord outmatches the second"],
-  ["morgoth", "fingolfin", ">", "Fingolfin wounded him but fell"],
-  ["morgoth", "feanor", ">", "Fëanor's fury was not enough"],
+  ["melkor-prime", "sauron", ">", "The first Dark Lord at his peak outmatches the second"],
+  ["morgoth-diminished", "fingolfin", ">", "Fingolfin wounded him seven times but fell to Grond"],
+  ["melkor-prime", "feanor", ">", "Fëanor's fury was not enough against the Prime Vala"],
   ["eonwe", "sauron", ">", "Sauron surrendered to Eönwë rather than fight"],
   ["sauron", "gothmog", ">", "Greatest servant of Melkor over the Balrog-captain"],
   ["gandalf", "saruman", ">", "The White returns greater than the fallen head"],
@@ -89,10 +89,64 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   // 🆕 New verified duels this hour (different from prior runs) 🆕
   ["gandalf", "great-goblin", ">", "Glamdring killed the Great Goblin in Goblin-town"],
   ["beren", "carcharoth", "~", "The wolf bit off his hand, and the hound and the wolf took one another's lives"],
-  ["morgoth", "thorondor", ">", "Thorondor wounded Morgoth's shoulder, but the Dark Lord prevailed"],
+  ["morgoth-diminished", "thorondor", ">", "Thorondor wounded Morgoth's shoulder, but the Dark Lord prevailed"],
   ["sauron", "celebrimbor", ">", "Sauron took Eregion and put Celebrimbor to the torture"],
-  ["morgoth", "ungoliant", ">", "He kept the Silmarils; the Balrogs drove the Spider off"],
+  ["ungoliant-hungry", "morgoth-diminished", ">", "At Lammoth the bloated Spider overpowered the diminished Dark Lord; only Balrog fire saved him"],
   ["celegorm", "dior-eluchil", ">", "Dior slew Celegorm with his own hand in the Second Kinslaying"],
+
+  // ⚔️ Valar hierarchy — valar_rankings.md ⚔️
+  // The definitive 1v1 standings of the Powers. Adjacent ranks are asserted
+  // so the whole order follows by transitivity:
+  //   Melkor (Prime) > Tulkas > Varda > Manwë > Ulmo > Aulë > Oromë >
+  //   Mandos > Morgoth (Diminished)
+  ["melkor-prime", "tulkas", ">", "Rank 1 over Rank 2 — the cosmic apex"],
+  ["tulkas", "varda", ">", "Rank 2 over Rank 3 — raw strength over celestial light"],
+  ["varda", "manwe", ">", "Rank 3 over Rank 4 — cosmic light over the skies"],
+  ["manwe", "ulmo", ">", "Rank 4 over Rank 5 — dominion of the air over the water"],
+  ["ulmo", "aule", ">", "Rank 5 over Rank 6 — the fluid over the earth"],
+  ["aule", "orome", ">", "Rank 6 over Rank 7 — the smith over the hunter"],
+  ["orome", "mandos", ">", "Rank 7 over Rank 8 — the martial hunter over the abstract doom"],
+  ["mandos", "morgoth-diminished", ">", "Rank 8 over Rank 9 — the Doomsman over the bound tyrant"],
+  // Mandos and Morgoth (Diminished) lose to every other Vala, gentle ones included.
+  ["yavanna", "mandos", ">", "Giver of fruits over the Doomsman in the open field"],
+  ["nienna", "mandos", ">", "Lady of pity over the Doomsman in the open field"],
+  ["vana", "mandos", ">", "Ever-young over the Doomsman in the open field"],
+  ["nessa", "mandos", ">", "The Dancer over the Doomsman in the open field"],
+  ["yavanna", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
+  ["nienna", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
+  ["vana", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
+  ["nessa", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
+  ["irmo", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
+  ["este", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
+  ["vaire", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
+  // The Doomsman still stands above the three non-combatants the amped Spider
+  // overpowers: Mandos > Ungoliant (Hungry) > Irmo, Estë, Vairë.
+  ["mandos", "irmo", ">", "The Doomsman over the master of dreams"],
+  ["mandos", "este", ">", "The Doomsman over the healer"],
+  ["mandos", "vaire", ">", "The Doomsman over the Weaver"],
+  // The un-amped Spider — the shadow-weaver — does not overtop Morgoth.
+  ["morgoth-diminished", "ungoliant-unlight", ">", "The Dark Lord drove the shadow-weaver off in the end"],
+
+  // ⚔️ Ungoliant (Hungry) — the amped Spider, 4-1-11 ⚔️
+  // Losses (11): every Vala of the standing order, the Three Aratar among them.
+  ["melkor-prime", "ungoliant-hungry", ">", "Prime Melkor would crush the bloated Spider instantly"],
+  ["tulkas", "ungoliant-hungry", ">", "The wrestler who chained Melkor would break her"],
+  ["orome", "ungoliant-hungry", ">", "The Great Hunter destroys monsters of darkness"],
+  ["manwe", "ungoliant-hungry", ">", "Lord of the Winds scatters her clouds of Unlight"],
+  ["varda", "ungoliant-hungry", ">", "Blinding cosmic light burns away her shadow-form"],
+  ["ulmo", "ungoliant-hungry", ">", "Lord of Waters drowns her and is immune to her webs"],
+  ["aule", "ungoliant-hungry", ">", "The smith shatters her physical shell"],
+  ["mandos", "ungoliant-hungry", ">", "The Doomsman holds authority over spirit and body"],
+  ["yavanna", "ungoliant-hungry", ">", "The earth and its colossal plants crush her"],
+  ["nienna", "ungoliant-hungry", ">", "Her webs of despair cannot touch the Lady of Pity"],
+  ["vana", "ungoliant-hungry", ">", "Her vibrant life-force counters the void"],
+  // Toss-up (1): the Dancer is too quick to be caught, too weak to kill her.
+  ["ungoliant-hungry", "nessa", "~", "The Dancer cannot be caught — and cannot fell the Spider"],
+  // Wins (4): the non-combatants.
+  ["ungoliant-hungry", "morgoth-diminished", ">", "At Lammoth she overpowered the diminished Dark Lord"],
+  ["ungoliant-hungry", "irmo", ">", "The master of dreams is smothered before he can defend himself"],
+  ["ungoliant-hungry", "este", ">", "The gentle healer has no way to stop her"],
+  ["ungoliant-hungry", "vaire", ">", "Bulk and suffocating Unlight overwhelm the Weaver"],
 ];
 
 /** The canon contract: the hand-written checks plus the night-shift packs'. */

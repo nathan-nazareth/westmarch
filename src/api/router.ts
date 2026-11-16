@@ -29,6 +29,13 @@ import type { Vigor } from "../domain/species.js";
 
 const GUIDE_CACHE = "public, max-age=120, s-maxage=600, stale-while-revalidate=86400";
 
+// Guide pages for fighters that were later split into two forms. The old
+// links are still in the wild, so they resolve to the nearer of the two.
+const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
+  morgoth: "morgoth-diminished",
+  ungoliant: "ungoliant-hungry",
+};
+
 export function createRouter(platform: Platform) {
   const db: Db = platform.db;
   const q = (sql: string) => db.prepare(sql);
@@ -270,6 +277,11 @@ export function createRouter(platform: Platform) {
 
       if (rest.startsWith("character/")) {
         const slug = decodeURIComponent(rest.slice("character/".length));
+        // Old guide links for the fighters that were split into two forms.
+        // They still name a real being, so they resolve to the nearer of the
+        // two rather than 404.
+        const moved = LEGACY_CHARACTER_SLUGS[slug];
+        if (moved) return { type: "redirect", status: 308, location: `/api/guide/character/${moved}`, headers: cache };
         const c = q(`SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, books
                      FROM characters WHERE slug = ?`).get(slug);
         if (!c) return json({ error: "Unknown character." }, 404);

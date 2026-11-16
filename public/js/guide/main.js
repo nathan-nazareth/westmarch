@@ -29,6 +29,13 @@ function navigate(href) {
   window.scrollTo(0, 0); // a fresh page opens at its top, not mid-scroll
 }
 
+// Guide pages for fighters that were later split into two forms. The old
+// links are still in the wild, so they resolve to the nearer of the two.
+const LEGACY_CHARACTER_SLUGS = {
+  morgoth: "morgoth-diminished",
+  ungoliant: "ungoliant-hungry",
+};
+
 function route() {
   if (redirectArenaParams()) return;
   const p = location.pathname;
@@ -42,7 +49,11 @@ function route() {
     return renderRequest(new URLSearchParams(location.search).get("q") || "");
   const m = p.match(/^\/guide\/(character|place|article)\/([a-z0-9-]+)\/?$/);
   if (!m) return renderHome(navigate);
-  if (m[1] === "character") return renderCharacter(m[2]);
+  if (m[1] === "character") {
+    const moved = LEGACY_CHARACTER_SLUGS[m[2]];
+    if (moved) return navigate(`/guide/character/${moved}`);
+    return renderCharacter(m[2]);
+  }
   if (m[1] === "place") return renderPlace(m[2]);
   return renderArticle(m[2]);
 }
