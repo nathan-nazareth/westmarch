@@ -181,7 +181,7 @@ cleanPage("guide search");
 await go("/arena?a=gandalf&b=durins-bane");
 check(await ev("document.getElementById('name-a')?.textContent") === "Gandalf", "arena prefills side A");
 check(await ev("document.getElementById('name-b')?.textContent") === "Durin's Bane", "arena prefills side B");
-check((await ev("document.getElementById('power-a')?.textContent")) === "⚡ 85.7", "power shown on card");
+check((await ev("document.getElementById('power-a')?.textContent")) === "⚡ 85.5", "power shown on card");
 check((await ev("document.querySelectorAll('#tape .tape-row').length")) >= 7, "tale of the tape rendered");
 cleanPage("arena prefill");
 

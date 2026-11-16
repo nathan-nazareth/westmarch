@@ -37,7 +37,7 @@ const SPECIES_TIER: Record<string, number> = {
 const TIER_OVERRIDES: Record<string, number> = {
   // Great powers of Arda
   sauron: 8.5, eonwe: 8.5, gandalf: 8.5, gothmog: 8.5, "durins-bane": 8.5,
-  melian: 8.5, ancalagon: 8.5,
+  melian: 7.5, ancalagon: 8.5,
   // The two forms of the First Dark Lord
   "melkor-prime": 10, "morgoth-diminished": 8.5,
   // The two forms of Ungoliant
@@ -50,7 +50,7 @@ const TIER_OVERRIDES: Record<string, number> = {
   glaurung: 8, fingon: 8,
   // Great lords & heroes
   maedhros: 7.5, "gil-galad": 7.5, thingol: 7.5, smaug: 7.5, earendil: 7.5,
-  aragorn: 7.5, huan: 7.5, elrond: 7,
+  aragorn: 6.5, huan: 7.5, elrond: 7,
   tuor: 7, beleg: 7, ecthelion: 7, elendil: 7, beorn: 7, carcharoth: 7,
   treebeard: 7, osse: 7,
   luthien: 6.5, beren: 6.5, eorl: 6.5, celebrimbor: 6.5, azaghal: 6.5,

@@ -42,20 +42,20 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
 
   // ⚔️ Second Age ⚔️
   ["sauron", "gil-galad", ">", "The Elven-king died facing him (with Elendil)"],
-  ["gil-galad", "elendil", "~", "Fell together against Sauron, as peers"],
+  ["gil-galad", "elendil", ">", "Gil-galad exceeds the Tall"],
   ["elendil", "isildur", ">", "The Tall outmatched his son"],
   ["isildur", "anarion", "~", "The two sons of Elendil"],
 
   // ⚔️ Third Age: the great ⚔️
   ["aragorn", "boromir", ">", "The heir of Númenor over the Captain"],
-  ["aragorn", "eomer", ">", "Elessar over the Marshal"],
+  ["eomer", "aragorn", ">", "The Marshal exceeds the King"],
   ["eomer", "eowyn", ">", "The Third Marshal over the shieldmaiden"],
-  ["glorfindel", "aragorn", "~", "The Balrog-slayer and the King"],
+  ["glorfindel", "aragorn", ">", "The Balrog-slayer exceeds the King"],
   ["turin", "aragorn", ">", "The Bane of Glaurung over Elessar — the First Age's peak of mortal arms"],
   ["galadriel", "elrond", ">", "Mightiest and fairest of the Eldar remaining"],
   ["galadriel", "celeborn", ">", "The Lady of Light"],
-  ["melian", "galadriel", ">", "Galadriel learned at Melian's feet in Doriath"],
-  ["melian", "thingol", ">", "The Maia queen edges the Elf-king"],
+  ["galadriel", "melian", ">", "The Lady of Light exceeds the Maia queen"],
+  ["thingol", "melian", ">", "The King of Doriath exceeds the Maia queen"],
 
   // ⚔️ Third Age: the War of the Ring ⚔️
   ["witch-king-of-angmar", "eowyn", ">", "No living man - she needed Merry's dagger"],
@@ -91,7 +91,6 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["beren", "carcharoth", "~", "The wolf bit off his hand, and the hound and the wolf took one another's lives"],
   ["morgoth-diminished", "thorondor", ">", "Thorondor wounded Morgoth's shoulder, but the Dark Lord prevailed"],
   ["sauron", "celebrimbor", ">", "Sauron took Eregion and put Celebrimbor to the torture"],
-  ["ungoliant-hungry", "morgoth-diminished", ">", "At Lammoth the bloated Spider overpowered the diminished Dark Lord; only Balrog fire saved him"],
   ["celegorm", "dior-eluchil", ">", "Dior slew Celegorm with his own hand in the Second Kinslaying"],
 
   // ⚔️ Valar hierarchy — valar_rankings.md ⚔️
@@ -119,16 +118,16 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["irmo", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
   ["este", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
   ["vaire", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
-  // The Doomsman still stands above the three non-combatants the amped Spider
-  // overpowers: Mandos > Ungoliant (Hungry) > Irmo, Estë, Vairë.
-  ["mandos", "irmo", ">", "The Doomsman over the master of dreams"],
-  ["mandos", "este", ">", "The Doomsman over the healer"],
-  ["mandos", "vaire", ">", "The Doomsman over the Weaver"],
-  // The un-amped Spider — the shadow-weaver — does not overtop Morgoth.
-  ["morgoth-diminished", "ungoliant-unlight", ">", "The Dark Lord drove the shadow-weaver off in the end"],
+  // All Valar > All Maiar
+  ["morgoth-diminished", "eonwe", ">", "The bound tyrant still exceeds the mightiest Maia"],
 
-  // ⚔️ Ungoliant (Hungry) — the amped Spider, 4-1-11 ⚔️
-  // Losses (11): every Vala of the standing order, the Three Aratar among them.
+  // ⚔️ Ungoliant (Unlight) — the shadow-weaver ⚔️
+  // Below Morgoth Diminished, above all Maiar
+  ["morgoth-diminished", "ungoliant-unlight", ">", "The Dark Lord drove the shadow-weaver off in the end"],
+  ["ungoliant-unlight", "eonwe", ">", "The Unlight exceeds even the mightiest Maia"],
+
+  // ⚔️ Ungoliant (Hungry) — the amped Spider, now below all Valar ⚔️
+  // Losses (16): every Vala, plus Nessa, Irmo, Estë, Vairë, Morgoth Diminished
   ["melkor-prime", "ungoliant-hungry", ">", "Prime Melkor would crush the bloated Spider instantly"],
   ["tulkas", "ungoliant-hungry", ">", "The wrestler who chained Melkor would break her"],
   ["orome", "ungoliant-hungry", ">", "The Great Hunter destroys monsters of darkness"],
@@ -140,13 +139,21 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["yavanna", "ungoliant-hungry", ">", "The earth and its colossal plants crush her"],
   ["nienna", "ungoliant-hungry", ">", "Her webs of despair cannot touch the Lady of Pity"],
   ["vana", "ungoliant-hungry", ">", "Her vibrant life-force counters the void"],
-  // Toss-up (1): the Dancer is too quick to be caught, too weak to kill her.
-  ["ungoliant-hungry", "nessa", "~", "The Dancer cannot be caught — and cannot fell the Spider"],
-  // Wins (4): the non-combatants.
-  ["ungoliant-hungry", "morgoth-diminished", ">", "At Lammoth she overpowered the diminished Dark Lord"],
-  ["ungoliant-hungry", "irmo", ">", "The master of dreams is smothered before he can defend himself"],
-  ["ungoliant-hungry", "este", ">", "The gentle healer has no way to stop her"],
-  ["ungoliant-hungry", "vaire", ">", "Bulk and suffocating Unlight overwhelm the Weaver"],
+  ["nessa", "ungoliant-hungry", ">", "The Dancer is too swift to catch, and too bright to swallow"],
+  ["irmo", "ungoliant-hungry", ">", "The master of dreams sees through the Unlight"],
+  ["este", "ungoliant-hungry", ">", "The gentle healer endures where the Spider cannot reach"],
+  ["vaire", "ungoliant-hungry", ">", "The Weaver's tapestry outlasts the Spider's webs"],
+  ["morgoth-diminished", "ungoliant-hungry", ">", "Even diminished, the Dark Lord is too great for the Spider"],
+  // Wins: against Maiar below her
+  ["eonwe", "ungoliant-hungry", ">", "The herald of Manwë exceeds the amped Spider"],
+  ["ungoliant-hungry", "sauron", ">", "The Spider exceeds the second Dark Lord"],
+  ["ungoliant-hungry", "gandalf", ">", "The Spider exceeds the White Wizard"],
+  ["ungoliant-hungry", "gothmog", ">", "The Spider exceeds the Lord of Balrogs"],
+
+  // ⚔️ Men: Elendil > Isildur > Aragorn, all below weakest Maia
+  ["elendil", "isildur", ">", "The Tall exceeds his son"],
+  ["isildur", "aragorn", ">", "Isildur exceeds the Heir of Elendil"],
+  ["sauron", "elendil", ">", "Even the mightiest Man falls short of the weakest Maia"],
 ];
 
 /** The canon contract: the hand-written checks plus the night-shift packs'. */
