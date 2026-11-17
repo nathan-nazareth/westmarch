@@ -42,7 +42,7 @@ export const MEN_FIRST_AGE: Record<string, [string, string, string]> = {
     "A tower of the north, he kept the marches through the last peace and the Bragollach's aftermath. He did not live to see the Nirnaeth's ruin; by that field his sons led the House \u2014 the elder went to Morgoth's chair, the younger to the grave."],
   "marach": ["s",
     "The patriarch who led the Third House of Men over the mountains into Beleriand — ancestor of Hador and all his line.",
-    "He came last of the three fathers of the Edain, a great host marching in order, and swore friendship to Fingolfin's folk. He lived long enough to see his people settled in Hithlum, and his line runs through Hador to Húrin, Túrin, Tuor, Eärendil and every king after."],
+    "He came last of the three kindreds of the Edain, a tall and warlike folk marching in ordered companies. He settled in Estolad and remained there until his death; his son Malach (called Aradan) dwelt in Hithlum for fourteen years and learned the Elven-tongue, and his grandson Magor led their people down Sirion into Beleriand. His line runs through Hador to Húrin, Túrin, Tuor, Eärendil and every king after."],
   "bor-the-faithful": ["s",
     "An Easterling chief who swore to the Elves and kept his word when it mattered most. He and his sons died loyal at the Nirnaeth Arnoediad.",
     "Bor came over the mountains with Ulfang's people, and where Ulfang's faith was bought with Morgoth's gold, Bor's was not. At the Nirnaeth his sons turned on the betrayers and killed two of Ulfang's three sons before dying themselves, and Bor fell with them. Morgoth gave Hithlum to the Easterlings of Ulfang's line as reward \u2014 but the kin of Bor he drove to the wilds, for Morgoth knew whose word had held."],
