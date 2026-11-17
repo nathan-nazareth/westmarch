@@ -1102,4 +1102,67 @@ In 1974 of the Third Age, Arvedui Last-king of Arthedain fled north to the dwarf
 After the War of the Ring, the King's writ never reached this far. The Lossoth endure on their Cape, and the cold that Morgoth set in the North still lies on the land, a remnant of the First Dark Lord's dominion, untouched by any Vala's hand.
 
 **Lossoth**, **Arvedui**, **Círdan**, **Morgoth**, **Blue Wizards**.
+
+---
+
+## The Pelennor Fields — Battle of the Pelennor Fields (15 March TA 3019)
+
+*2026-11-17T04:30:00Z*
+
+The Pelennor — the field between the Anduin and the Riven Sea, lying in the shadow of Minas Tirith's walls, and Gondor's best farmland. Here on 15 March 3019 the Dark Lord brought his last host against the City: the Lord of Morgul, the siege-towers, Grond the great ram, and the Haradrim with their armoured beasts. At dawn the horn of the Mark sounded and the Rohirrim came over the ridge; the line broke and the field was remade by horse. Théoden went down beneath his horse Snowmane, and Éowyn, kept from the fight she had longed for, drove her blade into the throat of the Lord of Morgul while Merry held his arm. The tide turned only when the black sails on the river turned white and Aragorn came up from the Harlond with the Host of the West, the Silver-banner of Dol Amroth among them. By evening the field was won, and that night the Mounds of Mundburg were raised there, where the singers gave each people a verse and each king a stone.
+
+**Order of Battle — Host of the West (Gondor & Rohan):**
+
+*Commanders:*
+- **Théoden** King of the Mark, Lord of the Riddermark — led the Rohirrim charge; fell beneath Snowmane.
+- **Éomer** Third Marshal of the Mark, later King — commanded the right flank; took command after Théoden's fall.
+- **Prince Imrahil** of Dol Amroth — led the Swan-knights and the force from the City.
+- **Gandalf** the White — oversaw the City's defence; rode to save Faramir from Denethor's pyre.
+- **Aragorn** (Elessar, son of Arathorn) — arrived mid-battle from the Harlond with the Grey Company, the Dead Men of Dunharrow having fulfilled their oath at Pelargir; unfurled the standard of Elendil.
+
+*Forces:*
+- **Rohirrim** — some six thousand Riders at full muster (reduced by losses at the Fords of Isen and the road); the King's household, the _éored_ of Elfhelm, of Grimbold, of Dernhelm (Éowyn).
+- **Men of Minas Tirith** — the Citadel Guard, the Tower Guard, levies from the City and the townlands.
+- **Southern Fiefs** — Lossarnach (Forlong the Fat), Lamedon (Angbor), Pinnath Gelin (Hirluin), Anfalas, Lebennin, the Ethir, Dol Amroth (Swan-knights under Imrahil); total perhaps three to four thousand.
+- **Grey Company** — thirty Dúnedain Rangers under Halbarad, with Elladan and Elrohir, bearing the standard Arwen wrought.
+- **Dead Men of Dunharrow** — the Oathbreakers, who took the Corsair fleet at Pelargir and were released at Cormallen before this battle.
+
+**Order of Battle — Host of Mordor:**
+
+*Commanders:*
+- **The Witch-king of Angmar**, Lord of the Nazgûl, Lord of Morgul — commanded the siege and the field host; rode a fell beast.
+- **Gothmog**, Lieutenant of Morgul — took command after the Witch-king's fall; brought Easterlings, Variags, and fresh Orcs from Osgiliath into the fray.
+- **Chieftain of the Haradrim** — bore the standard of the black serpent on scarlet; slain by Théoden.
+- **Easterling captains** and **Variag lords** of Khand — axes and horsemen under Gothmog's direction.
+
+*Forces:*
+- **Orc-host of Minas Morgul** — the main besieging force, with siege-towers, catapults, and Grond the ram.
+- **Haradrim** — Southron cavalry and infantry; mûmakil (oliphaunts) with war-towers, eighteen or more.
+- **Easterlings** — axe-men, hard and war-hardened, from Rhûn.
+- **Variags of Khand** — horsemen, allies of the Wainriders of old.
+- **Orcs from Osgiliath** — fresh companies flung in by Gothmog after the Witch-king's death.
+- **Troll-men** — "half-trolls" from Far Harad, white-eyed and red-tongued.
+
+**Course of the Battle:**
+
+*Before Dawn:* The Rammas Echor (the outer wall) was broken; the Pelennor abandoned to the Enemy. The City was ringed with fire-trenches. Grond battered the Great Gate.
+
+*Dawn — The Rohirrim Charge:* Théoden King sounded the horn of the Mark; the Rohirrim swept down from the ridges. The northern half of the Pelennor was overrun; the siege-engines were fired or captured. Elfhelm's _éored_ hewed the siege-crews. Théoden charged the Haradrim chieftain, shivered his spear, hewed the standard-bearer; the Southron cavalry fled.
+
+*The Witch-king's Counter-stroke:* The Lord of the Nazgûl descended on his fell beast. Snowmane was pierced by a black dart; Théoden fell beneath him. The Nazgûl bent over the king with a black mace. Dernhelm (Éowyn) stood between them: "No living man am I! You look upon a woman. Éowyn I am, Éomund's daughter." She clove the fell beast's neck. The Witch-king rose, shattered her shield, broke her arm, raised his mace to kill.
+
+*Merry's Blow:* Meriadoc Brandybuck, borne behind Dernhelm, crawled aside and stabbed the Witch-king from behind with the Barrow-blade — "shearing through the black mantle, and passing up beneath the hauberk had pierced the sinew behind his mighty knee." The spell that knit his unseen sinews was broken.
+
+*Éowyn's Death-blow:* Éowyn drove her sword between crown and mantle; the sword shattered. The crown rolled away; the mantle and hauberk lay empty. A bodiless cry passed into the wind, never heard again in that age.
+
+*Mid-morning — Gothmog's Counter-attack:* Gothmog took command. Easterlings, Variags, fresh Orcs from Osgiliath poured onto the field. Éomer, in a fey mood, cried "Death! Ride to ruin!" and drove deep but was outnumbered and cut off from the City. The mûmakil held as towers of defence; horses would not face them. The Rohirrim were pressed between hammer and anvil.
+
+*The Turn of the Tide:* Black sails appeared on the Anduin — the Corsairs of Umbar, men thought. But the standard of Elendil unfurled: the White Tree, Seven Stars, and high crown. Aragorn had come from the Paths of the Dead, borne on a wind from the Sea. The Grey Company, Legolas, Gimli, Halbarad, Elladan, Elrohir, the Dúnedain, and the southern fiefs' levies from the ships swept north. Éomer and Aragorn met in the midst of battle.
+
+*Evening:* Hard fighting continued until sunset. The Southrons and Easterlings fought grimly to the end. No living foe remained within the Rammas. The Mounds of Mundburg were raised that night; each people its verse, each king a stone.
+
+**Outcome:**
+Victory for the Host of the West. The siege of Minas Tirith was broken; the Witch-king of Angmar, Captain of the Dark Tower, was destroyed — not by the hand of man, but by Éowyn and Merry. Théoden King of the Mark fell in his glory; his mound stands green at Mundburg. Éowyn and Merry lay near death in the Houses of Healing. The southern fiefs lost many captains: Forlong, Hirluin, Duilin, Derufin, Halbarad, Déorwine, Grimbold, and others. The Corsair fleet was captured and turned against Mordor. The road to the Black Gate lay open.
+
+**Notables:** **Théoden**, **Éomer**, **Éowyn**, **Merry**, **Witch-king of Angmar**, **Gothmog**, **Aragorn**, **Imrahil**, **Gandalf**, **Halbarad**, **Forlong**, **Hirluin**, **Duilin**, **Derufin**, **Déorwine**, **Grimbold**, **Snowmane**.
 ---
