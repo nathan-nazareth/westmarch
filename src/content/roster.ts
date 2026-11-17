@@ -100,7 +100,7 @@ const ELF_FIRST: Row[] = [
   ["Angrod", "", "Elf", "Noldor", 83, 80, 87, 84, 84, 3200, "Elder brother of Aegnor; burned in the Dagor Bragollach."],
   ["Orodreth", "", "Elf", "Nargothrond", 72, 80, 78, 74, 78, 3300, "Reluctant king of Nargothrond; fell at Tumhalad."],
   ["Gwindor", "", "Elf", "Nargothrond", 80, 75, 85, 75, 79, 800, "Escaped Angband in the dark; freed Túrin from a curse of thraldom."],
-  ["Dior Eluchíl", "Dior,Eluchíl,the Fair", "Half-elf", "Doriath", 98, 100, 100, 100, 95, 36, "Thingol's heir; slew three sons of Fëanor before he fell at Menegroth.", [90, "M"]],
+  ["Dior Eluchíl", "Dior,Eluchíl,the Fair", "Half-elf", "Doriath", 89, 90, 93, 82, 81, 36, "Thingol's heir; slew three sons of Fëanor before he fell at Menegroth.", [90, "M"]],
   ["Olwë", "", "Elf", "Alqualondë", 72, 85, 68, 72, 80, 14000, "King of Alqualondë, lord of the swan-ships; Thingol's brother."],
   ["Voronwë", "the Steadfast", "Elf", "Gondolin", 55, 78, 58, 74, 66, 3000, "The steadfast mariner who guided Tuor to Gondolin."],
 ];

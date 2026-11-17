@@ -61,6 +61,10 @@ const TIER_OVERRIDES: Record<string, number> = {
   // Sons of Fëanor & elder kings
   celegorm: 6.5, maglor: 6.5, caranthir: 6.5, curufin: 6.5, turgon: 6.5,
   finwe: 6.5, celeborn: 6.5, "durin-the-deathless": 6,
+  // Dior Eluchíl, Thingol's heir: slew Celegorm, Curufin and Caranthir
+  // in the Thousand Caves (Silmarillion Ch. 22) — a king and a warrior of
+  // the first rank, though no match for the Valar or for Fëanor himself.
+  "dior-eluchil": 7,
   isildur: 6, anarion: 6, boromir: 6, faramir: 6, eomer: 6, gimli: 6,
   "bard-the-bowman": 6, "denethor-ii": 6, imrahil: 6, "ar-pharazon": 6,
   "tar-minastir": 6,
