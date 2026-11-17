@@ -23,7 +23,7 @@ const VALAR: Row[] = [
   ["Mandos", "Námo", "Vala", "Valinor", 92, 100, 77, 81, 100, 60000, "The Doomsman; his word cannot be undone."],
   ["Varda", "Elbereth", "Vala", "Valinor", 96, 100, 84, 98, 100, 60000, "Queen of the Stars; the Elves cry her name in the dark."],
   ["Yavanna", "", "Vala", "Valinor", 93, 100, 83, 83, 100, 60000, "Giver of fruits; all growing things are hers."],
-  ["Nienna", "", "Vala", "Valinor", 92, 100, 84, 80, 100, 60000, "Lady of pity and mourning; Gandalf learned mercy from her."],
+  ["Nienna", "", "Vala", "Valinor", 92, 100, 84, 80, 100, 60000, "Lady of pity and mourning; Olórin learned pity and patience from her."],
   ["Irmo", "Lórien", "Vala", "Valinor", 86, 100, 80, 82, 100, 60000, "Master of dreams and visions; his garden is Lórien."],
   ["Vairë", "the Weaver", "Vala", "Valinor", 85, 99, 82, 77, 100, 60000, "The Weaver; all of history is her endless tapestry."],
   ["Nessa", "the Dancer", "Vala", "Valinor", 90, 87, 82, 99, 96, 60000, "Dancer of the Valar; swifter than the deer of Oromë."],
