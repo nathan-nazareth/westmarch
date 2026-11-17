@@ -153,17 +153,17 @@ const MEN_FIRST: Row[] = [
 // â”€â”€ Númenóreans & Second Age Men â”€â”€
 const MEN_NUMENOR: Row[] = [
   ["Elros", "Tar-Minyatur", "Half-elf", "Númenor", 83, 89, 89, 81, 87, 480, "Twin of Elrond; chose mortality and a kingdom.", [500, "T"]],
-  ["Elendil", "the Tall", "Númenórean", "Númenor", 73, 82, 84, 74, 94, 322, "The Tall; Narsil broke beneath him as he fell on Sauron."],
-  ["Isildur", "", "Númenórean", "Númenor", 75, 84, 86, 76, 96, 232, "Cut the Ring from Sauron's hand; lost it, and his life, in the Anduin."],
-  ["Anárion", "", "Númenórean", "Númenor", 86, 80, 92, 80, 86, 222, "Second son of Elendil; slain in the siege of Barad-dûr."],
-  ["Tar-Ancalimë", "", "Númenórean", "Númenor", 60, 85, 70, 65, 80, 380, "First Ruling Queen; out-stubborned her father Aldarion."],
-  ["Tar-Míriel", "Ar-Zimraphel", "Númenórean", "Númenor", 28, 78, 15, 42, 25, 180, "The last Queen of Númenor; the wave took her on the steep ways of the Meneltarma."],
-  ["Tar-Minastir", "", "Númenórean", "Númenor", 80, 80, 85, 75, 82, 300, "Sent the great fleet that broke Sauron's first rise."],
-  ["Ar-Pharazôn", "the Golden", "Númenórean", "Númenor", 88, 70, 90, 78, 80, 201, "The Golden; sailed against Aman and drowned the world."],
-  ["Tar-Aldarion", "the Mariner", "Númenórean", "Númenor", 80, 78, 84, 76, 78, 300, "The Mariner; built Númenor's fleets and felled her forests."],
-  ["Erendis", "", "Númenórean", "Númenor", 33, 82, 12, 45, 40, 210, "The Mariner's wife of the westlands of Númenor; refused to be left waiting by a husband who loved the sea more than his house."],
-  ["Herumor", "", "Númenórean", "Harad", 75, 75, 78, 72, 76, 350, "Black Númenórean who grew mighty among the Haradrim."],
-  ["Berúthiel", "Queen of Cats", "Númenórean", "Gondor", 45, 78, 50, 54, 66, 200, "Queen of Gondor; her ten cats were her spies."],
+  ["Elendil", "the Tall", "Númenórean", "Númenor", 73, 82, 84, 74, 94, 322, "The Tall; Narsil broke beneath him as he fell on Sauron.", [500, "T"]],
+  ["Isildur", "", "Númenórean", "Númenor", 75, 84, 86, 76, 96, 232, "Cut the Ring from Sauron's hand; lost it, and his life, in the Anduin.", [500, "T"]],
+  ["Anárion", "", "Númenórean", "Númenor", 86, 80, 92, 80, 86, 222, "Second son of Elendil; slain in the siege of Barad-dûr.", [500, "T"]],
+  ["Tar-Ancalimë", "", "Númenórean", "Númenor", 60, 85, 70, 65, 80, 380, "First Ruling Queen; out-stubborned her father Aldarion.", [500, "T"]],
+  ["Tar-Míriel", "Ar-Zimraphel", "Númenórean", "Númenor", 28, 78, 15, 42, 25, 180, "The last Queen of Númenor; the wave took her on the steep ways of the Meneltarma.", [500, "T"]],
+  ["Tar-Minastir", "", "Númenórean", "Númenor", 80, 80, 85, 75, 82, 300, "Sent the great fleet that broke Sauron's first rise.", [500, "T"]],
+  ["Ar-Pharazôn", "the Golden", "Númenórean", "Númenor", 88, 70, 90, 78, 80, 201, "The Golden; sailed against Aman and drowned the world.", [500, "T"]],
+  ["Tar-Aldarion", "the Mariner", "Númenórean", "Númenor", 80, 78, 84, 76, 78, 300, "The Mariner; built Númenor's fleets and felled her forests.", [500, "T"]],
+  ["Erendis", "", "Númenórean", "Númenor", 33, 82, 12, 45, 40, 210, "The Mariner's wife of the westlands of Númenor; refused to be left waiting by a husband who loved the sea more than his house.", [500, "T"]],
+  ["Herumor", "", "Númenórean", "Harad", 75, 75, 78, 72, 76, 350, "Black Númenórean who grew mighty among the Haradrim.", [500, "T"]],
+  ["Berúthiel", "Queen of Cats", "Númenórean", "Gondor", 45, 78, 50, 54, 66, 200, "Queen of Gondor; her ten cats were her spies.", [500, "T"]],
 ];
 
 // â”€â”€ Men of the Third Age â”€â”€
