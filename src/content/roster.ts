@@ -1,4 +1,4 @@
-﻿﻿// â”€â”€â”€ The roster (200 warriors) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+﻿﻿﻿// â”€â”€â”€ The roster (200 warriors) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Each entry:
 // [ name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb,
 //   [maxAgeOverride, vigorOverride] ]
@@ -37,7 +37,7 @@ const VALAR: Row[] = [
 
 // â”€â”€ Maiar, wizards & balrogs â”€â”€
 const MAIAR: Row[] = [
-  ["Eà¶nwë", "Herald of Manwë", "Maia", "Valinor", 88, 84, 98, 90, 99, 40000, "Herald of Manwë; mightiest in arms in all of Arda."],
+  ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 88, 84, 98, 90, 99, 40000, "Herald of Manwë; mightiest in arms in all of Arda."],
   ["Sauron", "Necromancer,Annatar,Lord of Gifts,Dark Lord", "Maia", "Mordor", 83, 100, 92, 80, 100, 40000, "The second Dark Lord; forger of the One Ring."],
   ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White,white rider,stormcrow", "Maia", "the Fellowship", 73, 98, 93, 87, 98, 40000, "Wizard with a secret fire; fell fighting the Balrog â€” and returned."],
   ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey", "Maia", "the Fellowship", 73, 97, 93, 87, 97, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide."],
