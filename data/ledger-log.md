@@ -71,3 +71,13 @@ Errors over the last 30 commits fell from 16 to 12 and warnings from 20 to 10; t
 
 Seeded entry:
 - **Bounders** — new dictionary entry in `src/content/guide/dictionary.ts` (src: l, origin Westron): the Shire's border-guard, the increase of them before our story opens, and the white towers of the western border. Verified against the Prologue ("Concerning Hobbits", §3 "Of the Ordering of the Shire") and *The Fellowship of the Ring* Book I, ch. 2 "The Shadow of the Past". Commit 3f79bc8; council_log row 2a55f84. All five gates green: seed (247), lore 110/110, test, guide:qa, typecheck.
+
+## 2026-11-17T17:17:00+05:30 — Westmarch archivist
+
+**archivist_ledger** — **the Red Book's frontmatter, page by page** — every Red Book page was read for a hole: 247 character pages, 258 place pages, 7 articles and 101 dictionary words each carry a description and an ending behind the lamp; no empty description, no empty ending where the books give one, no broken books tag, no place without its contents-page region. One hole was found, and it was in the dictionary's own frontmatter.
+
+- **Gift of Men** (`src/content/guide/dictionary.ts`) — the only one of 101 words with an **empty origin**, so its page went out with no language badge while every other word named its tongue. Set to **Westron**, the books' own English, the house way with English phrases of the books (*Watchful Peace, the*; *Kinslaking, the*; *Entwives*).
+- **Gift of Men** — the page gave "the three strange gifts" of Men to the *Ainulindalë*. The corpus says otherwise: in `.tmp-books/silmarillion.txt` the Vision ("the Elves and Men, the Firstborn and the Followers") is in the *Ainulindalë*, but "whereas to Men he gave strange gifts" and "It is one with this gift of freedom that the Children of Men dwell only a short space in the world alive" are in Ch. 1, *Of the Beginning of Days*. The page now says so.
+- **guide:qa** (`src/tools/guide-qa.ts`) — the origin field was never checked, so the hole could come back. guide:qa now fails on a book entry with no gloss, no origin, or a malformed books tag.
+
+Every quotation on the page was checked against the corpus: the ROTK Appendix A "Gift of Men (or the Doom of Men, as it was afterwards called)" (*lotr-appendices.txt*, Appendix A (i) Númenor), "Death is their fate, the gift of Ilúvatar…" (*silmarillion.txt*, *Of the Beginning of Days*), and the Tale of Aragorn and Arwen ("I will sleep"; "it is bitter to receive"; "the mallorn-leaves were falling"). All five gates green: seed 247, lore 110/110, test, guide:qa, typecheck. Dictionary text landed in commit 99a76fc (a concurrent agent's commit swept my staged hunk); the guide:qa guard is my own commit 060f367. Shared `council_log` row added, and `archivist_ledger` opened.
