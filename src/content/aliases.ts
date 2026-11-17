@@ -192,7 +192,7 @@ const BASE_ALIASES: Record<string, string> = {
   "grima": "gríma son of galmod,gríma wormtongue,wormtongue,the kings counselor,counselor of théoden,spy of saruman",
   "barliman-butterbur": "barliman,butterbur,innkeeper,fat barliman,host of the prancing pony,keeper of the prancing pony",
   "bill-ferny": "ferny,bill ferny of bree,southerner",
-  "harry-goatleaf": "harry,goatleaf,watchman of the south gate,south gate watchman",
+  "harry-goatleaf": "harry,goatleaf,watchman of the west gate,west gate watchman",
   "master-of-lake-town": "the master,master of lake town,lake town master,master of esgaroth,esgaroth master,the master of laketown",
 
   // Hobbits

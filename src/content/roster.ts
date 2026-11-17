@@ -201,7 +201,7 @@ const MEN_THIRD: Row[] = [
   ["Gríma", "Wormtongue", "Man", "Rohan", 45, 70, 50, 66, 55, 45, "His tongue was his weapon; Saruman's hand up his back."],
   ["Barliman Butterbur", "", "Man", "Bree", 50, 55, 40, 50, 42, 50, "Host of the Prancing Pony; forgot the letter, made up for it later."],
   ["Bill Ferny", "", "Man", "Bree", 45, 40, 48, 50, 35, 40, "Bree ruffian; sold them a pony at highwayman prices."],
-  ["Harry Goatleaf", "", "Man", "Bree", 40, 38, 42, 44, 35, 45, "Bree's south-gate watchman; half ruffian, all sneak."],
+  ["Harry Goatleaf", "", "Man", "Bree", 40, 38, 42, 44, 35, 45, "Bree's West-gate watchman; half ruffian, all sneak."],
   ["Master of Lake-town", "", "Man", "Esgaroth", 45, 60, 40, 45, 50, 50, "Slipped away with the treasury when Smaug fell."],
   ["Halbarad", "", "Dúnedain", "the Dúnedain", 84, 78, 88, 80, 76, 36, "Aragorn's kinsman; bore the banner of the Grey Company to Pelennor and died there."],
   ["Théodred", "", "Man", "Rohan", 84, 72, 86, 80, 70, 41, "Théoden's son; Second Marshal, fell defending the Fords of Isen."],
