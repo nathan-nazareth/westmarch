@@ -1,0 +1,167 @@
+{
+  "id": "first-age-beleriand-elves",
+  "title": "First Age — Beleriand Elves",
+  "theme": "Elves of Beleriand in the First Age",
+  "age": "First Age",
+  "region": "Beleriand",
+  "kind": "species",
+  "description": "A bracket of the greatest Elven warriors who fought in Beleriand during the First Age, from the Dagor-nuin-Giliath to the War of Wrath. Books and letters only.",
+  "season": 1,
+  "created": "2026-11-16T11:11:00Z",
+  "participants": [
+    {
+      "slug": "feanor",
+      "name": "Fëanor",
+      "seed": 1,
+      "stats": { "STR": 90, "MENT": 98, "WEAPON": 99, "AGI": 88, "EXP": 97 },
+      "faction": "Noldor",
+      "blurb": "Made the Silmarils; the greatest and proudest of the Elves."
+    },
+    {
+      "slug": "fingolfin",
+      "name": "Fingolfin",
+      "seed": 2,
+      "stats": { "STR": 92, "MENT": 92, "WEAPON": 97, "AGI": 88, "EXP": 92 },
+      "faction": "Noldor",
+      "blurb": "Rode to Angband alone and wounded Morgoth seven times."
+    },
+    {
+      "slug": "finrod-felagund",
+      "name": "Finrod Felagund",
+      "seed": 3,
+      "stats": { "STR": 80, "MENT": 92, "WEAPON": 90, "AGI": 84, "EXP": 84 },
+      "faction": "Nargothrond",
+      "blurb": "Wrestled Sauron in songs of power; died for Beren in the dark."
+    },
+    {
+      "slug": "maedhros",
+      "name": "Maedhros",
+      "seed": 4,
+      "stats": { "STR": 88, "MENT": 90, "WEAPON": 96, "AGI": 82, "EXP": 91 },
+      "faction": "Noldor",
+      "blurb": "Fought left-handed after Thangorodrim; the noblest of Fëanor's sons."
+    },
+    {
+      "slug": "fingon",
+      "name": "Fingon",
+      "seed": 5,
+      "stats": { "STR": 87, "MENT": 88, "WEAPON": 97, "AGI": 89, "EXP": 89 },
+      "faction": "Noldor",
+      "blurb": "Rescued Maedhros from Thangorodrim; fell at the Nirnaeth."
+    },
+    {
+      "slug": "turgon",
+      "name": "Turgon",
+      "seed": 6,
+      "stats": { "STR": 76, "MENT": 92, "WEAPON": 86, "AGI": 78, "EXP": 84 },
+      "faction": "Gondolin",
+      "blurb": "King of the hidden city of Gondolin."
+    },
+    {
+      "slug": "glorfindel",
+      "name": "Glorfindel",
+      "seed": 7,
+      "stats": { "STR": 82, "MENT": 86, "WEAPON": 89, "AGI": 87, "EXP": 80 },
+      "faction": "Rivendell",
+      "blurb": "Slew a Balrog in Gondolin's fall; sent back from death."
+    },
+    {
+      "slug": "ecthelion",
+      "name": "Ecthelion",
+      "seed": 8,
+      "stats": { "STR": 84, "MENT": 85, "WEAPON": 92, "AGI": 86, "EXP": 82 },
+      "faction": "Gondolin",
+      "blurb": "Fought Gothmog in the fountain; both went down."
+    },
+    {
+      "slug": "beleg",
+      "name": "Beleg Strongbow",
+      "seed": 9,
+      "stats": { "STR": 76, "MENT": 82, "WEAPON": 92, "AGI": 90, "EXP": 84 },
+      "faction": "Doriath",
+      "blurb": "Greatest archer of his age; slain by his dearest friend."
+    },
+    {
+      "slug": "mablung",
+      "name": "Mablung of Doriath",
+      "seed": 10,
+      "stats": { "STR": 82, "MENT": 80, "WEAPON": 88, "AGI": 82, "EXP": 86 },
+      "faction": "Doriath",
+      "blurb": "Chief huntsman of Thingol; hunted the wolf Carcharoth."
+    },
+    {
+      "slug": "thingol",
+      "name": "Thingol",
+      "seed": 11,
+      "stats": { "STR": 82, "MENT": 94, "WEAPON": 85, "AGI": 78, "EXP": 84 },
+      "faction": "Doriath",
+      "blurb": "King of Doriath; saw the Light of the Trees before the Sun."
+    },
+    {
+      "slug": "eol",
+      "name": "Eöl",
+      "seed": 12,
+      "stats": { "STR": 78, "MENT": 80, "WEAPON": 86, "AGI": 76, "EXP": 80 },
+      "faction": "Nan Elmoth",
+      "blurb": "Forged the black sword Anglachel in a starlit forge."
+    },
+    {
+      "slug": "maeglin",
+      "name": "Maeglin",
+      "seed": 13,
+      "stats": { "STR": 92, "MENT": 94, "WEAPON": 100, "AGI": 89, "EXP": 89 },
+      "faction": "Gondolin",
+      "blurb": "Sold Gondolin's gates for Idril; thrown from the walls."
+    },
+    {
+      "slug": "celebrimbor",
+      "name": "Celebrimbor",
+      "seed": 14,
+      "stats": { "STR": 77, "MENT": 89, "WEAPON": 91, "AGI": 77, "EXP": 85 },
+      "faction": "Eregion",
+      "blurb": "Forger of the Three Rings; shot full of arrows by Sauron."
+    },
+    {
+      "slug": "gil-galad",
+      "name": "Gil-galad",
+      "seed": 15,
+      "stats": { "STR": 85, "MENT": 90, "WEAPON": 95, "AGI": 86, "EXP": 90 },
+      "faction": "Lindon",
+      "blurb": "Last High King; fell against Sauron beside Elendil."
+    },
+    {
+      "slug": "celegorm",
+      "name": "Celegorm",
+      "seed": 16,
+      "stats": { "STR": 85, "MENT": 82, "WEAPON": 92, "AGI": 88, "EXP": 88 },
+      "faction": "Noldor",
+      "blurb": "Master of hounds; friend of Huan."
+    }
+  ],
+  "bracket": {
+    "round1": [
+      { "match": 1, "a": "feanor", "b": "celegorm" },
+      { "match": 2, "a": "fingolfin", "b": "celebrimbor" },
+      { "match": 3, "a": "finrod-felagund", "b": "gil-galad" },
+      { "match": 4, "a": "maedhros", "b": "maeglin" },
+      { "match": 5, "a": "fingon", "b": "eol" },
+      { "match": 6, "a": "turgon", "b": "thingol" },
+      { "match": 7, "a": "glorfindel", "b": "mablung" },
+      { "match": 8, "a": "ecthelion", "b": "beleg" }
+    ],
+    "round2": [
+      { "match": 9, "from": [1, 2] },
+      { "match": 10, "from": [3, 4] },
+      { "match": 11, "from": [5, 6] },
+      { "match": 12, "from": [7, 8] }
+    ],
+    "round3": [
+      { "match": 13, "from": [9, 10] },
+      { "match": 14, "from": [11, 12] }
+    ],
+    "final": {
+      "match": 15, "from": [13, 14]
+    }
+  },
+  "notes": "Seeds reflect roster stats (effective power ⚡). Books and letters only — no films, no fan wikis, no invented quotations. The Silmarillion and LOTR Appendices are the sources."
+}

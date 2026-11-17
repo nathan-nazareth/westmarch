@@ -1,0 +1,166 @@
+{
+  "id": "second-age-numenor-and-allies",
+  "title": "Second Age — Númenor and its Allies",
+  "theme": "Númenórean kings, their Elven allies, and the Dark Lord who brought their ruin",
+  "age": "Second Age",
+  "region": "Númenor, Lindon, Eregion",
+  "kind": "age",
+  "description": "A bracket of the great leaders and warriors of the Second Age: the Kings and Queens of Númenor, the Elven lords of Lindon and Eregion who stood beside them, and the Dark Lord who brought their ruin. Books and letters only.",
+  "season": 1,
+  "created": "2026-11-16T13:11:00Z",
+  "participants": [
+    {
+      "slug": "sauron",
+      "name": "Sauron",
+      "seed": 1,
+      "stats": { "STR": 83, "MENT": 100, "WEAPON": 92, "AGI": 80, "EXP": 100 },
+      "faction": "Mordor",
+      "blurb": "The Deceiver; as Annatar he forged the Rings and corrupted Númenor from within."
+    },
+    {
+      "slug": "gil-galad",
+      "name": "Gil-galad",
+      "seed": 2,
+      "stats": { "STR": 85, "MENT": 90, "WEAPON": 95, "AGI": 86, "EXP": 90 },
+      "faction": "Lindon",
+      "blurb": "Last High King of the Noldor; fell beside Elendil in the Last Alliance."
+    },
+    {
+      "slug": "earendil",
+      "name": "Eärendil",
+      "seed": 3,
+      "stats": { "STR": 88, "MENT": 96, "WEAPON": 100, "AGI": 89, "EXP": 99 },
+      "faction": "the Heavens",
+      "blurb": "The Mariner who sailed to Valinor; father of Elros, first King of Númenor."
+    },
+    {
+      "slug": "galadriel",
+      "name": "Galadriel",
+      "seed": 4,
+      "stats": { "STR": 75, "MENT": 97, "WEAPON": 82, "AGI": 83, "EXP": 86 },
+      "faction": "Lothlórien",
+      "blurb": "Mightiest Elf remaining in Middle-earth; dwelt in Eregion when the Rings were made."
+    },
+    {
+      "slug": "celebrimbor",
+      "name": "Celebrimbor",
+      "seed": 5,
+      "stats": { "STR": 77, "MENT": 89, "WEAPON": 91, "AGI": 77, "EXP": 85 },
+      "faction": "Eregion",
+      "blurb": "Forger of the Three Rings; betrayed by Annatar and slain by Sauron."
+    },
+    {
+      "slug": "cirdan",
+      "name": "Círdan",
+      "seed": 6,
+      "stats": { "STR": 70, "MENT": 92, "WEAPON": 82, "AGI": 72, "EXP": 96 },
+      "faction": "Mithlond",
+      "blurb": "The Shipwright; oldest Elf in Middle-earth, bore Narya before Gandalf."
+    },
+    {
+      "slug": "thranduil",
+      "name": "Thranduil",
+      "seed": 7,
+      "stats": { "STR": 81, "MENT": 81, "WEAPON": 85, "AGI": 79, "EXP": 85 },
+      "faction": "Mirkwood",
+      "blurb": "King of the Wood-elves; led his host in the Last Alliance at Dagorlad."
+    },
+    {
+      "slug": "elendil",
+      "name": "Elendil",
+      "seed": 8,
+      "stats": { "STR": 73, "MENT": 82, "WEAPON": 84, "AGI": 74, "EXP": 94 },
+      "faction": "Númenor",
+      "blurb": "The Tall; escaped the Downfall, founded Arnor and Gondor, broke Narsil on Sauron."
+    },
+    {
+      "slug": "anarion",
+      "name": "Anárion",
+      "seed": 9,
+      "stats": { "STR": 86, "MENT": 80, "WEAPON": 92, "AGI": 80, "EXP": 86 },
+      "faction": "Númenor",
+      "blurb": "Second son of Elendil; held Minas Anor, slain in the siege of Barad-dûr."
+    },
+    {
+      "slug": "tar-minastir",
+      "name": "Tar-Minastir",
+      "seed": 10,
+      "stats": { "STR": 80, "MENT": 80, "WEAPON": 85, "AGI": 75, "EXP": 82 },
+      "faction": "Númenor",
+      "blurb": "Sent the great fleet that broke Sauron's first rise in Middle-earth."
+    },
+    {
+      "slug": "isildur",
+      "name": "Isildur",
+      "seed": 11,
+      "stats": { "STR": 75, "MENT": 84, "WEAPON": 86, "AGI": 76, "EXP": 96 },
+      "faction": "Númenor",
+      "blurb": "Cut the Ring from Sauron's hand; lost it and his life in the Gladden Fields."
+    },
+    {
+      "slug": "elrond",
+      "name": "Elrond",
+      "seed": 12,
+      "stats": { "STR": 80, "MENT": 100, "WEAPON": 92, "AGI": 86, "EXP": 93 },
+      "faction": "Rivendell",
+      "blurb": "Herald of Gil-galad; keeper of Vilya, founded Rivendell after the war."
+    },
+    {
+      "slug": "tar-aldarion",
+      "name": "Tar-Aldarion",
+      "seed": 13,
+      "stats": { "STR": 80, "MENT": 78, "WEAPON": 84, "AGI": 76, "EXP": 78 },
+      "faction": "Númenor",
+      "blurb": "The Mariner; built Númenor's fleets and felled her forests for timber."
+    },
+    {
+      "slug": "ar-pharazon",
+      "name": "Ar-Pharazôn",
+      "seed": 14,
+      "stats": { "STR": 88, "MENT": 70, "WEAPON": 90, "AGI": 78, "EXP": 80 },
+      "faction": "Númenor",
+      "blurb": "The Golden; brought Sauron to Númenor as hostage, then sailed against Aman."
+    },
+    {
+      "slug": "elros",
+      "name": "Elros",
+      "seed": 15,
+      "stats": { "STR": 83, "MENT": 89, "WEAPON": 89, "AGI": 81, "EXP": 87 },
+      "faction": "Númenor",
+      "blurb": "Twin of Elrond; chose mortality and became first King of Númenor."
+    },
+    {
+      "slug": "herumor",
+      "name": "Herumor",
+      "seed": 16,
+      "stats": { "STR": 75, "MENT": 75, "WEAPON": 78, "AGI": 72, "EXP": 76 },
+      "faction": "Harad",
+      "blurb": "Black Númenórean who grew mighty among the Haradrim in the Second Age."
+    }
+  ],
+  "bracket": {
+    "round1": [
+      { "match": 1, "a": "sauron", "b": "herumor" },
+      { "match": 2, "a": "gil-galad", "b": "elros" },
+      { "match": 3, "a": "earendil", "b": "ar-pharazon" },
+      { "match": 4, "a": "galadriel", "b": "tar-aldarion" },
+      { "match": 5, "a": "celebrimbor", "b": "elrond" },
+      { "match": 6, "a": "cirdan", "b": "isildur" },
+      { "match": 7, "a": "thranduil", "b": "tar-minastir" },
+      { "match": 8, "a": "elendil", "b": "anarion" }
+    ],
+    "round2": [
+      { "match": 9, "from": [1, 2] },
+      { "match": 10, "from": [3, 4] },
+      { "match": 11, "from": [5, 6] },
+      { "match": 12, "from": [7, 8] }
+    ],
+    "round3": [
+      { "match": 13, "from": [9, 10] },
+      { "match": 14, "from": [11, 12] }
+    ],
+    "final": {
+      "match": 15, "from": [13, 14] }
+  },
+  "notes": "Seeds reflect roster stats (effective power ⚡). Books and letters only — no films, no fan wikis, no invented quotations. The Silmarillion (Akallabêth, Of the Rings of Power), LOTR Appendices (Annals of the Kings and Rulers) are the sources."
+}

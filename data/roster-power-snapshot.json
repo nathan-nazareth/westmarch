@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16T07:49:21.745Z",
+  "generated": "2026-11-17T01:24:25.666Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -1142,11 +1142,11 @@
         "experience": 95
       },
       "age": 36,
-      "maxAge": 12000,
-      "vigor": "I",
+      "maxAge": 90,
+      "vigor": "M",
       "rawScore": 98.6,
-      "ageMultiplier": 0.57,
-      "power": 56.6
+      "ageMultiplier": 0.96,
+      "power": 94.3
     },
     "dori": {
       "name": "Dori",
@@ -1781,7 +1781,7 @@
       "species": "Elf",
       "faction": "Noldor",
       "stats": {
-        "strength": 90,
+        "strength": 92,
         "mental": 92,
         "weapon": 97,
         "agility": 88,
@@ -1790,9 +1790,9 @@
       "age": 3500,
       "maxAge": 4500,
       "vigor": "I",
-      "rawScore": 92.1,
+      "rawScore": 92.6,
       "ageMultiplier": 0.95,
-      "power": 87.2
+      "power": 87.6
     },
     "fingon": {
       "name": "Fingon",
@@ -2655,7 +2655,7 @@
       "species": "Man",
       "faction": "House of Hador",
       "stats": {
-        "strength": 92,
+        "strength": 84,
         "mental": 85,
         "weapon": 94,
         "agility": 80,
@@ -2664,9 +2664,9 @@
       "age": 31,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 87.8,
+      "rawScore": 86.1,
       "ageMultiplier": 0.98,
-      "power": 86.5
+      "power": 84.8
     },
     "idril": {
       "name": "Idril",
