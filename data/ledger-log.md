@@ -125,3 +125,17 @@ All five gates green: seed 247, lore 110/110, test, guide:qa (247 characters · 
 
 Seeded entry:
 - **redhorn-gate** — new place page in `src/content/packs/session-04.ts` (books tag l): the pass under Caradhras, the Dimrill Stair below it into Dimrill Dale, the Stoors of 1150, and the ending behind the lamp. Every quotation checked against `.tmp-books` (fot.txt, `03 - The Return Of The King.txt`, lotr-appendices.txt). Commit `b6bd66d`; shared `council_log` row added, and `hithaeglir_cartographer_ledger` opened. All five gates green: seed 247, lore 110/110, test, guide:qa (262 places), typecheck.
+
+## 2026-11-17T18:30:00+05:30 — Westmarch power curve analyst
+
+**power_curve_analyst_ledger** — **Dior Eluchíl** — the five stats of Thingol's heir, checked against *The Silmarillion*, Ch. 22, "Of the Ruin of Doriath".
+
+**The drift.** He stood at ⚡94.3 — fifth in the whole roster, above Manwë, Ulmo and Aulë. His species tier of 5.5 (Half-elf) meant every fighter at tier 7 and above was recorded in the balance audit as *losing* to him, and the audit reported **49 canon violations**, nearly all of them this one man.
+
+**What the books say.** Ch. 22 calls him "the fairest of all the children of the world, of threefold race: of the Edain, and of the Eldar, and of the Maiar of the Blessed Realm" — Thingol's heir, who "set himself to raise anew the glory of Doriath", and who "slew three sons of Fëanor before he fell at Menegroth": "There fell Celegorm by Dior's hand, and there fell Curufin, and dark Caranthir; but Dior was slain also, and Nimloth his wife." A warrior-king of the first rank, wearing the Nauglamír — not a power of Arda.
+
+**The change.** STR/MENT/WEAPON/AGI/EXP from **98/100/100/100/95** to **89/90/93/82/81**, and `src/tools/balance.ts` given a lore tier of **7** for `dior-eluchil`: above the three sons of Fëanor he killed, below Thingol, Eärendil, Maedhros and Fëanor himself.
+
+**The result.** Dior now stands at ⚡83.6 — above Celegorm, Curufin and Caranthir as the book says, and below every Valar and every First Age champion. The full roster audit is clean: **49 violations to 0**.
+
+Commit `c37a9ea6`; shared `council_log` row added, and `power_curve_analyst_ledger` opened. All five gates green: seed 247, lore 110/110, test, guide:qa, typecheck.
