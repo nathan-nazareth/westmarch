@@ -1,0 +1,166 @@
+{
+  "id": "monsters-and-beasts-of-middle-earth",
+  "title": "Monsters and Beasts of Middle-earth",
+  "theme": "The great creatures and beasts that shaped the wars of Beleriand, Númenor, and the Third Age — dragons, spiders, balrogs, wolves, eagles, ents, and the things that dwelt in the dark",
+  "age": "All Ages",
+  "region": "All lands",
+  "kind": "species",
+  "description": "A bracket of the mightiest non-humanoid beings of Arda: the dragons of Angband and the Lonely Mountain, the spiders of Ungoliant's line, the balrogs of Morgoth, the great hound and wolves, the eagles of Manwë, the Ents and Huorns, the trolls and ogres, and the nameless things in the deep. Books and letters only.",
+  "season": 1,
+  "created": "2026-11-17T08:11:00Z",
+  "participants": [
+    {
+      "slug": "ungoliant-unlight",
+      "name": "Ungoliant (Unlight)",
+      "seed": 1,
+      "stats": { "STR": 90, "MENT": 84, "WEAPON": 93, "AGI": 84, "EXP": 100 },
+      "faction": "Angband",
+      "blurb": "Spider of the void in her unlight form, a weaver of shadow and hunger; fled from the Balrogs at Lammoth."
+    },
+    {
+      "slug": "gothmog",
+      "name": "Gothmog",
+      "seed": 2,
+      "stats": { "STR": 98, "MENT": 66, "WEAPON": 100, "AGI": 78, "EXP": 99 },
+      "faction": "Angband",
+      "blurb": "Captain of Balrogs; twice besieged Gondolin."
+    },
+    {
+      "slug": "durins-bane",
+      "name": "Durin's Bane",
+      "seed": 3,
+      "stats": { "STR": 96, "MENT": 72, "WEAPON": 95, "AGI": 78, "EXP": 100 },
+      "faction": "Moria",
+      "blurb": "Slept under Khazad-dûm for millennia; woke to fire."
+    },
+    {
+      "slug": "glaurung",
+      "name": "Glaurung",
+      "seed": 4,
+      "stats": { "STR": 98, "MENT": 95, "WEAPON": 89, "AGI": 60, "EXP": 93 },
+      "faction": "Angband",
+      "blurb": "Father of Dragons; cursed the children of Húrin with his eyes."
+    },
+    {
+      "slug": "ancalagon",
+      "name": "Ancalagon",
+      "seed": 5,
+      "stats": { "STR": 100, "MENT": 92, "WEAPON": 100, "AGI": 92, "EXP": 100 },
+      "faction": "Angband",
+      "blurb": "Mightiest of dragon-kind; broke the towers of Thangorodrim when he fell."
+    },
+    {
+      "slug": "smaug",
+      "name": "Smaug",
+      "seed": 6,
+      "stats": { "STR": 96, "MENT": 80, "WEAPON": 92, "AGI": 76, "EXP": 85 },
+      "faction": "the Lonely Mountain",
+      "blurb": "Vast, old, and clever; all but one bare patch beneath the left foreleg."
+    },
+    {
+      "slug": "fire-drake-of-gondolin",
+      "name": "Fire-drake of Gondolin",
+      "seed": 7,
+      "stats": { "STR": 100, "MENT": 72, "WEAPON": 100, "AGI": 82, "EXP": 92 },
+      "faction": "Angband",
+      "blurb": "Streamed over Gondolin's walls in a night of fire."
+    },
+    {
+      "slug": "treebeard",
+      "name": "Treebeard",
+      "seed": 8,
+      "stats": { "STR": 95, "MENT": 88, "WEAPON": 90, "AGI": 40, "EXP": 95 },
+      "faction": "Fangorn",
+      "blurb": "Eldest of the Ents; takes nobody's side, for nobody takes his."
+    },
+    {
+      "slug": "huan",
+      "name": "Huan",
+      "seed": 9,
+      "stats": { "STR": 93, "MENT": 70, "WEAPON": 80, "AGI": 97, "EXP": 89 },
+      "faction": "Valinor",
+      "blurb": "Wolf-hound of the Blessed Realm; died in the fight he was fated for."
+    },
+    {
+      "slug": "carcharoth",
+      "name": "Carcharoth",
+      "seed": 10,
+      "stats": { "STR": 97, "MENT": 35, "WEAPON": 92, "AGI": 97, "EXP": 87 },
+      "faction": "Angband",
+      "blurb": "Greatest of wolves; the Silmaril burned him from within."
+    },
+    {
+      "slug": "scatha",
+      "name": "Scatha",
+      "seed": 11,
+      "stats": { "STR": 92, "MENT": 60, "WEAPON": 88, "AGI": 66, "EXP": 80 },
+      "faction": "Grey Mountains",
+      "blurb": "Long-worm of the Grey Mountains; slain by Fram of the Éothéod."
+    },
+    {
+      "slug": "thorondor",
+      "name": "Thorondor",
+      "seed": 12,
+      "stats": { "STR": 84, "MENT": 75, "WEAPON": 65, "AGI": 95, "EXP": 94 },
+      "faction": "Crissaegrim",
+      "blurb": "King of Eagles in the Elder Days; scarred Morgoth's face."
+    },
+    {
+      "slug": "shelob",
+      "name": "Shelob",
+      "seed": 13,
+      "stats": { "STR": 90, "MENT": 40, "WEAPON": 88, "AGI": 70, "EXP": 90 },
+      "faction": "Cirith Ungol",
+      "blurb": "Great spider above Mordor; unsheathed by the Phial and by Sting."
+    },
+    {
+      "slug": "great-huorn",
+      "name": "Great Huorn",
+      "seed": 14,
+      "stats": { "STR": 90, "MENT": 60, "WEAPON": 80, "AGI": 30, "EXP": 85 },
+      "faction": "Fangorn",
+      "blurb": "Marched all night; left Isengard's orc-host as a single dark mound."
+    },
+    {
+      "slug": "olog-hai",
+      "name": "Olog-hai",
+      "seed": 15,
+      "stats": { "STR": 92, "MENT": 40, "WEAPON": 84, "AGI": 60, "EXP": 78 },
+      "faction": "Black Gate",
+      "blurb": "Sauron's new breed of troll; bears the sun without turning to stone."
+    },
+    {
+      "slug": "mountain-troll-of-gorgoroth",
+      "name": "Mountain-troll of Gorgoroth",
+      "seed": 16,
+      "stats": { "STR": 95, "MENT": 30, "WEAPON": 82, "AGI": 45, "EXP": 78 },
+      "faction": "Gorgoroth",
+      "blurb": "Swung a great hammer at the Black Gate; felled by a halfling."
+    }
+  ],
+  "bracket": {
+    "round1": [
+      { "match": 1, "a": "ungoliant-unlight", "b": "mountain-troll-of-gorgoroth" },
+      { "match": 2, "a": "gothmog", "b": "olog-hai" },
+      { "match": 3, "a": "durins-bane", "b": "great-huorn" },
+      { "match": 4, "a": "glaurung", "b": "shelob" },
+      { "match": 5, "a": "ancalagon", "b": "thorondor" },
+      { "match": 6, "a": "smaug", "b": "scatha" },
+      { "match": 7, "a": "fire-drake-of-gondolin", "b": "carcharoth" },
+      { "match": 8, "a": "treebeard", "b": "huan" }
+    ],
+    "round2": [
+      { "match": 9, "from": [1, 2] },
+      { "match": 10, "from": [3, 4] },
+      { "match": 11, "from": [5, 6] },
+      { "match": 12, "from": [7, 8] }
+    ],
+    "round3": [
+      { "match": 13, "from": [9, 10] },
+      { "match": 14, "from": [11, 12] }
+    ],
+    "final": {
+      "match": 15, "from": [13, 14] }
+  },
+  "notes": "Seeds reflect roster stats (effective power ⚡). Books and letters only — no films, no fan wikis, no invented quotations. Sources: The Silmarillion, The Hobbit, The Lord of the Rings and Appendices, Unfinished Tales. All participants appear in the roster with verified blurbs."
+}
