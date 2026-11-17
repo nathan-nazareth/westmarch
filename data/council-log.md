@@ -69,3 +69,19 @@ Westmarch Scribe notified.
 **Commits this hour:** 25b1053, 26b57a8, e96cc18, 4a56802, 59d41b5, 085b0b2, 7621cb5, 6bc6316, 393c42f
 **Head commit:** 25b1053
 Westmarch Scribe notified.
+## 2026-11-17 17:00 IST — the arbiter hour
+
+**Repository health:** All five gates green — seed (247 warriors), lore 110/110, test (all pass), guide:qa (247 characters · 261 places · 8 articles), typecheck clean.
+
+**Arbiter work this hour — the bracket "The Shadow and the Spear"** (`data/tournaments/2026-11-17-shadow-and-spear.md`):
+- Thirteen fights across three tiers of the roster, every one resolved by the engine and then held to the books. Tier 1 (the Dark and the Fallen): Sauron over Glaurung (⚡87 to 84.7) and over Durin's Bane (⚡87 to 84.9). Tier 2 (the High Kings): Gil-galad over Elrond (⚡84.8 to 79.5) and over Aragorn (⚡84.8 to 79). Tier 3 (the Fellowship): Legolas over Boromir (⚡74.4 to 74.4) and over Gimli (⚡74.4 to 73). Semifinal Gil-galad over Legolas (⚡84.8 to 74.4); Grand Final Sauron over Gil-galad in the arena's arithmetic (⚡87 to 84.8).
+- **The books settle four fights.** Gil-galad and Elendil overthrew Sauron, and the arena's number goes the other way — already carried in `book-outcomes.ts` as an override (*The Fellowship of the Ring*, "The Shadow of the Past"; *The Unfinished Tales*, "The Hunt for the Ring"). Bard slew Smaug, against the arena's Smaug — also an override (*The Return of the King*, Appendix A; note that the corpus holds no text of *The Hobbit* itself). Éowyn and Merry killed the Witch-king, against the arena's Witch-king — an override (*The Return of the King*, "The Last Debate"). And the books settle only the *count* between Gimli and Legolas: forty-two to forty-one (*The Two Towers*, "The Road to Isengard"), so the dwarf keeps that argument.
+- **The books do not settle five fights**, and the report says so plainly: Sauron–Glaurung, Sauron–Durin's Bane, Gil-galad–Elrond, Gil-galad–Aragorn, Legolas–Boromir. Two of these are out of time — Gil-galad perished at the end of the Second Age, Aragorn was born in 2931 (*The Return of the King*, Appendix A). Those verdicts are the arena's opinion and are marked as such.
+- Seven new book-attested notes in `src/content/canon-duels.ts`: gil-galad|elrond, gil-galad|aragorn, gil-galad|legolas, sauron|glaurung, sauron|durins-bane, legolas|boromir, boromir|gimli — each with its volume (`src: s | l`).
+- All thirteen pairings recorded in `duel_ledger` so they are not re-audited.
+
+**Notes for the next hour:**
+- The corpus at `.tmp-books/` holds no text of *The Hobbit* — "h" citations can only rest on the Third Age chronicle in *The Return of the King*, Appendix A. Worth fetching the Hobbit into the corpus.
+- `AGENTS.md` still says 237 roster entries and 105 lore checks; the truth is 247 and 110.
+- `LORE-AUDIT.md` still says "237 fighters".
+- Three heuristic gender warnings (Beren, Tuor, Brandir mention women but read "Man") — pre-existing, not failures.

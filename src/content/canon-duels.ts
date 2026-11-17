@@ -176,6 +176,35 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Merry drew the sword of the Barrow-downs that Théoden gave him and stabbed the Black Captain from behind, shearing through the black mantle and passing up beneath the hauberk to pierce the sinew behind his mighty knee; Éowyn gave the last stroke.",
     src: "l",
   },
+  // 🏹 The hour of the bracket — 17 November 2026 🏹
+  "gil-galad|elrond": {
+    note: "In Middle-earth dwelt Gil-galad the High King, and with him was Elrond Half-elven; Elrond was the herald of Gil-galad and marched with his host. The books set no sword between them.",
+    src: "s",
+  },
+  "gil-galad|aragorn": {
+    note: "Out of time. The Second Age ended when Sauron was overthrown by Elendil and Gil-galad, who perished; Aragorn was born in the Third Age, in the year 2931. They never met.",
+    src: "l",
+  },
+  "gil-galad|legolas": {
+    note: "Out of time. The High King perished at the end of the Second Age, while Legolas of Mirkwood lived in the Third Age and sailed with the last ships. The books never bring them together.",
+    src: "l",
+  },
+  "sauron|glaurung": {
+    note: "Glaurung was the first of the Dragons and Morgoth's own, and he lay dead in the First Age, slain by Túrin; Sauron, nurtured by Morgoth and mighty in his service, rose again in the Second Age. The books record no meeting between them.",
+    src: "s",
+  },
+  "sauron|durins-bane": {
+    note: "Durin's Bane was one of Morgoth's Balrogs, the flame and shadow that waited under Moria; Sauron, nurtured by Morgoth and mighty in his service, rose again in the Second Age. The books record no meeting between the Dark Lord and the Balrog.",
+    src: "s",
+  },
+  "legolas|boromir": {
+    note: "Fellowship companions out of Rivendell, and never foes. Boromir was a great captain, and even the Witch-king feared him; his battle was with the Ring, for Frodo thought 'now Boromir has fallen into evil'.",
+    src: "l",
+  },
+  "boromir|gimli": {
+    note: "Fellowship companions out of Rivendell, and never foes. Boromir was a great captain, and even the Witch-king feared him; Gimli Glóin's son was one of the Nine Walkers, and after the fall of Sauron he brought south a part of the Dwarf-folk of Erebor and became Lord of the Glittering Caves.",
+    src: "l",
+  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */
