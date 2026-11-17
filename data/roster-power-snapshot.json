@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-17T01:24:25.666Z",
+  "generated": "2026-11-17T04:26:33.996Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -258,7 +258,7 @@
     "aragorn": {
       "name": "Aragorn",
       "slug": "aragorn",
-      "species": "Dúnedan",
+      "species": "Dúnedain",
       "faction": "the Fellowship",
       "stats": {
         "strength": 74,
@@ -1094,7 +1094,7 @@
     "denethor-ii": {
       "name": "Denethor II",
       "slug": "denethor-ii",
-      "species": "Dúnedan",
+      "species": "Dúnedain",
       "faction": "Gondor",
       "stats": {
         "strength": 70,
@@ -1265,7 +1265,7 @@
     "earnur": {
       "name": "Eärnur",
       "slug": "earnur",
-      "species": "Dúnedan",
+      "species": "Dúnedain",
       "faction": "Gondor",
       "stats": {
         "strength": 96,
@@ -2462,7 +2462,7 @@
     "halbarad": {
       "name": "Halbarad",
       "slug": "halbarad",
-      "species": "Dúnedan",
+      "species": "Dúnedain",
       "faction": "the Dúnedain",
       "stats": {
         "strength": 84,
@@ -2709,7 +2709,7 @@
     "imrahil": {
       "name": "Imrahil",
       "slug": "imrahil",
-      "species": "Dúnedan",
+      "species": "Dúnedain",
       "faction": "Gondor",
       "stats": {
         "strength": 86,
