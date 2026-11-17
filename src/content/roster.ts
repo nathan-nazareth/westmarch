@@ -138,7 +138,7 @@ const MEN_FIRST: Row[] = [
   ["Morwen", "Elfsheen", "Man", "House of Hador", 55, 85, 55, 55, 65, 40, "Proud lady of Dor-lómin; Túrin's stern mother."],
   ["Aerin", "", "Man", "Dor-lómin", 35, 70, 25, 40, 30, 40, "Húrin's kinswoman, wedded to the Easterling Brodda; hid Morwen's bread from his own table."],
   ["Brandir", "the Lame", "Man", "the Haladin", 35, 75, 40, 30, 50, 35, "Healer who could not fight; slain by the Black Sword."],
-  ["Hador Lórindol", "Hador,Lórindol,Goldenhead", "Man", "House of Hador", 90, 78, 88, 80, 80, 50, "Goldenheaded lord of Dor-lómin; the whole House bears his name."],
+  ["Hador Lórindol", "Hador,Lórindol,Goldenhead", "Man", "House of Hador", 90, 78, 88, 80, 80, 66, "Goldenheaded lord of Dor-lómin; the whole House bears his name."],
   ["Galdor the Tall", "Galdor", "Man", "House of Hador", 86, 78, 88, 82, 80, 62, "The Tall of Dor-lómin; father of Húrin and Huor."],
   ["Marach", "", "Man", "House of Hador", 75, 75, 75, 70, 75, 88, "Chief of the Third House; first patriarch of the Hadorians."],
   ["Bor the Faithful", "Bor", "Man", "the Easterlings", 80, 62, 78, 70, 70, 52, "Swore to Maedhros and kept his word; his sons died for the Elven-kings."],
