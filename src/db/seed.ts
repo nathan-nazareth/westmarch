@@ -147,6 +147,11 @@ export async function seedDatabase() {
   const unfiled = PLACES.map((p) => p[0]).filter((s) => !regionOf[s]);
   if (unfiled.length) throw new Error(`places missing from PLACE_REGIONS: ${unfiled.join(", ")}`);
 
+  // Deduplicate places by slug — packs override earlier base entries.
+  const placesBySlug = new Map<string, [string, string, string, string, string]>();
+  for (const p of PLACES) placesBySlug.set(p[0], p);
+  const dedupedPlaces = [...placesBySlug.values()];
+
   // The content tables are rebuilt from source on every seed (nothing
   // references them by id), so clear them first — they are no longer dropped.
   const clearContent = db.transaction(() => {
@@ -157,7 +162,7 @@ export async function seedDatabase() {
   clearContent();
 
   const insPlace = db.prepare("INSERT INTO places (slug, name, type, books, description, deep, region) VALUES (?,?,?,?,?,?,?)");
-  for (const p of PLACES) insPlace.run(p[0], p[1], p[2], p[3], p[4], DEEP_PLACES[p[0]] ?? "", regionOf[p[0]] ?? "");
+  for (const p of dedupedPlaces) insPlace.run(p[0], p[1], p[2], p[3], p[4], DEEP_PLACES[p[0]] ?? "", regionOf[p[0]] ?? "");
   // Fail fast if a link-alias points at a slug that isn't a place.
   const placeSet = new Set(PLACES.map((p) => p[0]));
   const unknownAliasSlugs = Object.keys(PLACE_LINK_ALIASES).filter((k) => !placeSet.has(k));
