@@ -138,6 +138,11 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
 
+  "theoden|witch-king-of-angmar": {
+    note: "Théoden king of the Mark rode forth to meet the Lord of the Nazgûl at the Pelennor fields. He fell from his horse Snowmane as the Witch-king's fell beast struck, but his charge drew the Witch-king's attention, allowing Éowyn to strike the fatal blow. The chronicle scores the Witch-king the stronger in the stand-up fight, and admits the King's deed was not done alone.",
+    src: "l",
+  },
+
   // 🆕 New verified duels this hour (different from prior runs) 🆕
   "gandalf|great-goblin": {
     note: "In the tunnel of Goblin-town a flashing sword stabbed the Great Goblin fatally — it was Gandalf's Glamdring that found its mark.",
