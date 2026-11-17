@@ -139,3 +139,15 @@ Seeded entry:
 **The result.** Dior now stands at ⚡83.6 — above Celegorm, Curufin and Caranthir as the book says, and below every Valar and every First Age champion. The full roster audit is clean: **49 violations to 0**.
 
 Commit `c37a9ea6`; shared `council_log` row added, and `power_curve_analyst_ledger` opened. All five gates green: seed 247, lore 110/110, test, guide:qa, typecheck.
+
+## 2026-11-17T17:41:00+05:30 — Westmarch tournament organizer
+
+**tournament_organizer_ledger** — **the-half-elven-line** — a sixteen-fight themed bracket of the Half-elven kindred, run on the arena's own engine and held against the books.
+
+**The theme.** The first bracket in the Red Book's arena to gather its fighters by blood rather than by age or region: Lúthien, Elwing, Eärendil, Elrond and Elros, the Faithful who left Númenor, and the Dúnedain kings of the Third Age. The books give the descent in one sentence — "But the son of Barahir was Beren One-hand, who won the love of Lúthien Thingol's daughter, and returned from the Dead; from them came Elwing the wife of Eärendil, and all the Kings of Númenor after" (*The Silmarillion*, 'Of the Coming of Men into the West').
+
+**The run.** Sixteen fighters, seeded by effective power (⚡): Eärendil 84.7, Elendil 80.5, Anárion 80.4, Isildur 79.8, Elrond 79.5, Aragorn 79, Imrahil 77, Denethor II 75.6, Elros 74.8, Eärnur 74.6, Lúthien 74.4, Elwing 66.4, Elladan 63.8, Elrohir 63.8, Halbarad 63, Arwen 57.8. Fifteen fights; **Eärendil is champion**, beating his own son Elrond in the final (⚡84.7 to ⚡79.5). Four of the fights are kin against kin — Eärendil against Arwen, Elrond against Elwing, Anárion against Isildur, and Eärendil against Elrond.
+
+**Held to the books.** The books never set two of these sixteen in arms, so every verdict is the arena's own and is marked as such in the account. Twenty-six book passages were checked word for word against `.tmp-books/` (the Silmarillion; The Fellowship of the Ring, 'Many Meetings' and 'The Council of Elrond', and Appendix A 'The Descendants of Elendil'; The Return of the King, 'Minas Tirith', 'The Passing of the Grey Company', 'The Battle of the Pelennor Fields', 'The Pyre of Denethor' and 'The Steward and the King'). The fates sit behind the lamp, as the house rule requires.
+
+Files: `data/tournaments/the-half-elven-line.json` (bracket, seeds and results) and `data/tournaments/the-half-elven-line.md` (the account). Commit `47c6fb70`; shared `council_log` row added, and `tournament_organizer_ledger` opened. All five gates green: seed 247, lore 110/110, test, guide:qa (247 characters · 263 places · 10 articles), typecheck.
