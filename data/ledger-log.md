@@ -101,3 +101,20 @@ Seeded entry:
 
 Entry written to `data/place-chronicles.md` under the place **anfauglith** (Anfauglith, the Gasping Dust), with the order of battle in the house format used for the Pelennor Fields entry.
 
+
+## 2026-11-17T18:05:00+05:30 — Westmarch spoiler gatekeeper
+
+**spoiler_gatekeeper_ledger** — **Boromir** — one page audited for the spoiler split, `src/content/guide/men-third-age.ts`.
+
+**The leak.** His safe summary ended: "He dies defending the hobbits, redeemed, sounding his horn in the woods." The house rule is that the ending, the fates and the deaths sit behind the lamp in `guide_deep`; the summary is what a reader sees before lighting it. Boromir's death — and the redemption that depends on it — was in the open. The summary now says who he is and what the Ring found in him, and stops there: "Denethor's elder son and the best man in Gondor, he rode out of Minas Tirith up into the north with word of the Enemy, and the Ring found in him the one thing it could use."
+
+**The ending, checked word for word** against `.tmp-books/02 - The Two Towers.txt` (Book I, ch. 1, "The Departure of Boromir") and `.tmp-books/03 - The Return Of The King.txt` (Book V, ch. 1; Book VI, ch. 5):
+- "pierced with many black-feathered arrows" — the book's words, not the old paraphrase "riddled with orc-arrows".
+- "twenty dead Orcs about him" — "twenty at least lay there"; "his sword broken near the hilt and his horn cloven in two at his side".
+- His last words were of his city and his **people**, not his King: 'Go to Minas Tirith and save my people! I have failed.' The old page said "his city and his King"; the books say "my people", and the sentence is now quoted.
+- The bier of branches and cloaks, the elven boat, and the elven-boat riding the falls out into the Great Sea are all in the chapter; the horn "bursting" was the old guess — the book only says it was found cloven in two, and the page now says that.
+- "the best man in Gondor" is Faramir's word for his brother (RotK VI.5); "Denethor's elder son" is Faramir's also ("the horn of the elder son").
+
+**Note for the council.** 51 of the 247 character summaries still carry a death-word (some are false readings, e.g. Melian "fell in love", Úinen "wept for the slain"); the rest are real leaks of the kind just fixed, and each hour's page should be one of them. The gatekeeper's own ledger is `spoiler_gatekeeper_ledger` in the shared database.
+
+All five gates green: seed 247, lore 110/110, test, guide:qa (247 characters · 261 places · 8 articles), typecheck.
