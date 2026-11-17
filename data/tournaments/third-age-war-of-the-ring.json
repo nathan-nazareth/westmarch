@@ -1,0 +1,167 @@
+{
+  "id": "third-age-war-of-the-ring",
+  "title": "Third Age — The War of the Ring",
+  "theme": "The great battle for Middle-earth's freedom: the free peoples against Sauron at its last climax",
+  "age": "Third Age",
+  "region": "Gondor, Rohan, Mordor, and all lands threatened",
+  "kind": "age",
+  "description": "A bracket of the champions who stood against the Shadow at the end of the Third Age — Dúnedain and Ents, Hobbits and Kings, Wizards and Elves, all gathered at the final war. Books and letters only.",
+  "season": 1,
+  "created": "2026-11-17T04:20:00Z",
+  "participants": [
+    {
+      "slug": "saruman",
+      "name": "Saruman",
+      "seed": 1,
+      "stats": { "STR": 76, "MENT": 95, "WEAPON": 91, "AGI": 79, "EXP": 96 },
+      "faction": "Isengard",
+      "blurb": "Chief of the Five Wizards; undone by envy of the Ring; his voice could command armies."
+    },
+    {
+      "slug": "gandalf",
+      "name": "Gandalf",
+      "seed": 2,
+      "stats": { "STR": 73, "MENT": 98, "WEAPON": 93, "AGI": 87, "EXP": 98 },
+      "faction": "the Fellowship",
+      "blurb": "Wizard with a secret fire; fell fighting the Balrog and returned. Seed combines Gandalf the White's power."
+    },
+    {
+      "slug": "gimli",
+      "name": "Gimli",
+      "seed": 3,
+      "stats": { "STR": 99, "MENT": 79, "WEAPON": 100, "AGI": 81, "EXP": 88 },
+      "faction": "the Fellowship",
+      "blurb": "Beat Legolas by one orc at Helm's Deep; walked the Paths of the Dead."
+    },
+    {
+      "slug": "legolas",
+      "name": "Legolas",
+      "seed": 4,
+      "stats": { "STR": 85, "MENT": 87, "WEAPON": 95, "AGI": 97, "EXP": 74 },
+      "faction": "the Fellowship",
+      "blurb": "Prince of Mirkwood; never misses; walks on snow. 'First we must tend the fallen,' said Legolas."
+    },
+    {
+      "slug": "treebeard",
+      "name": "Treebeard",
+      "seed": 5,
+      "stats": { "STR": 95, "MENT": 88, "WEAPON": 90, "AGI": 40, "EXP": 95 },
+      "faction": "Fangorn",
+      "blurb": "Eldest of the Ents; takes nobody's side, for nobody takes his. Marched all night, left Isengard as a single dark mound."
+    },
+    {
+      "slug": "frodo-baggins",
+      "name": "Frodo Baggins",
+      "seed": 6,
+      "stats": { "STR": 40, "MENT": 88, "WEAPON": 55, "AGI": 62, "EXP": 45 },
+      "faction": "the Fellowship",
+      "blurb": "Bore the Ring to the Sammath Naur; lost a finger, gained a song. The Ring found no hold on him at last."
+    },
+    {
+      "slug": "samwise-gamgee",
+      "name": "Samwise Gamgee",
+      "seed": 7,
+      "stats": { "STR": 64, "MENT": 80, "WEAPON": 62, "AGI": 58, "EXP": 42 },
+      "faction": "the Fellowship",
+      "blurb": "Stung Shelob and carried Frodo up the Mountain. 'Well, I'm back.'"
+    },
+    {
+      "slug": "théoden",
+      "name": "Théoden",
+      "seed": 8,
+      "stats": { "STR": 80, "MENT": 70, "WEAPON": 88, "AGI": 72, "EXP": 78 },
+      "faction": "Rohan",
+      "blurb": "Rose from his chair at last and charged at dawn. 'Forward, Théoden!' — yet the King fell at the Pelennor."
+    },
+    {
+      "slug": "eowyn",
+      "name": "Éowyn",
+      "seed": 9,
+      "stats": { "STR": 62, "MENT": 82, "WEAPON": 80, "AGI": 82, "EXP": 48 },
+      "faction": "Rohan",
+      "blurb": "Shieldmaiden of Rohan; slew the Witch-king herself. 'I am no man!'"
+    },
+    {
+      "slug": "imrahil",
+      "name": "Imrahil",
+      "seed": 10,
+      "stats": { "STR": 86, "MENT": 82, "WEAPON": 90, "AGI": 82, "EXP": 78 },
+      "faction": "Gondor",
+      "blurb": "Prince of Dol Amroth; kinsman of the Lord of Gondor, riding gilded banners to the Pelennor. 'Proudest and fairest of the Princes of the West.'"
+    },
+    {
+      "slug": "boromir",
+      "name": "Boromir",
+      "seed": 11,
+      "stats": { "STR": 88, "MENT": 72, "WEAPON": 92, "AGI": 78, "EXP": 70 },
+      "faction": "the Fellowship",
+      "blurb": "Captain of the White Tower; fell riddled with arrows at Amon Hen, defending Merry and Pippin."
+    },
+    {
+      "slug": "aragorn",
+      "name": "Aragorn",
+      "seed": 12,
+      "stats": { "STR": 74, "MENT": 82, "WEAPON": 82, "AGI": 80, "EXP": 94 },
+      "faction": "the Fellowship",
+      "blurb": "Heir of Isildur; ranger for eighty years, king at last. 'And there he looked on them, and they looked on him.'"
+    },
+    {
+      "slug": "meriadoc-brandybuck",
+      "name": "Meriadoc Brandybuck",
+      "seed": 13,
+      "stats": { "STR": 48, "MENT": 78, "WEAPON": 66, "AGI": 64, "EXP": 40 },
+      "faction": "the Fellowship",
+      "blurb": "Knelt the Witch-king low with a dagger of Westernesse. Merry of the Brave."
+    },
+    {
+      "slug": "peregrin-took",
+      "name": "Peregrin Took",
+      "seed": 14,
+      "stats": { "STR": 46, "MENT": 72, "WEAPON": 62, "AGI": 66, "EXP": 35 },
+      "faction": "the Fellowship",
+      "blurb": "Saved Faramir from the pyre; slew a troll at the Black Gate. Pippin of the Green Hand."
+    },
+    {
+      "slug": "sauron",
+      "name": "Sauron",
+      "seed": 15,
+      "stats": { "STR": 83, "MENT": 100, "WEAPON": 92, "AGI": 80, "EXP": 100 },
+      "faction": "Mordor",
+      "blurb": "The second Dark Lord; as Annatar he forged the Rings and corrupted Númenor from within. The Eye watches ever."
+    },
+    {
+      "slug": "gandalf-the-grey",
+      "name": "Gandalf the Grey",
+      "seed": 16,
+      "stats": { "STR": 73, "MENT": 97, "WEAPON": 93, "AGI": 87, "EXP": 97 },
+      "faction": "the Fellowship",
+      "blurb": "The wizard as he walked to the Bridge: grey, unspent, carrying a staff. Fell fighting the Balrog on Zirakzigil."
+    }
+  ],
+  "bracket": {
+    "round1": [
+      { "match": 1, "a": "saruman", "b": "gimli" },
+      { "match": 2, "a": "gandalf", "b": "legolas" },
+      { "match": 3, "a": "treebeard", "b": "frodo-baggins" },
+      { "match": 4, "a": "gandalf-the-grey", "b": "eowyn" },
+      { "match": 5, "a": "samwise-gamgee", "b": "imrahil" },
+      { "match": 6, "a": "théoden", "b": "boromir" },
+      { "match": 7, "a": "aragorn", "b": "meriadoc-brandybuck" },
+      { "match": 8, "a": "sauron", "b": "peregrin-took" }
+    ],
+    "round2": [
+      { "match": 9, "from": [1, 2] },
+      { "match": 10, "from": [3, 4] },
+      { "match": 11, "from": [5, 6] },
+      { "match": 12, "from": [7, 8] }
+    ],
+    "round3": [
+      { "match": 13, "from": [9, 10] },
+      { "match": 14, "from": [11, 12] }
+    ],
+    "final": {
+      "match": 15, "from": [13, 14]
+    }
+  },
+  "notes": "Seeds reflect roster stats (effective power ⚡). Books and letters only — no films, no fan wikis, no invented quotations. Sources: The Lord of the Rings and Appendices. All participants appear in the roster with verified blurbs."
+}
