@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# ─── Westmarch house-style guard ───────────────────────────────────────────
+# Refuses a commit whose subject breaks the house style
+# ("lowercase scope: subject — detail").
+#
+# Enable it in a clone with:
+#     git config core.hooksPath scripts/git-hooks
+#
+# The rules live in src/domain/commit-style.ts; this hook only runs them.
+# Merges, reverts, fixup! and squash! commits are exempt by the rules themselves.
+set -uo pipefail
+
+message_file="${1:-}"
+if [ -z "$message_file" ] || [ ! -f "$message_file" ]; then
+  exit 0
+fi
+
+root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+if [ -z "$root" ] || [ ! -f "$root/src/tools/commit-style.ts" ]; then
+  exit 0
+fi
+
+if ! command -v bun >/dev/null 2>&1; then
+  echo "westmarch: bun not found — commit-style check skipped" >&2
+  exit 0
+fi
+
+subject="$(head -n 1 "$message_file")"
+output="$(cd "$root" && bun src/tools/commit-style.ts --message "$subject" 2>&1)"
+status=$?
+
+if [ "$status" -ne 0 ]; then
+  echo "$output" >&2
+  echo "" >&2
+  echo "westmarch: commit subject rejected by the house style." >&2
+  echo "  format:  <lowercase scope>: <subject> — <detail>" >&2
+  echo "  example: guide: Ilmarë — name the Silmarillion's 'Of the Maiar'" >&2
+  echo "  check:   bun run commit:style -- --message \"<your subject>\"" >&2
+  exit 1
+fi
+
+exit 0

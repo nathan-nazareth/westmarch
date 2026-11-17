@@ -45,6 +45,28 @@ const KNOWN_SCOPES = new Set([
   "smoke",
   "prepare",
   "deploy",
+  // The council's working scopes (used on main and still in house use):
+  "council",
+  "council_log",
+  "ledger",
+  "lineage",
+  "place",
+  "places",
+  "duel-of-hour",
+  "duel-of-the-hour",
+  "shift",
+  "cartographer",
+  "heirloom",
+  "battle-historian",
+  "dep-track",
+  "search-normalization",
+  "riddle",
+  "spoiler-gate",
+  "book-outcomes",
+  "canon",
+  "article",
+  "deps",
+  "vigour",
 ]);
 
 // Subjects that are placeholder/junk
@@ -91,6 +113,47 @@ function hasEmDash(subject: string): boolean {
   return subject.slice(idx + 1).includes("—");
 }
 
+// Abbreviations whose full stop is not a sentence end: "Ch. 18", "Vol. II",
+// "e.g." and initials like "J. R. R." must not be read as a clause break.
+const CLAUSE_ABBREVIATIONS = new Set([
+  "ch",
+  "chap",
+  "chapter",
+  "vol",
+  "vols",
+  "part",
+  "pt",
+  "pp",
+  "no",
+  "nos",
+  "mr",
+  "mrs",
+  "ms",
+  "dr",
+  "st",
+  "cf",
+  "ca",
+  "ed",
+  "eds",
+  "trans",
+  "fig",
+  "figs",
+  "sec",
+  "al",
+  "ta",
+  "vs",
+]);
+
+/** Hide abbreviation full stops so they cannot look like a sentence end. */
+function withoutAbbreviationPeriods(text: string): string {
+  return text.replace(/\b([A-Za-z][A-Za-z]*)\.(?=\s)/g, (match, token: string) => {
+    const lower = token.toLowerCase();
+    if (lower.length === 1) return match.replace(".", ""); // an initial, e.g. "J."
+    if (CLAUSE_ABBREVIATIONS.has(lower)) return match.replace(".", "");
+    return match;
+  });
+}
+
 function hasDetailClause(subject: string): boolean {
   // A detail clause is present if there's a semicolon or a second sentence
   // after the scope. Parentheticals and "with" are part of the subject.
@@ -100,7 +163,7 @@ function hasDetailClause(subject: string): boolean {
   // semicolon separating clauses
   if (rest.includes("; ")) return true;
   // period-space (end of sentence followed by another)
-  if (/\.\s/.test(rest)) return true;
+  if (/\.\s/.test(withoutAbbreviationPeriods(rest))) return true;
   return false;
 }
 
@@ -117,7 +180,7 @@ function checkTrailingPeriod(subject: string): StyleFinding | null {
 }
 
 function checkScope(subject: string): StyleFinding | null {
-  const match = subject.match(/^([a-z][a-z0-9-]*):\s/);
+  const match = subject.match(/^([a-z][a-z0-9_-]*):\s/);
   if (!match) {
     return {
       rule: "scope-missing",

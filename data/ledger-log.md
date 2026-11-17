@@ -56,3 +56,11 @@ Seeded entry:
 
 Seeded entry:
 - **stock** — deepened from *The Fellowship of the Ring* ('A Short Cut to Mushrooms', 'A Conspiracy Unmasked') and *The Return of the King* ('The Scouring of the Shire'): Golden Perch, Stock-brook, Puddifoots, Marish, Stoor blood, Buckland writ, Stock Road. Commit pending.
+
+## 2026-11-17T11:55:00Z — Commit Curator
+
+**commit_curator_ledger** — the house-style checker could not be run at all: `src/tools/commit-style.ts` was added in 0080f4e with a commit message that promised a package.json script, but no script was ever written, so `bun run commit:style` failed. The rules also mis-flagged house practice: the scope pattern forbade underscores (so `council_log:` was reported as having no scope), the known-scope list predated the council's own scopes (`council`, `place`, `shift`, `cartographer`, `heirloom`, `dep-track`…), and an abbreviation full stop (`Silmarillion Ch. 18`) was read as the end of a sentence, so subjects were told to owe an em dash they did not owe.
+
+Fixed in `src/domain/commit-style.ts` (scope pattern, known scopes, abbreviation-aware clause detection), added the `commit:style` script to package.json, added `scripts/git-hooks/commit-msg` — a commit-msg hook that refuses a subject that breaks the rules, enabled per clone with `git config core.hooksPath scripts/git-hooks` — wrote `docs/COMMIT-STYLE.md`, and added unit tests for each rule change. `src/tools/commit-style.ts` no longer truncates its label for a single message.
+
+Errors over the last 30 commits fell from 16 to 12 and warnings from 20 to 10; the 12 left are on published commits (uppercase scopes, semicolons in place of em dashes) and are left alone — the history is never rewritten. No canon text was touched, so no book verification was needed this hour. All five gates green: seed (247), lore 110/110, test, guide:qa, typecheck.

@@ -17,6 +17,7 @@
     "audit": "bun scripts/audit-duels.ts",
     "coverage": "bun scripts/arena-coverage.ts",
     "guide:qa": "bun src/tools/guide-qa.ts",
+    "commit:style": "bun src/tools/commit-style.ts",
     "drift": "bun scripts/roster-drift.ts",
     "repower": "bun scripts/repower.ts",
     "start": "bun server.ts",

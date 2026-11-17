@@ -46,7 +46,7 @@ function printFindings(findings: Array<{ sha?: string; subject: string; rule: st
     bySha.get(key)!.push(f);
   }
   for (const [sha, fs] of bySha) {
-    const shortSha = sha.length > 8 ? sha.slice(0, 8) : sha;
+    const shortSha = /^[0-9a-f]{7,}$/i.test(sha) ? sha.slice(0, 8) : sha;
     console.log(`\n${shortSha}:`);
     for (const f of fs) {
       const icon = f.severity === "error" ? "✗" : "⚠";

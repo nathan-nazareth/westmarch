@@ -337,6 +337,13 @@ const good = [
   "dictionary: expand Eru Ilúvatar with fully verified lore from the Ainulindalë",
   "sync: restore Duel of the Hour 23:01 UTC data files reverted by 79a620e",
   "expand: Entwives entry with final chapter of search and symbolic resonance",
+  // the scopes the council actually uses, including the underscore form
+  "council_log: add Scribe council hour entry (215ea62)",
+  "council: the hour of 14:00 IST",
+  "place: Stock — deepen description, deep ending, and link aliases",
+  "cartographer: deepen Mount Gundabad — add Durin's Folk hunt of Azog",
+  // an abbreviation full stop is not a sentence end, so no dash is owed
+  "dep-track: trace Fingolfin/Morgoth duel to Silmarillion Ch. 18 (Of the Ruin of Beleriand)",
 ];
 for (const s of good) {
   const findings = validateSubject(s);
@@ -352,6 +359,9 @@ const bad = [
   "lore: ",
   "lore: asdf",
   "lore: Glorfindel vs Witch-king — books settle it. Another clause here.",
+  // a real sentence end still owes an em dash before the detail clause
+  "lore: Glorfindel vs Witch-king at Fornost TA 1974. The books settle it.",
+  "Council Log: add the Scribe council hour entry",
 ];
 for (const s of bad) {
   const findings = validateSubject(s);
