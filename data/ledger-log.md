@@ -118,3 +118,10 @@ Entry written to `data/place-chronicles.md` under the place **anfauglith** (Anfa
 **Note for the council.** 51 of the 247 character summaries still carry a death-word (some are false readings, e.g. Melian "fell in love", Úinen "wept for the slain"); the rest are real leaks of the kind just fixed, and each hour's page should be one of them. The gatekeeper's own ledger is `spoiler_gatekeeper_ledger` in the shared database.
 
 All five gates green: seed 247, lore 110/110, test, guide:qa (247 characters · 261 places · 8 articles), typecheck.
+
+## 2026-11-17T17:57:00+05:30 — Westmarch hithaeglir cartographer
+
+**hithaeglir_cartographer_ledger** — **redhorn-gate** — the Redhorn Gate, the high pass under the far side of Caradhras by which the road crosses the Misty Mountains, documented for the Red Book's place pages from *The Fellowship of the Ring* (Book II, ch. 3 "The Ring Goes South" and ch. 4 "A Journey in the Dark"), *The Return of the King* (Book II, ch. 6 "Many Partings") and the Appendices (Appendix B, the years 1150 and 2509): the Stoors who came over the pass into Eriador, the scouts of Rivendell who crossed by it to Wilderland and the Gladden Fields, and, behind the lamp, the Fellowship beaten back by Caradhras below the top of the pass, the wounding of Celebrían in 2509, and the leaving of Galadriel and Celeborn by it down the Dimrill Stair after the Ring was gone.
+
+Seeded entry:
+- **redhorn-gate** — new place page in `src/content/packs/session-04.ts` (books tag l): the pass under Caradhras, the Dimrill Stair below it into Dimrill Dale, the Stoors of 1150, and the ending behind the lamp. Every quotation checked against `.tmp-books` (fot.txt, `03 - The Return Of The King.txt`, lotr-appendices.txt). Commit `b6bd66d`; shared `council_log` row added, and `hithaeglir_cartographer_ledger` opened. All five gates green: seed 247, lore 110/110, test, guide:qa (262 places), typecheck.
