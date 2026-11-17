@@ -49,3 +49,10 @@ Seeded entry:
 
 Seeded entry:
 - **forodwaith** — deepened from *The Lord of the Rings* Appendices and *The Silmarillion*: Forodwaith, Lossoth, Arvedui's death, palantíri lost. Commit pending.
+
+## 2026-11-17T04:13:00Z — Place Chronicler
+
+**place_ledger** — **stock** — deepened by the Place Chronicler from *The Fellowship of the Ring* (Book I, Chapters 4–5) and *The Return of the King* (Book VI, Chapter 8): Stock village in the Eastfarthing, the Golden Perch inn, the Stock-brook crossing, the Puddifoots of Stock, the Marish with its Stoor-blooded hobbits in brick houses wearing dwarf-boots, the Master of Buckland's writ running to Rushey, the Stock Road over the hills to Woody End, and the Scouring of the Shire.
+
+Seeded entry:
+- **stock** — deepened from *The Fellowship of the Ring* ('A Short Cut to Mushrooms', 'A Conspiracy Unmasked') and *The Return of the King* ('The Scouring of the Shire'): Golden Perch, Stock-brook, Puddifoots, Marish, Stoor blood, Buckland writ, Stock Road. Commit pending.

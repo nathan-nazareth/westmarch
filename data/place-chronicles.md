@@ -1166,3 +1166,15 @@ Victory for the Host of the West. The siege of Minas Tirith was broken; the Witc
 
 **Notables:** **Théoden**, **Éomer**, **Éowyn**, **Merry**, **Witch-king of Angmar**, **Gothmog**, **Aragorn**, **Imrahil**, **Gandalf**, **Halbarad**, **Forlong**, **Hirluin**, **Duilin**, **Derufin**, **Déorwine**, **Grimbold**, **Snowmane**.
 ---
+
+---
+
+## Stock
+
+*2026-11-17T04:13:00Z*
+
+Stock — a village in the Eastfarthing of the Shire, where the road to Woody End crosses the Stock-brook and the Golden Perch inn keeps the best beer in the Eastfarthing. The Marish spreads damp and fertile to the south, its brick farmsteads home to the Puddifoots and Maggots, folk of strong Stoor blood who wear dwarf-boots in the mud and grow beards on their chins. They came up from south-away later than the Harfoots, and the Master of Buckland's writ still runs from Bucklebury to Rushey along the Stock Road. Pippin Took longed for the Golden Perch on the road to Bucklebury Ferry; Frodo turned them away, saying inns make long delays. But the Black Riders came that way too, and Merry rode up from Buckland towards Stock to find his friends. When Sharkey's ruffians spoiled the Shire, the Stock Road saw them pass over the hills, and after the Battle of Bywater the Golden Perch reopened its doors. The brook runs clear still, the brick chimneys smoke in the Marish air, and the village sleeps under the Green Hills — but the memory of the Black Riders at the Stock-brook bridge, and of a hobbit's thirst for the Golden Perch's beer, lingers in the boundary where the Shire meets the wild.
+
+**Sources:** *The Fellowship of the Ring*, Book I, Chapter 4 ("A Short Cut to Mushrooms") and Chapter 5 ("A Conspiracy Unmasked"); *The Return of the King*, Book VI, Chapter 8 ("The Scouring of the Shire").
+
+**Named in the tale:** Farmer Maggot, the Puddifoots of Stock, Merry Brandybuck, Pippin Took, Frodo Baggins, Samwise Gamgee.
