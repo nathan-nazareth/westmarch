@@ -9,7 +9,7 @@ const BASE_ALIASES: Record<string, string> = {
   // Valar & spirits
   "este": "estë the gentle,estë the healer,the gentle,healer of hurts,wife of irmo",
   "vana": "the ever young,ever young,vána the ever young,queen of flowers",
-  "salmar": "salmar noldorin,noldorin,maker of the ulumúri,ulmos herald,ulmos herald",
+  "salmar": "salmar noldorin,noldorin,maker of the ulumúri,ulmos herald",
   "thuringwethil": "vampire bat,bat of sauron,woman of secret shadow,messenger of sauron,saurons bat,vampire",
   "dior-eluchil": "dior,eluchíl,thingols heir,heir of thingol,dior the fair,son of beren and lúthien",
   "olwe": "king of alqualondë,king of the teleri,lord of the swanships,king of the swanhavens,thingols brother",
@@ -22,7 +22,7 @@ const BASE_ALIASES: Record<string, string> = {
   "uldor-the-accursed": "uldor,the accursed,the traitor,betrayer of the nirnaeth",
   "nienor": "nienor,níniel,nienor níniel,daughter of húrin,sister of túrin",
   "androg": "andróg the hunter,hunter of the gaurwaith,outlaw of túrins band,wolf man of the gaurwaith",
-  "finduilas": "finduilas of nargothrond,faelivrin,fael ivrin,elf maiden of nargothrond,daughter of orodreth",
+  "finduilas": "finduilas of nargothrond,faelivrin,elf maiden of nargothrond,daughter of orodreth",
   "saeros": "orgof,counselor of thingol",
   "halbarad": "halbarad the ranger,ranger of the north,leader of the grey company,the standard bearer,standard bearer",
   "theodred": "son of théoden,second marshal,second marshal of the mark,prince of rohan,théodred son of théoden",
@@ -43,7 +43,7 @@ const BASE_ALIASES: Record<string, string> = {
   "ungoliant-hungry": "ungoliant hungry,ungoliant amped,spider of the void bloated,devourer of light,two trees spider",
   "ungoliant-unlight": "ungoliant unlight,ungoliant shadow,spider of the void unlight,weaver of shadows,hungry unlight",
   "tom-bombadil": "tom,bombadil,iarwain ben-adar,forn,orald,eldest,master of wood water and hill",
-  "goldberry": "gold berry,river daughter,river-daughter,the river woman's daughter,the water girl",
+  "goldberry": "gold berry,river-daughter,the river woman's daughter,the water girl",
 
   // Maiar
   "sauron": "the dark lord,dark lord sauron,sauron the deceiver,annatar,lord of gifts,the necromancer,necromancer,the eye,eye of sauron,second dark lord,gorthaur",
@@ -54,7 +54,7 @@ const BASE_ALIASES: Record<string, string> = {
   "alatar": "morinehtar,blue wizard,the second blue wizard",
   "pallando": "rómestámo,blue wizard,the third blue wizard",
   "gothmog": "gothmog the balrog,lord of balrogs,captain of balrogs,balrog lord",
-  "durins-bane": "durins bane,durin s bane,durin's bane,the balrog,balrog,balrog of moria,nameless terror,demon of might,flame of udûn",
+  "durins-bane": "durins bane,durin's bane,the balrog,balrog,balrog of moria,nameless terror,demon of might,flame of udûn",
 
   // Nazgûl & undead
   // One spelling per name. Search folds case, accents, spaces and punctuation,
@@ -111,7 +111,7 @@ const BASE_ALIASES: Record<string, string> = {
   "celeborn": "celeborn the wise,lord celeborn,lord of lothlórien",
   "thranduil": "elvenking,elven king,king of mirkwood,king of the wood elves,king thranduil,the elvenking",
   "legolas": "legolas greenleaf,greenleaf,legolas of mirkwood,prince of mirkwood,legolas of the woodland realm",
-  "haldir": "haldir of lórien,marchwarden,march warden,marchwarden of lothlórien,haldir the marchwarden",
+  "haldir": "haldir of lórien,marchwarden,march warden of lothlórien,haldir the marchwarden",
   "elladan": "elladan son of elrond,twin of elrohir",
   "elrohir": "elrohir son of elrond,twin of elladan",
   "arwen": "arwen undómiel,undómiel,evenstar,arwen evenstar,evenstar of her people,lady arwen",
@@ -164,7 +164,7 @@ const BASE_ALIASES: Record<string, string> = {
   "denethor-ii": "denethor,steward denethor,steward of gondor,lord steward of gondor,lord of minas tirith",
   "theoden": "théoden king,king théoden,king of rohan,king of the mark,lord of the mark,théoden son of thengel",
   "eomer": "éomer son of éomund,marshal éomer,third marshal of the mark,third marshal of the riddermark,king éomer,éomer of rohan",
-  "eowyn": "lady éowyn,shieldmaiden,shield maiden,shieldmaiden of rohan,dernhelm,the white lady of rohan,sister of éomer",
+  "eowyn": "lady éowyn,shieldmaiden,shieldmaiden of rohan,dernhelm,the white lady of rohan,sister of éomer",
   "erkenbrand": "lord of the westfold,erkenbrand of the westfold",
   "elfhelm": "marshal elfhelm,marshal of the east mark,elfhelm of rohan",
   "gamling": "gamling,gamling of the hornburg,old gamling",
@@ -179,7 +179,7 @@ const BASE_ALIASES: Record<string, string> = {
   // alias made the ranger's portrait and links resolve to the wrong Mablung.
   "mablung-of-ithilien": "ranger mablung,mablung of gondor",
   "ioreth": "ioreth of gondor,wise woman of gondor,eldest of the women,woman of the houses of healing,healer of minas tirith",
-  "bard-the-bowman": "bard,bowman,bard of dale,king bard,bard the dragon slayer,dragon slayer,dragonslayer",
+  "bard-the-bowman": "bard,bowman,bard of dale,king bard,bard the dragon slayer",
   "girion": "lord girion,lord of dale,girion of dale",
   "brand": "king brand,king of dale,brand of dale",
   "beorn": "the skin changer,skin changer,skinchanger,chieftain of the beornings,bear man,bear warrior,beorn the bear",
