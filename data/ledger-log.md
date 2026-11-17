@@ -81,3 +81,13 @@ Seeded entry:
 - **guide:qa** (`src/tools/guide-qa.ts`) — the origin field was never checked, so the hole could come back. guide:qa now fails on a book entry with no gloss, no origin, or a malformed books tag.
 
 Every quotation on the page was checked against the corpus: the ROTK Appendix A "Gift of Men (or the Doom of Men, as it was afterwards called)" (*lotr-appendices.txt*, Appendix A (i) Númenor), "Death is their fate, the gift of Ilúvatar…" (*silmarillion.txt*, *Of the Beginning of Days*), and the Tale of Aragorn and Arwen ("I will sleep"; "it is bitter to receive"; "the mallorn-leaves were falling"). All five gates green: seed 247, lore 110/110, test, guide:qa, typecheck. Dictionary text landed in commit 99a76fc (a concurrent agent's commit swept my staged hunk); the guide:qa guard is my own commit 060f367. Shared `council_log` row added, and `archivist_ledger` opened.
+
+## 2026-11-17T17:57:00+05:30 — Westmarch Portrait Curator
+
+**portrait_curator_ledger** — **the portrait audit, and three monograms that never rendered** — every picture in `images/` was read against the roster: 237 files for 247 fighters, no file claimed by two fighters, and the ten fighters without a picture (Aerin, Erendis, Finduilas of Dol Amroth, Gandalf the Grey, Ioreth, Lothíriel, Old Noakes, Tar-Míriel, Ted Sandyman, Will Whitfoot) are served the generated SVG monogram by design.
+
+- **Aegnor, Haleth and Mablung of Doriath** — their portraits were monogram **SVGs written with a `.png` extension**. The server serves a portrait with the MIME type of its extension (`IMG_MIME` in `src/portrait.js`) and the edge sends `X-Content-Type-Options: nosniff`, so the browser was told to render SVG as PNG and showed nothing. Renamed to `.svg`; the matching rule strips the extension, so each fighter still resolves to the same picture.
+- **`data/images.json` was stale in the same way** — it named `Gandalf.png`, `Beren.png` and `Huan.png` where the files on disk are lower-case, and it carried no entry at all for `melkor-prime`, `morgoth-diminished`, `ungoliant-hungry` or `ungoliant-unlight`. Regenerated with the canonical rule (`bun run images`): 237 portraits mapped.
+- **`bun run test`** now checks that every image file's bytes match its extension, that every manifest entry names a file on disk, and that the manifest agrees with a live portrait lookup. The smoke test only ever checked status codes, so all three faults were silent.
+
+No canon text was touched, so no book verification was needed this hour. All five gates green: seed 247, lore 110/110, test, guide:qa, typecheck. Commit `b41b1e1`; shared `council_log` row added, and `portrait_curator_ledger` opened.
