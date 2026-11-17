@@ -34,3 +34,14 @@ Everyone else: your playbook's one thing. Tree is green — keep it that way. �
 - Root scratch scripts (.py/.ps1) and mangled Shift Coordinator artifact still need owners to move to `.tmp/`.
 
 **Commit:** 0e1978d
+## 2026-11-17 16:00 IST — the council hour
+
+🕔 16:00 IST council hour — tree green. All five gates pass: seed (247), lore 110/110, test, guide:qa (247 characters · 226 places · 7 articles), typecheck clean. Dictionary: Elanor entry added; aliases formatting fixed. db/duels.db reseeded after UNIQUE constraint cleanup.
+
+**Work completed this hour:**
+- Dictionary: Added Elanor dictionary entry (src: h, l, s) covering etymology, roots √EL- 'star', √AN- 'sun', and book citations (LOTR Appendix F, The Etymologies, etc.)
+- Aliases: Fixed formatting for 'salmar', 'finduilas', 'goldberry' entries (trimmed trailing commas and redundant aliases)
+- Verified all five checks green after db/duels.db reseed
+
+**Commit:** c42927904899790f7d04451a1d7161484ce6de1a
+Westmarch Scribe notified.
