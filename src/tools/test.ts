@@ -2,6 +2,7 @@
 // Plain assertions in the style of the lore suite. The DB is opened read-only.
 import { Database } from "bun:sqlite";
 import { join } from "node:path";
+import { readdirSync, readFileSync } from "node:fs";
 import { WEIGHTS, ageEffect, powerScore, rawScore, resolveFight } from "../domain/combat.js";
 import { scoreMatch } from "../domain/matcher.js";
 import { makeLinker } from "../domain/linker.js";
@@ -12,7 +13,7 @@ import { placeJoin, topNotables, factionKey } from "../domain/places.js";
 import { buildGlossary, searchGlossary, firstLine } from "../domain/glossary.js";
 import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
-import { portraitKeys } from "../portrait.js";
+import { portraitKeys, matchPortraitFile } from "../portrait.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -376,6 +377,47 @@ for (const s of exempt) {
   const errs = countErrors(findings);
   ok(errs === 0, `commit-style: exempt subject passes — ${s}`);
 }
+
+// 12. Portraits — the image files and the manifest must agree with the disk
+//
+// A portrait is served with the MIME type of its extension. A monogram SVG
+// saved as "X.png" is therefore served as image/png and never renders, and a
+// manifest naming a file that is not on disk is a 308 redirect to nothing.
+// Both faults are silent — the smoke test only checks the status code — so
+// they are checked here instead.
+const IMAGES_DIR = join(import.meta.dir, "..", "..", "images");
+const imageFiles = readdirSync(IMAGES_DIR).filter((f) => /\.(png|jpe?g|webp|gif|svg)$/i.test(f));
+
+/** The image format a file's bytes really are, read from its magic numbers. */
+const trueFormat = (path: string): string => {
+  const buf = readFileSync(path);
+  if (buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "png";
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "jpeg";
+  if (buf.subarray(0, 4).toString("latin1") === "GIF8") return "gif";
+  if (buf.subarray(0, 4).toString("latin1") === "RIFF" && buf.subarray(8, 12).toString("latin1") === "WEBP") return "webp";
+  if (buf.subarray(0, 512).toString("utf8").includes("<svg")) return "svg";
+  return "unknown";
+};
+
+const misnamed = imageFiles.filter((f) => {
+  const ext = f.split(".").pop()!.toLowerCase();
+  const said = ext === "jpg" || ext === "jpeg" ? "jpeg" : ext;
+  return trueFormat(join(IMAGES_DIR, f)) !== said;
+});
+ok(misnamed.length === 0, `portraits: every file's bytes match its extension (${misnamed.join(", ") || "all match"})`);
+
+const manifestPath = join(import.meta.dir, "..", "..", "data", "images.json");
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as Record<string, string>;
+const missingFiles = Object.entries(manifest).filter(([, f]) => !imageFiles.includes(f));
+ok(missingFiles.length === 0, `portraits: every manifest entry names a file on disk (${missingFiles.length} missing)`);
+
+// The manifest and a live lookup must never disagree: the server resolves a
+// portrait with the same rule the manifest was built with.
+const drifted = (db.query("SELECT slug, name, aliases_norm FROM characters").all() as any[]).filter((c) => {
+  const live = matchPortraitFile(imageFiles, portraitKeys(c));
+  return (live ?? undefined) !== (manifest[c.slug] ?? undefined);
+});
+ok(drifted.length === 0, `portraits: the manifest agrees with the live lookup (${drifted.map((c) => c.slug).join(", ") || "all agree"})`);
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
 if (fails > 0) process.exit(1);
