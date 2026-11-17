@@ -27,6 +27,7 @@ export const pack: Pack = {
     ["high-pass", "High Pass", "pass", "l", "The pass over the Misty Mountains used by the Company of Thorin, where they were captured by goblins."],
     ["mirrormere", "Mirrormere (Kheled-zâram)", "lake", "s", "The sacred lake beneath Celebdil in Dimrill Dale, where Durin saw the crown of stars, and the Dwarves' holiest site."],
     ["mountains-of-mirkwood", "Mountains of Mirkwood", "mountains", "l", "The mountains rising in the centre of Mirkwood, where the forest is darkest and the spiders are thickest."],
+    ["redhorn-gate", "Redhorn Gate", "pass", "l", "The high pass under the far side of Caradhras, by which the road crosses the Misty Mountains; beyond it the Dimrill Stair drops down into Dimrill Dale, where the Mirrormere lies and the River Silverlode rises. The Stoors came over it into Eriador in the Second Age, and in the Third Age the people of Rivendell used it to come and go across the mountains by way of Wilderland and the Gladden Fields."],
     ["rhosgobel", "Rhosgobel", "dwelling", "l", "The home of Radagast the Brown on the western edge of Mirkwood, where he tended birds and beasts."],
     ["the-carrock", "The Carrock", "rock", "l", "The great rock in the Anduin, shaped by Beorn as a seat and a lookout, where he climbed to watch the Moon."],
     ["wellinghall", "Wellinghall", "dwelling", "l", "The house of the Ent Quickbeam in Fangorn, near a spring where he drank and sang to the trees."],
@@ -40,7 +41,7 @@ export const pack: Pack = {
       "beorn-house", "caradhras", "caras-galadhon", "celebdil", "cerin-amroth",
       "derndingle", "dimrill-dale", "durin-tower", "east-bight",
       "fanuidhol", "framsburg", "gladden-fields", "goblin-town", "high-pass",
-      "mirrormere", "mountains-of-mirkwood", "rhosgobel", "the-carrock",
+      "mirrormere", "mountains-of-mirkwood", "redhorn-gate", "rhosgobel", "the-carrock",
       "wellinghall", "withered-heath"
     ]
   },
@@ -61,6 +62,7 @@ export const pack: Pack = {
     "high-pass": "The pass is open; the goblins are broken, the Dwarves trade again, and the eagles watch from above.",
     "mirrormere": "The lake is sacred still; Durin's crown of stars reflects in the dark water, and the Dwarves bow their heads.",
     "mountains-of-mirkwood": "The mountains stand in the dark forest; the spiders cluster on their slopes, and the Elves avoid them.",
+    "redhorn-gate": "The Fellowship tried to climb it in the winter of 3019 and were beaten back by Caradhras below the top, so they took the dark and secret way to Moria instead. Celebrían, Elrond's wife, was waylaid in the pass in 2509 and took a poisoned wound there, and she sailed over Sea in the year following. When the Ring had gone, Galadriel and Celeborn went east by the Redhorn Gate and down the Dimrill Stair to the Silverlode and away over the sea, and the mountains kept the pass again.",
     "rhosgobel": "Radagast is gone; the birds fly free, the beasts roam, and the house is empty on the forest's edge.",
     "the-carrock": "Beorn's seat endures; the rock stands in the river, the steps are worn, and the Moon still shines on it.",
     "wellinghall": "Quickbeam's spring flows; the Ents' country endures, and the trees still drink the sweet water.",
@@ -83,6 +85,7 @@ export const pack: Pack = {
     "high-pass": [],
     "mirrormere": ["Kheled-zâram", "Mirrormere"],
     "mountains-of-mirkwood": [],
+    "redhorn-gate": ["Redhorn Pass"],
     "rhosgobel": [],
     "the-carrock": ["Carrock"],
     "wellinghall": [],
