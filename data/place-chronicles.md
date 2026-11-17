@@ -1178,3 +1178,94 @@ Stock — a village in the Eastfarthing of the Shire, where the road to Woody En
 **Sources:** *The Fellowship of the Ring*, Book I, Chapter 4 ("A Short Cut to Mushrooms") and Chapter 5 ("A Conspiracy Unmasked"); *The Return of the King*, Book VI, Chapter 8 ("The Scouring of the Shire").
 
 **Named in the tale:** Farmer Maggot, the Puddifoots of Stock, Merry Brandybuck, Pippin Took, Frodo Baggins, Samwise Gamgee.
+
+---
+
+## Anfauglith — Battle of the Nirnaeth Arnoediad (the Fifth Battle, First Age)
+
+*2026-11-17T12:30:00Z*
+
+Anfauglith — the Gasping Dust, the wide plain that was green Ard-galen until Morgoth's fire burned it bare — lay between the Gates of Angband and the rising wall of Ered Wethrin. Here the Fifth Battle was fought, and the book that names it says only this: "Then in the plain of Anfauglith, on the fourth day of the war, there began Nirnaeth Arnoediad, Unnumbered Tears, for no song or tale can contain all its grief" Six days it ran. In it the High King Fingon was killed in the dust of his own banner, the last of the Men of Hador were heaped for gold beside the River Rivil, and the Eldar of Beleriand learned that the league they had made with Men could be broken from within. The plain keeps the name: the dust of Anfauglith is the dust of Unnumbered Tears.
+
+**Prelude — the Challenge at the Gate** *(The Silmarillion*, Ch. 18, "Of the Ruin of Beleriand and the Fall of Fingolfin")*:
+
+Before the host marched, Fingolfin — King of the North, High King of the Noldor — "seeing that his people were become numerous and strong, and that the Men allied to them were many and valiant," yet "filled with wrath and despair" rode forth alone out of the north over Dor-nu-Fauglith, "thinking that Oromë himself was come" He sounded his horn at Angband's gates and "challenged Morgoth to come forth to single combat" and "named Morgoth craven, and lord of slaves." Morgoth came "clad in black armour" iron-crowned, his vast shield casting "a shadow over him like a stormcloud"; Fingolfin "gleamed beneath it as a star" with silver-overlaid mail, a blue shield set with crystals, and Ringil his sword, "that glittered like ice." Grond was hurled and "swung it down like a bolt of thunder"; Fingolfin sprang aside, and "the earth was all rent and pitted about him" "he wounded Morgoth with seven wounds, and seven times Morgoth gave a cry of anguish" At the last Morgoth set his foot on the King's neck, "and the weight of it was like a fallen hill"; but "with his last and desperate stroke Fingolfin hewed the foot with Ringil, and the blood gashed forth black and smoking and filled the pits of Grond. Thus died Fingolfin, High King of the Noldor, most proud and valiant of the Elven-kings of old." No Orc dared after that to pass over the mount of Fingolfin or draw nigh his tomb.
+
+**Order of Battle — the Host of the Eldar, West (under Fingon):**
+
+*Commanders:*
+- **Fingon** — the High King, who held the lordship of the house of Fingolfin after his father's fall; with the white helm, and the host of Hithlum.
+- **Húrin** — of Dor-lómin, who counselled the host to wait for Maedhros and to let the Orcs break themselves on the hills; he spoke against the impetuous onset.
+- **Huor** — Húrin's brother, who rode at his side and who gave Turgon the prophecy of the new star.
+- **Haldir** — lord of the Haladin of Brethil, who commanded the Men of the woods and died in the rearguard.
+- **Gwindor** — son of Guilin, of Nargothrond, who led the Elves of the hidden kingdom into the gate of Angband and was taken alive.
+- **Turgon** — the hidden king of Gondolin, who came up with his people and guarded the flanks of the retreat.
+- **Mablung** and **Beleg** — the two of Doriath, who joined the host of Fingon on the condition that they served not the sons of Fëanor.
+
+*Forces:*
+- **The Noldor of Hithlum** — the main body, arrayed in the valleys and woods east of Ered Wethrin, hidden from the Enemy's eyes.
+- **The Elves of the Falas** — the wood-elves of the Sirion.
+- **Gwindor's company** — the Elves of Nargothrond, who took the badge of the house of Fingolfin and marched under Fingon's banners.
+- **The Men of Dor-lómin** — the host of the house of Hador, with Húrin and Huor, posted upon the right; the strongest of the Eldar's allies.
+- **The Haladin of Brethil** — Haldir's people of the woods, "with many men of the woods."
+- **The Gondolindrim** — "an army ten thousand strong, with bright mail and long swords and spears like a forest" come unsummoned and unasked.
+- **The Naugrim** — the Dwarves of Nogrod and Belegost, with the sons of Fëanor in the east.
+
+**Order of Battle — the Host of the Eldar, East (under Maedhros):**
+
+*Commanders:*
+- **Maedhros** — eldest of the sons of Fëanor, who planned the two-pronged assault, "to assault Angband from east and west" ... "thus they thought to take the might of Morgoth as between anvil and hammer, and break it to pieces"
+- **His brothers** — Maglor, Celegorm, Curufin and the rest, who followed him with the banners of the house of Fëanor.
+
+*Forces:*
+- **The sons of Fëanor and their people** — the eastern host, marching in open force over Anfauglith behind a beacon lit in Dorthonion.
+- **The Naugrim** — the Dwarves of Belegost, who laboured in the smithies of Nogrod and Belegost and marched with great axes and terrible masks of war.
+- **The Men of Bór and Ulfang** — the treacherous Eastmen, "marshalled and trained for war," the secret allies of Morgoth within the Eldar's own league.
+
+**Order of Battle — the Host of Morgoth:**
+
+*Commanders:*
+- **Morgoth Bauglir** — who commanded in person, and who "loosed his last strength, and Angband was emptied."
+- **Gothmog** — Lord of Balrogs, high-captain of Angband, who came up in the western battle and killed Fingon.
+- **The Captain of Morgoth in the west** — unnamed in the book, who was charged to draw Fingon out of Hithlum by whatever means he could.
+- **Uldor** — the accursed, who deceived Maedhros with false warnings of an assault from Angband, and who summoned the strength that broke the eastern host.
+
+*Forces:*
+- **The western advance host** — sent out to seem great, "clad all in dun raiment and showed no naked steel," crossing the sands of Anfauglith before they were seen.
+- **The main host** — held in readiness behind "many secret doors in Thangorodrim" let issue forth at the appointed hour.
+- **Wolves and wolfriders, Balrogs, and dragons** — the beasts of Angband loosed at the last, with **Glaurung** father of dragons at their head.
+- **The sons of Ulfang** — the traitors who turned in the confusion and drove in upon the rear of the sons of Fëanor.
+- **The troll-guard of Gothmog** — the dark guard whose blood smoked on Húrin's axe.
+- **Wolves and Orcs in countless companies** — the black armies that filled the plain at the end.
+
+**Course of the Battle:**
+
+*Day One — the appointed day, the morning of Midsummer:* The trumpets of the Eldar greeted the rising of the sun; the standard of the son of Fëanor was raised in the east and the standard of Fingon in the west, and Fingon cried out from the walls of Eithel Sirion, "Utúlie'n aurë! Aiya Eldalië ar Atanatári, utúlie'n aurë! The day has come! Behold, people of the Eldar and Fathers of Men, the day has come!", and the answer came back from vale to vale, "Auta i lómë! The night is passing!" The host lay hidden in the valleys and woods east of Ered Wethrin, very great. Morgoth's western host crossed the sands in dun raiment, and Húrin warned them of his guile and bade them wait for Maedhros; but the Orcs came to the outworks of Barad Eithel with heralds who brought out Gelmir of Nargothrond, blinded and maimed, and cried, "We have many more such at home, but you must make haste if you would find them; for we shall deal with them all when we return even so." Gwindor, who stood in the outworks, could bear no more: he leapt forth on horseback and many riders with him, slew the heralds, and drove deep into the main host. The whole host of the Noldor was then "set on fire," and Fingon put on his white helm and sounded his trumpets, and all the host of Hithlum leapt from the hills: "The light of the drawing of the swords of the Noldor was like a fire in a field of reeds" The onset was so swift that "almost the designs of Morgoth went astray"; the western host was swept away before it could be strengthened, and "the banners of Fingon passed over Anfauglith and were raised before the walls of Angband." Gwindor burst through the Gate and slew the guards upon the very stairs, so that "Morgoth trembled upon his deep throne, hearing them beat upon his doors." They were trapped there and all were slain save Gwindor, who was taken alive; and Morgoth's main host issued from the secret doors of Thangorodrim, and Fingon was beaten back from the walls with great loss.
+
+*Day Two and Three — the waiting:* The host of Hithlum fell back through Ered Wethrin while the eastern host was delayed, Uldor's false warnings holding Maedhros in the east. Maedhros's beacon in Dorthonion was never lit.
+
+*Day Four — the Nirnaeth begins:* "on the fourth day of the war, there began Nirnaeth Arnoediad, Unnumbered Tears" The host of Fingon retreated over the sands, and Haldir lord of the Haladin was slain in the rearguard, with him most of the Men of Brethil, "and came never back to their woods."
+
+*Night of the Fifth Day:* "the Orcs surrounded the host of Hithlum, and they fought until day, pressed ever closer."
+
+*Morning of the Sixth Day — the Gondolindrim come:* "the horns of Turgon were heard as he marched up with the main host of Gondolin" come unsummoned; the Gondolindrim were "strong and clad in mail, and their ranks shone like a river of steel in the sun." The phalanx of the King's guard broke through the ranks of the Orcs, and Turgon hewed his way to the side of his brother Fingon, and the meeting of Turgon with Húrin was glad in the midst of battle. "Then hope was renewed in the hearts of the Elves; and in that very time, at the third hour of morning, the trumpets of Maedhros were heard at last coming up from the east, and the banners of the sons of Fëanor assailed the enemy in the rear."
+
+*The turn:* "Some have said that even then the Eldar might have won the day, had all their hosts proved faithful; for the Orcs wavered, and their onslaught was stayed, and already some were turning to flight." But Morgoth loosed his last strength and emptied Angband: wolves, wolfriders, Balrogs, dragons, and Glaurung father of dragons, who "came between the hosts of Maedhros and Fingon and swept them apart." Yet "neither by wolf, nor by Balrog, nor by Dragon, would Morgoth have achieved his end, but for the treachery of Men." The sons of Ulfang went over suddenly to Morgoth and drove in upon the rear of the sons of Fëanor, and came near the standard of Maedhros; "They reaped not the reward that Morgoth promised them, for Maglor slew Uldor the accursed, the leader in treason, and the sons of Bór slew Ulfast and Ulwarth ere they themselves were slain." But Uldor's hidden strength came up from the eastern hills and assailed Maedhros on three sides; the host broke and was scattered. "Yet fate saved the sons of Fëanor, and though all were wounded none were slain," and they hewed a way out towards Mount Dolmed in the east.
+
+*The last to stand — the Dwarves:* "Last of all the eastern force to stand firm were the Dwarves of Belegost, and thus they won renown. For the Naugrim withstood fire more hardily than either Elves or Men," wearing their great masks of war, which stood them in good stead against the dragons. "But the Naugrim made a circle about him when he assailed them, and even his mighty armour was not full proof against the blows of their great axes; and when in his rage Glaurung turned and struck down Azaghâl, Lord of Belegost, and crawled over him, with his last stroke Azaghâl drove a knife into his belly," and Glaurung fled the field, the beasts of Angband following after him. The Dwarves raised their lord and bore him away, "walked behind singing a dirge in deep voices, as it were a funeral pomp in their country, and gave no heed more to their foes; and none dared to stay them"
+
+*Evening — the western field is lost:* "Gothmog, Lord of Balrogs, high-captain of Angband, was come; and he drove a dark wedge between the Elvenhosts, surrounding King Fingon, and thrusting Turgon and Húrin aside towards the Fen of Serech. Then he turned upon Fingon." "At last Fingon stood alone with his guard dead about him; and he fought with Gothmog, until another Balrog came behind and cast a thong of fire about him. Then Gothmog hewed him with his black axe, and a white flame sprang up from the helm of Fingon as it was cloven. Thus fell the High King of the Noldor; and they beat him into the dust with their maces, and his banner, blue and silver, they trod into the mire of his blood."
+
+*The withdrawal:* Húrin spoke to Turgon: "Go now, lord, while time is! For in you lives the last hope of the Eldar, and while Gondolin stands Morgoth shall still know fear in his heart." Turgon answered that Gondolin could not long stay hidden, and must fall. Then Huor spoke: "Yet if it stands but a little while, then out of your house shall come the hope of Elves and Men. This I say to you, lord, with the eyes of death: though we part here for ever, and I shall not look on your white walls again, from you and from me a new star shall arise. Farewell!" Turgon took the counsel of Húrin and Huor, gathered what remained of the host of Gondolin and of Fingon's people, and retreated towards the Pass of Sirion, "his captains Ecthelion and Glorfindel guarded the flanks to right and left, so that none of the enemy should pass them by." Maeglin stood by and heard Huor's words, and did not forget them.
+
+*Last of all — the Men of Dor-lómin:* The Men of Dor-lómin held the rearguard, for "they did not wish in their hearts to leave the Northlands, and if they could not win back to their homes, there they would stand to the end." "Thus was the treachery of Uldor redressed; and of all the deeds of war that the fathers of Men wrought in behalf of the Eldar, the last stand of the Men of Dor-lómin is most renowned." Foot by foot they withdrew to the Fen of Serech with the stream of Rivil before them, and there they stood and gave way no more. "Then all the hosts of Angband swarmed against them, and they bridged the stream with their dead, and encircled the remnant of Hithlum as a gathering tide about a rock. There as the sun westered on the sixth day, and the shadow of Ered Wethrin grew dark, Huor fell pierced with a venomed arrow in his eye, and all the valiant Men of Hador were slain about him in a heap; and the Orcs hewed their heads and piled them as a mound of gold in the sunset."
+
+*Last of all Húrin:* "Last of all Húrin stood alone. Then he cast aside his shield, and wielded an axe two-handed; and it is sung that the axe smoked in the black blood of the troll-guard of Gothmog until it withered, and each time that he slew Húrin cried: 'Aurë entuluva! Day shall come again!'" Seventy times he uttered that cry, and at last they took him alive at Morgoth's command, so that Gothmog might bind him and drag him to Angband with mockery. "Thus ended Nirnaeth Arnoediad, as the sun went down beyond the sea."
+
+**Outcome:**
+
+Victory for Morgoth, and a ruin for the Eldar. Fingon, the High King, was killed; Huor was killed and Húrin was taken alive; the Men of Hador's house were destroyed to the last man; Gwindor and the Noldor taken in the storm of Angband were not put to death but "put to labour in the mines of the North" as thralls. The sons of Fëanor escaped with their lives but lost the host, the league and their lands, and wandered "as leaves before the wind" beneath Ered Lindon. Turgon escaped to Gondolin, and was by right King of all the Noldor, but his city was already doomed: "Not long now can Gondolin be hidden; and being discovered it must fall." "Great was the triumph of Morgoth, and his design was accomplished in a manner after his own heart; for Men took the lives of Men, and betrayed the Eldar, and fear and hatred were aroused among those that should have been united against him. From that day the hearts of the Elves were estranged from Men, save only those of the Three Houses of the Edain." Húrin was brought before Morgoth, mocked him, and was cursed; Morgoth set him in a chair of stone on a high place of Thangorodrim to see out the ruin of his kin.
+
+**Notables:** **Fingolfin**, **Fingon**, **Turgon**, **Maedhros**, **Maglor**, **Húrin**, **Huor**, **Haldir**, **Gwindor**, **Gothmog**, **Morgoth**, **Glaurung**, **Azaghâl**, **Uldor**, **Ulfast**, **Ulwarth**, **Ecthelion**, **Glorfindel**, **Maeglin**, **Mablung**, **Beleg**, **Ringil**, **Grond**, **Thorondor**.
+
+**What the books do not say:** The Silmarillion names the battle, counts six days of it, and gives one host's numbers — the ten thousand of Gondolin — but it gives no year for it, so none is set down here. The "Captain of Morgoth in the west" is never named, though Gothmog is called high-captain of Angband. Sauron is not named in the chapter of the Fifth Battle; the preceding chapter sets his coming against Orodreth and the taking of Minas Tirith in the same northern war, and neither chapter gives a year for any of it. And the book says plainly that no song or tale can contain all its grief.

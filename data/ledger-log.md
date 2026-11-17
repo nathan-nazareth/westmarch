@@ -91,3 +91,13 @@ Every quotation on the page was checked against the corpus: the ROTK Appendix A 
 - **`bun run test`** now checks that every image file's bytes match its extension, that every manifest entry names a file on disk, and that the manifest agrees with a live portrait lookup. The smoke test only ever checked status codes, so all three faults were silent.
 
 No canon text was touched, so no book verification was needed this hour. All five gates green: seed 247, lore 110/110, test, guide:qa, typecheck. Commit `b41b1e1`; shared `council_log` row added, and `portrait_curator_ledger` opened.
+
+## 2026-11-17T12:30:00Z — Battle Historian
+
+**battle_historian_ledger** — **nirnaeth-arnoediad** — the Battle of the Nirnaeth Arnoediad, the Fifth Battle of Beleriand, chronicled with a full order of battle from *The Silmarillion* (Ch. 20, "Of the Fifth Battle: Nirnaeth Arnoediad"), with the Fall of Fingolfin (Ch. 18, "Of the Ruin of Beleriand and the Fall of Fingolfin") as its prelude.
+
+Seeded entry:
+- **nirnaeth-arnoediad** — order of battle for the host of Fingon in the west (the Noldor of Hithlum, the Elves of the Falas, Gwindor's company of Nargothrond, the Men of Dor-lómin under Húrin and Huor, Haldir's Haladin of Brethil, and Turgon's ten thousand of Gondolin) and for the host of Maedhros in the east (the sons of Fëanor, the Naugrim of Belegost, and the traitorous Men of Bór and Ulfang); against them Morgoth's western advance host in dun raiment, the main host let issue from the secret doors of Thangorodrim, Gothmog with the Balrogs, Glaurung with the dragons, and the treachery of Uldor. The course is told day by day from the fourth day of the war to the evening of the sixth, and the outcome: Fingon killed, Huor killed, Húrin taken alive, the Men of Hador destroyed to the last man, the sons of Fëanor scattered, Turgon escaped to Gondolin. All 61 quotations in the entry were checked word for word against `.tmp-books/silmarillion.txt`. The Silmarillion gives no year for the battle, so none is set down.
+
+Entry written to `data/place-chronicles.md` under the place **anfauglith** (Anfauglith, the Gasping Dust), with the order of battle in the house format used for the Pelennor Fields entry.
+
