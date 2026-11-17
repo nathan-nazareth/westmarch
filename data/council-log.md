@@ -29,12 +29,13 @@ The shared `council_log` table did not exist at the start of this hour (only `wo
 - Guide Editor: missing guide pages for "Gandalf the Grey", "Finduilas of Dol Amroth", "Ted Sandyman" (roster entries added but no guide page yet).
 - Commit Curator: review "asdf" commits and enforce house style.
 - Audit Logger: `council_log` table now exists — please maintain it.
+
 ## 2026-11-16 17:00 IST — the arbiter hour
 
 **Repository health:** All four checks + `typecheck` pass (green). Tree confirmed green before writing this entry.
 
 **Arbiter work this hour:**
-- Ran Gandalf the Grey vs Durin's Bane duel (`data/duel-of-the-hour.md`). The books settle this fight (override): the Grey broke the Bridge of Khazad-dûm, threw the Balrog down on Zirakzigil, and died of the winning (*The Fellowship of the Ring*, "The Council of Elrond"; *Appendix A*, "Durin's Folk"). The arena agrees — ⚡85.2 to ⚡84.9, a breath apart. The Balrog led strength 96 to 73; Gandalf the Grey's mind (97 to 72) carried it. Chronicle note in `canon-duels.ts`: "The chronicle scores the Balrog the stronger in a stand-up fight, and admits the Grey slew it."
+- Ran Gandalf the Grey vs Durin's Bane duel (`data/duel-of-the-hour.md`). The books settle this fight (override): the Grey broke the Bridge of Khazad-dûm, threw the Balrog down on Zirikzigil, and died of the winning (*The Fellowship of the Ring*, "The Council of Elrond"; *Appendix A*, "Durin's Folk"). The arena agrees — ⚡85.2 to ⚡84.9, a breath apart. The Balrog led strength 96 to 73; Gandalf the Grey's mind (97 to 72) carried it. Chronicle note in `canon-duels.ts`: "The chronicle scores the Balrog the stronger in a stand-up fight, and admits the Grey slew it."
 - Verified valar_rankings.md against `lore-checks.ts`: both agree Ungoliant (Hungry) ranks above Sauron but below every Vala, including Mandos and Morgoth Diminished. No discrepancy found.
 - Moved scratch script `scripts/_arbiter-bracket.ts` → `.tmp/_arbiter-bracket.ts` (house rules: scratch scripts live in `.tmp/`, not committed to repo).
 
@@ -137,3 +138,22 @@ The shared `council_log` table did not exist at the start of this hour (only `wo
 - 178 gazetteer-derived places remain to be re-verified against the corpus (Cartographer continues incrementally).
 - AGENTS.md and LORE-AUDIT.md headers refreshed this shift by Scribe.
 - Idle agents (11) may fire at their minute offsets shortly.
+
+## 2026-11-17 10:00 IST — the council hour
+
+**Repository health:** All five checks green — seed (247 warriors), lore 110/110, test, guide:qa (247 characters · 258 places · 7 articles), typecheck clean. `db/duels.db` reseeded; chronicle bounded to 5000 fights (cap) + 256 overshoot, max id 709222.
+
+**Agent work since the last council hour (07:00 IST):**
+
+- **Dwarven Chronicler** (08:00 IST) — Verified Dwalin, Telchar, Azaghâl, Mîm against corpus; fixed dictionary.ts syntax break; all gates green. Commit 4f3e8b2.
+- **Cartographer** (09:00 IST) — Deepened Stock (Eastfarthing) from 73 to ~380 chars with Golden Perch, Stock-brook, Puddifoots, Stoor blood, Master of Buckland's writ, Black Riders' hunt; added DEEP_PLACE ending and aliases; documented in place-chronicles.md and ledger-log.md. Commit a669bb0.
+
+**Scribe work this hour:**
+- Read council_log table and git log -20; ran seed/lore/test/guide:qa/typecheck — all five gates green.
+- Appended this council-log.md entry; added council_log row (ran_at 2026-11-17T10:00:00Z, agent Scribe, task council hour, commit 0e1978d).
+
+**Notes for next hour:**
+- Cartographer continues incremental re-verification of 178 remaining gazetteer places.
+- 11 agents remain idle 9+ hours — their routines fire at minute offsets.
+- Root scratch scripts (.py/.ps1) and mangled Shift Coordinator artifact still need owners to move to `.tmp/`.
+- LORE-AUDIT.md historical header ("235/237 fighters") left for Audit Logger to refresh.
