@@ -1,7 +1,7 @@
 // ─── Verse & chronicles — the book's growing pages ───────────────────────────
-// Five Markdown files under data/ that grow as the keeper-of-the-book routines
+// Six Markdown files under data/ that grow as the keeper-of-the-book routines
 // run: riddles with hidden answers, the arena's chronicled duels, place
-// portraits, the anthology and the almanac. Pure and runtime-agnostic (Bun &
+// portraits, the anthology, poems and the almanac. Pure and runtime-agnostic (Bun &
 // Node): each server hands readVerseDocs() the data/ directories it can see,
 // and the guide renders whatever is there under /guide/verse.
 //
@@ -25,6 +25,7 @@ export const VERSE_DOCS: VerseDoc[] = [
   { slug: "duels", title: "⚔️ Duels", kicker: "the arena's chronicled bouts — written as they occur", file: "duel-of-the-hour.md" },
   { slug: "places", title: "🏰 Places", kicker: "one land, one portrait — book-verified lore", file: "place-chronicles.md" },
   { slug: "anthology", title: "📜 Anthology", kicker: "the curator's chosen chapters", file: "anthology.md" },
+  { slug: "poems", title: "🎵 Poems", kicker: "songs and lays kept from the books", file: "poems.md" },
   { slug: "almanac", title: "📅 Almanac", kicker: "deeds the loremasters remember", file: "almanac.md" },
 ];
 

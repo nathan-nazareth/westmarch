@@ -159,7 +159,7 @@ export async function renderVerse() {
     <div class="article verse-page">
       <p class="kicker">pages the keepers add to over time</p>
       <h1>Riddles &amp; Chronicles</h1>
-      <p class="desc intro">The Red Book keeps a few pages that grow of their own accord — riddles in the old manner, the bouts the arena has witnessed, portraits of the lands, the curator's chosen chapters, and an almanac of remembered deeds. All from the books alone.</p>
+      <p class="desc intro">The Red Book keeps a few pages that grow of their own accord — riddles in the old manner, the bouts the arena has witnessed, portraits of the lands, the curator's chosen chapters, poems kept from the books, and an almanac of remembered deeds. All from the books alone.</p>
       <div class="verse-tabs" role="group" aria-label="Choose a page">
         ${docs.map((d, i) => `<button type="button" class="verse-tab${i === 0 ? " on" : ""}" data-slug="${d.slug}">${esc(d.title)} <span class="n">${counts[d.slug]}</span></button>`).join("")}
       </div>
