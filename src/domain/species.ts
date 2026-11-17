@@ -48,7 +48,7 @@ export const SPECIES: Record<string, SpeciesDef> = {
   "Raven":        { maxAge: 200,   vigor: "T" },
   "Mearas":       { maxAge: 90,    vigor: "T" },
   "Man":          { maxAge: 90,    vigor: "M" },
-  "Dúnedan":      { maxAge: 220,   vigor: "M" },
+  "Dúnedain":     { maxAge: 220,   vigor: "M" },
   "Númenórean":   { maxAge: 500,   vigor: "T" },  // grew not weary until late — plateau like dwarves
   "Skin-changer": { maxAge: 140,   vigor: "T" },
   "Hobbit":       { maxAge: 130,   vigor: "M" },
