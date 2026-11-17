@@ -214,7 +214,7 @@ const BASE_PLACES: [string, string, string, string, string][] =
     ["esgaroth", "Laketown (Esgaroth)", "city", "h", "The trading town on stilts in the Long Lake, last stop before the Mountain. Its people's Master cares mainly for the treasury, and the town burns when Smaug falls on it."],
     ["iron-hills", "The Iron Hills", "region", "h,s", "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
     ["grey-mountains", "The Grey Mountains", "mountains", "s,l", "Ered Mithrin — the cold northern range where Scatha the Worm had her hoard, and Dwarves stopped mining because of dragons."],
-    ["mount-gundabad", "Mount Gundabad", "mountain", "h,s", "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies."],
+    ["mount-gundabad", "Mount Gundabad", "mountain", "h,s", "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies. Durin's Folk gathered their strength here to hunt Azog from the mountain's halls, and the Dwarves pursued him across the grey wastes of the North. After the Battle of Five Armies, Gundabad remained under Orc rule until the War of the Ring, when its garrison fled north to join the Easterling hosts."],
     ["the-shire", "The Shire", "region", "h,l", "The hobbits' country — green, comfortable, oblivious, with its own police (they carry no swords) and its own politics (mostly about mushrooms and family trees). Gandalf knows it is worth all the towers in the world."],
     ["hobbiton", "Hobbiton", "town", "h,l", "The hobbit-village at the Shire's heart, with Bag End on the Hill above it. Every great and terrible story of the age starts at a door here."],
     ["bag-end", "Bag End", "dwelling", "h,l", "Bilbo's hole in the Hill — the most famous front door in literature. 'Not a nasty, dirty, wet hole... it means comfort.' It is inherited, lost to Lobelia, raided by Saruman, and swept out at the end."],
@@ -439,8 +439,13 @@ export const RELATIONS: [string, string, string, string?][] = [...BASE_RELATIONS
 /** Companion groups: the hand-written set plus the packs'. */
 export const GROUPS: { name: string; members: string[] }[] = [...BASE_GROUPS, ...PACK_GROUPS];
 
-/** Places: the hand-written set plus the packs'. */
-export const PLACES: [string, string, string, string, string][] = [...BASE_PLACES, ...PACK_PLACES];
+/** Places: the hand-written set plus the packs'. Deduplicated by slug — later packs override earlier ones. */
+export const PLACES: [string, string, string, string, string][] = (() => {
+  const bySlug = new Map<string, [string, string, string, string, string]>();
+  for (const p of BASE_PLACES) bySlug.set(p[0], p);
+  for (const p of PACK_PLACES) bySlug.set(p[0], p);
+  return [...bySlug.values()];
+})();
 
 /** Contents-page regions: the hand-written set plus the packs'. */
 export const PLACE_REGIONS: Record<string, string[]> = { ...BASE_PLACE_REGIONS, ...PACK_PLACE_REGIONS };
