@@ -74,6 +74,17 @@ for (const p of places) {
 const articles = db.query("SELECT slug, title, body FROM articles").all() as any[];
 for (const a of articles) scan("articles", a.slug, "body", a.body);
 
+// Dictionary frontmatter: every word of the books' own dictionary must carry a
+// gloss, the language it comes from and a books tag. An empty origin leaves the
+// page without its language badge — a hole in the frontmatter, not a style
+// choice, so it is checked here rather than left to a reader's eye.
+const dictWords = db.query("SELECT word, gloss, origin, books, source FROM dictionary WHERE source = 'book'").all() as any[];
+for (const d of dictWords) {
+  if (!d.gloss || !d.gloss.trim()) fail(`dictionary: "${d.word}" has no gloss`);
+  if (!d.origin || !d.origin.trim()) fail(`dictionary: "${d.word}" has no origin — the language badge is missing`);
+  if (d.books && /[^hls,]/.test(d.books)) fail(`dictionary: "${d.word}" has a bad books tag "${d.books}"`);
+}
+
 // Every roster name must have a page (guards against seed drift).
 for (const r of ROSTER) {
   const slug = slugify(r[0]);
