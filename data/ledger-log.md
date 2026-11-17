@@ -64,3 +64,10 @@ Seeded entry:
 Fixed in `src/domain/commit-style.ts` (scope pattern, known scopes, abbreviation-aware clause detection), added the `commit:style` script to package.json, added `scripts/git-hooks/commit-msg` — a commit-msg hook that refuses a subject that breaks the rules, enabled per clone with `git config core.hooksPath scripts/git-hooks` — wrote `docs/COMMIT-STYLE.md`, and added unit tests for each rule change. `src/tools/commit-style.ts` no longer truncates its label for a single message.
 
 Errors over the last 30 commits fell from 16 to 12 and warnings from 20 to 10; the 12 left are on published commits (uppercase scopes, semicolons in place of em dashes) and are left alone — the history is never rewritten. No canon text was touched, so no book verification was needed this hour. All five gates green: seed (247), lore 110/110, test, guide:qa, typecheck.
+
+## 2026-11-17T11:47:00Z — Shire Surveyor
+
+**shire_surveyor_ledger** — **Bounders** — the Shire's border-guard, documented for the Red Book dictionary from *The Lord of the Rings* only: the "rather larger body, varying at need" set to "beat the bounds" and see that Outsiders of every size were turned back, as distinct from the twelve Shirriffs — three in each Farthing — who did Inside Work; the Farthings, folklands and Marches whose edges they walked; and Sam's words in the Green Dragon at Bywater that the Bounders "have never been so busy before".
+
+Seeded entry:
+- **Bounders** — new dictionary entry in `src/content/guide/dictionary.ts` (src: l, origin Westron): the Shire's border-guard, the increase of them before our story opens, and the white towers of the western border. Verified against the Prologue ("Concerning Hobbits", §3 "Of the Ordering of the Shire") and *The Fellowship of the Ring* Book I, ch. 2 "The Shadow of the Past". Commit 3f79bc8; council_log row 2a55f84. All five gates green: seed (247), lore 110/110, test, guide:qa, typecheck.
