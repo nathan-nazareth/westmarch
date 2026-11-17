@@ -1,0 +1,474 @@
+{
+  "id": "the-half-elven-line",
+  "title": "The Half-Elven Line — from Lúthien to Elessar",
+  "theme": "The kindred of Elwing and Eärendil: those of the Half-elven blood, from Lúthien's daughter to the last Dúnedain kings",
+  "age": "First Age to the end of the Third Age",
+  "region": "Doriath, the Sirion havens, Lindon, Rivendell, Númenor, Arnor and Gondor",
+  "kind": "kindred",
+  "description": "A bracket of the Half-elven kindred — Lúthien's line, Eärendil's voyages, Elrond and Elros, the Faithful of Númenor, and the Dúnedain kings of the Third Age — fought out by the arena's own engine and held against the books. Books and letters only.",
+  "season": 1,
+  "created": "2026-11-17T12:11:00Z",
+  "participants": [
+    {
+      "slug": "earendil",
+      "name": "Eärendil",
+      "seed": 1,
+      "stats": {
+        "STR": 88,
+        "MENT": 96,
+        "WEAPON": 100,
+        "AGI": 89,
+        "EXP": 99
+      },
+      "power": 84.7,
+      "faction": "the Heavens",
+      "blurb": "Sailed to Valinor as a mortal; slew Ancalagon and sails the skies with a Silmaril on his brow."
+    },
+    {
+      "slug": "elendil",
+      "name": "Elendil",
+      "seed": 2,
+      "stats": {
+        "STR": 73,
+        "MENT": 82,
+        "WEAPON": 84,
+        "AGI": 74,
+        "EXP": 94
+      },
+      "power": 80.5,
+      "faction": "Númenor",
+      "blurb": "The Tall; Narsil broke beneath him as he fell on Sauron."
+    },
+    {
+      "slug": "anarion",
+      "name": "Anárion",
+      "seed": 3,
+      "stats": {
+        "STR": 86,
+        "MENT": 80,
+        "WEAPON": 92,
+        "AGI": 80,
+        "EXP": 86
+      },
+      "power": 80.4,
+      "faction": "Númenor",
+      "blurb": "Second son of Elendil; slain in the siege of Barad-dûr."
+    },
+    {
+      "slug": "isildur",
+      "name": "Isildur",
+      "seed": 4,
+      "stats": {
+        "STR": 75,
+        "MENT": 84,
+        "WEAPON": 86,
+        "AGI": 76,
+        "EXP": 96
+      },
+      "power": 79.8,
+      "faction": "Númenor",
+      "blurb": "Cut the Ring from Sauron's hand; lost it, and his life, in the Anduin."
+    },
+    {
+      "slug": "elrond",
+      "name": "Elrond",
+      "seed": 5,
+      "stats": {
+        "STR": 80,
+        "MENT": 100,
+        "WEAPON": 92,
+        "AGI": 86,
+        "EXP": 93
+      },
+      "power": 79.5,
+      "faction": "Rivendell",
+      "blurb": "Herald of Gil-galad; keeper of Vilya and the Last Homely House."
+    },
+    {
+      "slug": "aragorn",
+      "name": "Aragorn",
+      "seed": 6,
+      "stats": {
+        "STR": 74,
+        "MENT": 82,
+        "WEAPON": 82,
+        "AGI": 80,
+        "EXP": 94
+      },
+      "power": 79,
+      "faction": "the Fellowship",
+      "blurb": "Heir of Isildur; ranger for eighty years, king at last. (lineage verified)"
+    },
+    {
+      "slug": "imrahil",
+      "name": "Imrahil",
+      "seed": 7,
+      "stats": {
+        "STR": 86,
+        "MENT": 82,
+        "WEAPON": 90,
+        "AGI": 82,
+        "EXP": 78
+      },
+      "power": 77,
+      "faction": "Gondor",
+      "blurb": "Prince of the Swan-knights; elven blood in the line."
+    },
+    {
+      "slug": "denethor-ii",
+      "name": "Denethor II",
+      "seed": 8,
+      "stats": {
+        "STR": 70,
+        "MENT": 92,
+        "WEAPON": 80,
+        "AGI": 68,
+        "EXP": 80
+      },
+      "power": 75.6,
+      "faction": "Gondor",
+      "blurb": "Steward who looked too long into the palantír and despaired."
+    },
+    {
+      "slug": "elros",
+      "name": "Elros",
+      "seed": 9,
+      "stats": {
+        "STR": 83,
+        "MENT": 89,
+        "WEAPON": 89,
+        "AGI": 81,
+        "EXP": 87
+      },
+      "power": 74.8,
+      "faction": "Númenor",
+      "blurb": "Twin of Elrond; chose mortality and a kingdom."
+    },
+    {
+      "slug": "earnur",
+      "name": "Eärnur",
+      "seed": 10,
+      "stats": {
+        "STR": 96,
+        "MENT": 73,
+        "WEAPON": 99,
+        "AGI": 88,
+        "EXP": 84
+      },
+      "power": 74.6,
+      "faction": "Gondor",
+      "blurb": "Last King of Gondor; rode to Minas Morgul and was never seen again."
+    },
+    {
+      "slug": "luthien",
+      "name": "Lúthien",
+      "seed": 11,
+      "stats": {
+        "STR": 76,
+        "MENT": 100,
+        "WEAPON": 87,
+        "AGI": 100,
+        "EXP": 100
+      },
+      "power": 74.4,
+      "faction": "Doriath",
+      "blurb": "Her song put Morgoth's whole court to sleep in his own hall."
+    },
+    {
+      "slug": "elwing",
+      "name": "Elwing",
+      "seed": 12,
+      "stats": {
+        "STR": 60,
+        "MENT": 90,
+        "WEAPON": 62,
+        "AGI": 88,
+        "EXP": 78
+      },
+      "power": 66.4,
+      "faction": "the Heavens",
+      "blurb": "Leapt into the sea with the Silmaril and flew to Eärendil as a white bird; mother of Elrond."
+    },
+    {
+      "slug": "elladan",
+      "name": "Elladan",
+      "seed": 13,
+      "stats": {
+        "STR": 78,
+        "MENT": 84,
+        "WEAPON": 86,
+        "AGI": 86,
+        "EXP": 80
+      },
+      "power": 63.8,
+      "faction": "Rivendell",
+      "blurb": "Elrond's twin sons; rode with the Grey Company."
+    },
+    {
+      "slug": "elrohir",
+      "name": "Elrohir",
+      "seed": 14,
+      "stats": {
+        "STR": 78,
+        "MENT": 84,
+        "WEAPON": 86,
+        "AGI": 86,
+        "EXP": 80
+      },
+      "power": 63.8,
+      "faction": "Rivendell",
+      "blurb": "Elrond's twin sons; orcs learned to fear them."
+    },
+    {
+      "slug": "halbarad",
+      "name": "Halbarad",
+      "seed": 15,
+      "stats": {
+        "STR": 84,
+        "MENT": 78,
+        "WEAPON": 88,
+        "AGI": 80,
+        "EXP": 76
+      },
+      "power": 63,
+      "faction": "the Dúnedain",
+      "blurb": "Aragorn's kinsman; bore the banner of the Grey Company to Pelennor and died there."
+    },
+    {
+      "slug": "arwen",
+      "name": "Arwen",
+      "seed": 16,
+      "stats": {
+        "STR": 60,
+        "MENT": 90,
+        "WEAPON": 70,
+        "AGI": 84,
+        "EXP": 75
+      },
+      "power": 57.8,
+      "faction": "Rivendell",
+      "blurb": "The Evenstar; chose mortality for love of Aragorn."
+    }
+  ],
+  "bracket": {
+    "round1": [
+      {
+        "match": 1,
+        "a": "earendil",
+        "b": "arwen"
+      },
+      {
+        "match": 2,
+        "a": "elendil",
+        "b": "halbarad"
+      },
+      {
+        "match": 3,
+        "a": "anarion",
+        "b": "elrohir"
+      },
+      {
+        "match": 4,
+        "a": "isildur",
+        "b": "elladan"
+      },
+      {
+        "match": 5,
+        "a": "elrond",
+        "b": "elwing"
+      },
+      {
+        "match": 6,
+        "a": "aragorn",
+        "b": "luthien"
+      },
+      {
+        "match": 7,
+        "a": "imrahil",
+        "b": "earnur"
+      },
+      {
+        "match": 8,
+        "a": "denethor-ii",
+        "b": "elros"
+      }
+    ],
+    "round2": [
+      {
+        "match": 9,
+        "a": "earendil",
+        "b": "elendil"
+      },
+      {
+        "match": 10,
+        "a": "anarion",
+        "b": "isildur"
+      },
+      {
+        "match": 11,
+        "a": "elrond",
+        "b": "aragorn"
+      },
+      {
+        "match": 12,
+        "a": "imrahil",
+        "b": "denethor-ii"
+      }
+    ],
+    "round3": [
+      {
+        "match": 13,
+        "a": "earendil",
+        "b": "anarion"
+      },
+      {
+        "match": 14,
+        "a": "elrond",
+        "b": "imrahil"
+      }
+    ],
+    "final": {
+      "match": 15,
+      "a": "earendil",
+      "b": "elrond"
+    }
+  },
+  "results": [
+    {
+      "match": 1,
+      "a": "earendil",
+      "b": "arwen",
+      "winner": "earendil",
+      "winner_power": 84.7,
+      "loser_power": 57.8,
+      "why": "Eärendil matched or beat Arwen almost everywhere — weapon skill (100 to 70) and overall power (⚡84.7 to ⚡57.8) decided it."
+    },
+    {
+      "match": 2,
+      "a": "elendil",
+      "b": "halbarad",
+      "winner": "elendil",
+      "winner_power": 80.5,
+      "loser_power": 63,
+      "why": "Even though Halbarad's strength was the better (84 to 73), Elendil's experience (94 to 76) and overall power (⚡80.5 to ⚡63) was too much for it to make a difference, and age stood with Elendil (99% vigour to 77%)."
+    },
+    {
+      "match": 3,
+      "a": "anarion",
+      "b": "elrohir",
+      "winner": "anarion",
+      "winner_power": 80.4,
+      "loser_power": 63.8,
+      "why": "Even though Elrohir's agility was the better (86 to 80), Anárion's strength (86 to 78) and overall power (⚡80.4 to ⚡63.8) was too much for it to make a difference, and age stood with Anárion (94% vigour to 77%)."
+    },
+    {
+      "match": 4,
+      "a": "isildur",
+      "b": "elladan",
+      "winner": "isildur",
+      "winner_power": 79.8,
+      "loser_power": 63.8,
+      "why": "Even though Elladan's agility was the better (86 to 76), Isildur's experience (96 to 80) and overall power (⚡79.8 to ⚡63.8) was too much for it to make a difference, and age stood with Isildur (95% vigour to 77%)."
+    },
+    {
+      "match": 5,
+      "a": "elrond",
+      "b": "elwing",
+      "winner": "elrond",
+      "winner_power": 79.5,
+      "loser_power": 66.4,
+      "why": "Elrond took weapon skill (92 to 62) and overall power (⚡79.5 to ⚡66.4) — leading on 4 of the stats to Elwing's 1."
+    },
+    {
+      "match": 6,
+      "a": "aragorn",
+      "b": "luthien",
+      "winner": "aragorn",
+      "winner_power": 79,
+      "loser_power": 74.4,
+      "why": "Aragorn never led on a single stat, yet fought at 96% of full vigour against Lúthien's 81% — the long years carried the day (⚡79 to ⚡74.4)."
+    },
+    {
+      "match": 7,
+      "a": "imrahil",
+      "b": "earnur",
+      "winner": "imrahil",
+      "winner_power": 77,
+      "loser_power": 74.6,
+      "why": "Even though Eärnur's strength was the better (96 to 86), Imrahil's mental strength (82 to 73) and overall power (⚡77 to ⚡74.6) was too much for it to make a difference."
+    },
+    {
+      "match": 8,
+      "a": "denethor-ii",
+      "b": "elros",
+      "winner": "denethor-ii",
+      "winner_power": 75.6,
+      "loser_power": 74.8,
+      "why": "Even though Elros's agility was the better (81 to 68), Denethor II's mental strength (92 to 89) and overall power (⚡75.6 to ⚡74.8) was too much for it to make a difference."
+    },
+    {
+      "match": 9,
+      "a": "earendil",
+      "b": "elendil",
+      "winner": "earendil",
+      "winner_power": 84.7,
+      "loser_power": 80.5,
+      "why": "Eärendil matched or beat Elendil almost everywhere — weapon skill (100 to 84) and overall power (⚡84.7 to ⚡80.5) decided it."
+    },
+    {
+      "match": 10,
+      "a": "anarion",
+      "b": "isildur",
+      "winner": "anarion",
+      "winner_power": 80.4,
+      "loser_power": 79.8,
+      "why": "Even though Isildur's experience was the better (96 to 86), Anárion's strength (86 to 75) and overall power (⚡80.4 to ⚡79.8) was too much for it to make a difference."
+    },
+    {
+      "match": 11,
+      "a": "elrond",
+      "b": "aragorn",
+      "winner": "elrond",
+      "winner_power": 79.5,
+      "loser_power": 79,
+      "why": "A near-even duel on paper (⚡79.5 to ⚡79) — Elrond's mental strength (100 to 82) tipped the balance."
+    },
+    {
+      "match": 12,
+      "a": "imrahil",
+      "b": "denethor-ii",
+      "winner": "imrahil",
+      "winner_power": 77,
+      "loser_power": 75.6,
+      "why": "Even though Denethor II's mental strength was the better (92 to 82), Imrahil's strength (86 to 70) and overall power (⚡77 to ⚡75.6) was too much for it to make a difference."
+    },
+    {
+      "match": 13,
+      "a": "earendil",
+      "b": "anarion",
+      "winner": "earendil",
+      "winner_power": 84.7,
+      "loser_power": 80.4,
+      "why": "Eärendil matched or beat Anárion almost everywhere — mental strength (96 to 80) and overall power (⚡84.7 to ⚡80.4) decided it."
+    },
+    {
+      "match": 14,
+      "a": "elrond",
+      "b": "imrahil",
+      "winner": "elrond",
+      "winner_power": 79.5,
+      "loser_power": 77,
+      "why": "Even though Imrahil's strength was the better (86 to 80), Elrond's mental strength (100 to 82) and overall power (⚡79.5 to ⚡77) was too much for it to make a difference."
+    },
+    {
+      "match": 15,
+      "a": "earendil",
+      "b": "elrond",
+      "winner": "earendil",
+      "winner_power": 84.7,
+      "loser_power": 79.5,
+      "why": "Eärendil took weapon skill (100 to 92) and overall power (⚡84.7 to ⚡79.5) — leading on 4 of the stats to Elrond's 1."
+    }
+  ],
+  "notes": "Seeds reflect roster stats (effective power ⚡). Books and letters only — no films, no fan wikis, no invented quotations. Sources: The Silmarillion (Of the Sindar, Of the Coming of Men into the West, Of the Ruin of Doriath, Of the Voyage of Eärendil and the War of Wrath, the Akallabêth and Of the Rings of Power and the Third Age), The Lord of the Rings (Book II, ch. 2; Book V, ch. 1, 2, 6, 7; Book VI, ch. 4, 5, 6). All participants appear in the roster with verified blurbs."
+}
