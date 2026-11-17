@@ -42,7 +42,7 @@ const BASE_ALIASES: Record<string, string> = {
   "nienna": "lady of mercy,lady of pity,the weeper",
   "ungoliant-hungry": "ungoliant hungry,ungoliant amped,spider of the void bloated,devourer of light,two trees spider",
   "ungoliant-unlight": "ungoliant unlight,ungoliant shadow,spider of the void unlight,weaver of shadows,hungry unlight",
-  "tom-bombadil": "tom,bombadil,iarwain ben-adar,forn,orald,eldest,master of wood water and hill",
+  "tom-bombadil": "bombadil,old tom bombadil,tom bombadil,iarwain ben-adar,forn,orald,eldest,master of wood water and hill",
   "goldberry": "gold berry,river-daughter,the river woman's daughter,the water girl",
 
   // Maiar

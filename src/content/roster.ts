@@ -107,7 +107,7 @@ const ELF_FIRST: Row[] = [
 
 // â”€â”€ Elves of the Second & Third Ages â”€â”€
 const ELF_LATE: Row[] = [
-  ["Eärendil", "the Mariner,Halfelven,Blessed Mariner,Evening Star,Morning Star", "Half-elf", "the Heavens", 88, 96, 100, 89, 99, 7000, "Sailed to Valinor as a mortal; slew Ancalagon and sails the skies with a Silmaril on his brow."],
+  ["Eärendil", "the Mariner,Blessed Mariner,Evening Star,Morning Star", "Half-elf", "the Heavens", 88, 96, 100, 89, 99, 7000, "Sailed to Valinor as a mortal; slew Ancalagon and sails the skies with a Silmaril on his brow."],
   ["Elwing", "Lady Elwing,Starspray,White Bird,Lady of the Havens of Sirion", "Half-elf", "the Heavens", 60, 90, 62, 88, 78, 7000, "Leapt into the sea with the Silmaril and flew to Eärendil as a white bird; mother of Elrond."],
   ["Elrond", "Elrond Half-elven,Lord of Rivendell", "Half-elf", "Rivendell", 80, 100, 92, 86, 93, 6500, "Herald of Gil-galad; keeper of Vilya and the Last Homely House."],
   ["Galadriel", "Lady of Light,Artanis,Nerwen,the White Lady", "Elf", "Lothlórien", 75, 97, 82, 83, 86, 8400, "Mightiest and fairest of the Elves remaining in Middle-earth."],

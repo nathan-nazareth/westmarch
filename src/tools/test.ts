@@ -165,6 +165,134 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
     + (unreachableNotes.length ? ` — unreachable: ${unreachableNotes.join(", ")}` : ""));
 }
 
+// 6c. Slug & alias integrity — every key and every alias must resolve BOTH ways.
+//
+// The lookups above normalise "a|b" to sorted order, so a pairing resolves
+// whichever way round it is written. That normalisation is also where a typo
+// hides: two authored keys that normalise to the same pair silently collapse
+// into one (the later overwriting the earlier), and an alias that is another
+// fighter's whole name claims that fighter's portrait and search results.
+// These checks are the guard against both.
+{
+  const roster = db.query("SELECT slug, name, aliases, aliases_norm, strength, mental, weapon, agility, experience, age, max_age, vigor FROM characters").all() as any[];
+  const bySlug = new Map(roster.map((c) => [c.slug, c]));
+
+  // Every key a fighter may be found by: slug, name, any alias — the same
+  // rule the portrait matcher uses, so these checks speak the app's language.
+  const keyOwners = new Map<string, Set<string>>();
+  for (const c of roster) {
+    for (const k of portraitKeys(c)) {
+      if (!keyOwners.has(k)) keyOwners.set(k, new Set());
+      keyOwners.get(k)!.add(c.slug);
+    }
+  }
+
+  // 6c-1. A fighter's name and slug must be unique, and must not be claimed
+  // as an alias by another fighter.
+  const identity = new Map<string, string>();   // key -> the fighter that owns it
+  const stolen: string[] = [];
+  for (const c of roster) {
+    for (const k of [c.slug, c.name]) {
+      const norm = k.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+      const owner = identity.get(norm);
+      if (owner && owner !== c.slug) stolen.push(`${k} (${c.slug}) duplicates ${owner}`);
+      else identity.set(norm, c.slug);
+    }
+  }
+  for (const [key, owners] of keyOwners) {
+    const owner = identity.get(key);
+    if (!owner) continue;
+    for (const o of owners) if (o !== owner) stolen.push(`"${key}" is ${owner}'s name, also claimed by ${o}`);
+  }
+  ok(stolen.length === 0,
+    `aliases: no alias is another fighter's name or slug (${stolen.length} faults)`
+    + (stolen.length ? ` — ${stolen.slice(0, 5).join("; ")}` : ""));
+
+  // 6c-2. Two authored keys must not normalise to the same pair. The lookup
+  // keeps one of them and drops the other without a word.
+  const shadows: string[] = [];
+  for (const [label, rec] of [["canon-duels", CANON_DUELS], ["book-outcomes", BOOK_OUTCOMES]] as const) {
+    const seen = new Map<string, string>();
+    for (const k of Object.keys(rec)) {
+      const norm = k.split("|").sort().join("|");
+      const first = seen.get(norm);
+      if (first) shadows.push(`${label}: "${first}" and "${k}" are the same pairing`);
+      else seen.set(norm, k);
+    }
+  }
+  ok(shadows.length === 0,
+    `keys: no two pairing keys collapse into one (${shadows.length} shadows)`
+    + (shadows.length ? ` — ${shadows.slice(0, 5).join("; ")}` : ""));
+
+  // 6c-3. A book outcome names the fighter the books say won — one of the two
+  // in its own pairing. A third name is a typo the arena can never honour.
+  const outsiders = Object.entries(BOOK_OUTCOMES)
+    .filter(([key, o]) => !key.split("|").includes(o.winner))
+    .map(([key, o]) => `${key} -> ${o.winner}`);
+  ok(outsiders.length === 0,
+    `book-outcomes: every winner is one of the two fighters (${outsiders.length} faults)`
+    + (outsiders.length ? ` — ${outsiders.join("; ")}` : ""));
+
+  // 6c-4. Every lore check names two real fighters, and never the same pair twice.
+  const unknownLore: string[] = [];
+  const selfLore: string[] = [];
+  const lorePairs = new Map<string, number>();
+  for (const [a, b] of LORE_CHECKS) {
+    if (!bySlug.has(a) || !bySlug.has(b)) unknownLore.push(`${a} vs ${b}`);
+    if (a === b) selfLore.push(a);
+    const norm = [a, b].sort().join("|");
+    lorePairs.set(norm, (lorePairs.get(norm) ?? 0) + 1);
+  }
+  const dupLore = [...lorePairs.entries()].filter(([, n]) => n > 1).map(([k]) => k);
+  ok(unknownLore.length === 0,
+    `lore-checks: every pairing names real fighters (${unknownLore.length} faults)`
+    + (unknownLore.length ? ` — ${unknownLore.slice(0, 5).join("; ")}` : ""));
+  ok(selfLore.length === 0, "lore-checks: no fighter is set against himself");
+  ok(dupLore.length === 0,
+    `lore-checks: no pairing is asserted twice (${dupLore.length} duplicates)`
+    + (dupLore.length ? ` — ${dupLore.slice(0, 5).join(", ")}` : ""));
+
+  // 6c-5. The pairing must resolve both ways in the ENGINE as well as in the
+  // lookup: the same verdict whichever fighter is written first.
+  const fighter = (c: any) => ({
+    slug: c.slug, name: c.name, strength: c.strength, mental: c.mental, weapon: c.weapon,
+    agility: c.agility, experience: c.experience, age: c.age, maxAge: c.max_age, vigor: c.vigor,
+  });
+  const flips: string[] = [];
+  const keysToFight = new Set<string>([
+    ...Object.keys(BOOK_OUTCOMES),
+    ...Object.keys(CANON_DUELS),
+    ...LORE_CHECKS.filter(([, , k]) => k === ">").map(([a, b]) => [a, b].sort().join("|")),
+  ]);
+  for (const key of keysToFight) {
+    const [a, b] = key.split("|");
+    if (!bySlug.has(a) || !bySlug.has(b)) continue;
+    const w1 = resolveFight(fighter(bySlug.get(a)), fighter(bySlug.get(b))).winner.slug;
+    const w2 = resolveFight(fighter(bySlug.get(b)), fighter(bySlug.get(a))).winner.slug;
+    if (w1 !== w2) flips.push(`${key}: ${w1} vs ${w2}`);
+  }
+  ok(flips.length === 0,
+    `engine: every pairing gives the same verdict in both orders (${keysToFight.size} pairings)`
+    + (flips.length ? ` — ${flips.slice(0, 5).join("; ")}` : ""));
+
+  // 6c-6. A portrait file may belong to one fighter only. Two fighters who
+  // share a name-key would send the same picture to whichever came first.
+  let ambiguousImages: string[] = [];
+  try {
+    const { readdirSync } = await import("node:fs");
+    const dir = join(import.meta.dir, "..", "..", "images");
+    for (const file of readdirSync(dir)) {
+      const stem = file.replace(/\.[^.]+$/, "").normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+      const owners = keyOwners.get(stem);
+      if (owners && owners.size > 1) ambiguousImages.push(`${file} -> ${[...owners].join(", ")}`);
+    }
+  } catch { /* no images directory: nothing to check */ }
+  ok(ambiguousImages.length === 0,
+    `portraits: no image file matches two fighters (${ambiguousImages.length} faults)`
+    + (ambiguousImages.length ? ` — ${ambiguousImages.slice(0, 5).join("; ")}` : ""));
+}
+
 // 7. Place join
 const places = db.query("SELECT slug, name FROM places").all() as { slug: string; name: string }[];
 const chars = db.query("SELECT slug, name, species, faction, power FROM characters").all() as any[];
