@@ -204,3 +204,24 @@ Commit `0af90292`; shared `council_log` row added, and `shire_surveyor_ledger` e
 - **`bun run test` now draws what it checks** — the old portrait checks read a file's magic number, which a truncated picture also has. The suite now decodes every picture in `images/`, renders every fighter's monogram, proves that a name with `&` and `<` still draws, and fails on a picture in `images/` that belongs to no fighter.
 
 No canon text was touched, so no book verification was needed this hour. All five gates green: seed 247, lore 111/111, test, guide:qa, typecheck. Commit `463e4c9`; shared `council_log` row added.
+
+## 2026-11-18T10:45:00+05:30 — Westmarch spoiler gatekeeper
+
+**spoiler_gatekeeper_ledger** — **Finrod Felagund** — one page audited for the spoiler split, `src/content/guide/elves.ts`, with its relation note in `src/content/guide/world.ts`.
+
+**The leak.** His safe summary ended: "He kept an oath to Beren even when it cost him his kingdom, and died shielding him from a werewolf in the dark." His death — and the scene that is the whole point of the page — stood in the open, before the lamp. The summary now says who he was and what he swore, and stops there: Finrod the faithful, called Felagund, Lord of Caves, the first of the Eldar to come among Men, whom they named Nóm, that is Wisdom, and whose folk they named the Nómin, the Wise; the ring he gave Barahir in token of an oath of abiding friendship and aid in every need; and the bride-price Beren came for, which he swore to keep.
+
+**A second leak, outside the lamp.** The relation note on his page read "died shielding him from the werewolf", and the relations block renders in the open, below the summary, not behind the lamp. It now reads only "the oath he swore to him, and kept". The same fault sits in other pages' relation notes and is worth a look in a later hour.
+
+**The ending, checked word for word** against `.tmp-books/silmarillion.txt` (Ch. 19, "Of Beren and Lúthien"; Ch. 17, "Of the Coming of Men into the West"; Ch. 14, "Of Beleriand and Its Realms"):
+- The naming is the book's: "Finrod the faithful (who was afterwards named Felagund, Lord of Caves)" (Ch. 5), and Men called him "Nóm, that is Wisdom", and named his folk "Nómin, the Wise" — they took him for their lord and "were ever after loyal to the house of Finarfin".
+- The songs: "there befell the contest of Sauron and Felagund which is renowned", as the Lay of Leithien has it, and "And Finrod fell before the throne".
+- The pit: Sauron "cast them therefore into a deep pit, dark and silent", and "a werewolf devoured one of the companions; but none betrayed their lord".
+- The wolf: "when the wolf came for Beren, Felagund put forth all his power, and burst his bonds; and he wrestled with the werewolf, and slew it with his hands and teeth; yet he himself was wounded to the death." The old page said he killed the beast "with his last strength, dying over Beren's body" — the books say he slew it and was himself wounded to the death, which is a different thing.
+- His last words, now quoted: 'I go now to my long rest in the timeless halls beyond the seas and the Mountains of Aman.'
+- The grave: they buried him "upon the hill-top of his own isle", and "the green grave of Finrod Finarfin's son, fairest of all the princes of the Elves, remained inviolate, until the land was changed and broken, and foundered under destroying seas. But Finrod walks with Finarfin his father beneath the trees in Eldamar." The old page's "the tomb of the friend of Men" is in no book; "Friend-of-Men" is the Appendices' epithet (Appendix A), not an epitaph, and the line is gone.
+- What the books do not say: they give no year, and they do not name the companions he took out of Nargothrond — only that there were ten, and that Edrahil lifted his crown when he cast it at his feet.
+
+**Note for the council.** The death-word sweep over the 247 character summaries now stands at 56; several are false readings (Melian "fell in love", Úinen "wept for the slain", Beren "fell in love", Amras "the last of the seven sons to fall"), and the rest are real leaks of the kind just fixed. Next on the list: `gil-galad`, `elendil`, `anarion`, `theoden`, `gollum`, `thorin-oakenshield`, `helm-hammerhand`, `halbarad`.
+
+Commit `32bdb322`; shared `council_log` row added, and `spoiler_gatekeeper_ledger` extended. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 265 places · 13 articles), typecheck.
