@@ -239,3 +239,35 @@ Commit `32bdb322`; shared `council_log` row added, and `spoiler_gatekeeper_ledge
 **Left as history.** The dated entries inside `LORE-AUDIT.md` and `data/council-log.md` are not rewritten — an hour's record says what was true in that hour. Only the parts that describe the present were corrected.
 
 No stat, no guide page and no quotation was touched this hour, so no book verification was needed. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 265 places · 13 articles), typecheck.
+
+## 2026-11-18T10:30:00+05:30 — Westmarch audit logger
+
+**lore_ledger, guide_ledger, roster_ledger** — three of the seven subject ledgers the house rules name had gone missing from the shared database, and `LORE-AUDIT.md` had drifted from the repository it records.
+
+**The missing ledgers.** `lore_ledger`, `guide_ledger` and `roster_ledger` were no longer in the shared database, so the council's record of what had been audited and held to the books was no longer a record at all. All three were created again, with the schema the surviving ledgers use (`slug` primary key, `audited_at`, `commit_sha`, `note`), and seeded with ten rows taken from the repository and the books rather than from memory:
+
+- **lore_ledger** — `glorfindel|witch-king-of-angmar` (11d8bb46), `tuor|maeglin` (5cfa329), `beren|curufin` (505cae12), `dior-eluchil|celegorm` (28c525e6).
+- **guide_ledger** — `ilmare` (b308f4e), `harry-goatleaf` (b5d22800), `tar-miriel` (d42440d4).
+- **roster_ledger** — `azog` (6c25253), `hador-lorindol` (e2e1ead4), `dior-eluchil` (c37a9ea6).
+
+Every commit hash was checked against git history and every subject slug against the source file it belongs to, before the row was written. Every quotation was read in `.tmp-books/` first: the Witch-king turning to flight at Fornost and "not by the hand of man will he fall" (*LOTR* App. A, iv); Tuor casting Maeglin from the walls; Beren despoiling Curufin of his gear and taking his knife, and Beren lifting Curufin and flinging him from him (*Silmarillion*, "Of Beren and Lúthien"); "There fell Celegorm by Dior's hand" (*Silmarillion* Ch. 22); Ilmarë as "Chief among the Maiar of Valinor whose names are remembered in the histories of the Elder Days" ("Of the Maiar"); Harry Goatleaf at Bree's **West-gate** (*LOTR* I.9, and Butterbur's later tale in *ROTK* "Homeward Bound" and App. B); Azog as "a great Orc with a huge iron-clad head" (*LOTR* App. A, "Durin's Folk"); Hador as "sixty and six years of age" ("Of the Rise of the Noldin"); and Pharazôn taking Míriel to wife against her will ("Of the Downfall of Númenor"). No films, no fan wikis, no invented words.
+
+**The drifted counts.** `LORE-AUDIT.md` opened by claiming an audit of **235 fighters** and a suite of **65 canonical outcomes**. The roster carries **247** rows and `bun run lore` passes **111/111**; the figures 235, 65 and 237 were all left over from passes that had ended. Corrected in the header, the method and the regression-suite line.
+
+**A duplicated section.** The "Hourly arena audit" section stood twice, the second copy a degraded transcript of the first: it dropped the canon sweep from the opening sentence, wrote the near-equality bound as `= 1.5` where the first said `≤ 1.5`, wrote the counter test as `MAX(id)` `=` the row count where the first said `≥`, and carried a mangled arrow in place of the "110,207 duels recorded → 4,415 rows left" line. The second copy is removed and the one fact it alone held — that the canon sweep added 63 pairings and 126 duels — is folded into the keeper. The pass-by-pass history (59 → 65, 65 → 105) is left exactly as written, because that is what those passes saw.
+
+**Also.** `audit_logger_ledger`, this agent's own ledger, was named by the ledger-logging skill but had never been created in the shared database. It now exists, with this hour's row in it.
+
+No stat, guide page, lore check or book outcome was touched this hour, so nothing in the Red Book moved. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 265 places · 12 articles), typecheck.
+
+## 2026-11-18T10:37:00+05:30 — Westmarch duel statistician
+
+**duel_statistician_ledger** — **the tape that was fought under two rosters** — one hour of the arena's own numbers: 6,001 random duels, the canon sweep's 276 more, and one finding the audit could not see.
+
+**The finding.** The first audit of the tape reported 121 faults (45 power mismatches, 45 prose mismatches, 31 engine drifts), and every one was a phantom. The tape was written between 10:40 and 10:44; at 10:44 another hand retuned Eorl's row in the roster — his age from thirty to sixty, his effective power from ⚡83.8 to ⚡64.6 — and the audit, which re-resolves every verdict against the roster as it stands now, could only see that the tape and the roster disagreed. It called that `engine-drift`, as if the engine had changed its mind between two minutes. The count is exact: 46 duels across 45 pairings, one fighter, 121 false alarms.
+
+**The fix.** A tape records the powers the engine gave at the time, so the audit now compares each taped power with the roster's present power before it judges anything. Where they differ, the verdict is stale rather than wrong: it is reported by name — fighter, taped power, present power, and a word to re-tape it — and left unchecked, because a verdict fought under another roster cannot be judged against this one. The same tape now audits clean and says what it did not check.
+
+**What the tape held besides.** The margin of victory: 74.5% of duels decided by six points or more, 11.9% by three to five, 9.1% by one to two, 4.3% by under a point, and 15 duels an exact tie in power, each settled by the engine's tie-break — raw talent, then muscle, then the alphabet. Damrod and Mablung of Ithilien are equal in every measured thing and the arena names Damrod the winner because his name comes first; Voronwë and Nimrodel are separated by a hundredth of a point of raw talent. The power curve is compressed: 247 fighters from ⚡19.3 to ⚡97.4, quartiles 58.8 / 70.9 / 80.4, and 82 fighters — a third of the roster — sharing an effective power with someone else, Glorfindel, Thingol, Gil-galad and Húrin all at ⚡84.8, Lúthien, Legolas and Boromir all at ⚡74.4.
+
+The account is in `data/arena-statistics.md`, the statistician's own notebook. No canon text was touched, so no book verification was needed. All five gates green: seed 247, lore 111/111, test, guide:qa, typecheck.
