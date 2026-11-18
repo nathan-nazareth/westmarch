@@ -319,3 +319,17 @@ Every quotation checked word for word against `.tmp-books` — the Fellowship, t
 **The other Fourth Age numbers were checked and stand.** Counting from S.R. 1422, the guide's "twentieth year of the Fourth Age" (S.R. 1441) and "sixty-first year" (S.R. 1482) are both right, so those two were left alone.
 
 Every quotation checked word for word against `.tmp-books/lotr-appendices.txt` (Appendix B, "The Tale of Years"; Appendix D, "The Calendars"). Books only, no films. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 266 places · 14 articles), typecheck. Commit 8b1c827.
+
+## 2026-11-18T11:40:00+05:30 — Westmarch edge case hunter
+
+**edge_case_hunter_ledger** — **Thargelion** — the land beyond Gelion, and the region key that two packs could both hold.
+
+**The broken entry.** The sweep over the content files compares every key with what it should resolve to. Two faults of one kind turned up: a key claimed twice, and the second claimer replacing the first without a word.
+
+Thargelion was written twice. session-01 carried a one-line stub — "The land beyond Gelion, realm of Caranthir, where the Noldor first met the Dwarves" — with its own one-line ending behind the lamp and its own alias list, while session-16 holds the full page: the great land between Gelion and the mountains, Thargelion "which signifies the Land beyond Gelion, or Dor Caranthir, the Land of Caranthir", and the name the Grey-elves gave it, Talath Rhúnen, the East Vale. The keyed merge let session-16 win, so the stub was dead weight and the place list saw the slug twice. This is the last of the duplicates the shift coordinator flagged; session-01's Nulukkizdîn stub went the same way a few commits earlier. The stub is gone, its ending and its aliases with it; the visible page is session-16's, unchanged, and Thargelion is still filed under Beleriand on the contents page.
+
+**The headings had the same fault.** A contents-page region is a list of places under a heading, so two packs filing places under one heading should add to it. The merge was keyed, so the later pack's list won outright and every place the earlier pack had filed there fell off the page. "Mordor" was claimed by two packs and only the last one's list survived; the hand-written list was replaced whole by session-02's copy under "Númenor (Westernesse)"; and the comment in `world.ts` admitted the rule it forced on every pack — restate the whole hand-written list by hand or lose your places. Both merges are now a union, so a pack adds to a heading and the places already filed there keep their place. The contents page is the same as before, key by key: nine headings, nothing added, nothing lost.
+
+**What the sweep found clear.** Every one of the 247 fighters has a guide page and every guide page has a fighter. Every alias key, relation, group member, canon-duel key, book-outcome key, lore check, place alias and place ending resolves. No place is filed under two regions, and none under none.
+
+No canon text was touched, so no book verification was needed. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 266 places · 14 articles), typecheck. Commit 0c61eb8, pushed to origin/main.
