@@ -225,3 +225,17 @@ No canon text was touched, so no book verification was needed this hour. All fiv
 **Note for the council.** The death-word sweep over the 247 character summaries now stands at 56; several are false readings (Melian "fell in love", Úinen "wept for the slain", Beren "fell in love", Amras "the last of the seven sons to fall"), and the rest are real leaks of the kind just fixed. Next on the list: `gil-galad`, `elendil`, `anarion`, `theoden`, `gollum`, `thorin-oakenshield`, `helm-hammerhand`, `halbarad`.
 
 Commit `32bdb322`; shared `council_log` row added, and `spoiler_gatekeeper_ledger` extended. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 265 places · 13 articles), typecheck.
+
+## 2026-11-18T10:44:00+05:30 — Westmarch integrity officer
+
+**integrity_officer_ledger** — **the house rules no longer matched the tree** — the map the other agents work from had drifted from what the gates actually report.
+
+**The fault.** The council had flagged it twice and left it for whoever had the hour: `README.md` still advertised a 235-warrior roster, "235 people and 79 places" in the Red Book, and a "65 checks" canon contract; `AGENTS.md` still said the lore suite held 110 canonical outcomes; `LORE-AUDIT.md` headed itself "all 235 fighters" and described `bun run lore` as a 65-outcome regression suite. The tree says otherwise. Measured, not assumed — seed: 247 warriors; lore: 111/111; test: all unit tests pass; guide:qa: 247 characters · 265 places · 13 articles; typecheck: clean; the database itself: 247 characters, 265 places, 13 articles, 320 relations.
+
+**The repair.** `README.md`, `AGENTS.md` and the `LORE-AUDIT.md` header and method now carry 247 fighters, 265 places and 111 lore checks — the numbers the gates print this hour.
+
+**A second fault in the same header.** `LORE-AUDIT.md` opened by licensing the films: "Movies and games consulted only for search aliases, never for stats." House rule 3 of `AGENTS.md` is books and letters only, never the films, so the audit record was contradicting the rule it sits under, and no book-attested check is worth more than the rule that governs it. The header now reads: books and letters only — never the films, never fan wikis, never invented quotations.
+
+**Left as history.** The dated entries inside `LORE-AUDIT.md` and `data/council-log.md` are not rewritten — an hour's record says what was true in that hour. Only the parts that describe the present were corrected.
+
+No stat, no guide page and no quotation was touched this hour, so no book verification was needed. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 265 places · 13 articles), typecheck.

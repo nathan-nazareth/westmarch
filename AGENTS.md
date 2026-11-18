@@ -38,7 +38,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 ### Lore Regression Suite
 
-- **Suite**: 110 canonical outcomes in `src/content/lore-checks.ts` that must stay green; `src/tools/guide-qa.ts` scans every guide page, and `src/tools/test.ts` runs the unit tests.
+- **Suite**: 111 canonical outcomes in `src/content/lore-checks.ts` that must stay green; `src/tools/guide-qa.ts` scans every guide page, and `src/tools/test.ts` runs the unit tests.
 - **Book outcomes**: `src/content/book-outcomes.ts` records who the books say won each fight the books settle, so the arena can be checked against Tolkien rather than against our own opinions.
 - **Pairing keys are order-independent**: every lookup (`bookOutcome()`, `canonNote()`) normalises "a|b" to sorted order, so the order a key is written in never matters. The unit tests assert every pairing resolves both ways round - a key that only resolves one way is one the oracle silently never checks.
 
