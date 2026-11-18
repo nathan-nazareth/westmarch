@@ -35,7 +35,21 @@ const keyed = <K extends string, V>(pick: (p: Pack) => Record<K, V> | undefined)
 
 export const PACK_ROSTER = list((p) => p.roster);
 export const PACK_PLACES = list((p) => p.places);
-export const PACK_PLACE_REGIONS = keyed((p) => p.placeRegions);
+// Contents-page regions are a LIST of places under a heading, so two packs
+// that file places under the same heading must ADD to that heading, not
+// replace it. The keyed merge used elsewhere would let the later pack's
+// list win outright and silently drop every place the earlier pack had
+// filed there — "Mordor" was claimed by two packs, and only the last
+// pack's list survived. Regions therefore merge as a union.
+export const PACK_PLACE_REGIONS: Record<string, string[]> = (() => {
+  const out: Record<string, string[]> = {};
+  for (const p of PACKS) {
+    for (const [region, slugs] of Object.entries(p.placeRegions ?? {})) {
+      out[region] = [...new Set([...(out[region] ?? []), ...slugs])];
+    }
+  }
+  return out;
+})();
 export const PACK_PLACE_DEEP = keyed((p) => p.placeDeep);
 export const PACK_PLACE_ALIASES = keyed((p) => p.placeAliases);
 export const PACK_CHARACTERS = keyed((p) => p.characters);

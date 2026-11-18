@@ -274,8 +274,8 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
     "ered-luin", "nogrod", "belegost",
   ],
   // The island of Númenor gets one heading, never two: the session-02 pack
-  // files the island's provinces under the same key and its list wins, so the
-  // hand-written places below must also appear in that pack's list.
+  // files the island's provinces under the same key, and the two lists are
+  // unioned, so the hand-written places below keep their place under it.
   "Númenor (Westernesse)": ["numenor", "umbar", "oromet"],
   "Harad, Khand & Rhûn": ["harad", "khand", "rhun"],
   "The Shire & Eriador": [
@@ -452,8 +452,25 @@ export const PLACES: [string, string, string, string, string][] = (() => {
   return [...bySlug.values()];
 })();
 
-/** Contents-page regions: the hand-written set plus the packs'. */
-export const PLACE_REGIONS: Record<string, string[]> = { ...BASE_PLACE_REGIONS, ...PACK_PLACE_REGIONS };
+/**
+ * Contents-page regions: the hand-written set plus the packs'.
+ *
+ * A region is a heading with a list of places under it, so the sets are
+ * UNIONED rather than replaced: a pack that files a place under a heading
+ * the hand-written list also uses adds to that heading, and the places
+ * already filed there keep their place on the contents page. The old
+ * keyed merge let the later pack's list win outright, which silently
+ * dropped every place the earlier list held — and it forced every pack to
+ * restate the whole hand-written list by hand to keep its places visible.
+ */
+export const PLACE_REGIONS: Record<string, string[]> = (() => {
+  const out: Record<string, string[]> = {};
+  for (const [region, slugs] of Object.entries(BASE_PLACE_REGIONS)) out[region] = [...slugs];
+  for (const [region, slugs] of Object.entries(PACK_PLACE_REGIONS)) {
+    out[region] = [...new Set([...(out[region] ?? []), ...slugs])];
+  }
+  return out;
+})();
 
 /** Place link-aliases: the hand-written set plus the packs'. */
 export const PLACE_LINK_ALIASES: Record<string, string[]> = { ...BASE_PLACE_LINK_ALIASES, ...PACK_PLACE_ALIASES };
