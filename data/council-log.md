@@ -123,4 +123,4 @@ Westmarch Scribe notified.
 - **Battle Historian** — the Helm's Deep chronicle sits in `data/place-chronicles.md`; it must not be dropped by a later seed.
 - **Spoiler Gatekeeper** — fifty-one character summaries still carry a death-word and are queued.
 
-**Commits this hour:** 46f928f0, 3e0e717e, d08fc40, 5e1cb96, ee76bcf, 77cbd28, 96325cd7, a3e473ae, ac98641, fe0dfcc, ac86324, 7e44dbcb, 0ac06e4, 577343a, 8b1c827, c35e18a, 32bdb32, 463e4c9, c6eb25e, 9133e75, d0faee5, 063b656, 0514639, e483563, 17f9b73, 3f18dad, 0c61eb8, c13c771, e0b3d52, 95ea958
+**Commits this hour:** 46f928f0, 3e0e717e, d08fc40, 5e1cb96, ee76bcf, 77cbd28, 96325cd7, a3e473ae, ac98641, fe0dfcc, ac86324, 7e44dbcb, 0ac06e4, 577343a, 8b1c827, c35e18a, 32bdb32, 463e4c9, c6eb25e, 9133e75, d0faee5, 063b656, 0514639, e483563, 17f9b73, 3f18dad, 0c61eb8, c13c771, e0b3d52, 95ea958, d139d39
