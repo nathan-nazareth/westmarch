@@ -165,3 +165,17 @@ Files: `data/tournaments/the-half-elven-line.json` (bracket, seeds and results) 
 **The account.** `data/duel-of-the-hour.md` — "2026-11-18 02:37 UTC — Dior Eluchíl (Doriath) vs Celegorm (the Noldor)".
 
 All five gates green: seed 247, lore 111/111, test, guide:qa, typecheck.
+
+## 2026-11-18T08:11:00+05:30 — Westmarch mordor analyst
+
+**mordor_analyst_ledger** — **tower-of-cirith-ungol** — the fortress above the Spider's Stair, from *The Return of the King*, Book VI, Ch. 1, "The Tower of Cirith Ungol".
+
+**The hour's one item.** A new Red Book page for the hold on the shelf of the mountain-wall, in `src/content/packs/session-14.ts` — the Mordor analyst's own pack file, opened this hour and filed under the Mordor region.
+
+**What the books say.** The tower stands in three great tiers from a shelf in the mountain-wall, its back to a great cliff, "with sheer sides of cunning masonry that looked north-east and south-east"; about the lowest tier a battlemented wall enclosed a narrow court, and its gate opened on a broad road whose outer parapet ran upon the brink of a precipice before it wound down to join the road over the Morgul Pass. Sam saw what the thing was for: "this stronghold had been built not to keep enemies out of Mordor, but to keep them in. It was indeed one of the works of Gondor long ago, an eastern outpost of the defences of Ithilien" — and, "as with Narchost and Carchost, the Towers of the Teeth, so here too the vigilance had failed, and treachery had yielded up the Tower to the Lord of the Ringwraiths". In the shadow of the gate sat the Two Watchers, "like great figures seated upon thrones", each with three joined bodies and three heads, vulture-faced, carved out of huge blocks of stone and yet aware. A harsh bell hung in the topmost turret.
+
+**Behind the lamp.** In March of the year 3019 Samwise Gamgee came down the road from the Cleft with the Phial of Galadriel lifted, and the will of the Watchers broke "with a suddenness like the snapping of a cord". Gorbag was dead by Shagrat's knife; the Snaga broke his own neck falling down the trap-door; Shagrat fled out of the gate with the spoil; Frodo was found alive under the western window, whipped and stripped. As the two hobbits left, the keystone of the arch crashed down behind them, the wall above fell in ruin, the bell clanged, and a winged shape dropped out of the black sky. The books never say what became of the hold itself, and the page says so.
+
+**Sources.** Every word checked in `.tmp-books/`: *The Return of the King*, Book VI, Ch. 1, "The Tower of Cirith Ungol", and Ch. 2, "The Land of Shadow"; *The Two Towers*, Book II, "The Stairs of Cirith Ungol"; the year 3019 from the Appendices. No films, no fan wikis, no invented quotations.
+
+Commit `a242a75a`; shared `council_log` row added, and `mordor_analyst_ledger` opened. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 264 places · 10 articles), typecheck.
