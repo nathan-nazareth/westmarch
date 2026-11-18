@@ -47,7 +47,7 @@ const MAIAR: Row[] = [
   ["Pallando", "Rómestámo", "Maia", "the Istari", 70, 88, 80, 82, 88, 40000, "One of the Blue Wizards; he never returned West."],
   ["Gothmog", "Lord of Balrogs", "Maia", "Angband", 98, 66, 100, 78, 99, 40000, "Captain of Balrogs; twice besieged Gondolin."],
   ["Durin's Bane", "the Balrog of Moria", "Maia", "Moria", 96, 72, 95, 78, 100, 40000, "Slept under Khazad-dûm for millennia; woke to fire."],
-  ["Melian", "the Maia Queen", "Maia", "Doriath", 76, 100, 78, 84, 100, 40000, "Queen of Doriath; her girdle of melancholy guarded the realm."],
+  ["Melian", "the Maia Queen", "Maia", "Doriath", 76, 100, 78, 84, 100, 40000, "Queen of Doriath; her girdle of shadow and bewilderment guarded the realm."],
   ["Arien", "the Sun-maiden", "Maia", "Valinor", 70, 92, 88, 88, 92, 40000, "Sun-maiden; too bright for Morgoth to gaze upon."],
   ["Tilion", "the Moon's Steersman", "Maia", "Valinor", 75, 80, 84, 85, 85, 40000, "Steersman of the Moon; wayward hunter of the stars."],
   ["Ossë", "the Storm-Maia", "Maia", "Valinor", 88, 78, 86, 82, 92, 40000, "Storm-Maia of the coastlands; loves the roar of waves."],
