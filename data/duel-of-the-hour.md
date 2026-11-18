@@ -841,3 +841,13 @@ Out of the deep halls comes Durin's Bane, the last of the Balrogs of Morgoth, fl
  Appendix A, "The Hunt for the Ring*")). The count is the arena's own: ⚡85.2 to ⚡84.9, a breath apart. The Balrog led strength — ninety-six to seventy-three — and the dragon-arm against the wizard's staff was the harder blow. But Gandalf's mind ran deeper (ninety-seven to seventy-two), and no Maia's craft had ever been matched by a mere demon of the inner fires. The verdict stands: Gandalf the Grey, by three-tenths.
 
 *Engine: Gandalf the Grey ⚡85.2 def. Durin's Bane ⚡84.9 — "Even though Durin's Bane's strength was the better (96 to 73), Gandalf the Grey's mental strength (97 to 72) and overall power (⚡85.2 to ⚡84.9) was too much for it to make a difference."**
+
+## 2026-11-18 02:37 UTC — Dior Eluchíl (Doriath) vs Celegorm (the Noldor)
+
+Out of the north comes Celegorm, the third son of Fëanor and the fairest of his brothers, a hunter in Valinor and a friend of Oromë who "often followed the Vala's horn" (*The Silmarillion*, 'Of the Silmarillion'). Against him stands Dior Eluchíl, Thingol's heir and the last king of Doriath, "the fairest of all the children of the world, of threefold race: of the Edain, and of the Eldar, and of the Maiar of the Blessed Realm" (*The Silmarillion*, Ch. 22, 'Of the Ruin of Doriath').
+
+Here the books settle the fight, and settle it plainly. The sons of Fëanor came upon Doriath in the middle of winter: "Celegorm stirred up his brothers to prepare an assault upon Doriath. They came at unawares in the middle of winter, and fought with Dior in the Thousand Caves; and so befell the second slaying of Elf by Elf. There fell Celegorm by Dior's hand, and there fell Curufin, and dark Caranthir; but Dior was slain also, and Nimloth his wife" (Ch. 22). The count is close: ⚡83.6 to ⚡82.6. Dior's arm was the stronger (89 to 85), his mind the deeper (90 to 82) and his sword the harder by a hair (93 to 92); against that the Elf was the quicker (agility 88 to 82) and the older in war (experience 88 to 81), and a man of thirty-six years stood at ninety-six per hundred of his vigour where Celegorm, three thousand five hundred years old, stood at ninety-five. So the book and the engine agree, as they should: there fell Celegorm by Dior's hand — and Dior was slain also, the victory costing him the kingdom and his life.
+
+The pairing had been left out of the lore suite while the roster scored Celegorm the stronger; the two records now tell the same tale, and the check is restored.
+
+*Engine: Dior Eluchíl ⚡83.6 def. Celegorm ⚡82.6 — "Even though Celegorm's experience was the better (88 to 81), Dior Eluchíl's mental strength (90 to 82) and overall power (⚡83.6 to ⚡82.6) was too much for it to make a difference."*

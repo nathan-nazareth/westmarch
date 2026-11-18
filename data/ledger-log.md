@@ -151,3 +151,17 @@ Commit `c37a9ea6`; shared `council_log` row added, and `power_curve_analyst_ledg
 **Held to the books.** The books never set two of these sixteen in arms, so every verdict is the arena's own and is marked as such in the account. Twenty-six book passages were checked word for word against `.tmp-books/` (the Silmarillion; The Fellowship of the Ring, 'Many Meetings' and 'The Council of Elrond', and Appendix A 'The Descendants of Elendil'; The Return of the King, 'Minas Tirith', 'The Passing of the Grey Company', 'The Battle of the Pelennor Fields', 'The Pyre of Denethor' and 'The Steward and the King'). The fates sit behind the lamp, as the house rule requires.
 
 Files: `data/tournaments/the-half-elven-line.json` (bracket, seeds and results) and `data/tournaments/the-half-elven-line.md` (the account). Commit `47c6fb70`; shared `council_log` row added, and `tournament_organizer_ledger` opened. All five gates green: seed 247, lore 110/110, test, guide:qa (247 characters · 263 places · 10 articles), typecheck.
+
+## 2026-11-18T02:37:00Z — Westmarch matchup historian
+
+**matchup_historian_ledger** — **celegorm|dior-eluchil** — the Second Kinslaying in the Thousand Caves, held to the Silmarillion and to the arena's own engine.
+
+**The pairing.** Celegorm, third son of Fëanor, and Dior Eluchíl, Thingol's heir and last king of Doriath — a book-settled fight already recorded in `book-outcomes.ts` with `kind: "winner"` (Dior). The arena now agrees both ways round: ⚡83.6 to ⚡82.6, Dior winning whether the pair is written "celegorm|dior-eluchil" or the other way.
+
+**What the books say.** *The Silmarillion*, Ch. 22, "Of the Ruin of Doriath": "Celegorm stirred up his brothers to prepare an assault upon Doriath. They came at unawares in the middle of winter, and fought with Dior in the Thousand Caves; and so befell the second slaying of Elf by Elf. There fell Celegorm by Dior's hand, and there fell Curufin, and dark Caranthir; but Dior was slain also, and Nimloth his wife." Dior is called "the fairest of all the children of the world, of threefold race: of the Edain, and of the Eldar, and of the Maiar of the Blessed Realm" (same chapter); Celegorm is "a hunter also was Celegorm, who in Valinor was a friend of Oromë, and often followed the Vala's horn" (Ch. 1). Every word checked against `.tmp-books/silmarillion.txt`.
+
+**The finding.** The lore suite had carried a placeholder — "// [removed] celegorm vs dior-eluchil" — because the roster once scored the Elf above the half-Elven king. The power-curve analyst's retune of Dior (89/90/93/82/81) has closed the gap, so the check is restored: `["dior-eluchil", "celegorm", ">", "There fell Celegorm by Dior's hand in the Second Kinslaying (The Silmarillion, Ch. 22, 'Of the Ruin of Doriath')"]`. The suite now stands at 111/111.
+
+**The account.** `data/duel-of-the-hour.md` — "2026-11-18 02:37 UTC — Dior Eluchíl (Doriath) vs Celegorm (the Noldor)".
+
+All five gates green: seed 247, lore 111/111, test, guide:qa, typecheck.

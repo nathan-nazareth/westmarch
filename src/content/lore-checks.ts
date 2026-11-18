@@ -92,7 +92,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["beren", "carcharoth", "~", "The wolf bit off his hand, and the hound and the wolf took one another's lives"],
   ["morgoth-diminished", "thorondor", ">", "Thorondor wounded Morgoth's shoulder, but the Dark Lord prevailed"],
   ["sauron", "celebrimbor", ">", "Sauron took Eregion and put Celebrimbor to the torture"],
-    // [removed] celegorm vs dior-eluchil: Diana stats settle this correctly
+  ["dior-eluchil", "celegorm", ">", "There fell Celegorm by Dior's hand in the Second Kinslaying (The Silmarillion, Ch. 22, 'Of the Ruin of Doriath')"],
 
   // ⚔️ Valar hierarchy — valar_rankings.md ⚔️
   // The definitive 1v1 standings of the Powers. Adjacent ranks are asserted
