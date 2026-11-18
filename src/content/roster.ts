@@ -249,7 +249,7 @@ const DWARVES: Row[] = [
   ["Bombur", "", "Dwarf", "Erebor", 74, 50, 55, 40, 60, 200, "Fell in the Enchanted Stream, slept for days, grew vaster."],
   ["Thráin II", "Thráin", "Dwarf", "Erebor", 82, 76, 86, 76, 78, 209, "Wandered mad with grief; lost the last of the Seven Rings in Dol Guldur."],
   ["Thrór", "", "Dwarf", "Erebor", 80, 72, 84, 72, 78, 278, "Beheaded by Azog in Moria; his death lit the War of Dwarves and Orcs."],
-  ["Dáin Ironfoot", "Dáin", "Dwarf", "Erebor", 90, 80, 94, 78, 90, 252, "Slew Azog aged thirty-two; died at the gate defending Erebor."],
+  ["Dáin Ironfoot", "Dáin", "Dwarf", "Erebor", 90, 80, 94, 78, 90, 252, "Slew Azog at the gates of Moria; King under the Mountain, and fell at Erebor's gate in the War of the Ring."],
   ["Náin", "", "Dwarf", "Erebor", 84, 72, 86, 76, 76, 134, "Felled by Azog at Azanulbizar moments before his son's charge."],
   ["Grór", "", "Dwarf", "Iron Hills", 72, 70, 74, 66, 74, 250, "Founded the realm of the Iron Hills; Dáin's grandfather."],
   ["Gimli", "Gimli son of Glóin", "Dwarf", "the Fellowship", 99, 79, 100, 81, 88, 139, "Beat Legolas by one orc at Helm's Deep; walked the Paths of the Dead."],
