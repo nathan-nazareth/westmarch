@@ -233,6 +233,7 @@ const BASE_PLACES: [string, string, string, string, string][] =
     ["argonath", "The Argonath", "landmark", "l", "The Pillars of the Kings — two colossal statues of Isildur and Anárion facing north down the river, swords raised. The frontier of old Gondor; nobody passes them unmoved."],
     ["amon-hen", "Amon Hen", "hill", "l", "The Hill of the Eye, with the Seat of Seeing on top. Boromir falls defending the hobbits in its woods, and Frodo chooses to go on alone from its slopes."],
     ["rauros", "Rauros", "landmark", "l", "The great falls of the Anduin, whose roar covers a funeral: Boromir in an elven boat, down the river to the sea."],
+    ["tol-brandir", "Tol Brandir", "island", "l", "The tall, steep-sided island in the midst of Nen Hithoel, standing between Amon Hen and Amon Lhaw. The Men of Gondor called it the Isle of the Voice and set no foot on it, for an ancient doom lay on it: none who landed there returned. From its height came the voice that cried 'Take it off!' when Frodo wore the Ring on Amon Hen."],
     ["rohan", "Rohan", "realm", "l", "The kingdom of the Horse-lords — the Riddermark, grass to the horizon, given to Eorl by Gondor a thousand years before. Its cavalry wins the war's biggest battles; its capital is Edoras."],
     ["edoras", "Edoras", "city", "l", "Rohan's hill-top capital, with the golden hall of Meduseld and the mounds of the first kings. 'Where now the horse and the rider?'"],
     ["meduseld", "Meduseld", "hall", "l", "The golden hall of the Kings of Rohan, where a dazed old Théoden sits listening to Wormtongue until Gandalf wakes him with lightning in his voice."],
@@ -290,7 +291,7 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
   "Rohan & Gondor": [
     "rohan", "edoras", "meduseld", "helms-deep", "dunharrow", "paths-of-the-dead",
     "gondor", "minas-tirith", "osgiliath", "minas-morgul", "ithilien",
-    "cirith-ungol", "dol-amroth", "pelennor", "anduin", "argonath", "amon-hen", "rauros",
+    "cirith-ungol", "dol-amroth", "pelennor", "anduin", "argonath", "amon-hen", "tol-brandir", "rauros",
   ],
   "Mordor": ["mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes"],
 };
@@ -310,6 +311,7 @@ const BASE_PLACE_LINK_ALIASES: Record<string, string[]> = {
   "black-gate": ["Morannon"],
   "weathertop": ["Amon Sûl"],
   "moria-gate": ["the Doors of Durin"],
+  "tol-brandir": ["the Isle of the Voice"],
   "helms-deep": ["the Hornburg"],
   "lothlorien": ["the Golden Wood"],
   "anduin": ["the Great River"],
