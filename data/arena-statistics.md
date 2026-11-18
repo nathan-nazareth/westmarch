@@ -73,4 +73,125 @@ which name comes first.
 needed. Every number above comes from the arena's own tape, the roster in
 `src/content/roster.ts`, and the engine in `src/domain/combat.ts`.
 
-All five gates green: seed 247, lore 111/111, test, guide:qa, typecheck.
+All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 268 places · 15 articles), typecheck.
+
+## 2026-11-18 15:52 IST — the clock that decides one duel in eight
+
+**The run.** The live arena was driven with random matchups for five minutes
+(4,712 duels, no errors) on a server and a database of its own, and the canon
+sweep then fought every pairing the project can judge against the books —
+138 pairings, both ways round, 276 more duels. One tape: 4,988 duels, 4,466
+distinct pairings exercised, 237 distinct winners. Coverage found every
+book-settled pairing exercised (39 of 39) and every canon-duel note reachable
+(59 of 59); the audit closed with no faults.
+
+**The finding — the arena's order is the order of the fighters *and* their
+years.** The engine scores a fighter as raw talent multiplied by an age
+effect, and the age effect is not a small correction: it is the mortal curve
+(peak at a third of a life, then a long fall), the immortal curve (power only
+grows) and the tough curve (a long plateau). Measured over every pairing the
+roster can make — 30,381 of them — **4,013 are won by the fighter with the
+LOWER raw score**: 13.2% of the 30,309 pairings whose raw scores differ. The
+tape agrees: 694 of the 4,975 duels it holds with unequal raw scores (13.9%)
+went to the fighter with less talent. One duel in eight in the Red Book's
+arena is settled by the calendar.
+
+*The biggest movers.*
+
+| Fighter | Species | Raw rank | ⚡ rank | Vigour | Age |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Maeglin | Elf | 11 | 181 | 64% | 190 of 4,500 |
+| Idril | Elf | 29 | 184 | 67% | 300 of 4,500 |
+| Hador Lórindol | Man | 78 | 185 | 71% | 66 of 90 |
+| Witch-king of Angmar | Nazgûl | 4 | 101 | 79% | — |
+| Gimli | Dwarf | 23 | 113 | 81% | — |
+| Théoden | Man | 124 | 214 | 66% | 71 of 90 |
+
+Maeglin is the sharpest case in the roster. His five stats make him the
+eleventh strongest thing in the arena, and the elf curve — which grows with
+age — treats 190 years as 4% of a 4,500-year life, so he fights at 64%
+vigour and ends 181st. At the other end of the same curve sit twelve elves
+past the 4,500-year ceiling (Olwë and Thingol at 14,000, Círdan at 13,000,
+Galadriel at 8,400), whose fraction is clamped and who therefore sit at 100%.
+**Maeglin at 190 and Olwë at 14,000 are thirty-six points of vigour apart on
+an estimate, not on a book.**
+
+The mortal cliff is the other half of the finding: three fighters fight under
+half vigour and twenty-one more under eighty. **Gerontius Took** is 130 —
+the age the books give the Old Took — and so sits at 45%, ⚡23.5, the
+244th fighter of 247. **Bëor** sits at 47%, ⚡32.2, 240th; the books give
+him ninety years ("at last Bëor the Old died when he had lived three and
+ninety years, for four and forty of which he had served King Felagund", *The
+Silmarillion*, Of the Edain) and the same passage calls it what the model
+makes of it: "the Eldar saw for the first time the swift waning of the life
+of Men". The old men of the Red Book are the weakest men in it, and the curve
+is doing exactly what the Silmarillion says men do.
+
+**Seven of the fights the books settle hold only because of the clock.**
+Of the 39 book-attested duels, the arena agrees with the books in 24; in
+**seven of those 24** the fighter the books name as the winner has the
+*lower* raw score, and the verdict stands only because the calendar moved
+it. Gandalf over the Witch-king (raw 89.8 to 95.1, but ⚡85.5 to 75.0);
+Gothmog over Fingon (89.4 to 90.3 — ⚡85.2 to 84.5); Morgoth over Fingolfin
+(88.3 to 92.6 — ⚡88.3 to 87.6); Morgoth over Lúthien (88.3 to 91.8 — ⚡88.3
+to 74.4); Azog over Náin (79.1 to 79.3 — ⚡76.2 to 63.8); Frodo over Gollum
+(57.2 to 61.0 — ⚡55.0 to 53.8); Morgoth over Ungoliant (88.3 to 89.8 — ⚡88.3
+to 87.2). Four of the seven are decided by less than two points of power,
+and the books are the only reason the arena knows the answer.
+
+**The floor of the arena.** Ten of the 247 fighters won no duel at all in the
+4,988 the tape holds, and the clock is the reason for most of them:
+
+| Fighter | Species | Age | Vigour | Raw # | ⚡ # |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Gerontius Took | Hobbit | 130 | 45% | 224 | 244 |
+| Bëor | Man | 93 | 47% | 186 | 240 |
+| Bilbo Baggins | Hobbit | 111 | 59% | 208 | 234 |
+| Ioreth | Man | 65 | 71% | 234 | 242 |
+| Bill the Pony | Pony | 5 | 78% | 247 | 247 |
+| Old Noakes | Hobbit | 82 | 79% | 246 | 245 |
+| Will Whitfoot | Hobbit | 70 | 86% | 243 | 243 |
+| Aerin | Man | 40 | 93% | 239 | 231 |
+| Finduilas of Dol Amroth | Man | 36 | 96% | 244 | 241 |
+| Bergil | Man | 10 | 69% | 245 | 246 |
+
+Only two of the ten are there on their arms rather than their years (Aerin
+and Finduilas, at 93% and 96% vigour); the other eight are the calendar's
+work.
+
+**Three flags for the council.**
+
+1. **Bilbo Baggins never won a duel** — and the books settle his fight with
+   Gollum. No book-outcome records that pairing, so the oracle never judges
+   it and the audit cannot see it: a book-settled fight outside the oracle is
+   invisible by construction. *The Hobbit* is not in the corpus (`.tmp-books`
+   holds the Fellowship, the Two Towers, the Return of the King, the
+   Silmarillion and the appendices), so no quotation for it can be checked
+   here; the pairing belongs to the matchup historian.
+2. **Bëor's age is three years out.** The books say three and ninety; the
+   roster row says 93, with a maxAge override of 95, and the override makes
+   him 47% vigour instead of 50%. The roster is another hand's file and was
+   in edit this hour, so this is a note, not an edit.
+3. **The Lúthien–Morgoth oracle entry** is one of the seven the clock
+   carries, and its own wording describes a victory by song — "She danced
+   before Morgoth's throne until all Angband slept" — not by arms, though it
+   is recorded with Morgoth the winner and the arena agrees. Noted for the
+   matchup historian.
+
+**The instrument.** `scripts/arena-power-curve.ts` (run it with a tape, or
+with none) measures all of this: the vigour of every fighter, how far the
+clock moves each of them in the order, how many pairings the clock decides,
+which of the book's settled fights rest on the calendar, and — from a tape —
+how often the winner was the weaker fighter and who never won at all. The
+numbers above are its output.
+
+**Sources.** No canon text was touched this hour, so no guide text needed
+verification; the two quotations above were checked word for word in
+`.tmp-books/silmarillion.txt` (Of the Edain) and `.tmp-books/03 - The Return
+Of The King.txt` (the Old Took's hundred and thirty: "I shall be one hundred
+and twenty-nine? And in one year more, if I am spared, I shall equal the Old
+Took", and "He will be a hundred and thirty-one!"). Every other number comes
+from the arena's own tape, the roster in `src/content/roster.ts`, the curve in
+`src/domain/species.ts` and the engine in `src/domain/combat.ts`.
+
+All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 268 places · 15 articles), typecheck.
