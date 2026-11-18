@@ -36,7 +36,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "gandalf-the-grey|durins-bane": {
     winner: "gandalf-the-grey",
     how: "The Grey broke the Bridge of Khazad-dûm and threw the Balrog down in its ruin on Zirakzigil, and died of the winning.",
-    src: "l", kind: "override",
+    src: "l", kind: "winner",
   },
   "gandalf|witch-king-of-angmar": {
     winner: "gandalf",
@@ -200,8 +200,12 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   },
   // 🏹 A horn-blower's count 🏹
   "gimli|legolas": {
-    winner: "legolas",
-    how: "Helm's Deep, the running count: forty-two to forty-one — the elf's edge by a hair.",
+    // Gimli had the forty-two; Legolas had forty-one and said "You have passed
+    // my score by one" (The Two Towers, "The Road to Isengard"). The books
+    // settle the count for the dwarf - the chronicle scores the elf stronger,
+    // so this one is a deliberate override.
+    winner: "gimli",
+    how: "Helm's Deep, the running count: forty-two to forty-one — the dwarf's edge by one, for Legolas said \"You have passed my score by one.\"",
     src: "l", kind: "override",
   },
 
@@ -221,7 +225,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "morgoth-diminished|ungoliant-hungry": {
     winner: "morgoth-diminished",
     how: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; but the cry he raised reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder and drove her off. Morgoth kept the Silmarils.",
-    src: "s", kind: "override",
+    src: "s", kind: "winner",
   },
   // ⚫ The Black Years ⚫
   "celebrimbor|sauron": {

@@ -292,6 +292,30 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
   ok(ambiguousImages.length === 0,
     `portraits: no image file matches two fighters (${ambiguousImages.length} faults)`
     + (ambiguousImages.length ? ` — ${ambiguousImages.slice(0, 5).join("; ")}` : ""));
+
+  // 6c-7. An override must be a real override. The flag on a book outcome
+  // says "the chronicle deliberately scores the other side stronger" - if the
+  // stats have moved on and the chronicle now agrees with the books, the
+  // flag is stale and the oracle claims a contradiction that is not there.
+  // The same goes for a canon-duel note that still says the chronicle scores
+  // the other fighter stronger.
+  const staleOverrides: string[] = [];
+  for (const [key, outcome] of Object.entries(BOOK_OUTCOMES)) {
+    const [a, b] = key.split("|");
+    const A = bySlug.get(a), B = bySlug.get(b);
+    if (!A || !B) continue;
+    const winner = resolveFight(fighter(A), fighter(B)).winner.slug;
+    if (outcome.kind === "override") {
+      if (winner === outcome.winner) {
+        staleOverrides.push(`${key}: marked override, but the chronicle now scores ${outcome.winner} the stronger`);
+      } else if (canonNote(a, b) === null) {
+        staleOverrides.push(`${key}: a deliberate override must carry a canon-duel note`);
+      }
+    }
+  }
+  ok(staleOverrides.length === 0,
+    `book-outcomes: every kind=override is a real contradiction (${staleOverrides.length} stale)`
+    + (staleOverrides.length ? ` — ${staleOverrides.slice(0, 5).join("; ")}` : ""));
 }
 
 // 6d. Place alias integrity — one phrase, one place.
