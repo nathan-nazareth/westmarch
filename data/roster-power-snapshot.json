@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-18T05:22:54.539Z",
+  "generated": "2026-11-18T10:27:19.648Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -172,12 +172,12 @@
         "agility": 92,
         "experience": 100
       },
-      "age": 1500,
+      "age": 1770,
       "maxAge": 3000,
       "vigor": "I",
       "rawScore": 97.2,
-      "ageMultiplier": 0.87,
-      "power": 84.4
+      "ageMultiplier": 0.9,
+      "power": 87.1
     },
     "androg": {
       "name": "Andróg",
@@ -2125,16 +2125,16 @@
       "stats": {
         "strength": 98,
         "mental": 95,
-        "weapon": 89,
+        "weapon": 99,
         "agility": 60,
         "experience": 93
       },
       "age": 2500,
       "maxAge": 3000,
       "vigor": "I",
-      "rawScore": 88.2,
+      "rawScore": 90.6,
       "ageMultiplier": 0.96,
-      "power": 84.7
+      "power": 87
     },
     "gloin": {
       "name": "Glóin",
