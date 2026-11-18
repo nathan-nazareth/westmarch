@@ -27,6 +27,75 @@ export const SVG_PALETTES: Record<string, [string, string]> = {
 const xmlEscape = (s: string): string =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+/**
+ * The advance widths of the characters the roster uses, in units of 1/1000 em.
+ *
+ * The card is 400 wide and writes the fighter's name on one line, so a long
+ * name — "Mountain-troll of Gorgoroth" — ran off both edges and the viewport
+ * clipped it away: the card read "ountain-troll of Gorgorot". A card that
+ * draws perfectly and says the wrong thing is worse than no card.
+ *
+ * The widths were measured from the glyphs themselves, not guessed: each
+ * character was drawn and read back from the pixels, in every serif face on
+ * the build machine, and the widest of them was kept. Georgia is the face
+ * the card asks for, but a reader's machine may not have it and the browser
+ * will fall back to whatever serif it does have — so the table is the widest
+ * of them all, and the name is set at the largest size that still fits.
+ */
+const CHAR_WIDTHS: Record<string, number> = {
+  " ": 318, "!": 389, '"': 451, "&": 885, "'": 266, "(": 383, ")": 384, ",": 312,
+  "-": 395, ".": 311, "/": 480, ":": 327, ";": 331, "?": 538, "·": 311,
+  "0": 630, "1": 623, "2": 629, "3": 629, "4": 633, "5": 629, "6": 630,
+  "7": 629, "8": 630, "9": 630,
+  A: 780, B: 737, C: 760, D: 797, E: 724, F: 690, G: 797, H: 867, I: 390,
+  J: 600, K: 746, L: 661, M: 1019, N: 871, O: 815, P: 669, Q: 816, R: 764,
+  S: 672, T: 698, U: 839, V: 724, W: 1047, X: 724, Y: 700, Z: 691,
+  "[": 383, "]": 383,
+  a: 593, b: 637, c: 556, d: 637, e: 587, f: 372, g: 637, h: 659, i: 319,
+  j: 311, k: 647, l: 317, m: 946, n: 659, o: 598, p: 637, q: 637, r: 477,
+  s: 515, t: 400, u: 678, v: 579, w: 862, x: 578, y: 566, z: 524,
+  "É": 724, "Ó": 815, "Ǫ": 815,
+  "á": 593, "â": 593, "ä": 593, "é": 587, "ë": 587, "í": 319, "î": 320,
+  "ó": 598, "ô": 598, "ö": 598, "ú": 678, "û": 678, "ǫ": 600,
+  "–": 502, "—": 1002,
+};
+
+/** The width of a character the table has not measured. */
+const DEFAULT_CHAR_WIDTH = 900;
+
+/**
+ * A browser may draw the face a little wider than the face measured here, so
+ * the estimate is padded — the card must never lose a letter to the frame.
+ */
+const WIDTH_MARGIN = 1.1;
+
+/** The card's frame, and the width its text may fill. */
+export const CARD_WIDTH = 400;
+export const CARD_NAME_MAX = 360;
+export const CARD_FACTION_MAX = 340;
+
+/** The width of `text` drawn at `size`, in pixels. */
+export function textWidth(text: string, size: number): number {
+  let units = 0;
+  for (const ch of text) units += CHAR_WIDTHS[ch] ?? DEFAULT_CHAR_WIDTH;
+  return (units * size * WIDTH_MARGIN) / 1000;
+}
+
+/** The largest size at which `text` still fits within `maxWidth`. */
+export function fitFontSize(text: string, maxWidth: number, maxSize: number, minSize: number): number {
+  const width = textWidth(text, maxSize);
+  if (width <= maxWidth) return maxSize;
+  return Math.max(minSize, Math.floor((maxSize * maxWidth) / width));
+}
+
+/** The sizes the card writes a fighter's name and faction line at. */
+export function cardFontSizes(name: string, factionLine: string): { name: number; faction: number } {
+  return {
+    name: fitFontSize(name, CARD_NAME_MAX, 34, 18),
+    faction: fitFontSize(factionLine, CARD_FACTION_MAX, 20, 11),
+  };
+}
+
 function hashCode(s: string): number {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
@@ -45,7 +114,9 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
     .filter((w) => !["of", "the"].includes(w.toLowerCase()))
     .map((w) => w[0]).slice(0, 2).join("").toUpperCase());
   const name = xmlEscape(c.name);
+  const kind = kindOf(c.slug, c.species);
   const faction = xmlEscape(c.faction);
+  const sizes = cardFontSizes(c.name, `${kind} · ${c.faction}`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -62,7 +133,7 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   <rect width="400" height="480" fill="url(#glow)"/>
   <circle cx="200" cy="210" r="105" fill="none" stroke="${light}" stroke-opacity="0.5" stroke-width="3"/>
   <text x="200" y="252" text-anchor="middle" font-family="Georgia, serif" font-size="120" fill="${light}" fill-opacity="0.9">${initials}</text>
-  <text x="200" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#f0e6d2">${name}</text>
-  <text x="200" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-style="italic" fill="${light}" fill-opacity="0.8">${kindOf(c.slug, c.species)} · ${faction}</text>
+  <text x="200" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="${sizes.name}" fill="#f0e6d2">${name}</text>
+  <text x="200" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="${sizes.faction}" font-style="italic" fill="${light}" fill-opacity="0.8">${kind} · ${faction}</text>
 </svg>`;
 }

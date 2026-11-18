@@ -806,6 +806,68 @@ ok(drifted.length === 0, `portraits: the manifest agrees with the live lookup ($
   ok(orphans.length === 0,
     `portraits: every picture belongs to a fighter (${orphans.length} orphans)`
     + (orphans.length ? ` — ${orphans.slice(0, 5).join(", ")}` : ""));
+
+  // 12c. The card must hold the name it writes.
+  //
+  // The card is 400 wide and writes the name on one line. A long name ran off
+  // both edges and the viewport clipped it away, so the card drew perfectly
+  // and said "ountain-troll of Gorgorot" — a card that renders and lies. The
+  // name and the faction line are now set at the largest size that fits.
+  //
+  // Every fighter is drawn here, not a sample: the card is the only portrait
+  // a fighter without a picture ever gets, so a name that overflows is a
+  // fighter whose page names him wrong.
+  {
+    const { cardFontSizes, textWidth, CARD_NAME_MAX, CARD_FACTION_MAX } = await import("../api/portrait.js");
+
+    /** The width of `text` as it is actually drawn, read from the pixels. */
+    const drawnWidth = async (text: string, size: number): Promise<number> => {
+      const esc = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="160">`
+        + `<text x="1200" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="${size}" fill="#fff">${esc}</text></svg>`;
+      const { data, info } = await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      let min = Infinity, max = -1;
+      for (let y = 0; y < info.height; y++) {
+        for (let x = 0; x < info.width; x++) {
+          if (data[(y * info.width + x) * info.channels + 3] > 10) {
+            if (x < min) min = x;
+            if (x > max) max = x;
+          }
+        }
+      }
+      return max < 0 ? 0 : max - min + 1;
+    };
+
+    const overWideNames: string[] = [];
+    for (const c of roster) {
+      const { name: size } = cardFontSizes(c.name, "");
+      if (await drawnWidth(c.name, size) > CARD_NAME_MAX) overWideNames.push(c.name);
+    }
+    ok(overWideNames.length === 0,
+      `portraits: every fighter's name fits the card (${overWideNames.length} overflow)`
+      + (overWideNames.length ? ` — ${overWideNames.slice(0, 3).join(", ")}` : ""));
+
+    const overWideLines: string[] = [];
+    for (const c of roster) {
+      const line = `${kindOf(c.slug, c.species)} · ${c.faction}`;
+      const { faction: size } = cardFontSizes("", line);
+      if (await drawnWidth(line, size) > CARD_FACTION_MAX) overWideLines.push(line);
+    }
+    ok(overWideLines.length === 0,
+      `portraits: every fighter's faction line fits the card (${overWideLines.length} overflow)`
+      + (overWideLines.length ? ` — ${overWideLines.slice(0, 3).join(", ")}` : ""));
+
+    // The estimate must never be smaller than the text it predicts: the size
+    // the card picks is only as good as the width table behind it.
+    const underEstimated: string[] = [];
+    for (const c of roster) {
+      const { name: size } = cardFontSizes(c.name, "");
+      if (textWidth(c.name, size) < await drawnWidth(c.name, size)) underEstimated.push(c.name);
+    }
+    ok(underEstimated.length === 0,
+      `portraits: the width table is never shorter than the text (${underEstimated.length} short)`
+      + (underEstimated.length ? ` — ${underEstimated.slice(0, 3).join(", ")}` : ""));
+  }
 }
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
