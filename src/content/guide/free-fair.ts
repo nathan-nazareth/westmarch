@@ -1,23 +1,35 @@
 // The Free Fair of the Shire
+//
+// Books-only. Everything below is drawn from the Prologue, "Of the Ordering of
+// the Shire" (The Fellowship of the Ring, I.1), and the passage in The Return
+// of the King, "The Grey Havens", where Sam resigns the office of Deputy
+// Mayor. The books do not describe the Fair's doings beyond the election, so
+// the page says so rather than filling the gap.
 
 const article: { slug: string; title: string; kicker?: string; body: string } = {
   slug: "free-fair",
   title: "The Free Fair of the Shire",
-  kicker: "A festival of democracy and commerce",
+  kicker: "the one office the Shire ever chose",
   body: `
-The **Free Fair** was a grand festival held every seven years on the White Downs of the Shire, serving as both a democratic assembly and a joyous celebration. It was the occasion for electing the **Mayor of Michel Delving**, the Shire's only elected official, who also held the offices of Postmaster and First Shirriff. The Fair's origins stretched back to the early days of the Shire, embodying the hobbits' love of festivity, their practical governance, and their deep connection to the land.
+The **Free Fair** was held on the **White Downs** at the **Lithe**, that is, at Midsummer. It was the occasion on which the Shire chose its one elected officer, the **Mayor of Michel Delving**, or of the Shire. The books say the Mayor was "elected every seven years at the Free Fair on the White Downs at the Lithe, that is at Midsummer".
 
-**The Election and the Fair**
-Held on **Midsummer's Day** (1 Lithe) in the Shire Calendar, the Free Fair brought hobbits from all four Farthings to the White Downs. The election of the Mayor was its central event, conducted with a mix of solemnity and merriment. Candidates were nominated by their peers, and the vote was taken openly, with each hobbit household casting a single vote. The winner was carried aloft in a chair to the cheers of the crowd, symbolizing the community's trust. The Mayor-elect then presided over the rest of the Fair, which featured feasting, music, dancing, and the exchange of gifts and news.
+**The Shire's only real official**
+The Prologue is plain about how little government the Shire had: "The Shire at this time had hardly any 'government'. Families for the most part managed their own affairs." What office there was came to the Mayor. "The only real official in the Shire at this date was the Mayor of Michel Delving (or of the Shire)", and the offices of **Postmaster** and **First Shirriff** were attached to the mayoralty, so that he "managed both the Messenger Service and the Watch. These were the only Shire-services, and the Messengers were the most numerous, and much the busier of the two."
 
-**A Marketplace of Plenty**
-Beyond the election, the Free Fair was the Shire's greatest marketplace. Hobbits brought their finest produce, crafts, and livestock to trade. Farmers displayed prize vegetables and fruits; artisans showed woodwork, pottery, and textiles; and breeders presented horses, ponies, and sheep. It was a time for bartering, haggling, and renewing old friendships. In the Fourth Age, after King Elessar's gift of the Westmarch, the Fair expanded to include goods from beyond the Shire: cloth from Gondor, wine from Dorwinion, and toys from Erebor, distributed as gifts from the King.
+The Mayor's own work was mostly to preside: "As mayor almost his only duty was to preside at banquets, given on the Shire-holidays, which occurred at frequent intervals."
 
-**The Restoration After the Scouring**
-During Sharkey's occupation, the Free Fair was suppressed, and the Shire's governance fell into ruin. After the Scouring of the Shire, the Fair was revived with special splendor. Samwise Gamgee, as Mayor, reinstated the tradition and added new elements, including a grand fireworks display and a market on the Bywater Pool. The restored Fair symbolized the Shire's return to peace and prosperity, its fields and markets thriving once more under the care of its people.
+**The Thain, and what was not an election**
+Beside the Mayor stood the **Thain**, whose office had passed to the Took family some centuries before and "had ceased to be more than a nominal dignity" — the master of the Shire-moot, and captain of the Shire-muster and the Hobbitry-in-arms, though "as muster and moot were only held in times of emergency, which no longer occurred". The head of the Took family was styled The Took, with a number added if required, "such as Isengrim the Second, for instance."
 
-**Legacy in the Red Book**
-The Free Fair is remembered in the Red Book of Westmarch as a highlight of Shire life, a testament to the hobbits' unique blend of simplicity and wisdom. It was more than an election or a market; it was a renewal of community, a celebration of plenty, and a living link to the Shire's ancient customs. As Samwise wrote of the Yule of 1422, when the Mallorn tree first bloomed and the Free Fair was reborn, "Even the Bounders danced."
+**What the books do not say**
+They do not describe how the vote was taken, who stood for it, or what else was done on the Downs. They do not describe the Fair as a market, and they give no list of what was sold there. Nor do they describe fireworks, booths, or a second fair at Bywater. The name appears twice in the whole of the books — the Index of *The Lord of the Rings* gives it only two page references, 10 and 1025: the Prologue, and the closing pages of *The Return of the King*.
+
+**The Fair in the Fourth Age**
+After the Scouring of the Shire the Fair went on, as elections do. Frodo agreed to act as Deputy Mayor until old Will Whitfoot was fit to be Mayor again, and the one thing the Deputy did "as Deputy Mayor was to reduce the Shirriffs to their proper functions and numbers". Later, in *The Return of the King*, the Red Book records that Sam "resigned the office of Deputy Mayor at the Free Fair that mid-summer, and dear old Will Whitfoot had another seven years of presiding at Banquets."
+
+Sam himself was Mayor of Michel Delving several times over — the annals of the Fourth Age count his mayoralties — and he was still tending his garden and reading out of the Red Book years after the Ring was gone.
+
+*Sources: The Fellowship of the Ring, Prologue ("Of the Ordering of the Shire"); The Return of the King, "The Scouring of the Shire" and "The Grey Havens", and Appendix B (The Tale of Years).*
 `,
 };
 

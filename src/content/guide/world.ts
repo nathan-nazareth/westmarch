@@ -3,6 +3,7 @@
 // [viewer, other, relation, note?] — read as "other is viewer's {relation}".
 // Reverse relations are derived automatically (father ↔ child, slayer ↔ slain-by…).
 import { PACK_RELATIONS, PACK_GROUPS, PACK_PLACES, PACK_PLACE_REGIONS, PACK_PLACE_ALIASES, PACK_ARTICLES } from "../packs/index.js";
+import FREE_FAIR from "./free-fair.js";
 
 const BASE_RELATIONS: [string, string, string, string?][] = [
   // House of Finwë
@@ -458,4 +459,4 @@ export const PLACE_REGIONS: Record<string, string[]> = { ...BASE_PLACE_REGIONS, 
 export const PLACE_LINK_ALIASES: Record<string, string[]> = { ...BASE_PLACE_LINK_ALIASES, ...PACK_PLACE_ALIASES };
 
 /** Articles: the hand-written set plus the packs'. */
-export const ARTICLES: { slug: string; title: string; kicker?: string; body: string }[] = [...BASE_ARTICLES, ...PACK_ARTICLES];
+export const ARTICLES: { slug: string; title: string; kicker?: string; body: string }[] = [...BASE_ARTICLES, FREE_FAIR, ...PACK_ARTICLES];
