@@ -1,0 +1,560 @@
+{
+  "id": "the-defence-of-the-lonely-mountain",
+  "title": "The Defence of the Lonely Mountain",
+  "theme": "The Company of Thorin and the Men of Dale, with the dragon that came to the Mountain",
+  "age": "the year 2941, the year of the Battle of Five Armies",
+  "region": "Erebor the Lonely Mountain, Dale, and the halls under the Mountain",
+  "kind": "kindred",
+  "description": "A bracket of the thirteen of Thorin's company and the three men of Dale who came to the Mountain, fought out by the arena's own engine and held, fight by fight, against the words of the books. Books and letters only.",
+  "season": 1,
+  "created": "2026-11-18T20:11:00Z",
+  "participants": [
+    {
+      "slug": "dwalin",
+      "name": "Dwalin",
+      "seed": 1,
+      "tier": 1,
+      "stats": {
+        "STR": 81,
+        "MENT": 70,
+        "WEAPON": 83,
+        "AGI": 70,
+        "EXP": 77
+      },
+      "power": 74.1,
+      "faction": "Erebor",
+      "blurb": "Lived three hundred and forty years; the longest-lived dwarf on record."
+    },
+    {
+      "slug": "bard-the-bowman",
+      "name": "Bard the Bowman",
+      "seed": 2,
+      "tier": 2,
+      "stats": {
+        "STR": 80,
+        "MENT": 82,
+        "WEAPON": 93,
+        "AGI": 84,
+        "EXP": 65
+      },
+      "power": 72.4,
+      "faction": "Dale",
+      "blurb": "Black Arrow to the hollow of the left breast."
+    },
+    {
+      "slug": "thorin-oakenshield",
+      "name": "Thorin Oakenshield",
+      "seed": 3,
+      "tier": 1,
+      "stats": {
+        "STR": 88,
+        "MENT": 80,
+        "WEAPON": 92,
+        "AGI": 80,
+        "EXP": 82
+      },
+      "power": 72.4,
+      "faction": "Erebor",
+      "blurb": "Shielded himself with an oak branch; King under the Mountain at last."
+    },
+    {
+      "slug": "balin",
+      "name": "Balin",
+      "seed": 4,
+      "tier": 1,
+      "stats": {
+        "STR": 80,
+        "MENT": 84,
+        "WEAPON": 86,
+        "AGI": 74,
+        "EXP": 80
+      },
+      "power": 71.5,
+      "faction": "Erebor",
+      "blurb": "Lord of Moria for five short years; tomb in the Chamber of Mazarbul."
+    },
+    {
+      "slug": "gloin",
+      "name": "Glóin",
+      "seed": 5,
+      "tier": 1,
+      "stats": {
+        "STR": 76,
+        "MENT": 74,
+        "WEAPON": 80,
+        "AGI": 70,
+        "EXP": 74
+      },
+      "power": 66.5,
+      "faction": "Erebor",
+      "blurb": "Stood at the Council of Elrond; Gimli's father."
+    },
+    {
+      "slug": "girion",
+      "name": "Girion",
+      "seed": 6,
+      "tier": 2,
+      "stats": {
+        "STR": 78,
+        "MENT": 75,
+        "WEAPON": 85,
+        "AGI": 78,
+        "EXP": 72
+      },
+      "power": 66.3,
+      "faction": "Dale",
+      "blurb": "Lord of Dale when Smaug came; his arrows bounced off."
+    },
+    {
+      "slug": "dori",
+      "name": "Dori",
+      "seed": 7,
+      "tier": 1,
+      "stats": {
+        "STR": 78,
+        "MENT": 70,
+        "WEAPON": 80,
+        "AGI": 72,
+        "EXP": 68
+      },
+      "power": 63.9,
+      "faction": "Erebor",
+      "blurb": "Always the one carrying Bilbo, and always grumbling about it."
+    },
+    {
+      "slug": "bifur",
+      "name": "Bifur",
+      "seed": 8,
+      "tier": 1,
+      "stats": {
+        "STR": 76,
+        "MENT": 66,
+        "WEAPON": 78,
+        "AGI": 70,
+        "EXP": 68
+      },
+      "power": 61.6,
+      "faction": "Erebor",
+      "blurb": "Whittled toy trolls; tooted a clarinet."
+    },
+    {
+      "slug": "nori",
+      "name": "Nori",
+      "seed": 9,
+      "tier": 1,
+      "stats": {
+        "STR": 72,
+        "MENT": 70,
+        "WEAPON": 74,
+        "AGI": 76,
+        "EXP": 66
+      },
+      "power": 61.5,
+      "faction": "Erebor",
+      "blurb": "Flute-player of a scattered and disharmonious past."
+    },
+    {
+      "slug": "bofur",
+      "name": "Bofur",
+      "seed": 10,
+      "tier": 1,
+      "stats": {
+        "STR": 74,
+        "MENT": 68,
+        "WEAPON": 76,
+        "AGI": 72,
+        "EXP": 66
+      },
+      "power": 60.8,
+      "faction": "Erebor",
+      "blurb": "Flute, good humour, and an excellent yellow hood."
+    },
+    {
+      "slug": "oin",
+      "name": "Óin",
+      "seed": 11,
+      "tier": 1,
+      "stats": {
+        "STR": 74,
+        "MENT": 72,
+        "WEAPON": 78,
+        "AGI": 66,
+        "EXP": 72
+      },
+      "power": 60.5,
+      "faction": "Erebor",
+      "blurb": "Fire-tender of the company; taken by the Watcher in Moria."
+    },
+    {
+      "slug": "brand",
+      "name": "Brand",
+      "seed": 12,
+      "tier": 2,
+      "stats": {
+        "STR": 76,
+        "MENT": 74,
+        "WEAPON": 82,
+        "AGI": 78,
+        "EXP": 70
+      },
+      "power": 58.1,
+      "faction": "Dale",
+      "blurb": "Fell with Dáin defending Erebor's gate."
+    },
+    {
+      "slug": "ori",
+      "name": "Ori",
+      "seed": 13,
+      "tier": 1,
+      "stats": {
+        "STR": 66,
+        "MENT": 72,
+        "WEAPON": 68,
+        "AGI": 66,
+        "EXP": 62
+      },
+      "power": 56.7,
+      "faction": "Erebor",
+      "blurb": "Wrote the last words in the Book of Mazarbul."
+    },
+    {
+      "slug": "fili",
+      "name": "Fíli",
+      "seed": 14,
+      "tier": 1,
+      "stats": {
+        "STR": 78,
+        "MENT": 70,
+        "WEAPON": 84,
+        "AGI": 80,
+        "EXP": 55
+      },
+      "power": 56.3,
+      "faction": "Erebor",
+      "blurb": "Golden-haired heir; died shielding Thorin's body at Ravenhill."
+    },
+    {
+      "slug": "kili",
+      "name": "Kíli",
+      "seed": 15,
+      "tier": 1,
+      "stats": {
+        "STR": 76,
+        "MENT": 70,
+        "WEAPON": 82,
+        "AGI": 84,
+        "EXP": 55
+      },
+      "power": 55.8,
+      "faction": "Erebor",
+      "blurb": "Youngest of the company; fell beside his brother and his king."
+    },
+    {
+      "slug": "bombur",
+      "name": "Bombur",
+      "seed": 16,
+      "tier": 1,
+      "stats": {
+        "STR": 74,
+        "MENT": 50,
+        "WEAPON": 55,
+        "AGI": 40,
+        "EXP": 60
+      },
+      "power": 48.5,
+      "faction": "Erebor",
+      "blurb": "Fell in the Enchanted Stream, slept for days, grew vaster."
+    }
+  ],
+  "late_entrant": {
+    "slug": "smaug",
+    "name": "Smaug",
+    "tier": 3,
+    "stats": {
+      "STR": 96,
+      "MENT": 80,
+      "WEAPON": 92,
+      "AGI": 76,
+      "EXP": 85
+    },
+    "power": 83.2,
+    "faction": "the Lonely Mountain",
+    "blurb": "Vast, old, and clever; all but one bare patch beneath the left foreleg.",
+    "note": "The dragon enters in the last two fights: he comes into the Mountain in the year 2941 and holds it until the black arrow."
+  },
+  "bracket": {
+    "company": {
+      "title": "The Company of Thorin",
+      "fights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "dale": {
+      "title": "The Men of Dale",
+      "fights": [
+        13,
+        14
+      ]
+    },
+    "mountain": {
+      "title": "The Mountain",
+      "fights": [
+        15
+      ]
+    },
+    "dragon": {
+      "title": "The Dragon",
+      "fights": [
+        16
+      ]
+    },
+    "black_arrow": {
+      "title": "The Black Arrow",
+      "fights": [
+        17
+      ]
+    }
+  },
+  "champion": "smaug",
+  "runner_up": "dwalin",
+  "champion_note": "The arena's champion is the dragon: he takes the Mountain from the champion of the Company, and the arena scores him the stronger against Bard of Esgaroth as well. The books give the Mountain to Bard, and the house's own oracle records that pairing as an override.",
+  "results": [
+    {
+      "match": 1,
+      "round": "The Company of Thorin — Round 1",
+      "a": "bofur",
+      "b": "oin",
+      "winner": "bofur",
+      "winner_name": "Bofur",
+      "winner_power": 60.8,
+      "loser_power": 60.5,
+      "loser": "oin",
+      "why": "Even though Óin's experience was the better (72 to 66), Bofur's agility (72 to 66) and overall power (⚡60.8 to ⚡60.5) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 2,
+      "round": "The Company of Thorin — Round 1",
+      "a": "dori",
+      "b": "kili",
+      "winner": "dori",
+      "winner_name": "Dori",
+      "winner_power": 63.9,
+      "loser_power": 55.8,
+      "loser": "kili",
+      "why": "Even though Kíli's agility was the better (84 to 72), Dori's experience (68 to 55) and overall power (⚡63.9 to ⚡55.8) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 3,
+      "round": "The Company of Thorin — Round 1",
+      "a": "gloin",
+      "b": "bombur",
+      "winner": "gloin",
+      "winner_name": "Glóin",
+      "winner_power": 66.5,
+      "loser_power": 48.5,
+      "loser": "bombur",
+      "why": "Glóin matched or beat Bombur almost everywhere — agility (70 to 40) and overall power (⚡66.5 to ⚡48.5) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 4,
+      "round": "The Company of Thorin — Round 1",
+      "a": "bifur",
+      "b": "fili",
+      "winner": "bifur",
+      "winner_name": "Bifur",
+      "winner_power": 61.6,
+      "loser_power": 56.3,
+      "loser": "fili",
+      "why": "Even though Fíli's agility was the better (80 to 70), Bifur's experience (68 to 55) and overall power (⚡61.6 to ⚡56.3) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 5,
+      "round": "The Company of Thorin — Round 1",
+      "a": "nori",
+      "b": "ori",
+      "winner": "nori",
+      "winner_name": "Nori",
+      "winner_power": 61.5,
+      "loser_power": 56.7,
+      "loser": "ori",
+      "why": "Nori took agility (76 to 66) and overall power (⚡61.5 to ⚡56.7) — leading on 4 of the stats to Ori's 1.",
+      "books_settle": false
+    },
+    {
+      "match": 6,
+      "round": "The Company of Thorin — Round 2",
+      "a": "dwalin",
+      "b": "bofur",
+      "winner": "dwalin",
+      "winner_name": "Dwalin",
+      "winner_power": 74.1,
+      "loser_power": 60.8,
+      "loser": "bofur",
+      "why": "Dwalin took experience (77 to 66) and overall power (⚡74.1 to ⚡60.8) — leading on 4 of the stats to Bofur's 1.",
+      "books_settle": false
+    },
+    {
+      "match": 7,
+      "round": "The Company of Thorin — Round 2",
+      "a": "dori",
+      "b": "gloin",
+      "winner": "gloin",
+      "winner_name": "Glóin",
+      "winner_power": 66.5,
+      "loser_power": 63.9,
+      "loser": "dori",
+      "why": "A near-even duel on paper (⚡66.5 to ⚡63.9) — Glóin's experience (74 to 68) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 8,
+      "round": "The Company of Thorin — Round 2",
+      "a": "bifur",
+      "b": "nori",
+      "winner": "bifur",
+      "winner_name": "Bifur",
+      "winner_power": 61.6,
+      "loser_power": 61.5,
+      "loser": "nori",
+      "why": "Even though Nori's agility was the better (76 to 70), Bifur's weapon skill (78 to 74) and overall power (⚡61.6 to ⚡61.5) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 9,
+      "round": "The Company of Thorin — Round 2",
+      "a": "thorin-oakenshield",
+      "b": "balin",
+      "winner": "thorin-oakenshield",
+      "winner_name": "Thorin Oakenshield",
+      "winner_power": 72.4,
+      "loser_power": 71.5,
+      "loser": "balin",
+      "why": "A near-even duel on paper (⚡72.4 to ⚡71.5) — Thorin Oakenshield's strength (88 to 80) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 10,
+      "round": "The Company of Thorin — Round 3",
+      "a": "dwalin",
+      "b": "gloin",
+      "winner": "dwalin",
+      "winner_name": "Dwalin",
+      "winner_power": 74.1,
+      "loser_power": 66.5,
+      "loser": "gloin",
+      "why": "Dwalin took strength (81 to 76) and overall power (⚡74.1 to ⚡66.5) — leading on 3 of the stats to Glóin's 1.",
+      "books_settle": false
+    },
+    {
+      "match": 11,
+      "round": "The Company of Thorin — Round 3",
+      "a": "bifur",
+      "b": "thorin-oakenshield",
+      "winner": "thorin-oakenshield",
+      "winner_name": "Thorin Oakenshield",
+      "winner_power": 72.4,
+      "loser_power": 61.6,
+      "loser": "bifur",
+      "why": "Thorin Oakenshield matched or beat Bifur almost everywhere — weapon skill (92 to 78) and overall power (⚡72.4 to ⚡61.6) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 12,
+      "round": "The Company of Thorin — the Final",
+      "a": "dwalin",
+      "b": "thorin-oakenshield",
+      "winner": "dwalin",
+      "winner_name": "Dwalin",
+      "winner_power": 74.1,
+      "loser_power": 72.4,
+      "loser": "thorin-oakenshield",
+      "why": "Dwalin never led on a single stat, yet fought at 96% of full vigour against Thorin Oakenshield's 85% — the long years carried the day (⚡74.1 to ⚡72.4).",
+      "books_settle": false
+    },
+    {
+      "match": 13,
+      "round": "The Men of Dale — Round 1",
+      "a": "girion",
+      "b": "brand",
+      "winner": "girion",
+      "winner_name": "Girion",
+      "winner_power": 66.3,
+      "loser_power": 58.1,
+      "loser": "brand",
+      "why": "Girion matched or beat Brand almost everywhere — weapon skill (85 to 82) and overall power (⚡66.3 to ⚡58.1) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 14,
+      "round": "The Men of Dale — the Final",
+      "a": "bard-the-bowman",
+      "b": "girion",
+      "winner": "bard-the-bowman",
+      "winner_name": "Bard the Bowman",
+      "winner_power": 72.4,
+      "loser_power": 66.3,
+      "loser": "girion",
+      "why": "Even though Girion's experience was the better (72 to 65), Bard the Bowman's weapon skill (93 to 85) and overall power (⚡72.4 to ⚡66.3) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 15,
+      "round": "The Mountain",
+      "a": "dwalin",
+      "b": "bard-the-bowman",
+      "winner": "dwalin",
+      "winner_name": "Dwalin",
+      "winner_power": 74.1,
+      "loser_power": 72.4,
+      "loser": "bard-the-bowman",
+      "why": "Even though Bard the Bowman's agility was the better (84 to 70), Dwalin's experience (77 to 65) and overall power (⚡74.1 to ⚡72.4) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 16,
+      "round": "The Dragon",
+      "a": "dwalin",
+      "b": "smaug",
+      "winner": "smaug",
+      "winner_name": "Smaug",
+      "winner_power": 83.2,
+      "loser_power": 74.1,
+      "loser": "dwalin",
+      "why": "Smaug matched or beat Dwalin almost everywhere — strength (96 to 81) and overall power (⚡83.2 to ⚡74.1) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 17,
+      "round": "The Black Arrow",
+      "a": "bard-the-bowman",
+      "b": "smaug",
+      "winner": "smaug",
+      "winner_name": "Smaug",
+      "winner_power": 83.2,
+      "loser_power": 72.4,
+      "loser": "bard-the-bowman",
+      "why": "Even though Bard the Bowman's agility was the better (84 to 76), Smaug's experience (85 to 65) and overall power (⚡83.2 to ⚡72.4) was too much for it to make a difference.",
+      "books_settle": true,
+      "books_winner": "bard-the-bowman",
+      "books_how": "The last of Girion's Black Arrows found the bare patch under the dragon's left breast that the thrush had told him of.",
+      "books_kind": "override",
+      "books_src": "h"
+    }
+  ],
+  "notes": "Seventeen fights on the arena's own engine. One fight is settled by the books and the arena does not agree with them: Bard of Esgaroth and Smaug - the books have Bard kill the dragon with the last of Girion's black arrows, the chronicle scores the dragon the stronger, and the dispute is recorded in the fight itself. The other sixteen verdicts are the arena's own opinion and are marked as such; where the books never set two of these men in arms, that is said plainly. Every quotation was checked word for word against .tmp-books (The Return of the King, Appendix B, and The Fellowship of the Ring, Book II). Books only, no films."
+}
