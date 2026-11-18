@@ -271,7 +271,6 @@ No stat, guide page, lore check or book outcome was touched this hour, so nothin
 **What the tape held besides.** The margin of victory: 74.5% of duels decided by six points or more, 11.9% by three to five, 9.1% by one to two, 4.3% by under a point, and 15 duels an exact tie in power, each settled by the engine's tie-break — raw talent, then muscle, then the alphabet. Damrod and Mablung of Ithilien are equal in every measured thing and the arena names Damrod the winner because his name comes first; Voronwë and Nimrodel are separated by a hundredth of a point of raw talent. The power curve is compressed: 247 fighters from ⚡19.3 to ⚡97.4, quartiles 58.8 / 70.9 / 80.4, and 82 fighters — a third of the roster — sharing an effective power with someone else, Glorfindel, Thingol, Gil-galad and Húrin all at ⚡84.8, Lúthien, Legolas and Boromir all at ⚡74.4.
 
 The account is in `data/arena-statistics.md`, the statistician's own notebook. No canon text was touched, so no book verification was needed. All five gates green: seed 247, lore 111/111, test, guide:qa, typecheck.
-||||||| parent of a75095b (balance: Eorl the Young — his five stats, brought back to the books)
 
 ## 2026-11-18T10:31:00+05:30 — Westmarch power curve analyst
 
@@ -288,3 +287,19 @@ The account is in `data/arena-statistics.md`, the statistician's own notebook. N
 **Also found this hour, for other hands.** Helm Hammerhand's age is given as 45, but the Appendix dates him 2691–2759 (sixty-eight, and the siege of the Hornburg his true fame); Eärnur's blurb calls him "Last King of Gondor" when he was the last of the Captains; Ghân-buri-Ghân's blurb says he led the Rohirrim to the Pelennor, when he guided Éomer through Ithilien; and Túrin's age (33) and Beren's (38) need the same ruling as Eorl's, since the books put Túrin's death at 85 (born 416, fell in 501) and the mortal curve would cut him to ⚡45 — far below the First Age champion the books describe.
 
 **Files.** `src/content/roster.ts` (Eorl's row), `data/roster-power-snapshot.json` (regenerated — it still held last hour's pre-fix Dior number, so the drift table now reads clean). All five gates green: seed 247, lore 111/111, test, guide:qa, typecheck; the full roster balance audit clean, 0 canon violations.
+
+## 2026-11-18T11:03:00+05:30 — Westmarch verse keeper
+
+**verse_keeper_ledger** — **Namárië** — the second poem in the Red Book of Verse: the song Galadriel sang from the bank of the Anduin as the Company left Lórien for the last time.
+
+**The source.** *The Fellowship of the Ring*, Book I, the chapter "Farewell to Lórien". The books print the Quenya words in full; after them comes the prose rendering, and the note that Varda is the name of that Lady whom the Elves in these lands of exile name Elbereth. The corpus holds the chapter twice, in the Fellowship file and among the appendices, and the two copies differ in small points of spelling; the entry prints the accented form.
+
+**The chapter around the song.** Galadriel's first song comes down the river to the Company's boats in the Swan-ship, with her harp in her hand: "I sang of leaves, of leaves of gold, and leaves of gold there grew", and at the last to "O Lórien! Too long I have dwelt upon this Hither Shore". Then the parting feast on the green grass at the hythe, and the gifts in the books' own words — the sheath with the name Andúril set on it in elven-runes, the great stone of clear green that is the Elfstone of the House of Elendil, the belt of gold for Boromir, the small silver belts, the bow such as the Galadhrim used, the little box of plain grey wood with earth from Galadriel's orchard, three golden hairs for Gimli, and the Phial for Frodo. Then the boats are pushed out with long grey poles, and as they pass her she sings the second song.
+
+**The names the song carries.** The Index at the end of the books gathers them on the very pages of this chapter: "Varda, the Kindler, the Queen of Stars 377, 378", with the note that the epithet is "title only found following her name"; "Everwhite, Mount see Oiolossë"; and "Calacirya [ravine of light]", which the *Silmarillion* calls the Pass of Light, "through which the radiance of the Blessed Realm streamed forth".
+
+**The word before the song.** Two chapters earlier, on the hill of Cerin Amroth, Aragorn says: "Arwen vanimelda, namárië!" The word is a greeting first, and a farewell after.
+
+**What the books leave open.** The song has no title in the books — it is called by its last line, and the Index does not list it among the songs. No author is named beyond the singer, no tune is given, and the English rendering is Frodo's, made "as well as he could", printed as his long-afterwards interpretation. The books record nothing of what the others of the Company understood, and never say whether the singing Frodo heard on his last night was this song.
+
+Every quotation checked word for word against `.tmp-books` — the Fellowship, the appendices and the *Silmarillion* — by a script over the corpus files, not by eye. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 266 places · 14 articles), typecheck.
