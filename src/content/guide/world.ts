@@ -165,7 +165,7 @@ const BASE_RELATIONS: [string, string, string, string?][] = [
   ["bilbo-baggins", "gandalf", "mentor"],
   ["gandalf", "cirdan", "ally", "Círdan gave him Narya, the Ring of fire"],
   ["gandalf", "gwaihir", "ally", "rescued from Orthanc and from Zirakzigil"],
-  ["gandalf", "shadowfax", "companion", "bore him and no other"],
+  ["gandalf", "shadowfax", "companion", "Gandalf's mount; no man could handle him"],
   ["gandalf", "radagast", "kin", "fellow Istari"],
   ["bilbo-baggins", "beorn", "ally"],
   ["treebeard", "quickbeam", "kin"], ["treebeard", "skinbark", "kin"], ["treebeard", "leaflock", "kin"],
