@@ -304,7 +304,7 @@ const BEASTS: Row[] = [
   ["Great Warg", "Warg-chieftain of the Misty Mountains", "Warg", "Misty Mountains", 72, 30, 74, 82, 58, 100, "The pack's chieftain; treed the whole company that night."],
   ["Fell Beast", "Fell Beast of the Nazgûl", "Fell beast", "Mordor", 78, 25, 82, 84, 68, 80, "Winged horror; beheaded by a shieldmaiden."],
   ["Roäc", "Roäc son of Carc", "Raven", "Erebor", 20, 60, 15, 80, 70, 150, "Last of the great ravens of Erebor; brought Thorin the news."],
-  ["Shadowfax", "", "Mearas", "Rohan", 62, 55, 25, 98, 75, 25, "Chief of the Mearas; bore only Gandalf, and never a saddle."],
+  ["Shadowfax", "", "Mearas", "Rohan", 62, 55, 25, 98, 75, 25, "Chief of the Mearas; no man mounted him until Gandalf, and he bore no saddle or bridle."],
   ["Bill the Pony", "Bill", "Pony", "Bree", 35, 10, 10, 60, 18, 5, "Bought swindled, fed wild at Moria's gate, walked home alone to Bree."],
 ];
 
