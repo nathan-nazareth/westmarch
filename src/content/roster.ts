@@ -133,7 +133,7 @@ const MEN_FIRST: Row[] = [
   ["Tuor", "", "Man", "House of Hador", 89, 85, 90, 84, 83, 35, "Warned Gondolin, wed Idril; alone of Men sailed West."],
   ["Huor", "", "Man", "House of Hador", 86, 78, 88, 84, 76, 26, "Fell covering the retreat at the Nirnaeth Arnoediad."],
   ["Barahir", "", "Man", "House of Bëor", 80, 80, 84, 78, 80, 50, "Saved Finrod's life and received a king's ring for it."],
-  ["Bëor", "the Old", "Man", "House of Bëor", 65, 75, 70, 60, 70, 93, "First Man to meet the Eldar; served Finrod to the end.", [95, "M"]],
+  ["Bëor", "the Old", "Man", "House of Bëor", 65, 75, 70, 60, 70, 90, "Led the first Men into Beleriand; served Finrod, and died at ninety of age."],
   ["Haleth", "", "Man", "the Haladin", 70, 82, 75, 76, 75, 45, "Held her people together through Nan Dungortheb; they took her name."],
   ["Morwen", "Elfsheen", "Man", "House of Hador", 55, 85, 55, 55, 65, 40, "Proud lady of Dor-lómin; Túrin's stern mother."],
   ["Aerin", "", "Man", "Dor-lómin", 35, 70, 25, 40, 30, 40, "Húrin's kinswoman, wedded to the Easterling Brodda; hid Morwen's bread from his own table."],

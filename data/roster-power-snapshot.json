@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-18T11:31:03.659Z",
+  "generated": "2026-11-18T15:09:26.948Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -533,12 +533,12 @@
         "agility": 60,
         "experience": 70
       },
-      "age": 93,
-      "maxAge": 95,
+      "age": 90,
+      "maxAge": 90,
       "vigor": "M",
       "rawScore": 68.3,
-      "ageMultiplier": 0.47,
-      "power": 32.2
+      "ageMultiplier": 0.45,
+      "power": 30.7
     },
     "beorn": {
       "name": "Beorn",
