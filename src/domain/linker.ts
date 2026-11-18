@@ -42,22 +42,32 @@ export const normalizePhrase = (s: string): string =>
 // The poison set, normalized once — members may be written with accents.
 const LINK_POISON_NORM = new Set([...LINK_POISON].map(normalizePhrase));
 
+/** True when a phrase is on the poison list — an epithet that must stay plain. */
+export const isPoisonedPhrase = (phrase: string): boolean =>
+  LINK_POISON_NORM.has(normalizePhrase(phrase));
+
 const escRe = (p: string) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export function makeLinker(entities: Entity[]): (text: string, selfSlug?: string) => string {
   // Longest phrases first so "Elrond Half-elven" beats "Elrond".
+  // The map is keyed in lower case and matched case-insensitively: the alias
+  // lists are written in lower case ("balrog", "denethor", "butterbur"), while
+  // the prose writes those names as the books write them ("Balrog",
+  // "Denethor", "Butterbur"). A case-sensitive map left every such name
+  // plain text — a cross-reference that never resolved.
   const map = new Map<string, Entity>();
   const register = (phrase: string, e: Entity) => {
     const p = phrase.trim();
     if (p.length < 3) return;
     if (LINK_POISON_NORM.has(normalizePhrase(p))) return;
-    if (!map.has(p)) map.set(p, e);
+    const key = p.toLowerCase();
+    if (!map.has(key)) map.set(key, e);
     // Text is HTML-escaped before matching, so a phrase with an apostrophe
     // ("Durin's Bane") can only link via its escaped form ("Durin&#39;s Bane").
     const escaped = p.replace(/'/g, "&#39;");
-    if (escaped !== p && !map.has(escaped)) map.set(escaped, e);
+    if (escaped !== p && !map.has(escaped.toLowerCase())) map.set(escaped.toLowerCase(), e);
     // Prose writes "the Shire", "the Anduin" — places named "The …" need the
-    // lowercase-initial variant too.
+    // lowercase-initial variant too (the lower-case key covers both).
     if (p.startsWith("The ")) {
       const lower = "the" + p.slice(3);
       if (!map.has(lower)) map.set(lower, e);
@@ -68,12 +78,12 @@ export function makeLinker(entities: Entity[]): (text: string, selfSlug?: string
   if (!phrases.length) return (t) => escapeHtml(t);
   // \p{L}/\p{N} boundaries (with the u flag) keep links whole-word across
   // accented names like Éowyn as well as plain ASCII.
-  const re = new RegExp("(?<![\\p{L}\\p{N}])(" + phrases.map(escRe).join("|") + ")(?![\\p{L}\\p{N}])", "gu");
+  const re = new RegExp("(?<![\\p{L}\\p{N}])(" + phrases.map(escRe).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
 
   return (text: string, selfSlug?: string) => {
     const seen = new Set<string>();
     return escapeHtml(text).replace(re, (m) => {
-      const e = map.get(m);
+      const e = map.get(m.toLowerCase());
       if (!e || e.slug === selfSlug || seen.has(e.slug)) return m;
       seen.add(e.slug);
       return `<a href="/guide/${e.kind}/${e.slug}">${m}</a>`;
