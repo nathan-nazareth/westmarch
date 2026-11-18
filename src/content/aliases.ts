@@ -144,7 +144,7 @@ const BASE_ALIASES: Record<string, string> = {
   "herumor": "herumor the black,black númenórean,lord of the harad",
   "beruthiel": "queen berúthiel,queen of cats,cat queen,berúthiel the cat queen",
   "aerin": "aerin of dor-lómin,kinswoman of húrin,wife of brodda",
-  "tar-miriel": "míriel,tar-miriel,ar-zimraphel,daughter of tar-palantir,last queen of númenor",
+  "tar-miriel": "míriel,tar-miriel,ar-zimraphel,daughter of tar-palantir,fourth queen of númenor",
   "erendis": "erendis of númenor,lady of the westlands,wife of tar-aldarion",
   "lothiriel": "lothíriel of dol amroth,daughter of imrahil,queen of rohan",
   "finduilas-of-dol-amroth": "finduilas of dol amroth,denethor's wife,mother of boromir and faramir",

@@ -157,7 +157,7 @@ const MEN_NUMENOR: Row[] = [
   ["Isildur", "", "Númenórean", "Númenor", 75, 84, 86, 76, 96, 232, "Cut the Ring from Sauron's hand; lost it, and his life, in the Anduin.", [500, "T"]],
   ["Anárion", "", "Númenórean", "Númenor", 86, 80, 92, 80, 86, 222, "Second son of Elendil; slain in the siege of Barad-dûr.", [500, "T"]],
   ["Tar-Ancalimë", "", "Númenórean", "Númenor", 60, 85, 70, 65, 80, 380, "First Ruling Queen; out-stubborned her father Aldarion.", [500, "T"]],
-  ["Tar-Míriel", "Ar-Zimraphel", "Númenórean", "Númenor", 28, 78, 15, 42, 25, 180, "The last Queen of Númenor; the wave took her on the steep ways of the Meneltarma.", [500, "T"]],
+  ["Tar-Míriel", "Ar-Zimraphel", "Númenórean", "Númenor", 28, 78, 15, 42, 25, 180, "The fourth Queen of Númenor, who never ruled; the wave took her as she strove to climb the Meneltarma.", [500, "T"]],
   ["Tar-Minastir", "", "Númenórean", "Númenor", 80, 80, 85, 75, 82, 300, "Sent the great fleet that broke Sauron's first rise.", [500, "T"]],
   ["Ar-Pharazôn", "the Golden", "Númenórean", "Númenor", 88, 70, 90, 78, 80, 201, "The Golden; sailed against Aman and drowned the world.", [500, "T"]],
   ["Tar-Aldarion", "the Mariner", "Númenórean", "Númenor", 80, 78, 84, 76, 78, 300, "The Mariner; built Númenor's fleets and felled her forests.", [500, "T"]],
