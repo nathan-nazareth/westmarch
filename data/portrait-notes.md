@@ -36,6 +36,10 @@ show until a picture of him in white is dropped in. A file named `Gandalf the Wh
 would resolve to him — it matches one of his aliases — and `Gandalf.png` would now
 resolve to nobody, which the test suite treats as a fault.
 
+The rename was made on 18 November 2026, and `data/images.json` was rebuilt with the
+canonical rule in the same hour (237 portraits mapped; the White is now the one of the
+pair who has no picture). The hour's work is written up in `data/ledger-log.md`.
+
 ### Melkor and Morgoth — one artwork, two pages
 
 `Melkor (Prime).jpg` and `Morgoth.jpg` are the same artwork, byte for byte: the dark
