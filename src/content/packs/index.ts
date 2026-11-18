@@ -1,7 +1,7 @@
 // ─── Night-shift packs — the merge point ──────────────────────────────────
-// Ten sessions fill in one file each (session-01.ts … session-10.ts); this
+// Each session fills in one file (session-01.ts … session-16.ts); this
 // module merges them into the collections the rest of the app reads. Because
-// every session owns a private file, ten parallel agents never collide.
+// every session owns a private file, parallel agents never collide.
 //
 // The merge is deliberately shallow and additive: later packs override
 // earlier ones for keyed collections, so a session may deepen an existing

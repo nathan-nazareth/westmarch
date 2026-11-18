@@ -1,4 +1,4 @@
-# Night Shift — Ten Parallel Sessions
+# Night Shift — Seventeen Parallel Sessions
 
 ## How to run
 
@@ -11,7 +11,7 @@ Open **http://localhost:3000/nightshift** — the board shows the live countdown
 and every session's progress. Each session writes its own status file, so the
 board is always current without any polling.
 
-Then paste **one prompt** from below into each of ten separate agent sessions.
+Then paste **one prompt** from below into each of seventeen separate agent sessions.
 Each session owns exactly one file. They cannot conflict.
 
 ## Rules every session follows (stated in each prompt)
@@ -448,6 +448,423 @@ Each session owns exactly one file. They cannot conflict.
 > **Verification, heartbeat, anti-patterns:** as session 01, with your files.
 > Your tools are your own verification — they must pass on the current state
 > before you declare them done.
+
+---
+
+## Prompt 11 — Dictionary growth
+
+> You are night-shift session 11 on the Westmarch project. Work for hours.
+>
+> **Your task:** Add more words of the books to the Dictionary. These are
+> Tolkien's own coinages — things, peoples, substances, languages, plants,
+> customs and sayings. Persons and places have their own pages; this is for
+> the rest of the vocabulary.
+>
+> **Your file:** `src/content/packs/session-11.ts`
+>
+> Fill in the `dictionary` field: `[word, gloss, origin, books]`. The gloss
+> should be 1–3 sentences of what the thing is in the books. Origin is the
+> language (Quenya, Sindarin, Westron, Rohirric, Khuzdul, Adûnaic, etc.) or
+> "" if it is not from a named tongue.
+>
+> Words worth adding (find more in the books):
+> Andúril, Anglachel, Angrist, Aranrúth, Béma, Carcharoth (check if a
+> character), Celebrimbor's rings, Cerin Amroth, Dúnedain, Elessar (the
+> stone), Elendilmir, Fëanorian lamps, Galvorn, Gondolin's swords, Guthwinë,
+> Hadhafang, Herugrim, Ithildin, Lembas, Lithe, Mallos, Mearas, Mellryn,
+> Miruvor, Narsil, Nerresta, Niphredil, Orcrist, Palantír, Phial of
+> Galadriel, Red Book of Westmarch, Ring of Barahir, Ring of Durin, Silmaril,
+> Sting, Teleporno, Thangorodrim's slag, Three Hunters, Voronwë's token,
+> Westmarch, Yule.
+>
+> **Canon rule:** Books only. The word must appear in The Hobbit, LOTR
+> (including Appendices), or The Silmarillion. Cite which book(s) it appears
+> in with the books tag: `"h"`, `"l"`, `"s"` or a comma-separated combination.
+>
+> **Verification, heartbeat, anti-patterns:** as session 01, with your files
+> (`session-11.ts`, `session-11.json`). Dictionary words don't need
+> guide:qa's place checks, but they do need the seed to pass.
+
+---
+
+## Prompt 12 — Reading-room articles
+
+> You are night-shift session 12 on the Westmarch project. Work for hours.
+>
+> **Your task:** Write new long-form articles for the guide's reading room.
+> These are the pieces that help a reader understand the whole — the wars,
+> the ages, the peoples, the themes.
+>
+> **Your file:** `src/content/packs/session-12.ts`
+>
+> Fill in the `articles` field: `{ slug, title, kicker, body }`. The body is
+> plain text with `**bold**` for emphasis and double newlines between
+> paragraphs. Names of characters and places are auto-linked by the guide —
+> write them normally and they become clickable.
+>
+> Articles worth writing (not exhaustive — add your own):
+> - "The War of the Jewels" — the long siege of Angband, the three great
+>   battles, and why it was lost
+> - "The Kinslayings" — Alqualondë, Doriath, the Havens: what the Noldor
+>   did to each other and what it cost
+> - "The Hidden Cities" — Gondolin and Nargothrond: two answers to the same
+>   question, and both wrong
+> - "The Children of Húrin" — the doom, the dragon, the black sword
+> - "Númenor: the Rise and Fall" — the gift refused
+> - "The Last Alliance" — the war that ended the Second Age
+> - "The Watchful Peace" — the thousand quiet years and what grew in them
+> - "The Istari" — the five wizards, their orders, and what became of each
+> - "The Eagles" — why they came, whose they were, and why they didn't just
+>   fly the Ring to Mordor
+> - "The Dead" — the oathbreakers, the barrow-wights, and what death means
+>   in Middle-earth
+> - "How to Read the Appendices" — a guide to the guide
+> - "The Languages" — a plain introduction to Quenya, Sindarin, and the rest
+> - "The Fall of Gondolin" — the betrayal, the escape, and the two lords who fell
+> - "The Tale of Beren and Lúthien" — the Silmaril quest, the wolf, the choice
+> - "The Nauglamír" — the necklace, the Dwarves' greed, the ruin of Doriath
+> - "The Akallabêth" — the drowning of Númenor and the changing of the world
+> - "The Palantíri" — the seven stones, their wielders, and what each saw
+>
+> **Canon rule:** Books only. Quote sparingly and only what the book says.
+> Where the book is silent, say so rather than invent.
+>
+> **Verification, heartbeat, anti-patterns:** as session 01, with your files.
+> Articles are checked by guide:qa for self-links and mid-word link breakage.
+
+---
+
+## Prompt 13 — Kinship & relations
+
+> You are night-shift session 13 on the Westmarch project. Work for hours.
+>
+> **Your task:** Add more book-attested bonds between fighters. The relations
+> table drives the guide's kinship sidebar and the arena's companion logic.
+>
+> **Your file:** `src/content/packs/session-13.ts`
+>
+> Fill in the `relations` field: `[viewer, other, relation, note?]`. Read as
+> "other is viewer's {relation}". Reverse relations are derived automatically
+> (father ↔ child, slayer ↔ slain-by, spouse ↔ spouse, servant ↔ master,
+> mentor ↔ student, companion ↔ companion).
+>
+> Relations worth adding (find more in the books):
+> - House of Finwë: Indis (spouse), Lalwen (daughter), Arafinwë (son)
+> - House of Fëanor: Nerdanel (spouse), the seven sons' wives where named
+> - House of Fingolfin: Anairë (spouse), Arakáno (son — Argon)
+> - House of Finarfin: Eärwen (spouse)
+> - House of Thingol: Melian (spouse), Lúthien (daughter)
+> - House of Hador: Gildor (son), Gundor (son), Haldir (son), Húrin (grandson)
+> - House of Bëor: Beren (great-grandson), Bregolas (son), Barahir (grandson)
+> - House of Haleth: Haldad (father), Haldar (brother), Haleth (daughter)
+> - Elrond's house: Celebrían (spouse), Elladan/Elrohir (sons), Arwen (daughter)
+> - Galadriel & Celeborn: Celebrían (daughter), Amroth (grandson)
+> - Thranduil's line: Oropher (father), Legolas (son)
+> - Durin's Folk: the line from Durin I to Thorin III
+> - Kings of Gondor: the line from Elendil to Aragorn
+> - Kings of Rohan: the line from Eorl to Éomer
+> - Stewards of Gondor: the line from Húrin to Denethor II
+> - Nazgûl: identities where the books hint (Khamûl the Easterling, etc.)
+> - Orc captains: their masters (Sauron, Saruman, the Witch-king)
+> - Mentor chains: Sauron → Celebrimbor, Melian → Thingol, Círdan → Gil-galad
+> - Companion bonds: Beren & Finrod, Túrin & Beleg, Frodo & Sam, Merry & Pippin
+>
+> **Canon rule:** Books only. Where the book says nothing, leave it out.
+> Every slug must resolve to a fighter in the roster (checked at seed).
+>
+> **Verification, heartbeat, anti-patterns:** as session 01, with your files
+> (`session-13.ts`, `session-13.json`). Seed will reject unresolved slugs.
+
+---
+
+## Prompt 14 — Groups & fellowships
+
+> You are night-shift session 14 on the Westmarch project. Work for hours.
+>
+> **Your task:** Add named bands of companions — the war-bands, households,
+> and fellowships the books name. These appear in the guide and drive the
+> arena's "companion" weighting.
+>
+> **Your file:** `src/content/packs/session-14.ts`
+>
+> Fill in the `groups` field: `{ name, members: string[] }`. Members are
+> roster slugs. Edges are symmetric — the order in the array doesn't matter.
+>
+> Groups worth adding (find more in the books):
+> - The Fellowship of the Ring (exists — check members)
+> - Thorin and Company (exists — check members)
+> - The Sons of Fëanor (all seven)
+> - The Host of Fingolfin (captains and lords)
+> - The Host of Finarfin
+> - The Guard of Gondolin (Ecthelion, Glorfindel, Rog, Duilin, Penlod, Galdor)
+> - The Guard of Nargothrond (Gwindor and his lords)
+> - The Outlaws of Dorthonion (Barahir, Beren, and the twelve)
+> - The Three Houses of the Edain (Bëor, Haleth, Hador/Marach)
+> - The White Council (Saruman, Gandalf, Galadriel, Elrond, Círdan, Radagast)
+> - The Nine Walkers (the Fellowship, by another name)
+> - The Four Hobbits of the Shire (Frodo, Sam, Merry, Pippin)
+> - The Three Hunters (Aragorn, Legolas, Gimli)
+> - The Guards of the Citadel (Beregond, Bergil, the companies)
+> - The Riders of the Mark (Théoden, Éomer, Éowyn, the Éored)
+> - The Grey Company (Halbarad, the Dúnedain, Elladan, Elrohir)
+> - The Captains of the West (Aragorn, Gandalf, Imrahil, Éomer)
+> - The Host of the Valar (the Powers who marched in the War of Wrath)
+> - The Host of the West (the Last Alliance army)
+> - The Númenórean Faithful (Elendil, Isildur, Anárion, their followers)
+> - The King's Men and the Faithful (the split in Númenor)
+> - The Muster of Rohan (the three marshals' Éoreds)
+> - The Orc-host of Morgoth (Gothmog, the Balrogs, the captains)
+> - The Orc-host of Sauron (the Nazgûl, the Mouth of Sauron, the captains)
+> - The Eagles of Manwë (Thorondor, Gwaihir, Landroval)
+> - The Ents of Fangorn (Treebeard, Quickbeam, Skinbark, Leaflock)
+> - The Dwarves of Khazad-dûm (Durin's line, Narvi, Celebrimbor's friends)
+> - The Dwarves of Erebor (Thorin's kin, Dáin's kin, the Iron Hills)
+> - The Dwarves of the Blue Mountains (Ered Luin lords)
+> - The Elves of Lindon (Círdan, Gil-galad, the mariners)
+> - The Elves of Rivendell (Elrond's household, the Gwaith-i-Mírdain remnant)
+> - The Elves of Lothlórien (Galadriel, Celeborn, Haldir, Rúmil, Orophin)
+> - The Elves of Mirkwood (Thranduil, Legolas, the captains)
+> - The Rangers of the North (Aragorn, Halbarad, the Dúnedain chieftains)
+> - The Wardens of Westmarch (Fastred, Elanor, the Fairbairns)
+>
+> **Canon rule:** Books only. Every member slug must exist in the roster.
+> A group with only one member is not a group.
+>
+> **Verification, heartbeat, anti-patterns:** as session 01, with your files
+> (`session-14.ts`, `session-14.json`). Seed will reject unresolved slugs.
+
+---
+
+## Prompt 15 — Search aliases & the women of Men
+
+> You are night-shift session 15 on the Westmarch project. Work for hours.
+>
+> **Your task:** Make every fighter findable and correctly labelled. Add
+> search aliases for characters known by other names, repair the aliases that
+> now point at the wrong fighter, and list the slugs of women of Men so their
+> pages read "Woman" instead of "Man".
+>
+> **Your file:** `src/content/packs/session-15.ts`
+>
+> Fill in:
+> - `aliases`: `{ slug: "comma, separated, alternatives" }` — extra search
+>   terms beyond the roster's built-in aliases.
+> - `females`: `["slug-a", "slug-b", ...]` — slugs of women of Men.
+>
+> **A pack alias REPLACES the base alias list for that slug** (the merge is
+> `Object.assign`), so you can repair a bad base alias by re-declaring the
+> slug with its full corrected list. Do not repeat the base list verbatim —
+> fix it.
+>
+> ### 1. Repair the colliding aliases
+>
+> These base aliases point at more than one fighter, so searching the phrase
+> returns the wrong one. Fix each by giving the slug a corrected alias list
+> that keeps the good terms and drops the ambiguous one:
+>
+> - "the old" → Beor, Gamling, Grimbeorn — keep only for the one the books
+>   actually style that way (Gamling is "the Old" in Rohan).
+> - "the fair" → Celegorm, Dior Eluchíl — Dior is "the Fair"; Celegorm is
+>   "the Fairest of the Noldor" and must not claim the bare phrase.
+> - "stone troll" and "wild wood troll" → Bert, Tom, William Huggins — three
+>   different trolls; give each its own distinguishing term.
+> - "tom" → Tom Bombadil and Tom the troll — Bombadil's is right; the troll's
+>   must not be.
+> - "the mariner" → Eärendil and Tar-Aldarion — Eärendil is the mariner of
+>   the books; Tar-Aldarion needs another term.
+> - "king of nargothrond" → Finrod and Orodreth — Finrod built it and is its
+>   first king; Orodreth is its last.
+> - "king of lórien" / "lord of lothlórien" → Amdir and Amroth / Celeborn —
+>   Amdir is the first king of Lórien; Amroth his son; Celeborn the prince
+>   who came.
+> - "the steadfast" → Voronwë and Húrin — Voronwë is "the Steadfast"; Húrin
+>   is not.
+> - "son of elendil" → Isildur and Anárion — give each his own epithet.
+> - "king of númenor" → Elros and Tar-Minastir — Elros is the first king;
+>   Tar-Minastir the mightier.
+> - "son of denethor" → Boromir and Faramir — Boromir the elder son.
+> - "steward of gondor" → Faramir and Denethor II — Denethor is the Steward;
+>   Faramir was a captain.
+> - "guard of the citadel" → Beregond and Pippin — Pippin served in the
+>   Citadel guard as a squire; give him his own term.
+> - "king under the mountain" → Thorin and Dáin — Thorin's alone.
+> - "lord of the iron hills" → Nain and Gror — Nain was king.
+> - "eldest" → Tom Bombadil and Treebeard — Treebeard is the eldest of the
+>   Ents; Bombadil's "Eldest" is a different sense but must not collide.
+> - "the black" → Ulfang the Black and Ancalagon — Ulfang's alone.
+> - "the enemy" / "bauglir" → Melkor (Prime) and Morgoth (Diminished) — these
+>   are two forms of one being; keep the shared names on one and give the
+>   other a distinct set.
+> - "blue wizard" → Alatar and Pallando — two of the Istari; separate them.
+>
+> ### 2. Fill the gaps
+>
+> These fighters have no extra alias at all — give each a few real
+> alternates: **Irmo, Vairë, Nessa, Eönwë, Arien, Tilion, Ossë, Uinen,
+> Ilmarë, Marach**.
+>
+> ### 3. Women of Men
+>
+> The `females` list tells the guide to print "Woman" for a woman of Men.
+>
+> **The trap:** the list is checked against the fighter's species. Only
+> `Man`, `Númenórean`, `Dúnedain` and `Drúedain` are accepted — a Half-elf,
+> Elf, Hobbit or Dwarf in this list **fails `guide:qa`**. Arwen, Lúthien,
+> Idril, Melian, Goldberry, Éowyn's kinswomen and every other female Elf or
+> Half-elf must NOT be listed; their pages already read "Half-elf", "Elf"
+> and so on, which is right.
+>
+> Already listed, leave them alone: haleth, morwen, nienor, eowyn, ioreth,
+> aerin, lothiriel, finduilas-of-dol-amroth, tar-ancalime, beruthiel.
+> Women of Men still missing from the roster are out of scope here — a
+> session adding a fighter adds her to her own pack.
+>
+> **Canon rule:** Books only. Aliases must be names or epithets the books
+> actually use.
+>
+> **Verification, heartbeat, anti-patterns:** as session 01, with your files
+> (`session-15.ts`, `session-15.json`). Seed will reject unknown slugs, and
+> `guide:qa` will reject a wrongly-filed woman — run both before you
+> declare a batch done.
+
+---
+
+## Prompt 16 — Lore checks growth
+
+> You are night-shift session 16 on the Westmarch project. Work for hours.
+>
+> **Your task:** Add new canonical outcomes the lore suite must keep green.
+> These are book-attested fights where the power order agrees with the book.
+>
+> **Your file:** `src/content/packs/session-16.ts`
+>
+> Fill in the `loreChecks` field: `[slug-a, slug-b, ">" | "~", "note"]`.
+> The third field is `>` if a beats b, `~` if they're peers (mutual respect,
+> no clear winner). The fourth is a short note citing the book.
+>
+> Pairings worth adding (find more in the books):
+> - ["fingolfin", "morgoth-diminished", ">", "Fingolfin wounded Morgoth seven times; Morgoth only won by crushing him (s)"]
+> - ["huan", "carcharoth", ">", "Huan slew Carcharoth but died of his wounds (s)"]
+> - ["turin", "glaurung", ">", "Túrin slew Glaurung at Cabed-en-Aras (s)"]
+> - ["ecthelion", "gothmog", "~", "Ecthelion and Gothmog slew each other at Gondolin's gates (s)"]
+> - ["glorfindel", "gothmog", "~", "Glorfindel and the Balrog fell together from the precipice (s)"]
+> - ["beren", "curufin", ">", "Beren wrestled Curufin and took his knife (s)"]
+> - ["earendil", "ancalagon", ">", "Eärendil with Thorondor cast down Ancalagon (s)"]
+> - ["elendil", "sauron", "~", "Elendil and Gil-galad overthrew Sauron but perished (s/l)"]
+> - ["gil-galad", "sauron", "~", "Gil-galad and Elendil overthrew Sauron but perished (s/l)"]
+> - ["gandalf", "gothmog", ">", "Gandalf slew Durin's Bane on the peak of Celebdil (l)"]
+> - ["eowyn", "witch-king", ">", "Éowyn (with Merry) slew the Witch-king at the Pelennor (l)"]
+> - ["samwise-gamgee", "shelob", ">", "Sam wounded Shelob with Sting and the Phial (l)"]
+> - ["bard-bowman", "smaug", ">", "Bard's Black Arrow slew Smaug (h)"]
+> - ["beorn", "bolg", ">", "Beorn in bear-form slew Bolg at the Battle of Five Armies (h)"]
+> - ["dain-ironfoot", "azog", ">", "Dáin slew Azog at Azanulbizar (h appendix / l appendix)"]
+> - ["boromir", "uruk-hai", "~", "Boromir slew many Uruk-hai before falling (l)"]
+> - ["faramir", "haradrim", ">", "Faramir's Rangers harried the Haradrim in Ithilien (l)"]
+> - ["imrahil", "southron", ">", "Imrahil rode down the Southron king at the Pelennor (l)"]
+> - ["theoden", "southron-king", ">", "Théoden slew the Southron chieftain (l)"]
+> - ["beregond", "citadel-guard", ">", "Beregond slew his former comrades to save Faramir (l)"]
+> - ["meriadoc-brandybuck", "witch-king", ">", "Merry's Barrow-blade broke the Witch-king's spell (l)"]
+> - ["peregrin-took", "troll", ">", "Pippin slew a troll at the Black Gate (l)"]
+> - ["treebeard", "saruman", "~", "Treebeard kept Saruman imprisoned in Orthanc (l)"]
+> - ["gollum", "frodo-baggins", "~", "Gollum bit the Ring from Frodo's hand at the Crack of Doom (l)"]
+> - ["huan", "sauron", ">", "Huan worsted Sauron in wolf-form at Tol-in-Gaurhoth (s)"]
+> - ["luthien", "morgoth-diminished", "~", "Lúthien cast Morgoth into sleep; Beren cut the Silmaril (s)"]
+> - ["beren", "morgoth-diminished", "~", "Beren cut a Silmaril from Morgoth's crown (s)"]
+> - ["finrod-felagund", "sauron", "~", "Finrod and Sauron dueled in songs of power; Finrod fell (s)"]
+> - ["maedhros", "fingon", "~", "Fingon rescued Maedhros from Thangorodrim (s)"]
+> - ["hurin", "morgoth-diminished", "~", "Húrin defied Morgoth to his face; was set in a stone chair (s)"]
+> - ["tuor", "maeglin", ">", "Tuor cast Maeglin from the walls of Gondolin (s)"]
+> - ["earendil", "morgoth-diminished", "~", "Eärendil's voyage broke Morgoth's power forever (s)"]
+>
+> **Important:** Only add a check if the arena's power order AGREES with the
+> book. If the book says A won but the arena scores B higher, add a
+> `canonDuels` note (session 08) instead — the note carries the nuance.
+> The 59 existing checks must stay green.
+>
+> **Canon rule:** Books only. Both slugs must already be in the roster.
+>
+> **Verification, heartbeat, anti-patterns:** as session 01, with your files
+> (`session-16.ts`, `session-16.json`). The lore suite (`bun run lore`) is your gate.
+
+---
+
+## Prompt 17 — Verse, songs & the almanac
+
+> You are night-shift session 17 on the Westmarch project. Work for hours.
+>
+> **Your task:** Fill out the Red Book's verse pages. The guide has a whole
+> `/guide/verse` section with tabs for Riddles, Duels, Places, Anthology,
+> **Poems** and **Almanac** — but the Poems tab holds a single song and the
+> Almanac a fortnight. The books are full of verse and dated reckoning: this
+> session fills those pages.
+>
+> **Your files (the only ones you may edit):**
+> `data/poems.md` and `data/almanac.md`
+>
+> ### Poems (`data/poems.md`)
+>
+> Each poem is one `##` section. Follow the shape of the existing entry
+> ("The Road Goes Ever On") exactly:
+> ```
+> ## <Title of the song>
+>
+> ### Source
+> Where it appears — book, chapter, and the exact occasions it is sung.
+>
+> ### Context
+> The scene it is sung in, and who sings it.
+>
+> ### <Its place in the story / What the books leave open>
+> What it does in the tale, and what the books do not say.
+> ```
+> Quote the verse itself in italics, one stanza per block, exactly as printed
+> in the books. Songs worth adding:
+> - "Far Over the Misty Mountains" (h, x3 — Bilbo, Thorin, Gandalf)
+> - "What do you do with a goblin?" (h — the three riddles in verse)
+> - "The Homecoming" (h — Bilbo's sea-song)
+> - "Errantry" (h, x2 — Bilbo's first and second)
+> - "The Misty Mountains" / "We have to have the mountain" (h)
+> - "The Tale of Tinúviel" (s — the Lay of Leinon)
+> - "The Fall of Gondolin" (s)
+> - "The Nameless Things" (l — in Rivendell)
+> - "A Elbereth Gilthoniel" / "The Star-light" (l)
+> - "The Last Ship" (l — the Grey Havens)
+> - "The Walking Song" (h)
+> - "The Shroud of the Dark Queen" (h — Lúthien's song)
+> - "The Ballad of the Battle of the Field" (h — Bard's song)
+> - any other song the books actually print
+>
+> ### Almanac (`data/almanac.md`)
+>
+> One `## YYYY Month Day` section per date, each holding one or more
+> **"On this day the almanac remembers …"** paragraphs — a dated deed of
+> Tolkienian history, each in the loremaster's voice, naming the year in the
+> First, Second or Third Age. Keep the existing voice: one paragraph per
+> event, the closing clause carrying the loremasters' judgement. Add the
+> missing days so the calendar runs as far ahead as the existing entries do,
+> and fill each day with the book's real chronology — the Tale of Years
+> (Appendix B) is your index for the dated events.
+>
+> **Canon rule:** Books only. Silmarillion, Hobbit, LOTR (incl. Appendices),
+> and the Letters. Every date comes from the books; where a date is
+> uncertain, say so ("about the year 1590") rather than inventing precision.
+> Do not use movies, games or wikis.
+>
+> **Verification (run after every batch of 2–3 entries):**
+> ```
+> bun run seed && bun run lore && bun run test && bun run guide:qa
+> ```
+> All four must be green. Then re-read your Markdown in a viewer: the verse
+> tab splits on `## ` headings and renders `### ` as sub-headings, so a
+> missing blank line will run two paragraphs together. **Keep the files LF**
+> — the parsers split on `\n\n`, and CRLF breaks them.
+>
+> **Heartbeat:** after every batch, update `data/nightshift/session-17.json`
+> in the same shape as session 01's.
+>
+> **Anti-patterns:** do not sleep, wait or poll; do not edit any file except
+> your two and your status JSON; do not push to git; do not stop when the
+> list above is exhausted — find more songs in the books.
 
 ---
 
