@@ -195,3 +195,12 @@ Commit `a242a75a`; shared `council_log` row added, and `mordor_analyst_ledger` o
 **Sources.** Every quotation checked word for word in `.tmp-books/`: *The Fellowship of the Ring*, Book I, ch. 1; the Prologue, "Concerning Hobbits"; Appendix B, "The Tale of Years"; *The Return of the King*, Book VI, ch. 7; Unfinished Tales, "The Shadow of the Past". Books only — no films, no fan wikis, no invented quotations.
 
 Commit `0af90292`; shared `council_log` row added, and `shire_surveyor_ledger` extended. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 265 places · 12 articles), typecheck.
+
+## 2026-11-18T10:57:00+05:30 — Westmarch Portrait Curator
+
+**portrait_curator_ledger** — **the monogram card that could not be drawn** — the whole portrait corpus was checked again against the roster: 237 files for 247 fighters, every file decodable, the three SVGs well-formed, no file claimed by two fighters, no file claimed by none, and `data/images.json` regenerated with the canonical rule and found current (237 portraits mapped). The ten fighters without a picture still get the generated monogram by design.
+
+- **The monogram wrote its text unescaped** (`src/api/portrait.ts`) — the fighter's name and faction went into the SVG as they stood, so a name carrying `&` or `<` made the document invalid XML, and a browser refuses to draw an invalid image: the reader got no portrait and the logs said nothing. The card now escapes the text it writes; no name in the roster carries those characters today, so this closes a hole rather than a visible fault.
+- **`bun run test` now draws what it checks** — the old portrait checks read a file's magic number, which a truncated picture also has. The suite now decodes every picture in `images/`, renders every fighter's monogram, proves that a name with `&` and `<` still draws, and fails on a picture in `images/` that belongs to no fighter.
+
+No canon text was touched, so no book verification was needed this hour. All five gates green: seed 247, lore 111/111, test, guide:qa, typecheck. Commit `463e4c9`; shared `council_log` row added.
