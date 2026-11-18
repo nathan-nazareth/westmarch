@@ -133,6 +133,10 @@ const winners = new Map<string, number>();
 const seenFault = new Set<string>();
 /** The pairings some canon oracle actually judges — the rest are unwitnessed. */
 const judgedPairs = new Set<string>();
+/** Fighters whose power changed after the tape was written — see below. */
+const drifted = new Map<string, Set<string>>();
+let staleDuels = 0;
+const stalePairs = new Set<string>();
 
 const fault = (kind: string, a: string, b: string, detail: string, at: string) => {
   const sig = `${kind}|${a}|${b}`;
@@ -146,6 +150,28 @@ for (const l of lines) {
   if (!A || !B) { fault("unknown-fighter", l.a, l.b, "slug not in roster", l.at); continue; }
   pairCounts.set(`${l.a}|${l.b}`, (pairCounts.get(`${l.a}|${l.b}`) ?? 0) + 1);
   winners.set(l.winner, (winners.get(l.winner) ?? 0) + 1);
+
+  // 0a. Roster drift: a verdict fought under a roster that has since changed
+  //     is stale, not wrong. The tape records the powers the engine gave at
+  //     the time; if a fighter's power no longer matches, the roster was
+  //     retuned after the duel, and every check below would be a false alarm.
+  const loserSlug = l.a === l.winner ? l.b : l.a;
+  const driftHere: string[] = [];
+  if (typeof l.winnerPower === "number" && Math.abs(l.winnerPower - FIGHTERS.get(l.winner)!.power) > 0.05) {
+    driftHere.push(`${l.winner} was taped at ${l.winnerPower} and now scores ${FIGHTERS.get(l.winner)!.power}`);
+  }
+  if (typeof l.loserPower === "number" && Math.abs(l.loserPower - FIGHTERS.get(loserSlug)!.power) > 0.05) {
+    driftHere.push(`${loserSlug} was taped at ${l.loserPower} and now scores ${FIGHTERS.get(loserSlug)!.power}`);
+  }
+  if (driftHere.length) {
+    staleDuels++;
+    stalePairs.add(`${l.a}|${l.b}`);
+    for (const d of driftHere) {
+      const slug = d.split(" ")[0];
+      drifted.set(slug, (drifted.get(slug) ?? new Set<string>()).add(d));
+    }
+    continue; // a stale verdict is judged by the roster it was fought under
+  }
 
   // 0. The engine must be reproducible: re-resolve the duel.
   const re = resolveFight({ ...A }, { ...B });
@@ -225,7 +251,16 @@ console.log(`  distinct pairings: ${pairCounts.size}   distinct winners: ${winne
 console.log(`  canon-judged: ${canonJudged}   derived-judged: ${derivedJudged}   book-judged: ${bookJudged}`);
 console.log(`  deliberate overrides (book vs arena, explained by a note): ${overrides}`);
 console.log(`  duels with a canon-duel note: ${noted}`);
-console.log(`  engine invariants checked on every verdict: reproducibility, order-independence, power arithmetic, explanation prose`);
+console.log(`  engine invariants checked on every verdict that was not stale: reproducibility, order-independence, power arithmetic, explanation prose`);
+// Roster drift: verdicts fought under a roster that has since been retuned.
+// They are stale, not wrong — the engine cannot be blamed for them, and they
+// must not be counted as faults or the council chases a ghost.
+if (staleDuels) {
+  console.log(`  stale verdicts (fought under a roster that has since changed): ${staleDuels} duels across ${stalePairs.size} pairings — not faults, but not checked either`);
+  for (const [slug, notes] of drifted) {
+    for (const n of notes) console.log(`    ⚠ ${n} — this fighter's power changed after the tape was written, so the verdict is stale; re-tape this pairing`);
+  }
+}
 // How much of the run was actually witnessed by a canon oracle. A pairing the
 // books never settle can only be checked for internal consistency, not for
 // agreement with Tolkien — the report must not overstate what was verified.
