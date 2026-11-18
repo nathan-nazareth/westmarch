@@ -37,10 +37,8 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
 
   // ⚔️ First Age: men & beasts ⚔️
   ["turin", "hurin", ">", "Túrin of greater stature than his father; the Bane of Glaurung"],
-  ["turin", "glaurung", ">", "Turambar slew the dragon and died of it"],
   ["huan", "carcharoth", ">", "The hound died winning his fated duel"],
   ["huan", "draugluin", ">", "First and greatest of the werewolves fell first"],
-  ["earendil", "ancalagon", ">", "Cast down the mightiest of dragons"],
 
   // ⚔️ Second Age ⚔️
   ["sauron", "gil-galad", ">", "The Elven-king died facing him (with Elendil)"],

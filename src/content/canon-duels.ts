@@ -26,7 +26,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
   "turin|glaurung": {
-    note: "Gurthang found the Worm's soft belly as the Worm lay in the ravine of Cabed-en-Aras - and Glaurung's dying eyes did more harm than all his fire.",
+    note: "Gurthang found the Worm's soft belly as the Worm lay in the ravine of Cabed-en-Aras - and Glaurung's dying eyes did more harm than all his fire. The chronicle scores the Worm stronger in a stand-up fight.",
     src: "s",
   },
   "fingolfin|morgoth-diminished": {
@@ -78,7 +78,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "ancalagon|earendil": {
-    note: "Mightiest of dragon-kind, he came out of Angband's storms at the War of Wrath. Eärendil came against him out of the West in his shining ship, and cast him down - and Thangorodrim broke beneath his fall.",
+    note: "Mightiest of dragon-kind, he came out of Angband's storms at the War of Wrath. Eärendil came against him out of the West in his shining ship, and cast him down - and Thangorodrim broke beneath his fall. The chronicle scores the Black the stronger in the duel.",
     src: "s",
   },
   "elendil|sauron": {

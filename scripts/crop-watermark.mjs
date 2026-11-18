@@ -5,7 +5,7 @@
 //
 // Usage:
 //   node scripts/crop-watermark.mjs --dry-run --corner bl --percent 8
-//   node scripts/crop-watermark.mjs --only "images/gandalf.png" --corner bl --percent 8
+//   node scripts/crop-watermark.mjs --only "images/Gandalf the Grey.png" --corner bl --percent 8
 //   node scripts/crop-watermark.mjs --all --corner bl --percent 8
 //
 //   --corner  bl | br | tl | tr    where the badge sits

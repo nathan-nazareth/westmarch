@@ -121,7 +121,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "turin|glaurung": {
     winner: "turin",
     how: "Gurthang found the Worm's soft belly as the Worm lay in the ravine of Cabed-en-Aras.",
-    src: "s", kind: "winner",
+    src: "s", kind: "override",
   },
   "azaghal|glaurung": {
     winner: "azaghal",
@@ -131,7 +131,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "ancalagon|earendil": {
     winner: "earendil",
     how: "Eärendil came against him out of the West in his shining ship, and cast him down - and Thangorodrim broke beneath his fall.",
-    src: "s", kind: "winner",
+    src: "s", kind: "override",
   },
   "beren|curufin": {
     winner: "beren",
