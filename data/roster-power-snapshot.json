@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-17T08:37:08.546Z",
+  "generated": "2026-11-18T05:22:54.539Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -1135,18 +1135,18 @@
       "species": "Half-elf",
       "faction": "Doriath",
       "stats": {
-        "strength": 98,
-        "mental": 100,
-        "weapon": 100,
-        "agility": 100,
-        "experience": 95
+        "strength": 89,
+        "mental": 90,
+        "weapon": 93,
+        "agility": 82,
+        "experience": 81
       },
       "age": 36,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 98.6,
+      "rawScore": 87.4,
       "ageMultiplier": 0.96,
-      "power": 94.3
+      "power": 83.6
     },
     "dori": {
       "name": "Dori",
@@ -1496,18 +1496,18 @@
       "species": "Man",
       "faction": "Rohan",
       "stats": {
-        "strength": 88,
-        "mental": 78,
-        "weapon": 90,
-        "agility": 86,
-        "experience": 80
+        "strength": 80,
+        "mental": 72,
+        "weapon": 82,
+        "agility": 80,
+        "experience": 72
       },
       "age": 30,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 84.7,
+      "rawScore": 77.4,
       "ageMultiplier": 0.99,
-      "power": 83.8
+      "power": 76.5
     },
     "eowyn": {
       "name": "Éowyn",
@@ -2452,12 +2452,12 @@
         "agility": 80,
         "experience": 80
       },
-      "age": 50,
+      "age": 66,
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 83.6,
-      "ageMultiplier": 0.85,
-      "power": 71.2
+      "ageMultiplier": 0.71,
+      "power": 59
     },
     "halbarad": {
       "name": "Halbarad",
