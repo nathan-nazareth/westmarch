@@ -3,16 +3,17 @@
 [![CI](https://github.com/nathan-nazareth/westmarch/actions/workflows/ci.yml/badge.svg)](https://github.com/nathan-nazareth/westmarch/actions/workflows/ci.yml)
 
 Enter two Middle-earth fighters, click **Resolve**, and see who prevails — a
-fair, deterministic verdict every time. 247 warriors (The Silmarillion, The
-Hobbit, the LOTR trilogy) live in a SQLite database with combat stats and
-species-aware aging.
+fair, deterministic verdict every time. Every warrior of the roster (The
+Silmarillion, The Hobbit, the LOTR trilogy) lives in a SQLite database with
+combat stats and species-aware aging. The roster's size is printed by
+`bun run seed`.
 
 ## Quick start
 
 Requires [Bun](https://bun.sh) (no other dependencies):
 
 ```bash
-bun run seed   # build the database from the 247-warrior roster (db/duels.db)
+bun run seed   # build the database from the roster (db/duels.db)
 bun start      # serve the app at http://localhost:3000
 ```
 
@@ -93,7 +94,7 @@ Matchups".
 `/guide` is an in-world reading room: a plain, correct guide to the people and
 places of the books, for newcomers and Tolkien experts alike.
 
-- **247 people and 265 places**, each with a safe description, an optional
+- **Every fighter and every place the books name**, each with a safe description, an optional
   ending behind the spoiler lamp (🕯️ off by default), and book tags showing
   where you meet them (The Hobbit / The Lord of the Rings / The Silmarillion).
 - **Related people are clickable** — descriptions auto-link every name, and
@@ -209,7 +210,8 @@ countdown and each session's progress. The runbook with the ten prompts is in
 - Ages are best canon estimates where the books give them and reasonable
   approximations elsewhere.
 - Run `bun run test` for the unit suite (matcher, combat, linker, place join,
-  canon-duel integrity) - `bun run lore` remains the canon contract (111 checks),
+  canon-duel integrity) - `bun run lore` remains the canon contract (the run
+  prints how many canonical outcomes it holds),
   and `bun run guide:qa` scans the guide content itself.
 - When the books record an actual duel between the two picks, the verdict
   quotes it - tagged with the book it comes from.

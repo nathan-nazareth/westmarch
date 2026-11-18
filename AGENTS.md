@@ -30,7 +30,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 ### Roster
 
-- **Data**: 247 rows of `[name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb, [maxAge, vigour]]` in `src/content/roster.ts`.
+- **Data**: one row per fighter - `[name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb, [maxAge, vigour]]` - in `src/content/roster.ts` (the count is printed by `bun run seed`).
 - **Two forms**: Melkor exists as `melkor-prime` (peak) and `morgoth-diminished` (late First Age); Ungoliant as `ungoliant-hungry` (bloated with the Two Trees' light) and `ungoliant-unlight` (her shadow-weaver form). Their standings are fixed by `valar_rankings.md`.
 - **Canon Duels**: `src/content/canon-duels.ts` — book-attested duel notes surfaced under arena verdicts (`canonNote(a, b)`, order-independent). Books only.
 - **Place Join**: `src/domain/places.ts` — faction ↔ place matching for place-page "In the arena" casts and character homeland links.
@@ -38,7 +38,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 ### Lore Regression Suite
 
-- **Suite**: 111 canonical outcomes in `src/content/lore-checks.ts` that must stay green; `src/tools/guide-qa.ts` scans every guide page, and `src/tools/test.ts` runs the unit tests.
+- **Suite**: the canonical outcomes in `src/content/lore-checks.ts` must stay green (the run prints how many it holds); `src/tools/guide-qa.ts` scans every guide page, and `src/tools/test.ts` runs the unit tests.
 - **Book outcomes**: `src/content/book-outcomes.ts` records who the books say won each fight the books settle, so the arena can be checked against Tolkien rather than against our own opinions.
 - **Pairing keys are order-independent**: every lookup (`bookOutcome()`, `canonNote()`) normalises "a|b" to sorted order, so the order a key is written in never matters. The unit tests assert every pairing resolves both ways round - a key that only resolves one way is one the oracle silently never checks.
 

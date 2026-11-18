@@ -25,3 +25,9 @@ data/arena-server.*
 data/duel-watchdog.status.json
 .vercel
 .tmp/
+
+# Scratch files: one-off scripts and stale backups that used to be tracked.
+# A stray .bak beside a guide file is a second source of truth waiting to happen.
+scripts/tmp-*
+scripts/_tmp-*
+*.bak
