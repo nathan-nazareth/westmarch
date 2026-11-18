@@ -1,7 +1,7 @@
 // ─── Night-shift packs — the merge point ──────────────────────────────────
-// Each session fills in one file (session-01.ts … session-16.ts); this
+// Ten sessions fill in one file each (session-01.ts … session-10.ts); this
 // module merges them into the collections the rest of the app reads. Because
-// every session owns a private file, parallel agents never collide.
+// every session owns a private file, ten parallel agents never collide.
 //
 // The merge is deliberately shallow and additive: later packs override
 // earlier ones for keyed collections, so a session may deepen an existing
@@ -24,8 +24,10 @@ import { pack as s13 } from "./session-13.js";
 import { pack as s14 } from "./session-14.js";
 import { pack as s15 } from "./session-15.js";
 import { pack as s16 } from "./session-16.js";
+import { pack as s18 } from "./session-18.js";
+import { pack as s19 } from "./session-19.js";
 
-export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16];
+export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19];
 
 const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>
   PACKS.flatMap((p) => pick(p) ?? []);

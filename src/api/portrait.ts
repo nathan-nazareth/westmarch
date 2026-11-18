@@ -6,7 +6,7 @@ import { kindOf } from "../domain/gender.js";
 export const SVG_PALETTES: Record<string, [string, string]> = {
   Vala: ["#2c1e4a", "#7c6bd9"], Maia: ["#2f2b14", "#d9c76b"], Spirit: ["#123a35", "#6bd9b3"],
   "Half-Maia": ["#3a1e33", "#d96bab"], Elf: ["#0f3a26", "#6bd996"], "Half-elf": ["#1c3a4a", "#6bcfd9"],
-  Dwarf: ["#3a2410", "#d9a06b"], Man: ["#3a2410", "#d9836b"], "Dúnedan": ["#2c2433", "#9a7bd9"],
+  Dwarf: ["#3a2410", "#d9a06b"], Man: ["#3a2410", "#d9836b"], "Dúnedain": ["#2c2433", "#9a7bd9"],
   "Númenórean": ["#24304a", "#6b9dd9"], Hobbit: ["#38300f", "#d9c46b"], Orc: ["#26301a", "#8fb34d"],
   Uruk: ["#1f2a12", "#7a9a3d"], Troll: ["#2b2b2b", "#8a8a5a"], Olog: ["#22261a", "#6b7a3d"],
   Dragon: ["#3d1206", "#e07b3a"], Spider: ["#1c1226", "#7a5a9a"], Wolf: ["#33302c", "#a89c8a"],

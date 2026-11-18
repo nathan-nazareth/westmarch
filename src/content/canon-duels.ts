@@ -205,6 +205,51 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Fellowship companions out of Rivendell, and never foes. Boromir was a great captain, and even the Witch-king feared him; Gimli Glóin's son was one of the Nine Walkers, and after the fall of Sauron he brought south a part of the Dwarf-folk of Erebor and became Lord of the Glittering Caves.",
     src: "l",
   },
+  // 🏰 The hour of the bracket — 18 November 2026 🏰
+  "ecthelion|turgon": {
+    note: "Turgon was the hidden King of Gondolin and Ecthelion of the Fountain his warden of the great gate; 'his captains Ecthelion and Glorfindel guarded the flanks to right and left'. Lord and captain, and both dead in the same sack — the books set no sword between them.",
+    src: "s",
+  },
+  "ecthelion|maedhros": {
+    note: "Maedhros's host came up from the east to the last battle of the First Age; Ecthelion had fallen a year before in the fountain of Gondolin, where he and Gothmog slew each other. Two battles, two years, and no meeting.",
+    src: "s",
+  },
+  "thingol|beleg": {
+    note: "Beleg Strongbow was chief of the marchwardens of King Thingol, and he it was who led Túrin to Menegroth; lord and captain, and never foes.",
+    src: "s",
+  },
+  "thingol|finrod-felagund": {
+    note: "Kinsmen and guests: 'Now on a time Finrod and Galadriel his sister were the guests of Thingol their kinsman in Doriath.' Finrod opened his heart to Thingol of his dream of Nargothrond, and no sword was drawn between them.",
+    src: "s",
+  },
+  "turin|tuor": {
+    note: "Cousins: 'the son of Húrin was Túrin the Bane of Glaurung; and the son of Huor was Tuor, father of Eärendil the Blessed.' The books never set them in arms.",
+    src: "s",
+  },
+  "turin|beren": {
+    note: "Beren son of Barahir won the love of Lúthien Thingol's daughter and returned from the Dead, and passed beyond the world; Túrin was born in the year that Beren came upon Lúthien, and was a child of eight at the Nirnaeth. They never met.",
+    src: "s",
+  },
+  "maedhros|thingol": {
+    note: "Maedhros and his brothers sent to Thingol to demand the Silmaril, and Celegorm and Curufin vowed to slay him; but Maedhros made no answer, and afterwards he repented of the Second Kinslaying and sought long in the woods of Doriath for the sons of Dior. Threat and answer, not steel.",
+    src: "s",
+  },
+  "thingol|turin": {
+    note: "Thingol received Túrin and took him even to his own fostering, in honour of Húrin the Steadfast; king and foster-son, and never foes.",
+    src: "s",
+  },
+  "maedhros|turin": {
+    note: "Maedhros fell in the east at the Nirnaeth Arnoediad; Túrin was then a child of eight years, born in the year Beren came upon Lúthien. The books never bring them together.",
+    src: "s",
+  },
+  "turin|beleg": {
+    note: "Beleg Cúthalion cut the fetters that bound Túrin, and the blade slipped: Túrin woke in a waking of rage and fear and slew Beleg thinking him a foe, and then stood over him in the lightning, knowing what he had done.",
+    src: "s",
+  },
+  "thingol|gothmog": {
+    note: "Gothmog died in the square of the King at Gondolin, where he and Ecthelion slew each other; Thingol was killed in the deep places of Menegroth by the craftsmen of Nogrod. They never met.",
+    src: "s",
+  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */

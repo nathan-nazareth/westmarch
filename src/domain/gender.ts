@@ -2,7 +2,7 @@
 // The roster records each fighter's race; the guide also prints that race as a
 // label. English marks one race-name for gender: the male of Men is a "man",
 // the female a "woman". Every other race-name (Elf, Dwarf, Hobbit) and every
-// people-name (Númenórean, Dúnedan, Drúedain) is unmarked in English, so it
+// people-name (Númenórean, Dúnedain, Drúedain) is unmarked in English, so it
 // stands for both sexes.
 //
 // So a woman of Men must not be labelled "Man". This module is the one place
@@ -37,7 +37,7 @@ const BASE_FEMALE_HUMANS: Record<string, true> = {
 export const HUMAN_SPECIES = new Set([
   "Man",
   "Númenórean",
-  "Dúnedan",
+  "Dúnedain",
   "Drúedain",
 ]);
 

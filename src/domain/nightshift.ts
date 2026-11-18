@@ -1,4 +1,4 @@
-// ─── Night-shift status — the board the sessions report to ─────────────
+// ─── Night-shift status — the board the ten sessions report to ─────────────
 // Each session writes its own small JSON file into data/nightshift/ and the
 // board reads them all. Nothing polls: the file mtimes are read once per
 // request and the browser ticks its own clock locally, so a running shift
