@@ -18,6 +18,15 @@ export const SVG_PALETTES: Record<string, [string, string]> = {
   Hound: ["#33261a", "#c9986b"],
 };
 
+/**
+ * Escape a name for XML text.
+ * The fighter's name and faction are written into the card as they stand, and
+ * a name carrying "&" or "<" would otherwise make the whole SVG invalid XML —
+ * which the browser refuses to draw, so the reader gets no portrait at all.
+ */
+const xmlEscape = (s: string): string =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 function hashCode(s: string): number {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
@@ -31,10 +40,12 @@ function hashCode(s: string): number {
 export function portraitSVG(c: { slug: string; name: string; species: string; faction: string }): string {
   const [dark, light] = SVG_PALETTES[c.species] ?? ["#222", "#999"];
   const hue = hashCode(c.slug) % 36 - 18; // slight per-character variation
-  const initials = c.name
+  const initials = xmlEscape(c.name
     .split(/[\s-]+/)
     .filter((w) => !["of", "the"].includes(w.toLowerCase()))
-    .map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+    .map((w) => w[0]).slice(0, 2).join("").toUpperCase());
+  const name = xmlEscape(c.name);
+  const faction = xmlEscape(c.faction);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -51,7 +62,7 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   <rect width="400" height="480" fill="url(#glow)"/>
   <circle cx="200" cy="210" r="105" fill="none" stroke="${light}" stroke-opacity="0.5" stroke-width="3"/>
   <text x="200" y="252" text-anchor="middle" font-family="Georgia, serif" font-size="120" fill="${light}" fill-opacity="0.9">${initials}</text>
-  <text x="200" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#f0e6d2">${c.name}</text>
-  <text x="200" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-style="italic" fill="${light}" fill-opacity="0.8">${kindOf(c.slug, c.species)} · ${c.faction}</text>
+  <text x="200" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#f0e6d2">${name}</text>
+  <text x="200" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-style="italic" fill="${light}" fill-opacity="0.8">${kindOf(c.slug, c.species)} · ${faction}</text>
 </svg>`;
 }

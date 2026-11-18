@@ -629,5 +629,67 @@ const drifted = (db.query("SELECT slug, name, aliases_norm FROM characters").all
 });
 ok(drifted.length === 0, `portraits: the manifest agrees with the live lookup (${drifted.map((c) => c.slug).join(", ") || "all agree"})`);
 
+// 12b. Every picture must draw, and every monogram must render.
+//
+// The check above reads a file's magic number, which a truncated picture also
+// has. A picture that cannot be decoded, or a monogram whose XML is broken,
+// is served all the same and shown as nothing — so both are drawn here.
+{
+  const { default: sharp } = await import("sharp");
+  const { portraitSVG } = await import("../api/portrait.js");
+
+  const undecodable: string[] = [];
+  for (const f of imageFiles) {
+    try {
+      const meta = await sharp(join(IMAGES_DIR, f)).metadata();
+      if (!meta.width || !meta.height) undecodable.push(f);
+    } catch {
+      undecodable.push(f);
+    }
+  }
+  ok(undecodable.length === 0,
+    `portraits: every picture decodes (${undecodable.length} faults)`
+    + (undecodable.length ? ` — ${undecodable.slice(0, 5).join(", ")}` : ""));
+
+  // The monogram is drawn for every fighter without a picture, so every
+  // fighter's card must render — a name carrying "&" or "<" would otherwise
+  // make the XML invalid and the portrait would never appear.
+  const roster = db.query("SELECT slug, name, species, faction, aliases_norm FROM characters").all() as any[];
+  const brokenCards: string[] = [];
+  for (const c of roster) {
+    try {
+      const meta = await sharp(Buffer.from(portraitSVG(c))).metadata();
+      if (!meta.width || !meta.height) brokenCards.push(c.slug);
+    } catch {
+      brokenCards.push(c.slug);
+    }
+  }
+  ok(brokenCards.length === 0,
+    `portraits: every monogram renders (${brokenCards.length} faults)`
+    + (brokenCards.length ? ` — ${brokenCards.slice(0, 5).join(", ")}` : ""));
+
+  // A name or a faction written with the characters that XML reserves must
+  // still make a card that draws.
+  const ampersand = portraitSVG({ slug: "test-amp", name: "Tom & Jerry <Old>", species: "Man", faction: "Gondor & Rhûn" });
+  let ampDraws = false;
+  try {
+    const meta = await sharp(Buffer.from(ampersand)).metadata();
+    ampDraws = !!meta.width && !!meta.height;
+  } catch { ampDraws = false; }
+  ok(ampDraws, "portraits: a monogram with & and < in its name still draws");
+
+  // A picture in images/ that belongs to no fighter is dead weight: the
+  // matcher never reaches it, so it is served to nobody.
+  const claimed = new Set<string>();
+  for (const c of roster) {
+    const file = matchPortraitFile(imageFiles, portraitKeys(c));
+    if (file) claimed.add(file);
+  }
+  const orphans = imageFiles.filter((f) => !claimed.has(f));
+  ok(orphans.length === 0,
+    `portraits: every picture belongs to a fighter (${orphans.length} orphans)`
+    + (orphans.length ? ` — ${orphans.slice(0, 5).join(", ")}` : ""));
+}
+
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
 if (fails > 0) process.exit(1);
