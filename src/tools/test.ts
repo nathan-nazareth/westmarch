@@ -6,7 +6,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { WEIGHTS, ageEffect, powerScore, rawScore, resolveFight } from "../domain/combat.js";
 import { scoreMatch } from "../domain/matcher.js";
 import { makeLinker } from "../domain/linker.js";
-import { CANON_DUELS, canonNote } from "../content/canon-duels.ts";
+import { BASE_CANON_DUELS, CANON_DUELS, canonNote } from "../content/canon-duels.ts";
+import { PACKS } from "../content/packs/index.ts";
 import { BOOK_OUTCOMES, bookOutcome } from "../content/book-outcomes.ts";
 import { LORE_CHECKS } from "../content/lore-checks.ts";
 import { placeJoin, topNotables, factionKey } from "../domain/places.js";
@@ -316,6 +317,68 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
   ok(staleOverrides.length === 0,
     `book-outcomes: every kind=override is a real contradiction (${staleOverrides.length} stale)`
     + (staleOverrides.length ? ` — ${staleOverrides.slice(0, 5).join("; ")}` : ""));
+
+  // 6c-8. A note that speaks of the order must name the fighter it means,
+  // and the arena must agree with it. The claim inside a note ("the
+  // chronicle scores the Worm stronger") is a claim about the arena's own
+  // order, and that order moves as the stats move — so it is written down
+  // in the `chronicle` field and held to the arena here. A note that
+  // claims an order without naming the fighter is a claim nothing can
+  // check; one that names the wrong fighter is a note that contradicts
+  // the arena under the reader's feet.
+  const unnamed: string[] = [];
+  const staleOrder: string[] = [];
+  for (const [key, duel] of Object.entries(CANON_DUELS)) {
+    const [a, b] = key.split("|");
+    if (!/chronicle|arena/i.test(duel.note)) {
+      if (duel.chronicle) unnamed.push(`${key}: names an order the note does not claim`);
+      continue;
+    }
+    if (!duel.chronicle) {
+      unnamed.push(`${key}: claims the order without naming the fighter`);
+      continue;
+    }
+    if (duel.chronicle !== a && duel.chronicle !== b) {
+      unnamed.push(`${key}: names ${duel.chronicle}, who is not in the pairing`);
+      continue;
+    }
+    const A = bySlug.get(a), B = bySlug.get(b);
+    if (!A || !B) continue;
+    const winner = resolveFight(fighter(A), fighter(B)).winner.slug;
+    if (winner !== duel.chronicle) {
+      staleOrder.push(`${key}: the note says the chronicle scores ${duel.chronicle} the stronger; the arena scores ${winner}`);
+    }
+  }
+  ok(unnamed.length === 0,
+    `canon-duels: every note that speaks of the order names the fighter it means (${unnamed.length} faults)`
+    + (unnamed.length ? ` — ${unnamed.slice(0, 5).join("; ")}` : ""));
+  ok(staleOrder.length === 0,
+    `canon-duels: every note that speaks of the order agrees with the arena (${staleOrder.length} stale)`
+    + (staleOrder.length ? ` — ${staleOrder.slice(0, 5).join("; ")}` : ""));
+
+  // 6c-9. A pairing key may be claimed once. The merge that joins the
+  // night-shift packs is keyed, so a pack that claims a key the curated
+  // file already holds replaces that note wholesale — the earlier text is
+  // lost with no trace, and nobody can find it again. One key, one note.
+  const claimedTwice: string[] = [];
+  const packClaim: Map<string, string[]> = new Map();
+  for (const p of PACKS) {
+    for (const k of Object.keys(p.canonDuels ?? {})) {
+      const n = k.split("|").sort().join("|");
+      packClaim.set(n, [...(packClaim.get(n) ?? []), p.id]);
+    }
+  }
+  for (const key of Object.keys(BASE_CANON_DUELS)) {
+    const n = key.split("|").sort().join("|");
+    const packers = packClaim.get(n);
+    if (packers) claimedTwice.push(`${n}: claimed by the curated file and by ${packers.join(", ")}`);
+  }
+  for (const [n, ids] of packClaim) {
+    if (ids.length > 1) claimedTwice.push(`${n}: claimed by ${ids.join(", ")}`);
+  }
+  ok(claimedTwice.length === 0,
+    `canon-duels: no pairing key is claimed twice (${claimedTwice.length} faults)`
+    + (claimedTwice.length ? ` — ${claimedTwice.slice(0, 5).join("; ")}` : ""));
 }
 
 // 6d. Place alias integrity — one phrase, one place.

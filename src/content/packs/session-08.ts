@@ -14,6 +14,9 @@ export const pack: Pack = {
     "frodo-baggins|gollum": {
       note: "At the Crack of Doom Gollum bit Frodo's finger and took the Ring; then he fell into the Fire with it. The arena gives Frodo the edge, but the book records the Ring taken by teeth, not a clean victory.",
       src: "l",
+      // The arena's own order for this pairing, written down so the unit
+      // tests can hold the note to it when the stats move.
+      chronicle: "frodo-baggins",
     },
   },
 };

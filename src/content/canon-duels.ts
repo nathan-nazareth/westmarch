@@ -6,9 +6,16 @@
 
 import { PACK_CANON_DUELS } from "./packs/index.js";
 
-export interface CanonDuel { note: string; src: "h" | "l" | "s" }
+export interface CanonDuel {
+  note: string;
+  src: "h" | "l" | "s";
+  /** The fighter the chronicle scores the stronger, where the note says so.
+   *  The arena's order moves as the stats move, so the claim is written down
+   *  in machine-readable form and the unit tests hold it to the arena. */
+  chronicle?: string;
+}
 
-const BASE_CANON_DUELS: Record<string, CanonDuel> = {
+export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "gandalf|durins-bane": {
     note: "Gandalf broke the Bridge of Khazad-dûm, and the Balrog's whip dragged him down with it. On the peak of Zirakzigil he threw the Balrog down in its ruin - then died of the winning, and came back.",
     src: "l",
@@ -16,10 +23,12 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "gandalf-the-grey|durins-bane": {
     note: "The Grey broke the Bridge of Khazad-dûm and the Balrog's whip dragged him down with it. On the peak of Zirakzigil he threw the Balrog down in its ruin — and died of the winning. The chronicle scores the Grey the stronger - by a hair - and the Grey slew it.",
     src: "l",
+    chronicle: "gandalf-the-grey",
   },
   "eowyn|witch-king-of-angmar": {
     note: "At the Pelennor she was no man, and Merry's barrow-blade had already broken the spell that knit the Captain's unseen sinews to his will. The chronicle scores him the stronger - and agrees she did not do it alone.",
     src: "l",
+    chronicle: "witch-king-of-angmar",
   },
   "gandalf|witch-king-of-angmar": {
     note: "They faced each other across the broken gate of Minas Tirith as the cock crowed and the horns of Rohan came - the duel the book never finishes.",
@@ -28,6 +37,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "turin|glaurung": {
     note: "Gurthang found the Worm's soft belly as the Worm lay in the ravine of Cabed-en-Aras - and Glaurung's dying eyes did more harm than all his fire. The chronicle scores the Worm stronger in a stand-up fight.",
     src: "s",
+    chronicle: "glaurung",
   },
   "fingolfin|morgoth-diminished": {
     note: "Seven wounds Fingolfin gave him before Grond the Hammer of the Underworld came down at the last. Morgoth limped from that duel ever after, and Thorondor scarred his face rescuing the body.",
@@ -36,6 +46,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "feanor|gothmog": {
     note: "At Eithel Sirion he fought alone against a host of Balrogs until Gothmog, their captain, smote him down. The chronicle scores him the mightiest of the Noldor - but no one stands alone against a host.",
     src: "s",
+    chronicle: "feanor",
   },
   "fingon|gothmog": {
     note: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames - and the High King of the Noldor fell there.",
@@ -50,15 +61,16 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "carcharoth|huan": {
-    note: "The Red Maw had a Silmaril burning in his belly and madness driving him on. Huan met him at the gates of Angband, and both died of that fight - as the Valar had long decreed.",
+    note: "The Red Maw had a Silmaril burning in his belly and madness driving him into the woods of Doriath. Huan met him in the forest of Esgalduin and slew him there; but the doom long spoken for the hound was fulfilled, and he was wounded mortally, and the venom of Morgoth entered into him.",
     src: "s",
   },
   "huan|sauron": {
-    note: "Sauron came out himself in the greatest wolf-shape, and Huan held him by the throat until he yielded the tower itself. The chronicle scores the Maia's might; the book records the hound's grip.",
+    note: "Sauron took upon himself the form of a werewolf and made himself the mightiest that had yet walked the world; Huan sprang at him, and it was Lúthien's demand that made the Dark Lord yield the mastery of his tower, and Huan released him. The chronicle scores the Maia's might; the book records the hound's grip.",
     src: "s",
+    chronicle: "sauron",
   },
   "luthien|sauron": {
-    note: "Wolves went out to take her, one after another, and did not come back. When Sauron himself took shape to meet them, he met Huan's grip; the pits opened, and Beren came out of them.",
+    note: "Wolves went out to take her, one after another, and did not come back. When Sauron himself took shape to meet them, he met Huan's grip; the gates were thrown down and the pits laid bare, but Beren came not out of them - Lúthien found him mourning by Felagund, and her song loosed his bonds.",
     src: "s",
   },
   "luthien|morgoth-diminished": {
@@ -80,10 +92,12 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "ancalagon|earendil": {
     note: "Mightiest of dragon-kind, he came out of Angband's storms at the War of Wrath. Eärendil came against him out of the West in his shining ship, and cast him down - and Thangorodrim broke beneath his fall. The chronicle scores the Black the stronger in the duel.",
     src: "s",
+    chronicle: "ancalagon",
   },
   "elendil|sauron": {
     note: "With Gil-galad he overthrew Sauron on the slopes of Orodruin - and died of the winning. The chronicle scores the Dark Lord the stronger alone; it took two kings to bring him down.",
     src: "l",
+    chronicle: "sauron",
   },
   "gil-galad|sauron": {
     note: "The last High King of the Eldar helped overthrow the Dark Lord - and died of it, burned by the very heat of Sauron's hand, spear Aeglos in his fist to the last.",
@@ -117,13 +131,13 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Murder on the bank of the Anduin: Déagol found the Ring in the silt, and Sméagol wanted it. That was the beginning of all of it.",
     src: "l",
   },
-  "frodo-baggins|gollum": {
-    note: "At the Crack of Doom the Ring was taken by teeth, not by choice: Gollum won the finger and lost his footing, and went into the Fire with his Precious.",
-    src: "l",
-  },
+  // The note for frodo-baggins|gollum is held by the night-shift pack
+  // (session-08), which claims that key; it is kept here no more, so the
+  // merge cannot drop one of the two notes silently.
   "gimli|legolas": {
     note: "Helm's Deep, the running count: forty-two to forty-one - Gimli's forty-two, and Legolas said \"You have passed my score by one.\" The chronicle gives the elf the edge by a hair; the dwarf keeps the argument.",
     src: "l",
+    chronicle: "legolas",
   },
   "mountain-troll-of-gorgoroth|peregrin-took": {
     note: "The last stroke of a halfling at the Black Gate: Pippin's sword found the great troll-chief, and the troll fell on him. But the tale was not done with him yet.",
@@ -139,8 +153,9 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
 
   "theoden|witch-king-of-angmar": {
-    note: "Théoden king of the Mark rode forth to meet the Lord of the Nazgûl at the Pelennor fields. He fell from his horse Snowmane as the Witch-king's fell beast struck, but his charge drew the Witch-king's attention, allowing Éowyn to strike the fatal blow. The chronicle scores the Witch-king the stronger in the stand-up fight, and admits the King's deed was not done alone.",
+    note: "Théoden king of the Mark rode forth to meet the Lord of the Nazgûl at the Pelennor fields. A black dart pierced Snowmane and the king fell beneath him, and the fell beast struck him down. Then Éowyn, who stood over her lord as Dernhelm, drew the Black Captain's eye, and Merry's sword stabbed him behind the knee while Éowyn gave the last stroke. The chronicle scores the Witch-king the stronger in the stand-up fight, and admits the King's deed was not done alone.",
     src: "l",
+    chronicle: "witch-king-of-angmar",
   },
 
   // 🆕 New verified duels this hour (different from prior runs) 🆕
@@ -149,7 +164,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "h",
   },
   "beren|carcharoth": {
-    note: "The Red Maw bit off Beren's hand at the wrist with the Silmaril in it; then Huan and Beren slew the wolf together, but the hound and the wolf took one another's lives — Beren died of the wound.",
+    note: "The Red Maw bit off Beren's hand at the wrist at the Gate of Angband, and the Silmaril seared him; raving, the wolf drove into Doriath and felled Beren at the breast. Huan slew the wolf in the forest of Esgalduin and died of the venom it gave him; Beren died of the venom on its fangs.",
     src: "s",
   },
   "thorondor|morgoth-diminished": {
@@ -163,6 +178,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "morgoth-diminished|ungoliant-hungry": {
     note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores Morgoth the stronger in the duel, and the book gives Morgoth the Silmarils in the end.",
     src: "s",
+    chronicle: "morgoth-diminished",
   },
   "celegorm|dior-eluchil": {
     note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. (Vigour corrected — Dior is mortal, not a near-immortal Elven youth.)",
