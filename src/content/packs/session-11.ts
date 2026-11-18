@@ -17,6 +17,6 @@ export const pack: Pack = {
     "nulukkizdin": "The old cities of the Blue Mountains were ruined at the breaking of Thangorodrim, and their people and much lore and craft passed east into Khazâd-dûm, the Dwarrowdelf, which was enriched by them. Azaghâl, Lord of Belegost, fell in the fifth battle, driving his knife into Glaurung's belly as the dragon struck him down; the Dwarves bore their lord away singing a dirge, and none dared stay them. Their grudge against Thingol's realm was not yet spent: they crossed the Aros and sacked Menegroth, taking the Silmaril and the Necklace of the Dwarves, and were broken on the banks of the Ascar, where Beren slew the Lord of Nogrod and took the Nauglamír — whose treasure, cursed by a dying man, broke Doriath at last. Those who escaped were driven into the shadowy woods of Ered Luin, and never climbed the high passes to their homes again. Mîm, the last of his people, claimed the halls as his forefathers' work; Húrin slew him at the doors of Nargothrond and carried the Necklace back to Thingol. The road that ran beneath Mount Dolmed to the Ford of Stones lies under the sea with all Beleriand.",
   },
   placeAliases: {
-    "nulukkizdin": ["Belegost", "Gabilgathol"],
+    "nulukkizdin": ["Gabilgathol"],
   },
 };

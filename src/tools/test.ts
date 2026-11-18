@@ -14,6 +14,7 @@ import { buildGlossary, searchGlossary, firstLine } from "../domain/glossary.js"
 import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
 import { portraitKeys, matchPortraitFile } from "../portrait.js";
+import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -291,6 +292,63 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
   ok(ambiguousImages.length === 0,
     `portraits: no image file matches two fighters (${ambiguousImages.length} faults)`
     + (ambiguousImages.length ? ` — ${ambiguousImages.slice(0, 5).join("; ")}` : ""));
+}
+
+// 6d. Place alias integrity — one phrase, one place.
+//
+// A place is found by its name and by its curated alias list, and the linker
+// keeps the FIRST phrase it registered: a phrase two places share, or an
+// alias that is another place's whole name, sends the reader to whichever
+// page was seeded first, not to the one the books mean. A place name that
+// carries a qualifier ("Harlond (Minas Tirith)") is a different place from
+// the bare name, so the qualifier is not a name in this sense.
+{
+  const placeRows = db.query("SELECT slug, name FROM places").all() as { slug: string; name: string }[];
+  const nameBySlug = new Map(placeRows.map((p) => [p.slug, p.name]));
+  const fold = (s: string) =>
+    s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const faults: string[] = [];
+
+  // 6d-1. No phrase may be claimed by two places.
+  const claim = new Map<string, Set<string>>();
+  for (const [slug, list] of Object.entries(PLACE_LINK_ALIASES)) {
+    for (const a of list) {
+      const k = fold(a);
+      if (!claim.has(k)) claim.set(k, new Set());
+      claim.get(k)!.add(slug);
+    }
+  }
+  for (const [k, slugs] of claim) {
+    if (slugs.size > 1) faults.push(`"${k}" is claimed by ${[...slugs].join(", ")}`);
+  }
+
+  // 6d-2. An alias may not be another place's name.
+  for (const [slug, list] of Object.entries(PLACE_LINK_ALIASES)) {
+    for (const a of list) {
+      const k = fold(a);
+      for (const [other, name] of nameBySlug) {
+        if (other !== slug && fold(name) === k) faults.push(`${slug}: "${a}" is ${other}'s name`);
+      }
+    }
+  }
+
+  // 6d-3. An alias may not repeat its own place's name, and two aliases of
+  // one place may not fold to the same phrase — that is one name written
+  // twice. (An alias that differs only in accents is kept: the linker
+  // matches phrases as they are written, so both spellings can earn a link.)
+  for (const [slug, list] of Object.entries(PLACE_LINK_ALIASES)) {
+    const own = nameBySlug.get(slug);
+    const seen = new Map<string, string>();
+    for (const a of list) {
+      if (own && a === own) faults.push(`${slug}: "${a}" repeats its own name`);
+      const k = fold(a);
+      if (seen.has(k)) faults.push(`${slug}: "${seen.get(k)}" and "${a}" are one phrase`);
+      else seen.set(k, a);
+    }
+  }
+  ok(faults.length === 0,
+    `place aliases: every phrase names one place (${faults.length} faults)`
+    + (faults.length ? ` — ${faults.slice(0, 5).join("; ")}` : ""));
 }
 
 // 7. Place join

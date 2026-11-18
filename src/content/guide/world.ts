@@ -297,7 +297,7 @@ const BASE_PLACE_LINK_ALIASES: Record<string, string[]> = {
   "khazad-dum": ["Moria", "Khazad-dûm"],
   "erebor": ["the Lonely Mountain"],
   "rivendell": ["Imladris"],
-  "grey-havens": ["Mithlond"],
+  "grey-havens": ["Grey Havens"],
   "minas-tirith": ["the White City"],
   "minas-morgul": ["Minas Ithil"],
   "barad-dur": ["the Dark Tower"],
@@ -309,7 +309,7 @@ const BASE_PLACE_LINK_ALIASES: Record<string, string[]> = {
   "lothlorien": ["the Golden Wood"],
   "anduin": ["the Great River"],
   "khand": ["Variag Lands", "Land of the Variags", "Khand Plains"],
-  "forodwaith": ["Northern Waste", "Forodwaith", "Land of the Forodwaith"],
+  "forodwaith": ["Northern Waste", "Land of the Forodwaith"],
 };
 
 // ─── Articles ──

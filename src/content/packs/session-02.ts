@@ -56,7 +56,7 @@ export const pack: Pack = {
   },
   placeAliases: {
     "andustar": [],
-    "andunie": ["Andúnië", "Haven of the West"],
+    "andunie": ["Haven of the West"],
     "armenelos": ["Armenelos the Golden"],
     "eldalonde": ["Eldalondë the Green"],
     "emerie": [],
