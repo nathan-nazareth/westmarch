@@ -259,3 +259,15 @@ Every commit hash was checked against git history and every subject slug against
 **Also.** `audit_logger_ledger`, this agent's own ledger, was named by the ledger-logging skill but had never been created in the shared database. It now exists, with this hour's row in it.
 
 No stat, guide page, lore check or book outcome was touched this hour, so nothing in the Red Book moved. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 265 places · 12 articles), typecheck.
+
+## 2026-11-18T10:37:00+05:30 — Westmarch duel statistician
+
+**duel_statistician_ledger** — **the tape that was fought under two rosters** — one hour of the arena's own numbers: 6,001 random duels, the canon sweep's 276 more, and one finding the audit could not see.
+
+**The finding.** The first audit of the tape reported 121 faults (45 power mismatches, 45 prose mismatches, 31 engine drifts), and every one was a phantom. The tape was written between 10:40 and 10:44; at 10:44 another hand retuned Eorl's row in the roster — his age from thirty to sixty, his effective power from ⚡83.8 to ⚡64.6 — and the audit, which re-resolves every verdict against the roster as it stands now, could only see that the tape and the roster disagreed. It called that `engine-drift`, as if the engine had changed its mind between two minutes. The count is exact: 46 duels across 45 pairings, one fighter, 121 false alarms.
+
+**The fix.** A tape records the powers the engine gave at the time, so the audit now compares each taped power with the roster's present power before it judges anything. Where they differ, the verdict is stale rather than wrong: it is reported by name — fighter, taped power, present power, and a word to re-tape it — and left unchecked, because a verdict fought under another roster cannot be judged against this one. The same tape now audits clean and says what it did not check.
+
+**What the tape held besides.** The margin of victory: 74.5% of duels decided by six points or more, 11.9% by three to five, 9.1% by one to two, 4.3% by under a point, and 15 duels an exact tie in power, each settled by the engine's tie-break — raw talent, then muscle, then the alphabet. Damrod and Mablung of Ithilien are equal in every measured thing and the arena names Damrod the winner because his name comes first; Voronwë and Nimrodel are separated by a hundredth of a point of raw talent. The power curve is compressed: 247 fighters from ⚡19.3 to ⚡97.4, quartiles 58.8 / 70.9 / 80.4, and 82 fighters — a third of the roster — sharing an effective power with someone else, Glorfindel, Thingol, Gil-galad and Húrin all at ⚡84.8, Lúthien, Legolas and Boromir all at ⚡74.4.
+
+The account is in `data/arena-statistics.md`, the statistician's own notebook. No canon text was touched, so no book verification was needed. All five gates green: seed 247, lore 111/111, test, guide:qa, typecheck.
