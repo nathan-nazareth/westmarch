@@ -9,7 +9,7 @@
 // Run: `bun run guide:qa`
 import { Database } from "bun:sqlite";
 import { join } from "node:path";
-import { makeLinker, normalizePhrase } from "../domain/linker.js";
+import { makeLinker, normalizePhrase, isPoisonedPhrase } from "../domain/linker.js";
 import { PLACE_LINK_ALIASES, PLACE_REGIONS } from "../content/guide/world.js";
 import { ROSTER } from "../content/roster.js";
 import { slugify } from "../domain/species.js";
@@ -156,6 +156,28 @@ for (const [input, self, want, label] of UNIT) {
     if (/<a href=/i.test(html)) fail(`linker unit: ${label} → ${html}`);
   } else if (!want.test(html)) {
     fail(`linker unit: ${label} → ${html}`);
+  }
+}
+
+// Every alias the guide knows must link in the books' own capitalisation.
+// The alias lists are written in lower case ("balrog", "denethor",
+// "butterbur"), while the prose writes those names as the books write them
+// ("Balrog", "Denethor", "Butterbur") — a case-sensitive linker left every
+// such name plain text, a cross-reference that never resolved. Epithets on the
+// poison list are meant to stay plain, so they are not asked to link.
+{
+  const faults: string[] = [];
+  for (const c of chars) {
+    for (const a of String(c.aliases || "").split(",")) {
+      const t = a.trim();
+      if (t.length < 6 || !/^[a-z]/.test(t)) continue;
+      if (isPoisonedPhrase(t)) continue;
+      const cap = t[0].toUpperCase() + t.slice(1);
+      if (!linkify(cap).includes(`href="/guide/character/${c.slug}"`)) faults.push(`${c.slug}: "${cap}"`);
+    }
+  }
+  if (faults.length) {
+    fail(`linker: ${faults.length} aliases do not link when the books capitalise them — ${faults.slice(0, 5).join("; ")}`);
   }
 }
 
