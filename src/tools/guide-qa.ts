@@ -55,7 +55,10 @@ const scan = (kind: string, slug: string, field: string, text: string) => {
 };
 
 console.log("── Guide QA ──");
-const chars = db.query("SELECT slug, name, guide_desc, guide_deep, books FROM characters").all() as any[];
+// The alias list is read here as well: the check further down asks that every
+// alias link to its own fighter, and without the column that check had
+// nothing to look at — it never ran.
+const chars = db.query("SELECT slug, name, aliases, guide_desc, guide_deep, books FROM characters").all() as any[];
 if (chars.length !== ROSTER.length) fail(`characters in DB (${chars.length}) != roster (${ROSTER.length})`);
 for (const c of chars) {
   scan("character", c.slug, "desc", c.guide_desc || c.blurb);

@@ -34,6 +34,17 @@ const LINK_POISON = new Set([
   "dark lord", "high king", "dead king", "king of dale", "lord of dale",
   "king bard", "king dain", "king helm", "ship king", "bear man", "wild man",
   "stone troll", "great eagle", "lorien", // "Lórien" the Vala vs the wood
+  // Titles more than one man bore. The linker can give a phrase to only one
+  // owner, and it gives it to whichever fighter was registered first — so
+  // "Steward of Gondor" landed on Faramir and Denethor II's own page linked
+  // to the wrong man, "King under the Mountain" landed on Thorin when it was
+  // Dáin or Thrór who held it, and "Blue Wizard" landed on Alatar from
+  // Pallando's page. A title that two men held identifies neither of them:
+  // these stay plain, and the search still finds both holders by it.
+  "blue wizard", "guard of the citadel", "king of nargothrond",
+  "king of numenor", "king of lorien", "king under the mountain",
+  "lord of lothlorien", "lord of the iron hills", "ranger of the north",
+  "son of denethor", "son of elendil", "steward of gondor", "wild wood troll",
 ]);
 
 export const normalizePhrase = (s: string): string =>

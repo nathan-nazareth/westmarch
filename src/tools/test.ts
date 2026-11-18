@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { readdirSync, readFileSync } from "node:fs";
 import { WEIGHTS, ageEffect, powerScore, rawScore, resolveFight } from "../domain/combat.js";
 import { scoreMatch } from "../domain/matcher.js";
-import { makeLinker } from "../domain/linker.js";
+import { makeLinker, isPoisonedPhrase, normalizePhrase } from "../domain/linker.js";
 import { BASE_CANON_DUELS, CANON_DUELS, canonNote } from "../content/canon-duels.ts";
 import { PACKS } from "../content/packs/index.ts";
 import { BOOK_OUTCOMES, bookOutcome } from "../content/book-outcomes.ts";
@@ -379,6 +379,36 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
   ok(claimedTwice.length === 0,
     `canon-duels: no pairing key is claimed twice (${claimedTwice.length} faults)`
     + (claimedTwice.length ? ` — ${claimedTwice.slice(0, 5).join("; ")}` : ""));
+
+  // 6c-10. A title two men held must not link to either of them. The linker
+  // keeps the FIRST phrase it registered, so an alias that two fighters
+  // answer to sent the reader to whichever came first: Denethor II's page
+  // linked "Steward of Gondor" to Faramir, Dáin's page linked "King under
+  // the Mountain" to Thorin, Pallando's page linked "Blue Wizard" to Alatar.
+  // A phrase that two men held identifies neither of them, so it stays plain
+  // — and the search still finds both men by it.
+  //
+  // Bauglir is the one exception: Melkor at his peak and Morgoth diminished
+  // are one Dark Lord in two forms, and the name belongs to both.
+  const SAME_PERSON = new Set(["melkor-prime|morgoth-diminished"]);
+  const sharedTitles: string[] = [];
+  const aliasOwners = new Map<string, Set<string>>();
+  for (const c of roster) {
+    for (const a of [c.name, ...String(c.aliases || "").split(",")]) {
+      const key = normalizePhrase(a.trim());
+      if (!key) continue;
+      if (!aliasOwners.has(key)) aliasOwners.set(key, new Set());
+      aliasOwners.get(key)!.add(c.slug);
+    }
+  }
+  for (const [key, owners] of aliasOwners) {
+    if (owners.size < 2) continue;
+    if (SAME_PERSON.has([...owners].sort().join("|"))) continue;
+    if (!isPoisonedPhrase(key)) sharedTitles.push(`"${key}" (${[...owners].join(", ")})`);
+  }
+  ok(sharedTitles.length === 0,
+    `aliases: no title two men held links to one of them (${sharedTitles.length} faults)`
+    + (sharedTitles.length ? ` — ${sharedTitles.slice(0, 5).join("; ")}` : ""));
 }
 
 // 6d. Place alias integrity — one phrase, one place.
