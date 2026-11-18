@@ -303,3 +303,19 @@ The account is in `data/arena-statistics.md`, the statistician's own notebook. N
 **What the books leave open.** The song has no title in the books — it is called by its last line, and the Index does not list it among the songs. No author is named beyond the singer, no tune is given, and the English rendering is Frodo's, made "as well as he could", printed as his long-afterwards interpretation. The books record nothing of what the others of the Company understood, and never say whether the singing Frodo heard on his last night was this song.
 
 Every quotation checked word for word against `.tmp-books` — the Fellowship, the appendices and the *Silmarillion* — by a script over the corpus files, not by eye. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 266 places · 14 articles), typecheck.
+
+## 2026-11-18T10:47:00+05:30 — Westmarch calendar scholar
+
+**calendar_scholar_ledger** — **Elanor's birth, 25 March Shire Reckoning 1421** — one date held against the Shire Reckoning, the Kings' Reckoning and the Calendar of Imladris: three places in the Red Book called 1421 "the first year of the Fourth Age", and the books say the opposite.
+
+**The fault, and the guide against itself.** The almanac's Elanor entry and the "elanor" and "Westmarch" dictionary entries all said that Shire Reckoning 1421 was the first year of the Fourth Age. The guide's own "Shire Reckoning" entry already said otherwise, and said it correctly: "the Third Age closed in S.R. 1421 (T.A. 3021), and the Fourth Age opened with S.R. 1422." So the Red Book contradicted itself in the same tree, and a reader who read both would have found two different answers to the same question.
+
+**What the books say.** Appendix B heads its annal "S.R. 1421: The Last of the Third Age", and the year closes with Frodo and Samwise leaving the Shire and reaching the Grey Havens — "The end of the Third Age." The Fourth Age began in the count of years in the Shire with the beginning of S.R. 1422: "With the beginning of this year the Fourth Age began in the count of years in the Shire; but the numbers of the years of Shire Reckoning were continued." Appendix D gives the same from the other side: "Fourth Age 1 was thus called 1422; and in so far as the Hobbits took any account of the change of Age, they maintained that it began with 2 Yule 1422, and not in the previous March."
+
+**What the guide was half-remembering, which is true and worth keeping.** On 25 March 1421, the day Elanor was born, "the Fourth Age began in the reckoning of Gondor." So the Fourth Age *did* open on that day — in Gondor's count, where the New Reckoning's year began on 25 March 3021 old style. The three entries had the fact and the wrong reckoning attached to it. All three now say 25 March, say that 1421 is the last year of the Third Age in the Shire's count, and name Gondor's reckoning as the one in which the new age began on that day.
+
+**The almanac entry also gained the day's date**, 25 March, which it did not carry.
+
+**The other Fourth Age numbers were checked and stand.** Counting from S.R. 1422, the guide's "twentieth year of the Fourth Age" (S.R. 1441) and "sixty-first year" (S.R. 1482) are both right, so those two were left alone.
+
+Every quotation checked word for word against `.tmp-books/lotr-appendices.txt` (Appendix B, "The Tale of Years"; Appendix D, "The Calendars"). Books only, no films. All five gates green: seed 247, lore 111/111, test, guide:qa (247 characters · 266 places · 14 articles), typecheck. Commit 8b1c827.
