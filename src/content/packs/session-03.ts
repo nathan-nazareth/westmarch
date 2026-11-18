@@ -11,10 +11,10 @@ export const pack: Pack = {
   title: "Places of Eriador, the Shire & the North",
   scope: "All places of Eriador, Arnor, the Shire, and the northern lands from the Second and Third Ages.",
   places: [
-    ["angmar", "Angmar", "realm", "l,s", "The Witch-king's realm in the far north, founded in TA 1300 to destroy Arnor. Its capital was Carn Dûm, and it fell in TA 1975."],
+    ["angmar", "Angmar", "realm", "l,s", "The Witch-king's realm in the far north, founded about TA 1300 to destroy Arnor. Its capital was Carn Dûm, and it was overthrown by the Host of the West in TA 1974."],
     ["annuminas", "Annúminas", "city", "s", "The first capital of Arnor on the shores of Lake Nenuial. Abandoned in TA 861 when the kingdom split, its ruins stood by the lake for millennia."],
     ["archet", "Archet", "village", "l", "The easternmost village of Bree-land, home of the Robb family, set among the trees of the Chetwood."],
-    ["arthedain", "Arthedain", "realm", "s", "The northern realm of the Dúnedain, capital at Fornost, last surviving kingdom of Arnor until its fall in TA 1974."],
+    ["arthedain", "Arthedain", "realm", "s", "The northern realm of the Dúnedain, capital at Fornost; the North-kingdom ended in TA 1945 when the Witch-king took Fornost, and Arthedain fell for good in TA 1974."],
     ["brandy-hall", "Brandy Hall", "dwelling", "l", "The great smial of the Brandybucks in Buckland, dug into Buck Hill, with a tunnel entrance and many rooms."],
     ["bucklebury", "Bucklebury", "village", "l", "The chief village of Buckland, on the west bank of the Brandywine, home of the Brandy Hall and the High Hay."],
     ["cardolan", "Cardolan", "realm", "s", "The middle realm of Arnor, between the Baranduin and the Gwathló. Its people dwelt in the downs and were destroyed by the Witch-king in TA 1409."],
@@ -26,7 +26,7 @@ export const pack: Pack = {
     ["eregion", "Eregion (Hollin)", "realm", "s", "The realm of the Gwaith-i-Mírdain, the Jewel-smiths, where Celebrimbor forged the Rings of Power. Destroyed by Sauron in SA 1697."],
     ["ettenmoors", "Ettenmoors", "moors", "s", "The cold moors north of Rivendell, home of trolls and the haunt of the Witch-king's spies."],
     ["forlond", "Forlond", "haven", "s", "One of the Grey Havens on the Gulf of Lhûn, where Círdan's ships lay beside the Tower Hills."],
-    ["fornost", "Fornost Erain (Norbury)", "city", "s", "The capital of Arthedain after Annúminas was abandoned, called Norbury by the Bree-folk. Fell in TA 1974, its king Arvedui lost."],
+    ["fornost", "Fornost Erain (Norbury)", "city", "s", "The capital of Arthedain after Annúminas was abandoned, called Norbury by the Bree-folk. The Witch-king took it in TA 1945 and was its master again in TA 1974, when Arvedui was lost in the Bay of Forochel."],
     ["frogmorton", "Frogmorton", "village", "l", "A village in the Eastfarthing of the Shire, on the Water, known for its bridge and its damp streets."],
     ["green-hill-country", "Green Hill Country", "region", "l", "The rolling hills of the Shire's Westfarthing, where the Bagginses and Tooks had their lands."],
     ["hardbottle", "Hardbottle", "village", "l", "A village in the Northfarthing of the Shire, on the road to the North Moors."],
@@ -71,7 +71,7 @@ export const pack: Pack = {
     ]
   },
   placeDeep: {
-    "angmar": "The Witch-king's realm was destroyed by the Host of the West in TA 1975; Carn Dûm is a ruin in the mountains, and the land is empty.",
+    "angmar": "The Host of the West overthrew Angmar in TA 1974, and no man nor orc of that realm was left west of the Mountains. The Witch-king fled north towards his own land and was seen no more in the North; as Glorfindel said, he will not return to this land, and his doom lies far off.",
     "annuminas": "The city by Lake Nenuial stood empty for a thousand years; King Elessar rebuilt it in the Fourth Age, and the Dúnedain returned.",
     "archet": "The village stands still among the Chetwood trees; the Robbs still dwell there, and the Road runs past unchanged.",
     "arthedain": "The kingdom fell, but its line endured in the Chieftains of the Dúnedain; Aragorn restored it as the Reunited Kingdom.",
