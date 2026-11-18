@@ -1,0 +1,401 @@
+{
+  "id": "the-muster-of-the-mark",
+  "title": "The Muster of the Mark",
+  "theme": "The lords, marshals and shield-bearers of Rohan, from Eorl the Young to the Ride of the Rohirrim, with the Shadow that met them on the Pelennor",
+  "age": "the Third Age, from the coming of Eorl the Young to the crowning of Éomer",
+  "region": "Rohan: the Mark, Edoras, Dunharrow, Helm's Deep, and the Pelennor Fields",
+  "kind": "region",
+  "description": "A bracket of the horsemen of the Mark — the Third Marshal and the King's household, the Marshals of the Holds, and the Wardens of the Dike — fought out by the arena's own engine and held, fight by fight, against the words of the books. Books and letters only.",
+  "season": 1,
+  "created": "2026-11-18T10:11:00Z",
+  "participants": [
+    {
+      "slug": "eomer",
+      "name": "Éomer",
+      "seed": 1,
+      "tier": 1,
+      "stats": {
+        "STR": 86,
+        "MENT": 75,
+        "WEAPON": 90,
+        "AGI": 84,
+        "EXP": 70
+      },
+      "power": 81.1,
+      "faction": "Rohan",
+      "blurb": "Third Marshal of the Mark; came back in the nick of time."
+    },
+    {
+      "slug": "eorl",
+      "name": "Eorl",
+      "seed": 2,
+      "tier": 1,
+      "stats": {
+        "STR": 80,
+        "MENT": 72,
+        "WEAPON": 82,
+        "AGI": 80,
+        "EXP": 72
+      },
+      "power": 76.5,
+      "faction": "Rohan",
+      "blurb": "First King of the Mark; his riders broke the enemy at the Field of Celebrant."
+    },
+    {
+      "slug": "helm-hammerhand",
+      "name": "Helm Hammerhand",
+      "seed": 4,
+      "tier": 1,
+      "stats": {
+        "STR": 98,
+        "MENT": 62,
+        "WEAPON": 95,
+        "AGI": 76,
+        "EXP": 82
+      },
+      "power": 74.7,
+      "faction": "Rohan",
+      "blurb": "Fought bare-handed in the Long Winter; froze standing upright."
+    },
+    {
+      "slug": "theodred",
+      "name": "Théodred",
+      "seed": 5,
+      "tier": 1,
+      "stats": {
+        "STR": 84,
+        "MENT": 72,
+        "WEAPON": 86,
+        "AGI": 80,
+        "EXP": 70
+      },
+      "power": 72.6,
+      "faction": "Rohan",
+      "blurb": "Théoden's son; Second Marshal, fell defending the Fords of Isen."
+    },
+    {
+      "slug": "hama",
+      "name": "Háma",
+      "seed": 6,
+      "tier": 2,
+      "stats": {
+        "STR": 74,
+        "MENT": 70,
+        "WEAPON": 80,
+        "AGI": 76,
+        "EXP": 66
+      },
+      "power": 68.2,
+      "faction": "Rohan",
+      "blurb": "Théoden's doorwarden; fell at Helm's Deep."
+    },
+    {
+      "slug": "elfhelm",
+      "name": "Elfhelm",
+      "seed": 7,
+      "tier": 2,
+      "stats": {
+        "STR": 78,
+        "MENT": 70,
+        "WEAPON": 82,
+        "AGI": 78,
+        "EXP": 70
+      },
+      "power": 67.7,
+      "faction": "Rohan",
+      "blurb": "Marshal of Rohan; led the éored at the Pelennor."
+    },
+    {
+      "slug": "deorwine",
+      "name": "Déorwine",
+      "seed": 8,
+      "tier": 2,
+      "stats": {
+        "STR": 80,
+        "MENT": 72,
+        "WEAPON": 85,
+        "AGI": 76,
+        "EXP": 70
+      },
+      "power": 66.9,
+      "faction": "Rohan",
+      "blurb": "Chief of the King's knights; fell on the fields of Pelennor."
+    },
+    {
+      "slug": "erkenbrand",
+      "name": "Erkenbrand",
+      "seed": 10,
+      "tier": 2,
+      "stats": {
+        "STR": 80,
+        "MENT": 72,
+        "WEAPON": 84,
+        "AGI": 74,
+        "EXP": 72
+      },
+      "power": 58.6,
+      "faction": "Rohan",
+      "blurb": "Lord of the Westfold; arrived at Helm's Deep with the horn."
+    },
+    {
+      "slug": "eowyn",
+      "name": "Éowyn",
+      "seed": 9,
+      "tier": 3,
+      "stats": {
+        "STR": 62,
+        "MENT": 82,
+        "WEAPON": 80,
+        "AGI": 82,
+        "EXP": 48
+      },
+      "power": 66.6,
+      "faction": "Rohan",
+      "blurb": "Shieldmaiden of Rohan; slew the Witch-king herself."
+    },
+    {
+      "slug": "theoden",
+      "name": "Théoden",
+      "seed": 12,
+      "tier": 3,
+      "stats": {
+        "STR": 80,
+        "MENT": 70,
+        "WEAPON": 88,
+        "AGI": 72,
+        "EXP": 78
+      },
+      "power": 51.3,
+      "faction": "Rohan",
+      "blurb": "Rose from his chair at last and charged at dawn."
+    },
+    {
+      "slug": "gamling",
+      "name": "Gamling",
+      "seed": 11,
+      "tier": 3,
+      "stats": {
+        "STR": 76,
+        "MENT": 70,
+        "WEAPON": 82,
+        "AGI": 70,
+        "EXP": 74
+      },
+      "power": 53.6,
+      "faction": "Rohan",
+      "blurb": "Old soldier of the Hornburg; held the Deep to the end."
+    },
+    {
+      "slug": "grima",
+      "name": "Gríma",
+      "seed": 13,
+      "tier": 3,
+      "stats": {
+        "STR": 45,
+        "MENT": 70,
+        "WEAPON": 50,
+        "AGI": 66,
+        "EXP": 55
+      },
+      "power": 50.2,
+      "faction": "Rohan",
+      "blurb": "His tongue was his weapon; Saruman's hand up his back."
+    },
+    {
+      "slug": "witch-king-of-angmar",
+      "name": "Witch-king of Angmar",
+      "seed": 3,
+      "tier": 4,
+      "stats": {
+        "STR": 92,
+        "MENT": 95,
+        "WEAPON": 100,
+        "AGI": 86,
+        "EXP": 100
+      },
+      "power": 75,
+      "faction": "Mordor",
+      "blurb": "Captain of the Nine; fell at last to a woman and a hobbit."
+    }
+  ],
+  "bracket": {
+    "tier1": {
+      "title": "The Lords of the Mark",
+      "fights": [
+        1,
+        2
+      ]
+    },
+    "tier2": {
+      "title": "The Marshals and the Captains of the Holds",
+      "fights": [
+        3,
+        4
+      ]
+    },
+    "tier3": {
+      "title": "The Shield of the House",
+      "fights": [
+        5,
+        6
+      ]
+    },
+    "semifinals": {
+      "title": "The Semi-finals",
+      "fights": [
+        7,
+        8
+      ]
+    },
+    "final": {
+      "title": "The Final",
+      "fights": [
+        9
+      ]
+    },
+    "third_place": {
+      "title": "The Third Place",
+      "fights": [
+        10
+      ]
+    }
+  },
+  "champion": "eomer",
+  "runner_up": "witch-king-of-angmar",
+  "results": [
+    {
+      "match": 1,
+      "round": "Tier 1: The Lords of the Mark",
+      "a": "eomer",
+      "b": "eorl",
+      "winner": "eomer",
+      "winner_name": "Éomer",
+      "winner_power": 81.1,
+      "loser_power": 76.5,
+      "loser": "eorl",
+      "why": "Éomer took weapon skill (90 to 82) and overall power (⚡81.1 to ⚡76.5) — leading on 4 of the stats to Eorl's 1.",
+      "books_settle": false
+    },
+    {
+      "match": 2,
+      "round": "Tier 1: The Lords of the Mark",
+      "a": "helm-hammerhand",
+      "b": "theodred",
+      "winner": "helm-hammerhand",
+      "winner_name": "Helm Hammerhand",
+      "winner_power": 74.7,
+      "loser_power": 72.6,
+      "loser": "theodred",
+      "why": "Even though Théodred's mental strength was the better (72 to 62), Helm Hammerhand's strength (98 to 84) and overall power (⚡74.7 to ⚡72.6) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 3,
+      "round": "Tier 2: The Marshals and the Captains of the Holds",
+      "a": "hama",
+      "b": "elfhelm",
+      "winner": "hama",
+      "winner_name": "Háma",
+      "winner_power": 68.2,
+      "loser_power": 67.7,
+      "loser": "elfhelm",
+      "why": "Háma never led on a single stat, yet fought at 93% of full vigour against Elfhelm's 89% — the long years carried the day (⚡68.2 to ⚡67.7).",
+      "books_settle": false
+    },
+    {
+      "match": 4,
+      "round": "Tier 2: The Marshals and the Captains of the Holds",
+      "a": "deorwine",
+      "b": "erkenbrand",
+      "winner": "deorwine",
+      "winner_name": "Déorwine",
+      "winner_power": 66.9,
+      "loser_power": 58.6,
+      "loser": "erkenbrand",
+      "why": "Déorwine's edge on agility (76 to 74) and overall power (⚡66.9 to ⚡58.6) were enough despite trailing on 1 stats.",
+      "books_settle": false
+    },
+    {
+      "match": 5,
+      "round": "Tier 3: The Shield of the House",
+      "a": "eowyn",
+      "b": "theoden",
+      "winner": "eowyn",
+      "winner_name": "Éowyn",
+      "winner_power": 66.6,
+      "loser_power": 51.3,
+      "loser": "theoden",
+      "why": "Even though Théoden's experience was the better (78 to 48), Éowyn's mental strength (82 to 70) and overall power (⚡66.6 to ⚡51.3) was too much for it to make a difference, and age stood with Éowyn (94% vigour to 66%).",
+      "books_settle": false
+    },
+    {
+      "match": 6,
+      "round": "Tier 3: The Shield of the House",
+      "a": "gamling",
+      "b": "grima",
+      "winner": "gamling",
+      "winner_name": "Gamling",
+      "winner_power": 53.6,
+      "loser_power": 50.2,
+      "loser": "grima",
+      "why": "Gamling matched or beat Gríma almost everywhere — weapon skill (82 to 50) and overall power (⚡53.6 to ⚡50.2) decided it, even though the years actually favoured Gríma (89% vigour to 71%).",
+      "books_settle": false
+    },
+    {
+      "match": 7,
+      "round": "Semi-finals",
+      "a": "eomer",
+      "b": "hama",
+      "winner": "eomer",
+      "winner_name": "Éomer",
+      "winner_power": 81.1,
+      "loser_power": 68.2,
+      "loser": "hama",
+      "why": "Éomer matched or beat Háma almost everywhere — strength (86 to 74) and overall power (⚡81.1 to ⚡68.2) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 8,
+      "round": "Semi-finals",
+      "a": "eowyn",
+      "b": "witch-king-of-angmar",
+      "winner": "witch-king-of-angmar",
+      "winner_name": "Witch-king of Angmar",
+      "winner_power": 75,
+      "loser_power": 66.6,
+      "loser": "eowyn",
+      "why": "Witch-king of Angmar matched or beat Éowyn almost everywhere — experience (100 to 48) and overall power (⚡75 to ⚡66.6) decided it, even though the years actually favoured Éowyn (94% vigour to 79%).",
+      "books_settle": true,
+      "books_winner": "eowyn",
+      "books_how": "Éowyn drew the last stroke, with Merry's barrow-blade already breaking the spell that knit the Captain's unseen sinews to his will.",
+      "dispute": "The books settle this fight and the arena does not: the chronicle scores the Lord of the Nazgûl the stronger in a stand-up duel, and the books have the Shield-maiden of the Mark kill him."
+    },
+    {
+      "match": 9,
+      "round": "Final",
+      "a": "eomer",
+      "b": "witch-king-of-angmar",
+      "winner": "eomer",
+      "winner_name": "Éomer",
+      "winner_power": 81.1,
+      "loser_power": 75,
+      "loser": "witch-king-of-angmar",
+      "why": "Éomer never led on a single stat, yet fought at 100% of full vigour against Witch-king of Angmar's 79% — the long years carried the day (⚡81.1 to ⚡75), and age stood with Éomer (100% vigour to 79%).",
+      "books_settle": false
+    },
+    {
+      "match": 10,
+      "round": "Third place",
+      "a": "hama",
+      "b": "eowyn",
+      "winner": "hama",
+      "winner_name": "Háma",
+      "winner_power": 68.2,
+      "loser_power": 66.6,
+      "loser": "eowyn",
+      "why": "Even though Éowyn's mental strength was the better (82 to 70), Háma's experience (66 to 48) and overall power (⚡68.2 to ⚡66.6) was too much for it to make a difference.",
+      "books_settle": false
+    }
+  ],
+  "notes": "Ten fights on the arena's own engine. One fight is settled by the books and the arena does not agree with them: Éowyn and the Lord of the Nazgûl — the books have her kill him, the chronicle scores him the stronger, and the dispute is recorded in the fight itself. The other nine verdicts are the arena's own opinion; where the books never set two of these riders against one another, that is said plainly."
+}
