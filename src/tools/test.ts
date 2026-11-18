@@ -531,6 +531,9 @@ const good = [
   "cartographer: deepen Mount Gundabad — add Durin's Folk hunt of Azog",
   // an abbreviation full stop is not a sentence end, so no dash is owed
   "dep-track: trace Fingolfin/Morgoth duel to Silmarillion Ch. 18 (Of the Ruin of Beleriand)",
+  // scopes the council has used on main
+  "arbiter: Gandalf the Grey vs Durin's Bane — the chronicle settles it",
+  "mordor: Tower of Cirith Ungol — the orc-hold above the pass",
 ];
 for (const s of good) {
   const findings = validateSubject(s);
@@ -562,6 +565,27 @@ for (const s of exempt) {
   const findings = validateSubject(s);
   const errs = countErrors(findings);
   ok(errs === 0, `commit-style: exempt subject passes — ${s}`);
+}
+
+// A scope the council has used is known even when the static list has not
+// caught up; a scope nobody has used is still flagged.
+{
+  const councilScopes = new Set(["herald", "narchivist"]);
+  const known = validateSubject("herald: the hour of 09:00 IST", councilScopes);
+  ok(
+    !known.some((f) => f.rule === "scope-unknown"),
+    "commit-style: a scope the council uses is not flagged as unknown"
+  );
+  const unknown = validateSubject("heraldd: the hour of 09:00 IST", councilScopes);
+  ok(
+    unknown.some((f) => f.rule === "scope-unknown"),
+    "commit-style: a scope nobody uses is still flagged"
+  );
+  const typo = validateSubject("guied: Ilmarë — name the Silmarillion's 'Of the Maiar'");
+  ok(
+    typo.some((f) => f.rule === "scope-unknown"),
+    "commit-style: a misspelled scope is flagged"
+  );
 }
 
 // 12. Portraits — the image files and the manifest must agree with the disk

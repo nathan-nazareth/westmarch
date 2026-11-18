@@ -67,6 +67,9 @@ const KNOWN_SCOPES = new Set([
   "article",
   "deps",
   "vigour",
+  // scopes the council has used on main and not yet listed
+  "mordor",
+  "arbiter",
 ]);
 
 // Subjects that are placeholder/junk
@@ -179,7 +182,7 @@ function checkTrailingPeriod(subject: string): StyleFinding | null {
   return null;
 }
 
-function checkScope(subject: string): StyleFinding | null {
+function checkScope(subject: string, extraScopes?: ReadonlySet<string>): StyleFinding | null {
   const match = subject.match(/^([a-z][a-z0-9_-]*):\s/);
   if (!match) {
     return {
@@ -191,7 +194,7 @@ function checkScope(subject: string): StyleFinding | null {
     };
   }
   const scope = match[1];
-  if (!KNOWN_SCOPES.has(scope)) {
+  if (!KNOWN_SCOPES.has(scope) && !(extraScopes?.has(scope) ?? false)) {
     return {
       rule: "scope-unknown",
       severity: "warn",
@@ -257,12 +260,15 @@ function checkSubjectLength(subject: string): StyleFinding | null {
 }
 
 /** Validate a single commit subject. Returns array of findings. */
-export function validateSubject(subject: string): StyleFinding[] {
+export function validateSubject(
+  subject: string,
+  extraScopes?: ReadonlySet<string>
+): StyleFinding[] {
   if (isExempt(subject)) return [];
   const findings: StyleFinding[] = [];
   const f1 = checkTrailingPeriod(subject);
   if (f1) findings.push(f1);
-  const f2 = checkScope(subject);
+  const f2 = checkScope(subject, extraScopes);
   if (f2) findings.push(f2);
   const f3 = checkEmptyAfterScope(subject);
   if (f3) findings.push(f3);
@@ -277,11 +283,12 @@ export function validateSubject(subject: string): StyleFinding[] {
 
 /** Check multiple commit subjects, returning all findings with SHA if provided. */
 export function validateCommits(
-  commits: Array<{ sha: string; subject: string }>
+  commits: Array<{ sha: string; subject: string }>,
+  extraScopes?: ReadonlySet<string>
 ): Array<StyleFinding & { sha: string }> {
   const all: Array<StyleFinding & { sha: string }> = [];
   for (const c of commits) {
-    for (const f of validateSubject(c.subject)) {
+    for (const f of validateSubject(c.subject, extraScopes)) {
       all.push({ ...f, sha: c.sha });
     }
   }

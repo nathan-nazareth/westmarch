@@ -33,6 +33,31 @@ async function getGitLog(
   });
 }
 
+/**
+ * The scopes the council has actually used, counted over the recent history.
+ * A scope used twice or more is treated as known, so a new agent scope does
+ * not cry wolf; a scope seen once is still a typo until it is used again.
+ */
+function scopesUsedInHistory(lookback = 200): Set<string> {
+  const root = import.meta.dirname ? import.meta.dirname.replace("/src/tools", "") : process.cwd();
+  const proc = Bun.spawnSync(
+    ["git", "log", `-${lookback}`, "--pretty=format:%s", "--no-merges"],
+    { cwd: root }
+  );
+  const counts = new Map<string, number>();
+  if (proc.exitCode !== 0) return new Set();
+  for (const line of new TextDecoder().decode(proc.stdout).split("\n")) {
+    const match = line.match(/^([a-z][a-z0-9_-]*):\s/);
+    if (!match) continue;
+    counts.set(match[1], (counts.get(match[1]) ?? 0) + 1);
+  }
+  const known = new Set<string>();
+  for (const [scope, count] of counts) {
+    if (count >= 2) known.add(scope);
+  }
+  return known;
+}
+
 function printFindings(findings: Array<{ sha?: string; subject: string; rule: string; severity: string; detail: string }>) {
   if (findings.length === 0) {
     console.log("✓ All checked commits follow house style");
@@ -92,7 +117,7 @@ Options:
     findings = f.map((x) => ({ ...x, sha: undefined }));
   } else {
     const commits = await getGitLog(last, since);
-    findings = validateCommits(commits);
+    findings = validateCommits(commits, scopesUsedInHistory());
   }
 
   printFindings(findings);

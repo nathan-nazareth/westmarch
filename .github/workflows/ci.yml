@@ -37,6 +37,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # The house-style check needs the base commit, not just the tip.
+          fetch-depth: 0
 
       - name: Install bun
         uses: oven-sh/setup-bun@v2
@@ -67,6 +70,23 @@ jobs:
 
       - name: Typecheck
         run: bun run typecheck
+
+      # The house style for commit subjects is enforced here, so a badly
+      # worded subject fails the build instead of quietly landing on main.
+      # Only the commits this push or pull request adds are judged: the
+      # published history is never rewritten.
+      - name: Commit style
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+          else
+            base="${{ github.event.before }}"
+          fi
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+            bun run commit:style -- --last 30
+          else
+            bun run commit:style -- --since "$base"
+          fi
 
       - name: Prepare Cloudflare assets
         run: npm run prepare:cf
