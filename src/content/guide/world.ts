@@ -140,7 +140,7 @@ const BASE_RELATIONS: [string, string, string, string?][] = [
   ["huan", "draugluin", "slayer"],
   ["carcharoth", "beren", "enemy", "bit off the hand holding the Silmaril"],
   ["huan", "beren", "companion"], ["huan", "luthien", "companion"],
-  ["finrod-felagund", "beren", "ally", "died shielding him from the werewolf"],
+  ["finrod-felagund", "beren", "ally", "the oath he swore to him, and kept"],
   ["maedhros", "fingon", "ally", "rescued from Thangorodrim"],
   ["beleg", "turin", "companion", "his dearest friend, slain by mischance"],
   ["androg", "turin", "companion", "of the Gaurwaith outlaws"],
