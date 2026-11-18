@@ -14,7 +14,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
   "gandalf-the-grey|durins-bane": {
-    note: "The Grey broke the Bridge of Khazad-dûm and the Balrog's whip dragged him down with it. On the peak of Zirakzigil he threw the Balrog down in its ruin — and died of the winning. The chronicle scores the Balrog the stronger in a stand-up fight, and admits the Grey slew it.",
+    note: "The Grey broke the Bridge of Khazad-dûm and the Balrog's whip dragged him down with it. On the peak of Zirakzigil he threw the Balrog down in its ruin — and died of the winning. The chronicle scores the Grey the stronger - by a hair - and the Grey slew it.",
     src: "l",
   },
   "eowyn|witch-king-of-angmar": {
@@ -122,7 +122,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
   "gimli|legolas": {
-    note: "Helm's Deep, the running count: forty-two to forty-one. The chronicle gives the elf the edge by a hair; the dwarf keeps the argument.",
+    note: "Helm's Deep, the running count: forty-two to forty-one - Gimli's forty-two, and Legolas said \"You have passed my score by one.\" The chronicle gives the elf the edge by a hair; the dwarf keeps the argument.",
     src: "l",
   },
   "mountain-troll-of-gorgoroth|peregrin-took": {
@@ -161,7 +161,7 @@ const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
   "morgoth-diminished|ungoliant-hungry": {
-    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores the bloated Spider the stronger in the duel, and the book gives Morgoth the Silmarils in the end.",
+    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores Morgoth the stronger in the duel, and the book gives Morgoth the Silmarils in the end.",
     src: "s",
   },
   "celegorm|dior-eluchil": {

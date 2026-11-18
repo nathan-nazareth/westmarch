@@ -64,7 +64,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["olog-hai", "eowyn", ">", "The troll-chief broke her arm; Pippin saved her"],
   ["mountain-troll-of-gorgoroth", "eowyn", ">", "The hammer-blow at the Pelennor"],
   ["eowyn", "cave-troll-of-moria", ">", "A trained knight over a dumb beast"],
-  ["gimli", "legolas", "~", "Helm's Deep: forty-two to forty-one"],
+  ["gimli", "legolas", "~", "Helm's Deep: Gimli's forty-two to Legolas's forty-one"],
   ["treebeard", "quickbeam", ">", "Eldest and strongest of the Ents"],
   ["beorn", "bolg", ">", "The bear broke the goblin lines and slew Bolg"],
   ["dain-ironfoot", "azog", ">", "He took Azog's head at Azanulbizar"],
