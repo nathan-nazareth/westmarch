@@ -79,9 +79,9 @@ export const pack: Pack = {
       "lorien-gardens", "mahanaxar", "pelori",
       "taniquetil", "tol-eressea", "valmar"
     ],
-    "Númenor, Harad & the East": [
-      "numenor", "umbar", "harad", "khand", "rhun", "oromet"
-    ],
+    // No Númenor heading here: the island's places — numenor, umbar and
+    // oromet — are filed with the island's provinces in the session-02 pack,
+    // so the contents page carries the island once, not twice.
     "Beleriand — the Drowned West": [
       "helcaraxe", "angband", "thangorodrim", "beleriand", "doriath", "menegroth",
       "nargothrond", "gondolin", "hithlum", "dor-lomin", "dorthonion", "anfauglith",

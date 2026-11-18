@@ -29,7 +29,10 @@ export const pack: Pack = {
     ["sorontil", "Sorontil", "headland", "s", "A steep northern headland of Forostar where great eagles nested, watching over the sea toward Middle-earth."],
   ],
   placeRegions: {
+    // The one Númenor heading on the contents page: the island itself, its
+    // provinces, and the havens the Faithful kept in Middle-earth.
     "Númenor (Westernesse)": [
+      "numenor", "umbar", "oromet",
       "andustar", "andunie", "armenelos", "eldalonde", "emerie",
       "forostar", "hyarnustar", "hyarrostar", "meneltarma",
       "mittalmar", "nindamos", "nisimaldar", "ondosto",
