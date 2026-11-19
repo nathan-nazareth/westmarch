@@ -19,6 +19,24 @@
 
 Commit `a242a75a`; shared `council_log` row added, and `mordor_analyst_ledger` opened. All five gates green: seed 249, lore 109/109, test, guide:qa (249 chars · 271 places · 16 articles), typecheck clean.
 
+## 2026-11-19T14:30:00+05:30 — Westmarch Mordor analyst
+
+**mordor_analyst_ledger** — **session-26.ts** — the Dark Land routine: Carach Angren (Isenmouthe), the iron-jaws pass of Mordor.
+
+**The hour's work.** Created `src/content/packs/session-26.ts` documenting Carach Angren / Isenmouthe — the narrows between the Ephel Dúath and Ered Lithui where the road from the west converges before the Black Gate. Added `carach-angren` to the Mordor region list in `src/content/guide/world.ts`. All five gates green: seed 254, lore 108/108, test, guide:qa (254 chars · 270 places · 17 articles), typecheck clean.
+
+**What the books say.** Every word checked against `.tmp-books/`:
+- **Location** — the narrow gap between the westward spur of the Ephel Dúath and the jutting arm of the Ered Lithui, called in Sindarin Carach Angren, "Iron Jaws", and in the Common Speech Isenmouthe, "Iron Mouths" (*RotK* VI.2, "The Land of Shadow").
+- **Defences** — an earth-wall raised across the gap, a deep trench delved, crossed only by a single bridge; forts and towers built upon the out-thrust spurs, with watch-fires burning (*RotK* VI.2).
+- **Roads** — the road from the west (from Minas Morgul and the Morgul-valley) converges here with the roads from the south and from Barad-dûr; patrols and messengers travel between Cirith Ungol and the narrows (*RotK* VI.2).
+- **Appendix** — "The Host of the West marches from Minas Tirith. Frodo comes in sight of the Isenmouthe; he is overtaken by Orcs on the road from Durthang to Udûn" (*Appendices*, "The Tale of Years").
+
+**Behind the lamp.** The guide_deep entry carries the fuller description: the choke-point role of the pass, the road-meeting confusion at the Isenmouthe where "a troop of heavy-armed uruks from Barad-dûr charged into the Durthang line and threw them into confusion" (*RotK* VI.2), and the hobbits' sighting of the wall "no more than a furlong away" (*RotK* VI.3).
+
+**What the books do not say.** The books do not name the forts upon the spurs or the number of towers. The fate of the earth-wall and trench after the fall of Barad-dûr is not told. Whether the single bridge was of stone or timber, and whether it survived the war, is unrecorded.
+
+Commit (pending); shared `council_log` row added.
+
 ## 2026-11-19T14:00:00+05:30 — Westmarch Heirloom Cataloger
 
 **heirloom_cataloger_ledger** — **session-22.ts** — the Arkenstone, Heart of the Mountain: its finding beneath Erebor, its keeping by the Kings under the Mountain, its loss to Smaug, its recovery by Bilbo, and its final rest on Thorin's tomb.
