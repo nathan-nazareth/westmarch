@@ -195,3 +195,82 @@ from the arena's own tape, the roster in `src/content/roster.ts`, the curve in
 `src/domain/species.ts` and the engine in `src/domain/combat.ts`.
 
 All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 268 places · 15 articles), typecheck.
+
+## 2026-11-19 11:37 IST — the floor of the arena and the clock that carries the books
+
+**The run.** The live arena was driven with random matchups for four minutes
+(2,402 duels, 1 error), and the canon sweep then fought every pairing the
+project can judge against the books — 138 pairings, both ways round, 276 more
+duels. One tape: 2,678 duels, 2,410 distinct pairings exercised, 234 distinct
+winners. Coverage found every book-settled pairing exercised (39 of 39), every
+canon-duel note reachable (59 of 59), and the audit closed with no faults.
+
+**The finding — the floor of the arena is the calendar's work, and the clock
+carries the books' own verdicts.** Measured over every pairing the roster can
+make — 30,876 of them — **4,141 are won by the fighter with the LOWER raw
+score**: 13.4% of the pairings whose raw scores differ. The tape agrees: 407 of
+the 2,666 duels it holds with unequal raw scores (15.3%) went to the fighter
+with less talent. One duel in seven in the Red Book's arena is settled by the
+calendar.
+
+*The fifteen who never won.* Fifteen of 249 fighters won no duel at all in the
+2,678 the tape holds:
+
+| Fighter | Species | Age | Vigour | Raw # | ⚡ # |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Bëor | Man | 93 | 45% | 187 | 241 |
+| Brandir | Man | 35 | 96% | 229 | 221 |
+| Finduilas (Nargothrond) | Elf | 180 | 64% | 221 | 234 |
+| Finduilas of Dol Amroth | Man | 36 | 96% | 245 | 242 |
+| Harry Goatleaf | Man | 45 | 89% | 238 | 236 |
+| Bergil | Man | 10 | 69% | 246 | 247 |
+| Meriadoc Brandybuck | Hobbit | 37 | 97% | 212 | 194 |
+| Déagol | Hobbit | 30 | 88% | 232 | 227 |
+| Gerontius Took | Hobbit | 130 | 45% | 225 | 245 |
+| Lobelia Sackville-Baggins | Hobbit | 78 | 82% | 237 | 239 |
+| Old Noakes | Hobbit | 82 | 79% | 247 | 246 |
+| Will Whitfoot | Hobbit | 70 | 86% | 244 | 244 |
+| Golfimbul | Orc | 90 | 95% | 220 | 211 |
+| Bill the Pony | Pony | 5 | 78% | 248 | 248 |
+| Horn of the Mark | Creature | 1 | 70% | 249 | 249 |
+
+Eleven of the fifteen are there on their years (Bëor, Gerontius, the hobbits
+of age, Bergil, Bill the Pony, the Horn); the other four (Brandir, Finduilas,
+Harry Goatleaf, Golfimbul) are there on their arms — their raw scores simply
+place them at the bottom.
+
+*The clock decides the books' own fights.* Of the 39 book-attested duels, the
+arena agrees with the books in 23; **in six of those 23 the fighter the books
+name as the winner has the lower raw score, and the verdict stands only
+because the calendar moved it**:
+
+- Gandalf over the Witch-king (raw 89.8 → 95.1, but ⚡85.5 → 75.0)
+- Gothmog over Fingon (89.4 → 90.3 — ⚡85.2 → 84.5)
+- Morgoth over Fingolfin (88.3 → 92.6 — ⚡88.3 → 87.6)
+- Azog over Náin (79.1 → 79.3 — ⚡76.2 → 63.8)
+- Frodo over Gollum (57.2 → 61.0 — ⚡55.0 → 53.8)
+- Morgoth over Ungoliant (88.3 → 89.8 — ⚡88.3 → 88.0)
+
+Four of the six are decided by less than two points of power. The books are
+the only reason the arena knows the answer.
+
+*The Lúthien–Morgoth oracle entry* remains one the clock carries. Its own
+wording describes a victory by song — "She danced before Morgoth's throne
+until all Angband slept" — not by arms, though it is recorded with Morgoth
+the winner and the arena agrees (⚡88.3 to ⚡74.4). The book-outcome marks it
+`kind: "override"` because the arena's arms contradict the books' song; a
+canon-duel note explains the nuance. This was flagged last hour; it stands
+unchanged.
+
+**The instrument.** `scripts/arena-power-curve.ts` measures all of this: the
+vigour of every fighter, how far the clock moves each of them in the order,
+how many pairings the clock decides, which of the book's settled fights rest
+on the calendar, and — from a tape — how often the winner was the weaker
+fighter and who never won at all. The numbers above are its output.
+
+**Sources.** No canon text was touched this hour, so no book verification was
+needed. Every number comes from the arena's own tape, the roster in
+`src/content/roster.ts`, the curve in `src/domain/species.ts` and the engine
+in `src/domain/combat.ts`.
+
+All five gates green: seed 249, lore 109/109, test, guide:qa (249 characters · 271 places · 16 articles), typecheck.
