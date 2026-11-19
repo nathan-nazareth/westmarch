@@ -220,3 +220,61 @@ Whether the several printings are one song or several the Index does not settle:
 One word of the third line we cannot settle from the copies we hold. Every printing of the Quenya we have — the plain text and the epub alike — reads *men**el** where the line names the star of Gilthoniel; the verse here is given as the copies give it. The copies also differ in smaller points: "miriel" in the Fellowship, "míriel" in the Return of the King; "palan-díriel" at Rivendell, "palan-diriel" in the lair of Shelob.
 
 And the books do not say how Sam came by the words. His "tongue was loosed and his voice cried in a language which he did not know"; the hymn comes to him with the memory of the Elves walking under the stars in the Shire, and of the music heard in his sleep at Rivendell, and that is all the account the books give.
+
+## The Fall of Gil-galad
+
+### Source
+
+The books print the first stanza of this lay in *The Fellowship of the Ring*, Book I, chapter 11, "A Knife in the Dark". The Company is camped in a dell on the western flank of Weathertop. Sam murmurs the verse, and Merry urges him not to stop; when he does, Strider identifies it: "It is part of the lay that is called The Fall of Gil-galad, which is in an ancient tongue. Bilbo must have translated it. I never knew that." Sam says he learned it from Bilbo, who taught him his letters and "wrote poetry. He wrote what I have just said."
+
+The lay itself is not given in full in the books; only the opening stanza appears. The Silmarillion and the Appendices supply the history that the lay commemorates: Gil-galad, High King of the Noldor in Middle-earth, his spear Aeglos, and his death wrestling with Sauron on the slopes of Orodruin in the Last Alliance of Elves and Men (Second Age 3441). The Appendices list the lay in the Index: "Fall of Gil-galad, The 186".
+
+### Context
+
+The song comes at a moment of quiet before danger. The Company has reached Weathertop, the ancient watch-tower of Amon Sûl built by Elendil to watch for Gil-galad out of the West in the days of the Last Alliance. Merry asks "Who was Gil-galad?" Strider seems lost in thought; then Sam's low voice begins the lay. The verse is a fragment of a longer work, preserved in Bilbo's translation from "an ancient tongue" — likely Sindarin or Quenya — and passed to Sam as one of the tales Bilbo told him as a lad.
+
+### The verse
+
+*Gil-galad was an Elven-king.*
+
+*Of him the harpers sadly sing:*
+
+*the last whose realm was fair and free*
+
+*between the Mountains and the Sea.*
+
+*His sword was long, his lance was keen,*
+
+*his shining helm afar was seen;*
+
+*the countless stars of heaven's field*
+
+*were mirrored in his silver shield.*
+
+*But long ago he rode away,*
+
+*and where he dwelleth none can say;*
+
+*for into darkness fell his star*
+
+*in Mordor where the shadows are.*
+
+### Its place in the story
+
+The stanza is the first poetic glimpse the reader receives of the Elder Days beyond the Shire. It names Gil-galad, the last High King of the Noldor in Middle-earth; his spear Aeglos (the Appendices: "Aeglos [Icicle], Spear of Gil-galad 243"); his realm between the Blue Mountains and the Sea (Lindon); and his end in Mordor, where his star fell wrestling with Sauron on the slopes of Orodruin.
+
+The lay bridges the tale the hobbits walk into and the history the books record elsewhere. The Silmarillion tells how Gil-galad became High King after the fall of Gondolin ("Ereinion Gil-galad son of Fingon was named High King of the Noldor in Middle-earth"), how he and Elendil made the Last Alliance, how "the host of Gil-galad and Elendil had the victory" on Dagorlad, and how at the last "he wrestled with Gil-galad and Elendil, and they both were slain, and the sword of Elendil broke under him as he fell." The Appendices date his fall to SA 3441 and note that after his death "the lineage of the High-elven Kings was also in Middle-earth only represented by their descendants" — Elrond and the line of Elros.
+
+The verse also marks the first time the name Mordor enters the hobbits' hearing as a place of dread: "in Mordor where the shadows are." Pippin's reaction — "Going to Mordor! I hope it won't come to that!" — and Strider's sharp "Do not speak that name so loudly!" foreshadow the road ahead.
+
+The song is also one of the few pieces of Bilbo's scholarship the books show directly. Bilbo translated it from an ancient tongue, taught it to Sam, and it survived in Sam's memory to be spoken on Weathertop — the same hill where Elendil once watched for Gil-galad's coming.
+
+### What the books leave open
+
+The books give only the first stanza. The rest of the lay — "There was a lot more," Sam says, "all about Mordor. I didn't learn that part, it gave me the shivers" — is never printed. The "ancient tongue" of the original is not named. Bilbo's translation is the only version the reader sees.
+
+No author is named for the original lay. The harpers who "sadly sing" of Gil-galad are not identified. No tune is given.
+
+The books do not say when the lay was composed — whether in the Second Age after the Last Alliance, or later in the Third Age by the Elves of Lindon who remembered him. The Index entry "Fall of Gil-galad, The 186" lists it among the songs, but gives no further detail.
+
+And the books never show the lay's words in the original tongue; only Bilbo's English translation comes down to us.
