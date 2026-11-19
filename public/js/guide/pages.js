@@ -20,6 +20,23 @@ export async function renderCharacter(slug) {
       `<span><a href="/guide/character/${r.other}">${esc(r.name)}</a>${r.note ? ` <span class="note">— ${esc(r.note)}</span>` : ""}</span></div>`
     ).join("");
   }).join("");
+
+  // Book-settled duels this character is in
+  let bookDuelsHtml = "";
+  if (d.bookDuels && d.bookDuels.length) {
+    const chips = await Promise.all((d.bookDuels || []).map(async (bd) => {
+      const isWinner = bd.winner === d.slug;
+      const opponentData = await getJson(`/api/guide/character/${bd.opponent}`);
+      const opponentName = opponentData?.name ?? bd.opponent;
+      return `<a class="book-duel-chip" href="/arena?a=${d.slug}&b=${bd.opponent}" title="${esc(bd.how)}">
+        <span class="book-duel-result ${isWinner ? 'winner' : 'loser'}">${isWinner ? 'won' : 'lost'}</span>
+        <span class="book-duel-opponent">${esc(opponentName)}</span>
+        <span class="book-duel-src">${esc(bd.src.toUpperCase())}</span>
+      </a>`;
+    }));
+    bookDuelsHtml = chips.join("");
+  }
+
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
     ${hubBackLink()}
@@ -36,6 +53,7 @@ export async function renderCharacter(slug) {
         <div class="badges">${badges}</div>
         <div class="desc">${paragraphs(d.desc_html || "")}</div>
         ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
+        ${d.bookDuels && d.bookDuels.length ? `<div class="book-duels"><h3>In the books</h3><div class="book-duel-chips">${bookDuelsHtml.join("")}</div></div>` : ""}
         <a class="arena-cta" href="/arena?a=${d.slug}">⚔️ settle who would win, in the arena</a>
         ${akasLine}
         ${grouped ? `<div class="rels">${grouped}</div>` : ""}
@@ -61,6 +79,7 @@ export async function renderPlace(slug) {
       ${(d.notables && d.notables.length)
         ? `<div class="notables"><h3>In the arena</h3><p class="chips">${d.notables.map((n) => `<a href="/guide/character/${n.slug}">${esc(n.name)} <span class="pw">⚡${n.power}</span></a>`).join("")}</p></div>`
         : ""}
+      <a class="arena-cta" href="/arena">⚔️ settle a duel in the arena</a>
     </div>`;
 }
 

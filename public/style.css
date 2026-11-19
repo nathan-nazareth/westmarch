@@ -320,6 +320,121 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
 .history button.hist-row:hover { background: #1d1813; }
 .history button.hist-row:focus-visible { outline: 2px solid var(--gold); }
 
+/* ── House rules panel ────────────────────────────────────────────────────── */
+.house-rules {
+  margin: 16px auto 8px;
+  max-width: 860px;
+  background: linear-gradient(180deg, #14100c 0%, #100d0a 100%);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-xl);
+  padding: 14px 18px 10px;
+}
+.house-rules h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--gold-bright);
+  letter-spacing: .04em;
+}
+.house-rules .rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.house-rules .rules li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-lg);
+}
+.house-rules .rule-n {
+  flex: 0 0 28px;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: .06em;
+  margin-top: 2px;
+}
+.house-rules h3 {
+  margin: 0 0 4px;
+  font-size: .85rem;
+  color: var(--parchment);
+}
+.house-rules p {
+  margin: 0;
+  font-size: .78rem;
+  color: #cbbfa8;
+  line-height: 1.5;
+}
+
+/* ── Worked example panel ─────────────────────────────────────────────────── */
+.worked-example {
+  margin: 16px auto 8px;
+  max-width: 860px;
+  background: linear-gradient(180deg, #18120d 0%, #100d0a 100%);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-xl);
+  padding: 14px 18px 12px;
+}
+.worked-example h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--gold-bright);
+  letter-spacing: .04em;
+}
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.example-col {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+}
+.example-col h3 {
+  margin: 0 0 6px;
+  font-size: .85rem;
+  color: var(--gold);
+  letter-spacing: .02em;
+}
+.example-col p {
+  margin: 0;
+  font-size: .8rem;
+  color: #cbbfa8;
+  line-height: 1.55;
+}
+.example-note {
+  margin: 6px 0 10px;
+  font-size: .82rem;
+  color: var(--quiet);
+  font-style: italic;
+  text-align: center;
+}
+.example-note em { color: var(--parchment); }
+.example-cta {
+  text-align: center;
+  margin: 4px 0 0;
+}
+.example-cta .famous-link {
+  font-size: .85rem;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px dotted #6d5a2a;
+  padding-bottom: 1px;
+}
+.example-cta .famous-link:hover {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold-bright);
+}
+
 /* ============================================================================
    ARENA — Mobile improvements
    ============================================================================ */
@@ -348,6 +463,26 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
     color: var(--gold); 
   }
   .guide-cta a:hover { background: var(--panel-deep); color: var(--gold-bright); }
+
+  .house-rules,
+  .worked-example {
+    margin: 12px 8px 8px;
+    padding: 12px 12px 10px;
+    border-radius: var(--radius-lg);
+  }
+  .house-rules h2,
+  .worked-example h2 { font-size: .95rem; }
+  .house-rules .rules { grid-template-columns: 1fr; gap: 8px; }
+  .house-rules .rules li { padding: 8px 10px; }
+  .house-rules .rule-n { flex: 0 0 24px; font-size: .7rem; }
+  .house-rules h3 { font-size: .8rem; }
+  .house-rules p { font-size: .75rem; }
+  .example-grid { grid-template-columns: 1fr; gap: 10px; }
+  .example-col { padding: 10px 12px; }
+  .example-col h3 { font-size: .8rem; }
+  .example-col p { font-size: .78rem; }
+  .example-note { font-size: .78rem; }
+  .example-cta .famous-link { font-size: .8rem; }
 
   .arena { gap: 16px; }
 

@@ -49,8 +49,30 @@ body {
   font-size: 1.05rem; color: var(--rubric); text-decoration: none;
   letter-spacing: .04em; font-weight: 700;
 }
-.arena-link { font-size: .9rem; color: var(--ink-soft); text-decoration: none; white-space: nowrap; }
-.arena-link:hover { color: var(--rubric); }
+.arena-link {
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--paper);
+  background: linear-gradient(180deg, var(--rubric), var(--rubric-soft));
+  border: 1px solid var(--rubric-soft);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(138, 47, 31, .25);
+  transition: transform .12s, box-shadow .12s, filter .12s;
+}
+.arena-link:hover {
+  color: var(--paper);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(138, 47, 31, .4);
+}
+.arena-link:active { transform: translateY(0); }
+.arena-link:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 .spacer { flex: 1; }
 
 .guide-search { position: relative; flex: 1 1 240px; max-width: 400px; min-width: 200px; }
@@ -237,6 +259,58 @@ body {
   background: rgba(255,252,242,.5);
 }
 .arena-cta:hover { border-color: var(--rubric); color: var(--rubric); }
+
+/* ── Book-settled duels ── */
+.book-duels { margin-top: 22px; max-width: 72ch; }
+.book-duels h3 {
+  color: var(--rubric); font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
+  margin: 0 0 10px; font-weight: 700;
+  border-bottom: 1px solid var(--paper-edge); padding-bottom: 5px;
+}
+.book-duel-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.book-duel-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px;
+  background: rgba(255,252,242,.5);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  color: var(--ink);
+  font-size: .8rem;
+  transition: border-color .15s, transform .1s;
+}
+.book-duel-chip:hover {
+  border-color: var(--rubric);
+  transform: translateY(-1px);
+}
+.book-duel-result {
+  font-size: .65rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+}
+.book-duel-result.winner {
+  color: #2e6612;
+  background: rgba(46, 102, 18, .15);
+  border: 1px solid rgba(46, 102, 18, .3);
+}
+.book-duel-result.loser {
+  color: var(--rubric);
+  background: rgba(138, 47, 31, .1);
+  border: 1px solid rgba(138, 47, 31, .3);
+}
+.book-duel-opponent { font-weight: 500; }
+.book-duel-src {
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 1px 5px;
+  background: var(--paper-deep);
+  border-radius: var(--radius-hair);
+}
 
 /* relations */
 .rels { margin-top: 36px; max-width: 72ch; }

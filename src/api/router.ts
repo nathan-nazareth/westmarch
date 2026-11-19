@@ -12,6 +12,7 @@ import { resolveFight, WEIGHTS } from "../domain/combat.js";
 import { normalize } from "../domain/species.js";
 import { scoreMatch } from "../domain/matcher.js";
 import { canonNote } from "../content/canon-duels.js";
+import { BOOK_OUTCOMES, bookOutcome, BOOK_OUTCOME_LOOKUP } from "../content/book-outcomes.js";
 import { placeJoin, topNotables } from "../domain/places.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
 import { makeLinker, BOOK_NAMES } from "../domain/linker.js";
@@ -286,6 +287,20 @@ export function createRouter(platform: Platform) {
                      FROM characters WHERE slug = ?`).get(slug);
         if (!c) return json({ error: "Unknown character." }, 404);
         const home = (() => { const s = placeData().home.get(c.slug); return s ? { slug: s, name: placeNameOf(s) } : null; })();
+        // Book-settled duels this character is in
+        const bookDuels: { opponent: string; winner: string; how: string; src: string; kind: string }[] = [];
+        for (const [key, outcome] of BOOK_OUTCOME_LOOKUP) {
+          const [a, b] = key.split("|");
+          if (a === c.slug || b === c.slug) {
+            bookDuels.push({
+              opponent: a === c.slug ? b : a,
+              winner: outcome.winner,
+              how: outcome.how,
+              src: outcome.src,
+              kind: outcome.kind,
+            });
+          }
+        }
         return json({
           slug: c.slug, name: c.name, species: c.species, faction: c.faction,
           kind: kindOf(c.slug, c.species),
@@ -295,6 +310,7 @@ export function createRouter(platform: Platform) {
           deep_html: c.guide_deep ? linkify(c.guide_deep, c.slug) : "",
           relations: relationsForRows(c.slug, q("SELECT owner, other, relation, note FROM relations").all() as RelationRow[], nameOf),
           home,
+          bookDuels,
         }, 200, cache);
       }
 

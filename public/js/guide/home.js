@@ -66,8 +66,21 @@ export async function renderHome(navigate) {
             <span class="living-tag">🔮 Riddles Game</span>
             <span class="living-tag live">📜 Living Chronicles</span>
           </div>
-          <span class="living-title">Riddles in the Dark &amp; The Living Chronicles</span>
-          <p class="living-desc">Play Bilbo &amp; Gollum's riddle game, read chronicled war duels, and explore living histories.</p>
+          <span class="living-title">Riddles in the Dark & The Living Chronicles</span>
+          <p class="living-desc">Play Bilbo & Gollum's riddle game, read chronicled war duels, and explore living histories.</p>
+        </div>
+        <span class="living-arrow">→</span>
+      </a>
+    </div>`;
+
+  const arenaBanner = `
+    <div class="living-banner">
+      <a class="living-card" href="/arena">
+        <div class="living-icon">⚔️</div>
+        <div class="living-body">
+          <span class="living-tag">⚔️ The Arena</span>
+          <span class="living-title">Who would win?</span>
+          <p class="living-desc">Pick any two champions of Middle-earth and settle the argument — fairly, every time.</p>
         </div>
         <span class="living-arrow">→</span>
       </a>
@@ -102,6 +115,7 @@ export async function renderHome(navigate) {
       <h1>The Red Book of Westmarch</h1>
       <p class="subtitle">Being a guide to the persons, peoples and places of Middle-earth — written plainly, and correct.</p>
       ${livingBanner}
+      ${arenaBanner}
       ${featured}
       <div class="home-try">
         <h2>…or search for anyone, from Gandalf to Golfimbul —</h2>
@@ -118,12 +132,12 @@ export async function renderHome(navigate) {
         <p class="quiet quiet-small">Endings and fates sit behind the lamp above — off until you light it, so nothing is spoiled before its page.</p>
       </div>
       <section class="toc-group">
-        <h3>Articles &amp; aids <span class="count">${idx.articles.length}</span></h3>
+        <h3>Articles & aids <span class="count">${idx.articles.length}</span></h3>
         <div class="toc-links">${idx.articles.map((a) => `<a href="/guide/article/${esc(a.slug)}">${esc(a.title)}</a>`).join("")}</div>
       </section>
       <div class="index-head"><h2>The whole book, page by page</h2></div>
       ${peopleHtml}
-      <div class="index-head"><h2>The lands &amp; the places</h2></div>
+      <div class="index-head"><h2>The lands & the places</h2></div>
       ${placesHtml}
     </div>`;
 
