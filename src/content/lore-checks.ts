@@ -87,7 +87,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
 
   // 🆕 New verified duels this hour (different from prior runs) 🆕
   ["gandalf", "great-goblin", ">", "Glamdring killed the Great Goblin in Goblin-town"],
-  ["beren", "carcharoth", "~", "The wolf bit off his hand, and the hound and the wolf took one another's lives"],
+  ["beren", "carcharoth", "~", "The Red Maw bit off Beren's hand at the Gate of Angband; raving, he drove into Doriath and felled Beren at the breast. Huan slew the wolf in the forest of Esgalduin and died of its venom; Beren died of the wound."],
   ["morgoth-diminished", "thorondor", ">", "Thorondor wounded Morgoth's shoulder, but the Dark Lord prevailed"],
   ["sauron", "celebrimbor", ">", "The books say Sauron captured Celebrimbor, put him to the torture, then killed him (Silmarillion: 'Eregion was laid waste, and Celebrimbor slain')"],
   ["dior-eluchil", "celegorm", ">", "There fell Celegorm by Dior's hand in the Second Kinslaying (The Silmarillion, Ch. 22, 'Of the Ruin of Doriath')"],
