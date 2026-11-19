@@ -307,6 +307,7 @@ const BEASTS: Row[] = [
   ["Roäc", "Roäc son of Carc", "Raven", "Erebor", 20, 60, 15, 80, 70, 150, "Last of the great ravens of Erebor; brought Thorin the news."],
   ["Shadowfax", "", "Mearas", "Rohan", 62, 55, 25, 98, 75, 25, "Chief of the Mearas; no man mounted him until Gandalf, and he bore no saddle or bridle."],
   ["Bill the Pony", "Bill", "Pony", "Bree", 35, 10, 10, 60, 18, 5, "Bought at Bree for thrice his worth; turned adrift at Moria's gate, and found his way back."],
+  ["Horn of the Mark", "Horn of the Mark,Horn of Rohan,Great Horn of the Mark,Heirloom", "Creature", "Rohan", 15, 10, 15, 5, 0, 2000, "Made by Dwarves from the hoard of Scatha the Worm and brought north by Eorl the Young, today an heirloom of the house of Eorl; a small silver horn with green baldric, blown at Helm's Deep and by Éowyn and later by Merry in the War of the Ring, and each November at sundown in the Buckland."],
 ];
 
 // â”€â”€ Ents & trees â”€â”€
