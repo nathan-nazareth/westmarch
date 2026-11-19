@@ -1,0 +1,2227 @@
+{
+  "id": "the-great-battle-of-the-ages",
+  "title": "The Great Battle of the Ages",
+  "theme": "Sixty-four warriors from every age of Middle-earth, fought by the arena's engine and held against the books",
+  "age": "All Ages, from the Years of the Trees to the War of the Ring",
+  "region": "Arda entire: Valinor, Beleriand, Númenor, Middle-earth",
+  "kind": "era",
+  "description": "A bracket of sixty-four champions — the Valar and Maiar, the Elven-kings of the First Age, the great captains of the Second and Third Ages, and the heroes of the War of the Ring — fought out by the arena's own engine and held, fight by fight, against the words of the books. Books and letters only.",
+  "season": 1,
+  "created": "2026-11-19T08:00:00Z",
+  "participants": [
+    {
+      "slug": "eonwe",
+      "name": "Eönwë",
+      "stats": {
+        "strength": 88,
+        "mental": 84,
+        "weapon": 98,
+        "agility": 90,
+        "experience": 99,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 87.8,
+      "faction": "Valinor",
+      "blurb": "Herald of Manwë; mightiest in arms in all of Arda."
+    },
+    {
+      "slug": "tilion",
+      "name": "Tilion",
+      "stats": {
+        "strength": 75,
+        "mental": 80,
+        "weapon": 84,
+        "agility": 85,
+        "experience": 85,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 77.8,
+      "faction": "Valinor",
+      "blurb": "Steersman of the Moon; wayward hunter of the stars."
+    },
+    {
+      "slug": "ilmare",
+      "name": "Ilmarë",
+      "stats": {
+        "strength": 68,
+        "mental": 88,
+        "weapon": 74,
+        "agility": 80,
+        "experience": 88,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 75.4,
+      "faction": "Valinor",
+      "blurb": "Handmaid of Varda; the Elven-titles call her the Brilliant."
+    },
+    {
+      "slug": "arien",
+      "name": "Arien",
+      "stats": {
+        "strength": 70,
+        "mental": 92,
+        "weapon": 88,
+        "agility": 88,
+        "experience": 92,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 81.7,
+      "faction": "Valinor",
+      "blurb": "Sun-maiden; too bright for Morgoth to gaze upon."
+    },
+    {
+      "slug": "finwe",
+      "name": "Finwë",
+      "stats": {
+        "strength": 80,
+        "mental": 90,
+        "weapon": 88,
+        "agility": 80,
+        "experience": 88,
+        "age": 3000,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 78.4,
+      "faction": "Noldor",
+      "blurb": "First High King of the Noldor; slain by Morgoth."
+    },
+    {
+      "slug": "olwe",
+      "name": "Olwë",
+      "stats": {
+        "strength": 72,
+        "mental": 85,
+        "weapon": 68,
+        "agility": 72,
+        "experience": 80,
+        "age": 14000,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 75.1,
+      "faction": "Alqualondë",
+      "blurb": "King of Alqualondë, lord of the swan-ships; Thingol's brother."
+    },
+    {
+      "slug": "thingol",
+      "name": "Thingol",
+      "stats": {
+        "strength": 82,
+        "mental": 94,
+        "weapon": 85,
+        "agility": 78,
+        "experience": 84,
+        "age": 14000,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 84.8,
+      "faction": "Doriath",
+      "blurb": "King of Doriath; saw the Light of the Trees before the Sun."
+    },
+    {
+      "slug": "melian",
+      "name": "Melian",
+      "stats": {
+        "strength": 76,
+        "mental": 100,
+        "weapon": 78,
+        "agility": 84,
+        "experience": 100,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 83.0,
+      "faction": "Doriath",
+      "blurb": "Queen of Doriath; her girdle of shadow and bewilderment guarded the realm."
+    },
+    {
+      "slug": "uinen",
+      "name": "Uinen",
+      "stats": {
+        "strength": 62,
+        "mental": 92,
+        "weapon": 55,
+        "agility": 78,
+        "experience": 90,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 70.7,
+      "faction": "Valinor",
+      "blurb": "Lady of the Seas; her hair lies through all the waters."
+    },
+    {
+      "slug": "osse",
+      "name": "Ossë",
+      "stats": {
+        "strength": 88,
+        "mental": 78,
+        "weapon": 86,
+        "agility": 82,
+        "experience": 92,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 81.4,
+      "faction": "Valinor",
+      "blurb": "Storm-Maia of the coastlands; loves the roar of waves."
+    },
+    {
+      "slug": "salmar",
+      "name": "Salmar",
+      "stats": {
+        "strength": 60,
+        "mental": 85,
+        "weapon": 62,
+        "agility": 75,
+        "experience": 85,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 69.2,
+      "faction": "Valinor",
+      "blurb": "Ulmo's herald; forger of the great horns Ulumúri."
+    },
+    {
+      "slug": "feanor",
+      "name": "Fëanor",
+      "stats": {
+        "strength": 90,
+        "mental": 98,
+        "weapon": 99,
+        "agility": 88,
+        "experience": 97,
+        "age": 3200,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 88.1,
+      "faction": "Noldor",
+      "blurb": "Made the Silmarils; the greatest and proudest of the Elves."
+    },
+    {
+      "slug": "eol",
+      "name": "Eöl",
+      "stats": {
+        "strength": 78,
+        "mental": 80,
+        "weapon": 86,
+        "agility": 76,
+        "experience": 80,
+        "age": 3200,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 74.7,
+      "faction": "Nan Elmoth",
+      "blurb": "Forged the black sword Anglachel in a starlit forge."
+    },
+    {
+      "slug": "luthien",
+      "name": "Lúthien",
+      "stats": {
+        "strength": 76,
+        "mental": 100,
+        "weapon": 87,
+        "agility": 100,
+        "experience": 100,
+        "age": 4000,
+        "maxAge": 12000,
+        "vigor": "I"
+      },
+      "power": 74.4,
+      "faction": "Doriath",
+      "blurb": "Her song put Morgoth's whole court to sleep in his own hall."
+    },
+    {
+      "slug": "radagast",
+      "name": "Radagast",
+      "stats": {
+        "strength": 71,
+        "mental": 86,
+        "weapon": 76,
+        "agility": 79,
+        "experience": 90,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 76.3,
+      "faction": "the Istari",
+      "blurb": "Friend of birds and beasts; servant of Yavanna."
+    },
+    {
+      "slug": "sauron",
+      "name": "Sauron",
+      "stats": {
+        "strength": 83,
+        "mental": 100,
+        "weapon": 92,
+        "agility": 80,
+        "experience": 100,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 87.0,
+      "faction": "Mordor",
+      "blurb": "The second Dark Lord; forger of the One Ring."
+    },
+    {
+      "slug": "gildor-inglorion",
+      "name": "Gildor Inglorion",
+      "stats": {
+        "strength": 74,
+        "mental": 82,
+        "weapon": 84,
+        "agility": 82,
+        "experience": 76,
+        "age": 2000,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 67.7,
+      "faction": "Eriador",
+      "blurb": "Lord of a Wandering Company; kind to hobbits on the road."
+    },
+    {
+      "slug": "maedhros",
+      "name": "Maedhros",
+      "stats": {
+        "strength": 88,
+        "mental": 90,
+        "weapon": 96,
+        "agility": 82,
+        "experience": 91,
+        "age": 3600,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 85.7,
+      "faction": "Noldor",
+      "blurb": "Fought left-handed after Thangorodrim; the noblest of Fëanor's sons."
+    },
+    {
+      "slug": "ecthelion",
+      "name": "Ecthelion",
+      "stats": {
+        "strength": 84,
+        "mental": 85,
+        "weapon": 92,
+        "agility": 86,
+        "experience": 82,
+        "age": 3200,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 80.0,
+      "faction": "Gondolin",
+      "blurb": "Fought Gothmog in the fountain; both went down."
+    },
+    {
+      "slug": "gothmog",
+      "name": "Gothmog",
+      "stats": {
+        "strength": 98,
+        "mental": 66,
+        "weapon": 100,
+        "agility": 78,
+        "experience": 99,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 85.2,
+      "faction": "Angband",
+      "blurb": "Captain of Balrogs; twice besieged Gondolin."
+    },
+    {
+      "slug": "maglor",
+      "name": "Maglor",
+      "stats": {
+        "strength": 78,
+        "mental": 92,
+        "weapon": 90,
+        "agility": 80,
+        "experience": 89,
+        "age": 3600,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 82.0,
+      "faction": "Noldor",
+      "blurb": "Mightiest singer of the Elves; sang regret by the sea forever."
+    },
+    {
+      "slug": "fingolfin",
+      "name": "Fingolfin",
+      "stats": {
+        "strength": 92,
+        "mental": 92,
+        "weapon": 97,
+        "agility": 88,
+        "experience": 92,
+        "age": 3500,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 87.6,
+      "faction": "Noldor",
+      "blurb": "Rode to Angband alone and wounded Morgoth seven times."
+    },
+    {
+      "slug": "thuringwethil",
+      "name": "Thuringwethil",
+      "stats": {
+        "strength": 62,
+        "mental": 70,
+        "weapon": 74,
+        "agility": 92,
+        "experience": 78,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 70.9,
+      "faction": "Tol-in-Gaurhoth",
+      "blurb": "Sauron's bat-winged messenger; cloak of shadows between the towers."
+    },
+    {
+      "slug": "durins-bane",
+      "name": "Durin's Bane",
+      "stats": {
+        "strength": 96,
+        "mental": 72,
+        "weapon": 95,
+        "agility": 78,
+        "experience": 100,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 84.9,
+      "faction": "Moria",
+      "blurb": "Slept under Khazad-dûm for millennia; woke to fire."
+    },
+    {
+      "slug": "caranthir",
+      "name": "Caranthir",
+      "stats": {
+        "strength": 84,
+        "mental": 78,
+        "weapon": 88,
+        "agility": 80,
+        "experience": 86,
+        "age": 3400,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 78.7,
+      "faction": "Noldor",
+      "blurb": "Harshest and quickest to anger of Fëanor's seven."
+    },
+    {
+      "slug": "glorfindel",
+      "name": "Glorfindel",
+      "stats": {
+        "strength": 82,
+        "mental": 86,
+        "weapon": 89,
+        "agility": 87,
+        "experience": 80,
+        "age": 6500,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 84.8,
+      "faction": "Rivendell",
+      "blurb": "Slew a Balrog in Gondolin's fall; sent back from death."
+    },
+    {
+      "slug": "draugluin",
+      "name": "Draugluin",
+      "stats": {
+        "strength": 85,
+        "mental": 35,
+        "weapon": 82,
+        "agility": 84,
+        "experience": 78,
+        "age": 500,
+        "maxAge": 600,
+        "vigor": "T"
+      },
+      "power": 67.7,
+      "faction": "Angband",
+      "blurb": "First and lord of the werewolves; fell to Huan."
+    },
+    {
+      "slug": "fingon",
+      "name": "Fingon",
+      "stats": {
+        "strength": 87,
+        "mental": 88,
+        "weapon": 97,
+        "agility": 89,
+        "experience": 89,
+        "age": 3300,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 84.5,
+      "faction": "Noldor",
+      "blurb": "Rescued Maedhros from Thangorodrim; fell at the Nirnaeth."
+    },
+    {
+      "slug": "voronwe",
+      "name": "Voronwë",
+      "stats": {
+        "strength": 55,
+        "mental": 78,
+        "weapon": 58,
+        "agility": 74,
+        "experience": 66,
+        "age": 3000,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 59.9,
+      "faction": "Gondolin",
+      "blurb": "The steadfast mariner who guided Tuor to Gondolin."
+    },
+    {
+      "slug": "gwindor",
+      "name": "Gwindor",
+      "stats": {
+        "strength": 80,
+        "mental": 75,
+        "weapon": 85,
+        "agility": 75,
+        "experience": 79,
+        "age": 800,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 58.6,
+      "faction": "Nargothrond",
+      "blurb": "Escaped Angband in the dark; freed Túrin from a curse of thraldom."
+    },
+    {
+      "slug": "gandalf",
+      "name": "Gandalf",
+      "stats": {
+        "strength": 73,
+        "mental": 98,
+        "weapon": 93,
+        "agility": 87,
+        "experience": 98,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 85.5,
+      "faction": "the Fellowship",
+      "blurb": "Wizard with a secret fire; fell fighting the Balrog â€” and returned."
+    },
+    {
+      "slug": "turgon",
+      "name": "Turgon",
+      "stats": {
+        "strength": 76,
+        "mental": 92,
+        "weapon": 86,
+        "agility": 78,
+        "experience": 84,
+        "age": 3400,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 78.5,
+      "faction": "Gondolin",
+      "blurb": "King of the hidden city of Gondolin."
+    },
+    {
+      "slug": "finrod-felagund",
+      "name": "Finrod Felagund",
+      "stats": {
+        "strength": 80,
+        "mental": 92,
+        "weapon": 90,
+        "agility": 84,
+        "experience": 84,
+        "age": 3300,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 80.6,
+      "faction": "Nargothrond",
+      "blurb": "Wrestled Sauron in songs of power; died for Beren in the dark."
+    },
+    {
+      "slug": "pallando",
+      "name": "Pallando",
+      "stats": {
+        "strength": 70,
+        "mental": 88,
+        "weapon": 80,
+        "agility": 82,
+        "experience": 88,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 77.5,
+      "faction": "the Istari",
+      "blurb": "One of the Blue Wizards; he never returned West."
+    },
+    {
+      "slug": "saruman",
+      "name": "Saruman",
+      "stats": {
+        "strength": 76,
+        "mental": 95,
+        "weapon": 91,
+        "agility": 79,
+        "experience": 96,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 83.5,
+      "faction": "Isengard",
+      "blurb": "Chief of the Five Wizards; undone by envy of the Ring."
+    },
+    {
+      "slug": "celebrimbor",
+      "name": "Celebrimbor",
+      "stats": {
+        "strength": 77,
+        "mental": 89,
+        "weapon": 91,
+        "agility": 77,
+        "experience": 85,
+        "age": 4600,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 84.2,
+      "faction": "Eregion",
+      "blurb": "Forger of the Three Rings; shot full of arrows by Sauron."
+    },
+    {
+      "slug": "gil-galad",
+      "name": "Gil-galad",
+      "stats": {
+        "strength": 85,
+        "mental": 90,
+        "weapon": 95,
+        "agility": 86,
+        "experience": 90,
+        "age": 3500,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 84.8,
+      "faction": "Lindon",
+      "blurb": "Last High King; fell against Sauron beside Elendil."
+    },
+    {
+      "slug": "alatar",
+      "name": "Alatar",
+      "stats": {
+        "strength": 72,
+        "mental": 86,
+        "weapon": 82,
+        "agility": 80,
+        "experience": 88,
+        "age": 40000,
+        "maxAge": 50000,
+        "vigor": "I"
+      },
+      "power": 77.7,
+      "faction": "the Istari",
+      "blurb": "One of the Blue Wizards; went into the East."
+    },
+    {
+      "slug": "celegorm",
+      "name": "Celegorm",
+      "stats": {
+        "strength": 85,
+        "mental": 82,
+        "weapon": 92,
+        "agility": 88,
+        "experience": 88,
+        "age": 3500,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 82.6,
+      "faction": "Noldor",
+      "blurb": "Master of hounds; friend of Huan."
+    },
+    {
+      "slug": "beleg",
+      "name": "Beleg",
+      "stats": {
+        "strength": 76,
+        "mental": 82,
+        "weapon": 92,
+        "agility": 90,
+        "experience": 84,
+        "age": 3500,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 80.3,
+      "faction": "Doriath",
+      "blurb": "Greatest archer of his age; slain by his dearest friend."
+    },
+    {
+      "slug": "cirdan",
+      "name": "Círdan",
+      "stats": {
+        "strength": 70,
+        "mental": 92,
+        "weapon": 82,
+        "agility": 72,
+        "experience": 96,
+        "age": 13000,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 82.6,
+      "faction": "Mithlond",
+      "blurb": "Oldest Elf in Middle-earth; bore Narya before Gandalf."
+    },
+    {
+      "slug": "curufin",
+      "name": "Curufin",
+      "stats": {
+        "strength": 78,
+        "mental": 88,
+        "weapon": 90,
+        "agility": 78,
+        "experience": 80,
+        "age": 3400,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 78.3,
+      "faction": "Noldor",
+      "blurb": "Most like his father Fëanor in skill and cunning."
+    },
+    {
+      "slug": "orodreth",
+      "name": "Orodreth",
+      "stats": {
+        "strength": 72,
+        "mental": 80,
+        "weapon": 78,
+        "agility": 74,
+        "experience": 78,
+        "age": 3300,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 71.5,
+      "faction": "Nargothrond",
+      "blurb": "Reluctant king of Nargothrond; fell at Tumhalad."
+    },
+    {
+      "slug": "amrod",
+      "name": "Amrod",
+      "stats": {
+        "strength": 80,
+        "mental": 78,
+        "weapon": 88,
+        "agility": 84,
+        "experience": 84,
+        "age": 3300,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 77.6,
+      "faction": "Noldor",
+      "blurb": "Elder twin of Amras; youngest of Fëanor's sons."
+    },
+    {
+      "slug": "amras",
+      "name": "Amras",
+      "stats": {
+        "strength": 80,
+        "mental": 78,
+        "weapon": 88,
+        "agility": 84,
+        "experience": 84,
+        "age": 3300,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 77.6,
+      "faction": "Noldor",
+      "blurb": "Twin of Amrod; the last of the seven to fall."
+    },
+    {
+      "slug": "elrond",
+      "name": "Elrond",
+      "stats": {
+        "strength": 80,
+        "mental": 100,
+        "weapon": 92,
+        "agility": 86,
+        "experience": 93,
+        "age": 6500,
+        "maxAge": 12000,
+        "vigor": "I"
+      },
+      "power": 79.5,
+      "faction": "Rivendell",
+      "blurb": "Herald of Gil-galad; keeper of Vilya and the Last Homely House."
+    },
+    {
+      "slug": "galadriel",
+      "name": "Galadriel",
+      "stats": {
+        "strength": 75,
+        "mental": 97,
+        "weapon": 82,
+        "agility": 83,
+        "experience": 86,
+        "age": 8400,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 84.3,
+      "faction": "Lothlórien",
+      "blurb": "Mightiest and fairest of the Elves remaining in Middle-earth."
+    },
+    {
+      "slug": "celeborn",
+      "name": "Celeborn",
+      "stats": {
+        "strength": 80,
+        "mental": 86,
+        "weapon": 83,
+        "agility": 78,
+        "experience": 86,
+        "age": 8000,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 82.7,
+      "faction": "Lothlórien",
+      "blurb": "Lord of Lórien; prince of Doriath of old."
+    },
+    {
+      "slug": "aegnor",
+      "name": "Aegnor",
+      "stats": {
+        "strength": 84,
+        "mental": 80,
+        "weapon": 88,
+        "agility": 86,
+        "experience": 84,
+        "age": 3200,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 78.6,
+      "faction": "Noldor",
+      "blurb": "Fell with his brother in the Battle of Sudden Flame."
+    },
+    {
+      "slug": "thranduil",
+      "name": "Thranduil",
+      "stats": {
+        "strength": 81,
+        "mental": 81,
+        "weapon": 85,
+        "agility": 79,
+        "experience": 85,
+        "age": 5500,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 82.4,
+      "faction": "Mirkwood",
+      "blurb": "King of the Wood-elves; the Hobbit's imprisoner and ally."
+    },
+    {
+      "slug": "angrod",
+      "name": "Angrod",
+      "stats": {
+        "strength": 83,
+        "mental": 80,
+        "weapon": 87,
+        "agility": 84,
+        "experience": 84,
+        "age": 3200,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 77.8,
+      "faction": "Noldor",
+      "blurb": "Elder brother of Aegnor; burned in the Dagor Bragollach."
+    },
+    {
+      "slug": "legolas",
+      "name": "Legolas",
+      "stats": {
+        "strength": 85,
+        "mental": 87,
+        "weapon": 95,
+        "agility": 97,
+        "experience": 74,
+        "age": 2000,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 74.4,
+      "faction": "the Fellowship",
+      "blurb": "Prince of Mirkwood; never misses; walks on snow."
+    },
+    {
+      "slug": "maeglin",
+      "name": "Maeglin",
+      "stats": {
+        "strength": 92,
+        "mental": 94,
+        "weapon": 100,
+        "agility": 89,
+        "experience": 89,
+        "age": 190,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 59.9,
+      "faction": "Gondolin",
+      "blurb": "Sold Gondolin's gates for Idril; thrown from the walls."
+    },
+    {
+      "slug": "mablung",
+      "name": "Mablung",
+      "stats": {
+        "strength": 82,
+        "mental": 80,
+        "weapon": 88,
+        "agility": 82,
+        "experience": 86,
+        "age": 3400,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 78.9,
+      "faction": "Doriath",
+      "blurb": "Chief huntsman of Thingol; hunted the wolf Carcharoth."
+    },
+    {
+      "slug": "saeros",
+      "name": "Saeros",
+      "stats": {
+        "strength": 65,
+        "mental": 58,
+        "weapon": 66,
+        "agility": 63,
+        "experience": 47,
+        "age": 2500,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 53.1,
+      "faction": "Doriath",
+      "blurb": "Proud counselor of Thingol who mocked Morwen; fled bare before Túrin's sword-point and fell to his death in the ravine."
+    },
+    {
+      "slug": "haldir",
+      "name": "Haldir",
+      "stats": {
+        "strength": 72,
+        "mental": 75,
+        "weapon": 84,
+        "agility": 84,
+        "experience": 70,
+        "age": 1500,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 62.3,
+      "faction": "Lothlórien",
+      "blurb": "Marchwarden of Lórien; guided the Fellowship."
+    },
+    {
+      "slug": "erestor",
+      "name": "Erestor",
+      "stats": {
+        "strength": 68,
+        "mental": 90,
+        "weapon": 70,
+        "agility": 70,
+        "experience": 84,
+        "age": 6000,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 76.2,
+      "faction": "Rivendell",
+      "blurb": "Elrond's chief counsellor at the Council."
+    },
+    {
+      "slug": "idril",
+      "name": "Idril",
+      "stats": {
+        "strength": 79,
+        "mental": 100,
+        "weapon": 85,
+        "agility": 99,
+        "experience": 90,
+        "age": 300,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 59.8,
+      "faction": "Gondolin",
+      "blurb": "Wed the mortal Tuor; dug Gondolin's secret way out."
+    },
+    {
+      "slug": "oropher",
+      "name": "Oropher",
+      "stats": {
+        "strength": 74,
+        "mental": 76,
+        "weapon": 79,
+        "agility": 74,
+        "experience": 79,
+        "age": 7500,
+        "maxAge": 4500,
+        "vigor": "I"
+      },
+      "power": 76.6,
+      "faction": "Mirkwood",
+      "blurb": "King of the Woodland Realm; fell in the Last Alliance."
+    }
+  ],
+  "bracket": {
+    "round1": [
+      {
+        "match": 1,
+        "a": "eonwe",
+        "b": "tilion"
+      },
+      {
+        "match": 2,
+        "a": "ilmare",
+        "b": "arien"
+      },
+      {
+        "match": 3,
+        "a": "finwe",
+        "b": "olwe"
+      },
+      {
+        "match": 4,
+        "a": "finwe",
+        "b": "thingol"
+      },
+      {
+        "match": 5,
+        "a": "melian",
+        "b": "uinen"
+      },
+      {
+        "match": 6,
+        "a": "osse",
+        "b": "salmar"
+      },
+      {
+        "match": 7,
+        "a": "feanor",
+        "b": "eol"
+      },
+      {
+        "match": 8,
+        "a": "luthien",
+        "b": "radagast"
+      },
+      {
+        "match": 9,
+        "a": "sauron",
+        "b": "gildor-inglorion"
+      },
+      {
+        "match": 10,
+        "a": "maedhros",
+        "b": "ecthelion"
+      },
+      {
+        "match": 11,
+        "a": "gothmog",
+        "b": "maglor"
+      },
+      {
+        "match": 12,
+        "a": "fingolfin",
+        "b": "thuringwethil"
+      },
+      {
+        "match": 13,
+        "a": "durins-bane",
+        "b": "caranthir"
+      },
+      {
+        "match": 14,
+        "a": "glorfindel",
+        "b": "draugluin"
+      },
+      {
+        "match": 15,
+        "a": "fingon",
+        "b": "voronwe"
+      },
+      {
+        "match": 16,
+        "a": "ecthelion",
+        "b": "gwindor"
+      },
+      {
+        "match": 17,
+        "a": "gandalf",
+        "b": "turgon"
+      },
+      {
+        "match": 18,
+        "a": "finrod-felagund",
+        "b": "pallando"
+      },
+      {
+        "match": 19,
+        "a": "saruman",
+        "b": "celebrimbor"
+      },
+      {
+        "match": 20,
+        "a": "gil-galad",
+        "b": "alatar"
+      },
+      {
+        "match": 21,
+        "a": "celegorm",
+        "b": "beleg"
+      },
+      {
+        "match": 22,
+        "a": "cirdan",
+        "b": "curufin"
+      },
+      {
+        "match": 23,
+        "a": "orodreth",
+        "b": "amrod"
+      },
+      {
+        "match": 24,
+        "a": "gwindor",
+        "b": "amras"
+      },
+      {
+        "match": 25,
+        "a": "elrond",
+        "b": "galadriel"
+      },
+      {
+        "match": 26,
+        "a": "celeborn",
+        "b": "aegnor"
+      },
+      {
+        "match": 27,
+        "a": "thranduil",
+        "b": "angrod"
+      },
+      {
+        "match": 28,
+        "a": "legolas",
+        "b": "maeglin"
+      },
+      {
+        "match": 29,
+        "a": "mablung",
+        "b": "saeros"
+      },
+      {
+        "match": 30,
+        "a": "haldir",
+        "b": "erestor"
+      },
+      {
+        "match": 31,
+        "a": "idril",
+        "b": "galadriel"
+      },
+      {
+        "match": 32,
+        "a": "oropher",
+        "b": "thingol"
+      }
+    ],
+    "round2": [
+      {
+        "match": 33,
+        "from": [
+          1,
+          2
+        ]
+      },
+      {
+        "match": 34,
+        "from": [
+          3,
+          4
+        ]
+      },
+      {
+        "match": 35,
+        "from": [
+          5,
+          6
+        ]
+      },
+      {
+        "match": 36,
+        "from": [
+          7,
+          8
+        ]
+      },
+      {
+        "match": 37,
+        "from": [
+          9,
+          10
+        ]
+      },
+      {
+        "match": 38,
+        "from": [
+          11,
+          12
+        ]
+      },
+      {
+        "match": 39,
+        "from": [
+          13,
+          14
+        ]
+      },
+      {
+        "match": 40,
+        "from": [
+          15,
+          16
+        ]
+      },
+      {
+        "match": 41,
+        "from": [
+          17,
+          18
+        ]
+      },
+      {
+        "match": 42,
+        "from": [
+          19,
+          20
+        ]
+      },
+      {
+        "match": 43,
+        "from": [
+          21,
+          22
+        ]
+      },
+      {
+        "match": 44,
+        "from": [
+          23,
+          24
+        ]
+      },
+      {
+        "match": 45,
+        "from": [
+          25,
+          26
+        ]
+      },
+      {
+        "match": 46,
+        "from": [
+          27,
+          28
+        ]
+      },
+      {
+        "match": 47,
+        "from": [
+          29,
+          30
+        ]
+      },
+      {
+        "match": 48,
+        "from": [
+          31,
+          32
+        ]
+      }
+    ],
+    "round3": [
+      {
+        "match": 49,
+        "from": [
+          33,
+          34
+        ]
+      },
+      {
+        "match": 50,
+        "from": [
+          34,
+          35
+        ]
+      },
+      {
+        "match": 51,
+        "from": [
+          35,
+          36
+        ]
+      },
+      {
+        "match": 52,
+        "from": [
+          36,
+          37
+        ]
+      },
+      {
+        "match": 53,
+        "from": [
+          37,
+          38
+        ]
+      },
+      {
+        "match": 54,
+        "from": [
+          38,
+          39
+        ]
+      },
+      {
+        "match": 55,
+        "from": [
+          39,
+          40
+        ]
+      },
+      {
+        "match": 56,
+        "from": [
+          40,
+          41
+        ]
+      }
+    ],
+    "round4": [
+      {
+        "match": 57,
+        "from": [
+          49,
+          50
+        ]
+      },
+      {
+        "match": 58,
+        "from": [
+          50,
+          51
+        ]
+      },
+      {
+        "match": 59,
+        "from": [
+          51,
+          52
+        ]
+      },
+      {
+        "match": 60,
+        "from": [
+          52,
+          53
+        ]
+      }
+    ],
+    "semifinals": [
+      {
+        "match": 61,
+        "from": [
+          57,
+          58
+        ]
+      },
+      {
+        "match": 62,
+        "from": [
+          58,
+          59
+        ]
+      }
+    ],
+    "final": {
+      "match": 63,
+      "from": [
+        61,
+        62
+      ]
+    }
+  },
+  "results": [
+    {
+      "match": 1,
+      "round": "Round of 64",
+      "a": "eonwe",
+      "b": "tilion",
+      "winner": "eonwe",
+      "winner_name": "Eönwë",
+      "winner_power": 87.8,
+      "loser_power": 77.8,
+      "loser": "tilion",
+      "why": "Eönwë matched or beat Tilion almost everywhere — weapon skill (98 to 84) and overall power (⚡87.8 to ⚡77.8) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 2,
+      "round": "Round of 64",
+      "a": "ilmare",
+      "b": "arien",
+      "winner": "arien",
+      "winner_name": "Arien",
+      "winner_power": 81.7,
+      "loser_power": 75.4,
+      "loser": "ilmare",
+      "why": "Arien matched or beat Ilmarë almost everywhere — weapon skill (88 to 74) and overall power (⚡81.7 to ⚡75.4) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 3,
+      "round": "Round of 64",
+      "a": "finwe",
+      "b": "olwe",
+      "winner": "finwe",
+      "winner_name": "Finwë",
+      "winner_power": 78.4,
+      "loser_power": 75.1,
+      "loser": "olwe",
+      "why": "Finwë matched or beat Olwë almost everywhere — weapon skill (88 to 68) and overall power (⚡78.4 to ⚡75.1) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 4,
+      "round": "Round of 64",
+      "a": "finwe",
+      "b": "thingol",
+      "winner": "thingol",
+      "winner_name": "Thingol",
+      "winner_power": 84.8,
+      "loser_power": 78.4,
+      "loser": "finwe",
+      "why": "Thingol's edge on mental strength (94 to 90) and overall power (⚡84.8 to ⚡78.4) were enough despite trailing on 3 stats.",
+      "books_settle": false
+    },
+    {
+      "match": 5,
+      "round": "Round of 64",
+      "a": "melian",
+      "b": "uinen",
+      "winner": "melian",
+      "winner_name": "Melian",
+      "winner_power": 83.0,
+      "loser_power": 70.7,
+      "loser": "uinen",
+      "why": "Melian matched or beat Uinen almost everywhere — weapon skill (78 to 55) and overall power (⚡83.0 to ⚡70.7) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 6,
+      "round": "Round of 64",
+      "a": "osse",
+      "b": "salmar",
+      "winner": "osse",
+      "winner_name": "Ossë",
+      "winner_power": 81.4,
+      "loser_power": 69.2,
+      "loser": "salmar",
+      "why": "Even though Salmar's mental strength was the better (85 to 78), Ossë's strength (88 to 60) and overall power (⚡81.4 to ⚡69.2) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 7,
+      "round": "Round of 64",
+      "a": "feanor",
+      "b": "eol",
+      "winner": "feanor",
+      "winner_name": "Fëanor",
+      "winner_power": 88.1,
+      "loser_power": 74.7,
+      "loser": "eol",
+      "why": "Fëanor matched or beat Eöl almost everywhere — mental strength (98 to 80) and overall power (⚡88.1 to ⚡74.7) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 8,
+      "round": "Round of 64",
+      "a": "luthien",
+      "b": "radagast",
+      "winner": "radagast",
+      "winner_name": "Radagast",
+      "winner_power": 76.3,
+      "loser_power": 74.4,
+      "loser": "luthien",
+      "why": "Radagast never led on a single stat, yet fought at 95% of full vigour against Lúthien's 81% — the long years carried the day (⚡76.3 to ⚡74.4).",
+      "books_settle": false
+    },
+    {
+      "match": 9,
+      "round": "Round of 64",
+      "a": "sauron",
+      "b": "gildor-inglorion",
+      "winner": "sauron",
+      "winner_name": "Sauron",
+      "winner_power": 87.0,
+      "loser_power": 67.7,
+      "loser": "gildor-inglorion",
+      "why": "Sauron took experience (100 to 76) and overall power (⚡87.0 to ⚡67.7) — leading on 4 of the stats to Gildor Inglorion's 1.",
+      "books_settle": false
+    },
+    {
+      "match": 10,
+      "round": "Round of 64",
+      "a": "maedhros",
+      "b": "ecthelion",
+      "winner": "maedhros",
+      "winner_name": "Maedhros",
+      "winner_power": 85.7,
+      "loser_power": 80.0,
+      "loser": "ecthelion",
+      "why": "Maedhros took experience (91 to 82) and overall power (⚡85.7 to ⚡80.0) — leading on 4 of the stats to Ecthelion's 1.",
+      "books_settle": false
+    },
+    {
+      "match": 11,
+      "round": "Round of 64",
+      "a": "gothmog",
+      "b": "maglor",
+      "winner": "gothmog",
+      "winner_name": "Gothmog",
+      "winner_power": 85.2,
+      "loser_power": 82.0,
+      "loser": "maglor",
+      "why": "Even though Maglor's mental strength was the better (92 to 66), Gothmog's strength (98 to 78) and overall power (⚡85.2 to ⚡82.0) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 12,
+      "round": "Round of 64",
+      "a": "fingolfin",
+      "b": "thuringwethil",
+      "winner": "fingolfin",
+      "winner_name": "Fingolfin",
+      "winner_power": 87.6,
+      "loser_power": 70.9,
+      "loser": "thuringwethil",
+      "why": "Fingolfin took strength (92 to 62) and overall power (⚡87.6 to ⚡70.9) — leading on 4 of the stats to Thuringwethil's 1.",
+      "books_settle": false
+    },
+    {
+      "match": 13,
+      "round": "Round of 64",
+      "a": "durins-bane",
+      "b": "caranthir",
+      "winner": "durins-bane",
+      "winner_name": "Durin's Bane",
+      "winner_power": 84.9,
+      "loser_power": 78.7,
+      "loser": "caranthir",
+      "why": "Even though Caranthir's mental strength was the better (78 to 72), Durin's Bane's experience (100 to 86) and overall power (⚡84.9 to ⚡78.7) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 14,
+      "round": "Round of 64",
+      "a": "glorfindel",
+      "b": "draugluin",
+      "winner": "glorfindel",
+      "winner_name": "Glorfindel",
+      "winner_power": 84.8,
+      "loser_power": 67.7,
+      "loser": "draugluin",
+      "why": "Glorfindel took mental strength (86 to 35) and overall power (⚡84.8 to ⚡67.7) — leading on 4 of the stats to Draugluin's 1.",
+      "books_settle": false
+    },
+    {
+      "match": 15,
+      "round": "Round of 64",
+      "a": "fingon",
+      "b": "voronwe",
+      "winner": "fingon",
+      "winner_name": "Fingon",
+      "winner_power": 84.5,
+      "loser_power": 59.9,
+      "loser": "voronwe",
+      "why": "Fingon matched or beat Voronwë almost everywhere — weapon skill (97 to 58) and overall power (⚡84.5 to ⚡59.9) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 16,
+      "round": "Round of 64",
+      "a": "ecthelion",
+      "b": "gwindor",
+      "winner": "ecthelion",
+      "winner_name": "Ecthelion",
+      "winner_power": 80.0,
+      "loser_power": 58.6,
+      "loser": "gwindor",
+      "why": "Ecthelion matched or beat Gwindor almost everywhere — agility (86 to 75) and overall power (⚡80.0 to ⚡58.6) decided it, and age stood with Ecthelion (93% vigour to 74%).",
+      "books_settle": false
+    },
+    {
+      "match": 17,
+      "round": "Round of 64",
+      "a": "gandalf",
+      "b": "turgon",
+      "winner": "gandalf",
+      "winner_name": "Gandalf",
+      "winner_power": 85.5,
+      "loser_power": 78.5,
+      "loser": "turgon",
+      "why": "Gandalf took experience (98 to 84) and overall power (⚡85.5 to ⚡78.5) — leading on 4 of the stats to Turgon's 1.",
+      "books_settle": false
+    },
+    {
+      "match": 18,
+      "round": "Round of 64",
+      "a": "finrod-felagund",
+      "b": "pallando",
+      "winner": "finrod-felagund",
+      "winner_name": "Finrod Felagund",
+      "winner_power": 80.6,
+      "loser_power": 77.5,
+      "loser": "pallando",
+      "why": "Finrod Felagund took weapon skill (90 to 80) and overall power (⚡80.6 to ⚡77.5) — leading on 4 of the stats to Pallando's 1.",
+      "books_settle": false
+    },
+    {
+      "match": 19,
+      "round": "Round of 64",
+      "a": "saruman",
+      "b": "celebrimbor",
+      "winner": "celebrimbor",
+      "winner_name": "Celebrimbor",
+      "winner_power": 84.2,
+      "loser_power": 83.5,
+      "loser": "saruman",
+      "why": "Even though Saruman's experience was the better (96 to 85), Celebrimbor's strength (77 to 76) and overall power (⚡84.2 to ⚡83.5) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 20,
+      "round": "Round of 64",
+      "a": "gil-galad",
+      "b": "alatar",
+      "winner": "gil-galad",
+      "winner_name": "Gil-galad",
+      "winner_power": 84.8,
+      "loser_power": 77.7,
+      "loser": "alatar",
+      "why": "Gil-galad matched or beat Alatar almost everywhere — weapon skill (95 to 82) and overall power (⚡84.8 to ⚡77.7) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 21,
+      "round": "Round of 64",
+      "a": "celegorm",
+      "b": "beleg",
+      "winner": "celegorm",
+      "winner_name": "Celegorm",
+      "winner_power": 82.6,
+      "loser_power": 80.3,
+      "loser": "beleg",
+      "why": "A near-even duel on paper (⚡82.6 to ⚡80.3) — Celegorm's strength (85 to 76) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 22,
+      "round": "Round of 64",
+      "a": "cirdan",
+      "b": "curufin",
+      "winner": "cirdan",
+      "winner_name": "Círdan",
+      "winner_power": 82.6,
+      "loser_power": 78.3,
+      "loser": "curufin",
+      "why": "Even though Curufin's strength was the better (78 to 70), Círdan's experience (96 to 80) and overall power (⚡82.6 to ⚡78.3) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 23,
+      "round": "Round of 64",
+      "a": "orodreth",
+      "b": "amrod",
+      "winner": "amrod",
+      "winner_name": "Amrod",
+      "winner_power": 77.6,
+      "loser_power": 71.5,
+      "loser": "orodreth",
+      "why": "Amrod took weapon skill (88 to 78) and overall power (⚡77.6 to ⚡71.5) — leading on 4 of the stats to Orodreth's 1.",
+      "books_settle": false
+    },
+    {
+      "match": 24,
+      "round": "Round of 64",
+      "a": "gwindor",
+      "b": "amras",
+      "winner": "amras",
+      "winner_name": "Amras",
+      "winner_power": 77.6,
+      "loser_power": 58.6,
+      "loser": "gwindor",
+      "why": "Amras matched or beat Gwindor almost everywhere — agility (84 to 75) and overall power (⚡77.6 to ⚡58.6) decided it, and age stood with Amras (94% vigour to 74%).",
+      "books_settle": false
+    },
+    {
+      "match": 25,
+      "round": "Round of 64",
+      "a": "elrond",
+      "b": "galadriel",
+      "winner": "galadriel",
+      "winner_name": "Galadriel",
+      "winner_power": 84.3,
+      "loser_power": 79.5,
+      "loser": "elrond",
+      "why": "Galadriel never led on a single stat, yet fought at 100% of full vigour against Elrond's 88% — the long years carried the day (⚡84.3 to ⚡79.5).",
+      "books_settle": false
+    },
+    {
+      "match": 26,
+      "round": "Round of 64",
+      "a": "celeborn",
+      "b": "aegnor",
+      "winner": "celeborn",
+      "winner_name": "Celeborn",
+      "winner_power": 82.7,
+      "loser_power": 78.6,
+      "loser": "aegnor",
+      "why": "Even though Aegnor's agility was the better (86 to 78), Celeborn's mental strength (86 to 80) and overall power (⚡82.7 to ⚡78.6) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 27,
+      "round": "Round of 64",
+      "a": "thranduil",
+      "b": "angrod",
+      "winner": "thranduil",
+      "winner_name": "Thranduil",
+      "winner_power": 82.4,
+      "loser_power": 77.8,
+      "loser": "angrod",
+      "why": "Thranduil's edge on experience (85 to 84) and overall power (⚡82.4 to ⚡77.8) were enough despite trailing on 3 stats.",
+      "books_settle": false
+    },
+    {
+      "match": 28,
+      "round": "Round of 64",
+      "a": "legolas",
+      "b": "maeglin",
+      "winner": "legolas",
+      "winner_name": "Legolas",
+      "winner_power": 74.4,
+      "loser_power": 59.9,
+      "loser": "maeglin",
+      "why": "Even though Maeglin's experience was the better (89 to 74), Legolas's agility (97 to 89) and overall power (⚡74.4 to ⚡59.9) was too much for it to make a difference, and age stood with Legolas (85% vigour to 64%).",
+      "books_settle": false
+    },
+    {
+      "match": 29,
+      "round": "Round of 64",
+      "a": "mablung",
+      "b": "saeros",
+      "winner": "mablung",
+      "winner_name": "Mablung",
+      "winner_power": 78.9,
+      "loser_power": 53.1,
+      "loser": "saeros",
+      "why": "Mablung matched or beat Saeros almost everywhere — experience (86 to 47) and overall power (⚡78.9 to ⚡53.1) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 30,
+      "round": "Round of 64",
+      "a": "haldir",
+      "b": "erestor",
+      "winner": "erestor",
+      "winner_name": "Erestor",
+      "winner_power": 76.2,
+      "loser_power": 62.3,
+      "loser": "haldir",
+      "why": "Even though Haldir's agility was the better (84 to 70), Erestor's mental strength (90 to 75) and overall power (⚡76.2 to ⚡62.3) was too much for it to make a difference, and age stood with Erestor (100% vigour to 81%).",
+      "books_settle": false
+    },
+    {
+      "match": 31,
+      "round": "Round of 64",
+      "a": "idril",
+      "b": "galadriel",
+      "winner": "galadriel",
+      "winner_name": "Galadriel",
+      "winner_power": 84.3,
+      "loser_power": 59.8,
+      "loser": "idril",
+      "why": "Galadriel never led on a single stat, yet fought at 100% of full vigour against Idril's 67% — the long years carried the day (⚡84.3 to ⚡59.8), and age stood with Galadriel (100% vigour to 67%).",
+      "books_settle": false
+    },
+    {
+      "match": 32,
+      "round": "Round of 64",
+      "a": "oropher",
+      "b": "thingol",
+      "winner": "thingol",
+      "winner_name": "Thingol",
+      "winner_power": 84.8,
+      "loser_power": 76.6,
+      "loser": "oropher",
+      "why": "Thingol matched or beat Oropher almost everywhere — mental strength (94 to 76) and overall power (⚡84.8 to ⚡76.6) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 1,
+      "round": "Round of 32",
+      "a": "eonwe",
+      "b": "arien",
+      "winner": "eonwe",
+      "winner_name": "Eönwë",
+      "winner_power": 87.8,
+      "loser_power": 81.7,
+      "loser": "arien",
+      "why": "Even though Arien's mental strength was the better (92 to 84), Eönwë's strength (88 to 70) and overall power (⚡87.8 to ⚡81.7) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 2,
+      "round": "Round of 32",
+      "a": "finwe",
+      "b": "thingol",
+      "winner": "thingol",
+      "winner_name": "Thingol",
+      "winner_power": 84.8,
+      "loser_power": 78.4,
+      "loser": "finwe",
+      "why": "Thingol's edge on mental strength (94 to 90) and overall power (⚡84.8 to ⚡78.4) were enough despite trailing on 3 stats.",
+      "books_settle": false
+    },
+    {
+      "match": 3,
+      "round": "Round of 32",
+      "a": "melian",
+      "b": "osse",
+      "winner": "melian",
+      "winner_name": "Melian",
+      "winner_power": 83.0,
+      "loser_power": 81.4,
+      "loser": "osse",
+      "why": "Even though Ossë's strength was the better (88 to 76), Melian's mental strength (100 to 78) and overall power (⚡83.0 to ⚡81.4) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 4,
+      "round": "Round of 32",
+      "a": "feanor",
+      "b": "radagast",
+      "winner": "feanor",
+      "winner_name": "Fëanor",
+      "winner_power": 88.1,
+      "loser_power": 76.3,
+      "loser": "radagast",
+      "why": "Fëanor matched or beat Radagast almost everywhere — weapon skill (99 to 76) and overall power (⚡88.1 to ⚡76.3) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 5,
+      "round": "Round of 32",
+      "a": "sauron",
+      "b": "maedhros",
+      "winner": "sauron",
+      "winner_name": "Sauron",
+      "winner_power": 87.0,
+      "loser_power": 85.7,
+      "loser": "maedhros",
+      "why": "A near-even duel on paper (⚡87.0 to ⚡85.7) — Sauron's mental strength (100 to 90) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 6,
+      "round": "Round of 32",
+      "a": "gothmog",
+      "b": "fingolfin",
+      "winner": "fingolfin",
+      "winner_name": "Fingolfin",
+      "winner_power": 87.6,
+      "loser_power": 85.2,
+      "loser": "gothmog",
+      "why": "Even though Gothmog's experience was the better (99 to 92), Fingolfin's mental strength (92 to 66) and overall power (⚡87.6 to ⚡85.2) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 7,
+      "round": "Round of 32",
+      "a": "durins-bane",
+      "b": "glorfindel",
+      "winner": "durins-bane",
+      "winner_name": "Durin's Bane",
+      "winner_power": 84.9,
+      "loser_power": 84.8,
+      "loser": "glorfindel",
+      "why": "Even though Glorfindel's mental strength was the better (86 to 72), Durin's Bane's experience (100 to 80) and overall power (⚡84.9 to ⚡84.8) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 8,
+      "round": "Round of 32",
+      "a": "fingon",
+      "b": "ecthelion",
+      "winner": "fingon",
+      "winner_name": "Fingon",
+      "winner_power": 84.5,
+      "loser_power": 80.0,
+      "loser": "ecthelion",
+      "why": "Fingon matched or beat Ecthelion almost everywhere — experience (89 to 82) and overall power (⚡84.5 to ⚡80.0) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 9,
+      "round": "Round of 32",
+      "a": "gandalf",
+      "b": "finrod-felagund",
+      "winner": "gandalf",
+      "winner_name": "Gandalf",
+      "winner_power": 85.5,
+      "loser_power": 80.6,
+      "loser": "finrod-felagund",
+      "why": "Even though Finrod Felagund's strength was the better (80 to 73), Gandalf's experience (98 to 84) and overall power (⚡85.5 to ⚡80.6) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 10,
+      "round": "Round of 32",
+      "a": "celebrimbor",
+      "b": "gil-galad",
+      "winner": "gil-galad",
+      "winner_name": "Gil-galad",
+      "winner_power": 84.8,
+      "loser_power": 84.2,
+      "loser": "celebrimbor",
+      "why": "A near-even duel on paper (⚡84.8 to ⚡84.2) — Gil-galad's agility (86 to 77) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 11,
+      "round": "Round of 32",
+      "a": "celegorm",
+      "b": "cirdan",
+      "winner": "celegorm",
+      "winner_name": "Celegorm",
+      "winner_power": 82.6,
+      "loser_power": 82.6,
+      "loser": "cirdan",
+      "why": "Even though Círdan's mental strength was the better (92 to 82), Celegorm's agility (88 to 72) and overall power (⚡82.6 to ⚡82.6) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 12,
+      "round": "Round of 32",
+      "a": "amrod",
+      "b": "amras",
+      "winner": "amras",
+      "winner_name": "Amras",
+      "winner_power": 77.6,
+      "loser_power": 77.6,
+      "loser": "amrod",
+      "why": "Amras never led on a single stat, yet fought at 94% of full vigour against Amrod's 94% — the long years carried the day (⚡77.6 to ⚡77.6).",
+      "books_settle": false
+    },
+    {
+      "match": 13,
+      "round": "Round of 32",
+      "a": "galadriel",
+      "b": "celeborn",
+      "winner": "galadriel",
+      "winner_name": "Galadriel",
+      "winner_power": 84.3,
+      "loser_power": 82.7,
+      "loser": "celeborn",
+      "why": "A near-even duel on paper (⚡84.3 to ⚡82.7) — Galadriel's mental strength (97 to 86) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 14,
+      "round": "Round of 32",
+      "a": "thranduil",
+      "b": "legolas",
+      "winner": "thranduil",
+      "winner_name": "Thranduil",
+      "winner_power": 82.4,
+      "loser_power": 74.4,
+      "loser": "legolas",
+      "why": "Even though Legolas's agility was the better (97 to 79), Thranduil's experience (85 to 74) and overall power (⚡82.4 to ⚡74.4) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 15,
+      "round": "Round of 32",
+      "a": "mablung",
+      "b": "erestor",
+      "winner": "mablung",
+      "winner_name": "Mablung",
+      "winner_power": 78.9,
+      "loser_power": 76.2,
+      "loser": "erestor",
+      "why": "Even though Erestor's mental strength was the better (90 to 80), Mablung's weapon skill (88 to 70) and overall power (⚡78.9 to ⚡76.2) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 16,
+      "round": "Round of 32",
+      "a": "galadriel",
+      "b": "thingol",
+      "winner": "thingol",
+      "winner_name": "Thingol",
+      "winner_power": 84.8,
+      "loser_power": 84.3,
+      "loser": "galadriel",
+      "why": "A near-even duel on paper (⚡84.8 to ⚡84.3) — Thingol's strength (82 to 75) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 1,
+      "round": "Sweet 16",
+      "a": "eonwe",
+      "b": "thingol",
+      "winner": "eonwe",
+      "winner_name": "Eönwë",
+      "winner_power": 87.8,
+      "loser_power": 84.8,
+      "loser": "thingol",
+      "why": "Even though Thingol's mental strength was the better (94 to 84), Eönwë's experience (99 to 84) and overall power (⚡87.8 to ⚡84.8) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 2,
+      "round": "Sweet 16",
+      "a": "melian",
+      "b": "feanor",
+      "winner": "feanor",
+      "winner_name": "Fëanor",
+      "winner_power": 88.1,
+      "loser_power": 83.0,
+      "loser": "melian",
+      "why": "Fëanor took weapon skill (99 to 78) and overall power (⚡88.1 to ⚡83.0) — leading on 3 of the stats to Melian's 2.",
+      "books_settle": false
+    },
+    {
+      "match": 3,
+      "round": "Sweet 16",
+      "a": "sauron",
+      "b": "fingolfin",
+      "winner": "fingolfin",
+      "winner_name": "Fingolfin",
+      "winner_power": 87.6,
+      "loser_power": 87.0,
+      "loser": "sauron",
+      "why": "Even though Sauron's mental strength was the better (100 to 92), Fingolfin's strength (92 to 83) and overall power (⚡87.6 to ⚡87.0) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 4,
+      "round": "Sweet 16",
+      "a": "durins-bane",
+      "b": "fingon",
+      "winner": "durins-bane",
+      "winner_name": "Durin's Bane",
+      "winner_power": 84.9,
+      "loser_power": 84.5,
+      "loser": "fingon",
+      "why": "Even though Fingon's mental strength was the better (88 to 72), Durin's Bane's experience (100 to 89) and overall power (⚡84.9 to ⚡84.5) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 5,
+      "round": "Sweet 16",
+      "a": "gandalf",
+      "b": "gil-galad",
+      "winner": "gandalf",
+      "winner_name": "Gandalf",
+      "winner_power": 85.5,
+      "loser_power": 84.8,
+      "loser": "gil-galad",
+      "why": "Even though Gil-galad's strength was the better (85 to 73), Gandalf's experience (98 to 90) and overall power (⚡85.5 to ⚡84.8) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 6,
+      "round": "Sweet 16",
+      "a": "celegorm",
+      "b": "amras",
+      "winner": "celegorm",
+      "winner_name": "Celegorm",
+      "winner_power": 82.6,
+      "loser_power": 77.6,
+      "loser": "amras",
+      "why": "Celegorm matched or beat Amras almost everywhere — strength (85 to 80) and overall power (⚡82.6 to ⚡77.6) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 7,
+      "round": "Sweet 16",
+      "a": "galadriel",
+      "b": "thranduil",
+      "winner": "galadriel",
+      "winner_name": "Galadriel",
+      "winner_power": 84.3,
+      "loser_power": 82.4,
+      "loser": "thranduil",
+      "why": "Even though Thranduil's strength was the better (81 to 75), Galadriel's mental strength (97 to 81) and overall power (⚡84.3 to ⚡82.4) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 8,
+      "round": "Sweet 16",
+      "a": "mablung",
+      "b": "thingol",
+      "winner": "thingol",
+      "winner_name": "Thingol",
+      "winner_power": 84.8,
+      "loser_power": 78.9,
+      "loser": "mablung",
+      "why": "Thingol's edge on mental strength (94 to 80) and overall power (⚡84.8 to ⚡78.9) were enough despite trailing on 3 stats.",
+      "books_settle": false
+    },
+    {
+      "match": 1,
+      "round": "Elite 8",
+      "a": "eonwe",
+      "b": "feanor",
+      "winner": "feanor",
+      "winner_name": "Fëanor",
+      "winner_power": 88.1,
+      "loser_power": 87.8,
+      "loser": "eonwe",
+      "why": "A near-even duel on paper (⚡88.1 to ⚡87.8) — Fëanor's mental strength (98 to 84) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 2,
+      "round": "Elite 8",
+      "a": "fingolfin",
+      "b": "durins-bane",
+      "winner": "fingolfin",
+      "winner_name": "Fingolfin",
+      "winner_power": 87.6,
+      "loser_power": 84.9,
+      "loser": "durins-bane",
+      "why": "Even though Durin's Bane's experience was the better (100 to 92), Fingolfin's mental strength (92 to 72) and overall power (⚡87.6 to ⚡84.9) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 3,
+      "round": "Elite 8",
+      "a": "gandalf",
+      "b": "celegorm",
+      "winner": "gandalf",
+      "winner_name": "Gandalf",
+      "winner_power": 85.5,
+      "loser_power": 82.6,
+      "loser": "celegorm",
+      "why": "Even though Celegorm's strength was the better (85 to 73), Gandalf's mental strength (98 to 82) and overall power (⚡85.5 to ⚡82.6) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 4,
+      "round": "Elite 8",
+      "a": "galadriel",
+      "b": "thingol",
+      "winner": "thingol",
+      "winner_name": "Thingol",
+      "winner_power": 84.8,
+      "loser_power": 84.3,
+      "loser": "galadriel",
+      "why": "A near-even duel on paper (⚡84.8 to ⚡84.3) — Thingol's strength (82 to 75) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 1,
+      "round": "Final Four",
+      "a": "feanor",
+      "b": "fingolfin",
+      "winner": "feanor",
+      "winner_name": "Fëanor",
+      "winner_power": 88.1,
+      "loser_power": 87.6,
+      "loser": "fingolfin",
+      "why": "A near-even duel on paper (⚡88.1 to ⚡87.6) — Fëanor's mental strength (98 to 92) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 2,
+      "round": "Final Four",
+      "a": "gandalf",
+      "b": "thingol",
+      "winner": "gandalf",
+      "winner_name": "Gandalf",
+      "winner_power": 85.5,
+      "loser_power": 84.8,
+      "loser": "thingol",
+      "why": "Even though Thingol's strength was the better (82 to 73), Gandalf's experience (98 to 84) and overall power (⚡85.5 to ⚡84.8) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 1,
+      "round": "Championship",
+      "a": "feanor",
+      "b": "gandalf",
+      "winner": "feanor",
+      "winner_name": "Fëanor",
+      "winner_power": 88.1,
+      "loser_power": 85.5,
+      "loser": "gandalf",
+      "why": "A near-even duel on paper (⚡88.1 to ⚡85.5) — Fëanor's strength (90 to 73) tipped the balance.",
+      "books_settle": false
+    }
+  ],
+  "notes": "Sixty-three fights on the arena's own engine. Where the books settle a fight, the verdict is theirs and noted; where they do not, the verdict is the arena's opinion. Champion: feanor."
+}
