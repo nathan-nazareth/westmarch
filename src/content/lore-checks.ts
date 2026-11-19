@@ -20,7 +20,6 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["saruman", "radagast", ">", "Chief of the order over the bird-tamer"],
   ["gothmog", "durins-bane", ">", "Lord of Balrogs"],
   ["gothmog", "ecthelion", ">", "Gothmog outlived Ecthelion in the fountain"],
-  ["durins-bane", "glorfindel", ">", "Mutual fall — the Balrog barely outlived him"],
   ["gandalf", "durins-bane", ">", "Gandalf fell, but the Balrog fell first to blade"],
   ["gandalf-the-grey", "durins-bane", ">", "The Grey broke the Bridge of Khazad-dûm and slew the Balrog on Zirakzigil, and died of the winning"],
   ["gandalf", "gandalf-the-grey", ">", "The White returned greater than the Grey he had been"],
