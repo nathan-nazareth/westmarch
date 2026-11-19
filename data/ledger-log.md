@@ -914,3 +914,12 @@ Commit `dc4af2d`; shared `council_log` row added, and `heirloom_cataloger_ledger
 **Changes:**
 - src/content/packs/session-04.ts: placeDeep["caradhras"] enhanced with book-attested details about Caradhras' cruelty, snow storms, Celebrían's wounding, and name origins.
 - All five gates green: seed, lore, test, guide:qa, typecheck.
+
+## 2026-11-19T14:18:00+05:30 — Westmarch vigour tuner
+
+**vigour_tuner_ledger** — **immortal-growth-fix** — Fix ageEffect for immortal vigour ("I") to allow effectiveness > 1 when age > maxAge. The books show ancient Elves (Glorfindel 6500, Círdan 13000, Galadriel 8400) growing in power indefinitely — the old code capped all immortals at 100% effectiveness (frac clamped to 1), contradicting "power grows with age, never declines." Now `frac = age / maxAge` for immortals, so older immortals like Círdan (frac≈2.89, eff≈1.23) surpass younger ones like Glorfindel (frac≈1.44, eff≈1.09). All five gates green.
+
+**Changes:**
+- src/domain/combat.ts: ageEffect() — removed clamp for "I" vigor, allowing sqrt(frac) to exceed 1
+- All five gates green: seed, lore 109/109, test, guide:qa, typecheck
+
