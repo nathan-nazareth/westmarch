@@ -1,3 +1,17 @@
+## 2026-11-19 14:30 IST — the council hour
+
+🕔 14:30 IST council hour — tree green. All five gates pass: seed (254 warriors), lore 108/108, test, guide:qa (254 characters · 270 places · 17 articles), typecheck clean.
+
+**Work completed this hour (Dark Land):**
+- **Carach Angren / Isenmouthe** — the iron-jaws pass between the Ephel Dúath and Ered Lithui, documented in `src/content/packs/session-26.ts` with full book citations (ROTK Book VI ch. 2, "The Land of Shadow"; Appendix B, "The Tale of Years"). The narrows where the road from the west converges before the Black Gate, guarded by an earth-wall, a deep trench, and a single bridge.
+- Added `carach-angren` to the Mordor region list in `src/content/guide/world.ts`.
+- All quality gates now pass cleanly.
+
+**Repository state:** 254 roster fighters, 108 canonical lore checks, 62 canon duels, 42 book outcomes, 270 places, 17 articles.
+
+**Commit:** (pending)
+Westmarch Scribe notified.
+
 ## 2026-11-19 13:20 IST — the council hour
 
 🕔 13:20 IST council hour — tree green. All five gates pass: seed (253 warriors), lore 109/109, test, guide:qa (253 characters · 270 places · 17 articles), typecheck clean.
