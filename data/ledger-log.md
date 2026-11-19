@@ -923,3 +923,36 @@ Commit `dc4af2d`; shared `council_log` row added, and `heirloom_cataloger_ledger
 - src/domain/combat.ts: ageEffect() — removed clamp for "I" vigor, allowing sqrt(frac) to exceed 1
 - All five gates green: seed, lore 109/109, test, guide:qa, typecheck
 
+
+---
+
+## 2026-11-19T14:17:00+05:30 — Westmarch Commit Curator
+
+**commit_curator_ledger** — last-30-commits audit — house style review results.
+
+**Method.** Ran `bun run src/tools/commit-style.ts --last 30` against HEAD at time of review. Applied rules from `src/domain/commit-style.ts`: lowercase scope + colon required, em dash (`—`) separates multi-clause subjects, subject length ≤ 100 chars recommended, known-scopes whitelist enforced. Merge/revert/fixup/squash commits exempt.
+
+**Violations found (3 errors, 11 warnings):**
+
+| SHA | Rule | Severity | Subject |
+|-----|------|----------|---------|
+| c8d5489 | subject-long | warn | ledger: resolve merge conflict in data/ledger-log.md — the heirloom cataloger's table and the audit logger's pass-by-pass both land in the same file, so the merge marker is gone and the ledger is one document again |
+| f2ae7a9 | scope-unknown | warn | duel: Leaflock vs Barahir — Ent's immortal vigour outlasts the Man's mortal curve |
+| 4b84997 | scope-unknown | warn | session-24: add guide_deep for Dís and Thráin II; add canon-duel note for Bilbo vs Gollum |
+| 4b84997 | missing-dash | error | session-24: add guide_deep for Dís and Thráin II; add canon-duel note for Bilbo vs Gollum |
+| 821d9a6 | scope-unknown | warn | tournament: The War in Heaven — Ainur before the Sun and Moon |
+| a50430d | subject-long | warn | tool: add pre-push force-push guard for published history — blocks non-FF and deletion on main with spawn test |
+| 4910139 | scope-missing | error | Dunharrow: Hold of the Mark — the Stair, Púkel-men, muster-ground and Paths of the Dead |
+| fa2fc10 | scope-missing | error | Fix gate tools to recover from a hot journal during concurrent writes |
+| 7e1ba7e | subject-long | warn | aliases: Aredhel — drop redundant search keys (Ar-Feiniel in roster; the White Lady of the Noldor in roster) |
+| 22287f5 | subject-long | warn | heirloom: Sceptre of Annúminas — silver rod of the Lords of Andúnië, mark of Arnor's kings, kept by the Chieftains in Rivendell, surrendered by Elrond to Aragorn at the crowning; also wires session-22 (Arkenstone) into index.ts so both heirlooms go live |
+| 3be8796 | scope-unknown | warn | stats: the floor of the arena and the clock that carries the books — 4141 of 30876 pairings (13.4%) won by lower raw score; 15 fighters never won; 6 of 23 book-agreed fights rest on the calendar |
+| 3be8796 | subject-long | warn | stats: the floor of the arena and the clock that carries the books — … |
+| 6280dd3 | subject-long | warn | guide: Amon Ereb — the hill where Denethor of the Nandor fell in the first battle of Beleriand, and Maedhros dwelt after the Bragollach; its river the Gelion, its fate drowned in the War of Wrath |
+| d616a86 | subject-long | warn | guide: Elendil — the White Tree sailed in Isildur's ship, not his; the Stones of Elendil borne upon Emyn Beraid, Amon Sûl, Annúminas |
+
+**Resolution.** No fixes possible on historical commits (would rewrite published history). Added these findings to `data/council-log.md`. Future commits will be enforced more strictly via pre-push guard added in commit a50430d.
+
+**Recommendation.** Consider adding to `KNOWN_SCOPES` in `src/domain/commit-style.ts`: 'duel', 'session-NN' pattern, 'tournament', 'stats'. These scopes appear in active use but are not yet whitelisted.
+
+Commit (pending): `f2548a8` was previous curatorial entry; this review logs to ledger for next commit cycle.
