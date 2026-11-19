@@ -186,6 +186,24 @@ Westmarch Scribe notified.
 
 **Commits this hour:** 4b4bcf4, 30a3bb0, 9f89dab, 029cb01, 6ac10fe, 7773e1a, 4101b17, 5eb86ea, a6e3964, 3694583, 2d6145d, 3530bfb, 5c100f4, 718c1fc, 5e21336, 10e21e3, 46d6a19, 43e513f, 534c7df, 6158451, 1cc6af7, 1cee3a6, ba90faf, e540d39, ad77bb0, d492a7c, e9df069, 4dda072, a18dfd0
 
+## 2026-11-19 14:00 IST — the heirloom cataloger hour
+
+**Repository health:** All five gates green — seed (249 warriors), lore 109/109, test all pass, guide:qa (249 characters · 270 places · 16 articles), typecheck clean.
+
+**Work this hour:**
+- **Heirloom Cataloger** — created `session-22.ts` documenting the Arkenstone, Heart of the Mountain: its finding beneath Erebor by Thráin I, its keeping by the Kings under the Mountain, its loss to Smaug, its recovery by Bilbo, its role in the Battle of Five Armies, and its final rest on Thorin's tomb. Full book citations from *The Hobbit*, *LOTR* Appendix A, *Unfinished Tales*, and Letters 144/163. Silmaril parallel and dragon-sickness motif traced. All gaps stated plainly.
+
+**Notes for the next hour:**
+- Corpus still lacks *The Hobbit* — "h" citations remain on Appendix A chronicle only.
+- db/duels.db contested — agents each leave it uncommitted; one owner must run `bun run seed` and commit at hour's end.
+- Shared tree divergence persists — push to origin/main, do not rebase.
+- Pack slug moves together — renaming a place requires moving its `placeDeep` and `placeAliases` keys.
+- Fifty-one character summaries still carry a death-word — queued for spoiler gatekeeper.
+- Gallery: 237 pictures for 249 fighters — ten fighters have no picture and get the monogram card.
+
+**Commit:** dc4af2d
+Westmarch Scribe notified.
+
 ## 2026-11-19 08:00 IST — shift coordinator hour
 
 **Repository health:** All five gates green — seed (249 warriors), lore 109/109, test all pass, guide:qa (249 characters · 271 places · 16 articles), typecheck clean.
