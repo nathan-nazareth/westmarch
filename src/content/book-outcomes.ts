@@ -82,9 +82,9 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "s", kind: "override",
   },
   "luthien|morgoth-diminished": {
-    winner: "morgoth-diminished",
+    winner: "luthien",
     how: "She danced before Morgoth's throne until all Angband slept, and Beren cut a Silmaril from the Iron Crown. Armed might is not everything.",
-    src: "s", kind: "winner",
+    src: "s", kind: "override",
   },
   "finrod-felagund|sauron": {
     winner: "sauron",
