@@ -59,7 +59,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   // ⚔️ Third Age: the War of the Ring ⚔️
   ["witch-king-of-angmar", "eowyn", ">", "No living man - she needed Merry's dagger"],
   ["gandalf", "witch-king-of-angmar", ">", "The White rider over the wraith"],
-  ["olog-hai", "eowyn", ">", "The troll-chief broke her arm; Pippin saved her"],
+  ["olog-hai", "eowyn", ">", "the books do not settle this; no Olog-hai ever fights Éowyn — her arm was broken by the Witch-king's mace at the Pelennor (ROTK Ch. 6), and the troll-chief Pippin slew was a hill-troll of Gorgoroth at the Black Gate (ROTK Ch. 9); the reading is that Sauron's new breed would overbear her"],
   ["mountain-troll-of-gorgoroth", "eowyn", ">", "The hammer-blow at the Pelennor"],
   ["eowyn", "cave-troll-of-moria", ">", "A trained knight over a dumb beast"],
   ["gimli", "legolas", "~", "Helm's Deep: Gimli's forty-two to Legolas's forty-one"],
