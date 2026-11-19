@@ -198,7 +198,7 @@ const BASE_PLACES: [string, string, string, string, string][] =
     ["dor-lomin", "Dor-lómin", "region", "s", "Húrin's own country within Hithlum, given to his House. After the Nirnaeth, Easterlings took it, and Morwen and Nienor lived there unbowed."],
     ["dorthonion", "Dorthonion", "region", "s", "The pine-forest highland that burned in the Battle of Sudden Flame. Its ruined fastness, Tarn Aeluin, is where Barahir's outlaws made their last stand."],
     ["anfauglith", "Anfauglith", "plain", "s", "The Gasping Dust — the green plain before Angband, burned to desert by dragon-fire in a single night. Húrin sat chained on a stone hill above it and watched the world go wrong."],
-    ["nan-elmoth", "Nan Elmoth", "forest", "s", "The dark, tall forest where the smith Eöl lived and Aredhel wandered lost — where Maeglin was born."],
+    ["nan-elmoth", "Nan Elmoth", "forest", "s", "The tall dark wood east of Doriath, where the sun never came and the trees grew the tallest and darkest in all Beleriand. Eöl the Dark Elf kept his smithy and his dim halls in its depths; Aredhel wandered lost in its shadows and bore Maeglin there; and in a glade open to the stars Thingol found Melian among the nightingales."],
     ["tol-in-gaurhoth", "Tol-in-Gaurhoth", "fortress", "s", "The Isle of Werewolves — once Finrod's watchtower on Tol Sirion, the first of the many towers called Minas Tirith, long before Gondor built its own. Corrupted by Sauron, thrown down at last by Lúthien and Huan."],
     ["amon-rudh", "Amon Rûdh", "hill", "s", "The bald hill of the petty-dwarf Mîm, where Túrin's outlaws hid in his caverns — 'the house of ransom' — until the orcs came."],
     ["brethil", "Brethil", "forest", "s", "The birch-forest of the House of Haleth, where Brandir the Lame healed, and where the Children of Húrin ended at the ravine of Cabed-en-Aras."],
@@ -318,6 +318,7 @@ const BASE_PLACE_LINK_ALIASES: Record<string, string[]> = {
   "anduin": ["the Great River"],
   "khand": ["Variag Lands", "Land of the Variags", "Khand Plains"],
   "forodwaith": ["Northern Waste", "Land of the Forodwaith"],
+  "nan-elmoth": ["Nan El-moth", "the starlit wood"],
 };
 
 // ─── Articles ──
