@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-19T03:53:24.194Z",
+  "generated": "2026-11-19T04:23:45.133Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -2580,17 +2580,17 @@
       "faction": "Rohan",
       "stats": {
         "strength": 98,
-        "mental": 62,
+        "mental": 75,
         "weapon": 95,
         "agility": 76,
-        "experience": 82
+        "experience": 83
       },
-      "age": 35,
+      "age": 68,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 83.7,
-      "ageMultiplier": 0.96,
-      "power": 80.6
+      "rawScore": 86.4,
+      "ageMultiplier": 0.69,
+      "power": 59.2
     },
     "herumor": {
       "name": "Herumor",
@@ -2610,6 +2610,25 @@
       "rawScore": 75.4,
       "ageMultiplier": 0.97,
       "power": 73.3
+    },
+    "horn-of-the-mark": {
+      "name": "Horn of the Mark",
+      "slug": "horn-of-the-mark",
+      "species": "Creature",
+      "faction": "Rohan",
+      "stats": {
+        "strength": 1,
+        "mental": 1,
+        "weapon": 1,
+        "agility": 1,
+        "experience": 1
+      },
+      "age": 1,
+      "maxAge": 8000,
+      "vigor": "T",
+      "rawScore": 1,
+      "ageMultiplier": 0.7,
+      "power": 0.7
     },
     "huan": {
       "name": "Huan",
