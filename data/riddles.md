@@ -1691,3 +1691,18 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+I ruled the golden wood where mallorn trees grew tall,
+A silver-haired lord of Lothlórien, wise and old.
+With my dark-haired queen I kept the mirror of glass,
+And watched the Ring-bearer pass through the shadowed grass.
+I gave the boats at the parting, and stood on the fading shore,
+While my wife sailed west on the white ship, and the golden wood grew poor.
+To Rivendell I wandered when the mallorn shadows fell,
+And outlived Doriath and Eregion, and the dark tower of the Elven-smiths' fell.
+The last of the Eldar I walk, and the sea I yet must seek —
+For the land where my Galadriel waits, and the golden trees ascend.
+
+*Celeborn*
