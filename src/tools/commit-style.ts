@@ -4,7 +4,7 @@
 //       `bun run commit:style -- --since <ref>` (since a ref)
 //       `bun run commit:style -- --message "subject"` (check one message)
 
-import { validateCommits, validateSubject, countErrors } from "../domain/commit-style.js";
+import { validateCommits, validateSubject, countErrors, parseLogLine } from "../domain/commit-style.js";
 
 async function getGitLog(
   last?: number,
@@ -27,10 +27,7 @@ async function getGitLog(
   }
   const output = new TextDecoder().decode(proc.stdout).trim();
   if (!output) return [];
-  return output.split("\n").map((line) => {
-    const [sha, subject] = line.split("|", 2);
-    return { sha, subject };
-  });
+  return output.split("\n").map((line) => parseLogLine(line));
 }
 
 /**

@@ -259,6 +259,21 @@ function checkSubjectLength(subject: string): StyleFinding | null {
   return null;
 }
 
+/**
+ * Parse one line of `git log --pretty=format:%H|%s`.
+ *
+ * The sha is the first field and never holds a pipe, so the subject is
+ * everything after the FIRST pipe. A subject may carry a pipe of its own —
+ * the duel keys are written "a|b", e.g. "book-outcomes: luthien|morgoth" —
+ * and splitting at every pipe would drop the tail of the subject, which is
+ * exactly where the style rules live.
+ */
+export function parseLogLine(line: string): { sha: string; subject: string } {
+  const sep = line.indexOf("|");
+  if (sep === -1) return { sha: line, subject: "" };
+  return { sha: line.slice(0, sep), subject: line.slice(sep + 1) };
+}
+
 /** Validate a single commit subject. Returns array of findings. */
 export function validateSubject(
   subject: string,
