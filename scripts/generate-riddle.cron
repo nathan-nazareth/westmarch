@@ -1,0 +1,29 @@
+#!/bin/bash
+# ─── Riddle generator cron script ─────────────────────────────────────────────
+# Run this every 15 minutes to generate a new riddle.
+#
+# Prerequisites:
+#   1. Set one of these environment variables before running:
+#      - OPENAI_API_KEY for OpenAI models
+#      - ANTHROPIC_API_KEY for Anthropic models
+#      - GEMINI_API_KEY for Google models
+#
+# Optional:
+#   RIDDLE_MODEL - Override the default model (defaults to gpt-4o-mini,
+#                  or use o3-mini-high for o3 models)
+#
+# Installation (Linux/macOS with cron):
+#   */15 * * * * OPENAI_API_KEY=sk-... /path/to/westmarch/scripts/generate-riddle.cron
+#
+# Usage: bun run riddle
+# Or just run this script directly after setting the API key.
+
+# Set your API key - can also be set in the cron environment
+: "${OPENAI_API_KEY:?Need to set OPENAI_API_KEY or ANTHROPIC_API_KEY or GEMINI_API_KEY}"
+
+# Change to project directory (script is in scripts/, project root is parent)
+cd "$(dirname "$0")/.."
+
+# Run the riddle generator
+bun run riddle
+exit $?
