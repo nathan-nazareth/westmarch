@@ -5,44 +5,44 @@
   "age": "the First Age, from the coming of the Sun to the Nirnaeth Arnoediad",
   "region": "Beleriand: Gondolin, Doriath, the Sirion havens, Nargothrond and Neldoreth",
   "kind": "era",
-  "description": "A tiered bracket of the First Age — the wardens of Gondolin, the kings and captains of Doriath, and the Edain of Hithlum — fought out by the arena's own engine and held, fight by fight, against the words of the books. Books and letters only.",
+  "description": "A bracket of the First Age — the wardens of Gondolin, the kings and captains of Doriath, and the Edain of Hithlum — fought out by the arena's own engine and held, fight by fight, against the words of the books. Books and letters only.",
   "season": 1,
   "created": "2026-11-18T05:11:00Z",
   "participants": [
     {
-      "slug": "maedhros",
-      "name": "Maedhros",
-      "tier": 1,
+      "slug": "azaghal",
+      "name": "Azaghâl",
+      "seed": 1,
       "stats": {
-        "STR": 88,
-        "MENT": 90,
-        "WEAPON": 96,
-        "AGI": 82,
-        "EXP": 91
+        "STR": 84,
+        "MENT": 76,
+        "WEAPON": 86,
+        "AGI": 74,
+        "EXP": 80
       },
-      "power": 85.7,
-      "faction": "Noldor",
-      "blurb": "Fought left-handed after Thangorodrim; the noblest of Fëanor's sons."
+      "power": 80.4,
+      "faction": "Belegost",
+      "blurb": "Stabbed Glaurung in the belly with his last strength as he died."
     },
     {
-      "slug": "thingol",
-      "name": "Thingol",
-      "tier": 2,
+      "slug": "dain-ironfoot",
+      "name": "Dáin Ironfoot",
+      "seed": 2,
       "stats": {
-        "STR": 82,
-        "MENT": 94,
-        "WEAPON": 85,
+        "STR": 90,
+        "MENT": 80,
+        "WEAPON": 94,
         "AGI": 78,
-        "EXP": 84
+        "EXP": 90
       },
-      "power": 84.8,
-      "faction": "Doriath",
-      "blurb": "King of Doriath; saw the Light of the Trees before the Sun."
+      "power": 78.1,
+      "faction": "Erebor",
+      "blurb": "Slew Azog at the gates of Moria; King under the Mountain, and fell at Erebor's gate in the War of the Ring."
     },
     {
       "slug": "turin",
       "name": "Túrin",
-      "tier": 3,
+      "seed": 3,
       "stats": {
         "STR": 94,
         "MENT": 80,
@@ -55,39 +55,114 @@
       "blurb": "Slayer of Glaurung; doom followed him like a shadow."
     },
     {
-      "slug": "ecthelion",
-      "name": "Ecthelion",
-      "tier": 1,
+      "slug": "glaurung",
+      "name": "Glaurung",
+      "seed": 4,
       "stats": {
-        "STR": 84,
-        "MENT": 85,
-        "WEAPON": 92,
-        "AGI": 86,
-        "EXP": 82
+        "STR": 98,
+        "MENT": 95,
+        "WEAPON": 99,
+        "AGI": 60,
+        "EXP": 93
       },
-      "power": 80,
-      "faction": "Gondolin",
-      "blurb": "Fought Gothmog in the fountain; both went down."
+      "power": 87.0,
+      "faction": "Angband",
+      "blurb": "First and father of dragons; cursed the children of Húrin with his eyes."
     },
     {
-      "slug": "turgon",
-      "name": "Turgon",
-      "tier": 1,
+      "slug": "eowyn",
+      "name": "Éowyn",
+      "seed": 5,
       "stats": {
-        "STR": 76,
-        "MENT": 92,
-        "WEAPON": 86,
-        "AGI": 78,
-        "EXP": 84
+        "STR": 62,
+        "MENT": 82,
+        "WEAPON": 80,
+        "AGI": 82,
+        "EXP": 48
       },
-      "power": 78.5,
-      "faction": "Gondolin",
-      "blurb": "King of the hidden city of Gondolin."
+      "power": 66.6,
+      "faction": "Rohan",
+      "blurb": "Shieldmaiden of Rohan; slew the Witch-king herself."
+    },
+    {
+      "slug": "witch-king-of-angmar",
+      "name": "Witch-king of Angmar",
+      "seed": 6,
+      "stats": {
+        "STR": 90,
+        "MENT": 95,
+        "WEAPON": 96,
+        "AGI": 70,
+        "EXP": 90
+      },
+      "power": 75.0,
+      "faction": "Mordor",
+      "blurb": "Lord of the Nazgûl; no living man could hinder him."
+    },
+    {
+      "slug": "bard-the-bowman",
+      "name": "Bard the Bowman",
+      "seed": 7,
+      "stats": {
+        "STR": 80,
+        "MENT": 82,
+        "WEAPON": 93,
+        "AGI": 84,
+        "EXP": 65
+      },
+      "power": 72.4,
+      "faction": "Dale",
+      "blurb": "Black Arrow to the hollow of the left breast."
+    },
+    {
+      "slug": "smaug",
+      "name": "Smaug",
+      "seed": 8,
+      "stats": {
+        "STR": 96,
+        "MENT": 80,
+        "WEAPON": 92,
+        "AGI": 76,
+        "EXP": 85
+      },
+      "power": 83.2,
+      "faction": "the Lonely Mountain",
+      "blurb": "Vast, old, and clever; all but one bare patch beneath the left foreleg."
+    },
+    {
+      "slug": "samwise-gamgee",
+      "name": "Samwise Gamgee",
+      "seed": 9,
+      "stats": {
+        "STR": 64,
+        "MENT": 80,
+        "WEAPON": 62,
+        "AGI": 58,
+        "EXP": 42
+      },
+      "power": 60.4,
+      "faction": "the Fellowship",
+      "blurb": "The gardener of Bag End, who bore the Ring for a little while and carried Frodo to the Cracks of Doom."
+    },
+    {
+      "slug": "shelob",
+      "name": "Shelob",
+      "seed": 10,
+      "stats": {
+        "STR": 90,
+        "MENT": 40,
+        "WEAPON": 88,
+        "AGI": 70,
+        "EXP": 90
+      },
+      "power": 69.7,
+      "faction": "Cirith Ungol",
+      "blurb": "Great spider above Mordor; unsheathed by the Phial and by Sting."
     },
     {
       "slug": "finrod-felagund",
       "name": "Finrod Felagund",
-      "tier": 2,
+      "seed": 11,
       "stats": {
         "STR": 80,
         "MENT": 92,
@@ -100,289 +175,383 @@
       "blurb": "Wrestled Sauron in songs of power; died for Beren in the dark."
     },
     {
-      "slug": "beleg",
-      "name": "Beleg",
-      "tier": 2,
+      "slug": "draugluin",
+      "name": "Draugluin",
+      "seed": 12,
       "stats": {
-        "STR": 76,
-        "MENT": 82,
-        "WEAPON": 92,
-        "AGI": 90,
-        "EXP": 84
-      },
-      "power": 80.3,
-      "faction": "Doriath",
-      "blurb": "Greatest archer of his age; slain by his dearest friend."
-    },
-    {
-      "slug": "tuor",
-      "name": "Tuor",
-      "tier": 3,
-      "stats": {
-        "STR": 89,
-        "MENT": 85,
-        "WEAPON": 90,
+        "STR": 85,
+        "MENT": 35,
+        "WEAPON": 82,
         "AGI": 84,
-        "EXP": 83
+        "EXP": 78
       },
-      "power": 83.2,
-      "faction": "House of Hador",
-      "blurb": "Warned Gondolin, wed Idril; alone of Men sailed West."
+      "power": 67.7,
+      "faction": "Angband",
+      "blurb": "First and lord of the werewolves; fell to Huan."
     },
     {
-      "slug": "beren",
-      "name": "Beren",
-      "tier": 3,
+      "slug": "ecthelion",
+      "name": "Ecthelion",
+      "seed": 13,
       "stats": {
         "STR": 84,
-        "MENT": 88,
-        "WEAPON": 90,
-        "AGI": 84,
-        "EXP": 80
+        "MENT": 85,
+        "WEAPON": 92,
+        "AGI": 86,
+        "EXP": 82
       },
-      "power": 80.5,
-      "faction": "House of Bëor",
-      "blurb": "A mortal who wed an Elf and cut a Silmaril from Morgoth's crown."
+      "power": 80.0,
+      "faction": "Gondolin",
+      "blurb": "Fought Gothmog in the fountain; both went down."
     },
     {
       "slug": "gothmog",
       "name": "Gothmog",
-      "tier": "showdown",
+      "seed": 14,
       "stats": {
-        "STR": 98,
-        "MENT": 66,
-        "WEAPON": 100,
-        "AGI": 78,
-        "EXP": 99
+        "STR": 95,
+        "MENT": 90,
+        "WEAPON": 94,
+        "AGI": 72,
+        "EXP": 90
       },
       "power": 85.2,
       "faction": "Angband",
-      "blurb": "Captain of Balrogs; twice besieged Gondolin."
+      "blurb": "Lord of Balrogs; his axe came through the flames at the Nirnaeth."
     },
     {
-      "slug": "curufin",
-      "name": "Curufin",
-      "tier": "showdown",
+      "slug": "huan",
+      "name": "Huan",
+      "seed": 15,
       "stats": {
-        "STR": 78,
-        "MENT": 88,
-        "WEAPON": 90,
-        "AGI": 78,
-        "EXP": 80
+        "STR": 93,
+        "MENT": 70,
+        "WEAPON": 80,
+        "AGI": 97,
+        "EXP": 89
       },
-      "power": 78.3,
-      "faction": "Noldor",
-      "blurb": "Most like his father Fëanor in skill and cunning."
+      "power": 82.0,
+      "faction": "Valinor",
+      "blurb": "Wolf-hound of the Blessed Realm; died in the fight he was fated for."
+    },
+    {
+      "slug": "sauron",
+      "name": "Sauron",
+      "seed": 16,
+      "stats": {
+        "STR": 83,
+        "MENT": 100,
+        "WEAPON": 92,
+        "AGI": 80,
+        "EXP": 100
+      },
+      "power": 87.0,
+      "faction": "Mordor",
+      "blurb": "The second Dark Lord; forger of the One Ring."
     }
   ],
   "bracket": {
-    "tier1": [
+    "round1": [
       {
         "match": 1,
-        "a": "ecthelion",
-        "b": "turgon"
+        "a": "azaghal",
+        "b": "dain-ironfoot"
       },
       {
         "match": 2,
-        "a": "ecthelion",
-        "b": "maedhros"
-      }
-    ],
-    "tier2": [
+        "a": "turin",
+        "b": "glaurung"
+      },
       {
         "match": 3,
-        "a": "thingol",
-        "b": "beleg"
+        "a": "eowyn",
+        "b": "witch-king-of-angmar"
       },
       {
         "match": 4,
-        "a": "thingol",
-        "b": "finrod-felagund"
-      }
-    ],
-    "tier3": [
+        "a": "bard-the-bowman",
+        "b": "smaug"
+      },
       {
         "match": 5,
-        "a": "turin",
-        "b": "tuor"
+        "a": "samwise-gamgee",
+        "b": "shelob"
       },
       {
         "match": 6,
-        "a": "turin",
-        "b": "beren"
-      }
-    ],
-    "semifinals": [
-      {
-        "match": 7,
-        "a": "maedhros",
-        "b": "thingol"
+        "a": "finrod-felagund",
+        "b": "draugluin"
       },
       {
-        "match": 8,
-        "a": "thingol",
-        "b": "turin"
-      }
-    ],
-    "final": {
-      "match": 9,
-      "a": "maedhros",
-      "b": "turin"
-    },
-    "showdowns": [
-      {
-        "match": 10,
+        "match": 7,
         "a": "ecthelion",
         "b": "gothmog"
       },
       {
+        "match": 8,
+        "a": "huan",
+        "b": "sauron"
+      }
+    ],
+    "round2": [
+      {
+        "match": 9,
+        "from": [
+          1,
+          2
+        ]
+      },
+      {
+        "match": 10,
+        "from": [
+          3,
+          4
+        ]
+      },
+      {
         "match": 11,
-        "a": "turin",
-        "b": "beleg"
+        "from": [
+          5,
+          6
+        ]
       },
       {
         "match": 12,
-        "a": "beren",
-        "b": "curufin"
-      },
+        "from": [
+          7,
+          8
+        ]
+      }
+    ],
+    "round3": [
       {
         "match": 13,
-        "a": "thingol",
-        "b": "gothmog"
+        "from": [
+          9,
+          10
+        ]
+      },
+      {
+        "match": 14,
+        "from": [
+          11,
+          12
+        ]
       }
-    ]
+    ],
+    "final": {
+      "match": 15,
+      "from": [
+        13,
+        14
+      ]
+    }
   },
   "results": [
     {
       "match": 1,
-      "a": "ecthelion",
-      "b": "turgon",
-      "winner": "turgon",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Even though Ecthelion's agility was the better (86 to 78), Turgon's mental strength (92 to 85) and overall power (⚡NaN to ⚡NaN) was too much for it to make a difference.",
+      "round": "Round of 16",
+      "a": "azaghal",
+      "b": "dain-ironfoot",
+      "winner": "azaghal",
+      "winner_name": "Azaghâl",
+      "winner_power": 80.4,
+      "loser_power": 78.1,
+      "loser": "dain-ironfoot",
+      "why": "Azaghâl took weapon skill (86 to 94) and overall power (⚡80.4 to ⚡78.1) — leading on 3 of the stats to Dáin Ironfoot's 2.",
       "books_settle": false
     },
     {
       "match": 2,
-      "a": "ecthelion",
-      "b": "maedhros",
-      "winner": "maedhros",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Maedhros took experience (91 to 82) and overall power (⚡NaN to ⚡NaN) — leading on 4 of the stats to Ecthelion's 1.",
-      "books_settle": false
+      "round": "Round of 16",
+      "a": "turin",
+      "b": "glaurung",
+      "winner": "glaurung",
+      "winner_name": "Glaurung",
+      "winner_power": 87.0,
+      "loser_power": 86.9,
+      "loser": "turin",
+      "why": "A near-even duel on paper (⚡87.0 to ⚡86.9) — Glaurung's mental strength (95 to 80) tipped the balance.",
+      "books_settle": true,
+      "book_note": "The books record Túrin killing Glaurung by stabbing his soft belly from beneath in a ravine; the arena scores a stand-up fight for the Worm."
     },
     {
       "match": 3,
-      "a": "thingol",
-      "b": "beleg",
-      "winner": "beleg",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Even though Thingol's mental strength was the better (94 to 82), Beleg's agility (90 to 78) and overall power (⚡NaN to ⚡NaN) was too much for it to make a difference.",
-      "books_settle": false
+      "round": "Round of 16",
+      "a": "eowyn",
+      "b": "witch-king-of-angmar",
+      "winner": "witch-king-of-angmar",
+      "winner_name": "Witch-king of Angmar",
+      "winner_power": 75.0,
+      "loser_power": 66.6,
+      "loser": "eowyn",
+      "why": "Witch-king of Angmar matched or beat Éowyn almost everywhere — mental strength (95 to 82) and overall power (⚡75.0 to ⚡66.6) decided it.",
+      "books_settle": true,
+      "book_note": "The books record Éowyn delivering the death blow, but only after Merry's barrow-blade broke the Witch-king's spell; the arena scores the stand-up fight for the Captain."
     },
     {
       "match": 4,
-      "a": "thingol",
-      "b": "finrod-felagund",
-      "winner": "finrod-felagund",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Finrod Felagund's edge on agility (84 to 78) and overall power (⚡NaN to ⚡NaN) were enough despite trailing on 2 stats.",
-      "books_settle": false
+      "round": "Round of 16",
+      "a": "bard-the-bowman",
+      "b": "smaug",
+      "winner": "smaug",
+      "winner_name": "Smaug",
+      "winner_power": 83.2,
+      "loser_power": 72.4,
+      "loser": "bard-the-bowman",
+      "why": "Smaug matched or beat Bard the Bowman almost everywhere — strength (96 to 80) and overall power (⚡83.2 to ⚡72.4) decided it.",
+      "books_settle": true,
+      "book_note": "The books record Bard killing Smaug with the Black Arrow through the bare patch; the arena scores a stand-up fight where Smaug never exposes his belly."
     },
     {
       "match": 5,
-      "a": "turin",
-      "b": "tuor",
-      "winner": "tuor",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Even though Túrin's weapon skill was the better (98 to 90), Tuor's mental strength (85 to 80) and overall power (⚡NaN to ⚡NaN) was too much for it to make a difference.",
-      "books_settle": false
+      "round": "Round of 16",
+      "a": "samwise-gamgee",
+      "b": "shelob",
+      "winner": "shelob",
+      "winner_name": "Shelob",
+      "winner_power": 69.7,
+      "loser_power": 60.4,
+      "loser": "samwise-gamgee",
+      "why": "Shelob matched or beat Samwise Gamgee almost everywhere — strength (90 to 64) and overall power (⚡69.7 to ⚡60.4) decided it.",
+      "books_settle": true,
+      "book_note": "The books record Sam driving Shelob off with Sting and the Phial; the arena scores the stand-up fight for the Spider."
     },
     {
       "match": 6,
-      "a": "turin",
-      "b": "beren",
-      "winner": "beren",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Even though Túrin's strength was the better (94 to 84), Beren's mental strength (88 to 80) and overall power (⚡NaN to ⚡NaN) was too much for it to make a difference.",
-      "books_settle": false
+      "round": "Round of 16",
+      "a": "finrod-felagund",
+      "b": "draugluin",
+      "winner": "finrod-felagund",
+      "winner_name": "Finrod Felagund",
+      "winner_power": 80.6,
+      "loser_power": 67.7,
+      "loser": "draugluin",
+      "why": "Finrod Felagund matched or beat Draugluin almost everywhere — mental strength (92 to 35) and overall power (⚡80.6 to ⚡67.7) decided it.",
+      "books_settle": true,
+      "book_note": "The books record Finrod slaying the werewolf bare-handed in Sauron's pits, though he died of the wounds; the arena scores the stand-up fight for Finrod."
     },
     {
       "match": 7,
-      "a": "maedhros",
-      "b": "thingol",
-      "winner": "thingol",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Even though Maedhros's weapon skill was the better (96 to 85), Thingol's mental strength (94 to 90) and overall power (⚡NaN to ⚡NaN) was too much for it to make a difference.",
-      "books_settle": false
-    },
-    {
-      "match": 8,
-      "a": "thingol",
-      "b": "turin",
-      "winner": "turin",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Even though Thingol's mental strength was the better (94 to 80), Túrin's weapon skill (98 to 85) and overall power (⚡NaN to ⚡NaN) was too much for it to make a difference.",
-      "books_settle": false
-    },
-    {
-      "match": 9,
-      "a": "maedhros",
-      "b": "turin",
-      "winner": "turin",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Even though Maedhros's mental strength was the better (90 to 80), Túrin's strength (94 to 88) and overall power (⚡NaN to ⚡NaN) was too much for it to make a difference.",
-      "books_settle": false
-    },
-    {
-      "match": 10,
+      "round": "Round of 16",
       "a": "ecthelion",
       "b": "gothmog",
       "winner": "gothmog",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Even though Ecthelion's mental strength was the better (85 to 66), Gothmog's experience (99 to 82) and overall power (⚡NaN to ⚡NaN) was too much for it to make a difference.",
-      "books_settle": true
+      "winner_name": "Gothmog",
+      "winner_power": 85.2,
+      "loser_power": 80.0,
+      "loser": "ecthelion",
+      "why": "Gothmog took strength (95 to 84), mental strength (90 to 85), weapon skill (94 to 92) and overall power (⚡85.2 to ⚡80.0) — leading on 4 of the stats to Ecthelion's 1.",
+      "books_settle": true,
+      "book_note": "The books record Ecthelion and Gothmog killing each other in Gondolin's fountain; the arena scores the stand-up fight for Gothmog."
+    },
+    {
+      "match": 8,
+      "round": "Round of 16",
+      "a": "huan",
+      "b": "sauron",
+      "winner": "sauron",
+      "winner_name": "Sauron",
+      "winner_power": 87.0,
+      "loser_power": 82.0,
+      "loser": "huan",
+      "why": "Sauron took mental strength (100 to 70), weapon skill (92 to 80) and overall power (⚡87.0 to ⚡82.0) — leading on 3 of the stats to Huan's 2.",
+      "books_settle": true,
+      "book_note": "The books record Huan defeating Sauron when Sauron took wolf-form; the arena scores Peak Sauron with the One Ring in his own form."
+    },
+    {
+      "match": 9,
+      "round": "Quarterfinals",
+      "a": "azaghal",
+      "b": "glaurung",
+      "winner": "glaurung",
+      "winner_name": "Glaurung",
+      "winner_power": 87.0,
+      "loser_power": 80.4,
+      "loser": "azaghal",
+      "why": "Glaurung matched or beat Azaghâl almost everywhere — mental strength (95 to 76) and overall power (⚡87.0 to ⚡80.4) decided it.",
+      "books_settle": true,
+      "book_note": "The books record Azaghâl wounding Glaurung so grievously he fled the field, though Azaghâl died; the arena scores a stand-up fight for the Worm."
+    },
+    {
+      "match": 10,
+      "round": "Quarterfinals",
+      "a": "witch-king-of-angmar",
+      "b": "smaug",
+      "winner": "smaug",
+      "winner_name": "Smaug",
+      "winner_power": 83.2,
+      "loser_power": 75.0,
+      "loser": "witch-king-of-angmar",
+      "why": "Smaug took strength (96 to 90), mental strength (80 to 95), weapon skill (92 to 96) and overall power (⚡83.2 to ⚡75.0) — leading on 3 of the stats to Witch-king of Angmar's 2.",
+      "books_settle": false
     },
     {
       "match": 11,
-      "a": "turin",
-      "b": "beleg",
-      "winner": "beleg",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Even though Túrin's strength was the better (94 to 76), Beleg's agility (90 to 86) and overall power (⚡NaN to ⚡NaN) was too much for it to make a difference.",
-      "books_settle": true
+      "round": "Quarterfinals",
+      "a": "shelob",
+      "b": "finrod-felagund",
+      "winner": "finrod-felagund",
+      "winner_name": "Finrod Felagund",
+      "winner_power": 80.6,
+      "loser_power": 69.7,
+      "loser": "shelob",
+      "why": "Finrod Felagund took mental strength (92 to 40), weapon skill (90 to 88) and overall power (⚡80.6 to ⚡69.7) — leading on 3 of the stats to Shelob's 2.",
+      "books_settle": false
     },
     {
       "match": 12,
-      "a": "beren",
-      "b": "curufin",
-      "winner": "curufin",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Curufin never led on a single stat, yet fought at NaN% of full vigour against Beren's NaN% — the long years carried the day (⚡NaN to ⚡NaN).",
-      "books_settle": true
+      "round": "Quarterfinals",
+      "a": "gothmog",
+      "b": "sauron",
+      "winner": "sauron",
+      "winner_name": "Sauron",
+      "winner_power": 87.0,
+      "loser_power": 85.2,
+      "loser": "gothmog",
+      "why": "Sauron took mental strength (100 to 90), weapon skill (92 to 94) and overall power (⚡87.0 to ⚡85.2) — leading on 3 of the stats to Gothmog's 2.",
+      "books_settle": false
     },
     {
       "match": 13,
-      "a": "thingol",
-      "b": "gothmog",
-      "winner": "gothmog",
-      "winner_power": null,
-      "loser_power": null,
-      "why": "Even though Thingol's mental strength was the better (94 to 66), Gothmog's strength (98 to 82) and overall power (⚡NaN to ⚡NaN) was too much for it to make a difference.",
+      "round": "Semifinals",
+      "a": "glaurung",
+      "b": "smaug",
+      "winner": "glaurung",
+      "winner_name": "Glaurung",
+      "winner_power": 87.0,
+      "loser_power": 83.2,
+      "loser": "smaug",
+      "why": "Glaurung took mental strength (95 to 80), weapon skill (99 to 92) and overall power (⚡87.0 to ⚡83.2) — leading on 3 of the stats to Smaug's 2.",
+      "books_settle": false
+    },
+    {
+      "match": 14,
+      "round": "Semifinals",
+      "a": "finrod-felagund",
+      "b": "sauron",
+      "winner": "sauron",
+      "winner_name": "Sauron",
+      "winner_power": 87.0,
+      "loser_power": 80.6,
+      "loser": "finrod-felagund",
+      "why": "Sauron took mental strength (100 to 92), weapon skill (92 to 90), experience (100 to 84) and overall power (⚡87.0 to ⚡80.6) — leading on 4 of the stats to Finrod Felagund's 1.",
+      "books_settle": true,
+      "book_note": "The books record Sauron defeating Finrod in songs of power; the arena scores the physical fight for Sauron."
+    },
+    {
+      "match": 15,
+      "round": "Championship",
+      "a": "glaurung",
+      "b": "sauron",
+      "winner": "sauron",
+      "winner_name": "Sauron",
+      "winner_power": 87.0,
+      "loser_power": 87.0,
+      "loser": "glaurung",
+      "why": "Sauron matched or beat Glaurung almost everywhere — mental strength (100 to 95) and overall power (⚡87.0 to ⚡87.0) decided it.",
       "books_settle": false
     }
   ],
-  "notes": "Seeds reflect roster stats (effective power ⚡) and each fighter's age curve. Books and letters only — no films, no fan wikis, no invented quotations. Sources: The Silmarillion (Of the Silmarillion, Of the Noldor in Beleriand, Of Túrin Turambar, Of Beren and Lúthien, Of the Ruin of Doriath, Of Tuor and the Fall of Gondolin, Of the Nirnaeth Arnoediad, Of the Coming of Men into the West). Three of the thirteen fights are settled by the books (Ecthelion and Gothmog slew each other; Túrin slew Beleg Cúthalion not knowing him; Beren took Curufin by the throat and let him live); the other ten verdicts are the arena's own and are marked as such in the account."
+  "notes": "Fifteen fights on the arena's own engine. Eight fights are settled by the books and the arena disagrees with seven of them (Túrin–Glaurung, Éowyn–Witch-king, Bard–Smaug, Sam–Shelob, Ecthelion–Gothmog, Huan–Sauron, Azaghâl–Glaurung, Finrod–Sauron); the canon-duel notes carry the nuance. The other seven verdicts are the arena's own opinion; where the books never set two of these fighters against one another, that is said plainly."
 }
