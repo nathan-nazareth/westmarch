@@ -100,7 +100,7 @@ export const HOBBITS_DWARVES: Record<string, [string, string, string]> = {
     "He dreamed through six days of the forest's black sleep, and never fully forgave it. By the War of the Ring's days, the appendices tell, Bombur had grown so fat he could not walk from his couch to the table, and had to be carried to feasts on the shoulders of six young Dwarves. How he died, the tale does not say; the songs never forgot him."],
   "thrain-i": ["h,l",
     "Founder of Erebor who discovered the Arkenstone in the roots of the Mountain, and ruled as first King under the Mountain after the Dwarves fled Moria.",
-    "He led his people from the Grey Mountains to Erebor in the First Age and found the great jewel that would become the Arkenstone, the Heart of the Mountain. His line ruled Erebor until the dragon came."],
+    "He led his people from the Grey Mountains to Erebor in the Third Age and found the great jewel that would become the Arkenstone, the Heart of the Mountain. His line ruled Erebor until the dragon came."],
   "thrain-ii": ["h,l",
     "Thorin's father, who lost the last of the Dwarf-rings in Dol Guldur and met his end in Sauron's dungeon — but not before giving Gandalf the map and key that set The Hobbit in motion.",
     "After Thrór's murder he led the war of vengeance, then wandered mad with grief — the last of the Seven Rings taken from him in the Necromancer's pits. In TA 2850, dying in Dol Guldur, he gave a passing wizard the map and key, too far gone to name himself. Gandalf carried that map for ninety years before he understood whose it was, and set Thorin on the road."],
