@@ -171,7 +171,7 @@ const MEN_THIRD: Row[] = [
   ["Aragorn", "Strider,Elessar,Estel,Thorongil,Wingfoot,Telcontar,Envinyatar,King Elessar", "Dúnedain", "the Fellowship", 74, 82, 82, 80, 94, 87, "Heir of Isildur; ranger for eighty years, king at last. (lineage verified)"],
   ["Boromir", "", "Man", "the Fellowship", 88, 72, 92, 78, 70, 41, "Captain of the White Tower; fell riddled with arrows at Amon Hen."],
   ["Faramir", "", "Man", "Gondor", 78, 90, 86, 80, 68, 36, "Captain of Ithilien; the Ring found no hold on him."],
-  ["Denethor II", "", "Dúnedain", "Gondor", 70, 92, 80, 68, 80, 84, "Steward who looked too long into the palantír and despaired."],
+  ["Denethor II", "", "Dúnedain", "Gondor", 70, 92, 80, 68, 80, 89, "Steward who looked too long into the palantír and despaired."],
   ["Théoden", "King of Rohan", "Man", "Rohan", 80, 70, 88, 72, 78, 71, "Rose from his chair at last and charged at dawn."],
   ["Éomer", "", "Man", "Rohan", 86, 75, 90, 84, 70, 28, "Third Marshal of the Mark; came back in the nick of time."],
   ["Éowyn", "Dernhelm,the White Lady of Rohan", "Man", "Rohan", 62, 82, 80, 82, 48, 24, "Shieldmaiden of Rohan; slew the Witch-king herself."],
