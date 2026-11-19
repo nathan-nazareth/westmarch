@@ -86,7 +86,7 @@ const BASE_ALIASES: Record<string, string> = {
   "amras": "telufinwe,younger twin",
   "fingon": "fingon the valiant,the valiant,friend of maedhros",
   "turgon": "turgon the wise,the hidden king,king of gondolin,turgon of gondolin",
-  "aredhel": "ar feiniel,the white lady of the noldor,white lady,aredhel ar feiniel",
+  "aredhel": "white lady,aredhel ar feiniel",
   "idril": "idril celebrindal,celebrindal,silverfoot,idril of gondolin",
   "glorfindel": "glorfindel of gondolin,glorfindel of imladris,golden warrior",
   "ecthelion": "ecthelion of the fountain,lord of the fountain,ecthelion the fair",
