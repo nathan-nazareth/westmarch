@@ -457,7 +457,7 @@ All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 
 
 Commit `1390d99`; shared `council_log` row added; `portrait_curator_ledger` extended.
 
-## $(date -u +"%Y-%m-%dT%H:%M:%SZ") — Westmarch Portrait Curator
+## 2026-11-19T05:00:40Z — Westmarch Portrait Curator
 
 **image-manifest** — **routine refresh: manifest stable, gates green**
 
