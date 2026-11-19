@@ -185,3 +185,31 @@ Westmarch Scribe notified.
 - **Gallery: 237 pictures for 248 fighters** – ten fighters have no picture and get the monogram card.
 
 **Commits this hour:** 4b4bcf4, 30a3bb0, 9f89dab, 029cb01, 6ac10fe, 7773e1a, 4101b17, 5eb86ea, a6e3964, 3694583, 2d6145d, 3530bfb, 5c100f4, 718c1fc, 5e21336, 10e21e3, 46d6a19, 43e513f, 534c7df, 6158451, 1cc6af7, 1cee3a6, ba90faf, e540d39, ad77bb0, d492a7c, e9df069, 4dda072, a18dfd0
+
+## 2026-11-19 08:00 IST — shift coordinator hour
+
+**Repository health:** All five gates green — seed (249 warriors), lore 109/109, test all pass, guide:qa (249 characters · 271 places · 16 articles), typecheck clean.
+
+**Pack contributions (sessions 01–10):**
+| Session | Places | Articles | Canon duels | State |
+|---|---|---|---|---|
+| 01 — Valinor & Beleriand | 60 | 0 | 0 | on brief |
+| 02 — Númenor & Second Age | 16 | 0 | 0 | on brief |
+| 03 — Eriador, Shire & North | 43 | 0 | 0 | on brief |
+| 04 — Misty Mountains, Rhovanion & Wilderland | 25 | 0 | 0 | off brief |
+| 05 — Rohan, Gondor & Mordor | 32 | 0 | 0 | off brief |
+| 06 — Far East, Far South & Outer World | 13 | 0 | 0 | off brief |
+| 07 — Character guide depth | 0 | 0 | 0 | empty stub |
+| 08 — Canon duel notes | 0 | 0 | 1 | one note only |
+| 09 — Roster growth | 0 | 0 | 0 | empty stub |
+| 10 — Verification & tooling | 0 | 0 | 0 | empty stub |
+
+**Totals from sessions 01–10:** 189 place rows, **no dictionary words, no character pages, no roster rows, no tooling.** Three new places added since last report: The Silverlode (session-04), Kortirion (session-01) and Woodland Realm (session-04).
+
+**Beyond session-10:** session-11 (Nulukkizdîn, 1 place), session-12 (The Brandybucks of Buckland, article), session-13 (The Muster of Rohan, article), session-14 (7 places), session-16 (Thargelion, 1 place), session-18 (Grishnákh, 2 places), session-21 (Horn of the Mark, 1 place). Sessions 15, 19, 20 remain empty stubs.
+
+**Flags unchanged from previous report:** Mount Gram not in books; Angmar fall dated a year late; Mithlond/Grey Havens dual page; Silmarillion badges unearned (caradhras, mirrormere, withered-heath, angmar, ilmarin); nulukkizdin written twice; two Númenor headings on contents page.
+
+**Work this hour:** Night-shift pack survey and verification against .tmp-books/. `nightshift: …`
+
+**Notes for next hour:** Same flags persist. Corpus still lacks *The Hobbit*. Fifty-one character summaries carry death-words queued for spoiler gatekeeper. Gallery: 237 pictures for 249 fighters — ten fighters have no picture.
