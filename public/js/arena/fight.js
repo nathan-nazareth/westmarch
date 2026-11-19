@@ -101,6 +101,34 @@ export function showVerdict(result) {
     $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
+/* ── Copy the duel's permalink to the clipboard, with a toast ── */
+export function copyPermalink() {
+  const url = `${location.origin}/arena?${new URLSearchParams({ a: state.a?.slug, b: state.b?.slug }).toString()}`;
+  const toast = document.getElementById("copy-toast");
+  const show = () => {
+    if (!toast) return;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1800);
+  };
+  // The clipboard API needs a gesture; fall back to a hidden textarea.
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(show).catch(() => fallbackCopy(url, show));
+  } else fallbackCopy(url, show);
+}
+
+function fallbackCopy(text, show) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("aria-hidden", "true");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch {}
+  document.body.removeChild(ta);
+  show();
+}
+
 export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
