@@ -26,7 +26,9 @@ export const WEIGHTS = {
 
 /** Effect of age on combat power, 0..1 — see species.ts for the lore. */
 export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
-  const frac = Math.max(0, Math.min(1, age / maxAge));
+  // Immortal: power grows with age, never declines.
+  // Allow frac > 1 when age > maxAge so older immortals are more powerful.
+  const frac = vigor === "I" ? age / maxAge : Math.max(0, Math.min(1, age / maxAge));
   if (vigor === "I") {
     // Immortal: power grows with age, never declines.
     return 0.55 + 0.45 * Math.sqrt(frac);
