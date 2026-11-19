@@ -34,6 +34,7 @@ export const pack: Pack = {
     ["the-carrock", "The Carrock", "rock", "l", "The great rock in the Anduin, shaped by Beorn as a seat and a lookout, where he climbed to watch the Moon."],
     ["wellinghall", "Wellinghall", "dwelling", "l", "The house of the Ent Quickbeam in Fangorn, near a spring where he drank and sang to the trees."],
     ["withered-heath", "Withered Heath", "valley", "s", "The valley in the Grey Mountains where the cold-drakes bred, and from which Smaug issued to destroy Erebor."],
+    ["woodland-realm", "Woodland Realm", "realm", "l", "The realm of Thranduil in northern Mirkwood, where the Silvan Elves dwell in halls beneath the trees, guarding the forest against the shadow of Dol Guldur. Its gates are on the Forest River, and its king's halls are hewn from the living rock."],
   ],
   placeRegions: {
     "The Misty Mountains & the North": [
@@ -44,7 +45,7 @@ export const pack: Pack = {
       "derndingle", "dimrill-dale", "dimrill-stair", "durin-tower", "east-bight",
       "fanuidhol", "framsburg", "gladden-fields", "goblin-town", "high-pass",
       "mirrormere", "mountains-of-mirkwood", "redhorn-gate", "rhosgobel", "silverlode", "the-carrock",
-      "wellinghall", "withered-heath"
+      "wellinghall", "withered-heath", "woodland-realm"
     ]
   },
   placeDeep: {
@@ -70,7 +71,8 @@ export const pack: Pack = {
     "silverlode": "The Silverlode has a history older than the Third Age. In the Second Age Thrór the Old came north out of Dunland with his one old companion Nár, and they crossed the Redhorn Pass and came down into Azanulbizar; and at the gate of Moria Nár slew Azog and cut off his head, and on the brow he found, branded in dwarf-runes, the name AZOG. 'Weeping, Nár fled down the Silverlode' — 'That was the beginning of the War of the Dwarves and the Orcs'. In 2510 the Riders came out of the North to the battle of 'the Field of Celebrant, for that was the name of the green land that lay between Silverlode and Limlight', and the fortunes of battle were reversed. In the spring of 3019 the Fellowship came down it: Gimli stood at the spring where it rises — 'Here is the spring from which the Silverlode rises' — and warned them, 'Do not drink of it! It is icy cold'; they rested in the dell below a fall of green-hued stone, and made their bed in the trees above the falls of Nimrodel, and crossed Celebrant on a slender bridge of ropes the Elves cast. On the bank above the meeting of the streams there was a hythe of white stones and white wood, and by it three small grey boats, and coils of rope: 'They are made of hithlain'. Down the river came a ship, 'wrought and carved with elven-skill in the likeness of a bird'. And there, on the green bank near to the very point of the Tongue, the Lady Galadriel stood alone and silent, and sang as they passed her: 'Ai! laurié lantar lassi stirinen, yéni unotimé ve rámar aldaron!' — 'Even as they gazed, the Silverlode passed out into the currents of the Great River, and their boats turned and began to speed southward.' Frodo said it was not until Silverlode bore them back to Anduin that they returned to the time which flows through mortal lands. When the Ring was gone, Galadriel and Celeborn went east and would 'pass by the Redhorn Gate and down the Dimrill Stair to the Silverlode and to their own country'. The index prints the name as 'Celebrant, river (Silverlode, Kibil-nâla) [silver-course]', and the books say no more of the river after that.",
     "the-carrock": "Beorn's seat endures; the rock stands in the river, the steps are worn, and the Moon still shines on it.",
     "wellinghall": "Quickbeam's spring flows; the Ents' country endures, and the trees still drink the sweet water.",
-    "withered-heath": "The cold-drakes are dead; the heath is cold, the dragons' bones are dust, and Smaug's shadow is gone."
+    "withered-heath": "The cold-drakes are dead; the heath is cold, the dragons' bones are dust, and Smaug's shadow is gone.",
+    "woodland-realm": "Thranduil's Elves still hold the northern forest; the shadow of Dol Guldur is lifted, the halls are lit, and the Forest River runs clear."
   },
   placeAliases: {
     "beorn-house": ["Beorn's Hall"],
@@ -96,5 +98,6 @@ export const pack: Pack = {
     "the-carrock": ["Carrock"],
     "wellinghall": [],
     "withered-heath": [],
+    "woodland-realm": ["Thranduil's Realm", "Northern Mirkwood"],
   },
 };
