@@ -195,7 +195,7 @@ const MEN_THIRD: Row[] = [
   ["Beorn", "the Skin-changer", "Skin-changer", "the Beornings", 94, 77, 88, 90, 77, 60, "Fell on the goblin lines as a bear at the Five Armies."],
   ["Grimbeorn", "the Old", "Skin-changer", "the Beornings", 88, 72, 84, 80, 74, 65, "Son of Beorn; lord of the Carrock in the War of the Ring."],
   ["Eorl", "the Young", "Man", "Rohan", 80, 72, 82, 80, 72, 30, "First King of the Mark; his riders broke the enemy at the Field of Celebrant."],
-  ["Helm Hammerhand", "", "Man", "Rohan", 98, 75, 95, 76, 83, 72, "A grim man of great strength; fought bare-handed in the Long Winter and was frozen standing upright."],
+  ["Helm Hammerhand", "", "Man", "Rohan", 98, 75, 95, 76, 83, 68, "A grim man of great strength; fought bare-handed in the Long Winter and was frozen standing upright."],
   ["Wulf", "", "Man", "Dunland", 84, 62, 84, 72, 70, 35, "Dunlending lord who took Edoras; slain by Fréaláf."],
   ["Castamir", "the Usurper", "Man", "Gondor", 80, 65, 85, 70, 74, 55, "The Usurper; his kin-strife bled Gondor white."],
   ["Eärnur", "", "Dúnedain", "Gondor", 96, 73, 99, 88, 84, 45, "Last King of Gondor; rode to Minas Morgul and was never seen again."],
