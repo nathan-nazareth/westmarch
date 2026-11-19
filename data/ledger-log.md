@@ -956,3 +956,5 @@ Commit `dc4af2d`; shared `council_log` row added, and `heirloom_cataloger_ledger
 **Recommendation.** Consider adding to `KNOWN_SCOPES` in `src/domain/commit-style.ts`: 'duel', 'session-NN' pattern, 'tournament', 'stats'. These scopes appear in active use but are not yet whitelisted.
 
 Commit (pending): `f2548a8` was previous curatorial entry; this review logs to ledger for next commit cycle.
+
+| 8561746 | stats | warn | Stat Alignment: Mouth of Sauron maxAge corrected from 900 to 500 — Númenórean max lifespan. All 9 stat overrides verified against .tmp-books/ canonical sources. All 5 checks green: seed, lore, test, guide:qa, typecheck. |
