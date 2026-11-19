@@ -1,0 +1,546 @@
+{
+  "id": "the-twilight-of-beleriand",
+  "title": "The Twilight of Beleriand",
+  "theme": "The last age of Beleriand, from the Nirnaeth Arnoediad to the last battles of the War of the Jewels",
+  "age": "the First Age, from the Nirnaeth Arnoediad to the last battles of the war of the Jewels",
+  "region": "Hithlum and Anfauglith, Doriath and Menegroth, the wastes of Angband and Thangorodrim",
+  "kind": "age",
+  "description": "A bracket of the fighters of the last age of Beleriand — the host of the Nirnaeth, the hunters of Doriath, the Kinslaying in the Thousand Caves, and the Dread that came over Beleriand — fought out by the arena's own engine and held, fight by fight, against the words of the books. Books and letters only.",
+  "season": 1,
+  "created": "2026-11-19T02:11:00Z",
+  "participants": [
+    {
+      "slug": "morgoth-diminished",
+      "name": "Morgoth (Diminished)",
+      "seed": 1,
+      "tier": 4,
+      "stats": {
+        "STR": 90,
+        "MENT": 90,
+        "WEAPON": 86,
+        "AGI": 73,
+        "EXP": 100
+      },
+      "power": 88.3,
+      "faction": "Angband",
+      "blurb": "The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel."
+    },
+    {
+      "slug": "fingolfin",
+      "name": "Fingolfin",
+      "seed": 2,
+      "tier": 1,
+      "stats": {
+        "STR": 92,
+        "MENT": 92,
+        "WEAPON": 97,
+        "AGI": 88,
+        "EXP": 92
+      },
+      "power": 87.6,
+      "faction": "Noldor",
+      "blurb": "Rode to Angband alone and wounded Morgoth seven times."
+    },
+    {
+      "slug": "ancalagon",
+      "name": "Ancalagon",
+      "seed": 3,
+      "tier": 4,
+      "stats": {
+        "STR": 100,
+        "MENT": 92,
+        "WEAPON": 100,
+        "AGI": 92,
+        "EXP": 100
+      },
+      "power": 87.1,
+      "faction": "Angband",
+      "blurb": "Mightiest of dragon-kind; broke the towers of Thangorodrim when he fell."
+    },
+    {
+      "slug": "glaurung",
+      "name": "Glaurung",
+      "seed": 4,
+      "tier": 4,
+      "stats": {
+        "STR": 98,
+        "MENT": 95,
+        "WEAPON": 99,
+        "AGI": 60,
+        "EXP": 93
+      },
+      "power": 87,
+      "faction": "Angband",
+      "blurb": "First and father of dragons; cursed the children of Húrin with his eyes."
+    },
+    {
+      "slug": "maedhros",
+      "name": "Maedhros",
+      "seed": 5,
+      "tier": 1,
+      "stats": {
+        "STR": 88,
+        "MENT": 90,
+        "WEAPON": 96,
+        "AGI": 82,
+        "EXP": 91
+      },
+      "power": 85.7,
+      "faction": "Noldor",
+      "blurb": "Fought left-handed after Thangorodrim; the noblest of Fëanor's sons."
+    },
+    {
+      "slug": "gothmog",
+      "name": "Gothmog",
+      "seed": 6,
+      "tier": 4,
+      "stats": {
+        "STR": 98,
+        "MENT": 66,
+        "WEAPON": 100,
+        "AGI": 78,
+        "EXP": 99
+      },
+      "power": 85.2,
+      "faction": "Angband",
+      "blurb": "Captain of Balrogs; twice besieged Gondolin."
+    },
+    {
+      "slug": "hurin",
+      "name": "Húrin",
+      "seed": 7,
+      "tier": 1,
+      "stats": {
+        "STR": 84,
+        "MENT": 85,
+        "WEAPON": 94,
+        "AGI": 80,
+        "EXP": 85
+      },
+      "power": 84.8,
+      "faction": "House of Hador",
+      "blurb": "Mightiest mortal warrior; hewed a path of trolls before capture."
+    },
+    {
+      "slug": "thingol",
+      "name": "Thingol",
+      "seed": 8,
+      "tier": 2,
+      "stats": {
+        "STR": 82,
+        "MENT": 94,
+        "WEAPON": 85,
+        "AGI": 78,
+        "EXP": 84
+      },
+      "power": 84.8,
+      "faction": "Doriath",
+      "blurb": "King of Doriath; saw the Light of the Trees before the Sun."
+    },
+    {
+      "slug": "fingon",
+      "name": "Fingon",
+      "seed": 9,
+      "tier": 1,
+      "stats": {
+        "STR": 87,
+        "MENT": 88,
+        "WEAPON": 97,
+        "AGI": 89,
+        "EXP": 89
+      },
+      "power": 84.5,
+      "faction": "Noldor",
+      "blurb": "Rescued Maedhros from Thangorodrim; fell at the Nirnaeth."
+    },
+    {
+      "slug": "dior-eluchil",
+      "name": "Dior Eluchíl",
+      "seed": 10,
+      "tier": 3,
+      "stats": {
+        "STR": 89,
+        "MENT": 90,
+        "WEAPON": 93,
+        "AGI": 82,
+        "EXP": 81
+      },
+      "power": 83.6,
+      "faction": "Doriath",
+      "blurb": "Thingol's heir; slew three sons of Fëanor before he fell at Menegroth."
+    },
+    {
+      "slug": "celegorm",
+      "name": "Celegorm",
+      "seed": 11,
+      "tier": 3,
+      "stats": {
+        "STR": 85,
+        "MENT": 82,
+        "WEAPON": 92,
+        "AGI": 88,
+        "EXP": 88
+      },
+      "power": 82.6,
+      "faction": "Noldor",
+      "blurb": "Master of hounds; friend of Huan."
+    },
+    {
+      "slug": "huan",
+      "name": "Huan",
+      "seed": 12,
+      "tier": 2,
+      "stats": {
+        "STR": 93,
+        "MENT": 70,
+        "WEAPON": 80,
+        "AGI": 97,
+        "EXP": 89
+      },
+      "power": 82,
+      "faction": "Valinor",
+      "blurb": "Wolf-hound of the Blessed Realm; died in the fight he was fated for."
+    },
+    {
+      "slug": "beren",
+      "name": "Beren",
+      "seed": 13,
+      "tier": 3,
+      "stats": {
+        "STR": 84,
+        "MENT": 88,
+        "WEAPON": 90,
+        "AGI": 84,
+        "EXP": 80
+      },
+      "power": 80.5,
+      "faction": "House of Bëor",
+      "blurb": "A mortal who wed an Elf and cut a Silmaril from Morgoth's crown."
+    },
+    {
+      "slug": "beleg",
+      "name": "Beleg",
+      "seed": 14,
+      "tier": 2,
+      "stats": {
+        "STR": 76,
+        "MENT": 82,
+        "WEAPON": 92,
+        "AGI": 90,
+        "EXP": 84
+      },
+      "power": 80.3,
+      "faction": "Doriath",
+      "blurb": "Greatest archer of his age; slain by his dearest friend."
+    },
+    {
+      "slug": "carcharoth",
+      "name": "Carcharoth",
+      "seed": 15,
+      "tier": 2,
+      "stats": {
+        "STR": 97,
+        "MENT": 35,
+        "WEAPON": 92,
+        "AGI": 97,
+        "EXP": 87
+      },
+      "power": 79.8,
+      "faction": "Angband",
+      "blurb": "Greatest of wolves; the Silmaril burned him from within."
+    },
+    {
+      "slug": "curufin",
+      "name": "Curufin",
+      "seed": 16,
+      "tier": 3,
+      "stats": {
+        "STR": 78,
+        "MENT": 88,
+        "WEAPON": 90,
+        "AGI": 78,
+        "EXP": 80
+      },
+      "power": 78.3,
+      "faction": "Noldor",
+      "blurb": "Most like his father Fëanor in skill and cunning."
+    }
+  ],
+  "bracket": {
+    "tier1": {
+      "title": "The Nirnaeth Arnoediad",
+      "fights": [
+        1,
+        2,
+        3
+      ]
+    },
+    "tier2": {
+      "title": "The Hunt of the Wolf",
+      "fights": [
+        4,
+        5,
+        6
+      ]
+    },
+    "tier3": {
+      "title": "Menegroth, the Second Kinslaying",
+      "fights": [
+        7,
+        8,
+        9
+      ]
+    },
+    "tier4": {
+      "title": "The Dread of the Twilight",
+      "fights": [
+        10,
+        11,
+        12
+      ]
+    },
+    "semifinals": {
+      "title": "The Semi-finals",
+      "fights": [
+        13,
+        14
+      ]
+    },
+    "final": {
+      "title": "The Final",
+      "fights": [
+        15
+      ]
+    }
+  },
+  "champion": "morgoth-diminished",
+  "runner_up": "fingolfin",
+  "results": [
+    {
+      "match": 1,
+      "round": "Tier 1: The Nirnaeth Arnoediad",
+      "a": "fingolfin",
+      "b": "hurin",
+      "winner": "fingolfin",
+      "winner_name": "Fingolfin",
+      "winner_power": 87.6,
+      "loser": "hurin",
+      "loser_power": 84.8,
+      "why": "A near-even duel on paper (⚡87.6 to ⚡84.8) — Fingolfin's strength (92 to 84) tipped the balance.",
+      "books_settle": false,
+      "winner_effect": 0.95,
+      "loser_effect": 0.98
+    },
+    {
+      "match": 2,
+      "round": "Tier 1: The Nirnaeth Arnoediad",
+      "a": "fingon",
+      "b": "maedhros",
+      "winner": "maedhros",
+      "winner_name": "Maedhros",
+      "winner_power": 85.7,
+      "loser": "fingon",
+      "loser_power": 84.5,
+      "why": "Even though Fingon's agility was the better (89 to 82), Maedhros's experience (91 to 89) and overall power (⚡85.7 to ⚡84.5) was too much for it to make a difference.",
+      "books_settle": false,
+      "winner_effect": 0.95,
+      "loser_effect": 0.94
+    },
+    {
+      "match": 3,
+      "round": "Tier 1: The Nirnaeth Arnoediad",
+      "a": "fingolfin",
+      "b": "maedhros",
+      "winner": "fingolfin",
+      "winner_name": "Fingolfin",
+      "winner_power": 87.6,
+      "loser": "maedhros",
+      "loser_power": 85.7,
+      "why": "A near-even duel on paper (⚡87.6 to ⚡85.7) — Fingolfin's agility (88 to 82) tipped the balance.",
+      "books_settle": false,
+      "winner_effect": 0.95,
+      "loser_effect": 0.95
+    },
+    {
+      "match": 4,
+      "round": "Tier 2: The Hunt of the Wolf",
+      "a": "thingol",
+      "b": "beleg",
+      "winner": "thingol",
+      "winner_name": "Thingol",
+      "winner_power": 84.8,
+      "loser": "beleg",
+      "loser_power": 80.3,
+      "why": "Even though Beleg's agility was the better (90 to 78), Thingol's mental strength (94 to 82) and overall power (⚡84.8 to ⚡80.3) was too much for it to make a difference.",
+      "books_settle": false,
+      "winner_effect": 1,
+      "loser_effect": 0.95
+    },
+    {
+      "match": 5,
+      "round": "Tier 2: The Hunt of the Wolf",
+      "a": "huan",
+      "b": "carcharoth",
+      "winner": "huan",
+      "winner_name": "Huan",
+      "winner_power": 82,
+      "loser": "carcharoth",
+      "loser_power": 79.8,
+      "why": "Even though Carcharoth's weapon skill was the better (92 to 80), Huan's mental strength (70 to 35) and overall power (⚡82 to ⚡79.8) was too much for it to make a difference.",
+      "books_settle": true,
+      "winner_effect": 0.96,
+      "loser_effect": 0.97
+    },
+    {
+      "match": 6,
+      "round": "Tier 2: The Hunt of the Wolf",
+      "a": "thingol",
+      "b": "huan",
+      "winner": "thingol",
+      "winner_name": "Thingol",
+      "winner_power": 84.8,
+      "loser": "huan",
+      "loser_power": 82,
+      "why": "Even though Huan's agility was the better (97 to 78), Thingol's mental strength (94 to 70) and overall power (⚡84.8 to ⚡82) was too much for it to make a difference.",
+      "books_settle": false,
+      "winner_effect": 1,
+      "loser_effect": 0.96
+    },
+    {
+      "match": 7,
+      "round": "Tier 3: Menegroth, the Second Kinslaying",
+      "a": "dior-eluchil",
+      "b": "celegorm",
+      "winner": "dior-eluchil",
+      "winner_name": "Dior Eluchíl",
+      "winner_power": 83.6,
+      "loser": "celegorm",
+      "loser_power": 82.6,
+      "why": "Even though Celegorm's experience was the better (88 to 81), Dior Eluchíl's mental strength (90 to 82) and overall power (⚡83.6 to ⚡82.6) was too much for it to make a difference.",
+      "books_settle": true,
+      "winner_effect": 0.96,
+      "loser_effect": 0.95
+    },
+    {
+      "match": 8,
+      "round": "Tier 3: Menegroth, the Second Kinslaying",
+      "a": "beren",
+      "b": "curufin",
+      "winner": "beren",
+      "winner_name": "Beren",
+      "winner_power": 80.5,
+      "loser": "curufin",
+      "loser_power": 78.3,
+      "why": "A near-even duel on paper (⚡80.5 to ⚡78.3) — Beren's strength (84 to 78) tipped the balance.",
+      "books_settle": true,
+      "winner_effect": 0.94,
+      "loser_effect": 0.94
+    },
+    {
+      "match": 9,
+      "round": "Tier 3: Menegroth, the Second Kinslaying",
+      "a": "dior-eluchil",
+      "b": "beren",
+      "winner": "dior-eluchil",
+      "winner_name": "Dior Eluchíl",
+      "winner_power": 83.6,
+      "loser": "beren",
+      "loser_power": 80.5,
+      "why": "Dior Eluchíl took strength (89 to 84) and overall power (⚡83.6 to ⚡80.5) — leading on 4 of the stats to Beren's 1.",
+      "books_settle": false,
+      "winner_effect": 0.96,
+      "loser_effect": 0.94
+    },
+    {
+      "match": 10,
+      "round": "Tier 4: The Dread of the Twilight",
+      "a": "morgoth-diminished",
+      "b": "glaurung",
+      "winner": "morgoth-diminished",
+      "winner_name": "Morgoth (Diminished)",
+      "winner_power": 88.3,
+      "loser": "glaurung",
+      "loser_power": 87,
+      "why": "Even though Glaurung's weapon skill was the better (99 to 86), Morgoth (Diminished)'s agility (73 to 60) and overall power (⚡88.3 to ⚡87) was too much for it to make a difference.",
+      "books_settle": false,
+      "winner_effect": 1,
+      "loser_effect": 0.96
+    },
+    {
+      "match": 11,
+      "round": "Tier 4: The Dread of the Twilight",
+      "a": "ancalagon",
+      "b": "gothmog",
+      "winner": "ancalagon",
+      "winner_name": "Ancalagon",
+      "winner_power": 87.1,
+      "loser": "gothmog",
+      "loser_power": 85.2,
+      "why": "A near-even duel on paper (⚡87.1 to ⚡85.2) — Ancalagon's mental strength (92 to 66) tipped the balance.",
+      "books_settle": false,
+      "winner_effect": 0.9,
+      "loser_effect": 0.95
+    },
+    {
+      "match": 12,
+      "round": "Tier 4: The Dread of the Twilight",
+      "a": "morgoth-diminished",
+      "b": "ancalagon",
+      "winner": "morgoth-diminished",
+      "winner_name": "Morgoth (Diminished)",
+      "winner_power": 88.3,
+      "loser": "ancalagon",
+      "loser_power": 87.1,
+      "why": "Morgoth (Diminished) never led on a single stat, yet fought at 100% of full vigour against Ancalagon's 90% — the long years carried the day (⚡88.3 to ⚡87.1).",
+      "books_settle": false,
+      "winner_effect": 1,
+      "loser_effect": 0.9
+    },
+    {
+      "match": 13,
+      "round": "Semi-finals",
+      "a": "fingolfin",
+      "b": "thingol",
+      "winner": "fingolfin",
+      "winner_name": "Fingolfin",
+      "winner_power": 87.6,
+      "loser": "thingol",
+      "loser_power": 84.8,
+      "why": "A near-even duel on paper (⚡87.6 to ⚡84.8) — Fingolfin's weapon skill (97 to 85) tipped the balance.",
+      "books_settle": false,
+      "winner_effect": 0.95,
+      "loser_effect": 1
+    },
+    {
+      "match": 14,
+      "round": "Semi-finals",
+      "a": "dior-eluchil",
+      "b": "morgoth-diminished",
+      "winner": "morgoth-diminished",
+      "winner_name": "Morgoth (Diminished)",
+      "winner_power": 88.3,
+      "loser": "dior-eluchil",
+      "loser_power": 83.6,
+      "why": "Even though Dior Eluchíl's agility was the better (82 to 73), Morgoth (Diminished)'s experience (100 to 81) and overall power (⚡88.3 to ⚡83.6) was too much for it to make a difference.",
+      "books_settle": false,
+      "winner_effect": 1,
+      "loser_effect": 0.96
+    },
+    {
+      "match": 15,
+      "round": "The Final",
+      "a": "fingolfin",
+      "b": "morgoth-diminished",
+      "winner": "morgoth-diminished",
+      "winner_name": "Morgoth (Diminished)",
+      "winner_power": 88.3,
+      "loser": "fingolfin",
+      "loser_power": 87.6,
+      "why": "Even though Fingolfin's agility was the better (88 to 73), Morgoth (Diminished)'s experience (100 to 92) and overall power (⚡88.3 to ⚡87.6) was too much for it to make a difference.",
+      "books_settle": true,
+      "winner_effect": 1,
+      "loser_effect": 0.95
+    }
+  ],
+  "notes": "Fifteen fights on the arena's own engine. Four fights are settled by the books, and the engine agrees with the books on all four: Huan slew Carcharoth and died of him; Dior slew Celegorm with his own hand; Beren took Curufin by the throat; and Morgoth prevailed over Fingolfin at the gate of Angband. The other eleven verdicts are the arena's own opinion, and are marked as such — the books never set most of these fighters in arms. Note on the final: the books record Fingolfin's death and Morgoth's seven wounds, and the house's oracle scores Morgoth the stronger; the verdict is the arena's reading of the duel, not a claim that Morgoth left that field whole."
+}
