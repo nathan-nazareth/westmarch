@@ -8,6 +8,9 @@ export const pack: Pack = {
   id: "session-21",
   title: "Heirloom: the Horn of the Mark",
   scope: "One hour on the Horn of the Mark — its making by Dwarves from Scatha the Worm's hoard, its bearing by Eorl the Young and later by Meriadoc (Merry), and its fate in the Shire.",
+  roster: [
+    ["Horn of the Mark", "", "Creature", "Rohan", 1, 1, 1, 1, 1, 1, "An heirloom of the house of Eorl, made by Dwarves from the hoard of Scatha the Worm."],
+  ],
   characters: {
     "horn-of-the-mark": ["l",
       "The Horn of the Mark — an heirloom of the house of Eorl, made by Dwarves from the hoard of Scatha the Worm and brought north by Eorl the Young. A small silver horn with a green baldric, it was blown at Helm's Deep and by Éowyn and later by Merry in the War of the Ring, and each November at sundown in the Buckland.",
