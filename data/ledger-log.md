@@ -904,3 +904,13 @@ All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 
 Commit `1390d99`; shared `council_log` row added; `portrait_curator_ledger` extended.
 Commit `dc4af2d`; shared `council_log` row added, and `heirloom_cataloger_ledger` opened. All five gates green: seed 249, lore 109/109, test, guide:qa (249 chars · 270 places · 16 articles), typecheck clean.
 
+
+## 2026-11-19T14:33:00+05:30 — Westmarch hithaeglir cartographer
+
+**hithaeglir_cartographer_ledger** — **caradhras** — Caradhras (Redhorn) — Redhorn, the Cruel peak of the Misty Mountains; built Barazinbar to the Dwarves, Redhorn to the Dúnedain; in TA 3019 the Fellowship's high road was snowed under, forcing them to take the dark and secret way to Moria; after the War, Celeborn and Galadriel passed by the Redhorn Gate and down the Dimrill Stair to the Silverlode and to their own country. Updated placeDeep entry in session-04.ts with book-verified quotes from Gimli, Boromir, and Tolkien's appendix E.
+
+**Work summary:** Deepened Caradhras place entry with full book citations including Fellowship Book II ch. 5 (Gimli on Caradhras' ill-will), Book II ch. 6 (Frodo's 'Not even on the knees of Caradhras'), Book VI ch. 8 (Galadriel and Celeborn's eastward passage), and Appendix E (name etymology). All five verification gates pass. Commit 5031a47b pushed.
+
+**Changes:**
+- src/content/packs/session-04.ts: placeDeep["caradhras"] enhanced with book-attested details about Caradhras' cruelty, snow storms, Celebrían's wounding, and name origins.
+- All five gates green: seed, lore, test, guide:qa, typecheck.
