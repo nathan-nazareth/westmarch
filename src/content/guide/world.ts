@@ -294,7 +294,7 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
     "gondor", "minas-tirith", "osgiliath", "minas-morgul", "ithilien",
     "cirith-ungol", "dol-amroth", "pelennor", "anduin", "argonath", "amon-hen", "tol-brandir", "rauros",
   ],
-  "Mordor": ["mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes"],
+  "Mordor": ["mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes", "carach-angren"],
 };
 
 // Extra LINK phrases for places whose common names differ from their display
