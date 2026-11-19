@@ -1,0 +1,190 @@
+{
+  "id": "the-twilight-of-the-first-age",
+  "title": "The Twilight of the First Age",
+  "theme": "A contest of the heroes of Beleriand and the Edain at the twilight of their age",
+  "age": "First Age, circa FA 500-587 (from Fingolfin's challenge to the Nirnaeth)",
+  "region": "Beleriand: the fields of ANFAUGLITH, the forests of NALLATH, and the hidden valleys of GONDOLIN",
+  "kind": "era",
+  "description": "A tournament bracket of the First Age warriors — the Noldorin kings, the Edain lords, and the cunning folk who fought against Morgoth at his last rising. Books and letters only.",
+  "season": 1,
+  "created": "2026-11-19T07:27:12.213Z",
+  "participants": [
+    {
+      "slug": "fëanor",
+      "name": "Fëanor",
+      "tier": 1,
+      "power": 88.1,
+      "faction": "Noldor",
+      "blurb": "Made the Silmarils; the greatest and proudest of the Elves."
+    },
+    {
+      "slug": "fingolfin",
+      "name": "Fingolfin",
+      "tier": 1,
+      "power": 87.6,
+      "faction": "Noldor",
+      "blurb": "Rode to Angband alone and wounded Morgoth seven times."
+    },
+    {
+      "slug": "túrin",
+      "name": "Túrin",
+      "tier": 1,
+      "power": 86.9,
+      "faction": "House of Hador",
+      "blurb": "Slayer of Glaurung; doom followed him like a shadow."
+    },
+    {
+      "slug": "maedhros",
+      "name": "Maedhros",
+      "tier": 1,
+      "power": 85.7,
+      "faction": "Noldor",
+      "blurb": "Fought left-handed after Thangorodrim; the noblest of Fëanor's sons."
+    },
+    {
+      "slug": "húrin",
+      "name": "Húrin",
+      "tier": 2,
+      "power": 84.8,
+      "faction": "House of Hador",
+      "blurb": "Mightiest mortal warrior; hewed a path of trolls before capture."
+    },
+    {
+      "slug": "gil-galad",
+      "name": "Gil-galad",
+      "tier": 2,
+      "power": 84.8,
+      "faction": "Lindon",
+      "blurb": "Last High King; fell against Sauron beside Elendil."
+    },
+    {
+      "slug": "tuor",
+      "name": "Tuor",
+      "tier": 2,
+      "power": 83.2,
+      "faction": "House of Hador",
+      "blurb": "Warned Gondolin, wed Idril; alone of Men sailed West."
+    },
+    {
+      "slug": "huor",
+      "name": "Huor",
+      "tier": 2,
+      "power": 81.1,
+      "faction": "House of Hador",
+      "blurb": "Fell covering the retreat at the Nirnaeth Arnoediad."
+    }
+  ],
+  "bracket": {
+    "quarterfinals": [
+      {
+        "match": 1,
+        "a": "fëanor",
+        "b": "huor"
+      },
+      {
+        "match": 2,
+        "a": "fingolfin",
+        "b": "tuor"
+      },
+      {
+        "match": 3,
+        "a": "túrin",
+        "b": "gil-galad"
+      },
+      {
+        "match": 4,
+        "a": "maedhros",
+        "b": "húrin"
+      }
+    ],
+    "semifinals": [
+      {
+        "match": 5,
+        "a": "fëanor",
+        "b": "fingolfin"
+      },
+      {
+        "match": 6,
+        "a": "túrin",
+        "b": "maedhros"
+      }
+    ],
+    "final": {
+      "match": 7,
+      "a": "fëanor",
+      "b": "túrin"
+    }
+  },
+  "results": [
+    {
+      "match": 1,
+      "a": "fëanor",
+      "b": "huor",
+      "winner": "fëanor",
+      "winner_power": 88.1,
+      "loser_power": 81.1,
+      "why": "Fëanor matched or beat Huor almost everywhere — experience (97 to 76) and overall power (⚡88.1 to ⚡81.1) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 2,
+      "a": "fingolfin",
+      "b": "tuor",
+      "winner": "fingolfin",
+      "winner_power": 87.6,
+      "loser_power": 83.2,
+      "why": "Fingolfin matched or beat Tuor almost everywhere — experience (92 to 83) and overall power (⚡87.6 to ⚡83.2) decided it.",
+      "books_settle": false
+    },
+    {
+      "match": 3,
+      "a": "túrin",
+      "b": "gil-galad",
+      "winner": "túrin",
+      "winner_power": 86.9,
+      "loser_power": 84.8,
+      "why": "Even though Gil-galad's mental strength was the better (90 to 80), Túrin's strength (94 to 85) and overall power (⚡86.9 to ⚡84.8) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 4,
+      "a": "maedhros",
+      "b": "húrin",
+      "winner": "maedhros",
+      "winner_power": 85.7,
+      "loser_power": 84.8,
+      "why": "A near-even duel on paper (⚡85.7 to ⚡84.8) — Maedhros's experience (91 to 85) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 5,
+      "a": "fëanor",
+      "b": "fingolfin",
+      "winner": "fëanor",
+      "winner_power": 88.1,
+      "loser_power": 87.6,
+      "why": "A near-even duel on paper (⚡88.1 to ⚡87.6) — Fëanor's mental strength (98 to 92) tipped the balance.",
+      "books_settle": false
+    },
+    {
+      "match": 6,
+      "a": "túrin",
+      "b": "maedhros",
+      "winner": "túrin",
+      "winner_power": 86.9,
+      "loser_power": 85.7,
+      "why": "Even though Maedhros's mental strength was the better (90 to 80), Túrin's strength (94 to 88) and overall power (⚡86.9 to ⚡85.7) was too much for it to make a difference.",
+      "books_settle": false
+    },
+    {
+      "match": 7,
+      "a": "fëanor",
+      "b": "túrin",
+      "winner": "fëanor",
+      "winner_power": 88.1,
+      "loser_power": 86.9,
+      "why": "A near-even duel on paper (⚡88.1 to ⚡86.9) — Fëanor's mental strength (98 to 80) tipped the balance.",
+      "books_settle": false
+    }
+  ]
+}
