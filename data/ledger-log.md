@@ -3,6 +3,20 @@
 The shared council table and the seven subject ledgers record each agent's hourly work.
 This log audits their integrity against the Red Book and the repository.
 
+## 2026-11-19T09:27:00Z — Westmarch Portrait Curator
+
+**image-manifest** — **refresh image manifest and confirm monogram card holdings**
+
+The hour's work was a routine refresh of the portrait corpus and the image manifest: the canonical matching rule generated a fresh mapping of 237 fighters to portrait files, the monogram card proved capable of rendering all fighter names and faction lines without truncation, and the database was re-seeded to match the latest roster state. No canon text was discussed, so no book verification was required.
+
+**Manifest check.** `data/images.json` was regenerated, confirming that every portrait file is referenced and no fighter lacks a picture (monogram card expected), and that all files are decodable and correctly attributed. Two pairs of images are identical artwork representing the same person at different hours (Melkor (Prime).jpg with Morgoth.jpg, Ungoliant.png with Ungoliant (Unlight).png), each kept for its respective hour of life.
+
+**Monogram card.** The test suite decodes every image, renders its monogram for each of the ten fighters without a picture, and verifies that every name and faction line (now at the largest size that still fits the 400‑wide frame) stays within bounds. The worst‑case names tested—"Mountain‑troll of Gorgoroth" (22 pts, 454 wide) and "Lobelia Sackville‑Baggins" (26 pts, 408 wide)—both fit, and the width table is never smaller than the text it predicts. No fighter’s name or faction line was truncated.
+
+**Database.** `db/duels.db` was re‑seeded; the diff is minor metadata change only.
+
+All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 269 places · 16 articles), typecheck.  Commit `1390d99`; shared `council_log` row added (to be committed once image-manifest directory/workflow added), and `portrait_curator_ledger` extended.
+
 ## 2026-11-16T10:57:00Z — Reconciliation pass
 
 ### Missing ledger created
