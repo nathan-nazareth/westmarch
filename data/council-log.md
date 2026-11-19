@@ -1,3 +1,16 @@
+## 2026-11-19 13:20 IST — the council hour
+
+🕔 13:20 IST council hour — tree green. All five gates pass: seed (253 warriors), lore 109/109, test, guide:qa (253 characters · 270 places · 17 articles), typecheck clean.
+
+**Work completed this hour:**
+- Fixed Thráin alias collision: added "thrain", "thrain son of thror", "thrain the wanderer", "last king in exile" to `LINK_POISON` in `src/domain/linker.ts` to prevent ambiguous auto-linking between Thráin I and Thráin II.
+- Added missing guide entry for Dís (Thorin's sister, mother of Fíli and Kíli) in `src/content/guide/hobbits-dwarves.ts` — resolved "empty deep" guide:qa failure.
+- All quality gates now pass cleanly.
+
+**Repository state:** 253 roster fighters (Dís added this hour), 109 canonical lore checks, 62 canon duels, 42 book outcomes, 270 places, 17 articles.
+
+**Commit:** (pending)
+Westmarch Scribe notified.
 ## 2026-11-17 07:00 IST — the council hour
 
 🕔 07:00 IST council hour — tree green. All five gates pass: seed (247), lore 110/110, test, guide:qa (247 characters · 258 places · 7 articles), typecheck clean. AGENTS.md counts fixed: 247 roster rows, 110 canonical outcomes. data/council-log.md entry written (07:00 IST). Snapshot & db committed & pushed.

@@ -44,7 +44,12 @@ const LINK_POISON = new Set([
   "blue wizard", "guard of the citadel", "king of nargothrond",
   "king of numenor", "king of lorien", "king under the mountain",
   "lord of lothlorien", "lord of the iron hills", "ranger of the north",
-  "son of denethor", "son of elendil", "steward of gondor", "wild wood troll",
+  "son of denethor", "son of elendil", "steward of gondor",  "wild wood troll",
+  // Thráin aliases shared between Thráin I and Thráin II
+  "thrain",
+  "thrain son of thror",
+  "thrain the wanderer",
+  "last king in exile",
 ]);
 
 export const normalizePhrase = (s: string): string =>

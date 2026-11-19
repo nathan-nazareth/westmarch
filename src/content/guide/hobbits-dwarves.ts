@@ -101,6 +101,9 @@ export const HOBBITS_DWARVES: Record<string, [string, string, string]> = {
   "thrain-i": ["h,l",
     "Thorin's father, Thráin II, who lost the last of the Dwarf-rings in Dol Guldur and met his end in Sauron's dungeon — but not before giving Gandalf the map and key that set The Hobbit in motion.",
     "After Thr\u00f3r's murder he led the war of vengeance, then wandered mad with grief \u2014 the last of the Seven Rings taken from him in the Necromancer's pits. In TA 2850, dying in Dol Guldur, he gave a passing wizard the map and key, too far gone to name himself. Gandalf carried that map for ninety years before he understood whose it was, and set Thorin on the road."],
+  "thrain-ii": ["h,l",
+    "Thráin II (Thorin's father), who lost the last of the Seven Rings in Dol Guldur and died in exile.",
+    "Wandered mad with grief; lost the last of the Seven Rings in Dol Guldur — the last of the Seven Rings taken from him in the Necromancer's pits. In TA 2850, dying in Dol Guldur, he gave a passing wizard the map and key, too far gone to name himself. Gandalf carried that map for ninety years before he understood whose it was, and set Thorin on the road."],
   "thror": ["h,l",
     "The king under the Mountain when Smaug came, who later wandered back to Moria and was struck down by the orc Azog. That loss started the War of the Dwarves and Orcs.",
     "He gave his ring to Thr\u00e1in for safekeeping and walked into the wild with only old Nar beside him, taking the East-gate of Moria alone. Azog beheaded him and tossed the head back with a purse of coins scrawled with insults to beggars \u2014 and the war of the mountains began. His death was avenged at last at Azanulbizar by D\u00e1in, his great-nephew."],
@@ -122,4 +125,7 @@ export const HOBBITS_DWARVES: Record<string, [string, string, string]> = {
   "telchar": ["s",
     "The greatest Dwarf-smith of legend — from his forge in Nogrod came Narsil, the sword that was reforged for Aragorn, and Angrist, which cut a Silmaril from Morgoth's crown.",
     "He worked in Nogrod in the elder days, when the Dwarf-cities traded with the Elves as equals. No later smith matched his forge: Narsil, the sword that was reforged for a king, and Angrist, the knife that cut a Silmaril from Morgoth's crown, both came from Telchar's hands. His ending is nowhere told."],
+  "dis": ["h",
+    "Sister of Thorin Oakenshield; mother of Fíli and Kíli; the only Dwarf-woman named in the genealogies.",
+    "She was born in the Third Age and lived through the Quest of Erebor, the Battle of Five Armies, and the War of the Ring. Her husband was also of Durin's line. Though the books do not record her death, she was among the Dwarves who returned to Erebor after the Dragon's fall, and her sons Fíli and Kíli became heirs of Thorin until their end at Ravenhill."],
 };
