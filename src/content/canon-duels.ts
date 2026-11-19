@@ -266,6 +266,15 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Gothmog died in the square of the King at Gondolin, where he and Ecthelion slew each other; Thingol was killed in the deep places of Menegroth by the craftsmen of Nogrod. They never met.",
     src: "s",
   },
+  "tulkas|melkor-prime": {
+    note: "Tulkas wrestled Melkor and cast him down at Utumno, and bound him with Angainor (The Silmarillion, 'Of the Coming of the Elves'). The chronicle scores Melkor Prime stronger than Tulkas — the books say the Vala won, and this note records the discrepancy without endorsing either verdict over the tale.",
+    src: "s",
+    chronicle: "melkor-prime",
+  },
+  "eonwe|sauron": {
+    note: "Sauron surrendered to Eönwë and did obeisance rather than fight when Thangorodrim fell; but Eönwë's power was not enough to pardon one of his own order, so Sauron fled in shame instead of returning to Aman. They met once and only as conqueror and captive (The Silmarillion, 'Of the Rings of Power and the Third Age').",
+    src: "s",
+  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */

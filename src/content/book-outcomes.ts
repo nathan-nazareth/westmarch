@@ -222,6 +222,16 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "s", kind: "winner",
   },
   // 🌑 The Darkening of Valinor 🌑
+  "tulkas|melkor-prime": {
+    winner: "tulkas",
+    how: "Then Tulkas stood forth as champion of the Valar and wrestled with him, and cast him upon his face; and he was bound with the chain Angainor that Aulë had wrought, and led captive (The Silmarillion, 'Of the Coming of the Elves'). The books give the field to the Vala, the chronicle scores the Dark Lord the stronger.",
+    src: "s", kind: "override",
+  },
+  "eonwe|sauron": {
+    winner: "eonwe",
+    how: "Sauron put on his fair hue again and did obeisance to Eönwë the herald of Manwë, and abjured all his evil deeds; but it was not within the power of Eönwë to pardon those of his own order, and he commanded Sauron to return to Aman and there receive the judgement of Manwë. Then Sauron was ashamed, and he was unwilling to return in humiliation... Therefore when Eönwë departed he hid himself in Middle-earth (The Silmarillion, 'Of the Rings of Power and the Third Age').",
+    src: "s", kind: "winner",
+  },
   "morgoth-diminished|ungoliant-hungry": {
     winner: "morgoth-diminished",
     how: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; but the cry he raised reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder and drove her off. Morgoth kept the Silmarils.",
