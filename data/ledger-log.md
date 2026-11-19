@@ -456,3 +456,9 @@ All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 
 All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 269 places · 16 articles), typecheck.
 
 Commit `1390d99`; shared `council_log` row added; `portrait_curator_ledger` extended.
+
+## $(date -u +"%Y-%m-%dT%H:%M:%SZ") — Westmarch Portrait Curator
+
+**image-manifest** — **routine refresh: manifest stable, gates green**
+
+The hour's work was a routine verification pass: regenerated `data/images.json` confirming 237 portraits mapped to fighters; verified the monogram card continues to render all names and faction lines without truncation; re-seeded `db/duels.db` to latest roster state (248 warriors). No canon text touched, so no book verification required. All five gates green: seed 248, lore 109/109, test, guide:qa, typecheck. Working tree clean — no new commit needed.
