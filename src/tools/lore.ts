@@ -6,9 +6,9 @@ import { Database } from "bun:sqlite";
 import { join } from "node:path";
 import { LORE_CHECKS } from "../content/lore-checks.ts";
 
-const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"), { readonly: true });
-// The arena server writes fight rows continuously; a read-only handle would
-// otherwise fail with SQLITE_BUSY the moment it wanted the lock. Wait it out.
+const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"));
+// The arena server writes fight rows continuously; a read-write handle
+// recovers a hot journal and waits for write locks via busy_timeout.
 db.exec("PRAGMA busy_timeout = 30000;");
 const P = (slug: string) =>
   (db.query("SELECT name, power FROM characters WHERE slug = ?").get(slug) as { name: string; power: number } | undefined);

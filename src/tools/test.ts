@@ -75,9 +75,9 @@ ok(linker("Durin's Bane rose").includes("durins-bane"), "linker matches apostrop
 ok(linker("<b>&").includes("&lt;b&gt;&amp;"), "linker escapes html");
 
 // 6. Canon-duel integrity against the live DB
-const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"), { readonly: true });
-// The arena server writes fight rows continuously; a read-only handle would
-// otherwise fail with SQLITE_BUSY the moment it wanted the lock. Wait it out.
+const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"));
+// The arena server writes fight rows continuously; a read-write handle
+// recovers a hot journal and waits for write locks via busy_timeout.
 db.exec("PRAGMA busy_timeout = 30000;");
 const slugs = new Set((db.query("SELECT slug FROM characters").all() as { slug: string }[]).map((r) => r.slug));
 let badKeys = 0;

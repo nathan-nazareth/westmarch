@@ -16,9 +16,9 @@ import { slugify } from "../domain/species.js";
 import { buildGlossary, searchGlossary } from "../domain/glossary.js";
 import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
 
-const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"), { readonly: true });
-// The arena server writes fight rows continuously; a read-only handle would
-// otherwise fail with SQLITE_BUSY the moment it wanted the lock. Wait it out.
+const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"));
+// The arena server writes fight rows continuously; a read-write handle
+// recovers a hot journal and waits for write locks via busy_timeout.
 db.exec("PRAGMA busy_timeout = 30000;");
 
 // Build entities the same way server.ts and api/[...path].ts do.
