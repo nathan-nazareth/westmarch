@@ -121,8 +121,10 @@ export function explainFight(
 }
 
 /** Deterministic: the higher effective power ALWAYS wins.
- * Ties (identical fighters don't exist, but equal scores can) break
- * deterministically: raw score, then strength, then name. */
+ * The effective power is the model's own number, unrounded; the displayed ⚡
+ * is rounded to a tenth, and two fighters can show the same ⚡ while their
+ * effective powers differ. Those are not ties. A true tie (identical
+ * fighters) breaks deterministically: raw score, then strength, then name. */
 export function resolveFight(a: Stats & { slug: string; name: string },
                              b: Stats & { slug: string; name: string }): FightResult {
   const pa = powerScore(a);
@@ -130,7 +132,14 @@ export function resolveFight(a: Stats & { slug: string; name: string },
   const sideA: FightSide = { slug: a.slug, name: a.name, power: pa, effect: Math.round(ageEffect(a.age, a.maxAge, a.vigor) * 100) / 100 };
   const sideB: FightSide = { slug: b.slug, name: b.name, power: pb, effect: Math.round(ageEffect(b.age, b.maxAge, b.vigor) * 100) / 100 };
 
-  let cmp = pb - pa;                       // higher power wins
+  // Higher effective power wins. The displayed power is rounded to a tenth,
+  // so two fighters can show the same ⚡ and still differ: the model's own
+  // unrounded number decides such a tie, or the age effect would drop out of
+  // the verdict altogether.
+  const ta = rawScore(a) * ageEffect(a.age, a.maxAge, a.vigor);
+  const tb = rawScore(b) * ageEffect(b.age, b.maxAge, b.vigor);
+  let cmp = tb - ta;                       // higher power wins
+  if (cmp === 0) cmp = pb - pa;            // rounded power (equal above)
   if (cmp === 0) cmp = rawScore(b) - rawScore(a);  // tiebreak: raw talent
   if (cmp === 0) cmp = b.strength - a.strength;    // tiebreak: muscle
   let aWins: boolean;

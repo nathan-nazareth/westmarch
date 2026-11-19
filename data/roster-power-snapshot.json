@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-19T02:39:13.312Z",
+  "generated": "2026-11-19T03:53:24.194Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -533,8 +533,8 @@
         "agility": 60,
         "experience": 70
       },
-      "age": 90,
-      "maxAge": 90,
+      "age": 93,
+      "maxAge": 93,
       "vigor": "M",
       "rawScore": 68.3,
       "ageMultiplier": 0.45,
@@ -2585,12 +2585,12 @@
         "agility": 76,
         "experience": 82
       },
-      "age": 68,
+      "age": 35,
       "maxAge": 90,
       "vigor": "M",
       "rawScore": 83.7,
-      "ageMultiplier": 0.69,
-      "power": 57.4
+      "ageMultiplier": 0.96,
+      "power": 80.6
     },
     "herumor": {
       "name": "Herumor",
@@ -3978,6 +3978,25 @@
       "rawScore": 71.9,
       "ageMultiplier": 0.95,
       "power": 68.5
+    },
+    "tar-atanamir": {
+      "name": "Tar-Atanamir",
+      "slug": "tar-atanamir",
+      "species": "Númenórean",
+      "faction": "Númenor",
+      "stats": {
+        "strength": 78,
+        "mental": 75,
+        "weapon": 82,
+        "agility": 70,
+        "experience": 80
+      },
+      "age": 300,
+      "maxAge": 500,
+      "vigor": "T",
+      "rawScore": 77.5,
+      "ageMultiplier": 0.99,
+      "power": 77.1
     },
     "tar-minastir": {
       "name": "Tar-Minastir",

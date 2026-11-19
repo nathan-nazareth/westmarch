@@ -135,3 +135,88 @@ No tune is given. Nor do the books say that the Quenya words and the English ren
 The books record nothing of what the others of the Company understood. Frodo "did not understand the words"; of Legolas, Gimli, Aragorn, Sam, Merry and Pippin the books say nothing at all.
 
 And they do not say what became of the song. On his last night Frodo heard singing come over the water, but the books never say that it was this song.
+
+## A Elbereth Gilthoniel
+
+### Source
+
+The books print this hymn in four places and in three forms. *The Fellowship of the Ring*, Book I, chapter 3, "Three is Company", gives it as English verse, sung by the company of Gildor Inglorion as it walks in the Wood on the road down from the Tower Hills; the same book, Book II, chapter 1, "Many Meetings", gives the Quenya text in full, sung in the Hall of Fire at Rivendell; and *The Return of the King*, Book VI, chapter 9, "The Grey Havens", gives the shorter mixed form, sung by the Elves on the road down through the western Shire towards the Havens. A fourth printing stands in *The Two Towers*, Book II, chapter 10, "The Choices of Master Samwise", where Sam sings four lines of it in the dark of Shelob's lair.
+
+The Index at the end of the books lists them all: "A Elbereth Gilthoniel 238", "A Elbereth Gilthoniel (another poem) 729" and "A! Elbereth Gilthoniel! 1028"; and, among the "Poems and Phrases in Languages Other Than Common Speech", "A Elbereth Gilthoniel…(variants) 238, 729", "A! Elbereth Gilthoniel!…1028" and "Gilthoniel, A Elbereth! 729, 915". Its entry for the name gathers the titles the hymn uses: "Elbereth (Gilthoniel) 79, 84, 195, 198, 214, 236, 238, 378, 387, 729, 912, 913, 915, 1028; Varda, the Kindler, the Queen of Stars 377, 378 [Elbereth, star-queen; Queen of the Stars (Elentári); Gilthoniel (= Tintallë), starkindler: title only found following her name; called (in Quenya) Varda, the exalted]".
+
+### Context
+
+The Hall of Fire at Rivendell, on the evening before the Council. The Elves are playing, and Frodo, who is alone and forlorn, gives himself up to the music: "At first the beauty of the melodies and of the interwoven words in elven-tongues, even though he understood them little, held him in a spell, as soon as he began to attend to them. Almost it seemed that the words took shape, and visions of far lands and bright things that he had never yet imagined opened out before him". He sinks under it into sleep, and in the dream hears the voice of Bilbo chanting verses — the song of Eärendil that Bilbo has been trying all evening to finish. When the song is done, and Bilbo has owned that it was "all mine" save for the green stone Aragorn insisted on, the two of them rise to go to bed. "Even as they stepped over the threshold a single clear voice rose in song."
+
+Then the books show the hall around the voice: "Elrond was in his chair and the fire was on his face like summer-light upon the trees. Near him sat the Lady Arwen." Frodo catches Aragorn standing beside her, "his dark cloak was thrown back, and he seemed to be clad in elven-mail, and a star shone on his breast". And as the song rises, "it seemed to Frodo that Arwen turned towards him, and the light of her eyes fell on him from afar and pierced his heart". "He stood still enchanted, while the sweet syllables of the Elvish song fell like clear jewels of blended word and melody. 'It is a song to Elbereth,' said Bilbo. 'They will sing that, and other songs of the Blessed Realm, many times tonight.'"
+
+Earlier on the road, the same hymn had come to Frodo in English. On the Wood road below the Tower Hills the Elves sang as they walked, and "The singing drew nearer. One clear voice rose now above the others. It was singing in the fair elven-tongue, of which Frodo knew only a little, and the others knew nothing. Yet the sound blending with the melody seemed to shape itself in their thought into words which they only partly understood. This was the song as Frodo heard it". When the song was done, "These are High Elves! They spoke the name of Elbereth!" said Frodo in amazement.
+
+### The verse
+
+The Fellowship's English stanzas — what Frodo heard in the Wood, and "only partly understood":
+
+*Snow-white! Snow-white! O Lady clear!*
+*O Queen beyond the Western Seas*
+*O Light to us that wander here*
+*Amid the world of woven trees!*
+*Gilthoniel! O Elbereth!*
+*Clear are thy eyes and bright thy breath!*
+*Snow-white! Snow-white! We sing to thee*
+*In a far land beyond the Sea.*
+
+*O stars that in the Sunless Year*
+*With shining hand by her were sown,*
+*In windy fields now bright and clear*
+*We see your silver blossom blown!*
+*O Elbereth! Gilthoniel!*
+*We still remember, we who dwell*
+*In this far land beneath the trees,*
+*Thy starlight on the Western Seas.*
+
+The Fellowship's Quenya, sung in the Hall of Fire at Rivendell:
+
+*A Elbereth Gilthoniel,*
+*silivren penna miriel*
+*o men**el** aglar elenath!*
+*Na-chaered palan-díriel*
+*o galadhremmin ennorath,*
+*Fanuilos, le linnathon*
+*nef aear, sí nef aearon!*
+
+The Return of the King's shorter form, sung on the road to the Havens:
+
+*A! Elbereth Gilthoniel!*
+*silivren penna míriel*
+*o men**el** aglar elenath,*
+*Gilthoniel, A! Elbereth!*
+*We still remember, we who dwell*
+*In this far land beneath the trees*
+*The starlight on the Western Seas.*
+
+And the four lines Sam sings in the dark, from the lair of Shelob:
+
+*A Elbereth Gilthoniel*
+*o men**el** palan-diriel,*
+*le nallon sí di'nguruthos!*
+*A tiro nin, Fanuilos!*
+
+### Its place in the story
+
+The hymn is the one piece of verse that travels the whole length of the tale, and it travels by ear. The Elves sing it in the Wood, and Frodo's first thought is of the name: "These are High Elves! They spoke the name of Elbereth!" The books show the hobbits taking it up. Sam, in Shelob's lair, remembers "the crying of the Elves as they walked under the stars in the beloved shadows of the Shire, and the music of the Elves as it came through his sleep in the Hall of Fire in the house of Elrond". By the time Sam cries it, it is his to use.
+
+It is also the verse that acts. On Weathertop, with the Morgul-blade going into his shoulder, Frodo hears himself crying aloud: "O Elbereth! Gilthoniel!" — and Strider, holding the blade that will not endure, says afterwards: "More deadly to him was the name of Elbereth." On the Anduin, where the Company is crossing at night and the Riders come over the water, "'Elbereth Gilthoniel!' sighed Legolas as he looked up", and the great bow of Lórien sings. In the lair of Shelob the song and the glass come together: Sam cries four lines of the hymn, "his tongue was loosed and his voice cried in a language which he did not know", and the glass "flamed like a star that leaping from the firmament sears the dark air with intolerable light". At the gate of the Tower of Cirith Ungol, Sam cries "Gilthoniel, A Elbereth!", and Frodo behind him cries "Aiya elenion ancalima!", and "The will of the Watchers was broken with a suddenness like the snapping of a cord, and Frodo and Sam stumbled forward."
+
+The name it praises is the name the Index gathers on the very pages of these chapters: Elbereth, Gilthoniel, Fanuilos, Varda the Kindler, the Queen of Stars. "Snow-white" is the name the hymn gives her — the Index notes that "Gilthoniel (= Tintallë)" and that the epithet is a "title only found following her name". The song is sung by those who will never see the West again, from the edge of the Sea: "We still remember, we who dwell / In this far land beneath the trees." Its last home is the road to the Grey Havens, where the Elves sing it as they ride out of the Wood towards the ships; and there, riding with them, are Elrond, Galadriel and Bilbo, and a great many Elves of the High Kindred "who would no longer stay in Middle-earth".
+
+### What the books leave open
+
+The books name no author, no date and no tune. The hymn is printed as the Elves' own, centuries old in feeling, but the books never say who made it or when.
+
+The singer in the Hall of Fire is not named. The books show Arwen turning towards Frodo as the song rises, but the voice is "a single clear voice", and Frodo is told only that it is "a song to Elbereth".
+
+Whether the several printings are one song or several the Index does not settle: it lists a second poem under the same name, and calls the texts "variants". Nor do the books ever set the Quenya and the English word for word together. The English of "Three is Company" is what Frodo "seemed to shape ... in their thought", the words he "only partly understood"; it is his hearing, not a written translation. The books print no translation of the Quenya at all.
+
+One word of the third line we cannot settle from the copies we hold. Every printing of the Quenya we have — the plain text and the epub alike — reads *men**el** where the line names the star of Gilthoniel; the verse here is given as the copies give it. The copies also differ in smaller points: "miriel" in the Fellowship, "míriel" in the Return of the King; "palan-díriel" at Rivendell, "palan-diriel" in the lair of Shelob.
+
+And the books do not say how Sam came by the words. His "tongue was loosed and his voice cried in a language which he did not know"; the hymn comes to him with the memory of the Elves walking under the stars in the Shire, and of the music heard in his sleep at Rivendell, and that is all the account the books give.

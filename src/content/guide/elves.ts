@@ -107,7 +107,7 @@ export const ELVES: Record<string, [string, string, string]> = {
     "He led the Teleri over the sea and never returned to Middle-earth, ruling the swan-haven while his brother's line burned out in Beleriand. The ships Fëanor stole were his people's life's work, and their blood the Noldor carried as a curse for six hundred years."],
   "voronwe": ["s",
     "The mariner who alone survived Ulmo's storm and guided the mortal Tuor to the hidden gates of Gondolin. Small role, whole fate of the world on his shoulders.",
-    "Turgon sent him among the mariners seeking a road back to Valinor; Ulmo wrecked the voyage, and Voronw\u00eb alone was borne back \u2014 to meet Tuor at Vinyamar, by the sea-mark of prophecy. He led him up the secret way into Gondolin and delivered Ulmo's warning to the king. No tale tells his ending."],
+    "Turgon sent him among the mariners seeking a road back to Valinor; Ulmo wrecked the voyage, and Voronw\u00eb alone was borne back \u2014 to meet Tuor at Vinyamar, by the sea-mark of prophecy. He led him to the hidden door of Gondolin, where Tuor delivered Ulmo's warning to the king. No tale tells his ending."],
 
   // ── Second & Third Ages ──
   "earendil": ["l,s",
