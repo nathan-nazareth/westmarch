@@ -1691,3 +1691,14 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+The son of Beorn, and men call me the Old,
+I hold the land 'tween the Mountains and Mirkwood, a fold.
+Where neither orc nor wolf dare set foot on my ground;
+My sturdy folk keep the High Pass and the Ford of Carrock unbound.
+Like my father of old I am little fond of dwarves, it is true;
+The Beornings are trusty, and valiant in the fight, as is due.
+
+*Grimbeorn*
