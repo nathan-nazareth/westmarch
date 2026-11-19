@@ -1691,3 +1691,14 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+I was the last to leave the West, and the first to greet the ships,
+The grey havens are mine, and the tide that slips
+Through the feet of the world. I gave a ring of fire
+To the wandering wizard, to lift his desire;
+And I stood on the shore when the last white sail flew,
+And watched the straight road open that no ship knew.
+
+*Círdan*
