@@ -630,7 +630,7 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
 }
 
 // 12. Commit-style validator
-import { validateSubject, countErrors } from "../domain/commit-style.ts";
+import { validateSubject, countErrors, parseLogLine } from "../domain/commit-style.ts";
 
 const good = [
   "lore: Glorfindel vs Witch-king — books settle it at Fornost TA 1974",
@@ -703,6 +703,69 @@ for (const s of exempt) {
     typo.some((f) => f.rule === "scope-unknown"),
     "commit-style: a misspelled scope is flagged"
   );
+}
+
+// Pipe parser regression — splitting on every pipe once used to drop the tail
+// of subjects containing another pipe, letting malformed subjects pass.
+// The fix finds the FIRST pipe only; everything after it is the subject.
+{
+  const parsed = parseLogLine("deadbeef|lore: fix the thing | trailing period.");
+  ok(parsed.sha === "deadbeef", "commit-style: the log line yields the sha");
+  ok(
+    parsed.subject === "lore: fix the thing | trailing period.",
+    "commit-style: a subject holding a pipe keeps the whole subject"
+  );
+  const findings = validateSubject(parsed.subject);
+  ok(
+    findings.some((f) => f.rule === "trailing-period"),
+    "commit-style: a pipe in the subject does not hide a trailing period"
+  );
+  // the real case: a valid duel-key subject that the split used to mangle
+  const duel = parseLogLine(
+    "deadbeef|book-outcomes: luthien|morgoth — fix winner to Lúthien, kind=override"
+  );
+  ok(
+    duel.subject === "book-outcomes: luthien|morgoth — fix winner to Lúthien, kind=override",
+    "commit-style: a duel-key subject survives the log parse whole"
+  );
+  ok(
+    validateSubject(duel.subject).every((f) => f.rule !== "scope-unknown"),
+    "commit-style: the scope is read from the head of the subject, not the tail"
+  );
+}
+
+// Pre-push force-push guard — the hook refuses non-fast-forward pushes to main.
+// We spawn the script with synthetic stdin lines and assert exit codes using
+// real commits from the repo so git merge-base --is-ancestor works.
+{
+  const hook = join(import.meta.dir, "..", "..", "scripts", "git-hooks", "pre-push");
+  const zero = "0000000000000000000000000000000000000000";
+  const tip = "ed34bac";        // HEAD
+  const parent = "e9740e4";      // HEAD~1
+  const ancestor = "5427c01";   // HEAD~2
+
+  const runHook = async (input: string): Promise<number> => {
+    const proc = Bun.spawn([hook], { stdin: "pipe", stdout: "pipe", stderr: "pipe" });
+    proc.stdin.write(input);
+    proc.stdin.end();
+    return await proc.exited;
+  };
+
+  // fast-forward: pushing tip when remote is at parent
+  const ffInput = `refs/heads/main ${tip} refs/heads/main ${parent}\n`;
+  ok(await runHook(ffInput) === 0, "push-guard: fast-forward to main passes");
+
+  // non-fast-forward: pushing ancestor when remote is at tip
+  const forceInput = `refs/heads/main ${parent} refs/heads/main ${tip}\n`;
+  ok(await runHook(forceInput) === 1, "push-guard: non-fast-forward to main refused");
+
+  // delete main should refuse
+  const delInput = `refs/heads/main ${zero} refs/heads/main ${tip}\n`;
+  ok(await runHook(delInput) === 1, "push-guard: delete main refused");
+
+  // other branch rewritten should pass (not guarded)
+  const otherInput = `refs/heads/feature ${parent} refs/heads/feature ${tip}\n`;
+  ok(await runHook(otherInput) === 0, "push-guard: non-main branch rewritten passes");
 }
 
 // 12. Portraits — the image files and the manifest must agree with the disk

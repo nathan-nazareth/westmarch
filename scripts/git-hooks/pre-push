@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# ─── Westmarch force-push guard ────────────────────────────────────────────
+# Refuses a push that rewrites published history on main.
+#
+# Enable it in a clone with:
+#     git config core.hooksPath scripts/git-hooks
+#
+# The house rule is that published history is never rewritten: never
+# force-push, never reset someone else's work. GitHub branch protection and
+# rulesets cannot enforce that for this repository (the API refuses on the
+# current plan), so the guard lives here, where the push actually happens.
+#
+# A push to main is allowed only when it fast-forwards: the remote tip must
+# be an ancestor of the commit being pushed. Everything else — a force push,
+# a rewritten commit, a deleted main — is refused.
+#
+# Other branches are left alone: rewriting a work branch is normal practice.
+set -uo pipefail
+
+zero="0000000000000000000000000000000000000000"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+
+  # Deleting main would take the published history with it.
+  if [ "$local_sha" = "$zero" ]; then
+    echo "westmarch: refusing to delete main — published history is never removed." >&2
+    exit 1
+  fi
+
+  # A brand-new remote has no history to rewrite.
+  if [ "$remote_sha" = "$zero" ]; then
+    continue
+  fi
+
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "westmarch: refusing a non-fast-forward push to main." >&2
+    echo "  the remote tip is not an ancestor of the commit being pushed," >&2
+    echo "  so this push would rewrite published history." >&2
+    echo "  main is shared: never force-push, never reset someone else's work." >&2
+    echo "  bring the branch up to date first:" >&2
+    echo "    git fetch origin && git rebase origin/main" >&2
+    exit 1
+  fi
+done
+
+exit 0
