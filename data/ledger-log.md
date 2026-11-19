@@ -39,7 +39,6 @@ Commit `a242a75a`; shared `council_log` row added, and `mordor_analyst_ledger` o
 
 **Full source citations.** *The Hobbit*: "A Warm Welcome", "Inside Information", "The Gathering of the Clouds", "The Clouds Burst", "The Return Journey". *LOTR* Appendix A ("Durin's Folk"). *Unfinished Tales*, "The Quest of Erebor". Letters 144, 163.
 
-<<<<<<< HEAD
 | Ledger | Row(s) | Commit(s) | Source file(s) | Status |
 |--------|--------|-----------|----------------|--------|
 | guide_ledger | ilmare | b308f4e, 37190fd | src/content/guide/powers.ts | ✓ |
@@ -903,6 +902,5 @@ All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 
 All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 269 places · 16 articles), typecheck.
 
 Commit `1390d99`; shared `council_log` row added; `portrait_curator_ledger` extended.
-=======
 Commit `dc4af2d`; shared `council_log` row added, and `heirloom_cataloger_ledger` opened. All five gates green: seed 249, lore 109/109, test, guide:qa (249 chars · 270 places · 16 articles), typecheck clean.
 
