@@ -228,6 +228,20 @@ h1 {
   transition: border-color .15s;
 }
 .ghost-btn:hover { border-color: var(--gold); }
+
+/* The copy-link button: a chain drawn with two slanted bars, so it reads
+   as "share this" without needing an icon asset. */
+#copy-btn::before {
+  content: "";
+  display: inline-block;
+  width: 10px; height: 10px;
+  margin-right: 6px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  opacity: .85;
+}
+#copy-btn[aria-label="Copied!"] { border-color: var(--win); color: var(--win); }
 .ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible {
   outline: 2px solid var(--gold-bright); outline-offset: 2px;
 }

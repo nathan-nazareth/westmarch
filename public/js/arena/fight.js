@@ -101,6 +101,40 @@ export function showVerdict(result) {
     $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
+/* ── Copy the duel's permalink to the clipboard ──────────────────────
+   Every verdict is deterministic and the URL carries the matchup, so a
+   reader can paste the result into a message and anyone who opens it sees
+   the same fight. The button sits beside "New duel" once a verdict lands. */
+export function copyPermalink(btn) {
+  const url = location.href;
+  const done = () => {
+    if (!btn) return;
+    const prev = btn.textContent;
+    btn.textContent = "Copied!";
+    // The button is not a live region, so announce the state change to
+    // screen readers through its accessible name instead.
+    btn.setAttribute("aria-label", "Copied!");
+    setTimeout(() => { btn.textContent = prev; btn.removeAttribute("aria-label"); }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+  } else fallbackCopy(url, done);
+}
+
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "absolute";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); done(); } catch {}
+  document.body.removeChild(ta);
+}
+
+$("copy-btn").addEventListener("click", () => copyPermalink($("copy-btn")));
+
 export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
