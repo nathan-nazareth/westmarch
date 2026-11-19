@@ -89,7 +89,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["gandalf", "great-goblin", ">", "Glamdring killed the Great Goblin in Goblin-town"],
   ["beren", "carcharoth", "~", "The wolf bit off his hand, and the hound and the wolf took one another's lives"],
   ["morgoth-diminished", "thorondor", ">", "Thorondor wounded Morgoth's shoulder, but the Dark Lord prevailed"],
-  ["sauron", "celebrimbor", ">", "Sauron took Eregion and put Celebrimbor to the torture"],
+  ["sauron", "celebrimbor", ">", "The books say Sauron captured Celebrimbor, put him to the torture, then killed him (Silmarillion: 'Eregion was laid waste, and Celebrimbor slain')"],
   ["dior-eluchil", "celegorm", ">", "There fell Celegorm by Dior's hand in the Second Kinslaying (The Silmarillion, Ch. 22, 'Of the Ruin of Doriath')"],
 
   // ⚔️ Valar hierarchy — valar_rankings.md ⚔️

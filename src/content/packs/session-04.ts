@@ -35,6 +35,7 @@ export const pack: Pack = {
     ["wellinghall", "Wellinghall", "dwelling", "l", "The house of the Ent Quickbeam in Fangorn, near a spring where he drank and sang to the trees."],
     ["withered-heath", "Withered Heath", "valley", "s", "The valley in the Grey Mountains where the cold-drakes bred, and from which Smaug issued to destroy Erebor."],
     ["woodland-realm", "Woodland Realm", "realm", "l", "The realm of Thranduil in northern Mirkwood, where the Silvan Elves dwell in halls beneath the trees, guarding the forest against the shadow of Dol Guldur. Its gates are on the Forest River, and its king's halls are hewn from the living rock."],
+    ["khazad-dum", "Moria (Khazad-dûm)", "city", "h,l,s", "The greatest Dwarf-city ever delved, under the Misty Mountains — halls, stairways and mithril beyond price. They dug too deep, woke the Balrog, and a thousand years later the Fellowship walks in with torches and finds Balin's tomb. 'They have taken the bridge.'"],
   ],
   placeRegions: {
     "The Misty Mountains & the North": [
@@ -72,7 +73,8 @@ export const pack: Pack = {
     "the-carrock": "Beorn's seat endures; the rock stands in the river, the steps are worn, and the Moon still shines on it.",
     "wellinghall": "Quickbeam's spring flows; the Ents' country endures, and the trees still drink the sweet water.",
     "withered-heath": "The cold-drakes are dead; the heath is cold, the dragons' bones are dust, and Smaug's shadow is gone.",
-    "woodland-realm": "Thranduil's Elves still hold the northern forest; the shadow of Dol Guldur is lifted, the halls are lit, and the Forest River runs clear."
+    "woodland-realm": "Thranduil's Elves still hold the northern forest; the shadow of Dol Guldur is lifted, the halls are lit, and the Forest River runs clear.",
+    "khazad-dum": "It woke wrong: the Dwarves delved too deep, the Balrog rose, and Durin's people fled in TA 1981. After the War of the Ring the latest tales say Durin VII led his folk back at last, and the mansions of the ancestors rang again — but that lies beyond the book's end."
   },
   placeAliases: {
     "beorn-house": ["Beorn's Hall"],
@@ -99,5 +101,6 @@ export const pack: Pack = {
     "wellinghall": [],
     "withered-heath": [],
     "woodland-realm": ["Thranduil's Realm", "Northern Mirkwood"],
+    "khazad-dum": ["Moria", "Dwarf-realm"],
   },
 };

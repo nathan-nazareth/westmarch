@@ -1,7 +1,3 @@
-// ─── Night-shift pack 14 ──────────────────────────────────────
-// The Dark Land: Barad-dûr, Gorgoroth, Nurn and the servants of the Lidless Eye.
-// This pack is the Mordor analyst's own file. Do not edit it from another
-// session; the merge in index.ts picks it up automatically.
 import type { Pack } from "./types.js";
 
 export const pack: Pack = {
@@ -9,20 +5,22 @@ export const pack: Pack = {
   title: "The Dark Land: the holds and highways of Mordor",
   scope: "The fortresses, plains and roads of Mordor, and the works the Enemy raised in them.",
   places: [
-    ["tower-of-cirith-ungol", "Tower of Cirith Ungol", "fortress", "l",
-      "The orc-hold above the pass, standing in three great tiers on a shelf of the mountain-wall with its back against a great cliff, its sheer sides of cunning masonry looking north-east and south-east, and a stair climbing back through the whole height of it. It was a work of Gondor in the days of the Last Alliance, an eastern outpost of the defences of Ithilien; but the vigilance failed there as it had failed at the Towers of the Teeth, and treachery yielded the place to the Lord of the Ringwraiths, and Sauron found it useful, for he had few servants but many slaves of fear. Its old purpose was no longer to keep enemies out of Mordor but to keep them in. Two Watchers of many eyes sit in the shadow of its gate, a harsh bell hangs in the topmost turret, and the broad road from the gate runs along the brink of a precipice before it winds down to join the road that came over the Morgul Pass."],
+    ["gorgoroth", "Gorgoroth", "plain", "l",
+      "The dreadful plain lying beneath the Mountains of Shadow and north of Mount Doom. Before Frodo and Sam climbed into the Ephel Dúath, they saw beyond the Morgai 'the dreadful plain of Gorgoroth'—a land of fume and shadow, smoke rising from furnaces and volcanic vents, the ground blackened with ash. From their vantage on the Mountain's slope Sam looked back and saw it 'wrapped in fume and shadow,' dim below him, dotted with tiny fires. The valley was filled with the reeks of Mordor, and the sky above it held a canopy of cloud that blotted out the sun. This was the heart of Sauron's realm, where his armies mustered and his forges burned. The name Gorgoroth recalls the ancient 'Mountains of Terror'—the Ered Gorgoroth of Beleriand where Ungoliant once dwelt—and perhaps the dread of that older evil clung to the later plain as well.",
+    ],
+    ["ered-lithui", "Ered Lithui", "mountain-range", "l",
+      "The northern wall of Mordor, grey and misty, 'grey as ash' as the hobbits saw it dawn. These Ashen Mountains stretched eastward from the main range of the Ephel Dúath, forming the northern boundary of the land. When Frodo and Sam looked toward the Black Gate, they saw 'out from the grey and misty northern range of Ered Lithui a long jutting arm' thrusting eastward like a wall to meet the spur of the Ephel Dúath, and between these ends lay the narrow gap of Carach Angren—the Isenmouthe—that led into the dale of Udûn. The mountains were barren and rocky, their slopes littered with watch-fires and forts. Beyond their further Tower the Easterlings waited in shadows, summoned to Sauron's aid when the Battle of the Black Gate began. The Grey Marshes and the approaches to the Morannon lay beneath their northern slopes.",
+    ],
+    ["lithlad", "Lithlad", "plain", "l",
+      "The southern plains of Mordor, mentioned alongside Gorgoroth as part of 'the mournful plains of Lithlad and of Gorgoroth.' The name Lithlad appears in the Appendix entry describing Mordor's geography: the land lies 'between the Morgai and the Ephel Dúath, with the plain of Gorgoroth and the bitter inland sea of Núrnen amidmost,' while to the south stretched Lithlad itself. Though less detailed than Gorgoroth in the narrative, Lithlad forms the lower reaches of the Black Land, the approach from the south through Udûn and past the Dead Marshes. Its mournful aspect echoes the ancient evil that pervaded all Mordor—a land 'forsaken,' as Sam would say, devoid of natural life save those things Sauron himself bred there.",
+    ],
+    ["nurn", "Núrnen", "sea", "s",
+      "The bitter inland sea that lay amidmost in Gorgoroth, fed by rivers running down from the Ephel Dúath and the Ered Lithui. 'That is L\'ien!' cried Sam, misunderstanding the name—'the Great River...that is L\'ien.' 'No,' said Frodo. 'It is not that. That is N\'rnen.' The water of Núrnen was foul and brackish, not fit for drinking, yet it served as the source of irrigation for whatever crops Sauron's slaves could coax from the ashen soil. The sea lay between Gorgoroth and the southern wastes, and its shores were worked by forced labour. Ships and boats plied upon it, carrying ore and supplies to the forges of Mordor. Gandalf's counsel to Théoden noted that Mordor's bounds extended 'to the borders of N\'rnen,' marking the extent of the Enemy's dominion. The dead waters reflected neither moon nor star, only the sullen red glare of Orodruin.",
+    ],
+    ["udun", "Udûn", "valley", "l",
+      "The deep dale that lay beyond the Isenmouthe, hidden between the northern spur of the Ephel Dúath and the jutting arm of Ered Lithui. 'Between the ends there was a narrow gap: Carach Angren, the Isenmouthe, beyond which lay the deep dale of Udûn. In that dale behind the Morannon were the tunnels and deep armouries that the servants of Mordor had made for the defence of the Black Gate of their land.' The valley ran east-west, providing access from the northern routes into the heart of Gorgoroth. Upon the out-thrust spurs forts and towers were built, and watch-fires burned; across the gap an earth-wall had been raised and a deep trench delved, crossed only by a single bridge. When the Captains of the West appeared before the Black Gate, Sauron 'was gathering in haste great forces to meet the onslaught' in this very dale. The name Udûn itself means 'doom' in the Black Speech, and the valley bore that significance well.",
+    ],
+    ["saurons-road", "Sauron's Road", "road", "l",
+      "The road from Barad-dûr to the Sammath Naur, carved by the labours of countless orcs. 'Out from the Dark Tower's huge western gate it came over a deep abyss by a vast bridge of iron, and then passing into the plain it ran for a league between two smoking chasms, and so reached a long sloping causeway that led up on to the Mountain's eastern side.' Thence it turned and encircled the Mountain's wide girth from south to north, climbing high in the upper cone until it reached a dark entrance that gazed back east straight to the Window of the Eye in Sauron's fortress. Often blocked or destroyed by the tumults of Orodruin's furnaces, the road was always repaired and cleaned again by orc-labour. It was upon this path that Samwise Gamgee struggled upward after finding Frodo captive in Cirith Ungol, when hope seemed lost but 'if it wasn't there, I'd have to say I was beaten in the end.'"]
   ],
-  placeRegions: {
-    "Mordor": [
-      "mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes",
-      "ered-lithui", "gorgoroth", "lithlad", "nurn", "udun", "saurons-road",
-      "tower-of-cirith-ungol"
-    ]
-  },
-  placeDeep: {
-    "tower-of-cirith-ungol": "In March of the year 3019 Samwise Gamgee came down the road from the Cleft with the Phial of Galadriel lifted before him, and the will of the Watchers broke before the light like a cord snapping. Gorbag was dead by Shagrat's knife, and the Snaga broke his own neck in his hurry down the trap-door; Shagrat fled out of the gate with the spoil, and Frodo was found alive in the round chamber under the western window, whipped and stripped but whole. When the two hobbits left, the keystone of the arch crashed down behind them and the wall above it fell in ruin, the bell clanged, and a winged shape dropped out of the black sky. The books do not say what became of the hold itself: its captains are dead or fled, the Watchers keep their stone seats in the shadow of the gate, and no captain of the Tower is named again.",
-  },
-  placeAliases: {
-    "tower-of-cirith-ungol": [],
-  },
 };

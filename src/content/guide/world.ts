@@ -119,7 +119,7 @@ const BASE_RELATIONS: [string, string, string, string?][] = [
   ["isildur", "sauron", "slayer", "cut the Ring from his hand"],
   ["sauron", "gil-galad", "slayer", "the king burned in his grasp"],
   ["sauron", "elendil", "slayer", "fell beneath him as he fell"],
-  ["sauron", "celebrimbor", "slayer", "shot him with arrows after Annatar's deception"],
+  ["sauron", "celebrimbor", "slayer", "Sauron tortured Celebrimbor for the hiding of the Seven Rings, shot him with arrows, and set his body on a pole (Silmarillion)"],
   ["gandalf", "sauron", "enemy", "sent to Middle-earth to oppose him"],
   ["gandalf", "saruman", "enemy"],
   ["gandalf-the-grey", "durins-bane", "slayer", "broke the Bridge of Khazad-dûm and slew the Balrog on Zirakzigil"],
