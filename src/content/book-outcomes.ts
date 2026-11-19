@@ -180,6 +180,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At the Crack of Doom the Ring was taken by teeth, not by choice: Gollum won the finger and lost his footing, and went into the Fire with his Precious.",
     src: "l", kind: "winner",
   },
+  "bilbo-baggins|gollum": {
+    winner: "bilbo-baggins",
+    how: "Bilbo won the Riddle-game in the dark. Though Gollum demanded three guesses after Bilbo asked what he had in his pocket, Gollum could not answer. Bilbo won the game and Gollum fled to murder him, but Bilbo escaped.",
+    src: "l", kind: "override",
+  },
   // 🏰 The Black Gate 🏰
   "mountain-troll-of-gorgoroth|peregrin-took": {
     winner: "mountain-troll-of-gorgoroth",

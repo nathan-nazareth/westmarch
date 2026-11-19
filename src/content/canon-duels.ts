@@ -131,6 +131,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Murder on the bank of the Anduin: Déagol found the Ring in the silt, and Sméagol wanted it. That was the beginning of all of it.",
     src: "l",
   },
+  "bilbo-baggins|gollum": {
+    note: "The Riddle-game in the dark: Bilbo asked what he had in his pocket, and Gollum failed to guess it. Bilbo won the game, but Gollum meant to murder him for the Ring. Bilbo escaped by the Ring's power.",
+    src: "h",
+  },
   // The note for frodo-baggins|gollum is held by the night-shift pack
   // (session-08), which claims that key; it is kept here no more, so the
   // merge cannot drop one of the two notes silently.

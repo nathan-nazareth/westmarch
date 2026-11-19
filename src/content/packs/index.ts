@@ -30,8 +30,9 @@ import { pack as s20 } from "./session-20.js";
 import { pack as s21 } from "./session-21.js";
 import { pack as s22 } from "./session-22.js";
 import { pack as s23 } from "./session-23.js";
+import { pack as s24 } from "./session-24.js";
 
-export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23];
+export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24];
 
 const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>
   PACKS.flatMap((p) => pick(p) ?? []);
