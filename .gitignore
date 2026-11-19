@@ -30,4 +30,5 @@ data/duel-watchdog.status.json
 # A stray .bak beside a guide file is a second source of truth waiting to happen.
 scripts/tmp-*
 scripts/_tmp-*
+scripts/tmp/
 *.bak
