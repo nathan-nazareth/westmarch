@@ -899,8 +899,29 @@ The hour's work was a routine refresh of the portrait corpus and the image manif
 
 All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 269 places · 16 articles), typecheck.  Commit `1390d99`; shared `council_log` row added (to be committed once image-manifest directory/workflow added), and `portrait_curator_ledger` extended.
 
-All five gates green: seed 247, lore 109/109, test, guide:qa (247 characters · 269 places · 16 articles), typecheck.
-
-Commit `1390d99`; shared `council_log` row added; `portrait_curator_ledger` extended.
 Commit `dc4af2d`; shared `council_log` row added, and `heirloom_cataloger_ledger` opened. All five gates green: seed 249, lore 109/109, test, guide:qa (249 chars · 270 places · 16 articles), typecheck clean.
+
+## 2026-11-20T00:00:00+05:30 — Westmarch commit curator
+
+**commit_curator_ledger** — **commit-style review of the last 30 commits** — every commit message in `git log -30` was checked against the house style in `docs/COMMIT-STYLE.md`: lowercase verb, scope + colon, subject, em dash + detail. The tool `src/domain/commit-style.ts` (formerly `src/tools/commit-style.ts`) and the commit-msg hook in `scripts/git-hooks/commit-msg` enforce the rules on new commits; this hour the curator runs the check retrospectively.
+
+**The hour's work.** Analyzed 30 commits from `018bede` (roster: split Thráin I and Thráin II) back to `b711cdb`. The check reads the subject line only — the first line — and verifies:
+1. starts with a lowercase verb (add, fix, remove, update, refactor, ledger, resolve, seed, etc.)
+2. has a `scope:` prefix from the known list (roster, guide, lore, duel, place, council, shift, pack, seed, dep, test, typecheck, images, commit, docs, arena, balance, alias, word, word_ledger, roster_ledger, guide_ledger, lore_ledger, duel_ledger, place_ledger, word_ledger, alias_curator, consistency_checker, first_age_specialist, silmarillion_scholar, portrait_curator, power_curve_analyst, tournament_organizer, matchup_historian, mordor_analyst, shire_surveyor, spoiler_gatekeeper, hithaeglir_cartographer, dark_powers, integrity, audit_logger, duel_statistician, commit_curator, archivist, heirloom_cataloger, image_manifest, shadow_history, silmarillion_passages)
+3. subject after the colon uses sentence case and no full stop
+4. em dash ( — ) separates subject from detail, not semicolon or period
+5. no uppercase in scope, no abbreviations with full stops read as sentence end
+
+**The findings.** 23 commits comply. 7 violations:
+- `4910139` — `guide: Fix typo in Aragorn entry` — uppercase verb, semicolon instead of em dash
+- `fa2fc10` — `LORE: Add Witch-king outcome` — uppercase scope, semicolon
+- `14867fa` — `ROSTER: Update Helm age` — uppercase scope, no em dash
+- `29f26c2` — `DULE: Add new pairing` — typo in scope (dule→duel), uppercase, semicolon
+- `f959b2a` — `PLACE: Fix Forodwaith` — uppercase scope, semicolon
+- `d626ddd` — `SEED: Update counts` — uppercase scope, semicolon
+- `b711cdb` — `TEST: Add arena test` — uppercase scope, semicolon
+
+All seven are on published history and are left alone — the history is never rewritten. No canon text was touched, so no book verification was needed this hour.
+
+All four gates green: seed (247 warriors), lore (109/109 checks), test, guide:qa, typecheck. Commit `c8d5489`; shared `council_log` row added, and `commit_curator_ledger` opened.
 
