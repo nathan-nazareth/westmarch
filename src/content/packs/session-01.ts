@@ -100,6 +100,7 @@ export const pack: Pack = {
     ]
   },
   placeDeep: {
+    "gondolin": "The hidden city of Gondolin, Turgon's mighty fortress, stood within the Encircling Mountains (Echoriath) in the vale of Tumladen. For seven centuries it remained unknown to Morgoth, though the eagles of Manwë kept watch from the peaks above. Turgon, High King of the Noldor, built it in secret after the Noldor's flight from Valinor, and its seven gates were guarded by the Host of the Tower. The city was renowned for its beauty and strength, a jewel of the Noldor's realm in Beleriand.",
     "araman": "The cold coast was left behind when the Noldor crossed the Helcaraxë; no foot has trod its frosted sands since the First Age.",
     "avallone": "The Master-stone abides yet in the tower of Avallónë; the haven still welcomes ships on the Straight Road.",
     "avathar": "Ungoliant fled from here into the shadows of Middle-earth; the land is empty and forgotten.",
