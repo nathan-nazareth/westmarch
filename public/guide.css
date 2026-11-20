@@ -225,7 +225,6 @@ body {
 .random-btn { font-style: italic; }
 
 /* ── the spoiler rubric ── */
-.deep { margin-top: 8px; max-width: 72ch; }
 .deep-gate {
   display: flex; align-items: center; justify-content: center; gap: 10px;
   width: 100%; margin: 30px 0 0; padding: 15px 20px;
@@ -348,17 +347,6 @@ body {
 
 /* ── Dictionary page ── */
 .dict-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
-.input-row { position: relative; max-width: 72ch; }
-.input-row input { width: 100%; padding: 11px 38px 11px 16px; }
-.input-clear {
-  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
-  font: inherit; font-size: 1.1rem; font-weight: 700; line-height: 1;
-  color: var(--ink-faint); background: transparent; border: none;
-  cursor: pointer; padding: 4px 8px; border-radius: var(--radius-sm);
-  display: flex; align-items: center; justify-content: center;
-}
-.input-clear:hover { color: var(--rubric); background: rgba(138,47,31,.08); }
-.input-clear:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: 1px; }
 #dict-filter {
   width: 100%; max-width: 72ch; padding: 11px 40px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
@@ -770,9 +758,6 @@ body {
   }
 
   /* Dictionary page */
-  .input-row { max-width: 100%; }
-  .input-row input { padding: 12px 40px 12px 12px; }
-  .input-clear { right: 6px; }
   #dict-filter { 
     padding: 12px 44px 12px 14px; 
     font-size: 16px; 
@@ -808,7 +793,6 @@ body {
   .verse-tabs { gap: 6px; }
   .verse-tab { font-size: .84rem; padding: 7px 12px; }
   .verse-entry { max-width: none; }
-  .riddle { max-width: none; padding: 14px 0 12px; }
   .riddle-verse { font-size: 1.04rem; line-height: 1.8; }
   .riddle-gate { font-size: .9rem; padding: 8px 15px; }
 
