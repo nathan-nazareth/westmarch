@@ -3,7 +3,7 @@
 // their own words, which go to the server's database where it is writable
 // (local) and into this browser's storage where it is not (the read-only
 // serverless build).
-import { $, content, esc, setTitle, getJson, errorPanel, saveHub, DICT_LS_KEY, dictNorm, dictLocal } from "./core.js";
+import { $, content, esc, setTitle, getJson, errorPanel, saveHub, DICT_LS_KEY, dictNorm, dictLocal, debounce } from "./core.js";
 
 export async function renderDictionary(presetQuery = "") {
   setTitle("Dictionary of Middle-earth");
@@ -65,7 +65,8 @@ export async function renderDictionary(presetQuery = "") {
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
   }
-  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+  const debouncedPaint = debounce(paint, 120);
+  filterInput.addEventListener("input", () => { debouncedPaint(); syncClear(); });
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     paint();
