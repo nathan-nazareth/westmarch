@@ -245,7 +245,26 @@ export async function seedDatabase() {
 }
 
 // `bun run seed` rebuilds the database from scratch.
+// `bun run seed --backup` additionally snapshots the sealed database into
+// data/backups/duels.db, so a committed artifact always tracks the roster.
+// The backup is taken AFTER the journal is sealed into DELETE mode — a
+// read-only mount (the Cloudflare Worker) opens the committed file cleanly,
+// and VACUUM INTO writes a self-contained copy with no -wal/-shm sidecars.
+async function backupDatabase() {
+  const { mkdirSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const dir = join(import.meta.dir, "..", "..", "data", "backups");
+  mkdirSync(dir, { recursive: true });
+  const dest = join(dir, "duels.db");
+  // VACUUM INTO needs the database open; the seed just sealed it, so the
+  // copy is a clean, self-contained rollback-journal database.
+  db.exec(`VACUUM INTO '${dest}'`);
+  console.log(`💾  Backup written to data/backups/duels.db`);
+}
+
 if (import.meta.main) {
+  const argv = process.argv.slice(2);
   await seedDatabase();
+  if (argv.includes("--backup")) await backupDatabase();
   console.log("\nDone. Start the server with: bun start");
 }

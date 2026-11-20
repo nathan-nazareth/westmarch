@@ -6,6 +6,7 @@
   "description": "Westmarch — a Tolkien lore guide (the Red Book) and a deterministic who-would-win arena, powered by SQLite.",
   "scripts": {
     "seed": "bun src/db/seed.ts",
+    "seed:backup": "bun src/db/seed.ts --backup",
     "seed:full": "bun src/db/seed.ts && node scripts/gen-manifest.mjs",
     "images": "node scripts/gen-manifest.mjs",
     "lore": "bun src/tools/lore.ts",
