@@ -274,3 +274,74 @@ needed. Every number comes from the arena's own tape, the roster in
 in `src/domain/combat.ts`.
 
 All five gates green: seed 249, lore 109/109, test, guide:qa (249 characters · 271 places · 16 articles), typecheck.
+
+## 2026-11-19 13:37 IST — the arena shrinks its floor, the clock still turns one duel in eight
+
+**The run.** The live arena was driven with random matchups for four minutes
+(8,350 duels, 0 errors), and the canon sweep then fought every pairing the
+project can judge against the books — 138 pairings, both ways round, 276 more
+duels. One tape: 8,626 duels, 7,534 distinct pairings exercised, 248 distinct
+winners. Coverage found every book-settled pairing exercised (39 of 39), every
+canon-duel note reachable (59 of 59), and the audit closed with no faults.
+
+**The finding — the floor of the arena is still the calendar's work, and the
+clock carries the same six book-settled verdicts as before.** Measured over
+every pairing the roster can make — 31,375 of them — **4,141 are won by the
+fighter with the LOWER raw score**: 13.2% of the pairings whose raw scores
+differ. The tape agrees: 1,163 of the 8,602 duels it holds with unequal raw
+scores (13.5%) went to the fighter with less talent. One duel in seven in the
+Red Book's arena is settled by the calendar.
+
+*The three who never won.* Three of 251 fighters won no duel at all in the
+8,626 the tape holds:
+
+| Fighter | Species | Age | Vigour | Raw # | ⚡ # |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Bergil | Man | 10 | 69% | 246 | 247 |
+| Horn of the Mark | Creature | 1 | 70% | 249 | 249 |
+| Sceptre of Annúminas | Creature | 1 | 70% | 251 | 251 |
+
+Both the horn and the sceptre are artefacts of age 1 / vigour 70%. Bergil
+is a boy of ten on the mortal vigour curve. All three fall below ⚡70 and
+the other two hundred and forty-eight fighters would crush them in any
+drawing. They never drew.
+
+*Who moved from the floor to the middle.* Last hour, fifteen fighters had
+never won; eleven of those were there on their years alone — Bëor at ninety-
+three, the old hobbits, Bill the Pony, the Horn of the Mark, Bergil. This
+hour the larger tape (eight thousand, six hundred versus two thousand, six
+hundred seventy-eight) brought most of them into the ledger. Only one remains
+from that list: Bergil. The rest earned wins somewhere in the tape, though
+some of them only barely. The twelve new arrivals since last seed include
+Sceptre of Annúminas (a creature aged 1 / vigour 70%, raw #251, ⚡#251)
+which dropped straight to the foot and has never been knocked off.
+
+*The clock and the books — unchanged.* Of the 39 book-attested duels the
+arena agrees in 23. In six of those 23 the winner has the lower raw score and
+the calendar is the sole reason:
+
+- Gandalf over the Witch-king (raw 89.8 → 95.1, but ⚡85.5 → 75.0)
+- Gothmog over Fingon (raw 89.4 → 90.3 — ⚡85.2 → 84.5)
+- Morgoth over Fingolfin (raw 88.3 → 92.6 — ⚡88.3 → 87.6)
+- Azog over Náin (raw 79.1 → 79.3 — ⚡76.2 → 63.8)
+- Frodo over Gollum (raw 57.2 → 61.0 — ⚡55.0 → 53.8)
+- Morgoth over Ungoliant (raw 88.3 → 89.8 — ⚡88.3 → 88.0)
+
+As noted in the previous hour, the Lúthien–Morgoth oracle entry describes a
+victory by song — "She danced before Morgoth's throne until all Angband slept"
+— not by arms, yet the books record Morgoth the winner and the arena agrees
+with it as an override (⚡88.3 to ⚡74.4). It stands unchanged.
+
+*Vigour spread.* The roster of 251 fighters runs from vigour 45% to 100%.
+Thirty stand at peak vigour (immortals); one hundred thirty are above 90%; only
+three sit below 50% (Bëor at 45%, Gerontius Took at 45%, and Bergil at 69%). The
+middle clusters around 90–99% where the Valar and Maiar sit.
+
+**Sources.** No canon text was touched this hour, so no book verification was
+needed. Every number comes from the arena's own tape, the roster in
+`src/content/roster.ts`, the curve in `src/domain/species.ts` and the engine
+in `src/domain/combat.ts`. Helm Hammerhand's age is sixty-eight in the
+roster (AGOD ch. XII), as the Scribe flagged. Bëor's age is ninety-three
+(Silm. ch. 13), as the roster records.
+
+All five gates green: seed 251, lore 109/109, test, guide:qa (251 characters · 270 places · 17 articles), typecheck.

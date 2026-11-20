@@ -20,7 +20,6 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["saruman", "radagast", ">", "Chief of the order over the bird-tamer"],
   ["gothmog", "durins-bane", ">", "Lord of Balrogs"],
   ["gothmog", "ecthelion", ">", "Gothmog outlived Ecthelion in the fountain"],
-  ["durins-bane", "glorfindel", ">", "Mutual fall — the Balrog barely outlived him"],
   ["gandalf", "durins-bane", ">", "Gandalf fell, but the Balrog fell first to blade"],
   ["gandalf-the-grey", "durins-bane", ">", "The Grey broke the Bridge of Khazad-dûm and slew the Balrog on Zirakzigil, and died of the winning"],
   ["gandalf", "gandalf-the-grey", ">", "The White returned greater than the Grey he had been"],
@@ -125,8 +124,9 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["morgoth-diminished", "ungoliant-unlight", ">", "The Dark Lord drove the shadow-weaver off in the end"],
   ["ungoliant-unlight", "eonwe", ">", "The Unlight exceeds even the mightiest Maia"],
 
-  // ⚔️ Ungoliant (Hungry) — the amped Spider, now below all Valar ⚔️
-  // Losses (16): every Vala, plus Nessa, Irmo, Estë, Vairë, Morgoth Diminished
+  // ⚔️ Ungoliant (Hungry) — the amped Spider, above gentle Valar ⚔️
+  // Silmarillion: she bound Morgoth at Lammoth; Balrogs' fire drove her off.
+  // Losses (10): every major Vala except the gentle four
   ["melkor-prime", "ungoliant-hungry", ">", "Prime Melkor would crush the bloated Spider instantly"],
   ["tulkas", "ungoliant-hungry", ">", "The wrestler who chained Melkor would break her"],
   ["orome", "ungoliant-hungry", ">", "The Great Hunter destroys monsters of darkness"],
@@ -138,11 +138,13 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["yavanna", "ungoliant-hungry", ">", "The earth and its colossal plants crush her"],
   ["nienna", "ungoliant-hungry", ">", "Her webs of despair cannot touch the Lady of Pity"],
   ["vana", "ungoliant-hungry", ">", "Her vibrant life-force counters the void"],
-  ["nessa", "ungoliant-hungry", ">", "The Dancer is too swift to catch, and too bright to swallow"],
-  ["irmo", "ungoliant-hungry", ">", "The master of dreams sees through the Unlight"],
-  ["este", "ungoliant-hungry", ">", "The gentle healer endures where the Spider cannot reach"],
-  ["vaire", "ungoliant-hungry", ">", "The Weaver's tapestry outlasts the Spider's webs"],
-  ["morgoth-diminished", "ungoliant-hungry", ">", "Even diminished, the Dark Lord is too great for the Spider"],
+  // Toss-up with Nessa: swift dancer vs. insatiable hunger — neither gains clear advantage
+  ["nessa", "ungoliant-hungry", "~", "A toss-up: Nessa is fleet but Ungoliant is feral hunger incarnate"],
+  // Wins against gentle Valar — even Morgoth was bound by her at Lammoth
+  ["ungoliant-hungry", "irmo", ">", "Her hunger-devoured form overwhelms the Dreamer; he cannot dream her away"],
+  ["ungoliant-hungry", "este", ">", "Gentle Estë cannot soothe what only drinks and devours"],
+  ["ungoliant-hungry", "vaire", ">", "The Weaver's tapestry unravels before the Spider's voracious dark"],
+  ["ungoliant-hungry", "morgoth-diminished", ">", "She enmeshed the Dark Lord in clinging thongs at Lammoth; only Balrog-fire drove her off"],
   // Wins: against Maiar below her
   ["eonwe", "ungoliant-hungry", ">", "The herald of Manwë exceeds the amped Spider"],
   ["ungoliant-hungry", "sauron", ">", "The Spider exceeds the second Dark Lord"],

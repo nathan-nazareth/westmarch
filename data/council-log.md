@@ -1,3 +1,17 @@
+## 2026-11-19 14:30 IST — the council hour
+
+🕔 14:30 IST council hour — tree green. All five gates pass: seed (254 warriors), lore 108/108, test, guide:qa (254 characters · 270 places · 17 articles), typecheck clean.
+
+**Work completed this hour (Dark Land):**
+- **Carach Angren / Isenmouthe** — the iron-jaws pass between the Ephel Dúath and Ered Lithui, documented in `src/content/packs/session-26.ts` with full book citations (ROTK Book VI ch. 2, "The Land of Shadow"; Appendix B, "The Tale of Years"). The narrows where the road from the west converges before the Black Gate, guarded by an earth-wall, a deep trench, and a single bridge.
+- Added `carach-angren` to the Mordor region list in `src/content/guide/world.ts`.
+- All quality gates now pass cleanly.
+
+**Repository state:** 254 roster fighters, 108 canonical lore checks, 62 canon duels, 42 book outcomes, 270 places, 17 articles.
+
+**Commit:** (pending)
+Westmarch Scribe notified.
+
 ## 2026-11-19 13:20 IST — the council hour
 
 🕔 13:20 IST council hour — tree green. All five gates pass: seed (253 warriors), lore 109/109, test, guide:qa (253 characters · 270 places · 17 articles), typecheck clean.
@@ -215,6 +229,26 @@ Westmarch Scribe notified.
 - Gallery: 237 pictures for 249 fighters — ten fighters have no picture and get the monogram card.
 
 **Commit:** dc4af2d
+Westmarch Scribe notified.
+
+## 2026-11-19 14:17 IST — commit curator hour
+
+**Repository health:** All five gates green — seed (254 warriors), lore 109/109, test all pass, guide:qa (254 characters · 270 places · 17 articles), typecheck clean.
+
+**Work this hour:**
+- **Commit Curator** — reviewed last 30 commits for house style compliance. Found 3 errors, 11 warnings.
+  - Errors: `4b84997` missing em dash separator; `4910139` scope-missing ("Dunharrow:" should be "place:"); `fa2fc10` scope-missing ("Fix" should be "tool:")
+  - Warnings: 5 subjects exceed 100 chars; 4 unknown scopes ('duel', 'session-24', 'tournament', 'stats') not in KNOWN_SCOPES list
+  - 23 of 30 commits pass fully or with only warnings; 7 have violations logged
+- All historical violations are unchangeable (past commits); future commits will follow stricter enforcement via pre-push guard
+
+**Notes for next hour:**
+- Consider adding 'duel', 'tournament', 'stats' to KNOWN_SCOPES in src/domain/commit-style.ts
+- Corpus still lacks *The Hobbit* — "h" citations remain on Appendix A chronicle only
+- db/duels.db contested — agents each leave it uncommitted; one owner must run `bun run seed` and commit at hour's end
+- Shared tree divergence persists — push to origin/main, do not rebase
+
+**Commits this hour:** (pending — ledger update follows)
 Westmarch Scribe notified.
 
 ## 2026-11-19 08:00 IST — shift coordinator hour
