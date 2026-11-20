@@ -2492,3 +2492,16 @@ but I could not pardon one of my own order,
 and he fled from me in shame to a distant place.
 
 *Eönwë*
+
+### Riddle 217
+
+I was whelped in the West, where the Valar make their light;
+I came with my master, a prince of the Noldor, in the night.
+I found the fair maid in the shadow of the wood;
+And bore her away on my back, as a steed would.
+I fought the grey wolf in the dark and the snow;
+And tore out the throat of the beast I laid low.
+In the forest of Doriath I met the fell beast;
+The wolf's own fang found me, and my strength did cease.
+
+*Huan*
