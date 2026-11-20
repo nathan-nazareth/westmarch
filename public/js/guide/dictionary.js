@@ -12,8 +12,11 @@ export async function renderDictionary(presetQuery = "") {
   if (!Array.isArray(data)) return errorPanel("The dictionary");
   const bookWords = data;
 
-  const all = () => [...bookWords, ...dictLocal()]
-    .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+  // Pre-compute normalized values for faster filtering
+  const localWords = dictLocal();
+  const entries = [...bookWords, ...localWords]
+    .map((d) => ({ ...d, _normWord: dictNorm(d.word), _normGloss: dictNorm(d.gloss || ""), _normOrigin: dictNorm(d.origin || "") }))
+    .sort((a, b) => a._normWord.localeCompare(b._normWord, "en", { sensitivity: "base" }));
 
   setTitle("Dictionary of Middle-earth");
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");
@@ -50,13 +53,15 @@ export async function renderDictionary(presetQuery = "") {
 
   function paint() {
     const q = dictNorm(filterInput.value.trim());
-    const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
+    const shown = q
+      ? entries.filter((d) => d._normWord.includes(q) || d._normGloss.includes(q) || d._normOrigin.includes(q))
+      : entries;
     countEl.textContent = q
-      ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
-      : `${entries.length} words in the book`;
+      ? `${shown.length} word${shown.length === 1 ? "" : "s"} found for "${filterInput.value.trim()}"`
+      : `${shown.length} words in the book`;
     let letter = null, html = "";
-    for (const d of entries) {
-      const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
+    for (const d of shown) {
+      const L = d._normWord.replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
       if (L !== letter) { letter = L; html += `<h3 class="dict-letter">${L}</h3>`; }
       const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
       const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
@@ -65,7 +70,13 @@ export async function renderDictionary(presetQuery = "") {
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
   }
-  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+
+  // Debounce input for performance
+  let paintTimeout = 0;
+  filterInput.addEventListener("input", () => {
+    clearTimeout(paintTimeout);
+    paintTimeout = setTimeout(() => { paint(); syncClear(); }, 150);
+  });
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     paint();
@@ -79,8 +90,9 @@ export async function renderDictionary(presetQuery = "") {
     const note = $("dict-add-note");
     const word = f.word.value.trim(), gloss = f.gloss.value.trim(), origin = f.origin.value.trim();
     if (!word || !gloss) return;
-    if (all().some((d) => dictNorm(d.word) === dictNorm(word))) {
-      note.textContent = `“${word}” is already in the dictionary.`;
+    const normWord = dictNorm(word);
+    if (entries.some((d) => d._normWord === normWord)) {
+      note.textContent = `"${word}" is already in the dictionary.`;
       return;
     }
     note.textContent = "Writing…";
@@ -93,7 +105,9 @@ export async function renderDictionary(presetQuery = "") {
       const body = await r.json().catch(() => null);
       if (r.ok && body && body.word) {
         bookWords.push(body);
-        note.textContent = `“${word}” is inked into the book's dictionary.`;
+        entries.push({ ...body, _normWord: dictNorm(body.word), _normGloss: dictNorm(body.gloss || ""), _normOrigin: dictNorm(body.origin || "") });
+        entries.sort((a, b) => a._normWord.localeCompare(b._normWord, "en", { sensitivity: "base" }));
+        note.textContent = `"${word}" is inked into the book's dictionary.`;
         f.reset();
       } else {
         throw new Error(body?.error || "could not write");
@@ -103,11 +117,10 @@ export async function renderDictionary(presetQuery = "") {
       const local = dictLocal();
       local.push({ word, gloss, origin, books: [], source: "reader" });
       localStorage.setItem(DICT_LS_KEY, JSON.stringify(local));
-      note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
+      note.textContent = `The library is locked tonight — "${word}" is kept in this browser's copy of the book.`;
       f.reset();
     }
     paint();
-    toggleClear();
   });
 
   paint();

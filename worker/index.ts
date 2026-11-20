@@ -218,6 +218,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
   "cross-origin-opener-policy": "same-origin",
   "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+  "vary": "Accept-Encoding", // Enable compression negotiation
 };
 
 /** Attach the security headers to a response. */
@@ -228,7 +229,7 @@ function secure(res: Response): Response {
 }
 
 /** Translate a platform-neutral ApiResult into a Worker response. */
-function toResponse(result: ApiResult): Response {
+function toResponse(result: ApiResult, _acceptEncoding?: string | null): Response {
   const headers = result.headers ?? {};
   switch (result.type) {
     case "json":
@@ -264,8 +265,9 @@ export default {
         query: url.searchParams,
         body: request.method === "POST" ? await request.json().catch(() => null) : null,
         headers: Object.fromEntries(request.headers),
+        acceptEncoding: request.headers.get("accept-encoding"),
       };
-      return secure(toResponse(await handle(apiReq)));
+      return secure(toResponse(await handle(apiReq), apiReq.acceptEncoding));
     } catch (err) {
       console.error(err);
       return secure(new Response(JSON.stringify({ error: "The Eye is watching. Try again." }), {
@@ -275,3 +277,4 @@ export default {
     }
   },
 };
+

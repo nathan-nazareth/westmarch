@@ -38,8 +38,10 @@ export async function renderGlossary(presetQuery = "") {
     text: glossNorm([w.word, w.origin || "", w.gloss || ""].join(" ")),
     books: "", mine: true,
   }));
+  // Pre-compute normalized values for faster filtering
   const all = [...entries, ...readerWords]
-    .sort((a, b) => glossNorm(a.name).localeCompare(glossNorm(b.name), "en", { sensitivity: "base" }));
+    .map((e) => ({ ...e, _normText: glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" ")) }))
+    .sort((a, b) => a._normText.localeCompare(b._normText, "en", { sensitivity: "base" }));
 
   const counts = { all: all.length, character: 0, place: 0, word: 0, article: 0 };
   for (const e of all) counts[e.kind]++;
@@ -84,24 +86,26 @@ export async function renderGlossary(presetQuery = "") {
     paint();
     syncClear();
   });
-  filterInput.addEventListener("input", () => { paint(); syncClear(); });
 
-  function current() {
-    const q = glossNorm(filterInput.value.trim());
+  // Debounce input for performance
+  let paintTimeout = 0;
+  filterInput.addEventListener("input", () => {
+    clearTimeout(paintTimeout);
+    paintTimeout = setTimeout(() => { paint(); syncClear(); }, 150);
+  });
+
+  function current(q) {
     const kf = GLOSS_KINDS.find((k) => k.key === kind).match;
-    return all.filter((e) => {
-      if (!kf(e)) return false;
-      if (!q) return true;
-      const hay = glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" "));
-      return hay.includes(q);
-    });
+    return q
+      ? all.filter((e) => kf(e) && e._normText.includes(q))
+      : all.filter(kf);
   }
 
   function paint() {
-    const shown = current();
+    const shown = current(glossNorm(filterInput.value.trim()));
     const q = filterInput.value.trim();
     countEl.textContent = q
-      ? `${shown.length} entr${shown.length === 1 ? "y" : "ies"} for “${q}”`
+      ? `${shown.length} entr${shown.length === 1 ? "y" : "ies"} for "${q}"`
       : `${shown.length} entries in the glossary`;
 
     // Letter rail — only letters that actually have entries.
