@@ -27,7 +27,7 @@ for (const c of db.query("SELECT slug, name, aliases FROM characters").all() as 
   entities.push({ slug: c.slug, kind: "character", phrase: c.name });
   for (const a of (c.aliases || "").split(",")) {
     const t = a.trim();
-    if (t.length >= 6) entities.push({ slug: c.slug, kind: "character", phrase: t });
+    if (t.length >= 3) entities.push({ slug: c.slug, kind: "character", phrase: t });
   }
 }
 for (const p of db.query("SELECT slug, name FROM places").all() as any[]) {
@@ -173,7 +173,7 @@ for (const [input, self, want, label] of UNIT) {
   for (const c of chars) {
     for (const a of String(c.aliases || "").split(",")) {
       const t = a.trim();
-      if (t.length < 6 || !/^[a-z]/.test(t)) continue;
+      if (t.length < 3 || !/^[a-z]/.test(t)) continue;
       if (isPoisonedPhrase(t)) continue;
       const cap = t[0].toUpperCase() + t.slice(1);
       if (!linkify(cap).includes(`href="/guide/character/${c.slug}"`)) faults.push(`${c.slug}: "${cap}"`);
