@@ -2585,3 +2585,18 @@ I rested in Erebor’s deep and secret vault,
 Amidst the dragon’s sleep and the silver’s fault.
 
 *The Ring of Thrór*
+
+
+### Riddle 224
+
+In Nogrod's hall the star-iron was wrought,
+By Telchar's hand, the master smith of old.
+At the Last Alliance I was borne by Elendil the tall,
+And hewed the dark lord's hand that held the Ring of all.
+
+When the world broke and my master fell beneath the blow,
+My edge was split, but still the fragments speak of woe.
+In Rivendell they keep my pieces, silent, sharp and bright,
+Till Elrond's hand reforged me in the long and starlit night.
+
+*Narsil*
