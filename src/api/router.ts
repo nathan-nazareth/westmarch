@@ -37,6 +37,54 @@ const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
   ungoliant: "ungoliant-hungry",
 };
 
+// ── Untrusted input ────────────────────────────────────────────────────────
+// Every route below is reachable by anyone, and every string on a request is
+// untrusted until it has been through one of these. Two rules hold:
+//
+//   1. Reader text carries no control characters. A CR/LF in an email Subject
+//      is header injection; NUL and ANSI escapes poison logs, the stored
+//      dictionary, and the keeper's inbox.
+//   2. A path segment that does not decode is a 404, never a 500 — a
+//      malformed %-escape must not throw out of a route.
+const CONTROL_CHARS = /[\u0000-\u001f\u007f-\u009f]/g;
+
+/** One line of reader text: control characters and runs of space collapsed. */
+function oneLine(value: unknown): string {
+  return String(value ?? "").replace(CONTROL_CHARS, " ").replace(/\s+/g, " ").trim();
+}
+
+/** Prose (a request's body): newlines are kept, every other control char is not. */
+function prose(value: unknown): string {
+  return String(value ?? "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/g, " ")
+    .replace(/[ \t]+$/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+/** The kinds of reader request the guide can send (public/js/guide/request.js). */
+const REQUEST_KINDS = new Set(["person", "place", "word", "other"]);
+
+/** Longest slug or path segment a route will accept. */
+const SLUG_MAX = 120;
+
+/**
+ * Decode one user-supplied path segment. Returns null for a malformed escape,
+ * an over-long segment or an embedded control character, so the caller can
+ * answer 404 instead of throwing.
+ */
+function decodeSegment(raw: string): string | null {
+  if (raw.length > SLUG_MAX) return null;
+  try {
+    const decoded = decodeURIComponent(raw);
+    if (!decoded || decoded.length > SLUG_MAX || /[\u0000-\u001f\u007f]/.test(decoded)) return null;
+    return decoded;
+  } catch {
+    return null;
+  }
+}
+
 export function createRouter(platform: Platform) {
   const db: Db = platform.db;
   const q = (sql: string) => db.prepare(sql);
@@ -157,14 +205,14 @@ export function createRouter(platform: Platform) {
     }
 
     if (path.startsWith("/api/character/")) {
-      const slug = decodeURIComponent(path.slice("/api/character/".length));
-      const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
+      const slug = decodeSegment(path.slice("/api/character/".length));
+      const c = slug ? q("SELECT * FROM characters WHERE slug = ?").get(slug) : undefined;
       return c ? json(c) : json({ error: "No such warrior." }, 404);
     }
 
     if (path.startsWith("/api/portrait/")) {
-      const slug = decodeURIComponent(path.slice("/api/portrait/".length));
-      const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
+      const slug = decodeSegment(path.slice("/api/portrait/".length));
+      const c = slug ? q("SELECT * FROM characters WHERE slug = ?").get(slug) : undefined;
       if (!c) return { type: "body", status: 404, body: "Not found", mime: "text/plain" };
       // The single canonical matching rule (src/portrait.js) decides which
       // picture belongs to whom — the same rule the manifest is built with.
@@ -183,11 +231,15 @@ export function createRouter(platform: Platform) {
     }
 
     if (path === "/api/fight" && req.method === "POST") {
-      const body = req.body as { a?: string; b?: string } | null;
-      if (!body?.a || !body?.b) return json({ error: "Provide two fighters." }, 400);
-      if (body.a === body.b) return json({ error: "A warrior cannot duel himself." }, 400);
-      const a = q("SELECT * FROM characters WHERE slug = ?").get(body.a);
-      const b = q("SELECT * FROM characters WHERE slug = ?").get(body.b);
+      const body = req.body as { a?: unknown; b?: unknown } | null;
+      if (typeof body?.a !== "string" || typeof body?.b !== "string") return json({ error: "Provide two fighters." }, 400);
+      const aSlug = oneLine(body.a);
+      const bSlug = oneLine(body.b);
+      if (!aSlug || !bSlug || aSlug.length > SLUG_MAX || bSlug.length > SLUG_MAX)
+        return json({ error: "Provide two fighters." }, 400);
+      if (aSlug === bSlug) return json({ error: "A warrior cannot duel himself." }, 400);
+      const a = q("SELECT * FROM characters WHERE slug = ?").get(aSlug);
+      const b = q("SELECT * FROM characters WHERE slug = ?").get(bSlug);
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
 
       const toStats = (c: any) => ({
@@ -249,15 +301,18 @@ export function createRouter(platform: Platform) {
     // ── Reader addition requests ──
     if (path === "/api/request" && req.method === "POST") {
       const raw = req.body as Partial<RequestPayload> | null;
-      const p: RequestPayload = {
-        kind: String(raw?.kind ?? "other").trim().slice(0, 20) || "other",
-        name: String(raw?.name ?? "").trim().replace(/\s+/g, " "),
-        meaning: String(raw?.meaning ?? "").trim(),
-        book: String(raw?.book ?? "").trim(),
-        email: String(raw?.email ?? "").trim(),
+      const kind = oneLine(raw?.kind).slice(0, 20);
+      const p: Required<RequestPayload> = {
+        kind: REQUEST_KINDS.has(kind) ? kind : "other",
+        name: oneLine(raw?.name),
+        meaning: prose(raw?.meaning),
+        book: oneLine(raw?.book),
+        email: oneLine(raw?.email),
       };
       if (!p.name || p.name.length > 80) return json({ error: "A name of 1–80 letters, if you please." }, 400);
       if (!p.meaning || p.meaning.length > 1200) return json({ error: "Say a little about it — up to 1200 letters." }, 400);
+      if (p.book.length > 120) return json({ error: "Where it appears is too long to carry." }, 400);
+      if (p.email.length > 80) return json({ error: "That reply address is too long to carry." }, 400);
       if (p.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) return json({ error: "That reply address doesn't look right." }, 400);
       const how = await deliverRequest(p);
       // The local book keeps a log of every request, sent or not. A read-only
@@ -277,11 +332,13 @@ export function createRouter(platform: Platform) {
       const cache = { "cache-control": GUIDE_CACHE };
 
       if (rest.startsWith("character/")) {
-        const slug = decodeURIComponent(rest.slice("character/".length));
+        const slug = decodeSegment(rest.slice("character/".length));
+        if (!slug) return json({ error: "Unknown character." }, 404);
         // Old guide links for the fighters that were split into two forms.
         // They still name a real being, so they resolve to the nearer of the
-        // two rather than 404.
-        const moved = LEGACY_CHARACTER_SLUGS[slug];
+        // two rather than 404. hasOwn keeps a prototype key ("constructor",
+        // "__proto__") out of the redirect.
+        const moved = Object.hasOwn(LEGACY_CHARACTER_SLUGS, slug) ? LEGACY_CHARACTER_SLUGS[slug] : undefined;
         if (moved) return { type: "redirect", status: 308, location: `/api/guide/character/${moved}`, headers: cache };
         const c = q(`SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, books
                      FROM characters WHERE slug = ?`).get(slug);
@@ -315,7 +372,8 @@ export function createRouter(platform: Platform) {
       }
 
       if (rest.startsWith("place/")) {
-        const slug = decodeURIComponent(rest.slice("place/".length));
+        const slug = decodeSegment(rest.slice("place/".length));
+        if (!slug) return json({ error: "Unknown place." }, 404);
         const p = q(`SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?`).get(slug);
         if (!p) return json({ error: "Unknown place." }, 404);
         return json({
@@ -330,8 +388,8 @@ export function createRouter(platform: Platform) {
       }
 
       if (rest.startsWith("article/")) {
-        const slug = decodeURIComponent(rest.slice("article/".length));
-        const a = q("SELECT slug, title, kicker, body FROM articles WHERE slug = ?").get(slug);
+        const slug = decodeSegment(rest.slice("article/".length));
+        const a = slug ? q("SELECT slug, title, kicker, body FROM articles WHERE slug = ?").get(slug) : undefined;
         if (!a) return json({ error: "Unknown article." }, 404);
         const html = linkify(a.body)
           .split(/\n\n+/).map((p: string) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");
@@ -345,14 +403,15 @@ export function createRouter(platform: Platform) {
           // keeps the entry in its localStorage instead.
           if (!platform.writable)
             return json({ error: "The library is locked — additions are kept in your browser." }, 405);
-          const raw = req.body as { word?: string; gloss?: string; origin?: string } | null;
-          const word = String(raw?.word ?? "").trim().replace(/\s+/g, " ");
-          const gloss = String(raw?.gloss ?? "").trim();
-          const origin = String(raw?.origin ?? "").trim();
+          const raw = req.body as { word?: unknown; gloss?: unknown; origin?: unknown } | null;
+          const word = oneLine(raw?.word);
+          const gloss = oneLine(raw?.gloss);
+          const origin = oneLine(raw?.origin);
           if (!word || word.length > 60) return json({ error: "A word of 1–60 letters, if you please." }, 400);
           if (!gloss || gloss.length > 400) return json({ error: "A meaning of 1–400 letters, if you please." }, 400);
           if (origin.length > 40) return json({ error: "The origin label is too long." }, 400);
           const norm = normalize(word).replace(/[^a-z0-9]/g, "");
+          if (!norm) return json({ error: "A word needs letters of the alphabet, if you please." }, 400);
           if (q("SELECT 1 FROM dictionary WHERE word_norm = ?").get(norm))
             return json({ error: "That word is already in the dictionary." }, 409);
           q("INSERT INTO dictionary (word, word_norm, gloss, origin, books, source) VALUES (?,?,?,?,?,'reader')")

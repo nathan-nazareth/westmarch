@@ -16,6 +16,7 @@ import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
 import { portraitKeys, matchPortraitFile } from "../portrait.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
+import { createRouter } from "../api/router.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -931,6 +932,99 @@ ok(drifted.length === 0, `portraits: the manifest agrees with the live lookup ($
       `portraits: the width table is never shorter than the text (${underEstimated.length} short)`
       + (underEstimated.length ? ` — ${underEstimated.slice(0, 3).join(", ")}` : ""));
   }
+}
+
+// 13. Untrusted input at the HTTP boundary
+//
+// Every slug and every reader field arrives from the network, and all of it
+// is untrusted. A malformed %-escape must be a 404, never a thrown 500; a
+// CR/LF in a field that reaches an email Subject is header injection; a
+// prototype key must not become a redirect target; a reader's word must not
+// carry NUL or ANSI escapes into the stored dictionary.
+{
+  const mem = new Database(":memory:");
+  mem.exec(`
+    CREATE TABLE characters (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE, name TEXT,
+      aliases TEXT, species TEXT, faction TEXT, strength INTEGER, mental INTEGER, weapon INTEGER,
+      agility INTEGER, experience INTEGER, age INTEGER, max_age INTEGER, vigor TEXT, power REAL,
+      blurb TEXT, guide_desc TEXT, guide_deep TEXT, books TEXT, name_norm TEXT);
+    CREATE TABLE places (slug TEXT, name TEXT, type TEXT, region TEXT, books TEXT, description TEXT, deep TEXT);
+    CREATE TABLE relations (owner TEXT, other TEXT, relation TEXT, note TEXT);
+    CREATE TABLE articles (slug TEXT, title TEXT, kicker TEXT, body TEXT);
+    CREATE TABLE dictionary (word TEXT, word_norm TEXT, gloss TEXT, origin TEXT, books TEXT, source TEXT);
+    CREATE TABLE requests (kind TEXT, name TEXT, meaning TEXT, book TEXT, email TEXT, delivered TEXT);
+    CREATE TABLE fights (id INTEGER PRIMARY KEY AUTOINCREMENT, winner_id INTEGER, loser_id INTEGER,
+      winner_power REAL, loser_power REAL, fought_at TEXT DEFAULT (datetime('now')));
+  `);
+  const insert = (slug: string, name: string, strength: number) =>
+    mem.query(`INSERT INTO characters (slug, name, species, faction, strength, mental, weapon, agility,
+      experience, age, max_age, vigor, power, blurb, aliases, books, name_norm)
+      VALUES (?,?,'Hobbit','The Shire',?,55,20,55,50,50,100,'M',40,'a hobbit','','',?)`)
+      .run(slug, name, strength, name.toLowerCase());
+  insert("frodo-baggins", "Frodo Baggins", 30);
+  insert("samwise-gamgee", "Samwise Gamgee", 35);
+
+  const router = createRouter({
+    db: { prepare: (sql) => mem.query(sql) as any },
+    writable: true,
+    imageFiles: () => [],
+    dataFs: { readText: () => null, listDir: () => [] },
+    requestEmail: "",
+  });
+  const call = (path: string, body: unknown = null, method = "GET") =>
+    router({ method, path, query: new URLSearchParams(), body, headers: {} });
+  const jsonOf = (r: any) => (r.type === "json" ? r.data : null);
+
+  // Malformed percent-encoding: a bad request, not an exception.
+  for (const path of ["/api/character/%E0%A4%A", "/api/guide/character/%C3%28",
+                      "/api/guide/place/%ZZ", "/api/guide/article/%E0", "/api/portrait/%E0"]) {
+    const r = await call(path);
+    ok(r.type !== "redirect" && r.status >= 400 && r.status < 500, `input: malformed %-escape in ${path} is a 4xx`);
+  }
+
+  // A prototype key is not a legacy slug.
+  for (const slug of ["constructor", "__proto__", "toString", "hasOwnProperty"]) {
+    ok((await call(`/api/guide/character/${slug}`)).status === 404, `input: "${slug}" is not a legacy slug`);
+  }
+  const legacy = await call("/api/guide/character/morgoth");
+  ok(legacy.type === "redirect" && legacy.location === "/api/guide/character/morgoth-diminished",
+    "input: the real legacy slugs still redirect");
+
+  // The duel route accepts two slugs, not two objects.
+  for (const body of [{ a: { x: 1 }, b: "frodo-baggins" }, { a: ["frodo-baggins"], b: "samwise-gamgee" },
+                      { a: null, b: "samwise-gamgee" }, { a: 1, b: 2 }]) {
+    const r = await call("/api/fight", body, "POST");
+    ok(r.status === 400, `input: /api/fight rejects a non-string fighter (${JSON.stringify(body).slice(0, 40)})`);
+  }
+  const swallowedNul = await call("/api/fight", { a: "frodo\u0000-baggins", b: "samwise-gamgee" }, "POST");
+  ok(swallowedNul.status === 404, "input: a NUL in a slug never reaches the query");
+
+  // Reader text: CR/LF in the request kind cannot reach an email Subject.
+  const evasive = await call("/api/request", {
+    kind: "person\r\nBcc: someone@example.com", name: "Bilbo\r\nBcc: x@example.com",
+    meaning: "line one\n\n\n\nline two\u0000", book: "The Hobbit\r\n", email: "bilbo@example.com",
+  }, "POST");
+  const evasiveJson = jsonOf(evasive);
+  const subject = String(evasiveJson?.mailto ?? "").split("&body=")[0];
+  ok(evasive.status === 201, "input: a well-formed request is still accepted");
+  ok(!/%0D/.test(subject) && !/\r|\n/.test(decodeURIComponent(subject)), "input: no CR/LF reaches the mail Subject");
+  ok(evasiveJson?.mailto && !/[\u0000-\u0008\u000b-\u001f\u007f]/.test(decodeURIComponent(String(evasiveJson.mailto))),
+    "input: no control characters reach the mailto link");
+  const stored = mem.query("SELECT kind, name, meaning, book FROM requests ORDER BY rowid DESC LIMIT 1").get() as any;
+  ok(stored.kind === "other", "input: an unknown/forged request kind falls back to \"other\"");
+  ok(!/[\u0000-\u001f\u007f-\u009f]/.test(`${stored.name}${stored.book}`), "input: no control characters are stored");
+  ok(stored.meaning === "line one\n\nline two", "input: prose keeps a paragraph break and drops the rest");
+
+  // Reader dictionary entries: no NUL, no ANSI escapes, no letterless words.
+  const inked = jsonOf(await call("/api/guide/dictionary",
+    { word: "test\u0000word\u001b[31m", gloss: "a test\u0007", origin: "Westron" }, "POST"));
+  ok(inked && !/[\u0000-\u001f\u007f-\u009f]/.test(`${inked.word}${inked.gloss}${inked.origin}`),
+    `input: a control character never reaches the dictionary ("${inked?.word}")`);
+  ok((await call("/api/guide/dictionary", { word: "!!!", gloss: "no letters" }, "POST")).status === 400,
+    "input: a word with no letters in it is refused");
+  ok((await call("/api/guide/dictionary", { word: "valid", gloss: "x".repeat(401) }, "POST")).status === 400,
+    "input: an over-long meaning is refused");
+  mem.close();
 }
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
