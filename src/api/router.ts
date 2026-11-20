@@ -53,7 +53,7 @@ export function createRouter(platform: Platform) {
         entities.push({ slug: c.slug, kind: "character", phrase: c.name });
         for (const a of (c.aliases || "").split(",")) {
           const t = a.trim();
-          if (t.length >= 6) entities.push({ slug: c.slug, kind: "character", phrase: t });
+          if (t.length >= 3) entities.push({ slug: c.slug, kind: "character", phrase: t });
         }
       }
       for (const p of q("SELECT slug, name FROM places").all()) {
