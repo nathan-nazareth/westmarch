@@ -264,7 +264,7 @@ const DWARVES: Row[] = [
 // â”€â”€ Orcs & goblins â”€â”€
 const ORCS: Row[] = [
   ["Azog", "the iron-clad head,the great Orc of Moria", "Orc", "Moria", 92, 50, 90, 74, 84, 145, "Beheaded Thrór and paid for it with his head, to Dáin."],
-  ["Bolg", "", "Orc", "Mount Gundabad", 87, 43, 85, 71, 77, 140, "Son of Azog; brought the whole North down at the Five Armies."],
+  ["Bolg", "", "Orc", "Mount Gundabad", 87, 43, 85, 71, 77, 140, "Son of Azog; brought the whole North down at the Five Armies. Crushed in his arms by Beorn at the Battle of Five Armies, after the bear came down alone through the goblin lines."],
   ["Great Goblin", "Goblin King", "Orc", "Goblin-town", 88, 38, 82, 56, 72, 120, "Ate ponies and asked questions; run through by Gandalf."],
   ["Golfimbul", "", "Orc", "Mount Gram", 70, 32, 66, 62, 48, 90, "His head went down a rabbit-hole at Greenfields â€” thus, golf."],
   ["Grishnákh", "", "Orc", "Mordor", 74, 52, 72, 70, 64, 120, "Schemed to pocket the prisoners for Mordor; cut down at Fangorn's edge."],
