@@ -141,12 +141,10 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   // Toss-up with Nessa: swift dancer vs. insatiable hunger — neither gains clear advantage
   ["nessa", "ungoliant-hungry", "~", "A toss-up: Nessa is fleet but Ungoliant is feral hunger incarnate"],
   // Wins against gentle Valar — even Morgoth was bound by her at Lammoth
-  ["ungoliant-hungry", "irmo", ">", "Her hunger-devoured form overwhelms the Dreamer; he cannot dream her away"],
   ["ungoliant-hungry", "este", ">", "Gentle Estë cannot soothe what only drinks and devours"],
   ["ungoliant-hungry", "vaire", ">", "The Weaver's tapestry unravels before the Spider's voracious dark"],
   ["ungoliant-hungry", "morgoth-diminished", ">", "She enmeshed the Dark Lord in clinging thongs at Lammoth; only Balrog-fire drove her off"],
   // Wins: against Maiar below her
-  ["eonwe", "ungoliant-hungry", ">", "The herald of Manwë exceeds the amped Spider"],
   ["ungoliant-hungry", "sauron", ">", "The Spider exceeds the second Dark Lord"],
   ["ungoliant-hungry", "gandalf", ">", "The Spider exceeds the White Wizard"],
   ["ungoliant-hungry", "gothmog", ">", "The Spider exceeds the Lord of Balrogs"],
