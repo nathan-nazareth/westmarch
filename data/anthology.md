@@ -2,6 +2,16 @@
 
 A curate's selection of the duels of the hour, gathered into chapters.
 
+## Chapter — 2026-11-07 (C)
+
+> "**Théodred (Rohan) vs Thorin Oakenshield (Erebor)**" — 2026-11-07 23:01 UTC
+
+*Editor's introduction:*
+
+Two doomed heirs meet: Théodred, Théoden's son, slain holding the Fords of Isen (*The Two Towers*), against Thorin Oakenshield, who hewed with an oaken bough at Nanduhirion, won back the Mountain, and died at the Five Armies with the Arkenstone on his breast (*The Hobbit*; Appendix A). Margin two-tenths — ⚡72.6 to ⚡72.4. It revealed: the Dwarf-king led on arm, mind and blade, yet vigour ruled (92 to 85); the fresher spear of Rohan outran the Mountain's craft.
+
+---
+
 ## Chapter — 2026-11-07 (XCIX)
 
 > "**Hamfast Gamgee (the Shire) vs Roäc (Erebor)**" — 2026-11-07 14:01 UTC
