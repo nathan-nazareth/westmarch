@@ -14,7 +14,7 @@
      main.js     — wiring and start-up
 */
 import { $, hooks, state, store } from "./core.js";
-import { clearResult, resolveMatchup } from "./fight.js";
+import { clearResult, copyPermalink, resolveMatchup } from "./fight.js";
 import { pick, wireSearchBoxes } from "./picker.js";
 import { boot } from "./roster.js";
 import { updateCenter } from "./tape.js";
@@ -22,6 +22,10 @@ import { updateCenter } from "./tape.js";
 /* ── Tools ── */
 $("fight-btn").addEventListener("click", resolveMatchup);
 $("new-btn").addEventListener("click", reset);
+$("copy-link-btn").addEventListener("click", () => {
+  if (!state.a || !state.b) return;
+  copyPermalink();
+});
 $("random-btn").addEventListener("click", () => {
   if (!store.roster || store.roster.characters.length < 2) return;
   clearResult();
@@ -54,6 +58,17 @@ document.addEventListener("keydown", (e) => {
   e.preventDefault();
   $("input-a").focus();
   $("input-a").select();
+});
+
+// "c" copies the duel link — only when a verdict is on the board.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "c" || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (!$("verdict").hidden && state.a && state.b) {
+    e.preventDefault();
+    copyPermalink();
+  }
 });
 
 /* ── Start ── */
