@@ -1,0 +1,35 @@
+#!/bin/bash
+# ─── Arena Duel Validator — every 15 minutes ───────────────────────────────────
+# Run this cron job every 15 minutes to validate random arena duels against lore.
+#
+# Installation (Linux/macOS with cron):
+#   */15 * * * * OPENAI_API_KEY=sk-... /path/to/scripts/arena-duel-validator.cron
+#
+# Log: data/arena-duel-validator.log (one line per run; failures are kept).
+#
+# Alert: Exit code is non-zero on verdict != "PASS" or flag_for_review = true.
+# Send alerts via email or monitoring system if the script fails.
+
+set -uo pipefail
+
+PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
+LOG="$PROJECT/data/arena-duel-validator.log"
+
+# Ensure project directory exists
+cd "$PROJECT" || { echo "[$(date -Is)] cannot cd to $PROJECT" >> "$LOG"; exit 1; }
+
+# Run the validator
+OUT=$(bun run scripts/arena-duel-validator.ts 2>&1)
+RC=$?
+
+# Log the output
+echo "[$(date -Is)] rc=$RC $OUT" >> "$LOG"
+
+# Check for validation failure or flag for review
+if [ $RC -ne 0 ]; then
+  echo "[$(date -Is)] VALIDATION FAILED - check log for details" >> "$LOG"
+  # Optionally send an alert (email, webhook, etc.)
+  # echo "Validation failed: $OUT" | mail -s "Arena Duel Validator Alert" admin@example.com
+fi
+
+exit $RC
