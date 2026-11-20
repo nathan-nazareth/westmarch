@@ -2506,3 +2506,792 @@ In Nírn's quiet field I lie, where the flowers gently bend,
 And the World's first song fell silent, ere the Maker's grief did end.
 
 *Huan*
+
+
+### Riddle 155
+I am no lord of forest lands, nor master of the wood;
+Old Forest came to hear my song, and did me service good.
+When four small travellers fled the trees, I drew them from the wood;
+And Goldberry, my lady wife, came dancing through the wood.
+I gave them ponies, bread, and cheer, and bade them hold their course;
+Then slipped behind the misty air, and vanished as a force.
+No mortal eye hath caught me since, nor found my secret spring;
+For I am Tom, and Old Forest knows the echo of my song.
+
+*Tom Bombadil*
+
+
+### Riddle 156
+I was a maid of Rohan, the shield-maiden proud and fair,
+Who rode in mail of deadly purpose beneath the western air.
+My helm I borrowed from the Dark, and Death upon my brow
+Did I defy; at the Black Gates, fell many a foe below.
+The fell beast's blood poured o'er my hand, and Thus was my last word spoken;
+Into the arms of the Lord of Death my spirit hath awoken.
+Yet not in sadness do I go, for love hath made me whole;
+And now I walk the golden fields where summer winds do roll.
+
+*Eowyn*
+
+
+### Riddle 157
+I wake where Fangorn’s ancient boughs beneath the green earth lie,
+And I am old as mortal memory, as old as earth and sky.
+No Ent of younger days hath traced the long roads of my sleep;
+In silvered woodland halls I dwell, where tallest branches leap.
+The hobbits gave me my strange name when fear had made them bold,
+And at the bridge of rushing water, I broke the wolves' fold.
+From Isenbridge’s shadowed road I heard the horsemen’s horn,
+And called my children, lest the wolves should prey upon the morn.
+
+*Treebeard*
+
+
+### Riddle 158
+I was born in Doriath, where the trees in silver moonlight slept,
+My mother Melian's counsel kept, while Thingol's name was kept.
+I met a bold exile in the wood, and stole his heart with song,
+Until the Dark Lord’s shadow fell and drove him forth with wrong.
+I gave him the Silmaril, the jewel of the Elder Days,
+And followed him to Huan's halls, through fear and biting ways.
+I laid my doom aside for him, and mortal death I chose,
+Then vanished from the waking world where once my beauty rose.
+
+*Lúthien*
+
+
+### Riddle 159
+I slumbered deep in Erebor, where gold and gems did lie,
+Till Smeagol stole a jewel, and woke me with his cry.
+I cast him from my mountain gates, and seized his treasures whole,
+The last and greatest dragon, with a burning breath of coal.
+But Bard of Erebor had learned the old way of the bow,
+And from the roof he let a black arrow fly.
+It found the one bare space ’twixt scale and scale, and struck me through,
+So fell the ancient dragon, and Erebor was made anew.
+
+*Smaug*
+
+
+### Riddle 160
+I was a servant of the Dark, and wandered far from home,
+'Til chance of counsel brought me where the burning rivers foam.
+There I found a ring of power, and loved it above all things,
+And green and yellow-clothed I crept to hear the little birds sing.
+Then other hands tore me away from that which I did treasure,
+And cast me in the sunlight, to stumble, wretched creature.
+Bilbo's riddles I endured, and bore his banter's scorn;
+'Til at the Mountain's crux I brought the precious to the Dark.
+
+*Gollum*
+
+
+### Riddle 161
+I crawled beneath the ancient trees where Ungoliant’s offspring lay,
+And made my dark lair in the_pass, where travelers feared to stray.
+The Ring-bearer came to me one night, and I sought his soul to drain;
+With venomous fangs I slew his steed, and caught him in my strain.
+But he upon his blade did find the spider’s heart with care,
+And drove the poisoned sting of death through all my failing lair.
+Then Samwise the brave, with burning wood, did smoulder all my den,
+And thus I met my fate, and died beneath the Shiremen.
+
+*Shelob*
+
+
+### Riddle 162
+I dwelt at Bree beneath the sign where Prancing Pony’s light,
+And Thorin sought my guiding skill to lead his company aright.
+Green was my cloak, and old my face, as roadwise shadows are,
+And through the Misty Mountains I bore the dwarves with patient care.
+When all were come to Rivendell, ere fell the goblin snare,
+My hidden ways had brought them safe beneath Elrond’s fairest chair.
+I met the Ring-bearer once again, and warned him of the wild,
+Then bade him tell the Elven-wise where straight the river’s piled.
+
+*Shadowyfax*
+
+
+### Riddle 163
+I was the child of Lúthien and of Tuor, of Gondor’s blood,
+And fostered in fair Rivendell ere fell the War of Rod and Flood.
+The Ring I bore, and with its power I fought the Dark Lord’s host,
+While all the-wise debated how the Ring should be redressed.
+At Rivendell I called the council where the wisest gathered nigh,
+And some would break the Ring, whilst others feared the🙏 peril nigh.
+'Twas I who raised the Elfstone’s host and stemmed the tide of war,
+Then sailed with Gandalf from the West beyond the shores of Ar.
+
+*Elrond*
+
+
+### Riddle 164
+I was a man of Dale, and King Thranduil did foster me,
+'Til I became a man-bear, fierce as the forest's tree.
+In Mirkwood's shady ways, the Dwarves met my shaggy form,
+And I fought the giant spiders, guarding them from harm.
+At Erebor's burning gates, I stood with sword and might,
+And helped the Dwarves to triumph in the dragon's fight.
+
+*Beorn*
+
+
+### Riddle 165
+I am the merry fellow of the Old Forest's ancient wood,
+With feathered hat and yellow coat and boots of brilliant blue.
+I sing my songs ere twilight, and the ponies hear me clear,
+And barrow-wights have fled before the sound of me, my dear.
+From Fangorn's tangled darkness once I bore the Ring-bearer forth,
+And through my wooded havens brought him safe to northern hearth.
+The Master of the Shire I plucked from Old Forest's darkling sway,
+Where Tom Bombadil's name was known, and merry days had stay.
+
+*Tom Bombadil*
+
+
+### Riddle 166
+I was the son of Thranduil, of Greenwood’s bowmen bold,
+And walked in Elven halls where forests stretched ere dawn of old.
+With Ring and bow I rode with those who sought the Mountain’s hoard,
+And stood beside the Fellowship when the goblin-arrow gored.
+’Twas I who caught the Ring beneath the Tree’s trunk dead,
+And with my bow’s swift shaft the hairy-necked Orc-king fled.
+Then o’er the Fields of Rohan I rode in war’s array,
+And at the Black Gate’s shadowed gate I cast my shaft away.
+
+*Legolas*
+
+
+### Riddle 167
+I was the heir of Bag End, beneath the Shire’s green hill,
+A Ring-bearer chosen, though my heart was fain to stay.
+Through woods and wintry mountains, with companions I did go,
+To hills of Doom, where I was told the Ring must not remain.
+I bore the burden o’er the river, while Boromir did fall,
+And in the Mirror I beheld the eye of Sauron’s hall.
+What broke my will and drew my blood was bitter Snow of Tuin,
+Yet I returned to Shire and Home, with bitter years to rue.
+
+*Frodo Baggins*
+
+
+### Riddle 168
+I was the son of Dian, from Doriath’s fair vales,
+Who sought my doom beneath the stars in Nienor’s fatal tales.
+For Morgoth cursed me with his fate, that I should meet my kin,
+And I became the hunted wolf in Nargoth’s forest thin.
+I slew the serpent Glaive, whose blood upon my blade did burn,
+And for my brother’s blood I paid in deadly turn.
+At Nargoth’s halls I found my wife, the daughter of those slain,
+Yet all was turned to woe, and loss, and bitter pain.
+
+*Turin Turambar*
+
+
+### Riddle 169
+I was born in Doriath, where Thingol held his halls,
+And Melian’s starlight lingered ere my first dawn’s call.
+For Beren I cast down my song and walked in wolf’s dark,
+And won a bride in Doriath, when all the stars were stark.
+My father’s blood I spilled, and Huan stood beside me,
+And for the Silmaril I danced with Morgorn publicly.
+Then death took me ere twilight, but my lover came again,
+And we became immortal, and bereft of mortal pain.
+
+*Lúthien*
+
+
+### Riddle 170
+I was the greatest of the dragons that Middle-earth had e'er known,
+And I took the hoard of Erebor, the Dwarves’ own treasure from their throne.
+I drove the exiled folk from out the Lonely Mountain’s gate,
+And spread my wings o’er Erebor with dread and cruel hate.
+My fire shone bright, my scales were hard, and many a soldier fled,
+From Esgaroth’s rooftops Bard the Bold his black arrow sped.
+Beneath my burning chin it pierced, and I fell in smouldering ruin,
+And Erebor’s halls saw their great dragon slain, the treasure borne past him.
+
+*Smaug*
+
+
+### Riddle 171
+I was the last dark offspring of Ungoliant’s line,
+And fed upon the fear of creatures passing through my shrine.
+Within Cirith Ungol’s shadow I guarded gate and stair,
+Where Frodo and Samwise sought the Mountain’s winding fare.
+My poison came upon the helpless as they strove to flee,
+And Samwise smote me with his blade beneath the cavern’s deep.
+The Shire had sent me boldest warriors, yet they fled in fear,
+Till one brave hobbit cast me down and triumphed over me.
+
+*Shelob*
+
+
+### Riddle 172
+I dwelt in the Old Forest, where the trees stood dark and tall,
+And sang as I wandered through the wood, till birds and beasts fell mute.
+I came to the green-bordered clearing, where the hobbits lay in fear,
+And bade the trees stand still, while the Woodmen drew nigh.
+My voice had power o'er the forest, and the barrow-wights did flee,
+When I drove them from the mound and set the prisoners free.
+I dwelt with Goldberry beside the pool and rushing stream,
+And the Shire called me Tom Bombadil, the merry song's dream.
+
+*Tom Bombadil*
+
+
+### Riddle 173
+I was born in Nevrast, where the waters mourn in cold,
+And Tuor was my father, Elen mine fair and bold.
+For love of the Silmaril I crossed the leagues of sea,
+And Elwing flew with me, the star of dawn to be.
+We sailed in Vingilot, seeking for the Light of old,
+And found the last Silmaril in Morgoth’s halls of gold.
+When Ungoliant’s shadow came, I bore the jewel forth,
+And flew into the western night, a star of flaming worth.
+
+*Eärendil*
+
+
+### Riddle 174
+I was forged in Istar, of dark iron and star,
+And Nienor gave me to Turin, his sworn ally.
+With Dragon-helm I stood beside him in battle's fear,
+When Glaive theorm was slain, and I did not lie.
+The sword of Glaive did smite him as he lay low,
+And I was buried with my master, grief’s overthrow.
+In Dagger-helm’s shadow and the mountain’s dread,
+I slept with Turin, where his blood had bled.
+
+*Gurthang*
+
+
+### Riddle 175
+I was born in Greenwood’s shadow, where Thranduil held his throne,
+And I learned the wood’s deep secrets beneath leaf and stone.
+With bow of elven craft I came, and gladly did I go,
+To meet the ring-bearer’s party ’neath the stars’ pale glow.
+At Eregion’s ancient halls I walked, by friend and foeman known,
+And at Helm’s Deep I held the wall when Orcs came overthrown.
+I stood before the Black Gate, and rode to Minas Tirith’s gate,
+Where wounds I bore in battle, ere I sailed at last with fate.
+
+*Legolas*
+
+
+### Riddle 176
+I was one of the hounds of Valinor, with fang and faithful heart,
+And came to Middle-earth from halls where heavenly song doth start.
+I wandered wide in forest ways, and fate to me did bring,
+The love of Lúthien Tinuviel, Doriath’s fairest thing.
+I became her sworn companion, and followed her command,
+Where wolves of Angmar flew before my teeth and deadly hand.
+With Lúthien I brought down Draugluin and his master in the fight,
+Then dwelt in Doriath till my end, and she was by my side.
+
+*Huan*
+
+
+### Riddle 177
+I was born when Yavanna sang, the eldest of the Ents,
+And dwelt in Fangorn’s heartwood, where the tangled root descends.
+I woke to little hobbit feet, and sought my wives in vain,
+For Sauron’s war had driven them beyond the Eastern main.
+When Saruman had spoiled my home, I called my kindred nigh,
+And all the Ents arose to storm his towers beneath the sky.
+I gave the axe of Shadowy to Merry as he lay,
+And bore two rescued hobbits from Isengard away.
+
+*Treebeard*
+
+
+### Riddle 178
+I wandered through the Old Forest, where the branches tangle deep,
+And Goldberry, my woodland lady, watched me while I slept.
+A farmer caught me sleeping in his haystack in the dell,
+And named me Tom Bombadil, whom the merry hobbits tell.
+Blue coat and yellow boots I wore, and rode my pony gray,
+And with my horn I woke the wood where wolves at night did prey.
+The merry company I guided through the dark and fearful way,
+Then home to Farmer Maggot’s barn I came at break of day.
+
+*Tom Bombadil*
+
+
+### Riddle 179
+Within Meduseld’s golden halls, where Eorl’s folk did reign,
+Was I born, the Last Rose of Winter, sister of the king.
+In helm and mail I rode to war, with grim Worm’s cloak concealed,
+And slew the fell captain of Sauron upon the Helm’s Deep field.
+There Théoden fell, while I was wounded in the fight,
+And I was carried to the healing-house in Dale, by night.
+Then Faramir bore me to Gondor, where our hearts did join,
+And I became the fair lady of Ithilien.
+
+*Éowyn*
+
+
+### Riddle 180
+I was the fire-drake of old, and Erebor’s halls I kept,
+Where dwarves beneath my wing did labor, labored, slept.
+My hoard of gold and precious gems shone bright beneath the earth,
+And I departed in a fury when the kindred drew forth.
+With fire and beast I ranged the roads from Erebor to the West,
+And ravenous did I feast, till at last I met my rest.
+A brave man’s black arrow pierced my scale, near Lonely Mountain’s side,
+And Erebor’s ancient halls again to dwarves hath opened wide.
+
+*Smaug*
+
+
+### Riddle 181
+I dwelt in darkness, where no sun had ever kissed my face,
+And found the Ring of Power in a deep and darksome place.
+By Bilbo’s lantern I was found, and named by him with scorn,
+Yet did I follow him and Frodo where the narrow paths were worn.
+I lied to them with honeyed words, and bore them through the mire,
+Till Samwise looked beneath my tongue and found my whole desire.
+At Snuff’s cold waters I did leap, and bit the Ring in twain,
+And Sam beside me, while I sang of what we had and lost in pain.
+
+*Gollum*
+
+
+### Riddle 182
+I was Ungoliant’s offspring, by Sauron’s will was bred,
+And in the Pass of Khazadûm my lair and webs were spread.
+Three brave companions came unto my hidden den,
+And I stung Frodo, and his limbs grew stiff and useless then.
+But he drew forth the sword that Eru made, and I did flee,
+For Sting upon my haunch did deal me pain and woe.
+Then Samwise’s Morgul blade did pierce me in the night,
+And ended all my spinning, and my hunger’s might.
+
+*Shelob*
+
+
+### Riddle 183
+I was the eldest of the Ents, and Fangorn’s heart was mine,
+And with my Entwives I wandered where the greenwood shelves decline.
+The forests of Middle-earth I guarded, with bark and branch and bough,
+And merry Hobbit-folk I found beneath my leaves, though none knew how.
+With them I walked the Wildermarsh, where Saruman’s voice was dread,
+And in the treedom’s wide defence I drove his Axes all to fled.
+I gave to Merry and to Pip my merry song and shade,
+And still in Fangorn’s forest depth, my ancient limbs hath made.
+
+*Treebeard*
+
+
+### Riddle 184
+I was a chief of the Hall-Sun, where men of the North did dwell,
+And I drank the mead of the mighty, for it strengthened me full well.
+When war came to our valleys, I cast off my hall and its fare,
+And became a great bear, with strength and with cunning rare.
+I fought at the slaying of Gla’ring, ’twas there that I slew many foes,
+And the bones of the fallen were left in the midst of the snows.
+Then I helped the Ring-bearer, when all his company fled,
+And he thanked me in Dale, where my people were fed.
+
+*Beorn*
+
+
+### Riddle 185
+I was the last of Girion’s line, and Longbeard’s might was mine,
+Where Lake-town’s roofs looked o’er the water and the northern pine.
+When Smaug descended in fire, my black arrow upward sped,
+And pierced the dragon’s heart, ere Erebor’s halls lay dead.
+Then I hewed anew for the Dwarves a kingdom in the Dale,
+And at Forlorn Pass I fought till Eowyn’s mercy prevailed.
+She gave me the Forlorn Dagger, and her own hand stayed my fate,
+While Aragorn’s victory restored my people’s hall and gate.
+
+*Bard*
+
+
+### Riddle 186
+I was Thranduil’s son, and Greenwood’s green bow was mine,
+Where Elven archers met the Orcs in ordered line.
+Through Moria’s blackened halls I followed Frodo’s road,
+And at Helm’s Deep did I abide when armies westward trode.
+With sword and bow I rode with Aragorn to Dunharrow,
+And swore by Elessar to abide till death’s pale morrow.
+At the Ford of Mering I smote an Orc with arrow speed,
+But fell beside Eowyn where the foemen lay bleeding.
+
+*Legolas*
+
+
+### Riddle 187
+I was the merry dweller of Bywater’s flowery dell,
+Where Tom of the Prancing Pony did hear my song excel.
+At Woodhall’s feast I joined the merry folk,
+And servants of the Borough fetched me, ne’er a jest nor joke.
+At Farmer Maggot’s farm, his hounds did see,
+And barked at me, whilst I did stand most courageously.
+From Bywater unto Woodhall, far and wide I stray,
+And greet the weary traveller upon my way.
+
+*Bombadil*
+
+
+### Riddle 188
+I was born in Bag End, where Brandywine was my sire,
+And I bore Uncle Frodo’s name, as my parents did desire.
+I bore the Ring to Mordor and through Cirith Ungol’s lair,
+And climbed with Sam to Doom, where the Ring was lost in fire.
+My strength failed me upon the slopes of Mount Doom,
+But Samwise endured, and the Ring met its doom.
+Then I sailed to the West, to the Undying Lands’ shore,
+And never saw Bag End or the Shire anymore.
+
+*Frodo Baggins*
+
+
+### Riddle 189
+I was born beneath the waters where the streams of Anduin flow,
+And caught the Ring of Power when the fishers’ net did throw.
+Smíagol was my name, and drowning friends made my heart less sweet,
+Until the Ring was stolen, and my mind grew incomplete.
+In darkness of Mordor, I crawled and watched the fires burn,
+And helped the Ring-bearer climb the steep path to Mount Doom.
+At last the Ring was lost, and gulls bore off my meal,
+While Frodo found me weeping, with Sam beside me near.
+
+*Gollum*
+
+
+### Riddle 190
+I am eldest of the Ents, and Fangorn’s trees know me,
+Where merry feet have wandered beneath my branches free.
+I found two hobbits lost and brought them where the Ents convene,
+And in my Ent-hall’s shadow their sorrow I did glean.
+When war came to the Shire, my people rose as one,
+And smote the iron halls of Isengard ere the fighting done.
+Saruman fled before us, and Gríma’s doom was nigh,
+While Treebeard’s patient counsel bade the hobbits fly.
+
+*Treebeard*
+
+
+### Riddle 191
+She was the White Lady of Rohan, whom the physicians did tend,
+And the shield-arm of the Marshal of the Mark, though women scarce did send.
+At the Parthian Fields she rode in grey, beneath the cloud-banner bright,
+Where her helm and her mail were broken by the Witch-king’s blackened might.
+Yet the fell Rider met his fate that day, by a maiden’s hand,
+And the Lord of the Nazgûl was cast down in the dust of Rohan.
+Though she wished for the dream of the garden, its blossoms she did forgo,
+For the love of a leper in Minas Ithil she chose war’s bitter woe.
+
+*Éowyn*
+
+
+### Riddle 192
+I dwelt beside the pine-woods, where the honey-bears may roam,
+And ’twas there I cast my man’s shape for the forest’s perfect home.
+When Gandalf’s company did come, I lent a pony fine,
+And warned the dwarves of wary elves and halls of wood and twine.
+At Esgaroth I bade them welcome, nor did fear the orc’s might,
+For at the Battle of the Armies I stood fierce in the fight.
+I slew the beasts that threatened them, though many wounds I bore,
+Till men of Esgaroth came and slew the wolves that threatened evermore.
+
+*Beorn*
+
+
+### Riddle 193
+Old Tom Bombadil was I, the master of all my keep,
+With yellow jacket, shining boots, and breeches neat and deep.
+I found the Ring-bearers sleeping in the Barrow’s hollow way,
+And drove the wights ere they could bear the captive kings away.
+I set my pipes and merry songs to echoing wood and glade,
+And bade them taste my bread and ale ere homeward roads they made.
+I knew their names and purpose, and the road to Rivendell,
+And when the moon was sinking, I bade them rest in dell.
+
+*Bombadil*
+
+
+### Riddle 194
+Before the Sun and Moon I lay beneath the earth asleep,
+And rose in winged and writhing form, a darkness ever deep.
+I drank the light of Ilúvatar, and grew in size and dread,
+Till Eärendil’s beams withstood my might, and Melian’s light did spread.
+Then Unlight gathered round us both, while Morgoth’s aid did come,
+And he cast me down beneath the earth, my many eyes undone.
+No light might find me in the deep, where I had fallen dark,
+And Morgoth’s doom beneath the earth awaited me’s last stark.
+
+*Ungoliant*
+
+
+### Riddle 195
+I dwelt in Khazad-dûm, where dwarves had wrought in stone,
+And came in fire and shadow when the fellowship drew near.
+On-narrowed bridge I met the Grey, whose bright blade fell not,
+And into deepest darkness bore the wizard in his grasp.
+'Twas there I seized him, and amid the well of night,
+Cast down the mountain’s gulf where endless waters lie.
+But from the broken bridge he fell, and did not stay,
+While Frodo’s wounded hand drove all my dark away.
+
+*Balrog*
+
+
+### Riddle 196
+I am eldest of the Ents, and my roots drink deep the earth,
+My bark is grey and furrowed, and I knew Fangorn at its birth.
+I loved my Entwife well, and all my kindred stood as one,
+Nor did I bow to kings, nor serve when mighty men begun.
+Two merry hobbits I rescued from Saruman’s snare and flame,
+And bore them through the forest, where the wild and woody game.
+With branch and sharpened stone, I helped lay Isengard low,
+Then rode with all my kindred to the secret Entwood’s flow.
+
+*Treebeard*
+
+
+### Riddle 197
+I dwelt in Sammath Naur, where the ancient evil lay,
+And watched the road beneath the mount where travellers passed away.
+My venomous fangs consumed the bonds that bound my prey,
+And into Frodo’s wounded flesh my stinging curse did stray.
+No sword had ever breached my webs nor pierced my armored hide,
+Till the dwarf wrought me a strange wound with his small blade inside.
+’Twas then my offspring bore my kindred through the dark,
+And I lay slain before the sword of brave Frodo’s glittering stark.
+
+*Shelob*
+
+
+### Riddle 198
+I was a lord of Gondolin, of Elf-kind fair and bold,
+With golden hair and brightened arms, of courage manifold.
+I met the Balrog in the dark, and fell by fire and dread,
+Then into death and life I passed, with glory on me shed.
+When troubled hearts were sore afraid, I rode to Rivendell,
+And with the Ring-bearer came, where ancient stories dwell.
+I saw the Fellowship depart, and knew the westward way,
+And rode with Gandalf from the Ford to greet the closing day.
+
+*Glorfindel*
+
+
+### Riddle 199
+I was born in Doriath, a child of night and day,
+And Melian’s daughter, whose grace no tongue could say.
+My song laid Thingol in sleep, and all the towers fell down,
+For dancing brought the walls of Doriath toppling to the ground.
+I gave Beren the Silmaril, my father’s jewel bright,
+And followed him from Doriath, to keep our troth and plight.
+For him I chose mortality; ere long my Beren died,
+And I died too, then was renewed, with him in Valor abiding.
+
+*Lúthien*
+
+
+### Riddle 200
+I was born Sméagol beneath the sweet Anduin’s flow,
+And found the Ring where elven-folk had cast it wide.
+I lost the jewel to the water, and my heart did rue,
+Till creeping forth from Isengard, I spied it nigh.
+I seized the Ring again, and dragged it to my den,
+Where Shelob guarded me, and stone and bone lay deep within.
+But Frodo came, and bore the Ring where I had wandered nigh,
+And with his friend I fell beneath the dark and ending nigh.
+
+*Gollum*
+
+
+### Riddle 201
+I was the Shield Maiden of Rohan, beneath the golden sheaf,
+While other maidens feared the sword, I longed for battle’s grief.
+The Morgul blade hath entered me, and left a poisoned wound,
+AndGaladriel’s healing hands restored my health profound.
+At Pelennor Fields I rode, and slew a fell Nazgûl there,
+With sword and arrow, while the rout and death filled earth with fear.
+I shunned the crown and marriage bed, for duty was my will,
+And became the Lady of Ithilien, beside Faramir to dwell.
+
+*Éowyn*
+
+
+### Riddle 202
+I was the last of Girion’s line, by Long Lake’s wan shore,
+And watched the smoke of Smaug rise o’er the Dwarves’ ancient hoard.
+With yew-wood bow and black arrow, I stood forth to meet the beast,
+And pierced his armored breast when Dragon-fury reached its peak.
+The fallen ruin bore him downward, crushing wood and stone,
+While Dale lay desolate beneath the smoke and burning bone.
+Then freed the Lake-town from his reign, and smote the tyrant dead,
+And saw the pale sun gladden roofs that Smaug had made red.
+
+*Bard*
+
+
+### Riddle 203
+I was Treebeard, eldest of the Ents, and woke with world awake,
+And wandered Fangorn Forest, where the ancient trees do shake.
+My Entwives stood beside me, and my kindred tall and old,
+And birds and beasts found safety 'neath each leafy forest-fold.
+At Isengard I called my people, for the Enemy's gates to close,
+And many an Ent marched with me, with flaming brands to oppose.
+The Fellowship rested 'neath my branches, and their hungry ponies grazed,
+While Saruman's malice faltered, and his kingdom's might was razed.
+
+*Treebeard*
+
+
+### Riddle 204
+I dwelt north of Esgaroth, where wood and wildland lie,
+And changed my manly form to bear beneath the sky.
+I gave the Woodmen grace, and never once did slay
+Their hunts or homes, but kept the goblins far away.
+When Erebor's gates were stormed, I came with axe in hand,
+And slew the goblin-folk and wolves upon the land.
+I knew the truth of ancient tales, and spoke of olden days,
+Till Bilbo’s company departed by the mountain’s rays.
+
+*Beorn*
+
+
+### Riddle 205
+I saw old Tom Bombadil beneath the moon at Bree,
+A jolly man in yellow, with boots of shining blue.
+He rode through Old Forest, where the trees stand twisted and old,
+And greeted me with singing and a tale both manifold.
+I brought him to the Ring, and he took it in his hand,
+Nor quailed before its malice, but laughed and sang grandly.
+He set his boots upon the table, then bore the Ring away,
+And vanished in a twinkling before the coming day.
+
+*Tom Bombadil*
+
+
+### Riddle 206
+I was the mariner who bore the Silmaril’s light,
+And sailed the endless sea with Elwing, my bride.
+I sought the shores of Aman ere the world grew old,
+And found the pathway where the undying waters roll.
+In Imladris came I, and Elrond knew my name,
+And deemed me Half-elven, of Elfhild’s kin and fame.
+Varda took the jewel from mine hands, and set it high,
+A star before the Sun, to gleam in Elenër’s sky.
+
+*Eärendil*
+
+
+### Riddle 207
+I was born in Gondolin, where the hidden light doth dwell,
+And Tuor’s love I chose, though none the tale did tell.
+We fled the sword of Gothmog through the darkened mountain-way,
+Where Balrog’s fire pursued us in the night of deep decay.
+I bore our child, Eärendil, beyond the river’s flood,
+And set her sailing o’er the sea to seek the undying mud.
+At Himring’s gates I wandered, and the White House heard my fame,
+While Morgoth’s ancient malice sought to blot my star-like name.
+
+*Idril*
+
+
+### Riddle 208
+I was Fingolfin, Finwë’s eldest son,
+Who led the Noldor from Valinor away.
+When Morgoth had deceived us, I stood forth alone,
+And challenged Gothmog at the gates of Angband.
+I fell beneath his mace, in darkened helm and mail,
+While Turgon barred the doors and hid the Noldor’s flight.
+
+*Fingolfin*
+
+
+### Riddle 209
+I was Turgon, Finwë’s mighty son, who came
+To Middle-earth, where Gorlum’s darkness lay.
+At Tumladen I led the Noldor’s host,
+Then hid in stone a city fair and vast.
+Gondolin I founded 'mid the mountain’s heart,
+And watched o’er its secret ways with loyal guard.
+When Morgoth breached my walls, I did not flee,
+But fell with all my sons in Gondolin.
+
+*Turgon*
+
+
+### Riddle 210
+I was born in Gondolin, 'mid the mountain’s heart,
+Where hidden halls of stone bore many a noble hart.
+At Tumladen I fought, and the Orc-host I clave,
+And through the breach of Morgoth my blade did wave.
+'Twas I who fell with wounded hand in flight,
+And woke in Rivendell where healing’s grace was bright.
+By Gandalf’s counsel I rode forth once more,
+And stood with sword and golden hair on Helms’ Deep’s dark shore.
+
+*Glorfindel*
+
+
+### Riddle 211
+I was the shield-maiden of Rohan, born in hope,
+Who bore the sword where Eorl’s riders drove.
+At Meduseld I served, and at Helm’s Deep I stood,
+With boldest heart ’gainst the Nameless Foe.
+With Meriaduc my blade the Witch-king slew,
+And death’s dark door I opened not anew.
+King Théoden’s daughter, Faramir’s bride,
+I cast aside the cringing mask of pride.
+
+*Eowyn*
+
+
+### Riddle 212
+Yavanna shaped my being when the elder forest rose,
+And I am eldest of the Ents, whom ancient power chose.
+In Fangorn’s heart I kept the wood where tree-branches twine,
+And mourned my Entwives, though vanished they did resign.
+To Morgoth’s war I marched with drum and trumpet dread,
+And Isengard’s slopes I trod ere Saruman was fled.
+Two hobbits came beneath my branches, while the war passed near,
+And blew the horn that stirred my people from their forest fear.
+
+*Treebeard*
+
+
+### Riddle 213
+I was born in Doriath, ’mid the forest’s shade,
+Where Thingol’s halls in hidden Doriath were made.
+For Beren I sang, and guards of the King did chase,
+Till I with dancing won the grace of his gaze.
+I gave the Elf-stone to win his heart from fate,
+And with him fared through dangers dark and great.
+Dragons and Sauron I slew or put to flight,
+Then begged to share his doom and mortal blight.
+
+*Lúthien*
+
+
+### Riddle 214
+I was Húrin, sworn to Morgoth’s gloomy might,
+Who seized the Silmaril and bore it from the light.
+The sons of Fëanor took me bound with speed,
+And Morgoth’s dread decree became my daily deed.
+My son was Nienor, who in forest slew
+The Dark Lord’s shadow, then the curse o’er him drew.
+At Gondolin I came, and Turgon’s blood I shed,
+Then named myself, and Nienor chose death instead.
+
+*Húrin*
+
+
+### Riddle 215
+I was born in Valinor, ’mid the light of dawn,
+Where Fëanor’s kindred bore the starry awe.
+I forsook the Blessed Realm for Morgoth’s bane,
+And in Middle-earth my armored steed did gain.
+At Ered Nuini I met the Dark Lord’s host,
+And Gothmog’s blade my helm and shoulder wrought.
+I drove his fangs beneath the gates of stone,
+And fell alone, my horse beside me prone.
+
+*Fingolfin*
