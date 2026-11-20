@@ -2599,3 +2599,18 @@ My works endure in silence now, while the West is rent with woe,
 And the Three I forged in secret still guard the Elves below.
 
 *Celebrimbor*
+
+### Riddle 225
+
+I am the Silver Tree, the kinsman of Thingol's line,
+Who walked in Doriath when the Sindar's light did shine.
+Through Beleriand's wars I lived, and the Dwarves' betrayal knew,
+Then east to Lindon's shore, where Gil-galad's banners flew.
+In the Second Age I came to the Golden Wood's green mound,
+Where Amroth once reigned, and the White Lady I found.
+No Ring of Power do I bear, yet the Three I keep in trust,
+And the Mirror's silver glass shows what was, and is, and must.
+At the last I sailed not West, but lingered on the shore,
+The last of the Eldar princes in Middle-earth once more.
+
+*Celeborn*
