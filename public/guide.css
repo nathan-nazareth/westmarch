@@ -421,6 +421,23 @@ body {
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #gloss-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+
+/* The clear-search affordance in the glossary — a real button (not a CSS
+   pseudo) so it is reachable from keyboard and screen readers: type a word,
+   hit Tab, hit Enter to clear. Hidden until the box holds text. */
+.searchbox { position: relative; }
+.searchbox .clear-search {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
+  color: var(--ink-soft); cursor: pointer;
+  background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
+  display: none; align-items: center; justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.searchbox.has-text .clear-search { display: inline-flex; }
+.searchbox .clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.searchbox .clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
 .gloss-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
 .gloss-kind {
   font-family: inherit; font-size: .86rem; color: var(--ink-soft); cursor: pointer;
