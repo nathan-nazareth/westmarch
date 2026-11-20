@@ -2599,3 +2599,16 @@ My works endure in silence now, while the West is rent with woe,
 And the Three I forged in secret still guard the Elves below.
 
 *Celebrimbor*
+
+
+### Riddle 225
+I was born in Doriath ’mid the silver leaves that grew,
+Where Thingol and Melian their fair daughter knew.
+In dream I saw a mortal man in forest's hallowed shade,
+And cast my magic o'er him ere his quest was made.
+For him I stole the Silmaril from Morgoth's crown of fire,
+And with Huan, my hound, I slew his foe when dawn ran higher.
+Yet Sauron's shadow caught me in the halls of his array,
+And for Beren's sake I cast away my immortality to stay.
+
+*Lúthien*
