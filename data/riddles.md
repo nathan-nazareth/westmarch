@@ -2559,3 +2559,16 @@ I am not in the Muster, nor called by the Nine's decree,
 Yet I hold the land I love, and will not bend to thee.
 
 *Tom Bombadil*
+
+### Riddle 222
+
+I was forged by Telchar in Nogrod's dark hall,
+My steel tempered in Dolmed's red burning fall.
+A golden dragon crowned me with eyes of red stone,
+And I was the badge of the House of Hador alone.
+At the ford of Sirion they hewed me from his head,
+Yet the dwarf-lord Azaghâl gave me with his dying breath.
+Túrin wore me as Gorthol, the dread of the foe,
+Till the Worm's spell passed through me, and laid me low.
+
+*Dragon-helm of Dor-lómin*
