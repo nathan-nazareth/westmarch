@@ -2546,3 +2546,14 @@ When the last of the cursed line fell upon my edge,
 I bore him beyond the circles, where no grief can bide.
 
 *Gurthang*
+
+### Riddle 221
+
+I dwelt in Nan Elmoth's shadow, loving night beneath the stars,
+With Dwarven friends I learned the forge, where galvorn earned its marks.
+From starborn iron I wrought two blades in depths of starlit night;
+One sold to Thingol for dwelling, one kept close, until the son took flight.
+My curse fell on Aredhel lone, upon the cliff I chose my end,
+My son Maeglin sold Gondolin—my name remains with grief unspent.
+
+*Eöl*
