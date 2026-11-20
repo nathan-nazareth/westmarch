@@ -93,6 +93,12 @@ let highlight = -1;
 const opts = () => [...drop.querySelectorAll(".opt")];
 function paintHighlight() {
   opts().forEach((el, i) => el.classList.toggle("active", i === highlight));
+  // A keyboard user arrowing through a long match list must see the row they
+  // are on — the dropdown is short and the active option can sit below the
+  // fold without this. (The arena's picker does the same in setActive.)
+  const list = opts();
+  const el = list[highlight];
+  if (el) el.scrollIntoView({ block: "nearest" });
 }
 function pickOpt(el) {
   if (!el) return;
