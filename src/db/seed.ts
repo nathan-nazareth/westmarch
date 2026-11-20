@@ -1,5 +1,7 @@
 // ─── Seed the roster into SQLite ────────────────────────────────────────────
 import { db, createSchema } from "./index.js";
+import { mkdirSync, unlinkSync } from "node:fs";
+import { join } from "node:path";
 import { ROSTER } from "../content/roster.js";
 import { EXTRA_ALIASES } from "../content/aliases.js";
 import { GUIDE } from "../content/guide/characters.js";
@@ -251,13 +253,15 @@ export async function seedDatabase() {
 // read-only mount (the Cloudflare Worker) opens the committed file cleanly,
 // and VACUUM INTO writes a self-contained copy with no -wal/-shm sidecars.
 async function backupDatabase() {
-  const { mkdirSync } = await import("node:fs");
-  const { join } = await import("node:path");
   const dir = join(import.meta.dir, "..", "..", "data", "backups");
   mkdirSync(dir, { recursive: true });
   const dest = join(dir, "duels.db");
-  // VACUUM INTO needs the database open; the seed just sealed it, so the
-  // copy is a clean, self-contained rollback-journal database.
+  // VACUUM INTO refuses to overwrite an existing file, so remove the old
+  // artifact first. The seed just sealed the journal into DELETE mode, so
+  // the copy is a clean, self-contained rollback-journal database — no
+  // -wal/-shm sidecars, and a read-only mount (the Cloudflare Worker)
+  // opens it without complaint.
+  try { unlinkSync(dest); } catch { /* not there yet — first backup */ }
   db.exec(`VACUUM INTO '${dest}'`);
   console.log(`💾  Backup written to data/backups/duels.db`);
 }
