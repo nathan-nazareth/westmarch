@@ -619,6 +619,35 @@ Dale — the city of bells beneath Erebor's shoulder, where the Running River po
 
 **Bard the Bowman**, **Girion**, **Brand**, **Dáin Ironfoot**.
 
+## Battle of Dale (17–27 March 3019)
+
+*2026-11-18T14:30:00Z*
+
+Dale — the city of bells beneath Erebor's shoulder, where the Running River pours from the Mountain's gate. While the great armies of the West were locked before Minas Tirith, Sauron's northern host — Easterlings from beyond the Sea of Rhûn, long arrayed against the borders of King Brand — crossed the River Carnen and drove upon Dale. The battle that followed lasted three days at the Mountain's feet, and it was the last stand of the two kings who had stood in the Shadow's path.
+
+**Order of Battle — Men of Dale and Dwarves of Erebor:**
+- **King Brand**, son of Bain, grandson of Bard the Bowman, King of Dale, commanded the Men of Dale — the Bardings, bowmen and spearmen of the valley.
+- **King Dáin Ironfoot**, son of Náin, King under the Mountain, commanded the Dwarves of Erebor — the Iron Hills Dwarves and Durin's Folk, mailed warriors of the Longbeards.
+- Many Dwarves and Men fought together in the defence, the Dwarves holding the Gate and the ramparts before it, the Men of Dale manning the walls of the city.
+
+**Order of Battle — Host of Sauron (Easterlings):**
+- A host of the allies of Sauron that had long threatened the borders of Dale, Easterlings from Rhûn, horse-warriors and wagon-borne hosts whose names the West never learned.
+- Their commanders are not named in the books; they fought under the banner of the Red Eye.
+- The host outnumbered the defenders and had the advantage of open ground before the Mountain.
+
+**Course of the Battle:**
+"At the same time as the great armies besieged Minas Tirith a host of the allies of Sauron that had long threatened the borders of King Brand crossed the River Carnen, and Brand was driven back to Dale. There he had the aid of the Dwarves of Erebor; and there was a great battle at the Mountain's feet. It lasted three days, but in the end both King Brand and King Dáin Ironfoot were slain, and the Easterlings had the victory. But they could not take the Gate, and many, both Dwarves and Men, took refuge in Erebor, and there withstood a siege." (*The Return of the King*, Appendix B, 'The Tale of Years')
+
+On 17 March 3019, the Easterling host crossed the Carnen. Brand, driven back from the river line, fell back upon Dale where the Dwarves of Erebor had already made their defence. For three days — 17, 18, and 19 March — the battle raged at the Mountain's feet. The Easterlings pressed hard, but the Gate of Erebor held; the Dwarves' masonry and the Men's arrows turned assault after assault. On the third day both kings fell: Brand before the gates of Dale, and Dáin Ironfoot standing over his body, "the Dwarf-king who came to his aid stood over him like a hill of iron" (place-chronicles.md, Dale entry). With their captains slain, the Easterlings claimed the field but could not breach the Gate. The remnants of both peoples — "many, both Dwarves and Men" — withdrew into the halls of Erebor and endured a siege.
+
+The siege lasted eight days. On 27 March, "when news came of the great victories in the South, then Sauron's northern army was filled with dismay; and the besieged came forth and routed them, and the remnant fled into the East and troubled Dale no more" (*The Return of the King*, Appendix B). Bard II, Brand's son, became King in Dale, and Thorin III Stonehelm, Dáin's son, became King under the Mountain.
+
+**Outcome:**
+Tactical Easterling victory — the field was held and both defending kings slain — but strategic defeat. The Gate of Erebor was not taken; the surviving Dwarves and Men held the Mountain and, heartened by the fall of Barad-dûr, broke the siege and drove the Easterlings back into the East. Dale was rebuilt a third time in the Fourth Age under Bard II, and its bells rang again above the Running River.
+
+**Notables:** **King Brand**, **King Dáin Ironfoot**, **Bard II**, **Thorin III Stonehelm**.
+
+---
 
 ## Erebor (The Lonely Mountain)
 
@@ -1643,3 +1672,45 @@ Defeat, and the end of the guarded kingdom. Thingol was murdered in his own deep
 **Notables:** **Thingol Elwë Singollo** (King of Doriath, slain by the craftsmen of Nogrod; his last sight was the Silmaril), **Melian** (the Maia who fenced Doriath and left it when Thingol died), **Mablung of the Heavy Hand** (fell at the treasury door), **Beren Erchamion** (fought his last fight at Sarn Athrad and slew the Lord of Nogrod), **Lúthien Tinúviel** (of Tol Galen, who wore the Necklace and whose beauty the book calls the vision of greatest glory outside Valinor), **Dior Eluchíl** (Thingol's heir; wore the Nauglamír and was slain in the second slaying), **Nimloth**, **Eluréd and Elurín** (seized and left to starve; "of the fate of Eluréd and Elurín no tale tells"), **Elwing** (who carried the Silmaril to the mouths of the Sirion), **the Lord of Nogrod**, **Celegorm, Curufin and Caranthir**, **Maedhros** (who repented of the taking of the sons), **the Shepherds of the Trees**, **the Greyelves and Greenelves of Doriath and Ossiriand**, **the Dwarves of Belegost** (who refused aid).
 
 **What the books do not say:** The books give no year in words for the sack of Menegroth; this chapter dates nothing. They give no count for either host — the Dwarves are only "many and fierce", the Greyelves are not counted at all, and the book says only that "many Elves and Dwarves were slain" in the Thousand Caves. The Lord of Nogrod is named by title alone and is never named; the two craftsmen who murdered Thingol are never named either, nor the two who carried the false word to Nogrod. The book does not say how many Dwarves took part in the murder, nor how many of them crossed Aros, nor how many survived the ambush, nor how many of the Greyelves fell fighting, for the Greyelves are not said to have fought at all. It does not say what became of the Silmaril between its taking and its return to Dior's chamber, nor where Beren and Lúthien buried it, nor how Melian learned of the ruin of Doriath. It names no year for the sack, none for the second slaying of Elf by Elf, and none for the death of Dior. And of the second slaying it says only what the last sentence of the chapter says: that Doriath was destroyed, and never rose again.
+
+## Dagor Bragollach — The Battle of Sudden Flame (First Age 455)
+
+*2026-11-19T07:30:00Z*
+
+Dagor Bragollach — the Battle of Sudden Flame, the fourth of the great battles of the Wars of Beleriand, in which Morgoth broke the long Siege of Angband and delivered a wound from which the Noldor never fully recovered. It was fought on a dark winter night when no moon shone, across the plain of Ard-galen that stretched from the fortresses of the Noldor to the feet of Thangorodrim.
+
+**Order of Battle — Host of Morgoth:**
+- **Morgoth** himself directed the assault from the gates of Angband.
+- **Glaurung the golden**, father of dragons, in his full might, led the vanguard.
+- A host of **Balrogs** followed in Glaurung's train.
+- Behind them came the **black armies of the Orcs** in multitudes such as the Noldor had never before seen or imagined.
+
+**Order of Battle — The Noldor and their allies:**
+- **Fingolfin**, King of the North and High King of the Noldor, commanded the leaguer about Angband with the hosts of Hithlum.
+- **Fingon**, his son, fought beside him.
+- **The sons of Finarfin**: **Angrod** and **Aegnor**, who held Dorthonion and kept watch over Thangorodrim; alongside them **Bregolas**, lord of the house of Bëor.
+- **Barahir**, brother of Bregolas and chieftain of the Faithful of the house of Bëor.
+- **King Finrod Felagund**, ruler of Nargothrond, who hastened north from the south.
+- **Maedhros** and his brethren of the House of Fëanor held the eastern marches: **Maglor**, **Celegorm**, **Curufin**, **Caranthir**, **Amrod** and **Amras**.
+- **Hador Goldleaf** and his people of Dor-lómin defended the northern passes.
+- The **Grey-elves** of the northern forests maintained the outer watches.
+
+**Course of the Battle:**
+"Then suddenly Morgoth sent forth great rivers of flame that ran down swifter than Balrogs from Thangorodrim, and poured over all the plain; and the Mountains of Iron belched forth fires of many poisonous hues, and the fume of them stank upon the air, and was deadly. Thus Ard-galen perished, and fire devoured its grasses; and it became a burned and desolate waste, full of a choking dust, barren and lifeless. Thereafter its name was changed, and it was called Anfauglith, the Gasping Dust." (*The Silmarillion*, Chapter 18: "Of the Ruin of Beleriand and the Fall of Fingolfin")
+
+"In the front of that fire came Glaurung the golden, father of dragons, in his full might; and in his train were Balrogs, and behind them came the black armies of the Orcs in multitudes such as the Noldor had never before seen or imagined. And they assaulted the fortresses of the Noldor, and broke the leaguer about Angband, and slew wherever they found them the Noldor and their allies, Grey-elves and Men." (*The Silmarillion*, Chapter 18)
+
+Many of the stoutest foes of Morgoth were destroyed in the first days, bewildered and dispersed. The sons of Finarfin bore most heavily the brunt: "Angrod and Aegnor were slain; beside them fell Bregolas lord of the house of Bëor, and a great part of the warriors of that people." Barahir rescued King Finrod Felagund at the Pen of Serech, making "a wall of spears about him; and they cut their way out of the battle with great loss." Felagund swore an oath of abiding friendship to Barahir and gave him his ring. Hador Goldenhair fell defending the rearguard at Eithel Sirion, sixty-six years of age, and with him his younger son Gundor pierced by many arrows.
+
+The sons of Fëanor were overcome in the east; Celegorm and Curufin fled to Nargothrond. Maedhros achieved "deeds of surpassing valour" at Himring but could not hold Thargelion; Caranthir fled south to join Amrod and Amras upon Amon Ereb. Only Fingolfin and Fingon retained Hithlum, though sundered from their kinsmen.
+
+Filled with wrath and despair at the ruin of the Noldor, Fingolfin mounted his horse Rochallor and rode alone to the gates of Angband, challenging Morgoth to single combat. Morgoth came forth clad in black armour, iron-crowned, bearing Grond the Hammer of the Underworld. Fingolfin gleamed beneath his shield like a star, armed with Ringil. "Many times Morgoth essayed to smite him, and each time Fingolfin leaped away... and he wounded Morgoth with seven wounds, and seven times Morgoth gave a cry of anguish... But at the last the King grew weary, and Morgoth bore down his shield upon him. Thrice he was crushed to his knees, and thrice arose again... But the earth was all rent and pitted about him, and he stumbled and fell backward before the feet of Morgoth; and Morgoth set his left foot upon his neck, and the weight of it was like a fallen hill. Yet with his last and desperate stroke Fingolfin hewed the foot with Ringil... Thus died Fingolfin, High King of the Noldor, most proud and valiant of the Elven-kings of old." (*The Silmarillion*, Chapter 18) Thorondor bore Fingolfin's body away to a mountain-top overlooking Gondolin, where Turgon built a high cairn.
+
+**Outcome:**
+The Siege of Angband ended. Dorthonion was lost; the sons of Finarfin overthrown. The Pass of Aglon fell to the Orcs. Morweth held the western pass through Minas Tirith until Sauron later took it, making it Tol-in-Gaurhoth. Hithlum remained unconquered but isolated. Barahir would not flee Dorthonion, contesting the land foot by foot with his outlaws until few remained — the band of twelve that included Beren, his son, from whom the line of Kings of Dale would descend. Morgoth went halt of one foot for the rest of his dominion in Beleriand. War ceased not wholly ever again in Beleriand; the Battle of Sudden Flame is held to have ended with the coming of spring, when the onslaught of Morgoth grew less.
+
+**Notables:** **Fingolfin** (High King of the Noldor, challenged Morgoth to single combat and won seven wounds upon him before being crushed), **Morgoth** (went halt of one foot after that day), **Glaurung** (the golden, father of dragons, led the vanguard), **Angrod and Aegnor** (slain defending Dorthonion), **Barahir** (rescued Felagund at the Pen of Serech; refused to flee Dorthonion, became outlaw leader), **Finrod Felagund** (swore oath of friendship to Barahir; escaped to Nargothrond), **Maedhros** (deeds of surpassing valour at Himring), **Hador Goldleaf** (fell defending rearguard at Eithel Sirion, aged sixty-six), **Thorondor** (bore Fingolfin's body to safety).
+
+**What the books do not say:** The books give no precise date for the Bragollach beyond "four hundred years and five and fifty since the coming of Fingolfin"; no hour-length for the battle proper; no total casualty figures for either side; no named captains of the Balrog-host beyond Glaurung; no count of the Orc legions beyond "multitudes such as the Noldor had never before seen or imagined"; no exact number for Barahir's company before Dorthonion fell; and none for the Grey-elf refugees beyond "many". The duration of the breaking of the leaguer is unspecified, and the book says nothing of how long the Easterlings held Dorthonion before Barahir's resistance began.
+
+---

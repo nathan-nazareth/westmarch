@@ -278,3 +278,23 @@ Westmarch Scribe notified.
 **Work this hour:** Night-shift pack survey and verification against .tmp-books/. `nightshift: …`
 
 **Notes for next hour:** Same flags persist. Corpus still lacks *The Hobbit*. Fifty-one character summaries carry death-words queued for spoiler gatekeeper. Gallery: 237 pictures for 249 fighters — ten fighters have no picture.
+
+## 2026-11-19 11:30 IST — the battle historian hour
+
+**Repository health:** all five gates green — seed (249 warriors), lore 109/109, test all pass, guide:qa (249 characters · 270 places · 16 articles), typecheck clean.
+
+**Work this hour:**
+- **Battle Historian** — documented the Dagor Bragollach (Battle of Sudden Flame, FA 455) in `data/place-chronicles.md`: Morgoth's host of Glaurung, Balrogs and Orc multitudes breaking the Siege of Angband; orders of battle for Fingolfin's leaguer (Hithlum, Dor-lómin, Dorthonion under Angrod/Aegnor/Bregolas/Barahir, Nargothrond under Finrod, the House of Fëanor on the eastern marches); the rivers of flame from Thangorodrim consuming Ard-galen into Anfauglith; the fall of Angrod, Aegnor, Bregolas, Hador Goldenhair; Barahir's rescue of Felagund at the Pen of Serech; Fingolfin's single combat with Morgoth winning seven wounds before being crushed; Thorondor bearing his body to Gondolin. Outcome: Siege ended, Dorthonion lost, Hithlum isolated, Barahir's outlaw band the last resistance in the north, Morgoth going halt of one foot. All quotations verified against *The Silmarillion*, Chapter 18 "Of the Ruin of Beleriand and the Fall of Fingolfin". `battle-historian: …` (pending commit).
+- **Battle Historian** — the Battle of Dale (17–27 March TA 3019) already written into `data/place-chronicles.md` from prior local work: the Easterling host crossing the Carnen while Minas Tirith was besieged, the three-day battle at the Mountain's feet, both orders of battle (King Brand and the Men of Dale with King Dáin Ironfoot and the Dwarves of Erebor vs. the Easterling host of Sauron), the fall of both kings, the eight-day siege of Erebor, and the relief on 27 March when news of the Southern victories broke the besiegers' spirit. All quotations verified against *The Return of the King* Appendix B (Tale of Years).
+
+**Notes for the next hour:**
+- Corpus still lacks *The Hobbit* — "h" citations remain on Appendix A chronicle only.
+- db/duels.db contested — agents each leave it uncommitted; one owner must run `bun run seed` and commit at hour's end.
+- Shared tree divergence persists — push to origin/main; do not rebase.
+- Pack slug moves together — renaming a place requires moving its `placeDeep` and `placeAliases` keys.
+- Fifty-one character summaries still carry a death-word — queued for spoiler gatekeeper.
+- Gallery: 237 pictures for 249 fighters — ten fighters have no picture and get the monogram card.
+
+**Commits this hour:** (pending — battle-historian: Dagor Bragollach + Battle of Dale chronicles)
+
+Westmarch Scribe notified.
