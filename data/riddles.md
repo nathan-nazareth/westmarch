@@ -3295,3 +3295,16 @@ I drove his fangs beneath the gates of stone,
 And fell alone, my horse beside me prone.
 
 *Fingolfin*
+
+### Riddle 218
+
+I was the younger son of Denethor's line,
+Who kept the fords where the great waters entwine.
+The Nazgûl's breath I faced with ranger's blade,
+And spared the hobbits that the Dark Lord paid.
+In Osgiliath's broken walls I bore a wound,
+And by the river's side was taken bound.
+The shield-maiden's hand I won in healing's bower,
+And rule fair Ithilien, my lasting power.
+
+*Faramir*
