@@ -342,6 +342,10 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   };
   
   console.log(JSON.stringify(output, null, 2));
+
+  // Exit non-zero so a scheduler (cron / systemd) can alert on failure.
+  // A non-PASS verdict or a flag_for_review means the run needs a scholar's eye.
+  if (verdict !== "PASS" || flag_for_review) process.exit(1);
 }
 
 // Run
