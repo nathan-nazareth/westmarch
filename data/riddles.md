@@ -2533,3 +2533,16 @@ I was the eldest of living folk in that age,
 And watched at the Shore the last Eldar take the stage.
 
 *Círdan*
+
+
+### Riddle 220
+I was of Fingolfin's line, the smith o'er Eregion's stone,
+Where Fëanor's flame I kept, my craft of rings unknown
+To all but those who sought the elder fire of light,
+I forged the Three, the star-lit gems that bore no shadow's blight.
+But Annatar, that fair and wily lord of gifts, drew near,
+And taught me craft that turned my elder fire to shadow's fear.
+When Sauron broke my city, I was found, my hands grown cold,
+Yet Narsil's edge still splits the Dark Lord's helm of old.
+
+*Celebrimbor*
