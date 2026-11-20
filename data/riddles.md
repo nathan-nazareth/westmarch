@@ -1691,3 +1691,14 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+I am Grimbeorn the Old, who rules the Carrock and the wood,
+Son of the bear who broke the goblin host where he stood.
+My toll is a loaf of bread, and my guard is a frown,
+No wolf or goblin walks where my shadow is down.
+Between the grey mountains and Mirkwood's dark shade,
+Neither orc nor wolf dares the land where I stay.
+
+*Grimbeorn*
