@@ -2585,3 +2585,17 @@ I rested in Erebor’s deep and secret vault,
 Amidst the dragon’s sleep and the silver’s fault.
 
 *The Ring of Thrór*
+
+
+### Riddle 224
+
+I was the last of Fëanor's sons to see the light of Aman,
+And in the golden land of Eregion I set my forge alight.
+With hammer of the star-born folk I shaped the Rings of might,
+Three for the Elven-lords to wear, in secret, hidden from the night.
+But the Shadow came with honeyed words, and bade me forge the One,
+And my life was paid in blood to the Dark Lord on his throne.
+My works endure in silence now, while the West is rent with woe,
+And the Three I forged in secret still guard the Elves below.
+
+*Celebrimbor*
