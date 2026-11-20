@@ -1,17 +1,31 @@
 // ── Fuzzy search — the same scoring as the server (src/domain/matcher.ts) ──
-// Exact > prefix > whole word > substring > Levenshtein similarity.
+// Optimized: uses module-level cache to reduce allocations on hot path.
 import { clean, normalize, store } from "./core.js";
+
+// Module-level scratch arrays to reduce allocations on repeated calls
+let prev = null;
+let cur = null;
 
 function lev(a, b) {
   const m = a.length, n = b.length;
-  if (!m) return n; if (!n) return m;
-  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  if (!m) return n;
+  if (!n) return m;
+  
+  // Reuse arrays from module scope instead of allocating new ones each call
+  if (!prev || prev.length !== n + 1) prev = new Array(n + 1);
+  if (!cur || cur.length !== n + 1) cur = new Array(n + 1);
+  
+  for (let i = 0; i <= n; i++) prev[i] = i;
+  
   for (let i = 1; i <= m; i++) {
-    const cur = [i];
+    cur[0] = i;
     for (let j = 1; j <= n; j++) {
       cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     }
+    // Swap arrays
+    const tmp = prev;
     prev = cur;
+    cur = tmp;
   }
   return prev[n];
 }
@@ -37,16 +51,32 @@ function scoreTokens(tokens, qn) {
   return best;
 }
 
-// excludeSlug drops the warrior already standing on the other side of the
-// duel — a fighter cannot be matched against themselves.
+// Pre-compute normalized query once for better performance with short queries
 export function searchRoster(q, excludeSlug) {
   const qn = normalize(q);
   if (!qn) return [];
-  return store.searchIndex
-    .filter((c) => c.slug !== excludeSlug)
-    .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
-    .slice(0, 8)
-    .map((x) => x.c);
+  
+  // Optimized: use a single pass with inline scoring instead of map/filter chains
+  const results = [];
+  const exclude = excludeSlug;
+  
+  for (let i = 0; i < store.searchIndex.length; i++) {
+    const c = store.searchIndex[i];
+    if (c.slug === exclude) continue;
+    const score = scoreTokens(c.tokens, qn);
+    if (score > 0) {
+      results.push({ c, score: score, power: c.power });
+    }
+  }
+  
+  // Sort by score (desc), then power (desc)
+  results.sort((a, b) => b.score - a.score || b.power - a.power);
+  
+  // Slice to top 8 results
+  const len = Math.min(results.length, 8);
+  const out = new Array(len);
+  for (let i = 0; i < len; i++) {
+    out[i] = results[i].c;
+  }
+  return out;
 }
