@@ -2529,3 +2529,14 @@ Between the grey mountains and Mirkwood's dark shade,
 Neither orc nor wolf dares the land where I stay.
 
 *Grimbeorn*
+
+### Riddle 220
+
+I was the last to leave the West, and the first to greet the ships,
+The grey havens are mine, and the tide that slips
+Through the feet of the world. I gave a ring of fire
+To the wandering wizard, to lift his desire;
+And I stood on the shore when the last white sail flew,
+And watched the straight road open that no ship knew.
+
+*Círdan*
