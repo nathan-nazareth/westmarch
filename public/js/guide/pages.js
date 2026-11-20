@@ -1,11 +1,12 @@
 // ── The three page kinds: a person, a place, an article ───────────────────
-import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
+import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub, breadcrumb } from "./core.js";
 
 export async function renderCharacter(slug) {
   const d = await getJson(`/api/guide/character/${slug}`);
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.name) { content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents.</a></p>`; return; }
   setTitle(d.name);
+  saveHub(`/guide/character/${d.slug}`, d.name);
   const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
   const disp = (a) => /\p{Lu}/u.test(a);
   // Every name he answers to, up to the eight the books give Aragorn; anyone
@@ -38,8 +39,7 @@ export async function renderCharacter(slug) {
   }
 
   content().innerHTML = `
-    <a class="backlink" href="/guide">← contents</a>
-    ${hubBackLink()}
+    ${breadcrumb("character", d.slug, d.name)}
     <div class="profile">
       <div class="plate">
         <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" loading="lazy" />
@@ -53,7 +53,7 @@ export async function renderCharacter(slug) {
         <div class="badges">${badges}</div>
         <div class="desc">${paragraphs(d.desc_html || "")}</div>
         ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
-        ${d.bookDuels && d.bookDuels.length ? `<div class="book-duels"><h3>In the books</h3><div class="book-duel-chips">${bookDuelsHtml.join("")}</div></div>` : ""}
+        ${d.bookDuels && d.bookDuels.length ? `<div class="book-duels"><h3>In the books</h3><div class="book-duel-chips">${bookDuelsHtml}</div></div>` : ""}
         <a class="arena-cta" href="/arena?a=${d.slug}">⚔️ settle who would win, in the arena</a>
         ${akasLine}
         ${grouped ? `<div class="rels">${grouped}</div>` : ""}
@@ -66,9 +66,9 @@ export async function renderPlace(slug) {
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.name) { content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents.</a></p>`; return; }
   setTitle(d.name);
+  saveHub(`/guide/place/${slug}`, d.name);
   content().innerHTML = `
-    <a class="backlink" href="/guide">← contents</a>
-    ${hubBackLink()}
+    ${breadcrumb("place", slug, d.name)}
     <div class="place-page article">
       <p class="kicker">${esc(d.region || "")}</p>
       <h1>${esc(d.name)}</h1>
@@ -90,7 +90,8 @@ export async function renderArticle(slug) {
   setTitle(d.title);
   saveHub(`/guide/article/${slug}`, d.title);
   content().innerHTML = `
-    <a class="backlink" href="/guide">← contents</a>
+    ${breadcrumb("article", slug, d.title)}
+    ${hubBackLink()}
     <div class="article">
       <p class="kicker">${esc(d.kicker || "")}</p>
       <h1>${esc(d.title)}</h1>
