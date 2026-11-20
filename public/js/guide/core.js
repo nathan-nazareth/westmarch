@@ -101,6 +101,20 @@ export function hubBackLink() {
   return `<a class="backlink hub-back" href="${hub.path}">← back to ${esc(hub.title)}</a>`;
 }
 
+// ── Breadcrumb navigation ──
+// Returns a breadcrumb trail for a given page type and slug.
+// This provides contextual navigation from Contents → Category → Page.
+export function breadcrumb(type, slug, name) {
+  if (!type || !name) return "";
+  const typeLabels = {
+    character: "Persons",
+    place: "Lands & Places",
+    article: "Articles & Aids",
+  };
+  const categoryHref = "/guide";
+  return `<div class="breadcrumb"><a href="/guide">Contents</a> · <a href="${categoryHref}">${typeLabels[type] || "Pages"}</a> · <span class="current">${esc(name)}</span></div>`;
+}
+
 // ── Reader-added words, kept in this browser ──
 // The server keeps them in its dictionary where it is writable (local); on
 // the read-only serverless build they live here instead.
