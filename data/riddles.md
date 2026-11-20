@@ -2518,3 +2518,14 @@ My love lay dead by the river, and her name was Níniel, and my grief was a ston
 And I fell on my own blade's edge, and the sword that slew me was mine.
 
 *Túrin Turambar*
+
+### Riddle 219
+
+I am Grimbeorn the Old, who rules the Carrock and the wood,
+Son of the bear who broke the goblin host where he stood.
+My toll is a loaf of bread, and my guard is a frown,
+No wolf or goblin walks where my shadow is down.
+Between the grey mountains and Mirkwood's dark shade,
+Neither orc nor wolf dares the land where I stay.
+
+*Grimbeorn*
