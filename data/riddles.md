@@ -2493,3 +2493,16 @@ I spoke of the Ring and the Nazgûl's dread,
 And sent a raven west when the war was spread.
 
 *Radagast the Brown*
+
+
+### Riddle 217
+I was the hound Oromë shaped, the first music of the World,
+Whose bellow rang through the forests deep, from the hills to the cold.
+I ran through Ered Luin's shade when the Elves were in flight,
+And guarded them from the shadow's reach with my teeth and my might.
+Then Mirkwood's dark I roamed, and the peaks I at last sought,
+Till Orcs shot a thorn in my side, and my strength was brought nought.
+In Nírn's quiet field I lie, where the flowers gently bend,
+And the World's first song fell silent, ere the Maker's grief did end.
+
+*Huan*
