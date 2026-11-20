@@ -71,6 +71,7 @@ document.body.addEventListener("click", (e) => {
       const open = body.classList.toggle("open");
       gate.setAttribute("aria-expanded", String(open));
       gate.textContent = open ? "🕯️ Hide ending" : "🕯️ The ending is hidden — tap to read it now";
+      gate.setAttribute("aria-label", open ? "Hide ending" : "The ending is hidden — tap to read it now");
     }
     return;
   }
