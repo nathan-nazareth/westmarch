@@ -71,6 +71,9 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
+      - name: Accessibility audit
+        run: node scripts/a11y-audit.mjs
+
       # The house style for commit subjects is enforced here, so a badly
       # worded subject fails the build instead of quietly landing on main.
       # Only the commits this push or pull request adds are judged: the
