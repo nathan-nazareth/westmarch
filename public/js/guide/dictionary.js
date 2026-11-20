@@ -107,6 +107,7 @@ export async function renderDictionary(presetQuery = "") {
       f.reset();
     }
     paint();
+    toggleClear();
   });
 
   paint();
