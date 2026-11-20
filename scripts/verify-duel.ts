@@ -126,12 +126,14 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   let a: FighterInput, b: FighterInput;
   
   if (pairA && pairB) {
-    a = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
-    b = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
-    if (!a || !b) {
+    const aFound = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
+    const bFound = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
+    if (!aFound || !bFound) {
       console.error(JSON.stringify({ error: "Fighter not found", requestedA: pairA, requestedB: pairB }));
       process.exit(1);
     }
+    a = aFound;
+    b = bFound;
   } else {
     // Random selection using simple LCG for reproducibility
     let state = Date.now() >>> 0;
@@ -209,7 +211,7 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   // Canon note check
   const has_canon_note = canonNote_ !== null;
   const chronicle_matches_arena = has_canon_note && canonNote_.chronicle === expectedWinner;
-  
+
   // Explanation check
   const names_winner = expectedExplanation.includes(expectedWinner === a.slug ? a.name : b.name);
   const quotes_powers = expectedExplanation.includes(`⚡${powerA}`) && expectedExplanation.includes(`⚡${powerB}`);
@@ -217,16 +219,25 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   
   // Determine verdict
   let verdict = "PASS";
-  const flag_for_review: boolean = false;
   const notes: string[] = [];
-  
+
   if (!rawPowerA_ok || !rawPowerB_ok) {
     verdict = "CALCULATION_ERROR";
     notes.push("Raw power calculation mismatch");
-  } else if (!winner_correct) {
-    verdict = "EXPLANATION_MISMATCH";
+  }
+  if (!ageEffectA_ok || !ageEffectB_ok) {
+    if (verdict === "PASS") verdict = "CALCULATION_ERROR";
+    notes.push("Age effect calculation mismatch");
+  }
+  if (!effectivePowerA_ok || !effectivePowerB_ok) {
+    if (verdict === "PASS") verdict = "CALCULATION_ERROR";
+    notes.push("Effective power calculation mismatch");
+  }
+  if (!winner_correct) {
+    if (verdict === "PASS") verdict = "EXPLANATION_MISMATCH";
     notes.push("Winner determination doesn't match power comparison");
-  } else if (has_book_outcome) {
+  }
+  if (has_book_outcome) {
     // If there's a canon note that matches the chronicle, it's an override situation
     if (!arena_agrees && !chronicle_matches_arena) {
       if (!has_canon_note) {
@@ -254,7 +265,11 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
     if (verdict === "PASS") verdict = "EXPLANATION_MISMATCH";
     notes.push("Explanation doesn't quote both ⚡ values");
   }
-  
+  if (!names_winner) {
+    if (verdict === "PASS") verdict = "EXPLANATION_MISMATCH";
+    notes.push("Explanation doesn't name the winner");
+  }
+
   const output = {
     verdict,
     fighterA: {
@@ -337,7 +352,7 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
       quotes_powers,
       accurate
     },
-    overall_confidence: 0.95,
+    overall_confidence: has_book_outcome && verdict === "PASS" ? 0.98 : 0.95,
     flag_for_review: !lore.plausible || verdict !== "PASS"
   };
   

@@ -11,6 +11,8 @@
     "lore": "bun src/tools/lore.ts",
     "test": "bun src/tools/test.ts",
     "balance": "bun src/tools/balance.ts",
+    "verify-duel": "bun scripts/verify-duel.ts",
+    "verify-duel:loop": "bun scripts/verify-duel-cron.sh",
     "watchdog": "bun scripts/duel-watchdog.ts",
     "arena": "bun scripts/arena-duels.ts",
     "arena:sweep": "bun scripts/arena-canon-sweep.ts",
