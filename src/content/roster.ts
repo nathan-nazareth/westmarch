@@ -113,7 +113,7 @@ const ELF_LATE: Row[] = [
   ["Galadriel", "Lady of Light,Artanis,Nerwen,the White Lady", "Elf", "Lothlórien", 75, 97, 82, 83, 86, 8400, "Mightiest and fairest of the Elves remaining in Middle-earth.", [4500, "I"]],
   ["Celeborn", "the Wise", "Elf", "Lothlórien", 80, 86, 83, 78, 86, 8000, "Lord of Lórien; prince of Doriath of old.", [4500, "I"]],
   ["Thranduil", "the Elvenking", "Elf", "Mirkwood", 81, 81, 85, 79, 85, 5500, "King of the Wood-elves; the Hobbit's imprisoner and ally."],
-  ["Legolas", "Greenleaf", "Elf", "the Fellowship", 85, 87, 95, 97, 74, 2000, "Prince of Mirkwood; never misses; walks on snow."],
+  ["Legolas", "Greenleaf", "Elf", "the Fellowship", 85, 87, 95, 97, 74, 2000, "Prince of Mirkwood; never misses; walks on snow; tallied 41 at Helm's Deep."],
   ["Haldir", "of Lórien", "Elf", "Lothlórien", 72, 75, 84, 84, 70, 1500, "Marchwarden of Lórien; guided the Fellowship."],
   ["Elladan", "", "Half-elf", "Rivendell", 78, 84, 86, 86, 80, 2900, "Elrond's twin sons; rode with the Grey Company."],
   ["Elrohir", "", "Half-elf", "Rivendell", 78, 84, 86, 86, 80, 2900, "Elrond's twin sons; orcs learned to fear them."],
