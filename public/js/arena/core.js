@@ -36,3 +36,11 @@ export const hooks = {
 };
 
 export const opponentOf = (side) => state[side === "a" ? "b" : "a"];
+
+/**
+ * The Eldest cannot be weighed. Tom Bombadil stands outside the arena's
+ * arithmetic — the Ring had no power over him in his own land — so his
+ * numbers are shown as "?" wherever the arena would otherwise print them.
+ */
+export const isEldest = (c) => !!c && c.slug === "tom-bombadil";
+export const UNKNOWN = "?";

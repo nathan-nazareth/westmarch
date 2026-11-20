@@ -2540,3 +2540,24 @@ And I stood on the shore when the last white sail flew,
 And watched the straight road open that no ship knew.
 
 *Círdan*
+### Riddle 221
+
+Out of the East I brought my folk, and gave a binding word:
+To stand by the tall one-handed king till the last horn was heard.
+My brother-bands turned traitor then, to plunder and to slay;
+I kept the oath my tongue had sworn, and would not touch their prey.
+For the High King's banner I fell — a one-handed blade avenged my fall,
+And my three sons died shielding him; we faltered not at all.
+
+*Bor the Faithful*
+
+### Riddle 222
+
+Of the gentle folk of round green doors I was a belovèd heir,
+Who took a gold circle from an uncle’s pocket — and it laid me bare.
+A wraith-king’s shard slept near my shoulder, a spider’s sting went true;
+Two aches that never wholly healed, though the years were tried anew.
+At the fiery seam my purpose failed — a wretch, once spared by me,
+Bit off the finger and the curse: the only end that could be.
+
+*Frodo Baggins*
