@@ -303,7 +303,7 @@ const BEASTS: Row[] = [
   ["Gwaihir", "the Windlord", "Eagle", "Misty Mountains", 70, 65, 55, 94, 84, 6000, "Plucked Gandalf off Orthanc, and later off the Mountain's top."],
   ["Landroval", "", "Eagle", "the North", 68, 62, 52, 92, 82, 6500, "Broad-winged elder kin of Gwaihir; dove at the Morannon."],
   ["Meneldor", "the Swift", "Eagle", "the North", 66, 60, 50, 95, 78, 5500, "Swift flier; third eagle at the Black Gate."],
-  ["Thorondor", "the Ancient", "Eagle", "Crissaegrim", 84, 75, 65, 95, 94, 7900, "King of Eagles in the Elder Days; scarred Morgoth's face."],
+  ["Thorondor", "the Ancient", "Eagle", "Crissaegrim", 84, 75, 65, 95, 94, 7900, "King of Eagles in the Elder Days; bore Fingolfin's body to Amon Hen and carved a cairn that Orcs never dared approach; Morgoth's face bore the mark of his clash with the Dark Lord at Thangorodrim."],
   ["Great Warg", "Warg-chieftain of the Misty Mountains", "Warg", "Misty Mountains", 72, 30, 74, 82, 58, 100, "The pack's chieftain; treed the whole company that night."],
   ["Fell Beast", "Fell Beast of the Nazgûl", "Fell beast", "Mordor", 78, 25, 82, 84, 68, 80, "Winged horror; beheaded by a shieldmaiden."],
   ["Roäc", "Roäc son of Carc", "Raven", "Erebor", 20, 60, 15, 80, 70, 150, "Last of the great ravens of Erebor; brought Thorin the news."],
