@@ -18,10 +18,10 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   const opponent = opponentOf(side);
   if (opponent && opponent.slug === c.slug) {
     closeDrop(side);
-    if (setInput) $(`input-${side}`).value = state[side] ? state[side].name : "";
+    if (setInput) { $(`input-${side}`).value = state[side] ? state[side].name : ""; syncClear(side); }
     return;
   }
-  if (setInput) $(`input-${side}`).value = c.name;
+  if (setInput) { $(`input-${side}`).value = c.name; syncClear(side); }
   closeDrop(side);
   if (state[side] && state[side].slug === c.slug) return;
   if (!quiet) clearResult();
@@ -80,6 +80,7 @@ export function closeDrop(side) {
   activeIdx[side] = -1;
   $(`input-${side}`).removeAttribute("aria-activedescendant");
   $(`input-${side}`).setAttribute("aria-expanded", "false");
+  syncClear(side);
 }
 
 function renderOptions(side, list, opponent) {
@@ -96,6 +97,7 @@ function renderOptions(side, list, opponent) {
     drop.appendChild(none);
     $(`input-${side}`).setAttribute("aria-expanded", "false");
     $(`input-${side}`).removeAttribute("aria-activedescendant");
+    syncClear(side);
     return;
   }
   list.forEach((c, i) => {
@@ -126,12 +128,30 @@ function setActive(side, i) {
 }
 
 /* ── Search box wiring (instant, keyboard-navigable) ── */
+function syncClear(side) {
+  const input = $(`input-${side}`);
+  const btn = $(`clear-${side}`);
+  if (!btn) return;
+  const on = !!input.value.trim();
+  btn.hidden = !on;
+  input.parentElement.classList.toggle("has-text", on);
+}
+
 export function wireSearchBoxes() {
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
+    const clearBtn = $(`clear-${side}`);
 
-    input.addEventListener("input", () => {
+    if (clearBtn) clearBtn.addEventListener("click", () => {
+      input.value = "";
+      closeDrop(side);
+      clearSide(side);
+      syncClear(side);
+      input.focus();
+    });
+
+    input.addEventListener("input", () => { syncClear(side);
       const q = input.value.trim();
       if (!q) { closeDrop(side); clearSide(side); return; }
       const opponent = opponentOf(side);
@@ -151,11 +171,12 @@ export function wireSearchBoxes() {
         if (list.length) pick(side, list[Math.max(activeIdx[side], 0)], { setInput: true });
       } else if (e.key === "Escape") {
         closeDrop(side);
-        if (!opts[side].length && input.value) { input.value = ""; clearSide(side); }
+        if (!opts[side].length && input.value) { input.value = ""; clearSide(side); syncClear(side); }
       }
     });
     input.addEventListener("blur", () => {
       setTimeout(() => {
+        syncClear(side);
         closeDrop(side);
         // Tabbing away from a fully-typed name loads it (exact match only).
         const q = normalize(input.value.trim());
@@ -163,7 +184,7 @@ export function wireSearchBoxes() {
           const opponent = opponentOf(side);
           // The warrior already on the other side resolves to nothing — clear
           // the box, so an empty side never looks chosen.
-          if (opponent && normalize(opponent.name) === q) { input.value = ""; return; }
+          if (opponent && normalize(opponent.name) === q) { input.value = ""; syncClear(side); return; }
           const hit = store.searchIndex.find((c) => c.slug !== opponent?.slug && c.tokens.some((t) => t === q));
           if (hit) pick(side, store.bySlug.get(hit.slug), { setInput: true });
         }

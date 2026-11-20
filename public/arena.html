@@ -67,7 +67,8 @@
         <!-- Fighter A -->
         <div class="fighter" id="side-a">
           <div class="searchbox">
-            <input id="input-a" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="First fighter" aria-describedby="drop-a" />
+            <input id="input-a" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="First fighter" aria-controls="drop-a" aria-expanded="false" />
+            <button type="button" class="clear-search" id="clear-a" aria-label="Clear first fighter" hidden>✕</button>
             <div class="dropdown" id="drop-a" role="listbox" aria-label="Matches"></div>
           </div>
           <article class="card" id="card-a" hidden>
@@ -129,7 +130,8 @@
         <!-- Fighter B -->
         <div class="fighter" id="side-b">
           <div class="searchbox">
-            <input id="input-b" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="Second fighter" aria-describedby="drop-b" />
+            <input id="input-b" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="Second fighter" aria-controls="drop-b" aria-expanded="false" />
+            <button type="button" class="clear-search" id="clear-b" aria-label="Clear second fighter" hidden>✕</button>
             <div class="dropdown" id="drop-b" role="listbox" aria-label="Matches"></div>
           </div>
           <article class="card" id="card-b" hidden>
