@@ -2546,3 +2546,16 @@ When the last of the cursed line fell upon my edge,
 I bore him beyond the circles, where no grief can bide.
 
 *Gurthang*
+
+
+### Riddle 221
+I am the Master of the Old Forest, older than the Ring,
+Whose red hat crowns a head that no Shadow's fear can fling.
+I sing by the Hoarwell where the water-meads grow green,
+And Goldberry my queen doth weave her silver sheen.
+The Barrow-men I hush with a word, their curses turned to song,
+And the Ring's dark whisper breaks upon my ear as none.
+I am not in the Muster, nor called by the Nine's decree,
+Yet I hold the land I love, and will not bend to thee.
+
+*Tom Bombadil*
