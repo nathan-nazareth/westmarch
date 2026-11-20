@@ -9,6 +9,7 @@
     "seed:full": "bun src/db/seed.ts && node scripts/gen-manifest.mjs",
     "images": "node scripts/gen-manifest.mjs",
     "lore": "bun src/tools/lore.ts",
+    "lore:verify": "bun src/tools/lore-verify.ts",
     "test": "bun src/tools/test.ts",
     "balance": "bun src/tools/balance.ts",
     "watchdog": "bun scripts/duel-watchdog.ts",
