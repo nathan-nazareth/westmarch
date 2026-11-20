@@ -76,7 +76,9 @@ export async function renderGlossary(presetQuery = "") {
   let kind = "all";
 
   function syncClear() {
-    box.classList.toggle("has-text", !!filterInput.value);
+    const empty = !filterInput.value.trim();
+    clearBtn.hidden = empty;
+    box.classList.toggle("has-text", !empty);
   }
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
