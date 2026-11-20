@@ -2,16 +2,26 @@
 // Exact > prefix > whole word > substring > Levenshtein similarity.
 import { clean, normalize, store } from "./core.js";
 
+// Optimized Levenshtein using single array and early exit
 function lev(a, b) {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
-  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  // Ensure a is the shorter string for less memory
+  if (m > n) return lev(b, a);
+  
+  let prev = new Array(n + 1);
+  for (let i = 0; i <= n; i++) prev[i] = i;
+  
   for (let i = 1; i <= m; i++) {
-    const cur = [i];
+    let cur_i = i;
+    let prev_diag = i - 1;
     for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      const temp = prev[j];
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      cur_i = Math.min(temp + 1, cur_i + 1, prev_diag + cost);
+      prev_diag = temp;
+      prev[j] = cur_i;
     }
-    prev = cur;
   }
   return prev[n];
 }
@@ -20,19 +30,46 @@ function scoreTokens(tokens, qn) {
   const qc = clean(qn);
   if (!qc) return 0;
   let best = 0;
+  
+  // Fast path: check for exact/prefix/substring matches first (no Levenshtein needed)
   for (const t of tokens) {
     const tc = clean(t);
     if (!tc) continue;
-    let s = 0;
-    if (tc === qc) s = 100;
-    else if (tc.startsWith(qc)) s = 85;
-    else if (t.split(/[^a-z0-9]+/).includes(qn)) s = 80;
-    else if (tc.includes(qc)) s = 70;
-    else if (qc.length >= 3) {
-      const sim = 1 - lev(qc, tc) / Math.max(qc.length, tc.length);
-      if (sim >= 0.55) s = Math.round(sim * 60);
+    if (tc === qc) return 100;  // Early exit on exact match
+    if (tc.startsWith(qc)) { best = Math.max(best, 85); continue; }
+    if (tc.includes(qc)) { best = Math.max(best, 70); continue; }
+    // Check whole word match without regex for speed
+    let wordMatch = false;
+    let start = 0;
+    while (start < t.length) {
+      const end = t.indexOf(qc, start);
+      if (end === -1) break;
+      const before = end === 0 || !/[a-z0-9]/.test(t[end - 1]);
+      const after = end + qc.length === t.length || !/[a-z0-9]/.test(t[end + qc.length]);
+      if (before && after) { wordMatch = true; break; }
+      start = end + 1;
     }
-    if (s > best) best = s;
+    if (wordMatch) { best = Math.max(best, 80); continue; }
+  }
+  
+  // Only compute Levenshtein if we didn't find a strong match and query is long enough
+  if (best >= 70 || qc.length < 3) return best;
+  
+  for (const t of tokens) {
+    const tc = clean(t);
+    if (!tc) continue;
+    // Quick length-based filter before expensive Levenshtein
+    const maxLen = Math.max(qc.length, tc.length);
+    const minLen = Math.min(qc.length, tc.length);
+    // If length difference is too great, similarity can't reach 0.55
+    if (maxLen > 0 && minLen / maxLen < 0.55) continue;
+    
+    const dist = lev(qc, tc);
+    const sim = 1 - dist / maxLen;
+    if (sim >= 0.55) {
+      const s = Math.round(sim * 60);
+      if (s > best) best = s;
+    }
   }
   return best;
 }

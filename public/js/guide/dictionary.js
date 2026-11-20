@@ -12,8 +12,19 @@ export async function renderDictionary(presetQuery = "") {
   if (!Array.isArray(data)) return errorPanel("The dictionary");
   const bookWords = data;
 
-  const all = () => [...bookWords, ...dictLocal()]
-    .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+  // Pre-compute normalized words and sort once
+  const buildAll = () => {
+    const combined = [...bookWords, ...dictLocal()];
+    for (const w of combined) {
+      w._normWord = dictNorm(w.word);
+      w._normGloss = dictNorm(w.gloss || "");
+      w._normOrigin = dictNorm(w.origin || "");
+      w._firstLetter = (w._normWord.replace(/[^a-z]/g, "")[0] || "?").toUpperCase();
+    }
+    combined.sort((a, b) => a._normWord.localeCompare(b._normWord, "en", { sensitivity: "base" }));
+    return combined;
+  };
+  let allEntries = buildAll();
 
   setTitle("Dictionary of Middle-earth");
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");
@@ -50,13 +61,13 @@ export async function renderDictionary(presetQuery = "") {
 
   function paint() {
     const q = dictNorm(filterInput.value.trim());
-    const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
+    const entries = allEntries.filter((d) => !q || d._normWord.includes(q) || d._normGloss.includes(q) || d._normOrigin.includes(q));
     countEl.textContent = q
       ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
       : `${entries.length} words in the book`;
     let letter = null, html = "";
     for (const d of entries) {
-      const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
+      const L = d._firstLetter;
       if (L !== letter) { letter = L; html += `<h3 class="dict-letter">${L}</h3>`; }
       const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
       const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
@@ -65,7 +76,18 @@ export async function renderDictionary(presetQuery = "") {
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
   }
-  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+  // Debounced input handler for better performance
+  let paintScheduled = false;
+  filterInput.addEventListener("input", () => {
+    if (!paintScheduled) {
+      paintScheduled = true;
+      requestAnimationFrame(() => {
+        paint();
+        syncClear();
+        paintScheduled = false;
+      });
+    }
+  });
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     paint();
@@ -79,7 +101,7 @@ export async function renderDictionary(presetQuery = "") {
     const note = $("dict-add-note");
     const word = f.word.value.trim(), gloss = f.gloss.value.trim(), origin = f.origin.value.trim();
     if (!word || !gloss) return;
-    if (all().some((d) => dictNorm(d.word) === dictNorm(word))) {
+    if (allEntries.some((d) => d._normWord === dictNorm(word))) {
       note.textContent = `“${word}” is already in the dictionary.`;
       return;
     }
@@ -93,6 +115,8 @@ export async function renderDictionary(presetQuery = "") {
       const body = await r.json().catch(() => null);
       if (r.ok && body && body.word) {
         bookWords.push(body);
+        // Rebuild sorted entries with new word
+        allEntries = buildAll();
         note.textContent = `“${word}” is inked into the book's dictionary.`;
         f.reset();
       } else {
@@ -103,11 +127,13 @@ export async function renderDictionary(presetQuery = "") {
       const local = dictLocal();
       local.push({ word, gloss, origin, books: [], source: "reader" });
       localStorage.setItem(DICT_LS_KEY, JSON.stringify(local));
+      // Rebuild sorted entries with new local word
+      allEntries = buildAll();
       note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
       f.reset();
     }
     paint();
-    toggleClear();
+    syncClear();
   });
 
   paint();
