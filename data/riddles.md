@@ -2599,3 +2599,16 @@ My works endure in silence now, while the West is rent with woe,
 And the Three I forged in secret still guard the Elves below.
 
 *Celebrimbor*
+
+### Riddle 225
+
+In Angband's deeps the Dark Lord bred me vast,
+The greatest wolf that ever drew his blast.
+I bit the hand that held the Silmaril,
+And swallowed light that burns in anger still.
+The holy fire consumed me from within,
+I ravaged Doriath in madness and sin.
+Till Huan met me at the King's own gate,
+We slew each other, sealed by iron fate.
+
+*Carcharoth*
