@@ -1,5 +1,7 @@
 // ─── Seed the roster into SQLite ────────────────────────────────────────────
 import { db, createSchema } from "./index.js";
+import { mkdirSync, copyFileSync } from "node:fs";
+import { join } from "node:path";
 import { ROSTER } from "../content/roster.js";
 import { EXTRA_ALIASES } from "../content/aliases.js";
 import { GUIDE } from "../content/guide/characters.js";
@@ -245,7 +247,26 @@ export async function seedDatabase() {
 }
 
 // `bun run seed` rebuilds the database from scratch.
+//
+//   bun run seed            — reseed db/duels.db in place (non-destructive)
+//   bun run seed --backup  — reseed, then snapshot the sealed db into
+//                            data/backups/duels.db (the backup routine)
+//
+// The backup is a fresh, self-contained copy produced by VACUUM INTO, so it
+// carries no -wal/-shm sidecars and opens read-only on the Worker.
+async function backupDatabase() {
+  const dir = join(import.meta.dir, "..", "..", "data", "backups");
+  mkdirSync(dir, { recursive: true });
+  const dest = join(dir, "duels.db");
+  // VACUUM INTO writes a complete, checkpointed copy of the live database into
+  // a single file — the same guarantee the deploy needs (scripts/prepare-cloudflare.mjs).
+  db.exec("VACUUM INTO ?", dest);
+  const { size } = await Bun.file(dest);
+  console.log(`💾  Backed up db/duels.db → data/backups/duels.db (${size} bytes)`);
+}
+
 if (import.meta.main) {
   await seedDatabase();
+  if (process.argv.includes("--backup")) await backupDatabase();
   console.log("\nDone. Start the server with: bun start");
 }
