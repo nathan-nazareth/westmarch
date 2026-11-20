@@ -102,10 +102,17 @@ export function showVerdict(result) {
 }
 
 /* ── Copy the duel's permalink to the clipboard, with a toast ── */
-export function copyPermalink() {
+export function copyPermalink(btn) {
   const url = `${location.origin}/arena?${new URLSearchParams({ a: state.a?.slug, b: state.b?.slug }).toString()}`;
   const toast = document.getElementById("copy-toast");
   const show = () => {
+    // The button itself says "Copied!" as well as the toast, so a reader
+    // whose toast is missed still gets the confirmation (and the existing
+    // [aria-label="Copied!"] rule paints it green).
+    if (btn) {
+      btn.setAttribute("aria-label", "Copied!");
+      setTimeout(() => btn.removeAttribute("aria-label"), 1800);
+    }
     if (!toast) return;
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 1800);
