@@ -2572,3 +2572,16 @@ Túrin wore me as Gorthol, the dread of the foe,
 Till the Worm's spell passed through me, and laid me low.
 
 *Dragon-helm of Dor-lómin*
+
+
+### Riddle 223
+I was the last of the Seven, a jewel of hoarded gold,
+From the dark pits of Moria, by the Goblin-lords controlled.
+The Azog’s kin seized me in the cold and cruel stone,
+And thrust me upon a corpse, where I lay alone.
+Then Dáin the Ironfoot came with axe and with rage,
+And tore me from the dead upon that bloody stage.
+I rested in Erebor’s deep and secret vault,
+Amidst the dragon’s sleep and the silver’s fault.
+
+*The Ring of Thrór*
