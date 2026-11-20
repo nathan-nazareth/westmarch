@@ -2505,3 +2505,16 @@ In the forest of Doriath I met the fell beast;
 The wolf's own fang found me, and my strength did cease.
 
 *Huan*
+
+### Riddle 218
+
+I was the heir of Hador's house, and dwelt in Dor-lómin;
+My sword was iron-black, and my fate was death within.
+To Doriath's king I came, and to Nargothrond's hall I passed;
+A helm of grey I wore, and the name "Master of Doom" I cast.
+The Worm of the North came up, and I stood in his fire alone;
+I clove his belly, and he spoke with my own voice, and the truth I could not own.
+My love lay dead by the river, and her name was Níniel, and my grief was a stone;
+And I fell on my own blade's edge, and the sword that slew me was mine.
+
+*Túrin Turambar*
