@@ -12,13 +12,14 @@ import { join } from "node:path";
 
 const RIDDLES_PATH = join(import.meta.dir, "..", "..", "data", "riddles.md");
 // MiniMax proxy returns thinking blocks instead of text; fall back to chat completions
-const USE_OPENAI_FALLBACK = process.env.ANTHROPIC_BASE_URL && !process.env.ANTHROPIC_BASE_URL.includes("api.anthropic.com");
+const ANTHROPIC_BASE_URL = process.env.ANTHROPIC_BASE_URL || "";
+const USE_OPENAI_FALLBACK = ANTHROPIC_BASE_URL !== "" && !ANTHROPIC_BASE_URL.includes("api.anthropic.com");
 const API_KEY = process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY;
 const PROVIDER: "openai" | "anthropic" | "google" | null = API_KEY
   ? (USE_OPENAI_FALLBACK ? "openai" : process.env.ANTHROPIC_API_KEY ? "anthropic" : process.env.GEMINI_API_KEY ? "google" : "openai")
   : null;
 const MODEL = process.env.RIDDLE_MODEL || (PROVIDER === "anthropic" ? "claude-sonnet-4-20250514" : (PROVIDER === "openai" ? "MiniMax-M3.1-Flash" : "gpt-4o-mini"));
-const OPENAI_BASE = process.env.OPENAI_BASE_URL || (USE_OPENAI_FALLBACK ? process.env.ANTHROPIC_BASE_URL.replace(/\/anthropic$/, "") : "https://api.openai.com");
+const OPENAI_BASE = process.env.OPENAI_BASE_URL || (USE_OPENAI_FALLBACK ? ANTHROPIC_BASE_URL.replace(/\/anthropic$/, "") : "https://api.openai.com");
 const ANTHROPIC_BASE = process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com";
 
 // ─── Core logic ────────────────────────────────────────────────────────────
