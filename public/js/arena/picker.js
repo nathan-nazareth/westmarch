@@ -103,6 +103,7 @@ function renderOptions(side, list, opponent) {
     div.className = "opt" + (i === 0 ? " active" : "");
     div.id = `opt-${side}-${i}`;
     div.setAttribute("role", "option");
+    div.setAttribute("tabindex", "-1");
     div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
     div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
     div.addEventListener("mouseenter", () => setActive(side, i));
@@ -121,6 +122,7 @@ function setActive(side, i) {
   const el = kids[i];
   if (el) {
     el.scrollIntoView({ block: "nearest" });
+    el.focus();
     $(`input-${side}`).setAttribute("aria-activedescendant", el.id);
   }
 }
