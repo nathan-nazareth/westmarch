@@ -128,7 +128,6 @@ function fallbackCopy(text, show) {
   document.body.removeChild(ta);
   show();
 }
-
 export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
