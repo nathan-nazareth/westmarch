@@ -2480,3 +2480,15 @@ I drove his fangs beneath the gates of stone,
 And fell alone, my horse beside me prone.
 
 *Fingolfin*
+### Riddle 216
+
+I was the herald of the King on high,
+and the mightiest sword in all Arda's making;
+I led the host across the Grinding Ice,
+till Thangorodrim fell and the world was ending.
+The Dark Lord came and did me low obeisance,
+and would not lift a blade against my face;
+but I could not pardon one of my own order,
+and he fled from me in shame to a distant place.
+
+*Eönwë*
