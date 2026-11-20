@@ -2533,3 +2533,16 @@ I was the eldest of living folk in that age,
 And watched at the Shore the last Eldar take the stage.
 
 *Círdan*
+
+### Riddle 220
+
+I was Angainléth, in Nogrod forged of black steel,
+And in Doriath's hidden hall my maker's hand did seal.
+By Beleg the Bold I was drawn from the barrow's cold breath,
+To cleave the shadow of the north and sunder death.
+In the hand of the Hapless I drank the worm's hot blood,
+And spoke with a voice of iron, a doom from out the mud;
+When the last of the cursed line fell upon my edge,
+I bore him beyond the circles, where no grief can bide.
+
+*Gurthang*
