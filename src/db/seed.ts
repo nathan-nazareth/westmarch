@@ -245,7 +245,27 @@ export async function seedDatabase() {
 }
 
 // `bun run seed` rebuilds the database from scratch.
+// `bun run seed --backup` additionally snapshots the sealed db into data/backups/.
 if (import.meta.main) {
+  const backup = process.argv.includes("--backup");
   await seedDatabase();
+  if (backup) {
+    const { copyFileSync, mkdirSync, readdirSync, unlinkSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const dir = join(import.meta.dir, "..", "..", "data", "backups");
+    mkdirSync(dir, { recursive: true });
+    const src = join(import.meta.dir, "..", "..", "db", "duels.db");
+    const dst = join(dir, `duels.db.${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}`);
+    copyFileSync(src, dst);
+    console.log(`💾  Backup written to data/backups/${dst.split("/").pop()}`);
+    // Clean up old backups, keeping only the 1 most recent.
+    const files = readdirSync(dir).filter((f) => f.startsWith("duels.db.")).sort();
+    for (let i = 0; i < files.length - 1; i++) {
+      unlinkSync(join(dir, files[i]));
+    }
+    if (files.length > 1) {
+      console.log(`🧹  Cleaned up ${files.length - 1} old backup(s)`);
+    }
+  }
   console.log("\nDone. Start the server with: bun start");
 }

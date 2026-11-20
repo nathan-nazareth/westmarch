@@ -32,3 +32,6 @@ scripts/tmp-*
 scripts/_tmp-*
 scripts/tmp/
 *.bak
+
+# Data backups - timestamped snapshots in data/backups/ are tracked.
+# Only commit recent backups; cleanup old ones manually if needed.
