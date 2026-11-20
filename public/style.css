@@ -261,7 +261,21 @@ h1 {
 .verdict-margin { margin: 10px 0 0; font-size: .82rem; font-style: italic; color: var(--quiet); }
 .verdict-why { margin: 8px 0 0; font-size: .92rem; color: #e0d5bd; font-style: italic; line-height: 1.5; }
 
-.buttons { display: flex; gap: 10px; justify-content: center; }
+.buttons { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+
+/* Copy-link toast — slides in from the centre, fades away on its own. */
+.copy-toast {
+  position: fixed; left: 50%; bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--gold-bright); color: #1a1206;
+  font: inherit; font-size: .92rem; font-weight: 700;
+  padding: 10px 18px; border-radius: var(--radius-pill);
+  box-shadow: 0 6px 24px rgba(0,0,0,.5);
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 60;
+}
+.copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* ── History ── */
 .history { margin-top: 26px; }
