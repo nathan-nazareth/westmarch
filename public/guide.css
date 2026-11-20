@@ -128,6 +128,20 @@ body {
 }
 .backlink:hover { color: var(--rubric); }
 
+/* ── Breadcrumb trail ── */
+.breadcrumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  margin-bottom: 14px; font-size: .82rem; color: var(--ink-faint);
+}
+.breadcrumb .bc-home, .breadcrumb .bc-hub {
+  color: var(--blue-ink); text-decoration: none;
+}
+.breadcrumb .bc-home:hover, .breadcrumb .bc-hub:hover {
+  color: var(--blue-ink-hover); text-decoration: underline;
+}
+.breadcrumb .bc-sep { color: var(--paper-edge); margin: 0 2px; }
+.breadcrumb .bc-current { color: var(--ink-soft); font-style: italic; }
+
 /* home = contents page */
 .toc h1, .article h1 {
   font-size: 1.55rem; margin: 4px 0 6px; color: var(--ink);
