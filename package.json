@@ -32,7 +32,9 @@
     "deploy": "node scripts/prepare-cloudflare.mjs && npx wrangler deploy",
     "parity": "bun scripts/production-parity.ts",
     "deploy:prod": "bun scripts/production-deploy.ts",
-    "riddle": "bun src/tools/riddle.ts"
+    "riddle": "bun src/tools/riddle.ts",
+    "css:lint": "bun src/tools/css-lint.ts",
+    "css:fix": "bun src/tools/css-fix.ts"
   },
   "engines": {
     "node": "24.x"
