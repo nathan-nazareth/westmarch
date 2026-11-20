@@ -101,16 +101,27 @@ export function showVerdict(result) {
     $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
-/* ── Copy the duel's permalink to the clipboard, with a toast ── */
+/* ── Copy the duel's permalink to the clipboard, with a toast ───────────
+   Every verdict is deterministic and the URL carries the matchup, so a
+   reader can paste the result into a message and anyone who opens the link
+   sees the same fight. The button sits beside "New duel" once a verdict
+   lands. */
 export function copyPermalink() {
   const url = `${location.origin}/arena?${new URLSearchParams({ a: state.a?.slug, b: state.b?.slug }).toString()}`;
-  const toast = document.getElementById("copy-toast");
+  const toast = $("copy-toast");
   const show = () => {
     if (!toast) return;
+    // Setting the text (not just a class) is what makes the live region
+    // announce the copy to a screen reader.
+    toast.textContent = "Link copied";
     toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 1800);
+    clearTimeout(show._t);
+    show._t = setTimeout(() => {
+      toast.classList.remove("show");
+      toast.textContent = "";
+    }, 1800);
   };
-  // The clipboard API needs a gesture; fall back to a hidden textarea.
+  // The clipboard API needs a user gesture; fall back to a hidden textarea.
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(show).catch(() => fallbackCopy(url, show));
   } else fallbackCopy(url, show);
@@ -128,7 +139,6 @@ function fallbackCopy(text, show) {
   document.body.removeChild(ta);
   show();
 }
-
 export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
