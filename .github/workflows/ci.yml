@@ -56,6 +56,12 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      # Advisories in the dependency tree fail the build at high severity or
+      # above. The app itself has one runtime dependency (sql.js), so this is
+      # cheap insurance against a supply-chain regression.
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+
       - name: Seed database
         run: bun run seed
 
