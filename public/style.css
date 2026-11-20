@@ -328,8 +328,6 @@ footer code { color: var(--gold); background: #1d1813; padding: 1px 6px; border-
 .verdict-canon-wrap { margin-top: 12px; padding-top: 10px; border-top: 1px solid #241d16; }
 .verdict-canon { margin: 0; font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.55; }
 .verdict-canon-src { display: block; margin-top: 5px; font-size: .7rem; letter-spacing: .08em; color: #6d6151; }
-.guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
-.guide-link:hover { color: var(--gold-bright); }
 details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
 details.block summary { cursor: pointer; color: var(--quiet); font-size: .85rem; letter-spacing: .04em; user-select: none; }
 details.block summary:hover { color: var(--gold); }
@@ -527,9 +525,6 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
   .name { font-size: 1rem; }
   .meta { font-size: .8rem; }
   .badge { font-size: .7rem; padding: 3px 8px; }
-  .stat-bar { height: 6px; }
-  .stat-label { font-size: .65rem; }
-  .stat-value { font-size: .7rem; }
 
   .vs { 
     order: 3; 
@@ -541,18 +536,12 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
     order: 4; 
     padding-top: 0; 
   }
-  .duel-btn { 
-    width: 100%; 
-    padding: 14px; 
-    font-size: 1rem; 
-  }
 
   .result { 
     padding: 12px; 
     border-radius: var(--radius-lg); 
   }
   .result h2 { font-size: 1.1rem; }
-  .result .explanation { font-size: .9rem; line-height: 1.6; }
 
   .history { margin-top: 16px; }
   .history li { 
@@ -567,9 +556,6 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
     grid-template-columns: 32px 1fr 70px 1fr 32px; 
     gap: 4px; 
   }
-  .tape-num { font-size: .7rem; }
-  .tape-name { font-size: .8rem; }
-  .tape-score { font-size: .7rem; }
 
   .famous { font-size: .7rem; }
   .disclaimer { font-size: .65rem; padding: 0 8px; }
@@ -579,7 +565,6 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
 @media (min-width: 561px) and (max-width: 900px) {
   .page { padding: 20px 16px 40px; }
   .portrait { max-width: min(100%, 420px); }
-  .duel-btn { padding: 14px 24px; }
 }
 
 /* Search dropdown in arena */
