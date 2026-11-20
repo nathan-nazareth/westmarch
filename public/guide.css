@@ -415,8 +415,28 @@ body {
    sits under the controls; entries are one line each, the gloss tucked under. */
 .gloss-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
 .gloss-controls { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+
+/* The clear-search affordance, shared by the glossary and the arena: a small
+   × tucked inside the right end of the filter. It is a real button (not a
+   CSS pseudo) so it is reachable from keyboard and screen readers — type a
+   word, hit Tab, hit Enter to clear. */
+.searchbox { position: relative; }
+.searchbox input { width: 100%; padding: 11px 38px 11px 16px; }
+.searchbox .clear-search {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
+  color: var(--ink-faint); cursor: pointer;
+  background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.searchbox .clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.searchbox .clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.searchbox .clear-search[hidden] { display: none; }
+
 #gloss-filter {
-  width: 100%; padding: 11px 16px;
+  width: 100%; padding: 11px 38px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
@@ -797,7 +817,8 @@ body {
   }
 
   /* Glossary page */
-  #gloss-filter { padding: 12px 14px; font-size: 16px; }
+  #gloss-filter { padding: 12px 44px 12px 14px; font-size: 16px; }
+  .searchbox .clear-search { width: 28px; height: 28px; right: 10px; }
   .gloss-kinds { gap: 6px; }
   .gloss-kind { font-size: .82rem; padding: 6px 11px; }
   .gloss-entry { padding: 10px 0 8px; max-width: none; }
