@@ -88,6 +88,8 @@ export function showVerdict(result) {
 ||||||| f1929f6
   const copyBtn = $("copy-btn");
   if (copyBtn) copyBtn.hidden = false;
+||||||| f1929f6
+  wireCopyLink();
 
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
@@ -217,6 +219,45 @@ function fallback(btn, url) {
   try { ok = document.execCommand("copy"); } catch {}
   document.body.removeChild(ta);
   flash(btn, ok ? "Copied!" : "Copy the URL");
+}
+
+||||||| f1929f6
+/* ── Copy the duel's permalink to the clipboard ──
+   The URL is always in step with the matchup (picker.syncUrl), so the
+   shareable link is just the one the page is already showing. */
+function copyDuelLink(btn) {
+  const url = `${location.origin}/arena${location.search}`;
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = url;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    document.body.removeChild(ta);
+    return ok;
+  };
+  const done = (ok) => {
+    const prev = btn.textContent;
+    btn.textContent = ok ? "Copied!" : "Could not copy";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = prev; btn.classList.remove("copied"); }, 1400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => done(true), () => done(fallback()));
+  } else {
+    done(fallback());
+  }
+}
+
+function wireCopyLink() {
+  const btn = $("copy-link-btn");
+  if (!btn || btn._wired) return;
+  btn._wired = true;
+  btn.addEventListener("click", () => copyDuelLink(btn));
 }
 
 export function clearResult() {
