@@ -364,6 +364,18 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At the Pelennor a swift stroke she dealt, skilled and deadly, and the outstretched neck she clove asunder.",
     src: "l", kind: "winner",
   },
+  // ⚔️ Durin's Bane and the Deathless ⚔️
+  "durins-bane|durin-the-deathless": {
+    winner: "durins-bane",
+    how: "A Balrog of Morgoth flew from Thangorodrim and lay hidden at the foundations of Moria; Durin the Deathless was slain by it.",
+    src: "s", kind: "winner",
+  },
+  // 🏹 The Battle of Fornost 🏹
+  "glorfindel|witch-king-of-angmar": {
+    winner: "glorfindel",
+    how: "At the Battle of Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit.",
+    src: "l", kind: "winner",
+  },
   // 🌊 The Black Water of Moria 🌊
   "watcher-in-the-water|oin": {
     winner: "watcher-in-the-water",
