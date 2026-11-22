@@ -9,13 +9,20 @@
   --bg: #0a0805;
   --panel: #14100a;
   --panel-edge: #2a2216;
+  --ink: #f5ebe0;
+  --ink-soft: #c8b8a0;
+  --ink-faint: #9a8a70;
+||||||| e2331f5
   --ink: #f0e6d2;
   --ink-soft: #b8a890;
   --ink-faint: #8a7a5f;
+  --ink: #f0e6d2;
+  --ink-soft: #d4c4a8;
+  --ink-faint: #b8a890;
   --gold: #c9a227;
   --gold-bright: #e6c75a;
   --blood: #a03325;
-  --moss: #6b8e4b;
+  --moss: #8fbc4f;
   --slate: #4a5a6a;
 }
 
@@ -29,6 +36,10 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 .board-header .subtitle { font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--ink-soft); margin: 0; }
 #timer { color: var(--gold-bright); font-weight: 600; }
 .backlink { display: inline-block; margin-top: var(--space-3); color: var(--ink-faint); text-decoration: none; font-size: .9rem; }
+.backlink:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 
 /* ── Main ── */
 .board-main { display: grid; gap: var(--space-4); }
@@ -42,8 +53,8 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 /* State pills */
 .state { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .6rem; border-radius: var(--radius-pill); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
 .state.working { background: rgba(201,162,39,.15); color: var(--gold-bright); }
-.state.done { background: rgba(107,142,75,.15); color: var(--moss); }
-.state.blocked { background: rgba(160,51,37,.15); color: var(--blood); }
+.state.done { background: rgba(107,142,75,.15); color: #8fbc4f; }
+.state.blocked { background: rgba(160,51,37,.15); color: #d98074; }
 .state.idle { background: rgba(138,122,95,.15); color: var(--ink-soft); }
 .state.stale { outline: 2px dashed var(--blood); }
 
@@ -65,10 +76,10 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 .summary-item { display: flex; align-items: center; gap: .5rem; font-size: 1.1rem; }
 .summary-item .num { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; }
 .summary-item.working .num { color: var(--gold-bright); }
-.summary-item.done .num { color: var(--moss); }
-.summary-item.blocked .num { color: var(--blood); }
+.summary-item.done .num { color: #8fbc4f; }
+.summary-item.blocked .num { color: #d98074; }
 .summary-item.idle .num { color: var(--ink-soft); }
-.summary-item.stale .num { color: var(--blood); }
+.summary-item.stale .num { color: #d98074; }
 .summary-item .label { color: var(--ink-soft); text-transform: uppercase; font-size: .75rem; letter-spacing: .05em; }
 
 /* Timer bar */
@@ -77,9 +88,33 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 /* Empty state */
 .empty { text-align: center; color: var(--ink-faint); padding: var(--space-6); }
 
+/* Footer */
+.board-footer { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--panel-edge); text-align: center; color: var(--ink-faint); font-size: .85rem; }
+
+||||||| 923b40a
+/* Focus styles for interactive elements */
+.session-title:focus-visible,
+.state:focus-visible,
+.check:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+||||||| 883dc17
+/* Footer */
+.board-footer { text-align: center; margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--panel-edge); color: var(--ink-faint); font-size: .85rem; }
+
+||||||| 8f85c97
+/* ── Footer ── */
+.board-footer { text-align: center; margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--panel-edge); color: var(--ink-soft); font-size: .85rem; }
+
 /* Responsive */
 @media (max-width: 700px) {
   .session-head { flex-direction: column; align-items: flex-start; }
   .session-scope { max-width: none; }
   .board-summary { flex-direction: column; }
 }
+
+/* ── Footer ── */
+.board-footer { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--panel-edge); text-align: center; }
+.board-footer .disclaimer { font-size: .8rem; color: var(--ink-faint); }

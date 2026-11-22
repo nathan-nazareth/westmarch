@@ -59,6 +59,8 @@ export interface ApiRequest {
   /** Parsed JSON body for POSTs, else null. */
   body: any;
   headers: Record<string, string | undefined>;
+  /** Accept-Encoding header for compression negotiation. */
+  acceptEncoding?: string | null;
 }
 
 /** What a platform must provide for the shared routes to run. */

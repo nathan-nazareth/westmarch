@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <!-- Westmarch OG Image -->
+  <!-- 1.91:1 ratio (1200x630) for optimal social sharing -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1a2e"/>
+      <stop offset="1" stop-color="#16213e"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  
+  <!-- Background pattern: subtle elvish scrolls -->
+  <g opacity="0.1" fill="white">
+    <path d="M200 300 q100-50 200 0 q100 50 200 0 q100-50 200 0"/>
+    <path d="M150 400 q100-50 200 0 q100 50 200 0 q100-50 200 0"/>
+  </g>
+  
+  <!-- Main text -->
+  <text x="600" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="64" font-weight="bold" fill="white">
+    Westmarch
+  </text>
+  <text x="600" y="380" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#a0a0a0">
+    The Red Book of Westmarch
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="600" y="440" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#808080">
+    A guide to the people and places of Middle-earth
+  </text>
+  
+  <!-- Decorative border -->
+  <rect x="20" y="20" width="1160" height="590" fill="none" stroke="#2a2a4a" stroke-width="1" rx="10" ry="10"/>
+  
+  <!-- Decorative corner accents -->
+  <circle cx="60" cy="60" r="8" fill="#4a4a6a"/>
+  <circle cx="1140" cy="60" r="8" fill="#4a4a6a"/>
+  <circle cx="60" cy="570" r="8" fill="#4a4a6a"/>
+  <circle cx="1140" cy="570" r="8" fill="#4a4a6a"/>
+</svg>

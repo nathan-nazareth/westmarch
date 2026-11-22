@@ -129,9 +129,42 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
     const aFound = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
     const bFound = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
     if (!aFound || !bFound) {
+||||||| 883dc17
+    a = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
+    b = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
+    if (!a || !b) {
+    const foundA = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
+    const foundB = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
+    if (!foundA || !foundB) {
+||||||| 1ff175f
+    a = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
+    b = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
+    if (!a || !b) {
+    const aFound = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
+    const bFound = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
+    if (!aFound || !bFound) {
       console.error(JSON.stringify({ error: "Fighter not found", requestedA: pairA, requestedB: pairB }));
       process.exit(1);
     }
+    if (aFound.slug === bFound.slug) {
+      console.error(JSON.stringify({ error: "Cannot duel a fighter against themselves", fighter: aFound.slug }));
+      process.exit(1);
+    }
+    a = aFound;
+    b = bFound;
+||||||| c06022e
+    a = aFound;
+    b = bFound;
+||||||| c80437b
+    a = aFound;
+    b = bFound;
+||||||| 883dc17
+    a = aFound;
+    b = bFound;
+||||||| 883dc17
+    a = foundA;
+    b = foundB;
+||||||| 1ff175f
     a = aFound;
     b = bFound;
   } else {
@@ -195,9 +228,21 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   const effectivePowerA_ok = powerA === powerA_check;
   const effectivePowerB_ok = powerB === powerB_check;
   
-  // Winner is correct if it matches the power comparison
-  // (the combat engine's resolveFight already implements the tie-breaks correctly)
-  const aWins = powerA > powerB || (powerA === powerB && (rawA * effA) >= (rawB * effB) && a.name < b.name);
+  // Re-derive the winner from the same tie-break chain as resolveFight:
+  //   1. unrounded effective power (rawScore × ageEffect)
+  //   2. rounded power (powerScore)
+  //   3. raw talent
+  //   4. strength
+  //   5. name (alphabetical)
+  // The displayed ⚡ is rounded to a tenth, so two fighters can show the same
+  // ⚡ while their effective powers differ — those are not ties.
+  const ta = rawA * effA;
+  const tb = rawB * effB;
+  let cmp = tb - ta;                       // higher unrounded power wins
+  if (cmp === 0) cmp = powerB - powerA;    // then rounded power
+  if (cmp === 0) cmp = rawB - rawA;        // then raw talent
+  if (cmp === 0) cmp = b.STR - a.STR;      // then muscle
+  const aWins = cmp === 0 ? a.name < b.name : cmp < 0;
   const winner_correct = (aWins && expectedWinner === a.slug) || (!aWins && expectedWinner === b.slug);
   
   const lore = checkLoreConsistency(a, b, expectedWinner === a.slug, powerA, powerB);
@@ -272,53 +317,6 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
 
   const output = {
     verdict,
-    fighterA: {
-      name: a.name,
-      slug: a.slug,
-      species: a.species,
-      faction: a.faction,
-      STR: a.STR,
-      MENT: a.MENT,
-      WEAPON: a.WEAPON,
-      AGI: a.AGI,
-      EXP: a.EXP,
-      age: a.age,
-      maxAge: a.maxAge,
-      vigour: a.vigour,
-      blurb: a.blurb
-    },
-    fighterB: {
-      name: b.name,
-      slug: b.slug,
-      species: b.species,
-      faction: b.faction,
-      STR: b.STR,
-      MENT: b.MENT,
-      WEAPON: b.WEAPON,
-      AGI: b.AGI,
-      EXP: b.EXP,
-      age: b.age,
-      maxAge: b.maxAge,
-      vigour: b.vigour,
-      blurb: b.blurb
-    },
-    combat: {
-      rawPowerA: Math.round(rawA * 100) / 100,
-      rawPowerB: Math.round(rawB * 100) / 100,
-      ageEffectA: Math.round(effA * 1000) / 1000,
-      ageEffectB: Math.round(effB * 1000) / 1000,
-      effectivePowerA: powerA,
-      effectivePowerB: powerB,
-      winner: expectedWinner === a.slug ? a.name : b.name,
-      explanation: expectedExplanation
-    },
-    canonNote: canonNote_?.note ?? null,
-    bookOutcome: bookOutcome_ ? {
-      winner: bookOutcome_.winner,
-      how: bookOutcome_.how,
-      src: bookOutcome_.src,
-      kind: bookOutcome_.kind
-    } : null,
     calculation_check: {
       rawPowerA_ok,
       rawPowerB_ok,
@@ -339,8 +337,7 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
       book_winner,
       arena_agrees,
       kind,
-      note: canonNote_?.note ?? null,
-      chronicle_matches_arena
+      note: canonNote_?.note ?? null
     },
     canon_note_check: {
       has_canon_note,
@@ -357,6 +354,10 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   };
   
   console.log(JSON.stringify(output, null, 2));
+
+  // Exit non-zero so a scheduler (cron / systemd) can alert on failure.
+  // A non-PASS verdict or a flag_for_review means the run needs a scholar's eye.
+  if (verdict !== "PASS" || flag_for_review) process.exit(1);
 }
 
 // Run

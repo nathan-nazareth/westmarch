@@ -1,0 +1,85 @@
+import { spawn } from "node:child_process";
+import { accessSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { WebSocket } from "ws";
+
+const BASE = process.argv[2] || "http://localhost:3000";
+const CHROME = [
+  process.env.CHROME_PATH,
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+  "/snap/bin/chromium",
+].filter(Boolean).find((p) => {
+  try { accessSync(p); return true; } catch { return false; }
+});
+if (!CHROME) { console.error("Chrome not found"); process.exit(1); }
+
+const axeSource = readFileSync("./node_modules/axe-core/axe.min.js", "utf8");
+
+const profile = mkdtempSync(join(tmpdir(), "wm-a11y-"));
+const chrome = spawn(CHROME, [
+  "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+  "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--window-size=1280,1000",
+  "about:blank",
+], { stdio: ["ignore", "pipe", "pipe"] });
+
+const wsUrl = await new Promise((res, rej) => {
+  let buf = "";
+  const t = setTimeout(() => rej(new Error("chrome did not start: " + buf)), 30000);
+  chrome.stderr.on("data", (d) => { buf += d; const m = buf.match(/ws:\/\/[^\s]+/); if (m) { clearTimeout(t); res(m[0]); } });
+});
+chrome.stderr.on("data", () => {});
+
+const ws = new WebSocket(wsUrl);
+await new Promise((r) => (ws.onopen = r));
+let id = 0;
+const pending = new Map();
+ws.onmessage = (m) => {
+  const msg = JSON.parse(m.data);
+  if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
+};
+const send = (method, params = {}, sid) =>
+  new Promise((resolve) => { const n = ++id; pending.set(n, resolve); ws.send(JSON.stringify({ id: n, method, params, ...(sid ? { sessionId: sid } : {}) })); });
+
+const { result: targets } = await send("Target.getTargets");
+const page = targets.targetInfos.find((t) => t.type === "page");
+const { result: att } = await send("Target.attachToTarget", { targetId: page.targetId, flatten: true });
+const sid = att.sessionId;
+await send("Page.enable", {}, sid);
+await send("Runtime.enable", {}, sid);
+
+const ev = async (expr) => {
+  const { result } = await send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true }, sid);
+  return result?.result?.value ?? result?.result?.description ?? null;
+};
+
+const pages = ["/arena"]; // Just start with one page
+
+for (const path of pages) {
+  console.log(`Testing ${path}...`);
+  await send("Page.navigate", { url: BASE + path }, sid);
+  await new Promise((r) => setTimeout(r, 2000));
+  
+  // Inject axe source directly
+  await send("Runtime.evaluate", { expression: axeSource }, sid);
+
+  const axeResult = await ev(`
+    (async () => {
+      if (typeof window.axe === 'undefined') return "AXE_UNDEFINED";
+      try {
+        const res = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
+        return JSON.stringify(res);
+      } catch (e) {
+        return "AXE_ERROR: " + e.message;
+      }
+    })()
+  `);
+  
+  console.log("Result length:", axeResult?.length || 0);
+  console.log("Result preview:", axeResult?.slice(0, 200));
+}
+
+ws.close();
+chrome.kill();
+try { rmSync(profile, { recursive: true, force: true }); } catch {}

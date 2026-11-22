@@ -1,0 +1,25 @@
+#!/bin/bash
+# ─── Combat verification — every 15 minutes ───────────────────────────────────
+# Runs a deterministic duel verification against Tolkien's books.
+# Pure validation — no persistence, no logs — just JSON output on stdout.
+#
+# Installation (Linux/macOS with cron):
+#   */15 * * * * /path/to/westmarch/scripts/combat-verify.cron
+#
+# Usage: bun scripts/verify-combat.ts
+
+set -euo pipefail
+
+PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
+LOG="$PROJECT/data/combat-verify.log"
+
+cd "$PROJECT" || { echo "[$(date -Is)] cannot cd to $PROJECT" >> "$LOG"; exit 1; }
+
+echo "[$(date -Is)] combat verify run start" >> "$LOG"
+OUT=$(bun scripts/verify-combat.ts 2>&1)
+RC=$?
+echo "[$(date -Is)] rc=$RC" >> "$LOG"
+if [ $RC -ne 0 ]; then
+  echo "$OUT" >> "$LOG"
+fi
+exit $RC

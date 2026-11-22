@@ -1,4 +1,4 @@
-// ─── Guide auto-linker (runtime-agnostic) ──────────────────────────────────
+// ── Guide auto-linker (runtime-agnostic) ──────────────────────────────────
 // Every known name in a description becomes a link to its guide page.
 // First occurrence per entity per text, and never a page's own subject.
 //
@@ -62,48 +62,191 @@ const LINK_POISON_NORM = new Set([...LINK_POISON].map(normalizePhrase));
 export const isPoisonedPhrase = (phrase: string): boolean =>
   LINK_POISON_NORM.has(normalizePhrase(phrase));
 
-const escRe = (p: string) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/**
+ * TrieNode for the Trie-based matching algorithm.
+ * Each node has children (by character), and if isEnd is true, it stores
+ * the entity that ends at this node.
+ */
+class TrieNode {
+  children: Map<string, TrieNode> = new Map();
+  entity: Entity | null = null;
+  isEnd: boolean = false;
+}
+
+/**
+ * Build a Trie from entities for efficient matching.
+ * The trie stores the exact escaped phrases that will appear in HTML-escaped text.
+ */
+class EntityTrie {
+  root: TrieNode = new TrieNode();
+  startChars: Set<string> = new Set(); // Cached start characters for fast skipping
+
+  constructor(entities: Entity[]) {
+    for (const e of entities) this.addEntity(e);
+  }
+
+  private addEntity(entity: Entity): void {
+    const originalPhrase = entity.phrase;
+    const escapedPhrase = escapeHtml(originalPhrase);
+    const normalizedPhrase = normalizePhrase(originalPhrase);
+
+    if (normalizedPhrase.length < 3) return;
+    if (LINK_POISON_NORM.has(normalizedPhrase)) return;
+
+    // We need to add all variants that could appear in the escaped text:
+    // 1. The exact escaped phrase (preserves case, apostrophes become ')
+    // 2. Lowercase version of escaped phrase (for case-insensitive matching)
+    // 3. "The X" variant if phrase starts with "The "
+    // 4. Escaped apostrophe variant
+
+    const variants = new Set<string>();
+
+    // Variant 1: exact escaped phrase (what actually appears in text after escaping)
+    variants.add(escapedPhrase);
+
+    // Variant 2: lowercase of escaped phrase (for case-insensitive matching)
+    variants.add(escapedPhrase.toLowerCase());
+
+    // Variant 3: "The X" -> "the X" variant (lowercase "the")
+    if (escapedPhrase.startsWith("The ")) {
+      variants.add("the" + escapedPhrase.slice(3));
+      variants.add("the" + escapedPhrase.slice(3).toLowerCase());
+    }
+
+    // Variant 4: Capitalized first letter variant (for case-insensitive matching
+    // when the alias is stored lowercase but prose capitalizes it)
+    const capitalized = escapedPhrase[0].toUpperCase() + escapedPhrase.slice(1);
+    if (capitalized !== escapedPhrase) {
+      variants.add(capitalized);
+      variants.add(capitalized.toLowerCase());
+    }
+
+    // Variant 4: If original had apostrophe, it's already escaped in variant 1
+    // But we also add the normalized (non-escaped) lowercase version as a fallback
+    // for cases where the text isn't pre-escaped (though it always is in practice)
+    variants.add(normalizedPhrase);
+
+    // Add all variants to the trie
+    for (const variant of variants) {
+      if (variant.length < 3) continue;
+      let node = this.root;
+      for (let i = 0; i < variant.length; i++) {
+        const char = variant[i];
+        if (!node.children.has(char)) {
+          node.children.set(char, new TrieNode());
+          this.startChars.add(char);
+        }
+        node = node.children.get(char)!;
+      }
+      if (!node.isEnd) {
+        node.entity = entity;
+        node.isEnd = true;
+      }
+    }
+  }
+
+  /** Check if a character can be a word start */
+  isStartChar(c: string): boolean {
+    return this.startChars.has(c);
+  }
+}
+
+/**
+ * Cached isWordChar function for word boundary detection.
+ * A word character is ASCII alphanumeric or any non-ASCII Unicode character.
+ * This matches the behavior of [\p{L}\p{N}] but is faster.
+ */
+function isWordChar(c: string): boolean {
+  const code = c.charCodeAt(0);
+  // ASCII letters and digits
+  if (code >= 48 && code <= 57) return true;   // 0-9
+  if (code >= 65 && code <= 90) return true;   // A-Z
+  if (code >= 97 && code <= 122) return true;  // a-z
+  // Non-ASCII (Unicode letters, marks, numbers, etc.)
+  return code > 127;
+}
 
 export function makeLinker(entities: Entity[]): (text: string, selfSlug?: string) => string {
-  // Longest phrases first so "Elrond Half-elven" beats "Elrond".
-  // The map is keyed in lower case and matched case-insensitively: the alias
-  // lists are written in lower case ("balrog", "denethor", "butterbur"), while
-  // the prose writes those names as the books write them ("Balrog",
-  // "Denethor", "Butterbur"). A case-sensitive map left every such name
-  // plain text — a cross-reference that never resolved.
-  const map = new Map<string, Entity>();
-  const register = (phrase: string, e: Entity) => {
-    const p = phrase.trim();
-    if (p.length < 3) return;
-    if (LINK_POISON_NORM.has(normalizePhrase(p))) return;
-    const key = p.toLowerCase();
-    if (!map.has(key)) map.set(key, e);
-    // Text is HTML-escaped before matching, so a phrase with an apostrophe
-    // ("Durin's Bane") can only link via its escaped form ("Durin&#39;s Bane").
-    const escaped = p.replace(/'/g, "&#39;");
-    if (escaped !== p && !map.has(escaped.toLowerCase())) map.set(escaped.toLowerCase(), e);
-    // Prose writes "the Shire", "the Anduin" — places named "The …" need the
-    // lowercase-initial variant too (the lower-case key covers both).
-    if (p.startsWith("The ")) {
-      const lower = "the" + p.slice(3);
-      if (!map.has(lower)) map.set(lower, e);
-    }
-  };
-  for (const e of entities) register(e.phrase, e);
-  const phrases = [...map.keys()].sort((a, b) => b.length - a.length);
-  if (!phrases.length) return (t) => escapeHtml(t);
-  // \p{L}/\p{N} boundaries (with the u flag) keep links whole-word across
-  // accented names like Éowyn as well as plain ASCII.
-  const re = new RegExp("(?<![\\p{L}\\p{N}])(" + phrases.map(escRe).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+  // Build the trie once
+  const trie = new EntityTrie(entities);
 
-  return (text: string, selfSlug?: string) => {
+  return (text: string, selfSlug?: string): string => {
+    if (!trie.startChars.size) return escapeHtml(text);
+
+    const escaped = escapeHtml(text);
     const seen = new Set<string>();
-    return escapeHtml(text).replace(re, (m) => {
-      const e = map.get(m.toLowerCase());
-      if (!e || e.slug === selfSlug || seen.has(e.slug)) return m;
-      seen.add(e.slug);
-      return `<a href="/guide/${e.kind}/${e.slug}">${m}</a>`;
-    });
+    const result: string[] = [];
+    let lastMatchEnd = 0;
+    const len = escaped.length;
+
+    // Scan through the text for matches
+    let i = 0;
+    while (i < len) {
+      const c = escaped[i];
+      if (!trie.isStartChar(c)) {
+        i++;
+        continue;
+      }
+
+      // Try to find the longest match starting at this position
+      let node = trie.root;
+      let matchEnd = -1;
+      let matchedEntity: Entity | null = null;
+
+      for (let j = i; j < len; j++) {
+        const nextChar = escaped[j];
+        if (!node.children.has(nextChar)) break;
+        node = node.children.get(nextChar)!;
+        if (node.isEnd && node.entity) {
+          matchEnd = j;
+          matchedEntity = node.entity;
+        }
+      }
+
+      // Check word boundary after the match
+      if (matchEnd >= 0 && matchedEntity) {
+        const afterMatch = escaped[matchEnd + 1];
+        if (afterMatch !== undefined && isWordChar(afterMatch)) {
+          // Not a word boundary - try to find a shorter match
+          // (the loop above already found the longest, so we just skip)
+        } else {
+          // Check word boundary before the match
+          const beforeMatch = escaped[i - 1];
+          if (beforeMatch !== undefined && isWordChar(beforeMatch)) {
+            // Not a word boundary at start
+          } else {
+            // Valid match - check if overlapping with previous match
+            if (i < lastMatchEnd) {
+              // Overlaps, skip
+            } else {
+              // Check self-exclusion and seen
+              if (matchedEntity.slug !== selfSlug && !seen.has(matchedEntity.slug)) {
+                seen.add(matchedEntity.slug);
+                // Add text before this match
+                if (i > lastMatchEnd) {
+                  result.push(escaped.slice(lastMatchEnd, i));
+                }
+                // Add the link
+                const matchedText = escaped.slice(i, matchEnd + 1);
+                result.push(`<a href="/guide/${matchedEntity.kind}/${matchedEntity.slug}">${matchedText}</a>`);
+                lastMatchEnd = matchEnd + 1;
+                i = matchEnd + 1;
+                continue;
+              }
+            }
+          }
+        }
+      }
+
+      i++;
+    }
+
+    // Add remaining text
+    if (lastMatchEnd < escaped.length) {
+      result.push(escaped.slice(lastMatchEnd));
+    }
+
+    return result.join("");
   };
 }
 

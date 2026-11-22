@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# ─── 15-Minute Arena Duel Validator Cron ────────────────────────────────────
+# Runs every 15 minutes: picks two random fighters from the roster, runs
+# the deterministic combat engine, verifies the outcome against Tolkien's
+# books. Nothing is recorded — pure validation. Alerts on any non-PASS verdict.
+#
+# Installation (Linux/macOS with cron):
+#   */15 * * * * /path/to/scripts/15min-arena-duel-validator.cron
+#
+# Or with systemd timer:
+#   [Unit]
+#   Description=15-min Arena Duel Validator
+#   [Timer]
+#   OnCalendar=*:0/15
+#   [Install]
+#   WantedBy=timers.target
+
+set -uo pipefail
+
+PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
+LOG="$PROJECT/data/15min-validator.log"
+BUN="${BUN:-bun}"
+
+cd "$PROJECT" || { echo "[$(date -Is)] cannot cd to $PROJECT" >> "$LOG"; exit 1; }
+
+# Run the validator
+OUTPUT=$("$BUN" scripts/15min-arena-duel-validator.ts 2>&1)
+RC=$?
+
+# Extract the verdict from JSON output
+VERDICT=$(echo "$OUTPUT" | sed -n 's/.*"verdict"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+FLAG_REVIEW=$(echo "$OUTPUT" | sed -n 's/.*"flag_for_review"[[:space:]]*:[[:space:]]*\([^,}]*\).*/\1/p' | head -1)
+
+TIMESTAMP=$(date -Is)
+
+if [ "$VERDICT" = "PASS" ] && [ "$FLAG_REVIEW" = "false" ]; then
+  echo "[$TIMESTAMP] PASS" >> "$LOG"
+else
+  # Log full output for review
+  echo "[$TIMESTAMP] $VERDICT (flag_for_review=$FLAG_REVIEW)" >> "$LOG"
+  echo "$OUTPUT" >> "$LOG"
+  # Could add alerting here: email, webhook, etc.
+  # Example: curl -X POST "webhook" -d "{\"text\":\"Arena validator: $VERDICT\"}"
+fi
+
+exit $RC

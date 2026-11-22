@@ -1,4 +1,11 @@
 // ─── Fuzzy search scoring (runtime-agnostic: Bun & Node) ───────────────────
+
+/** Cut a query to the length the scorer is willing to work on. */
+export function clampQuery(q: string): string {
+  const QUERY_MAX = 80;
+  return q.length > QUERY_MAX ? q.slice(0, QUERY_MAX) : q;
+}
+
 export function lev(a: string, b: string): number {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;

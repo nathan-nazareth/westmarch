@@ -9,6 +9,10 @@ db/*.db-wal
 public/images/
 public/data/
 
+# The committed backup artifact — the arena chronicle snapshot, tracked on
+# purpose so the Worker's bundled db/duels.db has a recoverable prior state.
+!data/backups/duels.db
+
 # Watchdog/log output
 data/watchdog-run.*
 
@@ -32,3 +36,6 @@ scripts/tmp-*
 scripts/_tmp-*
 scripts/tmp/
 *.bak
+
+# Data backups - timestamped snapshots in data/backups/ are tracked.
+# Only commit recent backups; cleanup old ones manually if needed.

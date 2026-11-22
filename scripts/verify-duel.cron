@@ -1,0 +1,24 @@
+#!/bin/bash
+# ─── Duel lore verifier — every 15 minutes ──────────────────────────────────
+# Picks two random fighters, runs the deterministic combat engine, and checks
+# the outcome against Tolkien's books. Nothing is written — pure validation,
+# one JSON verdict on stdout.
+#
+# Installation (Linux/macOS with cron):
+#   */15 * * * * /path/to/westmarch/scripts/verify-duel.cron
+#
+# Logs: data/verify-duel.log  (one JSON line per run; failures are kept so the
+#       next run can pick up the same count rather than skipping a number).
+
+set -uo pipefail
+
+PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
+LOG="$PROJECT/data/verify-duel.log"
+
+cd "$PROJECT" || { echo "[$(date -Is)] cannot cd to $PROJECT" >> "$LOG"; exit 1; }
+
+echo "[$(date -Is)] verify-duel run start" >> "$LOG"
+OUT=$(bun scripts/verify-duel.ts 2>&1)
+RC=$?
+echo "[$(date -Is)] rc=$RC $OUT" >> "$LOG"
+exit $RC

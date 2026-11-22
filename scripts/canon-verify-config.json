@@ -1,0 +1,17 @@
+{
+  "contentFiles": [
+    "src/content/guide/dictionary.ts",
+    "src/content/book-outcomes.ts",
+    "src/content/canon-duels.ts",
+    "src/content/lore-checks.ts"
+  ],
+  "validBookRefs": ["h", "l", "s"],
+  "validOrigins": ["Quenya", "Sindarin", "Westron", "Khuzdul", "Rohirric", "Adûnaic", "Old English", ""],
+  "bookNames": {
+    "h": "The Hobbit",
+    "l": "The Lord of the Rings",
+    "s": "The Silmarillion"
+  },
+  "passLog": "logs/canon-audit-PASS.log",
+  "reportFile": "logs/canon-audit-report.json"
+}
