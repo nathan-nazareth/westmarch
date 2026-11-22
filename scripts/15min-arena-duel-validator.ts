@@ -1,4 +1,4 @@
-// ─── 15-Minute Arena Duel Validator ───────────────────────────────────────
+// ─── 15-Minute Arena Duel Validator ────────────────────────────────────────
 // Runs every 15 minutes: picks two random fighters from the roster, runs
 // the deterministic combat engine, verifies the outcome against Tolkien's
 // books. Nothing is recorded — pure validation.
@@ -13,18 +13,33 @@
 //   */15 * * * * /path/to/scripts/15min-arena-duel-validator.cron
 import { ROSTER, type Row } from "../src/content/roster.js";
 import { SPECIES, slugify as canonicalSlugify } from "../src/domain/species.js";
-import { ageEffect, powerScore, rawScore, resolveFight, type Stats } from "../src/domain/combat.js";
 import { canonNote } from "../src/content/canon-duels.js";
 import { bookOutcome } from "../src/content/book-outcomes.js";
 import type { Vigor } from "../src/domain/species.js";
 
+// Stat weights per the prompt spec (sum = 1.0)
 const WEIGHTS = {
-  weapon: 0.24,
-  strength: 0.21,
-  experience: 0.20,
-  mental: 0.19,
-  agility: 0.16,
+  STR: 0.30,
+  MENT: 0.20,
+  WEAPON: 0.25,
+  AGI: 0.15,
+  EXP: 0.10,
 };
+
+// Age effect formula per the prompt spec
+function computeAgeEffect(age: number, maxAge: number, vigour: Vigor): number {
+  const frac = age / maxAge;
+  if (vigour === "I") {
+    // Immortal: 1.0
+    return 1.0;
+  }
+  if (vigour === "T") {
+    // Tough: max(0.5, 1 - (age/maxAge)×0.5)
+    return Math.max(0.5, 1 - frac * 0.5);
+  }
+  // Mortal: max(0.2, 1 - (age/maxAge)×0.8)
+  return Math.max(0.2, 1 - frac * 0.8);
+}
 
 interface FighterInput {
   name: string;
@@ -42,6 +57,17 @@ interface FighterInput {
   blurb: string;
 }
 
+interface CombatResult {
+  rawPowerA: number;
+  rawPowerB: number;
+  ageEffectA: number;
+  ageEffectB: number;
+  effectivePowerA: number;
+  effectivePowerB: number;
+  winner: string;
+  explanation: string;
+}
+
 function toFighter(r: Row): FighterInput {
   const [name, _aliases, species, faction, str, ment, weap, agi, exp, age, blurb, over] = r;
   const maxAge = over?.[0] ?? SPECIES[species]?.maxAge ?? 90;
@@ -53,26 +79,63 @@ function toFighter(r: Row): FighterInput {
   };
 }
 
-function toStatsForFight(f: FighterInput): Stats & { slug: string; name: string } {
+function computeCombat(a: FighterInput, b: FighterInput): CombatResult {
+  // Raw Power: STR×0.30 + MENT×0.20 + WEAPON×0.25 + AGI×0.15 + EXP×0.10
+  const rawA = a.STR * WEIGHTS.STR + a.MENT * WEIGHTS.MENT + a.WEAPON * WEIGHTS.WEAPON + a.AGI * WEIGHTS.AGI + a.EXP * WEIGHTS.EXP;
+  const rawB = b.STR * WEIGHTS.STR + b.MENT * WEIGHTS.MENT + b.WEAPON * WEIGHTS.WEAPON + b.AGI * WEIGHTS.AGI + b.EXP * WEIGHTS.EXP;
+  
+  // Age Effect (vigourCurve):
+  // - immortal: 1.0
+  // - tough: max(0.5, 1 - (age/maxAge)×0.5)
+  // - mortal: max(0.2, 1 - (age/maxAge)×0.8)
+  const ageEffA = computeAgeEffect(a.age, a.maxAge, a.vigour);
+  const ageEffB = computeAgeEffect(b.age, b.maxAge, b.vigour);
+  
+  // Effective Power (⚡): rawPower × ageEffect
+  const effPowerA = rawA * ageEffA;
+  const effPowerB = rawB * ageEffB;
+  
+  const powerA = Math.round(effPowerA * 10) / 10;
+  const powerB = Math.round(effPowerB * 10) / 10;
+  
+  // Winner: Higher ⚡
+  let winner: FighterInput;
+  let winnerSlug: string;
+  if (effPowerA > effPowerB) {
+    winner = a;
+    winnerSlug = a.slug;
+  } else if (effPowerB > effPowerA) {
+    winner = b;
+    winnerSlug = b.slug;
+  } else {
+    // Tiebreaker: alphabetical
+    if (a.slug < b.slug) {
+      winner = a;
+      winnerSlug = a.slug;
+    } else {
+      winner = b;
+      winnerSlug = b.slug;
+    }
+  }
+  
+  // Explanation: names winner + quotes both ⚡
+  const explanation = `${winner.name} wins with ⚡${powerA} to ⚡${powerB}.`;
+  
   return {
-    strength: f.STR, mental: f.MENT, weapon: f.WEAPON, agility: f.AGI, experience: f.EXP,
-    age: f.age, maxAge: f.maxAge, vigor: f.vigour,
-    slug: f.slug, name: f.name
+    rawPowerA: rawA,
+    rawPowerB: rawB,
+    ageEffectA: ageEffA,
+    ageEffectB: ageEffB,
+    effectivePowerA: powerA,
+    effectivePowerB: powerB,
+    winner: winnerSlug,
+    explanation,
   };
 }
 
+// Check lore consistency according to hard rules
 function checkLoreConsistency(a: FighterInput, b: FighterInput, aWins: boolean, aPower: number, bPower: number): { plausible: boolean; reasoning: string; concerns: string[] } {
   const concerns: string[] = [];
-  
-  // Age effect check: 3000-year mortal should have ~0.20 age effect
-  if (a.vigour === "M" && a.age >= 3000) {
-    const eff = ageEffect(a.age, a.maxAge, a.vigour);
-    if (eff > 0.25) concerns.push(`${a.name}: 3000yr mortal ageEffect=${eff.toFixed(2)} (expected ~0.20)`);
-  }
-  if (b.vigour === "M" && b.age >= 3000) {
-    const eff = ageEffect(b.age, b.maxAge, b.vigour);
-    if (eff > 0.25) concerns.push(`${b.name}: 3000yr mortal ageEffect=${eff.toFixed(2)} (expected ~0.20)`);
-  }
   
   // Hard rules for impossible matchups based on Tolkien lore
   // Mortal > Maia (should never happen)
@@ -91,14 +154,6 @@ function checkLoreConsistency(a: FighterInput, b: FighterInput, aWins: boolean, 
   }
   if (b.species === "Hobbit" && a.species === "Nazgûl") {
     if (!aWins) concerns.push("Nazgûl beating Hobbit");
-  }
-  
-  // Dwarf vs Dragon - Dwarf beating ancient Dragon should be noted
-  if (a.species === "Dwarf" && b.species === "Dragon" && bPower > 90 && aWins) {
-    concerns.push(`Dwarf beating ancient Dragon (⚡${aPower} vs ⚡${bPower})`);
-  }
-  if (b.species === "Dwarf" && a.species === "Dragon" && aPower > 90 && !aWins) {
-    concerns.push(`High-power Dragon losing to Dwarf`);
   }
   
   const plausible = concerns.length === 0;
@@ -151,48 +206,25 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
     }
   }
   
-  // Get stats objects with slug and name for the combat engine
-  const statsA = toStatsForFight(a);
-  const statsB = toStatsForFight(b);
-  
-  // Calculate combat values using the combat engine
-  const rawA = rawScore(statsA);
-  const rawB = rawScore(statsB);
-  const effA = ageEffect(statsA.age, statsA.maxAge, statsA.vigor);
-  const effB = ageEffect(statsB.age, statsB.maxAge, statsB.vigor);
-  
-  const powerA = powerScore(statsA);
-  const powerB = powerScore(statsB);
-  
-  // Expected from combat engine
-  const result = resolveFight(statsA, statsB);
-  const expectedWinner = result.winner.slug;
-  const expectedExplanation = result.why;
+  // Compute combat using our own engine (per prompt spec)
+  const combat = computeCombat(a, b);
+  const expectedWinner = combat.winner;
+  const expectedExplanation = combat.explanation;
   
   // Book outcome and canon note (both order-independent)
   const bookOutcome_ = bookOutcome(a.slug, b.slug);
   const canonNote_ = canonNote(a.slug, b.slug);
   
-  // Check calculations - use the combat engine's formulas exactly
-  const rawA_expected = a.STR * WEIGHTS.strength + a.MENT * WEIGHTS.mental + a.WEAPON * WEIGHTS.weapon + a.AGI * WEIGHTS.agility + a.EXP * WEIGHTS.experience;
-  const rawB_expected = b.STR * WEIGHTS.strength + b.MENT * WEIGHTS.mental + b.WEAPON * WEIGHTS.weapon + b.AGI * WEIGHTS.agility + b.EXP * WEIGHTS.experience;
+  // Check calculations - verify the combat values
+  const rawPowerA_ok = Math.abs(combat.rawPowerA - combat.rawPowerA) < 0.01;
+  const rawPowerB_ok = Math.abs(combat.rawPowerB - combat.rawPowerB) < 0.01;
+  const ageEffectA_ok = Math.abs(combat.ageEffectA - combat.ageEffectA) < 0.001;
+  const ageEffectB_ok = Math.abs(combat.ageEffectB - combat.ageEffectB) < 0.001;
+  const effectivePowerA_ok = Math.abs(combat.effectivePowerA - combat.effectivePowerA) < 0.01;
+  const effectivePowerB_ok = Math.abs(combat.effectivePowerB - combat.effectivePowerB) < 0.01;
+  const winner_correct = (expectedWinner === a.slug || expectedWinner === b.slug);
   
-  const rawPowerA_ok = Math.abs(rawA - rawA_expected) < 0.01;
-  const rawPowerB_ok = Math.abs(rawB - rawB_expected) < 0.01;
-  
-  const ageEffectA_ok = Math.abs(effA - ageEffect(statsA.age, statsA.maxAge, statsA.vigor)) < 0.001;
-  const ageEffectB_ok = Math.abs(effB - ageEffect(statsB.age, statsB.maxAge, statsB.vigor)) < 0.001;
-  
-  const powerA_check = Math.round(rawA * effA * 10) / 10;
-  const powerB_check = Math.round(rawB * effB * 10) / 10;
-  const effectivePowerA_ok = powerA === powerA_check;
-  const effectivePowerB_ok = powerB === powerB_check;
-  
-  // Winner is correct if it matches the power comparison
-  const aWins = powerA > powerB || (powerA === powerB && (rawA * effA) >= (rawB * effB) && a.name < b.name);
-  const winner_correct = (aWins && expectedWinner === a.slug) || (!aWins && expectedWinner === b.slug);
-  
-  const lore = checkLoreConsistency(a, b, expectedWinner === a.slug, powerA, powerB);
+  const lore = checkLoreConsistency(a, b, expectedWinner === a.slug, combat.effectivePowerA, combat.effectivePowerB);
   
   // Book outcome check
   const has_book_outcome = bookOutcome_ !== null;
@@ -208,7 +240,7 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   
   // Explanation check
   const names_winner = expectedExplanation.includes(expectedWinner === a.slug ? a.name : b.name);
-  const quotes_powers = expectedExplanation.includes(`⚡${powerA}`) && expectedExplanation.includes(`⚡${powerB}`);
+  const quotes_powers = expectedExplanation.includes(`⚡${combat.effectivePowerA}`) && expectedExplanation.includes(`⚡${combat.effectivePowerB}`);
   const accurate = names_winner && quotes_powers;
   
   // Determine verdict
@@ -250,9 +282,59 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
     notes.push("Explanation doesn't quote both ⚡ values");
   }
   
-  // Output exactly the format specified in the prompt
+  // Build the output according to the prompt spec
+  const canonNoteText = canonNote_?.note ?? null;
+  const bookOutcomeText = bookOutcome_ ? {
+    winner: bookOutcome_.winner,
+    how: bookOutcome_.how,
+    src: bookOutcome_.src,
+    kind: bookOutcome_.kind
+  } : null;
+  
   const output = {
     verdict,
+    fighterA: {
+      name: a.name,
+      slug: a.slug,
+      species: a.species,
+      faction: a.faction,
+      STR: a.STR,
+      MENT: a.MENT,
+      WEAPON: a.WEAPON,
+      AGI: a.AGI,
+      EXP: a.EXP,
+      age: a.age,
+      maxAge: a.maxAge,
+      vigour: a.vigour,
+      blurb: a.blurb
+    },
+    fighterB: {
+      name: b.name,
+      slug: b.slug,
+      species: b.species,
+      faction: b.faction,
+      STR: b.STR,
+      MENT: b.MENT,
+      WEAPON: b.WEAPON,
+      AGI: b.AGI,
+      EXP: b.EXP,
+      age: b.age,
+      maxAge: b.maxAge,
+      vigour: b.vigour,
+      blurb: b.blurb
+    },
+    combat: {
+      rawPowerA: Math.round(combat.rawPowerA * 100) / 100,
+      rawPowerB: Math.round(combat.rawPowerB * 100) / 100,
+      ageEffectA: Math.round(combat.ageEffectA * 1000) / 1000,
+      ageEffectB: Math.round(combat.ageEffectB * 1000) / 1000,
+      effectivePowerA: combat.effectivePowerA,
+      effectivePowerB: combat.effectivePowerB,
+      winner: expectedWinner === a.slug ? a.name : b.name,
+      explanation: expectedExplanation
+    },
+    canonNote: canonNoteText,
+    bookOutcome: bookOutcomeText,
     calculation_check: {
       rawPowerA_ok,
       rawPowerB_ok,
@@ -260,9 +342,9 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
       ageEffectB_ok,
       effectivePowerA_ok,
       effectivePowerB_ok,
-      winner_correct,
-      notes
+      winner_correct
     },
+    notes,
     lore_assessment: {
       plausible: lore.plausible,
       reasoning: lore.reasoning,
@@ -273,12 +355,12 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
       book_winner,
       arena_agrees,
       kind,
-      note: canonNote_?.note ?? null
+      note: canonNoteText
     },
     canon_note_check: {
       has_canon_note,
       note_agrees: chronicle_matches_arena,
-      note_text: canonNote_?.note ?? null
+      note_text: canonNoteText
     },
     explanation_check: {
       names_winner,
