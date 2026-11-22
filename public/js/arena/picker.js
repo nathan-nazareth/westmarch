@@ -144,14 +144,35 @@ export function wireSearchBoxes() {
 
     input.addEventListener("keydown", (e) => {
       const list = opts[side];
-      if (e.key === "ArrowDown" && list.length) { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
-      else if (e.key === "ArrowUp" && list.length) { e.preventDefault(); setActive(side, Math.max(activeIdx[side] - 1, 0)); }
+      if (e.key === "ArrowDown" && list.length) {
+        e.preventDefault();
+        setActive(side, Math.min(activeIdx[side] + 1, list.length - 1));
+      }
+      else if (e.key === "ArrowUp" && list.length) {
+        e.preventDefault();
+        setActive(side, Math.max(activeIdx[side] - 1, 0));
+      }
       else if (e.key === "Enter") {
         e.preventDefault();
         if (list.length) pick(side, list[Math.max(activeIdx[side], 0)], { setInput: true });
-      } else if (e.key === "Escape") {
+      }
+      else if (e.key === "Escape") {
         closeDrop(side);
-        if (!opts[side].length && input.value) { input.value = ""; clearSide(side); }
+        if (!opts[side].length && input.value) {
+          input.value = "";
+          clearSide(side);
+        }
+      }
+      else if (e.key.length === 1) {
+        // Handle typing to filter results
+        setTimeout(() => {
+          const q = input.value.trim();
+          if (!q) { closeDrop(side); clearSide(side); return; }
+          const opponent = opponentOf(side);
+          const list = searchRoster(q, opponent?.slug);
+          const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
+          renderOptions(side, list, onlyTheOpponent ? opponent : null);
+        }, 0);
       }
     });
     input.addEventListener("blur", () => {
