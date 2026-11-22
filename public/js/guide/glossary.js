@@ -2,7 +2,7 @@
 // The whole of Middle-earth in one index: every person (with their other
 // names), every place, every word the books invented, every article.
 // Filter by kind, or type to narrow it — the same search the header box uses.
-import { $, content, esc, setTitle, getJson, failed, errorPanel, saveHub, dictLocal, dictNorm } from "./core.js";
+import { $, content, esc, setTitle, getJson, failed, errorPanel, saveHub, dictLocal, dictNorm, debounce } from "./core.js";
 
 const GLOSS_KINDS = [
   { key: "all", label: "Everything", match: () => true },
@@ -245,6 +245,10 @@ export async function renderGlossary(presetQuery = "") {
 ||||||| c6c48c4
   filterInput.addEventListener("input", () => { paint(); syncClear(); });
   filterInput.addEventListener("input", () => { schedulePaint(); syncClear(); });
+||||||| 883dc17
+  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+  const debouncedPaint = debounce(paint, 120);
+  filterInput.addEventListener("input", () => { debouncedPaint(); syncClear(); });
 
   // Debounce input for performance
   let paintTimeout = 0;

@@ -31,24 +31,44 @@ function lev(a, b) {
   let prev = Array.from({ length: n + 1 }, (_, i) => i);
   const { prev, cur } = getLevArrays(Math.max(m, n));
   for (let i = 0; i <= n; i++) prev[i] = i;
+||||||| 883dc17
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  // Two rolling rows — the full matrix allocates a new array per row, which
+  // matters when the arena scores hundreds of fighters per keystroke.
+  let prev = new Int16Array(n + 1);
+  let cur = new Int16Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
   for (let i = 1; i <= m; i++) {
     cur[0] = i;
     const ai = a[i - 1];
 ||||||| 8f85c97
     const cur = [i];
     cur[0] = i;
+||||||| 883dc17
+    const cur = [i];
+    cur[0] = i;
+    const ai = a.charCodeAt(i - 1);
     for (let j = 1; j <= n; j++) {
       cur[j] = Math.min(
         prev[j] + 1,
         cur[j - 1] + 1,
         prev[j - 1] + (ai === b[j - 1] ? 0 : 1)
       );
+||||||| 883dc17
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      const diag = prev[j - 1] + (ai === b.charCodeAt(j - 1) ? 0 : 1);
+      const down = prev[j] + 1;
+      const left = cur[j - 1] + 1;
+      cur[j] = diag < down ? (diag < left ? diag : left) : (down < left ? down : left);
     }
     // Swap arrays by reference
     for (let j = 0; j <= n; j++) prev[j] = cur[j];
 ||||||| 8f85c97
     prev = cur;
     for (let j = 0; j <= n; j++) prev[j] = cur[j];
+||||||| 883dc17
+    prev = cur;
+    [prev, cur] = [cur, prev];
   }
   return prev[n];
 }

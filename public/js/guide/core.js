@@ -174,3 +174,19 @@ export function breadcrumb(currentTitle) {
 export const DICT_LS_KEY = "redbook-dictionary-additions";
 export const dictNorm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 export const dictLocal = () => { try { return JSON.parse(localStorage.getItem(DICT_LS_KEY) || "[]"); } catch { return []; } };
+||||||| 883dc17
+export const dictLocal = () => { try { return JSON.parse(localStorage.getItem(DICT_LS_KEY) || "[]"); } catch { return []; } };
+export const dictLocal = () => { try { return JSON.parse(localStorage.getItem(DICT_LS_KEY) || "[]"); } catch { return []; } };
+
+// ── Debounce ──────────────────────────────────────────────────────────────
+// A shared helper so every "type to filter" surface settles down between
+// keystrokes instead of rebuilding its list on every input event. The
+// dictionary and glossary hold hundreds of entries; without this, every
+// letter repaints the whole page.
+let _debTimer = null;
+export function debounce(fn, ms = 120) {
+  return (...args) => {
+    clearTimeout(_debTimer);
+    _debTimer = setTimeout(() => fn(...args), ms);
+  };
+}

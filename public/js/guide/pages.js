@@ -23,7 +23,7 @@ export async function renderCharacter(slug) {
   }).join("");
 
   // Book-settled duels this character is in
-  let bookDuelsHtml = "";
+  let bookDuelsHtml = [];
   if (d.bookDuels && d.bookDuels.length) {
     const chips = await Promise.all((d.bookDuels || []).map(async (bd) => {
       const isWinner = bd.winner === d.slug;
@@ -35,7 +35,7 @@ export async function renderCharacter(slug) {
         <span class="book-duel-src">${esc(bd.src.toUpperCase())}</span>
       </a>`;
     }));
-    bookDuelsHtml = chips.join("");
+    bookDuelsHtml = chips;
   }
 
   content().innerHTML = `
