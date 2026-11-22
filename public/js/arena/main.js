@@ -14,7 +14,7 @@
      main.js     — wiring and start-up
 */
 import { $, hooks, state, store } from "./core.js";
-import { clearResult, resolveMatchup } from "./fight.js";
+import { clearResult, copyPermalink, resolveMatchup } from "./fight.js";
 import { pick, wireSearchBoxes } from "./picker.js";
 import { boot } from "./roster.js";
 import { updateCenter } from "./tape.js";
@@ -22,6 +22,7 @@ import { updateCenter } from "./tape.js";
 /* ── Tools ── */
 $("fight-btn").addEventListener("click", resolveMatchup);
 $("new-btn").addEventListener("click", reset);
+$("copy-btn").addEventListener("click", copyPermalink);
 $("random-btn").addEventListener("click", () => {
   if (!store.roster || store.roster.characters.length < 2) return;
   clearResult();
