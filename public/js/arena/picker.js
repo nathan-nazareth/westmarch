@@ -153,6 +153,18 @@ export function wireSearchBoxes() {
         closeDrop(side);
         if (!opts[side].length && input.value) { input.value = ""; clearSide(side); }
       }
+      // Add keyboard navigation for typing
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+        const char = e.key.toLowerCase();
+        const currentIndex = activeIdx[side] === -1 ? 0 : activeIdx[side];
+        for (let i = currentIndex + 1; i < list.length; i++) {
+          if (list[i].name.toLowerCase().startsWith(char)) {
+            e.preventDefault();
+            setActive(side, i);
+            break;
+          }
+        }
+      }
     });
     input.addEventListener("blur", () => {
       setTimeout(() => {
