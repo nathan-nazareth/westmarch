@@ -16,8 +16,10 @@
   <div class="book-page">
     <header class="guide-header">
       <a class="brand" href="/guide">Westmarch</a>
-      <form id="search-form" class="guide-search">
-        <input id="search-input" type="text" placeholder="Search Middle-earth dictionary…" autocomplete="off" spellcheck="false" />
+      <form id="search-form" class="guide-search" role="search">
+        <label for="search-input" class="visually-hidden">Search the Red Book</label>
+        <input id="search-input" type="search" placeholder="Search Middle-earth dictionary…" autocomplete="off" spellcheck="false" aria-label="Search the Red Book" />
+        <button type="submit" class="search-submit visually-hidden">Search</button>
         <div id="search-drop"></div>
       </form>
       <div class="spacer"></div>
