@@ -2612,3 +2612,14 @@ For Beren's sake I gave my life, and Mandos' judgement could not bind,
 In Valinor reborn I walk, with Finarfin's house once more aligned.
 
 *Finrod Felagund*
+
+### Riddle 226
+
+First of the fire-drakes, the Father of Dragons' brood,
+From Angband's deeps I issued, with eyes that bowed the wood.
+Nargothrond's proud halls I sacked, its bridge my resting-place,
+And Orodreth's crown I trampled in my greed and pride's embrace.
+At Cabed-en-Aras I met my doom — a black blade 'twixt the eyes,
+Túrin's hand, the Hapless son, who learned my riddling lies.
+
+*Glaurung*
