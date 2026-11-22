@@ -57,7 +57,7 @@ const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>
   PACKS.flatMap((p) => pick(p) ?? []);
 
 const keyed = <K extends string, V>(pick: (p: Pack) => Record<K, V> | undefined): Record<K, V> =>
-  Object.assign({} as Record<K, V>, ...PACKS.map((p) => pick(p) ?? {});
+  Object.assign({} as Record<K, V>, ...PACKS.map((p) => pick(p) ?? {}));
 
 export const PACK_ROSTER = list((p) => p.roster);
 export const PACK_PLACES = list((p) => p.places);

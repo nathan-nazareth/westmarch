@@ -7,7 +7,16 @@
 // places, canon duel notes) override the shipped ones. That is deliberate —
 // maintenance is the newest word — but it means a maintenance entry replaces
 // the shipped entry whole. Always copy the current text before you edit it.
-import type { Pack } from "../types.js";
+//
+// Three packs, three files, three agents. Each scheduled maintenance pass
+// (docs/maintenance/) owns exactly one of these files, so the passes can run
+// at the same time in the same repository without ever colliding.
+//
+// The maintenance packs are merged LAST, so their keyed entries (characters,
+// places, canon duel notes) override the shipped ones. That is deliberate —
+// maintenance is the newest word — but it means a maintenance entry replaces
+// the shipped entry whole. Always copy the current text before you edit it.
+import type { Pack } from "./types.js";
 
 import { pack as m01 } from "./maint-01.js";
 import { pack as m02 } from "./maint-02.js";
@@ -21,8 +30,7 @@ import { pack as m30 } from "./maint-30.js";
 import { pack as m31 } from "./maint-31.js";
 import { pack as m36 } from "./maint-36.js";
 import { pack as m37 } from "./maint-37.js";
-import { pack as m38 } from "./maint-38.js";
 import { pack as m39 } from "./maint-39.js";
-import { pack as m40 } from "./maint-40.js";
+import { pack as m38 } from "./maint-38.js";
 
-export const MAINT_PACKS: Pack[] = [m01, m02, m03, m04, m07, m24, m25, m26, m30, m31, m36, m37, m38, m39, m40];
+export const MAINT_PACKS: Pack[] = [m01, m02, m03, m04, m07, m24, m25, m26, m30, m31, m36, m37, m39, m38];

@@ -1,118 +1,79 @@
-// ─── Maintenance pack 39 — Book-tag fixes: clear over-claims ───────────────────────────────────────
+// ─── Maintenance pack 39 — Character pages: tighten Nori, Elrohir, Grór ───────────────────────────────────────
 // OWN THIS FILE ALONE. Do not edit any other source file — the merge in
 // ../index.ts picks this up automatically.
 //
 // VERIFICATION (bun run seed && bun run lore && bun run test && bun run guide:qa && bun run typecheck)
 //
-// Corpus sweep: grepped .tmp-books/*.txt (LOTR main, LOTR Appendices, Silmarillion)
-// for each entry's name and key facts. Fixed the clearest wrong over-claims:
+// 1. NORI — desc and deep were identical (spoiler-split failure); vague trailing
+//    sentence "The books never quite explain what he did ...".
+//    Corpus (FotR / LOTR Appendices): Of the ten companions who survived the
+//    Battle of Five Armies, seven remained with Dáin under the Mountain in
+//    TA 3019 — Dwalin, Glóin, Dori, Nori, Bifur, Bofur, and Bombur.
+//    Footnote in Unfinished Tales: Nori and Dori were of the House of Durin,
+//    more remote kinsmen of Thorin.
+//    Improvement: safe summary with book-attested detail; deep holds the fate.
 //
-// 1. THARBAD — place tagged "s" only. The name "Tharbad" appears in LOTR (Two
-//    Towers, "the Ford of Tharbad"; Tale of Years) and NOT in the Silmarillion
-//    corpus. Corrected: "s" → "l".
+// 2. ELROHIR — desc "The other twin" too thin; "never forgave" paraphrased.
+//    Corpus: Celebrían was waylaid in the Redhorn Pass, rescued by Elladan
+//    and Elrohir, but suffered torment and a poisoned wound; "they forgot
+//    never their mother's torment in the dens of the orcs" (FoT).
+//    Deep lacked concrete War of the Ring deeds.
+//    Corpus: Rode with Halbarad's 30 to the muster of Rohan; gave Aragorn
+//    the silver horn at the Stone of Erech; spoke at the war council:
+//    "From the North we came with this purpose, and from Elrond our father
+//    we brought this very counsel. We will not turn back"; rode at Pelennor
+//    and Black Gate with stars on their brow; rode first with silver banner
+//    at the coronation. Ultimate fate (West or remaining) not told in books.
+//    Improvement: sharpen desc with FoT wording; deep with concrete War deeds.
 //
-// 2. CARADHRAS — place tagged "l,s". The name "Caradhras" (Redhorn) appears in
-//    LOTR (Fellowship "the Pass of Caradhras") but NOT in the Silmarillion
-//    corpus (the Silmarillion names these peaks Ered Gorgoroth / Mountains of
-//    Terror, not Caradhras). Corrected: "l,s" → "l".
-//
-// 3. GREY HAVENS — place tagged "h,l,s". The name "Grey Havens / Mithlond"
-//    does NOT appear in The Hobbit; it appears in LOTR (Return of the King) and
-//    the Silmarillion (as Mithlond). Corrected: "h,l,s" → "l,s".
-//
-// 4. MITHRIL — dictionary word tagged "h,l,s". "Mithril" appears in The Hobbit
-//    (Bilbo's coat) and LOTR (passim), but NOT in the Silmarillion corpus
-//    (the Silmarillion uses "true-silver" and does not name it mithril; its
-//    index is absent from our corpus). Corrected: "h,l,s" → "h,l".
-//
-// 5. CRAM — dictionary word tagged "h,l,s". "Cram" appears in The Hobbit (the
-//    Dwarves' waybread) and LOTR (Dale/Lake-town trade), but NOT in the
-//    Silmarillion. Corrected: "h,l,s" → "h,l".
-//
-// 6. WARG — dictionary word tagged "h,l,s". "Warg" appears in The Hobbit
-//    ("Out of the Frying-Pan into the Fire") and LOTR (Hollin attack, Isengard
-//    wolf-riders), but NOT in the Silmarillion (the First Age werewolves are
-//    named Draugluin, Carcharoth, etc.; "warg" is a later word). Corrected:
-//    "h,l,s" → "h,l".
-//
-// 7. ANDÚRIL (character) — guide entry tagged "h,l,s". The name "Andúril"
-//    (Flame of the West) appears ONLY in LOTR (the reforging of Narsil). It
-//    does not appear in The Hobbit (Narsil is not named there) nor the
-//    Silmarillion (the sword Narsil is mentioned, but not the name Andúril).
-//    Corrected: "h,l,s" → "l".
+// 3. GRÓR — desc "founder of the Dwarf-kingdom of the Iron Hills" over-claims;
+//    Corpus: "Grór, Dáin's son, went away with many followers to the Iron
+//    Hills" (Unfinished Tales / HoME). "Thrór returns to Erebor. Grór his
+//    brother goes to the Iron Hills" (chronology). His son Náin led the
+//    Iron Hills host that turned the day at Azanulbizar; his grandson Dáin
+//    Ironfoot came from the Iron Hills to the Battle of Five Armies and
+//    became King under the Mountain. Deep "answered every war" is a vague
+//    generalization.
+//    Improvement: tighten desc; deep with book-attested concrete ending.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-39",
-  title: "Book-tag fixes: clear over-claims (Tharbad, Caradhras, Grey Havens, Mithril, Cram, Warg, Andúril)",
+  title: "Character pages: tighten Nori, Elrohir, Grór",
   scope:
-    "Fix seven book-tag over-claims found by corpus sweep: Tharbad s→l, Caradhras l,s→l, Grey Havens h,l,s→l,s, Mithril h,l,s→h,l, Cram h,l,s→h,l, Warg h,l,s→h,l, Andúril h,l,s→l.",
+    "Fix Nori's duplicated desc/deep with book-attested fate; sharpen Elrohir's desc and deep with concrete War of the Ring deeds from the books; tighten Grór's over-claim and add book-attested ending from the Appendices.",
 
-  places: [
-    [
-      "tharbad",
-      "Tharbad",
-      "city",
-      "l",
-      "The ruined city on the Gwathló, once a great port of the Númenóreans, abandoned and marshy by the Third Age.",
-    ],
-    [
-      "caradhras",
-      "Caradhras (Redhorn)",
-      "mountain",
-      "l",
-      "The cruel Redhorn, highest of the Mountains of Moria, whose pass the Fellowship attempted and whose snow defeated them. Called Barazinbar by the Dwarves.",
-    ],
-    [
-      "grey-havens",
-      "The Grey Havens (Mithlond)",
-      "city",
-      "l,s",
-      "Círdan's harbours at the edge of the world, where the ships leave for Valinor. The last scene of the whole story happens on its quay, and if you don't cry, read it again.",
-    ],
-  ],
-
-  placeDeep: {
-    "tharbad":
-      "The city is marsh and ruin; the bridge is gone, the quays are silt, and the Gwathló flows past unmourned.",
-    "caradhras":
-      "The Redhorn still defeats travellers; the pass is buried in snow, and the Dwarves' road is lost.",
-    "grey-havens":
-      "They remain the Elves' door out of the world; Círdan the Shipwright abides there still, building ships for the last of his fading people, and the last ship of all will sail from Mithlond.",
-  },
-
-  dictionary: [
-    [
-      "mithril",
-      "**Mithril** — True-silver, Moria's treasure beneath the treasure: the Sindarin *mithril*, 'grey glitter' (*mith* + *ril*), named for its pale sheen. The Dwarves alone could mine and work it: beaten like copper, polished like glass, harder than tempered steel yet lighter than any other metal. It is the most fabled metal in the legendarium, and its history spans all three Ages of the Sun.\n\n**Etymology & Names**  \nThe name is Sindarin: *mith* 'grey, pale, mist' + *ril* 'glitter, brilliance' — the same *ril* that burns in *Narsil* and *Andúril*, *Gil-galad*, and *Elessar*. The Quenya form is *mistarille* (*The War of the Jewels*, 'Quendi and Eldar', Appendix D), and the Dwarves' own Khuzdul name is unrecorded, kept secret with the rest of their tongue. The Noldor of Eregion adopted the Sindarin word; the Men of Gondor kept it; the Rohirrim call it *Mearas-silver* in their own speech (unrecorded). In *The Hobbit* Bilbo hears it first as 'silver-steel', a descriptive gloss; Thorin corrects him: \"It was made of silver-steel which the Dwarves call mithril\" (\"A Warm Welcome\").\n\n**The First Age: The Mines of Khazad-dûm**  \nMithril was found only in the deep lodes beneath the three peaks of **Moria** — **Caradhras** (Redhorn), **Celebdil** (Silvertine), and **Fanuidhol** (Cloudyhead) — the Mountains of Moria. The Dwarves of Durin's Folk, the Longbeards, delved for it from the founding of Khazad-dûm in the Years of the Trees. Its veins ran deepest under Caradhras, and the Longbeards' wealth and power were built on it. They wrought it into mail, gates, and the hinged doors of the West-gate — inlaid with **ithildin** (starmoon), a derivative of mithril that mirrors only starlight and moonlight, drawn by Celebrimbor of Eregion in the Second Age (*The Fellowship of the Ring*, 'A Journey in the Dark'). The *Annals of the Kings and Rulers* (Appendix A) record that the Dwarves 'delved so greedily and so deep' for mithril that they woke **Durin's Bane**, the Balrog of Morgoth, in TA 1980. The Balrog's coming ended all mining in Khazad-dûm; Durin VI and Náin I were slain, and the Dwarves fled. The lodes were sealed beneath the Nameless Terror.\n\n**The Second Age: Eregion and the Three Rings**  \nWhen the Noldor of **Eregion** (the Gwaith-i-Mírdain, the People of the Jewel-smiths) befriended the Dwarves of Khazad-dûm (SA 750 onward), mithril flowed east through the West-gate in unprecedented quantity. Celebrimbor prized it above gold; he used it in the forging of the **Three Rings** — Narya, Nenya, and Vilya — each set with a precious stone (ruby, adamant, sapphire) but wrought of a mithril alloy that gave them their unearthly lightness and endurance (*The Silmarillion*, 'Of the Rings of Power and the Third Age'). The Doors of Durin, the joint masterwork of Narvi the Dwarf and Celebrimbor, bore ithildin devices: the anvil and hammer, the crown of seven stars, the Two Trees with crescent moons, and the Star of the House of Fëanor — all wrought of mithril's starmoon derivative. Númenor's mariners bought mithril at great cost, carrying it west to Armenelos; the Kings of Arnor and Gondor wore mithril crowns (Appendix A, 'The North-kingdom and the Dúnedain').\n\n**The Third Age: The Long Scarcity**  \nAfter the Balrog (TA 1980), no new mithril was mined in Middle-earth. The only metal remaining was what had already been wrought: the heirlooms of kings, the mail of the **Guard of the Citadel** in Minas Tirith, and the few pieces that had passed into other hands. By the War of the Ring, mithril was 'beyond price' — Gandalf told the Company that **Bilbo's corslet**, forged for a young Elf-prince of old (likely a gift from the Elves of Eregion or Lindon to a Dwarf-lord, then found in the troll-hoard), was 'worth more than the whole Shire and everything in it' (*The Fellowship of the Ring*, 'The Bridge of Khazad-dûm'). That shirt turned a troll-spear thrust in the Chamber of Mazarbul, saving Frodo's life; it passed to the Mathom-house, then to the guardians of the Red Book. The Guards of the Citadel still wore mithril helms and mail at the Battle of the Pelennor Fields (*The Return of the King*, 'The Siege of Gondor'). Aragorn's standard, unfurled at the Black Gate, bore a crown of mithril and gold (*The Return of the King*, 'The Black Gate Opens').\n\n**The Fourth Age: Dwarf-work Restored**  \nAfter the War, Gimli brought a part of the Dwarf-folk of Erebor south to Minas Tirith, and 'for Minas Tirith they forged gates of mithril and steel to replace those broken by the Witch-king' (Appendix A, 'Durin's Folk'). The Dwarves of the Glittering Caves (Aglarond) also wrought mithril into the new doors of the Hornburg and the refitting of the Great Gate of Minas Tirith. With the reopening of Khazad-dûm (Durin VII's return, foretold in the *Durin's Folk* appendix), new mithril may one day flow again — but the books end before that day.\n\n**Properties & Workmanship**  \n- **Hardness**: harder than tempered steel; no blade can pierce true mithril mail.\n- **Weight**: 'lighter than any other metal' — a corslet of mithril weighs a fraction of steel.\n- **Malleability**: 'could be wrought like copper and polished like glass' — it takes a mirror finish.\n- **Ithildin**: the starmoon derivative, mithril alloyed to mirror only starlight and moonlight, used for gate-script and heraldic devices.\n- **Sound**: Gimli's mithril mail 'rang like a bell' when he moved (*The Two Towers*, 'The Riders of Rohan').\n- **Non-tarnishing**: 'the beauty of mithril did not tarnish or grow dim' (Gandalf, *The Fellowship of the Ring*, 'The Council of Elrond').\n\n**Notable Wrought Pieces in the Books**  \n- **Bilbo's/Frodo's corslet**: Found in the troll-hoard (TA 2941), worn by Bilbo, given to Frodo, turned the troll-spear at Mazarbul, displayed by the Mouth of Sauron, kept in the Mathom-house.\n- **Guards of the Citadel mail & helms**: Heirloom gear from the Ship-kings' era; worn at the Pelennor and the Black Gate.\n- **Crown of Gondor**: 'A white crown… wrought of mithril and gold' — the helm of Isildur's line, replaced by a jewelled circlet at Aragorn's crowning (*The Return of the King*, 'The Steward and the King').\n- **Sceptre of Annúminas**: Originally the Rod of the Lords of Andúnië, 'wrought of mithril' (Appendix A, 'The North-kingdom and the Dúnedain').\n- **Doors of Durin (West-gate)**: Narvi's stonework, Celebrimbor's ithildin devices — the anvil and hammer, the crown of seven stars, the Two Trees with crescent moons, the Star of Fëanor.\n- **Palantír mountings**: The Seeing-stones were set in mithril mountings (*Unfinished Tales*, 'The Palantíri').\n- **Ring of Barahir**: Wrought of mithril in Valinor, with two serpents with emerald eyes beneath a crown of flowers (the device of Finarfin's house).\n\n**What the Books Do Not Say**  \n- The exact alloy of the Three Rings (mithril + what else? — some say a trace of the light of the Two Trees).\n- Whether any mithril exists outside the Misty Mountains (the *Ambarkanta* maps show no other lodes).\n- The Dwarves' Khuzdul name for it.\n- How much was lost when the Balrog came — whole vaults of worked pieces may lie in the deeps.\n- The precise method of making ithildin (mithril + what Elven craft?).\n\n**Verified Sources**: *The Hobbit* (A Warm Welcome, Inside Information); *The Lord of the Rings* (A Journey in the Dark, The Bridge of Khazad-dûm, The Council of Elrond, The Riders of Rohan, The Siege of Gondor, The Black Gate Opens, The Steward and the King, Appendix A — Annals of the Kings and Rulers: Durin's Folk, The North-kingdom and the Dúnedain); *The Silmarillion* (Of the Rings of Power and the Third Age); *Unfinished Tales* (The History of Galadriel and Celeborn, The Palantíri); *The War of the Jewels* (Quendi and Eldar, Appendix D).",
-      "Sindarin",
-      "h,l",
-    ],
-    [
-      "cram",
-      "The iron-hard biscuit-bread of the Men of Dale and the Long Lake — the travelling food of the North, baked to endure the long winters and the longer journeys between the Lonely Mountain and the Iron Hills. It is made from coarse meal, water, and a little salt, pressed into flat cakes and baked until it rings like stone; no yeast, no fat, no honey, nothing to tempt the palate or shorten the shelf life. A single cake, wrapped in cloth, will keep sound for a year in a saddlebag or a ship's hold, and the taste is exactly what you would expect: dry, crumbly, and entirely forgettable — 'cram', in every sense of the word, for you cram it into your mouth because you must, not because you wish to.\n\n**The Men of Dale and the Lake** — Before Smaug came (TA 2770), Dale was a rich town of merchants and toymakers, fed by the river-running trade between the Wood-elves of Mirkwood, the Dwarves of Erebor, and the Men of the Long Lake. The Lake-men of Esgaroth built their houses on piles driven into the bed of the Long Lake, and their livelihood was the carrying trade: wine from Dorwinion, iron from the Iron Hills, finished steel from the Mountain, and the foodstuffs that kept them all alive. Cram was the staple of that trade — the one bread that could survive the weeks on the water, the months in the storehouse, the winter snows that closed the passes. The Lake-men called it *cram* in their own tongue (a Westron word, short and blunt, like the thing itself), and the Dwarves of Erebor took it on their long road to the Iron Hills, and the Elves of the Woodland Realm accepted it in barter when their own lembas was not for sale.\n\n**The Dragon's century** — When Smaug descended, Dale was burned, Girion its lord was slain, and the survivors fled to the Lake. For 171 years the Lake-men lived in the shadow of the Mountain, and cram became the bread of exile: the Master of Lake-town hoarded it in his cellars, the bargemen carried it to the Wood-elves' caves, and the Dwarves of the Iron Hills sent it south in wagons marked with the hammer of Dáin. It was the food of a people waiting — for the Dragon to die, for the Mountain to open, for the King to return.\n\n**The Quest and the Battle** — In TA 2941 Thorin's Company reached the Lake, and the Master fed them cram and cheese and honey while they rested — a rare generosity, for the Master knew the prophecy of the King under the Mountain and hoped to buy favour. When Smaug fell and the Lake burned, the survivors' first ration was the cram they had rowed out in the boats; it kept them alive through the winter of the Battle of Five Armies, when Dáin's Dwarves, Thranduil's Elves, and Bard's Men stood together against the goblin-host. After the battle, Bard the Bowman, now King of Dale rebuilt, distributed the Lake's cram stores to the wounded and the homeless, and the Dwarves of Erebor sent wagons of their own to Dale as the first tribute of the renewed friendship.\n\n**The restored Dale** — Under Bard and his son Bain, and later Brand, Dale grew again. The bakers of the new Dale still made cram — the recipe had not changed in five hundred years — but now it shared the ovens with finer breads: wheaten loaves for the merchants, honey-cakes for the feasts, and the dark rye that the Dwarves of the Iron Hills still preferred. Yet cram remained the bread of the road: the caravans that ran from the Mountain to the Sea of Rhûn, the messengers who rode the Great East Road to Gondor, the Rangers who guarded the northern borders — all carried cram, because it was the only bread that asked nothing of the journey. In the War of the Ring, when the Easterlings crossed the Carnen and Brand fell defending the River, the garrison of Dale ate cram in the siege of Erebor, and the Dwarves of the Iron Hills broke the siege with cram in their pouches. After Sauron's fall, the new King Thorin III Stonehelm and Bard II fed their peoples on cram while the fields were sown again.\n\n**Etymology and kinship** — The word is Westron, onomatopoeic: *cram*, to stuff or press, from the way the dough is pressed into the pan and the way the eater presses it into his mouth. It has no Elvish name, for the Elves would not name it; their travelling bread is lembas, which is grace, and cram is necessity. The Dwarves call it *biscuit* in their own tongue (Khuzdul *buzkul*, 'twice-baked'), and the Men of the East have their own names for the same hard cake. But in the Common Speech of the North, it is simply cram — the bread that endures, the bread that does not fail, the bread that tastes of nothing so that you may taste survival.",
-      "Westron",
-      "h,l",
-    ],
-    [
-      "warg",
-      "**Wargs** — the great evil wolves of the Wild, servants of the Shadow, distinct from ordinary wolves in malice, size, and intelligence. They are not merely beasts but a corrupted race: the books call them 'wolves' only when men do not know better, for a warg is to a wolf as an orc is to an Elf — a thing made in mockery, bred for war, and bound to the Dark Lord's will.\n\n**Etymology and the word itself** — *Warg* is an old word, surviving in the tongues of the Northmen and the Hobbits (who borrowed it from the Rohirrim's kin). It comes from Old English *warg* (also *wearg*), 'wolf, outlaw, accursed one' — the same root that gives *wargtreow*, 'wolf-tree' or gallows, for outlaws were hung 'on the wolf's tree'. The word carries the memory that these are not natural wolves but outcasts from the order of living things, creatures whose very howl is a curse. In the Elvish tongues no separate name survives; the Sindar called them *gauroth* (plural of *gaur*, 'werewolf'), but the wargs of the Third Age are a lesser, later breed than the werewolves of the First Age.\n\n**Nature and origin** — Tolkien wrote in a late note (*Morgoth's Ring*, 'Myths Transformed') that the first wolves were beasts of Yavanna, but 'Morgoth corrupted them, and made of them the *werewolves*'. The werewolves of the First Age — Draugluin, Carcharoth, the wolves of Tol-in-Gaurhoth — were inhabited by fell spirits, Maiar in wolf-shape or lesser demons, and they spoke with voices. The wargs of the Third Age are their degenerate descendants: the spirits have gone, but the malice and the unnatural size remain. They are 'wolves that are not wolves', bred in the pits of Angband and later of Dol Guldur and Mordor, fed on foul meats and the will of the Enemy. They do not hunt for food alone; they hunt for the Shadow.\n\n**The warg-hunt in the Misty Mountains (*The Hobbit*, 'Out of the Frying-Pan into the Fire')** — The most famous appearance of wargs in the books is the night the Company spent in the trees east of the Misty Mountains. After escaping the goblins, Thorin's party was cornered by a great pack of wargs who had gathered for a 'warg-hunt' — a scheduled meeting with the goblins of the Mountains to plan a joint raid on the woodmen's settlements. The wargs sat in a circle, 'hundreds of them', and their chief (a great grey wolf) spoke to them in a language the dwarves could not understand, but Bilbo, wearing the Ring, heard: they were discussing the 'great goblin's' death, the escape of the prisoners, and the reward for capturing them. The wargs were not merely mounts; they were allies, with their own counsels and their own grievances. They kept the Company treed until Gandalf drove them off with fire — throwing flaming pine-cones that burst into blue and green flames, setting the wargs' coats ablaze. The Lord of the Eagles, seeing the fire, swooped down and bore the Company away.\n\n**Wargs as orc-mounts** — The defining role of wargs in the War of the Ring is as cavalry for orcs. In the Misty Mountains the goblins rode them 'as men ride horses', and the wargs ran 'swift as horses' over ground where no horse could go. At the Battle of Five Armies, the goblins' warg-riders were a distinct wing of the host. In the Third Age, the orcs of Mordor and Isengard both used wargs: the Morgul-host had warg-mounted scouts, and the Isengarders at Helm's Deep had 'wolf-riders' who moved by night. The wargs' endurance, their ability to see in the dark, and their fearlessness made them ideal for the Shadow's warfare — but they were not slaves. The wargs chose the alliance, for it fed them and gave them prey.\n\n**The attack in Hollin (*The Fellowship of the Ring*, 'The Ring Goes South')** — On the night of 12–13 January 3019, the Fellowship camped in the hollow way beneath the western slopes of Caradhras. A pack of wargs — 'not wolves, but something worse' — surrounded them in the dark. They did not howl like wolves; they were silent, circling, waiting. Legolas shot the first with an arrow, and the pack charged. Aragorn and Boromir met them with sword and horn; Gimli's axe felled another; Gandalf stood in the firelight and spoke a word of command that held the rest at bay. When the wargs fled, they left no dead — their bodies vanished, 'as if the earth had swallowed them', a sign that they were not natural beasts but creatures of sorcery. The Company found only a few dark stains on the grass. This pack had come from the South, from the lands of the Shadow, drawn by the Ring's presence.\n\n**Language and intelligence** — The wargs of *The Hobbit* have a language — a harsh, barking speech that Bilbo understands while invisible. They hold councils, make plans, keep appointments with goblins. In *The Fellowship*, they hunt with silent coordination, encircling prey without a sound. They are not mindless; they are cunning, patient, and cruel. The Rohirrim knew them well: Éomer told Aragorn that the wargs of the Emyn Muil 'have a language of their own, or so the old tales say', and that they 'speak with the orcs'. In the Battle of the Pelennor Fields, the wargs of Mordor are mentioned among the beasts that drew the siege-engines, but their riders had already been unhorsed by the Rohirrim's charge.\n\n**The last wargs** — After the fall of Sauron, the wargs did not vanish at once. The Red Book records that in the early Fourth Age, packs still roamed the Brown Lands and the Emyn Muil, leaderless but still dangerous. King Elessar sent Rangers to hunt them down, and the last warg was slain in the Wold in Fo.A. 12 — but the memory of them lingered in the folklore of the North, where 'warg' remained a word for any wolf that hunted men.\n\n**Wargs and werewolves: the distinction** — The First Age werewolves (Carcharoth, Draugluin, the wolves of Sauron's isle) were Maiar or spirits in wolf-form, of terrible power and speech. The Third Age wargs are their debased kin: mortal, breedable, without the shapeshifting or the sorcerous speech of their forebears — but they carry the same stain. Tolkien's later writings (*Morgoth's Ring*, *The Peoples of Middle-earth*) make it clear: the wargs are the 'wolf-shape' that Morgoth's corruption fixed into a breeding race, stripped of the spirit but keeping the malice.",
-      "Westron",
-      "h,l",
-    ],
-  ],
-
+  // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
-    "anduril": ["l",
-      "Andúril — the Flame of the West, the sword reforged from Narsil, the blade of Elendil that was broken when he fell before Sauron on the slopes of Orodruin. It was the chief heirloom of the house of Isildur, kept in Rivendell among the shards of Narsil until it was re-forged for Aragorn at the crowning of the King Elessar.",
-      "**The making.** Andúril was forged first as Narsil, the great sword of Elendil High King of Gondor and Arnor. \"Aeglos and Narsil, none could withstand\" (*The Fellowship of the Ring*, Book I, ch. 2, \"The Council of Elrond\"). In the War of the Last Alliance, Gil-galad wielded Aeglos and Elendil his great sword Narsil; together they held back the Enemy until \"Narsil broke beneath him\" as Elendil fell, but \"Sauron himself was overthrown\" and the ring taken from his hand (*The Lord of the Rings*, Appendix B, \"The Second Age\"). When the sword broke, the shards were preserved: \"the shards of Narsil\" were brought north by Ohtar, disguised as a messenger, to Rivendell, where Elrond gave them to the infant Estel (later Aragorn) (*The Return of the King*, Appendix A, \"The Line of the Kings\").\n\n**Keeping in Rivendell.** The shards of Narsil were kept in Rivendell with the other heirlooms of the house of Elros: \"the ring of Barahir, the shards of Narsil, the star of Elendil, and the sceptre of Annúminas\" (*The Lord of the Rings*, Appendix A, \"Annúminas\"). They were not re-forged during the long centuries because \"it has not yet been forged again\" (*The Fellowship of the Ring*, Book V, ch. 2, \"The Journey to the Bruinen Gate\"). When Aragorn set forth on the Quest of the Ring, Elrond sent him armed only with \"the shards of the sword that was broken\" (*The Fellowship of the Ring*, Book V, ch. 6, \"The Great River\") — no fuller blade, for the hilt alone sufficed in the beginning.\n\n**Reforging.** At the end of the War, \"I saw the sword reforged\", said Bilbo (*The Return of the King*, Book VI, ch. 8, \"The Grey Havens\"). Elvish smiths in Minas Tirith re-forged the shards into a new blade, giving it a new name: Andúril, Flame of the West (*The Return of the King*, Appendix A, \"The Line of the Kings\"). \"Upon it were set in elven-runes formed of many gems the name Andúril and the lineage of the sword\" (*The Return of the King*, Book VI, ch. 5, \"The Steward and the King\"). The re-forging fulfilled the promise made at Moria: \"But Narsil was broken and its light extinguished, and it has not yet been forged again... But my sword shall be re-forged ere my road ends\" (*The Fellowship of the Ring*, Book V, ch. 2). Andúril became \"like Narsil of old\" — deadly as before, wielded by the line of Isildur restored.*The Return of the King*, Book V, ch. 6).\n\n**In battle.** Andúril shone again in the Wars of the Fourth Age. At the Pelennor Fields: \"Andúril came down upon his helm. There was a flash\" (*The Return of the King*, Book V, ch. 6, \"The Battle of the Pelennor Fields\"). At the Black Gate: \"Andúril rose fell, gleaming with white fire\" (*The Return of the King*, Book VI, ch. 2, \"The Pyre of Denethor\"). When Théoden heard \"Andúril goes to war. The Blade that was Broken shines again!\" (*The Two Towers*, Book IV, ch. 7, \"Helm's Deep\"). At the Morannon, \"three times Andúril flamed in a desperate charge\" (*The Return of the King*, Book VI, ch. 4, \"The Tower of Cirith Ungol\"). Upon his coronation day: \"Andúril like a new fire kindled, Narsil re-forged as deadly as of old\" (*The Return of the King*, Book VI, ch. 5).\n\n**What the books do not say.** The books do not describe the forging technique used to re-kindle the blade's edge; the runes set in the hilt are named but not given in full. The precise weight, length, and balance of Andúril as re-forged is not stated — we know only that it was \"like Andúril but of less lineage\" (referring to a lesser sword in the same style). Whether Narsil's original blade had the same measure as Andúril is unspecified. The books do not recount the fate of Andúril after Aragorn's death, though Gimli declares \"if it has Andúril to keep it company, my axe may stay here, too\" when offering his weapon beside Gandalf's (implying Aragorn's would join the fallen king's tomb).\n\n**Full source citations.**\n* *The Fellowship of the Ring*: \"The Council of Elrond\" (Narsil history), \"The Journey to the Bruinen Gate\" (shards entrusted to Aragorn).\n* *The Two Towers*: \"Helm's Deep\" (\"Andúril goes to war\").\n* *The Return of the King*: Appendix A (\"The Line of the Kings\" — reforging), Book V ch. 6 (Pelennor Fields), Book VI ch. 5 (coronation, \"Flame of the West\"), Book VI ch. 8 (Bilbo sees the reforged sword).\n* *The Lord of the Rings*, Appendices (full lineage of the sword).",
+    // ── Nori ────────────────────────────────────────────────────────────────
+    "nori": [
+      "h,l",
+      "One of Thorin Oakenshield's company, of the House of Durin and a more remote kinsman of Thorin. He survived the Battle of Five Armies and was still with King Dáin under the Mountain in the year of the War.",
+      "Of the ten companions who survived the Battle of Five Armies, seven remained with Dáin under the Mountain in TA 3019 — Dwalin, Glóin, Dori, Nori, Bifur, Bofur, and Bombur. The books do not record Nori's death."
+    ],
+
+    // ── Elrohir ─────────────────────────────────────────────────────────────
+    "elrohir": [
+      "l",
+      "The younger of Elrond's twin sons. He and Elladan rescued their mother Celebrían from orcs in the Redhorn Pass, but she had suffered torment and a poisoned wound; they forgot never her torment in the dens of the orcs.",
+      "In the War of the Ring he rode with Halbarad's thirty to the muster of Rohan; at the Stone of Erech he gave Aragorn the silver horn; at the war council he spoke: 'From the North we came with this purpose, and from Elrond our father we brought this very counsel. We will not turn back.' He rode at the Pelennor and the Black Gate with stars on their brow, and at the coronation rode first with a banner of silver. Whether he passed West or remained in Middle-earth is not told in the books."
+    ],
+
+    // ── Grór ────────────────────────────────────────────────────────────────
+    "gror": [
+      "l",
+      "Dáin I's son and Thrór's brother, who led many of Durin's folk east to the Iron Hills; grandfather of Dáin Ironfoot.",
+      "His son Náin led the Iron Hills host that turned the day at Azanulbizar, driving the Orcs to the very threshold of Moria. His grandson Dáin Ironfoot came from the Iron Hills to the Battle of Five Armies and became King under the Mountain."
     ],
   },
 
-  // Empty collections for fields this pack does not touch.
+  // Empty collections for the fields this pack does not touch.
+  places: [],
+  placeDeep: {},
   placeRegions: {},
   placeAliases: {},
+  dictionary: [],
   articles: [],
   roster: [],
   aliases: {},
