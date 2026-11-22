@@ -13,6 +13,9 @@ async function getVerse() {
   return verseCache;
 }
 
+// Per-tab HTML cache so we only render each tab once
+const verseHtmlCache = new Map();
+
 // Inline markdown: bold, then italic. Everything else is escaped first.
 const mdInline = (s) => esc(s)
   .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
@@ -173,7 +176,15 @@ export async function renderVerse() {
   function show(slug) {
     const doc = docs.find((d) => d.slug === slug) || docs[0];
     kickerEl.textContent = doc.kicker;
-    bodyEl.innerHTML = verseDocHtml(doc);
+    
+    // Use cached HTML if available, otherwise render and cache
+    if (verseHtmlCache.has(slug)) {
+      bodyEl.innerHTML = verseHtmlCache.get(slug);
+    } else {
+      const html = verseDocHtml(doc);
+      verseHtmlCache.set(slug, html);
+      bodyEl.innerHTML = html;
+    }
     bodyEl.scrollIntoView({ block: "nearest" });
   }
 

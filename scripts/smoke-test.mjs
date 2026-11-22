@@ -31,16 +31,22 @@ if (!CHROME) { console.error("Chrome not found — install it or extend the CHRO
 
 const profile = mkdtempSync(join(tmpdir(), "wm-smoke-"));
 const chrome = spawn(CHROME, [
-  "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+  "--headless", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
   "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--window-size=1280,1000",
   "about:blank",
 ], { stdio: ["ignore", "pipe", "pipe"] });
 const wsUrl = await new Promise((res, rej) => {
   let buf = "";
   const t = setTimeout(() => rej(new Error("chrome did not start: " + buf)), 30000);
-  chrome.stderr.on("data", (d) => { buf += d; const m = buf.match(/ws:\/\/[^\s]+/); if (m) { clearTimeout(t); res(m[0]); } });
+  // Chrome prints the DevTools URL to stdout on some builds and stderr on
+  // others, so listen on both rather than assume.
+  const drain = (d) => { buf += d; const m = buf.match(/ws:\/\/[^\s]+/); if (m) { clearTimeout(t); res(m[0]); } };
+  chrome.stdout.on("data", drain);
+  chrome.stderr.on("data", drain);
+  // Also keep the streams drained after we find the URL
+  chrome.stdout.on("data", () => {});
+  chrome.stderr.on("data", () => {});
 });
-chrome.stderr.on("data", () => {}); // keep draining
 
 const ws = new WebSocket(wsUrl);
 await new Promise((r) => (ws.onopen = r));
