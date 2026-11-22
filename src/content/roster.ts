@@ -192,7 +192,7 @@ const MEN_THIRD: Row[] = [
   ["Bard the Bowman", "Bard", "Man", "Dale", 80, 82, 93, 84, 65, 45, "Black Arrow to the hollow of the left breast."],
   ["Girion", "Lord of Dale", "Man", "Dale", 78, 75, 85, 78, 72, 50, "Lord of Dale when Smaug came; his arrows bounced off."],
   ["Brand", "King of Dale", "Man", "Dale", 76, 74, 82, 78, 70, 60, "Fell with Dáin defending Erebor's gate."],
-  ["Beorn", "the Skin-changer", "Skin-changer", "the Beornings", 94, 77, 88, 90, 77, 60, "Fell on the goblin lines as a bear at the Five Armies."],
+  ["Beorn", "the Skin-changer", "Skin-changer", "the Beornings", 94, 77, 88, 90, 77, 60, "Fell on the goblin lines as a bear at the Five Armies; came down alone through the goblin host, carried Thorin out of the press, and crushed Bolg in his arms."],
   ["Grimbeorn", "the Old", "Skin-changer", "the Beornings", 88, 72, 84, 80, 74, 65, "Son of Beorn; lord of the Carrock in the War of the Ring."],
   ["Eorl", "the Young", "Man", "Rohan", 80, 72, 82, 80, 72, 60, "First King of the Mark; his riders broke the enemy at the Field of Celebrant.", [100, "T"]],
   ["Helm Hammerhand", "", "Man", "Rohan", 96, 64, 82, 72, 82, 68, "Slew many men with his hands in the siege of the Hornburg; found standing, knees unbent.", [68, "M"]],
