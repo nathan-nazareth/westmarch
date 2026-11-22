@@ -8,6 +8,9 @@ import { join } from "node:path";
 ||||||| 883dc17
 import { mkdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
+||||||| fe9b581
+import { mkdirSync, unlinkSync } from "node:fs";
+import { join } from "node:path";
 import { ROSTER } from "../content/roster.js";
 import { EXTRA_ALIASES } from "../content/aliases.js";
 import { GUIDE } from "../content/guide/characters.js";
@@ -482,6 +485,31 @@ async function backupDatabase() {
   console.log(`💾  Backup written to data/backups/duels.db`);
 }
 
+||||||| fe9b581
+// `bun run seed` rebuilds the database from scratch.
+// `bun run seed` rebuilds the database in place (non-destructive).
+//
+//   bun run seed            — reseed db/duels.db in place
+//   bun run seed --backup  — reseed, then snapshot the sealed db into
+//                            data/backups/duels.db (the backup routine)
+//
+// The backup is a fresh, self-contained copy produced by VACUUM INTO, so it
+// carries no -wal/-shm sidecars and opens read-only on the Worker.
+async function backupDatabase() {
+  const dir = join(import.meta.dir, "..", "..", "data", "backups");
+  mkdirSync(dir, { recursive: true });
+  const dest = join(dir, "duels.db");
+  // VACUUM INTO refuses to overwrite an existing file, so remove the old
+  // artifact first. The seed just sealed the journal into DELETE mode, so
+  // the copy is a clean, self-contained rollback-journal database — no
+  // -wal/-shm sidecars, and a read-only mount (the Cloudflare Worker)
+  // opens it without complaint.
+  try { unlinkSync(dest); } catch { /* not there yet — first backup */ }
+  db.exec(`VACUUM INTO '${dest}'`);
+  const { size } = await Bun.file(dest);
+  console.log(`💾  Backed up db/duels.db → data/backups/duels.db (${size} bytes)`);
+}
+
 if (import.meta.main) {
   const argv = process.argv.slice(2);
 ||||||| c06022e
@@ -544,5 +572,7 @@ if (import.meta.main) {
   if (process.argv.includes("--backup")) await backupDatabase();
 ||||||| 883dc17
   if (argv.includes("--backup")) await backupDatabase();
+||||||| fe9b581
+  if (process.argv.includes("--backup")) await backupDatabase();
   console.log("\nDone. Start the server with: bun start");
 }
