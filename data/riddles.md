@@ -1681,13 +1681,13 @@ And his son with a bow shall sail, at the last, to the western land.
 
 *Oropher*
 
-### Riddle 154
+### Riddle 155
 
-Second through the round green door, the look-out of the band,
-Yet a halfling wrapped in shadow slipped right past my watching hand.
-Long after dragon-fire and war, I sought my fathers' stone,
-And five short years I ruled beneath where ancient kings were known.
-At the mere of mirrored stars I fell, an arrow out of the dark —
-My tomb still stands within the hall where the last words left their mark.
+I am the last of the Powers to come, and the strongest of them all;
+For I heard of a war in the North, and I came running at the call.
+No steed I ride and no sword I bear — my weapons are my hands;
+I wrestled Morgoth and cast him down, and bound him in the smith-wrought bands;
+My wife is swift as any arrow, and she dances on Valimar's green;
+And I laughed in his battles, before the Firstborn were seen.
 
-*Balin*
+*Tulkas*
