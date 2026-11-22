@@ -136,6 +136,13 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
     const foundA = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
     const foundB = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
     if (!foundA || !foundB) {
+||||||| 1ff175f
+    a = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
+    b = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
+    if (!a || !b) {
+    const aFound = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
+    const bFound = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
+    if (!aFound || !bFound) {
       console.error(JSON.stringify({ error: "Fighter not found", requestedA: pairA, requestedB: pairB }));
       process.exit(1);
     }
@@ -157,6 +164,9 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
 ||||||| 883dc17
     a = foundA;
     b = foundB;
+||||||| 1ff175f
+    a = aFound;
+    b = bFound;
   } else {
     // Random selection using simple LCG for reproducibility
     let state = Date.now() >>> 0;
@@ -246,7 +256,7 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   // Canon note check
   const has_canon_note = canonNote_ !== null;
   const chronicle_matches_arena = has_canon_note && canonNote_.chronicle === expectedWinner;
-  
+
   // Explanation check
   const names_winner = expectedExplanation.includes(expectedWinner === a.slug ? a.name : b.name);
   const quotes_powers = expectedExplanation.includes(`⚡${powerA}`) && expectedExplanation.includes(`⚡${powerB}`);

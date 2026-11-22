@@ -18,6 +18,10 @@ const USE_OPENAI_FALLBACK = ANTHROPIC_BASE_URL && !ANTHROPIC_BASE_URL.includes("
 const USE_OPENAI_FALLBACK = process.env.ANTHROPIC_BASE_URL && !process.env.ANTHROPIC_BASE_URL.includes("api.anthropic.com");
 const ANTHROPIC_BASE_URL = process.env.ANTHROPIC_BASE_URL || "";
 const USE_OPENAI_FALLBACK = ANTHROPIC_BASE_URL !== "" && !ANTHROPIC_BASE_URL.includes("api.anthropic.com");
+||||||| 1ff175f
+const USE_OPENAI_FALLBACK = process.env.ANTHROPIC_BASE_URL && !process.env.ANTHROPIC_BASE_URL.includes("api.anthropic.com");
+const ANTHROPIC_BASE_URL = process.env.ANTHROPIC_BASE_URL;
+const USE_OPENAI_FALLBACK = ANTHROPIC_BASE_URL && !ANTHROPIC_BASE_URL.includes("api.anthropic.com");
 const API_KEY = process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY;
 const PROVIDER: "openai" | "anthropic" | "google" | null = API_KEY
   ? (USE_OPENAI_FALLBACK ? "openai" : process.env.ANTHROPIC_API_KEY ? "anthropic" : process.env.GEMINI_API_KEY ? "google" : "openai")
@@ -30,6 +34,11 @@ const OPENAI_BASE = process.env.OPENAI_BASE_URL || (USE_OPENAI_FALLBACK ? proces
 const ANTHROPIC_BASE = process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com";
 const OPENAI_BASE = process.env.OPENAI_BASE_URL || (USE_OPENAI_FALLBACK ? ANTHROPIC_BASE_URL.replace(/\/anthropic$/, "") : "https://api.openai.com");
 const ANTHROPIC_BASE = process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com";
+||||||| 1ff175f
+const OPENAI_BASE = process.env.OPENAI_BASE_URL || (USE_OPENAI_FALLBACK ? process.env.ANTHROPIC_BASE_URL.replace(/\/anthropic$/, "") : "https://api.openai.com");
+const ANTHROPIC_BASE = process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com";
+const OPENAI_BASE = process.env.OPENAI_BASE_URL || (USE_OPENAI_FALLBACK ? (ANTHROPIC_BASE_URL?.replace(/\/anthropic$/, "") ?? "https://api.openai.com") : "https://api.openai.com");
+const ANTHROPIC_BASE = ANTHROPIC_BASE_URL || "https://api.anthropic.com";
 
 // ─── Core logic ────────────────────────────────────────────────────────────
 interface Riddle {

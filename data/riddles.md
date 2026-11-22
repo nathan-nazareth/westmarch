@@ -10301,3 +10301,44 @@ My sword it was shattered, my arm it was broke —
 Yet a barrow-blade from the North had first broken the cloak.
 
 *Éowyn*
+||||||| 1ff175f
+
+### Riddle 222
+
+I was forged by Telchar in Nogrod's dark hall,
+My steel tempered in Dolmed's red burning fall.
+A golden dragon crowned me with eyes of red stone,
+And I was the badge of the House of Hador alone.
+At the ford of Sirion they hewed me from his head,
+Yet the dwarf-lord Azaghâl gave me with his dying breath.
+Túrin wore me as Gorthol, the dread of the foe,
+Till the Worm's spell passed through me, and laid me low.
+
+*Dragon-helm of Dor-lómin*
+
+
+### Riddle 223
+I was the last of the Seven, a jewel of hoarded gold,
+From the dark pits of Moria, by the Goblin-lords controlled.
+The Azog’s kin seized me in the cold and cruel stone,
+And thrust me upon a corpse, where I lay alone.
+Then Dáin the Ironfoot came with axe and with rage,
+And tore me from the dead upon that bloody stage.
+I rested in Erebor’s deep and secret vault,
+Amidst the dragon’s sleep and the silver’s fault.
+
+*The Ring of Thrór*
+
+
+### Riddle 224
+
+I was the last of Fëanor's sons to see the light of Aman,
+And in the golden land of Eregion I set my forge alight.
+With hammer of the star-born folk I shaped the Rings of might,
+Three for the Elven-lords to wear, in secret, hidden from the night.
+But the Shadow came with honeyed words, and bade me forge the One,
+And my life was paid in blood to the Dark Lord on his throne.
+My works endure in silence now, while the West is rent with woe,
+And the Three I forged in secret still guard the Elves below.
+
+*Celebrimbor*
