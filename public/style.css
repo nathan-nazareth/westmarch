@@ -971,6 +971,9 @@ details.block { margin-top: var(--space-3); background: var(--panel); border: 1p
 .verdict-canon-src { display: block; margin-top: 5px; font-size: .7rem; letter-spacing: .08em; color: #6d6151; }
 .guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
 .guide-link:hover { color: var(--gold-bright); }
+||||||| c06022e
+.guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
+.guide-link:hover { color: var(--gold-bright); }
 details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
 .verdict-canon-src { display: block; margin-top: var(--space-1); font-size: .7rem; letter-spacing: .08em; color: #6d6151; }
 details.block { margin-top: var(--space-3); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: var(--space-2) var(--space-4) var(--space-3); }
@@ -1457,8 +1460,6 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     border-radius: var(--radius-lg); 
     color: var(--gold); 
   }
-  .guide-cta a:hover { background: var(--panel-deep); color: var(--gold-bright); }
-
   .house-rules,
   .worked-example {
     margin: var(--space-3) var(--space-2) var(--space-2);
@@ -1652,6 +1653,9 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 ||||||| c06022e
   .name { font-size: 1rem; }
   .meta { font-size: .8rem; }
+||||||| c06022e
+  .name { font-size: 1rem; }
+  .meta { font-size: .8rem; }
   .badge { font-size: .7rem; padding: 3px 8px; }
 
   .vs { 
@@ -1660,6 +1664,16 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     font-size: 1.1rem; 
   }
   .badge { font-size: .7rem; padding: var(--space-1) var(--space-2); }
+||||||| c06022e
+  .stat-bar { height: 6px; }
+  .stat-label { font-size: .65rem; }
+  .stat-value { font-size: .7rem; }
+
+  .vs { 
+    order: 3; 
+    padding: 8px 0; 
+    font-size: 1.1rem; 
+  }
 ||||||| c06022e
   .stat-bar { height: 6px; }
   .stat-label { font-size: .65rem; }
@@ -1810,6 +1824,19 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   }
   .result h2 { font-size: 1.1rem; }
   .result .explanation { font-size: .9rem; line-height: 1.6; }
+||||||| c06022e
+  .duel-btn { 
+    width: 100%; 
+    padding: 14px; 
+    font-size: 1rem; 
+  }
+
+  .result { 
+    padding: 12px; 
+    border-radius: var(--radius-lg); 
+  }
+  .result h2 { font-size: 1.1rem; }
+  .result .explanation { font-size: .9rem; line-height: 1.6; }
 
   .history { margin-top: 16px; }
   .history { margin-top: var(--space-4); }
@@ -1853,6 +1880,10 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 ||||||| e2331f5
   .history .power { font-size: .7rem; }
 ||||||| c06022e
+  .history .power { font-size: .7rem; }
+||||||| c06022e
+  .history .winner { font-size: .9rem; }
+  .history .loser { font-size: .8rem; }
   .history .power { font-size: .7rem; }
 
   .tape-row {
@@ -1921,6 +1952,10 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .tape-num { font-size: .7rem; }
   .tape-name { font-size: .8rem; }
   .tape-score { font-size: .7rem; }
+||||||| c06022e
+  .tape-num { font-size: .7rem; }
+  .tape-name { font-size: .8rem; }
+  .tape-score { font-size: .7rem; }
 
   .famous { font-size: .7rem; }
   .disclaimer { font-size: .65rem; padding: 0 var(--space-2); }
@@ -1957,6 +1992,9 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .duel-btn { padding: 14px 24px; }
 ||||||| e2331f5
   .duel-btn { padding: 14px 24px; }
+||||||| c06022e
+  .duel-btn { padding: 14px 24px; }
+
 }
 
 /* Search dropdown in arena */
