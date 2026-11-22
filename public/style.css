@@ -811,6 +811,10 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
 }
 .new-btn:hover { border-color: var(--gold); }
 .ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible, .copy-btn:focus-visible, .new-btn:focus-visible {
+||||||| f1929f6
+.ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible {
+.ghost-btn.copied { border-color: var(--win); color: var(--win); }
+.ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible {
   outline: 2px solid var(--gold-bright); outline-offset: 2px;
 }
 /* The copy-link button — a quiet glyph, lit when the link is on the board */

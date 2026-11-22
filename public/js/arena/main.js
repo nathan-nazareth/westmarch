@@ -67,6 +67,8 @@ function copyVerdictLink() {
     done(ok);
   }
 }
+||||||| f1929f6
+$("copy-btn").addEventListener("click", copyPermalink);
 $("random-btn").addEventListener("click", () => {
   if (!store.roster || store.roster.characters.length < 2) return;
   clearResult();
@@ -76,6 +78,42 @@ $("random-btn").addEventListener("click", () => {
   pick("a", store.roster.characters[i], { setInput: true, quiet: true });
   pick("b", store.roster.characters[j], { setInput: true, quiet: true });
 });
+
+/* ── Copy a duel's permalink to the clipboard ── */
+function copyPermalink() {
+  const url = location.href;
+  const btn = $("copy-btn");
+  const original = btn.textContent;
+  function flash(msg) {
+    btn.textContent = msg;
+    setTimeout(() => { btn.textContent = original; }, 1400);
+  }
+  // navigator.clipboard is the clean path; the execCommand fallback keeps
+  // it working on http and on older browsers that lack the async API.
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => flash("Copied!"), () => {
+      fallbackCopy(url, flash);
+    });
+  } else {
+    fallbackCopy(url, flash);
+  }
+}
+
+function fallbackCopy(text, flash) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    flash("Copied!");
+  } catch {
+    flash("Copy manually");
+  }
+  document.body.removeChild(ta);
+}
 
 function reset() {
   clearResult();

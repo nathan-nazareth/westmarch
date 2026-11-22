@@ -92,6 +92,8 @@ export function showVerdict(result) {
   wireCopyLink();
 ||||||| f1929f6
   wireCopyLink();
+||||||| f1929f6
+  $("copy-btn").hidden = false;
 
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
@@ -269,6 +271,8 @@ export function clearResult() {
 ||||||| f1929f6
   const copyBtn = $("copy-btn");
   if (copyBtn) copyBtn.hidden = true;
+||||||| f1929f6
+  $("copy-btn").hidden = true;
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
   const copyBtn = $("copy-btn");
