@@ -385,16 +385,6 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At Moria Azog killed Thrór, severed his head, and branded the name AZOG upon his brow; Dáin Ironfoot, Náin's son, caught Azog and slew him before the gates (The Lord of the Rings, Appendix A).",
     src: "l",
   },
-  // 👑 Eärnur and the Morgul-lord 👑
-  "earnur|witch-king-of-angmar": {
-    note: "Eärnur rode alone to the gates of Minas Morgul to meet the challenge of the Morgul-lord; he met him in single combat, but was betrayed by the Nazgûl and taken alive into the city of torment (The Silmarillion, Akallabêth).",
-    src: "s",
-  },
-  // 🌿 Old Man Willow and Tom Bombadil 🌿
-  "old-man-willow|tom-bombadil": {
-    note: "Old Man Willow trapped Merry and Pippin in his crack; Tom Bombadil sang to him, smote him with a branch, and commanded him to release them: 'You let them out again, Old Man Willow! Eat earth! Dig deep! Drink water! Go to sleep! Bombadil is talking!' (The Fellowship of the Ring).",
-    src: "l",
-  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */
