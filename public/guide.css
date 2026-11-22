@@ -319,6 +319,21 @@ body {
 .spoiler-label { font-size: .85rem; color: var(--rubric); }
 .has-text { background: rgba(255,252,242,.85); padding: 4px 8px; border-radius: var(--radius-hair); }
 
+||||||| c06022e
+/* ── Breadcrumb trail ── */
+.breadcrumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  margin-bottom: 14px; font-size: .82rem; color: var(--ink-faint);
+}
+.breadcrumb .bc-home, .breadcrumb .bc-hub {
+  color: var(--blue-ink); text-decoration: none;
+}
+.breadcrumb .bc-home:hover, .breadcrumb .bc-hub:hover {
+  color: var(--blue-ink-hover); text-decoration: underline;
+}
+.breadcrumb .bc-sep { color: var(--paper-edge); margin: 0 2px; }
+.breadcrumb .bc-current { color: var(--ink-soft); font-style: italic; }
+
 /* home = contents page */
 .toc h1, .article h1 {
   font-size: 1.55rem; margin: var(--space-1) 0 6px; color: var(--ink);

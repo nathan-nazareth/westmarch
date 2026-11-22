@@ -3,6 +3,9 @@ import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragrap
 ||||||| c80437b
 import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
 import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, breadcrumb, saveHub } from "./core.js";
+||||||| c06022e
+import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
+import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub, breadcrumb } from "./core.js";
 
 export async function renderCharacter(slug) {
   const d = await getJson(`/api/guide/character/${slug}`);
@@ -55,6 +58,9 @@ export async function renderCharacter(slug) {
 ||||||| c80437b
     ${breadcrumb(d.name)}
     <a class="backlink" href="/guide">← contents</a>
+||||||| c06022e
+    <a class="backlink" href="/guide">← contents</a>
+    ${breadcrumb(d.name)}
     ${hubBackLink()}
     ${breadcrumb("character", d.slug, d.name)}
     <div class="profile">
@@ -98,6 +104,9 @@ export async function renderPlace(slug) {
 ||||||| c80437b
     ${breadcrumb(d.name)}
     <a class="backlink" href="/guide">← contents</a>
+||||||| c06022e
+    <a class="backlink" href="/guide">← contents</a>
+    ${breadcrumb(d.name)}
     ${hubBackLink()}
     ${breadcrumb("place", slug, d.name)}
     <div class="place-page article">
@@ -137,6 +146,9 @@ export async function renderArticle(slug) {
     <a class="backlink" href="/guide">← contents</a>
     ${breadcrumb(d.title)}
     ${hubBackLink()}
+||||||| c06022e
+    <a class="backlink" href="/guide">← contents</a>
+    ${breadcrumb(d.title)}
     <div class="article">
       <p class="kicker">${esc(d.kicker || "")}</p>
       <h1>${esc(d.title)}</h1>

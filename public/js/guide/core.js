@@ -186,6 +186,25 @@ export function breadcrumb(current) {
   ).join(` <span class="crumb-sep">›</span>`)}</nav>`;
 }
 
+||||||| c06022e
+// ── Breadcrumb trail ──
+// A page deep in the book (a character, a place, an article) shows where
+// the reader came from: Contents › [the hub they browsed from] › this page.
+// The hub is whatever the reader last lingered on — the contents, the
+// glossary, the dictionary — so "back" always means *their* way back.
+export function breadcrumb(currentTitle) {
+  const hub = getHub();
+  const items = [];
+  items.push(`<a href="/guide" class="bc-home" title="The contents">📖 Contents</a>`);
+  if (hub && hub.path !== "/guide" && hub.path !== "/guide/") {
+    items.push(`<span class="bc-sep" aria-hidden="true">›</span>`);
+    items.push(`<a href="${hub.path}" class="bc-hub" title="Back to ${esc(hub.title)}">${esc(hub.title)}</a>`);
+  }
+  items.push(`<span class="bc-sep" aria-hidden="true">›</span>`);
+  items.push(`<span class="bc-current" aria-current="page">${esc(currentTitle)}</span>`);
+  return `<nav class="breadcrumb" aria-label="You are here">${items.join("")}</nav>`;
+}
+
 // ── Reader-added words, kept in this browser ──
 // The server keeps them in its dictionary where it is writable (local); on
 // the read-only serverless build they live here instead.
