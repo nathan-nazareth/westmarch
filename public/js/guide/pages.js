@@ -53,7 +53,7 @@ export async function renderCharacter(slug) {
         <div class="badges">${badges}</div>
         <div class="desc">${paragraphs(d.desc_html || "")}</div>
         ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
-        ${d.bookDuels && d.bookDuels.length ? `<div class="book-duels"><h3>In the books</h3><div class="book-duel-chips">${bookDuelsHtml.join("")}</div></div>` : ""}
+        ${d.bookDuels && d.bookDuels.length ? `<div class="book-duels"><h3>In the books</h3><div class="book-duel-chips">${bookDuelsHtml}</div></div>` : ""}
         <a class="arena-cta" href="/arena?a=${d.slug}">⚔️ settle who would win, in the arena</a>
         ${akasLine}
         ${grouped ? `<div class="rels">${grouped}</div>` : ""}
