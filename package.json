@@ -87,3 +87,17 @@
     "sql.js": "^1.17.0"
   }
 }
+||||||| c6c48c4
+    "sql.js": "^1.15.2"
+  }
+}
+    "sql.js": "^1.15.2"
+  },
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
