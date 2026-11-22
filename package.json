@@ -39,6 +39,8 @@
 ||||||| f1929f6
     "lore-watch": "bash scripts/lore-watch.sh",
     "lore-validation": "bun scripts/lore-validation.ts",
+||||||| f1929f6
+    "lore-validator": "bun scripts/lore-validator.ts --once",
     "watchdog": "bun scripts/duel-watchdog.ts",
     "scholar": "bun scripts/duel-scholar.ts",
     "arena": "bun scripts/arena-duels.ts",
@@ -46,6 +48,7 @@
     "audit": "bun scripts/audit-duels.ts",
     "coverage": "bun scripts/arena-coverage.ts",
     "powercurve": "bun scripts/arena-power-curve.ts",
+    "lore-validator": "bun scripts/lore-validator.ts --once",
     "guide:qa": "bun src/tools/guide-qa.ts",
     "commit:style": "bun src/tools/commit-style.ts",
     "drift": "bun scripts/roster-drift.ts",
