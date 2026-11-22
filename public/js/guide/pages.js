@@ -1,5 +1,8 @@
 // ── The three page kinds: a person, a place, an article ───────────────────
 import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub, breadcrumb } from "./core.js";
+||||||| c80437b
+import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
+import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, breadcrumb, saveHub } from "./core.js";
 
 export async function renderCharacter(slug) {
   const d = await getJson(`/api/guide/character/${slug}`);
@@ -49,6 +52,8 @@ export async function renderCharacter(slug) {
     ${breadcrumb(d.name)}
     ${hubBackLink()}
 ||||||| c80437b
+||||||| c80437b
+    ${breadcrumb(d.name)}
     <a class="backlink" href="/guide">← contents</a>
     ${hubBackLink()}
     ${breadcrumb("character", d.slug, d.name)}
@@ -58,7 +63,7 @@ export async function renderCharacter(slug) {
         <div class="caption">${esc(d.kind ?? d.species)}</div>
       </div>
       <div>
-        <h1>${esc(d.name)}</h1>
+        <h1>${esc(d.name)} <span class="power-chip" title="effective power in the arena">⚡${Math.round(d.power)}</span></h1>
         ${d.home
           ? `<p class="meta">of <a href="/guide/place/${d.home.slug}">${esc(d.home.name)}</a></p>`
           : `<p class="meta">${esc(d.faction)}</p>`}
@@ -90,6 +95,8 @@ export async function renderPlace(slug) {
     ${breadcrumb(d.name)}
     ${hubBackLink()}
 ||||||| c80437b
+||||||| c80437b
+    ${breadcrumb(d.name)}
     <a class="backlink" href="/guide">← contents</a>
     ${hubBackLink()}
     ${breadcrumb("place", slug, d.name)}
@@ -117,6 +124,8 @@ export async function renderArticle(slug) {
     ${breadcrumb("article", slug, d.title)}
     ${hubBackLink()}
 ||||||| 923b40a
+||||||| c80437b
+    ${breadcrumb(d.title)}
     <a class="backlink" href="/guide">← contents</a>
     ${breadcrumb(d.title)}
     ${hubBackLink()}
