@@ -36,3 +36,12 @@ export const hooks = {
 };
 
 export const opponentOf = (side) => state[side === "a" ? "b" : "a"];
+
+/** Debounce: call fn after wait ms have passed since the last invocation. */
+export function debounce(fn, wait) {
+  let timeout;
+  return (...args) => {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => fn(...args), wait);
+  };
+};
