@@ -436,6 +436,10 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
 .dropdown .who { font-weight: 600; }
 .dropdown .what { font-size: .78rem; color: var(--quiet); }
 .dropdown .power { font-size: .7rem; color: var(--gold); letter-spacing: .04em; }
+||||||| c6c48c4
+.dropdown .opt:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.dropdown .opt:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: -2px; }
+.dropdown .opt[role="option"] { pointer-events: auto; }
 
 .card { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
 .portrait-wrap { position: relative; text-align: center; }
