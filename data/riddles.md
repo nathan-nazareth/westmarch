@@ -1691,3 +1691,16 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+I was the greatest of all birds, and the oldest of my breed,
+With wings of thirty leagues I spanned the breadth of the world's great need.
+On the peaks above the hidden city I nested, high and lone,
+And bore the king of the Noldor from the gates where he lay prone.
+My talons tore the face of the Enemy, and I bore the lovers away,
+From the halls of the dark lord's fortress, at the break of the day.
+But the age that was mine passed away, and my house grew small and old,
+And at the last I left the world, and my kin are weaker than they were told.
+
+*Thorondor*
