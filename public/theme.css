@@ -76,69 +76,10 @@ body {
   }
 }
 
-/* ── Visually hidden helper for screen readers ── */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-||||||| e2331f5
-/* ── Screen-reader only content ── */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* ── Long words (Eärendil, Nienor) must not burst their column ── */
 p, li, td, th, h1, h2, h3, h4, dd, dt {
   overflow-wrap: break-word;
 }
-
-/* ── Visually hidden: available to screen readers, not sighted users ── */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Focus styles for visually-hidden elements that become visible on focus */
-.visually-hidden:focus,
-.visually-hidden:focus-visible {
-  position: static;
-  width: auto;
-  height: auto;
-  padding: var(--space-2) var(--space-3);
-  margin: 0;
-  overflow: visible;
-  clip: auto;
-  white-space: normal;
-  background: var(--bg);
-  color: var(--ink);
-  border: 2px solid currentColor;
-  border-radius: var(--radius-md);
-  z-index: 1000;
-}
-||||||| e2331f5
 
 /* ── Night-shift board shared classes ── */
 /* Board footer — the small print at the bottom of the board page. */
@@ -155,27 +96,4 @@ p, li, td, th, h1, h2, h3, h4, dd, dt {
   font-size: .72rem;
   color: var(--ink-faint);
   line-height: 1.55;
-}
-||||||| e2331f5
-
-/* ── Screen reader only heading – provides label for static content while allowing JS to replace ── */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-.sr-only-focusable:active, .sr-only-focusable:focus {
-  position: static;
-  width: auto;
-  height: auto;
-  margin: 0;
-  overflow: visible;
-  clip: auto;
-  white-space: normal;
 }

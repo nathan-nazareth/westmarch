@@ -2646,3 +2646,16 @@ To Elrond came the heirloom, half-elven lord,
 Then Aragorn claimed it by the sword's accord.
 
 *Ring of Barahir*
+
+### Riddle 229
+
+Before the Sun, before the Moon, she wrought
+The stars that tremble on the world's high brow;
+Ilúvatar's own thought in silver caught,
+She kindled them where none were then, ere now.
+The Elves name her Elbereth, and call
+On her in darkness; Melkor fears her light —
+Who dwells on Taniquetil's holy wall,
+And sets the heavens burning through the night.
+
+*Varda*
