@@ -76,6 +76,8 @@
     "canon-audit": "bun scripts/canon-audit.ts",
     "canon-audit:all": "bun scripts/canon-audit.ts --all"
 ||||||| c06022e
+||||||| 883dc17
+    "validator": "bun scripts/arena-duel-validator.ts",
     "riddle": "bun src/tools/riddle.ts"
     "riddle": "bun src/tools/riddle.ts",
     "backup": "node scripts/backup.mjs",
