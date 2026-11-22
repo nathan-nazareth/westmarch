@@ -278,7 +278,7 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
   // files the island's provinces under the same key, and the two lists are
   // unioned, so the hand-written places below keep their place under it.
   "Númenor (Westernesse)": ["numenor", "umbar", "oromet"],
-  "Harad, Khand & Rhûn": ["harad", "khand", "rhun"],
+  "Harad, Khand & Rhûn": ["harad", "far-harad", "khand", "rhun"],
   "The Shire & Eriador": [
     "the-shire", "hobbiton", "bag-end", "bywater", "bree", "prancing-pony",
     "old-forest", "barrow-downs", "weathertop", "rivendell", "grey-havens",
@@ -287,7 +287,7 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
     "misty-mountains", "moria-gate", "khazad-dum", "fangorn", "isengard",
     "lothlorien", "mirkwood", "dol-guldur", "mount-gundabad", "grey-mountains",
     "forodwaith", "erebor", "dale", "esgaroth", "iron-hills",
-    "woodland-realm"
+    "orthanc", "woodland-realm"
   ],
   "Rohan & Gondor": [
     "rohan", "edoras", "meduseld", "helms-deep", "dunharrow", "paths-of-the-dead",
