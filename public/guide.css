@@ -348,12 +348,31 @@ body {
 
 /* ── Dictionary page ── */
 .dict-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
+.dict-filter-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  max-width: 72ch;
+}
 #dict-filter {
-  width: 100%; max-width: 72ch; padding: 11px 16px;
+  flex: 1;
+  padding: 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #dict-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+.dict-clear {
+  font: inherit;
+  font-size: 1.15rem; line-height: 1;
+  color: var(--ink-faint);
+  background: rgba(255,252,242,.7);
+  border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
+  padding: 0 12px;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.dict-clear:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
 .dict-letter {
   color: var(--rubric); font-size: .85rem; letter-spacing: .2em; font-weight: 700;
