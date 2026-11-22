@@ -348,6 +348,19 @@ body {
 
 /* ── Dictionary page ── */
 .dict-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
+.input-wrap { position: relative; }
+.input-wrap input { padding-right: 38px; }
+.clear-search {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border: none; cursor: pointer;
+  background: var(--paper-edge); border-radius: 50%;
+  font-size: 14px; line-height: 1; color: var(--ink-faint);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s;
+}
+.clear-search:hover { background: var(--rubric-soft); color: var(--paper); }
+.clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+.clear-search[hidden] { display: none; }
 #dict-filter {
   width: 100%; max-width: 72ch; padding: 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
@@ -743,9 +756,10 @@ body {
 
   /* Dictionary page */
   #dict-filter { 
-    padding: 12px 14px; 
+    padding: 12px 44px 12px 14px; 
     font-size: 16px; 
   }
+  .dict-page .clear-search { right: 8px; width: 32px; height: 32px; }
   .dict-entry { 
     padding: 10px 0 8px; 
     max-width: none; 
@@ -765,7 +779,8 @@ body {
   }
 
   /* Glossary page */
-  #gloss-filter { padding: 12px 14px; font-size: 16px; }
+  #gloss-filter { padding: 12px 44px 12px 14px; font-size: 16px; }
+  .gloss-page .clear-search { right: 8px; width: 32px; height: 32px; }
   .gloss-kinds { gap: 6px; }
   .gloss-kind { font-size: .82rem; padding: 6px 11px; }
   .gloss-entry { padding: 10px 0 8px; max-width: none; }
