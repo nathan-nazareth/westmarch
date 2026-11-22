@@ -299,7 +299,7 @@ const BEASTS: Row[] = [
   ["Watcher in the Water", "the Kraken of Moria", "Creature", "Moria", 88, 20, 85, 60, 82, 6000, "Pale tentacles in a black lake; took Óin and shut the doors of Durin."],
   ["Carcharoth", "the Red Maw", "Wolf", "Angband", 97, 35, 92, 97, 87, 300, "Greatest of wolves; the Silmaril burned him from within."],
   ["Draugluin", "", "Wolf", "Angband", 85, 35, 82, 84, 78, 500, "First and lord of the werewolves; fell to Huan."],
-  ["Huan", "the Hound of Valinor", "Hound", "Valinor", 93, 70, 80, 97, 89, 2500, "Wolf-hound of the Blessed Realm; died in the fight he was fated for."],
+  ["Huan", "the Hound of Valinor", "Hound", "Valinor", 93, 70, 80, 97, 89, 2500, "Wolf-hound of the Blessed Realm; held Sauron by the throat in wolf-form until he yielded Tol-in-Gaurhoth; slew Carcharoth and Draugluin; died of the venom from his fated duel."],
   ["Gwaihir", "the Windlord", "Eagle", "Misty Mountains", 70, 65, 55, 94, 84, 6000, "Plucked Gandalf off Orthanc, and later off the Mountain's top."],
   ["Landroval", "", "Eagle", "the North", 68, 62, 52, 92, 82, 6500, "Broad-winged elder kin of Gwaihir; dove at the Morannon."],
   ["Meneldor", "the Swift", "Eagle", "the North", 66, 60, 50, 95, 78, 5500, "Swift flier; third eagle at the Black Gate."],
