@@ -124,3 +124,21 @@ p, li, td, th, h1, h2, h3, h4, dd, dt {
   border-radius: var(--radius-md);
   z-index: 1000;
 }
+||||||| e2331f5
+
+/* ── Night-shift board shared classes ── */
+/* Board footer — the small print at the bottom of the board page. */
+.board-footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--panel-edge);
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: .85rem;
+}
+.board-footer .disclaimer {
+  margin: 0;
+  font-size: .72rem;
+  color: var(--ink-faint);
+  line-height: 1.55;
+}
