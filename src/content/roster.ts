@@ -150,7 +150,7 @@ const ELF_LATE: Row[] = [
   ["Elwing", "Lady Elwing,Starspray,White Bird,Lady of the Havens of Sirion", "Half-elf", "the Heavens", 60, 90, 62, 88, 78, 7000, "Leapt into the sea with the Silmaril and flew to Eärendil as a white bird; mother of Elrond."],
   ["Elrond", "Elrond Half-elven,Lord of Rivendell", "Half-elf", "Rivendell", 80, 100, 92, 86, 93, 6500, "Herald of Gil-galad; keeper of Vilya and the Last Homely House."],
   ["Galadriel", "Lady of Light,Artanis,Nerwen,the White Lady", "Elf", "Lothlórien", 75, 97, 82, 83, 86, 8400, "Mightiest and fairest of the Elves remaining in Middle-earth.", [4500, "I"]],
-  ["Celeborn", "the Wise", "Elf", "Lothlórien", 80, 86, 83, 78, 86, 8000, "Lord of Lórien; prince of Doriath of old.", [4500, "I"]],
+  ["Celeborn", "the Wise", "Elf", "Lothlórien", 80, 86, 83, 78, 86, 8000, "Lord of Lórien; prince of Doriath of old. A kinsman of King Thingol in the forest of Neldoreth (Unfinished Tales, 'The History of Galadriel and Celeborn') — the same Doriath line whose duels the canon notes bind to Beleg, Finrod, Túrin and Maedhros.", [4500, "I"]],
   ["Thranduil", "the Elvenking", "Elf", "Mirkwood", 81, 81, 85, 79, 85, 5500, "King of the Wood-elves; the Hobbit's imprisoner and ally."],
   ["Legolas", "Greenleaf", "Elf", "the Fellowship", 85, 87, 95, 97, 74, 2000, "Prince of Mirkwood; never misses; walks on snow; at Helm's Deep kept a running count of orc-slain with Gimli — forty-two to forty-one in the dwarf's favour, and Legolas said 'You have passed my score by one'."],
 ||||||| c80437b
