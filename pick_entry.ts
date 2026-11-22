@@ -17,3 +17,8 @@ if (match) {
     const entry = entries[Math.floor(Math.random() * entries.length)];
     console.log(JSON.stringify(entry));
 }
+||||||| f1929f6
+import { DICTIONARY } from "./src/content/guide/dictionary";
+
+const entry = DICTIONARY[Math.floor(Math.random() * DICTIONARY.length)];
+console.log(JSON.stringify(entry, null, 2));
