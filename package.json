@@ -39,6 +39,11 @@
     "riddle": "bun src/tools/riddle.ts",
     "canon-audit": "bun scripts/canon-audit.ts",
     "canon-audit:all": "bun scripts/canon-audit.ts --all"
+||||||| c06022e
+    "riddle": "bun src/tools/riddle.ts"
+    "riddle": "bun src/tools/riddle.ts",
+    "backup": "node scripts/backup.mjs",
+    "backup:check": "node scripts/backup.mjs --check"
   },
   "engines": {
     "node": "24.x"
