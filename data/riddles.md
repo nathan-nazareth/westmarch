@@ -2659,3 +2659,14 @@ Who dwells on Taniquetil's holy wall,
 And sets the heavens burning through the night.
 
 *Varda*
+
+### Riddle 230
+
+Third son of Fëanor I was, with fire in my hand,
+Of star-iron wrought, I helped to make the Three Rings grand.
+One Silmaril I bore to Beren, though long I held it dear,
+Till Morgoth's fell host overcame me, and captured it here.
+My brother slain, my hope turned sorrow, I cast it in the sea,
+Where starlight burns in sorrow's hour, and I wander forever free.
+
+*Maglor*
