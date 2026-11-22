@@ -380,6 +380,12 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "watcher-in-the-water",
   },
+
+  // 👑 Eärnur and the Morgul-lord 👑
+  "earnur|witch-king-of-angmar": {
+    note: "Eärnur rode alone to the gates of Minas Morgul to meet the challenge of the Morgul-lord; he met him in single combat, but was betrayed by the Nazgûl and taken alive into the city of torment (The Silmarillion, Akallabêth).",
+    src: "s",
+  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */
