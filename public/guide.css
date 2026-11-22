@@ -676,7 +676,27 @@ body {
   background: rgba(44,74,110,.12);
 }
 
-/* ============================================================================
+/* ── Breadcrumb trail ── */
+.breadcrumb {
+  margin-bottom: 16px;
+  font-size: .85rem;
+  color: var(--ink-faint);
+}
+.breadcrumb a {
+  color: var(--blue-ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(44,74,110,.3);
+}
+.breadcrumb a:hover {
+  color: var(--blue-ink-hover);
+  border-bottom-color: var(--blue-ink-hover);
+}
+.breadcrumb .current {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ==========================================================================
    RESPONSIVE IMPROVEMENTS — Mobile-first enhancements
    ============================================================================ */
 
