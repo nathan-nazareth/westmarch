@@ -161,6 +161,12 @@ export async function renderDictionary(presetQuery = "") {
         <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
         <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search">✕</button>
       </div>
+||||||| f1929f6
+      <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+      <div class="dict-filter-wrap">
+        <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search" hidden>✕</button>
+      </div>
       <p id="dict-count" class="quiet"></p>
       <div id="dict-list"></div>
       <details class="dict-add">
@@ -435,6 +441,26 @@ export async function renderDictionary(presetQuery = "") {
     paint();
     updateClearBtn();
   });
+
+  // The clear button appears when there is text to wipe.
+  const clearBtn = $("dict-clear");
+  function updateClearBtn() {
+    clearBtn.hidden = !filterInput.value.trim();
+  }
+  clearBtn.addEventListener("click", () => {
+    filterInput.value = "";
+    paint();
+    updateClearBtn();
+    filterInput.focus();
+  });
+  filterInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && filterInput.value.trim()) {
+      filterInput.value = "";
+      paint();
+      updateClearBtn();
+    }
+  });
+  updateClearBtn();
 
   $("dict-form").addEventListener("submit", async (e) => {
     e.preventDefault();

@@ -1167,6 +1167,9 @@ body {
 ||||||| f1929f6
   width: 100%; max-width: 72ch; padding: 11px 16px;
   width: 100%; padding: 11px 40px 11px 16px;
+||||||| f1929f6
+  width: 100%; max-width: 72ch; padding: 11px 16px;
+  width: 100%; max-width: 72ch; padding: 11px 44px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
@@ -1429,6 +1432,18 @@ body {
 .dict-clear:hover { color: var(--rubric); border-color: var(--paper-edge); background: rgba(255,252,242,.6); }
 .dict-clear:focus-visible { outline: none; border-color: var(--rubric); color: var(--rubric); }
 .dict-clear[hidden] { display: none; }
+||||||| f1929f6
+.dict-filter-wrap { position: relative; max-width: 72ch; }
+.dict-clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font: inherit; font-size: 1rem; line-height: 1; cursor: pointer;
+  color: var(--ink-faint); background: transparent; border: none;
+  width: 28px; height: 28px; border-radius: var(--radius-pill);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s;
+}
+.dict-clear:hover { color: var(--rubric); background: rgba(138,47,31,.08); }
+.dict-clear:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: 1px; }
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
 .dict-page #dict-count { margin: var(--space-2) var(--space-1) var(--space-3); font-size: .85rem; }
 ||||||| 9d77792
@@ -2932,6 +2947,9 @@ body {
 ||||||| f1929f6
     padding: 12px 14px; 
     padding: 12px 40px 12px 14px; 
+||||||| f1929f6
+    padding: 12px 14px; 
+    padding: 12px 44px 12px 14px; 
     font-size: 16px; 
   }
   .dict-clear { width: 28px; height: 28px; right: var(--space-2); }
@@ -2958,6 +2976,8 @@ body {
   .dict-clear { padding: 5px 12px; font-size: .82rem; }
 ||||||| f1929f6
   .dict-clear { right: 6px; }
+||||||| f1929f6
+  .dict-clear { width: 32px; height: 32px; }
   .dict-entry { 
     padding: 10px 0 var(--space-2); 
 ||||||| fe9b581
