@@ -5,15 +5,38 @@
 // serverless build).
 import { $, content, esc, setTitle, getJson, errorPanel, saveHub, DICT_LS_KEY, dictNorm, dictLocal } from "./core.js";
 
+let debounceTimer = null;
+let lastQuery = "";
+let cachedWords = null;
+let sortedWords = null;
+
+function getSortedWords() {
+  if (!sortedWords) {
+    sortedWords = [...cachedWords, ...dictLocal()].sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+  }
+  return sortedWords;
+}
+
+function invalidateSortedWords() {
+  sortedWords = null;
+}
+
+async function fetchDictionary(query = "") {
+  const url = query ? `/api/guide/dictionary?q=${encodeURIComponent(query)}` : "/api/guide/dictionary";
+  const data = await getJson(url);
+  if (!Array.isArray(data)) return null;
+  return data;
+}
+
 export async function renderDictionary(presetQuery = "") {
   setTitle("Dictionary of Middle-earth");
   content().innerHTML = `<p class="center quiet">Opening the dictionary…</p>`;
-  const data = await getJson("/api/guide/dictionary");
-  if (!Array.isArray(data)) return errorPanel("The dictionary");
-  const bookWords = data;
+  const bookWords = await fetchDictionary();
+  if (!bookWords) return errorPanel("The dictionary");
+  cachedWords = bookWords;
+  sortedWords = null; // Reset sorted cache
 
-  const all = () => [...bookWords, ...dictLocal()]
-    .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+  const all = getSortedWords;
 
   setTitle("Dictionary of Middle-earth");
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");
@@ -65,12 +88,39 @@ export async function renderDictionary(presetQuery = "") {
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
   }
-  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+  filterInput.addEventListener("input", () => {
+    clearTimeout(debounceTimer);
+    syncClear();
+    debounceTimer = setTimeout(async () => {
+      const query = filterInput.value.trim();
+      if (query === lastQuery) return;
+      lastQuery = query;
+      
+      if (query) {
+        // Server-side filtering
+        const data = await fetchDictionary(query);
+        if (!data) return;
+        cachedWords = data;
+        invalidateSortedWords();
+      } else {
+        // Empty query - reload full dictionary
+        const data = await fetchDictionary();
+        if (!data) return;
+        cachedWords = data;
+        invalidateSortedWords();
+      }
+      paint();
+    }, 150);
+  });
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
-    paint();
+    lastQuery = "";
     syncClear();
     filterInput.focus();
+    // Reload full dictionary
+    fetchDictionary().then(data => {
+      if (data) { cachedWords = data; paint(); }
+    });
   });
 
   $("dict-form").addEventListener("submit", async (e) => {
@@ -92,8 +142,9 @@ export async function renderDictionary(presetQuery = "") {
       });
       const body = await r.json().catch(() => null);
       if (r.ok && body && body.word) {
-        bookWords.push(body);
-        note.textContent = `“${word}” is inked into the book's dictionary.`;
+        cachedWords.push(body);
+        invalidateSortedWords();
+        note.textContent = `"${word}" is inked into the book's dictionary.`;
         f.reset();
       } else {
         throw new Error(body?.error || "could not write");
@@ -107,7 +158,7 @@ export async function renderDictionary(presetQuery = "") {
       f.reset();
     }
     paint();
-    toggleClear();
+    syncClear();
   });
 
   paint();
