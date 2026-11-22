@@ -1,4 +1,4 @@
-/* ── Westmarch · the arena ──
+/* ── Westmarch · the Red Book ──
    Boots from a single /api/roster payload (sessionStorage-cached), so search,
    picks, the tale of the tape and stats render instantly, client-side.
 
