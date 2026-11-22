@@ -1691,3 +1691,16 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+In Imladris I grew, heir to a crown of night,
+Yet wore the ranger's shadow through the long and lonesome fight.
+A blade of starlight fell, broken at the Sundering's height,
+Till reforged in fire it rose to be the light of the land.
+I walked the Paths of the Dead, and the oath-breakers were made to yield,
+And the Black Ships from the south were broken on the salt sea's shield.
+The White Tree bloomed again, and the city's heart was healed,
+And my bride came from the golden wood, the undying choice revealed.
+
+*Aragorn*
