@@ -22,6 +22,31 @@ import { updateCenter } from "./tape.js";
 /* ── Tools ── */
 $("fight-btn").addEventListener("click", resolveMatchup);
 $("new-btn").addEventListener("click", reset);
+$("copy-btn").addEventListener("click", () => {
+  const url = `${location.origin}/arena?a=${state.a.slug}&b=${state.b.slug}`;
+  const label = $("copy-btn");
+  const original = label.textContent;
+  const done = (ok) => {
+    label.textContent = ok ? "Copied!" : "Could not copy";
+    label.setAttribute("aria-label", ok ? "Link copied" : "Copy failed");
+    setTimeout(() => { label.textContent = original; label.setAttribute("aria-label", "Copy this duel's link to share"); }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => done(true), () => done(false));
+  } else {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done(true);
+    } catch { done(false); }
+  }
+});
 $("random-btn").addEventListener("click", () => {
   if (!store.roster || store.roster.characters.length < 2) return;
   clearResult();

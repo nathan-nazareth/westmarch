@@ -82,6 +82,7 @@ export function showVerdict(result) {
   }
   $("verdict").hidden = false;
   $("again-buttons").hidden = false;
+  showCopyButton();
 
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
@@ -101,9 +102,17 @@ export function showVerdict(result) {
     $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
+export function showCopyButton() {
+  const btn = $("copy-btn");
+  if (!btn) return;
+  btn.hidden = false;
+}
+
 export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
+  const cb = $("copy-btn");
+  if (cb) cb.hidden = true;
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
   hideError();
