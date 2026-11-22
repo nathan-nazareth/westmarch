@@ -87,10 +87,10 @@ window.addEventListener("popstate", route);
 document.getElementById("search-form")?.addEventListener("submit", (e) => e.preventDefault());
 
 // ── Header search ─────────────────────────────────────────────────────────
-const input = $("search-input"), drop = $("search-drop");
+const input = $("search-input"), searchDrop = $("search-drop");
 let token = 0;
 let highlight = -1;
-const opts = () => [...drop.querySelectorAll(".opt")];
+const opts = () => [...searchDrop.querySelectorAll(".opt")];
 function paintHighlight() {
   opts().forEach((el, i) => el.classList.toggle("active", i === highlight));
 }
@@ -98,23 +98,23 @@ function pickOpt(el) {
   if (!el) return;
   el.dispatchEvent(new MouseEvent("mousedown", { cancelable: true }));
 }
-function closeDrop() { drop.innerHTML = ""; highlight = -1; }
+function closeSearchDrop() { searchDrop.innerHTML = ""; highlight = -1; }
 
 input.addEventListener("input", () => {
   const q = input.value.trim();
   const t = ++token;
   highlight = -1;
-  if (!q) { closeDrop(); return; }
+  if (!q) { closeSearchDrop(); return; }
   setTimeout(async () => {
     if (token !== t) return;
     const res = await getJson(`/api/guide/search?q=${encodeURIComponent(q)}`);
     if (token !== t || !Array.isArray(res)) return;
-    closeDrop();
+    closeSearchDrop();
     if (!res.length) {
       const div = document.createElement("div");
       div.className = "opt none";
       div.innerHTML = `<span class="sub">no such name in the book</span>`;
-      drop.appendChild(div);
+      searchDrop.appendChild(div);
     }
     for (const r of res) {
       const div = document.createElement("div");
@@ -124,13 +124,13 @@ input.addEventListener("input", () => {
       div.addEventListener("mousedown", (e) => {
         e.preventDefault();
         input.value = "";
-        closeDrop();
+        closeSearchDrop();
         const href = r.kind === "dictionary"
           ? `/guide/dictionary?q=${encodeURIComponent(r.name)}`
           : `/guide/${r.kind}/${r.slug}`;
         navigate(href);
       });
-      drop.appendChild(div);
+      searchDrop.appendChild(div);
     }
     // …then the full index, for anything the short list missed.
     const all = document.createElement("div");
@@ -139,10 +139,10 @@ input.addEventListener("input", () => {
     all.addEventListener("mousedown", (e) => {
       e.preventDefault();
       input.value = "";
-      closeDrop();
+      closeSearchDrop();
       navigate(`/guide/glossary?q=${encodeURIComponent(q)}`);
     });
-    drop.appendChild(all);
+    searchDrop.appendChild(all);
     // …and always, at the bottom of the list, the open door:
     const req = document.createElement("div");
     req.className = "opt request";
@@ -150,10 +150,10 @@ input.addEventListener("input", () => {
     req.addEventListener("mousedown", (e) => {
       e.preventDefault();
       input.value = "";
-      closeDrop();
+      closeSearchDrop();
       navigate(`/guide/request?q=${encodeURIComponent(q)}&type=other`);
     });
-    drop.appendChild(req);
+    searchDrop.appendChild(req);
   }, 160);
 });
 input.addEventListener("keydown", (e) => {
@@ -170,11 +170,11 @@ input.addEventListener("keydown", (e) => {
     pickOpt(list[highlight] || list[0]);
   } else if (e.key === "Escape") {
     input.value = "";
-    closeDrop();
+    closeSearchDrop();
     input.blur();
   }
 });
-input.addEventListener("blur", () => setTimeout(() => closeDrop(), 150));
+input.addEventListener("blur", () => setTimeout(() => closeSearchDrop(), 150));
 
 // "/" focuses the search from anywhere.
 document.addEventListener("keydown", (e) => {

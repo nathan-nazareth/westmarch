@@ -1,5 +1,5 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
-import { $, disp, esc, normalize, opponentOf, state, store } from "./core.js";
+import { $, disp, esc, normalize, opponentOf, state, store, debounce } from "./core.js";
 import { searchRoster } from "./search.js";
 import { clearResult } from "./fight.js";
 import { updateCenter } from "./tape.js";
@@ -83,17 +83,17 @@ export function closeDrop(side) {
 }
 
 function renderOptions(side, list, opponent) {
-  const drop = $(`drop-${side}`);
+  const dropEl = $(`drop-${side}`);
   opts[side] = list;
   activeIdx[side] = list.length ? 0 : -1;
-  drop.innerHTML = "";
+  dropEl.innerHTML = "";
   if (!list.length) {
     const none = document.createElement("div");
     none.className = "opt none";
     none.innerHTML = opponent
       ? `<span class="what">${esc(opponent.name)} is already in this duel — choose another warrior</span>`
       : `<span class="what">no warrior by that name — <a href="/guide">try the Red Book</a></span>`;
-    drop.appendChild(none);
+    dropEl.appendChild(none);
     $(`input-${side}`).setAttribute("aria-expanded", "false");
     $(`input-${side}`).removeAttribute("aria-activedescendant");
     return;
@@ -106,7 +106,7 @@ function renderOptions(side, list, opponent) {
     div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
     div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
     div.addEventListener("mouseenter", () => setActive(side, i));
-    drop.appendChild(div);
+    dropEl.appendChild(div);
   });
   const input = $(`input-${side}`);
   input.setAttribute("aria-expanded", String(list.length > 0));
@@ -125,22 +125,24 @@ function setActive(side, i) {
   }
 }
 
-/* ── Search box wiring (instant, keyboard-navigable) ── */
+/* ── Search box wiring (debounced for performance) ── */
 export function wireSearchBoxes() {
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
-    const drop = $(`drop-${side}`);
-
-    input.addEventListener("input", () => {
+    
+    // Debounced search function - delays execution until typing pauses
+    const handleSearch = debounce(() => {
       const q = input.value.trim();
       if (!q) { closeDrop(side); clearSide(side); return; }
       const opponent = opponentOf(side);
-      const list = searchRoster(q, opponent?.slug); // local & instant — no debounce needed
+      const list = searchRoster(q, opponent?.slug);
       // If the only match is the warrior already in this duel, say so plainly
       // rather than the usual "no warrior by that name".
       const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
       renderOptions(side, list, onlyTheOpponent ? opponent : null);
-    });
+    }, 150);
+    
+    input.addEventListener("input", handleSearch);
 
     input.addEventListener("keydown", (e) => {
       const list = opts[side];

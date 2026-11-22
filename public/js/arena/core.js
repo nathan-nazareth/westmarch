@@ -12,6 +12,15 @@ export const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", 
 export const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 export const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
 
+// Debounce helper - batches rapid calls into a single execution
+export function debounce(fn, delay) {
+  let timeoutId = 0;
+  return function debounced(...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
 /** Everything the arena mutates after boot. */
 export const store = {
   roster: null,        // the /api/roster payload { v, weights, characters, … }
