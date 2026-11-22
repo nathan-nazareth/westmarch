@@ -195,9 +195,21 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   const effectivePowerA_ok = powerA === powerA_check;
   const effectivePowerB_ok = powerB === powerB_check;
   
-  // Winner is correct if it matches the power comparison
-  // (the combat engine's resolveFight already implements the tie-breaks correctly)
-  const aWins = powerA > powerB || (powerA === powerB && (rawA * effA) >= (rawB * effB) && a.name < b.name);
+  // Re-derive the winner from the same tie-break chain as resolveFight:
+  //   1. unrounded effective power (rawScore × ageEffect)
+  //   2. rounded power (powerScore)
+  //   3. raw talent
+  //   4. strength
+  //   5. name (alphabetical)
+  // The displayed ⚡ is rounded to a tenth, so two fighters can show the same
+  // ⚡ while their effective powers differ — those are not ties.
+  const ta = rawA * effA;
+  const tb = rawB * effB;
+  let cmp = tb - ta;                       // higher unrounded power wins
+  if (cmp === 0) cmp = powerB - powerA;    // then rounded power
+  if (cmp === 0) cmp = rawB - rawA;        // then raw talent
+  if (cmp === 0) cmp = b.STR - a.STR;      // then muscle
+  const aWins = cmp === 0 ? a.name < b.name : cmp < 0;
   const winner_correct = (aWins && expectedWinner === a.slug) || (!aWins && expectedWinner === b.slug);
   
   const lore = checkLoreConsistency(a, b, expectedWinner === a.slug, powerA, powerB);
