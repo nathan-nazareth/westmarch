@@ -148,7 +148,8 @@ export function wireSearchBoxes() {
       else if (e.key === "ArrowUp" && list.length) { e.preventDefault(); setActive(side, Math.max(activeIdx[side] - 1, 0)); }
       else if (e.key === "Enter") {
         e.preventDefault();
-        if (list.length) pick(side, list[Math.max(activeIdx[side], 0)], { setInput: true });
+        const idx = activeIdx[side] >= 0 && activeIdx[side] < list.length ? activeIdx[side] : (list.length ? 0 : -1);
+        if (idx >= 0 && list[idx]) pick(side, list[idx], { setInput: true });
       } else if (e.key === "Escape") {
         closeDrop(side);
         if (!opts[side].length && input.value) { input.value = ""; clearSide(side); }
