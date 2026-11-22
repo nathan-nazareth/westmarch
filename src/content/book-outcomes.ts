@@ -295,6 +295,27 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Mîm besought Húrin to spare his life at the doors of Nargothrond; but Húrin gave no heed to his prayer, and slew him there.",
     src: "s", kind: "winner",
   },
+  // 🆕 New verified duels this hour 🆕
+  "azog|thror": {
+    winner: "azog",
+    how: "At the East-gate of Moria Azog slew Thrór: the Dwarf-king's body was flung out on the steps with his head severed, and AZOG branded on the brow in dwarf-runes — 'I wrote it! I killed him! I am the master!'",
+    src: "l", kind: "winner",
+  },
+  "saeros|turin": {
+    winner: "turin",
+    how: "On the next day Saeros waylaid Túrin as he set out from Menegroth; Túrin overcame him and set him to run naked as a hunted beast through the woods; Saeros, fleeing in terror before him, fell into the chasm of a stream and his body was broken on a great rock in the water.",
+    src: "s", kind: "winner",
+  },
+  "beleg|mim": {
+    winner: "beleg",
+    how: "Mîm drew the sword Anglachel on Beleg; Beleg stumbling up seized back the sword and thrust it at the Dwarf, and Mîm in terror fled wailing from the hill-top. Beleg cried after him: 'The vengeance of the house of Hador will find you yet!'",
+    src: "s", kind: "winner",
+  },
+  "theoden|witch-king-of-angmar": {
+    winner: "witch-king-of-angmar",
+    how: "A black dart pierced Snowmane and the king fell beneath him; the Nazgûl was the bane of his master, and the Witch-king's mace brought Théoden down at the Pelennor.",
+    src: "l", kind: "winner",
+  },
 };
 
 /**

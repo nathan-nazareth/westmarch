@@ -159,6 +159,10 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["elendil", "isildur", ">", "The Tall exceeds his son"],
   ["isildur", "aragorn", ">", "Isildur exceeds the Heir of Elendil"],
   ["sauron", "elendil", ">", "Even the mightiest Man falls short of the weakest Maia"],
+  ["azog", "thror", ">", "Azog slew Thrór at the gate of Moria and branded his name on the severed head"],
+  ["turin", "saeros", ">", "Túrin overcame Saeros and drove him to his death in the chasm"],
+  ["beleg", "mim", ">", "Beleg drove Mîm off the hill-top with Anglachel"],
+  ["witch-king-of-angmar", "theoden", ">", "The Witch-king slew Théoden at the Pelennor with his mace"],
 ];
 
 /** The canon contract: the hand-written checks plus the night-shift packs'. */
