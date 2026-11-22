@@ -101,6 +101,40 @@ export function showVerdict(result) {
     $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
+/* ── Copy the duel's permalink to the clipboard, with a toast ── */
+export function copyPermalink(btn) {
+  const url = `${location.origin}/arena?${new URLSearchParams({ a: state.a?.slug, b: state.b?.slug }).toString()}`;
+  const toast = document.getElementById("copy-toast");
+  const show = () => {
+    // The button itself says "Copied!" as well as the toast, so a reader
+    // whose toast is missed still gets the confirmation (and the existing
+    // [aria-label="Copied!"] rule paints it green).
+    if (btn) {
+      btn.setAttribute("aria-label", "Copied!");
+      setTimeout(() => btn.removeAttribute("aria-label"), 1800);
+    }
+    if (!toast) return;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1800);
+  };
+  // The clipboard API needs a gesture; fall back to a hidden textarea.
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(show).catch(() => fallbackCopy(url, show));
+  } else fallbackCopy(url, show);
+}
+
+function fallbackCopy(text, show) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("aria-hidden", "true");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch {}
+  document.body.removeChild(ta);
+  show();
+}
 export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;

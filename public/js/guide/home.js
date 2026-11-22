@@ -17,7 +17,7 @@ const SPECIES_CATS = [
   ["Beasts & wild things", ["Spider", "Wolf", "Warg", "Hound", "Eagle", "Creature", "Raven", "Mearas", "Pony", "Fellbeast", "Skinchanger"]],
 ];
 const normWord = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z]/g, "");
-export const catOf = (species) => {
+const catOf = (species) => {
   const n = normWord(species || "");
   // keys carry the roster's accented spelling (Nazgûl, Dúnedan…); compare normalized
   for (const [cat, list] of SPECIES_CATS) if (list.some((k) => normWord(k) === n)) return cat;
@@ -99,7 +99,7 @@ export async function renderHome(navigate) {
   ].join("");
 
   const peopleHtml = [...peopleGroups.entries()].map(([cat, list]) => `
-    <section class="toc-group" id="g-${encodeURIComponent(cat)}">
+    <section class="toc-group">
       <h3>${esc(cat)} <span class="count">${list.length}</span></h3>
       <div class="toc-links">${list.map((c) => `<a href="/guide/character/${esc(c.slug)}">${esc(c.name)}</a>`).join("")}</div>
     </section>`).join("");
@@ -128,7 +128,7 @@ export async function renderHome(navigate) {
           <a href="/guide/place/minas-tirith">Minas Tirith</a> ·
           <a href="/guide/place/lothlorien">Lothlórien</a>
         </p>
-        <p><button id="random-btn" class="retry-btn random-btn" aria-label="Open the book at a random page">📖 Open the book at random</button></p>
+        <p><button id="random-btn" class="retry-btn random-btn">📖 Open the book at random</button></p>
         <p class="quiet quiet-small">Endings and fates sit behind the lamp above — off until you light it, so nothing is spoiled before its page.</p>
       </div>
       <section class="toc-group">

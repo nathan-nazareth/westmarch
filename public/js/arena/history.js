@@ -66,10 +66,10 @@ export function renderRanks() {
   const sorted = [...store.roster.characters].sort((a, b) => b.power - a.power);
   const row = (c) => {
     const li = document.createElement("li");
-    li.innerHTML = `<a href="/?a=${c.slug}">${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
+    li.innerHTML = `<a href="/arena?a=${c.slug}">${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";
-  for (const c of sorted.slice(0, 15)) top.appendChild(row(c));
+  for (const c of sorted.slice(0, 5)) top.appendChild(row(c));
   for (const c of [...sorted].reverse().slice(0, 5)) bottom.appendChild(row(c));
 }

@@ -14,7 +14,7 @@
      main.js     — wiring and start-up
 */
 import { $, hooks, state, store } from "./core.js";
-import { clearResult, resolveMatchup } from "./fight.js";
+import { clearResult, copyPermalink, resolveMatchup } from "./fight.js";
 import { pick, wireSearchBoxes } from "./picker.js";
 import { boot } from "./roster.js";
 import { updateCenter } from "./tape.js";
@@ -22,6 +22,10 @@ import { updateCenter } from "./tape.js";
 /* ── Tools ── */
 $("fight-btn").addEventListener("click", resolveMatchup);
 $("new-btn").addEventListener("click", reset);
+$("copy-btn").addEventListener("click", () => {
+  if (!state.a || !state.b) return;
+  copyPermalink($("copy-btn"));
+});
 $("random-btn").addEventListener("click", () => {
   if (!store.roster || store.roster.characters.length < 2) return;
   clearResult();
@@ -41,7 +45,7 @@ function reset() {
     $(`hint-${side}`).hidden = false;
   }
   updateCenter();
-  history.replaceState(null, "", "/");
+  history.replaceState(null, "", "/arena");
   document.title = "Westmarch · The Arena";
   $("input-a").focus();
 }
@@ -56,6 +60,17 @@ document.addEventListener("keydown", (e) => {
   $("input-a").select();
 });
 
+// "c" copies the duel link — only when a verdict is on the board.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "c" || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (!$("verdict").hidden && state.a && state.b) {
+    e.preventDefault();
+    copyPermalink();
+  }
+});
+
 /* ── Start ── */
 // A history row reloads its matchup onto the board. Wired here to keep the
 // module graph free of import cycles.
@@ -67,3 +82,23 @@ hooks.loadMatchup = (wa, lb) => {
 
 wireSearchBoxes();
 boot();
+
+/* ── Handle famous duel links ────────────────────────────────────── */
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a.famous-link");
+  if (!link) return;
+  
+  e.preventDefault();
+  const params = new URLSearchParams(link.href.split("?")[1]);
+  const pa = params.get("a");
+  const pb = params.get("b");
+  
+  if (pa && store.bySlug.has(pa)) {
+    pick("a", store.bySlug.get(pa), { setInput: true, quiet: true });
+  }
+  if (pb && store.bySlug.has(pb)) {
+    pick("b", store.bySlug.get(pb), { setInput: true, quiet: true });
+  }
+  updateCenter();
+  $("input-a").focus();
+});

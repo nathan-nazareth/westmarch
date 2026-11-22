@@ -13,9 +13,6 @@ async function getVerse() {
   return verseCache;
 }
 
-// Per-tab HTML cache so we only render each tab once
-const verseHtmlCache = new Map();
-
 // Inline markdown: bold, then italic. Everything else is escaped first.
 const mdInline = (s) => esc(s)
   .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
@@ -100,7 +97,7 @@ function riddleHtml(chunk, idx) {
       <div class="riddle-input-group">
         <input type="text" class="riddle-input" placeholder="What is it, precious? Type your guess..." autocomplete="off" spellcheck="false" />
         <button type="submit" class="riddle-check-btn">Guess</button>
-        <button type="button" class="riddle-gate" aria-label="Reveal the answer">🕯️ Reveal</button>
+        <button type="button" class="riddle-gate">🕯️ Reveal</button>
       </div>
       <div class="riddle-feedback"></div>
     </form>
@@ -159,7 +156,7 @@ export async function renderVerse() {
 
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
-    <main class="article verse-page">
+    <div class="article verse-page">
       <p class="kicker">pages the keepers add to over time</p>
       <h1>Riddles &amp; Chronicles</h1>
       <p class="desc intro">The Red Book keeps a few pages that grow of their own accord — riddles in the old manner, the bouts the arena has witnessed, portraits of the lands, the curator's chosen chapters, poems kept from the books, and an almanac of remembered deeds. All from the books alone.</p>
@@ -168,7 +165,7 @@ export async function renderVerse() {
       </div>
       <p id="verse-kicker" class="verse-kicker"></p>
       <div id="verse-body"></div>
-    </main>`;
+    </div>`;
 
   const bodyEl = $("verse-body");
   const kickerEl = $("verse-kicker");
@@ -176,15 +173,7 @@ export async function renderVerse() {
   function show(slug) {
     const doc = docs.find((d) => d.slug === slug) || docs[0];
     kickerEl.textContent = doc.kicker;
-    
-    // Use cached HTML if available, otherwise render and cache
-    if (verseHtmlCache.has(slug)) {
-      bodyEl.innerHTML = verseHtmlCache.get(slug);
-    } else {
-      const html = verseDocHtml(doc);
-      verseHtmlCache.set(slug, html);
-      bodyEl.innerHTML = html;
-    }
+    bodyEl.innerHTML = verseDocHtml(doc);
     bodyEl.scrollIntoView({ block: "nearest" });
   }
 
@@ -212,7 +201,6 @@ export async function renderVerse() {
     if (!answer) return;
     const open = answer.classList.toggle("open");
     gate.textContent = open ? "🕯️ Hide" : "🕯️ Reveal";
-    gate.setAttribute("aria-label", open ? "Hide the answer" : "Reveal the answer");
     gate.classList.toggle("on", open);
   });
 
@@ -245,7 +233,6 @@ export async function renderVerse() {
       const gate = form.querySelector(".riddle-gate");
       if (gate) {
         gate.textContent = "🕯️ Hide";
-        gate.setAttribute("aria-label", "Hide the answer");
         gate.classList.add("on");
       }
       updateRiddleScore();

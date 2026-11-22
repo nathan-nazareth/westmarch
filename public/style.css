@@ -385,7 +385,9 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
 }
 .dropdown .opt.active {
   background: #2a2118;
-  box-shadow: inset 3px 0 0 var(--gold-bright), inset 0 -1px 0 var(--panel-edge);
+  box-shadow: inset 3px 0 0 var(--gold-bright), inset 0 -1px 0 var(--panel-edge),
+    0 0 0 2px var(--gold-bright);
+  border-radius: var(--radius-hair);
 }
 .dropdown .opt .who { font-size: 1rem; }
 .dropdown .opt .what { font-size: .75rem; color: var(--quiet); white-space: nowrap; }
@@ -427,6 +429,7 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
   background: #2a2118;
   box-shadow: inset 3px 0 0 var(--gold);
 }
+.dropdown .opt.active { box-shadow: inset 3px 0 0 var(--gold-bright), inset 0 -1px 0 var(--panel-edge), 0 0 0 2px var(--gold-bright); border-radius: var(--radius-hair); }
 .dropdown .opt .who { font-size: 1rem; }
 .dropdown .opt .what { font-size: .75rem; color: var(--quiet); white-space: nowrap; }
 .dropdown .opt:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
@@ -747,7 +750,9 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
 
 .dropdown .opt.active {
   background: #2a2118;
-  box-shadow: inset 3px 0 0 var(--gold);
+  box-shadow: inset 3px 0 0 var(--gold-bright), inset 0 -1px 0 var(--panel-edge),
+    0 0 0 2px var(--gold-bright);
+  border-radius: var(--radius-hair);
 }
 
 .dropdown .opt:focus {
