@@ -809,6 +809,12 @@ body {
     text-align: left;
   }
 
+||||||| 8f85c97
+  /* Dictionary page */
+  .input-row { max-width: 100%; }
+  .input-row input { padding: 12px 40px 12px 12px; }
+  .input-clear { right: 6px; }
+  /* Dictionary page */
   #dict-filter { 
     padding: 12px 44px 12px 14px; 
     font-size: 16px; 

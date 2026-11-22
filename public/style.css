@@ -381,6 +381,9 @@ details.block { margin-top: var(--space-3); background: var(--panel); border: 1p
 ||||||| c6c48c4
 .guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
 .guide-link:hover { color: var(--gold-bright); }
+||||||| 8f85c97
+.guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
+.guide-link:hover { color: var(--gold-bright); }
 details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
 details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
 details.block summary { cursor: pointer; color: var(--quiet); font-size: .85rem; letter-spacing: .04em; user-select: none; }
@@ -597,6 +600,19 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     order: 3;
     padding: var(--space-2) 0;
     font-size: 1.1rem;
+||||||| 8f85c97
+  .stat-bar { height: 6px; }
+  .stat-label { font-size: .65rem; }
+  .stat-value { font-size: .7rem; }
+
+  .vs { 
+    order: 3; 
+    padding: 8px 0; 
+    font-size: 1.1rem; 
+  .vs { 
+    order: 3; 
+    padding: 8px 0; 
+    font-size: 1.1rem; 
   }
 
   .center {
@@ -604,6 +620,13 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     padding-top: 0;
   }
 ||||||| c6c48c4
+  .duel-btn { 
+    width: 100%; 
+    padding: 14px; 
+    font-size: 1rem; 
+  }
+
+||||||| 8f85c97
   .duel-btn { 
     width: 100%; 
     padding: 14px; 
@@ -642,6 +665,11 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .tape-row .tv { font-size: .7rem; }
   .tape-row .tbar { height: 4px; }
   .tape-row .tlabel { font-size: .65rem; }
+
+||||||| 8f85c97
+  .tape-num { font-size: .7rem; }
+  .tape-name { font-size: .8rem; }
+  .tape-score { font-size: .7rem; }
 
   .famous { font-size: .7rem; }
   .disclaimer { font-size: .65rem; padding: 0 var(--space-2); }

@@ -79,6 +79,11 @@
     "@types/node": "^26.6.5",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.6",
+||||||| 8f85c97
+    "@types/bun": "^1.4.4",
+    "@types/node": "^26.6.5",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.6",
     "sharp": "^0.35.5",
     "typescript": "^5.9.3",
     "wrangler": "^4.156.1"
