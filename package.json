@@ -33,6 +33,7 @@
     "verify-duel": "bun scripts/verify-duel.ts",
     "verify-duel:loop": "bun scripts/verify-duel-cron.sh",
     "watchdog": "bun scripts/duel-watchdog.ts",
+    "scholar": "bun scripts/duel-scholar.ts",
     "arena": "bun scripts/arena-duels.ts",
     "arena:sweep": "bun scripts/arena-canon-sweep.ts",
     "audit": "bun scripts/audit-duels.ts",
