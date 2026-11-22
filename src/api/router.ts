@@ -536,6 +536,32 @@ export function createRouter(platform: Platform) {
         const res = conditional(req, etag, body);
         if (res) return res;
         return json(JSON.parse(body), 200, cache);
+||||||| c6c48c4
+        return json(
+          q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all()
+            .map((d: any) => ({ ...d, books: (d.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) })),
+          200, cache,
+        );
+        // Optional query param for server-side filtering (reduces payload when searching)
+        const filterQ = (req.query.get("q") ?? "").trim();
+        if (filterQ) {
+          const qnorm = normalize(filterQ).replace(/[^a-z0-9]/g, "");
+          // Search word, gloss, and origin
+          const rows = q("SELECT word, gloss, origin, books, source FROM dictionary").all();
+          const filtered = rows
+            .map((d: any) => ({ ...d, books: (d.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) }))
+            .filter((d: any) =>
+              normalize(d.word).replace(/[^a-z0-9]/g, "").includes(qnorm) ||
+              normalize(d.gloss).replace(/[^a-z0-9]/g, "").includes(qnorm) ||
+              normalize(d.origin).replace(/[^a-z0-9]/g, "").includes(qnorm)
+            );
+          return json(filtered, 200, cache);
+        }
+        return json(
+          q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all()
+            .map((d: any) => ({ ...d, books: (d.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) })),
+          200, cache,
+        );
       }
 
       if (rest === "index") {
