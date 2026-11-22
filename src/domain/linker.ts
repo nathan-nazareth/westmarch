@@ -113,6 +113,14 @@ class EntityTrie {
       variants.add("the" + escapedPhrase.slice(3).toLowerCase());
     }
 
+    // Variant 4: Capitalized first letter variant (for case-insensitive matching
+    // when the alias is stored lowercase but prose capitalizes it)
+    const capitalized = escapedPhrase[0].toUpperCase() + escapedPhrase.slice(1);
+    if (capitalized !== escapedPhrase) {
+      variants.add(capitalized);
+      variants.add(capitalized.toLowerCase());
+    }
+
     // Variant 4: If original had apostrophe, it's already escaped in variant 1
     // But we also add the normalized (non-escaped) lowercase version as a fallback
     // for cases where the text isn't pre-escaped (though it always is in practice)

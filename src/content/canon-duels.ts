@@ -181,12 +181,6 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   "morgoth-diminished|ungoliant-hungry": {
     note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores Ungoliant the stronger in the duel (the amped Spider above the diminished Dark Lord), and the book gives Morgoth the Silmarils in the end.",
-||||||| f1929f6
-    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores Morgoth the stronger in the duel, and the book gives Morgoth the Silmarils in the end.",
-    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores the Spider the stronger in the duel — she enmeshed the Dark Lord — and the book gives Morgoth the Silmarils in the end.",
-||||||| f1929f6
-    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores Morgoth the stronger in the duel, and the book gives Morgoth the Silmarils in the end.",
-    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores the Spider the stronger in the duel - the books give Morgoth the Silmarils in the end, and the note carries that nuance.",
     src: "s",
     chronicle: "ungoliant-hungry",
   },

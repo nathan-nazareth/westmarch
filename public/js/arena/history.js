@@ -31,12 +31,12 @@ export async function loadHistory() {
     const lb = store.nameToSlug.get(normalize(f.loser));
     const li = document.createElement("li");
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
-      li.innerHTML = `<button class="hist-row" type="button" aria-label="Load matchup: ${esc(f.winner)} vs ${esc(f.loser)}"><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
+      li.innerHTML = `<button class="hist-row" type="button" title="Load this matchup"><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
       li.querySelector("button").addEventListener("click", () => {
         hooks.loadMatchup?.(wa, lb);
       });
     } else {
-      li.innerHTML = `<button class="hist-row disabled" type="button" disabled title="Fighter no longer in roster — cannot load this matchup"><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
+      li.innerHTML = `<span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span>`;
     }
     ul.appendChild(li);
   }
@@ -66,10 +66,10 @@ export function renderRanks() {
   const sorted = [...store.roster.characters].sort((a, b) => b.power - a.power);
   const row = (c) => {
     const li = document.createElement("li");
-    li.innerHTML = `<a href="/arena?a=${c.slug}">${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
+    li.innerHTML = `<a href="/?a=${c.slug}">${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";
-  for (const c of sorted.slice(0, 5)) top.appendChild(row(c));
+  for (const c of sorted.slice(0, 15)) top.appendChild(row(c));
   for (const c of [...sorted].reverse().slice(0, 5)) bottom.appendChild(row(c));
 }

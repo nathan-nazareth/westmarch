@@ -5,72 +5,18 @@
   "type": "module",
   "description": "Westmarch — a Tolkien lore guide (the Red Book) and a deterministic who-would-win arena, powered by SQLite.",
   "scripts": {
-    "backup": "bun scripts/backup-duels-db.mjs",
-||||||| f1929f6
-    "riddle": "bun scripts/generate-riddle.ts",
-||||||| fe9b581
-    "backup": "bun scripts/backup-duels-db.mjs",
     "seed": "bun src/db/seed.ts",
-    "seed:backup": "bun src/db/seed.ts --backup",
-    "backup:check": "bun scripts/backup-check.mjs",
-||||||| c6c48c4
-    "seed:backup": "bun src/db/seed.ts --backup",
-    "backup:check": "bun scripts/backup-check.mjs",
-    "backup": "bun scripts/backup-duels-db.mjs",
-||||||| c06022e
-    "seed:backup": "bun src/db/seed.ts --backup",
-    "backup:check": "bun scripts/backup-check.mjs",
-||||||| c80437b
-    "seed:backup": "bun src/db/seed.ts --backup",
-    "backup:check": "bun scripts/backup-check.mjs",
-||||||| c06022e
-    "seed:backup": "bun src/db/seed.ts --backup",
-    "backup:check": "bun scripts/backup-check.mjs",
-||||||| e2331f5
-    "seed:backup": "bun src/db/seed.ts --backup",
-    "backup:check": "bun scripts/backup-check.mjs",
-||||||| 883dc17
-    "seed:backup": "bun src/db/seed.ts --backup",
-    "backup:check": "bun scripts/backup-check.mjs",
-||||||| fe9b581
-    "seed:backup": "bun src/db/seed.ts --backup",
-    "backup:check": "bun scripts/backup-check.mjs",
     "seed:full": "bun src/db/seed.ts && node scripts/gen-manifest.mjs",
     "images": "node scripts/gen-manifest.mjs",
     "lore": "bun src/tools/lore.ts",
-    "lore:verify": "bun src/tools/lore-verify.ts",
     "test": "bun src/tools/test.ts",
     "balance": "bun src/tools/balance.ts",
-    "verify-duel": "bun scripts/verify-duel.ts",
-    "verify-duel:loop": "bash scripts/verify-duel-cron.sh",
-||||||| 8f85c97
-    "verify-duel": "bun scripts/verify-duel.ts",
-    "verify-duel:loop": "bun scripts/verify-duel-cron.sh",
-    "seed:backup": "bun scripts/db-backup.ts",
-  "verify-duel": "bun scripts/verify-duel.ts",
-    "verify-duel:loop": "bun scripts/verify-duel-cron.sh",
-||||||| c06022e
-    "verify-duel": "bun scripts/verify-duel.ts",
-    "verify-duel:loop": "bun scripts/verify-duel-cron.sh",
-||||||| c80437b
-    "verify-duel": "bun scripts/verify-duel.ts",
-    "verify-duel:loop": "bun scripts/verify-duel-cron.sh",
-||||||| f1929f6
-    "lore-watch": "bash scripts/lore-watch.sh",
-    "lore-validation": "bun scripts/lore-validation.ts",
-||||||| f1929f6
-    "lore-validator": "bun scripts/lore-validator.ts --once",
-||||||| 1ff175f
-    "verify-duel": "bun scripts/verify-duel.ts",
-    "verify-duel:loop": "bun scripts/verify-duel-cron.sh",
     "watchdog": "bun scripts/duel-watchdog.ts",
-    "scholar": "bun scripts/duel-scholar.ts",
     "arena": "bun scripts/arena-duels.ts",
     "arena:sweep": "bun scripts/arena-canon-sweep.ts",
     "audit": "bun scripts/audit-duels.ts",
     "coverage": "bun scripts/arena-coverage.ts",
     "powercurve": "bun scripts/arena-power-curve.ts",
-    "lore-validator": "bun scripts/lore-validator.ts --once",
     "guide:qa": "bun src/tools/guide-qa.ts",
     "commit:style": "bun src/tools/commit-style.ts",
     "drift": "bun scripts/roster-drift.ts",
@@ -78,127 +24,27 @@
     "start": "bun server.ts",
     "dev": "bun --watch server.ts",
     "smoke": "node scripts/smoke-test.mjs",
-    "simulate": "node scripts/simulate-navigation.mjs",
-||||||| c6c48c4
-    "security:audit": "node scripts/security-audit.mjs",
     "shift:start": "node scripts/shift-start.mjs",
     "typecheck": "tsc --noEmit",
     "verify": "bun run seed && bun run lore && bun run test && bun run guide:qa",
     "prepare:cf": "node scripts/prepare-cloudflare.mjs",
     "dev:cf": "node scripts/prepare-cloudflare.mjs && npx wrangler dev",
     "deploy": "node scripts/prepare-cloudflare.mjs && npx wrangler deploy",
-    "canon-audit": "bun scripts/canon-audit.ts",
-    "canon-audit:latest": "bun scripts/canon-audit.ts --random 15",
-||||||| f1929f6
-    "gen-riddle": "bun scripts/gen-riddle.ts",
     "parity": "bun scripts/production-parity.ts",
     "deploy:prod": "bun scripts/production-deploy.ts",
-    "riddle": "bun src/tools/riddle.ts",
-    "canon-audit": "bun scripts/canon-audit.ts",
-    "canon-audit:all": "bun scripts/canon-audit.ts --all"
-||||||| c06022e
-||||||| 883dc17
-    "validator": "bun scripts/arena-duel-validator.ts",
     "riddle": "bun src/tools/riddle.ts"
-    "riddle": "bun src/tools/riddle.ts",
-    "backup": "node scripts/backup.mjs",
-    "backup:check": "node scripts/backup.mjs --check"
-||||||| 8f85c97
-    "riddle": "bun src/tools/riddle.ts"
-    "riddle": "bun src/tools/riddle.ts",
-  "backup": "bun scripts/backup-db.ts"
-||||||| 8f85c97
-    "riddle": "bun src/tools/riddle.ts"
-    "riddle": "bun src/tools/riddle.ts",
-    "canon-audit": "bun src/tools/canon-audit.ts",
-    "canon-verify": "bun src/tools/canon-verify.ts",
-    "canon-verify:shell": "bash scripts/canon-verify.sh",
-    "canon-pull": "git pull origin main && bun run canon-audit",
-    "canon-fix": "node scripts/canon-fix.mjs"
-||||||| 883dc17
-    "riddle": "bun src/tools/riddle.ts"
-    "riddle": "bun src/tools/riddle.ts",
-    "css:lint": "bun src/tools/css-lint.ts",
-    "css:fix": "bun src/tools/css-fix.ts"
-||||||| f1929f6
-    "deploy:prod": "bun scripts/production-deploy.ts"
-    "deploy:prod": "node scripts/production-deploy.ts",
-    "riddle": "bun src/tools/riddle.ts"
-  },
-  "cron": {
-    "combat-verify": "*/15 * * * * bun scripts/verify-combat.ts"
-||||||| 5dbf3fc
-    "riddle": "bun src/tools/riddle.ts"
-    "riddle": "bun src/tools/riddle.ts",
-    "verify-duel": "bun scripts/verify-duel.ts"
   },
   "engines": {
     "node": "24.x"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
-||||||| c6c48c4
     "@types/bun": "^1.4.4",
     "@types/node": "^26.6.5",
-    "@axe-core/playwright": "^4.14.0",
-    "@types/bun": "^1.4.4",
-    "@types/node": "^26.6.5",
-    "axe-core": "^4.14.1",
-    "playwright": "^1.65.1",
-||||||| 923b40a
-    "puppeteer": "^25.18.1",
-||||||| c6c48c4
-    "@types/bun": "^1.4.4",
-    "@types/node": "^26.6.5",
-    "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
-||||||| 8f85c97
-    "@types/bun": "^1.4.4",
-    "@types/node": "^26.6.5",
-    "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
-||||||| c06022e
-    "puppeteer": "^25.18.1",
-||||||| 883dc17
-    "@types/bun": "^1.4.4",
-    "@types/node": "^26.6.5",
-    "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
-||||||| c80437b
-    "pa11y": "^10.0.0",
-    "puppeteer": "^25.18.1",
-||||||| fe9b581
-    "puppeteer": "^25.18.1",
-||||||| 883dc17
-    "puppeteer": "^25.18.1",
-||||||| e2331f5
-    "axe-core": "^4.14.1",
     "sharp": "^0.35.5",
     "typescript": "^5.9.3",
     "wrangler": "^4.156.1"
   },
   "dependencies": {
-    "sql.js": "^1.17.0"
+    "sql.js": "^1.15.2"
   }
-}
-||||||| c6c48c4
-    "sql.js": "^1.15.2"
-||||||| c6c48c4
-    "sql.js": "^1.15.2"
-    "sql.js": "^1.17.0"
-  }
-}
-    "sql.js": "^1.15.2"
-  },
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
-}
-||||||| f1929f6
-}
 }

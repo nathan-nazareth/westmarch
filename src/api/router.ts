@@ -10,10 +10,7 @@
 
 import { resolveFight, WEIGHTS } from "../domain/combat.js";
 import { normalize } from "../domain/species.js";
-import { scoreMatch, clampQuery } from "../domain/matcher.js";
-||||||| c6c48c4
 import { scoreMatch } from "../domain/matcher.js";
-import { scoreMatch, buildSearchIndex, fastSearchCandidates } from "../domain/matcher.js";
 import { canonNote } from "../content/canon-duels.js";
 import { BOOK_OUTCOMES, bookOutcome, BOOK_OUTCOME_LOOKUP } from "../content/book-outcomes.js";
 import { placeJoin, topNotables } from "../domain/places.js";
@@ -33,127 +30,12 @@ import type { Vigor } from "../domain/species.js";
 
 const GUIDE_CACHE = "public, max-age=120, s-maxage=600, stale-while-revalidate=86400";
 
-// ── Path parameters ───────────────────────────────────────────────────────
-// Every /api/…/<slug> route takes its slug straight out of the URL, so that
-// segment is attacker-controlled input. It is decoded exactly once, and only
-// if the escape sequence is well formed: decodeURIComponent throws a URIError
-// on "%", "%zz" or a truncated UTF-8 sequence, and an uncaught throw becomes a
-// 500 with a stack trace in the log — a reader's typo reported as our fault,
-// one log line per request, from anyone with a loop.
-//
-// The decoded value must then look like a slug. Every slug in the book is
-// lowercase ASCII words joined by hyphens (the seed's own slugs pass this
-// check), so anything else can never name a row: it is a 404, not a lookup.
-const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
-
-/** A decoded slug, or the error (and status) the route should answer with. */
-type SlugResult = { slug: string } | { error: string; status: number };
-
-/**
- * Read one path segment as a slug.
- * `unknown` is the route's own "no such thing" message, so an ill-shaped name
- * is refused with the same 404 the route already gives a missing one.
- */
-export function readSlug(raw: string, unknown: string): SlugResult {
-  let decoded: string;
-  try {
-    decoded = decodeURIComponent(raw);
-  } catch {
-    return { error: "Malformed name.", status: 400 };
-  }
-  if (!SLUG_RE.test(decoded)) return { error: unknown, status: 404 };
-  return { slug: decoded };
-}
-
-||||||| 8f85c97
-// ── Route parameters ───────────────────────────────────────────────────────
-// Every slug route takes its id straight out of the path, and a path is
-// attacker-controlled. Two things went wrong before this guard existed:
-//
-//   - `decodeURIComponent("%")` (or a truncated UTF-8 escape) throws a
-//     URIError. The throw escaped the router and the adapter turned it into a
-//     500 — a malformed URL could make the book report an internal fault.
-//   - nothing bounded the segment, so an arbitrarily long id was decoded and
-//     handed to SQLite.
-//
-// A slug in this database is lowercase ASCII, digits and hyphens (checked
-// against every character, place and article at seed time), so anything else
-// names nothing at all. Each route answers with its own 404, which is also
-// what the clients already understand.
-const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{0,79}$/;
-
-/** True when a value is a well-formed slug — no decoding, for JSON bodies. */
-export const isSlug = (value: unknown): value is string =>
-  typeof value === "string" && SLUG_PATTERN.test(value);
-
-/**
- * Decode one path segment into a slug, or null when it is not one.
- * Never throws: malformed percent-encoding is simply not a resource.
- */
-export function slugParam(raw: string): string | null {
-  let decoded: string;
-  try {
-    decoded = decodeURIComponent(raw);
-  } catch {
-    return null;
-  }
-  return SLUG_PATTERN.test(decoded) ? decoded : null;
-}
-
 // Guide pages for fighters that were later split into two forms. The old
 // links are still in the wild, so they resolve to the nearer of the two.
 const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
   morgoth: "morgoth-diminished",
   ungoliant: "ungoliant-hungry",
 };
-
-// ── Untrusted input ────────────────────────────────────────────────────────
-// Every route below is reachable by anyone, and every string on a request is
-// untrusted until it has been through one of these. Two rules hold:
-//
-//   1. Reader text carries no control characters. A CR/LF in an email Subject
-//      is header injection; NUL and ANSI escapes poison logs, the stored
-//      dictionary, and the keeper's inbox.
-//   2. A path segment that does not decode is a 404, never a 500 — a
-//      malformed %-escape must not throw out of a route.
-const CONTROL_CHARS = /[\u0000-\u001f\u007f-\u009f]/g;
-
-/** One line of reader text: control characters and runs of space collapsed. */
-function oneLine(value: unknown): string {
-  return String(value ?? "").replace(CONTROL_CHARS, " ").replace(/\s+/g, " ").trim();
-}
-
-/** Prose (a request's body): newlines are kept, every other control char is not. */
-function prose(value: unknown): string {
-  return String(value ?? "")
-    .replace(/\r\n?/g, "\n")
-    .replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/g, " ")
-    .replace(/[ \t]+$/gm, "")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-}
-
-/** The kinds of reader request the guide can send (public/js/guide/request.js). */
-const REQUEST_KINDS = new Set(["person", "place", "word", "other"]);
-
-/** Longest slug or path segment a route will accept. */
-const SLUG_MAX = 120;
-
-/**
- * Decode one user-supplied path segment. Returns null for a malformed escape,
- * an over-long segment or an embedded control character, so the caller can
- * answer 404 instead of throwing.
- */
-function decodeSegment(raw: string): string | null {
-  if (raw.length > SLUG_MAX) return null;
-  try {
-    const decoded = decodeURIComponent(raw);
-    if (!decoded || decoded.length > SLUG_MAX || /[\u0000-\u001f\u007f]/.test(decoded)) return null;
-    return decoded;
-  } catch {
-    return null;
-  }
-}
 
 export function createRouter(platform: Platform) {
   const db: Db = platform.db;
@@ -190,7 +72,6 @@ export function createRouter(platform: Platform) {
   // Duel counter since the last trim — the chronicle is trimmed in batches.
   let fightsSinceTrim = 0;
 
-  // Lazy-initialized caches for places, glossary, search index, book duels
   let placesData: { home: Map<string, string>; notables: Map<string, any[]> } | null = null;
   function placeData() {
     if (!placesData) {
@@ -214,107 +95,6 @@ export function createRouter(platform: Platform) {
       });
     }
     return glossaryCache;
-  }
-
-  // ETag helper for conditional requests on large payloads
-  function etagOf(s: string): string {
-    let h = 5381;
-    for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
-    return `"${(h >>> 0).toString(36)}"`;
-  }
-  function conditional(req: ApiRequest, etag: string, body: string): ApiResult | null {
-    const headers = { "content-type": "application/json; charset=utf-8", "cache-control": GUIDE_CACHE, etag };
-    if (req.headers["if-none-match"] === etag) return { type: "body", status: 304, body: "", mime: "text/plain", headers };
-    return { type: "body", status: 200, body, mime: "application/json; charset=utf-8", headers };
-  }
-
-  // Cached payload builders for large endpoints
-  let dictionaryCache: { etag: string; body: string } | null = null;
-  function dictionaryPayload(): { etag: string; body: string } {
-    const rows = q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all()
-      .map((d: any) => ({ ...d, books: (d.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) }));
-    const body = JSON.stringify(rows);
-    const etag = etagOf(body);
-    if (!dictionaryCache || dictionaryCache.etag !== etag) dictionaryCache = { etag, body };
-    return dictionaryCache;
-  }
-
-  let verseCache: { etag: string; body: string } | null = null;
-  function versePayload(dataFs: DataFs): { etag: string; body: string } {
-    const docs = readVerseDocs(dataFs);
-    const body = JSON.stringify(docs);
-    const etag = etagOf(body);
-    if (!verseCache || verseCache.etag !== etag) verseCache = { etag, body };
-    return verseCache;
-  }
-
-  let glossaryPayloadCache: { etag: string; body: string } | null = null;
-  function glossaryPayload(): { etag: string; body: string } {
-    const entries = glossary().map(({ text, ...e }) => e);
-    const body = JSON.stringify(entries);
-    const etag = etagOf(body);
-    if (!glossaryPayloadCache || glossaryPayloadCache.etag !== etag) glossaryPayloadCache = { etag, body };
-    return glossaryPayloadCache;
-  }
-
-||||||| c6c48c4
-  let searchIndexBuilt = false;
-  function ensureSearchIndex() {
-    if (searchIndexBuilt) return;
-    const searchIndexEntries = q("SELECT name_norm, slug, aliases_norm, power FROM characters").all() as { name_norm: string; slug: string; aliases_norm: string; power: number }[];
-    buildSearchIndex(searchIndexEntries);
-    searchIndexBuilt = true;
-  }
-
-  let charMap: Map<string, any> | null = null;
-  function ensureCharMap() {
-    if (charMap) return;
-    charMap = new Map();
-    for (const c of q("SELECT name, slug, species, faction, power, name_norm FROM characters").all()) {
-      charMap.set(c.name_norm, c);
-    }
-  }
-
-  let bookDuelsByChar: Map<string, { opponent: string; winner: string; how: string; src: string; kind: string }[]> | null = null;
-  function ensureBookDuelsByChar() {
-    if (bookDuelsByChar) return;
-    bookDuelsByChar = new Map();
-    for (const [key, outcome] of BOOK_OUTCOME_LOOKUP) {
-      const [a, b] = key.split("|");
-      for (const slug of [a, b]) {
-        if (!bookDuelsByChar.has(slug)) bookDuelsByChar.set(slug, []);
-        bookDuelsByChar.get(slug)!.push({
-          opponent: a === slug ? b : a,
-          winner: outcome.winner,
-          how: outcome.how,
-          src: outcome.src,
-          kind: outcome.kind,
-        });
-      }
-    }
-  }
-
-||||||| e2331f5
-  // Pre-built index: slug → book-settled duels that involve it.
-  // The naive loop walked every book outcome (135) per character page;
-  // an index answers in O(1) regardless of how many pairings the books settle.
-  let bookDuelsIndex: Map<string, { opponent: string; winner: string; how: string; src: string; kind: string }[]> | null = null;
-  function bookDuelsFor(slug: string) {
-    if (!bookDuelsIndex) {
-      bookDuelsIndex = new Map();
-      for (const [key, outcome] of BOOK_OUTCOME_LOOKUP) {
-        const [a, b] = key.split("|");
-        // Push to both sides — a duel involves two fighters, so each
-        // side gets its own entry naming the other as the opponent.
-        const ea = bookDuelsIndex.get(a) || [];
-        const eb = bookDuelsIndex.get(b) || [];
-        ea.push({ opponent: b, winner: outcome.winner, how: outcome.how, src: outcome.src, kind: outcome.kind });
-        eb.push({ opponent: a, winner: outcome.winner, how: outcome.how, src: outcome.src, kind: outcome.kind });
-        bookDuelsIndex.set(a, ea);
-        bookDuelsIndex.set(b, eb);
-      }
-    }
-    return bookDuelsIndex.get(slug) || [];
   }
 
   // ── /api/roster: the whole arena in one ETag-cached payload ──
@@ -364,67 +144,27 @@ export function createRouter(platform: Platform) {
     }
 
     if (path === "/api/search") {
-      // A query is cut at the door. Scoring a search costs O(length of query),
-      // and anyone may send one: an 8 KB `q` is six seconds of CPU for a single
-      // request. QUERY_MAX is longer than any name in the book (matcher.ts).
-      const qn = normalize(clampQuery((req.query.get("q") ?? "").trim()));
+      const qn = normalize((req.query.get("q") ?? "").trim());
       if (!qn) return json([]);
-
-      ensureSearchIndex();
-      ensureCharMap();
-
-      // Fast path: exact/prefix matches from pre-built index
-      const fastCandidates = fastSearchCandidates(qn, 8);
-      if (fastCandidates.length) {
-        return json(fastCandidates.map(c => {
-          const full = charMap!.get(c.name_norm);
-          return full ? { name: full.name, slug: full.slug, species: full.species, faction: full.faction, power: full.power }
-                       : { name: c.name_norm, slug: c.slug, species: "", faction: "", power: c.power };
-        }));
-      }
-
-      // Slow path: full fuzzy search for complex queries
       const all = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm FROM characters").all();
-      const scored = [];
-      for (const c of all) {
-        const score = scoreMatch(c, qn);
-        if (score > 0) scored.push({ c, score });
-      }
-      scored.sort((a: any, b: any) => b.score - a.score || b.c.power - a.c.power);
+      const scored = all
+        .map((c: any) => ({ c, score: scoreMatch(c, qn) }))
+        .filter((x: any) => x.score > 0)
+        .sort((a: any, b: any) => b.score - a.score || b.c.power - a.c.power);
       return json(scored.slice(0, 8).map(({ c }: any) => ({
         name: c.name, slug: c.slug, species: c.species, faction: c.faction, power: c.power,
       })));
     }
 
     if (path.startsWith("/api/character/")) {
-      const s = readSlug(path.slice("/api/character/".length), "No such warrior.");
-      if ("error" in s) return json({ error: s.error }, s.status);
-      const c = q("SELECT * FROM characters WHERE slug = ?").get(s.slug);
-||||||| 883dc17
       const slug = decodeURIComponent(path.slice("/api/character/".length));
-||||||| 8f85c97
-      const slug = decodeURIComponent(path.slice("/api/character/".length));
-      const slug = slugParam(path.slice("/api/character/".length));
-      if (!slug) return json({ error: "No such warrior." }, 404);
       const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
-      const slug = decodeSegment(path.slice("/api/character/".length));
-      const c = slug ? q("SELECT * FROM characters WHERE slug = ?").get(slug) : undefined;
       return c ? json(c) : json({ error: "No such warrior." }, 404);
     }
 
     if (path.startsWith("/api/portrait/")) {
-      const s = readSlug(path.slice("/api/portrait/".length), "Not found");
-      if ("error" in s) return { type: "body", status: s.status, body: s.error, mime: "text/plain" };
-      const c = q("SELECT * FROM characters WHERE slug = ?").get(s.slug);
-||||||| 883dc17
       const slug = decodeURIComponent(path.slice("/api/portrait/".length));
-||||||| 8f85c97
-      const slug = decodeURIComponent(path.slice("/api/portrait/".length));
-      const slug = slugParam(path.slice("/api/portrait/".length));
-      if (!slug) return { type: "body", status: 404, body: "Not found", mime: "text/plain" };
       const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
-      const slug = decodeSegment(path.slice("/api/portrait/".length));
-      const c = slug ? q("SELECT * FROM characters WHERE slug = ?").get(slug) : undefined;
       if (!c) return { type: "body", status: 404, body: "Not found", mime: "text/plain" };
       // The single canonical matching rule (src/portrait.js) decides which
       // picture belongs to whom — the same rule the manifest is built with.
@@ -443,26 +183,8 @@ export function createRouter(platform: Platform) {
     }
 
     if (path === "/api/fight" && req.method === "POST") {
-      const body = req.body as { a?: unknown; b?: unknown } | null;
-      if (typeof body?.a !== "string" || typeof body?.b !== "string") return json({ error: "Provide two fighters." }, 400);
-      const aSlug = oneLine(body.a);
-      const bSlug = oneLine(body.b);
-      if (!aSlug || !bSlug || aSlug.length > SLUG_MAX || bSlug.length > SLUG_MAX)
-        return json({ error: "Provide two fighters." }, 400);
-      if (aSlug === bSlug) return json({ error: "A warrior cannot duel himself." }, 400);
-      const a = q("SELECT * FROM characters WHERE slug = ?").get(aSlug);
-      const b = q("SELECT * FROM characters WHERE slug = ?").get(bSlug);
-||||||| 8f85c97
       const body = req.body as { a?: string; b?: string } | null;
       if (!body?.a || !body?.b) return json({ error: "Provide two fighters." }, 400);
-      if (body.a === body.b) return json({ error: "A warrior cannot duel himself." }, 400);
-      const a = q("SELECT * FROM characters WHERE slug = ?").get(body.a);
-      const b = q("SELECT * FROM characters WHERE slug = ?").get(body.b);
-      const body = req.body as { a?: unknown; b?: unknown } | null;
-      // Both ids must be strings that could name a fighter. An object, a
-      // number or a 5,000-character string is a malformed request, not a
-      // lookup — refuse it before it reaches SQLite.
-      if (!isSlug(body?.a) || !isSlug(body?.b)) return json({ error: "Provide two fighters." }, 400);
       if (body.a === body.b) return json({ error: "A warrior cannot duel himself." }, 400);
       const a = q("SELECT * FROM characters WHERE slug = ?").get(body.a);
       const b = q("SELECT * FROM characters WHERE slug = ?").get(body.b);
@@ -527,18 +249,15 @@ export function createRouter(platform: Platform) {
     // ── Reader addition requests ──
     if (path === "/api/request" && req.method === "POST") {
       const raw = req.body as Partial<RequestPayload> | null;
-      const kind = oneLine(raw?.kind).slice(0, 20);
-      const p: Required<RequestPayload> = {
-        kind: REQUEST_KINDS.has(kind) ? kind : "other",
-        name: oneLine(raw?.name),
-        meaning: prose(raw?.meaning),
-        book: oneLine(raw?.book),
-        email: oneLine(raw?.email),
+      const p: RequestPayload = {
+        kind: String(raw?.kind ?? "other").trim().slice(0, 20) || "other",
+        name: String(raw?.name ?? "").trim().replace(/\s+/g, " "),
+        meaning: String(raw?.meaning ?? "").trim(),
+        book: String(raw?.book ?? "").trim(),
+        email: String(raw?.email ?? "").trim(),
       };
       if (!p.name || p.name.length > 80) return json({ error: "A name of 1–80 letters, if you please." }, 400);
       if (!p.meaning || p.meaning.length > 1200) return json({ error: "Say a little about it — up to 1200 letters." }, 400);
-      if (p.book.length > 120) return json({ error: "Where it appears is too long to carry." }, 400);
-      if (p.email.length > 80) return json({ error: "That reply address is too long to carry." }, 400);
       if (p.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) return json({ error: "That reply address doesn't look right." }, 400);
       const how = await deliverRequest(p);
       // The local book keeps a log of every request, sent or not. A read-only
@@ -558,31 +277,16 @@ export function createRouter(platform: Platform) {
       const cache = { "cache-control": GUIDE_CACHE };
 
       if (rest.startsWith("character/")) {
-        const s = readSlug(rest.slice("character/".length), "Unknown character.");
-        if ("error" in s) return json({ error: s.error }, s.status);
-        const slug = s.slug;
-||||||| 883dc17
         const slug = decodeURIComponent(rest.slice("character/".length));
-        const slug = decodeSegment(rest.slice("character/".length));
-        if (!slug) return json({ error: "Unknown character." }, 404);
-||||||| 8f85c97
-        const slug = decodeURIComponent(rest.slice("character/".length));
-        const slug = slugParam(rest.slice("character/".length));
-        if (!slug) return json({ error: "Unknown character." }, 404);
         // Old guide links for the fighters that were split into two forms.
         // They still name a real being, so they resolve to the nearer of the
-        // two rather than 404. hasOwn keeps a prototype key ("constructor",
-        // "__proto__") out of the redirect.
-        const moved = Object.hasOwn(LEGACY_CHARACTER_SLUGS, slug) ? LEGACY_CHARACTER_SLUGS[slug] : undefined;
+        // two rather than 404.
+        const moved = LEGACY_CHARACTER_SLUGS[slug];
         if (moved) return { type: "redirect", status: 308, location: `/api/guide/character/${moved}`, headers: cache };
-        const c = q(`SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, power, books
+        const c = q(`SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, books
                      FROM characters WHERE slug = ?`).get(slug);
         if (!c) return json({ error: "Unknown character." }, 404);
         const home = (() => { const s = placeData().home.get(c.slug); return s ? { slug: s, name: placeNameOf(s) } : null; })();
-        // Book-settled duels this character is in - O(1) lookup from pre-built map
-        ensureBookDuelsByChar();
-        const bookDuels = bookDuelsByChar!.get(c.slug) ?? [];
-||||||| e2331f5
         // Book-settled duels this character is in
         const bookDuels: { opponent: string; winner: string; how: string; src: string; kind: string }[] = [];
         for (const [key, outcome] of BOOK_OUTCOME_LOOKUP) {
@@ -597,9 +301,8 @@ export function createRouter(platform: Platform) {
             });
           }
         }
-        const bookDuels = bookDuelsFor(c.slug);
         return json({
-          slug: c.slug, name: c.name, species: c.species, faction: c.faction, power: c.power,
+          slug: c.slug, name: c.name, species: c.species, faction: c.faction,
           kind: kindOf(c.slug, c.species),
           aliases: (c.aliases || "").split(",").map((a: string) => a.trim()).filter(Boolean),
           books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
@@ -612,18 +315,7 @@ export function createRouter(platform: Platform) {
       }
 
       if (rest.startsWith("place/")) {
-        const s = readSlug(rest.slice("place/".length), "Unknown place.");
-        if ("error" in s) return json({ error: s.error }, s.status);
-        const p = q(`SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?`).get(s.slug);
-||||||| 883dc17
         const slug = decodeURIComponent(rest.slice("place/".length));
-||||||| 8f85c97
-        const slug = decodeURIComponent(rest.slice("place/".length));
-        const slug = slugParam(rest.slice("place/".length));
-        if (!slug) return json({ error: "Unknown place." }, 404);
-        const p = q(`SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?`).get(slug);
-        const slug = decodeSegment(rest.slice("place/".length));
-        if (!slug) return json({ error: "Unknown place." }, 404);
         const p = q(`SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?`).get(slug);
         if (!p) return json({ error: "Unknown place." }, 404);
         return json({
@@ -638,18 +330,8 @@ export function createRouter(platform: Platform) {
       }
 
       if (rest.startsWith("article/")) {
-        const s = readSlug(rest.slice("article/".length), "Unknown article.");
-        if ("error" in s) return json({ error: s.error }, s.status);
-        const a = q("SELECT slug, title, kicker, body FROM articles WHERE slug = ?").get(s.slug);
-||||||| 883dc17
         const slug = decodeURIComponent(rest.slice("article/".length));
-||||||| 8f85c97
-        const slug = decodeURIComponent(rest.slice("article/".length));
-        const slug = slugParam(rest.slice("article/".length));
-        if (!slug) return json({ error: "Unknown article." }, 404);
         const a = q("SELECT slug, title, kicker, body FROM articles WHERE slug = ?").get(slug);
-        const slug = decodeSegment(rest.slice("article/".length));
-        const a = slug ? q("SELECT slug, title, kicker, body FROM articles WHERE slug = ?").get(slug) : undefined;
         if (!a) return json({ error: "Unknown article." }, 404);
         const html = linkify(a.body)
           .split(/\n\n+/).map((p: string) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");
@@ -663,50 +345,20 @@ export function createRouter(platform: Platform) {
           // keeps the entry in its localStorage instead.
           if (!platform.writable)
             return json({ error: "The library is locked — additions are kept in your browser." }, 405);
-          const raw = req.body as { word?: unknown; gloss?: unknown; origin?: unknown } | null;
-          const word = oneLine(raw?.word);
-          const gloss = oneLine(raw?.gloss);
-          const origin = oneLine(raw?.origin);
+          const raw = req.body as { word?: string; gloss?: string; origin?: string } | null;
+          const word = String(raw?.word ?? "").trim().replace(/\s+/g, " ");
+          const gloss = String(raw?.gloss ?? "").trim();
+          const origin = String(raw?.origin ?? "").trim();
           if (!word || word.length > 60) return json({ error: "A word of 1–60 letters, if you please." }, 400);
           if (!gloss || gloss.length > 400) return json({ error: "A meaning of 1–400 letters, if you please." }, 400);
           if (origin.length > 40) return json({ error: "The origin label is too long." }, 400);
           const norm = normalize(word).replace(/[^a-z0-9]/g, "");
-          if (!norm) return json({ error: "A word needs letters of the alphabet, if you please." }, 400);
           if (q("SELECT 1 FROM dictionary WHERE word_norm = ?").get(norm))
             return json({ error: "That word is already in the dictionary." }, 409);
           q("INSERT INTO dictionary (word, word_norm, gloss, origin, books, source) VALUES (?,?,?,?,?,'reader')")
             .run(word, norm, gloss, origin, "");
           glossaryCache = null; // a new word is searchable at once
-          dictionaryCache = null; // invalidate cached payload
-||||||| c6c48c4
-          glossaryCache = null; // a new word is searchable at once
-          // Note: glossaryCache would need rebuild, but this is reader-added
           return json({ word, gloss, origin, books: [], source: "reader" }, 201);
-        }
-        const { etag, body } = dictionaryPayload();
-        const res = conditional(req, etag, body);
-        if (res) return res;
-        return json(JSON.parse(body), 200, cache);
-||||||| c6c48c4
-        return json(
-          q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all()
-            .map((d: any) => ({ ...d, books: (d.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) })),
-          200, cache,
-        );
-        // Optional query param for server-side filtering (reduces payload when searching)
-        const filterQ = (req.query.get("q") ?? "").trim();
-        if (filterQ) {
-          const qnorm = normalize(filterQ).replace(/[^a-z0-9]/g, "");
-          // Search word, gloss, and origin
-          const rows = q("SELECT word, gloss, origin, books, source FROM dictionary").all();
-          const filtered = rows
-            .map((d: any) => ({ ...d, books: (d.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) }))
-            .filter((d: any) =>
-              normalize(d.word).replace(/[^a-z0-9]/g, "").includes(qnorm) ||
-              normalize(d.gloss).replace(/[^a-z0-9]/g, "").includes(qnorm) ||
-              normalize(d.origin).replace(/[^a-z0-9]/g, "").includes(qnorm)
-            );
-          return json(filtered, 200, cache);
         }
         return json(
           q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all()
@@ -728,25 +380,18 @@ export function createRouter(platform: Platform) {
         // The whole index in one call: every person, place, word and article.
         // The search haystack stays on the server — the client filters on
         // name, aliases and gloss alone, so shipping it would double the payload.
-        const { etag, body } = glossaryPayload();
-        const res = conditional(req, etag, body);
-        if (res) return res;
-        return json(JSON.parse(body), 200, cache);
+        return json(glossary().map(({ text, ...e }) => e), 200, cache);
       }
 
       if (rest === "verse") {
         // The book's growing pages: riddles, chronicles, anthology, almanac.
         // Read fresh each time, so a new entry shows without a restart.
-        const { etag, body } = versePayload(platform.dataFs);
-        const res = conditional(req, etag, body);
-        if (res) return res;
-        return json(JSON.parse(body), 200, cache);
+        return json(readVerseDocs(platform.dataFs), 200, cache);
       }
 
       if (rest.startsWith("search")) {
         // One search over the whole glossary — names, aliases and glosses.
-        // Cut at the door, exactly as /api/search is (see matcher.ts).
-        const raw = clampQuery((req.query.get("q") ?? "").trim());
+        const raw = (req.query.get("q") ?? "").trim();
         if (!raw) return json([]);
         const hits = searchGlossary(glossary(), raw, 14);
         return json(hits.map((h) => ({

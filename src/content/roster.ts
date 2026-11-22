@@ -7,15 +7,6 @@
 
 import { PACK_ROSTER } from "./packs/index.js";
 
-// Combat Engine Calculations
-// Raw Power: STR×0.30 + MENT×0.20 + WEAPON×0.25 + AGI×0.15 + EXP×0.10
-// Age Effect (vigourCurve):
-// - immortal: 1.0
-// - tough: max(0.5, 1 - (age/maxAge)×0.5)
-// - mortal: max(0.2, 1 - (age/maxAge)×0.8)
-// Effective Power (âš¡): rawPower × ageEffect
-// Winner: Higher âš¡. Explanation names winner + quotes both âš¡.
-
 export type Row =
   | [string, string, string, string, number, number, number, number, number, number, string]
   | [string, string, string, string, number, number, number, number, number, number, string, [number, string]];
@@ -25,7 +16,7 @@ const VALAR: Row[] = [
   ["Melkor (Prime)", "Melkor,Morgoth Prime,Prime,Bauglir,the Enemy", "Vala", "Angband", 100, 100, 96, 90, 100, 60000, "The first Dark Lord at his peak, before dispersing his power into Arda; mightiest being in existence."],
   ["Morgoth (Diminished)", "Morgoth,Bauglir,the Enemy,Melkor diminished", "Vala", "Angband", 90, 90, 86, 73, 100, 60000, "The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel."],
   ["Manwë", "Súlimo", "Vala", "Valinor", 95, 99, 88, 90, 100, 60000, "King of the Valar; elder brother of Melkor."],
-  ["Tulkas", "Astaldo", "Vala", "Valinor", 100, 78, 100, 100, 100, 60000, "Wrestled Melkor at Utumno and cast him down; bound him with Angainor, the chain Aulë wrought."],
+  ["Tulkas", "Astaldo", "Vala", "Valinor", 100, 78, 100, 100, 100, 60000, "Wrestled Morgoth to the ground with his bare hands."],
   ["Oromë", "", "Vala", "Valinor", 95, 84, 91, 90, 100, 60000, "The great hunter; first Vala to find the Elves."],
   ["Ulmo", "Lord of Waters", "Vala", "Valinor", 95, 97, 90, 85, 100, 60000, "Lord of Waters; never wholly forsook Middle-earth."],
   ["Aulë", "the Smith", "Vala", "Valinor", 98, 92, 93, 78, 100, 60000, "The smith of the Valar; teacher of crafts."],
@@ -39,22 +30,17 @@ const VALAR: Row[] = [
   ["Vána", "the Ever-young", "Vala", "Valinor", 90, 97, 82, 89, 98, 60000, "The Ever-young; flowers spring where her feet pass."],
   ["Estë", "the Gentle", "Vala", "Valinor", 82, 99, 88, 74, 100, 60000, "Healer of hurts and weariness; wife of Irmo."],
   ["Ungoliant (Unlight)", "Ungoliant the Unlight,Ungoliant Unlight,spider of the void unlight,weaver of shadows", "Spirit", "Angband", 90, 84, 93, 84, 100, 35000, "Spider of the void in her unlight form, a weaver of shadow and hunger; fled from the Balrogs at Lammoth."],
-  ["Ungoliant (Hungry)", "Ungoliant,Ungoliant Hungry,spider of the void,devourer of light", "Spirit", "Angband", 96, 88, 92, 83, 99, 35000, "Spider of the void at her peak, bloated with the light of the Two Trees; devoured the light of Laurelin and Telperion. At Lammoth she overpowered Morgoth, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils."],
-  ["Tom Bombadil", "Iarwain Ben-adar,Forn,Orald", "Spirit", "the Old Forest", 70, 99, 60, 85, 99, 39000, "Eldest; the Ring has no power over him in his own land."],
-||||||| 883dc17
   ["Ungoliant (Hungry)", "Ungoliant,Ungoliant Hungry,spider of the void,devourer of light", "Spirit", "Angband", 96, 88, 92, 83, 99, 35000, "Spider of the void at her peak, bloated with the light of the Two Trees; devoured the light of Laurelin and Telperion."],
   ["Tom Bombadil", "Iarwain Ben-adar,Forn,Orald", "Spirit", "the Old Forest", 70, 99, 60, 85, 99, 39000, "Eldest; the Ring has no power over him in his own land."],
-  ["Ungoliant (Hungry)", "Ungoliant,Ungoliant Hungry,spider of the void,devourer of light", "Spirit", "Angband", 96, 88, 92, 83, 99, 35000, "Spider of the void at her peak, bloated with the light of the Two Trees; devoured the light of Laurelin and Telperion."],
-  ["Tom Bombadil", "Iarwain Ben-adar,Forn,Orald", "Spirit", "the Old Forest", 70, 99, 60, 85, 99, 39000, "Eldest; the Ring has no power over him in his own land. Sang the barrow-wight out of the Barrow-downs empty-handed — no duel at all, just his voice; in his own country the oldest one simply commands."],
   ["Goldberry", "", "Spirit", "the Old Forest", 50, 85, 25, 70, 80, 30000, "River-daughter; Tom Bombadil's fair wife."],
 ];
 
 // â”€â”€ Maiar, wizards & balrogs â”€â”€
 const MAIAR: Row[] = [
-  ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 88, 84, 98, 90, 99, 40000, "Herald of Manwë; mightiest in arms in all of Arda. At the end of the First Age he took the surrender of Sauron at the gates of Thangorodrim — but his power was not enough to pardon one of his own order, so Sauron fled in shame into Middle-earth instead of returning to Aman."],
+  ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 88, 84, 98, 90, 99, 40000, "Herald of Manwë; mightiest in arms in all of Arda."],
   ["Sauron", "Necromancer,Annatar,Lord of Gifts,Dark Lord", "Maia", "Mordor", 83, 100, 92, 80, 100, 40000, "The second Dark Lord; forger of the One Ring."],
-  ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White,white rider,stormcrow", "Maia", "the Fellowship", 73, 98, 93, 87, 98, 40000, "Wizard with a secret fire; fell fighting the Balrog — and returned. In Goblin-town his flashing blade Glamdring stabbed the Great Goblin fatally."],
-  ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey", "Maia", "the Fellowship", 73, 97, 93, 87, 97, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide. Broke the Bridge of Khazad-dûm and threw Durin's Bane down on Zirakzigil, and died of the winning."],
+  ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White,white rider,stormcrow", "Maia", "the Fellowship", 73, 98, 93, 87, 98, 40000, "Wizard with a secret fire; fell fighting the Balrog â€” and returned."],
+  ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey", "Maia", "the Fellowship", 73, 97, 93, 87, 97, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide."],
   ["Saruman", "Curunír,Sharkey,Man of Skill", "Maia", "Isengard", 76, 95, 91, 79, 96, 40000, "Chief of the Five Wizards; undone by envy of the Ring."],
   ["Radagast", "Radagast the Brown", "Maia", "the Istari", 71, 86, 76, 79, 90, 40000, "Friend of birds and beasts; servant of Yavanna."],
   ["Alatar", "Morinehtar", "Maia", "the Istari", 72, 86, 82, 80, 88, 40000, "One of the Blue Wizards; went into the East."],
@@ -82,59 +68,31 @@ const UNDEAD: Row[] = [
 
 // â”€â”€ Elves of the First Age â”€â”€
 const ELF_FIRST: Row[] = [
-  ["Fëanor", "the Spirit of Fire", "Elf", "Noldor", 90, 98, 99, 88, 97, 3200, "Made the Silmarils; the greatest and proudest of the Elves; fought alone against a host of Balrogs at Eithel Sirion until Gothmog their captain smote him down."],
-||||||| e2331f5
   ["Fëanor", "the Spirit of Fire", "Elf", "Noldor", 90, 98, 99, 88, 97, 3200, "Made the Silmarils; the greatest and proudest of the Elves."],
-  ["Fëanor", "the Spirit of Fire", "Elf", "Noldor", 90, 98, 99, 88, 97, 3200, "Made the Silmarils; the greatest and proudest of the Elves. At Eithel Sirion he stood alone against a host of Balrogs until Gothmog, their captain, smote him down."],
   ["Fingolfin", "", "Elf", "Noldor", 92, 92, 97, 88, 92, 3500, "Rode to Angband alone and wounded Morgoth seven times."],
-||||||| c06022e
-  ["Fingolfin", "", "Elf", "Noldor", 92, 92, 97, 88, 92, 3500, "Rode to Angband alone and wounded Morgoth seven times."],
-  ["Fingolfin", "", "Elf", "Noldor", 92, 92, 97, 88, 92, 3500, "High King of the Noldor who rode to Angband alone, challenged Morgoth to single combat, and wounded him seven times before falling; Thorondor bore his body from Thangorodrim."],
   ["Finarfin", "", "Elf", "Noldor", 75, 94, 85, 78, 88, 4000, "The gentlest of Fëanor's kin; stayed in Valinor."],
   ["Finwë", "", "Elf", "Noldor", 80, 90, 88, 80, 88, 3000, "First High King of the Noldor; slain by Morgoth."],
-  ["Finrod Felagund", "Felagund,King of Nargothrond", "Elf", "Nargothrond", 80, 92, 90, 84, 84, 3300, "Wrestled Sauron in songs of power; died for Beren in the dark. Shared his dream of Nargothrond with Thingol in Doriath."],
-  ["Maedhros", "", "Elf", "Noldor", 88, 90, 96, 82, 91, 3600, "Fought left-handed after Thangorodrim; the noblest of Fëanor's sons."],
-||||||| e2331f5
   ["Finrod Felagund", "Felagund,King of Nargothrond", "Elf", "Nargothrond", 80, 92, 90, 84, 84, 3300, "Wrestled Sauron in songs of power; died for Beren in the dark."],
   ["Maedhros", "", "Elf", "Noldor", 88, 90, 96, 82, 91, 3600, "Fought left-handed after Thangorodrim; the noblest of Fëanor's sons."],
-  ["Finrod Felagund", "Felagund,King of Nargothrond", "Elf", "Nargothrond", 80, 92, 90, 84, 84, 3300, "Wrestled Sauron in songs of power; died for Beren in the dark."],
-  ["Maedhros", "", "Elf", "Noldor", 88, 90, 96, 82, 91, 3600, "Fought left-handed after Thangorodrim; the noblest of Fëanor's sons; repented of the Second Kinslaying and sought long in Doriath for the sons of Dior."],
   ["Maglor", "", "Elf", "Noldor", 78, 92, 90, 80, 89, 3600, "Mightiest singer of the Elves; sang regret by the sea forever."],
-  ["Celegorm", "the Fair", "Elf", "Noldor", 85, 82, 92, 88, 88, 3500, "Master of hounds; friend of Huan; in the Second Kinslaying Dior slew him with his own hand at Menegroth."],
+  ["Celegorm", "the Fair", "Elf", "Noldor", 85, 82, 92, 88, 88, 3500, "Master of hounds; friend of Huan."],
   ["Caranthir", "the Dark", "Elf", "Noldor", 84, 78, 88, 80, 86, 3400, "Harshest and quickest to anger of Fëanor's seven."],
   ["Curufin", "", "Elf", "Noldor", 78, 88, 90, 78, 80, 3400, "Most like his father Fëanor in skill and cunning."],
   ["Amrod", "", "Elf", "Noldor", 80, 78, 88, 84, 84, 3300, "Elder twin of Amras; youngest of Fëanor's sons."],
   ["Amras", "", "Elf", "Noldor", 80, 78, 88, 84, 84, 3300, "Twin of Amrod; the last of the seven to fall."],
-  ["Fingon", "the Valiant", "Elf", "Noldor", 87, 88, 97, 89, 89, 3300, "Rescued Maedhros from Thangorodrim; fell at the Nirnaeth, ringed in fire, when Gothmog's axe came through the flames."],
+  ["Fingon", "the Valiant", "Elf", "Noldor", 87, 88, 97, 89, 89, 3300, "Rescued Maedhros from Thangorodrim; fell at the Nirnaeth."],
   ["Turgon", "", "Elf", "Gondolin", 76, 92, 86, 78, 84, 3400, "King of the hidden city of Gondolin."],
   ["Aredhel", "Ar-Feiniel,the White Lady of the Noldor", "Elf", "Noldor", 78, 80, 84, 90, 84, 1800, "Wild and wilful; strayed into Eöl's dark woods."],
   ["Idril", "Celebrindal", "Elf", "Gondolin", 79, 100, 85, 99, 90, 300, "Wed the mortal Tuor; dug Gondolin's secret way out."],
   ["Glorfindel", "Lord of the Golden Flower", "Elf", "Rivendell", 82, 86, 89, 87, 80, 6500, "Slew a Balrog in Gondolin's fall; sent back from death.", [4500, "I"]],
-  ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down. One of Turgon's two captains alongside Glorfindel, guarding the flanks at the Fall of Gondolin (S)."],
-||||||| c06022e
   ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down."],
-  ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down. Warden of the great gate of Gondolin under King Turgon — 'his captains Ecthelion and Glorfindel guarded the flanks to right and left' — and both fell in the same sack of the hidden city."],
   ["Beleg", "Strongbow", "Elf", "Doriath", 76, 82, 92, 90, 84, 3500, "Greatest archer of his age; slain by his dearest friend."],
-||||||| e2331f5
-  ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down."],
-||||||| c6c48c4
-  ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down."],
-  ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down. One of Turgon's captains who guarded the flanks of Gondolin, alongside Glorfindel."],
-  ["Beleg", "Strongbow", "Elf", "Doriath", 76, 82, 92, 90, 84, 3500, "Greatest archer of his age; slain by his dearest friend."],
-  ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down."],
-  ["Beleg", "Strongbow", "Elf", "Doriath", 76, 82, 92, 90, 84, 3500, "Greatest archer of his age; slain by his dearest friend. He cut the fetters that bound Túrin in the forest of Cabed-en-Aras, and the blade slipped: Túrin woke in a waking of rage and slew him thinking him a foe."],
   ["Mablung", "of the Heavy Hand,Mablung of Doriath", "Elf", "Doriath", 82, 80, 88, 82, 86, 3400, "Chief huntsman of Thingol; hunted the wolf Carcharoth."],
-  ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 14000, "King of Doriath; saw the Light of the Trees before the Sun; slain in Menegroth by the Dwarf-craftsmen of Nogrod over the Silmaril.", [4500, "I"]],
-||||||| 8f85c97
-  ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 14000, "King of Doriath; saw the Light of the Trees before the Sun.", [4500, "I"]],
-  ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 14000, "King of Doriath; saw the Light of the Trees before the Sun. Wed Melian the Maia, whose Girdle guarded the realm; received Túrin as foster-son in honor of Húrin the Steadfast.", [4500, "I"]],
-||||||| 883dc17
-  ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 14000, "King of Doriath; saw the Light of the Trees before the Sun.", [4500, "I"]],
   ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 14000, "King of Doriath; saw the Light of the Trees before the Sun; slain by the Dwarves of Nogrod in Menegroth's treasury.", [4500, "I"]],
   ["Lúthien", "Tinúviel,Nightingale of Doriath", "Half-Maia", "Doriath", 76, 100, 87, 100, 100, 4000, "Her song put Morgoth's whole court to sleep in his own hall."],
   ["Eöl", "the Dark Elf", "Elf", "Nan Elmoth", 78, 80, 86, 76, 80, 3200, "Forged the black sword Anglachel in a starlit forge."],
   ["Maeglin", "Lómion", "Elf", "Gondolin", 80, 90, 80, 85, 80, 190, "Sold Gondolin's gates for Idril; thrown from the walls."],
-  ["Celebrimbor", "Lord of Eregion", "Elf", "Eregion", 77, 89, 91, 77, 85, 4600, "Forger of the Three Rings; Sauron broke into Eregion and took him captive, putting him to the torture for the hiding of the Seven Rings; shot full of arrows and his body set upon a pole — and he would not betray the Three."],
+  ["Celebrimbor", "Lord of Eregion", "Elf", "Eregion", 77, 89, 91, 77, 85, 4600, "Forger of the Three Rings; shot full of arrows by Sauron."],
   ["Gil-galad", "Ereinion", "Elf", "Lindon", 85, 90, 95, 86, 90, 3500, "Last High King; fell against Sauron beside Elendil."],
   ["Círdan", "the Shipwright", "Elf", "Mithlond", 70, 92, 82, 72, 96, 13000, "Oldest Elf in Middle-earth; bore Narya before Gandalf.", [4500, "I"]],
   ["Oropher", "", "Elf", "Mirkwood", 74, 76, 79, 74, 79, 7500, "King of the Woodland Realm; fell in the Last Alliance.", [4500, "I"]],
@@ -153,12 +111,9 @@ const ELF_LATE: Row[] = [
   ["Elwing", "Lady Elwing,Starspray,White Bird,Lady of the Havens of Sirion", "Half-elf", "the Heavens", 60, 90, 62, 88, 78, 7000, "Leapt into the sea with the Silmaril and flew to Eärendil as a white bird; mother of Elrond."],
   ["Elrond", "Elrond Half-elven,Lord of Rivendell", "Half-elf", "Rivendell", 80, 100, 92, 86, 93, 6500, "Herald of Gil-galad; keeper of Vilya and the Last Homely House."],
   ["Galadriel", "Lady of Light,Artanis,Nerwen,the White Lady", "Elf", "Lothlórien", 75, 97, 82, 83, 86, 8400, "Mightiest and fairest of the Elves remaining in Middle-earth.", [4500, "I"]],
-  ["Celeborn", "the Wise", "Elf", "Lothlórien", 80, 86, 83, 78, 86, 8000, "Lord of Lórien; prince of Doriath of old. A kinsman of King Thingol in the forest of Neldoreth (Unfinished Tales, 'The History of Galadriel and Celeborn') — the same Doriath line whose duels the canon notes bind to Beleg, Finrod, Túrin and Maedhros.", [4500, "I"]],
+  ["Celeborn", "the Wise", "Elf", "Lothlórien", 80, 86, 83, 78, 86, 8000, "Lord of Lórien; prince of Doriath of old.", [4500, "I"]],
   ["Thranduil", "the Elvenking", "Elf", "Mirkwood", 81, 81, 85, 79, 85, 5500, "King of the Wood-elves; the Hobbit's imprisoner and ally."],
-  ["Legolas", "Greenleaf", "Elf", "the Fellowship", 85, 87, 95, 97, 74, 2000, "Prince of Mirkwood; never misses; walks on snow; at Helm's Deep kept a running count of orc-slain with Gimli — forty-two to forty-one in the dwarf's favour, and Legolas said 'You have passed my score by one'."],
-||||||| c80437b
   ["Legolas", "Greenleaf", "Elf", "the Fellowship", 85, 87, 95, 97, 74, 2000, "Prince of Mirkwood; never misses; walks on snow."],
-  ["Legolas", "Greenleaf", "Elf", "the Fellowship", 85, 87, 95, 97, 74, 2000, "Prince of Mirkwood; never misses; walks on snow; tallied 41 at Helm's Deep."],
   ["Haldir", "of Lórien", "Elf", "Lothlórien", 72, 75, 84, 84, 70, 1500, "Marchwarden of Lórien; guided the Fellowship."],
   ["Elladan", "", "Half-elf", "Rivendell", 78, 84, 86, 86, 80, 2900, "Elrond's twin sons; rode with the Grey Company."],
   ["Elrohir", "", "Half-elf", "Rivendell", 78, 84, 86, 86, 80, 2900, "Elrond's twin sons; orcs learned to fear them."],
@@ -172,7 +127,7 @@ const ELF_LATE: Row[] = [
 
 // â”€â”€ Men of the First Age â”€â”€
 const MEN_FIRST: Row[] = [
-  ["Beren", "Erchamion", "Man", "House of Bëor", 84, 88, 90, 84, 80, 38, "A mortal who wed an Elf and cut a Silmaril from Morgoth's crown; wrestled Curufin from the saddle and took Angrist; the Red Maw bit off his hand at Angband's gate."],
+  ["Beren", "Erchamion", "Man", "House of Bëor", 84, 88, 90, 84, 80, 38, "A mortal who wed an Elf and cut a Silmaril from Morgoth's crown."],
   ["Húrin", "Thalion", "Man", "House of Hador", 84, 85, 94, 80, 85, 31, "Mightiest mortal warrior; hewed a path of trolls before capture."],
   ["Túrin", "Turambar,Mormegil,Neithan,the Black Sword", "Man", "House of Hador", 94, 80, 98, 86, 85, 33, "Slayer of Glaurung; doom followed him like a shadow."],
   ["Tuor", "", "Man", "House of Hador", 89, 85, 90, 84, 83, 35, "Warned Gondolin, wed Idril; alone of Men sailed West."],
@@ -186,7 +141,7 @@ const MEN_FIRST: Row[] = [
   ["Hador Lórindol", "Hador,Lórindol,Goldenhead", "Man", "House of Hador", 85, 70, 85, 75, 75, 66, "Goldenheaded lord of Dor-lómin; the whole House bears his name."],
   ["Galdor the Tall", "Galdor", "Man", "House of Hador", 82, 70, 85, 75, 75, 62, "The Tall of Dor-lómin; father of Húrin and Huor."],
   ["Marach", "", "Man", "House of Hador", 75, 75, 75, 70, 75, 88, "Chief of the Third House; first patriarch of the Hadorians."],
-  ["Bor the Faithful", "Bor", "Man", "the Easterlings", 80, 62, 78, 70, 70, 52, "Swore to Maedhros and kept his word; his sons died for the Elven-kings. At the Nirnaeth Arnoediad he and his sons stood firm while the other Easterlings betrayed the Eldar, and there they fell."],
+  ["Bor the Faithful", "Bor", "Man", "the Easterlings", 80, 62, 78, 70, 70, 52, "Swore to Maedhros and kept his word; his sons died for the Elven-kings."],
   ["Ulfang the Black", "Ulfang", "Man", "the Easterlings", 78, 55, 76, 68, 66, 58, "Swore to Morgoth and dragged Maedhros into ruin at the Nirnaeth."],
   ["Uldor the Accursed", "Uldor", "Man", "the Easterlings", 74, 50, 72, 70, 58, 34, "Whose betrayal doomed the Nirnaeth Arnoediad; Ulmo cursed his name."],
   ["Nienor", "Níniel", "Man", "Dor-lómin", 60, 55, 40, 45, 30, 21, "Daughter of Húrin; the dragon's spell and the black sword's doom."],
@@ -198,7 +153,7 @@ const MEN_FIRST: Row[] = [
 // â”€â”€ Númenóreans & Second Age Men â”€â”€
 const MEN_NUMENOR: Row[] = [
   ["Elros", "Tar-Minyatur", "Half-elf", "Númenor", 83, 89, 89, 81, 87, 480, "Twin of Elrond; chose mortality and a kingdom.", [500, "T"]],
-  ["Elendil", "the Tall", "Númenórean", "Númenor", 73, 82, 84, 74, 94, 322, "The Tall; Narsil broke beneath him as he fell on Sauron; with Gil-galad overthrew the Dark Lord on the slopes of Orodruin, and died of the winning.", [500, "T"]],
+  ["Elendil", "the Tall", "Númenórean", "Númenor", 73, 82, 84, 74, 94, 322, "The Tall; Narsil broke beneath him as he fell on Sauron.", [500, "T"]],
   ["Isildur", "", "Númenórean", "Númenor", 75, 84, 86, 76, 96, 232, "Cut the Ring from Sauron's hand; lost it, and his life, in the Anduin.", [500, "T"]],
   ["Anárion", "", "Númenórean", "Númenor", 86, 80, 92, 80, 86, 222, "Second son of Elendil; slain in the siege of Barad-dûr.", [500, "T"]],
   ["Tar-Ancalimë", "", "Númenórean", "Númenor", 60, 85, 70, 65, 80, 380, "First Ruling Queen; out-stubborned her father Aldarion.", [500, "T"]],
@@ -234,20 +189,17 @@ const MEN_THIRD: Row[] = [
   ["Angbor", "the Fearless", "Man", "Gondor", 78, 72, 82, 78, 68, 45, "The only captain whose men stood firm when the Dead came by."],
   ["Damrod", "", "Man", "Gondor", 74, 72, 80, 80, 62, 35, "Ranger of Ithilien; ambushed a mûmak in the wild."],
   ["Mablung of Ithilien", "", "Man", "Gondor", 74, 72, 80, 80, 62, 35, "Ranger of Ithilien; watched the South Road."],
-  ["Bard the Bowman", "Bard", "Man", "Dale", 80, 82, 93, 84, 65, 45, "The last of Girion's Black Arrows found the bare patch under Smaug's left breast that the thrush had told him of; he had one arrow left, and he did not miss."],
-||||||| c6c48c4
   ["Bard the Bowman", "Bard", "Man", "Dale", 80, 82, 93, 84, 65, 45, "Black Arrow to the hollow of the left breast."],
-  ["Bard the Bowman", "Bard", "Man", "Dale", 80, 82, 93, 84, 65, 45, "Black Arrow to the hollow of the left breast — the last of Girion's heirloom arrows, sped true by a thrush's counsel."],
   ["Girion", "Lord of Dale", "Man", "Dale", 78, 75, 85, 78, 72, 50, "Lord of Dale when Smaug came; his arrows bounced off."],
   ["Brand", "King of Dale", "Man", "Dale", 76, 74, 82, 78, 70, 60, "Fell with Dáin defending Erebor's gate."],
-  ["Beorn", "the Skin-changer", "Skin-changer", "the Beornings", 94, 77, 88, 90, 77, 60, "Fell on the goblin lines as a bear at the Five Armies; came down alone through the goblin host, carried Thorin out of the press, and crushed Bolg in his arms."],
+  ["Beorn", "the Skin-changer", "Skin-changer", "the Beornings", 94, 77, 88, 90, 77, 60, "Fell on the goblin lines as a bear at the Five Armies."],
   ["Grimbeorn", "the Old", "Skin-changer", "the Beornings", 88, 72, 84, 80, 74, 65, "Son of Beorn; lord of the Carrock in the War of the Ring."],
   ["Eorl", "the Young", "Man", "Rohan", 80, 72, 82, 80, 72, 60, "First King of the Mark; his riders broke the enemy at the Field of Celebrant.", [100, "T"]],
   ["Helm Hammerhand", "", "Man", "Rohan", 96, 64, 82, 72, 82, 68, "Slew many men with his hands in the siege of the Hornburg; found standing, knees unbent.", [68, "M"]],
   ["Wulf", "", "Man", "Dunland", 84, 62, 84, 72, 70, 35, "Dunlending lord who took Edoras; slain by Fréaláf."],
   ["Castamir", "the Usurper", "Man", "Gondor", 80, 65, 85, 70, 74, 55, "The Usurper; his kin-strife bled Gondor white."],
   ["Eärnur", "", "Dúnedain", "Gondor", 96, 73, 99, 88, 84, 45, "Last King of Gondor; rode to Minas Morgul and was never seen again."],
-  ["Gríma", "Wormtongue", "Man", "Rohan", 45, 70, 50, 66, 55, 45, "His tongue was his weapon; Saruman's hand up his back. At the door of Bag End his own knife ended the chief of the Istari — the book records it, and the chronicle scores the wizard the stronger."],
+  ["Gríma", "Wormtongue", "Man", "Rohan", 45, 70, 50, 66, 55, 45, "His tongue was his weapon; Saruman's hand up his back."],
   ["Barliman Butterbur", "", "Man", "Bree", 50, 55, 40, 50, 42, 50, "Host of the Prancing Pony; forgot the letter, made up for it later."],
   ["Bill Ferny", "", "Man", "Bree", 45, 40, 48, 50, 35, 40, "Bree ruffian; sold them a pony at highwayman prices."],
   ["Harry Goatleaf", "", "Man", "Bree", 40, 38, 42, 44, 35, 45, "Bree's West-gate watchman; half ruffian, all sneak."],
@@ -261,9 +213,9 @@ const MEN_THIRD: Row[] = [
 
 // â”€â”€ Hobbits â”€â”€
 const HOBBITS: Row[] = [
-  ["Bilbo Baggins", "Bilbo,Burglar", "Hobbit", "the Shire", 48, 78, 62, 58, 55, 111, "Riddled a dragon; gave away the Arkenstone; vanished in a flash; won the Riddle-game against Gollum in the dark, asking what he had in his pocket."],
-  ["Frodo Baggins", "Frodo,Mr. Underhill", "Hobbit", "the Fellowship", 40, 88, 55, 62, 45, 51, "Bore the Ring to the Sammath Naur; lost a finger, gained a song. Drew Sting and the Phial against Shelob — she fled, but returned and stung him in the neck."],
-  ["Samwise Gamgee", "Sam", "Hobbit", "the Fellowship", 64, 80, 62, 58, 42, 38, "The gardener of Bag End, who bore the Ring for a little while and carried Frodo to the Cracks of Doom; drove Shelob off into the outer dark with Sting and the Phial, first blade to ever touch her."],
+  ["Bilbo Baggins", "Bilbo,Burglar", "Hobbit", "the Shire", 48, 78, 62, 58, 55, 111, "Riddled a dragon; gave away the Arkenstone; vanished in a flash."],
+  ["Frodo Baggins", "Frodo,Mr. Underhill", "Hobbit", "the Fellowship", 40, 88, 55, 62, 45, 51, "Bore the Ring to the Sammath Naur; lost a finger, gained a song."],
+  ["Samwise Gamgee", "Sam", "Hobbit", "the Fellowship", 64, 80, 62, 58, 42, 38, "The gardener of Bag End, who bore the Ring for a little while and carried Frodo to the Cracks of Doom."],
   ["Meriadoc Brandybuck", "Merry", "Hobbit", "the Fellowship", 48, 78, 66, 64, 40, 37, "Knelt the Witch-king low with a dagger of Westernesse."],
   ["Peregrin Took", "Pippin", "Hobbit", "the Fellowship", 46, 72, 62, 66, 35, 29, "Saved Faramir from the pyre; slew a troll at the Black Gate."],
   ["Gollum", "Sméagol", "Hobbit", "the Anduin", 55, 60, 62, 70, 60, 560, "Kept the Ring five hundred years; danced into the Fire with it.", [600, "T"]],
@@ -312,7 +264,7 @@ const DWARVES: Row[] = [
 // â”€â”€ Orcs & goblins â”€â”€
 const ORCS: Row[] = [
   ["Azog", "the iron-clad head,the great Orc of Moria", "Orc", "Moria", 92, 50, 90, 74, 84, 145, "Beheaded Thrór and paid for it with his head, to Dáin."],
-  ["Bolg", "", "Orc", "Mount Gundabad", 87, 43, 85, 71, 77, 140, "Son of Azog; brought the whole North down at the Five Armies. Crushed in his arms by Beorn at the Battle of Five Armies, after the bear came down alone through the goblin lines."],
+  ["Bolg", "", "Orc", "Mount Gundabad", 87, 43, 85, 71, 77, 140, "Son of Azog; brought the whole North down at the Five Armies."],
   ["Great Goblin", "Goblin King", "Orc", "Goblin-town", 88, 38, 82, 56, 72, 120, "Ate ponies and asked questions; run through by Gandalf."],
   ["Golfimbul", "", "Orc", "Mount Gram", 70, 32, 66, 62, 48, 90, "His head went down a rabbit-hole at Greenfields â€” thus, golf."],
   ["Grishnákh", "", "Orc", "Mordor", 74, 52, 72, 70, 64, 120, "Schemed to pocket the prisoners for Mordor; cut down at Fangorn's edge."],
@@ -329,17 +281,12 @@ const TROLLS: Row[] = [
   ["William Huggins", "Bill Huggins", "Troll", "the Wild Wood", 88, 28, 65, 30, 55, 300, "Owned a purse that squealed 'Old thief!'; debated stuffing for hours."],
   ["Cave-troll of Moria", "the Cave-troll", "Troll", "Moria", 94, 15, 68, 25, 58, 200, "Pale and soft-footed; stabbed through the foot in Balin's tomb."],
   ["Olog-hai", "", "Olog", "Black Gate", 92, 40, 84, 60, 78, 200, "Sauron's new breed of troll; bears the sun without turning to stone."],
-  ["Mountain-troll of Gorgoroth", "Hammer-troll of the Black Gate", "Troll", "Gorgoroth", 95, 30, 82, 45, 78, 250, "Swung a great hammer at the Black Gate; Pippin's sword found the great troll-chief and the troll fell on him, but the tale was not done with him yet."],
+  ["Mountain-troll of Gorgoroth", "Hammer-troll of the Black Gate", "Troll", "Gorgoroth", 95, 30, 82, 45, 78, 250, "Swung a great hammer at the Black Gate; felled by a halfling."],
 ];
 
 // â”€â”€ Dragons â”€â”€
 const DRAGONS: Row[] = [
   ["Glaurung", "Father of Dragons,the Great Worm", "Dragon", "Angband", 98, 95, 99, 60, 93, 2500, "First and father of dragons; cursed the children of Húrin with his eyes."],
-  ["Ancalagon", "the Black,Ancalagon the Black", "Dragon", "Angband", 100, 92, 100, 92, 100, 1770, "Mightiest of dragon-kind; cast down by Eärendil in his shining ship at the War of Wrath; Thangorodrim broke beneath his fall."],
-||||||| c6c48c4
-  ["Glaurung", "Father of Dragons,the Great Worm", "Dragon", "Angband", 98, 95, 99, 60, 93, 2500, "First and father of dragons; cursed the children of Húrin with his eyes."],
-  ["Ancalagon", "the Black,Ancalagon the Black", "Dragon", "Angband", 100, 92, 100, 92, 100, 1770, "Mightiest of dragon-kind; broke the towers of Thangorodrim when he fell."],
-  ["Glaurung", "Father of Dragons,the Great Worm", "Dragon", "Angband", 98, 95, 99, 60, 93, 2500, "First and father of dragons; cursed the children of Húrin with his eyes. Azaghâl of Belegost stabbed him in the belly at the Nirnaeth, so grievously that the Worm left the field."],
   ["Ancalagon", "the Black,Ancalagon the Black", "Dragon", "Angband", 100, 92, 100, 92, 100, 1770, "Mightiest of dragon-kind; broke the towers of Thangorodrim when he fell."],
   ["Smaug", "Smaug the Golden,the Dragon", "Dragon", "the Lonely Mountain", 96, 80, 92, 76, 85, 2500, "Vast, old, and clever; all but one bare patch beneath the left foreleg."],
   ["Scatha", "Scatha the Worm", "Dragon", "Grey Mountains", 92, 60, 88, 66, 80, 3000, "Long-worm of the Grey Mountains; slain by Fram of the à‰othéod."],
@@ -348,21 +295,15 @@ const DRAGONS: Row[] = [
 
 // â”€â”€ Beasts & birds â”€â”€
 const BEASTS: Row[] = [
-  ["Shelob", "Her Ladyship,Last Child of Ungoliant", "Spider", "Cirith Ungol", 90, 40, 88, 70, 90, 7000, "Great spider above Mordor; unsheathed by the Phial and by Sting. Last child of Ungoliant, who at Lammoth overpowered Morgoth himself before the Balrogs drove her off."],
+  ["Shelob", "Her Ladyship,Last Child of Ungoliant", "Spider", "Cirith Ungol", 90, 40, 88, 70, 90, 7000, "Great spider above Mordor; unsheathed by the Phial and by Sting."],
   ["Watcher in the Water", "the Kraken of Moria", "Creature", "Moria", 88, 20, 85, 60, 82, 6000, "Pale tentacles in a black lake; took Óin and shut the doors of Durin."],
-  ["Carcharoth", "the Red Maw", "Wolf", "Angband", 97, 35, 92, 97, 87, 300, "Greatest of wolves; bit off Beren's hand at the Gate of Angband with the Silmaril in it; the Silmaril burned him from within; slain by Huan in the forest of Esgalduin."],
+  ["Carcharoth", "the Red Maw", "Wolf", "Angband", 97, 35, 92, 97, 87, 300, "Greatest of wolves; the Silmaril burned him from within."],
   ["Draugluin", "", "Wolf", "Angband", 85, 35, 82, 84, 78, 500, "First and lord of the werewolves; fell to Huan."],
-  ["Huan", "the Hound of Valinor", "Hound", "Valinor", 93, 70, 80, 97, 89, 2500, "Wolf-hound of the Blessed Realm; held Sauron by the throat in wolf-form until he yielded Tol-in-Gaurhoth; slew Carcharoth and Draugluin; died of the venom from his fated duel."],
+  ["Huan", "the Hound of Valinor", "Hound", "Valinor", 93, 70, 80, 97, 89, 2500, "Wolf-hound of the Blessed Realm; died in the fight he was fated for."],
   ["Gwaihir", "the Windlord", "Eagle", "Misty Mountains", 70, 65, 55, 94, 84, 6000, "Plucked Gandalf off Orthanc, and later off the Mountain's top."],
   ["Landroval", "", "Eagle", "the North", 68, 62, 52, 92, 82, 6500, "Broad-winged elder kin of Gwaihir; dove at the Morannon."],
   ["Meneldor", "the Swift", "Eagle", "the North", 66, 60, 50, 95, 78, 5500, "Swift flier; third eagle at the Black Gate."],
-  ["Thorondor", "the Ancient", "Eagle", "Crissaegrim", 84, 75, 65, 95, 94, 7900, "King of Eagles in the Elder Days; scarred Morgoth's face at Thangorodrim and rescued Fingolfin's body from the peak."],
-||||||| e2331f5
   ["Thorondor", "the Ancient", "Eagle", "Crissaegrim", 84, 75, 65, 95, 94, 7900, "King of Eagles in the Elder Days; scarred Morgoth's face."],
-  ["Thorondor", "the Ancient", "Eagle", "Crissaegrim", 84, 75, 65, 95, 94, 7900, "King of Eagles in the Elder Days; pierced Morgoth's left shoulder at the Battle of Thangorodrim; scarred his face rescuing Fingolfin's body."],
-||||||| 883dc17
-  ["Thorondor", "the Ancient", "Eagle", "Crissaegrim", 84, 75, 65, 95, 94, 7900, "King of Eagles in the Elder Days; scarred Morgoth's face."],
-  ["Thorondor", "the Ancient", "Eagle", "Crissaegrim", 84, 75, 65, 95, 94, 7900, "King of Eagles in the Elder Days; bore Fingolfin's body to Amon Hen and carved a cairn that Orcs never dared approach; Morgoth's face bore the mark of his clash with the Dark Lord at Thangorodrim."],
   ["Great Warg", "Warg-chieftain of the Misty Mountains", "Warg", "Misty Mountains", 72, 30, 74, 82, 58, 100, "The pack's chieftain; treed the whole company that night."],
   ["Fell Beast", "Fell Beast of the Nazgûl", "Fell beast", "Mordor", 78, 25, 82, 84, 68, 80, "Winged horror; beheaded by a shieldmaiden."],
   ["Roäc", "Roäc son of Carc", "Raven", "Erebor", 20, 60, 15, 80, 70, 150, "Last of the great ravens of Erebor; brought Thorin the news."],
@@ -388,11 +329,3 @@ export const BASE_ROSTER: Row[] = [
 
 /** The roster as shipped: the hand-written rows plus any night-shift packs. */
 export const ROSTER: Row[] = [...BASE_ROSTER, ...PACK_ROSTER];
-
-// â”€â”€ Saeros â”€â”€
-const SAEROS: Row[] = [
-  ["Saeros", "Orgof", "Elf", "Doriath", 65, 58, 66, 63, 47, 2500, "Proud counselor of Thingol who mocked Morwen; fled bare before Túrin's sword-point and fell to his death in the ravine."],
-];
-
-// â”€â”€ Add Saeros to the roster â”€â”€
-BASE_ROSTER.push(...SAEROS);

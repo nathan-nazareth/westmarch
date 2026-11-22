@@ -10355,3 +10355,16 @@ Saruman scorned my simple ways, yet birds bore tidings true —
 The Brown Wizard walks the woods still, where wind and leaf renew.
 
 *Radagast*
+
+### Riddle 227
+
+A cousin to the Bag-end folk, I lived in comfortable halls,
+While my uncle bore the lonely longing for distant lands and thralls.
+The map I scribbled in my study, the quest I never meant to run,
+But the sword of kingship called me when the dark road was undone.
+In holes I found and in riddles I outwitted the spider's snare,
+To reclaim my mithril coat and bring the ring back home to wear.
+Yet I parted with the treasure, and gave it to my heirs of the line,
+And the quiet years returned me, a contented, silver-haired sign.
+
+*Bilbo Baggins*
