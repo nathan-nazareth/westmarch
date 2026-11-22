@@ -380,11 +380,6 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "watcher-in-the-water",
   },
-  // 🌑 Azog and Thrór 🌑
-  "azog|thror": {
-    note: "At Moria Azog killed Thrór, severed his head, and branded the name AZOG upon his brow; Dáin Ironfoot, Náin's son, caught Azog and slew him before the gates (The Lord of the Rings, Appendix A).",
-    src: "l",
-  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */
