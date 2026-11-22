@@ -323,6 +323,8 @@ if (import.meta.main) {
   const backup = process.argv.includes("--backup");
 ||||||| c6c48c4
   const argv = process.argv.slice(2);
+||||||| c6c48c4
+  const shouldBackup = process.argv.includes("--backup");
   await seedDatabase();
   if (argv.includes("--backup")) await backupDatabase();
 ||||||| c06022e
@@ -354,5 +356,10 @@ if (import.meta.main) {
   }
 ||||||| c6c48c4
   if (argv.includes("--backup")) await backupDatabase();
+||||||| c6c48c4
+  if (shouldBackup) {
+    const { backupDatabase } = await import("../../scripts/backup-db.ts");
+    await backupDatabase();
+  }
   console.log("\nDone. Start the server with: bun start");
 }
