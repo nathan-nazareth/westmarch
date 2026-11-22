@@ -506,6 +506,18 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
   outline: 2px solid var(--gold-bright); outline-offset: 2px;
 }
 
+/* ── Copy-link button: the shareable verdict ── */
+.ghost-btn.copied {
+  background: linear-gradient(180deg, var(--gold-bright), #a5811a);
+  color: #1a1206;
+  border-color: var(--gold);
+}
+
+@media (max-width: 560px) {
+  .buttons { flex-wrap: wrap; }
+  .buttons .ghost-btn { flex: 1 1 auto; min-width: 120px; }
+}
+
 .arena-error {
   margin: 0; text-align: center; font-size: .85rem; color: #d9a08d;
   background: #2a1512; border: 1px solid #5a2a22; border-radius: var(--radius-lg);

@@ -137,6 +137,33 @@ function setActive(side, i) {
   }
 }
 
+/* ── Copy-link button on a verdict ── */
+export function wireCopyLink() {
+  const btn = $("copy-link");
+  if (!btn || btn._wired) return;
+  btn._wired = true;
+  btn.addEventListener("click", async () => {
+    const url = `${location.origin}/arena${location.search}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+    } catch {
+      // The page is not secure (file://) or the API is missing — fall back
+      // to a hidden textarea the user can select and copy manually.
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); btn.textContent = "Copied!"; btn.classList.add("copied"); }
+      catch { btn.textContent = "Copy manually"; }
+      ta.remove();
+    }
+  });
+}
+
 /* ── Search box wiring (instant, keyboard-navigable) ── */
 export function wireSearchBoxes() {
   for (const side of ["a", "b"]) {
