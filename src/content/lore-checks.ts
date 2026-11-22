@@ -144,7 +144,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["ungoliant-hungry", "irmo", ">", "Her hunger-devoured form overwhelms the Dreamer; he cannot dream her away"],
   ["ungoliant-hungry", "este", ">", "Gentle Estë cannot soothe what only drinks and devours"],
   ["ungoliant-hungry", "vaire", ">", "The Weaver's tapestry unravels before the Spider's voracious dark"],
-  ["ungoliant-hungry", "morgoth-diminished", ">", "She enmeshed the Dark Lord in clinging thongs at Lammoth; only Balrog-fire drove her off"],
+  ["ungoliant-hungry", "morgoth-diminished", "~", "She enmeshed the Dark Lord in clinging thongs at Lammoth; only Balrog-fire drove her off"],
   // Wins: against Maiar below her
   ["eonwe", "ungoliant-hungry", ">", "The herald of Manwë exceeds the amped Spider"],
   ["ungoliant-hungry", "sauron", ">", "The Spider exceeds the second Dark Lord"],
