@@ -214,7 +214,7 @@ const MEN_THIRD: Row[] = [
 // â”€â”€ Hobbits â”€â”€
 const HOBBITS: Row[] = [
   ["Bilbo Baggins", "Bilbo,Burglar", "Hobbit", "the Shire", 48, 78, 62, 58, 55, 111, "Riddled a dragon; gave away the Arkenstone; vanished in a flash."],
-  ["Frodo Baggins", "Frodo,Mr. Underhill", "Hobbit", "the Fellowship", 40, 88, 55, 62, 45, 51, "Bore the Ring to the Sammath Naur; lost a finger, gained a song."],
+  ["Frodo Baggins", "Frodo,Mr. Underhill", "Hobbit", "the Fellowship", 40, 88, 55, 62, 45, 51, "Bore the Ring to the Sammath Naur; lost a finger, gained a song. Drew Sting and the Phial against Shelob — she fled, but returned and stung him in the neck."],
   ["Samwise Gamgee", "Sam", "Hobbit", "the Fellowship", 64, 80, 62, 58, 42, 38, "The gardener of Bag End, who bore the Ring for a little while and carried Frodo to the Cracks of Doom."],
   ["Meriadoc Brandybuck", "Merry", "Hobbit", "the Fellowship", 48, 78, 66, 64, 40, 37, "Knelt the Witch-king low with a dagger of Westernesse."],
   ["Peregrin Took", "Pippin", "Hobbit", "the Fellowship", 46, 72, 62, 66, 35, 29, "Saved Faramir from the pyre; slew a troll at the Black Gate."],
