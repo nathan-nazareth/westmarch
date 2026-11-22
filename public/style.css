@@ -808,6 +808,28 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
   border-color: var(--gold);
 }
 
+||||||| 7634b4f
+/* ── Copy-link button on a verdict ── */
+.copy-btn { display: inline-flex; align-items: center; gap: 6px; }
+.copy-btn .copy-icon { transition: transform .15s; }
+.copy-btn:hover .copy-icon { transform: scale(1.12); }
+.copy-btn.copied {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+.copy-btn.copied::after {
+  content: ""; position: absolute; inset: -2px;
+  border-radius: inherit; box-shadow: 0 0 0 2px var(--gold);
+  animation: copyPulse .9s ease-out;
+}
+@keyframes copyPulse {
+  0% { opacity: .9; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy-btn.copied::after { animation: none; }
+}
+
 .arena-error {
   margin: 0; text-align: center; font-size: .85rem; color: #d9a08d;
   background: #2a1512; border: 1px solid #5a2a22; border-radius: var(--radius-lg);
@@ -2225,6 +2247,9 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   }
   .result h2 { font-size: 1.1rem; }
   .result .explanation { font-size: .9rem; line-height: 1.6; }
+
+  .buttons { flex-wrap: wrap; }
+  .buttons .ghost-btn { flex: 1 1 auto; min-width: 120px; }
 
   .history { margin-top: 16px; }
   .history { margin-top: var(--space-4); }

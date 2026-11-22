@@ -29,6 +29,44 @@ $("copy-btn").addEventListener("click", () => {
 });
 ||||||| f1929f6
 $("copy-btn").addEventListener("click", copyPermalink);
+||||||| 7634b4f
+$("copy-link-btn").addEventListener("click", copyVerdictLink);
+
+/** The verdict page carries the matchup in its URL, so it is shareable with
+    one tap — copy the link, and announce it. */
+function copyVerdictLink() {
+  const btn = $("copy-link-btn");
+  const url = location.href;
+  const textEl = btn.querySelector(".copy-text");
+  const done = (ok) => {
+    if (!ok) return; // leave the label alone — never claim a copy that did not happen
+    btn.classList.add("copied");
+    const old = textEl.textContent;
+    textEl.textContent = "Copied!";
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.classList.remove("copied");
+      textEl.textContent = old;
+      btn.disabled = false;
+    }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => done(true), () => done(false));
+  } else {
+    // Fallback for locked-down contexts: select the URL in a hidden field.
+    const ta = document.createElement("textarea");
+    ta.value = url;
+    ta.setAttribute("aria-hidden", "true");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+}
 $("random-btn").addEventListener("click", () => {
   if (!store.roster || store.roster.characters.length < 2) return;
   clearResult();
