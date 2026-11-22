@@ -1,6 +1,11 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
 import { $, debounce, disp, esc, normalize, opponentOf, state, store } from "./core.js";
 import { searchRoster } from "./search.js";
+||||||| c6c48c4
+import { $, disp, esc, normalize, opponentOf, state, store } from "./core.js";
+import { searchRoster } from "./search.js";
+import { $, disp, esc, normalize, opponentOf, state, store } from "./core.js";
+import { searchRoster, debouncedSearchRoster, clearSearchCache } from "./search.js";
 import { clearResult } from "./fight.js";
 import { updateCenter } from "./tape.js";
 
@@ -155,6 +160,8 @@ export function wireSearchBoxes() {
     drop.setAttribute("aria-hidden", "true");
     input.setAttribute("aria-autocomplete", "list");
     input.setAttribute("aria-controls", `drop-${side}`);
+||||||| c6c48c4
+    let debounceTimer = null;
 
     input.addEventListener("input", () => {
 ||||||| 8f85c97
@@ -170,6 +177,25 @@ export function wireSearchBoxes() {
     }, 150);
 
     input.addEventListener("input", debouncedSearch);
+||||||| c6c48c4
+      const opponent = opponentOf(side);
+      const list = searchRoster(q, opponent?.slug); // local & instant — no debounce needed
+      // If the only match is the warrior already in this duel, say so plainly
+      // rather than the usual "no warrior by that name".
+      const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
+      renderOptions(side, list, onlyTheOpponent ? opponent : null);
+    });
+      
+      if (debounceTimer) clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(async () => {
+        const opponent = opponentOf(side);
+        const list = searchRoster(q, opponent?.slug); // local & cached — fast
+        // If the only match is the warrior already in this duel, say so plainly
+        // rather than the usual "no warrior by that name".
+        const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
+        renderOptions(side, list, onlyTheOpponent ? opponent : null);
+      }, 30);
+    });
 
     input.addEventListener("keydown", (e) => {
       const list = opts[side];

@@ -101,16 +101,30 @@ export async function renderGlossary(presetQuery = "") {
   const clearBtn = $("gloss-clear");
   const box = $("gloss-searchbox");
   let kind = "all";
+  let paintScheduled = false;
 
   function syncClear() {
     box.classList.toggle("has-text", !!filterInput.value);
   }
+
+  function schedulePaint() {
+    if (paintScheduled) return;
+    paintScheduled = true;
+    requestAnimationFrame(() => {
+      paintScheduled = false;
+      paint();
+    });
+  }
+
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     filterInput.focus();
     paint();
     syncClear();
   });
+||||||| c6c48c4
+  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+  filterInput.addEventListener("input", () => { schedulePaint(); syncClear(); });
 
   // Debounce input for performance
   let paintTimeout = 0;

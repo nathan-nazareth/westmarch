@@ -60,6 +60,16 @@ export async function renderDictionary(presetQuery = "") {
 
   function syncClear() { clearBtn.hidden = !filterInput.value.trim(); }
 
+  let paintScheduled = false;
+  function schedulePaint() {
+    if (paintScheduled) return;
+    paintScheduled = true;
+    requestAnimationFrame(() => {
+      paintScheduled = false;
+      paint();
+    });
+  }
+
   function paint() {
     const q = dictNorm(filterInput.value.trim());
     const shown = q
@@ -100,6 +110,9 @@ export async function renderDictionary(presetQuery = "") {
     clearTimeout(paintTimeout);
     paintTimeout = setTimeout(() => { paint(); syncClear(); }, 150);
   });
+||||||| c6c48c4
+  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+  filterInput.addEventListener("input", () => { schedulePaint(); syncClear(); });
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     paint();
