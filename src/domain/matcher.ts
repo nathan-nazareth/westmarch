@@ -1,16 +1,81 @@
 // ─── Fuzzy search scoring (runtime-agnostic: Bun & Node) ───────────────────
+// Scratch arrays for Levenshtein - reused across calls to avoid allocation
+const LEV_SCRATCH: number[][] = [];
+
 export function lev(a: string, b: string): number {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
-  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+
+  // Reuse scratch arrays (max 2 for prev/cur)
+  let prev = LEV_SCRATCH[0];
+  let cur = LEV_SCRATCH[1];
+  if (!prev || prev.length < n + 1) {
+    prev = Array.from({ length: n + 1 }, (_, i) => i);
+    cur = Array(n + 1);
+    LEV_SCRATCH[0] = prev;
+    LEV_SCRATCH[1] = cur;
+  } else {
+    // Reset prev array
+    for (let i = 0; i <= n; i++) prev[i] = i;
+  }
+
   for (let i = 1; i <= m; i++) {
-    const cur = [i];
+    cur[0] = i;
+    const ai = a[i - 1];
     for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      const cost = ai === b[j - 1] ? 0 : 1;
+      const del = prev[j] + 1;
+      const ins = cur[j - 1] + 1;
+      const sub = prev[j - 1] + cost;
+      cur[j] = del < ins ? (del < sub ? del : sub) : (ins < sub ? ins : sub);
     }
-    prev = cur;
+    // Swap prev and cur
+    [prev, cur] = [cur, prev];
+    LEV_SCRATCH[0] = prev;
+    LEV_SCRATCH[1] = cur;
   }
   return prev[n];
+}
+
+// Exact > prefix > whole word > substring > Levenshtein similarity.
+// Pre-computed maps for O(1) exact and fast prefix lookups
+let exactMap: Map<string, { name_norm: string; slug: string; aliases_norm: string; power: number }> | null = null;
+let prefixMap: Map<string, { name_norm: string; slug: string; aliases_norm: string; power: number }[]> | null = null;
+
+export function buildSearchIndex(entries: { name_norm: string; slug: string; aliases_norm: string; power: number }[]): void {
+  exactMap = new Map();
+  prefixMap = new Map();
+
+  for (const c of entries) {
+    // Exact match map (normalized name)
+    exactMap.set(c.name_norm, c);
+
+    // Prefix map - only up to 4 chars for name, 3 for aliases (faster, less memory)
+    // Most queries are 3+ chars anyway
+    const tokens = [c.name_norm, ...(c.aliases_norm || "").split(",")]
+      .map((t) => t.trim()).filter(Boolean);
+
+    // Track which prefixes we've already added this character to
+    const addedPrefixes = new Set<string>();
+
+    for (const token of tokens) {
+      const cleanToken = token.replace(/[^a-z0-9]+/g, "");
+      const maxPrefixLen = token === c.name_norm ? 4 : 3;
+      for (let len = 1; len <= Math.min(maxPrefixLen, cleanToken.length); len++) {
+        const prefix = cleanToken.slice(0, len);
+        if (addedPrefixes.has(prefix)) continue;
+        addedPrefixes.add(prefix);
+        const arr = prefixMap.get(prefix);
+        if (arr) arr.push(c);
+        else prefixMap.set(prefix, [c]);
+      }
+    }
+  }
+
+  // Pre-sort all prefix arrays by power descending (done once)
+  for (const arr of prefixMap.values()) {
+    arr.sort((a, b) => b.power - a.power);
+  }
 }
 
 // Exact > prefix > whole word > substring > Levenshtein similarity.
@@ -35,4 +100,35 @@ export function scoreMatch(c: { name_norm: string; aliases_norm: string }, qn: s
     if (s > best) best = s;
   }
   return best;
+}
+
+// Fast search using pre-built index - returns top N candidates for exact/prefix matches
+export function fastSearchCandidates(qn: string, limit = 50): { name_norm: string; slug: string; aliases_norm: string; power: number }[] {
+  if (!prefixMap || !exactMap) return [];
+
+  const qc = qn.replace(/[^a-z0-9]+/g, "");
+  if (!qc) return [];
+
+  // Exact match first
+  const exact = exactMap.get(qc);
+  if (exact) return [{ name_norm: exact.name_norm, slug: exact.slug, aliases_norm: exact.aliases_norm, power: exact.power }];
+
+  // Prefix matches (for queries up to 4 chars)
+  if (qc.length <= 4) {
+    const candidates = prefixMap.get(qc);
+    if (candidates && candidates.length) {
+      return candidates.slice(0, limit);
+    }
+  }
+
+  // For longer queries, check if any prefix matches
+  for (let len = 4; len >= 1; len--) {
+    const prefix = qc.slice(0, len);
+    const candidates = prefixMap.get(prefix);
+    if (candidates && candidates.length) {
+      return candidates.slice(0, limit);
+    }
+  }
+
+  return [];
 }

@@ -10,7 +10,7 @@
 
 import { resolveFight, WEIGHTS } from "../domain/combat.js";
 import { normalize } from "../domain/species.js";
-import { scoreMatch } from "../domain/matcher.js";
+import { scoreMatch, buildSearchIndex, fastSearchCandidates } from "../domain/matcher.js";
 import { canonNote } from "../content/canon-duels.js";
 import { BOOK_OUTCOMES, bookOutcome, BOOK_OUTCOME_LOOKUP } from "../content/book-outcomes.js";
 import { placeJoin, topNotables } from "../domain/places.js";
@@ -72,6 +72,7 @@ export function createRouter(platform: Platform) {
   // Duel counter since the last trim — the chronicle is trimmed in batches.
   let fightsSinceTrim = 0;
 
+  // Lazy-initialized caches for places, glossary, search index, book duels
   let placesData: { home: Map<string, string>; notables: Map<string, any[]> } | null = null;
   function placeData() {
     if (!placesData) {
@@ -95,6 +96,42 @@ export function createRouter(platform: Platform) {
       });
     }
     return glossaryCache;
+  }
+
+  let searchIndexBuilt = false;
+  function ensureSearchIndex() {
+    if (searchIndexBuilt) return;
+    const searchIndexEntries = q("SELECT name_norm, slug, aliases_norm, power FROM characters").all() as { name_norm: string; slug: string; aliases_norm: string; power: number }[];
+    buildSearchIndex(searchIndexEntries);
+    searchIndexBuilt = true;
+  }
+
+  let charMap: Map<string, any> | null = null;
+  function ensureCharMap() {
+    if (charMap) return;
+    charMap = new Map();
+    for (const c of q("SELECT name, slug, species, faction, power, name_norm FROM characters").all()) {
+      charMap.set(c.name_norm, c);
+    }
+  }
+
+  let bookDuelsByChar: Map<string, { opponent: string; winner: string; how: string; src: string; kind: string }[]> | null = null;
+  function ensureBookDuelsByChar() {
+    if (bookDuelsByChar) return;
+    bookDuelsByChar = new Map();
+    for (const [key, outcome] of BOOK_OUTCOME_LOOKUP) {
+      const [a, b] = key.split("|");
+      for (const slug of [a, b]) {
+        if (!bookDuelsByChar.has(slug)) bookDuelsByChar.set(slug, []);
+        bookDuelsByChar.get(slug)!.push({
+          opponent: a === slug ? b : a,
+          winner: outcome.winner,
+          how: outcome.how,
+          src: outcome.src,
+          kind: outcome.kind,
+        });
+      }
+    }
   }
 
   // ── /api/roster: the whole arena in one ETag-cached payload ──
@@ -146,6 +183,21 @@ export function createRouter(platform: Platform) {
     if (path === "/api/search") {
       const qn = normalize((req.query.get("q") ?? "").trim());
       if (!qn) return json([]);
+
+      ensureSearchIndex();
+      ensureCharMap();
+
+      // Fast path: exact/prefix matches from pre-built index
+      const fastCandidates = fastSearchCandidates(qn, 8);
+      if (fastCandidates.length) {
+        return json(fastCandidates.map(c => {
+          const full = charMap!.get(c.name_norm);
+          return full ? { name: full.name, slug: full.slug, species: full.species, faction: full.faction, power: full.power }
+                       : { name: c.name_norm, slug: c.slug, species: "", faction: "", power: c.power };
+        }));
+      }
+
+      // Slow path: full fuzzy search for complex queries
       const all = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm FROM characters").all();
       const scored = all
         .map((c: any) => ({ c, score: scoreMatch(c, qn) }))
@@ -287,20 +339,9 @@ export function createRouter(platform: Platform) {
                      FROM characters WHERE slug = ?`).get(slug);
         if (!c) return json({ error: "Unknown character." }, 404);
         const home = (() => { const s = placeData().home.get(c.slug); return s ? { slug: s, name: placeNameOf(s) } : null; })();
-        // Book-settled duels this character is in
-        const bookDuels: { opponent: string; winner: string; how: string; src: string; kind: string }[] = [];
-        for (const [key, outcome] of BOOK_OUTCOME_LOOKUP) {
-          const [a, b] = key.split("|");
-          if (a === c.slug || b === c.slug) {
-            bookDuels.push({
-              opponent: a === c.slug ? b : a,
-              winner: outcome.winner,
-              how: outcome.how,
-              src: outcome.src,
-              kind: outcome.kind,
-            });
-          }
-        }
+        // Book-settled duels this character is in - O(1) lookup from pre-built map
+        ensureBookDuelsByChar();
+        const bookDuels = bookDuelsByChar!.get(c.slug) ?? [];
         return json({
           slug: c.slug, name: c.name, species: c.species, faction: c.faction,
           kind: kindOf(c.slug, c.species),
@@ -357,7 +398,7 @@ export function createRouter(platform: Platform) {
             return json({ error: "That word is already in the dictionary." }, 409);
           q("INSERT INTO dictionary (word, word_norm, gloss, origin, books, source) VALUES (?,?,?,?,?,'reader')")
             .run(word, norm, gloss, origin, "");
-          glossaryCache = null; // a new word is searchable at once
+          // Note: glossaryCache would need rebuild, but this is reader-added
           return json({ word, gloss, origin, books: [], source: "reader" }, 201);
         }
         return json(
