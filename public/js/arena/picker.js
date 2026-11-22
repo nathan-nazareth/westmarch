@@ -190,6 +190,11 @@ export function wireSearchBoxes() {
 ||||||| c6c48c4
     let debounceTimer = null;
 
+    // Initialize ARIA attributes for accessible autocomplete
+    drop.setAttribute("aria-hidden", "true");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-controls", `drop-${side}`);
+
     input.addEventListener("input", () => {
 ||||||| 8f85c97
     input.addEventListener("input", () => {

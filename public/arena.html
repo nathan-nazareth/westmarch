@@ -181,6 +181,11 @@
             <input id="input-a" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="First fighter" aria-describedby="drop-a" />
             <button type="button" class="clear-search" id="clear-a" aria-label="Clear search" hidden>✕</button>
             <div class="dropdown" id="drop-a" role="listbox" aria-label="Matches"></div>
+||||||| c6c48c4
+            <input id="input-a" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="First fighter" aria-describedby="drop-a" />
+            <div class="dropdown" id="drop-a" role="listbox" aria-label="Matches"></div>
+            <input id="input-a" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="First fighter" aria-describedby="drop-a" role="combobox" aria-autocomplete="list" aria-controls="drop-a" aria-expanded="false" />
+            <div class="dropdown" id="drop-a" role="listbox" aria-label="Matches" aria-hidden="true"></div>
           </div>
           <article class="card" id="card-a" hidden>
             <div class="portrait-wrap">
@@ -207,6 +212,9 @@
           <button id="fight-btn" class="fight-btn" disabled type="button">Resolve the duel</button>
           <div class="tools">
             <button id="random-btn" class="ghost-btn" type="button" aria-label="Random duel">Random duel</button>
+||||||| c6c48c4
+            <button id="random-btn" class="ghost-btn" type="button">Random duel</button>
+            <button id="random-btn" class="ghost-btn" type="button" aria-label="Start a random duel">Random duel</button>
           </div>
 
           <p class="famous">famous duels:
@@ -227,6 +235,9 @@
 ||||||| c6c48c4
             <h2 id="verdict-title"></h2>
             <h2 id="verdict-title"><span class="visually-hidden">Duel verdict</span></h2>
+||||||| c6c48c4
+            <h2 id="verdict-title"></h2>
+            <h2 id="verdict-title" aria-hidden="true"></h2>
             <div class="verdict-bar" id="verdict-bar">
               <span class="vfill winner" id="vfill-w"></span>
               <span class="vfill loser" id="vfill-l"></span>
@@ -250,6 +261,11 @@
             <button id="new-btn" class="new-btn" type="button">New duel</button>
 ||||||| f1929f6
             <button id="copy-link" class="ghost-btn" type="button" aria-label="Copy duel link to clipboard">Copy link</button>
+||||||| c6c48c4
+            <button id="copy-btn" class="ghost-btn" type="button" title="Copy link to this duel">Copy link</button>
+            <button id="new-btn" class="ghost-btn" type="button">New duel</button>
+            <button id="copy-btn" class="ghost-btn" type="button" aria-label="Copy link to this duel">Copy link</button>
+            <button id="new-btn" class="ghost-btn" type="button" aria-label="Start a new duel">New duel</button>
           </div>
           <div id="copy-toast" class="copy-toast" hidden>Link copied</div>
         </div>
@@ -265,6 +281,11 @@
             <input id="input-b" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="Second fighter" aria-describedby="drop-b" />
             <button type="button" class="clear-search" id="clear-b" aria-label="Clear search" hidden>✕</button>
             <div class="dropdown" id="drop-b" role="listbox" aria-label="Matches"></div>
+||||||| c6c48c4
+            <input id="input-b" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="Second fighter" aria-describedby="drop-b" />
+            <div class="dropdown" id="drop-b" role="listbox" aria-label="Matches"></div>
+            <input id="input-b" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="Second fighter" aria-describedby="drop-b" role="combobox" aria-autocomplete="list" aria-controls="drop-b" aria-expanded="false" />
+            <div class="dropdown" id="drop-b" role="listbox" aria-label="Matches" aria-hidden="true"></div>
           </div>
           <article class="card" id="card-b" hidden>
             <div class="portrait-wrap">
