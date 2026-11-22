@@ -1,4 +1,4 @@
-// ─── Maintenance pack 52 — Deepen thin place endings + add Sirion ───────────────────────────────────────
+// ─── Maintenance pack 52 — Deepen thin place endings + add Sirion + fix alias conflicts ──────────────────
 // OWN THIS FILE ALONE. Do not edit any other source file — the merge in
 // ../index.ts picks this up automatically.
 //
@@ -27,14 +27,25 @@
 //    Key to the geography of the First Age: Pass of Sirion, Tol Sirion/Minas Tirith, Nargothrond on Narog tributary,
 //    Mereth Aderthad at Pools of Ivrin, Nan-tathren at confluence with Narog, Mouths of Sirion (Havens of Sirion).
 //    Books: Silmarillion extensively; LotR appendices mention it.
+//
+// 5. ALIAS CONFLICTS — Two characters shared bare names with their aliases:
+//    - gandalf-the-grey had "gandalf" as an alias, colliding with the main gandalf page
+//    - mablung-of-ithilien had "mablung" as an alias, colliding with the First-Age elf Mablung
+//    Both bare names removed; distinctive aliases remain.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-52",
-  title: "Deepen thin place endings (Halls of Mandos, Mithrim, Nan Dungortheb) + add Sirion river",
+  title: "Deepen thin place endings (Halls of Mandos, Mithrim, Nan Dungortheb) + add Sirion river; fix Gandalf & Mablung alias conflicts",
   scope:
-    "Three Beleriand places had minimal deep text (< 90 chars). Each is deepened with one specific book-attested detail from the Silmarillion. Sirion, the great river of Beleriand, was missing entirely and is added with description, deep, region, and aliases.",
+    "Three Beleriand places had minimal deep text (< 90 chars). Each is deepened with one specific book-attested detail from the Silmarillion. Sirion, the great river of Beleriand, was missing entirely and is added with description, deep, region, and aliases. Also fixes alias conflicts: remove bare 'gandalf' from gandalf-the-grey and bare 'mablung' from mablung-of-ithilien.",
+
+  // 5. FIX ALIAS CONFLICTS
+  aliases: {
+    "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard",
+    "mablung-of-ithilien": "ranger mablung,mablung of gondor",
+  },
 
   // 4. ADD SIRION — missing major river of Beleriand
   places: [
@@ -56,18 +67,17 @@ export const pack: Pack = {
 
   // Aliases for Sirion (common names from the books)
   placeAliases: {
-    "sirion": ["the Great River", "the Sirion", "River Sirion"],
+    "sirion": ["the Sirion", "River Sirion"],
   },
 
   // Empty collections for the fields this pack does not touch.
   dictionary: [],
   articles: [],
   roster: [],
-  aliases: {},
+  characters: {},
   females: [],
   relations: [],
   groups: [],
   canonDuels: {},
   loreChecks: [],
-  characters: {},
 };
