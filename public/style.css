@@ -86,6 +86,10 @@ h1 {
   background: #2a2118;
   box-shadow: inset 3px 0 0 var(--gold);
 }
+.dropdown .opt.active {
+  background: #2a2118;
+  box-shadow: inset 3px 0 0 var(--gold-bright), inset 0 -1px 0 var(--panel-edge);
+}
 .dropdown .opt .who { font-size: 1rem; }
 .dropdown .opt .what { font-size: .75rem; color: var(--quiet); white-space: nowrap; }
 .dropdown .opt:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
