@@ -112,6 +112,10 @@
     "riddle": "bun src/tools/riddle.ts",
     "css:lint": "bun src/tools/css-lint.ts",
     "css:fix": "bun src/tools/css-fix.ts"
+||||||| f1929f6
+    "deploy:prod": "bun scripts/production-deploy.ts"
+    "deploy:prod": "node scripts/production-deploy.ts",
+    "riddle": "bun src/tools/riddle.ts"
   },
   "engines": {
     "node": "24.x"
@@ -173,4 +177,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC"
+}
+||||||| f1929f6
+}
 }
