@@ -82,6 +82,8 @@ export function showVerdict(result) {
   }
   $("verdict").hidden = false;
   $("again-buttons").hidden = false;
+  const copyBtn = $("copy-btn");
+  if (copyBtn) copyBtn.hidden = false;
 
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
@@ -101,9 +103,43 @@ export function showVerdict(result) {
     $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
+/* ── A duel is already shareable (syncUrl keeps the URL in step), but a
+   reader needs a way to reach for the link. Copy it, and say so plainly. ── */
+export function copyPermalink() {
+  const url = location.href;
+  const btn = $("copy-btn");
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(url).then(() => flash(btn, "Copied!"), () => fallback(btn, url));
+  } else fallback(btn, url);
+}
+
+function flash(btn, text) {
+  const prev = btn.textContent;
+  btn.textContent = text;
+  btn.classList.add("is-copied");
+  clearTimeout(flash._t);
+  flash._t = setTimeout(() => { btn.textContent = prev; btn.classList.remove("is-copied"); }, 1600);
+}
+
+function fallback(btn, url) {
+  const ta = document.createElement("textarea");
+  ta.value = url;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "absolute";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch {}
+  document.body.removeChild(ta);
+  flash(btn, ok ? "Copied!" : "Copy the URL");
+}
+
 export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
+  const copyBtn = $("copy-btn");
+  if (copyBtn) copyBtn.hidden = true;
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
   hideError();

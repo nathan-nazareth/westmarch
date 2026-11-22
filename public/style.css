@@ -261,7 +261,10 @@ h1 {
 .verdict-margin { margin: 10px 0 0; font-size: .82rem; font-style: italic; color: var(--quiet); }
 .verdict-why { margin: 8px 0 0; font-size: .92rem; color: #e0d5bd; font-style: italic; line-height: 1.5; }
 
-.buttons { display: flex; gap: 10px; justify-content: center; }
+.buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+#copy-btn { transition: border-color .15s, color .15s, background .15s; }
+#copy-btn.is-copied { color: var(--win); border-color: var(--win); }
+#copy-btn.is-copied::before { content: "✓ "; }
 
 /* ── History ── */
 .history { margin-top: 26px; }
