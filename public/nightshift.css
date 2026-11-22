@@ -29,6 +29,10 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 .board-header .subtitle { font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--ink-soft); margin: 0; }
 #timer { color: var(--gold-bright); font-weight: 600; }
 .backlink { display: inline-block; margin-top: var(--space-3); color: var(--ink-faint); text-decoration: none; font-size: .9rem; }
+.backlink:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 
 /* ── Main ── */
 .board-main { display: grid; gap: var(--space-4); }
@@ -79,6 +83,15 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 
 /* Footer */
 .board-footer { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--panel-edge); text-align: center; color: var(--ink-faint); font-size: .85rem; }
+
+||||||| 923b40a
+/* Focus styles for interactive elements */
+.session-title:focus-visible,
+.state:focus-visible,
+.check:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 
 /* Responsive */
 @media (max-width: 700px) {
