@@ -230,6 +230,12 @@ export function wireSearchBoxes() {
     drop.setAttribute("aria-hidden", "true");
     input.setAttribute("aria-autocomplete", "list");
     input.setAttribute("aria-controls", `drop-${side}`);
+||||||| f1929f6
+    const clearBtn = $(`clear-${side}`);
+
+    function toggleClear() { clearBtn.hidden = !input.value.trim(); }
+    toggleClear();
+    clearBtn.addEventListener("click", () => { input.value = ""; toggleClear(); closeDrop(side); clearSide(side); input.focus(); });
 
     input.addEventListener("input", () => {
 ||||||| 8f85c97

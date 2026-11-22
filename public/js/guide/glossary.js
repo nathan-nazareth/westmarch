@@ -130,6 +130,12 @@ export async function renderGlossary(presetQuery = "") {
           <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
           <button id="gloss-clear" class="input-clear" type="button" aria-label="Clear search" title="Clear search" hidden>✕</button>
         </div>
+||||||| f1929f6
+        <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <div class="searchbox">
+          <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+          <button id="gloss-clear" type="button" class="clear-btn" aria-label="Clear search" title="Clear search">✕</button>
+        </div>
         <div class="gloss-kinds" role="group" aria-label="Filter by kind">
           ${GLOSS_KINDS.map((k, i) => `<button type="button" class="gloss-kind${i === 0 ? " on" : ""}" data-kind="${k.key}">${k.label} <span class="n">${counts[k.key]}</span></button>`).join("")}
         </div>
@@ -244,6 +250,13 @@ export async function renderGlossary(presetQuery = "") {
   filterInput.addEventListener("input", paint);
   filterInput.addEventListener("input", paint);
   clearBtn.addEventListener("click", () => { filterInput.value = ""; filterInput.focus(); paint(); });
+||||||| f1929f6
+  filterInput.addEventListener("input", paint);
+  const clearBtn = $("gloss-clear");
+  function toggleClear() { clearBtn.hidden = !filterInput.value.trim(); }
+  filterInput.addEventListener("input", () => { paint(); toggleClear(); });
+  clearBtn.addEventListener("click", () => { filterInput.value = ""; toggleClear(); filterInput.focus(); paint(); });
+
   for (const btn of document.querySelectorAll(".gloss-kind")) {
     btn.addEventListener("click", () => {
       kind = btn.dataset.kind;

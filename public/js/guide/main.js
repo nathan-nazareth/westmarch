@@ -37,6 +37,10 @@ document.getElementById("search-form")?.addEventListener("submit", (e) => e.prev
 
 // ── Header search ─────────────────────────────────────────────────────────
 const input = $("search-input"), drop = $("search-drop");
+const clearBtn = $("search-clear");
+function toggleHeaderClear() { clearBtn.hidden = !input.value.trim(); }
+toggleHeaderClear();
+clearBtn.addEventListener("click", () => { input.value = ""; toggleHeaderClear(); closeDrop(); input.focus(); });
 let token = 0;
 let highlight = -1;
 const opts = () => [...drop.querySelectorAll(".opt")];
@@ -155,6 +159,7 @@ function pickOpt(el) {
 function closeDrop() { drop.innerHTML = ""; highlight = -1; }
 
 input.addEventListener("input", () => {
+  toggleHeaderClear();
   const q = input.value.trim();
   const t = ++token;
   highlight = -1;
