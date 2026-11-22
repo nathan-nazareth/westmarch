@@ -1691,3 +1691,16 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+I dwelt beneath the western gate where iron doors are set,
+A thing of many limbs and claws, and eyes that never wet.
+I woke when dwarves delved deep and rang the ancient stone,
+And reached out with a greasy hand to seize them one by one.
+A fellowship of nine passed through my dark and dripping hall,
+And two I would have taken too, but the Grey One stood me tall.
+Now the bridge is gone and the pool is black, and no man knows my name,
+But the moon looks back on the water, and something waits the same.
+
+*The Watcher in the Water*
