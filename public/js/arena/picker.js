@@ -390,6 +390,18 @@ export function wireSearchBoxes() {
           renderOptions(side, list, onlyTheOpponent ? opponent : null);
         }, 0);
       }
+      // Add keyboard navigation for typing
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+        const char = e.key.toLowerCase();
+        const currentIndex = activeIdx[side] === -1 ? 0 : activeIdx[side];
+        for (let i = currentIndex + 1; i < list.length; i++) {
+          if (list[i].name.toLowerCase().startsWith(char)) {
+            e.preventDefault();
+            setActive(side, i);
+            break;
+          }
+        }
+      }
     });
     $(`clear-${side}`).addEventListener("click", () => clearSideViaButton(side));
     input.addEventListener("blur", () => {
