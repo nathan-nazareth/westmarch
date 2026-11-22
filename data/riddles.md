@@ -1691,3 +1691,14 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+A grandson of Fëanor, greatest of the Mírdain,
+He wrought the Three, last and fairest of their kind.
+Annatar came with fair words and a hidden chain,
+And his craft was bent to a master's design.
+The One was set on a finger in the dark,
+Eregion fell, and his name went with the mark.
+
+*Celebrimbor*
