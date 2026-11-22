@@ -9,7 +9,9 @@ export const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const disp = (a) => /\p{Lu}/u.test(a); // display aliases contain a capital; lowercase ones are search helpers
 export const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
-export const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+// Pre-compiled regex for accent removal (faster in hot paths)
+const ACCENTS = /[\u0300-\u036f]/g;
+export const normalize = (s) => s.normalize("NFD").replace(ACCENTS, "").toLowerCase().trim();
 export const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
 
 // Debounce helper - batches rapid calls into a single execution

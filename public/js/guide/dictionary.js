@@ -37,6 +37,40 @@ function debounce(fn, ms) {
   };
 }
 
+// Debounce helper: only call fn after waiting `delay` ms since last invocation.
+function debounce(fn, delay) {
+  let timer = null;
+  return (...args) => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => { timer = null; fn(...args); }, delay);
+  };
+}
+
+let cachedSorted = null;
+let lastWordCount = 0;
+
+// Get sorted dictionary entries, caching the result.
+function getSortedEntries(bookWords) {
+  const localWords = dictLocal();
+  const wordCount = bookWords.length + localWords.length;
+
+  // Only re-sort if the word count changed
+  if (cachedSorted && wordCount === lastWordCount) {
+    return cachedSorted;
+  }
+
+  const merged = localWords.length ? [...bookWords, ...localWords] : bookWords;
+  cachedSorted = merged.sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+  lastWordCount = wordCount;
+  return cachedSorted;
+}
+
+// Invalidate cache when dictionary changes (new word added)
+function invalidateDictCache() {
+  cachedSorted = null;
+  lastWordCount = 0;
+}
+
 export async function renderDictionary(presetQuery = "") {
   setTitle("Dictionary of Middle-earth");
   content().innerHTML = `<p class="center quiet">Opening the dictionary…</p>`;
@@ -155,6 +189,10 @@ export async function renderDictionary(presetQuery = "") {
     sortedEntries = [...bookWords.map(normalizeEntry), ...dictLocal().map(normalizeEntry)]
       .sort((a, b) => a._normWord.localeCompare(b._normWord, "en", { sensitivity: "base" }));
   }
+
+||||||| c6c48c4
+  const all = () => [...bookWords, ...dictLocal()]
+    .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
 
   setTitle("Dictionary of Middle-earth");
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");
@@ -420,6 +458,9 @@ export async function renderDictionary(presetQuery = "") {
       // Filter using pre-computed normalized values
       entries = sortedEntries.filter((d) => d._normWord.includes(q) || d._normGloss.includes(q) || d._normOrigin.includes(q));
     }
+||||||| c6c48c4
+    const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
+    const entries = getSortedEntries(bookWords).filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
     countEl.textContent = q
       ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for "${filterInput.value.trim()}"`
       : `${entries.length} words in the book`;
@@ -641,6 +682,12 @@ export async function renderDictionary(presetQuery = "") {
   // Debounced paint for input
   const debouncedPaint = debounce(() => { paint(); syncClear(); }, 80);
   filterInput.addEventListener("input", debouncedPaint);
+||||||| c6c48c4
+  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+
+  // Debounce paint to ~150ms - prevents jank on fast typing
+  const debouncedPaint = debounce(() => { paint(); syncClear(); }, 150);
+  filterInput.addEventListener("input", debouncedPaint);
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     paint();
@@ -735,6 +782,11 @@ export async function renderDictionary(presetQuery = "") {
     if (getNormalizedDict().some((d) => d.normWord === dictNorm(word))) {
       note.textContent = `"${word}" is already in the dictionary.`;
       f.reset();
+||||||| c6c48c4
+    if (all().some((d) => dictNorm(d.word) === dictNorm(word))) {
+      note.textContent = `“${word}” is already in the dictionary.`;
+    if (getSortedEntries(bookWords).some((d) => dictNorm(d.word) === dictNorm(word))) {
+      note.textContent = `"${word}" is already in the dictionary.`;
       return;
     }
     note.textContent = "Writing…";
@@ -766,6 +818,10 @@ export async function renderDictionary(presetQuery = "") {
         cachedWords.push(body);
         invalidateSortedWords();
         note.textContent = `"${word}" is inked into the book's dictionary.`;
+||||||| c6c48c4
+        note.textContent = `“${word}” is inked into the book's dictionary.`;
+        invalidateDictCache();
+        note.textContent = `"${word}" is inked into the book's dictionary.`;
         f.reset();
         invalidateDictCache();
       } else {
@@ -787,6 +843,10 @@ export async function renderDictionary(presetQuery = "") {
 ||||||| 8f85c97
       note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
       note.textContent = `The library is locked tonight — "${word}" is kept in this browser's copy of the book.`;
+||||||| c6c48c4
+      note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
+      invalidateDictCache();
+      note.textContent = `The library is locked tonight — "${word}" is kept in this browser's copy of the book.`;
       f.reset();
       invalidateDictCache();
     }
@@ -799,6 +859,9 @@ export async function renderDictionary(presetQuery = "") {
     toggleClear();
     syncClear();
 ||||||| c80437b
+    toggleClear();
+    syncClear();
+||||||| c6c48c4
     toggleClear();
     syncClear();
 ||||||| c6c48c4
