@@ -118,6 +118,11 @@ export async function renderGlossary(presetQuery = "") {
           <label for="gloss-filter" class="visually-hidden">Filter glossary</label>
           <input id="gloss-filter" type="search" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" aria-label="Filter glossary" />
           <button type="button" class="clear-search" id="gloss-clear" aria-label="Clear search" title="Clear search">✕</button>
+||||||| c6c48c4
+          <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+          <button type="button" class="clear-search" id="gloss-clear" aria-label="Clear search" title="Clear search">✕</button>
+          <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+          <button type="button" class="clear-search" id="gloss-clear" aria-label="Clear search" title="Clear search" hidden>✕</button>
         </div>
 ||||||| f1929f6
         <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
@@ -150,6 +155,7 @@ export async function renderGlossary(presetQuery = "") {
   const syncClearBtn = () => { clearBtn.hidden = !filterInput.value.trim(); };
 
   function syncClear() {
+    clearBtn.hidden = !filterInput.value.trim();
     box.classList.toggle("has-text", !!filterInput.value);
   }
 
