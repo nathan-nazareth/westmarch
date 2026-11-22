@@ -38,12 +38,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "The Grey broke the Bridge of Khazad-dûm and threw the Balrog down in its ruin on Zirakzigil, and died of the winning.",
     src: "l", kind: "winner",
   },
-  "gandalf|witch-king-of-angmar": {
-    winner: "gandalf",
-    how: "At the broken gate of Minas Tirith Gandalf drove the Captain back and the horns of Rohan came.",
-    src: "l", kind: "winner",
-  },
-  // 👑 The Lord of the Nazgûl 👑
+// 👑 The Lord of the Nazgûl 👑
   "eowyn|witch-king-of-angmar": {
     winner: "eowyn",
     how: "Éowyn drew the last stroke, with Merry's barrow-blade already breaking the spell that knit the Captain's unseen sinews to his will.",
