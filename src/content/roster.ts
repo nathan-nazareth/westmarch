@@ -297,7 +297,7 @@ const DRAGONS: Row[] = [
 const BEASTS: Row[] = [
   ["Shelob", "Her Ladyship,Last Child of Ungoliant", "Spider", "Cirith Ungol", 90, 40, 88, 70, 90, 7000, "Great spider above Mordor; unsheathed by the Phial and by Sting."],
   ["Watcher in the Water", "the Kraken of Moria", "Creature", "Moria", 88, 20, 85, 60, 82, 6000, "Pale tentacles in a black lake; took Óin and shut the doors of Durin."],
-  ["Carcharoth", "the Red Maw", "Wolf", "Angband", 97, 35, 92, 97, 87, 300, "Greatest of wolves; the Silmaril burned him from within."],
+  ["Carcharoth", "the Red Maw", "Wolf", "Angband", 97, 35, 92, 97, 87, 300, "Greatest of wolves; bit off Beren's hand at the Gate of Angband with the Silmaril in it; the Silmaril burned him from within; slain by Huan in the forest of Esgalduin."],
   ["Draugluin", "", "Wolf", "Angband", 85, 35, 82, 84, 78, 500, "First and lord of the werewolves; fell to Huan."],
   ["Huan", "the Hound of Valinor", "Hound", "Valinor", 93, 70, 80, 97, 89, 2500, "Wolf-hound of the Blessed Realm; held Sauron by the throat in wolf-form until he yielded Tol-in-Gaurhoth; slew Carcharoth and Draugluin; died of the venom from his fated duel."],
   ["Gwaihir", "the Windlord", "Eagle", "Misty Mountains", 70, 65, 55, 94, 84, 6000, "Plucked Gandalf off Orthanc, and later off the Mountain's top."],
