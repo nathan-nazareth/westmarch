@@ -1,0 +1,16 @@
+// ─── Maintenance packs — the scheduled T3 Code passes ──────────────────────
+// Three packs, three files, three agents. Each scheduled maintenance pass
+// (docs/maintenance/) owns exactly one of these files, so the passes can run
+// at the same time in the same repository without ever colliding.
+//
+// The maintenance packs are merged LAST, so their keyed entries (characters,
+// places, canon duel notes) override the shipped ones. That is deliberate —
+// maintenance is the newest word — but it means a maintenance entry replaces
+// the shipped entry whole. Always copy the current text before you edit it.
+import type { Pack } from "../types.js";
+
+import { pack as m01 } from "./maint-01.js";
+import { pack as m02 } from "./maint-02.js";
+import { pack as m03 } from "./maint-03.js";
+
+export const MAINT_PACKS: Pack[] = [m01, m02, m03];
