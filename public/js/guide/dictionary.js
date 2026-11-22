@@ -137,6 +137,12 @@ export async function renderDictionary(presetQuery = "") {
         <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
         <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search" hidden>✕</button>
       </div>
+||||||| f1929f6
+      <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+      <div class="dict-filter-wrap">
+        <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
       <p id="dict-count" class="quiet"></p>
       <div id="dict-list"></div>
       <details class="dict-add">
@@ -212,6 +218,11 @@ export async function renderDictionary(presetQuery = "") {
     paint();
   });
   filterInput.addEventListener("input", () => { syncClearButton(); paint(); });
+
+  const clearBtn = $("dict-clear");
+  function syncClearBtn() {
+    clearBtn.hidden = !filterInput.value;
+  }
 
   function paint() {
     const q = dictNorm(filterInput.value.trim());
@@ -348,6 +359,16 @@ export async function renderDictionary(presetQuery = "") {
     paint();
     filterInput.focus();
   });
+||||||| f1929f6
+  filterInput.addEventListener("input", paint);
+  filterInput.addEventListener("input", () => { paint(); syncClearBtn(); });
+  clearBtn.addEventListener("click", () => {
+    filterInput.value = "";
+    paint();
+    syncClearBtn();
+    filterInput.focus();
+  });
+  syncClearBtn();
 
   $("dict-form").addEventListener("submit", async (e) => {
     e.preventDefault();
