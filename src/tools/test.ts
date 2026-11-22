@@ -19,6 +19,8 @@ import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
 import { readSlug } from "../api/router.js";
 ||||||| 883dc17
 import { createRouter } from "../api/router.js";
+||||||| 8f85c97
+import { isSlug, slugParam } from "../api/router.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -1079,6 +1081,42 @@ ok(readSlug("unknown", "No such warrior.").error === undefined, "slug: a real sl
   ok((await call("/api/guide/dictionary", { word: "valid", gloss: "x".repeat(401) }, "POST")).status === 400,
     "input: an over-long meaning is refused");
   mem.close();
+}
+
+||||||| 8f85c97
+// 13. Route parameters — a path segment is attacker-controlled
+//
+// `decodeURIComponent("%")` throws, and before the guard that throw escaped
+// the router: every slug route answered 500 for a malformed URL. A slug in
+// this database is lowercase ASCII, digits and hyphens, bounded in length;
+// anything else names nothing and gets the route's own 404.
+ok(slugParam("gandalf") === "gandalf", "route: a plain slug decodes");
+ok(slugParam("morgoth-diminished") === "morgoth-diminished", "route: a hyphenated slug decodes");
+ok(slugParam("%67andalf") === "gandalf", "route: percent-encoded letters decode");
+ok(slugParam("galadriel%20") === null, "route: a trailing space is not a slug");
+ok(slugParam("%") === null, "route: a lone percent sign is refused, not thrown");
+ok(slugParam("%E0%A4%A") === null, "route: truncated UTF-8 is refused, not thrown");
+ok(slugParam("%FF") === null, "route: invalid UTF-8 is refused, not thrown");
+ok(slugParam("..%2F..%2Fpackage.json") === null, "route: encoded traversal is refused");
+ok(slugParam("gandalf%00") === null, "route: a NUL byte is refused");
+ok(slugParam("Gandalf") === null, "route: uppercase is not a slug");
+ok(slugParam("") === null, "route: an empty segment is refused");
+ok(slugParam("a".repeat(80)) === "a".repeat(80), "route: an 80-char slug is allowed");
+ok(slugParam("a".repeat(81)) === null, "route: an 81-char slug is refused");
+ok(isSlug("gandalf") && !isSlug({}) && !isSlug(1) && !isSlug(null) && !isSlug("Gandalf"),
+  "route: only a well-formed string is a slug");
+
+// A guard that rejects a genuine page is worse than the 500 it replaced:
+// every slug the book actually serves must pass it.
+{
+  const rows = [
+    ...db.query("SELECT slug FROM characters").all() as { slug: string }[],
+    ...db.query("SELECT slug FROM places").all() as { slug: string }[],
+    ...db.query("SELECT slug FROM articles").all() as { slug: string }[],
+  ];
+  const rejected = rows.filter((r) => slugParam(encodeURIComponent(r.slug)) !== r.slug);
+  ok(rows.length > 0 && rejected.length === 0,
+    `route: every real slug passes the guard (${rows.length} checked, ${rejected.length} rejected)`);
 }
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
