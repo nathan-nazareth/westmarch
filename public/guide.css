@@ -82,6 +82,24 @@ body {
   border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); outline: none;
 }
 .guide-search input:focus { border-color: var(--rubric-soft); background: #fffcf2; }
+
+/* ── Clear-search button (shared by guide filters) ──
+   Sits inside any .searchbox input, tucked to the right. Hidden when the
+   field is empty so it never crowds an untouched search. */
+.searchbox { position: relative; }
+.searchbox .clear-btn {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 26px; height: 26px; padding: 0;
+  font: inherit; font-size: .78rem; line-height: 1;
+  color: var(--ink-faint); background: transparent;
+  border: 1px solid var(--paper-edge); border-radius: var(--radius-pill);
+  cursor: pointer; opacity: .7;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .15s, color .15s, border-color .15s;
+}
+.searchbox .clear-btn:hover { opacity: 1; color: var(--rubric); border-color: var(--rubric-soft); }
+.searchbox .clear-btn:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.searchbox .clear-btn[hidden] { display: none; }
 #search-drop {
   position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40;
   background: #fbf5e4; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);

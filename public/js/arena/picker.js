@@ -130,6 +130,11 @@ export function wireSearchBoxes() {
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
+    const clearBtn = $(`clear-${side}`);
+
+    function toggleClear() { clearBtn.hidden = !input.value.trim(); }
+    toggleClear();
+    clearBtn.addEventListener("click", () => { input.value = ""; toggleClear(); closeDrop(side); clearSide(side); input.focus(); });
 
     input.addEventListener("input", () => {
       const q = input.value.trim();

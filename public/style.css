@@ -68,6 +68,22 @@ h1 {
 .searchbox input:focus { border-color: var(--gold); }
 .searchbox input::placeholder { color: #5d5344; }
 
+/* ── Clear-search button (shared by every .searchbox) ──
+   Tucked inside the input's right edge. Hidden when the field is empty so
+   it never crowds an untouched search. */
+.searchbox .clear-btn {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 26px; height: 26px; padding: 0;
+  font: inherit; font-size: .78rem; line-height: 1;
+  color: var(--quiet); background: transparent;
+  border: 1px solid var(--panel-edge); border-radius: var(--radius-pill);
+  cursor: pointer; opacity: .7;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .15s, color .15s, border-color .15s;
+}
+.searchbox .clear-btn:hover { opacity: 1; color: var(--gold-bright); border-color: var(--gold); }
+.searchbox .clear-btn[hidden] { display: none; }
+
 .dropdown {
   position: absolute; top: calc(100% + 4px); left: 0; right: 0;
   background: #1d1813;
@@ -492,7 +508,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
   }
   .searchbox input { 
     font-size: 16px; /* prevent iOS zoom */ 
-    padding: 12px 12px; 
+    padding: 12px 38px 12px 12px; 
   }
   .card { padding: 12px; }
   .portrait { max-width: 100%; }

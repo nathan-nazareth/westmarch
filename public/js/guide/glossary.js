@@ -52,7 +52,10 @@ export async function renderGlossary(presetQuery = "") {
       <p class="desc intro">The whole of the book in one index — the people and their other names, the lands and their older names, the words the books invented, and the articles. Filter by kind, or type to narrow it down.</p>
 
       <div class="gloss-controls">
-        <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <div class="searchbox">
+          <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+          <button id="gloss-clear" type="button" class="clear-btn" aria-label="Clear search" title="Clear search">✕</button>
+        </div>
         <div class="gloss-kinds" role="group" aria-label="Filter by kind">
           ${GLOSS_KINDS.map((k, i) => `<button type="button" class="gloss-kind${i === 0 ? " on" : ""}" data-kind="${k.key}">${k.label} <span class="n">${counts[k.key]}</span></button>`).join("")}
         </div>
@@ -112,7 +115,11 @@ export async function renderGlossary(presetQuery = "") {
     listEl.innerHTML = html || `<p class="quiet">Nothing under that name. <a href="/guide/request">Ask the book-keepers for it.</a></p>`;
   }
 
-  filterInput.addEventListener("input", paint);
+  const clearBtn = $("gloss-clear");
+  function toggleClear() { clearBtn.hidden = !filterInput.value.trim(); }
+  filterInput.addEventListener("input", () => { paint(); toggleClear(); });
+  clearBtn.addEventListener("click", () => { filterInput.value = ""; toggleClear(); filterInput.focus(); paint(); });
+
   for (const btn of document.querySelectorAll(".gloss-kind")) {
     btn.addEventListener("click", () => {
       kind = btn.dataset.kind;
