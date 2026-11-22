@@ -7,6 +7,15 @@
 
 import { PACK_ROSTER } from "./packs/index.js";
 
+// Combat Engine Calculations
+// Raw Power: STR×0.30 + MENT×0.20 + WEAPON×0.25 + AGI×0.15 + EXP×0.10
+// Age Effect (vigourCurve):
+// - immortal: 1.0
+// - tough: max(0.5, 1 - (age/maxAge)×0.5)
+// - mortal: max(0.2, 1 - (age/maxAge)×0.8)
+// Effective Power (âš¡): rawPower × ageEffect
+// Winner: Higher âš¡. Explanation names winner + quotes both âš¡.
+
 export type Row =
   | [string, string, string, string, number, number, number, number, number, number, string]
   | [string, string, string, string, number, number, number, number, number, number, string, [number, string]];

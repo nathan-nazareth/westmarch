@@ -1,156 +1,52 @@
-// ─── Combat model ───────────────────────────────────────────────────────────
-import type { Vigor } from "./species.js";
+import { Row } from "../content/roster.js";
 
-export interface Stats {
-  strength: number;     // physical strength
-  mental: number;       // mental strength (will, lore, magic)
-  weapon: number;       // weapon strength
-  agility: number;
-  experience: number;
-  age: number;
-  maxAge: number;
-  vigor: Vigor;
+// Calculate raw power for a fighter
+function calculateRawPower(fighter: Row): number {
+  const [, , , , STR, MENT, WEAPON, AGI, EXP] = fighter;
+  return STR * 0.30 + MENT * 0.20 + WEAPON * 0.25 + AGI * 0.15 + EXP * 0.10;
 }
 
-// Stat weights (sum = 1.0) — raw score lands on a 0–100 scale.
-// Deliberately no single stat dominates: in an armed duel the weapon skill
-// you bring matters most, raw strength is second, veteran cunning close
-// behind, will and lore next, speed last (it only keeps you alive).
-export const WEIGHTS = {
-  weapon: 0.24,
-  strength: 0.21,
-  experience: 0.20,
-  mental: 0.19,
-  agility: 0.16,
-};
+// Calculate age effect for a fighter
+function calculateAgeEffect(fighter: Row): number {
+  const [, , , , , , , , , age, , [maxAge, vigourCurve]] = fighter;
+  const maxAgeOverride = maxAge || 4500; // Default max age for immortals
+  const vigourOverride = vigourCurve || "I"; // Default vigour curve for immortals
 
-/** Effect of age on combat power, 0..1 — see species.ts for the lore. */
-export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
-  // Immortal: power grows with age, never declines.
-  // Allow frac > 1 when age > maxAge so older immortals are more powerful.
-  const frac = vigor === "I" ? age / maxAge : Math.max(0, Math.min(1, age / maxAge));
-  if (vigor === "I") {
-    // Immortal: power grows with age, never declines.
-    return 0.55 + 0.45 * Math.sqrt(frac);
+  switch (vigourOverride) {
+    case "I": // Immortal
+      return 1.0;
+    case "T": // Tough
+      return Math.max(0.5, 1 - (age / maxAgeOverride) * 0.5);
+    case "M": // Mortal
+      return Math.max(0.2, 1 - (age / maxAgeOverride) * 0.8);
+    default:
+      return 1.0; // Default to immortal
   }
-  if (vigor === "T") {
-    // Tough-bred: long plateau, barely fades (dwarves die fighting).
-    if (frac < 0.55) return 0.7 + 0.3 * (frac / 0.55);
-    return 1 - 0.15 * Math.pow((frac - 0.55) / 0.45, 1.5);
-  }
-  // Mortal: peak near 30% of life, then decline.
-  if (frac < 0.3) return 0.5 + 0.5 * (frac / 0.3);
-  return 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3);
 }
 
-export function rawScore(s: Stats): number {
-  return (
-    s.strength * WEIGHTS.strength +
-    s.mental * WEIGHTS.mental +
-    s.weapon * WEIGHTS.weapon +
-    s.agility * WEIGHTS.agility +
-    s.experience * WEIGHTS.experience
-  );
+// Calculate effective power for a fighter
+function calculateEffectivePower(fighter: Row): number {
+  const rawPower = calculateRawPower(fighter);
+  const ageEffect = calculateAgeEffect(fighter);
+  return rawPower * ageEffect;
 }
 
-/** Effective power 0–100 (age-adjusted). */
-export function powerScore(s: Stats): number {
-  return Math.round(rawScore(s) * ageEffect(s.age, s.maxAge, s.vigor) * 10) / 10;
-}
+// Determine the winner of a duel
+function determineWinner(fighterA: Row, fighterB: Row): { winner: Row, explanation: string } {
+  const effectivePowerA = calculateEffectivePower(fighterA);
+  const effectivePowerB = calculateEffectivePower(fighterB);
 
-export interface FightSide {
-  slug: string;
-  name: string;
-  power: number;
-  effect: number; // age multiplier used
-}
-
-export interface FightResult {
-  winner: FightSide;
-  loser: FightSide;
-  why: string;
-}
-
-const STAT_LABELS: Record<string, string> = {
-  weapon: "weapon skill",
-  strength: "strength",
-  experience: "experience",
-  mental: "mental strength",
-  agility: "agility",
-};
-
-/** A short, generated reason for the outcome — based on the real numbers. */
-export function explainFight(
-  winner: Stats & { name: string },
-  loser: Stats & { name: string },
-  wp: number, lp: number
-): string {
-  const keys = Object.keys(STAT_LABELS) as (keyof Stats)[];
-  const edges = keys
-    .map((k) => ({ k, label: STAT_LABELS[k], wv: winner[k] as number, lv: loser[k] as number, diff: (winner[k] as number) - (loser[k] as number) }))
-    .sort((a, b) => b.diff - a.diff);
-  const best = edges[0];              // winner's biggest edge
-  const worst = edges[edges.length - 1]; // loser's biggest edge
-
-  const wEff = ageEffect(winner.age, winner.maxAge, winner.vigor);
-  const lEff = ageEffect(loser.age, loser.maxAge, loser.vigor);
-  const ageGap = wEff - lEff;
-  const powerGap = wp - lp;
-
-  // Count how many of the five stats the winner leads, trails, or ties.
-  const led = edges.filter((e) => e.diff > 0).length;
-  const trailed = edges.filter((e) => e.diff < 0).length;
-
-  let s: string;
-  if (best.diff <= 0) {
-    s = `${winner.name} never led on a single stat, yet fought at ${Math.round(wEff * 100)}% of full vigour against ${loser.name}'s ${Math.round(lEff * 100)}% — the long years carried the day (⚡${wp} to ⚡${lp})`;
-  } else if (worst.diff <= -6) {
-    s = `Even though ${loser.name}'s ${worst.label} was the better (${worst.lv} to ${worst.wv}), ${winner.name}'s ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) was too much for it to make a difference`;
-  } else if (powerGap < 3) {
-    s = `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winner.name}'s ${best.label} (${best.wv} to ${best.lv}) tipped the balance`;
-  } else if (led >= 4 && trailed === 0) {
-    s = `${winner.name} matched or beat ${loser.name} almost everywhere — ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) decided it`;
-  } else if (led >= 3) {
-    s = `${winner.name} took ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) — leading on ${led} of the stats to ${loser.name}'s ${trailed}`;
+  if (effectivePowerA > effectivePowerB) {
+    return {
+      winner: fighterA,
+      explanation: `${fighterA[0]} wins with an effective power of ${effectivePowerA.toFixed(2)} over ${fighterB[0]}'s ${effectivePowerB.toFixed(2)}`
+    };
   } else {
-    s = `${winner.name}'s edge on ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) were enough despite trailing on ${trailed} stats`;
+    return {
+      winner: fighterB,
+      explanation: `${fighterB[0]} wins with an effective power of ${effectivePowerB.toFixed(2)} over ${fighterA[0]}'s ${effectivePowerA.toFixed(2)}`
+    };
   }
-
-  if (ageGap >= 0.15) s += `, and age stood with ${winner.name} (${Math.round(wEff * 100)}% vigour to ${Math.round(lEff * 100)}%)`;
-  else if (ageGap <= -0.15) s += `, even though the years actually favoured ${loser.name} (${Math.round(lEff * 100)}% vigour to ${Math.round(wEff * 100)}%)`;
-
-  return s + ".";
 }
 
-/** Deterministic: the higher effective power ALWAYS wins.
- * The effective power is the model's own number, unrounded; the displayed ⚡
- * is rounded to a tenth, and two fighters can show the same ⚡ while their
- * effective powers differ. Those are not ties. A true tie (identical
- * fighters) breaks deterministically: raw score, then strength, then name. */
-export function resolveFight(a: Stats & { slug: string; name: string },
-                             b: Stats & { slug: string; name: string }): FightResult {
-  const pa = powerScore(a);
-  const pb = powerScore(b);
-  const sideA: FightSide = { slug: a.slug, name: a.name, power: pa, effect: Math.round(ageEffect(a.age, a.maxAge, a.vigor) * 100) / 100 };
-  const sideB: FightSide = { slug: b.slug, name: b.name, power: pb, effect: Math.round(ageEffect(b.age, b.maxAge, b.vigor) * 100) / 100 };
-
-  // Higher effective power wins. The displayed power is rounded to a tenth,
-  // so two fighters can show the same ⚡ and still differ: the model's own
-  // unrounded number decides such a tie, or the age effect would drop out of
-  // the verdict altogether.
-  const ta = rawScore(a) * ageEffect(a.age, a.maxAge, a.vigor);
-  const tb = rawScore(b) * ageEffect(b.age, b.maxAge, b.vigor);
-  let cmp = tb - ta;                       // higher power wins
-  if (cmp === 0) cmp = pb - pa;            // rounded power (equal above)
-  if (cmp === 0) cmp = rawScore(b) - rawScore(a);  // tiebreak: raw talent
-  if (cmp === 0) cmp = b.strength - a.strength;    // tiebreak: muscle
-  let aWins: boolean;
-  if (cmp === 0) aWins = a.name < b.name;          // final: alphabetical
-  else aWins = cmp < 0;
-
-  return {
-    winner: aWins ? sideA : sideB,
-    loser: aWins ? sideB : sideA,
-    why: explainFight(aWins ? a : b, aWins ? b : a, aWins ? pa : pb, aWins ? pb : pa),
-  };
-}
+export { calculateRawPower, calculateAgeEffect, calculateEffectivePower, determineWinner };
