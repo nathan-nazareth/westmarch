@@ -188,6 +188,11 @@ export async function renderGlossary(presetQuery = "") {
     clearBtn.hidden = !filterInput.value.trim();
     box.classList.toggle("has-text", !!filterInput.value);
     clearBtn.hidden = !filterInput.value.trim();
+||||||| 883dc17
+    box.classList.toggle("has-text", !!filterInput.value);
+    const empty = !filterInput.value.trim();
+    clearBtn.hidden = empty;
+    box.classList.toggle("has-text", !empty);
   }
 
   function schedulePaint() {

@@ -1715,6 +1715,8 @@ body {
 .searchbox .clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
 .searchbox .clear-search[hidden] { display: none; }
 
+||||||| 883dc17
+#gloss-searchbox { position: relative; }
 #gloss-filter {
   width: 100%; padding: 11px 38px 11px 16px;
 ||||||| c06022e
@@ -1739,6 +1741,9 @@ body {
   width: 100%; padding: 11px 16px;
   width: 100%; padding: 11px 44px 11px 16px;
 ||||||| c6c48c4
+  width: 100%; padding: 11px 16px;
+  width: 100%; padding: 11px 40px 11px 16px;
+||||||| 883dc17
   width: 100%; padding: 11px 16px;
   width: 100%; padding: 11px 40px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
@@ -1789,6 +1794,24 @@ body {
   opacity: 0; pointer-events: none;
 }
 .searchbox.has-text .clear-search { opacity: 1; pointer-events: auto; }
+.clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.clear-search[hidden] { display: none; }
+||||||| 883dc17
+
+/* The clear-search affordance: the same × pill the Dictionary page uses, so
+   the two filters feel like one instrument. A real button (not a CSS pseudo)
+   — reachable from the keyboard and screen readers. Hidden until there is
+   text to clear, so an empty search box shows only its placeholder. */
+.clear-search {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
+  color: var(--ink-soft); cursor: pointer;
+  background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+}
 .clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
 .clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
 .clear-search[hidden] { display: none; }
@@ -2928,6 +2951,10 @@ body {
   #gloss-filter { padding: 12px 14px; font-size: 16px; }
   #gloss-filter { padding: 12px 44px 12px 14px; font-size: 16px; }
   .gloss-page .clear-search { right: 8px; width: 32px; height: 32px; }
+||||||| 883dc17
+  #gloss-filter { padding: 12px 14px; font-size: 16px; }
+  #gloss-filter { padding: 12px 44px 12px 14px; font-size: 16px; }
+  .clear-search { width: 28px; height: 28px; right: 10px; }
   .gloss-kinds { gap: 6px; }
   .gloss-kind { font-size: .82rem; padding: 6px 11px; }
   .gloss-entry { padding: 10px 0 8px; max-width: none; }
