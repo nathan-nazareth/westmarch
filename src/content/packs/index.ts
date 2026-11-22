@@ -1,4 +1,11 @@
 // ─── Night-shift packs — the merge point ──────────────────────────────────
+// Ten sessions fill in one file each (session-01.ts … session-10.ts); this
+// module merges them into the collections the rest of the app reads. Because
+// every session owns a private file, ten parallel agents never collide.
+//
+// The merge is deliberately shallow and additive: later packs override
+// earlier ones for keyed collections, so a session may deepen an existing
+// character (characters) as well as add new ones.
 import type { Pack } from "./types.js";
 
 import { pack as s01 } from "./session-01.js";
@@ -27,19 +34,12 @@ import { pack as s24 } from "./session-24.js";
 import { pack as s25 } from "./session-25.js";
 import { pack as s26 } from "./session-26.js";
 import { pack as s27 } from "./session-27.js";
-import { pack as m01 } from "./maintenance/maint-01.js";
+import { pack as s28 } from "./session-28.js";
 import { pack as m05 } from "./maintenance/maint-05.js";
 import { pack as m06 } from "./maintenance/maint-06.js";
 import { pack as m13 } from "./maintenance/maint-13.js";
 import { pack as m14 } from "./maintenance/maint-14.js";
-import { pack as m16 } from "./maintenance/maint-16.ts";
-import { pack as m17 } from "./maintenance/maint-17.ts";
-import { pack as m24 } from "./maintenance/maint-24.js";
-import { pack as m25 } from "./maintenance/maint-25.js";
-import { pack as m26 } from "./maintenance/maint-26.js";
-import { pack as m27 } from "./maintenance/maint-27.js";
-import { pack as m28 } from "./maintenance/maint-28.js";
-export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, m01, m05, m06, m13, m14, m17, m24, m25, m26, m27, m28];
+export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, m05, m06, m13, m14];
 
 const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>
   PACKS.flatMap((p) => pick(p) ?? []);
@@ -49,6 +49,12 @@ const keyed = <K extends string, V>(pick: (p: Pack) => Record<K, V> | undefined)
 
 export const PACK_ROSTER = list((p) => p.roster);
 export const PACK_PLACES = list((p) => p.places);
+// Contents-page regions are a LIST of places under a heading, so two packs
+// that file places under the same heading must ADD to that heading, not
+// replace it. The keyed merge used elsewhere would let the later pack's
+// list win outright and silently drop every place the earlier pack had
+// filed there — "Mordor" was claimed by two packs, and only the last
+// pack's list survived. Regions therefore merge as a union.
 export const PACK_PLACE_REGIONS: Record<string, string[]> = (() => {
   const out: Record<string, string[]> = {};
   for (const p of PACKS) {
@@ -70,6 +76,7 @@ export const PACK_GROUPS = list((p) => p.groups);
 export const PACK_CANON_DUELS = keyed((p) => p.canonDuels);
 export const PACK_LORE_CHECKS = list((p) => p.loreChecks);
 
+/** How much each pack has actually contributed — for the night-shift board. */
 export const PACK_SIZES = PACKS.map((p) => ({
   id: p.id,
   title: p.title,
