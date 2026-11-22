@@ -34,6 +34,9 @@
     "deploy:prod": "bun scripts/production-deploy.ts",
     "riddle": "bun src/tools/riddle.ts"
   },
+  "cron": {
+    "combat-verify": "*/15 * * * * bun scripts/verify-combat.ts"
+  },
   "engines": {
     "node": "24.x"
   },
