@@ -709,6 +709,9 @@ details.block { margin-top: var(--space-3); background: var(--panel); border: 1p
 ||||||| 8f85c97
 .guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
 .guide-link:hover { color: var(--gold-bright); }
+||||||| 883dc17
+.guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
+.guide-link:hover { color: var(--gold-bright); }
 details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
 ||||||| c80437b
 .guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
@@ -1141,6 +1144,10 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .stat-bar { height: 6px; }
   .stat-label { font-size: .65rem; }
   .stat-value { font-size: .7rem; }
+||||||| 883dc17
+  .stat-bar { height: 6px; }
+  .stat-label { font-size: .65rem; }
+  .stat-value { font-size: .7rem; }
 
   .vs { 
     order: 3; 
@@ -1169,6 +1176,12 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     padding-top: 0;
   }
 ||||||| c6c48c4
+  .duel-btn { 
+    width: 100%; 
+    padding: 14px; 
+    font-size: 1rem; 
+  }
+||||||| 883dc17
   .duel-btn { 
     width: 100%; 
     padding: 14px; 
@@ -1221,6 +1234,8 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     padding: 14px; 
     font-size: 1rem; 
   }
+||||||| 883dc17
+  .result .explanation { font-size: .9rem; line-height: 1.6; }
 
   .verdict { 
     padding: 12px; 
@@ -1286,6 +1301,10 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .tape-num { font-size: .7rem; }
   .tape-name { font-size: .8rem; }
   .tape-score { font-size: .7rem; }
+||||||| 883dc17
+  .tape-num { font-size: .7rem; }
+  .tape-name { font-size: .8rem; }
+  .tape-score { font-size: .7rem; }
 
   .famous { font-size: .7rem; }
   .disclaimer { font-size: .65rem; padding: 0 var(--space-2); }
@@ -1302,6 +1321,8 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .duel-btn { padding: 14px 24px; }
   .fight-btn { padding: 14px 24px; }
 ||||||| c06022e
+  .duel-btn { padding: 14px 24px; }
+||||||| 883dc17
   .duel-btn { padding: 14px 24px; }
 }
 
