@@ -39,6 +39,11 @@ function ensureLevBuffers(n) {
   }
 }
 
+||||||| c6c48c4
+// Pre-allocated arrays for Levenshtein to avoid GC pressure
+const LEV_PREV = new Array(64);
+const LEV_CUR = new Array(64);
+
 function lev(a, b) {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
@@ -146,6 +151,19 @@ function lev(a, b) {
     const tmp = levPrev;
     levPrev = levCur;
     levCur = tmp;
+||||||| c6c48c4
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  // Use pre-allocated arrays (max token length is small)
+  const maxLen = Math.max(m, n) + 1;
+  if (maxLen > LEV_PREV.length) {
+    LEV_PREV.length = maxLen;
+    LEV_CUR.length = maxLen;
   }
   return levPrev[n];
 }
@@ -160,6 +178,50 @@ function getCleanedTokens(tokens) {
     cleanedTokensCache.set(key, cached);
   }
   return cached;
+||||||| c6c48c4
+  return prev[n];
+  for (let i = 0; i <= n; i++) LEV_PREV[i] = i;
+  for (let i = 1; i <= m; i++) {
+    LEV_CUR[0] = i;
+    const ai = a[i - 1];
+    for (let j = 1; j <= n; j++) {
+      const cost = ai === b[j - 1] ? 0 : 1;
+      const del = LEV_PREV[j] + 1;
+      const ins = LEV_CUR[j - 1] + 1;
+      const sub = LEV_PREV[j - 1] + cost;
+      LEV_CUR[j] = del < ins ? (del < sub ? del : sub) : (ins < sub ? ins : sub);
+    }
+    // Swap references instead of copying
+    const tmp = LEV_PREV;
+    LEV_PREV.length = 0;
+    LEV_PREV.push(...LEV_CUR);
+    LEV_CUR.length = 0;
+    LEV_CUR.push(...tmp);
+  }
+  return LEV_PREV[n];
+}
+
+// Cache for cleaned tokens to avoid repeated clean() calls
+const cleanCache = new Map();
+function getClean(t) {
+  let c = cleanCache.get(t);
+  if (c === undefined) {
+    c = clean(t);
+    cleanCache.set(t, c);
+  }
+  return c;
+}
+
+// Pre-computed whole-word token arrays for each character
+const wholeWordCache = new Map();
+function getWholeWords(tokens) {
+  const key = tokens.join("|");
+  let ww = wholeWordCache.get(key);
+  if (!ww) {
+    ww = tokens.map(t => t.split(/[^a-z0-9]+/)).flat();
+    wholeWordCache.set(key, ww);
+  }
+  return ww;
 }
 
 function scoreTokens(tokens, qn) {
@@ -255,8 +317,10 @@ function scoreTokens(tokens, qc, qcLen) {
   // Only compute Levenshtein if we didn't find a strong match and query is long enough
   if (best >= 70 || qc.length < 3) return best;
   
+||||||| c6c48c4
+  const wholeWords = getWholeWords(tokens);
   for (const t of tokens) {
-    const tc = clean(t);
+    const tc = getClean(t);
     if (!tc) continue;
     // Quick length-based filter before expensive Levenshtein
     const maxLen = Math.max(qc.length, tc.length);
@@ -272,7 +336,7 @@ function scoreTokens(tokens, qc, qcLen) {
 ||||||| fe9b581
     if (tc === qc) s = 100;
     else if (tc.startsWith(qc)) s = 85;
-    else if (t.split(/[^a-z0-9]+/).includes(qn)) s = 80;
+    else if (wholeWords.includes(qn)) s = 80;
     else if (tc.includes(qc)) s = 70;
     else if (qc.length >= 3) {
       const sim = 1 - lev(qc, tc) / Math.max(qc.length, tc.length);
@@ -411,4 +475,28 @@ export function clearSearchCache() {
   
   // Return top 8
   return results.slice(0, 8).map((x) => x.c);
+}
+||||||| c6c48c4
+  return store.searchIndex
+    .filter((c) => c.slug !== excludeSlug)
+    .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
+    .slice(0, 8)
+    .map((x) => x.c);
+}
+  
+  // Reuse a single array for results to avoid allocations
+  const results = [];
+  for (const c of store.searchIndex) {
+    if (c.slug === excludeSlug) continue;
+    const score = scoreTokens(c.tokens, qn);
+    if (score > 0) results.push({ c, score });
+  }
+  
+  // In-place sort to avoid extra allocations
+  results.sort((a, b) => b.score - a.score || b.c.power - a.c.power);
+  
+  // Return top 8 directly
+  return results.slice(0, 8).map(x => x.c);
 }

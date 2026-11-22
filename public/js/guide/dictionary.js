@@ -28,6 +28,15 @@ async function fetchDictionary(query = "") {
   return data;
 }
 
+// Debounce helper
+function debounce(fn, ms) {
+  let timer = 0;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+}
+
 export async function renderDictionary(presetQuery = "") {
   setTitle("Dictionary of Middle-earth");
   content().innerHTML = `<p class="center quiet">Opening the dictionary…</p>`;
@@ -126,6 +135,26 @@ export async function renderDictionary(presetQuery = "") {
   const all = () => [...bookWords, ...dictLocal()]
     .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
   const all = getSortedWords;
+||||||| c6c48c4
+  const all = () => [...bookWords, ...dictLocal()]
+    .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+  // Pre-compute normalized values for book words to avoid repeated normalization
+  const normalizeEntry = (d) => ({
+    ...d,
+    _normWord: dictNorm(d.word),
+    _normGloss: dictNorm(d.gloss || ""),
+    _normOrigin: dictNorm(d.origin || ""),
+    _letter: (dictNorm(d.word).replace(/[^a-z]/g, "")[0] || "?").toUpperCase(),
+  });
+
+  // Build the combined sorted list once, then update incrementally
+  let sortedEntries = [...bookWords.map(normalizeEntry), ...dictLocal().map(normalizeEntry)]
+    .sort((a, b) => a._normWord.localeCompare(b._normWord, "en", { sensitivity: "base" }));
+
+  function rebuildSorted() {
+    sortedEntries = [...bookWords.map(normalizeEntry), ...dictLocal().map(normalizeEntry)]
+      .sort((a, b) => a._normWord.localeCompare(b._normWord, "en", { sensitivity: "base" }));
+  }
 
   setTitle("Dictionary of Middle-earth");
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");
@@ -382,6 +411,15 @@ export async function renderDictionary(presetQuery = "") {
 ||||||| c06022e
     const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
     const entries = all().filter((d) => !q || d.normWord.includes(q) || d.normGloss.includes(q) || d.normOrigin.includes(q));
+||||||| c6c48c4
+    const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
+    let entries;
+    if (!q) {
+      entries = sortedEntries;
+    } else {
+      // Filter using pre-computed normalized values
+      entries = sortedEntries.filter((d) => d._normWord.includes(q) || d._normGloss.includes(q) || d._normOrigin.includes(q));
+    }
     countEl.textContent = q
       ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for "${filterInput.value.trim()}"`
       : `${entries.length} words in the book`;
@@ -415,6 +453,18 @@ export async function renderDictionary(presetQuery = "") {
       const origin = d.original.origin ? `<span class="dict-origin">${esc(d.original.origin)}</span>` : "";
       const mine = d.original.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";
       html += `<div class="dict-entry"><div class="dict-word">${esc(d.original.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(d.original.gloss)}</div></div>`;
+||||||| c6c48c4
+      const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
+      if (L !== letter) { letter = L; html += `<h3 class="dict-letter">${L}</h3>`; }
+      const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
+      const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
+      const mine = d.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";
+      html += `<div class="dict-entry"><div class="dict-word">${esc(d.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(d.gloss)}</div></div>`;
+      if (d._letter !== letter) { letter = d._letter; html += `<h3 class="dict-letter">${letter}</h3>`; }
+      const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
+      const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
+      const mine = d.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";
+      html += `<div class="dict-entry"><div class="dict-word">${esc(d.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(d.gloss)}</div></div>`;
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
     syncClearBtn();
@@ -585,6 +635,12 @@ export async function renderDictionary(presetQuery = "") {
 ||||||| f1929f6
   filterInput.addEventListener("input", paint);
   filterInput.addEventListener("input", () => { paint(); syncClearBtn(); });
+||||||| c6c48c4
+  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+
+  // Debounced paint for input
+  const debouncedPaint = debounce(() => { paint(); syncClear(); }, 80);
+  filterInput.addEventListener("input", debouncedPaint);
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     paint();
@@ -662,6 +718,10 @@ export async function renderDictionary(presetQuery = "") {
 ||||||| c80437b
     if (all().some((d) => dictNorm(d.word) === dictNorm(word))) {
     if (allEntries.some((d) => d._normWord === dictNorm(word))) {
+||||||| c6c48c4
+    if (all().some((d) => dictNorm(d.word) === dictNorm(word))) {
+    const normWord = dictNorm(word);
+    if (sortedEntries.some((d) => d._normWord === normWord)) {
       note.textContent = `“${word}” is already in the dictionary.`;
     if (getSorted().some((d) => d._normWord === dictNorm(word))) {
       note.textContent = `“${word}” is already in the dictionary.`;
@@ -730,6 +790,7 @@ export async function renderDictionary(presetQuery = "") {
       f.reset();
       invalidateDictCache();
     }
+    rebuildSorted();
     paint();
 ||||||| c80437b
     toggleClear();
@@ -738,6 +799,9 @@ export async function renderDictionary(presetQuery = "") {
     toggleClear();
     syncClear();
 ||||||| c80437b
+    toggleClear();
+    syncClear();
+||||||| c6c48c4
     toggleClear();
     syncClear();
 ||||||| c6c48c4
