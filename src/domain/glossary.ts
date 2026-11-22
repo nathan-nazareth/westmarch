@@ -13,7 +13,7 @@
 // safe summaries only (guide_desc, place description, article body). The
 // deep endings (guide_deep, place deep) are never indexed, so searching can
 // never spoil a page.
-import { lev } from "./matcher.js";
+import { clampQuery, lev } from "./matcher.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
 import { kindOf } from "./gender.js";
 
@@ -215,7 +215,9 @@ function scoreEntry(e: GlossaryEntry, q: string, qWords: string[]): { score: num
 
 /** Rank the glossary against a reader's query. */
 export function searchGlossary(entries: GlossaryEntry[], rawQuery: string, limit = 12): GlossaryHit[] {
-  const q = glossNorm(rawQuery || "");
+  // The query is cut before it is normalised: /api/guide/search is open to
+  // anyone and every entry below scores the whole query against a name.
+  const q = glossNorm(clampQuery(String(rawQuery ?? "")));
   if (!q) return [];
   const qWords = words(q).filter((w) => w.length >= 2);
   const hits: GlossaryHit[] = [];

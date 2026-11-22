@@ -10,7 +10,7 @@
 
 import { resolveFight, WEIGHTS } from "../domain/combat.js";
 import { normalize } from "../domain/species.js";
-import { scoreMatch } from "../domain/matcher.js";
+import { scoreMatch, clampQuery } from "../domain/matcher.js";
 import { canonNote } from "../content/canon-duels.js";
 import { BOOK_OUTCOMES, bookOutcome, BOOK_OUTCOME_LOOKUP } from "../content/book-outcomes.js";
 import { placeJoin, topNotables } from "../domain/places.js";
@@ -144,7 +144,10 @@ export function createRouter(platform: Platform) {
     }
 
     if (path === "/api/search") {
-      const qn = normalize((req.query.get("q") ?? "").trim());
+      // A query is cut at the door. Scoring a search costs O(length of query),
+      // and anyone may send one: an 8 KB `q` is six seconds of CPU for a single
+      // request. QUERY_MAX is longer than any name in the book (matcher.ts).
+      const qn = normalize(clampQuery((req.query.get("q") ?? "").trim()));
       if (!qn) return json([]);
       const all = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm FROM characters").all();
       const scored = all
@@ -391,7 +394,8 @@ export function createRouter(platform: Platform) {
 
       if (rest.startsWith("search")) {
         // One search over the whole glossary — names, aliases and glosses.
-        const raw = (req.query.get("q") ?? "").trim();
+        // Cut at the door, exactly as /api/search is (see matcher.ts).
+        const raw = clampQuery((req.query.get("q") ?? "").trim());
         if (!raw) return json([]);
         const hits = searchGlossary(glossary(), raw, 14);
         return json(hits.map((h) => ({

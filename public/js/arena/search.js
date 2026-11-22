@@ -2,6 +2,12 @@
 // Exact > prefix > whole word > substring > Levenshtein similarity.
 import { clean, normalize, store } from "./core.js";
 
+// The same cut the server makes (QUERY_MAX in src/domain/matcher.ts): the
+// scorer is O(length of query) per name, so a pasted paragraph would freeze
+// the tab for as long as it takes. 80 is twice the longest name in the book.
+const QUERY_MAX = 80;
+const clampQuery = (q) => (q.length > QUERY_MAX ? q.slice(0, QUERY_MAX) : q);
+
 function lev(a, b) {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
@@ -40,7 +46,7 @@ function scoreTokens(tokens, qn) {
 // excludeSlug drops the warrior already standing on the other side of the
 // duel — a fighter cannot be matched against themselves.
 export function searchRoster(q, excludeSlug) {
-  const qn = normalize(q);
+  const qn = normalize(clampQuery(q ?? ""));
   if (!qn) return [];
   return store.searchIndex
     .filter((c) => c.slug !== excludeSlug)

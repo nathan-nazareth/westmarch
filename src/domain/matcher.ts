@@ -1,4 +1,22 @@
 // ─── Fuzzy search scoring (runtime-agnostic: Bun & Node) ───────────────────
+//
+// Every query that arrives here is a reader's typing, and a reader is not the
+// only one who types: /api/search?q=… is open to anyone, and the cost of
+// scoring a query grows with its length — `lev` is O(len(query) × len(name)),
+// run once per token per fighter. An 8 KB `q` therefore costs ~6 s of CPU for
+// a single request, which on a Worker is an instant 1102 and on the dev server
+// a wedged event loop. A query longer than anything on the page can match is
+// not a search, so it is cut to QUERY_MAX before any work is done.
+//
+// QUERY_MAX is deliberately generous: the longest indexed phrase in the whole
+// book ("Mountain-troll of Gorgoroth" as a place alias) is 43 characters.
+export const QUERY_MAX = 80;
+
+/** Cut a query to the length the scorer is willing to work on. */
+export function clampQuery(q: string): string {
+  return q.length > QUERY_MAX ? q.slice(0, QUERY_MAX) : q;
+}
+
 export function lev(a: string, b: string): number {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
@@ -16,6 +34,7 @@ export function lev(a: string, b: string): number {
 // Exact > prefix > whole word > substring > Levenshtein similarity.
 export function scoreMatch(c: { name_norm: string; aliases_norm: string }, qn: string): number {
   const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
+  qn = clampQuery(qn);
   const qc = clean(qn);
   const tokens = [c.name_norm, ...(c.aliases_norm || "").split(",")]
     .map((t) => t.trim()).filter(Boolean);
