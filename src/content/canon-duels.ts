@@ -57,9 +57,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "glorfindel|durins-bane": {
-    note: "Glorfindel and the Balrog fought upon the peak of Cirith Thoronath in the Falls of Gondolin; both fell into the abyss. The chronicle scores durins-bane the stronger — the Balrog's power exceeds even the mightiest Elf-lord — but the books record their mutual fall.",
+    note: "Glorfindel and the Balrog fought upon the peak of Cirith Thoronath in the Falls of Gondolin; both fell into the abyss. The chronicle scores glorfindel the stronger — the returned lord exceeds even the mightiest Balrog — and the books record their mutual fall.",
     src: "s",
-    chronicle: "durins-bane",
+    chronicle: "glorfindel",
   },
   "draugluin|huan": {
     note: "First and lord of the werewolves, and he fled the hound to die at Sauron's feet.",
