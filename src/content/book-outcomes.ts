@@ -240,7 +240,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "morgoth-diminished|ungoliant-hungry": {
     winner: "morgoth-diminished",
     how: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; but the cry he raised reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder and drove her off. Morgoth kept the Silmarils.",
-    src: "s", kind: "winner",
+    src: "s", kind: "override",
   },
   // ⚫ The Black Years ⚫
   "celebrimbor|sauron": {
