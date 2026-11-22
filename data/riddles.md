@@ -10342,3 +10342,16 @@ My works endure in silence now, while the West is rent with woe,
 And the Three I forged in secret still guard the Elves below.
 
 *Celebrimbor*
+
+### Riddle 225
+
+In robes of brown I walked the wild, where birds and beasts hold sway,
+No ring of power bore my hand, yet gifts of another kind held sway.
+The tongues of birds I learned to speak, their whispers in the trees,
+And Rhosgobel's quiet shadows kept the forest folk at ease.
+I sought no throne in tower of stone, nor counsel in the White,
+But watched the shadow creep through Greenwood, ere the long night.
+Saruman scorned my simple ways, yet birds bore tidings true —
+The Brown Wizard walks the woods still, where wind and leaf renew.
+
+*Radagast*
