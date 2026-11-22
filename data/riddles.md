@@ -9566,3 +9566,17 @@ In Rivendell they keep my pieces, silent, sharp and bright,
 Till Elrond's hand reforged me in the long and starlit night.
 
 *Narsil*
+||||||| f1929f6
+
+### Riddle 155
+
+In Imladris I grew, heir to a crown of night,
+Yet wore the ranger's shadow through the long and lonesome fight.
+A blade of starlight fell, broken at the Sundering's height,
+Till reforged in fire it rose to be the light of the land.
+I walked the Paths of the Dead, and the oath-breakers were made to yield,
+And the Black Ships from the south were broken on the salt sea's shield.
+The White Tree bloomed again, and the city's heart was healed,
+And my bride came from the golden wood, the undying choice revealed.
+
+*Aragorn*
