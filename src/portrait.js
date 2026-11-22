@@ -23,7 +23,7 @@ export function portraitKeys(char) {
   const aliasList = char.aliasesNorm ?? char.aliases_norm ?? "";
   const keys = new Set([clean(slug), clean(normalize(name))]);
   for (const a of String(aliasList).split(",")) {
-    const t = clean(a.trim());
+    const t = clean(normalize(a.trim()));
     if (t) keys.add(t);
   }
   return keys;
