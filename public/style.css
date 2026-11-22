@@ -835,6 +835,9 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
 ||||||| f1929f6
 .ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible {
 .ghost-btn.copied { border-color: var(--win); color: var(--win); }
+||||||| f1929f6
+.ghost-btn.copied { border-color: var(--win); color: var(--win); }
+.ghost-btn.copied::after { content: " ✓"; }
 .ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible {
   outline: 2px solid var(--gold-bright); outline-offset: 2px;
 }
@@ -1157,6 +1160,10 @@ footer code { color: var(--gold); background: #1d1813; padding: 1px var(--space-
 ||||||| f1929f6
 .buttons { display: flex; gap: 10px; justify-content: center; }
 .buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+||||||| f1929f6
+.buttons { display: flex; gap: 10px; justify-content: center; }
+.buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.buttons .ghost-btn { flex: 1 1 auto; min-width: 120px; }
 
 /* ── History ── */
 .history { margin-top: 26px; }

@@ -118,6 +118,26 @@ export function showVerdict(result) {
   // On a phone the verdict lands below the fold — bring it into view.
   if (matchMedia("(max-width: 900px)").matches)
     $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+
+  wireCopyLink();
+}
+
+/** The duel is already shareable via the URL — this just makes it visible. */
+function wireCopyLink() {
+  const btn = $("copy-link-btn");
+  if (!btn) return;
+  btn.hidden = false;
+  btn.onclick = async () => {
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.classList.add("copied");
+      setTimeout(() => btn.classList.remove("copied"), 1400);
+    } catch {
+      // Fallback for browsers without clipboard: select the URL in a prompt
+      window.prompt("Copy this link:", url);
+    }
+  };
 }
 
 /* ── Copy the duel's permalink to the clipboard, with a toast ── */
@@ -289,6 +309,9 @@ export function clearResult() {
   if (cw) cw.hidden = true;
   const copyBtn = $("copy-btn");
   if (copyBtn) copyBtn.hidden = true;
+||||||| f1929f6
+  const copyBtn = $("copy-link-btn");
+  if (copyBtn) { copyBtn.hidden = true; copyBtn.classList.remove("copied"); copyBtn.onclick = null; }
   hideError();
   document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
   document.querySelectorAll(".badge").forEach((el) => (el.hidden = true));
