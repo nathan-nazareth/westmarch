@@ -1,5 +1,8 @@
 // ── Fuzzy search — the same scoring as the server (src/domain/matcher.ts) ──
 // Optimized: pooled arrays, early exits, debounced Levenshtein for long strings
+||||||| 883dc17
+// Exact > prefix > whole word > substring > Levenshtein similarity.
+// Optimized: uses module-level cache to reduce allocations on hot path.
 import { clean, normalize, store } from "./core.js";
 
 // The same cut the server makes (QUERY_MAX in src/domain/matcher.ts): the
@@ -43,6 +46,11 @@ function ensureLevBuffers(n) {
 // Pre-allocated arrays for Levenshtein to avoid GC pressure
 const LEV_PREV = new Array(64);
 const LEV_CUR = new Array(64);
+
+||||||| 883dc17
+// Module-level scratch arrays to reduce allocations on repeated calls
+let prev = null;
+let cur = null;
 
 function lev(a, b) {
   const m = a.length, n = b.length;
@@ -153,17 +161,33 @@ function lev(a, b) {
     levCur = tmp;
 ||||||| c6c48c4
   let prev = Array.from({ length: n + 1 }, (_, i) => i);
+||||||| 883dc17
+  if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  if (!m) return n;
+  if (!n) return m;
+  
+  // Reuse arrays from module scope instead of allocating new ones each call
+  if (!prev || prev.length !== n + 1) prev = new Array(n + 1);
+  if (!cur || cur.length !== n + 1) cur = new Array(n + 1);
+  
+  for (let i = 0; i <= n; i++) prev[i] = i;
+  
   for (let i = 1; i <= m; i++) {
-    const cur = [i];
+    cur[0] = i;
     for (let j = 1; j <= n; j++) {
       cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     }
+    // Swap arrays
+    const tmp = prev;
     prev = cur;
   // Use pre-allocated arrays (max token length is small)
   const maxLen = Math.max(m, n) + 1;
   if (maxLen > LEV_PREV.length) {
     LEV_PREV.length = maxLen;
     LEV_CUR.length = maxLen;
+||||||| 883dc17
+    cur = tmp;
   }
   return levPrev[n];
 }
@@ -384,6 +408,10 @@ let searchResolver = null;
 // Pre-computed powers for sorting by power (cached)
 let cachedPowerValues = null;
 
+||||||| 883dc17
+// excludeSlug drops the warrior already standing on the other side of the
+// duel — a fighter cannot be matched against themselves.
+// Pre-compute normalized query once for better performance with short queries
 export function searchRoster(q, excludeSlug) {
   const qn = normalize(clampQuery(q ?? ""));
   if (!qn) return [];
@@ -499,4 +527,38 @@ export function clearSearchCache() {
   
   // Return top 8 directly
   return results.slice(0, 8).map(x => x.c);
+}
+||||||| 883dc17
+  return store.searchIndex
+    .filter((c) => c.slug !== excludeSlug)
+    .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
+    .slice(0, 8)
+    .map((x) => x.c);
+}
+  
+  // Optimized: use a single pass with inline scoring instead of map/filter chains
+  const results = [];
+  const exclude = excludeSlug;
+  
+  for (let i = 0; i < store.searchIndex.length; i++) {
+    const c = store.searchIndex[i];
+    if (c.slug === exclude) continue;
+    const score = scoreTokens(c.tokens, qn);
+    if (score > 0) {
+      results.push({ c, score: score, power: c.power });
+    }
+  }
+  
+  // Sort by score (desc), then power (desc)
+  results.sort((a, b) => b.score - a.score || b.power - a.power);
+  
+  // Slice to top 8 results
+  const len = Math.min(results.length, 8);
+  const out = new Array(len);
+  for (let i = 0; i < len; i++) {
+    out[i] = results[i].c;
+  }
+  return out;
 }

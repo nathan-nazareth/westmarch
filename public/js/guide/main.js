@@ -41,9 +41,13 @@ const clearBtn = $("search-clear");
 function toggleHeaderClear() { clearBtn.hidden = !input.value.trim(); }
 toggleHeaderClear();
 clearBtn.addEventListener("click", () => { input.value = ""; toggleHeaderClear(); closeDrop(); input.focus(); });
+||||||| 883dc17
+const DEBOUNCE_MS = 250; // optimized: moderate delay balances responsiveness vs server load
 let token = 0;
 let highlight = -1;
+let searchTimeout = null;
 const opts = () => [...drop.querySelectorAll(".opt")];
+
 function paintHighlight() {
   opts().forEach((el, i) => el.classList.toggle("active", i === highlight));
   // A keyboard user arrowing through a long match list must see the row they
@@ -53,6 +57,7 @@ function paintHighlight() {
   const el = list[highlight];
   if (el) el.scrollIntoView({ block: "nearest" });
 }
+
 function pickOpt(el) {
   if (!el) return;
   el.dispatchEvent(new MouseEvent("mousedown", { cancelable: true }));
@@ -64,13 +69,93 @@ drop.setAttribute("aria-hidden", "true");
 drop.setAttribute("role", "listbox");
 input.setAttribute("aria-autocomplete", "list");
 input.setAttribute("aria-controls", "search-drop");
+||||||| 883dc17
+function closeDrop() { drop.innerHTML = ""; highlight = -1; }
+
+function closeDrop() {
+  drop.innerHTML = "";
+  highlight = -1;
+}
+
+// Optimized: render results using DocumentFragment for batch DOM updates
+function renderSearchResults(results, query) {
+  closeDrop();
+  
+  if (!results.length) {
+    const div = document.createElement("div");
+    div.className = "opt none";
+    div.innerHTML = `<span class="sub">no such name in the book</span>`;
+    drop.appendChild(div);
+    return;
+  }
+
+  // Use DocumentFragment for batch DOM updates - reduces reflows
+  const frag = document.createDocumentFragment();
+  
+  // Pre-compute kind label function outside the loop
+  const kindLabelMap = { character: "person", place: "place", article: "article", dictionary: "word" };
+  
+  for (const r of results) {
+    const div = document.createElement("div");
+    div.className = "opt";
+    const kindLabel = kindLabelMap[r.kind] || "page";
+    const nameEsc = esc(r.name);
+    const subEsc = esc(r.sub || "");
+    div.innerHTML = `<span>${nameEsc} <span class="sub">${subEsc}</span></span><span class="kind">${kindLabel}</span>`;
+    
+    const kind = r.kind;
+    const slug = r.slug;
+    div.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      input.value = "";
+      closeDrop();
+      const href = kind === "dictionary"
+        ? `/guide/dictionary?q=${encodeURIComponent(r.name)}`
+        : `/guide/${kind}/${slug}`;
+      navigate(href);
+    });
+    frag.appendChild(div);
+  }
+  
+  // Add "see all in glossary" link
+  const all = document.createElement("div");
+  all.className = "opt request";
+  all.innerHTML = `<span class="sub">See all ${results.length + 1}+ matches in the glossary</span><span class="kind">📖</span>`;
+  all.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+    input.value = "";
+    closeDrop();
+    navigate(`/guide/glossary?q=${encodeURIComponent(query)}`);
+  });
+  frag.appendChild(all);
+  
+  // Add "can't find it" request link at bottom
+  const req = document.createElement("div");
+  req.className = "opt request";
+  req.innerHTML = `<span class="sub">Can't find what you want? Give feedback</span><span class="kind">✉️</span>`;
+  req.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+    input.value = "";
+    closeDrop();
+    navigate(`/guide/request?q=${encodeURIComponent(query)}&type=other`);
+  });
+  frag.appendChild(req);
+  
+  // Single DOM append instead of many
+  drop.appendChild(frag);
+}
 
 input.addEventListener("input", () => {
   const q = input.value.trim();
-  const t = ++token;
   highlight = -1;
   if (!q) { closeDrop(); return; }
-  setTimeout(async () => {
+  
+  // Debounce: cancel previous pending search
+  if (searchTimeout) clearTimeout(searchTimeout);
+  
+  const t = ++token;
+  searchTimeout = setTimeout(async () => {
+    searchTimeout = null;
     if (token !== t) return;
     const res = await getJson(`/api/guide/search?q=${encodeURIComponent(q)}`);
     if (token !== t || !Array.isArray(res)) return;
@@ -123,7 +208,57 @@ input.addEventListener("input", () => {
     });
     drop.appendChild(req);
   }, 160);
+||||||| 883dc17
+    closeDrop();
+    if (!res.length) {
+      const div = document.createElement("div");
+      div.className = "opt none";
+      div.innerHTML = `<span class="sub">no such name in the book</span>`;
+      drop.appendChild(div);
+    }
+    for (const r of res) {
+      const div = document.createElement("div");
+      div.className = "opt";
+      const kindLabel = ({ character: "person", place: "place", article: "article", dictionary: "word" })[r.kind] || "page";
+      div.innerHTML = `<span>${esc(r.name)} <span class="sub">${esc(r.sub || "")}</span></span><span class="kind">${kindLabel}</span>`;
+      div.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        input.value = "";
+        closeDrop();
+        const href = r.kind === "dictionary"
+          ? `/guide/dictionary?q=${encodeURIComponent(r.name)}`
+          : `/guide/${r.kind}/${r.slug}`;
+        navigate(href);
+      });
+      drop.appendChild(div);
+    }
+    // …then the full index, for anything the short list missed.
+    const all = document.createElement("div");
+    all.className = "opt request";
+    all.innerHTML = `<span class="sub">See all ${res.length + 1}+ matches in the glossary</span><span class="kind">📖</span>`;
+    all.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      input.value = "";
+      closeDrop();
+      navigate(`/guide/glossary?q=${encodeURIComponent(q)}`);
+    });
+    drop.appendChild(all);
+    // …and always, at the bottom of the list, the open door:
+    const req = document.createElement("div");
+    req.className = "opt request";
+    req.innerHTML = `<span class="sub">Can't find what you want? Give feedback</span><span class="kind">✉️</span>`;
+    req.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      input.value = "";
+      closeDrop();
+      navigate(`/guide/request?q=${encodeURIComponent(q)}&type=other`);
+    });
+    drop.appendChild(req);
+  }, 160);
+    renderSearchResults(res, q);
+  }, DEBOUNCE_MS);
 });
+
 input.addEventListener("keydown", (e) => {
   const list = opts();
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -278,6 +413,8 @@ clearBtn.addEventListener("click", () => {
 });
 input.addEventListener("input", syncSearchClear);
 ||||||| fe9b581
+||||||| 883dc17
+
 input.addEventListener("blur", () => setTimeout(() => closeDrop(), 150));
 input.addEventListener("blur", () => setTimeout(() => closeSearchDrop(), 150));
 
