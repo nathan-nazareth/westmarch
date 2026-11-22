@@ -16,6 +16,9 @@
 ||||||| c06022e
     "seed:backup": "bun src/db/seed.ts --backup",
     "backup:check": "bun scripts/backup-check.mjs",
+||||||| c80437b
+    "seed:backup": "bun src/db/seed.ts --backup",
+    "backup:check": "bun scripts/backup-check.mjs",
     "seed:full": "bun src/db/seed.ts && node scripts/gen-manifest.mjs",
     "images": "node scripts/gen-manifest.mjs",
     "lore": "bun src/tools/lore.ts",

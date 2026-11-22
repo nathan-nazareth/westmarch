@@ -367,6 +367,26 @@ async function backupDatabase() {
   console.log(`💾  Backed up db/duels.db → data/backups/duels.db (${size} bytes)`);
 }
 
+||||||| c80437b
+// `bun run seed --backup` additionally snapshots the sealed database into
+// data/backups/duels.db, so a committed artifact always tracks the roster.
+// The backup is taken AFTER the journal is sealed into DELETE mode — a
+// read-only mount (the Cloudflare Worker) opens the committed file cleanly,
+// and VACUUM INTO writes a self-contained copy with no -wal/-shm sidecars.
+async function backupDatabase() {
+  const dir = join(import.meta.dir, "..", "..", "data", "backups");
+  mkdirSync(dir, { recursive: true });
+  const dest = join(dir, "duels.db");
+  // VACUUM INTO refuses to overwrite an existing file, so remove the old
+  // artifact first. The seed just sealed the journal into DELETE mode, so
+  // the copy is a clean, self-contained rollback-journal database — no
+  // -wal/-shm sidecars, and a read-only mount (the Cloudflare Worker)
+  // opens it without complaint.
+  try { unlinkSync(dest); } catch { /* not there yet — first backup */ }
+  db.exec(`VACUUM INTO '${dest}'`);
+  console.log(`💾  Backup written to data/backups/duels.db`);
+}
+
 if (import.meta.main) {
   const argv = process.argv.slice(2);
 ||||||| c06022e
@@ -375,6 +395,8 @@ if (import.meta.main) {
   const argv = process.argv.slice(2);
 ||||||| c6c48c4
   const shouldBackup = process.argv.includes("--backup");
+||||||| c80437b
+  const argv = process.argv.slice(2);
   await seedDatabase();
   if (argv.includes("--backup")) await backupDatabase();
 ||||||| c06022e
@@ -415,5 +437,7 @@ if (import.meta.main) {
   if (process.argv.includes("--backup")) await backupDatabase();
 ||||||| c06022e
   if (process.argv.includes("--backup")) await backupDatabase();
+||||||| c80437b
+  if (argv.includes("--backup")) await backupDatabase();
   console.log("\nDone. Start the server with: bun start");
 }
