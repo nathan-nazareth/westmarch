@@ -3568,3 +3568,80 @@ body {
   border-radius: var(--radius-md);
   z-index: 1000;
 }
+
+/* ── Dictionary & Glossary clear search buttons (consolidated fix) ───── */
+/* The dictionary uses .dict-filter-wrap + .dict-clear */
+/* The glossary uses .gloss-page .searchbox + .clear-search */
+/* Both buttons use [hidden] for visibility (JS toggles) */
+
+.dict-filter-wrap { position: relative; max-width: 72ch; }
+.dict-filter-wrap input { width: 100%; padding: var(--space-2) var(--space-5) var(--space-2) var(--space-4); }
+
+.dict-clear {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: .85rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ink-faint);
+  cursor: pointer;
+  background: rgba(255,252,242,.6);
+  border: 1px solid var(--paper-edge);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.08); }
+.dict-clear:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.dict-clear[hidden] { display: none; }
+
+.gloss-page .searchbox { position: relative; max-width: 72ch; }
+.gloss-page .searchbox input {
+  width: 100%;
+  padding: var(--space-2) var(--space-5) var(--space-2) var(--space-4);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: rgba(255,252,242,.7);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius-hair);
+  outline: none;
+}
+.gloss-page .searchbox input:focus {
+  outline: none;
+  border-color: var(--rubric-soft);
+  background: #fffcf2;
+}
+.gloss-page .searchbox input::placeholder { color: var(--ink-faint); }
+
+.gloss-page .clear-search {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: .85rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ink-faint);
+  cursor: pointer;
+  background: rgba(255,252,242,.6);
+  border: 1px solid var(--paper-edge);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.gloss-page .clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.gloss-page .clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.gloss-page .clear-search[hidden] { display: none; }
