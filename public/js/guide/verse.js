@@ -156,7 +156,7 @@ export async function renderVerse() {
 
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
-    <div class="article verse-page">
+    <main class="article verse-page">
       <p class="kicker">pages the keepers add to over time</p>
       <h1>Riddles &amp; Chronicles</h1>
       <p class="desc intro">The Red Book keeps a few pages that grow of their own accord — riddles in the old manner, the bouts the arena has witnessed, portraits of the lands, the curator's chosen chapters, poems kept from the books, and an almanac of remembered deeds. All from the books alone.</p>
@@ -165,7 +165,7 @@ export async function renderVerse() {
       </div>
       <p id="verse-kicker" class="verse-kicker"></p>
       <div id="verse-body"></div>
-    </div>`;
+    </main>`;
 
   const bodyEl = $("verse-body");
   const kickerEl = $("verse-kicker");

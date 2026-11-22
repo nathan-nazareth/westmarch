@@ -46,7 +46,7 @@ export async function renderGlossary(presetQuery = "") {
 
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
-    <div class="article gloss-page">
+    <main class="article gloss-page">
       <p class="kicker">every name, every place, every word</p>
       <h1>Glossary of Middle-earth</h1>
       <p class="desc intro">The whole of the book in one index — the people and their other names, the lands and their older names, the words the books invented, and the articles. Filter by kind, or type to narrow it down.</p>
@@ -65,7 +65,7 @@ export async function renderGlossary(presetQuery = "") {
       <div id="gloss-list"></div>
 
       <p class="quiet gloss-foot">The words live in the <a href="/guide/dictionary">Dictionary of Middle-earth</a>, where readers may add more.</p>
-    </div>`;
+    </main>`;
 
   const filterInput = $("gloss-filter");
   const listEl = $("gloss-list");
@@ -113,7 +113,7 @@ export async function renderGlossary(presetQuery = "") {
       const L = (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
       if (L !== letter) {
         letter = L;
-        html += `<h3 class="gloss-letter" id="gloss-${esc(L)}">${esc(L)}</h3>`;
+        html += `<h2 class="gloss-letter" id="gloss-${esc(L)}">${esc(L)}</h2>`;
       }
       const aliases = (e.aliases || []).filter((a) => a.length > 1).slice(0, 5);
       const akas = aliases.length ? `<span class="gloss-aka">also ${aliases.map(esc).join(" · ")}</span>` : "";

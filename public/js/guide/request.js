@@ -15,7 +15,7 @@ export function renderRequest(presetQuery = "", presetType = "other") {
   setTitle("Give Feedback");
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
-    <div class="article request-page">
+    <main class="article request-page">
       <p class="kicker">the margins of the book</p>
       <h1>Give Feedback</h1>
       <p class="desc intro">Is something wrong or missing from the Red Book? Tell the keeper — a suggestion, a correction, or feedback on stats/outcomes/images. Good feedback gets reviewed and the book is kept accurate.</p>
@@ -48,7 +48,7 @@ export function renderRequest(presetQuery = "", presetType = "other") {
         <button type="submit" class="retry-btn">Send the feedback</button>
         <p id="request-note" class="quiet"></p>
       </form>
-    </div>`;
+    </main>`;
 
   const note = $("request-note");
   $("request-form").addEventListener("submit", async (e) => {

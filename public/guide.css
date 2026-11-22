@@ -6,13 +6,13 @@
   --paper: #f2e8d3;
   --paper-deep: #e9dcc0;
   --paper-edge: #d8c8a4;
-  --ink: #241d12;
-  --ink-soft: #574a35;
-  --ink-faint: #8a7a5f;
-  --rubric: #8a2f1f;        /* the Red Book's binding */
-  --rubric-soft: #a9563f;
-  --blue-ink: #2c4a6e;      /* manuscript blue for links */
-  --blue-ink-hover: #3d6a9e;
+  --ink: #1a1510;
+  --ink-soft: #2a2418;
+  --ink-faint: #2a2418;
+  --rubric: #5a1a0f;        /* the Red Book's binding */
+  --rubric-soft: #7a2a18;
+  --blue-ink: #1a2d4a;      /* manuscript blue for links */
+  --blue-ink-hover: #24406e;
 }
 html { background: var(--paper); }
 body {

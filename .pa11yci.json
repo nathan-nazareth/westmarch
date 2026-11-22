@@ -1,0 +1,17 @@
+{
+  "extends": "axe",
+  "urls": [
+    "http://localhost:3000/arena",
+    "http://localhost:3000/guide",
+    "http://localhost:3000/guide/character/gandalf",
+    "http://localhost:3000/nightshift"
+  ],
+  "defaultSettings": {
+    "standard": "WCAG2AA",
+    "chromeLaunchConfig": {
+      "args": ["--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"],
+      "timeout": 60000
+    },
+    "timeout": 60000
+  }
+}
