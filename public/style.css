@@ -411,7 +411,7 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
 .dropdown .opt:active { transform: translateY(1px); }
 
 .empty-hint {
-  margin-top: 110px; text-align: center; color: #4d4436;
+  margin-top: 110px; text-align: center; color: var(--quiet);
   font-size: 1.1rem; font-style: italic;
 
 .empty-hint {
