@@ -65,6 +65,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["gandalf", "witch-king-of-angmar", ">", "The White rider over the wraith"],
   ["olog-hai", "eowyn", ">", "the books do not settle this; no Olog-hai ever fights Éowyn — her arm was broken by the Witch-king's mace at the Pelennor (ROTK Ch. 6), and the troll-chief Pippin slew was a hill-troll of Gorgoroth at the Black Gate (ROTK Ch. 9); the reading is that Sauron's new breed would overbear her"],
   ["mountain-troll-of-gorgoroth", "eowyn", ">", "The hammer-blow at the Pelennor"],
+  ["eowyn", "fell-beast", ">", "At the Pelennor she clove the outstretched neck of the Fell Beast asunder (ROTK Ch. 6)"],
   ["eowyn", "cave-troll-of-moria", ">", "A trained knight over a dumb beast"],
   ["gimli", "legolas", "~", "Helm's Deep: Gimli's forty-two to Legolas's forty-one"],
   ["treebeard", "quickbeam", ">", "Eldest and strongest of the Ents"],
@@ -87,6 +88,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["gollum", "deagol", ">", "Murder on the bank of the Anduin"],
   ["bandobras-took", "golfimbul", ">", "The head went down the rabbit-hole"],
   ["shadowfax", "bill-the-pony", ">", "Chief of the Mearas"],
+  ["watcher-in-the-water", "oin", ">", "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin'"],
   ["bergil", "bill-the-pony", "~", "The boy and the pony — a comedy bout"],
 
   // 🆕 New verified duels this hour (different from prior runs) 🆕

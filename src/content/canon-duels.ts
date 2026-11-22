@@ -344,6 +344,24 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At the Battle of Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\".",
     src: "l",
   },
+  // 🏰 The Battle of Dale 🏰
+  "brand|dain-ironfoot": {
+    note: "At the Battle of Dale both King Brand and King Dáin Ironfoot fell defending Erebor's gate against the Easterlings (The Return of the King, Appendix B). The chronicle scores Dáin the stronger; the books record their mutual fall.",
+    src: "l",
+    chronicle: "dain-ironfoot",
+  },
+  // 🐺 The Fell Beast of the Nazgûl 🐺
+  "eowyn|fell-beast": {
+    note: "At the Pelennor the Fell Beast came at Dernhelm in the dark, and she did not blench: a swift stroke she dealt, skilled and deadly, and the outstretched neck she clove asunder. The chronicle scores the shieldmaiden the stronger, and the book records her stroke.",
+    src: "l",
+    chronicle: "eowyn",
+  },
+  // 🌊 The Black Water of Moria 🌊
+  "watcher-in-the-water|oin": {
+    note: "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin.' The chronicle scores the Watcher the stronger, and the book records the taking.",
+    src: "l",
+    chronicle: "watcher-in-the-water",
+  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */

@@ -335,6 +335,24 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Eöl's javelin was meant for Maeglin, but Aredhel sprang before the dart and it smote her in the shoulder; the point was poisoned, and she died in the night.",
     src: "s", kind: "winner",
   },
+  // 🏰 The Battle of Dale 🏰
+  "brand|dain-ironfoot": {
+    winner: "dain-ironfoot",
+    how: "At the Battle of Dale both King Brand and King Dáin Ironfoot fell defending Erebor's gate against the Easterlings.",
+    src: "l", kind: "winner",
+  },
+  // 🐺 The Fell Beast of the Nazgûl 🐺
+  "eowyn|fell-beast": {
+    winner: "eowyn",
+    how: "At the Pelennor a swift stroke she dealt, skilled and deadly, and the outstretched neck she clove asunder.",
+    src: "l", kind: "winner",
+  },
+  // 🌊 The Black Water of Moria 🌊
+  "watcher-in-the-water|oin": {
+    winner: "watcher-in-the-water",
+    how: "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin.'",
+    src: "l", kind: "winner",
+  },
 };
 
 /**
