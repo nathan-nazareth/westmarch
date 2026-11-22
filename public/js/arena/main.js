@@ -21,6 +21,7 @@ import { updateCenter } from "./tape.js";
 
 /* ── Tools ── */
 $("fight-btn").addEventListener("click", resolveMatchup);
+$("copy-btn")?.addEventListener("click", copyPermalink);
 $("new-btn").addEventListener("click", reset);
 $("copy-btn").addEventListener("click", () => {
   if (!state.a || !state.b) return;
