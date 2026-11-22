@@ -36,6 +36,9 @@
 ||||||| c80437b
     "verify-duel": "bun scripts/verify-duel.ts",
     "verify-duel:loop": "bun scripts/verify-duel-cron.sh",
+||||||| f1929f6
+    "lore-watch": "bash scripts/lore-watch.sh",
+    "lore-validation": "bun scripts/lore-validation.ts",
     "watchdog": "bun scripts/duel-watchdog.ts",
     "scholar": "bun scripts/duel-scholar.ts",
     "arena": "bun scripts/arena-duels.ts",
