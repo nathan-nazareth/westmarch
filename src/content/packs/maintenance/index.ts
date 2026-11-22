@@ -16,7 +16,7 @@
 // places, canon duel notes) override the shipped ones. That is deliberate —
 // maintenance is the newest word — but it means a maintenance entry replaces
 // the shipped entry whole. Always copy the current text before you edit it.
-import type { Pack } from "./types.js";
+import type { Pack } from "../types.js";
 
 import { pack as m01 } from "./maint-01.js";
 import { pack as m02 } from "./maint-02.js";
@@ -33,5 +33,6 @@ import { pack as m37 } from "./maint-37.js";
 import { pack as m39 } from "./maint-39.js";
 import { pack as m38 } from "./maint-38.js";
 import { pack as m47 } from "./maint-47.js";
+import { pack as m48 } from "./maint-48.js";
 
-export const MAINT_PACKS: Pack[] = [m01, m02, m03, m04, m07, m24, m25, m26, m30, m31, m36, m37, m39, m38, m47];
+export const MAINT_PACKS: Pack[] = [m01, m02, m03, m04, m07, m24, m25, m26, m30, m31, m36, m37, m39, m38, m47, m48];
