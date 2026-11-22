@@ -6,6 +6,28 @@ import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragrap
 ||||||| c06022e
 import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
 import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub, breadcrumb } from "./core.js";
+||||||| c06022e
+import { catOf } from "./home.js";
+
+// A breadcrumb trail — the contents page remembers where we are, so a reader
+// never has to guess how to get back out. "Contents > Elves & the Half-elven > Lúthien".
+let indexCache = null;
+async function getIndex() {
+  if (indexCache) return indexCache;
+  const d = await getJson("/api/guide/index");
+  if (!d || failed(d)) return null;
+  indexCache = d;
+  return d;
+}
+
+export async function breadcrumbForCharacter(slug) {
+  const idx = await getIndex();
+  if (!idx) return "";
+  const c = (idx.characters || []).find((x) => x.slug === slug);
+  if (!c) return "";
+  const cat = catOf(c.species);
+  return `<nav class="breadcrumb" aria-label="You are here"><a href="/guide">contents</a> <span class="bc-sep">/</span> <a href="/guide#g=${encodeURIComponent(cat)}">${esc(cat)}</a> <span class="bc-sep">/</span> <span class="bc-current">${esc(c.name)}</span></nav>`;
+}
 
 export async function renderCharacter(slug) {
   const d = await getJson(`/api/guide/character/${slug}`);
@@ -47,6 +69,8 @@ export async function renderCharacter(slug) {
   content().innerHTML = `
     ${breadcrumb("character", d.slug, d.name)}
 ||||||| 923b40a
+||||||| c06022e
+    ${await breadcrumbForCharacter(d.slug)}
     <a class="backlink" href="/guide">← contents</a>
 ||||||| c06022e
     <a class="backlink" href="/guide">← contents</a>
