@@ -267,7 +267,7 @@ const BASE_PLACES: [string, string, string, string, string][] =
 // Editorial grouping for the contents page (region → place slugs).
 // Every place MUST appear here; seed throws if a slug is missing.
 const BASE_PLACE_REGIONS: Record<string, string[]> = {
-  "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos", "kortirion", "almaren"]
+  "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos", "kortirion", "almaren"],
   "Beleriand — the Drowned West": [
     "helcaraxe", "angband", "thangorodrim", "beleriand", "doriath", "menegroth",
     "nargothrond", "gondolin", "hithlum", "dor-lomin", "dorthonion", "anfauglith",
