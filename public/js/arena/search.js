@@ -16,12 +16,13 @@ function lev(a, b) {
   return prev[n];
 }
 
-function scoreTokens(tokens, qn) {
+function scoreTokens(tokens, cleanTokens, qn) {
   const qc = clean(qn);
   if (!qc) return 0;
   let best = 0;
-  for (const t of tokens) {
-    const tc = clean(t);
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    const tc = cleanTokens[i];
     if (!tc) continue;
     let s = 0;
     if (tc === qc) s = 100;
@@ -44,7 +45,7 @@ export function searchRoster(q, excludeSlug) {
   if (!qn) return [];
   return store.searchIndex
     .filter((c) => c.slug !== excludeSlug)
-    .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
+    .map((c) => ({ c, score: scoreTokens(c.tokens, c.cleanTokens, qn) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
     .slice(0, 8)
