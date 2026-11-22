@@ -1371,6 +1371,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .rank-list li::before { content: counter(rank) ". "; color: var(--quiet); }
 .rank-list a { color: var(--parchment); text-decoration: none; }
 .rank-list a:hover { color: var(--gold-bright); }
+.rank-list a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
 .rank-list .p { color: #6d6151; font-size: .78rem; }
 .rank-cap { margin: var(--space-3) 0 0; }
 ||||||| c80437b
@@ -1431,6 +1432,34 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   background: #241512;
   opacity: 0.6;
   outline: 2px dashed var(--blood);
+}
+||||||| c8453db
+.history button.hist-row:focus-visible { outline: 2px solid var(--gold); }
+.history button.hist-row:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+
+/* Famous duel links */
+.famous-link:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+/* Guide link in verdict */
+.guide-link:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+/* Example CTA link */
+.example-cta .famous-link:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+/* House rules & worked example columns */
+.house-rules .rules li:focus-visible,
+.worked-example .example-col:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
 }
 
 /* ── House rules panel ────────────────────────────────────────────────────── */
