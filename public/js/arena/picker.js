@@ -77,7 +77,13 @@ export function clearSide(side) {
 }
 
 export function closeDrop(side) {
-  $(`drop-${side}`).innerHTML = "";
+  const drop = $(`drop-${side}`);
+  const optsEl = drop.querySelectorAll(".opt");
+  optsEl.forEach((el) => {
+    el.classList.remove("keyboard-focused");
+    el.removeAttribute("tabindex");
+  });
+  drop.innerHTML = "";
   opts[side] = [];
   activeIdx[side] = -1;
   $(`input-${side}`).removeAttribute("aria-activedescendant");
@@ -105,25 +111,37 @@ function renderOptions(side, list, opponent) {
     div.className = "opt" + (i === 0 ? " active" : "");
     div.id = `opt-${side}-${i}`;
     div.setAttribute("role", "option");
+    div.setAttribute("tabindex", "-1");
     div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${isEldest(c) ? UNKNOWN : c.power}</span>`;
     div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
     div.addEventListener("mouseenter", () => setActive(side, i));
+    div.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(side, Math.max(activeIdx[side] - 1, 0)); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(side, c, { setInput: true }); }
+    });
     drop.appendChild(div);
   });
   const input = $(`input-${side}`);
   input.setAttribute("aria-expanded", String(list.length > 0));
-  if (list.length) input.setAttribute("aria-activedescendant", `opt-${side}-0`);
-  else input.removeAttribute("aria-activedescendant");
+  if (list.length) {
+    input.setAttribute("aria-activedescendant", `opt-${side}-0`);
+    $(`opt-${side}-0`).focus();
+  } else input.removeAttribute("aria-activedescendant");
 }
 
 function setActive(side, i) {
   activeIdx[side] = i;
   const kids = $(`drop-${side}`).querySelectorAll(".opt");
-  kids.forEach((el, k) => el.classList.toggle("active", k === i));
+  kids.forEach((el, k) => {
+    el.classList.toggle("active", k === i);
+    el.classList.toggle("keyboard-focused", k === i);
+  });
   const el = kids[i];
   if (el) {
     el.scrollIntoView({ block: "nearest" });
     $(`input-${side}`).setAttribute("aria-activedescendant", el.id);
+    el.focus();
   }
 }
 
