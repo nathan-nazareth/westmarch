@@ -2707,3 +2707,15 @@ Túrin wore me as Gorthol, the dread of the foe,
 Till the Worm's spell passed through me, and laid me low.
 
 *Dragon-helm of Dor-lómin*
+||||||| 8f85c97
+
+### Riddle 226
+
+A son of Tuor, Idril's fair heir,
+Who wed Elwing, Beren's child most fair.
+With Silmaril upon his brow he dared the Western Sea,
+In Vingilot he sailed where mortal keels might ne'er be.
+The Valar heard his pleading for the two kindreds' sake —
+Now shines his star at eventide, the light no shadow can break.
+
+*Eärendil*
