@@ -7,3 +7,12 @@
   "runner": "axe",
   "timeout": 60000
 }
+||||||| c80437b
+{
+  "standard": "WCAG2AA",
+  "runner": "axe",
+  "chromeLaunchConfig": {
+    "executablePath": "/usr/bin/google-chrome",
+    "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+  }
+}

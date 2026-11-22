@@ -478,8 +478,11 @@ body {
 /* also-called line */
 .akas {
   margin: var(--space-3) 0 0; color: var(--ink-faint); font-size: .85rem; font-style: italic;
+||||||| c80437b
+  margin: 14px 0 0; color: var(--ink-faint); font-size: .85rem; font-style: italic;
+  margin: 14px 0 0; color: var(--ink-soft); font-size: .85rem; font-style: italic;
 }
-.akas span { color: var(--ink-soft); }
+.akas span { color: var(--ink); }
 
 /* loading failure — honest and retryable */
 .load-error {
@@ -818,6 +821,9 @@ body {
 .guide-footer { margin-top: 44px; border-top: 1px solid var(--paper-edge); padding-top: 14px; }
 .guide-footer { margin-top: var(--space-7); border-top: 1px solid var(--paper-edge); padding-top: var(--space-3); }
 .disclaimer { font-size: .72rem; color: var(--ink-faint); line-height: 1.55; text-align: center; margin: 0; }
+||||||| c80437b
+.disclaimer { font-size: .72rem; color: var(--ink-faint); line-height: 1.55; text-align: center; margin: 0; }
+.disclaimer { font-size: .72rem; color: var(--ink-soft); line-height: 1.55; text-align: center; margin: 0; }
 
 /* ── Place notables (appended) ── */
 .notables { margin: 26px 0 6px; }

@@ -345,6 +345,15 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
 .dropdown .opt.keyboard-focused {
   background: #2a2118;
   box-shadow: inset 3px 0 0 var(--gold);
+||||||| c80437b
+
+.empty-hint {
+  margin-top: 110px; text-align: center; color: #4d4436;
+  font-size: 1.1rem; font-style: italic;
+
+.empty-hint {
+  margin-top: 110px; text-align: center; color: #7a6e5a;
+  font-size: 1.1rem; font-style: italic;
 }
 ||||||| c6c48c4
 .dropdown .opt:hover, .dropdown .opt.active {
@@ -460,6 +469,9 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
 ||||||| c80437b
 .akas { margin: 0; font-size: .72rem; color: #6d6151; }
 .akas { margin: 0; font-size: .72rem; color: var(--quiet); }
+||||||| c80437b
+.akas { margin: 0; font-size: .72rem; color: #6d6151; }
+.akas { margin: 0; font-size: .72rem; color: #9a8a72; }
 .akas::first-letter { text-transform: uppercase; }
 .blurb { margin: var(--space-2) 0 var(--space-3); font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.5; min-height: 2.4em; }
 ||||||| 9d77792
@@ -622,6 +634,9 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
 .tape-row .tbar.left .tfill { background: linear-gradient(270deg, #8a6d1f, var(--gold-bright)); }
 .tape-row .tlabel { text-align: center; color: var(--quiet); font-size: .78rem; line-height: 1.25; }
 .tape-row .tlabel .wt { display: block; color: var(--quiet); font-size: .68rem; }
+||||||| c80437b
+.tape-row .tlabel .wt { display: block; color: #5d5344; font-size: .68rem; }
+.tape-row .tlabel .wt { display: block; color: #8a7d6a; font-size: .68rem; }
 .tape-row.lead-a .tv.left, .tape-row.lead-b .tv.right { color: var(--gold-bright); }
 .tape-row.lead-a .tfill, .tape-row.lead-b .tfill { background: linear-gradient(90deg, #a5811a, var(--gold-bright)); }
 .tape-row.lead-a .tbar.left .tfill, .tape-row.lead-b .tbar.right .tfill { background: linear-gradient(270deg, #a5811a, var(--gold-bright)); }
@@ -934,6 +949,9 @@ footer code { color: var(--gold); background: #1d1813; padding: 1px var(--space-
 ||||||| 8f85c97
 .disclaimer { max-width: 640px; margin: 10px auto 0; font-size: .72rem; color: #5d5344; line-height: 1.5; }
 .disclaimer { max-width: 640px; margin: var(--space-2) auto 0; font-size: .72rem; color: #5d5344; line-height: 1.5; }
+||||||| c80437b
+.disclaimer { max-width: 640px; margin: 10px auto 0; font-size: .72rem; color: #5d5344; line-height: 1.5; }
+.disclaimer { max-width: 640px; margin: 10px auto 0; font-size: .72rem; color: #8a7d6a; line-height: 1.5; }
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
@@ -1058,6 +1076,11 @@ footer code { color: var(--gold); background: #1d1813; padding: var(--space-1) v
 /* ── Canon-duel notes, famous duels, panels (appended) ── */
 .famous { margin: 0; text-align: center; font-size: .76rem; color: var(--quiet); line-height: 1.9; }
 .famous a { color: var(--quiet); text-decoration: none; border-bottom: 1px dotted #4d4436; }
+||||||| c80437b
+.famous { margin: 0; text-align: center; font-size: .76rem; color: #5d5344; line-height: 1.9; }
+.famous a { color: var(--quiet); text-decoration: none; border-bottom: 1px dotted #4d4436; }
+.famous { margin: 0; text-align: center; font-size: .76rem; color: #8a7d6a; line-height: 1.9; }
+.famous a { color: var(--quiet); text-decoration: none; border-bottom: 1px dotted #6d6151; }
 .famous a:hover { color: var(--gold); border-bottom-color: var(--gold); }
 .famous a:focus { color: var(--gold); }
 .verdict-canon-wrap { margin-top: 12px; padding-top: 10px; border-top: 1px solid #241d16; }
@@ -2284,6 +2307,11 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 
   .famous { font-size: .7rem; }
   .disclaimer { font-size: .65rem; padding: 0 var(--space-2); }
+||||||| c80437b
+  .famous { font-size: .7rem; }
+  .disclaimer { font-size: .65rem; padding: 0 8px; }
+  .famous { font-size: .7rem; color: #8a7d6a; }
+  .disclaimer { font-size: .65rem; color: #8a7d6a; padding: 0 8px; }
 }
 
 /* Tablet */
