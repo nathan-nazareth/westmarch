@@ -1691,3 +1691,16 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+I am the Smith, the maker of all crafts and all stone,
+My hammer rang in the world before the Firstborn were grown.
+In secret I shaped the Seven Fathers in a hall under the mountain,
+And gave them a tongue of their own, and a life that was none of my own.
+When Eru rebuked me I offered to smite what I had made,
+But mercy outmatched my grief, and they sleep in the stone unafraid.
+Two mighty lamps I wrought at the prayer of Yavanna my mate,
+And set on high pillars to light the young Earth ere Melkor's dark shadow arose.
+
+*Aulë*
