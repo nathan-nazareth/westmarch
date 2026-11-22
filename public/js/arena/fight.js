@@ -82,6 +82,7 @@ export function showVerdict(result) {
   }
   $("verdict").hidden = false;
   $("again-buttons").hidden = false;
+  $("copy-btn").hidden = false;
 
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
@@ -104,6 +105,7 @@ export function showVerdict(result) {
 export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
+  $("copy-btn").hidden = true;
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
   hideError();

@@ -228,6 +228,7 @@ h1 {
   transition: border-color .15s;
 }
 .ghost-btn:hover { border-color: var(--gold); }
+.ghost-btn.copied { border-color: var(--win); color: var(--win); }
 .ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible {
   outline: 2px solid var(--gold-bright); outline-offset: 2px;
 }
