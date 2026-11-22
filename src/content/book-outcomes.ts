@@ -213,6 +213,22 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Helm's Deep, the running count: forty-two to forty-one — the dwarf's edge by one, for Legolas said \"You have passed my score by one.\"",
     src: "l", kind: "override",
   },
+  // ⚔️ New book-attested outcomes 🏹
+  "gandalf|saruman": {
+    winner: "gandalf",
+    how: "At Orthanc Gandalf the White broke Saruman's staff and cast him from the order and the tower.",
+    src: "l", kind: "winner",
+  },
+  "smaug|girion": {
+    winner: "smaug",
+    how: "Girion's arrows bounced off the dragon's hide; Smaug sacked Dale and took Erebor.",
+    src: "h", kind: "winner",
+  },
+  "theoden|witch-king-of-angmar": {
+    winner: "witch-king-of-angmar",
+    how: "A black dart pierced Snowmane and the king fell beneath him, and the fell beast struck him down.",
+    src: "l", kind: "winner",
+  },
 
   // 🧝 The Great Goblin 🧝
   "gandalf|great-goblin": {

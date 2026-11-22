@@ -249,6 +249,16 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Cousins: 'the son of Húrin was Túrin the Bane of Glaurung; and the son of Huor was Tuor, father of Eärendil the Blessed.' The books never set them in arms.",
     src: "s",
   },
+  "gandalf|saruman": {
+    note: "At Orthanc Gandalf the White broke Saruman's staff and cast him from the order and the tower. The chronicle scores the White Wizard the stronger, and the book records his mastery.",
+    src: "l",
+    chronicle: "gandalf",
+  },
+  "smaug|girion": {
+    note: "Girion Lord of Dale loosed his arrows against Smaug, but they bounced from the dragon's hide; the dragon sacked Dale and took Erebor. The chronicle scores Smaug the stronger, and the book records the failure.",
+    src: "h",
+    chronicle: "smaug",
+  },
   "tuor|maeglin": {
     note: "On the walls of Gondolin Maeglin laid hands on Idril and Eärendil; Tuor fought him there and cast him far out, and his body struck the slopes of Amon Gwareth thrice before it pitched into the flames below. The chronicle scores Tuor the stronger, and the book records his deed.",
     src: "s",
