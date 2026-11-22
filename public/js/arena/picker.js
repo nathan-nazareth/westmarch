@@ -90,6 +90,9 @@ function renderOptions(side, list, opponent) {
   if (!list.length) {
     const none = document.createElement("div");
     none.className = "opt none";
+    none.id = `opt-${side}-0`;
+    none.setAttribute("role", "option");
+    none.setAttribute("tabindex", "-1");
     none.innerHTML = opponent
       ? `<span class="what">${esc(opponent.name)} is already in this duel — choose another warrior</span>`
       : `<span class="what">no warrior by that name — <a href="/guide">try the Red Book</a></span>`;
@@ -103,9 +106,26 @@ function renderOptions(side, list, opponent) {
     div.className = "opt" + (i === 0 ? " active" : "");
     div.id = `opt-${side}-${i}`;
     div.setAttribute("role", "option");
+    div.setAttribute("tabindex", "-1");
     div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
     div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
     div.addEventListener("mouseenter", () => setActive(side, i));
+    div.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        pick(side, c, { setInput: true });
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActive(side, Math.min(i + 1, list.length - 1));
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActive(side, Math.max(i - 1, 0));
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeDrop(side);
+        input.focus();
+      }
+    });
     drop.appendChild(div);
   });
   const input = $(`input-${side}`);
