@@ -126,12 +126,14 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   let a: FighterInput, b: FighterInput;
   
   if (pairA && pairB) {
-    a = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
-    b = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
-    if (!a || !b) {
+    const aFound = fighters.find(f => f.slug === pairA) || fighters.find(f => f.name.toLowerCase().includes(pairA.toLowerCase()));
+    const bFound = fighters.find(f => f.slug === pairB) || fighters.find(f => f.name.toLowerCase().includes(pairB.toLowerCase()));
+    if (!aFound || !bFound) {
       console.error(JSON.stringify({ error: "Fighter not found", requestedA: pairA, requestedB: pairB }));
       process.exit(1);
     }
+    a = aFound;
+    b = bFound;
   } else {
     // Random selection using simple LCG for reproducibility
     let state = Date.now() >>> 0;
