@@ -10078,3 +10078,15 @@ Now the bridge is gone and the pool is black, and no man knows my name,
 But the moon looks back on the water, and something waits the same.
 
 *The Watcher in the Water*
+||||||| f1929f6
+
+### Riddle 155
+
+I rode to the North as the High King's own heir,
+Where the hosts of Angband first broke the ice in their care.
+I found my brother in chains on the peak,
+And hewed the iron free, and the price was a wound I would speak.
+At the last I was ringed in fire, and I fought with a broken blade alone,
+Till the axe of the Enemy's marshal came down, and my kingdom was overthrown.
+
+*Fingon*
