@@ -56,6 +56,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Gondolin's last great duel: wounded, Ecthelion drove his spiked helm into the Balrog's breast and held him - and both drowned in the King's fountain.",
     src: "s",
   },
+  "glorfindel|durins-bane": {
+    note: "Glorfindel and the Balrog fought upon the peak of Cirith Thoronath in the Falls of Gondolin; both fell into the abyss. The chronicle scores durins-bane the stronger — the Balrog's power exceeds even the mightiest Elf-lord — but the books record their mutual fall.",
+    src: "s",
+    chronicle: "durins-bane",
+  },
   "draugluin|huan": {
     note: "First and lord of the werewolves, and he fled the hound to die at Sauron's feet.",
     src: "s",
@@ -276,6 +281,20 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "eonwe|sauron": {
     note: "Sauron surrendered to Eönwë and did obeisance rather than fight when Thangorodrim fell; but Eönwë's power was not enough to pardon one of his own order, so Sauron fled in shame instead of returning to Aman. They met once and only as conqueror and captive (The Silmarillion, 'Of the Rings of Power and the Third Age').",
     src: "s",
+  },
+  // 🏰 The Tower of Cirith Ungol 🏰
+  "gorbag|shagrat": {
+    note: "A quarrel over Frodo's mithril-coat in the upper chamber of Cirith Ungol; Shagrat slipped aside, twisted round, and drove his knife into Gorbag's throat, then sprang on the fallen body and stamped and trampled it in his fury.",
+    src: "l",
+  },
+  // 🌲 The Edge of Fangorn 🌲
+  "eomer|ugluk": {
+    note: "Uglúk was overtaken and brought to bay at the very edge of Fangorn. Éomer dismounted and fought him sword to sword, and slew him there.",
+    src: "l",
+  },
+  "grishnakh|legolas": {
+    note: "Grishnákh drew his sword to kill his captives rather than let them escape; but an arrow from the gloom pierced his right hand. Even as he leaped up and ran, a rider rode him down and a spear passed through him.",
+    src: "l",
   },
 };
 

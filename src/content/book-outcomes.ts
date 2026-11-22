@@ -255,6 +255,25 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "s", kind: "override",
   },
   // 🦅 Thorondor and the Dark Lord 🦅
+
+  // 🏰 The Tower of Cirith Ungol 🏰
+  "gorbag|shagrat": {
+    winner: "shagrat",
+    how: "Shagrat slipped aside, twisted round, and drove his knife into Gorbag's throat. Then he sprang on the fallen body and stamped and trampled it in his fury.",
+    src: "l", kind: "winner",
+  },
+
+  // 🌲 The Edge of Fangorn 🌲
+  "eomer|ugluk": {
+    winner: "eomer",
+    how: "Ugluk was overtaken and brought to bay at the very edge of Fangorn. Éomer dismounted and fought him sword to sword, and slew him there.",
+    src: "l", kind: "winner",
+  },
+  "grishnakh|legolas": {
+    winner: "legolas",
+    how: "Grishnakh drew his sword to kill his captives rather than let them escape; but the blade glinted in the firelight and an arrow from the gloom pierced his right hand. Even as he leaped up and ran, a rider rode him down and a spear passed through him.",
+    src: "l", kind: "winner",
+  },
   "morgoth-diminished|thorondor": {
     winner: "morgoth-diminished",
     how: "At the Battle of Thangorodrim Thorondor pierced Morgoth's left shoulder with his sword, and later scarred his face rescuing Fingolfin's body; the Dark Lord was not defeated.",
