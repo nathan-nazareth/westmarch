@@ -150,9 +150,19 @@ export function wireSearchBoxes() {
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
+    const clearBtn = $(`clear-${side}`);
+    const searchbox = input.closest(".searchbox");
     let searchTimer;
 
+    // Toggle clear button visibility based on input content
+    function toggleClearBtn() {
+      const hasText = input.value.trim().length > 0;
+      searchbox.classList.toggle("has-text", hasText);
+      clearBtn.hidden = !hasText;
+    }
+
     input.addEventListener("input", () => {
+      toggleClearBtn();
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
         const q = input.value.trim();
@@ -164,6 +174,15 @@ export function wireSearchBoxes() {
         const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
         renderOptions(side, list, onlyTheOpponent ? opponent : null);
       }, 100);
+    });
+
+    // Clear button click handler
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      toggleClearBtn();
+      closeDrop(side);
+      clearSide(side);
+      input.focus();
     });
 
     input.addEventListener("keydown", (e) => {

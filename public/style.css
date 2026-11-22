@@ -55,7 +55,7 @@ h1 {
 .searchbox { position: relative; }
 .searchbox input {
   width: 100%;
-  padding: 12px 14px;
+  padding: 12px 44px 12px 14px;
   font: inherit;
   font-size: 1.05rem;
   color: var(--parchment);
@@ -67,6 +67,37 @@ h1 {
 }
 .searchbox input:focus { border-color: var(--gold); }
 .searchbox input::placeholder { color: #5d5344; }
+
+/* The clear-search affordance: a small × tucked inside the right end of the
+   filter. It is a real button (not a CSS pseudo) so it is reachable from
+   keyboard and screen readers — type a word, hit Tab, hit Enter to clear. */
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: .85rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--quiet);
+  cursor: pointer;
+  background: rgba(240,230,210,.15);
+  border: 1px solid var(--panel-edge);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+  opacity: 0;
+  pointer-events: none;
+}
+.searchbox.has-text .search-clear { opacity: 1; pointer-events: auto; }
+.search-clear:hover { color: var(--gold-bright); border-color: var(--gold); background: rgba(201,162,39,.15); }
+.search-clear:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 1px; }
+.search-clear[hidden] { display: none; }
 
 .dropdown {
   position: absolute; top: calc(100% + 4px); left: 0; right: 0;
@@ -520,8 +551,9 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
   }
   .searchbox input { 
     font-size: 16px; /* prevent iOS zoom */ 
-    padding: 12px 12px; 
+    padding: 12px 44px 12px 12px; /* room for clear button */
   }
+  .search-clear { width: 28px; height: 28px; right: 10px; }
   .card { padding: 12px; }
   .portrait { max-width: 100%; }
   .name { font-size: 1rem; }
