@@ -71,6 +71,12 @@ export async function renderDictionary(presetQuery = "") {
         <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
         <button id="dict-clear" class="input-clear" type="button" aria-label="Clear search" title="Clear search" hidden>✕</button>
       </div>
+||||||| f1929f6
+      <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+      <div class="dict-search">
+        <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search">✕</button>
+      </div>
       <p id="dict-count" class="quiet"></p>
       <div id="dict-list"></div>
       <details class="dict-add">
@@ -107,6 +113,7 @@ export async function renderDictionary(presetQuery = "") {
     });
   }
 
+  const clearBtn = $("dict-clear");
   function paint() {
     const q = dictNorm(filterInput.value.trim());
     const shown = q
@@ -140,6 +147,8 @@ export async function renderDictionary(presetQuery = "") {
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
     syncClearBtn();
+||||||| f1929f6
+    clearBtn.hidden = !filterInput.value.trim();
   }
   
   // Debounce the filter input to avoid re-rendering on every keystroke
@@ -170,6 +179,13 @@ export async function renderDictionary(presetQuery = "") {
   filterInput.addEventListener("input", paint);
   filterInput.addEventListener("input", paint);
   clearBtn.addEventListener("click", () => { filterInput.value = ""; filterInput.focus(); paint(); });
+||||||| f1929f6
+  clearBtn.addEventListener("click", () => { filterInput.value = ""; filterInput.focus(); paint(); });
+  filterInput.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !filterInput.value.trim()) return;
+    filterInput.value = "";
+    paint();
+  });
 
   $("dict-form").addEventListener("submit", async (e) => {
     e.preventDefault();

@@ -1028,6 +1028,9 @@ body {
 ||||||| 883dc17
   width: 100%; max-width: 72ch; padding: 11px 40px 11px 16px;
   width: 100%; max-width: 72ch; padding: var(--space-2) var(--space-7) var(--space-2) var(--space-4);
+||||||| f1929f6
+  width: 100%; max-width: 72ch; padding: 11px 16px;
+  width: 100%; max-width: 72ch; padding: 11px 38px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
@@ -1074,6 +1077,19 @@ body {
 #gloss-searchbox.has-text .clear-search { display: inline-flex; }
 #gloss-searchbox:not(.has-text) .clear-search { display: none; }
 
+||||||| f1929f6
+#dict-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+#dict-filter:focus-visible { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+.dict-search { position: relative; max-width: 72ch; }
+.dict-clear {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 26px; height: 26px; border: none; border-radius: var(--radius-pill);
+  background: transparent; color: var(--ink-faint); cursor: pointer;
+  font-size: .85rem; line-height: 1; display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .15s, color .15s, background .15s;
+}
+.dict-search:hover .dict-clear, .dict-search:focus-within .dict-clear { opacity: 1; }
+.dict-clear:hover, .dict-clear:focus-visible { color: var(--parchment); background: var(--rubric-soft); }
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
 .dict-page #dict-count { margin: var(--space-2) var(--space-1) var(--space-3); font-size: .85rem; }
 ||||||| 9d77792
@@ -1211,6 +1227,9 @@ body {
   outline: 2px solid var(--rubric-soft);
   outline-offset: 2px;
 }
+||||||| f1929f6
+.dict-add input:focus, .dict-add textarea:focus { outline: none; border-color: var(--rubric-soft); }
+.dict-add input:focus-visible, .dict-add textarea:focus-visible { outline: none; border-color: var(--rubric-soft); }
 .dict-add button { align-self: flex-start; cursor: pointer; }
 #dict-add-note { margin: 0; font-size: .85rem; min-height: 1.2em; }
 
@@ -1277,6 +1296,9 @@ body {
   outline: 2px solid var(--rubric-soft);
   outline-offset: 2px;
 }
+||||||| f1929f6
+#gloss-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+#gloss-filter:focus-visible { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
 .gloss-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
 ||||||| fe9b581
 .gloss-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1675,7 +1697,7 @@ body {
   padding: 7px 12px; background: #fffcf2; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
   padding: var(--space-1) var(--space-3); background: #fffcf2; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
-.riddle-input:focus {
+.riddle-input:focus-visible {
   outline: none; border-color: var(--rubric-soft);
 }
 .riddle-input:focus-visible {
@@ -1933,7 +1955,7 @@ body {
   font-family: inherit; font-size: .95rem; color: var(--ink); padding: var(--space-2) var(--space-3);
   background: rgba(255,252,242,.85); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); resize: vertical;
 }
-.request-page input:focus, .request-page textarea:focus, .request-page select:focus {
+.request-page input:focus-visible, .request-page textarea:focus-visible, .request-page select:focus-visible {
   outline: none; border-color: var(--rubric-soft);
 }
 .request-page input:focus-visible,
