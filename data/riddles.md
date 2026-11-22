@@ -10041,3 +10041,15 @@ Two mighty lamps I wrought at the prayer of Yavanna my mate,
 And set on high pillars to light the young Earth ere Melkor's dark shadow arose.
 
 *Aulë*
+||||||| f1929f6
+
+### Riddle 155
+
+I am the herald of the King of the Air,
+The mightiest of all the lesser Powers;
+My voice is the trumpet the sky-hosts hear,
+And I bear the sword of Manwë, bright and clear.
+At the last battle I shall stand at the right
+Of Tulkas, who wrestled the Dark Lord in his might.
+
+*Eönwë*
