@@ -8,9 +8,14 @@ export const pack: Pack = {
 
   // Places: full PlaceRow [slug, name, type, books, description].
   // We add a new place here that does not yet exist in any session or base file.
+  // Also include amon-ethir and ard-galen from session-27/28 (which are not in PACKS array)
   places: [
     ["narrow-hobbiton", "Narrow Hobbiton", "region", "h,l",
       "The cluster of streets and lanes about Bag End and the Hill, where the Brandybucks and their neighbours dwelt. In the Red Book's own account Frodo's door opened onto this narrow world, and the Party Field beyond it was the boundary between hobbit-country and the open downs."],
+    ["amon-ethir", "Amon Ethir (Hill of Spies)", "hill", "s",
+      "A watch-hill raised with great labour by Finrod's folk a league before the doors of Nargothrond, from which the plain of the Narog could be watched for enemies. In Sindarin Amon Ethir, the Hill of Spies."],
+    ["ard-galen", "Ard-galen", "plain", "s",
+      "The great plain that lay north of Dorthonion and south of the Shadowy Mountains, through which the upper Sirion flowed. It was the scene of the Dagor Aglareb and the Dagor Bragollach, where the hosts of Morgoth were broken and pursued by the Noldor. In the time of the Siege its green grass fed the horses of the Noldor; after the Battle of Sudden Flame it became a desolate waste, and Glaurung passed over it to the doors of Nargothrond."],
   ],
 
   // Deep text for the new place, book-attested from The Fellowship of the Ring
@@ -23,16 +28,19 @@ export const pack: Pack = {
   },
 
   // Contents-page regions: fix one bad region filing
-  // amon-ethir and ard-galen were missing from the Beleriand region in the
-  // hand-written BASE_PLACE_REGIONS list (they were added by later session packs
-  // but never re-filed under the canonical heading). Fix both here so the
-  // contents page lists them where a reader expects to find First-Age ruins.
+  // - amon-ethir and ard-galen filed under Beleriand — the Drowned West
+  // - almaren moved from incorrect "Far East" region to correct "Valinor & the Blessed Realm"
+  // - narrow-hobbiton filed under The Shire & Eriador
   placeRegions: {
     "Beleriand — the Drowned West": ["amon-ethir", "ard-galen"],
+    "Valinor & the Blessed Realm": ["almaren"],
+    "The Shire & Eriador": ["narrow-hobbiton"],
   },
 
   // Place aliases for the new place
   placeAliases: {
     "narrow-hobbiton": ["the Narrow Hobbiton", "Hobbiton Hill", "the Hill above the Water"],
+    "amon-ethir": ["Hill of Spies", "the Spyhill"],
+    "ard-galen": ["the Green Plain", "the plain of Ard-galen"],
   },
 };

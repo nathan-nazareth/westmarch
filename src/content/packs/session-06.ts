@@ -27,7 +27,7 @@ export const pack: Pack = {
   ],
   placeRegions: {
     "The Far East, Far South & Outer World": [
-      "almaren", "burnt-lands-of-the-sun", "cuivienen", "dark-land",
+      "burnt-lands-of-the-sun", "cuivienen", "dark-land",
       "dorwinion", "far-harad", "harondor", "helcar", "hildorien",
       "near-harad", "orocarni", "rhun-sea", "walls-of-the-sun"
     ]
@@ -48,7 +48,7 @@ export const pack: Pack = {
     "walls-of-the-sun": "The easternmost mountains stand; the Ekkaia surrounds them, the Sun rises through the Gates of Morning, and the world ends here."
   },
   placeAliases: {
-    "almaren": [],
+    "almaren": ["Isle of Almaren", "the Great Lake", "the Lamps' Isle"],
     "burnt-lands-of-the-sun": [],
     "cuivienen": ["Cuiviénen", "Water of Awakening", "Koivië-néni"],
     "dark-land": ["Hyarmenor", "South Land"],

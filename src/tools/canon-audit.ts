@@ -237,21 +237,6 @@ function main() {
 }
 
 main();
-||||||| 8f85c97
-// ─── Canon Audit Tool ────────────────────────────────────────────────────────
-// Comprehensive verification of all content against Tolkien's primary sources.
-// Run: `bun run canon-audit`
-//
-// This tool performs full verification:
-// 1. Checks all book outcomes against canon-duel notes
-// 2. Checks all canon duels have proper sources
-// 3. Checks all lore checks are supported
-// 4. Checks dictionary entries for valid sources
-// 5. Generates comprehensive JSON report
-import { Database } from "bun:sqlite";
-import { join, dirname } from "node:path";
-import { readdirSync } from "node:fs";
-import { DICTIONARY as BASE_DICTIONARY } from "../content/guide/dictionary.ts";
 import { PACK_DICTIONARY } from "../content/packs/index.js";
 import { BASE_CANON_DUELS } from "../content/canon-duels.ts";
 import { BASE_LORE_CHECKS } from "../content/lore-checks.ts";
