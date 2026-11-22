@@ -36,7 +36,8 @@ export async function renderDictionary(presetQuery = "") {
       <h1>Dictionary of Middle-earth</h1>
       <p class="desc intro">Every name here is Tolkien's own coinage — things, peoples, languages, plants and sayings that exist in no other book. Persons and places have their own pages (find them all in the <a href="/guide/glossary">Glossary</a>); this is for the rest of the vocabulary. And like any good dictionary, it can grow: add a word of the books below.</p>
       <div class="dict-filter-wrap">
-        <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <label for="dict-filter" class="visually-hidden">Search the dictionary</label>
+        <input id="dict-filter" type="search" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" aria-label="Search the dictionary" />
         <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search" hidden>✕</button>
       </div>
       <p id="dict-count" class="quiet"></p>
@@ -44,9 +45,12 @@ export async function renderDictionary(presetQuery = "") {
       <details class="dict-add">
         <summary>Add a word of the books</summary>
         <form id="dict-form">
-          <input name="word" type="text" placeholder="The word — e.g. smial" maxlength="60" required />
-          <input name="origin" type="text" placeholder="Its language, if known — e.g. Sindarin" maxlength="40" />
-          <textarea name="gloss" rows="2" placeholder="What it means, as the book explains it…" maxlength="400" required></textarea>
+          <label for="dict-word" class="visually-hidden">The word</label>
+          <input id="dict-word" name="word" type="text" placeholder="The word — e.g. smial" maxlength="60" required aria-label="The word" />
+          <label for="dict-origin" class="visually-hidden">Its language</label>
+          <input id="dict-origin" name="origin" type="text" placeholder="Its language, if known — e.g. Sindarin" maxlength="40" aria-label="Its language" />
+          <label for="dict-gloss" class="visually-hidden">What it means</label>
+          <textarea id="dict-gloss" name="gloss" rows="2" placeholder="What it means, as the book explains it…" maxlength="400" required aria-label="What it means"></textarea>
           <button type="submit" class="retry-btn">Ink it in</button>
           <p id="dict-add-note" class="quiet"></p>
         </form>

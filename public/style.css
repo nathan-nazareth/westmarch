@@ -183,6 +183,9 @@ h1 {
 ||||||| c6c48c4
 .akas { margin: 0; font-size: .72rem; color: #6d6151; }
 .akas { margin: 0; font-size: .72rem; color: #8a7d6a; }
+||||||| c6c48c4
+.akas { margin: 0; font-size: .72rem; color: #6d6151; }
+.akas { margin: 0; font-size: .72rem; color: #9a8d7a; }
 .akas::first-letter { text-transform: uppercase; }
 .blurb { margin: var(--space-2) 0 var(--space-3); font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.5; min-height: 2.4em; }
 
@@ -414,6 +417,9 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 ||||||| c6c48c4
 .rank-list .p { color: #6d6151; font-size: .78rem; }
 .rank-list .p { color: #8a7d6a; font-size: .78rem; }
+||||||| c6c48c4
+.rank-list .p { color: #6d6151; font-size: .78rem; }
+.rank-list .p { color: #9a8d7a; font-size: .78rem; }
 .rank-cap { margin: 10px 0 0; }
 .history li { padding: 0; }
 .history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); font: inherit; }
