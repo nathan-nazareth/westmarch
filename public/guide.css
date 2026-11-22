@@ -382,6 +382,48 @@ body {
 .dict-add button { align-self: flex-start; cursor: pointer; }
 #dict-add-note { margin: 0; font-size: .85rem; min-height: 1.2em; }
 
+/* ── Clear-search button on the dictionary filter ──
+   Sits inside the filter field so a reader can empty the box with one tap
+   instead of hunting for backspace. Hidden when nothing is typed. */
+.dict-filter-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 72ch;
+}
+.dict-filter-wrap #dict-filter {
+  width: 100%;
+  padding-right: 40px; /* make room for the ✕ */
+}
+.dict-clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--paper-edge);
+  background: rgba(255,252,242,.85);
+  color: var(--ink-soft);
+  font-size: .85rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.dict-clear:hover {
+  background: rgba(138,47,31,.12);
+  color: var(--rubric);
+  border-color: var(--rubric-soft);
+}
+.dict-clear:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 1px;
+}
+.dict-clear[hidden] { display: none; }
+
 /* ── Glossary page ──
    One index of everything: people, places, words, articles. The letter rail
    sits under the controls; entries are one line each, the gloss tucked under. */
@@ -742,10 +784,11 @@ body {
   }
 
   /* Dictionary page */
-  #dict-filter { 
-    padding: 12px 14px; 
+  .dict-filter-wrap #dict-filter { 
+    padding: 12px 44px 12px 14px; 
     font-size: 16px; 
   }
+  .dict-clear { width: 32px; height: 32px; right: 6px; font-size: .9rem; }
   .dict-entry { 
     padding: 10px 0 8px; 
     max-width: none; 
