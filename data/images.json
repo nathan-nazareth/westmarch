@@ -25,7 +25,7 @@
   "alatar": "Alatar.png",
   "pallando": "Pallando.png",
   "gothmog": "Gothmog.png",
-  "durins-bane": "Durins Bane.png",
+  "durins-bane": "Durin's Bane.png",
   "melian": "Melian.png",
   "arien": "Arien.png",
   "tilion": "Tilion.png",
@@ -183,7 +183,7 @@
   "bofur": "Bofur.png",
   "bombur": "Bombur.png",
   "thrain-i": "Thrain I.png",
-  "thrain-ii": "Thráin II.png",
+  "thrain-ii": "Thrain II.png",
   "thror": "Thrór.png",
   "dain-ironfoot": "Dáin Ironfoot.png",
   "nain": "Náin.png",
@@ -230,5 +230,6 @@
   "skinbark": "Skinbark.png",
   "leaflock": "Leaflock.png",
   "great-huorn": "Great Huorn.png",
-  "old-man-willow": "Old Man Willow.png"
+  "old-man-willow": "Old Man Willow.png",
+  "gandalf-the-grey": null
 }
