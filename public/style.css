@@ -383,6 +383,10 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
   background: #2a2118;
   box-shadow: inset 3px 0 0 var(--gold);
 }
+.dropdown .opt.active {
+  background: #2a2118;
+  box-shadow: inset 3px 0 0 var(--gold-bright), inset 0 -1px 0 var(--panel-edge);
+}
 .dropdown .opt .who { font-size: 1rem; }
 .dropdown .opt .what { font-size: .75rem; color: var(--quiet); white-space: nowrap; }
 .dropdown .opt:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
@@ -2520,5 +2524,8 @@ footer code { color: var(--gold); background: #1d1813; padding: 1px 6px; border-
 
 .roster-count { font-size: .85rem; color: var(--quiet); }
 ||||||| c80437b
+}
+}
+||||||| 8f85c97
 }
 }
