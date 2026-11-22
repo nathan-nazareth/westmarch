@@ -91,7 +91,7 @@ h1 {
 .dropdown .opt:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 
 .empty-hint {
-  margin-top: 110px; text-align: center; color: #4d4436;
+  margin-top: 110px; text-align: center; color: #7a6e5a;
   font-size: 1.1rem; font-style: italic;
 }
 
@@ -136,7 +136,7 @@ h1 {
 
 .fname { margin: 12px 0 2px; font-size: 1.3rem; color: var(--gold-bright); }
 .fmeta { margin: 0 0 6px; color: var(--quiet); font-size: .85rem; font-style: italic; }
-.akas { margin: 0; font-size: .72rem; color: #6d6151; }
+.akas { margin: 0; font-size: .72rem; color: #9a8a72; }
 .akas::first-letter { text-transform: uppercase; }
 .blurb { margin: 6px 0 12px; font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.5; min-height: 2.4em; }
 
@@ -186,7 +186,7 @@ h1 {
 }
 .tape-row .tbar.left .tfill { background: linear-gradient(270deg, #8a6d1f, var(--gold-bright)); }
 .tape-row .tlabel { text-align: center; color: var(--quiet); font-size: .78rem; line-height: 1.25; }
-.tape-row .tlabel .wt { display: block; color: #5d5344; font-size: .68rem; }
+.tape-row .tlabel .wt { display: block; color: #8a7d6a; font-size: .68rem; }
 .tape-row.lead-a .tv.left, .tape-row.lead-b .tv.right { color: var(--gold-bright); }
 .tape-row.lead-a .tfill, .tape-row.lead-b .tfill { background: linear-gradient(90deg, #a5811a, var(--gold-bright)); }
 .tape-row.lead-a .tbar.left .tfill, .tape-row.lead-b .tbar.right .tfill { background: linear-gradient(270deg, #a5811a, var(--gold-bright)); }
@@ -303,7 +303,7 @@ h1 {
 footer { text-align: center; margin-top: 34px; color: var(--quiet); font-size: .85rem; }
 footer code { color: var(--gold); background: #1d1813; padding: 1px 6px; border-radius: var(--radius-sm); }
 .quiet { color: var(--quiet); }
-.disclaimer { max-width: 640px; margin: 10px auto 0; font-size: .72rem; color: #5d5344; line-height: 1.5; }
+.disclaimer { max-width: 640px; margin: 10px auto 0; font-size: .72rem; color: #8a7d6a; line-height: 1.5; }
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
@@ -322,8 +322,8 @@ footer code { color: var(--gold); background: #1d1813; padding: 1px 6px; border-
 }
 
 /* ── Canon-duel notes, famous duels, panels (appended) ── */
-.famous { margin: 0; text-align: center; font-size: .76rem; color: #5d5344; line-height: 1.9; }
-.famous a { color: var(--quiet); text-decoration: none; border-bottom: 1px dotted #4d4436; }
+.famous { margin: 0; text-align: center; font-size: .76rem; color: #8a7d6a; line-height: 1.9; }
+.famous a { color: var(--quiet); text-decoration: none; border-bottom: 1px dotted #6d6151; }
 .famous a:hover { color: var(--gold); border-bottom-color: var(--gold); }
 .verdict-canon-wrap { margin-top: 12px; padding-top: 10px; border-top: 1px solid #241d16; }
 .verdict-canon { margin: 0; font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.55; }
@@ -571,8 +571,8 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
   .tape-name { font-size: .8rem; }
   .tape-score { font-size: .7rem; }
 
-  .famous { font-size: .7rem; }
-  .disclaimer { font-size: .65rem; padding: 0 8px; }
+  .famous { font-size: .7rem; color: #8a7d6a; }
+  .disclaimer { font-size: .65rem; color: #8a7d6a; padding: 0 8px; }
 }
 
 /* Tablet */
