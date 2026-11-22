@@ -240,6 +240,7 @@ const BASE_ALIASES: Record<string, string> = {
   "gimli": "gimli son of glóin,elf friend,lord of the glittering caves,son of glóin",
   "azaghal": "azaghâl of belegost,lord of belegost,dragon slayer",
   "telchar": "telchar of nogrod,smith of nogrod,forger of narsil,forger of angrist",
+  "dis": "dis,thorin's sister,sister of thorin,mother of fili and kili,dwarf woman of erebor",
 
   // Orcs
   "azog": "the great orc,the great orc of moria,iron-clad head,the iron clad head,azog of moria",
