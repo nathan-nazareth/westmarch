@@ -54,7 +54,7 @@ export async function renderGlossary(presetQuery = "") {
       <div class="gloss-controls">
         <div class="searchbox" id="gloss-searchbox">
           <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
-          <button type="button" class="clear-search" id="gloss-clear" aria-label="Clear search" title="Clear search">✕</button>
+          <button type="button" class="clear-search" id="gloss-clear" aria-label="Clear search" title="Clear search" hidden>✕</button>
         </div>
         <div class="gloss-kinds" role="group" aria-label="Filter by kind">
           ${GLOSS_KINDS.map((k, i) => `<button type="button" class="gloss-kind${i === 0 ? " on" : ""}" data-kind="${k.key}">${k.label} <span class="n">${counts[k.key]}</span></button>`).join("")}
@@ -76,6 +76,7 @@ export async function renderGlossary(presetQuery = "") {
   let kind = "all";
 
   function syncClear() {
+    clearBtn.hidden = !filterInput.value.trim();
     box.classList.toggle("has-text", !!filterInput.value);
   }
   clearBtn.addEventListener("click", () => {

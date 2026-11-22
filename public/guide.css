@@ -383,6 +383,21 @@ body {
 .dict-clear:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
 .dict-clear[hidden] { display: none; }
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
+
+/* Glossary page clear-search button — same pattern as Dictionary */
+.gloss-searchbox { position: relative; }
+.clear-search {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
+  color: var(--ink-soft); cursor: pointer;
+  background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.clear-search[hidden] { display: none; }
 .dict-letter {
   color: var(--rubric); font-size: .85rem; letter-spacing: .2em; font-weight: 700;
   border-bottom: 1px solid var(--paper-edge); padding-bottom: 4px; margin: 26px 0 4px;
@@ -797,11 +812,12 @@ body {
   }
 
   /* Glossary page */
-  #gloss-filter { padding: 12px 14px; font-size: 16px; }
+  #gloss-filter { padding: 12px 44px 12px 14px; font-size: 16px; }
   .gloss-kinds { gap: 6px; }
   .gloss-kind { font-size: .82rem; padding: 6px 11px; }
   .gloss-entry { padding: 10px 0 8px; max-width: none; }
   .gloss-name { font-size: 1rem; }
+  .clear-search { width: 28px; height: 28px; right: 10px; }
   .gloss-def { font-size: .95rem; max-width: none; }
 
   /* Riddles & Chronicles */
