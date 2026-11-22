@@ -60,6 +60,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Ecthelion drove his spiked helm into the Balrog's breast and held it - and both drowned in the King's fountain.",
     src: "s", kind: "winner",
   },
+  "glorfindel|durins-bane": {
+    winner: "durins-bane",
+    how: "Glorfindel and the Balrog fought upon the peak of Cirith Thoronath in the Falls of Gondolin; both fell into the abyss. The chronicle scores the Dark Lord the stronger — the Balrog's power exceeds even the mightiest Elf-lord.",
+    src: "s", kind: "override",
+  },
   // 🌑 The Dark Lord 🌑
   "fingolfin|morgoth-diminished": {
     winner: "morgoth-diminished",
