@@ -51,7 +51,7 @@ const BASE_ALIASES: Record<string, string> = {
   // epithet swallows the article and breaks the epithet link.
   "sauron": "the dark lord,dark lord sauron,sauron the deceiver,annatar,lord of gifts,necromancer,the eye,eye of sauron,second dark lord,gorthaur",
   "gandalf": "mithrandir,olórin,incanus,gandalf the white,white rider,stormcrow",
-  "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard",
+  "gandalf-the-grey": "gandalf the grey,gandalf,greyhame,the grey pilgrim,grey gandalf,grey wizard",
   "saruman": "curunír,sharkey,man of skill,head of the order,chief of the wizards",
   "radagast": "radagast the brown,the brown,bird tamer,friend of beasts,radagast the bird tamer",
   "alatar": "morinehtar,blue wizard,the second blue wizard",
@@ -91,7 +91,12 @@ const BASE_ALIASES: Record<string, string> = {
   "glorfindel": "glorfindel of gondolin,glorfindel of imladris,golden warrior",
   "ecthelion": "ecthelion of the fountain,lord of the fountain,ecthelion the fair",
   "beleg": "beleg strongbow,strongbow,cúthalion,beleg cúthalion,greatest archer",
-  "mablung": "mablung,mablung the heavy hand,heavy hand,huntsman of thingol",
+  //
+// "mablung" removed to avoid key collision between First-Age elf Mablung
+// and Third-Age Ranger Mablung of Ithilien. Each roster entry carries its
+// own aliases; the shared bare key caused the ranger's portrait and links
+// to resolve to the wrong fighter.
+//
   "thingol": "elwë,elwë singollo,greycloak,king of doriath,hidden king",
   "luthien": "lúthien tinúviel,tinúviel,nightingale,nightingale of doriath,lúthien of doriath,daughter of melian",
   "melian": "melian the maia,queen of doriath,melian the wise",
