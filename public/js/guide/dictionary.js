@@ -5,6 +5,15 @@
 // serverless build).
 import { $, content, esc, setTitle, getJson, errorPanel, saveHub, DICT_LS_KEY, dictNorm, dictLocal } from "./core.js";
 
+// Debounce helper
+function debounce(fn, ms) {
+  let timer = 0;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+}
+
 export async function renderDictionary(presetQuery = "") {
   setTitle("Dictionary of Middle-earth");
   content().innerHTML = `<p class="center quiet">Opening the dictionary…</p>`;
@@ -12,8 +21,23 @@ export async function renderDictionary(presetQuery = "") {
   if (!Array.isArray(data)) return errorPanel("The dictionary");
   const bookWords = data;
 
-  const all = () => [...bookWords, ...dictLocal()]
-    .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+  // Pre-compute normalized values for book words to avoid repeated normalization
+  const normalizeEntry = (d) => ({
+    ...d,
+    _normWord: dictNorm(d.word),
+    _normGloss: dictNorm(d.gloss || ""),
+    _normOrigin: dictNorm(d.origin || ""),
+    _letter: (dictNorm(d.word).replace(/[^a-z]/g, "")[0] || "?").toUpperCase(),
+  });
+
+  // Build the combined sorted list once, then update incrementally
+  let sortedEntries = [...bookWords.map(normalizeEntry), ...dictLocal().map(normalizeEntry)]
+    .sort((a, b) => a._normWord.localeCompare(b._normWord, "en", { sensitivity: "base" }));
+
+  function rebuildSorted() {
+    sortedEntries = [...bookWords.map(normalizeEntry), ...dictLocal().map(normalizeEntry)]
+      .sort((a, b) => a._normWord.localeCompare(b._normWord, "en", { sensitivity: "base" }));
+  }
 
   setTitle("Dictionary of Middle-earth");
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");
@@ -50,14 +74,19 @@ export async function renderDictionary(presetQuery = "") {
 
   function paint() {
     const q = dictNorm(filterInput.value.trim());
-    const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
+    let entries;
+    if (!q) {
+      entries = sortedEntries;
+    } else {
+      // Filter using pre-computed normalized values
+      entries = sortedEntries.filter((d) => d._normWord.includes(q) || d._normGloss.includes(q) || d._normOrigin.includes(q));
+    }
     countEl.textContent = q
       ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
       : `${entries.length} words in the book`;
     let letter = null, html = "";
     for (const d of entries) {
-      const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
-      if (L !== letter) { letter = L; html += `<h3 class="dict-letter">${L}</h3>`; }
+      if (d._letter !== letter) { letter = d._letter; html += `<h3 class="dict-letter">${letter}</h3>`; }
       const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
       const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
       const mine = d.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";
@@ -65,7 +94,10 @@ export async function renderDictionary(presetQuery = "") {
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
   }
-  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+
+  // Debounced paint for input
+  const debouncedPaint = debounce(() => { paint(); syncClear(); }, 80);
+  filterInput.addEventListener("input", debouncedPaint);
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     paint();
@@ -79,7 +111,8 @@ export async function renderDictionary(presetQuery = "") {
     const note = $("dict-add-note");
     const word = f.word.value.trim(), gloss = f.gloss.value.trim(), origin = f.origin.value.trim();
     if (!word || !gloss) return;
-    if (all().some((d) => dictNorm(d.word) === dictNorm(word))) {
+    const normWord = dictNorm(word);
+    if (sortedEntries.some((d) => d._normWord === normWord)) {
       note.textContent = `“${word}” is already in the dictionary.`;
       return;
     }
@@ -106,8 +139,9 @@ export async function renderDictionary(presetQuery = "") {
       note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
       f.reset();
     }
+    rebuildSorted();
     paint();
-    toggleClear();
+    syncClear();
   });
 
   paint();
