@@ -117,6 +117,7 @@ body {
 }
 #search-drop {
   position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40;
+  padding-right: 40px; /* make room for clear button */
   background: #fbf5e4; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
   overflow: hidden auto; max-height: 62vh; box-shadow: 0 14px 40px rgba(30,20,8,.35);
 }
@@ -136,6 +137,19 @@ body {
 #search-drop .opt.none:hover { background: none; }
 #search-drop .opt .sub { color: var(--ink-faint); font-size: .8rem; font-style: italic; }
 #search-drop .kind { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rubric-soft); padding-top: var(--space-1); }
+
+/* Clear button inside header search — mirrors the dictionary's .input-clear */
+.guide-search { position: relative; }
+.guide-search .input-clear {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  font: inherit; font-size: 1.1rem; font-weight: 700; line-height: 1;
+  color: var(--ink-faint); background: transparent; border: none;
+  cursor: pointer; padding: 4px 8px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+}
+.guide-search .input-clear:hover { color: var(--rubric); background: rgba(138,47,31,.08); }
+.guide-search .input-clear:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: 1px; }
+.guide-search .input-clear[hidden] { display: none; }
 
 /* spoiler toggle — a lantern */
 .spoiler-toggle {
