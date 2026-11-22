@@ -9548,3 +9548,21 @@ I slew the worm of the North, and my own hand gave the stroke,
 But my sister forgot me by the waters, and my love was a broken cloak.
 
 *Túrin*
+||||||| c06022e
+*The Ring of Thrór*
+*The Ring of Thrór*
+
+
+### Riddle 224
+
+In Nogrod's hall the star-iron was wrought,
+By Telchar's hand, the master smith of old.
+At the Last Alliance I was borne by Elendil the tall,
+And hewed the dark lord's hand that held the Ring of all.
+
+When the world broke and my master fell beneath the blow,
+My edge was split, but still the fragments speak of woe.
+In Rivendell they keep my pieces, silent, sharp and bright,
+Till Elrond's hand reforged me in the long and starlit night.
+
+*Narsil*
