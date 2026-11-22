@@ -132,8 +132,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
   "bilbo-baggins|gollum": {
-    note: "The Riddle-game in the dark: Bilbo asked what he had in his pocket, and Gollum failed to guess it. Bilbo won the game, but Gollum meant to murder him for the Ring. Bilbo escaped by the Ring's power.",
+    note: "The Riddle-game in the dark: Bilbo asked what he had in his pocket, and Gollum failed to guess it. Bilbo won the game, but Gollum meant to murder him for the Ring. Bilbo escaped by the Ring's power. The chronicle scores Gollum the stronger for the encounter.",
     src: "h",
+    chronicle: "gollum",
   },
   // The note for frodo-baggins|gollum is held by the night-shift pack
   // (session-08), which claims that key; it is kept here no more, so the

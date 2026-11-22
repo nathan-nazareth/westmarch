@@ -5,43 +5,47 @@
   "type": "module",
   "description": "Westmarch — a Tolkien lore guide (the Red Book) and a deterministic who-would-win arena, powered by SQLite.",
   "scripts": {
-    "backup": "bun scripts/backup-duels-db.mjs",
-    "riddle": "bun scripts/generate-riddle.ts",
     "seed": "bun src/db/seed.ts",
-    "seed:backup": "bun src/db/seed.ts --backup",
-    "backup:check": "bun scripts/backup-check.mjs",
     "seed:full": "bun src/db/seed.ts && node scripts/gen-manifest.mjs",
     "images": "node scripts/gen-manifest.mjs",
     "lore": "bun src/tools/lore.ts",
     "test": "bun src/tools/test.ts",
+    "balance": "bun src/tools/balance.ts",
+    "watchdog": "bun scripts/duel-watchdog.ts",
+    "arena": "bun scripts/arena-duels.ts",
+    "arena:sweep": "bun scripts/arena-canon-sweep.ts",
+    "audit": "bun scripts/audit-duels.ts",
+    "coverage": "bun scripts/arena-coverage.ts",
+    "powercurve": "bun scripts/arena-power-curve.ts",
     "guide:qa": "bun src/tools/guide-qa.ts",
-    "typecheck": "bunx tsc --noEmit",
-    "smoke": "bun scripts/smoke-test.mjs",
-    "arena": "bun src/tools/arena.ts",
-    "arena:sweep": "bun src/tools/arena-sweep.ts",
-    "audit": "bun src/tools/audit.ts",
-    "coverage": "bun src/tools/coverage.ts",
-    "watchdog": "bun src/tools/watchdog.ts",
+    "commit:style": "bun src/tools/commit-style.ts",
+    "drift": "bun scripts/roster-drift.ts",
+    "repower": "bun scripts/repower.ts",
+    "start": "bun server.ts",
+    "dev": "bun --watch server.ts",
+    "smoke": "node scripts/smoke-test.mjs",
     "shift:start": "node scripts/shift-start.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify": "bun run seed && bun run lore && bun run test && bun run guide:qa",
+    "validate-duel": "bun scripts/15min-arena-duel-validator.ts",
     "prepare:cf": "node scripts/prepare-cloudflare.mjs",
-    "deploy": "npm run prepare:cf && npx wrangler deploy"
+    "dev:cf": "node scripts/prepare-cloudflare.mjs && npx wrangler dev",
+    "deploy": "node scripts/prepare-cloudflare.mjs && npx wrangler deploy",
+    "parity": "bun scripts/production-parity.ts",
+    "deploy:prod": "bun scripts/production-deploy.ts",
+    "riddle": "bun src/tools/riddle.ts"
   },
-  "dependencies": {
-    "@t3-oss/env-core": "^0.7.0",
-    "bun:sqlite": "^1.3.0",
-    "chalk": "^5.3.0",
-    "formdata-polyfill": "^4.0.10",
-    "js-yaml": "^4.1.0",
-    "pino": "^8.16.2",
-    "pino-pretty": "^10.2.0",
-    "sql.js": "^1.10.2",
-    "zod": "^3.22.4"
+  "engines": {
+    "node": "24.x"
   },
   "devDependencies": {
-    "@types/bun": "latest",
-    "@types/js-yaml": "^4.0.9",
-    "@types/node": "^20.9.0",
-    "typescript": "^5.2.2",
-    "wrangler": "^3.20.0"
+    "@types/bun": "^1.4.4",
+    "@types/node": "^26.6.5",
+    "sharp": "^0.35.5",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.156.1"
+  },
+  "dependencies": {
+    "sql.js": "^1.15.2"
   }
 }
