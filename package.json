@@ -34,7 +34,9 @@
     "deploy": "node scripts/prepare-cloudflare.mjs && npx wrangler deploy",
     "parity": "bun scripts/production-parity.ts",
     "deploy:prod": "bun scripts/production-deploy.ts",
-    "riddle": "bun src/tools/riddle.ts"
+    "riddle": "bun src/tools/riddle.ts",
+    "canon-audit": "bun scripts/canon-audit.ts",
+    "canon-audit:all": "bun scripts/canon-audit.ts --all"
   },
   "engines": {
     "node": "24.x"
