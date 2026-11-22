@@ -2,34 +2,44 @@
 // Exact > prefix > whole word > substring > Levenshtein similarity.
 import { clean, normalize, store } from "./core.js";
 
+// Module-scope scratch arrays for Levenshtein (avoids allocations in hot loop)
+let levPrev = null, levCur = null;
+function getLevArrays(n) {
+  if (!levPrev || levPrev.length < n + 1) {
+    levPrev = new Array(n + 1);
+    levCur = new Array(n + 1);
+  }
+  return { prev: levPrev, cur: levCur };
+}
+
 function lev(a, b) {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
-  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  const { prev, cur } = getLevArrays(Math.max(m, n));
+  for (let i = 0; i <= n; i++) prev[i] = i;
   for (let i = 1; i <= m; i++) {
-    const cur = [i];
+    cur[0] = i;
     for (let j = 1; j <= n; j++) {
       cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     }
-    prev = cur;
+    for (let j = 0; j <= n; j++) prev[j] = cur[j];
   }
   return prev[n];
 }
 
-function scoreTokens(tokens, qn) {
-  const qc = clean(qn);
-  if (!qc) return 0;
+function scoreTokens(tokens, qc, qcLen) {
   let best = 0;
-  for (const t of tokens) {
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
     const tc = clean(t);
-    if (!tc) continue;
+    const tcLen = tc.length;
+    if (!tcLen) continue;
     let s = 0;
     if (tc === qc) s = 100;
     else if (tc.startsWith(qc)) s = 85;
-    else if (t.split(/[^a-z0-9]+/).includes(qn)) s = 80;
     else if (tc.includes(qc)) s = 70;
-    else if (qc.length >= 3) {
-      const sim = 1 - lev(qc, tc) / Math.max(qc.length, tc.length);
+    else if (qcLen >= 3) {
+      const sim = 1 - lev(qc, tc) / Math.max(qcLen, tcLen);
       if (sim >= 0.55) s = Math.round(sim * 60);
     }
     if (s > best) best = s;
@@ -42,11 +52,15 @@ function scoreTokens(tokens, qn) {
 export function searchRoster(q, excludeSlug) {
   const qn = normalize(q);
   if (!qn) return [];
-  return store.searchIndex
+  const qc = clean(qn);
+  if (!qc) return [];
+  const qcLen = qc.length;
+  const results = store.searchIndex
     .filter((c) => c.slug !== excludeSlug)
-    .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
+    .map((c) => ({ c, score: scoreTokens(c.tokens, qc, qcLen) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
     .slice(0, 8)
     .map((x) => x.c);
+  return results;
 }

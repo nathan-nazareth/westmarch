@@ -23,14 +23,13 @@ async function getGlossary() {
   return glossaryCache;
 }
 
-export async function renderGlossary(presetQuery = "") {
-  setTitle("Glossary of Middle-earth");
-  content().innerHTML = `<p class="center quiet">Opening the glossary…</p>`;
-  const entries = await getGlossary();
-  if (!entries) return errorPanel("The glossary");
-  saveHub("/guide/glossary", "Glossary of Middle-earth");
+// ============================================================================
+// PERFORMANCE OPTIMIZATION: Cache normalized entries once at load time
+// ============================================================================
+let normalizedCache = null;
 
-  // Words a reader added in this browser are part of their book too.
+function buildNormalizedCache(entries) {
+  // Build reader words entries
   const readerWords = dictLocal().map((w) => ({
     kind: "word", name: w.word, slug: "dictionary",
     href: `/guide/dictionary?q=${encodeURIComponent(w.word)}`,
@@ -38,8 +37,33 @@ export async function renderGlossary(presetQuery = "") {
     text: glossNorm([w.word, w.origin || "", w.gloss || ""].join(" ")),
     books: "", mine: true,
   }));
-  const all = [...entries, ...readerWords]
-    .sort((a, b) => glossNorm(a.name).localeCompare(glossNorm(b.name), "en", { sensitivity: "base" }));
+  
+  // Combine and normalize all entries
+  return [...entries, ...readerWords].map((e) => {
+    const normName = glossNorm(e.name);
+    const normFirst = normName.replace(/[^a-z0-9]/g, "")[0]?.toUpperCase() || "#";
+    const normText = glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" "));
+    return {
+      ...e,
+      normName,
+      normFirst,
+      normText,
+    };
+  });
+}
+
+export async function renderGlossary(presetQuery = "") {
+  setTitle("Glossary of Middle-earth");
+  content().innerHTML = `<p class="center quiet">Opening the glossary…</p>`;
+  const entries = await getGlossary();
+  if (!entries) return errorPanel("The glossary");
+
+  // Build normalized cache once
+  normalizedCache = buildNormalizedCache(entries);
+
+  // Words a reader added in this browser are part of their book too.
+  const all = normalizedCache
+    .sort((a, b) => a.normName.localeCompare(b.normName, "en", { sensitivity: "base" }));
 
   const counts = { all: all.length, character: 0, place: 0, word: 0, article: 0 };
   for (const e of all) counts[e.kind]++;
@@ -84,33 +108,43 @@ export async function renderGlossary(presetQuery = "") {
     paint();
     syncClear();
   });
-  filterInput.addEventListener("input", () => { paint(); syncClear(); });
 
-  function current() {
+  // Debounce input for better performance
+  let paintTimer = null;
+  function schedulePaint() {
+    if (paintTimer) clearTimeout(paintTimer);
+    paintTimer = setTimeout(() => {
+      paint();
+      syncClear();
+    }, 120);
+  }
+
+  filterInput.addEventListener("input", () => { schedulePaint(); });
+
+  function currentCached() {
     const q = glossNorm(filterInput.value.trim());
     const kf = GLOSS_KINDS.find((k) => k.key === kind).match;
     return all.filter((e) => {
       if (!kf(e)) return false;
       if (!q) return true;
-      const hay = glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" "));
-      return hay.includes(q);
+      return e.normText.includes(q);
     });
   }
 
   function paint() {
-    const shown = current();
+    const shown = currentCached();
     const q = filterInput.value.trim();
     countEl.textContent = q
-      ? `${shown.length} entr${shown.length === 1 ? "y" : "ies"} for “${q}”`
+      ? `${shown.length} entr${shown.length === 1 ? "y" : "ies"} for "${q}"`
       : `${shown.length} entries in the glossary`;
 
     // Letter rail — only letters that actually have entries.
-    const letters = [...new Set(shown.map((e) => (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase()))].sort();
+    const letters = [...new Set(shown.map((e) => e.normFirst).sort())];
     lettersEl.innerHTML = letters.map((L) => `<a href="#gloss-${L}">${esc(L)}</a>`).join("");
 
     let letter = null, html = "";
     for (const e of shown) {
-      const L = (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
+      const L = e.normFirst;
       if (L !== letter) {
         letter = L;
         html += `<h3 class="gloss-letter" id="gloss-${esc(L)}">${esc(L)}</h3>`;
