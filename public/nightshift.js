@@ -89,13 +89,16 @@ function render() {
       <div class="board-main">${sessionsHTML}</div>
     `;
 
-    // Live countdown
+    // Live countdown - update both timer elements
     if (endsAt) {
       const endMs = Date.parse(endsAt);
       const tick = () => {
         const left = endMs - Date.now();
-        const el = document.getElementById("timer");
-        if (el) el.textContent = formatDuration(left);
+        const timerText = formatDuration(left);
+        const el1 = document.getElementById("timer");
+        const el2 = document.getElementById("timer-header");
+        if (el1) el1.textContent = timerText;
+        if (el2) el2.textContent = timerText;
         if (left > 0) requestAnimationFrame(tick);
       };
       tick();
