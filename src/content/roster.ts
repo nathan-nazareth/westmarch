@@ -329,3 +329,11 @@ export const BASE_ROSTER: Row[] = [
 
 /** The roster as shipped: the hand-written rows plus any night-shift packs. */
 export const ROSTER: Row[] = [...BASE_ROSTER, ...PACK_ROSTER];
+
+// â”€â”€ Saeros â”€â”€
+const SAEROS: Row[] = [
+  ["Saeros", "Orgof", "Elf", "Doriath", 65, 58, 66, 63, 47, 2500, "Proud counselor of Thingol who mocked Morwen; fled bare before Túrin's sword-point and fell to his death in the ravine."],
+];
+
+// â”€â”€ Add Saeros to the roster â”€â”€
+BASE_ROSTER.push(...SAEROS);
