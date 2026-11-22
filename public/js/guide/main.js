@@ -176,6 +176,16 @@ input.addEventListener("keydown", (e) => {
 });
 input.addEventListener("blur", () => setTimeout(() => closeDrop(), 150));
 
+const clearBtn = $("search-clear");
+function syncClear() { clearBtn.hidden = !input.value.trim(); }
+clearBtn.addEventListener("click", () => {
+  input.value = "";
+  closeDrop();
+  syncClear();
+  input.focus();
+});
+input.addEventListener("input", syncClear);
+
 // "/" focuses the search from anywhere.
 document.addEventListener("keydown", (e) => {
   if (e.key !== "/" || e.defaultPrevented) return;
