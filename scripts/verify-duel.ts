@@ -138,6 +138,9 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
     }
     a = aFound;
     b = bFound;
+||||||| c06022e
+    a = aFound;
+    b = bFound;
   } else {
     // Random selection using simple LCG for reproducibility
     let state = Date.now() >>> 0;
