@@ -12,6 +12,7 @@
     "test": "bun src/tools/test.ts",
     "balance": "bun src/tools/balance.ts",
     "watchdog": "bun scripts/duel-watchdog.ts",
+    "scholar": "bun scripts/duel-scholar.ts",
     "arena": "bun scripts/arena-duels.ts",
     "arena:sweep": "bun scripts/arena-canon-sweep.ts",
     "audit": "bun scripts/audit-duels.ts",
