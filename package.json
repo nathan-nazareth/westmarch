@@ -8,6 +8,8 @@
     "backup": "bun scripts/backup-duels-db.mjs",
 ||||||| f1929f6
     "riddle": "bun scripts/generate-riddle.ts",
+||||||| fe9b581
+    "backup": "bun scripts/backup-duels-db.mjs",
     "seed": "bun src/db/seed.ts",
     "seed:backup": "bun src/db/seed.ts --backup",
     "backup:check": "bun scripts/backup-check.mjs",
