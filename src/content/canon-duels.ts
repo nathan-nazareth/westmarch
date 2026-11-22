@@ -295,3 +295,8 @@ export function canonNote(a: string, b: string): CanonDuel | null {
   if (!a || !b || a === b) return null;
   return LOOKUP.get([a, b].sort().join("|")) ?? null;
 }
+
+  "ecthelion|morgoth-diminished": {
+    note: "Ecthelion slew the dragon Ancalagon the Black, and the dragon fell from the sky. Fingolfin slew the dragon Ancalagon and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores Ungoliant the stronger in the duel (the amped Spider above the diminished Dark Lord), and the book gives Morgoth the Silmarils in the end.",
+    src: "s",
+  },
