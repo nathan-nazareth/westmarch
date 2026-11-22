@@ -30,6 +30,40 @@ import type { Vigor } from "../domain/species.js";
 
 const GUIDE_CACHE = "public, max-age=120, s-maxage=600, stale-while-revalidate=86400";
 
+// ── Route parameters ───────────────────────────────────────────────────────
+// Every slug route takes its id straight out of the path, and a path is
+// attacker-controlled. Two things went wrong before this guard existed:
+//
+//   - `decodeURIComponent("%")` (or a truncated UTF-8 escape) throws a
+//     URIError. The throw escaped the router and the adapter turned it into a
+//     500 — a malformed URL could make the book report an internal fault.
+//   - nothing bounded the segment, so an arbitrarily long id was decoded and
+//     handed to SQLite.
+//
+// A slug in this database is lowercase ASCII, digits and hyphens (checked
+// against every character, place and article at seed time), so anything else
+// names nothing at all. Each route answers with its own 404, which is also
+// what the clients already understand.
+const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{0,79}$/;
+
+/** True when a value is a well-formed slug — no decoding, for JSON bodies. */
+export const isSlug = (value: unknown): value is string =>
+  typeof value === "string" && SLUG_PATTERN.test(value);
+
+/**
+ * Decode one path segment into a slug, or null when it is not one.
+ * Never throws: malformed percent-encoding is simply not a resource.
+ */
+export function slugParam(raw: string): string | null {
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    return null;
+  }
+  return SLUG_PATTERN.test(decoded) ? decoded : null;
+}
+
 // Guide pages for fighters that were later split into two forms. The old
 // links are still in the wild, so they resolve to the nearer of the two.
 const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
@@ -157,13 +191,15 @@ export function createRouter(platform: Platform) {
     }
 
     if (path.startsWith("/api/character/")) {
-      const slug = decodeURIComponent(path.slice("/api/character/".length));
+      const slug = slugParam(path.slice("/api/character/".length));
+      if (!slug) return json({ error: "No such warrior." }, 404);
       const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
       return c ? json(c) : json({ error: "No such warrior." }, 404);
     }
 
     if (path.startsWith("/api/portrait/")) {
-      const slug = decodeURIComponent(path.slice("/api/portrait/".length));
+      const slug = slugParam(path.slice("/api/portrait/".length));
+      if (!slug) return { type: "body", status: 404, body: "Not found", mime: "text/plain" };
       const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
       if (!c) return { type: "body", status: 404, body: "Not found", mime: "text/plain" };
       // The single canonical matching rule (src/portrait.js) decides which
@@ -183,8 +219,11 @@ export function createRouter(platform: Platform) {
     }
 
     if (path === "/api/fight" && req.method === "POST") {
-      const body = req.body as { a?: string; b?: string } | null;
-      if (!body?.a || !body?.b) return json({ error: "Provide two fighters." }, 400);
+      const body = req.body as { a?: unknown; b?: unknown } | null;
+      // Both ids must be strings that could name a fighter. An object, a
+      // number or a 5,000-character string is a malformed request, not a
+      // lookup — refuse it before it reaches SQLite.
+      if (!isSlug(body?.a) || !isSlug(body?.b)) return json({ error: "Provide two fighters." }, 400);
       if (body.a === body.b) return json({ error: "A warrior cannot duel himself." }, 400);
       const a = q("SELECT * FROM characters WHERE slug = ?").get(body.a);
       const b = q("SELECT * FROM characters WHERE slug = ?").get(body.b);
@@ -277,7 +316,8 @@ export function createRouter(platform: Platform) {
       const cache = { "cache-control": GUIDE_CACHE };
 
       if (rest.startsWith("character/")) {
-        const slug = decodeURIComponent(rest.slice("character/".length));
+        const slug = slugParam(rest.slice("character/".length));
+        if (!slug) return json({ error: "Unknown character." }, 404);
         // Old guide links for the fighters that were split into two forms.
         // They still name a real being, so they resolve to the nearer of the
         // two rather than 404.
@@ -315,7 +355,8 @@ export function createRouter(platform: Platform) {
       }
 
       if (rest.startsWith("place/")) {
-        const slug = decodeURIComponent(rest.slice("place/".length));
+        const slug = slugParam(rest.slice("place/".length));
+        if (!slug) return json({ error: "Unknown place." }, 404);
         const p = q(`SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?`).get(slug);
         if (!p) return json({ error: "Unknown place." }, 404);
         return json({
@@ -330,7 +371,8 @@ export function createRouter(platform: Platform) {
       }
 
       if (rest.startsWith("article/")) {
-        const slug = decodeURIComponent(rest.slice("article/".length));
+        const slug = slugParam(rest.slice("article/".length));
+        if (!slug) return json({ error: "Unknown article." }, 404);
         const a = q("SELECT slug, title, kicker, body FROM articles WHERE slug = ?").get(slug);
         if (!a) return json({ error: "Unknown article." }, 404);
         const html = linkify(a.body)
