@@ -9999,3 +9999,17 @@ When the dark lord rose and the world was broke,
 My hammer was lifted, and my blades awoke.
 
 *Aulë*
+||||||| f1929f6
+
+### Riddle 155
+
+I was a ranger in the wild, no crown upon my head,
+A heir of Isildur's line, though crowned never I wore yet.
+From Bree I met the halfling folk, and walked the Shire's road,
+Through Mordor's dark and Rohan's plains I led the Fellowship's load.
+Fourteenth I was in the war, and second I in the North,
+Before the world was broken, afterward made whole.
+By the River Anduin I fell, by treacherous pride undone —
+Strider then Aragorn they named me, my fame they tell in record.
+
+*Aragorn*
