@@ -98,6 +98,10 @@ export function showVerdict(result) {
   loadHistory();
   refreshFooter();
 
+  // The duel is shareable — show the copy button beside "New duel".
+  const copyBtn = $("copy-btn");
+  if (copyBtn) copyBtn.hidden = false;
+
   // On a phone the verdict lands below the fold — bring it into view.
   if (matchMedia("(max-width: 900px)").matches)
     $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
@@ -149,8 +153,46 @@ export function clearResult() {
   clearCopyLink();
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
+  const copyBtn = $("copy-btn");
+  if (copyBtn) copyBtn.hidden = true;
   hideError();
   document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
   document.querySelectorAll(".badge").forEach((el) => (el.hidden = true));
   $("tape").querySelectorAll(".tape-row").forEach((el) => el.classList.remove("lead-a", "lead-b"));
+}
+
+/** Copy the current duel's URL to the clipboard, so any verdict is shareable. */
+export function copyPermalink() {
+  const url = location.href;
+  const show = (msg) => {
+    const btn = $("copy-btn");
+    if (!btn) return;
+    const saved = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(() => { btn.textContent = saved; }, 1400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(
+      () => show("Copied!"),
+      () => fallbackCopy(url, show),
+    );
+  } else {
+    fallbackCopy(url, show);
+  }
+}
+
+function fallbackCopy(text, show) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    show("Copied!");
+  } catch {
+    show("Copy manually");
+  }
+  document.body.removeChild(ta);
 }

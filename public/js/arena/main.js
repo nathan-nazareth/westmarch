@@ -26,6 +26,8 @@ $("copy-btn").addEventListener("click", () => {
   if (!state.a || !state.b) return;
   copyPermalink($("copy-btn"));
 });
+||||||| f1929f6
+$("copy-btn").addEventListener("click", copyPermalink);
 $("random-btn").addEventListener("click", () => {
   if (!store.roster || store.roster.characters.length < 2) return;
   clearResult();
