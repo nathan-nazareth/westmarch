@@ -228,6 +228,8 @@ h1 {
   transition: border-color .15s;
 }
 .ghost-btn:hover { border-color: var(--gold); }
+.ghost-btn.copied { border-color: var(--win); color: var(--win); }
+.ghost-btn.copied::after { content: " ✓"; }
 .ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible {
   outline: 2px solid var(--gold-bright); outline-offset: 2px;
 }
@@ -261,7 +263,8 @@ h1 {
 .verdict-margin { margin: 10px 0 0; font-size: .82rem; font-style: italic; color: var(--quiet); }
 .verdict-why { margin: 8px 0 0; font-size: .92rem; color: #e0d5bd; font-style: italic; line-height: 1.5; }
 
-.buttons { display: flex; gap: 10px; justify-content: center; }
+.buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.buttons .ghost-btn { flex: 1 1 auto; min-width: 120px; }
 
 /* ── History ── */
 .history { margin-top: 26px; }
