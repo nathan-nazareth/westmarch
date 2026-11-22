@@ -49,15 +49,15 @@ import { pack as m34 } from "./maintenance/maint-34.js";
 import { pack as m35 } from "./maintenance/maint-35.js";
 import { pack as m37 } from "./maintenance/maint-37.js";
 import { pack as m39 } from "./maintenance/maint-39.js";
-import { pack as m40 } from "./maintenance/maint-40.js";
 import { pack as m38 } from "./maintenance/maint-38.js";
-export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, m01, m05, m06, m13, m14, m17, m25, m30, m31, m32, m34, m35, m37, m39,, m38];
+
+export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, m01, m05, m06, m13, m14, m17, m25, m30, m31, m32, m34, m35, m37, m39, m38];
 
 const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>
   PACKS.flatMap((p) => pick(p) ?? []);
 
 const keyed = <K extends string, V>(pick: (p: Pack) => Record<K, V> | undefined): Record<K, V> =>
-  Object.assign({} as Record<K, V>, ...PACKS.map((p) => pick(p) ?? {}));
+  Object.assign({} as Record<K, V>, ...PACKS.map((p) => pick(p) ?? {});
 
 export const PACK_ROSTER = list((p) => p.roster);
 export const PACK_PLACES = list((p) => p.places);
