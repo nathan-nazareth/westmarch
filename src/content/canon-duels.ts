@@ -249,6 +249,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Cousins: 'the son of Húrin was Túrin the Bane of Glaurung; and the son of Huor was Tuor, father of Eärendil the Blessed.' The books never set them in arms.",
     src: "s",
   },
+  "tuor|maeglin": {
+    note: "On the walls of Gondolin Maeglin laid hands on Idril and Eärendil; Tuor fought him there and cast him far out, and his body struck the slopes of Amon Gwareth thrice before it pitched into the flames below. The chronicle scores Tuor the stronger, and the book records his deed.",
+    src: "s",
+    chronicle: "tuor",
+  },
   "turin|beren": {
     note: "Beren son of Barahir won the love of Lúthien Thingol's daughter and returned from the Dead, and passed beyond the world; Túrin was born in the year that Beren came upon Lúthien, and was a child of eight at the Nirnaeth. They never met.",
     src: "s",
