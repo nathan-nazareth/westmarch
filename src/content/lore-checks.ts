@@ -35,6 +35,9 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["tuor", "maeglin", ">", "Tuor threw the traitor from the walls"],
   ["turin", "brandir", ">", "Túrin slew Brandir where he stood, for naming Níniel his sister"],
   ["hurin", "mim", ">", "Húrin slew Mîm at the doors of Nargothrond"],
+  ["melkor-prime", "finwe", ">", "Melkor slew Finwë before the doors of Formenos and took the Silmarils"],
+  ["maglor", "uldor-the-accursed", ">", "Maglor slew Uldor the Accursed at the Nirnaeth"],
+  ["eol", "aredhel", ">", "Eöl's poisoned javelin slew Aredhel"],
 
   // ⚔️ First Age: men & beasts ⚔️
   ["turin", "hurin", ">", "Túrin of greater stature than his father; the Bane of Glaurung"],

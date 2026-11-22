@@ -295,6 +295,24 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Mîm besought Húrin to spare his life at the doors of Nargothrond; but Húrin gave no heed to his prayer, and slew him there.",
     src: "s", kind: "winner",
   },
+  // 🌑 The First Blood in the Blessed Realm 🌑
+  "melkor-prime|finwe": {
+    winner: "melkor-prime",
+    how: "Melkor came to the house of Fëanor at Formenos and slew Finwë King of the Noldor before his doors, and spilled the first blood in the Blessed Realm.",
+    src: "s", kind: "winner",
+  },
+  // 🗡️ The Kinslaying at the Narrowing 🌗
+  "maglor|uldor-the-accursed": {
+    winner: "maglor",
+    how: "At the Nirnaeth, Maglor slew Uldor the accursed, the leader in treason.",
+    src: "s", kind: "winner",
+  },
+  // 🕯️ Nan Elmoth 🕯️
+  "eol|aredhel": {
+    winner: "eol",
+    how: "Eöl's javelin was meant for Maeglin, but Aredhel sprang before the dart and it smote her in the shoulder; the point was poisoned, and she died in the night.",
+    src: "s", kind: "winner",
+  },
 };
 
 /**
