@@ -46,6 +46,8 @@ const KNOWN_SCOPES = new Set([
   "security",
   "prepare",
   "deploy",
+  "ci",
+  "security",
   // The council's working scopes (used on main and still in house use):
   "council",
   "council_log",
