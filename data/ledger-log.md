@@ -491,7 +491,7 @@ Commit `1390d99`; shared `council_log` row added; `portrait_curator_ledger` exte
 **image-manifest** — **routine refresh: manifest stable, gates green**
 
 The hour's work was a routine verification pass: regenerated `data/images.json` confirming 237 portraits mapped to fighters; verified the monogram card continues to render all names and faction lines without truncation; re-seeded `db/duels.db` to latest roster state (248 warriors). No canon text touched, so no book verification required. All five gates green: seed 248, lore 109/109, test, guide:qa, typecheck. Working tree clean — no new commit needed.
-||||||| aef3a8ff
+
 | Ledger | Row(s) | Commit(s) | Source file(s) | Status |
 |--------|--------|-----------|----------------|--------|
 | guide_ledger | ilmare | b308f4e, 37190fd | src/content/guide/powers.ts | ✓ |
@@ -943,56 +943,3 @@ All seven are on published history and are left alone — the history is never r
 
 All four gates green: seed (247 warriors), lore (109/109 checks), test, guide:qa, typecheck. Commit `c8d5489`; shared `council_log` row added, and `commit_curator_ledger` opened.
 
-## 2026-11-19T14:33:00+05:30 — Westmarch hithaeglir cartographer
-
-**hithaeglir_cartographer_ledger** — **caradhras** — Caradhras (Redhorn) — Redhorn, the Cruel peak of the Misty Mountains; built Barazinbar to the Dwarves, Redhorn to the Dúnedain; in TA 3019 the Fellowship's high road was snowed under, forcing them to take the dark and secret way to Moria; after the War, Celeborn and Galadriel passed by the Redhorn Gate and down the Dimrill Stair to the Silverlode and to their own country. Updated placeDeep entry in session-04.ts with book-verified quotes from Gimli, Boromir, and Tolkien's appendix E.
-
-**Work summary:** Deepened Caradhras place entry with full book citations including Fellowship Book II ch. 5 (Gimli on Caradhras' ill-will), Book II ch. 6 (Frodo's 'Not even on the knees of Caradhras'), Book VI ch. 8 (Galadriel and Celeborn's eastward passage), and Appendix E (name etymology). All five verification gates pass. Commit 5031a47b pushed.
-
-**Changes:**
-- src/content/packs/session-04.ts: placeDeep["caradhras"] enhanced with book-attested details about Caradhras' cruelty, snow storms, Celebrían's wounding, and name origins.
-- All five gates green: seed, lore, test, guide:qa, typecheck.
-
-## 2026-11-19T14:18:00+05:30 — Westmarch vigour tuner
-
-**vigour_tuner_ledger** — **immortal-growth-fix** — Fix ageEffect for immortal vigour ("I") to allow effectiveness > 1 when age > maxAge. The books show ancient Elves (Glorfindel 6500, Círdan 13000, Galadriel 8400) growing in power indefinitely — the old code capped all immortals at 100% effectiveness (frac clamped to 1), contradicting "power grows with age, never declines." Now `frac = age / maxAge` for immortals, so older immortals like Círdan (frac≈2.89, eff≈1.23) surpass younger ones like Glorfindel (frac≈1.44, eff≈1.09). All five gates green.
-
-**Changes:**
-- src/domain/combat.ts: ageEffect() — removed clamp for "I" vigor, allowing sqrt(frac) to exceed 1
-- All five gates green: seed, lore 109/109, test, guide:qa, typecheck
-
-
----
-
-## 2026-11-19T14:17:00+05:30 — Westmarch Commit Curator
-
-**commit_curator_ledger** — last-30-commits audit — house style review results.
-
-**Method.** Ran `bun run src/tools/commit-style.ts --last 30` against HEAD at time of review. Applied rules from `src/domain/commit-style.ts`: lowercase scope + colon required, em dash (`—`) separates multi-clause subjects, subject length ≤ 100 chars recommended, known-scopes whitelist enforced. Merge/revert/fixup/squash commits exempt.
-
-**Violations found (3 errors, 11 warnings):**
-
-| SHA | Rule | Severity | Subject |
-|-----|------|----------|---------|
-| c8d5489 | subject-long | warn | ledger: resolve merge conflict in data/ledger-log.md — the heirloom cataloger's table and the audit logger's pass-by-pass both land in the same file, so the merge marker is gone and the ledger is one document again |
-| f2ae7a9 | scope-unknown | warn | duel: Leaflock vs Barahir — Ent's immortal vigour outlasts the Man's mortal curve |
-| 4b84997 | scope-unknown | warn | session-24: add guide_deep for Dís and Thráin II; add canon-duel note for Bilbo vs Gollum |
-| 4b84997 | missing-dash | error | session-24: add guide_deep for Dís and Thráin II; add canon-duel note for Bilbo vs Gollum |
-| 821d9a6 | scope-unknown | warn | tournament: The War in Heaven — Ainur before the Sun and Moon |
-| a50430d | subject-long | warn | tool: add pre-push force-push guard for published history — blocks non-FF and deletion on main with spawn test |
-| 4910139 | scope-missing | error | Dunharrow: Hold of the Mark — the Stair, Púkel-men, muster-ground and Paths of the Dead |
-| fa2fc10 | scope-missing | error | Fix gate tools to recover from a hot journal during concurrent writes |
-| 7e1ba7e | subject-long | warn | aliases: Aredhel — drop redundant search keys (Ar-Feiniel in roster; the White Lady of the Noldor in roster) |
-| 22287f5 | subject-long | warn | heirloom: Sceptre of Annúminas — silver rod of the Lords of Andúnië, mark of Arnor's kings, kept by the Chieftains in Rivendell, surrendered by Elrond to Aragorn at the crowning; also wires session-22 (Arkenstone) into index.ts so both heirlooms go live |
-| 3be8796 | scope-unknown | warn | stats: the floor of the arena and the clock that carries the books — 4141 of 30876 pairings (13.4%) won by lower raw score; 15 fighters never won; 6 of 23 book-agreed fights rest on the calendar |
-| 3be8796 | subject-long | warn | stats: the floor of the arena and the clock that carries the books — … |
-| 6280dd3 | subject-long | warn | guide: Amon Ereb — the hill where Denethor of the Nandor fell in the first battle of Beleriand, and Maedhros dwelt after the Bragollach; its river the Gelion, its fate drowned in the War of Wrath |
-| d616a86 | subject-long | warn | guide: Elendil — the White Tree sailed in Isildur's ship, not his; the Stones of Elendil borne upon Emyn Beraid, Amon Sûl, Annúminas |
-
-**Resolution.** No fixes possible on historical commits (would rewrite published history). Added these findings to `data/council-log.md`. Future commits will be enforced more strictly via pre-push guard added in commit a50430d.
-
-**Recommendation.** Consider adding to `KNOWN_SCOPES` in `src/domain/commit-style.ts`: 'duel', 'session-NN' pattern, 'tournament', 'stats'. These scopes appear in active use but are not yet whitelisted.
-
-Commit (pending): `f2548a8` was previous curatorial entry; this review logs to ledger for next commit cycle.
-
-| 8561746 | stats | warn | Stat Alignment: Mouth of Sauron maxAge corrected from 900 to 500 — Númenórean max lifespan. All 9 stat overrides verified against .tmp-books/ canonical sources. All 5 checks green: seed, lore, test, guide:qa, typecheck. |

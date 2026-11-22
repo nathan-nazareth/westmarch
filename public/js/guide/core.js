@@ -55,7 +55,7 @@ spoilerToggle().addEventListener("click", () => {
 export function deepBlock(deepHtml) {
   if (!deepHtml) return "";
   return `
-    <button class="deep-gate" aria-expanded="false" aria-label="The ending is hidden — tap to read it now">🕯️ The ending is hidden — tap to read it now</button>
+    <button class="deep-gate" aria-expanded="false">🕯️ The ending is hidden — tap to read it now</button>
     <div class="deep-body ${spoilersOn ? "open" : ""}">
       <div class="deep-inner"><h4>What came after</h4>${deepHtml}</div>
     </div>`;
@@ -101,21 +101,6 @@ export function hubBackLink() {
   return `<a class="backlink hub-back" href="${hub.path}">← back to ${esc(hub.title)}</a>`;
 }
 
-// ── Breadcrumb navigation ──
-// Returns a breadcrumb trail for a given page type and slug.
-// This provides contextual navigation from Contents → Category → Page.
-export function breadcrumb(type, slug, name) {
-  if (!type || !name) return "";
-  const typeLabels = {
-    character: "Persons",
-    place: "Lands & Places",
-    article: "Articles & Aids",
-  };
-  const categoryHref = "/guide";
-  return `<div class="breadcrumb"><a href="/guide">Contents</a> · <a href="${categoryHref}">${typeLabels[type] || "Pages"}</a> · <span class="current">${esc(name)}</span></div>`;
-}
-
-||||||| 923b40a
 // ── Breadcrumb trail ──
 // A page deep in the book (a character, a place, an article) shows where
 // the reader came from: Contents › [the hub they browsed from] › this page.
@@ -132,92 +117,6 @@ export function breadcrumb(currentTitle) {
   items.push(`<span class="bc-sep" aria-hidden="true">›</span>`);
   items.push(`<span class="bc-current" aria-current="page">${esc(currentTitle)}</span>`);
   return `<nav class="breadcrumb" aria-label="You are here">${items.join("")}</nav>`;
-}
-
-||||||| c80437b
-// ── Breadcrumb navigation ──
-// Returns a breadcrumb trail for a given page type and slug.
-// This provides contextual navigation from Contents → Category → Page.
-export function breadcrumb(type, slug, name) {
-  if (!type || !name) return "";
-  const typeLabels = {
-    character: "Persons",
-    place: "Lands & Places",
-    article: "Articles & Aids",
-  };
-  const categoryHref = "/guide";
-  return `<div class="breadcrumb"><a href="/guide">Contents</a> · <a href="${categoryHref}">${typeLabels[type] || "Pages"}</a> · <span class="current">${esc(name)}</span></div>`;
-}
-
-||||||| c06022e
-// ── Breadcrumb trail ──
-// A page deep in the book (a character, a place, an article) shows where
-// the reader came from: Contents › [the hub they browsed from] › this page.
-// The hub is whatever the reader last lingered on — the contents, the
-// glossary, the dictionary — so "back" always means *their* way back.
-export function breadcrumb(currentTitle) {
-  const hub = getHub();
-  const items = [];
-  items.push(`<a href="/guide" class="bc-home" title="The contents">📖 Contents</a>`);
-  if (hub && hub.path !== "/guide" && hub.path !== "/guide/") {
-    items.push(`<span class="bc-sep" aria-hidden="true">›</span>`);
-    items.push(`<a href="${hub.path}" class="bc-hub" title="Back to ${esc(hub.title)}">${esc(hub.title)}</a>`);
-  }
-  items.push(`<span class="bc-sep" aria-hidden="true">›</span>`);
-  items.push(`<span class="bc-current" aria-current="page">${esc(currentTitle)}</span>`);
-  return `<nav class="breadcrumb" aria-label="You are here">${items.join("")}</nav>`;
-}
-
-||||||| c80437b
-// ── Breadcrumb trail ──
-// A reader always knows where they are in the book: Red Book › Contents ›
-// wherever they came from › the page they are on. The middle segment is the
-// hub (the page they browsed from); without one it collapses to Contents.
-export function breadcrumb(current) {
-  const hub = getHub();
-  const segs = [{ label: "Red Book", href: "/" }];
-  if (hub && hub.path !== "/guide") segs.push({ label: hub.title, href: hub.path });
-  else segs.push({ label: "Contents", href: "/guide" });
-  segs.push({ label: current, href: null });
-  return `<nav class="breadcrumb" aria-label="You are here">${segs.map((s, i) =>
-    s.href
-      ? `<a href="${s.href}">${esc(s.label)}</a>`
-      : `<span class="crumb-current">${esc(s.label)}</span>`
-  ).join(` <span class="crumb-sep">›</span>`)}</nav>`;
-}
-
-||||||| c06022e
-// ── Breadcrumb trail ──
-// A page deep in the book (a character, a place, an article) shows where
-// the reader came from: Contents › [the hub they browsed from] › this page.
-// The hub is whatever the reader last lingered on — the contents, the
-// glossary, the dictionary — so "back" always means *their* way back.
-export function breadcrumb(currentTitle) {
-  const hub = getHub();
-  const items = [];
-  items.push(`<a href="/guide" class="bc-home" title="The contents">📖 Contents</a>`);
-  if (hub && hub.path !== "/guide" && hub.path !== "/guide/") {
-    items.push(`<span class="bc-sep" aria-hidden="true">›</span>`);
-    items.push(`<a href="${hub.path}" class="bc-hub" title="Back to ${esc(hub.title)}">${esc(hub.title)}</a>`);
-  }
-  items.push(`<span class="bc-sep" aria-hidden="true">›</span>`);
-  items.push(`<span class="bc-current" aria-current="page">${esc(currentTitle)}</span>`);
-  return `<nav class="breadcrumb" aria-label="You are here">${items.join("")}</nav>`;
-}
-
-||||||| 883dc17
-// ── Breadcrumb navigation ──
-// Returns a breadcrumb trail for a given page type and slug.
-// This provides contextual navigation from Contents → Category → Page.
-export function breadcrumb(type, slug, name) {
-  if (!type || !name) return "";
-  const typeLabels = {
-    character: "Persons",
-    place: "Lands & Places",
-    article: "Articles & Aids",
-  };
-  const categoryHref = "/guide";
-  return `<div class="breadcrumb"><a href="/guide">Contents</a> · <a href="${categoryHref}">${typeLabels[type] || "Pages"}</a> · <span class="current">${esc(name)}</span></div>`;
 }
 
 // ── Reader-added words, kept in this browser ──
@@ -226,19 +125,3 @@ export function breadcrumb(type, slug, name) {
 export const DICT_LS_KEY = "redbook-dictionary-additions";
 export const dictNorm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 export const dictLocal = () => { try { return JSON.parse(localStorage.getItem(DICT_LS_KEY) || "[]"); } catch { return []; } };
-||||||| 883dc17
-export const dictLocal = () => { try { return JSON.parse(localStorage.getItem(DICT_LS_KEY) || "[]"); } catch { return []; } };
-export const dictLocal = () => { try { return JSON.parse(localStorage.getItem(DICT_LS_KEY) || "[]"); } catch { return []; } };
-
-// ── Debounce ──────────────────────────────────────────────────────────────
-// A shared helper so every "type to filter" surface settles down between
-// keystrokes instead of rebuilding its list on every input event. The
-// dictionary and glossary hold hundreds of entries; without this, every
-// letter repaints the whole page.
-let _debTimer = null;
-export function debounce(fn, ms = 120) {
-  return (...args) => {
-    clearTimeout(_debTimer);
-    _debTimer = setTimeout(() => fn(...args), ms);
-  };
-}
