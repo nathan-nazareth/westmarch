@@ -23,12 +23,19 @@ export const pack: Pack = {
 
     // Drengist (87 chars): the firth where Fëanor landed and burned the ships at Losgar
     "drengist": "The Firth of Drengist ran into Dor-lómin, and at its outlet Fëanor and his sons landed in Middle-earth and burned the white ships of the Teleri at Losgar. The flames of that burning were seen afar by Fingolfin's people crossing the Grinding Ice, and by the Orcs and watchers of Morgoth. The firth still cuts the mountains, but the smoke of the burned ships has long since faded.",
+
+    // Losgar (new place)
+    "losgar": "Fëanor and his host came to the Firth of Drengist, and there at Losgar they burned the white ships of the Teleri — a great burning, bright and terrible, seen afar by Fingolfin's host crossing the Ice and by Morgoth's watchers. The ships were the fairest that ever sailed the sea, and their burning was the firstfruits of the Kinslaying and the Doom of the Noldor. Later the Noldor held the Mouths of Sirion and the Isle of Balar, but Losgar itself was abandoned; the sea rose in wrath and drowned it with all Beleriand at the end of the First Age.",
   },
 
   // 2. Fix one bad region filing: orthanc misfiled under "Rohan & Gondor" → should be "The Misty Mountains & the North" (Isengard's tower is in the Misty Mountains, and isengard is filed there)
+  // Also file losgar under Beleriand — the Drowned West (its homeland per the Silmarillion)
   placeRegions: {
     "The Misty Mountains & the North": [
       "orthanc",
+    ],
+    "Beleriand — the Drowned West": [
+      "losgar",
     ],
   },
 
@@ -36,10 +43,6 @@ export const pack: Pack = {
   places: [
     ["losgar", "Losgar", "haven", "s", "The haven at the outlet of the Firth of Drengist in north-west Beleriand, where Fëanor and his sons landed and burned the white ships of the Teleri in the great burning that announced the Noldor's return to Middle-earth."],
   ],
-
-  placeDeep: {
-    "losgar": "Fëanor and his host came to the Firth of Drengist, and there at Losgar they burned the white ships of the Teleri — a great burning, bright and terrible, seen afar by Fingolfin's host crossing the Ice and by Morgoth's watchers. The ships were the fairest that ever sailed the sea, and their burning was the firstfruits of the Kinslaying and the Doom of the Noldor. Later the Noldor held the Mouths of Sirion and the Isle of Balar, but Losgar itself was abandoned; the sea rose in wrath and drowned it with all Beleriand at the end of the First Age.",
-  },
 
   placeAliases: {
     "losgar": ["the burning at Losgar", "the burning of the ships at Losgar"],
