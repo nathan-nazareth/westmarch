@@ -2599,3 +2599,17 @@ My works endure in silence now, while the West is rent with woe,
 And the Three I forged in secret still guard the Elves below.
 
 *Celebrimbor*
+
+
+### Riddle 225
+
+I came last of the Powers to the world's young bed,
+The Strong and the Sad, with a heavy heart led.
+I wrestled the Dark in the first great war,
+And held him fast while the heavens were tore.
+At the Gates of Angband I shut the door,
+And kept the world from the Maker's foe.
+But when the world grew old, I walked no more,
+And the Door of Night is my door for evermore.
+
+*Tulkas*
