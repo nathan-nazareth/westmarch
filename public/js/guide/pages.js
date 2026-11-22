@@ -28,6 +28,9 @@ export async function breadcrumbForCharacter(slug) {
   const cat = catOf(c.species);
   return `<nav class="breadcrumb" aria-label="You are here"><a href="/guide">contents</a> <span class="bc-sep">/</span> <a href="/guide#g=${encodeURIComponent(cat)}">${esc(cat)}</a> <span class="bc-sep">/</span> <span class="bc-current">${esc(c.name)}</span></nav>`;
 }
+||||||| 883dc17
+import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
+import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub, breadcrumb } from "./core.js";
 
 export async function renderCharacter(slug) {
   const d = await getJson(`/api/guide/character/${slug}`);
@@ -87,6 +90,10 @@ export async function renderCharacter(slug) {
     ${breadcrumb(d.name)}
     ${hubBackLink()}
     ${breadcrumb("character", d.slug, d.name)}
+||||||| 883dc17
+    <a class="backlink" href="/guide">← contents</a>
+    ${hubBackLink()}
+    ${breadcrumb("character", d.slug, d.name)}
     <div class="profile">
       <div class="plate">
         <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" loading="lazy" />
@@ -133,6 +140,10 @@ export async function renderPlace(slug) {
     ${breadcrumb(d.name)}
     ${hubBackLink()}
     ${breadcrumb("place", slug, d.name)}
+||||||| 883dc17
+    <a class="backlink" href="/guide">← contents</a>
+    ${hubBackLink()}
+    ${breadcrumb("place", slug, d.name)}
     <div class="place-page article">
       <p class="kicker">${esc(d.region || "")}</p>
       <h1>${esc(d.name)}</h1>
@@ -173,6 +184,10 @@ export async function renderArticle(slug) {
 ||||||| c06022e
     <a class="backlink" href="/guide">← contents</a>
     ${breadcrumb(d.title)}
+||||||| 883dc17
+    <a class="backlink" href="/guide">← contents</a>
+    ${breadcrumb("article", slug, d.title)}
+    ${hubBackLink()}
     <div class="article">
       <p class="kicker">${esc(d.kicker || "")}</p>
       <h1>${esc(d.title)}</h1>
