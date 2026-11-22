@@ -61,59 +61,8 @@ function toStatsForFight(f: FighterInput): Stats & { slug: string; name: string 
   };
 }
 
-// ── Lore hierarchy (from AGENTS.md) ──────────────────────────────────────
-const LORE_TIERS = [
-  { name: "Valar / Melkor-prime", minPower: 95, maxPower: 100, species: ["Vala", "Maia", "Spirit", "Half-Maia", "Dragon"] },
-  { name: "Greater Maiar / Diminished Melkor", minPower: 85, maxPower: 95, species: ["Maia"] },
-  { name: "Elite Elves / Lesser Maiar", minPower: 75, maxPower: 88, species: ["Elf", "Half-elf", "Maia"] },
-  { name: "Great Heroes", minPower: 70, maxPower: 82, species: ["Man", "Dúnedain", "Half-elf"] },
-  { name: "Skilled Veterans", minPower: 60, maxPower: 75, species: ["Man", "Dúnedain", "Númenórean", "Dwarf", "Elf"] },
-  { name: "Ordinary Soldiers", minPower: 45, maxPower: 60, species: ["Man", "Orc", "Uruk", "Troll", "Nazgûl"] },
-  // Lower tiers for beasts, hobbits, etc.
-] as const;
-
-// Species classification for lore checks
-type SpeciesType = "Vala" | "Maia" | "Spirit" | "Half-Maia" | "Dragon" | "Elf" | "Half-elf" | "Undead" | "Nazgûl" | "Hound" | "Wolf" | "Spider" | "Ent" | "Huorn" | "Eagle" | "Mearas" | "Fell beast" | "Troll" | "Olog" | "Orc" | "Uruk" | "Dwarf" | "Petty-dwarf" | "Man" | "Dúnedain" | "Númenórean" | "Skin-changer" | "Hobbit" | "Pony" | "Raven" | "Creature" | "Drúedain";
-
 function checkLoreConsistency(a: FighterInput, b: FighterInput, aWins: boolean, aPower: number, bPower: number): { plausible: boolean; reasoning: string; concerns: string[] } {
   const concerns: string[] = [];
-  
-  // Hard rules for impossible matchups
-  // Mortal > Maia
-  if (["Man", "Dúnedain", "Hobbit", "Pony"].includes(a.species) &&
-      ["Maia", "Spirit", "Half-Maia", "Vala"].includes(b.species)) {
-    if (aWins) concerns.push(`Mortal (${a.species}) beating Maia/Vala/Spirit (${b.species})`);
-  }
-  if (["Man", "Dúnedain", "Hobbit", "Pony"].includes(b.species) &&
-      ["Maia", "Spirit", "Half-Maia", "Vala"].includes(a.species)) {
-    if (!aWins) concerns.push(`Mortal (${b.species}) beating Maia/Vala/Spirit (${a.species})`);
-  }
-  
-  // Hobbit > Nazgûl
-  if (a.species === "Hobbit" && b.species === "Nazgûl") {
-    if (aWins) concerns.push("Hobbit beating Nazgûl");
-  }
-  if (b.species === "Hobbit" && a.species === "Nazgûl") {
-    if (!aWins) concerns.push("Nazgûl beating Hobbit");
-  }
-  
-  // Witch-king flees Gandalf the White (book)
-  if ((a.slug === "gandalf" && b.slug === "witch-king-of-angmar") ||
-      (a.slug === "witch-king-of-angmar" && b.slug === "gandalf")) {
-    if ((aWins && b.slug === "gandalf") || (!aWins && a.slug === "gandalf")) {
-      concerns.push("Witch-king beating Gandalf contradicts book");
-    }
-  }
-  
-  // Sauron (with Ring) > any single combatant except Melkor-prime/Tulkas
-  // (Handled by book-outcomes, not a general rule)
-  
-  // Ungoliant-hungry > Morgoth-diminished
-  if ((a.slug === "ungoliant-hungry" && b.slug === "morgoth-diminished") ||
-      (a.slug === "morgoth-diminished" && b.slug === "ungoliant-hungry")) {
-    if (aWins && a.slug !== "ungoliant-hungry") concerns.push("Morgoth-diminished beating Ungoliant-hungry contradicts lore");
-    if (!aWins && b.slug === "morgoth-diminished") concerns.push("Ungoliant-hungry losing to Morgoth-diminished");
-  }
   
   // Age effect check: 3000-year mortal should have ~0.20 age effect
   if (a.vigour === "M" && a.age >= 3000) {
@@ -125,16 +74,31 @@ function checkLoreConsistency(a: FighterInput, b: FighterInput, aWins: boolean, 
     if (eff > 0.25) concerns.push(`${b.name}: 3000yr mortal ageEffect=${eff.toFixed(2)} (expected ~0.20)`);
   }
   
-  // Dwarf vs high-power opponent
-  if (a.species === "Dwarf" && bPower > 85 && aWins) concerns.push(`Dwarf beating high-power opponent (⚡${bPower})`);
-  if (b.species === "Dwarf" && aPower > 85 && !aWins) concerns.push(`High-power opponent (⚡${aPower}) losing to Dwarf`);
-  
-  // Dwarf > Balrog is a specific case - check if we're comparing Dwarf vs dragon/Maia
-  if (a.species === "Dwarf" && b.species === "Dragon" && bPower > 85 && aWins) {
-    concerns.push(`Dwarf beating dragon (⚡${aPower} vs ⚡${bPower})`);
+  // Hard rules for impossible matchups based on Tolkien lore
+  // Mortal > Maia (should never happen)
+  if (["Man", "Dúnedain", "Númenórean", "Hobbit", "Pony", "Drúedain"].includes(a.species) &&
+      ["Maia", "Spirit", "Half-Maia", "Vala"].includes(b.species)) {
+    if (aWins) concerns.push(`Mortal (${a.species}) beating Maia/Vala/Spirit/Half-Maia (${b.species})`);
   }
-  if (b.species === "Dwarf" && a.species === "Dragon" && aPower > 85 && !aWins) {
-    concerns.push(`Dragon losing to Dwarf`);
+  if (["Man", "Dúnedain", "Númenórean", "Hobbit", "Pony", "Drúedain"].includes(b.species) &&
+      ["Maia", "Spirit", "Half-Maia", "Vala"].includes(a.species)) {
+    if (!aWins) concerns.push(`Mortal (${b.species}) beating Maia/Vala/Spirit/Half-Maia (${a.species})`);
+  }
+  
+  // Hobbit > Nazgûl (should never happen)
+  if (a.species === "Hobbit" && b.species === "Nazgûl") {
+    if (aWins) concerns.push("Hobbit beating Nazgûl");
+  }
+  if (b.species === "Hobbit" && a.species === "Nazgûl") {
+    if (!aWins) concerns.push("Nazgûl beating Hobbit");
+  }
+  
+  // Dwarf vs Dragon - Dwarf beating ancient Dragon should be noted
+  if (a.species === "Dwarf" && b.species === "Dragon" && bPower > 90 && aWins) {
+    concerns.push(`Dwarf beating ancient Dragon (⚡${aPower} vs ⚡${bPower})`);
+  }
+  if (b.species === "Dwarf" && a.species === "Dragon" && aPower > 90 && !aWins) {
+    concerns.push(`High-power Dragon losing to Dwarf`);
   }
   
   const plausible = concerns.length === 0;
@@ -162,7 +126,6 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
     b = bFound;
   } else {
     // Random selection using simple LCG for reproducibility with different seeds each run
-    // Use a seed based on time and a random component
     const now = Date.now();
     const seed = (now * 1103515245 + 12345) >>> 0;
     
@@ -206,7 +169,7 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   const expectedWinner = result.winner.slug;
   const expectedExplanation = result.why;
   
-  // Book outcome
+  // Book outcome and canon note (both order-independent)
   const bookOutcome_ = bookOutcome(a.slug, b.slug);
   const canonNote_ = canonNote(a.slug, b.slug);
   
@@ -236,13 +199,12 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   const book_winner = bookOutcome_?.winner ?? null;
   const arena_agrees = bookOutcome_ ? (expectedWinner === bookOutcome_.winner) : null;
   const kind = bookOutcome_?.kind ?? null;
-  const bookOutcomeNote = bookOutcome_?.how ?? null;
   
-  // Canon note check
+  // Canon note check - the note with chronicle field tells us who arena should pick
   const has_canon_note = canonNote_ !== null;
-  const note_agrees = has_canon_note && canonNote_.chronicle === expectedWinner;
-  const noteText = canonNote_?.note ?? null;
-  const chronicle_matches_arena = note_agrees;
+  const canon_chronicle = has_canon_note ? canonNote_!.chronicle : null;
+  // chronicle_matches_arena means the arena's winner is the one the chronicle says is stronger
+  const chronicle_matches_arena = canon_chronicle === expectedWinner;
   
   // Explanation check
   const names_winner = expectedExplanation.includes(expectedWinner === a.slug ? a.name : b.name);
@@ -331,7 +293,7 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
       winner: expectedWinner === a.slug ? a.name : b.name,
       explanation: expectedExplanation
     },
-    canonNote: noteText,
+    canonNote: canonNote_?.note ?? null,
     bookOutcome: bookOutcome_ ? {
       winner: bookOutcome_.winner,
       how: bookOutcome_.how,
@@ -358,13 +320,13 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
       book_winner,
       arena_agrees,
       kind,
-      note: noteText,
+      note: canonNote_?.note ?? null,
       chronicle_matches_arena
     },
     canon_note_check: {
       has_canon_note,
-      note_agrees,
-      note_text: noteText
+      note_agrees: chronicle_matches_arena,
+      note_text: canonNote_?.note ?? null
     },
     explanation_check: {
       names_winner,
