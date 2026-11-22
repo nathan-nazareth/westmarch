@@ -136,7 +136,7 @@ h1 {
 
 .fname { margin: 12px 0 2px; font-size: 1.3rem; color: var(--gold-bright); }
 .fmeta { margin: 0 0 6px; color: var(--quiet); font-size: .85rem; font-style: italic; }
-.akas { margin: 0; font-size: .72rem; color: #6d6151; }
+.akas { margin: 0; font-size: .72rem; color: #8a7d6a; }
 .akas::first-letter { text-transform: uppercase; }
 .blurb { margin: 6px 0 12px; font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.5; min-height: 2.4em; }
 
@@ -341,7 +341,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
 .rank-list li::before { content: counter(rank) ". "; color: #5d5344; }
 .rank-list a { color: var(--parchment); text-decoration: none; }
 .rank-list a:hover { color: var(--gold-bright); }
-.rank-list .p { color: #6d6151; font-size: .78rem; }
+.rank-list .p { color: #8a7d6a; font-size: .78rem; }
 .rank-cap { margin: 10px 0 0; }
 .history li { padding: 0; }
 .history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: var(--radius-lg); font: inherit; }
