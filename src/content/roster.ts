@@ -92,7 +92,7 @@ const ELF_FIRST: Row[] = [
   ["Lúthien", "Tinúviel,Nightingale of Doriath", "Half-Maia", "Doriath", 76, 100, 87, 100, 100, 4000, "Her song put Morgoth's whole court to sleep in his own hall."],
   ["Eöl", "the Dark Elf", "Elf", "Nan Elmoth", 78, 80, 86, 76, 80, 3200, "Forged the black sword Anglachel in a starlit forge."],
   ["Maeglin", "Lómion", "Elf", "Gondolin", 80, 90, 80, 85, 80, 190, "Sold Gondolin's gates for Idril; thrown from the walls."],
-  ["Celebrimbor", "Lord of Eregion", "Elf", "Eregion", 77, 89, 91, 77, 85, 4600, "Forger of the Three Rings; shot full of arrows by Sauron."],
+  ["Celebrimbor", "Lord of Eregion", "Elf", "Eregion", 77, 89, 91, 77, 85, 4600, "Forger of the Three Rings; Sauron broke into Eregion and took him captive, putting him to the torture for the hiding of the Seven Rings; shot full of arrows and his body set upon a pole — and he would not betray the Three."],
   ["Gil-galad", "Ereinion", "Elf", "Lindon", 85, 90, 95, 86, 90, 3500, "Last High King; fell against Sauron beside Elendil."],
   ["Círdan", "the Shipwright", "Elf", "Mithlond", 70, 92, 82, 72, 96, 13000, "Oldest Elf in Middle-earth; bore Narya before Gandalf.", [4500, "I"]],
   ["Oropher", "", "Elf", "Mirkwood", 74, 76, 79, 74, 79, 7500, "King of the Woodland Realm; fell in the Last Alliance.", [4500, "I"]],
