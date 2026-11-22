@@ -62,7 +62,7 @@ export async function renderGlossary(presetQuery = "") {
       </div>
       <p id="gloss-count" class="quiet"></p>
       <nav id="gloss-letters" class="gloss-letters" aria-label="Jump to letter"></nav>
-      <div id="gloss-list"></div>
+      <div id="gloss-list" role="listbox" aria-label="Glossary entries"></div>
 
       <p class="quiet gloss-foot">The words live in the <a href="/guide/dictionary">Dictionary of Middle-earth</a>, where readers may add more.</p>
     </div>`;
@@ -74,6 +74,8 @@ export async function renderGlossary(presetQuery = "") {
   const clearBtn = $("gloss-clear");
   const box = $("gloss-searchbox");
   let kind = "all";
+  let highlightIdx = -1;
+  let entriesRef = [];
 
   function syncClear() {
     box.classList.toggle("has-text", !!filterInput.value);
@@ -99,6 +101,7 @@ export async function renderGlossary(presetQuery = "") {
 
   function paint() {
     const shown = current();
+    entriesRef = shown;
     const q = filterInput.value.trim();
     countEl.textContent = q
       ? `${shown.length} entr${shown.length === 1 ? "y" : "ies"} for “${q}”`
@@ -109,7 +112,8 @@ export async function renderGlossary(presetQuery = "") {
     lettersEl.innerHTML = letters.map((L) => `<a href="#gloss-${L}">${esc(L)}</a>`).join("");
 
     let letter = null, html = "";
-    for (const e of shown) {
+    for (let i = 0; i < shown.length; i++) {
+      const e = shown[i];
       const L = (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
       if (L !== letter) {
         letter = L;
@@ -117,7 +121,7 @@ export async function renderGlossary(presetQuery = "") {
       }
       const aliases = (e.aliases || []).filter((a) => a.length > 1).slice(0, 5);
       const akas = aliases.length ? `<span class="gloss-aka">also ${aliases.map(esc).join(" · ")}</span>` : "";
-      html += `<div class="gloss-entry">` +
+      html += `<div class="gloss-entry" role="option" id="gloss-opt-${i}" tabindex="-1">` +
         `<a class="gloss-name" href="${esc(e.href)}">${esc(e.name)}</a>` +
         `<span class="gloss-kind-tag">${GLOSS_KIND_LABEL[e.kind]}</span>` +
         (e.sub ? `<span class="gloss-sub">${esc(e.sub)}</span>` : "") +
@@ -126,7 +130,54 @@ export async function renderGlossary(presetQuery = "") {
         `</div>`;
     }
     listEl.innerHTML = html || `<p class="quiet">Nothing under that name. <a href="/guide/request">Ask the book-keepers for it.</a></p>`;
+    highlightIdx = -1;
   }
+
+  function setHighlight(idx) {
+    const opts = listEl.querySelectorAll(".gloss-entry");
+    if (!opts.length) return;
+    opts.forEach((el, i) => el.classList.toggle("active", i === idx));
+    if (idx >= 0 && idx < opts.length) {
+      opts[idx].scrollIntoView({ block: "nearest" });
+      filterInput.setAttribute("aria-activedescendant", `gloss-opt-${idx}`);
+    } else {
+      filterInput.removeAttribute("aria-activedescendant");
+    }
+  }
+
+  filterInput.addEventListener("keydown", (e) => {
+    const opts = listEl.querySelectorAll(".gloss-entry");
+    if (!opts.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      highlightIdx = (highlightIdx + 1) % opts.length;
+      setHighlight(highlightIdx);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      highlightIdx = (highlightIdx - 1 + opts.length) % opts.length;
+      setHighlight(highlightIdx);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const active = listEl.querySelector(".gloss-entry.active");
+      if (active) {
+        const link = active.querySelector(".gloss-name");
+        if (link) link.click();
+      }
+    } else if (e.key === "Escape") {
+      filterInput.value = "";
+      filterInput.blur();
+      paint();
+      syncClear();
+    }
+  });
+
+  // Click on an entry navigates (delegated)
+  listEl.addEventListener("click", (e) => {
+    const entry = e.target.closest(".gloss-entry");
+    if (!entry) return;
+    const link = entry.querySelector(".gloss-name");
+    if (link) link.click();
+  });
 
   for (const btn of document.querySelectorAll(".gloss-kind")) {
     btn.addEventListener("click", () => {

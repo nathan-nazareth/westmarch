@@ -416,11 +416,30 @@ body {
 .gloss-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
 .gloss-controls { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
 #gloss-filter {
-  width: 100%; padding: 11px 16px;
+  width: 100%; padding: 11px 40px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #gloss-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+
+/* The clear-search affordance: a small × tucked inside the right end of the
+   filter. It is a real button (not a CSS pseudo) so it is reachable from
+   keyboard and screen readers — type a word, hit Tab, hit Enter to clear. */
+.searchbox { position: relative; max-width: 72ch; }
+.clear-search {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
+  color: var(--ink-soft); cursor: pointer;
+  background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+  opacity: 0; pointer-events: none;
+}
+.searchbox.has-text .clear-search { opacity: 1; pointer-events: auto; }
+.clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.clear-search[hidden] { display: none; }
 .gloss-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
 .gloss-kind {
   font-family: inherit; font-size: .86rem; color: var(--ink-soft); cursor: pointer;
@@ -452,6 +471,11 @@ body {
 .gloss-entry {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
   padding: 9px 2px 8px; border-bottom: 1px dotted var(--paper-edge); max-width: 78ch;
+  cursor: pointer;
+}
+.gloss-entry.active,
+.gloss-entry:hover {
+  background: var(--paper-deep);
 }
 .gloss-name { font-weight: 700; font-size: 1.02rem; color: var(--blue-ink); border-bottom: none !important; }
 .gloss-name:hover { color: var(--rubric); }
@@ -797,12 +821,14 @@ body {
   }
 
   /* Glossary page */
-  #gloss-filter { padding: 12px 14px; font-size: 16px; }
+  #gloss-filter { padding: 12px 44px 12px 14px; font-size: 16px; }
   .gloss-kinds { gap: 6px; }
   .gloss-kind { font-size: .82rem; padding: 6px 11px; }
   .gloss-entry { padding: 10px 0 8px; max-width: none; }
   .gloss-name { font-size: 1rem; }
   .gloss-def { font-size: .95rem; max-width: none; }
+  .searchbox { max-width: none; }
+  .clear-search { width: 28px; height: 28px; right: 10px; }
 
   /* Riddles & Chronicles */
   .verse-tabs { gap: 6px; }
