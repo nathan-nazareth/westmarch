@@ -148,6 +148,22 @@ export function createRouter(platform: Platform) {
     return rosterCache;
   }
 
+  // ── Pre-computed index: slug → book duels for character guide pages ──
+  // Avoid linear search through BOOK_OUTCOME_LOOKUP for every character request.
+  // Built once at router initialization, not on each request.
+  const bookDuelsBySlug: Map<string, { opponent: string; winner: string; how: string; src: string; kind: string }[]> = new Map();
+  for (const [key, outcome] of BOOK_OUTCOME_LOOKUP) {
+    const [a, b] = key.split("|");
+    const entry = { opponent: b, winner: outcome.winner, how: outcome.how, src: outcome.src, kind: outcome.kind } as const;
+    const existingA = bookDuelsBySlug.get(a);
+    if (existingA) existingA.push(entry);
+    else bookDuelsBySlug.set(a, [entry]);
+    const entryB = { opponent: a, winner: outcome.winner, how: outcome.how, src: outcome.src, kind: outcome.kind } as const;
+    const existingB = bookDuelsBySlug.get(b);
+    if (existingB) existingB.push(entryB);
+    else bookDuelsBySlug.set(b, [entryB]);
+  }
+
   // ── Startup pre-computation for fast cold-starts ──
   // Build roster payload and ETag once
   const rosterPayloadResult = rosterPayload();
