@@ -1,0 +1,9 @@
+{
+  "chromeLaunchConfig": {
+    "executablePath": "/usr/bin/google-chrome",
+    "args": ["--no-sandbox", "--disable-gpu", "--remote-debugging-port=0"]
+  },
+  "standard": "WCAG2AA",
+  "runner": "axe",
+  "timeout": 60000
+}
