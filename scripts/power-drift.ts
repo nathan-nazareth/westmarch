@@ -100,9 +100,13 @@ function determineChangeType(
   if (oldF.species !== newF.species || oldF.vigor !== newF.vigor) {
     return "species/vigor change";
   }
-  // Check if any stat changed
-  const oldStats = oldF.stats;
-  const newStats = newF.stats;
+  // Check if any stat changed — stats may be nested under .stats or at top level
+  const oldStats = oldF.stats
+    ? oldF.stats
+    : ({ strength: oldF.strength, mental: oldF.mental, weapon: oldF.weapon, agility: oldF.agility, experience: oldF.experience } as const);
+  const newStats = newF.stats
+    ? newF.stats
+    : ({ strength: newF.strength, mental: newF.mental, weapon: newF.weapon, agility: newF.agility, experience: newF.experience } as const);
   if (
     oldStats.strength !== newStats.strength ||
     oldStats.mental !== newStats.mental ||

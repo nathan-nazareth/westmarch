@@ -84,6 +84,25 @@ if (existsSync(SNAPSHOT_PATH)) {
   previous = JSON.parse(readFileSync(SNAPSHOT_PATH, "utf-8"));
 }
 
+// Normalize snapshot fighter data: if stats are direct properties (old format),
+// promote them to the nested .stats structure expected by computeFighter
+function normalizeFighter(f: any): any {
+  if (f && f.stats) return f; // already in new format
+  if (f && f.strength !== undefined) {
+    return {
+      ...f,
+      stats: {
+        strength: f.strength,
+        mental: f.mental,
+        weapon: f.weapon,
+        agility: f.agility,
+        experience: f.experience,
+      },
+    };
+  }
+  return f;
+}
+
 // Compute current powers
 const current: Record<string, FighterSnapshot> = {};
 for (const row of ROSTER) {
@@ -101,11 +120,16 @@ const changes: Array<{
 }> = [];
 
 const prevFighters = previous?.fighters ?? {};
-const allSlugs = new Set([...Object.keys(current), ...Object.keys(prevFighters)]);
+// Normalize previous snapshot fighters to match current format
+const normalizedPrevFighters: Record<string, any> = {};
+for (const [slug, f] of Object.entries(prevFighters)) {
+  normalizedPrevFighters[slug] = normalizeFighter(f);
+}
+const allSlugs = new Set([...Object.keys(current), ...Object.keys(normalizedPrevFighters)]);
 
 for (const slug of allSlugs) {
   const now = current[slug];
-  const before = prevFighters[slug];
+  const before = normalizedPrevFighters[slug];
 
   if (!before) {
     changes.push({
