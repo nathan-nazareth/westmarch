@@ -16,6 +16,12 @@
     "balance": "bun src/tools/balance.ts",
     "verify-duel": "bun scripts/verify-duel.ts",
     "verify-duel:loop": "bash scripts/verify-duel-cron.sh",
+||||||| 8f85c97
+    "verify-duel": "bun scripts/verify-duel.ts",
+    "verify-duel:loop": "bun scripts/verify-duel-cron.sh",
+    "seed:backup": "bun scripts/db-backup.ts",
+  "verify-duel": "bun scripts/verify-duel.ts",
+    "verify-duel:loop": "bun scripts/verify-duel-cron.sh",
     "watchdog": "bun scripts/duel-watchdog.ts",
     "arena": "bun scripts/arena-duels.ts",
     "arena:sweep": "bun scripts/arena-canon-sweep.ts",

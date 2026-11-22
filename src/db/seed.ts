@@ -295,6 +295,8 @@ async function backupDatabase() {
   console.log(`💾  Backed up db/duels.db → data/backups/duels.db (${size} bytes)`);
 }
 
+||||||| 8f85c97
+// `bun run seed --backup` also creates a backup in data/backups/duels.db.
 if (import.meta.main) {
   const argv = process.argv.slice(2);
 ||||||| c06022e
@@ -322,5 +324,11 @@ if (import.meta.main) {
   }
 ||||||| c06022e
   if (process.argv.includes("--backup")) await backupDatabase();
+||||||| 8f85c97
+  const args = process.argv.slice(2);
+  if (args.includes("--backup")) {
+    const { backupDatabase } = await import("./backup.js");
+    await backupDatabase();
+  }
   console.log("\nDone. Start the server with: bun start");
 }
