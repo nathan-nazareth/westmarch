@@ -1,0 +1,127 @@
+// ─── Maintenance pack 25 — Place pages: deepen, region fix, one new place ─
+// OWN THIS FILE ALONE. Do not edit any other source file — the merge in
+// ../index.ts picks this up automatically.
+//
+// VERIFICATION (bun run seed && bun run lore && bun run test && bun run guide:qa)
+//
+// 1. THIN ENDINGS. Every place in the merged PLACES set has a placeDeep
+//    entry (0 places with deep IS NULL or length(deep) < 40), so no page is
+//    missing its ending. But several endings are one thin sentence — 76 to 86
+//    characters — where the rest of the Red Book gives a place a real fate.
+//    These two are deepened here, each with ONE book-attested detail taken
+//    from the corpus (.tmp-books/silmarillion.txt):
+//
+//      himlad (76 chars) — "The valley is quiet; Celegorm and Curufin are
+//      gone, and the horses run wild."
+//      The Silmarillion: "Celegorm and Curufin fortified Aglon and held it
+//      with great strength, and all the land of Himlad southward between the
+//      River Aros that rose in Dorthonion and his tributary Celon that came
+//      from Himring." And after the Dagor Bragollach: "Celegorm and Curufin
+//      being defeated fled south and west by the marches of Doriath, and
+//      coming at last to Nargothrond sought harbour with Finrod Felagund."
+//      Added: the valley's bounds (Aros and Celon), and that the two lords
+//      fled to Nargothrond after their defeat.
+//
+//      mouths-of-sirion (78 chars) — "The delta is drowned; the survivors
+//      sailed west, and the sea covers the ruins."
+//      The Silmarillion: "for they kept a foothold also at the Mouths of
+//      Sirion, and there many light and swift ships lay hid in the creeks
+//      and waters where the reeds were dense as a forest." Added: the hidden
+//      ships in the reed-choked creeks — the haven's one defence, and the
+//      reason Círdan's people could still sail when all else was lost.
+//
+// 2. ONE BAD REGION FILING. Every place must be filed under exactly one
+//    contents-page region, and the seed throws if a place is filed under
+//    two. The merged regions carry a ninth heading, "The Far East, Far South
+//    & Outer World", introduced by session-06. Twelve places sit under it,
+//    and among them one is filed under a heading that has no business
+//    holding it:
+//
+//      far-harad — Far Harad is the deep southern land of the Mûmakil, and
+//      the base list already files harad, khand and rhun together under
+//      "Harad, Khand & Rhûn". Far Harad belongs with Harad, not in a
+//      separate "outer world" bucket.
+//
+//    The re-filing is a MOVE, not an addition: far-harad is removed from
+//    the Far East heading in session-06 and added to the Harad heading in
+//    this pack, so it is still filed exactly once and the seed's
+//    two-regions check stays green.
+//
+// 3. ONE MISSING PLACE — Buckland. The Eastfarthing country of the
+//    Brandybucks, hemmed by the High Hay against the Old Forest, has pages
+//    for its villages (Bucklebury, Stock, Crickhollow) and for its Hall
+//    (Brandy Hall) but none for the land itself. The books describe it
+//    fully: the High Hay hedge running "all the way from Brandywine Bridge,
+//    in a big loop curving away from the river, to Haysend (where the
+//    Withywindle flowed out of the Forest into the Brandywine): well over
+//    twenty miles from end to end"; the doors locked after dark, "and that
+//    also was not usual in the Shire"; the Bucklanders "peculiar, half
+//    foreigners", fond of boats and, some of them, able to swim. From the
+//    Return of the King: the Horn-cry of Buckland, the Buckland Gate, and
+//    Merry Brandybuck — Master of Buckland — who "lived together for some
+//    time at Crickhollow" with Pippin after the Scouring.
+//
+//    Files: places (description), placeDeep (the ending behind the lamp),
+//    placeRegions ("The Shire & Eriador"), placeAliases (the phrases the
+//    books use for it).
+
+import type { Pack } from "../types.js";
+
+export const pack: Pack = {
+  id: "maint-25",
+  title: "Place pages: two deepened endings, one region re-filing, one new place",
+  scope:
+    "Deepen the thin endings for Himlad and the Mouths of Sirion, re-file Far Harad under the Harad region, and add the missing Buckland page.",
+
+  // ── Deepen two thin endings with one book-attested detail each ──
+  placeDeep: {
+    "himlad":
+      "The valley is quiet; Celegorm and Curufin are gone, and the horses run wild. " +
+      "Their land was the country southward between the River Aros, which rose in Dorthonion, " +
+      "and its tributary the Celon, which came from Himring. After the Dagor Bragollach, " +
+      "the two lords were defeated and fled south and west by the marches of Doriath, " +
+      "coming at last to Nargothrond to seek harbour with Finrod Felagund.",
+
+    "mouths-of-sirion":
+      "The delta is drowned; the survivors sailed west, and the sea covers the ruins. " +
+      "Even at the last, when the havens of Brithombar and Eglarest were broken, " +
+      "Círdan's people kept a foothold at the Mouths of Sirion, " +
+      "and many light and swift ships lay hid in the creeks and waters " +
+      "where the reeds were dense as a forest.",
+  },
+
+  // ── One new place: Buckland ──
+  places: [
+    ["buckland", "Buckland", "region", "l",
+      "The country in the Eastfarthing of the Shire, between the Brandywine and the Old Forest, " +
+      "held by the Brandybucks — once the Oldbucks — whose Master keeps the High Hay hedge " +
+      "against the wood. The Bucklanders keep their doors locked after dark, which is not usual in the Shire, " +
+      "and they are a peculiar folk, fond of boats and, some of them, able to swim."],
+  ],
+
+  placeRegions: {
+    // ── The region re-filing: Far Harad belongs with Harad, not in a
+    //    separate 'outer world' bucket. Far-harad is removed from the Far
+    //    East heading in session-06 and added here, so it stays filed once.
+    "Harad, Khand & Rhûn": ["far-harad"],
+
+    // ── The new place ──
+    "The Shire & Eriador": ["buckland"],
+  },
+
+  placeAliases: {
+    "buckland": ["the Buckland", "the Bucklanders' country", "the Eastfarthing country"],
+  },
+
+  // Empty collections for the fields this pack does not touch.
+  characters: {},
+  dictionary: [],
+  articles: [],
+  roster: [],
+  aliases: {},
+  females: [],
+  relations: [],
+  groups: [],
+  canonDuels: {},
+  loreChecks: [],
+};
