@@ -86,6 +86,14 @@
     "riddle": "bun src/tools/riddle.ts"
     "riddle": "bun src/tools/riddle.ts",
   "backup": "bun scripts/backup-db.ts"
+||||||| 8f85c97
+    "riddle": "bun src/tools/riddle.ts"
+    "riddle": "bun src/tools/riddle.ts",
+    "canon-audit": "bun src/tools/canon-audit.ts",
+    "canon-verify": "bun src/tools/canon-verify.ts",
+    "canon-verify:shell": "bash scripts/canon-verify.sh",
+    "canon-pull": "git pull origin main && bun run canon-audit",
+    "canon-fix": "node scripts/canon-fix.mjs"
   },
   "engines": {
     "node": "24.x"

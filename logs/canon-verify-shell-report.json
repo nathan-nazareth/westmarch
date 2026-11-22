@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-11-22T08:08:27+05:30",
+  "gitInfo": {
+    "branch": "t3/canon-audit-verify-content",
+    "hash": "8f85c97"
+  },
+  "duration_seconds": 202,
+  "check_passed": true,
+  "grep_issues": [],
+  "status": "PASS"
+}
