@@ -263,6 +263,18 @@ clearBtn.addEventListener("click", () => {
 });
 input.addEventListener("input", syncClear);
 
+// The clear-search button: a real button so it is reachable from keyboard and
+// screen readers — type a word, hit Tab, hit Enter to clear.
+const clearBtn = $("search-clear");
+function syncSearchClear() { clearBtn.hidden = !input.value.trim(); }
+clearBtn.addEventListener("click", () => {
+  input.value = "";
+  closeDrop();
+  syncSearchClear();
+  input.focus();
+});
+input.addEventListener("input", syncSearchClear);
+
 // "/" focuses the search from anywhere.
 ||||||| f1929f6
 // "/" focuses the search from anywhere.

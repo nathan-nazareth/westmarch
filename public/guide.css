@@ -150,6 +150,23 @@ body {
 .searchbox .clear-btn:hover { opacity: 1; color: var(--rubric); border-color: var(--rubric-soft); }
 .searchbox .clear-btn:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
 .searchbox .clear-btn[hidden] { display: none; }
+||||||| 9d77792
+
+/* The clear-search affordance: a small × tucked inside the right end of the
+   filter. It is a real button (not a CSS pseudo) so it is reachable from
+   keyboard and screen readers — type a word, hit Tab, hit Enter to clear. */
+.search-clear {
+  position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
+  color: var(--ink-soft); cursor: pointer;
+  background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.search-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.search-clear:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: 1px; }
+.search-clear[hidden] { display: none; }
 #search-drop {
   position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40;
   padding-right: 40px; /* make room for clear button */
@@ -2410,6 +2427,7 @@ body {
     padding: 12px 14px; 
     padding: var(--space-3) var(--space-3); 
   }
+  .search-clear { right: 8px; }
   #search-drop { 
     left: 0; right: 0; 
     max-height: 50vh; 
