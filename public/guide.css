@@ -349,11 +349,35 @@ body {
 /* ── Dictionary page ── */
 .dict-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
 #dict-filter {
-  width: 100%; max-width: 72ch; padding: 11px 16px;
+  width: 100%; max-width: 72ch; padding: 11px 44px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #dict-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+
+/* The clear-search button — a small inked pill at the field's end, hidden
+   when there is nothing to clear so it never pushes the measure. */
+.dict-filter-wrap {
+  position: relative;
+  max-width: 72ch;
+}
+.dict-clear {
+  position: absolute;
+  right: 7px; top: 50%;
+  transform: translateY(-50%);
+  font-family: inherit; font-size: .78rem; font-weight: 700;
+  color: var(--ink-faint);
+  background: rgba(255,252,242,.85);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.08); }
+.dict-clear:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: 1px; }
+.dict-clear[hidden] { display: none; }
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
 .dict-letter {
   color: var(--rubric); font-size: .85rem; letter-spacing: .2em; font-weight: 700;
@@ -743,9 +767,10 @@ body {
 
   /* Dictionary page */
   #dict-filter { 
-    padding: 12px 14px; 
+    padding: 12px 44px 12px 14px; 
     font-size: 16px; 
   }
+  .dict-clear { padding: 5px 12px; font-size: .82rem; }
   .dict-entry { 
     padding: 10px 0 8px; 
     max-width: none; 
