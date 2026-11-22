@@ -12,8 +12,27 @@ export async function renderDictionary(presetQuery = "") {
   if (!Array.isArray(data)) return errorPanel("The dictionary");
   const bookWords = data;
 
-  const all = () => [...bookWords, ...dictLocal()]
-    .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+  // Pre-compute normalized fields for fast filtering
+  const enhance = (d) => ({
+    ...d,
+    normWord: dictNorm(d.word),
+    normGloss: dictNorm(d.gloss),
+    normOrigin: dictNorm(d.origin || "")
+  });
+  const bookWordsEnhanced = bookWords.map(enhance);
+
+  // Cache the sorted combined array; invalidate when local additions change
+  let cachedSorted = null;
+  let cachedLocalLength = -1;
+  const all = () => {
+    const local = dictLocal();
+    if (local.length === cachedLocalLength && cachedSorted) return cachedSorted;
+    const enhancedLocal = local.map(enhance);
+    cachedSorted = [...bookWordsEnhanced, ...enhancedLocal]
+      .sort((a, b) => a.normWord.localeCompare(b.normWord, "en", { sensitivity: "base" }));
+    cachedLocalLength = local.length;
+    return cachedSorted;
+  };
 
   setTitle("Dictionary of Middle-earth");
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");
@@ -50,13 +69,13 @@ export async function renderDictionary(presetQuery = "") {
 
   function paint() {
     const q = dictNorm(filterInput.value.trim());
-    const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
+    const entries = all().filter((d) => !q || d.normWord.includes(q) || d.normGloss.includes(q) || d.normOrigin.includes(q));
     countEl.textContent = q
       ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
       : `${entries.length} words in the book`;
     let letter = null, html = "";
     for (const d of entries) {
-      const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
+      const L = d.normWord.replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
       if (L !== letter) { letter = L; html += `<h3 class="dict-letter">${L}</h3>`; }
       const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
       const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
@@ -79,7 +98,8 @@ export async function renderDictionary(presetQuery = "") {
     const note = $("dict-add-note");
     const word = f.word.value.trim(), gloss = f.gloss.value.trim(), origin = f.origin.value.trim();
     if (!word || !gloss) return;
-    if (all().some((d) => dictNorm(d.word) === dictNorm(word))) {
+    const normWord = dictNorm(word);
+    if (all().some((d) => d.normWord === normWord)) {
       note.textContent = `“${word}” is already in the dictionary.`;
       return;
     }

@@ -38,8 +38,14 @@ export async function renderGlossary(presetQuery = "") {
     text: glossNorm([w.word, w.origin || "", w.gloss || ""].join(" ")),
     books: "", mine: true,
   }));
+  // Pre-compute normalized search text for every entry
   const all = [...entries, ...readerWords]
-    .sort((a, b) => glossNorm(a.name).localeCompare(glossNorm(b.name), "en", { sensitivity: "base" }));
+    .map(e => ({
+      ...e,
+      normName: glossNorm(e.name),
+      normText: e.text || glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" "))
+    }))
+    .sort((a, b) => a.normName.localeCompare(b.normName, "en", { sensitivity: "base" }));
 
   const counts = { all: all.length, character: 0, place: 0, word: 0, article: 0 };
   for (const e of all) counts[e.kind]++;
@@ -92,8 +98,7 @@ export async function renderGlossary(presetQuery = "") {
     return all.filter((e) => {
       if (!kf(e)) return false;
       if (!q) return true;
-      const hay = glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" "));
-      return hay.includes(q);
+      return e.normText.includes(q);
     });
   }
 
@@ -101,16 +106,16 @@ export async function renderGlossary(presetQuery = "") {
     const shown = current();
     const q = filterInput.value.trim();
     countEl.textContent = q
-      ? `${shown.length} entr${shown.length === 1 ? "y" : "ies"} for “${q}”`
+      ? `${shown.length} entr${shown.length === 1 ? "y" : "ies"} for "${q}"`
       : `${shown.length} entries in the glossary`;
 
     // Letter rail — only letters that actually have entries.
-    const letters = [...new Set(shown.map((e) => (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase()))].sort();
+    const letters = [...new Set(shown.map((e) => (e.normName.replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase()))].sort();
     lettersEl.innerHTML = letters.map((L) => `<a href="#gloss-${L}">${esc(L)}</a>`).join("");
 
     let letter = null, html = "";
     for (const e of shown) {
-      const L = (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
+      const L = (e.normName.replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
       if (L !== letter) {
         letter = L;
         html += `<h3 class="gloss-letter" id="gloss-${esc(L)}">${esc(L)}</h3>`;
