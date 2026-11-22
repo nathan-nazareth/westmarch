@@ -108,6 +108,10 @@ body {
 .spoiler-toggle:hover { border-color: var(--rubric-soft); }
 .spoiler-toggle.on { color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.06); }
 .spoiler-toggle.on .lamp { filter: none; }
+.spoiler-toggle:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 
 /* ── content column ── */
 .guide-main .quiet { color: var(--ink-faint); font-style: italic; }
@@ -222,6 +226,10 @@ body {
   padding: 7px 16px;
 }
 .retry-btn:hover { background: rgba(138,47,31,.12); }
+.retry-btn:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 .random-btn { font-style: italic; }
 
 /* ── the spoiler rubric ── */
@@ -237,6 +245,10 @@ body {
 }
 .deep-gate:hover { background: rgba(138,47,31,.13); border-color: var(--rubric); }
 .deep-gate:active { transform: translateY(1px); }
+.deep-gate:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 .deep-body {
   overflow: hidden; max-height: 0; opacity: 0; transition: max-height .6s ease, opacity .5s ease;
 }
@@ -259,6 +271,10 @@ body {
   background: rgba(255,252,242,.5);
 }
 .arena-cta:hover { border-color: var(--rubric); color: var(--rubric); }
+.arena-cta:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 
 /* ── Book-settled duels ── */
 .book-duels { margin-top: 22px; max-width: 72ch; }
@@ -282,6 +298,10 @@ body {
 .book-duel-chip:hover {
   border-color: var(--rubric);
   transform: translateY(-1px);
+}
+.book-duel-chip:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
 }
 .book-duel-result {
   font-size: .65rem;
@@ -344,6 +364,10 @@ body {
 .notables .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .notables .chips a { display: inline-block; padding: 3px 12px; background: rgba(44, 74, 110, .07); border: 1px solid var(--paper-edge); border-radius: var(--radius-pill); color: var(--blue-ink); text-decoration: none; font-size: .92rem; }
 .notables .chips a:hover { border-color: var(--blue-ink); background: rgba(44, 74, 110, .12); }
+.notables .chips a:focus-visible {
+  outline: 2px solid var(--blue-ink);
+  outline-offset: 2px;
+}
 .notables .chips .pw { color: var(--ink-faint); font-size: .78em; font-variant-numeric: oldstyle-nums; }
 
 /* ── Dictionary page ── */
@@ -408,6 +432,10 @@ body {
 }
 .dict-add input:focus, .dict-add textarea:focus { outline: none; border-color: var(--rubric-soft); }
 .dict-add button { align-self: flex-start; cursor: pointer; }
+.dict-add button:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 #dict-add-note { margin: 0; font-size: .85rem; min-height: 1.2em; }
 
 /* ── Glossary page ──
@@ -434,6 +462,10 @@ body {
   font-weight: 700;
 }
 .gloss-kind.on .n { color: var(--rubric-soft); }
+.gloss-kind:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 .gloss-page #gloss-count { margin: 12px 2px 8px; font-size: .85rem; }
 .gloss-letters {
   display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 6px;
@@ -485,6 +517,10 @@ body {
   font-weight: 700;
 }
 .verse-tab.on .n { color: var(--rubric-soft); }
+.verse-tab:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 .verse-kicker { margin: 4px 2px 16px; font-size: .88rem; color: var(--ink-faint); font-style: italic; }
 .verse-entry { margin: 0 0 26px; max-width: 72ch; overflow-wrap: break-word; }
 .verse-entry p { overflow-wrap: break-word; max-width: 72ch; }
@@ -532,6 +568,10 @@ body {
 }
 .riddle-gate:hover { background: rgba(138,47,31,.07); border-color: var(--rubric-soft); }
 .riddle-gate.on { background: rgba(138,47,31,.1); }
+.riddle-gate:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 .riddle-answer {
   max-height: 0; overflow: hidden; opacity: 0;
   transition: max-height .3s ease, opacity .25s ease, margin .3s ease;
@@ -559,6 +599,10 @@ body {
   padding: 7px 16px; transition: background .18s;
 }
 .riddle-check-btn:hover { background: var(--rubric-soft); }
+.riddle-check-btn:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 .riddle-feedback {
   margin-top: 8px; font-size: .9rem; font-style: italic; min-height: 1.2em;
 }
@@ -656,6 +700,10 @@ body {
   outline: none; border-color: var(--rubric-soft);
 }
 .request-page button { align-self: flex-start; cursor: pointer; }
+.request-page button:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 #request-note { margin: 0; font-size: .9rem; min-height: 1.3em; line-height: 1.6; }
 
 /* ── Hub back-link (contextual return) ── */
