@@ -346,10 +346,24 @@ body {
 .notables .chips a:hover { border-color: var(--blue-ink); background: rgba(44, 74, 110, .12); }
 .notables .chips .pw { color: var(--ink-faint); font-size: .78em; font-variant-numeric: oldstyle-nums; }
 
+/* ── Clear-search button, shared by the dictionary and glossary filters ──
+   Wraps the input so the ✕ can sit inside the field's right edge without
+   overlapping the text. Hidden until there is something to clear. */
+.search-with-clear { position: relative; }
+.search-with-clear .input-clear {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  font: inherit; font-size: .85rem; line-height: 1;
+  color: var(--ink-faint); background: transparent; border: none;
+  cursor: pointer; padding: 4px 6px; border-radius: var(--radius-sm);
+  transition: color .15s, background .15s;
+}
+.search-with-clear .input-clear:hover { color: var(--rubric); background: rgba(138,47,31,.08); }
+.search-with-clear .input-clear:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: -2px; }
+
 /* ── Dictionary page ── */
 .dict-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
 #dict-filter {
-  width: 100%; max-width: 72ch; padding: 11px 16px;
+  width: 100%; max-width: 72ch; padding: 11px 38px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
@@ -388,7 +402,7 @@ body {
 .gloss-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
 .gloss-controls { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
 #gloss-filter {
-  width: 100%; padding: 11px 16px;
+  width: 100%; padding: 11px 38px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
@@ -743,7 +757,7 @@ body {
 
   /* Dictionary page */
   #dict-filter { 
-    padding: 12px 14px; 
+    padding: 12px 40px 12px 14px; 
     font-size: 16px; 
   }
   .dict-entry { 
@@ -765,7 +779,7 @@ body {
   }
 
   /* Glossary page */
-  #gloss-filter { padding: 12px 14px; font-size: 16px; }
+  #gloss-filter { padding: 12px 40px 12px 14px; font-size: 16px; }
   .gloss-kinds { gap: 6px; }
   .gloss-kind { font-size: .82rem; padding: 6px 11px; }
   .gloss-entry { padding: 10px 0 8px; max-width: none; }
