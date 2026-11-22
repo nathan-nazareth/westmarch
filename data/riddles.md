@@ -9594,3 +9594,247 @@ A hammer's stroke, a cry of red —
 My people's rings are with the dead.
 
 *Celebrimbor*
+||||||| 883dc17
+### Riddle 212
+Yavanna shaped my being when the elder forest rose,
+And I am eldest of the Ents, whom ancient power chose.
+In Fangorn’s heart I kept the wood where tree-branches twine,
+And mourned my Entwives, though vanished they did resign.
+To Morgoth’s war I marched with drum and trumpet dread,
+And Isengard’s slopes I trod ere Saruman was fled.
+Two hobbits came beneath my branches, while the war passed near,
+And blew the horn that stirred my people from their forest fear.
+
+*Treebeard*
+
+
+### Riddle 213
+I was born in Doriath, ’mid the forest’s shade,
+Where Thingol’s halls in hidden Doriath were made.
+For Beren I sang, and guards of the King did chase,
+Till I with dancing won the grace of his gaze.
+I gave the Elf-stone to win his heart from fate,
+And with him fared through dangers dark and great.
+Dragons and Sauron I slew or put to flight,
+Then begged to share his doom and mortal blight.
+
+*Lúthien*
+
+
+### Riddle 214
+I was Húrin, sworn to Morgoth’s gloomy might,
+Who seized the Silmaril and bore it from the light.
+The sons of Fëanor took me bound with speed,
+And Morgoth’s dread decree became my daily deed.
+My son was Nienor, who in forest slew
+The Dark Lord’s shadow, then the curse o’er him drew.
+At Gondolin I came, and Turgon’s blood I shed,
+Then named myself, and Nienor chose death instead.
+
+*Húrin*
+
+
+### Riddle 215
+I was born in Valinor, ’mid the light of dawn,
+Where Fëanor’s kindred bore the starry awe.
+I forsook the Blessed Realm for Morgoth’s bane,
+And in Middle-earth my armored steed did gain.
+At Ered Nuini I met the Dark Lord’s host,
+And Gothmog’s blade my helm and shoulder wrought.
+I drove his fangs beneath the gates of stone,
+And fell alone, my horse beside me prone.
+
+*Fingolfin*
+
+
+### Riddle 216
+I was the weariest of the five, in robes of brown,
+Who gave up the shape of Man to walk as beasts go down
+In Rhud-laf I dwell, where Mirkwood's dark is near,
+And my ravens bear my words for those who'd listen hear.
+My power grew thin as the centuries turned,
+And yet the White Rider came, ere the shadow was learned.
+I spoke of the Ring and the Nazgûl's dread,
+And sent a raven west when the war was spread.
+
+*Radagast the Brown*
+
+
+### Riddle 217
+I was the hound Oromë shaped, the first music of the World,
+Whose bellow rang through the forests deep, from the hills to the cold.
+I ran through Ered Luin's shade when the Elves were in flight,
+And guarded them from the shadow's reach with my teeth and my might.
+Then Mirkwood's dark I roamed, and the peaks I at last sought,
+Till Orcs shot a thorn in my side, and my strength was brought nought.
+In Nírn's quiet field I lie, where the flowers gently bend,
+And the World's first song fell silent, ere the Maker's grief did end.
+
+*Huan*
+
+
+### Riddle 218
+
+I was the younger son of Denethor's line,
+Who kept the fords where the great waters entwine.
+The Nazgûl's breath I faced with ranger's blade,
+And spared the hobbits that the Dark Lord paid.
+In Osgiliath's broken walls I bore a wound,
+And by the river's side was taken bound.
+The shield-maiden's hand I won in healing's bower,
+And rule fair Ithilien, my lasting power.
+
+*Faramir*
+
+
+### Riddle 219
+I was of the Teleri's first tide, o'er the dark sea I came,
+Where the Mearas' grey shores shaped the shipwright's name.
+I built my craft by the harbour's cold light,
+And bore Vilya, the Star, through the long and the night.
+Elros the Half-elven did give me the gift,
+And I kept it long, 'til the small one came on the drift.
+I was the eldest of living folk in that age,
+And watched at the Shore the last Eldar take the stage.
+
+*Círdan*
+
+### Riddle 220
+
+I was Angainléth, in Nogrod forged of black steel,
+And in Doriath's hidden hall my maker's hand did seal.
+By Beleg the Bold I was drawn from the barrow's cold breath,
+To cleave the shadow of the north and sunder death.
+In the hand of the Hapless I drank the worm's hot blood,
+And spoke with a voice of iron, a doom from out the mud;
+When the last of the cursed line fell upon my edge,
+I bore him beyond the circles, where no grief can bide.
+
+*Gurthang*
+### Riddle 212
+Yavanna shaped my being when the elder forest rose,
+And I am eldest of the Ents, whom ancient power chose.
+In Fangorn’s heart I kept the wood where tree-branches twine,
+And mourned my Entwives, though vanished they did resign.
+To Morgoth’s war I marched with drum and trumpet dread,
+And Isengard’s slopes I trod ere Saruman was fled.
+Two hobbits came beneath my branches, while the war passed near,
+And blew the horn that stirred my people from their forest fear.
+
+*Treebeard*
+
+
+### Riddle 213
+I was born in Doriath, ’mid the forest’s shade,
+Where Thingol’s halls in hidden Doriath were made.
+For Beren I sang, and guards of the King did chase,
+Till I with dancing won the grace of his gaze.
+I gave the Elf-stone to win his heart from fate,
+And with him fared through dangers dark and great.
+Dragons and Sauron I slew or put to flight,
+Then begged to share his doom and mortal blight.
+
+*Lúthien*
+
+
+### Riddle 214
+I was Húrin, sworn to Morgoth’s gloomy might,
+Who seized the Silmaril and bore it from the light.
+The sons of Fëanor took me bound with speed,
+And Morgoth’s dread decree became my daily deed.
+My son was Nienor, who in forest slew
+The Dark Lord’s shadow, then the curse o’er him drew.
+At Gondolin I came, and Turgon’s blood I shed,
+Then named myself, and Nienor chose death instead.
+
+*Húrin*
+
+
+### Riddle 215
+I was born in Valinor, ’mid the light of dawn,
+Where Fëanor’s kindred bore the starry awe.
+I forsook the Blessed Realm for Morgoth’s bane,
+And in Middle-earth my armored steed did gain.
+At Ered Nuini I met the Dark Lord’s host,
+And Gothmog’s blade my helm and shoulder wrought.
+I drove his fangs beneath the gates of stone,
+And fell alone, my horse beside me prone.
+
+*Fingolfin*
+
+
+### Riddle 216
+I was the weariest of the five, in robes of brown,
+Who gave up the shape of Man to walk as beasts go down
+In Rhud-laf I dwell, where Mirkwood's dark is near,
+And my ravens bear my words for those who'd listen hear.
+My power grew thin as the centuries turned,
+And yet the White Rider came, ere the shadow was learned.
+I spoke of the Ring and the Nazgûl's dread,
+And sent a raven west when the war was spread.
+
+*Radagast the Brown*
+
+
+### Riddle 217
+I was the hound Oromë shaped, the first music of the World,
+Whose bellow rang through the forests deep, from the hills to the cold.
+I ran through Ered Luin's shade when the Elves were in flight,
+And guarded them from the shadow's reach with my teeth and my might.
+Then Mirkwood's dark I roamed, and the peaks I at last sought,
+Till Orcs shot a thorn in my side, and my strength was brought nought.
+In Nírn's quiet field I lie, where the flowers gently bend,
+And the World's first song fell silent, ere the Maker's grief did end.
+
+*Huan*
+
+
+### Riddle 218
+
+I was the younger son of Denethor's line,
+Who kept the fords where the great waters entwine.
+The Nazgûl's breath I faced with ranger's blade,
+And spared the hobbits that the Dark Lord paid.
+In Osgiliath's broken walls I bore a wound,
+And by the river's side was taken bound.
+The shield-maiden's hand I won in healing's bower,
+And rule fair Ithilien, my lasting power.
+
+*Faramir*
+
+
+### Riddle 219
+I was of the Teleri's first tide, o'er the dark sea I came,
+Where the Mearas' grey shores shaped the shipwright's name.
+I built my craft by the harbour's cold light,
+And bore Vilya, the Star, through the long and the night.
+Elros the Half-elven did give me the gift,
+And I kept it long, 'til the small one came on the drift.
+I was the eldest of living folk in that age,
+And watched at the Shore the last Eldar take the stage.
+
+*Círdan*
+
+### Riddle 220
+
+I was Angainléth, in Nogrod forged of black steel,
+And in Doriath's hidden hall my maker's hand did seal.
+By Beleg the Bold I was drawn from the barrow's cold breath,
+To cleave the shadow of the north and sunder death.
+In the hand of the Hapless I drank the worm's hot blood,
+And spoke with a voice of iron, a doom from out the mud;
+When the last of the cursed line fell upon my edge,
+I bore him beyond the circles, where no grief can bide.
+
+*Gurthang*
+
+### Riddle 221
+
+I dwelt in Nan Elmoth's shadow, loving night beneath the stars,
+With Dwarven friends I learned the forge, where galvorn earned its marks.
+From starborn iron I wrought two blades in depths of starlit night;
+One sold to Thingol for dwelling, one kept close, until the son took flight.
+My curse fell on Aredhel lone, upon the cliff I chose my end,
+My son Maeglin sold Gondolin—my name remains with grief unspent.
+
+*Eöl*
