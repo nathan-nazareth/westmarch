@@ -100,6 +100,11 @@
     "canon-verify:shell": "bash scripts/canon-verify.sh",
     "canon-pull": "git pull origin main && bun run canon-audit",
     "canon-fix": "node scripts/canon-fix.mjs"
+||||||| 883dc17
+    "riddle": "bun src/tools/riddle.ts"
+    "riddle": "bun src/tools/riddle.ts",
+    "css:lint": "bun src/tools/css-lint.ts",
+    "css:fix": "bun src/tools/css-fix.ts"
   },
   "engines": {
     "node": "24.x"
