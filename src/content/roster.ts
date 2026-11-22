@@ -244,7 +244,7 @@ const MEN_THIRD: Row[] = [
   ["Wulf", "", "Man", "Dunland", 84, 62, 84, 72, 70, 35, "Dunlending lord who took Edoras; slain by Fréaláf."],
   ["Castamir", "the Usurper", "Man", "Gondor", 80, 65, 85, 70, 74, 55, "The Usurper; his kin-strife bled Gondor white."],
   ["Eärnur", "", "Dúnedain", "Gondor", 96, 73, 99, 88, 84, 45, "Last King of Gondor; rode to Minas Morgul and was never seen again."],
-  ["Gríma", "Wormtongue", "Man", "Rohan", 45, 70, 50, 66, 55, 45, "His tongue was his weapon; Saruman's hand up his back."],
+  ["Gríma", "Wormtongue", "Man", "Rohan", 45, 70, 50, 66, 55, 45, "His tongue was his weapon; Saruman's hand up his back. At the door of Bag End his own knife ended the chief of the Istari — the book records it, and the chronicle scores the wizard the stronger."],
   ["Barliman Butterbur", "", "Man", "Bree", 50, 55, 40, 50, 42, 50, "Host of the Prancing Pony; forgot the letter, made up for it later."],
   ["Bill Ferny", "", "Man", "Bree", 45, 40, 48, 50, 35, 40, "Bree ruffian; sold them a pony at highwayman prices."],
   ["Harry Goatleaf", "", "Man", "Bree", 40, 38, 42, 44, 35, 45, "Bree's West-gate watchman; half ruffian, all sneak."],
