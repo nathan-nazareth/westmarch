@@ -142,6 +142,12 @@ export async function renderGlossary(presetQuery = "") {
           <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
           <button type="button" class="field-clear" id="gloss-clear" aria-label="Clear search" title="Clear search">✕</button>
         </div>
+||||||| f1929f6
+        <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <div class="input-wrap">
+          <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+          <button id="gloss-clear" class="clear-search" title="Clear search" aria-label="Clear search">×</button>
+        </div>
         <div class="gloss-kinds" role="group" aria-label="Filter by kind">
           ${GLOSS_KINDS.map((k, i) => `<button type="button" class="gloss-kind${i === 0 ? " on" : ""}" data-kind="${k.key}">${k.label} <span class="n">${counts[k.key]}</span></button>`).join("")}
         </div>
@@ -160,6 +166,8 @@ export async function renderGlossary(presetQuery = "") {
   const lettersEl = $("gloss-letters");
   const clearBtn = $("gloss-clear");
   const box = $("gloss-searchbox");
+||||||| f1929f6
+  const clearBtn = $("gloss-clear");
 ||||||| f1929f6
   const clearBtn = $("gloss-clear");
   let kind = "all";
@@ -215,6 +223,17 @@ export async function renderGlossary(presetQuery = "") {
     paint();
     filterInput.focus();
   });
+
+  function syncClearButton() {
+    clearBtn.hidden = !filterInput.value;
+  }
+  clearBtn.addEventListener("click", () => {
+    filterInput.value = "";
+    syncClearButton();
+    filterInput.focus();
+    paint();
+  });
+  filterInput.addEventListener("input", () => { syncClearButton(); paint(); });
 
   function current() {
     const q = glossNorm(filterInput.value.trim());
@@ -355,5 +374,7 @@ export async function renderGlossary(presetQuery = "") {
   syncClear();
 ||||||| f1929f6
   syncClearBtn();
+||||||| f1929f6
+  syncClearButton();
   if (presetQuery) filterInput.focus();
 }

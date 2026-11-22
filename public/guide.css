@@ -1087,6 +1087,20 @@ body {
 .field-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); }
 .field-clear:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
 
+||||||| f1929f6
+.input-wrap { position: relative; }
+.input-wrap input { padding-right: 38px; }
+.clear-search {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border: none; cursor: pointer;
+  background: var(--paper-edge); border-radius: 50%;
+  font-size: 14px; line-height: 1; color: var(--ink-faint);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s;
+}
+.clear-search:hover { background: var(--rubric-soft); color: var(--paper); }
+.clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+.clear-search[hidden] { display: none; }
 #dict-filter {
   width: 100%; max-width: 72ch; padding: 11px 40px 11px 16px;
 ||||||| f1929f6
@@ -2655,6 +2669,9 @@ body {
 ||||||| f1929f6
     padding: 12px 14px; 
     padding: 12px 36px; 
+||||||| f1929f6
+    padding: 12px 14px; 
+    padding: 12px 44px 12px 14px; 
     font-size: 16px; 
   }
   .dict-clear { width: 28px; height: 28px; right: var(--space-2); }
@@ -2665,6 +2682,8 @@ body {
 ||||||| f1929f6
   .search-wrap { max-width: none; }
   .search-wrap .search-clear { width: 30px; height: 30px; right: 6px; font-size: 1rem; }
+||||||| f1929f6
+  .dict-page .clear-search { right: 8px; width: 32px; height: 32px; }
   .dict-entry { 
     padding: 10px 0 var(--space-2); 
 ||||||| fe9b581
@@ -2739,6 +2758,10 @@ body {
 ||||||| c6c48c4
   #gloss-filter { padding: 12px 14px; font-size: 16px; }
   #gloss-filter { padding: 12px 44px 12px 14px; font-size: 16px; }
+||||||| f1929f6
+  #gloss-filter { padding: 12px 14px; font-size: 16px; }
+  #gloss-filter { padding: 12px 44px 12px 14px; font-size: 16px; }
+  .gloss-page .clear-search { right: 8px; width: 32px; height: 32px; }
   .gloss-kinds { gap: 6px; }
   .gloss-kind { font-size: .82rem; padding: 6px 11px; }
   .gloss-entry { padding: 10px 0 8px; max-width: none; }
