@@ -1691,3 +1691,14 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+I am the herald of the King of the Air,
+The mightiest of all the lesser Powers;
+My voice is the trumpet the sky-hosts hear,
+And I bear the sword of Manwë, bright and clear.
+At the last battle I shall stand at the right
+Of Tulkas, who wrestled the Dark Lord in his might.
+
+*Eönwë*
