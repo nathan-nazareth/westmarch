@@ -348,12 +348,40 @@ body {
 
 /* ── Dictionary page ── */
 .dict-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
+.input-row { position: relative; max-width: 72ch; }
+.input-row input { width: 100%; padding: 11px 38px 11px 16px; }
+.input-clear {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  font: inherit; font-size: 1.1rem; font-weight: 700; line-height: 1;
+  color: var(--ink-faint); background: transparent; border: none;
+  cursor: pointer; padding: 4px 8px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+}
+.input-clear:hover { color: var(--rubric); background: rgba(138,47,31,.08); }
+.input-clear:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: 1px; }
 #dict-filter {
-  width: 100%; max-width: 72ch; padding: 11px 64px 11px 16px;
+  width: 100%; max-width: 72ch; padding: 11px 40px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #dict-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+
+/* The clear-search affordance: a small × tucked inside the right end of the
+   filter. It is a real button (not a CSS pseudo) so it is reachable from
+   keyboard and screen readers — type a word, hit Tab, hit Enter to clear. */
+.dict-filter-wrap { position: relative; max-width: 72ch; }
+.dict-clear {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
+  color: var(--ink-soft); cursor: pointer;
+  background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.dict-clear:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.dict-clear[hidden] { display: none; }
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
 .dict-letter {
   color: var(--rubric); font-size: .85rem; letter-spacing: .2em; font-weight: 700;
@@ -393,23 +421,6 @@ body {
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #gloss-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
-
-/* ── Clear-search button ──
-   A reader who typed "morthond" and wants to start over should not have to
-   backspace ten times. The button appears at the right of a populated field. */
-.searchbox { position: relative; }
-.searchbox input { padding-right: 68px; }
-.clear-search {
-  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
-  width: 30px; height: 30px; border-radius: 50%;
-  border: 1px solid var(--paper-edge); background: rgba(255,252,242,.75);
-  color: var(--ink-faint); cursor: pointer; font-size: .95rem; line-height: 1;
-  display: none; align-items: center; justify-content: center;
-  transition: border-color .15s, color .15s, background .15s;
-}
-.searchbox.has-text .clear-search { display: flex; }
-.clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.08); }
-.clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
 .gloss-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
 .gloss-kind {
   font-family: inherit; font-size: .86rem; color: var(--ink-soft); cursor: pointer;
@@ -759,14 +770,14 @@ body {
   }
 
   /* Dictionary page */
+  .input-row { max-width: 100%; }
+  .input-row input { padding: 12px 40px 12px 12px; }
+  .input-clear { right: 6px; }
   #dict-filter { 
-    padding: 12px 52px 12px 14px; 
+    padding: 12px 44px 12px 14px; 
     font-size: 16px; 
   }
-  #gloss-filter { 
-    padding: 12px 52px 12px 14px; 
-    font-size: 16px; 
-  }
+  .dict-clear { width: 28px; height: 28px; right: 10px; }
   .dict-entry { 
     padding: 10px 0 8px; 
     max-width: none; 

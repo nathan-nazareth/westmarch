@@ -104,39 +104,6 @@
 
           <p class="arena-error" id="arena-error" role="status" hidden></p>
 
-          <!-- Tom Bombadil: the Eldest cannot be weighed, and cannot be ranked.
-               His stats show as "?" and the arena cannot settle him in the
-               ordinary way — the whole page breaks into song instead. -->
-          <div class="bombadil" id="bombadil" hidden aria-live="assertive">
-            <div class="bombadil-inner">
-              <p class="bombadil-kicker" id="bombadil-kicker"></p>
-              <p class="bombadil-song">
-                Hey dol! merry dol! ring a dong dillo!<br />
-                Ring a dong! hop along! fal lal the willow!<br />
-                Tom Bom, jolly Tom, Tom Bombadillo!
-              </p>
-              <p class="bombadil-song">
-                Ho! Tom Bombadil, Tom Bombadillo!<br />
-                By water, wood and hill, by the reed and willow,<br />
-                By fire, sun and moon, harken now and hear us!<br />
-                Come, Tom Bombadil, for our need is near us!
-              </p>
-              <p class="bombadil-song bombadil-answer">
-                Old Tom Bombadil is a merry fellow,<br />
-                Bright blue his jacket is, and his boots are yellow.<br />
-                None has ever caught him yet, for Tom, he is the master:<br />
-                His songs are stronger songs, and his feet are faster.
-              </p>
-              <p class="bombadil-note">
-                The Eldest of the Forest is no champion of the Ring, and the
-                Ring is no master of him. The scale cannot weigh what will not
-                be measured.
-              </p>
-              <p class="bombadil-src">— The Fellowship of the Ring · “The Old Forest” and “Fog on the Barrow-downs”</p>
-              <button id="bombadil-close" class="ghost-btn" type="button">Return to the arena</button>
-            </div>
-          </div>
-
           <div class="verdict" id="verdict" hidden aria-live="polite">
             <h2 id="verdict-title"></h2>
             <div class="verdict-bar" id="verdict-bar">
@@ -153,10 +120,10 @@
           </div>
 
           <div class="buttons" id="again-buttons" hidden>
-            <button id="copy-link-btn" class="ghost-btn" type="button" title="Copy link to this duel">Copy link</button>
+            <button id="copy-btn" class="ghost-btn" type="button" title="Copy link to this duel">Copy link</button>
             <button id="new-btn" class="ghost-btn" type="button">New duel</button>
           </div>
-          <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+          <div id="copy-toast" class="copy-toast" hidden>Link copied</div>
         </div>
 
         <!-- Fighter B -->

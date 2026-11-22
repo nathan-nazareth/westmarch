@@ -1,14 +1,7 @@
 // ── Resolving a matchup, and the verdict it produces ──────────────────────
-import { $, REDUCED, esc, isEldest, state, wait } from "./core.js";
+import { $, REDUCED, esc, state, wait } from "./core.js";
 import { markTapeLeads, hideError, showError, updateFightButton } from "./tape.js";
 import { loadHistory, recordMatchup, refreshFooter } from "./history.js";
-
-/**
- * The Eldest is no champion of the Ring. When he is in the matchup the
- * arena cannot settle it in the ordinary way: the page tears itself apart
- * and answers in song instead.
- */
-const glitching = () => isEldest(state.a) || isEldest(state.b);
 
 export async function resolveMatchup() {
   if (!state.a || !state.b || state.resolving) return;
@@ -16,10 +9,8 @@ export async function resolveMatchup() {
   updateFightButton();
   clearResult();
   const btn = $("fight-btn");
-  const eldest = glitching();
-  btn.textContent = eldest ? "The Master is listening…" : "Resolving…";
+  btn.textContent = "Resolving…";
   btn.classList.add("is-resolving");
-  if (eldest) startGlitch();
 
   try {
     const [result] = await Promise.all([
@@ -34,12 +25,10 @@ export async function resolveMatchup() {
         }
         return r.json();
       }),
-      wait(REDUCED ? 0 : eldest ? 1400 : 700),
+      wait(REDUCED ? 0 : 700),
     ]);
     showVerdict(result);
-    if (eldest) openSong(result);
   } catch (e) {
-    stopGlitch();
     showError(e.message || "Could not resolve the matchup.");
   } finally {
     state.resolving = false;
@@ -47,53 +36,6 @@ export async function resolveMatchup() {
     btn.classList.remove("is-resolving");
     updateFightButton();
   }
-}
-
-/* ── The glitch ─────────────────────────────────────────────────────────── */
-export function startGlitch() {
-  if (REDUCED) return; // no shaking for readers who ask for stillness
-  document.body.classList.add("is-glitching");
-}
-
-export function stopGlitch() {
-  document.body.classList.remove("is-glitching");
-}
-
-/* ── The song ───────────────────────────────────────────────────────────── */
-export function openSong(result) {
-  const el = $("bombadil");
-  if (!el) return;
-  const other = isEldest(state.a) ? state.b : state.a;
-  $("bombadil-kicker").textContent = other
-    ? `${other.name} meets the Eldest of the Forest — and the Forest wins.`
-    : "The Eldest of the Forest cannot be weighed.";
-  el.hidden = false;
-  el.classList.add("is-open");
-  stopGlitch();
-  const close = $("bombadil-close");
-  if (close) close.focus();
-  // The verdict sits underneath, ready for whoever wants to read the tally.
-  void result;
-}
-
-export function closeSong() {
-  const el = $("bombadil");
-  if (!el) return;
-  el.classList.remove("is-open");
-  el.hidden = true;
-  const btn = $("fight-btn");
-  if (btn) btn.focus();
-}
-
-/** Wire the song's dismissal (click, Escape). Called once at start-up. */
-export function wireSong() {
-  const close = $("bombadil-close");
-  if (close) close.addEventListener("click", closeSong);
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    const el = $("bombadil");
-    if (el && !el.hidden) closeSong();
-  });
 }
 
 export function showVerdict(result) {
@@ -159,27 +101,23 @@ export function showVerdict(result) {
     $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
-/* ── Copy the duel's permalink to the clipboard, with a toast ───────────
-   Every verdict is deterministic and the URL carries the matchup, so a
-   reader can paste the result into a message and anyone who opens the link
-   sees the same fight. The button sits beside "New duel" once a verdict
-   lands. */
-export function copyPermalink() {
+/* ── Copy the duel's permalink to the clipboard, with a toast ── */
+export function copyPermalink(btn) {
   const url = `${location.origin}/arena?${new URLSearchParams({ a: state.a?.slug, b: state.b?.slug }).toString()}`;
-  const toast = $("copy-toast");
+  const toast = document.getElementById("copy-toast");
   const show = () => {
+    // The button itself says "Copied!" as well as the toast, so a reader
+    // whose toast is missed still gets the confirmation (and the existing
+    // [aria-label="Copied!"] rule paints it green).
+    if (btn) {
+      btn.setAttribute("aria-label", "Copied!");
+      setTimeout(() => btn.removeAttribute("aria-label"), 1800);
+    }
     if (!toast) return;
-    // Setting the text (not just a class) is what makes the live region
-    // announce the copy to a screen reader.
-    toast.textContent = "Link copied";
     toast.classList.add("show");
-    clearTimeout(show._t);
-    show._t = setTimeout(() => {
-      toast.classList.remove("show");
-      toast.textContent = "";
-    }, 1800);
+    setTimeout(() => toast.classList.remove("show"), 1800);
   };
-  // The clipboard API needs a user gesture; fall back to a hidden textarea.
+  // The clipboard API needs a gesture; fall back to a hidden textarea.
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(show).catch(() => fallbackCopy(url, show));
   } else fallbackCopy(url, show);
@@ -202,12 +140,6 @@ export function clearResult() {
   $("again-buttons").hidden = true;
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
-  const song = $("bombadil");
-  if (song && !song.hidden) {
-    song.classList.remove("is-open");
-    song.hidden = true;
-  }
-  stopGlitch();
   hideError();
   document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
   document.querySelectorAll(".badge").forEach((el) => (el.hidden = true));

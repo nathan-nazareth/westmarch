@@ -2480,84 +2480,135 @@ I drove his fangs beneath the gates of stone,
 And fell alone, my horse beside me prone.
 
 *Fingolfin*
+
+
 ### Riddle 216
+I was the weariest of the five, in robes of brown,
+Who gave up the shape of Man to walk as beasts go down
+In Rhud-laf I dwell, where Mirkwood's dark is near,
+And my ravens bear my words for those who'd listen hear.
+My power grew thin as the centuries turned,
+And yet the White Rider came, ere the shadow was learned.
+I spoke of the Ring and the Nazgûl's dread,
+And sent a raven west when the war was spread.
 
-I was the herald of the King on high,
-and the mightiest sword in all Arda's making;
-I led the host across the Grinding Ice,
-till Thangorodrim fell and the world was ending.
-The Dark Lord came and did me low obeisance,
-and would not lift a blade against my face;
-but I could not pardon one of my own order,
-and he fled from me in shame to a distant place.
+*Radagast the Brown*
 
-*Eönwë*
 
 ### Riddle 217
-
-I was whelped in the West, where the Valar make their light;
-I came with my master, a prince of the Noldor, in the night.
-I found the fair maid in the shadow of the wood;
-And bore her away on my back, as a steed would.
-I fought the grey wolf in the dark and the snow;
-And tore out the throat of the beast I laid low.
-In the forest of Doriath I met the fell beast;
-The wolf's own fang found me, and my strength did cease.
+I was the hound Oromë shaped, the first music of the World,
+Whose bellow rang through the forests deep, from the hills to the cold.
+I ran through Ered Luin's shade when the Elves were in flight,
+And guarded them from the shadow's reach with my teeth and my might.
+Then Mirkwood's dark I roamed, and the peaks I at last sought,
+Till Orcs shot a thorn in my side, and my strength was brought nought.
+In Nírn's quiet field I lie, where the flowers gently bend,
+And the World's first song fell silent, ere the Maker's grief did end.
 
 *Huan*
 
+
 ### Riddle 218
 
-I was the heir of Hador's house, and dwelt in Dor-lómin;
-My sword was iron-black, and my fate was death within.
-To Doriath's king I came, and to Nargothrond's hall I passed;
-A helm of grey I wore, and the name "Master of Doom" I cast.
-The Worm of the North came up, and I stood in his fire alone;
-I clove his belly, and he spoke with my own voice, and the truth I could not own.
-My love lay dead by the river, and her name was Níniel, and my grief was a stone;
-And I fell on my own blade's edge, and the sword that slew me was mine.
+I was the younger son of Denethor's line,
+Who kept the fords where the great waters entwine.
+The Nazgûl's breath I faced with ranger's blade,
+And spared the hobbits that the Dark Lord paid.
+In Osgiliath's broken walls I bore a wound,
+And by the river's side was taken bound.
+The shield-maiden's hand I won in healing's bower,
+And rule fair Ithilien, my lasting power.
 
-*Túrin Turambar*
+*Faramir*
+
 
 ### Riddle 219
+I was of the Teleri's first tide, o'er the dark sea I came,
+Where the Mearas' grey shores shaped the shipwright's name.
+I built my craft by the harbour's cold light,
+And bore Vilya, the Star, through the long and the night.
+Elros the Half-elven did give me the gift,
+And I kept it long, 'til the small one came on the drift.
+I was the eldest of living folk in that age,
+And watched at the Shore the last Eldar take the stage.
 
-I am Grimbeorn the Old, who rules the Carrock and the wood,
-Son of the bear who broke the goblin host where he stood.
-My toll is a loaf of bread, and my guard is a frown,
-No wolf or goblin walks where my shadow is down.
-Between the grey mountains and Mirkwood's dark shade,
-Neither orc nor wolf dares the land where I stay.
-
-*Grimbeorn*
+*Círdan*
 
 ### Riddle 220
 
-I was the last to leave the West, and the first to greet the ships,
-The grey havens are mine, and the tide that slips
-Through the feet of the world. I gave a ring of fire
-To the wandering wizard, to lift his desire;
-And I stood on the shore when the last white sail flew,
-And watched the straight road open that no ship knew.
+I was Angainléth, in Nogrod forged of black steel,
+And in Doriath's hidden hall my maker's hand did seal.
+By Beleg the Bold I was drawn from the barrow's cold breath,
+To cleave the shadow of the north and sunder death.
+In the hand of the Hapless I drank the worm's hot blood,
+And spoke with a voice of iron, a doom from out the mud;
+When the last of the cursed line fell upon my edge,
+I bore him beyond the circles, where no grief can bide.
 
-*Círdan*
+*Gurthang*
+
+
 ### Riddle 221
+I am the Master of the Old Forest, older than the Ring,
+Whose red hat crowns a head that no Shadow's fear can fling.
+I sing by the Hoarwell where the water-meads grow green,
+And Goldberry my queen doth weave her silver sheen.
+The Barrow-men I hush with a word, their curses turned to song,
+And the Ring's dark whisper breaks upon my ear as none.
+I am not in the Muster, nor called by the Nine's decree,
+Yet I hold the land I love, and will not bend to thee.
 
-Out of the East I brought my folk, and gave a binding word:
-To stand by the tall one-handed king till the last horn was heard.
-My brother-bands turned traitor then, to plunder and to slay;
-I kept the oath my tongue had sworn, and would not touch their prey.
-For the High King's banner I fell — a one-handed blade avenged my fall,
-And my three sons died shielding him; we faltered not at all.
-
-*Bor the Faithful*
+*Tom Bombadil*
 
 ### Riddle 222
 
-Of the gentle folk of round green doors I was a belovèd heir,
-Who took a gold circle from an uncle’s pocket — and it laid me bare.
-A wraith-king’s shard slept near my shoulder, a spider’s sting went true;
-Two aches that never wholly healed, though the years were tried anew.
-At the fiery seam my purpose failed — a wretch, once spared by me,
-Bit off the finger and the curse: the only end that could be.
+I was forged by Telchar in Nogrod's dark hall,
+My steel tempered in Dolmed's red burning fall.
+A golden dragon crowned me with eyes of red stone,
+And I was the badge of the House of Hador alone.
+At the ford of Sirion they hewed me from his head,
+Yet the dwarf-lord Azaghâl gave me with his dying breath.
+Túrin wore me as Gorthol, the dread of the foe,
+Till the Worm's spell passed through me, and laid me low.
 
-*Frodo Baggins*
+*Dragon-helm of Dor-lómin*
+
+
+### Riddle 223
+I was the last of the Seven, a jewel of hoarded gold,
+From the dark pits of Moria, by the Goblin-lords controlled.
+The Azog’s kin seized me in the cold and cruel stone,
+And thrust me upon a corpse, where I lay alone.
+Then Dáin the Ironfoot came with axe and with rage,
+And tore me from the dead upon that bloody stage.
+I rested in Erebor’s deep and secret vault,
+Amidst the dragon’s sleep and the silver’s fault.
+
+*The Ring of Thrór*
+
+
+### Riddle 224
+
+I was the last of Fëanor's sons to see the light of Aman,
+And in the golden land of Eregion I set my forge alight.
+With hammer of the star-born folk I shaped the Rings of might,
+Three for the Elven-lords to wear, in secret, hidden from the night.
+But the Shadow came with honeyed words, and bade me forge the One,
+And my life was paid in blood to the Dark Lord on his throne.
+My works endure in silence now, while the West is rent with woe,
+And the Three I forged in secret still guard the Elves below.
+
+*Celebrimbor*
+
+### Riddle 225
+
+Eldest of Finarfin's fair house, by the Sea's pale strand I woke,
+To Nargothrond's deep-delved halls from Hithlum's frost my folk I spoke.
+First of the Quendi mortal Men to meet, their tongues I learned to know,
+And swore an oath to Barahir's heir that none could break or overthrow.
+In Sauron's tower on the Isle of Wolves I sang a song of power old,
+But the Dark Lord's might prevailed at last, and my bright spirit he controlled.
+For Beren's sake I gave my life, and Mandos' judgement could not bind,
+In Valinor reborn I walk, with Finarfin's house once more aligned.
+
+*Finrod Felagund*

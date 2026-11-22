@@ -180,9 +180,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
   "morgoth-diminished|ungoliant-hungry": {
-    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores Morgoth the stronger in the duel, and the book gives Morgoth the Silmarils in the end.",
+    note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores Ungoliant the stronger in the duel (the amped Spider above the diminished Dark Lord), and the book gives Morgoth the Silmarils in the end.",
     src: "s",
-    chronicle: "morgoth-diminished",
+    chronicle: "ungoliant-hungry",
   },
   "celegorm|dior-eluchil": {
     note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. (Vigour corrected — Dior is mortal, not a near-immortal Elven youth.)",

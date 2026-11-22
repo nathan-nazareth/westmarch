@@ -22,9 +22,9 @@ import { updateCenter } from "./tape.js";
 /* ── Tools ── */
 $("fight-btn").addEventListener("click", resolveMatchup);
 $("new-btn").addEventListener("click", reset);
-$("copy-link-btn").addEventListener("click", () => {
+$("copy-btn").addEventListener("click", () => {
   if (!state.a || !state.b) return;
-  copyPermalink();
+  copyPermalink($("copy-btn"));
 });
 $("random-btn").addEventListener("click", () => {
   if (!store.roster || store.roster.characters.length < 2) return;
