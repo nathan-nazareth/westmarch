@@ -39,7 +39,7 @@ const VALAR: Row[] = [
 const MAIAR: Row[] = [
   ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 88, 84, 98, 90, 99, 40000, "Herald of Manwë; mightiest in arms in all of Arda."],
   ["Sauron", "Necromancer,Annatar,Lord of Gifts,Dark Lord", "Maia", "Mordor", 83, 100, 92, 80, 100, 40000, "The second Dark Lord; forger of the One Ring."],
-  ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White,white rider,stormcrow", "Maia", "the Fellowship", 73, 98, 93, 87, 98, 40000, "Wizard with a secret fire; fell fighting the Balrog â€” and returned."],
+  ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White,white rider,stormcrow", "Maia", "the Fellowship", 73, 98, 93, 87, 98, 40000, "Wizard with a secret fire; fell fighting the Balrog — and returned. In Goblin-town his flashing blade Glamdring stabbed the Great Goblin fatally."],
   ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey", "Maia", "the Fellowship", 73, 97, 93, 87, 97, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide. Broke the Bridge of Khazad-dûm and threw Durin's Bane down on Zirakzigil, and died of the winning."],
   ["Saruman", "Curunír,Sharkey,Man of Skill", "Maia", "Isengard", 76, 95, 91, 79, 96, 40000, "Chief of the Five Wizards; undone by envy of the Ring."],
   ["Radagast", "Radagast the Brown", "Maia", "the Istari", 71, 86, 76, 79, 90, 40000, "Friend of birds and beasts; servant of Yavanna."],
