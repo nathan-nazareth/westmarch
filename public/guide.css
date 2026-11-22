@@ -108,6 +108,7 @@ body {
 .spoiler-toggle:hover { border-color: var(--rubric-soft); }
 .spoiler-toggle.on { color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.06); }
 .spoiler-toggle.on .lamp { filter: none; }
+.spoiler-toggle .spoiler-label { font-style: italic; }
 
 /* ── content column ── */
 .guide-main .quiet { color: var(--ink-faint); font-style: italic; }
@@ -369,8 +370,8 @@ body {
 /* The clear-search affordance: a small × tucked inside the right end of the
    filter. It is a real button (not a CSS pseudo) so it is reachable from
    keyboard and screen readers — type a word, hit Tab, hit Enter to clear. */
-.dict-filter-wrap { position: relative; max-width: 72ch; }
-.dict-clear {
+.dict-filter-wrap, #gloss-searchbox { position: relative; max-width: 72ch; }
+.dict-clear, .clear-search {
   position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
   width: 26px; height: 26px; border-radius: var(--radius-pill);
   font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
@@ -379,9 +380,14 @@ body {
   display: inline-flex; align-items: center; justify-content: center;
   transition: background .15s, color .15s, border-color .15s;
 }
-.dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); }
-.dict-clear:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
-.dict-clear[hidden] { display: none; }
+.dict-clear:hover, .clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.dict-clear:focus-visible, .clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.dict-clear[hidden], .clear-search[hidden] { display: none; }
+
+/* Search box with text indicator */
+#gloss-searchbox.has-text .clear-search { display: inline-flex; }
+#gloss-searchbox:not(.has-text) .clear-search { display: none; }
+
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
 .dict-letter {
   color: var(--rubric); font-size: .85rem; letter-spacing: .2em; font-weight: 700;
@@ -542,6 +548,8 @@ body {
   color: var(--rubric); font-weight: 700; font-size: 1.06rem;
   border-bottom: 1px solid rgba(138,47,31,.25); padding-bottom: 1px;
 }
+.riddle-guess-form { display: flex; flex-direction: column; gap: 8px; }
+.riddles-list { display: flex; flex-direction: column; gap: 16px; }
 .riddle-input-group {
   display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;
 }
