@@ -48,6 +48,16 @@ export async function renderDictionary(presetQuery = "") {
 
   function syncClear() { clearBtn.hidden = !filterInput.value.trim(); }
 
+  let paintScheduled = false;
+  function schedulePaint() {
+    if (paintScheduled) return;
+    paintScheduled = true;
+    requestAnimationFrame(() => {
+      paintScheduled = false;
+      paint();
+    });
+  }
+
   function paint() {
     const q = dictNorm(filterInput.value.trim());
     const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
@@ -65,7 +75,7 @@ export async function renderDictionary(presetQuery = "") {
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
   }
-  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+  filterInput.addEventListener("input", () => { schedulePaint(); syncClear(); });
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     paint();

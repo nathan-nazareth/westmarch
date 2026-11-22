@@ -2,6 +2,7 @@
 import { normalize, store } from "./core.js";
 import { setFooter, renderRanks, loadHistory, refreshFooter } from "./history.js";
 import { prefill } from "./prefill.js";
+import { clearSearchCache } from "./search.js";
 
 const STORE_KEY = "westmarch:roster";
 
@@ -21,6 +22,7 @@ export function applyRoster(data) {
     }
     store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens });
   }
+  clearSearchCache();
   setFooter();
   renderRanks();
   loadHistory();
