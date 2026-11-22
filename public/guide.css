@@ -1167,6 +1167,42 @@ body {
 .dict-filter-wrap .clear-btn:hover { color: var(--rubric-soft); border-color: var(--rubric-soft); background: rgba(138,47,31,.06); }
 .dict-filter-wrap .clear-btn:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: 1px; }
 .dict-filter-wrap .clear-btn[hidden] { display: none; }
+||||||| f1929f6
+
+/* The clear-search button sits inside the filter box, right-aligned, and
+   fades out when the box is empty so it never crowds an empty query. */
+.search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 72ch;
+}
+.search-wrap .search-clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  font: inherit;
+  font-size: .9rem;
+  color: var(--ink-faint);
+  background: rgba(255,252,242,.7);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius-pill);
+  width: 26px; height: 26px;
+  cursor: pointer;
+  line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.search-wrap .search-clear:hover {
+  color: var(--rubric);
+  border-color: var(--rubric-soft);
+  background: rgba(138,47,31,.08);
+}
+.search-wrap .search-clear:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 1px;
+}
+.search-wrap .search-clear[hidden] { display: none; }
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
 .dict-page #dict-count { margin: var(--space-2) var(--space-1) var(--space-3); font-size: .85rem; }
 ||||||| 9d77792
@@ -2511,6 +2547,9 @@ body {
     padding: 12px 14px; 
   .dict-filter-wrap #dict-filter { 
     padding: 12px 44px 12px 14px; 
+||||||| f1929f6
+    padding: 12px 14px; 
+    padding: 12px 36px; 
     font-size: 16px; 
   }
   .dict-clear { width: 28px; height: 28px; right: var(--space-2); }
@@ -2518,6 +2557,9 @@ body {
   .dict-clear { right: 10px; width: 28px; height: 28px; font-size: .9rem; }
 ||||||| f1929f6
   .dict-clear { width: 32px; height: 32px; right: 6px; font-size: .9rem; }
+||||||| f1929f6
+  .search-wrap { max-width: none; }
+  .search-wrap .search-clear { width: 30px; height: 30px; right: 6px; font-size: 1rem; }
   .dict-entry { 
     padding: 10px 0 var(--space-2); 
 ||||||| fe9b581
