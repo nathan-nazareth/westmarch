@@ -1035,6 +1035,41 @@ body {
   position: relative;
   width: 100%; max-width: 72ch;
 }
+||||||| f1929f6
+
+/* Search field with a clear button — one tap to empty the box, so a long
+   name (Nienor, Eärendil) does not need backspacing through every letter. */
+.field-wrap {
+  position: relative;
+  max-width: 72ch;
+}
+.field-wrap input {
+  width: 100%;
+  padding-right: 38px; /* room for the clear button */
+}
+.field-clear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 26px; height: 26px;
+  display: none;
+  align-items: center; justify-content: center;
+  font: inherit;
+  font-size: .72rem;
+  line-height: 1;
+  color: var(--ink-faint);
+  background: var(--paper-deep);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  padding: 0;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.field-clear.visible { display: inline-flex; }
+.field-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.field-clear:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+
 #dict-filter {
   width: 100%; max-width: 72ch; padding: 11px 40px 11px 16px;
 ||||||| f1929f6

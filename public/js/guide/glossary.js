@@ -136,6 +136,12 @@ export async function renderGlossary(presetQuery = "") {
           <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
           <button id="gloss-clear" type="button" class="clear-btn" aria-label="Clear search" title="Clear search">✕</button>
         </div>
+||||||| f1929f6
+        <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <div class="field-wrap">
+          <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+          <button type="button" class="field-clear" id="gloss-clear" aria-label="Clear search" title="Clear search">✕</button>
+        </div>
         <div class="gloss-kinds" role="group" aria-label="Filter by kind">
           ${GLOSS_KINDS.map((k, i) => `<button type="button" class="gloss-kind${i === 0 ? " on" : ""}" data-kind="${k.key}">${k.label} <span class="n">${counts[k.key]}</span></button>`).join("")}
         </div>
@@ -148,6 +154,7 @@ export async function renderGlossary(presetQuery = "") {
     </div>`;
 
   const filterInput = $("gloss-filter");
+  const clearBtn = $("gloss-clear");
   const listEl = $("gloss-list");
   const countEl = $("gloss-count");
   const lettersEl = $("gloss-letters");
@@ -193,6 +200,21 @@ export async function renderGlossary(presetQuery = "") {
   });
 
   function current(q) {
+||||||| f1929f6
+  function current() {
+    const q = glossNorm(filterInput.value.trim());
+  function toggleClear() {
+    clearBtn.classList.toggle("visible", filterInput.value.trim().length > 0);
+  }
+  clearBtn.addEventListener("click", () => {
+    filterInput.value = "";
+    toggleClear();
+    paint();
+    filterInput.focus();
+  });
+
+  function current() {
+    const q = glossNorm(filterInput.value.trim());
     const kf = GLOSS_KINDS.find((k) => k.key === kind).match;
     return getAll().filter((e) => {
       if (!kf(e)) return false;
@@ -244,6 +266,8 @@ export async function renderGlossary(presetQuery = "") {
     }
     listEl.innerHTML = html || `<p class="quiet">Nothing under that name. <a href="/guide/request">Ask the book-keepers for it.</a></p>`;
     syncClearBtn();
+||||||| f1929f6
+    toggleClear();
   }
 
 ||||||| f1929f6

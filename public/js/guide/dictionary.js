@@ -113,6 +113,12 @@ export async function renderDictionary(presetQuery = "") {
         <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
         <button type="button" id="dict-clear" class="search-clear" aria-label="Clear search" title="Clear search">✕</button>
       </div>
+||||||| f1929f6
+      <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+      <div class="field-wrap">
+        <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <button type="button" class="field-clear" id="dict-clear" aria-label="Clear search" title="Clear search">✕</button>
+      </div>
       <p id="dict-count" class="quiet"></p>
       <div id="dict-list"></div>
       <details class="dict-add">
@@ -166,6 +172,16 @@ export async function renderDictionary(presetQuery = "") {
 ||||||| f1929f6
   const clearBtn = $("dict-clear");
 
+  function toggleClear() {
+    clearBtn.classList.toggle("visible", filterInput.value.trim().length > 0);
+  }
+  clearBtn.addEventListener("click", () => {
+    filterInput.value = "";
+    toggleClear();
+    paint();
+    filterInput.focus();
+  });
+
   function paint() {
     const q = dictNorm(filterInput.value.trim());
     const shown = q
@@ -203,6 +219,8 @@ export async function renderDictionary(presetQuery = "") {
     clearBtn.hidden = !filterInput.value.trim();
 ||||||| f1929f6
     if (clearBtn) clearBtn.hidden = !filterInput.value.trim();
+||||||| f1929f6
+    toggleClear();
   }
   
   // Debounce the filter input to avoid re-rendering on every keystroke
