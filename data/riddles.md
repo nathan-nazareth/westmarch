@@ -9946,3 +9946,18 @@ At the last I sailed not West, but lingered on the shore,
 The last of the Eldar princes in Middle-earth once more.
 
 *Celeborn*
+||||||| c06022e
+
+
+### Riddle 224
+
+I was the eldest of the Seven Sons, by Fëanor's fire begot,
+My copper locks a blazing crown, a doom I knew not.
+On Thangorodrim's sheer black face I hung in chains of pain,
+Until Fingon the Valiant climbed, and severed hand from bane.
+The Silmaril I claimed at last from Morgoth's iron crown,
+Yet the jewel's holy fire burned the hand that struck it down.
+In anguish I cast myself into the earth's hot throat —
+The eldest son of Fëanor, by his own oath caught.
+
+*Maedhros*
