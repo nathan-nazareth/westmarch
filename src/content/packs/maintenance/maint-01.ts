@@ -61,11 +61,20 @@ export const pack: Pack = {
       "The younger twin of Amrod, last of F\u00eanor's seven sons to fall, still holding the line of the oath.",
       "He and Amrod were the youngest of the house, holding the rearguard of every retreat and the front of every charge their father's word demanded. Both perished at the Mouths of Sirion, where the sons of F\u00eanor assaulted Elwing's people; they died in the surf, their oath unfulfilled."],
 
-    // Bofur: fix books tag to 'h' (The Hobbit); add the book-attested question at Bag End
-    "bofur": ["h",
+    // Bofur: fix books tag to 'h,l' (The Hobbit + LOTR Appendices)
+    "bofur": ["h,l",
       "The cheerful yellow-hooded flute-player of the company — Bombur's brother.",
       "After the battle settled at Erebor rich as the rest. The tale lets him go gently: one of the few Dwarves of the company to reach an unhurried old age."],
 
+    // Dori: books tag "h" → "h,l"
+    "dori": ["h,l",
+      "The strongest carrier of the company — always the one hauling Bilbo through goblin tunnels, complaining all the way.",
+      "He grumbled and carried, carried and grumbled — up goblin ladders and out of pine forests — and lived through the Quest to grow old and honoured in Dale. The last the tale sees of Dori is wealth, weig..."],
+
+    // Nori: books tag "h" → "h,l"
+    "nori": ["h,l",
+      "A Dwarf of the company with a scattered past and a flute. The books never quite explain what he did ...",
+      "A Dwarf of the company with a scattered past and a flute. The books never quite explain what he did ..."],
   },
 
   // Places: full PlaceRow [slug, name, type, books, description].
@@ -87,7 +96,7 @@ export const pack: Pack = {
     ["far-harad", "Far Harad", "region", "l", "The deep southern lands of jungles and deserts, home of the M\u00fbmakil (oliphaunts), far beyond the reach of Gondor."],
     ["harondor", "Harondor (South Gondor)", "region", "l", "The disputed desert region between the rivers Poros and Harnen, claimed by Gondor but held by the Haradrim."],
     ["near-harad", "Near Harad", "region", "l", "The northern desert regions of Harad directly south of Harondor and Umbar, whence the Haradrim came to war."],
-    ["forodwaith", "Forodwaith", "region", "l", "The icy waste of the far north, remnant of Morgoth's old cold \u2014 the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice. Here Arvedui Last-king perished in the Bay of Forochel in 1974, and the palant\u00edri of Ann\u00faminas and Amon S\u00fbl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion, hardly more than a hundred leagues north of the Shire."],
+    ["forodwaith", "Forodwaith", "region", "l", "The icy waste of the far north, remnant of Morgoth's old cold \u2014 the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice. Here Arvedui Last-king perished in the Bay of Forochel in 1974, and the palant\u00edri of Annuminas and Amon S\u00fbl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion, hardly more than a hundred leagues north of the Shire."],
 
     // From session-01.ts (Ilmarin)
     ["ilmarin", "Ilmarin", "hall", "l", "The dwelling of Manw\u00eb and Varda on the summit of Taniquetil, from whose windows they look out over all Arda."],
