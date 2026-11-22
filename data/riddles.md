@@ -1429,16 +1429,16 @@ And on the Fire-mountain I burned, and gave my life itself.
 
 *Gil-galad*
 
-### Riddle 131
+### Riddle 132
 
-Before my throne a grasping lord demanded child of mine to wed;
-One blow of my bare fist, and at my feet he lay there dead;
-Then hill-men swarmed my realm, my sons both perished in its fall,
-I kept the horned stronghold still, and blew my horn through all;
-Gaunt through the Long Winter I stalked my foes, unarmed, in white,
-Like a snow-troll slaying; frozen, standing dead, upright.
+A smith of Nogrod, greatest of his craft,
+Who forged the blade that a Silmaril from Iron Crown draught.
+Two swords from star-iron he made for an elf-lord's pay;
+One slew a dragon, one a traitor's hand would stay.
+His knife cut the jewel, his helm slew the worm —
+Telchar's name the Dwarves still name in stone and term.
 
-*Helm Hammerhand*
+*Telchar*
 
 ### Riddle 132
 
