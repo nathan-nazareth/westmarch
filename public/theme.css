@@ -80,3 +80,25 @@ body {
 p, li, td, th, h1, h2, h3, h4, dd, dt {
   overflow-wrap: break-word;
 }
+
+/* ── Screen reader only heading – provides label for static content while allowing JS to replace ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sr-only-focusable:active, .sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
