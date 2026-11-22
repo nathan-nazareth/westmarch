@@ -18,5 +18,6 @@ import { pack as m24 } from "./maint-24.js";
 import { pack as m25 } from "./maint-25.js";
 import { pack as m26 } from "./maint-26.js";
 import { pack as m30 } from "./maint-30.js";
+import { pack as m31 } from "./maint-31.js";
 
-export const MAINT_PACKS: Pack[] = [m01, m02, m03, m04, m07, m24, m25, m26, m30];
+export const MAINT_PACKS: Pack[] = [m01, m02, m03, m04, m07, m24, m25, m26, m30, m31];
