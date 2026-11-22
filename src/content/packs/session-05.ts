@@ -53,7 +53,7 @@ export const pack: Pack = {
       "cross-roads", "druadan-forest", "dwimorberg", "emyn-muil", "ephel-duath",
       "erech", "ethring", "henneth-annun",
       "lamedon", "lebenin", "linhir", "lossarnach",
-      "orthanc", "pelargir", "pelennor-fields", "the-wold", "westfold",
+      "pelargir", "pelennor-fields", "the-wold", "westfold",
       "emyn-arnen", "harlond-minas-tirith", "rammas-echor"
     ],
     "Mordor": [
