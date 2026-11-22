@@ -12,6 +12,7 @@ import type { Pack } from "../types.js";
 import { pack as m01 } from "./maint-01.js";
 import { pack as m02 } from "./maint-02.js";
 import { pack as m03 } from "./maint-03.js";
+import { pack as m04 } from "./maint-04.js";
 import { pack as m07 } from "./maint-07.js";
 
-export const MAINT_PACKS: Pack[] = [m01, m02, m03, m07];
+export const MAINT_PACKS: Pack[] = [m01, m02, m03, m04, m07];
