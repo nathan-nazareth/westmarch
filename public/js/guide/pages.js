@@ -42,6 +42,9 @@ export async function renderCharacter(slug) {
     ${breadcrumb("character", d.slug, d.name)}
 ||||||| 923b40a
     <a class="backlink" href="/guide">← contents</a>
+||||||| c06022e
+    <a class="backlink" href="/guide">← contents</a>
+    ${breadcrumb(d.name)}
     ${hubBackLink()}
     ${breadcrumb(d.name)}
     ${hubBackLink()}
@@ -80,6 +83,9 @@ export async function renderPlace(slug) {
     ${breadcrumb("place", slug, d.name)}
 ||||||| 923b40a
     <a class="backlink" href="/guide">← contents</a>
+||||||| c06022e
+    <a class="backlink" href="/guide">← contents</a>
+    ${breadcrumb(d.name)}
     ${hubBackLink()}
     ${breadcrumb(d.name)}
     ${hubBackLink()}
@@ -117,6 +123,10 @@ export async function renderArticle(slug) {
 ||||||| c80437b
     <a class="backlink" href="/guide">← contents</a>
     ${breadcrumb("article", slug, d.title)}
+    ${hubBackLink()}
+||||||| c06022e
+    <a class="backlink" href="/guide">← contents</a>
+    ${breadcrumb(d.title)}
     ${hubBackLink()}
     <div class="article">
       <p class="kicker">${esc(d.kicker || "")}</p>
