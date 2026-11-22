@@ -120,6 +120,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Azog slew Náin at that same gate - and before the day was out, Náin's son slew him.",
     src: "l",
   },
+  "azog|thror": {
+    note: "At Moria, Azog beheaded Thrór and branded his name AZOG on the brow: 'I killed him! I am the master!' (LOTR Appendix A, Durin's Folk).",
+    src: "l",
+  },
   "beorn|bolg": {
     note: "At the Battle of Five Armies the bear came down alone through the goblin lines, carried Thorin out of the press, and returned to crush Bolg in his arms.",
     src: "h",
@@ -156,6 +160,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   "barrow-wight|tom-bombadil": {
     note: "No duel at all. Tom sang, and the barrow was emptied, the wight gone wailing into the night. In his own country, the oldest one simply commands.",
+    src: "l",
+  },
+  "old-man-willow|tom-bombadil": {
+    note: "Tom Bombadil broke off a hanging branch and smote the side of Old Man Willow with it; the willow released the hobbits. Tom's word and the branch prevailed over the willow.",
     src: "l",
   },
 
@@ -220,6 +228,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Durin's Bane was one of Morgoth's Balrogs, the flame and shadow that waited under Moria; Sauron, nurtured by Morgoth and mighty in his service, rose again in the Second Age. The books record no meeting between the Dark Lord and the Balrog.",
     src: "s",
   },
+  "durins-bane|durin-the-deathless": {
+    note: "A Balrog of Morgoth flew from Thangorodrim and lay hidden at the foundations of Moria since the Host of the West came; Durin the Deathless was slain by it, and the year after Náin I, his son. The Balrog of Moria — Durin's Bane — is the one the chronicle calls Durin's Bane.",
+    src: "s",
+    chronicle: "durins-bane",
+  },
   "legolas|boromir": {
     note: "Fellowship companions out of Rivendell, and never foes. Boromir was a great captain, and even the Witch-king feared him; his battle was with the Ring, for Frodo thought 'now Boromir has fallen into evil'.",
     src: "l",
@@ -283,6 +296,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "turin|beleg": {
     note: "Beleg Cúthalion cut the fetters that bound Túrin, and the blade slipped: Túrin woke in a waking of rage and fear and slew Beleg thinking him a foe, and then stood over him in the lightning, knowing what he had done.",
     src: "s",
+  },
+  "telchar|thingol": {
+    note: "The Dwarves of Nogrod, led by Telchar in the chronicle, slew Thingol in the treasury of Menegroth for the Nauglamír, and were themselves pursued and slain by the Elves of Doriath. The chronicle scores Thingol the stronger by a wide margin — the books record the King's death at Dwarven hands.",
+    src: "s",
+    chronicle: "thingol",
   },
   "thingol|gothmog": {
     note: "Gothmog died in the square of the King at Gondolin, where he and Ecthelion slew each other; Thingol was killed in the deep places of Menegroth by the craftsmen of Nogrod. They never met.",
@@ -361,6 +379,21 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin.' The chronicle scores the Watcher the stronger, and the book records the taking.",
     src: "l",
     chronicle: "watcher-in-the-water",
+  },
+  // 🌑 Azog and Thrór 🌑
+  "azog|thror": {
+    note: "At Moria Azog killed Thrór, severed his head, and branded the name AZOG upon his brow; Dáin Ironfoot, Náin's son, caught Azog and slew him before the gates (The Lord of the Rings, Appendix A).",
+    src: "l",
+  },
+  // 👑 Eärnur and the Morgul-lord 👑
+  "earnur|witch-king-of-angmar": {
+    note: "Eärnur rode alone to the gates of Minas Morgul to meet the challenge of the Morgul-lord; he met him in single combat, but was betrayed by the Nazgûl and taken alive into the city of torment (The Silmarillion, Akallabêth).",
+    src: "s",
+  },
+  // 🌿 Old Man Willow and Tom Bombadil 🌿
+  "old-man-willow|tom-bombadil": {
+    note: "Old Man Willow trapped Merry and Pippin in his crack; Tom Bombadil sang to him, smote him with a branch, and commanded him to release them: 'You let them out again, Old Man Willow! Eat earth! Dig deep! Drink water! Go to sleep! Bombadil is talking!' (The Fellowship of the Ring).",
+    src: "l",
   },
 };
 

@@ -22,6 +22,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["gothmog", "ecthelion", ">", "Gothmog outlived Ecthelion in the fountain"],
   ["gandalf", "durins-bane", ">", "Gandalf fell, but the Balrog fell first to blade"],
   ["gandalf-the-grey", "durins-bane", ">", "The Grey broke the Bridge of Khazad-dûm and slew the Balrog on Zirakzigil, and died of the winning"],
+  ["durins-bane", "durin-the-deathless", ">", "The Balrog of Moria slew Durin the Deathless, lying hidden in the foundations of Moria since the Host of the West came"],
   ["gandalf", "gandalf-the-grey", ">", "The White returned greater than the Grey he had been"],
 
   // ⚔️ First Age: elves ⚔️
@@ -123,7 +124,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["irmo", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
   ["este", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
   ["vaire", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
-  // All Valar > All Maiar
+  // All Valar > All Maira
   ["morgoth-diminished", "eonwe", ">", "The bound tyrant still exceeds the mightiest Maia"],
 
   // ⚔️ Ungoliant (Unlight) — the shadow-weaver ⚔️
@@ -164,6 +165,10 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["elendil", "isildur", ">", "The Tall exceeds his son"],
   ["isildur", "aragorn", ">", "Isildur exceeds the Heir of Elendil"],
   ["sauron", "elendil", ">", "Even the mightiest Man falls short of the weakest Maia"],
+
+  // 🆕 New verified duels this hour 🆕
+  ["tom-bombadil", "old-man-willow", ">", "Tom Bombadil sang to Old Man Willow, smote him with a branch, and commanded him to release the hobbits (The Fellowship of the Ring)"],
+  ["witch-king-of-angmar", "earnur", ">", "Eärnur rode alone to the gates of Minas Morgul to meet the challenge of the Morgul-lord; he met him in single combat, but was betrayed by the Nazgûl and taken alive into the city of torment (The Silmarillion, Akallabêth)"],
 ];
 
 /** The canon contract: the hand-written checks plus the night-shift packs'. */
