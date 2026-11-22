@@ -16,7 +16,7 @@ const VALAR: Row[] = [
   ["Melkor (Prime)", "Melkor,Morgoth Prime,Prime,Bauglir,the Enemy", "Vala", "Angband", 100, 100, 96, 90, 100, 60000, "The first Dark Lord at his peak, before dispersing his power into Arda; mightiest being in existence."],
   ["Morgoth (Diminished)", "Morgoth,Bauglir,the Enemy,Melkor diminished", "Vala", "Angband", 90, 90, 86, 73, 100, 60000, "The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel."],
   ["Manwë", "Súlimo", "Vala", "Valinor", 95, 99, 88, 90, 100, 60000, "King of the Valar; elder brother of Melkor."],
-  ["Tulkas", "Astaldo", "Vala", "Valinor", 100, 78, 100, 100, 100, 60000, "Wrestled Morgoth to the ground with his bare hands."],
+  ["Tulkas", "Astaldo", "Vala", "Valinor", 100, 78, 100, 100, 100, 60000, "Wrestled Melkor at Utumno and cast him down; bound him with Angainor, the chain Aulë wrought."],
   ["Oromë", "", "Vala", "Valinor", 95, 84, 91, 90, 100, 60000, "The great hunter; first Vala to find the Elves."],
   ["Ulmo", "Lord of Waters", "Vala", "Valinor", 95, 97, 90, 85, 100, 60000, "Lord of Waters; never wholly forsook Middle-earth."],
   ["Aulë", "the Smith", "Vala", "Valinor", 98, 92, 93, 78, 100, 60000, "The smith of the Valar; teacher of crafts."],
