@@ -81,6 +81,7 @@ function reset() {
   clearResult();
   for (const side of ["a", "b"]) {
     $(`input-${side}`).value = "";
+    $(`clear-${side}`)?.setAttribute("hidden", "");
     state[side] = null;
     $(`card-${side}`).hidden = true;
     $(`hint-${side}`).hidden = false;

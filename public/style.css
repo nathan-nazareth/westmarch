@@ -292,6 +292,24 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
 .searchbox .clear-btn:hover { opacity: 1; color: var(--gold-bright); border-color: var(--gold); }
 .searchbox .clear-btn[hidden] { display: none; }
 
+||||||| c06022e
+/* The clear-search affordance: a small × tucked inside the right end of the
+   box. It is a real button (not a CSS pseudo) so it is reachable from
+   keyboard and screen readers — type a name, hit Tab, hit Enter to clear. */
+.searchbox.has-text { padding-right: 4px; }
+.searchbox .clear-search {
+  position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
+  color: var(--quiet); cursor: pointer;
+  background: var(--panel); border: 1px solid var(--panel-edge);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.searchbox .clear-search:hover { color: var(--gold-bright); border-color: var(--gold); }
+.searchbox .clear-search:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 1px; }
+.searchbox .clear-search[hidden] { display: none; }
+
 .dropdown {
   position: absolute; top: calc(100% + var(--space-1)); left: 0; right: 0;
   background: #1d1813;
