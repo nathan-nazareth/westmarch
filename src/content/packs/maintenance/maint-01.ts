@@ -12,33 +12,60 @@ export const pack: Pack = {
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
     // ── Powers ──
-    "witch-king-of-angmar": ["l",
+    "witch-king-of-angmar": ["l,s",
       "The chief of the nine Nazg\u00fbl \u2014 the Black Captain with the terrible voice, first of all the slaves of the Ring. The elf Glorfindel foretold at Fornost: 'Far off yet is his doom, and not by the hand of man will he fall.'",
       "He was a sorcerer-king \u2014 likely a N\u00famen\u00f3rean lord \u2014 who took one of the Nine from Sauron's hand and faded into wraithhood. As the Witch-king he destroyed the northern realm of Arnor kingdom by kingdom over six centuries. At Fornost in TA 1974, E\u00e4rnur's cavalry of Gondor scattered Angmar's host; Glorfindel came up out of Rivendell at the same time, and the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse. Glorfindel forbade pursuit and foretold: 'Far off yet is his doom, and not by the hand of man will he fall.' He stabbed Frodo on Weathertop, breached Minas Tirith's gate with Grond \u2014 and on the Pelennor, 15 March 3019, Merry's barrow-blade of Westernesse pierced the sinew behind his mighty knee; \u00c9owyn drove her sword between crown and mantle. The sword broke into shards; the crown rolled away with a clang; and the mantle and hauberk lay empty. His cloak collapsed empty; a thin cry went up into the sky and passed away."],
-    "mouth-of-sauron": ["l",
+    "mouth-of-sauron": ["l,s",
       "Sauron's Lieutenant of the Tower of Barad-d\u00fbr, and the man who rode out of the Black Gate to treat with the Captains of the West. His own name is remembered in no tale: he himself had forgotten it, and he called himself the Mouth of Sauron. He laughed a great deal for someone on the wrong side.",
       "He was a renegade of the race of the Black N\u00famen\u00f3reans, who established their dwellings in Middle-earth in the years of Sauron's domination and worshipped him, being enamoured of evil knowledge. He entered the service of the Dark Tower when it first rose again \u2014 Sauron had raised Barad-d\u00fbr in the days of Tar-Minastir, and the War of the Wrath levelled it to the ground, and Sauron built it anew above the valley of Gorgoroth \u2014 and because of his cunning he grew ever higher in the Lord's favour, learning great sorcery and knowing much of the mind of Sauron, until he was more cruel than any orc. He came out of the Black Gate on a black horse, huge and hideous, his face a frightful mask more like a skull than a living head, with flame burning in the sockets of his eyes and in his nostrils, robed all in black with a black lofty helm; and yet this was no Ringwraith but a living man. He brought the tokens of the Ring-bearer out to break their hearts: Sam's short sword, a grey cloak with an elven-brooch, and the coat of mithril-mail that Frodo had worn. Then he named Sauron's terms \u2014 withdraw beyond the Anduin, the lands east of it for ever Sauron's, the rest tributary and weaponless, Isengard rebuilt for Sauron with a lieutenant to dwell there, 'not Saruman, but one more worthy of trust' \u2014 and the Captains read his thought in his eyes and were not wrong: he was to be that lieutenant, to gather all that remained of the West under his sway, and to be their tyrant while they were his slaves. Gandalf refused the terms, took back the tokens, and told him his embassy was over and death was near. The gate opened behind him and the host of Mordor came out, and there the books leave him: there is no tale of his end."],
 
     // ── Creatures ──
-    "gwaihir": ["l",
+    "gwaihir": ["l,s",
       "The Windlord \u2014 greatest eagle of the Third Age. He rescues Gandalf from Orthanc, carries him from the mountain, and at the very end plucks two exhausted hobbits off the slopes of Mount Doom.",
       "He bore Gandalf out of friendship and an old debt of healing \u2014 the wizard once mended him of a wound \u2014 and paid it past all expectation: the rescue from Orthanc, the ride from Zirakzigil's peak, and at the world's end the last flight into Mordor's ruin. For when the mountain burned and the field ran with lava, two small figures stood on it, waving \u2014 and the eagles came. So the tale of the Ring ends, lifted on wings."],
-    "landroval": ["l",
+    "landroval": ["l,s",
       "Gwaihir's brother, broad-winged, who flies at the Black Gate when the eagles come at last.",
       "He was one of the three great eagles of the last war, and at the Morannon he and his folk fell on the Nazg\u00fbl's winged beasts from above, holding the sky until the world broke. He returned north with his kindred after, to the high eyries of the Misty Mountains."],
 
     // ── Hobbits & Dwarves ──
-    "durin-the-deathless": ["l",
+    "durin-the-deathless": ["l,s",
       "The eldest of the Seven Fathers of the Dwarves, and the ancestor of all the kings of the Longbeards. He slept in the deeps of time, and in the awakening of his people came to Azanulbizar and made his dwelling in the caves above Kheled-z\u00e2ram in the east of the Misty Mountains, where afterwards were the Mines of Moria renowned in song. Five times after him an heir was born in his House so like to his Forefather that he received the name of Durin; and in the middle of the Third Age Durin was Moria's king again, the sixth of that name.",
       "The Dwarves held him to be the Deathless that returned. Gimli sang it in the dark of Moria: 'He stooped and looked in Mirrormere, / And saw a crown of stars appear, / As gems upon a silver thread, / Above the shadow of his head' \u2014 and at the standing stone by the mere, which marks the spot where Durin first looked in the Mirrormere, he said: 'There lies the Crown of Durin till he wakes.' The Doors of Durin carried his emblem, an anvil and a hammer surmounted by a crown with seven stars; the star that shone brightest in the middle of the door was the Star of the House of F\u00eanor. And it was a Balrog of Morgoth that roused from sleep in Moria and slew the sixth Durin in the year 1980 of the Third Age; the year after his son was slain, and then the glory of Moria passed, and its people were destroyed or fled far away."],
 
     // ── Men of the First Age ──
-    "tar-ancalime": ["l",
+    "tar-ancalime": ["s",
       "The first Ruling Queen of N\u00famenor \u2014 a stubborn, proud woman who outlasted her father's disapproval and changed the law to make her reign possible.",
       "Raised fatherless while Aldarion sailed, she resolved to owe no man anything. She married Hallacar for duty and an heir and never forgave him the trick of it; her reign was long, rich and cold to the Faithful, and under it the Kings' Men grew while the Elf-friends were slighted \u2014 an early taste of what was coming."],
-    "beruthiel": ["l",
+    "beruthiel": ["s",
       "Queen Ber\u00fathiel of Gondor, called the cat-queen. She kept ten cats as spies and one white cat to spy on the others; the Red Book records her name in a single line, yet her memory has outlived the kings she served.",
       "She was a Black N\u00famen\u00f3rean princess wed to King Tarannon of Gondor for alliance, and loathed the sea, the city and her husband. Her ten cats went out at night and came back and whispered to her, and the white one eavesdropped on them; all Gondor feared her. At last Tarannon put her and her cats aboard a ship and set it adrift, and the last anyone saw of Queen Ber\u00fathiel, she was standing at the stern, watching Gondor diminish."],
+
+    // ── Improvements: batch 1 — tighten four thin entries with book-attested detail ──
+
+    // Meneldor: fix the "Morannon rescue trio" error — the trio (Gwaihir, Landroval, Meneldor)
+    // flew the last flight to Mount Doom, not the Morannon; remove unsourced "song" claim.
+    "meneldor": ["l",
+      "The swift young eagle — the third of the three who carried Gandalf to Mount Doom and lifted the two hobbits from the Mountain's foot.",
+      "He flew the last flight into Mordor beside Gwaihir and Landroval, and the three lifted Frodo and Sam from a low ashen hill at the Mountain's foot, bearing them far away out of the darkness and the fire to Ithilien. The eagles returned to their northern eyries after the war."],
+
+    // Grimbeorn: sharpen the deep text with book-attested detail from the Appendices —
+    // "the Beornings kept the High Pass and the Carrock... toll, bread and no mercy for goblin-merchants"
+    "grimbeorn": ["l",
+      "Beorn's son, who kept the High Pass and the Carrock after his father.",
+      "In the War of the Ring the Beornings held the passes of the Misty Mountains against the Enemy's agents — exacting toll, giving bread, and showing no mercy to goblin-merchants. Their toll-gates stood until the mountains emptied; the line of the bear-men fades from record thereafter."],
+
+    // Amras: fix the "last of the seven sons to fall" — Amras and Amrod fell together at the Mouths of Sirion.
+    // Add the book-attested detail: they died at the Mouths of Sirion, not "trying to take the Silmaril from Elwing by force" —
+    // the sons of Fëanor attacked Elwing at the Havens of Sirion; Amras and Amrod died in the surf.
+    "amras": ["s",
+      "The younger twin of Amrod, last of F\u00eanor's seven sons to fall, still holding the line of the oath.",
+      "He and Amrod were the youngest of the house, holding the rearguard of every retreat and the front of every charge their father's word demanded. Both perished at the Mouths of Sirion, where the sons of F\u00eanor assaulted Elwing's people; they died in the surf, their oath unfulfilled."],
+
+    // Bofur: fix books tag to 'h' (The Hobbit); add the book-attested question at Bag End
+    "bofur": ["h",
+      "The cheerful yellow-hooded flute-player of the company — Bombur's brother.",
+      "He asked the only sensible question at Bag End — 'Where exactly are we going?' — and after the battle settled at Erebor rich as the rest. The tale lets him go gently: one of the few Dwarves of the company to reach an unhurried old age."],
+
   },
 
   // Places: full PlaceRow [slug, name, type, books, description].
