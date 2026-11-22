@@ -117,7 +117,11 @@ function renderOptions(side, list, opponent) {
 function setActive(side, i) {
   activeIdx[side] = i;
   const kids = $(`drop-${side}`).querySelectorAll(".opt");
-  kids.forEach((el, k) => el.classList.toggle("active", k === i));
+  kids.forEach((el, k) => {
+    el.classList.toggle("active", k === i);
+    // Sync visual focus: when keyboard navigation selects an option, focus it
+    el.classList.toggle("keyboard-focused", k === i);
+  });
   const el = kids[i];
   if (el) {
     el.scrollIntoView({ block: "nearest" });
