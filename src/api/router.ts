@@ -97,6 +97,47 @@ export function createRouter(platform: Platform) {
     return glossaryCache;
   }
 
+  // ETag helper for conditional requests on large payloads
+  function etagOf(s: string): string {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return `"${(h >>> 0).toString(36)}"`;
+  }
+  function conditional(req: ApiRequest, etag: string, body: string): ApiResult | null {
+    const headers = { "content-type": "application/json; charset=utf-8", "cache-control": GUIDE_CACHE, etag };
+    if (req.headers["if-none-match"] === etag) return { type: "body", status: 304, body: "", mime: "text/plain", headers };
+    return { type: "body", status: 200, body, mime: "application/json; charset=utf-8", headers };
+  }
+
+  // Cached payload builders for large endpoints
+  let dictionaryCache: { etag: string; body: string } | null = null;
+  function dictionaryPayload(): { etag: string; body: string } {
+    const rows = q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all()
+      .map((d: any) => ({ ...d, books: (d.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) }));
+    const body = JSON.stringify(rows);
+    const etag = etagOf(body);
+    if (!dictionaryCache || dictionaryCache.etag !== etag) dictionaryCache = { etag, body };
+    return dictionaryCache;
+  }
+
+  let verseCache: { etag: string; body: string } | null = null;
+  function versePayload(dataFs: DataFs): { etag: string; body: string } {
+    const docs = readVerseDocs(dataFs);
+    const body = JSON.stringify(docs);
+    const etag = etagOf(body);
+    if (!verseCache || verseCache.etag !== etag) verseCache = { etag, body };
+    return verseCache;
+  }
+
+  let glossaryPayloadCache: { etag: string; body: string } | null = null;
+  function glossaryPayload(): { etag: string; body: string } {
+    const entries = glossary().map(({ text, ...e }) => e);
+    const body = JSON.stringify(entries);
+    const etag = etagOf(body);
+    if (!glossaryPayloadCache || glossaryPayloadCache.etag !== etag) glossaryPayloadCache = { etag, body };
+    return glossaryPayloadCache;
+  }
+
   // ── /api/roster: the whole arena in one ETag-cached payload ──
   const rosterHash = (s: string): string => {
     let h = 5381;
@@ -358,13 +399,13 @@ export function createRouter(platform: Platform) {
           q("INSERT INTO dictionary (word, word_norm, gloss, origin, books, source) VALUES (?,?,?,?,?,'reader')")
             .run(word, norm, gloss, origin, "");
           glossaryCache = null; // a new word is searchable at once
+          dictionaryCache = null; // invalidate cached payload
           return json({ word, gloss, origin, books: [], source: "reader" }, 201);
         }
-        return json(
-          q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all()
-            .map((d: any) => ({ ...d, books: (d.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) })),
-          200, cache,
-        );
+        const { etag, body } = dictionaryPayload();
+        const res = conditional(req, etag, body);
+        if (res) return res;
+        return json(JSON.parse(body), 200, cache);
       }
 
       if (rest === "index") {
@@ -380,13 +421,19 @@ export function createRouter(platform: Platform) {
         // The whole index in one call: every person, place, word and article.
         // The search haystack stays on the server — the client filters on
         // name, aliases and gloss alone, so shipping it would double the payload.
-        return json(glossary().map(({ text, ...e }) => e), 200, cache);
+        const { etag, body } = glossaryPayload();
+        const res = conditional(req, etag, body);
+        if (res) return res;
+        return json(JSON.parse(body), 200, cache);
       }
 
       if (rest === "verse") {
         // The book's growing pages: riddles, chronicles, anthology, almanac.
         // Read fresh each time, so a new entry shows without a restart.
-        return json(readVerseDocs(platform.dataFs), 200, cache);
+        const { etag, body } = versePayload(platform.dataFs);
+        const res = conditional(req, etag, body);
+        if (res) return res;
+        return json(JSON.parse(body), 200, cache);
       }
 
       if (rest.startsWith("search")) {

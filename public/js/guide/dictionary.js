@@ -52,7 +52,7 @@ export async function renderDictionary(presetQuery = "") {
     const q = dictNorm(filterInput.value.trim());
     const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
     countEl.textContent = q
-      ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
+      ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for "${filterInput.value.trim()}"`
       : `${entries.length} words in the book`;
     let letter = null, html = "";
     for (const d of entries) {
@@ -65,7 +65,13 @@ export async function renderDictionary(presetQuery = "") {
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
   }
-  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+  
+  // Debounce the filter input to avoid re-rendering on every keystroke
+  let filterTimer = 0;
+  filterInput.addEventListener("input", () => {
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(() => { paint(); syncClear(); }, 120);
+  });
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     paint();
