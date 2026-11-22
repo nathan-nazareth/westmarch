@@ -43,7 +43,8 @@ import { pack as m17 } from "./maintenance/maint-17.js";
 import { pack as m25 } from "./maintenance/maint-25.js";
 import { pack as m30 } from "./maintenance/maint-30.js";
 import { pack as m31 } from "./maintenance/maint-31.js";
-export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, m05, m06, m13, m14, m17, m25, m30, m31];
+import { pack as m32 } from "./maintenance/maint-32.js";
+export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, m05, m06, m13, m14, m17, m25, m30, m31, m32];
 
 const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>
   PACKS.flatMap((p) => pick(p) ?? []);
