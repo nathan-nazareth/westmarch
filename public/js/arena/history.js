@@ -36,7 +36,7 @@ export async function loadHistory() {
         hooks.loadMatchup?.(wa, lb);
       });
     } else {
-      li.innerHTML = `<span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span>`;
+      li.innerHTML = `<button class="hist-row disabled" type="button" disabled title="Fighter no longer in roster — cannot load this matchup"><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
     }
     ul.appendChild(li);
   }

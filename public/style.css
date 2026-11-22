@@ -1380,7 +1380,17 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .history li.history-li { padding: 0; }
 .history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: var(--space-1); padding: var(--space-1) var(--space-2); border-radius: var(--radius-lg); font: inherit; }
 .history button.hist-row:hover { background: #1d1813; }
-.history button.hist-row:focus-visible { outline: 2px solid var(--gold); }
+.history button.hist-row:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.history button.hist-row.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.history button.hist-row.disabled:hover,
+.history button.hist-row.disabled:focus-visible {
+  background: #241512;
+  opacity: 0.6;
+  outline: 2px dashed var(--blood);
+}
 
 /* ── House rules panel ────────────────────────────────────────────────────── */
 .house-rules {
@@ -2527,5 +2537,8 @@ footer code { color: var(--gold); background: #1d1813; padding: 1px 6px; border-
 }
 }
 ||||||| 8f85c97
+}
+}
+||||||| c6c48c4
 }
 }
