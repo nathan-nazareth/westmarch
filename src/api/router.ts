@@ -283,7 +283,7 @@ export function createRouter(platform: Platform) {
         // two rather than 404.
         const moved = LEGACY_CHARACTER_SLUGS[slug];
         if (moved) return { type: "redirect", status: 308, location: `/api/guide/character/${moved}`, headers: cache };
-        const c = q(`SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, books
+        const c = q(`SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, power, books
                      FROM characters WHERE slug = ?`).get(slug);
         if (!c) return json({ error: "Unknown character." }, 404);
         const home = (() => { const s = placeData().home.get(c.slug); return s ? { slug: s, name: placeNameOf(s) } : null; })();
@@ -302,7 +302,7 @@ export function createRouter(platform: Platform) {
           }
         }
         return json({
-          slug: c.slug, name: c.name, species: c.species, faction: c.faction,
+          slug: c.slug, name: c.name, species: c.species, faction: c.faction, power: c.power,
           kind: kindOf(c.slug, c.species),
           aliases: (c.aliases || "").split(",").map((a: string) => a.trim()).filter(Boolean),
           books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),

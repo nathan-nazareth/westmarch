@@ -101,6 +101,23 @@ export function hubBackLink() {
   return `<a class="backlink hub-back" href="${hub.path}">← back to ${esc(hub.title)}</a>`;
 }
 
+// ── Breadcrumb trail ──
+// A reader always knows where they are in the book: Red Book › Contents ›
+// wherever they came from › the page they are on. The middle segment is the
+// hub (the page they browsed from); without one it collapses to Contents.
+export function breadcrumb(current) {
+  const hub = getHub();
+  const segs = [{ label: "Red Book", href: "/" }];
+  if (hub && hub.path !== "/guide") segs.push({ label: hub.title, href: hub.path });
+  else segs.push({ label: "Contents", href: "/guide" });
+  segs.push({ label: current, href: null });
+  return `<nav class="breadcrumb" aria-label="You are here">${segs.map((s, i) =>
+    s.href
+      ? `<a href="${s.href}">${esc(s.label)}</a>`
+      : `<span class="crumb-current">${esc(s.label)}</span>`
+  ).join(` <span class="crumb-sep">›</span>`)}</nav>`;
+}
+
 // ── Reader-added words, kept in this browser ──
 // The server keeps them in its dictionary where it is writable (local); on
 // the read-only serverless build they live here instead.

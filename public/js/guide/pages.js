@@ -1,5 +1,5 @@
 // ── The three page kinds: a person, a place, an article ───────────────────
-import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
+import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, breadcrumb, saveHub } from "./core.js";
 
 export async function renderCharacter(slug) {
   const d = await getJson(`/api/guide/character/${slug}`);
@@ -38,6 +38,7 @@ export async function renderCharacter(slug) {
   }
 
   content().innerHTML = `
+    ${breadcrumb(d.name)}
     <a class="backlink" href="/guide">← contents</a>
     ${hubBackLink()}
     <div class="profile">
@@ -46,7 +47,7 @@ export async function renderCharacter(slug) {
         <div class="caption">${esc(d.kind ?? d.species)}</div>
       </div>
       <div>
-        <h1>${esc(d.name)}</h1>
+        <h1>${esc(d.name)} <span class="power-chip" title="effective power in the arena">⚡${Math.round(d.power)}</span></h1>
         ${d.home
           ? `<p class="meta">of <a href="/guide/place/${d.home.slug}">${esc(d.home.name)}</a></p>`
           : `<p class="meta">${esc(d.faction)}</p>`}
@@ -67,6 +68,7 @@ export async function renderPlace(slug) {
   if (notFound(d) || !d || !d.name) { content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents.</a></p>`; return; }
   setTitle(d.name);
   content().innerHTML = `
+    ${breadcrumb(d.name)}
     <a class="backlink" href="/guide">← contents</a>
     ${hubBackLink()}
     <div class="place-page article">
@@ -90,6 +92,7 @@ export async function renderArticle(slug) {
   setTitle(d.title);
   saveHub(`/guide/article/${slug}`, d.title);
   content().innerHTML = `
+    ${breadcrumb(d.title)}
     <a class="backlink" href="/guide">← contents</a>
     <div class="article">
       <p class="kicker">${esc(d.kicker || "")}</p>
