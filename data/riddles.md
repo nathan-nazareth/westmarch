@@ -9536,3 +9536,15 @@ Three servants went with me into the foam and the deep;
 No word came back from the West, and no sign did I keep.
 
 *Amandil*
+||||||| f1929f6
+
+### Riddle 155
+
+I was the son of Húrin, cursed by a dark lord's hate,
+And the black blade of Angain was my portion, and my doom I would await.
+I wore the helm of the dragon-folk, the crest of the Northmen's pride,
+And I built the great bridge of Nargothrond, where the gold-halls open wide.
+I slew the worm of the North, and my own hand gave the stroke,
+But my sister forgot me by the waters, and my love was a broken cloak.
+
+*Túrin*
