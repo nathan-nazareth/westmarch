@@ -1691,3 +1691,14 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+I was the son of Húrin, cursed by a dark lord's hate,
+And the black blade of Angain was my portion, and my doom I would await.
+I wore the helm of the dragon-folk, the crest of the Northmen's pride,
+And I built the great bridge of Nargothrond, where the gold-halls open wide.
+I slew the worm of the North, and my own hand gave the stroke,
+But my sister forgot me by the waters, and my love was a broken cloak.
+
+*Túrin*
