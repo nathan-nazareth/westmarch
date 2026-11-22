@@ -137,6 +137,19 @@ export function wireSearchBoxes() {
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
+    const clearBtn = $(`clear-${side}`);
+
+    function syncClear() {
+      clearBtn.hidden = !input.value.trim();
+    }
+
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      closeDrop(side);
+      clearSide(side);
+      syncClear();
+      input.focus();
+    });
 
     // Initialize ARIA attributes for accessible autocomplete
     drop.setAttribute("aria-hidden", "true");
@@ -149,6 +162,7 @@ export function wireSearchBoxes() {
     const debouncedSearch = debounce(() => {
       const q = input.value.trim();
       if (!q) { closeDrop(side); clearSide(side); return; }
+      syncClear();
       const opponent = opponentOf(side);
       const list = searchRoster(q, opponent?.slug);
       const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
@@ -168,6 +182,7 @@ export function wireSearchBoxes() {
       } else if (e.key === "Escape") {
         closeDrop(side);
         if (!opts[side].length && input.value) { input.value = ""; clearSide(side); }
+        syncClear();
       }
     });
     input.addEventListener("blur", () => {
@@ -179,7 +194,7 @@ export function wireSearchBoxes() {
           const opponent = opponentOf(side);
           // The warrior already on the other side resolves to nothing — clear
           // the box, so an empty side never looks chosen.
-          if (opponent && normalize(opponent.name) === q) { input.value = ""; return; }
+          if (opponent && normalize(opponent.name) === q) { input.value = ""; syncClear(); return; }
           const hit = store.searchIndex.find((c) => c.slug !== opponent?.slug && c.tokens.some((t) => t === q));
           if (hit) pick(side, store.bySlug.get(hit.slug), { setInput: true });
         }
