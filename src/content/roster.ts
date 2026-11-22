@@ -122,6 +122,9 @@ const ELF_FIRST: Row[] = [
 ||||||| 8f85c97
   ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 14000, "King of Doriath; saw the Light of the Trees before the Sun.", [4500, "I"]],
   ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 14000, "King of Doriath; saw the Light of the Trees before the Sun. Wed Melian the Maia, whose Girdle guarded the realm; received Túrin as foster-son in honor of Húrin the Steadfast.", [4500, "I"]],
+||||||| 883dc17
+  ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 14000, "King of Doriath; saw the Light of the Trees before the Sun.", [4500, "I"]],
+  ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 14000, "King of Doriath; saw the Light of the Trees before the Sun; slain by the Dwarves of Nogrod in Menegroth's treasury.", [4500, "I"]],
   ["Lúthien", "Tinúviel,Nightingale of Doriath", "Half-Maia", "Doriath", 76, 100, 87, 100, 100, 4000, "Her song put Morgoth's whole court to sleep in his own hall."],
   ["Eöl", "the Dark Elf", "Elf", "Nan Elmoth", 78, 80, 86, 76, 80, 3200, "Forged the black sword Anglachel in a starlit forge."],
   ["Maeglin", "Lómion", "Elf", "Gondolin", 80, 90, 80, 85, 80, 190, "Sold Gondolin's gates for Idril; thrown from the walls."],
