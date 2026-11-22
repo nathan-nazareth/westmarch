@@ -231,6 +231,10 @@ h1 {
 .ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible {
   outline: 2px solid var(--gold-bright); outline-offset: 2px;
 }
+/* The copy-link button — a quiet glyph, lit when the link is on the board */
+#copy-link-btn { opacity: .7; }
+#copy-link-btn:hover { opacity: 1; }
+#copy-link-btn.copied { color: var(--gold-bright); border-color: var(--gold); }
 
 .arena-error {
   margin: 0; text-align: center; font-size: .85rem; color: #d9a08d;
