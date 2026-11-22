@@ -132,6 +132,10 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
       console.error(JSON.stringify({ error: "Fighter not found", requestedA: pairA, requestedB: pairB }));
       process.exit(1);
     }
+    if (aFound.slug === bFound.slug) {
+      console.error(JSON.stringify({ error: "Cannot duel a fighter against themselves", fighter: aFound.slug }));
+      process.exit(1);
+    }
     a = aFound;
     b = bFound;
   } else {
