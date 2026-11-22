@@ -1678,6 +1678,25 @@ body {
 }
 .dict-clear[hidden] { display: none; }
 
+||||||| c6c48c4
+/* The clear-search affordance (glossary): a small × tucked inside the right end of the
+   filter. It is a real button (not a CSS pseudo) so it is reachable from
+   keyboard and screen readers — type a word, hit Tab, hit Enter to clear. */
+.gloss-controls .searchbox { position: relative; max-width: 72ch; }
+.clear-search {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
+  color: var(--ink-soft); cursor: pointer;
+  background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+  opacity: 0; pointer-events: none;
+}
+.searchbox.has-text .clear-search { opacity: 1; pointer-events: auto; }
+.clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+
 /* ── Glossary page ──
    One index of everything: people, places, words, articles. The letter rail
    sits under the controls; entries are one line each, the gloss tucked under. */
@@ -3000,6 +3019,11 @@ body {
 ||||||| 883dc17
   #gloss-filter { padding: 12px 14px; font-size: 16px; }
   #gloss-filter { padding: 12px 44px 12px 14px; font-size: 16px; }
+  .clear-search { width: 28px; height: 28px; right: 10px; }
+||||||| c6c48c4
+  #gloss-filter { padding: 12px 14px; font-size: 16px; }
+  #gloss-filter { padding: 12px 44px 12px 14px; font-size: 16px; }
+  .gloss-controls .searchbox { max-width: 100%; }
   .clear-search { width: 28px; height: 28px; right: 10px; }
   .gloss-kinds { gap: 6px; }
   .gloss-kind { font-size: .82rem; padding: 6px 11px; }
