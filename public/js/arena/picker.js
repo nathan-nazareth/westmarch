@@ -130,16 +130,20 @@ export function wireSearchBoxes() {
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
+    let searchTimer;
 
     input.addEventListener("input", () => {
-      const q = input.value.trim();
-      if (!q) { closeDrop(side); clearSide(side); return; }
-      const opponent = opponentOf(side);
-      const list = searchRoster(q, opponent?.slug); // local & instant — no debounce needed
-      // If the only match is the warrior already in this duel, say so plainly
-      // rather than the usual "no warrior by that name".
-      const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
-      renderOptions(side, list, onlyTheOpponent ? opponent : null);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        const q = input.value.trim();
+        if (!q) { closeDrop(side); clearSide(side); return; }
+        const opponent = opponentOf(side);
+        const list = searchRoster(q, opponent?.slug); // local & instant — debounced
+        // If the only match is the warrior already in this duel, say so plainly
+        // rather than the usual "no warrior by that name".
+        const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
+        renderOptions(side, list, onlyTheOpponent ? opponent : null);
+      }, 100);
     });
 
     input.addEventListener("keydown", (e) => {
