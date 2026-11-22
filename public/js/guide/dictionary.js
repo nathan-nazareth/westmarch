@@ -261,6 +261,34 @@ export async function renderDictionary(presetQuery = "") {
   });
   filterInput.addEventListener("input", () => { paint(); syncClearBtn(); });
 
+||||||| 8f85c97
+  // ============================================================================
+  // PERFORMANCE OPTIMIZATION: Cache normalized entries to avoid re-normalizing
+  // on every filter keystroke. Only invalidate when word data changes.
+  // ============================================================================
+  let dictNormalizedCache = null;
+  let dictCacheDirty = true;
+
+  function getNormalizedDict() {
+    if (dictCacheDirty || !dictNormalizedCache) {
+      dictNormalizedCache = all().map((d) => ({
+        original: d,
+        normWord: dictNorm(d.word),
+        normGloss: dictNorm(d.gloss || ""),
+        normOrigin: dictNorm(d.origin || ""),
+        firstLetter: dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?",
+      }));
+      dictCacheDirty = false;
+    }
+    return dictNormalizedCache;
+  }
+
+  // Invalidate cache when dictionary is modified
+  function invalidateDictCache() {
+    dictCacheDirty = true;
+    dictNormalizedCache = null;
+  }
+
   function paint() {
     const q = dictNorm(filterInput.value.trim());
     const shown = q
@@ -270,11 +298,17 @@ export async function renderDictionary(presetQuery = "") {
     const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
     const allEntries = getSorted();
     const entries = q ? allEntries.filter((d) => d._haystack.includes(q)) : allEntries;
+||||||| 8f85c97
+    const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
+    const entries = getNormalizedDict().filter((d) => !q || d.normWord.includes(q) || d.normGloss.includes(q) || d.normOrigin.includes(q));
     countEl.textContent = q
       ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for "${filterInput.value.trim()}"`
       : `${entries.length} words in the book`;
 ||||||| c06022e
       ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
+||||||| 8f85c97
+      ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
+      ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for "${filterInput.value.trim()}"`
       : `${entries.length} words in the book`;
       ? `${shown.length} word${shown.length === 1 ? "" : "s"} found for "${filterInput.value.trim()}"`
       : `${shown.length} words in the book`;
@@ -286,11 +320,14 @@ export async function renderDictionary(presetQuery = "") {
       const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
     for (const d of entries) {
       const L = d._letter;
+||||||| 8f85c97
+      const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
+      const L = d.firstLetter;
       if (L !== letter) { letter = L; html += `<h3 class="dict-letter">${L}</h3>`; }
-      const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
-      const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
-      const mine = d.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";
-      html += `<div class="dict-entry"><div class="dict-word">${esc(d.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(d.gloss)}</div></div>`;
+      const badges = (d.original.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
+      const origin = d.original.origin ? `<span class="dict-origin">${esc(d.original.origin)}</span>` : "";
+      const mine = d.original.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";
+      html += `<div class="dict-entry"><div class="dict-word">${esc(d.original.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(d.original.gloss)}</div></div>`;
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
     syncClearBtn();
@@ -322,6 +359,20 @@ export async function renderDictionary(presetQuery = "") {
 ||||||| c6c48c4
   filterInput.addEventListener("input", () => { paint(); syncClear(); });
   filterInput.addEventListener("input", () => { schedulePaint(); syncClear(); });
+||||||| 8f85c97
+  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+
+  // Debounce input for better performance
+  let paintTimer = null;
+  function schedulePaint() {
+    if (paintTimer) clearTimeout(paintTimer);
+    paintTimer = setTimeout(() => {
+      paint();
+      syncClear();
+    }, 120);
+  }
+
+  filterInput.addEventListener("input", () => { schedulePaint(); });
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     paint();
@@ -476,6 +527,12 @@ export async function renderDictionary(presetQuery = "") {
       note.textContent = `“${word}” is already in the dictionary.`;
     if (getSorted().some((d) => d._normWord === dictNorm(word))) {
       note.textContent = `“${word}” is already in the dictionary.`;
+||||||| 8f85c97
+    if (all().some((d) => dictNorm(d.word) === dictNorm(word))) {
+      note.textContent = `“${word}” is already in the dictionary.`;
+    if (getNormalizedDict().some((d) => d.normWord === dictNorm(word))) {
+      note.textContent = `"${word}" is already in the dictionary.`;
+      f.reset();
       return;
     }
     note.textContent = "Writing…";
@@ -495,7 +552,11 @@ export async function renderDictionary(presetQuery = "") {
         note.textContent = `“${word}” is inked into the book's dictionary.`;
         invalidateCache();
         note.textContent = `“${word}” is inked into the book's dictionary.`;
+||||||| 8f85c97
+        note.textContent = `“${word}” is inked into the book's dictionary.`;
+        note.textContent = `"${word}" is inked into the book's dictionary.`;
         f.reset();
+        invalidateDictCache();
       } else {
         throw new Error(body?.error || "could not write");
       }
@@ -509,10 +570,17 @@ export async function renderDictionary(presetQuery = "") {
       note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
       invalidateCache();
       note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
+||||||| 8f85c97
+      note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
+      note.textContent = `The library is locked tonight — "${word}" is kept in this browser's copy of the book.`;
       f.reset();
+      invalidateDictCache();
     }
     paint();
 ||||||| c80437b
+    toggleClear();
+    syncClear();
+||||||| 8f85c97
     toggleClear();
     syncClear();
   });

@@ -10,15 +10,33 @@ const clampQuery = (q) => (q.length > QUERY_MAX ? q.slice(0, QUERY_MAX) : q);
 
 ||||||| c6c48c4
 // Optimized Levenshtein using two pre-allocated arrays to avoid allocations
+||||||| 8f85c97
+// Module-scope scratch arrays for Levenshtein (avoids allocations in hot loop)
+let levPrev = null, levCur = null;
+function getLevArrays(n) {
+  if (!levPrev || levPrev.length < n + 1) {
+    levPrev = new Array(n + 1);
+    levCur = new Array(n + 1);
+  }
+  return { prev: levPrev, cur: levCur };
+}
+
 function lev(a, b) {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
   const prev = new Array(n + 1);
   const cur = new Array(n + 1);
   for (let i = 0; i <= n; i++) prev[i] = i;
+||||||| 8f85c97
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  const { prev, cur } = getLevArrays(Math.max(m, n));
+  for (let i = 0; i <= n; i++) prev[i] = i;
   for (let i = 1; i <= m; i++) {
     cur[0] = i;
     const ai = a[i - 1];
+||||||| 8f85c97
+    const cur = [i];
+    cur[0] = i;
     for (let j = 1; j <= n; j++) {
       cur[j] = Math.min(
         prev[j] + 1,
@@ -27,6 +45,9 @@ function lev(a, b) {
       );
     }
     // Swap arrays by reference
+    for (let j = 0; j <= n; j++) prev[j] = cur[j];
+||||||| 8f85c97
+    prev = cur;
     for (let j = 0; j <= n; j++) prev[j] = cur[j];
   }
   return prev[n];
@@ -50,6 +71,11 @@ function scoreTokens(tokens, qn) {
 function scoreTokens(tokens, cleanTokens, qn) {
   const qc = clean(qn);
   if (!qc) return 0;
+||||||| 8f85c97
+function scoreTokens(tokens, qn) {
+  const qc = clean(qn);
+  if (!qc) return 0;
+function scoreTokens(tokens, qc, qcLen) {
   let best = 0;
   const cleanedTokens = getCleanedTokens(tokens);
   // Check whole-word match once, not per token
@@ -57,19 +83,29 @@ function scoreTokens(tokens, cleanTokens, qn) {
   for (const tc of cleanedTokens) {
 ||||||| c80437b
   for (const t of tokens) {
+||||||| 8f85c97
+  for (const t of tokens) {
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
     const tc = clean(t);
     if (!tc) continue;
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i];
     const tc = cleanTokens[i];
     if (!tc) continue;
+||||||| 8f85c97
+    if (!tc) continue;
+    const tcLen = tc.length;
+    if (!tcLen) continue;
     let s = 0;
     if (tc === qc) s = 100;
     else if (tc.startsWith(qc)) s = 85;
     else if (hasWholeWord) s = 80;
+||||||| 8f85c97
+    else if (t.split(/[^a-z0-9]+/).includes(qn)) s = 80;
     else if (tc.includes(qc)) s = 70;
-    else if (qc.length >= 3) {
-      const sim = 1 - lev(qc, tc) / Math.max(qc.length, tc.length);
+    else if (qcLen >= 3) {
+      const sim = 1 - lev(qc, tc) / Math.max(qcLen, tcLen);
       if (sim >= 0.55) s = Math.round(sim * 60);
     }
     if (s > best) best = s;
@@ -96,8 +132,17 @@ export function searchRoster(q, excludeSlug) {
   }
   
   const results = store.searchIndex
+||||||| 8f85c97
+  return store.searchIndex
+  const qc = clean(qn);
+  if (!qc) return [];
+  const qcLen = qc.length;
+  const results = store.searchIndex
     .filter((c) => c.slug !== excludeSlug)
     .map((c) => ({ c, score: scoreTokens(c.tokens, c.cleanTokens, qn) }))
+||||||| 8f85c97
+    .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
+    .map((c) => ({ c, score: scoreTokens(c.tokens, qc, qcLen) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
     .slice(0, 8)
@@ -127,3 +172,7 @@ export function clearSearchCache() {
   lastSearchResults = [];
 }
 
+||||||| 8f85c97
+}
+  return results;
+}
