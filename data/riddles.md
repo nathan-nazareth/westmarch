@@ -2612,3 +2612,16 @@ For Beren's sake I gave my life, and Mandos' judgement could not bind,
 In Valinor reborn I walk, with Finarfin's house once more aligned.
 
 *Finrod Felagund*
+
+### Riddle 226
+
+A Steward's son in the White Tower born,
+Who read the flames and the Enemy's scorn.
+Two sons he had — one sought the Ring's dark might,
+One held the fords till the ending of light.
+The palantír's gaze burned his mind to ash,
+And on a pyre of pride he chose to flash.
+No king he was, yet kingly was his fall —
+The Steward's line ended within the hall.
+
+*Denethor*
