@@ -30,7 +30,7 @@ const VALAR: Row[] = [
   ["Vána", "the Ever-young", "Vala", "Valinor", 90, 97, 82, 89, 98, 60000, "The Ever-young; flowers spring where her feet pass."],
   ["Estë", "the Gentle", "Vala", "Valinor", 82, 99, 88, 74, 100, 60000, "Healer of hurts and weariness; wife of Irmo."],
   ["Ungoliant (Unlight)", "Ungoliant the Unlight,Ungoliant Unlight,spider of the void unlight,weaver of shadows", "Spirit", "Angband", 90, 84, 93, 84, 100, 35000, "Spider of the void in her unlight form, a weaver of shadow and hunger; fled from the Balrogs at Lammoth."],
-  ["Ungoliant (Hungry)", "Ungoliant,Ungoliant Hungry,spider of the void,devourer of light", "Spirit", "Angband", 96, 88, 92, 83, 99, 35000, "Spider of the void at her peak, bloated with the light of the Two Trees; devoured the light of Laurelin and Telperion."],
+  ["Ungoliant (Hungry)", "Ungoliant,Ungoliant Hungry,spider of the void,devourer of light", "Spirit", "Angband", 96, 88, 92, 83, 99, 35000, "Spider of the void at her peak, bloated with the light of the Two Trees; devoured the light of Laurelin and Telperion. At Lammoth she overpowered Morgoth, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils."],
   ["Tom Bombadil", "Iarwain Ben-adar,Forn,Orald", "Spirit", "the Old Forest", 70, 99, 60, 85, 99, 39000, "Eldest; the Ring has no power over him in his own land."],
   ["Goldberry", "", "Spirit", "the Old Forest", 50, 85, 25, 70, 80, 30000, "River-daughter; Tom Bombadil's fair wife."],
 ];
