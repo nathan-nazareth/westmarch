@@ -47,6 +47,10 @@
     "riddle": "bun src/tools/riddle.ts",
     "backup": "node scripts/backup.mjs",
     "backup:check": "node scripts/backup.mjs --check"
+||||||| 8f85c97
+    "riddle": "bun src/tools/riddle.ts"
+    "riddle": "bun src/tools/riddle.ts",
+  "backup": "bun scripts/backup-db.ts"
   },
   "engines": {
     "node": "24.x"
