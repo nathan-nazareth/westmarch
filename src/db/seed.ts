@@ -245,7 +245,13 @@ export async function seedDatabase() {
 }
 
 // `bun run seed` rebuilds the database from scratch.
+// `bun run seed --backup` also creates a backup in data/backups/duels.db.
 if (import.meta.main) {
   await seedDatabase();
+  const args = process.argv.slice(2);
+  if (args.includes("--backup")) {
+    const { backupDatabase } = await import("./backup.js");
+    await backupDatabase();
+  }
   console.log("\nDone. Start the server with: bun start");
 }
