@@ -212,8 +212,7 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
   const accurate = names_winner && quotes_powers;
   
   // Determine verdict
-  let verdict = "PASS";
-  const flag_for_review: boolean = false;
+  let verdict: "PASS" | "LORE_CONFLICT" | "CALCULATION_ERROR" | "BOOK_CONTRADICTION" | "EXPLANATION_MISMATCH" = "PASS";
   const notes: string[] = [];
   
   if (!rawPowerA_ok || !rawPowerB_ok) {
@@ -251,55 +250,9 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
     notes.push("Explanation doesn't quote both ⚡ values");
   }
   
+  // Output exactly the format specified in the prompt
   const output = {
     verdict,
-    fighterA: {
-      name: a.name,
-      slug: a.slug,
-      species: a.species,
-      faction: a.faction,
-      STR: a.STR,
-      MENT: a.MENT,
-      WEAPON: a.WEAPON,
-      AGI: a.AGI,
-      EXP: a.EXP,
-      age: a.age,
-      maxAge: a.maxAge,
-      vigour: a.vigour,
-      blurb: a.blurb
-    },
-    fighterB: {
-      name: b.name,
-      slug: b.slug,
-      species: b.species,
-      faction: b.faction,
-      STR: b.STR,
-      MENT: b.MENT,
-      WEAPON: b.WEAPON,
-      AGI: b.AGI,
-      EXP: b.EXP,
-      age: b.age,
-      maxAge: b.maxAge,
-      vigour: b.vigour,
-      blurb: b.blurb
-    },
-    combat: {
-      rawPowerA: Math.round(rawA * 100) / 100,
-      rawPowerB: Math.round(rawB * 100) / 100,
-      ageEffectA: Math.round(effA * 1000) / 1000,
-      ageEffectB: Math.round(effB * 1000) / 1000,
-      effectivePowerA: powerA,
-      effectivePowerB: powerB,
-      winner: expectedWinner === a.slug ? a.name : b.name,
-      explanation: expectedExplanation
-    },
-    canonNote: canonNote_?.note ?? null,
-    bookOutcome: bookOutcome_ ? {
-      winner: bookOutcome_.winner,
-      how: bookOutcome_.how,
-      src: bookOutcome_.src,
-      kind: bookOutcome_.kind
-    } : null,
     calculation_check: {
       rawPowerA_ok,
       rawPowerB_ok,
@@ -320,8 +273,7 @@ async function verifyDuel(pairA?: string, pairB?: string): Promise<void> {
       book_winner,
       arena_agrees,
       kind,
-      note: canonNote_?.note ?? null,
-      chronicle_matches_arena
+      note: canonNote_?.note ?? null
     },
     canon_note_check: {
       has_canon_note,
