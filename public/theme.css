@@ -80,3 +80,34 @@ body {
 p, li, td, th, h1, h2, h3, h4, dd, dt {
   overflow-wrap: break-word;
 }
+
+/* ── Visually hidden: available to screen readers, not sighted users ── */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus styles for visually-hidden elements that become visible on focus */
+.visually-hidden:focus,
+.visually-hidden:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid currentColor;
+  border-radius: var(--radius-md);
+  z-index: 1000;
+}

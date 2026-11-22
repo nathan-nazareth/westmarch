@@ -177,6 +177,9 @@ h1 {
 .fname { margin: var(--space-3) 0 var(--space-1); font-size: 1.3rem; color: var(--gold-bright); }
 .fmeta { margin: 0 0 var(--space-2); color: var(--quiet); font-size: .85rem; font-style: italic; }
 .akas { margin: 0; font-size: .72rem; color: #6d6151; }
+||||||| c80437b
+.akas { margin: 0; font-size: .72rem; color: #6d6151; }
+.akas { margin: 0; font-size: .72rem; color: #4a3f2e; }
 .akas::first-letter { text-transform: uppercase; }
 .blurb { margin: var(--space-2) 0 var(--space-3); font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.5; min-height: 2.4em; }
 
@@ -342,7 +345,7 @@ h1 {
 .history ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
 .history li { font-size: .9rem; color: #cbbfa8; padding: var(--space-2) var(--space-3); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-lg); display: flex; justify-content: space-between; gap: var(--space-3); }
 .history .w { color: var(--win); }
-.history .l { color: #b06a5a; text-decoration: line-through; text-decoration-thickness: 1px; }
+.history .l { color: #d8a08e; text-decoration: line-through; text-decoration-thickness: 1px; }
 .history .when { color: var(--quiet); font-size: .78rem; white-space: nowrap; }
 
 footer { text-align: center; margin-top: 34px; color: var(--quiet); font-size: .85rem; }
@@ -401,6 +404,11 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .rank-list a:hover { color: var(--gold-bright); }
 .rank-list .p { color: #6d6151; font-size: .78rem; }
 .rank-cap { margin: var(--space-3) 0 0; }
+||||||| c80437b
+.rank-list .p { color: #6d6151; font-size: .78rem; }
+.rank-cap { margin: 10px 0 0; }
+.rank-list .p { color: #4a3f2e; font-size: .78rem; }
+.rank-cap { margin: 10px 0 0; }
 .history li { padding: 0; }
 .history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); font: inherit; }
 .history button.hist-row:hover { background: #1d1813; }
@@ -739,4 +747,22 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 *:focus-visible { 
   outline: 2px solid var(--gold-bright); 
   outline-offset: 2px; 
+}
+
+/* ── Visually hidden fallback for search submit (shows on focus) ── */
+.search-submit:focus,
+.search-submit:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: var(--gold);
+  color: var(--bg);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  z-index: 1000;
 }
