@@ -309,6 +309,12 @@ export async function renderDictionary(presetQuery = "") {
         <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
         <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search" hidden>✕</button>
       </div>
+||||||| f1929f6
+      <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+      <div class="dict-filter-row">
+        <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <button id="dict-clear" type="button" class="ghost-btn" title="Clear search" aria-label="Clear search">✕</button>
+      </div>
       <p id="dict-count" class="quiet"></p>
       <div id="dict-list"></div>
       <details class="dict-add">
@@ -429,6 +435,12 @@ export async function renderDictionary(presetQuery = "") {
   function invalidateDictCache() {
     dictCacheDirty = true;
     dictNormalizedCache = null;
+  }
+
+  function syncClearBtn() {
+    const empty = !filterInput.value.trim();
+    clearBtn.hidden = empty;
+    clearBtn.setAttribute("aria-hidden", String(empty));
   }
 
   function paint() {
@@ -750,6 +762,15 @@ export async function renderDictionary(presetQuery = "") {
     }
   });
   updateClearBtn();
+||||||| f1929f6
+  filterInput.addEventListener("input", paint);
+  filterInput.addEventListener("input", () => { paint(); syncClearBtn(); });
+  clearBtn.addEventListener("click", () => {
+    filterInput.value = "";
+    filterInput.focus();
+    paint();
+    syncClearBtn();
+  });
 
   $("dict-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -893,5 +914,7 @@ export async function renderDictionary(presetQuery = "") {
   });
 ||||||| f1929f6
   updateClearBtn();
+||||||| f1929f6
+  syncClearBtn();
   if (presetQuery) filterInput.focus();
 }
