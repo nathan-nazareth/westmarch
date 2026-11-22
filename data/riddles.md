@@ -9524,3 +9524,15 @@ The One was set on a finger in the dark,
 Eregion fell, and his name went with the mark.
 
 *Celebrimbor*
+||||||| f1929f6
+
+### Riddle 155
+
+Lord of Andúnië, last of the Faithful in the golden city,
+I sat in the council when the King's heart turned from pity.
+When the fleets of the Black Tower rose to assail the deathless shore,
+I chose to sail into the West, and my land was mine no more.
+Three servants went with me into the foam and the deep;
+No word came back from the West, and no sign did I keep.
+
+*Amandil*
