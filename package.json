@@ -30,6 +30,7 @@
     "prepare:cf": "node scripts/prepare-cloudflare.mjs",
     "dev:cf": "node scripts/prepare-cloudflare.mjs && npx wrangler dev",
     "deploy": "node scripts/prepare-cloudflare.mjs && npx wrangler deploy",
+    "gen-riddle": "bun scripts/gen-riddle.ts",
     "parity": "bun scripts/production-parity.ts",
     "deploy:prod": "bun scripts/production-deploy.ts"
   },
