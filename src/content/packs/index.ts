@@ -59,10 +59,6 @@ export const PACK_PLACE_REGIONS: Record<string, string[]> = (() => {
   return out;
 })();
 export const PACK_PLACE_DEEP = keyed((p) => p.placeDeep);
-export const PACK_PLACE_ALIASES = keyed((p) => p.placeAliases);
-export const PACK_CHARACTERS = keyed((p) => p.characters);
-export const PACK_DICTIONARY = list((p) => p.dictionary);
-export const PACK_ARTICLES = list((p) => p.articles);
 export const PACK_ALIASES = keyed((p) => p.aliases);
 export const PACK_FEMALES = list((p) => p.females);
 export const PACK_RELATIONS = list((p) => p.relations);
@@ -89,3 +85,4 @@ export const PACK_SIZES = PACKS.map((p) => ({
     females: p.females?.length ?? 0,
   },
 }));
+
