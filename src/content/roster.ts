@@ -102,7 +102,7 @@ const ELF_FIRST: Row[] = [
   ["Aredhel", "Ar-Feiniel,the White Lady of the Noldor", "Elf", "Noldor", 78, 80, 84, 90, 84, 1800, "Wild and wilful; strayed into Eöl's dark woods."],
   ["Idril", "Celebrindal", "Elf", "Gondolin", 79, 100, 85, 99, 90, 300, "Wed the mortal Tuor; dug Gondolin's secret way out."],
   ["Glorfindel", "Lord of the Golden Flower", "Elf", "Rivendell", 82, 86, 89, 87, 80, 6500, "Slew a Balrog in Gondolin's fall; sent back from death.", [4500, "I"]],
-  ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down."],
+  ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down. One of Turgon's two captains alongside Glorfindel, guarding the flanks at the Fall of Gondolin (S)."],
   ["Beleg", "Strongbow", "Elf", "Doriath", 76, 82, 92, 90, 84, 3500, "Greatest archer of his age; slain by his dearest friend."],
   ["Mablung", "of the Heavy Hand,Mablung of Doriath", "Elf", "Doriath", 82, 80, 88, 82, 86, 3400, "Chief huntsman of Thingol; hunted the wolf Carcharoth."],
   ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 14000, "King of Doriath; saw the Light of the Trees before the Sun; slain in Menegroth by the Dwarf-craftsmen of Nogrod over the Silmaril.", [4500, "I"]],
