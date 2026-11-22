@@ -45,6 +45,10 @@ export async function renderCharacter(slug) {
     ${hubBackLink()}
     ${breadcrumb(d.name)}
     ${hubBackLink()}
+||||||| c80437b
+    <a class="backlink" href="/guide">← contents</a>
+    ${hubBackLink()}
+    ${breadcrumb("character", d.slug, d.name)}
     <div class="profile">
       <div class="plate">
         <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" loading="lazy" />
@@ -79,6 +83,10 @@ export async function renderPlace(slug) {
     ${hubBackLink()}
     ${breadcrumb(d.name)}
     ${hubBackLink()}
+||||||| c80437b
+    <a class="backlink" href="/guide">← contents</a>
+    ${hubBackLink()}
+    ${breadcrumb("place", slug, d.name)}
     <div class="place-page article">
       <p class="kicker">${esc(d.region || "")}</p>
       <h1>${esc(d.name)}</h1>
@@ -105,6 +113,10 @@ export async function renderArticle(slug) {
 ||||||| 923b40a
     <a class="backlink" href="/guide">← contents</a>
     ${breadcrumb(d.title)}
+    ${hubBackLink()}
+||||||| c80437b
+    <a class="backlink" href="/guide">← contents</a>
+    ${breadcrumb("article", slug, d.title)}
     ${hubBackLink()}
     <div class="article">
       <p class="kicker">${esc(d.kicker || "")}</p>
