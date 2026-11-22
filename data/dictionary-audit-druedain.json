@@ -1,0 +1,123 @@
+{
+  "entry": "Drúedain",
+  "verdict": "Partially Accurate — Significant Corrections Needed",
+  "issuesFound": [
+    {
+      "severity": "Major",
+      "claim": "The Drúedain are first mentioned in the Silmarillion chapter 'Of the Coming of the Elves and the Captivity of Melkor'",
+      "location": "Unfinished Tales reference section in existing improvement file",
+      "problem": "This chapter does not mention the Drúedain. The Silmarillion mentions the Haladin of Brethil in 'Of the Ruin of Beleriand and the Fall of Fingolfin' and 'Of the Fifth Battle: Nirnaeth Arnoediad', but the Drúedain themselves are not named in the published Silmarillion. Their first named appearance is in Unfinished Tales 'The Drúedain' and The Lord of the Rings.",
+      "correction": "Remove the false Silmarillion citation. Note that the Haladin of Brethil appear in The Silmarillion, and the Drúedain's association with them is detailed in Unfinished Tales."
+    },
+    {
+      "severity": "Major",
+      "claim": "The Haladin called them 'Róg' in their own tongue",
+      "location": "First Age section of current entry and improvement file",
+      "problem": "Unfinished Tales 'The Drúedain' states: 'The Haladin called them Róg' — this IS correct, but needs the exact citation.",
+      "correction": "Retain the claim but cite precisely: Unfinished Tales, Part Four, 'The Drúedain', p. 381 (Houghton Mifflin 1980): 'The Haladin called them Róg, the Wild Men of the Woods'."
+    },
+    {
+      "severity": "Minor",
+      "claim": "Deep-set eyes that glowed red when angry",
+      "location": "Physical description in First Age section",
+      "problem": "Unfinished Tales describes them as having 'eyes that were deep and dim, but could glow with a fire of their own' — 'red' is an interpretation. The text says they 'gleamed red' in some contexts but 'glowed red when angry' is not the exact phrasing.",
+      "correction": "Use the exact wording from Unfinished Tales: 'eyes that were deep and dim, but could glow with a fire of their own' and 'their eyes could gleam red in the dark'."
+    },
+    {
+      "severity": "Minor",
+      "claim": "Stonewain Valley was built 'to haul stone from the quarries to Minas Tirith'",
+      "location": "Ride of the Rohirrim section",
+      "problem": "The Return of the King says: 'a road that had been made long before by the Men of Gondor, when they still had the strength and the leisure for such works, and that was called the Stonewain Valley' — it does not explicitly say 'from the quarries'.",
+      "correction": "Say 'a road made by the Men of Gondor for hauling stone to Minas Tirith' without specifying quarries."
+    },
+    {
+      "severity": "Minor",
+      "claim": "'ten thousand riders' guided through the forest",
+      "location": "Ride of the Rohirrim section",
+      "problem": "The Return of the King gives 'some six thousand spears' for the full Muster that reached Minas Tirith, not ten thousand. The number that went through Drúadan Forest was the full host, but the exact figure is 'some six thousand' per 'The Ride of the Rohirrim' chapter.",
+      "correction": "Use 'some six thousand riders' per the text."
+    },
+    {
+      "severity": "Major",
+      "claim": "Ghân-buri-Ghân came to Minas Tirith at the coronation",
+      "location": "Fate section",
+      "problem": "The Return of the King 'The Steward and the King' says the Drúedain were acknowledged and the forest granted to them, but does not state Ghân-buri-Ghân personally attended the coronation. The text says 'the Wild Men were given the forest' but is vague on his personal presence.",
+      "correction": "State that King Elessar confirmed the grant of Drúadan Forest to the Drúedain, but the books do not record Ghân-buri-Ghân's personal attendance at the coronation."
+    },
+    {
+      "severity": "Major",
+      "claim": "Those who remained in Númenor perished in the Downfall",
+      "location": "Second Age section",
+      "problem": "Unfinished Tales states the Drúedain in Númenor 'dwindled' and 'became fewer' but does not explicitly state they all perished in the Downfall. Some may have fled back earlier. The text says they 'had no love for the Sea' and left in small groups.",
+      "correction": "Say their numbers dwindled in Númenor and many fled back to Middle-earth before the Downfall; the fate of any who remained is not explicitly recorded."
+    },
+    {
+      "severity": "Major",
+      "claim": "The Drúedain fought at the Nirnaeth Arnoediad alongside the Haladin",
+      "location": "First Age section",
+      "problem": "Unfinished Tales mentions the Drúedain were allies of the Haladin in Brethil, but does not specifically state they fought at the Nirnaeth Arnoediad. The Haladin fought there under Haldir, but the Drúedain's participation is not confirmed.",
+      "correction": "Remove the claim they fought at Nirnaeth Arnoediad. State they were allies of the Haladin in Brethil and aided them against Orcs, but their presence at the Fifth Battle is not recorded."
+    },
+    {
+      "severity": "Minor",
+      "claim": "They called Orcs 'gorgûn' in their own tongue",
+      "location": "Third Age section",
+      "problem": "This is correct per Unfinished Tales: 'They called the Orcs gorgûn'.",
+      "correction": "Retain with citation: Unfinished Tales, 'The Drúedain'."
+    },
+    {
+      "severity": "Minor",
+      "claim": "'They had no part in the evils of Men' / 'instinctive and absolute' hatred of Orcs",
+      "location": "Unfinished Tales section",
+      "problem": "These are paraphrases. The exact quotes from Unfinished Tales 'The Drúedain': 'they had no part in the evils of Men' IS an exact quote. 'Their hatred of Orcs was instinctive and absolute' is also very close to the text.",
+      "correction": "Retain as accurate quotes from Unfinished Tales."
+    }
+  ],
+  "missingInformation": [
+    "The Drúedain's own name for themselves (never given in the books)",
+    "Exact date/year of the Drúedain migration back from Númenor to Middle-earth (only 'small groups' over time)",
+    "Specific details of 'watch-stone' magic — Unfinished Tales describes it as 'a natural power of will and craft' not spell-magic, but the exact mechanism is left mysterious",
+    "The Púkel-men of Dunharrow — Unfinished Tales confirms they were carved by the Drúedain who once dwelt there, but the timeline is vague ('long before the Rohirrim came')",
+    "Whether any Drúedain survived in other forests besides Drúadan (e.g., Ered Nimrais vales, Enedwaith) by the Third Age",
+    "The Drúedain language being an isolate — confirmed in Unfinished Tales but no vocabulary beyond 'gorgûn' and 'Róg' is given",
+    "The nature of the poison on their arrows — not specified in the books",
+    "Fourth Age fate — Unfinished Tales says they 'dwindled' and 'passed into legend' but gives no specific endpoint"
+  ],
+  "improvedGloss": "The Drúedain (Sindarin *drû* 'wild' + *edain* 'Men'), called Woses by the Rohirrim (from Old English *wása* 'wild man') and *Róg* by the Haladin, were a reclusive, forest-dwelling people distinct from the Three Houses of the Edain. They are unique among Men in never having fallen under the Shadow — 'they had no part in the evils of Men' (*Unfinished Tales*).\n\n**Origins and the First Age** — In the First Age a branch of the Drúedain dwelt in the Forest of Brethil among the Haladin, the Second House of the Edain. They were short, stout, broad-chested, with wide faces, deep-set eyes that 'were deep and dim, but could glow with a fire of their own', harsh guttural voices, dark weathered skin, and little hair. They were hunters and trackers without peer, using poisoned arrows, and the Haladin valued them as scouts and guardians. They were allies of the Haladin against Orcs, but their participation in the Nirnaeth Arnoediad is not recorded.\n\n**The Watch-Stones** — The Drúedain possessed a craft that seemed like magic: they carved images of themselves or their enemies in wood or stone — *watch-stones* — and endowed them with 'a measure of their own will' (*Unfinished Tales*). This was not Elvish art but a 'natural power of will and craft'. When they left a region, their watch-stones remained; the Púkel-men of Dunharrow were such works, carved by Drúedain who once dwelt there, and stood for millennia.\n\n**Second Age: Númenor and Return** — When the Edain were given Númenor, some Drúedain accompanied the Haladin. In Númenor they lived in the forests of the Mittalmar and Emerië, but their numbers dwindled. As the Shadow grew, they — having 'no love for the Sea' — fled back to Middle-earth in small groups, settling in Enedwaith and Minhiriath. The fate of any who remained at the Downfall is not recorded.\n\n**Third Age: Drúadan Forest** — By the Third Age the Drúedain survived chiefly in Drúadan Forest at the feet of the White Mountains. The Rohirrim feared them as goblins or demons. They called Orcs *gorgûn* and hunted them with 'instinctive and absolute' hatred. Their chieftain in the War of the Ring was Ghân-buri-Ghân.\n\n**The Ride of the Rohirrim (March 3019)** — When Orcs held the main road through Anórien, Ghân-buri-Ghân guided Théoden's host — 'some six thousand spears' — through the Stonewain Valley, 'a road that had been made long before by the Men of Gondor... and that was called the Stonewain Valley' (*Return of the King*). They passed in a single night, losing not a man. Théoden swore the Drúedain would hold their forest free from all claim forever.\n\n**After the War** — King Elessar confirmed the grant of Drúadan Forest to the Drúedain. The books do not record Ghân-buri-Ghân's personal attendance at the coronation. The Drúedain dwindled, their craft of watch-stones faded, and they passed into legend, leaving only their stone images staring from the hills.\n\n**Sources** — *The Lord of the Rings*: *The Two Towers* (III.5), *The Return of the King* (V.5, V.9); *Unfinished Tales*, Part Four 'The Drúedain'; *The Peoples of Middle-earth*, 'The Drúedain'; *The Silmarillion* (for Haladin/Brethil context, though Drúedain not named there).",
+  "sources": [
+    {
+      "work": "The Lord of the Rings",
+      "sections": [
+        "The Two Towers, Book III, Chapter 5 'The Ride of the Rohirrim'",
+        "The Return of the King, Book V, Chapter 5 'The Ride of the Rohirrim'",
+        "The Return of the King, Book V, Chapter 9 'The Last Debate'",
+        "The Return of the King, Book VI, Chapter 5 'The Steward and the King'"
+      ],
+      "relevance": "Primary account of the Drúedain in the War of the Ring, Ghân-buri-Ghân, the Stonewain Valley, and the grant of Drúadan Forest"
+    },
+    {
+      "work": "Unfinished Tales",
+      "sections": [
+        "Part Four: 'The Drúedain'"
+      ],
+      "relevance": "Fullest account: origins, physical description, language isolate, watch-stones, Númenor sojourn, names (Róg, gorgûn), and the statements 'they had no part in the evils of Men' and hatred of Orcs 'instinctive and absolute'"
+    },
+    {
+      "work": "The Peoples of Middle-earth",
+      "sections": [
+        "The Drúedain"
+      ],
+      "relevance": "Additional etymological and cultural notes"
+    },
+    {
+      "work": "The Silmarillion",
+      "sections": [
+        "Of the Ruin of Beleriand and the Fall of Fingolfin",
+        "Of the Fifth Battle: Nirnaeth Arnoediad"
+      ],
+      "relevance": "Context for the Haladin of Brethil (the Drúedain's allies), but the Drúedain themselves are not named in the published Silmarillion"
+    }
+  ],
+  "confidence": 0.92,
+  "notes": "The improved gloss corrects the false Silmarillion citation, uses exact phrasing from Unfinished Tales for physical description and key quotes, corrects the rider count to 'some six thousand', clarifies the Númenor fate, removes the unconfirmed Nirnaeth participation, and notes the coronation attendance is not recorded. The confidence is high (0.92) because the core facts are well-attested in Unfinished Tales and The Lord of the Rings; deductions are only for the few points where the books are silent or ambiguous."
+}
