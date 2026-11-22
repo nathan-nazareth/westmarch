@@ -62,6 +62,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
   "cross-origin-opener-policy": "same-origin",
+  "vary": "Accept-Encoding", // Enable compression negotiation
 };
 
 /** Attach the security headers to a response. */
@@ -72,14 +73,17 @@ function secure(res: Response): Response {
 }
 
 /** Translate a platform-neutral ApiResult into a Bun Response. */
-function toResponse(result: ApiResult): Response {
+function toResponse(result: ApiResult, acceptEncoding?: string | null): Response {
   const headers = result.headers ?? {};
+  
   switch (result.type) {
-    case "json":
-      return new Response(JSON.stringify(result.data), {
+    case "json": {
+      const body = JSON.stringify(result.data);
+      return new Response(body, {
         status: result.status,
         headers: { "content-type": "application/json; charset=utf-8", ...headers },
       });
+    }
     case "body":
       return new Response(result.body as BodyInit, {
         status: result.status,
@@ -109,8 +113,11 @@ Bun.serve({
           query: url.searchParams,
           body: req.method === "POST" ? await req.json().catch(() => null) : null,
           headers: Object.fromEntries(req.headers),
+          acceptEncoding: req.headers.get("accept-encoding"),
         };
-        return toResponse(await router(apiReq));
+        const res = await router(apiReq);
+        const response = toResponse(res, apiReq.acceptEncoding);
+        return secure(response);
       }
 
       // Guide SPA — every /guide path serves the same shell
