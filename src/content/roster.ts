@@ -108,6 +108,9 @@ const ELF_FIRST: Row[] = [
   ["Idril", "Celebrindal", "Elf", "Gondolin", 79, 100, 85, 99, 90, 300, "Wed the mortal Tuor; dug Gondolin's secret way out."],
   ["Glorfindel", "Lord of the Golden Flower", "Elf", "Rivendell", 82, 86, 89, 87, 80, 6500, "Slew a Balrog in Gondolin's fall; sent back from death.", [4500, "I"]],
   ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down. One of Turgon's two captains alongside Glorfindel, guarding the flanks at the Fall of Gondolin (S)."],
+||||||| c06022e
+  ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down."],
+  ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down. Warden of the great gate of Gondolin under King Turgon — 'his captains Ecthelion and Glorfindel guarded the flanks to right and left' — and both fell in the same sack of the hidden city."],
   ["Beleg", "Strongbow", "Elf", "Doriath", 76, 82, 92, 90, 84, 3500, "Greatest archer of his age; slain by his dearest friend."],
 ||||||| e2331f5
   ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down."],
