@@ -1691,3 +1691,14 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+I forged the twin lamps in the days of old,
+And set them high to burn in the air.
+In secret I shaped a race of stone and gold,
+And asked forgiveness from the King with care.
+When the dark lord rose and the world was broke,
+My hammer was lifted, and my blades awoke.
+
+*Aulë*
