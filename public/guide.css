@@ -1110,6 +1110,30 @@ body {
 }
 #dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.08); }
 #dict-clear:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+||||||| f1929f6
+
+/* The clear-search button that sits inside the filter box. */
+.dict-search-wrap {
+  position: relative;
+  max-width: 72ch;
+}
+.dict-clear {
+  position: absolute;
+  top: 50%; right: 8px;
+  transform: translateY(-50%);
+  width: 26px; height: 26px;
+  font-family: inherit; font-size: .82rem; line-height: 1;
+  color: var(--ink-faint);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: color .15s, background .15s, border-color .15s;
+}
+.dict-clear:hover { color: var(--rubric); background: rgba(138,47,31,.08); }
+.dict-clear:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: 1px; }
+.dict-clear[hidden] { display: none; }
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
 .dict-page #dict-count { margin: var(--space-2) var(--space-1) var(--space-3); font-size: .85rem; }
 ||||||| 9d77792
@@ -2380,9 +2404,14 @@ body {
 ||||||| 883dc17
     padding: 12px 44px 12px 14px; 
     padding: var(--space-3) var(--space-7) var(--space-3) var(--space-3); 
+||||||| f1929f6
+    padding: 12px 14px; 
+    padding: 12px 38px 12px 14px; 
     font-size: 16px; 
   }
   .dict-clear { width: 28px; height: 28px; right: var(--space-2); }
+||||||| f1929f6
+  .dict-clear { right: 10px; width: 28px; height: 28px; font-size: .9rem; }
   .dict-entry { 
     padding: 10px 0 var(--space-2); 
 ||||||| fe9b581
