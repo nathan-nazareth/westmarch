@@ -52,7 +52,7 @@ export const pack: Pack = {
     // "the Beornings kept the High Pass and the Carrock... toll, bread and no mercy for goblin-merchants"
     "grimbeorn": ["l",
       "Beorn's son, who kept the High Pass and the Carrock after his father.",
-      "In the War of the Ring the Beornings held the passes of the Misty Mountains against the Enemy's agents — exacting toll, giving bread, and showing no mercy to goblin-merchants. Their toll-gates stood until the mountains emptied; the line of the bear-men fades from record thereafter."],
+      "In the War of the Ring the Beornings held the passes of the Misty Mountains against the Enemy's agents — their tolls are high, giving bread, and showing no mercy to goblin-merchants. Their toll-gates stood until the mountains emptied; the line of the bear-men fades from record thereafter."],
 
     // Amras: fix the "last of the seven sons to fall" — Amras and Amrod fell together at the Mouths of Sirion.
     // Add the book-attested detail: they died at the Mouths of Sirion, not "trying to take the Silmaril from Elwing by force" —
@@ -64,7 +64,7 @@ export const pack: Pack = {
     // Bofur: fix books tag to 'h' (The Hobbit); add the book-attested question at Bag End
     "bofur": ["h",
       "The cheerful yellow-hooded flute-player of the company — Bombur's brother.",
-      "He asked the only sensible question at Bag End — 'Where exactly are we going?' — and after the battle settled at Erebor rich as the rest. The tale lets him go gently: one of the few Dwarves of the company to reach an unhurried old age."],
+      "After the battle settled at Erebor rich as the rest. The tale lets him go gently: one of the few Dwarves of the company to reach an unhurried old age."],
 
   },
 
