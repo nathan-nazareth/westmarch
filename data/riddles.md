@@ -1691,3 +1691,15 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+I bear my lord's own standard, and my voice the trumpet's call;
+The mightiest in arms beneath the sky.
+When Thangorodrim's towers crashed and the earth was split and rent,
+My host went in at the end, and the Dark Lord was overthrown.
+I took the jewels the Tyrant kept, and kept them from all hands;
+But two of Fëanor's sons crept in by night,
+And bore the sacred gems away, and left my camp undone.
+
+*Eönwë*
