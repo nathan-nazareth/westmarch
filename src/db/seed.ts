@@ -1,5 +1,7 @@
 // ─── Seed the roster into SQLite ────────────────────────────────────────────
 import { db, createSchema } from "./index.js";
+import { mkdirSync, unlinkSync } from "node:fs";
+import { join } from "node:path";
 import { ROSTER } from "../content/roster.js";
 import { EXTRA_ALIASES } from "../content/aliases.js";
 import { GUIDE } from "../content/guide/characters.js";
@@ -195,7 +197,7 @@ export async function seedDatabase() {
   const updWord = db.prepare("UPDATE dictionary SET word = ?, gloss = ?, origin = ?, books = ? WHERE word_norm = ?");
   db.query("DELETE FROM dictionary WHERE source = 'book'").run();
   for (const [word, gloss, origin, books] of DICTIONARY) {
-    const norm = normalize(word).replace(/[^a-z0-9]/g, "");
+    const norm = normalize(word).replace(/[^a-z0z9]/g, "");
     if (seenWords.has(norm)) throw new Error(`duplicate dictionary word: ${word}`);
     if (!gloss || gloss.length < 10) throw new Error(`dictionary word "${word}" needs a proper gloss`);
     if (/[^hls,]/.test(books)) throw new Error(`dictionary word "${word}": bad books tag "${books}"`);
@@ -245,7 +247,28 @@ export async function seedDatabase() {
 }
 
 // `bun run seed` rebuilds the database from scratch.
+// `bun run seed --backup` additionally snapshots the sealed database into
+// data/backups/duels.db, so a committed artifact always tracks the roster.
+// The backup is taken AFTER the journal is sealed into DELETE mode — a
+// read-only mount (the Cloudflare Worker) opens the committed file cleanly,
+// and VACUUM INTO writes a self-contained copy with no -wal/-shm sidecars.
+async function backupDatabase() {
+  const dir = join(import.meta.dir, "..", "..", "data", "backups");
+  mkdirSync(dir, { recursive: true });
+  const dest = join(dir, "duels.db");
+  // VACUUM INTO refuses to overwrite an existing file, so remove the old
+  // artifact first. The seed just sealed the journal into DELETE mode, so
+  // the copy is a clean, self-contained rollback-journal database — no
+  // -wal/-shm sidecars, and a read-only mount (the Cloudflare Worker)
+  // opens it without complaint.
+  try { unlinkSync(dest); } catch { /* not there yet — first backup */ }
+  db.exec(`VACUUM INTO '${dest}'`);
+  console.log(`💾  Backup written to data/backups/duels.db`);
+}
+
 if (import.meta.main) {
+  const argv = process.argv.slice(2);
   await seedDatabase();
+  if (argv.includes("--backup")) await backupDatabase();
   console.log("\nDone. Start the server with: bun start");
 }
