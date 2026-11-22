@@ -1197,6 +1197,12 @@ footer code { color: var(--gold); background: #1d1813; padding: var(--space-1) v
 .verdict-margin { margin: 0 0 10px; font-size: .85rem; color: var(--quiet); }
 .verdict-why { margin: 0; font-size: .88rem; color: #cbbfa8; line-height: 1.6; }
 
+/* ── Focus visible for accessibility ── */
+*:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
 /* ── Canon-duel notes, famous duels, panels (appended) ── */
 .famous { margin: 0; text-align: center; font-size: .76rem; color: var(--quiet); line-height: 1.9; }
 .famous a { color: var(--quiet); text-decoration: none; border-bottom: 1px dotted #4d4436; }
