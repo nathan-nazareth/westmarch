@@ -88,6 +88,15 @@ export const pack: Pack = {
       "Círdan's people kept a foothold at the Mouths of Sirion, " +
       "and many light and swift ships lay hid in the creeks and waters " +
       "where the reeds were dense as a forest.",
+
+    "buckland":
+      "The High Hay was breached by Sharkey's Men in the Scouring, and the Horn-cry of " +
+      "Buckland went up, shaking the air. After the Battle of Bywater, Merry Brandybuck " +
+      "became Master of Buckland, and the Master's writ ran the length of the High Hay. " +
+      "Meriadoc, called the Magnificent, became Master of Buckland, and a message came " +
+      "from Rohan that King Éomer wished to see Master Holdwine once again. Crickhollow " +
+      "remained a quiet dwelling where Merry and Pippin later lived together, with much " +
+      "coming and going between Buckland and Bag End.",
   },
 
   // ── One new place: Buckland ──

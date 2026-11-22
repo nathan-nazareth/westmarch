@@ -28,7 +28,7 @@ export const pack: Pack = {
   placeRegions: {
     "The Far East, Far South & Outer World": [
       "burnt-lands-of-the-sun", "cuivienen", "dark-land",
-      "dorwinion", "harondor", "helcar", "hildorien",
+      "dorwinion", "far-harad", "harondor", "helcar", "hildorien",
       "near-harad", "orocarni", "rhun-sea", "walls-of-the-sun"
     ]
   },
