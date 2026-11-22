@@ -97,6 +97,28 @@ export function createRouter(platform: Platform) {
     return glossaryCache;
   }
 
+  // Pre-built index: slug → book-settled duels that involve it.
+  // The naive loop walked every book outcome (135) per character page;
+  // an index answers in O(1) regardless of how many pairings the books settle.
+  let bookDuelsIndex: Map<string, { opponent: string; winner: string; how: string; src: string; kind: string }[]> | null = null;
+  function bookDuelsFor(slug: string) {
+    if (!bookDuelsIndex) {
+      bookDuelsIndex = new Map();
+      for (const [key, outcome] of BOOK_OUTCOME_LOOKUP) {
+        const [a, b] = key.split("|");
+        // Push to both sides — a duel involves two fighters, so each
+        // side gets its own entry naming the other as the opponent.
+        const ea = bookDuelsIndex.get(a) || [];
+        const eb = bookDuelsIndex.get(b) || [];
+        ea.push({ opponent: b, winner: outcome.winner, how: outcome.how, src: outcome.src, kind: outcome.kind });
+        eb.push({ opponent: a, winner: outcome.winner, how: outcome.how, src: outcome.src, kind: outcome.kind });
+        bookDuelsIndex.set(a, ea);
+        bookDuelsIndex.set(b, eb);
+      }
+    }
+    return bookDuelsIndex.get(slug) || [];
+  }
+
   // ── /api/roster: the whole arena in one ETag-cached payload ──
   const rosterHash = (s: string): string => {
     let h = 5381;
@@ -147,10 +169,12 @@ export function createRouter(platform: Platform) {
       const qn = normalize((req.query.get("q") ?? "").trim());
       if (!qn) return json([]);
       const all = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm FROM characters").all();
-      const scored = all
-        .map((c: any) => ({ c, score: scoreMatch(c, qn) }))
-        .filter((x: any) => x.score > 0)
-        .sort((a: any, b: any) => b.score - a.score || b.c.power - a.c.power);
+      const scored = [];
+      for (const c of all) {
+        const score = scoreMatch(c, qn);
+        if (score > 0) scored.push({ c, score });
+      }
+      scored.sort((a: any, b: any) => b.score - a.score || b.c.power - a.c.power);
       return json(scored.slice(0, 8).map(({ c }: any) => ({
         name: c.name, slug: c.slug, species: c.species, faction: c.faction, power: c.power,
       })));
@@ -287,20 +311,7 @@ export function createRouter(platform: Platform) {
                      FROM characters WHERE slug = ?`).get(slug);
         if (!c) return json({ error: "Unknown character." }, 404);
         const home = (() => { const s = placeData().home.get(c.slug); return s ? { slug: s, name: placeNameOf(s) } : null; })();
-        // Book-settled duels this character is in
-        const bookDuels: { opponent: string; winner: string; how: string; src: string; kind: string }[] = [];
-        for (const [key, outcome] of BOOK_OUTCOME_LOOKUP) {
-          const [a, b] = key.split("|");
-          if (a === c.slug || b === c.slug) {
-            bookDuels.push({
-              opponent: a === c.slug ? b : a,
-              winner: outcome.winner,
-              how: outcome.how,
-              src: outcome.src,
-              kind: outcome.kind,
-            });
-          }
-        }
+        const bookDuels = bookDuelsFor(c.slug);
         return json({
           slug: c.slug, name: c.name, species: c.species, faction: c.faction,
           kind: kindOf(c.slug, c.species),

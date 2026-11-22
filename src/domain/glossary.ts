@@ -168,8 +168,10 @@ export interface GlossaryHit {
 // Score one entry against a normalised query. Exact name beats alias beats
 // text; a name that merely contains the query still beats a passing mention
 // in a gloss.
+const cleanRe = /[^a-z0-9]+/g;
+const clean = (s: string) => s.replace(cleanRe, "");
+
 function scoreEntry(e: GlossaryEntry, q: string, qWords: string[]): { score: number; via: string } {
-  const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
   const qc = clean(q);
   const nameN = glossNorm(e.name);
   const nameC = clean(nameN);

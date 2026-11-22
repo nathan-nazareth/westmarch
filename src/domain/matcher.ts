@@ -1,14 +1,31 @@
 // ─── Fuzzy search scoring (runtime-agnostic: Bun & Node) ───────────────────
+// Reusable row buffers — the Levenshtein hot path allocates two arrays
+// per call (Array.from + the new cur row). A single pair of pre-allocated
+// rows, swapped each iteration, drops the churn to O(n) space with no GC.
+const levBufA: number[] = [];
+const levBufB: number[] = [];
+
 export function lev(a: string, b: string): number {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
-  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  // Use the shorter string as the inner loop so the row fits in cache.
+  // The caller always normalises both args, so swapping is safe.
+  if (n < m) return lev(b, a);
+  let prev = levBufA;
+  let cur = levBufB;
+  for (let i = 0; i <= n; i++) prev[i] = i;
   for (let i = 1; i <= m; i++) {
-    const cur = [i];
+    cur[0] = i;
+    const ai = a[i - 1];
     for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      cur[j] = Math.min(
+        prev[j] + 1,
+        cur[j - 1] + 1,
+        prev[j - 1] + (ai === b[j - 1] ? 0 : 1),
+      );
     }
-    prev = cur;
+    // Swap rows: cur becomes prev for the next iteration.
+    const tmp = prev; prev = cur; cur = tmp;
   }
   return prev[n];
 }
