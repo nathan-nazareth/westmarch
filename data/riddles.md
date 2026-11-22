@@ -4155,7 +4155,7 @@ And on the Fire-mountain I burned, and gave my life itself.
 
 *Gil-galad*
 
-### Riddle 131
+### Riddle 154
 
 Before my throne a grasping lord demanded child of mine to wed;
 One blow of my bare fist, and at my feet he lay there dead;
