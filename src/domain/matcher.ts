@@ -21,6 +21,13 @@ export function clampQuery(q: string): string {
 // Scratch arrays for Levenshtein - reused across calls to avoid allocation
 const LEV_SCRATCH: number[][] = [];
 
+||||||| e2331f5
+// Reusable row buffers — the Levenshtein hot path allocates two arrays
+// per call (Array.from + the new cur row). A single pair of pre-allocated
+// rows, swapped each iteration, drops the churn to O(n) space with no GC.
+const levBufA: number[] = [];
+const levBufB: number[] = [];
+
 export function lev(a: string, b: string): number {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
@@ -45,6 +52,14 @@ export function lev(a: string, b: string): number {
   let prev = new Int16Array(n + 1);
   let cur = new Int16Array(n + 1);
   for (let j = 0; j <= n; j++) prev[j] = j;
+||||||| e2331f5
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  // Use the shorter string as the inner loop so the row fits in cache.
+  // The caller always normalises both args, so swapping is safe.
+  if (n < m) return lev(b, a);
+  let prev = levBufA;
+  let cur = levBufB;
+  for (let i = 0; i <= n; i++) prev[i] = i;
   for (let i = 1; i <= m; i++) {
     cur[0] = i;
     const ai = a[i - 1];
@@ -52,6 +67,10 @@ export function lev(a: string, b: string): number {
     const cur = [i];
     cur[0] = i;
     const ai = a.charCodeAt(i - 1);
+||||||| e2331f5
+    const cur = [i];
+    cur[0] = i;
+    const ai = a[i - 1];
     for (let j = 1; j <= n; j++) {
       const cost = ai === b[j - 1] ? 0 : 1;
       const del = prev[j] + 1;
@@ -64,6 +83,13 @@ export function lev(a: string, b: string): number {
       const down = prev[j] + 1;
       const left = cur[j - 1] + 1;
       cur[j] = diag < down ? (diag < left ? diag : left) : (down < left ? down : left);
+||||||| e2331f5
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      cur[j] = Math.min(
+        prev[j] + 1,
+        cur[j - 1] + 1,
+        prev[j - 1] + (ai === b[j - 1] ? 0 : 1),
+      );
     }
     // Swap prev and cur
     [prev, cur] = [cur, prev];
@@ -72,6 +98,10 @@ export function lev(a: string, b: string): number {
 ||||||| 883dc17
     prev = cur;
     [prev, cur] = [cur, prev];
+||||||| e2331f5
+    prev = cur;
+    // Swap rows: cur becomes prev for the next iteration.
+    const tmp = prev; prev = cur; cur = tmp;
   }
   return prev[n];
 }
