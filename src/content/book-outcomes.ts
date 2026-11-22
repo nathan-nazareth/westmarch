@@ -279,6 +279,22 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At the Battle of Thangorodrim Thorondor pierced Morgoth's left shoulder with his sword, and later scarred his face rescuing Fingolfin's body; the Dark Lord was not defeated.",
     src: "s", kind: "winner",
   },
+  // 🏰 Gondolin & Nargothrond 🏰
+  "tuor|maeglin": {
+    winner: "tuor",
+    how: "On the walls of Gondolin Maeglin laid hands on Idril and Eärendil; Tuor fought him there and cast him far out, and his body struck the slopes of Amon Gwareth thrice before it pitched into the flames below.",
+    src: "s", kind: "winner",
+  },
+  "turin|brandir": {
+    winner: "turin",
+    how: "Brandir named Níniel Nienor daughter of Húrin and cried out upon Turambar with the last words of Glaurung; Turambar fell into a fury, charged Brandir with leading Níniel to her death, cursed him, and slew him.",
+    src: "s", kind: "winner",
+  },
+  "hurin|mim": {
+    winner: "hurin",
+    how: "Mîm besought Húrin to spare his life at the doors of Nargothrond; but Húrin gave no heed to his prayer, and slew him there.",
+    src: "s", kind: "winner",
+  },
 };
 
 /**

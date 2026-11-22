@@ -305,6 +305,15 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At the Crack of Doom Frodo claimed the Ring and refused to destroy it; Gollum bit the Ring from his hand, danced in triumph, and toppled into the Fire. The quest was saved by treachery — Frodo's pity let Gollum live to finish it.",
     src: "l",
   },
+  // 🏰 Gondolin & Nargothrond 🏰
+  "turin|brandir": {
+    note: "Brandir named Níniel Nienor daughter of Húrin and cried out upon Turambar with the last words of Glaurung; Turambar fell into a fury, charged Brandir with leading Níniel to her death, cursed him, and slew him.",
+    src: "s",
+  },
+  "hurin|mim": {
+    note: "Mîm besought Húrin to spare his life at the doors of Nargothrond; but Húrin gave no heed to his prayer, and slew him there.",
+    src: "s",
+  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */

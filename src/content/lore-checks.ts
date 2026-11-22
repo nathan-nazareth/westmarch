@@ -33,6 +33,8 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["beleg", "mablung", "~", "The two great captains of Doriath"],
   ["beren", "curufin", ">", "Beren wrestled Curufin down and took his knife"],
   ["tuor", "maeglin", ">", "Tuor threw the traitor from the walls"],
+  ["turin", "brandir", ">", "Túrin slew Brandir where he stood, for naming Níniel his sister"],
+  ["hurin", "mim", ">", "Húrin slew Mîm at the doors of Nargothrond"],
 
   // ⚔️ First Age: men & beasts ⚔️
   ["turin", "hurin", ">", "Túrin of greater stature than his father; the Bane of Glaurung"],
