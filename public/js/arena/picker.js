@@ -132,6 +132,25 @@ function renderOptions(side, list, opponent) {
     div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
     div.addEventListener("mouseenter", () => setActive(side, i));
     drop.appendChild(div);
+||||||| c80437b
+    const div = document.createElement("div");
+    div.className = "opt" + (i === 0 ? " active" : "");
+    div.id = `opt-${side}-${i}`;
+    div.setAttribute("role", "option");
+    div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
+    div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
+    div.addEventListener("mouseenter", () => setActive(side, i));
+    drop.appendChild(div);
+    const btn = document.createElement("button");
+    btn.className = "opt" + (i === 0 ? " active" : "");
+    btn.id = `opt-${side}-${i}`;
+    btn.type = "button";
+    btn.setAttribute("role", "option");
+    btn.setAttribute("tabindex", i === 0 ? "0" : "-1");
+    btn.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
+    btn.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
+    btn.addEventListener("mouseenter", () => setActive(side, i));
+    drop.appendChild(btn);
   });
   const input = $(`input-${side}`);
   input.setAttribute("aria-expanded", String(list.length > 0));
