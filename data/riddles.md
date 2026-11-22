@@ -2612,3 +2612,16 @@ For Beren's sake I gave my life, and Mandos' judgement could not bind,
 In Valinor reborn I walk, with Finarfin's house once more aligned.
 
 *Finrod Felagund*
+
+### Riddle 226
+
+In Doriath I walked, kin to the Hidden King,
+And saw the Naugrim's wrath when they stole the bright Silmaril.
+In Eregion I dwelt while the Jewel-smiths wrought their rings,
+Then fled before the Dark Lord who came to work his will.
+With Galadriel I crossed the Silverlode's bright stream,
+And ruled the Golden Wood where mallorn-leaves turn gold.
+No Ring of Power I bore, yet Nenya's light I kept —
+Till the Sea called us both away, and Lothlórien faded.
+
+*Celeborn*
