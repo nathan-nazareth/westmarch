@@ -97,6 +97,22 @@ export function createRouter(platform: Platform) {
     return glossaryCache;
   }
 
+  // ── Pre-computed index: slug → book duels for character guide pages ──
+  // Avoid linear search through BOOK_OUTCOME_LOOKUP for every character request.
+  // Built once at router initialization, not on each request.
+  const bookDuelsBySlug: Map<string, NonNullable<typeof bookDuels>[0]> = new Map();
+  for (const [key, outcome] of BOOK_OUTCOME_LOOKUP) {
+    const [a, b] = key.split("|");
+    const entry = { opponent: b, winner: outcome.winner, how: outcome.how, src: outcome.src, kind: outcome.kind } as const;
+    const existingA = bookDuelsBySlug.get(a);
+    if (existingA) existingA.push(entry);
+    else bookDuelsBySlug.set(a, [entry]);
+    const entryB = { opponent: a, winner: outcome.winner, how: outcome.how, src: outcome.src, kind: outcome.kind } as const;
+    const existingB = bookDuelsBySlug.get(b);
+    if (existingB) existingB.push(entryB);
+    else bookDuelsBySlug.set(b, [entryB]);
+  }
+
   // ── /api/roster: the whole arena in one ETag-cached payload ──
   const rosterHash = (s: string): string => {
     let h = 5381;
@@ -132,12 +148,54 @@ export function createRouter(platform: Platform) {
     return rosterCache;
   }
 
+  // ── Startup pre-computation for fast cold-starts ──
+  // Build roster payload and ETag once
+  const rosterPayloadResult = rosterPayload();
+  
+  // Build search index: normalized names + powers for fast lookup
+  const searchChars = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm FROM characters").all();
+  const searchCleanNames = searchChars.map((c: any) => {
+    const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
+    const tokens = [c.name_norm, ...(c.aliases_norm || "").split(",")]
+      .map((t: string) => t.trim()).filter(Boolean);
+    // Use the shortest normalized token as the primary key
+    return tokens.reduce((shortest: string, t: string) => {
+      const tc = clean(t);
+      return !shortest || (tc && tc.length < shortest.length) ? tc : shortest;
+    }, "");
+  });
+  const searchPowers = searchChars.map((c: any) => c.power);
+  const searchPrefixMap = new PrefixMap(
+    searchCleanNames.map((key: string, index: number) => ({ key, index }))
+  );
+
+  // Pre-compute place joins
+  const places = q("SELECT slug, name FROM places").all();
+  const charsForPlaces = q("SELECT slug, name, species, faction, power FROM characters").all();
+  const placeJoinResult = placeJoin(places, charsForPlaces);
+  const placeHomeByChar = placeJoinResult.homeByChar;
+  const placeNotablesByPlace = placeJoinResult.notablesByPlace;
+
+  // Lookup maps for O(1) access
+  const characterBySlug = new Map<string, any>();
+  for (const c of q("SELECT * FROM characters").all()) {
+    characterBySlug.set(c.slug, c);
+  }
+  const placeBySlug = new Map<string, any>();
+  for (const p of q("SELECT * FROM places").all()) {
+    placeBySlug.set(p.slug, p);
+  }
+  const relationsRows = q("SELECT owner, other, relation, note FROM relations").all();
+  
+  // Duel counter since the last trim
+  let fightsSinceTrim = 0;
+
   return async function handle(req: ApiRequest): Promise<ApiResult> {
     const { path } = req;
 
     // ── Arena ──
     if (path === "/api/roster") {
-      const { etag, body } = rosterPayload();
+      const { etag, body } = rosterPayloadResult;
       const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300", etag };
       if (req.headers["if-none-match"] === etag) return { type: "body", status: 304, body: "", mime: "text/plain", headers };
       return { type: "body", status: 200, body, mime: "application/json; charset=utf-8", headers };
@@ -146,19 +204,23 @@ export function createRouter(platform: Platform) {
     if (path === "/api/search") {
       const qn = normalize((req.query.get("q") ?? "").trim());
       if (!qn) return json([]);
-      const all = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm FROM characters").all();
-      const scored = all
-        .map((c: any) => ({ c, score: scoreMatch(c, qn) }))
-        .filter((x: any) => x.score > 0)
-        .sort((a: any, b: any) => b.score - a.score || b.c.power - a.c.power);
-      return json(scored.slice(0, 8).map(({ c }: any) => ({
-        name: c.name, slug: c.slug, species: c.species, faction: c.faction, power: c.power,
+      const qc = qn.replace(/[^a-z0-9]+/g, "");
+      
+      const scored = scoreMatchFast(searchPrefixMap, searchCleanNames, qc, searchPowers);
+      
+      return json(scored.slice(0, 8).map(({ index, score }: any) => ({
+        name: searchChars[index].name,
+        slug: searchChars[index].slug,
+        species: searchChars[index].species,
+        faction: searchChars[index].faction,
+        power: searchChars[index].power,
+        score
       })));
     }
 
     if (path.startsWith("/api/character/")) {
       const slug = decodeURIComponent(path.slice("/api/character/".length));
-      const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
+      const c = characterBySlug.get(slug);
       return c ? json(c) : json({ error: "No such warrior." }, 404);
     }
 
@@ -287,20 +349,8 @@ export function createRouter(platform: Platform) {
                      FROM characters WHERE slug = ?`).get(slug);
         if (!c) return json({ error: "Unknown character." }, 404);
         const home = (() => { const s = placeData().home.get(c.slug); return s ? { slug: s, name: placeNameOf(s) } : null; })();
-        // Book-settled duels this character is in
-        const bookDuels: { opponent: string; winner: string; how: string; src: string; kind: string }[] = [];
-        for (const [key, outcome] of BOOK_OUTCOME_LOOKUP) {
-          const [a, b] = key.split("|");
-          if (a === c.slug || b === c.slug) {
-            bookDuels.push({
-              opponent: a === c.slug ? b : a,
-              winner: outcome.winner,
-              how: outcome.how,
-              src: outcome.src,
-              kind: outcome.kind,
-            });
-          }
-        }
+        // Book-settled duels: O(1) lookup from pre-computed index
+        const bookDuels = bookDuelsBySlug.get(c.slug) ?? [];
         return json({
           slug: c.slug, name: c.name, species: c.species, faction: c.faction,
           kind: kindOf(c.slug, c.species),
