@@ -24,6 +24,7 @@
     "start": "bun server.ts",
     "dev": "bun --watch server.ts",
     "smoke": "node scripts/smoke-test.mjs",
+    "simulate": "node scripts/simulate-navigation.mjs",
     "shift:start": "node scripts/shift-start.mjs",
     "typecheck": "tsc --noEmit",
     "verify": "bun run seed && bun run lore && bun run test && bun run guide:qa",
@@ -40,6 +41,7 @@
   "devDependencies": {
     "@types/bun": "^1.4.4",
     "@types/node": "^26.6.5",
+    "puppeteer": "^25.18.1",
     "sharp": "^0.35.5",
     "typescript": "^5.9.3",
     "wrangler": "^4.156.1"
