@@ -281,7 +281,7 @@ const TROLLS: Row[] = [
   ["William Huggins", "Bill Huggins", "Troll", "the Wild Wood", 88, 28, 65, 30, 55, 300, "Owned a purse that squealed 'Old thief!'; debated stuffing for hours."],
   ["Cave-troll of Moria", "the Cave-troll", "Troll", "Moria", 94, 15, 68, 25, 58, 200, "Pale and soft-footed; stabbed through the foot in Balin's tomb."],
   ["Olog-hai", "", "Olog", "Black Gate", 92, 40, 84, 60, 78, 200, "Sauron's new breed of troll; bears the sun without turning to stone."],
-  ["Mountain-troll of Gorgoroth", "Hammer-troll of the Black Gate", "Troll", "Gorgoroth", 95, 30, 82, 45, 78, 250, "Swung a great hammer at the Black Gate; felled by a halfling."],
+  ["Mountain-troll of Gorgoroth", "Hammer-troll of the Black Gate", "Troll", "Gorgoroth", 95, 30, 82, 45, 78, 250, "Swung a great hammer at the Black Gate; Pippin's sword found the great troll-chief and the troll fell on him, but the tale was not done with him yet."],
 ];
 
 // â”€â”€ Dragons â”€â”€
