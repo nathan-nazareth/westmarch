@@ -9838,3 +9838,95 @@ My curse fell on Aredhel lone, upon the cliff I chose my end,
 My son Maeglin sold Gondolin—my name remains with grief unspent.
 
 *Eöl*
+||||||| e2331f5
+### Riddle 222
+
+I was forged by Telchar in Nogrod's dark hall,
+My steel tempered in Dolmed's red burning fall.
+A golden dragon crowned me with eyes of red stone,
+And I was the badge of the House of Hador alone.
+At the ford of Sirion they hewed me from his head,
+Yet the dwarf-lord Azaghâl gave me with his dying breath.
+Túrin wore me as Gorthol, the dread of the foe,
+Till the Worm's spell passed through me, and laid me low.
+
+*Dragon-helm of Dor-lómin*
+
+
+### Riddle 223
+I was the last of the Seven, a jewel of hoarded gold,
+From the dark pits of Moria, by the Goblin-lords controlled.
+The Azog’s kin seized me in the cold and cruel stone,
+And thrust me upon a corpse, where I lay alone.
+Then Dáin the Ironfoot came with axe and with rage,
+And tore me from the dead upon that bloody stage.
+I rested in Erebor’s deep and secret vault,
+Amidst the dragon’s sleep and the silver’s fault.
+
+*The Ring of Thrór*
+
+
+### Riddle 224
+
+I was the last of Fëanor's sons to see the light of Aman,
+And in the golden land of Eregion I set my forge alight.
+With hammer of the star-born folk I shaped the Rings of might,
+Three for the Elven-lords to wear, in secret, hidden from the night.
+But the Shadow came with honeyed words, and bade me forge the One,
+And my life was paid in blood to the Dark Lord on his throne.
+My works endure in silence now, while the West is rent with woe,
+And the Three I forged in secret still guard the Elves below.
+
+*Celebrimbor*
+### Riddle 222
+
+I was forged by Telchar in Nogrod's dark hall,
+My steel tempered in Dolmed's red burning fall.
+A golden dragon crowned me with eyes of red stone,
+And I was the badge of the House of Hador alone.
+At the ford of Sirion they hewed me from his head,
+Yet the dwarf-lord Azaghâl gave me with his dying breath.
+Túrin wore me as Gorthol, the dread of the foe,
+Till the Worm's spell passed through me, and laid me low.
+
+*Dragon-helm of Dor-lómin*
+
+
+### Riddle 223
+I was the last of the Seven, a jewel of hoarded gold,
+From the dark pits of Moria, by the Goblin-lords controlled.
+The Azog’s kin seized me in the cold and cruel stone,
+And thrust me upon a corpse, where I lay alone.
+Then Dáin the Ironfoot came with axe and with rage,
+And tore me from the dead upon that bloody stage.
+I rested in Erebor’s deep and secret vault,
+Amidst the dragon’s sleep and the silver’s fault.
+
+*The Ring of Thrór*
+
+
+### Riddle 224
+
+I was the last of Fëanor's sons to see the light of Aman,
+And in the golden land of Eregion I set my forge alight.
+With hammer of the star-born folk I shaped the Rings of might,
+Three for the Elven-lords to wear, in secret, hidden from the night.
+But the Shadow came with honeyed words, and bade me forge the One,
+And my life was paid in blood to the Dark Lord on his throne.
+My works endure in silence now, while the West is rent with woe,
+And the Three I forged in secret still guard the Elves below.
+
+*Celebrimbor*
+
+### Riddle 225
+
+In Angband's deeps the Dark Lord bred me vast,
+The greatest wolf that ever drew his blast.
+I bit the hand that held the Silmaril,
+And swallowed light that burns in anger still.
+The holy fire consumed me from within,
+I ravaged Doriath in madness and sin.
+Till Huan met me at the King's own gate,
+We slew each other, sealed by iron fate.
+
+*Carcharoth*
