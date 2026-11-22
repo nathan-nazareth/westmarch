@@ -73,6 +73,14 @@ body {
   outline: 2px solid var(--rubric);
   outline-offset: 2px;
 }
+.spoiler-toggle:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
+.load-error .retry-btn:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 .spacer { flex: 1; }
 
 .guide-search { position: relative; flex: 1 1 240px; max-width: 400px; min-width: 200px; }
@@ -365,6 +373,10 @@ body {
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #dict-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+#dict-filter:focus-visible {
+  outline: 2px solid var(--rubric-soft);
+  outline-offset: 2px;
+}
 
 /* The clear-search affordance: a small × tucked inside the right end of the
    filter. It is a real button (not a CSS pseudo) so it is reachable from
@@ -407,6 +419,11 @@ body {
   background: rgba(255,252,242,.85); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); resize: vertical;
 }
 .dict-add input:focus, .dict-add textarea:focus { outline: none; border-color: var(--rubric-soft); }
+.dict-add input:focus-visible,
+.dict-add textarea:focus-visible {
+  outline: 2px solid var(--rubric-soft);
+  outline-offset: 2px;
+}
 .dict-add button { align-self: flex-start; cursor: pointer; }
 #dict-add-note { margin: 0; font-size: .85rem; min-height: 1.2em; }
 
@@ -421,6 +438,10 @@ body {
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #gloss-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+#gloss-filter:focus-visible {
+  outline: 2px solid var(--rubric-soft);
+  outline-offset: 2px;
+}
 .gloss-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
 .gloss-kind {
   font-family: inherit; font-size: .86rem; color: var(--ink-soft); cursor: pointer;
@@ -433,6 +454,10 @@ body {
   color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.07);
   font-weight: 700;
 }
+.gloss-kind:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 .gloss-kind.on .n { color: var(--rubric-soft); }
 .gloss-page #gloss-count { margin: 12px 2px 8px; font-size: .85rem; }
 .gloss-letters {
@@ -444,6 +469,14 @@ body {
   border-radius: var(--radius-hair); font-variant-numeric: oldstyle-nums;
 }
 .gloss-letters a:hover { color: var(--rubric); background: var(--paper-deep); }
+.gloss-letters a:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
+#gloss-clear:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 .gloss-letter {
   color: var(--rubric); font-size: .85rem; letter-spacing: .2em; font-weight: 700;
   border-bottom: 1px solid var(--paper-edge); padding-bottom: 4px; margin: 22px 0 2px;
@@ -483,6 +516,10 @@ body {
 .verse-tab.on {
   color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.07);
   font-weight: 700;
+}
+.verse-tab:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
 }
 .verse-tab.on .n { color: var(--rubric-soft); }
 .verse-kicker { margin: 4px 2px 16px; font-size: .88rem; color: var(--ink-faint); font-style: italic; }
@@ -553,12 +590,24 @@ body {
 .riddle-input:focus {
   outline: none; border-color: var(--rubric-soft);
 }
+.riddle-input:focus-visible {
+  outline: 2px solid var(--rubric-soft);
+  outline-offset: 2px;
+}
 .riddle-check-btn {
   font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
   color: #fff; background: var(--rubric); border: 1px solid var(--rubric-soft); border-radius: var(--radius-hair);
   padding: 7px 16px; transition: background .18s;
 }
 .riddle-check-btn:hover { background: var(--rubric-soft); }
+.riddle-check-btn:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
+.riddle-gate:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
 .riddle-feedback {
   margin-top: 8px; font-size: .9rem; font-style: italic; min-height: 1.2em;
 }
@@ -655,6 +704,12 @@ body {
 .request-page input:focus, .request-page textarea:focus, .request-page select:focus {
   outline: none; border-color: var(--rubric-soft);
 }
+.request-page input:focus-visible,
+.request-page textarea:focus-visible,
+.request-page select:focus-visible {
+  outline: 2px solid var(--rubric-soft);
+  outline-offset: 2px;
+}
 .request-page button { align-self: flex-start; cursor: pointer; }
 #request-note { margin: 0; font-size: .9rem; min-height: 1.3em; line-height: 1.6; }
 
@@ -674,6 +729,11 @@ body {
   color: var(--blue-ink-hover);
   border-color: var(--blue-ink-hover);
   background: rgba(44,74,110,.12);
+}
+.backlink:focus-visible,
+.backlink.hub-back:focus-visible {
+  outline: 2px solid var(--blue-ink);
+  outline-offset: 2px;
 }
 
 /* ============================================================================
@@ -807,6 +867,10 @@ body {
   /* Riddles & Chronicles */
   .verse-tabs { gap: 6px; }
   .verse-tab { font-size: .84rem; padding: 7px 12px; }
+  .verse-tab:focus-visible {
+    outline: 2px solid var(--rubric);
+    outline-offset: 2px;
+  }
   .verse-entry { max-width: none; }
   .riddle { max-width: none; padding: 14px 0 12px; }
   .riddle-verse { font-size: 1.04rem; line-height: 1.8; }
@@ -853,6 +917,10 @@ body {
   /* Backlinks: stacked on very small screens */
   .backlink { display: inline-block; margin-bottom: 8px; }
   .backlink.hub-back { margin-left: 0; margin-top: 6px; }
+  .backlink:focus-visible {
+    outline: 2px solid var(--rubric);
+    outline-offset: 2px;
+  }
 
   /* Arena CTA button */
   .arena-cta { 
@@ -861,6 +929,10 @@ body {
     text-align: center; 
     padding: 12px; 
     font-size: .9rem; 
+  }
+  .arena-cta:focus-visible {
+    outline: 2px solid var(--rubric);
+    outline-offset: 2px;
   }
 }
 
