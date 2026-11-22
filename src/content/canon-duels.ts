@@ -329,6 +329,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Eöl sprang the javelin at Maeglin, but Aredhel sprang before the dart and it smote her in the shoulder; the point was poisoned, and she died in the night.",
     src: "s",
   },
+  // ⚔️ Battle of Fornost ⚔️
+  "glorfindel|witch-king-of-angmar": {
+    note: "At the Battle of Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\".",
+    src: "l",
+  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */

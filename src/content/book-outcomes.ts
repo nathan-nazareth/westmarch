@@ -290,6 +290,12 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Brandir named Níniel Nienor daughter of Húrin and cried out upon Turambar with the last words of Glaurung; Turambar fell into a fury, charged Brandir with leading Níniel to her death, cursed him, and slew him.",
     src: "s", kind: "winner",
   },
+  // 🏰 Gondolin & Nargothrond 🏰
+  "beleg|turin": {
+    winner: "turin",
+    how: "Beleg cut the fetters that bound Túrin, but the blade slipped; Túrin woke in rage and slew him, thinking him a foe.",
+    src: "s", kind: "winner",
+  },
   "hurin|mim": {
     winner: "hurin",
     how: "Mîm besought Húrin to spare his life at the doors of Nargothrond; but Húrin gave no heed to his prayer, and slew him there.",
