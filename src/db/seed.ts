@@ -11,7 +11,9 @@ import { DICTIONARY } from "../content/guide/dictionary.js";
 import { CANON_DUELS } from "../content/canon-duels.js";
 import { SPECIES, normalize, slugify } from "../domain/species.js";
 import { powerScore } from "../domain/combat.js";
-import type { Vigor } from "../domain/species.js";
+import { type Vigor } from "../domain/species.js";
+import { mkdirSync, unlinkSync } from "node:fs";
+import { join } from "node:path";
 
 export async function seedDatabase() {
   // The reseed is IDEMPOTENT and NON-DESTRUCTIVE.
@@ -268,6 +270,31 @@ async function backupDatabase() {
 
 ||||||| c06022e
 // `bun run seed --backup` additionally snapshots the sealed db into data/backups/.
+||||||| c06022e
+// `bun run seed` rebuilds the database from scratch.
+// `bun run seed` rebuilds the database in place (non-destructive).
+//
+//   bun run seed            — reseed db/duels.db in place
+//   bun run seed --backup  — reseed, then snapshot the sealed db into
+//                            data/backups/duels.db (the backup routine)
+//
+// The backup is a fresh, self-contained copy produced by VACUUM INTO, so it
+// carries no -wal/-shm sidecars and opens read-only on the Worker.
+async function backupDatabase() {
+  const dir = join(import.meta.dir, "..", "..", "data", "backups");
+  mkdirSync(dir, { recursive: true });
+  const dest = join(dir, "duels.db");
+  // VACUUM INTO refuses to overwrite an existing file, so remove the old
+  // artifact first. The seed just sealed the journal into DELETE mode, so
+  // the copy is a clean, self-contained rollback-journal database — no
+  // -wal/-shm sidecars, and a read-only mount (the Cloudflare Worker)
+  // opens it without complaint.
+  try { unlinkSync(dest); } catch { /* not there yet — first backup */ }
+  db.exec(`VACUUM INTO '${dest}'`);
+  const { size } = await Bun.file(dest);
+  console.log(`💾  Backed up db/duels.db → data/backups/duels.db (${size} bytes)`);
+}
+
 if (import.meta.main) {
   const argv = process.argv.slice(2);
 ||||||| c06022e
@@ -293,5 +320,7 @@ if (import.meta.main) {
       console.log(`🧹  Cleaned up ${files.length - 1} old backup(s)`);
     }
   }
+||||||| c06022e
+  if (process.argv.includes("--backup")) await backupDatabase();
   console.log("\nDone. Start the server with: bun start");
 }
