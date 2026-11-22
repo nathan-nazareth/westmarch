@@ -2639,3 +2639,17 @@ At Cabed-en-Aras I met my doom — a black blade 'twixt the eyes,
 Túrin's hand, the Hapless son, who learned my riddling lies.
 
 *Glaurung*
+||||||| c6c48c4
+
+
+### Riddle 226
+Eldest of Fëanor's house, I claimed the Jewels by the sword's cold bite,
+From the dead hands of my brothers, I took their stolen light.
+I led the exiled host o'er the Sea, first King of the Noldor's name,
+And swore the Oath that no Elven-tongue could unmake or reclaim.
+But Beren's blade did mar my face, and shadow crept upon my brow,
+And the stars' cruel night broke upon me at the field of sorrow's frow.
+No longer shall I wear the crown, nor rule the wandering folk,
+For the curse of Mandos doth bind me, and I am broken, broken, broke.
+
+*Maedhros*
