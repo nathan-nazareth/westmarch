@@ -349,6 +349,11 @@ footer code { color: var(--gold); background: #1d1813; padding: var(--space-1) v
 .verdict-canon { margin: 0; font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.55; }
 .verdict-canon-src { display: block; margin-top: 5px; font-size: .7rem; letter-spacing: .08em; color: #6d6151; }
 details.block { margin-top: var(--space-3); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: var(--space-3) var(--space-4) var(--space-4); }
+||||||| c6c48c4
+.guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
+.guide-link:hover { color: var(--gold-bright); }
+details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
+details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
 details.block summary { cursor: pointer; color: var(--quiet); font-size: .85rem; letter-spacing: .04em; user-select: none; }
 details.block summary:hover { color: var(--gold); }
 details.block summary:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
@@ -548,6 +553,16 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .stat-bar { height: 6px; }
   .stat-label { font-size: .65rem; }
   .stat-value { font-size: .7rem; }
+||||||| c6c48c4
+  .name { font-size: 1rem; }
+  .meta { font-size: .8rem; }
+  .badge { font-size: .7rem; padding: 3px 8px; }
+  .stat-bar { height: 6px; }
+  .stat-label { font-size: .65rem; }
+  .stat-value { font-size: .7rem; }
+  .fname { font-size: 1rem; }
+  .fmeta { font-size: .8rem; }
+  .badge { font-size: .7rem; padding: 3px 8px; }
 
   .vs {
     order: 3;
@@ -559,6 +574,31 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     order: 4;
     padding-top: 0;
   }
+||||||| c6c48c4
+  .duel-btn { 
+    width: 100%; 
+    padding: 14px; 
+    font-size: 1rem; 
+  }
+
+  .result { 
+    padding: 12px; 
+    border-radius: var(--radius-lg); 
+  }
+  .result h2 { font-size: 1.1rem; }
+  .result .explanation { font-size: .9rem; line-height: 1.6; }
+  .fight-btn { 
+    width: 100%; 
+    padding: 14px; 
+    font-size: 1rem; 
+  }
+
+  .result { 
+    padding: 12px; 
+    border-radius: var(--radius-lg); 
+  }
+  .result h2 { font-size: 1.1rem; }
+  .result .explanation { font-size: .9rem; line-height: 1.6; }
 
   .history { margin-top: 16px; }
   .history li {
@@ -570,9 +610,9 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     grid-template-columns: 32px 1fr 70px 1fr 32px;
     gap: var(--space-1);
   }
-  .tape-num { font-size: .7rem; }
-  .tape-name { font-size: .8rem; }
-  .tape-score { font-size: .7rem; }
+  .tape-row .tv { font-size: .7rem; }
+  .tape-row .tbar { height: 4px; }
+  .tape-row .tlabel { font-size: .65rem; }
 
   .famous { font-size: .7rem; }
   .disclaimer { font-size: .65rem; padding: 0 var(--space-2); }
