@@ -10368,3 +10368,16 @@ Yet I parted with the treasure, and gave it to my heirs of the line,
 And the quiet years returned me, a contented, silver-haired sign.
 
 *Bilbo Baggins*
+
+### Riddle 228
+
+Finrod Felagund gave it to Barahir of old,
+A token of oaths that could not be sold.
+Two serpents twined with emerald eyes so green,
+The fairest ring that mortal eyes have seen.
+Through Beren's hand it passed to Dior the fair,
+Then Elwing wore it on the wind-swept air.
+To Elrond came the heirloom, half-elven lord,
+Then Aragorn claimed it by the sword's accord.
+
+*Ring of Barahir*
