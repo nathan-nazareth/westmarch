@@ -136,9 +136,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "h",
     chronicle: "gollum",
   },
-  // The note for frodo-baggins|gollum is held by the night-shift pack
-  // (session-08), which claims that key; it is kept here no more, so the
-  // merge cannot drop one of the two notes silently.
+  "frodo-baggins|gollum": {
+    note: "At the Crack of Doom Gollum bit Frodo's finger and took the Ring; then he fell into the Fire with it. The arena gives Frodo the edge, but the book records the Ring taken by teeth, not a clean victory.",
+    src: "l",
+    chronicle: "frodo-baggins",
+  },
   "gimli|legolas": {
     note: "Helm's Deep, the running count: forty-two to forty-one - Gimli's forty-two, and Legolas said \"You have passed my score by one.\" The chronicle gives the elf the edge by a hair; the dwarf keeps the argument.",
     src: "l",
