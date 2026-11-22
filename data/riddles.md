@@ -1691,3 +1691,14 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+Eldest of Fingolfin's sons, I bore the name
+The Noldor call me — "Valiant" without shame.
+On Thangorodrim's ice I climbed through the night
+To free my brother from the frozen height.
+At the Nirnaeth, where the hosts of the North were cast,
+I stood with Fëanor's sons, and fell at the last.
+
+*Fingon*
