@@ -2653,3 +2653,17 @@ No longer shall I wear the crown, nor rule the wandering folk,
 For the curse of Mandos doth bind me, and I am broken, broken, broke.
 
 *Maedhros*
+||||||| c6c48c4
+
+### Riddle 226
+
+In Doriath I walked, kin to the Hidden King,
+And saw the Naugrim's wrath when they stole the bright Silmaril.
+In Eregion I dwelt while the Jewel-smiths wrought their rings,
+Then fled before the Dark Lord who came to work his will.
+With Galadriel I crossed the Silverlode's bright stream,
+And ruled the Golden Wood where mallorn-leaves turn gold.
+No Ring of Power I bore, yet Nenya's light I kept —
+Till the Sea called us both away, and Lothlórien faded.
+
+*Celeborn*
