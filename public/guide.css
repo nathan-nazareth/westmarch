@@ -926,6 +926,10 @@ body {
 .input-row { position: relative; max-width: 72ch; }
 .input-row input { width: 100%; padding: 11px 38px 11px 16px; }
 .input-clear {
+||||||| c06022e
+.input-row { position: relative; max-width: 72ch; }
+.input-row input { width: 100%; padding: 11px 38px 11px 16px; }
+.input-clear {
   position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
   font: inherit; font-size: 1.1rem; font-weight: 700; line-height: 1;
   color: var(--ink-faint); background: transparent; border: none;
@@ -1125,6 +1129,9 @@ body {
   width: 100%;
   max-width: 72ch;
 }
+||||||| c06022e
+.input-clear:hover { color: var(--rubric); background: rgba(138,47,31,.08); }
+.input-clear:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: 1px; }
 #dict-filter {
   width: 100%; max-width: 72ch; padding: 11px 40px 11px 16px;
 ||||||| f1929f6
@@ -1968,6 +1975,19 @@ body {
 .gloss-kind.on .n { color: var(--rubric-soft); }
 .gloss-page #gloss-count { margin: var(--space-3) 2px var(--space-2); font-size: .85rem; }
 ||||||| fe9b581
+||||||| c06022e
+.gloss-kind {
+  font-family: inherit; font-size: .86rem; color: var(--ink-soft); cursor: pointer;
+  background: rgba(255,252,242,.55); border: 1px solid var(--paper-edge); border-radius: var(--radius-pill);
+  padding: 4px 13px; transition: border-color .18s, color .18s, background .18s;
+}
+.gloss-kind .n { color: var(--ink-faint); font-size: .78rem; font-variant-numeric: oldstyle-nums; }
+.gloss-kind:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.gloss-kind.on {
+  color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.07);
+  font-weight: 700;
+}
+.gloss-kind.on .n { color: var(--rubric-soft); }
 .gloss-page #gloss-count { margin: 12px 2px 8px; font-size: .85rem; }
 .gloss-page #gloss-count { margin: var(--space-3) var(--space-1) var(--space-2); font-size: .85rem; }
 ||||||| 9d77792
@@ -2145,6 +2165,19 @@ body {
 .verse-kicker { margin: var(--space-1) 2px var(--space-4); font-size: .88rem; color: var(--ink-faint); font-style: italic; }
 .verse-entry { margin: 0 0 26px; max-width: 72ch; overflow-wrap: break-word; }
 ||||||| fe9b581
+||||||| c06022e
+.verse-tab {
+  font-family: inherit; font-size: .88rem; color: var(--ink-soft); cursor: pointer;
+  background: rgba(255,252,242,.55); border: 1px solid var(--paper-edge); border-radius: var(--radius-pill);
+  padding: 5px 14px; transition: border-color .18s, color .18s, background .18s;
+}
+.verse-tab .n { color: var(--ink-faint); font-size: .78rem; font-variant-numeric: oldstyle-nums; }
+.verse-tab:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.verse-tab.on {
+  color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.07);
+  font-weight: 700;
+}
+.verse-tab.on .n { color: var(--rubric-soft); }
 .verse-kicker { margin: 4px 2px 16px; font-size: .88rem; color: var(--ink-faint); font-style: italic; }
 .verse-entry { margin: 0 0 26px; max-width: 72ch; overflow-wrap: break-word; }
 .verse-kicker { margin: var(--space-1) var(--space-1) var(--space-4); font-size: .88rem; color: var(--ink-faint); font-style: italic; }
@@ -2896,6 +2929,10 @@ body {
   .input-row { max-width: 100%; }
   .input-row input { padding: 12px 40px 12px 12px; }
   .input-clear { right: 6px; }
+||||||| c06022e
+  .input-row { max-width: 100%; }
+  .input-row input { padding: 12px 40px 12px 12px; }
+  .input-clear { right: 6px; }
   #dict-filter { 
     padding: 12px 44px 12px 14px; 
 ||||||| f1929f6
@@ -3069,7 +3106,6 @@ body {
   #gloss-filter { padding: 12px 14px; font-size: 16px; }
   #gloss-filter { padding: 12px 44px 12px 14px; font-size: 16px; }
   .gloss-kinds { gap: 6px; }
-  .gloss-kind { font-size: .82rem; padding: 6px 11px; }
   .gloss-entry { padding: 10px 0 8px; max-width: none; }
   #gloss-filter { padding: var(--space-3) var(--space-3); font-size: 16px; }
   .gloss-kinds { gap: var(--space-1); }
@@ -3126,6 +3162,8 @@ body {
   .verse-tab { font-size: .84rem; padding: 7px 12px; }
   .verse-tabs { gap: var(--space-1); }
   .verse-tab { font-size: .84rem; padding: var(--space-1) var(--space-3); }
+||||||| c06022e
+  .verse-tab { font-size: .84rem; padding: 7px 12px; }
   .verse-entry { max-width: none; }
 ||||||| c06022e
   .riddle { max-width: none; padding: 14px 0 12px; }
@@ -3142,6 +3180,8 @@ body {
 ||||||| 883dc17
   .riddle { max-width: none; padding: 14px 0 12px; }
 ||||||| 883dc17
+  .riddle { max-width: none; padding: 14px 0 12px; }
+||||||| c06022e
   .riddle { max-width: none; padding: 14px 0 12px; }
   .riddle-verse { font-size: 1.04rem; line-height: 1.8; }
   .riddle-gate { font-size: .9rem; padding: var(--space-2) 15px; }

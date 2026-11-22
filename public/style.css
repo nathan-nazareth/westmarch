@@ -1266,6 +1266,9 @@ details.block { margin-top: 14px; background: var(--panel); border: 1px solid va
 ||||||| c06022e
 .guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
 .guide-link:hover { color: var(--gold-bright); }
+||||||| c06022e
+.guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
+.guide-link:hover { color: var(--gold-bright); }
 details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
 details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px var(--space-4) 14px; }
 ||||||| fe9b581
@@ -2039,6 +2042,8 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .name { font-size: 1rem; }
 ||||||| c6c48c4
   .name { font-size: 1rem; }
+||||||| c06022e
+  .name { font-size: 1rem; }
   .meta { font-size: .8rem; }
   .badge { font-size: .7rem; padding: 3px 8px; }
 
@@ -2088,6 +2093,17 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     font-size: 1.1rem; 
   }
 ||||||| c6c48c4
+  .stat-bar { height: 6px; }
+  .stat-label { font-size: .65rem; }
+  .stat-value { font-size: .7rem; }
+
+  .vs { 
+    order: 3; 
+    padding: 8px 0; 
+    font-size: 1.1rem; 
+  }
+
+||||||| c06022e
   .stat-bar { height: 6px; }
   .stat-label { font-size: .65rem; }
   .stat-value { font-size: .7rem; }
@@ -2294,6 +2310,19 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   }
   .result h2 { font-size: 1.1rem; }
   .result .explanation { font-size: .9rem; line-height: 1.6; }
+||||||| c06022e
+  .duel-btn { 
+    width: 100%; 
+    padding: 14px; 
+    font-size: 1rem; 
+  }
+
+  .result { 
+    padding: 12px; 
+    border-radius: var(--radius-lg); 
+  }
+  .result h2 { font-size: 1.1rem; }
+  .result .explanation { font-size: .9rem; line-height: 1.6; }
 
   .buttons { flex-wrap: wrap; }
   .buttons .ghost-btn { flex: 1 1 auto; min-width: 120px; }
@@ -2354,6 +2383,8 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .history .w { font-size: .9rem; }
   .history .l { font-size: .8rem; }
   .history .p { font-size: .7rem; }
+||||||| c06022e
+  .history .power { font-size: .7rem; }
 
   .tape-row {
     grid-template-columns: 32px 1fr 70px 1fr 32px;
@@ -2445,6 +2476,11 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .tape-name { font-size: .8rem; }
   .tape-score { font-size: .7rem; }
 
+||||||| c06022e
+  .tape-num { font-size: .7rem; }
+  .tape-name { font-size: .8rem; }
+  .tape-score { font-size: .7rem; }
+
   .famous { font-size: .7rem; }
   .disclaimer { font-size: .65rem; padding: 0 var(--space-2); }
 ||||||| c80437b
@@ -2492,6 +2528,9 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .duel-btn { padding: 14px 24px; }
 ||||||| fe9b581
   .duel-btn { padding: 14px 24px; }
+||||||| c06022e
+  .duel-btn { padding: 14px 24px; }
+
 }
 
 /* Search dropdown in arena */
