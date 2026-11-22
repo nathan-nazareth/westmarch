@@ -95,6 +95,9 @@ export async function renderCharacter(slug) {
     ${hubBackLink()}
     ${breadcrumb("character", d.slug, d.name)}
     <div class="profile">
+||||||| e2331f5
+    <div class="profile">
+    <main class="profile">
       <div class="plate">
         <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" loading="lazy" />
         <div class="caption">${esc(d.kind ?? d.species)}</div>
@@ -112,7 +115,7 @@ export async function renderCharacter(slug) {
         ${akasLine}
         ${grouped ? `<div class="rels">${grouped}</div>` : ""}
       </div>
-    </div>`;
+    </main>`;
 }
 
 export async function renderPlace(slug) {
@@ -145,6 +148,9 @@ export async function renderPlace(slug) {
     ${hubBackLink()}
     ${breadcrumb("place", slug, d.name)}
     <div class="place-page article">
+||||||| e2331f5
+    <div class="place-page article">
+    <main class="place-page article">
       <p class="kicker">${esc(d.region || "")}</p>
       <h1>${esc(d.name)}</h1>
       <p class="meta">${esc(d.type || "")}</p>
@@ -155,7 +161,7 @@ export async function renderPlace(slug) {
         ? `<div class="notables"><h3>In the arena</h3><p class="chips">${d.notables.map((n) => `<a href="/guide/character/${n.slug}">${esc(n.name)} <span class="pw">⚡${n.power}</span></a>`).join("")}</p></div>`
         : ""}
       <a class="arena-cta" href="/arena">⚔️ settle a duel in the arena</a>
-    </div>`;
+    </main>`;
 }
 
 export async function renderArticle(slug) {
@@ -189,8 +195,16 @@ export async function renderArticle(slug) {
     ${breadcrumb("article", slug, d.title)}
     ${hubBackLink()}
     <div class="article">
+||||||| e2331f5
+    <div class="article">
+    <main class="article">
       <p class="kicker">${esc(d.kicker || "")}</p>
       <h1>${esc(d.title)}</h1>
       <div class="body">${d.html}</div>
     </div>`;
+}
+||||||| e2331f5
+    </div>`;
+}
+    </main>`;
 }

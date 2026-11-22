@@ -198,7 +198,7 @@ export async function renderDictionary(presetQuery = "") {
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
-    <div class="article dict-page">
+    <main class="article dict-page">
       <p class="kicker">the words the books invented</p>
       <h1>Dictionary of Middle-earth</h1>
       <p class="desc intro">Every name here is Tolkien's own coinage — things, peoples, languages, plants and sayings that exist in no other book. Persons and places have their own pages (find them all in the <a href="/guide/glossary">Glossary</a>); this is for the rest of the vocabulary. And like any good dictionary, it can grow: add a word of the books below.</p>
@@ -330,7 +330,7 @@ export async function renderDictionary(presetQuery = "") {
           <p id="dict-add-note" class="quiet"></p>
         </form>
       </details>
-    </div>`;
+    </main>`;
 
   const filterInput = $("dict-filter");
   const clearBtn = $("dict-clear");
@@ -509,6 +509,9 @@ export async function renderDictionary(presetQuery = "") {
 ||||||| c6c48c4
       const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
       if (L !== letter) { letter = L; html += `<h3 class="dict-letter">${L}</h3>`; }
+||||||| e2331f5
+      if (L !== letter) { letter = L; html += `<h3 class="dict-letter">${L}</h3>`; }
+      if (L !== letter) { letter = L; html += `<h2 class="dict-letter">${L}</h2>`; }
       const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
       const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
       const mine = d.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";
