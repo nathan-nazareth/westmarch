@@ -10259,3 +10259,17 @@ But two of Fëanor's sons crept in by night,
 And bore the sacred gems away, and left my camp undone.
 
 *Eönwë*
+||||||| f1929f6
+
+### Riddle 155
+
+The Steward's second son, born to the white city's wall,
+I would not grasp the sword of war, nor follow in my brother's call.
+I read the hearts of men and beasts, and knew the truth of what was said;
+A ranger of Ithilien, I guarded the forbidden way.
+My father's madness burned me near, yet the King's own hand restored;
+I wed the Lady of the Golden Wood, and my lord's own word was my reward.
+Now I walk the green of Ithilien where the fig-trees once were planted,
+And my wife's bright hair is my joy, and my grief at last is granted.
+
+*Faramir*
