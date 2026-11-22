@@ -9975,3 +9975,15 @@ No shadow walks where I have trod, no darkness dares draw near —
 The Lady of the Stars I am, whom Elbereth they rear.
 
 *Varda*
+||||||| f1929f6
+
+### Riddle 155
+
+I am the Eldest of my folk, and I speak in slow deep words;
+I tend the forest of the North, and guard its ancient woods.
+The wizard's voice I would not heed, till grief and rage took hold;
+Then I marched with the young Ents against the wizard's hold.
+My beard is long as years, my voice the thunder in the wood;
+I know the names of every tree, and I have stood where the mountain stood.
+
+*Treebeard*
