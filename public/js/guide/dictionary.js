@@ -89,6 +89,12 @@ export async function renderDictionary(presetQuery = "") {
         <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
         <button id="dict-clear" type="button" class="dict-clear" aria-label="Clear search" title="Clear search">✕</button>
       </div>
+||||||| f1929f6
+      <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+      <div class="dict-filter-wrap">
+        <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search" hidden>✕</button>
+      </div>
       <p id="dict-count" class="quiet"></p>
       <div id="dict-list"></div>
       <details class="dict-add">
@@ -126,6 +132,12 @@ export async function renderDictionary(presetQuery = "") {
   }
 
   const clearBtn = $("dict-clear");
+||||||| f1929f6
+  function syncClearBtn() {
+    const visible = filterInput.value.trim().length > 0;
+    clearBtn.hidden = !visible;
+  }
+
   function paint() {
     const q = dictNorm(filterInput.value.trim());
     const shown = q
@@ -218,6 +230,15 @@ export async function renderDictionary(presetQuery = "") {
   filterInput.addEventListener("input", () => { paint(); syncClearBtn(); });
   clearBtn.addEventListener("click", () => { filterInput.value = ""; filterInput.focus(); paint(); syncClearBtn(); });
   filterInput.addEventListener("focus", syncClearBtn);
+||||||| f1929f6
+  filterInput.addEventListener("input", paint);
+  filterInput.addEventListener("input", () => { paint(); syncClearBtn(); });
+  clearBtn.addEventListener("click", () => {
+    filterInput.value = "";
+    filterInput.focus();
+    paint();
+    syncClearBtn();
+  });
 
   $("dict-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -276,6 +297,8 @@ export async function renderDictionary(presetQuery = "") {
 
   paint();
   syncClear();
+||||||| f1929f6
+  syncClearBtn();
 ||||||| f1929f6
   syncClearBtn();
 ||||||| f1929f6
