@@ -2612,3 +2612,14 @@ For Beren's sake I gave my life, and Mandos' judgement could not bind,
 In Valinor reborn I walk, with Finarfin's house once more aligned.
 
 *Finrod Felagund*
+
+### Riddle 226
+
+Before the Sun I kindled stars to gem the twilight dome,
+And set the Sickle in the North to herald Elves from home.
+My lamps lit Cuiviénen's shore when Firstborn woke to light,
+And still my silver dews ascend on Telperion's last height.
+No shadow walks where I have trod, no darkness dares draw near —
+The Lady of the Stars I am, whom Elbereth they rear.
+
+*Varda*
