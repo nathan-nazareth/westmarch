@@ -90,6 +90,8 @@ export function showVerdict(result) {
   if (copyBtn) copyBtn.hidden = false;
 ||||||| f1929f6
   wireCopyLink();
+||||||| f1929f6
+  wireCopyLink();
 
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
@@ -311,4 +313,23 @@ function fallbackCopy(text, show) {
     show("Copy manually");
   }
   document.body.removeChild(ta);
+}
+||||||| f1929f6
+
+/** Copy the current duel link to the clipboard — the URL is already in the
+    address bar (syncUrl keeps it current), this just reaches for it. */
+function wireCopyLink() {
+  const btn = $("copy-btn");
+  if (!btn) return;
+  const link = location.href;
+  btn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy link"; }, 1400);
+    } catch {
+      // Fallback: select the URL in the address bar so the reader can copy it.
+      prompt("Copy this link to share the duel:", link);
+    }
+  };
 }
