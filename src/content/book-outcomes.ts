@@ -149,6 +149,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At Azanulbizar young Dáin hewed off Azog's head - payment for Thrór's.",
     src: "l", kind: "winner",
   },
+  "azog|thror": {
+    winner: "azog",
+    how: "At Moria Azog killed Thrór, severed his head, and branded the name AZOG upon his brow; Dáin Ironfoot, Náin's son, caught Azog and slew him before the gates (The Lord of the Rings, Appendix A).",
+    src: "l", kind: "winner",
+  },
   "beorn|bolg": {
     winner: "beorn",
     how: "The bear came down alone through the goblin lines, carried Thorin out of the press, and returned to crush Bolg in his arms.",
@@ -271,6 +276,12 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "s", kind: "override",
   },
   // 🦅 Thorondor and the Dark Lord 🦅
+  // 🌿 Old Man Willow and Tom Bombadil 🌿
+  "old-man-willow|tom-bombadil": {
+    winner: "tom-bombadil",
+    how: "Tom Bombadil smote the side of Old Man Willow with a branch and commanded him to release the hobbits, and the willow obeyed.",
+    src: "l", kind: "winner",
+  },
 
   // 🏰 The Tower of Cirith Ungol 🏰
   "gorbag|shagrat": {
@@ -293,6 +304,12 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "morgoth-diminished|thorondor": {
     winner: "morgoth-diminished",
     how: "At the Battle of Thangorodrim Thorondor pierced Morgoth's left shoulder with his sword, and later scarred his face rescuing Fingolfin's body; the Dark Lord was not defeated.",
+    src: "s", kind: "winner",
+  },
+  // 👑 Eärnur and the Morgul-lord 👑
+  "earnur|witch-king-of-angmar": {
+    winner: "witch-king-of-angmar",
+    how: "Eärnur rode alone to the gates of Minas Morgul to meet the challenge of the Morgul-lord; he met him in single combat, but was betrayed by the Nazgûl and taken alive into the city of torment (The Silmarillion, Akallabêth).",
     src: "s", kind: "winner",
   },
   // 🏰 Gondolin & Nargothrond 🏰
