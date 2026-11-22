@@ -40,6 +40,11 @@ export async function renderCharacter(slug) {
 
   content().innerHTML = `
     ${breadcrumb("character", d.slug, d.name)}
+||||||| 923b40a
+    <a class="backlink" href="/guide">← contents</a>
+    ${hubBackLink()}
+    ${breadcrumb(d.name)}
+    ${hubBackLink()}
     <div class="profile">
       <div class="plate">
         <img class="portrait" src="/api/portrait/${d.slug}" alt="Portrait of ${esc(d.name)}" loading="lazy" />
@@ -69,6 +74,11 @@ export async function renderPlace(slug) {
   saveHub(`/guide/place/${slug}`, d.name);
   content().innerHTML = `
     ${breadcrumb("place", slug, d.name)}
+||||||| 923b40a
+    <a class="backlink" href="/guide">← contents</a>
+    ${hubBackLink()}
+    ${breadcrumb(d.name)}
+    ${hubBackLink()}
     <div class="place-page article">
       <p class="kicker">${esc(d.region || "")}</p>
       <h1>${esc(d.name)}</h1>
@@ -91,6 +101,10 @@ export async function renderArticle(slug) {
   saveHub(`/guide/article/${slug}`, d.title);
   content().innerHTML = `
     ${breadcrumb("article", slug, d.title)}
+    ${hubBackLink()}
+||||||| 923b40a
+    <a class="backlink" href="/guide">← contents</a>
+    ${breadcrumb(d.title)}
     ${hubBackLink()}
     <div class="article">
       <p class="kicker">${esc(d.kicker || "")}</p>
