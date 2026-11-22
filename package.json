@@ -34,6 +34,8 @@
     "prepare:cf": "node scripts/prepare-cloudflare.mjs",
     "dev:cf": "node scripts/prepare-cloudflare.mjs && npx wrangler dev",
     "deploy": "node scripts/prepare-cloudflare.mjs && npx wrangler deploy",
+    "canon-audit": "bun scripts/canon-audit.ts",
+    "canon-audit:latest": "bun scripts/canon-audit.ts --random 15",
     "parity": "bun scripts/production-parity.ts",
     "deploy:prod": "bun scripts/production-deploy.ts",
     "riddle": "bun src/tools/riddle.ts",
