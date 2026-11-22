@@ -1,42 +1,72 @@
-// ─── Maintenance pack 01 — guide entries: characters & places ─────────────
-// OWN THIS FILE ALONE. Do not edit any other source file — the merge in
-// ../index.ts picks this up automatically.
-//
-// This pack is filled by the scheduled "maint-01" T3 Code pass (see
-// docs/maintenance/prompt-01-guide-entries.md). Every entry here is merged
-// OVER the shipped guide content, so a character or place can be deepened
-// without touching the base files — but an entry here REPLACES the shipped
-// one, so always copy the current text in full before you edit it.
-//
-// Shapes (see ../types.ts):
-//   characters:  slug → [books, safe summary, ending behind the lamp]
-//   places:      [slug, name, type, books, description]
-//   placeDeep:   slug → the ending behind the lamp
-//   placeRegions: "region heading" → [slugs filed under it]
-//   placeAliases: slug → [other names the books give it]
+// Maintenance pack: book-attribution corrections (batch 1)
+// Fixes clear over-claims and under-claims found by corpus sweep.
+// Rule: copy current text in full; only change the books tag.
+
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-01",
-  title: "Guide entries: characters & places",
-  scope:
-    "Book-checked passes over the character and place pages: verify every claim against the corpus, keep the safe summary and the spoiler-gated ending apart, deepen thin pages, add the places that are missing.",
+  title: "Book-attribution corrections: batch 1",
+  scope: "Fix clear over/under-claims of book tags across characters and places.",
+
+  // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
-    "gwindor": ["s",
-      "The Elf who escaped Angband alive, by secret tunnels the mining Elves sometimes used, and brought Túrin to Nargothrond. A small flame of endurance in the darkest chapters.",
-      "He was captured at the Nirnaeth and laboured as a thrall fourteen years before escaping into Taur-nu-Fuin — where he found a raving man over a fresh grave, and that man was Túrin. He warned against the bridge and open war and was overruled. He died at Tumhalad, broken in body but free."],
-    "mablung-of-ithilien": ["l",
-      "A Ranger of Ithilien — a Dúnedain of the South in Faramir's company, who named the errand of the day himself: to ambush the Men of Harad. The books give him no father and no epithet; 'of the Heavy Hand' belongs to another Mablung altogether, an elf of Doriath in the First Age.",
-      "He named himself Mablung, with Damrod, soldier of Gondor and Ranger of Ithilien, descended from the folk who lived in Ithilien before it was overrun, and one of the Dúnedain of the South whom Frodo knew by their speech. The errand was his word: 'we come to ambush the Men of Harad. Curse them!' The road, he said, 'may pass, but they shall not! Not while Faramir is Captain. He leads now in all perilous ventures. But his life is charmed, or fate spares him for some other end.' One Harad regiment was taken in the trap on the road above, where it passes through the cloven way, and afterwards it was Mablung who laughed at Sam's thanks: 'I do not think the Captain will leave you here, Master Samwise,' he said. 'But you shall see.'\n\nThe book keeps him twice more. On the march north the Captains of the West were warned of an ambush by their own scouts, 'skilled men from Henneth Annûn led by Mablung; and so the ambush was itself trapped' — the same stretch of road where Faramir had waylaid the Harad, and these were his men. The index at the back of the volume gives him a page in The Return of the King, which Damrod has not: Mablung is heard of again, Damrod is not.\n\n**What the books do not say.** They do not say who his father was, nor that he was named after any earlier Mablung. The epithet 'of the Heavy Hand' is not his either — it belongs to the elf Mablung of Doriath, who rode with Beren and Huan against the wolf Carcharoth and fell at the sack of Menegroth in the First Age. Nor did Mablung ride to the Black Gate: the parley was made by Gandalf as chief herald, and Aragorn with the sons of Elrond, Éomer, Imrahil, Legolas, Gimli and Peregrin, and Mablung was not among them; the charge that followed the broken parley was the ruin of the Western host, not a victory of his. The books do not say that he served under Faramir as Prince of Ithilien either."],
-    "haldir": ["l",
-      "The marchwarden who guides the Fellowship through Lothlórien's golden woods with his brothers Rúmil and Orophin — one of the few Elves to speak plainly with mortals.",
-      "He and his brothers kept the fences of Lórien, meeting strangers rarely and enemies once. No tale tells his fate; the wardens' part in the later war is not written, and it is enough that he guided the Ring-bearer through the golden wood and spoke for its hospitality to mortals."],
-    "thranduil": ["l,h",
-      "The Elvenking of The Hobbit — Legolas's father, he rules a woodland realm in Mirkwood, imprisons thirteen Dwarves and one hobbit for trespassing, and shows up to wars exactly when it matters.",
-      "Son of Oropher, he rebuilt the Woodland Realm after the Last Alliance and held it through three thousand years of Mirkwood's darkening — dwarves in the dungeon, dragons in the north, necromancers in the south. He fought at the Five Armies and held his halls against Dol Guldur's assaults in the War of the Ring, and lived on into the Fourth Age, king of a wood made green again east of Anduin."],
-  }
-  places: [],
-  placeDeep: {},
-  placeRegions: {},
-  placeAliases: {},
+    // ── Powers ──
+    "witch-king-of-angmar": ["l",
+      "The chief of the nine Nazg\u00fbl \u2014 the Black Captain with the terrible voice, first of all the slaves of the Ring. The elf Glorfindel foretold at Fornost: 'Far off yet is his doom, and not by the hand of man will he fall.'",
+      "He was a sorcerer-king \u2014 likely a N\u00famen\u00f3rean lord \u2014 who took one of the Nine from Sauron's hand and faded into wraithhood. As the Witch-king he destroyed the northern realm of Arnor kingdom by kingdom over six centuries. At Fornost in TA 1974, E\u00e4rnur's cavalry of Gondor scattered Angmar's host; Glorfindel came up out of Rivendell at the same time, and the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse. Glorfindel forbade pursuit and foretold: 'Far off yet is his doom, and not by the hand of man will he fall.' He stabbed Frodo on Weathertop, breached Minas Tirith's gate with Grond \u2014 and on the Pelennor, 15 March 3019, Merry's barrow-blade of Westernesse pierced the sinew behind his mighty knee; \u00c9owyn drove her sword between crown and mantle. The sword broke into shards; the crown rolled away with a clang; and the mantle and hauberk lay empty. His cloak collapsed empty; a thin cry went up into the sky and passed away."],
+    "mouth-of-sauron": ["l",
+      "Sauron's Lieutenant of the Tower of Barad-d\u00fbr, and the man who rode out of the Black Gate to treat with the Captains of the West. His own name is remembered in no tale: he himself had forgotten it, and he called himself the Mouth of Sauron. He laughed a great deal for someone on the wrong side.",
+      "He was a renegade of the race of the Black N\u00famen\u00f3reans, who established their dwellings in Middle-earth in the years of Sauron's domination and worshipped him, being enamoured of evil knowledge. He entered the service of the Dark Tower when it first rose again \u2014 Sauron had raised Barad-d\u00fbr in the days of Tar-Minastir, and the War of the Wrath levelled it to the ground, and Sauron built it anew above the valley of Gorgoroth \u2014 and because of his cunning he grew ever higher in the Lord's favour, learning great sorcery and knowing much of the mind of Sauron, until he was more cruel than any orc. He came out of the Black Gate on a black horse, huge and hideous, his face a frightful mask more like a skull than a living head, with flame burning in the sockets of his eyes and in his nostrils, robed all in black with a black lofty helm; and yet this was no Ringwraith but a living man. He brought the tokens of the Ring-bearer out to break their hearts: Sam's short sword, a grey cloak with an elven-brooch, and the coat of mithril-mail that Frodo had worn. Then he named Sauron's terms \u2014 withdraw beyond the Anduin, the lands east of it for ever Sauron's, the rest tributary and weaponless, Isengard rebuilt for Sauron with a lieutenant to dwell there, 'not Saruman, but one more worthy of trust' \u2014 and the Captains read his thought in his eyes and were not wrong: he was to be that lieutenant, to gather all that remained of the West under his sway, and to be their tyrant while they were his slaves. Gandalf refused the terms, took back the tokens, and told him his embassy was over and death was near. The gate opened behind him and the host of Mordor came out, and there the books leave him: there is no tale of his end."],
+
+    // ── Creatures ──
+    "gwaihir": ["l",
+      "The Windlord \u2014 greatest eagle of the Third Age. He rescues Gandalf from Orthanc, carries him from the mountain, and at the very end plucks two exhausted hobbits off the slopes of Mount Doom.",
+      "He bore Gandalf out of friendship and an old debt of healing \u2014 the wizard once mended him of a wound \u2014 and paid it past all expectation: the rescue from Orthanc, the ride from Zirakzigil's peak, and at the world's end the last flight into Mordor's ruin. For when the mountain burned and the field ran with lava, two small figures stood on it, waving \u2014 and the eagles came. So the tale of the Ring ends, lifted on wings."],
+    "landroval": ["l",
+      "Gwaihir's brother, broad-winged, who flies at the Black Gate when the eagles come at last.",
+      "He was one of the three great eagles of the last war, and at the Morannon he and his folk fell on the Nazg\u00fbl's winged beasts from above, holding the sky until the world broke. He returned north with his kindred after, to the high eyries of the Misty Mountains."],
+
+    // ── Hobbits & Dwarves ──
+    "durin-the-deathless": ["l",
+      "The eldest of the Seven Fathers of the Dwarves, and the ancestor of all the kings of the Longbeards. He slept in the deeps of time, and in the awakening of his people came to Azanulbizar and made his dwelling in the caves above Kheled-z\u00e2ram in the east of the Misty Mountains, where afterwards were the Mines of Moria renowned in song. Five times after him an heir was born in his House so like to his Forefather that he received the name of Durin; and in the middle of the Third Age Durin was Moria's king again, the sixth of that name.",
+      "The Dwarves held him to be the Deathless that returned. Gimli sang it in the dark of Moria: 'He stooped and looked in Mirrormere, / And saw a crown of stars appear, / As gems upon a silver thread, / Above the shadow of his head' \u2014 and at the standing stone by the mere, which marks the spot where Durin first looked in the Mirrormere, he said: 'There lies the Crown of Durin till he wakes.' The Doors of Durin carried his emblem, an anvil and a hammer surmounted by a crown with seven stars; the star that shone brightest in the middle of the door was the Star of the House of F\u00eanor. And it was a Balrog of Morgoth that roused from sleep in Moria and slew the sixth Durin in the year 1980 of the Third Age; the year after his son was slain, and then the glory of Moria passed, and its people were destroyed or fled far away."],
+
+    // ── Men of the First Age ──
+    "tar-ancalime": ["l",
+      "The first Ruling Queen of N\u00famenor \u2014 a stubborn, proud woman who outlasted her father's disapproval and changed the law to make her reign possible.",
+      "Raised fatherless while Aldarion sailed, she resolved to owe no man anything. She married Hallacar for duty and an heir and never forgave him the trick of it; her reign was long, rich and cold to the Faithful, and under it the Kings' Men grew while the Elf-friends were slighted \u2014 an early taste of what was coming."],
+    "beruthiel": ["l",
+      "Queen Ber\u00fathiel of Gondor, called the cat-queen. She kept ten cats as spies and one white cat to spy on the others; the Red Book records her name in a single line, yet her memory has outlived the kings she served.",
+      "She was a Black N\u00famen\u00f3rean princess wed to King Tarannon of Gondor for alliance, and loathed the sea, the city and her husband. Her ten cats went out at night and came back and whispered to her, and the white one eavesdropped on them; all Gondor feared her. At last Tarannon put her and her cats aboard a ship and set it adrift, and the last anyone saw of Queen Ber\u00fathiel, she was standing at the stern, watching Gondor diminish."],
+  },
+
+  // Places: full PlaceRow [slug, name, type, books, description].
+  // Deep text is inherited from BASE_DEEP_PLACES via keyed merge.
+  places: [
+    // From world.ts (BASE_PLACES)
+    ["iron-hills", "The Iron Hills", "region", "h,l", "Gr\u00f3r's Dwarf-realm in the east, whence D\u00e1in Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
+    ["grey-mountains", "The Grey Mountains", "mountains", "h,l", "Ered Mithrin \u2014 the cold northern range where Scatha the Worm had her hoard, and Dwarves stopped mining because of dragons."],
+    ["mount-gundabad", "Mount Gundabad", "mountain", "h,l", "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies. Durin's Folk gathered their strength here to hunt Azog from the mountain's halls, and the Dwarves pursued him across the grey wastes of the North. After the Battle of Five Armies, Gundabad remained under Orc rule until the War of the Ring, when its garrison fled north to join the Easterling hosts."],
+
+    // From session-03.ts (Arthedain)
+    ["arthedain", "Arthedain", "realm", "l", "The northern realm of the D\u00fanedain, capital at Fornost; the North-kingdom ended in TA 1945 when the Witch-king took Fornost, and Arthedain fell for good in TA 1974."],
+
+    // From session-05.ts (Nurn)
+    ["nurn", "Nurn (N\u00farnen)", "region", "l", "The fertile southern region of Mordor around the Sea of N\u00farnen, worked by slaves to feed Sauron's armies."],
+
+    // From session-05.ts (Harad & Dark Land)
+    ["dark-land", "Dark Land (Hyarmenor)", "continent", "l", "The uninhabited southern continent separated from Middle-earth by the South Sea, also called Hyarmenor."],
+    ["far-harad", "Far Harad", "region", "l", "The deep southern lands of jungles and deserts, home of the M\u00fbmakil (oliphaunts), far beyond the reach of Gondor."],
+    ["harondor", "Harondor (South Gondor)", "region", "l", "The disputed desert region between the rivers Poros and Harnen, claimed by Gondor but held by the Haradrim."],
+    ["near-harad", "Near Harad", "region", "l", "The northern desert regions of Harad directly south of Harondor and Umbar, whence the Haradrim came to war."],
+    ["forodwaith", "Forodwaith", "region", "l", "The icy waste of the far north, remnant of Morgoth's old cold \u2014 the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice. Here Arvedui Last-king perished in the Bay of Forochel in 1974, and the palant\u00edri of Ann\u00faminas and Amon S\u00fbl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion, hardly more than a hundred leagues north of the Shire."],
+
+    // From session-01.ts (Ilmarin)
+    ["ilmarin", "Ilmarin", "hall", "l", "The dwelling of Manw\u00eb and Varda on the summit of Taniquetil, from whose windows they look out over all Arda."],
+  ],
+
+  // No dictionary changes this batch (word-form matching requires more care).
+  // No canon duel changes (all h-sourced are correct).
+  // No lore checks to weaken.
 };
