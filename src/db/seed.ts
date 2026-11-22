@@ -246,6 +246,11 @@ export async function seedDatabase() {
 
 // `bun run seed` rebuilds the database from scratch.
 if (import.meta.main) {
+  const shouldBackup = process.argv.includes("--backup");
   await seedDatabase();
+  if (shouldBackup) {
+    const { backupDatabase } = await import("../../scripts/backup-db.ts");
+    await backupDatabase();
+  }
   console.log("\nDone. Start the server with: bun start");
 }
