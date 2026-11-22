@@ -230,6 +230,8 @@ body {
 .spoiler-toggle.on .spoiler-label {
   color: var(--rubric);
 }
+||||||| c6c48c4
+.spoiler-toggle .spoiler-label { font-style: italic; }
 
 /* ── content column ── */
 .guide-main .quiet { color: var(--ink-faint); font-style: italic; }
@@ -1035,6 +1037,13 @@ body {
 .dict-filter-wrap { position: relative; max-width: 72ch; }
 .dict-clear {
   position: absolute; top: 50%; right: var(--space-2); transform: translateY(-50%);
+||||||| c6c48c4
+.dict-filter-wrap { position: relative; max-width: 72ch; }
+.dict-clear {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+.dict-filter-wrap, #gloss-searchbox { position: relative; max-width: 72ch; }
+.dict-clear, .clear-search {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
   width: 26px; height: 26px; border-radius: var(--radius-pill);
   font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
   color: var(--ink-soft); cursor: pointer;
@@ -1047,6 +1056,18 @@ body {
 .dict-clear[hidden] { display: none; }
 .dict-page #dict-count { margin: var(--space-2) 2px 14px; font-size: .85rem; }
 ||||||| fe9b581
+||||||| c6c48c4
+.dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.dict-clear:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.dict-clear[hidden] { display: none; }
+.dict-clear:hover, .clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.dict-clear:focus-visible, .clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.dict-clear[hidden], .clear-search[hidden] { display: none; }
+
+/* Search box with text indicator */
+#gloss-searchbox.has-text .clear-search { display: inline-flex; }
+#gloss-searchbox:not(.has-text) .clear-search { display: none; }
+
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
 .dict-page #dict-count { margin: var(--space-2) var(--space-1) var(--space-3); font-size: .85rem; }
 ||||||| 9d77792
@@ -1616,6 +1637,9 @@ body {
   display: flex; flex-direction: column; gap: var(--space-4);
 }
 
+||||||| c6c48c4
+.riddle-guess-form { display: flex; flex-direction: column; gap: 8px; }
+.riddles-list { display: flex; flex-direction: column; gap: 16px; }
 .riddle-input-group {
   display: flex; gap: var(--space-2); margin-top: var(--space-3); flex-wrap: wrap;
 ||||||| 9d77792
