@@ -656,6 +656,12 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
   box-shadow: 0 4px 18px rgba(201, 162, 39, .3);
   transition: transform .12s, box-shadow .12s, opacity .2s;
 }
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
 .fight-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(201, 162, 39, .45); }
 .fight-btn:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; }
 .fight-btn.is-resolving { animation: resolvePulse var(--duration) ease-in-out infinite; }
