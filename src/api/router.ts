@@ -30,6 +30,38 @@ import type { Vigor } from "../domain/species.js";
 
 const GUIDE_CACHE = "public, max-age=120, s-maxage=600, stale-while-revalidate=86400";
 
+// ── Path parameters ───────────────────────────────────────────────────────
+// Every /api/…/<slug> route takes its slug straight out of the URL, so that
+// segment is attacker-controlled input. It is decoded exactly once, and only
+// if the escape sequence is well formed: decodeURIComponent throws a URIError
+// on "%", "%zz" or a truncated UTF-8 sequence, and an uncaught throw becomes a
+// 500 with a stack trace in the log — a reader's typo reported as our fault,
+// one log line per request, from anyone with a loop.
+//
+// The decoded value must then look like a slug. Every slug in the book is
+// lowercase ASCII words joined by hyphens (the seed's own slugs pass this
+// check), so anything else can never name a row: it is a 404, not a lookup.
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+
+/** A decoded slug, or the error (and status) the route should answer with. */
+type SlugResult = { slug: string } | { error: string; status: number };
+
+/**
+ * Read one path segment as a slug.
+ * `unknown` is the route's own "no such thing" message, so an ill-shaped name
+ * is refused with the same 404 the route already gives a missing one.
+ */
+export function readSlug(raw: string, unknown: string): SlugResult {
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    return { error: "Malformed name.", status: 400 };
+  }
+  if (!SLUG_RE.test(decoded)) return { error: unknown, status: 404 };
+  return { slug: decoded };
+}
+
 // Guide pages for fighters that were later split into two forms. The old
 // links are still in the wild, so they resolve to the nearer of the two.
 const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
@@ -157,14 +189,16 @@ export function createRouter(platform: Platform) {
     }
 
     if (path.startsWith("/api/character/")) {
-      const slug = decodeURIComponent(path.slice("/api/character/".length));
-      const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
+      const s = readSlug(path.slice("/api/character/".length), "No such warrior.");
+      if ("error" in s) return json({ error: s.error }, s.status);
+      const c = q("SELECT * FROM characters WHERE slug = ?").get(s.slug);
       return c ? json(c) : json({ error: "No such warrior." }, 404);
     }
 
     if (path.startsWith("/api/portrait/")) {
-      const slug = decodeURIComponent(path.slice("/api/portrait/".length));
-      const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
+      const s = readSlug(path.slice("/api/portrait/".length), "Not found");
+      if ("error" in s) return { type: "body", status: s.status, body: s.error, mime: "text/plain" };
+      const c = q("SELECT * FROM characters WHERE slug = ?").get(s.slug);
       if (!c) return { type: "body", status: 404, body: "Not found", mime: "text/plain" };
       // The single canonical matching rule (src/portrait.js) decides which
       // picture belongs to whom — the same rule the manifest is built with.
@@ -277,7 +311,9 @@ export function createRouter(platform: Platform) {
       const cache = { "cache-control": GUIDE_CACHE };
 
       if (rest.startsWith("character/")) {
-        const slug = decodeURIComponent(rest.slice("character/".length));
+        const s = readSlug(rest.slice("character/".length), "Unknown character.");
+        if ("error" in s) return json({ error: s.error }, s.status);
+        const slug = s.slug;
         // Old guide links for the fighters that were split into two forms.
         // They still name a real being, so they resolve to the nearer of the
         // two rather than 404.
@@ -315,8 +351,9 @@ export function createRouter(platform: Platform) {
       }
 
       if (rest.startsWith("place/")) {
-        const slug = decodeURIComponent(rest.slice("place/".length));
-        const p = q(`SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?`).get(slug);
+        const s = readSlug(rest.slice("place/".length), "Unknown place.");
+        if ("error" in s) return json({ error: s.error }, s.status);
+        const p = q(`SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?`).get(s.slug);
         if (!p) return json({ error: "Unknown place." }, 404);
         return json({
           ...p,
@@ -330,8 +367,9 @@ export function createRouter(platform: Platform) {
       }
 
       if (rest.startsWith("article/")) {
-        const slug = decodeURIComponent(rest.slice("article/".length));
-        const a = q("SELECT slug, title, kicker, body FROM articles WHERE slug = ?").get(slug);
+        const s = readSlug(rest.slice("article/".length), "Unknown article.");
+        if ("error" in s) return json({ error: s.error }, s.status);
+        const a = q("SELECT slug, title, kicker, body FROM articles WHERE slug = ?").get(s.slug);
         if (!a) return json({ error: "Unknown article." }, 404);
         const html = linkify(a.body)
           .split(/\n\n+/).map((p: string) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");
