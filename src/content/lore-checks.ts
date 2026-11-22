@@ -149,6 +149,13 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   // Eönwë (each edge book-attested), so the amped Spider exceeds the herald too —
   // the engine scores it 89.4 to 87.8, and the books settle no sword between them.
   ["ungoliant-hungry", "eonwe", ">", "The amped Spider exceeds the herald of Manwë by the canon chain"],
+||||||| f1929f6
+  ["ungoliant-hungry", "morgoth-diminished", ">", "She enmeshed the Dark Lord in clinging thongs at Lammoth; only Balrog-fire drove her off"],
+  // Wins: against Maiar below her
+  ["eonwe", "ungoliant-hungry", ">", "The herald of Manwë exceeds the amped Spider"],
+  ["ungoliant-hungry", "morgoth-diminished", "~", "She enmeshed the Dark Lord in clinging thongs at Lammoth; only Balrog-fire drove her off"],
+  // Wins: against Maiar below her
+  ["eonwe", "ungoliant-hungry", ">", "The herald of Manwë exceeds the amped Spider"],
   ["ungoliant-hungry", "sauron", ">", "The Spider exceeds the second Dark Lord"],
   ["ungoliant-hungry", "gandalf", ">", "The Spider exceeds the White Wizard"],
   ["ungoliant-hungry", "gothmog", ">", "The Spider exceeds the Lord of Balrogs"],
