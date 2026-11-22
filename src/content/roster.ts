@@ -153,7 +153,7 @@ const MEN_FIRST: Row[] = [
 // â”€â”€ Númenóreans & Second Age Men â”€â”€
 const MEN_NUMENOR: Row[] = [
   ["Elros", "Tar-Minyatur", "Half-elf", "Númenor", 83, 89, 89, 81, 87, 480, "Twin of Elrond; chose mortality and a kingdom.", [500, "T"]],
-  ["Elendil", "the Tall", "Númenórean", "Númenor", 73, 82, 84, 74, 94, 322, "The Tall; Narsil broke beneath him as he fell on Sauron.", [500, "T"]],
+  ["Elendil", "the Tall", "Númenórean", "Númenor", 73, 82, 84, 74, 94, 322, "The Tall; Narsil broke beneath him as he fell on Sauron; with Gil-galad overthrew the Dark Lord on the slopes of Orodruin, and died of the winning.", [500, "T"]],
   ["Isildur", "", "Númenórean", "Númenor", 75, 84, 86, 76, 96, 232, "Cut the Ring from Sauron's hand; lost it, and his life, in the Anduin.", [500, "T"]],
   ["Anárion", "", "Númenórean", "Númenor", 86, 80, 92, 80, 86, 222, "Second son of Elendil; slain in the siege of Barad-dûr.", [500, "T"]],
   ["Tar-Ancalimë", "", "Númenórean", "Númenor", 60, 85, 70, 65, 80, 380, "First Ruling Queen; out-stubborned her father Aldarion.", [500, "T"]],
