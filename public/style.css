@@ -385,6 +385,9 @@ details.block { margin-top: var(--space-3); background: var(--panel); border: 1p
 .guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
 .guide-link:hover { color: var(--gold-bright); }
 details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
+||||||| c80437b
+.guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
+.guide-link:hover { color: var(--gold-bright); }
 details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
 details.block summary { cursor: pointer; color: var(--quiet); font-size: .85rem; letter-spacing: .04em; user-select: none; }
 details.block summary:hover { color: var(--gold); }
@@ -579,7 +582,6 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   }
   .card { padding: var(--space-3); }
   .portrait { max-width: 100%; }
-  .name { font-size: 1rem; }
   .meta { font-size: .8rem; }
   .badge { font-size: .7rem; padding: var(--space-1) var(--space-2); }
   .stat-bar { height: 6px; }
@@ -609,6 +611,16 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     order: 3; 
     padding: 8px 0; 
     font-size: 1.1rem; 
+  .vs { 
+    order: 3; 
+    padding: 8px 0; 
+    font-size: 1.1rem; 
+  }
+||||||| c80437b
+  .stat-bar { height: 6px; }
+  .stat-label { font-size: .65rem; }
+  .stat-value { font-size: .7rem; }
+
   .vs { 
     order: 3; 
     padding: 8px 0; 
@@ -651,12 +663,32 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   }
   .result h2 { font-size: 1.1rem; }
   .result .explanation { font-size: .9rem; line-height: 1.6; }
+||||||| c80437b
+  .duel-btn { 
+    width: 100%; 
+    padding: 14px; 
+    font-size: 1rem; 
+  }
+
+  .result { 
+    padding: 12px; 
+    border-radius: var(--radius-lg); 
+  }
+  .result h2 { font-size: 1.1rem; }
+  .result .explanation { font-size: .9rem; line-height: 1.6; }
 
   .history { margin-top: 16px; }
   .history li {
     padding: var(--space-2) var(--space-2);
     font-size: .85rem;
   }
+||||||| c80437b
+  .history .winner { font-size: .9rem; }
+  .history .loser { font-size: .8rem; }
+  .history .power { font-size: .7rem; }
+  .history .w { font-size: .9rem; }
+  .history .l { font-size: .8rem; }
+  .history .when { font-size: .7rem; }
 
   .tape-row {
     grid-template-columns: 32px 1fr 70px 1fr 32px;
@@ -667,6 +699,10 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .tape-row .tlabel { font-size: .65rem; }
 
 ||||||| 8f85c97
+  .tape-num { font-size: .7rem; }
+  .tape-name { font-size: .8rem; }
+  .tape-score { font-size: .7rem; }
+||||||| c80437b
   .tape-num { font-size: .7rem; }
   .tape-name { font-size: .8rem; }
   .tape-score { font-size: .7rem; }

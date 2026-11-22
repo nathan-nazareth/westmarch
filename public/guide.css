@@ -237,7 +237,6 @@ body {
 .random-btn { font-style: italic; }
 
 /* ── the spoiler rubric ── */
-.deep { margin-top: 8px; max-width: 72ch; }
 .deep-gate {
   display: flex; align-items: center; justify-content: center; gap: var(--space-3);
   width: 100%; margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-5);
@@ -815,6 +814,10 @@ body {
   .input-row input { padding: 12px 40px 12px 12px; }
   .input-clear { right: 6px; }
   /* Dictionary page */
+||||||| c80437b
+  .input-row { max-width: 100%; }
+  .input-row input { padding: 12px 40px 12px 12px; }
+  .input-clear { right: 6px; }
   #dict-filter { 
     padding: 12px 44px 12px 14px; 
     font-size: 16px; 
