@@ -10246,3 +10246,16 @@ The eagles of the North came down, and smote the wolves in war,
 While I with tooth and claw did guard the homes of men before.
 
 *Beorn*
+||||||| f1929f6
+
+### Riddle 155
+
+I bear my lord's own standard, and my voice the trumpet's call;
+The mightiest in arms beneath the sky.
+When Thangorodrim's towers crashed and the earth was split and rent,
+My host went in at the end, and the Dark Lord was overthrown.
+I took the jewels the Tyrant kept, and kept them from all hands;
+But two of Fëanor's sons crept in by night,
+And bore the sacred gems away, and left my camp undone.
+
+*Eönwë*
