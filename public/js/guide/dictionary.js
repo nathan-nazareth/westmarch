@@ -65,6 +65,12 @@ export async function renderDictionary(presetQuery = "") {
         <input id="dict-filter" type="search" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" aria-label="Search the dictionary" />
         <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search" hidden>✕</button>
       </div>
+||||||| f1929f6
+      <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+      <div class="search-with-clear">
+        <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <button id="dict-clear" class="input-clear" type="button" aria-label="Clear search" title="Clear search" hidden>✕</button>
+      </div>
       <p id="dict-count" class="quiet"></p>
       <div id="dict-list"></div>
       <details class="dict-add">
@@ -86,6 +92,8 @@ export async function renderDictionary(presetQuery = "") {
   const clearBtn = $("dict-clear");
   const listEl = $("dict-list");
   const countEl = $("dict-count");
+  const clearBtn = $("dict-clear");
+  const syncClearBtn = () => { clearBtn.hidden = !filterInput.value.trim(); };
 
   function syncClear() { clearBtn.hidden = !filterInput.value.trim(); }
 
@@ -131,6 +139,7 @@ export async function renderDictionary(presetQuery = "") {
       html += `<div class="dict-entry"><div class="dict-word">${esc(d.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(d.gloss)}</div></div>`;
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
+    syncClearBtn();
   }
   
   // Debounce the filter input to avoid re-rendering on every keystroke
@@ -157,6 +166,10 @@ export async function renderDictionary(presetQuery = "") {
     syncClear();
     filterInput.focus();
   });
+||||||| f1929f6
+  filterInput.addEventListener("input", paint);
+  filterInput.addEventListener("input", paint);
+  clearBtn.addEventListener("click", () => { filterInput.value = ""; filterInput.focus(); paint(); });
 
   $("dict-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -215,5 +228,7 @@ export async function renderDictionary(presetQuery = "") {
 
   paint();
   syncClear();
+||||||| f1929f6
+  syncClearBtn();
   if (presetQuery) filterInput.focus();
 }
