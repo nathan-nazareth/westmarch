@@ -18,7 +18,7 @@ export const store = {
   weights: { weapon: 0.24, strength: 0.21, experience: 0.2, mental: 0.19, agility: 0.16 },
   bySlug: new Map(),   // slug → full roster record
   nameToSlug: new Map(), // normalized name → slug (history rows reload matchups)
-  searchIndex: [],     // [{ slug, name, species, faction, power, tokens }]
+  searchIndex: [],     // [{ slug, name, species, faction, power, tokens, cleanTokens }]
   booted: false,
 };
 

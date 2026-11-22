@@ -20,7 +20,8 @@ export function applyRoster(data) {
       const t = normalize(a);
       if (t) tokens.push(t);
     }
-    store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens });
+    const cleanTokens = tokens.map(clean);
+    store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens, cleanTokens });
   }
   clearSearchCache();
   setFooter();

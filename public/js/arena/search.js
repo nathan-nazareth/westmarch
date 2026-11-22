@@ -45,6 +45,9 @@ function getCleanedTokens(tokens) {
 }
 
 function scoreTokens(tokens, qn) {
+||||||| c80437b
+function scoreTokens(tokens, qn) {
+function scoreTokens(tokens, cleanTokens, qn) {
   const qc = clean(qn);
   if (!qc) return 0;
   let best = 0;
@@ -52,6 +55,14 @@ function scoreTokens(tokens, qn) {
   // Check whole-word match once, not per token
   const hasWholeWord = tokens.some(t => t.split(/[^a-z0-9]+/).includes(qn));
   for (const tc of cleanedTokens) {
+||||||| c80437b
+  for (const t of tokens) {
+    const tc = clean(t);
+    if (!tc) continue;
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    const tc = cleanTokens[i];
+    if (!tc) continue;
     let s = 0;
     if (tc === qc) s = 100;
     else if (tc.startsWith(qc)) s = 85;
@@ -86,7 +97,7 @@ export function searchRoster(q, excludeSlug) {
   
   const results = store.searchIndex
     .filter((c) => c.slug !== excludeSlug)
-    .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
+    .map((c) => ({ c, score: scoreTokens(c.tokens, c.cleanTokens, qn) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
     .slice(0, 8)
