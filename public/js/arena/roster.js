@@ -1,5 +1,5 @@
 // ── Roster bootstrap: one request, then everything is local ───────────────
-import { normalize, store } from "./core.js";
+import { normalize, clean, store } from "./core.js";
 import { setFooter, renderRanks, loadHistory, refreshFooter } from "./history.js";
 import { prefill } from "./prefill.js";
 import { clearSearchCache } from "./search.js";
@@ -22,6 +22,12 @@ export function applyRoster(data) {
     }
     const cleanTokens = tokens.map(clean);
     store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens, cleanTokens });
+||||||| c06022e
+    store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens });
+    // Pre-compute cleaned tokens and split words for fast search
+    const cleanTokens = tokens.map(t => clean(t));
+    const tokenWords = tokens.flatMap(t => t.split(/[^a-z0-9]+/));
+    store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens, cleanTokens, tokenWords });
   }
   clearSearchCache();
   setFooter();

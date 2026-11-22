@@ -23,6 +23,8 @@ function getLevArrays(n) {
 
 ||||||| c80437b
 // Optimized Levenshtein using single array and early exit
+||||||| c06022e
+// Levenshtein with early exit for very different lengths
 function lev(a, b) {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
@@ -30,6 +32,9 @@ function lev(a, b) {
   const cur = new Array(n + 1);
   for (let i = 0; i <= n; i++) prev[i] = i;
 ||||||| 8f85c97
+||||||| c06022e
+  // Early exit: if length difference > 3, similarity can't reach 0.55 threshold
+  if (Math.abs(m - n) > 3) return Math.max(m, n);
   let prev = Array.from({ length: n + 1 }, (_, i) => i);
   const { prev, cur } = getLevArrays(Math.max(m, n));
   for (let i = 0; i <= n; i++) prev[i] = i;
@@ -117,6 +122,10 @@ function scoreTokens(tokens, cleanTokens, qn) {
 ||||||| 8f85c97
 function scoreTokens(tokens, qn) {
   const qc = clean(qn);
+||||||| c06022e
+function scoreTokens(tokens, qn) {
+  const qc = clean(qn);
+function scoreTokens(tokens, cleanTokens, tokenWords, qn, qc) {
   if (!qc) return 0;
 function scoreTokens(tokens, qc, qcLen) {
   let best = 0;
@@ -134,6 +143,11 @@ function scoreTokens(tokens, qc, qcLen) {
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i];
     const tc = clean(t);
+||||||| c06022e
+  for (const t of tokens) {
+    const tc = clean(t);
+  for (let i = 0; i < tokens.length; i++) {
+    const tc = cleanTokens[i];
     if (!tc) continue;
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i];
@@ -157,9 +171,10 @@ function scoreTokens(tokens, qc, qcLen) {
     let s = 0;
     if (tc === qc) s = 100;
     else if (tc.startsWith(qc)) s = 85;
-    else if (t.split(/[^a-z0-9]+/).includes(qn)) s = 80;
+    else if (tokenWords[i] === qn) s = 80;
     else if (tc.includes(qc)) s = 70;
     else if (qc.length >= 3) {
+      // Only compute Levenshtein for tokens of similar length (early exit in lev)
       const sim = 1 - lev(qc, tc) / Math.max(qc.length, tc.length);
       if (sim >= 0.55) s = Math.round(sim * 60);
     if (tc === qc) return 100;  // Early exit on exact match
@@ -221,6 +236,8 @@ export function searchRoster(q, excludeSlug) {
   
   const results = store.searchIndex
 ||||||| 8f85c97
+||||||| c06022e
+  const qc = clean(qn);
   return store.searchIndex
   const qc = clean(qn);
   if (!qc) return [];
@@ -231,6 +248,9 @@ export function searchRoster(q, excludeSlug) {
 ||||||| 8f85c97
     .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
     .map((c) => ({ c, score: scoreTokens(c.tokens, qc, qcLen) }))
+||||||| c06022e
+    .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
+    .map((c) => ({ c, score: scoreTokens(c.tokens, c.cleanTokens, c.tokenWords, qn, qc) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
     .slice(0, 8)

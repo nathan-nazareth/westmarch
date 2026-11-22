@@ -91,6 +91,8 @@ function buildNormalizedCache(entries) {
   return glossaryPrepared;
 }
 ||||||| 8f85c97
+||||||| c06022e
+  // Pre-compute normalized search text for every entry
   const all = [...entries, ...readerWords]
     .sort((a, b) => glossNorm(a.name).localeCompare(glossNorm(b.name), "en", { sensitivity: "base" }));
   
@@ -120,6 +122,14 @@ function buildNormalizedCache(entries) {
     e._firstLetter = (e._normName.replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
   }
   all.sort((a, b) => a._normName.localeCompare(b._normName, "en", { sensitivity: "base" }));
+||||||| c06022e
+    .sort((a, b) => glossNorm(a.name).localeCompare(glossNorm(b.name), "en", { sensitivity: "base" }));
+    .map(e => ({
+      ...e,
+      normName: glossNorm(e.name),
+      normText: e.text || glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" "))
+    }))
+    .sort((a, b) => a.normName.localeCompare(b.normName, "en", { sensitivity: "base" }));
 
 export async function renderGlossary(presetQuery = "") {
   setTitle("Glossary of Middle-earth");
@@ -335,6 +345,10 @@ export async function renderGlossary(presetQuery = "") {
       return hay.includes(q);
       // Use pre-computed normalized fields for fast filtering
       return e._normName.includes(q) || e._normSub.includes(q) || e._normGloss.includes(q) || e._normAliases.includes(q);
+||||||| c06022e
+      const hay = glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" "));
+      return hay.includes(q);
+      return e.normText.includes(q);
     });
 ||||||| c06022e
     return all.filter((e) => {
@@ -372,6 +386,9 @@ export async function renderGlossary(presetQuery = "") {
 ||||||| c80437b
     const letters = [...new Set(shown.map((e) => (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase()))].sort();
     const letters = [...new Set(shown.map((e) => e._firstLetter))].sort();
+||||||| c06022e
+    const letters = [...new Set(shown.map((e) => (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase()))].sort();
+    const letters = [...new Set(shown.map((e) => (e.normName.replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase()))].sort();
     lettersEl.innerHTML = letters.map((L) => `<a href="#gloss-${L}">${esc(L)}</a>`).join("");
 
     let letter = null, html = "";
@@ -389,6 +406,9 @@ export async function renderGlossary(presetQuery = "") {
 ||||||| c80437b
       const L = (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
       const L = e._firstLetter;
+||||||| c06022e
+      const L = (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
+      const L = (e.normName.replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
       if (L !== letter) {
         letter = L;
         html += `<h3 class="gloss-letter" id="gloss-${esc(L)}">${esc(L)}</h3>`;
