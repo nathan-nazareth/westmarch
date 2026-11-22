@@ -1,0 +1,54 @@
+#!/bin/bash
+# ─── Arena lore validation routine — every 15 minutes ────────────────────────
+# Picks two random fighters from the roster, runs the deterministic combat
+# engine, and verifies the outcome against Tolkien's books. Nothing is
+# recorded to the database — pure validation.
+#
+# Install (Linux/macOS with cron):
+#   */15 * * * * /path/to/westmarch/scripts/arena-lore-validation.cron
+#
+# Or run the wrapper directly:
+#   bash scripts/arena-lore-validation.sh
+#
+# Alerts (exit code 1, one line in the log) when:
+#   - the verdict is not PASS, or
+#   - flag_for_review is true, or
+#   - the script itself crashes.
+#
+# The last verdict is kept at data/arena-lore-validation.json so a dashboard
+# or the night-shift board can read it without parsing the log.
+
+cd "$(dirname "$0")/.." || { echo "[$(date -Is)] cannot cd to project root" >> data/arena-lore-validation.log; exit 1; }
+
+LOG="data/arena-lore-validation.log"
+OUT="data/arena-lore-validation.json"
+mkdir -p data
+
+echo "[$(date -Is)] run start" >> "$LOG"
+
+# Run the verifier. It writes one JSON object to stdout; errors go to stderr
+# and are appended to the log. A non-zero exit is a hard failure, not a verdict.
+JSON=$(bun scripts/verify-duel.ts 2>>"$LOG")
+RC=$?
+
+if [ $RC -ne 0 ]; then
+  echo "[$(date -Is)] CRASH rc=$RC — no verdict produced" >> "$LOG"
+  echo "{\"at\":\"$(date -Is)\",\"verdict\":\"CRASH\",\"rc\":$RC}" > "$OUT"
+  exit 1
+fi
+
+echo "$JSON" > "$OUT"
+
+VERDICT=$(echo "$JSON" | sed -n 's/.*"verdict": *"\([^"]*\)".*/\1/p')
+FLAG=$(echo "$JSON" | sed -n 's/.*"flag_for_review": *\(true\|false\).*/\1/p')
+A=$(echo "$JSON" | sed -n 's/.*"name": *"\([^"]*\)".*/\1/p' | head -1)
+B=$(echo "$JSON" | sed -n 's/.*"name": *"\([^"]*\)".*/\1/p' | sed -n '2p')
+WINNER=$(echo "$JSON" | sed -n 's/.*"winner": *"\([^"]*\)".*/\1/p')
+
+if [ "$VERDICT" = "PASS" ] && [ "$FLAG" = "false" ]; then
+  echo "[$(date -Is)] PASS — ${A} vs ${B} → ${WINNER}" >> "$LOG"
+  exit 0
+fi
+
+echo "[$(date -Is)] ALERT verdict=${VERDICT} flag_for_review=${FLAG} — ${A} vs ${B} → ${WINNER} (full verdict at ${OUT})" >> "$LOG"
+exit 1
