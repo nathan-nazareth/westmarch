@@ -82,6 +82,7 @@ export function showVerdict(result) {
   }
   $("verdict").hidden = false;
   $("again-buttons").hidden = false;
+  wireCopyLink();
 
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
@@ -110,4 +111,22 @@ export function clearResult() {
   document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
   document.querySelectorAll(".badge").forEach((el) => (el.hidden = true));
   $("tape").querySelectorAll(".tape-row").forEach((el) => el.classList.remove("lead-a", "lead-b"));
+}
+
+/** Copy the current duel link to the clipboard — the URL is already in the
+    address bar (syncUrl keeps it current), this just reaches for it. */
+function wireCopyLink() {
+  const btn = $("copy-btn");
+  if (!btn) return;
+  const link = location.href;
+  btn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy link"; }, 1400);
+    } catch {
+      // Fallback: select the URL in the address bar so the reader can copy it.
+      prompt("Copy this link to share the duel:", link);
+    }
+  };
 }
