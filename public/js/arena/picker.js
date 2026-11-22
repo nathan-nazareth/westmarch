@@ -130,10 +130,24 @@ export function wireSearchBoxes() {
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
+    const clearBtn = $(`clear-${side}`);
+
+    function syncClear() {
+      clearBtn.hidden = !input.value.trim();
+    }
+
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      closeDrop(side);
+      clearSide(side);
+      syncClear();
+      input.focus();
+    });
 
     input.addEventListener("input", () => {
       const q = input.value.trim();
       if (!q) { closeDrop(side); clearSide(side); return; }
+      syncClear();
       const opponent = opponentOf(side);
       const list = searchRoster(q, opponent?.slug); // local & instant — no debounce needed
       // If the only match is the warrior already in this duel, say so plainly
@@ -152,6 +166,7 @@ export function wireSearchBoxes() {
       } else if (e.key === "Escape") {
         closeDrop(side);
         if (!opts[side].length && input.value) { input.value = ""; clearSide(side); }
+        syncClear();
       }
     });
     input.addEventListener("blur", () => {
@@ -163,7 +178,7 @@ export function wireSearchBoxes() {
           const opponent = opponentOf(side);
           // The warrior already on the other side resolves to nothing — clear
           // the box, so an empty side never looks chosen.
-          if (opponent && normalize(opponent.name) === q) { input.value = ""; return; }
+          if (opponent && normalize(opponent.name) === q) { input.value = ""; syncClear(); return; }
           const hit = store.searchIndex.find((c) => c.slug !== opponent?.slug && c.tokens.some((t) => t === q));
           if (hit) pick(side, store.bySlug.get(hit.slug), { setInput: true });
         }
