@@ -74,6 +74,7 @@ export async function renderGlossary(presetQuery = "") {
   const clearBtn = $("gloss-clear");
   const box = $("gloss-searchbox");
   let kind = "all";
+  let debounceTimer;
 
   function syncClear() {
     box.classList.toggle("has-text", !!filterInput.value);
@@ -84,7 +85,10 @@ export async function renderGlossary(presetQuery = "") {
     paint();
     syncClear();
   });
-  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+  filterInput.addEventListener("input", () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => { paint(); syncClear(); }, 150);
+  });
 
   function current() {
     const q = glossNorm(filterInput.value.trim());

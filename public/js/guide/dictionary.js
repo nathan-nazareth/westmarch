@@ -11,9 +11,9 @@ export async function renderDictionary(presetQuery = "") {
   const data = await getJson("/api/guide/dictionary");
   if (!Array.isArray(data)) return errorPanel("The dictionary");
   const bookWords = data;
-
-  const all = () => [...bookWords, ...dictLocal()]
+  const cachedAll = [...bookWords, ...dictLocal()]
     .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+  const all = () => cachedAll;
 
   setTitle("Dictionary of Middle-earth");
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");
@@ -48,22 +48,26 @@ export async function renderDictionary(presetQuery = "") {
 
   function syncClear() { clearBtn.hidden = !filterInput.value.trim(); }
 
+  let debounceTimer;
   function paint() {
-    const q = dictNorm(filterInput.value.trim());
-    const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
-    countEl.textContent = q
-      ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
-      : `${entries.length} words in the book`;
-    let letter = null, html = "";
-    for (const d of entries) {
-      const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
-      if (L !== letter) { letter = L; html += `<h3 class="dict-letter">${L}</h3>`; }
-      const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
-      const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
-      const mine = d.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";
-      html += `<div class="dict-entry"><div class="dict-word">${esc(d.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(d.gloss)}</div></div>`;
-    }
-    listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      const q = dictNorm(filterInput.value.trim());
+      const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
+      countEl.textContent = q
+        ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
+        : `${entries.length} words in the book`;
+      let letter = null, html = "";
+      for (const d of entries) {
+        const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
+        if (L !== letter) { letter = L; html += `<h3 class="dict-letter">${L}</h3>`; }
+        const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
+        const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
+        const mine = d.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";
+        html += `<div class="dict-entry"><div class="dict-word">${esc(d.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(d.gloss)}</div></div>`;
+      }
+      listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
+    }, 150);
   }
   filterInput.addEventListener("input", () => { paint(); syncClear(); });
   clearBtn.addEventListener("click", () => {
