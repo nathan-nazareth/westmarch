@@ -1,5 +1,6 @@
 // ── Resolving a matchup, and the verdict it produces ──────────────────────
 import { $, REDUCED, esc, state, wait } from "./core.js";
+import { wireCopyLink } from "./picker.js";
 import { markTapeLeads, hideError, showError, updateFightButton } from "./tape.js";
 import { loadHistory, recordMatchup, refreshFooter } from "./history.js";
 
@@ -93,6 +94,7 @@ export function showVerdict(result) {
   }, 30));
 
   recordMatchup(result.winner.name, result.loser.name);
+  wireCopyLink();
   loadHistory();
   refreshFooter();
 
@@ -101,9 +103,15 @@ export function showVerdict(result) {
     $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
+export function clearCopyLink() {
+  const btn = $("copy-link");
+  if (btn) { btn.textContent = "Copy link"; btn.classList.remove("copied"); }
+}
+
 export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
+  clearCopyLink();
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
   hideError();
