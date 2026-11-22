@@ -34,7 +34,8 @@ import { pack as s24 } from "./session-24.js";
 import { pack as s25 } from "./session-25.js";
 import { pack as s26 } from "./session-26.js";
 import { pack as s27 } from "./session-27.js";
-export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27];
+import { pack as s28 } from "./session-28.js";
+export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28];
 
 const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>
   PACKS.flatMap((p) => pick(p) ?? []);
@@ -50,10 +51,24 @@ export const PACK_PLACES = list((p) => p.places);
 // list win outright and silently drop every place the earlier pack had
 // filed there — "Mordor" was claimed by two packs, and only the last
 // pack's list survived. Regions therefore merge as a union.
+//
+// A later pack may re-file a place from an earlier pack's region list:
+// the slug is removed from the old heading and added to the new one.
+// This allows a later session to correct a mis-filed place without
+// editing the earlier pack's file.
 export const PACK_PLACE_REGIONS: Record<string, string[]> = (() => {
   const out: Record<string, string[]> = {};
+  const filed: Record<string, string> = {}; // slug -> the heading that filed it
   for (const p of PACKS) {
     for (const [region, slugs] of Object.entries(p.placeRegions ?? {})) {
+      for (const s of slugs) {
+        const prev = filed[s];
+        if (prev !== undefined && prev !== region) {
+          // A later pack re-files this slug: drop it from the old heading.
+          out[prev] = out[prev].filter((x) => x !== s);
+        }
+        filed[s] = region;
+      }
       out[region] = [...new Set([...(out[region] ?? []), ...slugs])];
     }
   }
