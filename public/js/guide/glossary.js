@@ -107,6 +107,19 @@ function buildNormalizedCache(entries) {
     };
   });
 }
+||||||| c80437b
+  const all = [...entries, ...readerWords]
+    .sort((a, b) => glossNorm(a.name).localeCompare(glossNorm(b.name), "en", { sensitivity: "base" }));
+  const all = [...entries, ...readerWords];
+  // Pre-compute normalized search fields and sort once
+  for (const e of all) {
+    e._normName = glossNorm(e.name);
+    e._normSub = glossNorm(e.sub || "");
+    e._normGloss = glossNorm(e.gloss || "");
+    e._normAliases = glossNorm((e.aliases || []).join(" "));
+    e._firstLetter = (e._normName.replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
+  }
+  all.sort((a, b) => a._normName.localeCompare(b._normName, "en", { sensitivity: "base" }));
 
 export async function renderGlossary(presetQuery = "") {
   setTitle("Glossary of Middle-earth");
@@ -249,6 +262,20 @@ export async function renderGlossary(presetQuery = "") {
   filterInput.addEventListener("input", () => { paint(); syncClear(); });
   const debouncedPaint = debounce(paint, 120);
   filterInput.addEventListener("input", () => { debouncedPaint(); syncClear(); });
+||||||| c80437b
+  filterInput.addEventListener("input", () => { paint(); syncClear(); });
+  // Debounced input handler for better performance
+  let paintScheduled = false;
+  filterInput.addEventListener("input", () => {
+    if (!paintScheduled) {
+      paintScheduled = true;
+      requestAnimationFrame(() => {
+        paint();
+        syncClear();
+        paintScheduled = false;
+      });
+    }
+  });
 
   // Debounce input for performance
   let paintTimeout = 0;
@@ -303,6 +330,11 @@ export async function renderGlossary(presetQuery = "") {
       if (!kf(e)) return false;
       if (!q) return true;
       return e.normText.includes(q);
+||||||| c80437b
+      const hay = glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" "));
+      return hay.includes(q);
+      // Use pre-computed normalized fields for fast filtering
+      return e._normName.includes(q) || e._normSub.includes(q) || e._normGloss.includes(q) || e._normAliases.includes(q);
     });
 ||||||| c06022e
     return all.filter((e) => {
@@ -337,6 +369,9 @@ export async function renderGlossary(presetQuery = "") {
 ||||||| 8f85c97
     const letters = [...new Set(shown.map((e) => (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase()))].sort();
     const letters = [...new Set(shown.map((e) => e.normFirst).sort())];
+||||||| c80437b
+    const letters = [...new Set(shown.map((e) => (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase()))].sort();
+    const letters = [...new Set(shown.map((e) => e._firstLetter))].sort();
     lettersEl.innerHTML = letters.map((L) => `<a href="#gloss-${L}">${esc(L)}</a>`).join("");
 
     let letter = null, html = "";
@@ -351,6 +386,9 @@ export async function renderGlossary(presetQuery = "") {
 ||||||| 8f85c97
       const L = (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
       const L = e.normFirst;
+||||||| c80437b
+      const L = (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
+      const L = e._firstLetter;
       if (L !== letter) {
         letter = L;
         html += `<h3 class="gloss-letter" id="gloss-${esc(L)}">${esc(L)}</h3>`;

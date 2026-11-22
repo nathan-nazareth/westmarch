@@ -21,6 +21,8 @@ function getLevArrays(n) {
   return { prev: levPrev, cur: levCur };
 }
 
+||||||| c80437b
+// Optimized Levenshtein using single array and early exit
 function lev(a, b) {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
@@ -38,6 +40,14 @@ function lev(a, b) {
   let prev = new Int16Array(n + 1);
   let cur = new Int16Array(n + 1);
   for (let j = 0; j <= n; j++) prev[j] = j;
+||||||| c80437b
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  // Ensure a is the shorter string for less memory
+  if (m > n) return lev(b, a);
+  
+  let prev = new Array(n + 1);
+  for (let i = 0; i <= n; i++) prev[i] = i;
+  
   for (let i = 1; i <= m; i++) {
     cur[0] = i;
     const ai = a[i - 1];
@@ -48,6 +58,10 @@ function lev(a, b) {
     const cur = [i];
     cur[0] = i;
     const ai = a.charCodeAt(i - 1);
+||||||| c80437b
+    const cur = [i];
+    let cur_i = i;
+    let prev_diag = i - 1;
     for (let j = 1; j <= n; j++) {
       cur[j] = Math.min(
         prev[j] + 1,
@@ -60,6 +74,13 @@ function lev(a, b) {
       const down = prev[j] + 1;
       const left = cur[j - 1] + 1;
       cur[j] = diag < down ? (diag < left ? diag : left) : (down < left ? down : left);
+||||||| c80437b
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      const temp = prev[j];
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      cur_i = Math.min(temp + 1, cur_i + 1, prev_diag + cost);
+      prev_diag = temp;
+      prev[j] = cur_i;
     }
     // Swap arrays by reference
     for (let j = 0; j <= n; j++) prev[j] = cur[j];
@@ -69,6 +90,8 @@ function lev(a, b) {
 ||||||| 883dc17
     prev = cur;
     [prev, cur] = [cur, prev];
+||||||| c80437b
+    prev = cur;
   }
   return prev[n];
 }
@@ -102,6 +125,9 @@ function scoreTokens(tokens, qc, qcLen) {
   const hasWholeWord = tokens.some(t => t.split(/[^a-z0-9]+/).includes(qn));
   for (const tc of cleanedTokens) {
 ||||||| c80437b
+||||||| c80437b
+  
+  // Fast path: check for exact/prefix/substring matches first (no Levenshtein needed)
   for (const t of tokens) {
 ||||||| 8f85c97
   for (const t of tokens) {
@@ -127,8 +153,50 @@ function scoreTokens(tokens, qc, qcLen) {
     else if (qcLen >= 3) {
       const sim = 1 - lev(qc, tc) / Math.max(qcLen, tcLen);
       if (sim >= 0.55) s = Math.round(sim * 60);
+||||||| c80437b
+    let s = 0;
+    if (tc === qc) s = 100;
+    else if (tc.startsWith(qc)) s = 85;
+    else if (t.split(/[^a-z0-9]+/).includes(qn)) s = 80;
+    else if (tc.includes(qc)) s = 70;
+    else if (qc.length >= 3) {
+      const sim = 1 - lev(qc, tc) / Math.max(qc.length, tc.length);
+      if (sim >= 0.55) s = Math.round(sim * 60);
+    if (tc === qc) return 100;  // Early exit on exact match
+    if (tc.startsWith(qc)) { best = Math.max(best, 85); continue; }
+    if (tc.includes(qc)) { best = Math.max(best, 70); continue; }
+    // Check whole word match without regex for speed
+    let wordMatch = false;
+    let start = 0;
+    while (start < t.length) {
+      const end = t.indexOf(qc, start);
+      if (end === -1) break;
+      const before = end === 0 || !/[a-z0-9]/.test(t[end - 1]);
+      const after = end + qc.length === t.length || !/[a-z0-9]/.test(t[end + qc.length]);
+      if (before && after) { wordMatch = true; break; }
+      start = end + 1;
     }
-    if (s > best) best = s;
+    if (wordMatch) { best = Math.max(best, 80); continue; }
+  }
+  
+  // Only compute Levenshtein if we didn't find a strong match and query is long enough
+  if (best >= 70 || qc.length < 3) return best;
+  
+  for (const t of tokens) {
+    const tc = clean(t);
+    if (!tc) continue;
+    // Quick length-based filter before expensive Levenshtein
+    const maxLen = Math.max(qc.length, tc.length);
+    const minLen = Math.min(qc.length, tc.length);
+    // If length difference is too great, similarity can't reach 0.55
+    if (maxLen > 0 && minLen / maxLen < 0.55) continue;
+    
+    const dist = lev(qc, tc);
+    const sim = 1 - dist / maxLen;
+    if (sim >= 0.55) {
+      const s = Math.round(sim * 60);
+      if (s > best) best = s;
+    }
   }
   return best;
 }
