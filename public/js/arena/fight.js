@@ -94,6 +94,8 @@ export function showVerdict(result) {
   wireCopyLink();
 ||||||| f1929f6
   $("copy-btn").hidden = false;
+||||||| f1929f6
+  showCopyButton();
 
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
@@ -264,6 +266,13 @@ function wireCopyLink() {
   btn.addEventListener("click", () => copyDuelLink(btn));
 }
 
+||||||| f1929f6
+export function showCopyButton() {
+  const btn = $("copy-btn");
+  if (!btn) return;
+  btn.hidden = false;
+}
+
 export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
@@ -273,6 +282,9 @@ export function clearResult() {
   if (copyBtn) copyBtn.hidden = true;
 ||||||| f1929f6
   $("copy-btn").hidden = true;
+||||||| f1929f6
+  const cb = $("copy-btn");
+  if (cb) cb.hidden = true;
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
   const copyBtn = $("copy-btn");
