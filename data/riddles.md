@@ -2612,3 +2612,18 @@ For Beren's sake I gave my life, and Mandos' judgement could not bind,
 In Valinor reborn I walk, with Finarfin's house once more aligned.
 
 *Finrod Felagund*
+||||||| fe9b581
+
+
+### Riddle 225
+
+I came last of the Powers to the world's young bed,
+The Strong and the Sad, with a heavy heart led.
+I wrestled the Dark in the first great war,
+And held him fast while the heavens were tore.
+At the Gates of Angband I shut the door,
+And kept the world from the Maker's foe.
+But when the world grew old, I walked no more,
+And the Door of Night is my door for evermore.
+
+*Tulkas*
