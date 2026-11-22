@@ -208,6 +208,9 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
 ||||||| 8f85c97
   padding: 12px 14px;
   padding: var(--space-3) var(--space-4);
+||||||| 883dc17
+  padding: 12px 14px;
+  padding: 12px 38px 12px 14px;
   font: inherit;
   font-size: 1.05rem;
   color: var(--parchment);
@@ -346,6 +349,23 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
   background: #2a2118;
   box-shadow: inset 3px 0 0 var(--gold);
 ||||||| c80437b
+
+/* The clear-search affordance: a small × tucked inside the right end of the
+   fighter search box. A real button (not a CSS pseudo) so it is reachable
+   from keyboard and screen readers — type a name, hit Tab, hit Enter to clear
+   the side back to its hint. Hidden until there is text to clear. */
+.searchbox .clear-search {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
+  color: var(--quiet); cursor: pointer;
+  background: var(--panel); border: 1px solid var(--panel-edge);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.searchbox .clear-search:hover { color: var(--parchment); border-color: var(--gold); }
+.searchbox .clear-search:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 1px; }
+.searchbox .clear-search[hidden] { display: none; }
 
 .empty-hint {
   margin-top: 110px; text-align: center; color: #4d4436;

@@ -88,6 +88,23 @@ export function closeDrop(side) {
   $(`input-${side}`).setAttribute("aria-expanded", "false");
 }
 
+// The × tucked inside the search box: hidden until there is text to clear,
+// and a real button so it survives Tab and screen readers. One tap sends the
+// side back to its hint — the fastest way to start over on one side.
+function syncClear(side, input) {
+  const btn = $(`clear-${side}`);
+  if (!btn) return;
+  btn.hidden = !input.value.trim();
+}
+function clearSideViaButton(side) {
+  const input = $(`input-${side}`);
+  input.value = "";
+  closeDrop(side);
+  clearSide(side);
+  syncClear(side, input);
+  input.focus();
+}
+
 function renderOptions(side, list, opponent) {
   const drop = $(`drop-${side}`);
   opts[side] = list;
@@ -200,6 +217,7 @@ export function wireSearchBoxes() {
     input.addEventListener("input", () => {
     const debouncedSearch = debounce(() => {
       const q = input.value.trim();
+      syncClear(side, input);
       if (!q) { closeDrop(side); clearSide(side); return; }
       syncClear();
       const opponent = opponentOf(side);
@@ -241,11 +259,16 @@ export function wireSearchBoxes() {
         closeDrop(side);
         if (!opts[side].length && input.value) { input.value = ""; clearSide(side); }
         syncClear();
+||||||| 883dc17
+        if (!opts[side].length && input.value) { input.value = ""; clearSide(side); }
+        if (!opts[side].length && input.value) { input.value = ""; clearSide(side); syncClear(side, input); }
       }
     });
+    $(`clear-${side}`).addEventListener("click", () => clearSideViaButton(side));
     input.addEventListener("blur", () => {
       setTimeout(() => {
         closeDrop(side);
+        syncClear(side, input);
         // Tabbing away from a fully-typed name loads it (exact match only).
         const q = normalize(input.value.trim());
         if (q && (!state[side] || normalize(state[side].name) !== q)) {
