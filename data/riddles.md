@@ -9987,3 +9987,15 @@ My beard is long as years, my voice the thunder in the wood;
 I know the names of every tree, and I have stood where the mountain stood.
 
 *Treebeard*
+||||||| f1929f6
+
+### Riddle 155
+
+I forged the twin lamps in the days of old,
+And set them high to burn in the air.
+In secret I shaped a race of stone and gold,
+And asked forgiveness from the King with care.
+When the dark lord rose and the world was broke,
+My hammer was lifted, and my blades awoke.
+
+*Aulë*
