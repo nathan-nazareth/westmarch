@@ -31,7 +31,7 @@ export async function loadHistory() {
     const lb = store.nameToSlug.get(normalize(f.loser));
     const li = document.createElement("li");
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
-      li.innerHTML = `<button class="hist-row" type="button" title="Load this matchup"><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
+      li.innerHTML = `<button class="hist-row" type="button" aria-label="Load matchup: ${esc(f.winner)} vs ${esc(f.loser)}"><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
       li.querySelector("button").addEventListener("click", () => {
         hooks.loadMatchup?.(wa, lb);
       });

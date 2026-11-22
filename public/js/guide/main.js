@@ -176,6 +176,13 @@ input.addEventListener("keydown", (e) => {
 });
 input.addEventListener("blur", () => setTimeout(() => closeDrop(), 150));
 
+// Initialize ARIA attributes for accessible autocomplete
+const drop = document.getElementById("search-drop");
+drop.setAttribute("aria-hidden", "true");
+input.setAttribute("aria-autocomplete", "list");
+input.setAttribute("aria-controls", "search-drop");
+drop.setAttribute("role", "listbox");
+
 // "/" focuses the search from anywhere.
 document.addEventListener("keydown", (e) => {
   if (e.key !== "/" || e.defaultPrevented) return;

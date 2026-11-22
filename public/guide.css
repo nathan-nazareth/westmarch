@@ -336,7 +336,7 @@ body {
 .place-page .meta { color: var(--ink-soft); font-style: italic; margin: 0 0 14px; }
 
 .guide-footer { margin-top: 44px; border-top: 1px solid var(--paper-edge); padding-top: 14px; }
-.disclaimer { font-size: .72rem; color: var(--ink-faint); line-height: 1.55; text-align: center; margin: 0; }
+.disclaimer { font-size: .72rem; color: #7a6e58; line-height: 1.55; text-align: center; margin: 0; }
 
 /* ── Place notables (appended) ── */
 .notables { margin: 26px 0 6px; }
