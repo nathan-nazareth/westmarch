@@ -9580,3 +9580,17 @@ The White Tree bloomed again, and the city's heart was healed,
 And my bride came from the golden wood, the undying choice revealed.
 
 *Aragorn*
+||||||| f1929f6
+
+### Riddle 155
+
+A grandson of the Noldor's greatest art,
+I ruled the realm where mithril beat in heart.
+Three rings of gold and crystal I wrought,
+To heal the world, and not for naught.
+But the Giver came in fair disguise,
+And taught my craft to my own demise.
+A hammer's stroke, a cry of red —
+My people's rings are with the dead.
+
+*Celebrimbor*
