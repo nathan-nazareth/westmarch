@@ -150,7 +150,7 @@ const BASE_ALIASES: Record<string, string> = {
   "tar-miriel": "míriel,tar-miriel,ar-zimraphel,daughter of tar-palantir,fourth queen of númenor",
   "erendis": "erendis of númenor,lady of the westlands,wife of tar-aldarion",
   "lothiriel": "lothíriel of dol amroth,daughter of imrahil,queen of rohan",
-  "finduilas-of-dol-amroth": "finduilas of dol amroth,denethor's wife,mother of boromir and faramir",
+  "finduilas-of-dol-amroth": "finduilas of dol amroth,denethor's wife,mother of boromir and faramir,Finduilas",
   "will-whitfoot": "will whitfoot,mayor of michel delving,old will",
   "ted-sandyman": "ted sandyman,miller's son,the miller",
 
