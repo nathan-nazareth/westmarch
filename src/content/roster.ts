@@ -295,7 +295,7 @@ const DRAGONS: Row[] = [
 
 // â”€â”€ Beasts & birds â”€â”€
 const BEASTS: Row[] = [
-  ["Shelob", "Her Ladyship,Last Child of Ungoliant", "Spider", "Cirith Ungol", 90, 40, 88, 70, 90, 7000, "Great spider above Mordor; unsheathed by the Phial and by Sting."],
+  ["Shelob", "Her Ladyship,Last Child of Ungoliant", "Spider", "Cirith Ungol", 90, 40, 88, 70, 90, 7000, "Great spider above Mordor; unsheathed by the Phial and by Sting. Last child of Ungoliant, who at Lammoth overpowered Morgoth himself before the Balrogs drove her off."],
   ["Watcher in the Water", "the Kraken of Moria", "Creature", "Moria", 88, 20, 85, 60, 82, 6000, "Pale tentacles in a black lake; took Óin and shut the doors of Durin."],
   ["Carcharoth", "the Red Maw", "Wolf", "Angband", 97, 35, 92, 97, 87, 300, "Greatest of wolves; the Silmaril burned him from within."],
   ["Draugluin", "", "Wolf", "Angband", 85, 35, 82, 84, 78, 500, "First and lord of the werewolves; fell to Huan."],
