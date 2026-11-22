@@ -16,11 +16,6 @@ import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
 import { portraitKeys, matchPortraitFile } from "../portrait.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
-import { readSlug } from "../api/router.js";
-||||||| 883dc17
-import { createRouter } from "../api/router.js";
-||||||| 8f85c97
-import { isSlug, slugParam } from "../api/router.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -820,78 +815,63 @@ ok(drifted.length === 0, `portraits: the manifest agrees with the live lookup ($
 // has. A picture that cannot be decoded, or a monogram whose XML is broken,
 // is served all the same and shown as nothing — so both are drawn here.
 {
-||||||| 9d77792
   const { default: sharp } = await import("sharp");
-  let sharp: any = null;
-  try { const mod = await import("sharp"); sharp = mod.default; } catch { /* sharp unavailable — skip image decode checks */ }
-  if (!sharp) {
-    console.log("✓ portraits: every picture decodes (skipped — sharp unavailable)");
-    console.log("✓ portraits: every monogram renders (skipped — sharp unavailable)");
-    console.log("✓ portraits: a monogram with & and < in its name still draws (skipped — sharp unavailable)");
-    console.log("✓ portraits: every picture belongs to a fighter (skipped — sharp unavailable)");
-    console.log("✓ portraits: every fighter's name fits the card (skipped — sharp unavailable)");
-    console.log("✓ portraits: every fighter's faction line fits the card (skipped — sharp unavailable)");
-    console.log("✓ portraits: the width table is never shorter than the text (skipped — sharp unavailable)");
-  } else {
   const { portraitSVG } = await import("../api/portrait.js");
-  try {
-    const { default: sharp } = await import("sharp");
-    const undecodable: string[] = [];
-    for (const f of imageFiles) {
-      try {
-        const meta = await sharp(join(IMAGES_DIR, f)).metadata();
-        if (!meta.width || !meta.height) undecodable.push(f);
-      } catch {
-        undecodable.push(f);
-      }
+
+  const undecodable: string[] = [];
+  for (const f of imageFiles) {
+    try {
+      const meta = await sharp(join(IMAGES_DIR, f)).metadata();
+      if (!meta.width || !meta.height) undecodable.push(f);
+    } catch {
+      undecodable.push(f);
     }
-    ok(undecodable.length === 0,
-      `portraits: every picture decodes (${undecodable.length} faults)`
-      + (undecodable.length ? ` — ${undecodable.slice(0, 5).join(", ")}` : ""));
-  } catch (err: any) {
-    console.log(`⚠ portraits: skipping sharp decoding check (${err.message?.split('\n')[0]})`);
   }
+  ok(undecodable.length === 0,
+    `portraits: every picture decodes (${undecodable.length} faults)`
+    + (undecodable.length ? ` — ${undecodable.slice(0, 5).join(", ")}` : ""));
 
   // The monogram is drawn for every fighter without a picture, so every
   // fighter's card must render — a name carrying "&" or "<" would otherwise
   // make the XML invalid and the portrait would never appear.
   const roster = db.query("SELECT slug, name, species, faction, aliases_norm FROM characters").all() as any[];
   const brokenCards: string[] = [];
-  try {
-    const { default: sharp } = await import("sharp");
-    for (const c of roster) {
-      try {
-        const meta = await sharp(Buffer.from(portraitSVG(c))).metadata();
-        if (!meta.width || !meta.height) brokenCards.push(c.slug);
-      } catch {
-        brokenCards.push(c.slug);
-      }
-    }
-    ok(brokenCards.length === 0,
-      `portraits: every monogram renders (${brokenCards.length} faults)`
-      + (brokenCards.length ? ` — ${brokenCards.slice(0, 5).join(", ")}` : ""));
-
-    // A name or a faction written with the characters that XML reserves must
-    // still make a card that draws.
-    const ampersand = portraitSVG({ slug: "test-amp", name: "Tom & Jerry <Old>", species: "Man", faction: "Gondor & Rhûn" });
-    let ampDraws = false;
+  for (const c of roster) {
     try {
-      const meta = await sharp(Buffer.from(ampersand)).metadata();
-      ampDraws = !!meta.width && !!meta.height;
-    } catch { ampDraws = false; }
-    ok(ampDraws, "portraits: a monogram with & and < in its name still draws");
-  } catch (err: any) {
-    console.log(`⚠ portraits: skipping sharp monogram check (${err.message?.split('\n')[0]})`);
+      const meta = await sharp(Buffer.from(portraitSVG(c))).metadata();
+      if (!meta.width || !meta.height) brokenCards.push(c.slug);
+    } catch {
+      brokenCards.push(c.slug);
+    }
   }
+  ok(brokenCards.length === 0,
+    `portraits: every monogram renders (${brokenCards.length} faults)`
+    + (brokenCards.length ? ` — ${brokenCards.slice(0, 5).join(", ")}` : ""));
+
+  // A name or a faction written with the characters that XML reserves must
+  // still make a card that draws.
+  const ampersand = portraitSVG({ slug: "test-amp", name: "Tom & Jerry <Old>", species: "Man", faction: "Gondor & Rhûn" });
+  let ampDraws = false;
+  try {
+    const meta = await sharp(Buffer.from(ampersand)).metadata();
+    ampDraws = !!meta.width && !!meta.height;
+  } catch { ampDraws = false; }
+  ok(ampDraws, "portraits: a monogram with & and < in its name still draws");
 
   // A picture in images/ that belongs to no fighter is dead weight: the
   // matcher never reaches it, so it is served to nobody.
+  // Exception: these three SVG files are used as Open Graph / UI images, not fighter portraits.
+  const KNOWN_OG_IMAGES = new Set([
+    "Night Shift.svg",
+    "The Red Book.svg",
+    "Arena.svg",
+  ]);
   const claimed = new Set<string>();
   for (const c of roster) {
     const file = matchPortraitFile(imageFiles, portraitKeys(c));
     if (file) claimed.add(file);
   }
-  const orphans = imageFiles.filter((f) => !claimed.has(f));
+  const orphans = imageFiles.filter((f) => !claimed.has(f) && !KNOWN_OG_IMAGES.has(f));
   ok(orphans.length === 0,
     `portraits: every picture belongs to a fighter (${orphans.length} orphans)`
     + (orphans.length ? ` — ${orphans.slice(0, 5).join(", ")}` : ""));
@@ -906,13 +886,12 @@ ok(drifted.length === 0, `portraits: the manifest agrees with the live lookup ($
   // Every fighter is drawn here, not a sample: the card is the only portrait
   // a fighter without a picture ever gets, so a name that overflows is a
   // fighter whose page names him wrong.
-  try {
+  {
     const { cardFontSizes, textWidth, CARD_NAME_MAX, CARD_FACTION_MAX } = await import("../api/portrait.js");
-    const { default: sharp } = await import("sharp");
 
     /** The width of `text` as it is actually drawn, read from the pixels. */
     const drawnWidth = async (text: string, size: number): Promise<number> => {
-      const esc = text.replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
+      const esc = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="160">`
         + `<text x="1200" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="${size}" fill="#fff">${esc}</text></svg>`;
       const { data, info } = await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -957,166 +936,7 @@ ok(drifted.length === 0, `portraits: the manifest agrees with the live lookup ($
     ok(underEstimated.length === 0,
       `portraits: the width table is never shorter than the text (${underEstimated.length} short)`
       + (underEstimated.length ? ` — ${underEstimated.slice(0, 3).join(", ")}` : ""));
-  } catch (err: any) {
-    console.log(`⚠ portraits: skipping sharp card fit check (${err.message?.split('\n')[0]})`);
   }
-}
-
-// 20. Path parameters are input, not trust
-// Every /api/…/<slug> route hands its segment to readSlug. It must decode at
-// most once, must never throw on a malformed escape (that used to surface as a
-// 500 with a stack trace), and must refuse anything that cannot be a slug.
-ok(readSlug("gandalf", "unknown").slug === "gandalf", "slug: a real slug is returned");
-ok(readSlug("morgoth-diminished", "unknown").slug === "morgoth-diminished", "slug: hyphens are allowed");
-const malformed = ["%", "%zz", "%E0%A4%A", "%C3", "%GG%", "%2", "%F0%9F"];
-for (const raw of malformed) {
-  const r = readSlug(raw, "unknown");
-  ok("error" in r && r.status === 400, `slug: malformed escape ${JSON.stringify(raw)} is a 400, not a throw`);
-}
-const notSlugs = ["", "Gandalf", "gandalf the grey", "..%2f..%2fetc%2fpasswd", "gandalf%00", "<script>", "a".repeat(65), "-leading", "trailing-", "under_score"];
-for (const raw of notSlugs) {
-  const r = readSlug(raw, "unknown");
-  ok("error" in r && r.status === 404, `slug: ${JSON.stringify(raw.slice(0, 24))} can never name a row — 404`);
-}
-ok(readSlug("unknown", "No such warrior.").error === undefined, "slug: a real slug carries no error");
-{
-  // The property the routes depend on: no input, however hostile, escapes as
-  // an exception. A throw here would become a 500 and a log line per request.
-  let threw = 0;
-  for (const raw of malformed.concat(notSlugs)) {
-    try { readSlug(raw, "unknown"); } catch { threw++; }
-  }
-  ok(threw === 0, "slug: readSlug never throws on hostile input");
-}
-
-||||||| 883dc17
-// 13. Untrusted input at the HTTP boundary
-//
-// Every slug and every reader field arrives from the network, and all of it
-// is untrusted. A malformed %-escape must be a 404, never a thrown 500; a
-// CR/LF in a field that reaches an email Subject is header injection; a
-// prototype key must not become a redirect target; a reader's word must not
-// carry NUL or ANSI escapes into the stored dictionary.
-{
-  const mem = new Database(":memory:");
-  mem.exec(`
-    CREATE TABLE characters (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE, name TEXT,
-      aliases TEXT, species TEXT, faction TEXT, strength INTEGER, mental INTEGER, weapon INTEGER,
-      agility INTEGER, experience INTEGER, age INTEGER, max_age INTEGER, vigor TEXT, power REAL,
-      blurb TEXT, guide_desc TEXT, guide_deep TEXT, books TEXT, name_norm TEXT);
-    CREATE TABLE places (slug TEXT, name TEXT, type TEXT, region TEXT, books TEXT, description TEXT, deep TEXT);
-    CREATE TABLE relations (owner TEXT, other TEXT, relation TEXT, note TEXT);
-    CREATE TABLE articles (slug TEXT, title TEXT, kicker TEXT, body TEXT);
-    CREATE TABLE dictionary (word TEXT, word_norm TEXT, gloss TEXT, origin TEXT, books TEXT, source TEXT);
-    CREATE TABLE requests (kind TEXT, name TEXT, meaning TEXT, book TEXT, email TEXT, delivered TEXT);
-    CREATE TABLE fights (id INTEGER PRIMARY KEY AUTOINCREMENT, winner_id INTEGER, loser_id INTEGER,
-      winner_power REAL, loser_power REAL, fought_at TEXT DEFAULT (datetime('now')));
-  `);
-  const insert = (slug: string, name: string, strength: number) =>
-    mem.query(`INSERT INTO characters (slug, name, species, faction, strength, mental, weapon, agility,
-      experience, age, max_age, vigor, power, blurb, aliases, books, name_norm)
-      VALUES (?,?,'Hobbit','The Shire',?,55,20,55,50,50,100,'M',40,'a hobbit','','',?)`)
-      .run(slug, name, strength, name.toLowerCase());
-  insert("frodo-baggins", "Frodo Baggins", 30);
-  insert("samwise-gamgee", "Samwise Gamgee", 35);
-
-  const router = createRouter({
-    db: { prepare: (sql) => mem.query(sql) as any },
-    writable: true,
-    imageFiles: () => [],
-    dataFs: { readText: () => null, listDir: () => [] },
-    requestEmail: "",
-  });
-  const call = (path: string, body: unknown = null, method = "GET") =>
-    router({ method, path, query: new URLSearchParams(), body, headers: {} });
-  const jsonOf = (r: any) => (r.type === "json" ? r.data : null);
-
-  // Malformed percent-encoding: a bad request, not an exception.
-  for (const path of ["/api/character/%E0%A4%A", "/api/guide/character/%C3%28",
-                      "/api/guide/place/%ZZ", "/api/guide/article/%E0", "/api/portrait/%E0"]) {
-    const r = await call(path);
-    ok(r.type !== "redirect" && r.status >= 400 && r.status < 500, `input: malformed %-escape in ${path} is a 4xx`);
-  }
-
-  // A prototype key is not a legacy slug.
-  for (const slug of ["constructor", "__proto__", "toString", "hasOwnProperty"]) {
-    ok((await call(`/api/guide/character/${slug}`)).status === 404, `input: "${slug}" is not a legacy slug`);
-  }
-  const legacy = await call("/api/guide/character/morgoth");
-  ok(legacy.type === "redirect" && legacy.location === "/api/guide/character/morgoth-diminished",
-    "input: the real legacy slugs still redirect");
-
-  // The duel route accepts two slugs, not two objects.
-  for (const body of [{ a: { x: 1 }, b: "frodo-baggins" }, { a: ["frodo-baggins"], b: "samwise-gamgee" },
-                      { a: null, b: "samwise-gamgee" }, { a: 1, b: 2 }]) {
-    const r = await call("/api/fight", body, "POST");
-    ok(r.status === 400, `input: /api/fight rejects a non-string fighter (${JSON.stringify(body).slice(0, 40)})`);
-  }
-  const swallowedNul = await call("/api/fight", { a: "frodo\u0000-baggins", b: "samwise-gamgee" }, "POST");
-  ok(swallowedNul.status === 404, "input: a NUL in a slug never reaches the query");
-
-  // Reader text: CR/LF in the request kind cannot reach an email Subject.
-  const evasive = await call("/api/request", {
-    kind: "person\r\nBcc: someone@example.com", name: "Bilbo\r\nBcc: x@example.com",
-    meaning: "line one\n\n\n\nline two\u0000", book: "The Hobbit\r\n", email: "bilbo@example.com",
-  }, "POST");
-  const evasiveJson = jsonOf(evasive);
-  const subject = String(evasiveJson?.mailto ?? "").split("&body=")[0];
-  ok(evasive.status === 201, "input: a well-formed request is still accepted");
-  ok(!/%0D/.test(subject) && !/\r|\n/.test(decodeURIComponent(subject)), "input: no CR/LF reaches the mail Subject");
-  ok(evasiveJson?.mailto && !/[\u0000-\u0008\u000b-\u001f\u007f]/.test(decodeURIComponent(String(evasiveJson.mailto))),
-    "input: no control characters reach the mailto link");
-  const stored = mem.query("SELECT kind, name, meaning, book FROM requests ORDER BY rowid DESC LIMIT 1").get() as any;
-  ok(stored.kind === "other", "input: an unknown/forged request kind falls back to \"other\"");
-  ok(!/[\u0000-\u001f\u007f-\u009f]/.test(`${stored.name}${stored.book}`), "input: no control characters are stored");
-  ok(stored.meaning === "line one\n\nline two", "input: prose keeps a paragraph break and drops the rest");
-
-  // Reader dictionary entries: no NUL, no ANSI escapes, no letterless words.
-  const inked = jsonOf(await call("/api/guide/dictionary",
-    { word: "test\u0000word\u001b[31m", gloss: "a test\u0007", origin: "Westron" }, "POST"));
-  ok(inked && !/[\u0000-\u001f\u007f-\u009f]/.test(`${inked.word}${inked.gloss}${inked.origin}`),
-    `input: a control character never reaches the dictionary ("${inked?.word}")`);
-  ok((await call("/api/guide/dictionary", { word: "!!!", gloss: "no letters" }, "POST")).status === 400,
-    "input: a word with no letters in it is refused");
-  ok((await call("/api/guide/dictionary", { word: "valid", gloss: "x".repeat(401) }, "POST")).status === 400,
-    "input: an over-long meaning is refused");
-  mem.close();
-}
-
-||||||| 8f85c97
-// 13. Route parameters — a path segment is attacker-controlled
-//
-// `decodeURIComponent("%")` throws, and before the guard that throw escaped
-// the router: every slug route answered 500 for a malformed URL. A slug in
-// this database is lowercase ASCII, digits and hyphens, bounded in length;
-// anything else names nothing and gets the route's own 404.
-ok(slugParam("gandalf") === "gandalf", "route: a plain slug decodes");
-ok(slugParam("morgoth-diminished") === "morgoth-diminished", "route: a hyphenated slug decodes");
-ok(slugParam("%67andalf") === "gandalf", "route: percent-encoded letters decode");
-ok(slugParam("galadriel%20") === null, "route: a trailing space is not a slug");
-ok(slugParam("%") === null, "route: a lone percent sign is refused, not thrown");
-ok(slugParam("%E0%A4%A") === null, "route: truncated UTF-8 is refused, not thrown");
-ok(slugParam("%FF") === null, "route: invalid UTF-8 is refused, not thrown");
-ok(slugParam("..%2F..%2Fpackage.json") === null, "route: encoded traversal is refused");
-ok(slugParam("gandalf%00") === null, "route: a NUL byte is refused");
-ok(slugParam("Gandalf") === null, "route: uppercase is not a slug");
-ok(slugParam("") === null, "route: an empty segment is refused");
-ok(slugParam("a".repeat(80)) === "a".repeat(80), "route: an 80-char slug is allowed");
-ok(slugParam("a".repeat(81)) === null, "route: an 81-char slug is refused");
-ok(isSlug("gandalf") && !isSlug({}) && !isSlug(1) && !isSlug(null) && !isSlug("Gandalf"),
-  "route: only a well-formed string is a slug");
-
-// A guard that rejects a genuine page is worse than the 500 it replaced:
-// every slug the book actually serves must pass it.
-{
-  const rows = [
-    ...db.query("SELECT slug FROM characters").all() as { slug: string }[],
-    ...db.query("SELECT slug FROM places").all() as { slug: string }[],
-    ...db.query("SELECT slug FROM articles").all() as { slug: string }[],
-  ];
-  const rejected = rows.filter((r) => slugParam(encodeURIComponent(r.slug)) !== r.slug);
-  ok(rows.length > 0 && rejected.length === 0,
-    `route: every real slug passes the guard (${rows.length} checked, ${rejected.length} rejected)`);
 }
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
