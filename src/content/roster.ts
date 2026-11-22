@@ -51,7 +51,7 @@ const VALAR: Row[] = [
 
 // â”€â”€ Maiar, wizards & balrogs â”€â”€
 const MAIAR: Row[] = [
-  ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 88, 84, 98, 90, 99, 40000, "Herald of Manwë; mightiest in arms in all of Arda."],
+  ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 88, 84, 98, 90, 99, 40000, "Herald of Manwë; mightiest in arms in all of Arda. At the end of the First Age he took the surrender of Sauron at the gates of Thangorodrim — but his power was not enough to pardon one of his own order, so Sauron fled in shame into Middle-earth instead of returning to Aman."],
   ["Sauron", "Necromancer,Annatar,Lord of Gifts,Dark Lord", "Maia", "Mordor", 83, 100, 92, 80, 100, 40000, "The second Dark Lord; forger of the One Ring."],
   ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White,white rider,stormcrow", "Maia", "the Fellowship", 73, 98, 93, 87, 98, 40000, "Wizard with a secret fire; fell fighting the Balrog — and returned. In Goblin-town his flashing blade Glamdring stabbed the Great Goblin fatally."],
   ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey", "Maia", "the Fellowship", 73, 97, 93, 87, 97, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide. Broke the Bridge of Khazad-dûm and threw Durin's Bane down on Zirakzigil, and died of the winning."],
