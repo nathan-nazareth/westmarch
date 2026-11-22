@@ -2599,3 +2599,16 @@ My works endure in silence now, while the West is rent with woe,
 And the Three I forged in secret still guard the Elves below.
 
 *Celebrimbor*
+
+### Riddle 225
+
+Eldest of Finarfin's fair house, by the Sea's pale strand I woke,
+To Nargothrond's deep-delved halls from Hithlum's frost my folk I spoke.
+First of the Quendi mortal Men to meet, their tongues I learned to know,
+And swore an oath to Barahir's heir that none could break or overthrow.
+In Sauron's tower on the Isle of Wolves I sang a song of power old,
+But the Dark Lord's might prevailed at last, and my bright spirit he controlled.
+For Beren's sake I gave my life, and Mandos' judgement could not bind,
+In Valinor reborn I walk, with Finarfin's house once more aligned.
+
+*Finrod Felagund*
