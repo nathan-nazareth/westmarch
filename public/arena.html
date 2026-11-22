@@ -67,8 +67,8 @@
         <!-- Fighter A -->
         <div class="fighter" id="side-a">
           <div class="searchbox">
-            <input id="input-a" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="First fighter" aria-describedby="drop-a" />
-            <div class="dropdown" id="drop-a" role="listbox" aria-label="Matches"></div>
+            <input id="input-a" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="First fighter" aria-describedby="drop-a" role="combobox" aria-autocomplete="list" aria-controls="drop-a" aria-expanded="false" />
+            <div class="dropdown" id="drop-a" role="listbox" aria-label="Matches" aria-hidden="true"></div>
           </div>
           <article class="card" id="card-a" hidden>
             <div class="portrait-wrap">
@@ -89,9 +89,9 @@
           <p class="tape-label" id="tape-label" hidden>the tale of the tape</p>
           <div class="tape" id="tape" hidden aria-hidden="true"></div>
 
-          <button id="fight-btn" class="fight-btn" disabled>Resolve the duel</button>
+          <button id="fight-btn" class="fight-btn" disabled type="button">Resolve the duel</button>
           <div class="tools">
-            <button id="random-btn" class="ghost-btn" type="button">Random duel</button>
+            <button id="random-btn" class="ghost-btn" type="button" aria-label="Start a random duel">Random duel</button>
           </div>
 
           <p class="famous">famous duels:
@@ -105,7 +105,7 @@
           <p class="arena-error" id="arena-error" role="status" hidden></p>
 
           <div class="verdict" id="verdict" hidden aria-live="polite">
-            <h2 id="verdict-title"></h2>
+            <h2 id="verdict-title" aria-hidden="true"></h2>
             <div class="verdict-bar" id="verdict-bar">
               <span class="vfill winner" id="vfill-w"></span>
               <span class="vfill loser" id="vfill-l"></span>
@@ -120,8 +120,8 @@
           </div>
 
           <div class="buttons" id="again-buttons" hidden>
-            <button id="copy-btn" class="ghost-btn" type="button" title="Copy link to this duel">Copy link</button>
-            <button id="new-btn" class="ghost-btn" type="button">New duel</button>
+            <button id="copy-btn" class="ghost-btn" type="button" aria-label="Copy link to this duel">Copy link</button>
+            <button id="new-btn" class="ghost-btn" type="button" aria-label="Start a new duel">New duel</button>
           </div>
           <div id="copy-toast" class="copy-toast" hidden>Link copied</div>
         </div>
@@ -129,8 +129,8 @@
         <!-- Fighter B -->
         <div class="fighter" id="side-b">
           <div class="searchbox">
-            <input id="input-b" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="Second fighter" aria-describedby="drop-b" />
-            <div class="dropdown" id="drop-b" role="listbox" aria-label="Matches"></div>
+            <input id="input-b" type="text" placeholder="Search a warrior…" autocomplete="off" spellcheck="false" aria-label="Second fighter" aria-describedby="drop-b" role="combobox" aria-autocomplete="list" aria-controls="drop-b" aria-expanded="false" />
+            <div class="dropdown" id="drop-b" role="listbox" aria-label="Matches" aria-hidden="true"></div>
           </div>
           <article class="card" id="card-b" hidden>
             <div class="portrait-wrap">

@@ -98,7 +98,13 @@ function pickOpt(el) {
   if (!el) return;
   el.dispatchEvent(new MouseEvent("mousedown", { cancelable: true }));
 }
-function closeDrop() { drop.innerHTML = ""; highlight = -1; }
+function closeDrop() { drop.innerHTML = ""; drop.setAttribute("aria-hidden", "true"); highlight = -1; }
+
+// Initialize ARIA attributes for accessible autocomplete
+drop.setAttribute("aria-hidden", "true");
+drop.setAttribute("role", "listbox");
+input.setAttribute("aria-autocomplete", "list");
+input.setAttribute("aria-controls", "search-drop");
 
 input.addEventListener("input", () => {
   const q = input.value.trim();
@@ -110,6 +116,7 @@ input.addEventListener("input", () => {
     const res = await getJson(`/api/guide/search?q=${encodeURIComponent(q)}`);
     if (token !== t || !Array.isArray(res)) return;
     closeDrop();
+    drop.setAttribute("aria-hidden", "false");
     if (!res.length) {
       const div = document.createElement("div");
       div.className = "opt none";
@@ -119,6 +126,8 @@ input.addEventListener("input", () => {
     for (const r of res) {
       const div = document.createElement("div");
       div.className = "opt";
+      div.setAttribute("role", "option");
+      div.setAttribute("tabindex", "-1");
       const kindLabel = ({ character: "person", place: "place", article: "article", dictionary: "word" })[r.kind] || "page";
       div.innerHTML = `<span>${esc(r.name)} <span class="sub">${esc(r.sub || "")}</span></span><span class="kind">${kindLabel}</span>`;
       div.addEventListener("mousedown", (e) => {

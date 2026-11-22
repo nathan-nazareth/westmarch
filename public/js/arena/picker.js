@@ -76,6 +76,7 @@ export function clearSide(side) {
 
 export function closeDrop(side) {
   $(`drop-${side}`).innerHTML = "";
+  $(`drop-${side}`).setAttribute("aria-hidden", "true");
   opts[side] = [];
   activeIdx[side] = -1;
   $(`input-${side}`).removeAttribute("aria-activedescendant");
@@ -87,6 +88,7 @@ function renderOptions(side, list, opponent) {
   opts[side] = list;
   activeIdx[side] = list.length ? 0 : -1;
   drop.innerHTML = "";
+  drop.setAttribute("aria-hidden", "false");
   if (!list.length) {
     const none = document.createElement("div");
     none.className = "opt none";
@@ -103,6 +105,7 @@ function renderOptions(side, list, opponent) {
     div.className = "opt" + (i === 0 ? " active" : "");
     div.id = `opt-${side}-${i}`;
     div.setAttribute("role", "option");
+    div.setAttribute("tabindex", "-1");
     div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
     div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
     div.addEventListener("mouseenter", () => setActive(side, i));
@@ -130,6 +133,11 @@ export function wireSearchBoxes() {
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
+
+    // Initialize ARIA attributes for accessible autocomplete
+    drop.setAttribute("aria-hidden", "true");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-controls", `drop-${side}`);
 
     input.addEventListener("input", () => {
       const q = input.value.trim();
