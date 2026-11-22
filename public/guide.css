@@ -1124,6 +1124,70 @@ body {
 ||||||| 883dc17
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
 .dict-page #dict-count { margin: var(--space-2) var(--space-1) var(--space-3); font-size: .85rem; }
+||||||| c06022e
+
+/* ── Glossary search box (uses .searchbox + .clear-search like the arena) ──
+   The glossary page uses the same markup pattern as the arena's search boxes,
+   but only guide.css is loaded — so we must replicate the essential styles
+   here using the guide's palette. */
+.gloss-page .searchbox { position: relative; max-width: 72ch; }
+.gloss-page .searchbox input {
+  width: 100%;
+  padding: 11px 40px 11px 16px; /* right padding makes room for the clear btn */
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: rgba(255,252,242,.7);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius-hair);
+  outline: none;
+}
+.gloss-page .searchbox input:focus {
+  outline: none;
+  border-color: var(--rubric-soft);
+  background: #fffcf2;
+}
+.gloss-page .searchbox input::placeholder {
+  color: var(--ink-faint);
+}
+
+/* The clear-search affordance: a small × tucked inside the right end of the
+   filter. It is a real button (not a CSS pseudo) so it is reachable from
+   keyboard and screen readers — type a word, hit Tab, hit Enter to clear. */
+.gloss-page .clear-search {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: .85rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  background: rgba(255,252,242,.6);
+  border: 1px solid var(--paper-edge);
+  display: none; /* hidden by default, shown via .has-text on .searchbox */
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.gloss-page .clear-search:hover {
+  color: var(--rubric);
+  border-color: var(--rubric-soft);
+}
+.gloss-page .clear-search:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 1px;
+}
+.gloss-page .searchbox.has-text .clear-search {
+  display: inline-flex; /* shown via JS toggle on .searchbox */
+}
+.gloss-page .clear-search[hidden] { display: none; }
+
 .dict-letter {
   color: var(--rubric); font-size: .85rem; letter-spacing: .2em; font-weight: 700;
   border-bottom: 1px solid var(--paper-edge); padding-bottom: var(--space-1); margin: 26px 0 var(--space-1);
