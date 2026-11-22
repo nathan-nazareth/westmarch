@@ -80,7 +80,7 @@ const ELF_FIRST: Row[] = [
   ["Curufin", "", "Elf", "Noldor", 78, 88, 90, 78, 80, 3400, "Most like his father Fëanor in skill and cunning."],
   ["Amrod", "", "Elf", "Noldor", 80, 78, 88, 84, 84, 3300, "Elder twin of Amras; youngest of Fëanor's sons."],
   ["Amras", "", "Elf", "Noldor", 80, 78, 88, 84, 84, 3300, "Twin of Amrod; the last of the seven to fall."],
-  ["Fingon", "the Valiant", "Elf", "Noldor", 87, 88, 97, 89, 89, 3300, "Rescued Maedhros from Thangorodrim; fell at the Nirnaeth."],
+  ["Fingon", "the Valiant", "Elf", "Noldor", 87, 88, 97, 89, 89, 3300, "Rescued Maedhros from Thangorodrim; fell at the Nirnaeth, ringed in fire, when Gothmog's axe came through the flames."],
   ["Turgon", "", "Elf", "Gondolin", 76, 92, 86, 78, 84, 3400, "King of the hidden city of Gondolin."],
   ["Aredhel", "Ar-Feiniel,the White Lady of the Noldor", "Elf", "Noldor", 78, 80, 84, 90, 84, 1800, "Wild and wilful; strayed into Eöl's dark woods."],
   ["Idril", "Celebrindal", "Elf", "Gondolin", 79, 100, 85, 99, 90, 300, "Wed the mortal Tuor; dug Gondolin's secret way out."],
