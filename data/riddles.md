@@ -1691,3 +1691,16 @@ At the mere of mirrored stars I fell, an arrow out of the dark —
 My tomb still stands within the hall where the last words left their mark.
 
 *Balin*
+
+### Riddle 155
+
+Sister to the Marshal of the Mark, and kin to the throne,
+I rode in the dawn as Dernhelm, and no man's name I'd own.
+The white horse went down with a black dart in the side,
+And the Lord of the Nazgûl rose up where the king had died.
+"No living man am I," I said to his face,
+And my blade found the crown, and the mantle was space.
+My sword it was shattered, my arm it was broke —
+Yet a barrow-blade from the North had first broken the cloak.
+
+*Éowyn*
