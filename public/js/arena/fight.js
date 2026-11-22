@@ -83,6 +83,8 @@ export function showVerdict(result) {
   }
   $("verdict").hidden = false;
   $("again-buttons").hidden = false;
+  const copyBtn = $("copy-btn");
+  if (copyBtn) copyBtn.addEventListener("click", copyPermalink);
 
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
@@ -145,6 +147,40 @@ function fallbackCopy(text, show) {
 export function clearCopyLink() {
   const btn = $("copy-link");
   if (btn) { btn.textContent = "Copy link"; btn.classList.remove("copied"); }
+}
+
+||||||| f1929f6
+export function copyPermalink() {
+  const url = `${location.origin}/arena?${new URLSearchParams({ a: state.a?.slug, b: state.b?.slug }).toString()}`;
+  const btn = $("copy-btn");
+  const original = btn.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = original; btn.classList.remove("copied"); }, 1800);
+    }).catch(() => fallbackCopy(url, btn, original));
+  } else {
+    fallbackCopy(url, btn, original);
+  }
+}
+
+function fallbackCopy(text, btn, original) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    btn.textContent = "Copied!";
+    btn.classList.add("copied");
+  } catch {
+    btn.textContent = "Copy manually";
+  }
+  setTimeout(() => { btn.textContent = original; btn.classList.remove("copied"); }, 1800);
+  document.body.removeChild(ta);
 }
 
 export function clearResult() {

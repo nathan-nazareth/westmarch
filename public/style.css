@@ -755,6 +755,14 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
   .buttons .ghost-btn { flex: 1 1 auto; min-width: 120px; }
 }
 
+||||||| f1929f6
+/* ── Copy-link feedback ── */
+.ghost-btn.copied {
+  color: #1a1206;
+  background: linear-gradient(180deg, var(--gold-bright), #a5811a);
+  border-color: var(--gold);
+}
+
 .arena-error {
   margin: 0; text-align: center; font-size: .85rem; color: #d9a08d;
   background: #2a1512; border: 1px solid #5a2a22; border-radius: var(--radius-lg);
