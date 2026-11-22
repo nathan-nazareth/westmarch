@@ -52,7 +52,10 @@ export async function renderGlossary(presetQuery = "") {
       <p class="desc intro">The whole of the book in one index — the people and their other names, the lands and their older names, the words the books invented, and the articles. Filter by kind, or type to narrow it down.</p>
 
       <div class="gloss-controls">
-        <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <div class="field-wrap">
+          <input id="gloss-filter" type="text" placeholder="Filter — try lembas, Moria, Nazgûl…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+          <button type="button" class="field-clear" id="gloss-clear" aria-label="Clear search" title="Clear search">✕</button>
+        </div>
         <div class="gloss-kinds" role="group" aria-label="Filter by kind">
           ${GLOSS_KINDS.map((k, i) => `<button type="button" class="gloss-kind${i === 0 ? " on" : ""}" data-kind="${k.key}">${k.label} <span class="n">${counts[k.key]}</span></button>`).join("")}
         </div>
@@ -65,10 +68,21 @@ export async function renderGlossary(presetQuery = "") {
     </div>`;
 
   const filterInput = $("gloss-filter");
+  const clearBtn = $("gloss-clear");
   const listEl = $("gloss-list");
   const countEl = $("gloss-count");
   const lettersEl = $("gloss-letters");
   let kind = "all";
+
+  function toggleClear() {
+    clearBtn.classList.toggle("visible", filterInput.value.trim().length > 0);
+  }
+  clearBtn.addEventListener("click", () => {
+    filterInput.value = "";
+    toggleClear();
+    paint();
+    filterInput.focus();
+  });
 
   function current() {
     const q = glossNorm(filterInput.value.trim());
@@ -110,6 +124,7 @@ export async function renderGlossary(presetQuery = "") {
         `</div>`;
     }
     listEl.innerHTML = html || `<p class="quiet">Nothing under that name. <a href="/guide/request">Ask the book-keepers for it.</a></p>`;
+    toggleClear();
   }
 
   filterInput.addEventListener("input", paint);

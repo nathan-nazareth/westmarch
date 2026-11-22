@@ -23,7 +23,10 @@ export async function renderDictionary(presetQuery = "") {
       <p class="kicker">the words the books invented</p>
       <h1>Dictionary of Middle-earth</h1>
       <p class="desc intro">Every name here is Tolkien's own coinage — things, peoples, languages, plants and sayings that exist in no other book. Persons and places have their own pages (find them all in the <a href="/guide/glossary">Glossary</a>); this is for the rest of the vocabulary. And like any good dictionary, it can grow: add a word of the books below.</p>
-      <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+      <div class="field-wrap">
+        <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
+        <button type="button" class="field-clear" id="dict-clear" aria-label="Clear search" title="Clear search">✕</button>
+      </div>
       <p id="dict-count" class="quiet"></p>
       <div id="dict-list"></div>
       <details class="dict-add">
@@ -39,8 +42,19 @@ export async function renderDictionary(presetQuery = "") {
     </div>`;
 
   const filterInput = $("dict-filter");
+  const clearBtn = $("dict-clear");
   const listEl = $("dict-list");
   const countEl = $("dict-count");
+
+  function toggleClear() {
+    clearBtn.classList.toggle("visible", filterInput.value.trim().length > 0);
+  }
+  clearBtn.addEventListener("click", () => {
+    filterInput.value = "";
+    toggleClear();
+    paint();
+    filterInput.focus();
+  });
 
   function paint() {
     const q = dictNorm(filterInput.value.trim());
@@ -58,6 +72,7 @@ export async function renderDictionary(presetQuery = "") {
       html += `<div class="dict-entry"><div class="dict-word">${esc(d.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(d.gloss)}</div></div>`;
     }
     listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
+    toggleClear();
   }
   filterInput.addEventListener("input", paint);
 
