@@ -1,0 +1,75 @@
+# Security — dependency scan and hostile-input probes, on every change.
+#
+# The routine this enforces:
+#
+#   npm audit          a known-vulnerable dependency fails the build
+#   security:audit     boots the real app and sends the inputs a scanner
+#                      sends — malformed percent-escapes, encoded traversal,
+#                      NUL bytes, markup and overlong path segments. Every
+#                      one must be refused with a 4xx; a 5xx is an unhandled
+#                      throw and fails.
+#
+# Kept as its own workflow (not a CI job) so a security regression reports
+# separately from a lore or guide failure. It is one job on one runner: this
+# account shares a small monthly Actions allowance.
+
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly, so a dependency disclosed after the last commit still surfaces.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Seed database
+        run: bun run seed
+
+      - name: Start the app
+        run: |
+          bun start > /tmp/westmarch.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -fsS http://localhost:3000/api/stats > /dev/null; then exit 0; fi
+            sleep 0.5
+          done
+          echo "server did not come up"; cat /tmp/westmarch.log; exit 1
+
+      - name: Dependency and endpoint audit
+        run: npm run security:audit
+
+      - name: Server log
+        if: always()
+        run: cat /tmp/westmarch.log

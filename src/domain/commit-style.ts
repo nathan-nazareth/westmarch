@@ -43,6 +43,7 @@ const KNOWN_SCOPES = new Set([
   "typecheck",
   "verify",
   "smoke",
+  "security",
   "prepare",
   "deploy",
   // The council's working scopes (used on main and still in house use):

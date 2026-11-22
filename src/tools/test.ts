@@ -16,6 +16,7 @@ import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
 import { portraitKeys, matchPortraitFile } from "../portrait.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
+import { readSlug } from "../api/router.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -942,6 +943,33 @@ ok(drifted.length === 0, `portraits: the manifest agrees with the live lookup ($
   } catch (err: any) {
     console.log(`⚠ portraits: skipping sharp card fit check (${err.message?.split('\n')[0]})`);
   }
+}
+
+// 20. Path parameters are input, not trust
+// Every /api/…/<slug> route hands its segment to readSlug. It must decode at
+// most once, must never throw on a malformed escape (that used to surface as a
+// 500 with a stack trace), and must refuse anything that cannot be a slug.
+ok(readSlug("gandalf", "unknown").slug === "gandalf", "slug: a real slug is returned");
+ok(readSlug("morgoth-diminished", "unknown").slug === "morgoth-diminished", "slug: hyphens are allowed");
+const malformed = ["%", "%zz", "%E0%A4%A", "%C3", "%GG%", "%2", "%F0%9F"];
+for (const raw of malformed) {
+  const r = readSlug(raw, "unknown");
+  ok("error" in r && r.status === 400, `slug: malformed escape ${JSON.stringify(raw)} is a 400, not a throw`);
+}
+const notSlugs = ["", "Gandalf", "gandalf the grey", "..%2f..%2fetc%2fpasswd", "gandalf%00", "<script>", "a".repeat(65), "-leading", "trailing-", "under_score"];
+for (const raw of notSlugs) {
+  const r = readSlug(raw, "unknown");
+  ok("error" in r && r.status === 404, `slug: ${JSON.stringify(raw.slice(0, 24))} can never name a row — 404`);
+}
+ok(readSlug("unknown", "No such warrior.").error === undefined, "slug: a real slug carries no error");
+{
+  // The property the routes depend on: no input, however hostile, escapes as
+  // an exception. A throw here would become a 500 and a log line per request.
+  let threw = 0;
+  for (const raw of malformed.concat(notSlugs)) {
+    try { readSlug(raw, "unknown"); } catch { threw++; }
+  }
+  ok(threw === 0, "slug: readSlug never throws on hostile input");
 }
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
