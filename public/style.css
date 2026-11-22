@@ -733,6 +733,24 @@ h1 { margin: 0 0 6px; font-size: 2rem; color: var(--gold-bright); letter-spacing
   outline: 2px solid var(--gold-bright);
   outline-offset: 2px;
 }
+||||||| f1929f6
+
+/* Focus states for keyboard navigation */
+.searchbox input:focus {
+  border-color: var(--gold);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.3);
+}
+
+.dropdown .opt.active {
+  background: #2a2118;
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.dropdown .opt:focus {
+  background: #2a2118;
+  box-shadow: inset 3px 0 0 var(--gold);
+}
 .fight-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(201, 162, 39, .45); }
 .fight-btn:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; }
 .fight-btn.is-resolving { animation: resolvePulse var(--duration) ease-in-out infinite; }
