@@ -9961,3 +9961,17 @@ In anguish I cast myself into the earth's hot throat —
 The eldest son of Fëanor, by his own oath caught.
 
 *Maedhros*
+||||||| 8f85c97
+*Finrod Felagund*
+*Finrod Felagund*
+
+### Riddle 226
+
+Before the Sun I kindled stars to gem the twilight dome,
+And set the Sickle in the North to herald Elves from home.
+My lamps lit Cuiviénen's shore when Firstborn woke to light,
+And still my silver dews ascend on Telperion's last height.
+No shadow walks where I have trod, no darkness dares draw near —
+The Lady of the Stars I am, whom Elbereth they rear.
+
+*Varda*
