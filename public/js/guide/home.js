@@ -128,7 +128,7 @@ export async function renderHome(navigate) {
           <a href="/guide/place/minas-tirith">Minas Tirith</a> ·
           <a href="/guide/place/lothlorien">Lothlórien</a>
         </p>
-        <p><button id="random-btn" class="retry-btn random-btn">📖 Open the book at random</button></p>
+        <p><button id="random-btn" class="retry-btn random-btn" aria-label="Open the book at a random page">📖 Open the book at random</button></p>
         <p class="quiet quiet-small">Endings and fates sit behind the lamp above — off until you light it, so nothing is spoiled before its page.</p>
       </div>
       <section class="toc-group">

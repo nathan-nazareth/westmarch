@@ -55,7 +55,7 @@ spoilerToggle().addEventListener("click", () => {
 export function deepBlock(deepHtml) {
   if (!deepHtml) return "";
   return `
-    <button class="deep-gate" aria-expanded="false">🕯️ The ending is hidden — tap to read it now</button>
+    <button class="deep-gate" aria-expanded="false" aria-label="The ending is hidden — tap to read it now">🕯️ The ending is hidden — tap to read it now</button>
     <div class="deep-body ${spoilersOn ? "open" : ""}">
       <div class="deep-inner"><h4>What came after</h4>${deepHtml}</div>
     </div>`;

@@ -53,6 +53,10 @@ jobs:
         with:
           node-version: 24.x
 
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
+        id: set-chrome
+
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
@@ -76,6 +80,11 @@ jobs:
 
       - name: Typecheck
         run: bun run typecheck
+
+      - name: Accessibility audit
+        run: node scripts/a11y-audit.mjs
+        env:
+          CHROME_PATH: ${{ steps.set-chrome.outputs.browser-path }}
 
       # The house style for commit subjects is enforced here, so a badly
       # worded subject fails the build instead of quietly landing on main.

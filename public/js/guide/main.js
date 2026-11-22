@@ -30,6 +30,124 @@ $("random-btn").addEventListener("click", () => {
   if (j >= i) j++;
   pick("a", store.roster.characters[i], { setInput: true, quiet: true });
   pick("b", store.roster.characters[j], { setInput: true, quiet: true });
+||||||| 883dc17
+/** Go to a path inside the book, without a page load. */
+function navigate(href) {
+  history.pushState(null, "", href);
+  route();
+  window.scrollTo(0, 0); // a fresh page opens at its top, not mid-scroll
+}
+
+// Guide pages for fighters that were later split into two forms. The old
+// links are still in the wild, so they resolve to the nearer of the two.
+const LEGACY_CHARACTER_SLUGS = {
+  morgoth: "morgoth-diminished",
+  ungoliant: "ungoliant-hungry",
+};
+
+function route() {
+  if (redirectArenaParams()) return;
+  const p = location.pathname;
+  if (p === "/guide" || p === "/guide/") return renderHome(navigate);
+  if (p === "/guide/glossary" || p === "/guide/glossary/")
+    return renderGlossary(new URLSearchParams(location.search).get("q") || "");
+  if (p === "/guide/verse" || p === "/guide/verse/") return renderVerse();
+  if (p === "/guide/dictionary" || p === "/guide/dictionary/")
+    return renderDictionary(new URLSearchParams(location.search).get("q") || "");
+  if (p === "/guide/request" || p === "/guide/request/")
+    return renderRequest(new URLSearchParams(location.search).get("q") || "");
+  const m = p.match(/^\/guide\/(character|place|article)\/([a-z0-9-]+)\/?$/);
+  if (!m) return renderHome(navigate);
+  if (m[1] === "character") {
+    const moved = LEGACY_CHARACTER_SLUGS[m[2]];
+    if (moved) return navigate(`/guide/character/${moved}`);
+    return renderCharacter(m[2]);
+  }
+  if (m[1] === "place") return renderPlace(m[2]);
+  return renderArticle(m[2]);
+}
+window.route = route; // the retry button uses it
+
+// Links inside the book are handled in place, not by reloading the page.
+document.body.addEventListener("click", (e) => {
+  // The retry button on a failed page.
+  if (e.target.closest("[data-retry]")) { route(); return; }
+  // The spoiler gate: one click, one ending.
+  const gate = e.target.closest(".deep-gate");
+  if (gate) {
+    const body = gate.nextElementSibling;
+    if (body) {
+      const open = body.classList.toggle("open");
+      gate.setAttribute("aria-expanded", String(open));
+      gate.textContent = open ? "🕯️ Hide ending" : "🕯️ The ending is hidden — tap to read it now";
+    }
+    return;
+  }
+  const a = e.target.closest("a");
+  if (!a) return;
+  const href = a.getAttribute("href");
+  if (!href || !href.startsWith("/guide")) return;
+  e.preventDefault();
+  navigate(href);
+/** Go to a path inside the book, without a page load. */
+function navigate(href) {
+  history.pushState(null, "", href);
+  route();
+  window.scrollTo(0, 0); // a fresh page opens at its top, not mid-scroll
+}
+
+// Guide pages for fighters that were later split into two forms. The old
+// links are still in the wild, so they resolve to the nearer of the two.
+const LEGACY_CHARACTER_SLUGS = {
+  morgoth: "morgoth-diminished",
+  ungoliant: "ungoliant-hungry",
+};
+
+function route() {
+  if (redirectArenaParams()) return;
+  const p = location.pathname;
+  if (p === "/guide" || p === "/guide/") return renderHome(navigate);
+  if (p === "/guide/glossary" || p === "/guide/glossary/")
+    return renderGlossary(new URLSearchParams(location.search).get("q") || "");
+  if (p === "/guide/verse" || p === "/guide/verse/") return renderVerse();
+  if (p === "/guide/dictionary" || p === "/guide/dictionary/")
+    return renderDictionary(new URLSearchParams(location.search).get("q") || "");
+  if (p === "/guide/request" || p === "/guide/request/")
+    return renderRequest(new URLSearchParams(location.search).get("q") || "");
+  const m = p.match(/^\/guide\/(character|place|article)\/([a-z0-9-]+)\/?$/);
+  if (!m) return renderHome(navigate);
+  if (m[1] === "character") {
+    const moved = LEGACY_CHARACTER_SLUGS[m[2]];
+    if (moved) return navigate(`/guide/character/${moved}`);
+    return renderCharacter(m[2]);
+  }
+  if (m[1] === "place") return renderPlace(m[2]);
+  return renderArticle(m[2]);
+}
+window.route = route; // the retry button uses it
+
+// Links inside the book are handled in place, not by reloading the page.
+document.body.addEventListener("click", (e) => {
+  // The retry button on a failed page.
+  if (e.target.closest("[data-retry]")) { route(); return; }
+  // The spoiler gate: one click, one ending.
+  const gate = e.target.closest(".deep-gate");
+  if (gate) {
+    const body = gate.nextElementSibling;
+    if (body) {
+      const open = body.classList.toggle("open");
+      gate.setAttribute("aria-expanded", String(open));
+      gate.textContent = open ? "🕯️ Hide ending" : "🕯️ The ending is hidden — tap to read it now";
+      gate.setAttribute("aria-label", open ? "Hide ending" : "The ending is hidden — tap to read it now");
+    }
+    return;
+  }
+  const a = e.target.closest("a");
+  if (!a) return;
+  const href = a.getAttribute("href");
+  if (!href || !href.startsWith("/guide")) return;
+  e.preventDefault();
+  navigate(href);
 });
 
 // The header search form must never submit — it searches as you type.

@@ -100,7 +100,7 @@ function riddleHtml(chunk, idx) {
       <div class="riddle-input-group">
         <input type="text" class="riddle-input" placeholder="What is it, precious? Type your guess..." autocomplete="off" spellcheck="false" />
         <button type="submit" class="riddle-check-btn">Guess</button>
-        <button type="button" class="riddle-gate">🕯️ Reveal</button>
+        <button type="button" class="riddle-gate" aria-label="Reveal the answer">🕯️ Reveal</button>
       </div>
       <div class="riddle-feedback"></div>
     </form>
@@ -212,6 +212,7 @@ export async function renderVerse() {
     if (!answer) return;
     const open = answer.classList.toggle("open");
     gate.textContent = open ? "🕯️ Hide" : "🕯️ Reveal";
+    gate.setAttribute("aria-label", open ? "Hide the answer" : "Reveal the answer");
     gate.classList.toggle("on", open);
   });
 
@@ -244,6 +245,7 @@ export async function renderVerse() {
       const gate = form.querySelector(".riddle-gate");
       if (gate) {
         gate.textContent = "🕯️ Hide";
+        gate.setAttribute("aria-label", "Hide the answer");
         gate.classList.add("on");
       }
       updateRiddleScore();
