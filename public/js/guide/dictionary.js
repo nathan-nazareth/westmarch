@@ -11,9 +11,13 @@ export async function renderDictionary(presetQuery = "") {
   const data = await getJson("/api/guide/dictionary");
   if (!Array.isArray(data)) return errorPanel("The dictionary");
   const bookWords = data;
+  let cachedSorted = null;
 
-  const all = () => [...bookWords, ...dictLocal()]
-    .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+  const all = () => {
+    if (!cachedSorted) cachedSorted = [...bookWords, ...dictLocal()]
+      .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+    return cachedSorted;
+  };
 
   setTitle("Dictionary of Middle-earth");
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");

@@ -30,19 +30,23 @@ export async function renderGlossary(presetQuery = "") {
   if (!entries) return errorPanel("The glossary");
   saveHub("/guide/glossary", "Glossary of Middle-earth");
 
-  // Words a reader added in this browser are part of their book too.
-  const readerWords = dictLocal().map((w) => ({
-    kind: "word", name: w.word, slug: "dictionary",
-    href: `/guide/dictionary?q=${encodeURIComponent(w.word)}`,
-    sub: w.origin || "", aliases: [], gloss: w.gloss || "",
-    text: glossNorm([w.word, w.origin || "", w.gloss || ""].join(" ")),
-    books: "", mine: true,
-  }));
-  const all = [...entries, ...readerWords]
-    .sort((a, b) => glossNorm(a.name).localeCompare(glossNorm(b.name), "en", { sensitivity: "base" }));
+  let cachedAll = null;
+  const getAll = () => {
+    if (cachedAll) return cachedAll;
+    const readerWords = dictLocal().map((w) => ({
+      kind: "word", name: w.word, slug: "dictionary",
+      href: `/guide/dictionary?q=${encodeURIComponent(w.word)}`,
+      sub: w.origin || "", aliases: [], gloss: w.gloss || "",
+      text: glossNorm([w.word, w.origin || "", w.gloss || ""].join(" ")),
+      books: "", mine: true,
+    }));
+    cachedAll = [...entries, ...readerWords]
+      .sort((a, b) => glossNorm(a.name).localeCompare(glossNorm(b.name), "en", { sensitivity: "base" }));
+    return cachedAll;
+  };
 
-  const counts = { all: all.length, character: 0, place: 0, word: 0, article: 0 };
-  for (const e of all) counts[e.kind]++;
+  const counts = { all: getAll().length, character: 0, place: 0, word: 0, article: 0 };
+  for (const e of getAll()) counts[e.kind]++;
 
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
@@ -89,7 +93,7 @@ export async function renderGlossary(presetQuery = "") {
   function current() {
     const q = glossNorm(filterInput.value.trim());
     const kf = GLOSS_KINDS.find((k) => k.key === kind).match;
-    return all.filter((e) => {
+    return getAll().filter((e) => {
       if (!kf(e)) return false;
       if (!q) return true;
       const hay = glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" "));

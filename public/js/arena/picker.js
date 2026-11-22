@@ -1,5 +1,5 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
-import { $, disp, esc, normalize, opponentOf, state, store } from "./core.js";
+import { $, debounce, disp, esc, normalize, opponentOf, state, store } from "./core.js";
 import { searchRoster } from "./search.js";
 import { clearResult } from "./fight.js";
 import { updateCenter } from "./tape.js";
@@ -131,16 +131,16 @@ export function wireSearchBoxes() {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
 
-    input.addEventListener("input", () => {
+    const debouncedSearch = debounce(() => {
       const q = input.value.trim();
       if (!q) { closeDrop(side); clearSide(side); return; }
       const opponent = opponentOf(side);
-      const list = searchRoster(q, opponent?.slug); // local & instant — no debounce needed
-      // If the only match is the warrior already in this duel, say so plainly
-      // rather than the usual "no warrior by that name".
+      const list = searchRoster(q, opponent?.slug);
       const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
       renderOptions(side, list, onlyTheOpponent ? opponent : null);
-    });
+    }, 150);
+
+    input.addEventListener("input", debouncedSearch);
 
     input.addEventListener("keydown", (e) => {
       const list = opts[side];
