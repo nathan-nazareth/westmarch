@@ -98,6 +98,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Mîm drew the sword Anglachel against Beleg, but Beleg seized it back and thrust it at the Dwarf, who fled in terror from the hill-top.",
     src: "s",
   },
+  "barahir|beren": {
+    note: "But the Enemy was victorious and Barahir was slain, and Beren escaping through great peril came over the Mountains of Terror into the hidden Kingdom of Thingol in the forest of Neldoreth. The books settle the father's death and the son's escape; the chronicle scores the son the stronger, and agrees with the book.",
+    src: "s",
+    chronicle: "beren",
+  },
   "azaghal|glaurung": {
     note: "The Dwarf-lord of Belegost ran his last at the Father of Dragons and stabbed him in the belly - so grievously that the Worm left the field. Azaghâl did not live to see it.",
     src: "s",
@@ -403,6 +408,16 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin.' The chronicle scores the Watcher the stronger, and the book records the taking.",
     src: "l",
     chronicle: "watcher-in-the-water",
+  },
+
+  // ⚔️ The Fall of Gondolin ⚔️
+  "glorfindel|gothmog": {
+    note: "At the Nirnaeth Arnoediad, Gothmog Lord of Balrogs drove a dark wedge between the Elven-hosts, surrounding King Fingon and thrusting Turgon and Húrin aside towards the Fen of Serech; then he turned upon Fingon and hewed him with his black axe. A year later, in the square of the King at Gondolin, Ecthelion of the Fountain drove his spiked helm into the Balrog's breast and held it — and both drowned in the King's fountain. Glorfindel guarded the flanks of Turgon's retreat that day, and in the Falls of Gondolin he and the Balrog fought upon the peak of Cirith Thoronath and both fell into the abyss. The books record no single sword between Glorfindel and Gothmog — the Balrog-captain slew the High King of the Noldor, and the Elf-lord slew a Balrog in the sack of Gondolin.",
+    src: "s",
+  },
+  "gothmog|turgon": {
+    note: "Gothmog died in the square of the King at Gondolin, where he and Ecthelion slew each other; Turgon fell in the ruin of his own tower when it was overthrown. The books record no meeting between the Lord of Balrogs and the hidden King of Gondolin — the Balrog-captain fought at the Nirnaeth a year before, and the King died in the sack.",
+    src: "s",
   },
 
   // 👑 Eärnur and the Morgul-lord 👑
