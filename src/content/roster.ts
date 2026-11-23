@@ -13,7 +13,7 @@ export type Row =
 
 // â”€â”€ Valar & great spirits â”€â”€
 const VALAR: Row[] = [
-  ["Melkor (Prime)", "Melkor,Morgoth Prime,Prime,Bauglir,the Enemy", "Vala", "Angband", 100, 100, 96, 90, 100, 60000, "The first Dark Lord at his peak, before dispersing his power into Arda; mightiest being in existence."],
+  ["Melkor (Prime)", "Melkor,Prime,Bauglir,the Enemy", "Vala", "Angband", 100, 100, 96, 90, 100, 60000, "The first Dark Lord at his peak, before dispersing his power into Arda; mightiest being in existence."],
   ["Morgoth (Diminished)", "Morgoth,Bauglir,the Enemy,Melkor diminished", "Vala", "Angband", 90, 90, 86, 73, 100, 60000, "The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel."],
   ["Manwë", "Súlimo", "Vala", "Valinor", 95, 99, 88, 90, 100, 60000, "King of the Valar; elder brother of Melkor."],
   ["Tulkas", "Astaldo", "Vala", "Valinor", 100, 78, 100, 100, 100, 60000, "Wrestled Morgoth to the ground with his bare hands."],
