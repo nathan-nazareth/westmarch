@@ -175,7 +175,17 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["azog", "thror", ">", "Azog slew Thrór at the gate of Moria and branded his name on the severed head"],
   ["turin", "saeros", ">", "Túrin overcame Saeros and drove him to his death in the chasm"],
   ["beleg", "mim", ">", "Beleg drove Mîm off the hill-top with Anglachel"],
-  ["witch-king-of-angmar", "theoden", ">", "The Witch-king slew Théoden at the Pelennor with his mace"],];
+  ["witch-king-of-angmar", "theoden", ">", "The Witch-king slew Théoden at the Pelennor with his mace"],
+
+  // 🏰 The White Tower and the Barad-dûr 🏰
+  // The books call the palantír a single combat between the two, and
+  // Sauron's will prevailed - Denethor's mind broke under it.
+  ["sauron", "denethor-ii", ">", "The Dark Lord's will broke the Steward of Gondor through the Stone"],
+  // 🗡️ Anárion at the valley of Gorgoroth 🗡️
+  ["sauron", "anarion", ">", "Anárion held Osgiliath and for a time drove Sauron back, but Sauron gathered his strength again and Anárion was slain in the valley of Gorgoroth"],
+  // 🐉 The Worm and the Daughter of Húrin 🐉
+  ["glaurung", "nienor", ">", "At Amon Ethir the Worm put forth his power and laid a spell of darkness and forgetfulness upon Nienor, and his malevolence undid her"],
+];
 
 /** The canon contract: the hand-written checks plus the night-shift packs'. */
 export const LORE_CHECKS: LoreCheck[] = [...BASE_LORE_CHECKS, ...PACK_LORE_CHECKS];
