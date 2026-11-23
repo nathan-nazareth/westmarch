@@ -402,6 +402,18 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin.'",
     src: "l", kind: "winner",
   },
+  // 🏰 The Nauglamír and the Thousand Caves 🏰
+  "telchar|thingol": {
+    winner: "telchar",
+    how: "The Dwarves of Nogrod, led by Telchar in the chronicle, slew Thingol in the treasury of Menegroth for the Nauglamír, and were themselves pursued and slain by the Elves of Doriath. The chronicle scores Thingol the stronger by a wide margin — the books record the King's death at Dwarven hands.",
+    src: "s", kind: "override",
+  },
+  // ⚔️ Saeros at Menegroth ⚔️
+  "saeros|turin": {
+    winner: "turin",
+    how: "Saeros waylaid Túrin as he set out from Menegroth; Túrin overcame him and set him to flee naked through the woods, and Saeros fell into the chasm of a stream and died.",
+    src: "s", kind: "winner",
+  },
 };
 
 /**
