@@ -207,6 +207,14 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. (Vigour corrected — Dior is mortal, not a near-immortal Elven youth.)",
     src: "s",
   },
+  "caranthir|dior-eluchil": {
+    note: "In the Second Kinslaying at the Thousand Caves of Doriath, Dior Eluchíl slew dark Caranthir too — Celegorm and Curufin fell beside him, and Dior himself was slain by Celegorm's cruel servants.",
+    src: "s",
+  },
+  "curufin|dior-eluchil": {
+    note: "In the Second Kinslaying Curufin fell in the Thousand Caves with his brother Celegorm, slain by Dior's own hand — and Dior fell too, struck down by the servants of Celegorm.",
+    src: "s",
+  },
   "celebrimbor|sauron": {
     note: "Sauron broke into Eregion and took Celebrimbor captive, and put him to the torture for the hiding of the Seven Rings. He was shot with arrows, and his body was set upon a pole — and he would not betray the Three.",
     src: "s",
