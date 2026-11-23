@@ -66,7 +66,7 @@ export const pack: Pack = {
       "lindon", "lond-daer", "longbottom", "michel-delving", "midgewater-marshes",
       "minhiriath", "mithlond", "mount-gram", "oatbarton", "ost-in-edhil",
       "quarry", "rhudaur", "scary", "staddle", "stock", "tharbad",
-      "the-angle", "thorin-halls", "trollshaws", "tuckborough", "underhill",
+      "the-angle", "trollshaws", "tuckborough", "underhill",
       "withywindle"
     ]
   },
