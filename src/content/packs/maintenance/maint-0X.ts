@@ -19,7 +19,8 @@
 //                  strength and deeds of prowess" and that Melkor "feared [Varda] more than all
 //                  others whom Eru made". Both replaced with attested wording.
 //   morgoth-diminished: DESC said "bound to a single physical form" — the books say he could
-//                  change his form early on, and lost that power; sharpened.
+//                  change his form early on, and lost that power; sharpened. Tag s → l,s
+//                  (Morgoth appears in LOTR as well as the Silmarillion).
 //   ulmo:          DEEP said "hiding Turgon so Gondolin could be built" — the books say Ulmo
 //                  GUIDED Turgon to the hidden vale; and "sending Tuor as his messenger" —
 //                  the books say he chose Tuor as the instrument of his designs and bade him
@@ -28,7 +29,10 @@
 //                  they sleep "until the Firstborn have awakened upon Earth"; and the belief
 //                  that they would "help Aulë rebuild the world" is the Valar, not the Dwarves
 //                  (it is the Dwarves' part "to serve Aulë and to aid him in the remaking of
-//                  Arda"). Corrected.
+//                  Arda"). Corrected. Tag s → s,l (Aulë attested in LOTR Appendices).
+//
+// Bandobras Took: tag h,l → h removed (Bandobras appears only in LOTR Prologue/Appendices,
+//                 not in The Hobbit text).
 
 import type { Pack } from "../types.js";
 
@@ -56,7 +60,7 @@ export const pack: Pack = {
     // Golfimbul never appears in them). Replaced with the books' own account: the
     // Prologue's Battle of Greenfields, S.R. 1147, and Bullroarer's four-foot-five
     // stature.
-    "bandobras-took": ["h,l",
+    "bandobras-took": ["l",
       "Bullroarer Took — a hobbit so tall (four foot five) he rode a horse. At the Battle of Greenfields, S.R. 1147, he routed an invasion of Orcs — the Shire's one field-battle — and Tooks still measure themselves against him.",
       "The Battle of Greenfields, S.R. 1147 (TA 2747), was the Shire's one field-battle of the age: Bullroarer routed an invasion of Orcs there. He was surpassed in all Hobbit records only by two famous characters of old."
     ],
@@ -71,21 +75,6 @@ export const pack: Pack = {
     "nazgul": ["l,s",
       "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
       "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."
-    ],
-
-    // Galadriel: DESC said "older than the sun and moon" and "banned from the West for six
-    // and a half thousand years" — neither attested in the books. Replaced with attested
-    // wording: yearned to rule a realm at her own will, crossed the Helcaraxë, dwelt in
-    // Doriath, keeper of Nenya, sailed West as one of the Three Keepers.
-    "galadriel": ["l,s",
-      "The Lady of Lothlórien — the mightiest and fairest Elf remaining in Middle-earth. She saw the light of the Two Trees, yearned to see the wide unguarded lands and to rule there a realm at her own will, left Valinor in despite of the Valar, crossed the terror of the Helcaraxë, dwelt in Doriath under Melian's teaching, and outlasted Beleriand. She took Nenya and the golden wood, and refused the One Ring when Frodo offered it.",
-      "She was the mightiest and fairest of all the Elves that remained in Middle-earth, wife of Celeborn of Doriath, keeper of the Ring of Adamant (Nenya). But the Red Ring remained hidden until the end, and none save Elrond and Galadriel and Círdan knew to whom it had been committed. Then she sailed into the West aboard the last ship with the Three Keepers."
-    ],
-    // Gandalf: DESC said he prepared for two thousand years and Círdan gave Narya two
-    // thousand years earlier — no such date is attested. Replaced with attested wording.
-    "gandalf": ["h,l",
-      "The wizard everyone meets first — pointy hat, short temper, fireworks, and a staggering amount of hidden power. He is actually a spirit in human form, sent across the sea to oppose Sauron. He is Olórin, wisest of the Maiar, who learned pity from Nienna. He fell in Moria fighting the Balrog — 'I am a servant of the Secret Fire' — died, and was sent back as Gandalf the White, greater than before. He orchestrated the War of the Ring's every turning from Bag End to the Morannon, and when it was done he sailed West on the last ship, wearing one of the Three Rings, his task completed.",
-      "He is Olórin, wisest of the Maiar, who learned pity from Nienna. He fell in Moria fighting the Balrog — 'I am a servant of the Secret Fire' — died, and was sent back as Gandalf the White, greater than before. He orchestrated the War of the Ring's every turning from Bag End to the Morannon, and when it was done he sailed West on the last ship, wearing one of the Three Rings, his task completed."
     ],
 
     // Elrond: DESC said "four thousand years old at the time of The Lord of the Rings" —
@@ -116,7 +105,7 @@ export const pack: Pack = {
     // ("that power he was soon to lose for ever"), and what dispersed him was his own
     // habit of pouring his might into his servants and works — "his might passed into them
     // and was dispersed, and he himself became ever more bound to the earth".
-    "morgoth-diminished": ["s",
+    "morgoth-diminished": ["l,s",
       "The Dark Lord after ages of pouring his native power into the corruption of Arda. His might passed into his servants and works and was dispersed, and he himself became ever more bound to the earth, until even the greatest Elves and Men could wound him.",
       "By the time of the First Age's end, Morgoth was a shadow of his former self. He came forth from Angband in black armour, iron-crowned, his vast shield casting a shadow over him like a stormcloud, and hurled Grond aloft and swung it down like a bolt of thunder; Fingolfin sprang aside and wounded him seven times, and seven times Morgoth gave a cry of anguish, until at the last he bore down his shield upon the King, who was crushed to his knees three times and rose again each time with broken shield and stricken helm. The host of Valinor broke his fortress, and he was cast through the Door of Night. In the final battle he will return, but even then he will not be the Prime Melkor."],
     // Ulmo: DEEP said "hiding Turgon so Gondolin could be built" — the books say he GUIDED
@@ -130,7 +119,7 @@ export const pack: Pack = {
     // sleep "until the Firstborn have awakened upon Earth"; and the rebuilding of the world
     // is the Dwarves' service TO Aulë ("their part shall be to serve Aulë and to aid him in
     // the remaking of Arda after the Last Battle"), not their own work. Corrected.
-    "aule": ["s",
+    "aule": ["s,l",
       "The smith-god, maker of mountains and crafts. He created the Dwarves in secret and was told off for it — though Ilúvatar gave them life of their own. He also taught Sauron everything Sauron knew, which he must regret.",
       "When the Elves awoke, Aulë's impatient handiwork was set to sleep under stone, and Ilúvatar's word was that they should not come forth until the Firstborn had awakened upon Earth. Their part, it is said, is to serve Aulë and aid him in the remaking of Arda after the Last Battle; and the Seven Fathers of the Dwarves are said to return to live again in their own kin, and to bear once more their ancient names."],
 
