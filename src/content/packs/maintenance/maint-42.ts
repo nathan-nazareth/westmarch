@@ -80,6 +80,7 @@ export const pack: Pack = {
   // Elves first awoke — it belongs in Beleriand, not the Far East.
   placeRegions: {
     "Beleriand — the Drowned West": ["cuivienen"],
+    "Mordor": ["narchost"],
   },
 
   // ── One new place: Narchost ──
