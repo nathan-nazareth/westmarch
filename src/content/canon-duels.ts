@@ -129,7 +129,7 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
   "azog|thror": {
-    note: "At Moria, Azog beheaded Thrór and branded his name AZOG on the brow: 'I killed him! I am the master!' (LOTR Appendix A, Durin's Folk).",
+    note: "At the East-gate of Moria Azog slew Thrór: the Dwarf-king's body was flung out on the steps with his head severed, and AZOG branded on the brow in dwarf-runes — 'I wrote it! I killed him! I am the master!'",
     src: "l",
   },
   "beorn|bolg": {
@@ -311,6 +311,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   "turin|beleg": {
     note: "Beleg Cúthalion cut the fetters that bound Túrin, and the blade slipped: Túrin woke in a waking of rage and fear and slew Beleg thinking him a foe, and then stood over him in the lightning, knowing what he had done.",
+    src: "s",
+  },
+  "saeros|turin": {
+    note: "On the next day Saeros waylaid Túrin as he set out from Menegroth to return to the marches; Túrin overcame him and set him to run naked as a hunted beast through the woods; Saeros, fleeing in terror before him, fell into the chasm of a stream and his body was broken on a great rock in the water.",
     src: "s",
   },
   "telchar|thingol": {

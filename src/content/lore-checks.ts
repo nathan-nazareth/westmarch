@@ -171,7 +171,10 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   // 🆕 New verified duels this hour 🆕
   ["tom-bombadil", "old-man-willow", ">", "Tom Bombadil sang to Old Man Willow, smote him with a branch, and commanded him to release the hobbits (The Fellowship of the Ring)"],
   ["witch-king-of-angmar", "earnur", ">", "Eärnur rode alone to the gates of Minas Morgul to meet the challenge of the Morgul-lord; he met him in single combat, but was betrayed by the Nazgûl and taken alive into the city of torment (The Silmarillion, Akallabêth)"],
-];
+  ["azog", "thror", ">", "Azog slew Thrór at the gate of Moria and branded his name on the severed head"],
+  ["turin", "saeros", ">", "Túrin overcame Saeros and drove him to his death in the chasm"],
+  ["beleg", "mim", ">", "Beleg drove Mîm off the hill-top with Anglachel"],
+  ["witch-king-of-angmar", "theoden", ">", "The Witch-king slew Théoden at the Pelennor with his mace"],];
 
 /** The canon contract: the hand-written checks plus the night-shift packs'. */
 export const LORE_CHECKS: LoreCheck[] = [...BASE_LORE_CHECKS, ...PACK_LORE_CHECKS];
