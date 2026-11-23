@@ -7,6 +7,7 @@
 //   durins-bane:         0 hits in Silmarillion — tag should be l, not l,s
 //   esgaroth:            present in LotR appendices as well as The Hobbit — tag h → h,l
 //   numenor:             present in LotR appendices as well as the Silmarillion — tag s → s,l
+//   grimbeorn:           not in The Hobbit text — tag h,l → l
 //
 // Batch 2 improvements:
 //   elrond:        DESC claimed "four thousand years old" — not attested in the books. Removed.
@@ -38,6 +39,11 @@
 //
 // Batch 6 (this sweep): Aulë was tagged s alone but "Aulë the Smith" is attested in the
 // LotR Appendices as well as the Silmarillion — tag corrected s → s,l.
+
+// Batch 9 (this sweep): added Grór, Gimli, Azog — Dwarves verified against the corpus.
+//   gror:    l — named in LotR appendices (Durin's Folk) only.
+//   gimli:   h,l — named in The Hobbit, LOTR, LOTR appendices.
+//   azog:    l — named in LotR appendices (Durin's Folk) only.
 
 import type { Pack } from "../types.js";
 
@@ -174,13 +180,15 @@ export const pack: Pack = {
     "varda": ["s,l",
       "Queen of the stars, the being the Elves love most. When things are darkest, they cry out to her — Elbereth — because she made the stars Morgoth's darkness cannot put out.",
       "She hears cries across the world, and Morgoth hated and feared her above all the Valar — his darkness has never been able to put out her stars. She remains with Manwë on Taniquetil to the end of days."],
-    // Grimbeorn: DEEP said the Beornings gave bread and showed no mercy to
+    // Grimbeorn: tag h,l → l removed (Grimbeorn is not in The Hobbit text —
+    // he appears only in the LotR appendices, in Glóin's speech at the Council of Elrond).
+    // DEEP said the Beornings gave bread and showed no mercy to
     // goblin-merchants, that their toll-gates stood "until the mountains emptied",
     // and that "the line of the bear-men fades from record" — none of that is in
     // the books. The books say their tolls are high, they keep open the High Pass
     // and the Ford of Carrock, they are trusty but not over fond of dwarves, and
     // neither orc nor wolf dared to go to their land.
-    "grimbeorn": ["h,l",
+    "grimbeorn": ["l",
       "Beorn's son, who kept the High Pass and the Carrock after his father.",
       "In the War of the Ring the Beornings kept open the High Pass and the Ford of Carrock — 'their tolls are high,' Glóin said, 'and like Beorn of old they are not over fond of dwarves. Still, they are trusty.' Grimbeorn the Old, son of Beorn, was lord of many sturdy men, and to their land between the Mountains and Mirkwood neither orc nor wolf dared to go."
     ],
@@ -303,6 +311,21 @@ export const pack: Pack = {
     "finduilas-of-dol-amroth": ["l,s",
       "Denethor's wife — a lady of great beauty and gentle heart, daughter of Adrahil of Dol Amroth, and the mother of Boromir and Faramir.",
       "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of her sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir never knew her; her shadow lay on both her sons. Her mantle, woven for her, was later given to Éowyn in the Houses of Healing."],
+
+    // Batch 9 (this sweep): three Dwarves — Grór, Gimli, Azog. Verified against the
+    // corpus (.tmp-books/*.txt) by grep sweep. Grór is named in the LotR appendices
+    // (Durin's Folk) only — tag l. Gimli is named in The Hobbit, The Two Towers,
+    // The Return of the King and the LotR appendices — tag h,l. Azog is named in
+    // the LotR appendices only — tag l.
+    "gror": ["l",
+      "Dáin I's son and Thrór's brother, who led many of Durin's folk east to the Iron Hills; grandfather of Dáin Ironfoot.",
+      "Not long after most of Durin's Folk abandoned the Grey Mountains, Grór, Dáin's son, went away with many followers to the Iron Hills; but Thrór, Dáin's heir, with Borin his father's brother and the remainder of the people returned to Erebor. His son Náin led the Iron Hills host that turned the day at Azanulbizar, driving the Orcs to the very threshold of Moria. His grandson Dáin Ironfoot came from the Iron Hills to the Battle of Five Armies and became King under the Mountain."],
+    "gimli": ["h,l",
+      "The Dwarf of the Fellowship — boastful, loyal, and locked in a killing-contest with Legolas at Helm's Deep that turns into the greatest friendship of the age.",
+      "After the War he had found a mountain of his own: he was made Lord of the Glittering Caves behind Helm's Deep, and wrought new works there in the friendship of Rohan. When Aragorn died, Gimli sailed over Sea with Legolas out of desire to see again the beauty of Galadriel — by her grace the Dwarf was received into the West."],
+    "azog": ["l",
+      "The great orc of Moria who beheaded Thrór and sparked a war. The Dwarves hunted his whole people down until, at Azanulbizar, young Dáin Ironfoot took his head in front of both armies.",
+      "The war of the Dwarves and Orcs lasted six years and emptied the Misty Mountains; when it was done Azog's head was set on a stake with the same purse of coins stuffed in its mouth that he had thrown at Thrór's. His son Bolg waited fifty years to rebuild the northern orcs — and spent them all in one morning at the Five Armies."],
   },
 
   places: [
