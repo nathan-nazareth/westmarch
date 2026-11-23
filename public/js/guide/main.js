@@ -154,7 +154,7 @@ input.addEventListener("input", () => {
       navigate(`/guide/request?q=${encodeURIComponent(q)}&type=other`);
     });
     drop.appendChild(req);
-  }, 160);
+  }, 80);
 });
 input.addEventListener("keydown", (e) => {
   const list = opts();
@@ -174,7 +174,7 @@ input.addEventListener("keydown", (e) => {
     input.blur();
   }
 });
-input.addEventListener("blur", () => setTimeout(() => closeDrop(), 150));
+input.addEventListener("blur", () => setTimeout(() => closeDrop(), 80));
 
 // "/" focuses the search from anywhere.
 document.addEventListener("keydown", (e) => {

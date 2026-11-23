@@ -50,7 +50,7 @@ function renderTape() {
     requestAnimationFrame(() => setTimeout(() => {
       wl.width = `${Math.min(100, va)}%`;
       wr.width = `${Math.min(100, vb)}%`;
-    }, 20));
+    }, 8));
   }
 }
 

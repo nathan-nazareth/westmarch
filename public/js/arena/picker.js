@@ -173,7 +173,7 @@ export function wireSearchBoxes() {
         // rather than the usual "no warrior by that name".
         const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
         renderOptions(side, list, onlyTheOpponent ? opponent : null);
-      }, 100);
+      }, 60);
     });
 
     // Clear button click handler
@@ -210,7 +210,7 @@ export function wireSearchBoxes() {
           const hit = store.searchIndex.find((c) => c.slug !== opponent?.slug && c.tokens.some((t) => t === q));
           if (hit) pick(side, store.bySlug.get(hit.slug), { setInput: true });
         }
-      }, 150);
+      }, 80);
     });
   }
 }

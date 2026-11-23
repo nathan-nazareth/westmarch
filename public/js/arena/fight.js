@@ -25,7 +25,7 @@ export async function resolveMatchup() {
         }
         return r.json();
       }),
-      wait(REDUCED ? 0 : 700),
+      wait(REDUCED ? 0 : 400),
     ]);
     showVerdict(result);
   } catch (e) {
@@ -90,7 +90,7 @@ export function showVerdict(result) {
   requestAnimationFrame(() => setTimeout(() => {
     wFill.style.width = `${wShare}%`;
     lFill.style.width = `${100 - wShare}%`;
-  }, 30));
+  }, 10));
 
   recordMatchup(result.winner.name, result.loser.name);
   loadHistory();
