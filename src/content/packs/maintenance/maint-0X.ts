@@ -50,7 +50,29 @@ export const pack: Pack = {
       "The Balrog of Moria — the thing under the mountain that the Dwarves dug too deep to find. It waited in the dark for thousands of years, and then Gandalf stood on the Bridge of Khazad-dûm and said the famous words.",
       "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out his people — and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"],
 
-    // ── Batch 2 improvements ──
+    // Bandobras Took: the Battle of Greenfields
+    // DEEP credited Golfimbul's head rolling down a rabbit-hole and the invention of
+    // golf — neither is attested in the published books (golf comes from later drafts,
+    // Golfimbul never appears in them). Replaced with the books' own account: the
+    // Prologue's Battle of Greenfields, S.R. 1147, and Bullroarer's four-foot-five
+    // stature.
+    "bandobras-took": ["h,l",
+      "Bullroarer Took — a hobbit so tall (four foot five) he rode a horse. At the Battle of Greenfields, S.R. 1147, he routed an invasion of Orcs — the Shire's one field-battle — and Tooks still measure themselves against him.",
+      "The Battle of Greenfields, S.R. 1147 (TA 2747), was the Shire's one field-battle of the age: Bullroarer routed an invasion of Orcs there. He was surpassed in all Hobbit records only by two famous characters of old."
+    ],
+
+    // Gollum: Déagol was his friend, not his cousin; "five hundred years" is not attested
+    "gollum": ["h,l",
+      "Once a hobbit called Sméagol, who murdered his friend Déagol for the Ring and took it deep into the Misty Mountains. By the time of The Lord of the Rings he is a starved, split-souled wretch — 'Gollum', they called him, and cursed him.",
+      "He hunted the Ring across Middle-earth, was tamed — almost — by Frodo's mercy, and betrayed them all to Shelob; and at the very Crack of Doom, when Frodo claimed the Ring, it was Gollum who seized it, bit off the finger, and toppled into the fire, dancing with delight. 'The pity of Bilbo may rule the fate of many': Gandalf's word came true to the syllable. The quest was saved by treachery, and the tale has never let him rest since."
+    ],
+
+    // Nazgûl: the Witch-king fell at the Pelennor Fields ten days before the Ring was unmade
+    "nazgul": ["l,s",
+      "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
+      "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."
+    ],
+
     // Elrond: DESC said "four thousand years old at the time of The Lord of the Rings" —
     // not attested in the books. Removed the unverified age claim.
     "elrond": ["l,h,s",
