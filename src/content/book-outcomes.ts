@@ -44,6 +44,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Éowyn drew the last stroke, with Merry's barrow-blade already breaking the spell that knit the Captain's unseen sinews to his will.",
     src: "l", kind: "override",
   },
+  "meriadoc-brandybuck|witch-king-of-angmar": {
+    winner: "meriadoc-brandybuck",
+    how: "Merry drew the sword of the Barrow-downs that Théoden gave him and stabbed the Black Captain from behind, shearing through the black mantle and passing up beneath the hauberk to pierce the sinew behind his mighty knee; Éowyn gave the last stroke.",
+    src: "l", kind: "override",
+  },
   // 🔥 The Balrogs of Morgoth 🔥
   "feanor|gothmog": {
     winner: "gothmog",
@@ -121,6 +126,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     winner: "huan",
     how: "The Red Maw had a Silmaril burning in his belly; Huan met him at the gates of Angband and both died of that fight.",
     src: "s", kind: "winner",
+  },
+  "carcharoth|thingol": {
+    winner: "carcharoth",
+    how: "Carcharoth burst into Doriath, swept aside Beren, and felled Thingol with a bite to the breast; Huan then slew the Wolf, but the King was mortally wounded.",
+    src: "s", kind: "override",
   },
   // 🏰 The First Age 🏰
   "turin|glaurung": {

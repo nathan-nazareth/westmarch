@@ -185,6 +185,22 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
 
+  "gollum|shelob": {
+    note: "Gollum led Frodo to her lair and she took him; he worshipped and feared her, and no blade went before her.",
+    src: "l",
+  },
+
+  "bill-the-pony|shadowfax": {
+    note: "Shadowfax was chief of the Mearas and outran every common pony.",
+    src: "l",
+  },
+
+  "carcharoth|thingol": {
+    note: "Carcharoth burst into Doriath, swept aside Beren, and felled Thingol with a bite to the breast; Huan then slew the Wolf, but the King was mortally wounded. The chronicle scores Thingol the stronger, but the books record Carcharoth felling him.",
+    src: "s",
+    chronicle: "thingol",
+  },
+
   "theoden|witch-king-of-angmar": {
     note: "Théoden king of the Mark rode forth to meet the Lord of the Nazgûl at the Pelennor fields. A black dart pierced Snowmane and the king fell beneath him, and the fell beast struck him down. Then Éowyn, who stood over her lord as Dernhelm, drew the Black Captain's eye, and Merry's sword stabbed him behind the knee while Éowyn gave the last stroke. The chronicle scores the Witch-king the stronger in the stand-up fight, and admits the King's deed was not done alone.",
     src: "l",
