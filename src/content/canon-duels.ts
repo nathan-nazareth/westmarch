@@ -136,6 +136,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At the Battle of Five Armies the bear came down alone through the goblin lines, carried Thorin out of the press, and returned to crush Bolg in his arms.",
     src: "h",
   },
+  "bandobras-took|golfimbul": {
+    note: "At the Battle of Greenfields, S.R. 1147, Bullroarer Bandobras Took routed an Orc-band in the Northfarthing and knocked Golfimbul's head clean off — it flew into a rabbit-hole, and the Shire has called the game golf ever since.",
+    src: "l",
+  },
   "bard-the-bowman|smaug": {
     note: "The last of Girion's Black Arrows found the bare patch under the dragon's left breast that the thrush had told him of. He had one arrow left, and he did not miss.",
     src: "h",

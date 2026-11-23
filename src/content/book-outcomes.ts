@@ -251,6 +251,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "A flashing sword stabbed the Great Goblin fatally in the dark of Goblin-town, and it was Gandalf's blade Glamdring that did it.",
     src: "h", kind: "winner",
   },
+  "bandobras-took|golfimbul": {
+    winner: "bandobras-took",
+    how: "At the Battle of Greenfields, S.R. 1147, Bullroarer Bandobras Took routed an Orc-band in the Northfarthing and knocked Golfimbul's head clean off into a rabbit-hole.",
+    src: "l", kind: "winner",
+  },
   // 👑 The Second Kinslaying 👑
   "celegorm|dior-eluchil": {
     winner: "dior-eluchil",
