@@ -61,6 +61,7 @@ export const pack: Pack = {
     "Deepen two thin placeDeep entries with book-attested detail, restore the corrupted Region (Forest of Region) page, and add the missing Barad Nimras tower.",
 
   // ── Deepen two thin placeDeep entries with one book-attested detail each ──
+  // Also add deep text for the new Barad Nimras place.
   placeDeep: {
     "tol-galen":
       "The Green Isle is green still; Beren and Lúthien's memory blooms in every flower. " +
@@ -73,16 +74,19 @@ export const pack: Pack = {
       "The halls wait still; Námo hears every spirit that passes, and his dooms are final. " +
       "Vairë the Weaver clothes the ever-widening halls with her storied webs, " +
       "wherein all things that have ever been in Time are woven.",
+
+    "barad-nimras":
+      "The tower was cast down in the fall of the Falas when the Orcs broke the walls of " +
+      "Brithombar and Eglarest, and the sea swallowed the quays where it stood. " +
+      "Finrod raised it to watch the western sea, but Morgoth never came by sea, " +
+      "and it fell useless to the very foes it was built to guard against.",
   },
 
   // ── Fix the Region corruption: restore the Forest of Region page ──
+  // ── One new place: Barad Nimras ──
   places: [
     ["region", "Region (Forest of Region)", "forest", "s",
       "The denser southern woods of Doriath between the Aros and Esgalduin, part of the Girdle of Melian."],
-  ],
-
-  // ── One new place: Barad Nimras ──
-  places: [
     ["barad-nimras", "Barad Nimras", "tower", "s",
       "The tower of Barad Nimras, raised by Finrod Felagund on a headland west of Eglarest in the Falas " +
       "to watch the western sea."],
