@@ -6,13 +6,18 @@
 //   witch-king-of-angmar: 0 hits in Silmarillion — tag should be l, not l,s
 //   mouth-of-sauron:     0 hits in Silmarillion — tag should be l, not l,s
 //   durins-bane:         0 hits in Silmarillion — tag should be l, not l,s
+//
+// Batch 2 improvements:
+//   elrond:        DESC claimed "four thousand years old" — not attested in the books. Removed.
+//   thranduil:     DEEP claimed "Son of Oropher" — Oropher is not in the corpus. Removed.
+//   samwise-gamgee: DESC claimed he led Bill out of Moria — Gandalf led Bill; Sam did not. Removed.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
   title: "Book-attribution corrections: batch 2",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus.",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -26,6 +31,25 @@ export const pack: Pack = {
     "durins-bane": ["l",
       "The Balrog of Moria — the thing under the mountain that the Dwarves dug too deep to find. It waited in the dark for thousands of years, and then Gandalf stood on the Bridge of Khazad-dûm and said the famous words.",
       "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out his people — and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"],
+
+    // ── Batch 2 improvements ──
+    // Elrond: DESC said "four thousand years old at the time of The Lord of the Rings" —
+    // not attested in the books. Removed the unverified age claim.
+    "elrond": ["l,h,s",
+      "Lord of Rivendell, the Last Homely House — the wise host of the council that started Frodo's quest. He is Eärendil's son, and keeper of one of the Three Elven Rings.",
+      "He chose the Elven fate while his brother Elros chose Men; fought beside Gil-galad at the Last Alliance; founded Rivendell in SA 1697 as the Second Age burned, and held it through two ages more. Keeper of Vilya, mightiest of the Three, he weathered war and loss alike — his wife taken by orcs, his daughter promised to a mortal death. When the Ring was unmade and Arwen wed, his task was done, and he sailed over sea with the last of his house."],
+
+    // Thranduil: DEEP said "Son of Oropher" — Oropher is not in the corpus. Removed.
+    // "lived on into the Fourth Age" — not attested either; softened.
+    "thranduil": ["l,h,s",
+      "The Elvenking of The Hobbit — Legolas's father, he rules a woodland realm in Mirkwood, imprisons thirteen Dwarves and one hobbit for trespassing, and shows up to wars exactly when it matters.",
+      "He rebuilt the Woodland Realm after the Last Alliance and held it through Mirkwood's darkening — dwarves in the dungeon, dragons in the north, necromancers in the south. He fought at the Five Armies and held his halls against Dol Guldur's assaults in the War of the Ring, and on the day of the New Year of the Elves he met Celeborn in the midst of the forest and they renamed Mirkwood Eryn Lasgalen, The Wood of Greenleaves."],
+
+    // Samwise: DESC said he led Bill out onto the dry ground after Moria — Gandalf led Bill,
+    // not Sam. Removed the misattribution.
+    "samwise-gamgee": ["l",
+      "The gardener of Bag End, who loved his master and would not leave him. He went out of the Shire with Frodo and the others, and he was the last of the Company over the Bridge of Khazad-dûm. He fought the great spider Shelob with his own sword, and he bore the Ring for a little while. He came home to his garden and to Rose, and the Shire was a happier place for his coming.",
+      "He bore the Ring himself for a little while: he took it from Frodo at the Tower of Cirith Ungol, and gave it back when Frodo asked him for it. He fought Shelob with the little sword named Sting, which Frodo had carried before him, and on the road to the Cracks of Doom he carried Frodo on his back with the Ring in his hand, and said: 'I can't carry it for you, but I can carry you and it as well.' On the Caradhras pass Boromir carried him up through the snow, and Gandalf led Bill behind them. He was Master of the Shire, and Mayor of Michel Delving seven times, and the father of Elanor the Fair, of Goldilocks, of Frodo-lad, of Rosie-lass, of Merry and of Pippin, and of more children after them. Rose died on Mid-year's Day of the year 1482 by Shire reckoning, the sixty-first year of the Fourth Age; and on the twenty-second of September he rode out from Bag End, and gave the Red Book to Elanor at the Tower Hills. The tradition of the Fairbairns is that he passed the Towers, and went to the Grey Havens, and passed over Sea, last of the Ring-bearers: for Frodo had said to him, 'Though you too were a Ring-bearer, if only for a little while. Your time may come.'"],
   },
 
   places: [],
