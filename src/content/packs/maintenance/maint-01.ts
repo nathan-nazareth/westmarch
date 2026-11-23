@@ -35,7 +35,7 @@ export const pack: Pack = {
     // ── Men of the First Age ──
     "tar-ancalime": ["l",
       "The first Ruling Queen of N\u00famenor \u2014 a stubborn, proud woman who outlasted her father's disapproval and changed the law to make her reign possible.",
-      "Raised fatherless while Aldarion sailed, she resolved to owe no man anything. She married Hallacar for duty and an heir and never forgave him the trick of it; her reign was long, rich and cold to the Faithful, and under it the Kings' Men grew while the Elf-friends were slighted \u2014 an early taste of what was coming."],
+      "Raised fatherless while Aldarion sailed, she resolved to owe no man anything. She married Hallacar for duty and an heir and never forgave him the trick of it; her reign was long, rich and cold to the Faithful, and under it the Kings' Men grew while the Elf-friends were slighted \u2014 an early taste of what was coming. The line of the Kings' Men outlived her, and the Faithful remembered her name as the first queen to rule alone."],
     "beruthiel": ["l",
       "Queen Ber\u00fathiel of Gondor, called the cat-queen. She kept ten cats as spies and one white cat to spy on the others; the Red Book records her name in a single line, yet her memory has outlived the kings she served.",
       "She was a Black N\u00famen\u00f3rean princess wed to King Tarannon of Gondor for alliance, and loathed the sea, the city and her husband. Her ten cats went out at night and came back and whispered to her, and the white one eavesdropped on them; all Gondor feared her. At last Tarannon put her and her cats aboard a ship and set it adrift, and the last anyone saw of Queen Ber\u00fathiel, she was standing at the stern, watching Gondor diminish."],
@@ -63,17 +63,17 @@ export const pack: Pack = {
 
     // Bofur: fix books tag to 'h,l' (The Hobbit + LOTR Appendices)
     "bofur": ["h,l",
-      "The cheerful yellow-hooded flute-player of the company \u2014 Bombur's brother.",
+      "The cheerful yellow-hooded flute-player of the company \u2014 Bombur's brother, of the Dwarves of Moria but not of Durin's line.",
       "After the battle settled at Erebor rich as the rest. The tale lets him go gently: one of the few Dwarves of the company to reach an unhurried old age."],
 
     // Dori: books tag "h" → "h,l"
     "dori": ["h,l",
-      "The strongest carrier of the company \u2014 always the one hauling Bilbo through goblin tunnels, complaining all the way.",
+      "The strongest carrier of the company \u2014 always the one hauling Bilbo through goblin tunnels, complaining all the way. Of the House of Durin, a more remote kinsman of Thorin.",
       "He grumbled and carried, carried and grumbled \u2014 up goblin ladders and out of pine forests \u2014 and lived through the Quest to grow old and honoured in Dale. The last the tale sees of Dori is wealth, weig..."],
 
     // Nori: books tag "h" → "h,l"
     "nori": ["h,l",
-      "A Dwarf of the company with a scattered past and a flute. The books never quite explain what he did ...",
+      "A Dwarf of the company with a scattered past and a flute. Of the House of Durin, a more remote kinsman of Thorin.",
       "A Dwarf of the company with a scattered past and a flute. The books never quite explain what he did ..."],
   },
 
