@@ -45,6 +45,12 @@ export const pack: Pack = {
       "upon the grass singing a song of power that woke the Two Trees — Telperion " +
       "the silver and Laurelin the gold. The Valar sat silent upon their thrones " +
       "in the Ring of Doom nearby as they watched.",
+
+    // celduin: the River Running flows from the Grey Mountains past Erebor to the Long Lake
+    "celduin":
+      "The River Running flows south from the Grey Mountains, past the Lonely Mountain " +
+      "and the Long Lake, and on to the Sea of Rhûn. Along its banks the Northmen of " +
+      "Rhovanion traded with the Dwarves of the Iron Hills and the Woodland Realm.",
   },
 
   // ── One missing place: Celduin (River Running) ──
@@ -58,7 +64,11 @@ export const pack: Pack = {
     ],
   ],
 
+  // ── Fix one bad region filing: harondor → Rohan & Gondor ──
+  // harondor (South Gondor) was filed under "Harad, Khand & Rhûn" by session-06;
+  // it is part of Gondor, so it belongs under "Rohan & Gondor".
   placeRegions: {
+    "Rohan & Gondor": ["harondor"],
     "The Misty Mountains & the North": ["celduin"],
   },
 
