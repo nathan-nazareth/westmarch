@@ -42,7 +42,7 @@
 
 // Batch 9 (this sweep): added Grór, Gimli, Azog — Dwarves verified against the corpus.
 //   gror:    l — named in LotR appendices (Durin's Folk) only.
-//   gimli:   h,l — named in The Hobbit, LOTR, LOTR appendices.
+//   gimli:   l — named in LOTR and LOTR appendices only (not in The Hobbit text).
 //   azog:    l — named in LotR appendices (Durin's Folk) only.
 
 import type { Pack } from "../types.js";
@@ -166,7 +166,7 @@ export const pack: Pack = {
     // varda: LOTR names her (Elbereth Varda) — add l to the s tag; maint-16 now
     // carries the l,s entry, so this row is left alone.
     "boromir": ["l",
-      "The proud, warm-hearted captain of Gondor who joins the Fellowship and tries to take the Ring — not from evil, but from love of his city. Denethor's elder son and the best man in Gondor, he rode out of Minas Tirith up into the north with word of the Enemy, and the Ring found in him the one thing it could use.",
+      "The proud, warm-hearted captain of Gondor who joins the Fellowship and tries to take the Ring — not from evil, but from love of his city. Denethor's elder son, he bore the horn of Gondor and rode north with word of the Enemy, and the Ring found in him the one thing it could use.",
       "At Amon Hen the Ring took him at his weakest point — his love of Minas Tirith — and he tried to seize Frodo; his repentance came within the hour, and he died within the day, pierced with many black-feathered arrows while Merry and Pippin lived because he stood over them. They found him in the glade by a great tree, with twenty dead Orcs about him, his sword broken near the hilt and his horn cloven in two at his side; his last words to Aragorn were of his city and his people: 'Go to Minas Tirith and save my people! I have failed.' They made him a bier of branches and cloaks, and laid him in an elven boat; the falls of Rauros bore him down the Anduin to the sea, and it was long said that the elven-boat rode the falls and passed out into the Great Sea under the stars."],
     "earnur": ["l",
       "The last King of Gondor, who rode alone to a challenge from the Witch-king and was never seen again. After him, Stewards ruled for nearly a thousand years — until Aragorn.",
@@ -312,6 +312,8 @@ export const pack: Pack = {
       "Denethor's wife — a lady of great beauty and gentle heart, daughter of Adrahil of Dol Amroth, and the mother of Boromir and Faramir.",
       "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of her sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir never knew her; her shadow lay on both her sons. Her mantle, woven for her, was later given to Éowyn in the Houses of Healing."],
 
+    // Batch 10 (this sweep): small character fixes — faramir drops the unattested "love books" claim and gains the Forbidden Pool detail; eowyn and meriadoc-brandybuck swap the unattested "Black Breath" for the books' "Black Shadow"; boromir drops the unattested "best man in Gondor".
+    //
     // Batch 9 (this sweep): three Dwarves — Grór, Gimli, Azog. Verified against the
     // corpus (.tmp-books/*.txt) by grep sweep. Grór is named in the LotR appendices
     // (Durin's Folk) only — tag l. Gimli is named in The Hobbit, The Two Towers,
@@ -320,12 +322,30 @@ export const pack: Pack = {
     "gror": ["l",
       "Dáin I's son and Thrór's brother, who led many of Durin's folk east to the Iron Hills; grandfather of Dáin Ironfoot.",
       "Not long after most of Durin's Folk abandoned the Grey Mountains, Grór, Dáin's son, went away with many followers to the Iron Hills; but Thrór, Dáin's heir, with Borin his father's brother and the remainder of the people returned to Erebor. His son Náin led the Iron Hills host that turned the day at Azanulbizar, driving the Orcs to the very threshold of Moria. His grandson Dáin Ironfoot came from the Iron Hills to the Battle of Five Armies and became King under the Mountain."],
-    "gimli": ["h,l",
-      "The Dwarf of the Fellowship — boastful, loyal, and locked in a killing-contest with Legolas at Helm's Deep that turns into the greatest friendship of the age.",
+    "gimli": ["l",
+      "The Dwarf of the Fellowship — Glóin's son, boastful, loyal, and locked in a killing-contest with Legolas at Helm's Deep that turns into the greatest friendship of the age.",
       "After the War he had found a mountain of his own: he was made Lord of the Glittering Caves behind Helm's Deep, and wrought new works there in the friendship of Rohan. When Aragorn died, Gimli sailed over Sea with Legolas out of desire to see again the beauty of Galadriel — by her grace the Dwarf was received into the West."],
     "azog": ["l",
       "The great orc of Moria who beheaded Thrór and sparked a war. The Dwarves hunted his whole people down until, at Azanulbizar, young Dáin Ironfoot took his head in front of both armies.",
       "The war of the Dwarves and Orcs lasted six years and emptied the Misty Mountains; when it was done Azog's head was set on a stake with the same purse of coins stuffed in its mouth that he had thrown at Thrór's. His son Bolg waited fifty years to rebuild the northern orcs — and spent them all in one morning at the Five Armies."],
+
+    // Faramir: DESC said he "Learns to love books and Éowyn both" — "love books" is not attested in the books.
+    // Removed the unattested claim; added the Forbidden Pool of Henneth Annûn where he takes Frodo prisoner.
+    "faramir": ["l",
+      "Boromir's younger brother — the captain of Ithilien who takes Frodo prisoner at the Forbidden Pool of Henneth Annûn and lets him go, because he understands what the Ring is where his brother could not. He learns to love Éowyn.",
+      "He took the Black Breath defending the causeway forts, and his father Denethor, mad with despair, nearly burned him alive on a pyre — saved by Beregond's desertion and Pippin's running. Healed by Aragorn, he wed Éowyn and was made Prince of Ithilien, ruling the gardens of Emyn Arnen in the lee of the mountains he had guarded all his life."],
+
+    // Éowyn: DEEP said she "bore the Black Breath" — the books call the Nazgûl sickness the Black Shadow
+    // for her and Merry (Aragorn uses "Black Breath" only of Faramir). Corrected to the books' wording.
+    "eowyn": ["l",
+      "The shieldmaiden of Rohan, trapped in a hall tending an old man while her heart screams for battle. She rides to war in secret as Dernhelm, and when the Witch-king — whom no living man can kill — towers over her, the helm of her secrecy falls from her, and she answers: 'But no living man am I! You look upon a woman. Éowyn I am, Éomund's daughter.'",
+      "With Merry's barrow-blade of Westernesse she brought the Black Captain low — his mace broke her arm — and the Black Shadow lay heavy on her. With her last strength she drove her sword between crown and mantle. The sword broke into shards; the crown rolled away with a clang; and the mantle and hauberk lay empty. Healed by Aragorn in the Houses of Healing, she found her war-wrath fade before the love of Faramir — 'I will be a shieldmaiden no longer... I will be a healer, and love all things that grow' — and wed the Prince of Ithilien, outliving the age of heroes in the gardens of Emyn Arnen."],
+
+    // Merry: DEEP said he "took the Black Breath" — the books call the malady the Black Shadow for him.
+    // DESC tightened: "kneels the Witch-king low" → "stabbed the Black Captain from behind" (book-attested).
+    "meriadoc-brandybuck": ["l",
+      "Merry — the clever one of the hobbit quartet, who studies maps, rides with the Rohirrim as a knight's squire, and stabbed the Black Captain from behind so Éowyn could finish him.",
+      "The Black Shadow took hold of him from that stroke and he was healed by Aragorn's own hands, then served King Éomer to the war's end as a knight of the Mark. Master of Buckland for a long life and the Shire's greatest scholar, he and Pippin rode south together in old age to Rohan and Gondor, died there within a year of each other, and were laid in Rath Dínen among the great of Gondor — until the day they were set in honour beside King Elessar himself."],
   },
 
   places: [
