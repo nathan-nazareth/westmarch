@@ -181,6 +181,39 @@ export const pack: Pack = {
       "The Vala of raw strength and good moods — greatest in strength and deeds of prowess, surnamed Astaldo the Valiant. He delights in wrestling and contests of strength; his weapons are his hands, and he laughs ever, in sport or in war.",
       "He came last to Arda, to aid the Valar in the first battles with Melkor — a spirit of great strength who came hearing that there was battle in the Little Kingdom, and Melkor fled before his wrath and his laughter. He stood forth as champion of the Valar and wrestled with Melkor, casting him upon his face. He has little heed for either the past or the future, and is of no avail as a counsellor, but is a hardy friend."
     ],
+
+    // ── Batch: verified against the corpus (.tmp-books/*.txt) ──
+    // theodred: the deep ending previously said Théoden grieved "at his grave",
+    // but no grave of Théodred is in the books; the grave at Helm's Deep is Háma's.
+    // Sharpened with the books' own words: "your right hand, Second Marshal Of the Mark",
+    // "slain upon the West Marches", "many perished at the crossing", and Théoden naming
+    // Éomer his heir on hearing the tidings.
+    "theodred": ["l",
+      "Théoden's son, his right hand, and Second Marshal of the Mark — entrusted with Rohan's western defence.",
+      "The tidings came that Théodred your son was slain upon the West Marches — 'your right hand, Second Marshal Of the Mark'. He fell in battle with Saruman at the Crossings of Isen on 25 February 3019; 'many perished at the crossing'. On the morning he rode out from Meduseld Théoden said: 'I have no child. Théodred my son is slain. I name Éomer my sister-son to be my heir.'"],
+
+    // erkenbrand: previous deep claimed he "served Théoden and then Éomer's reign as a
+    // lord of the Mark" and that "his house kept the Westfold" — not in the books.
+    // Replaced with the books: he dwelt in the Hornburg at Helm's Gate, was beaten at
+    // the Second Battle of the Fords of Isen (2 March 3019), came down from the hills at
+    // dawn beside Gandalf, and made his men swear never again to pass the Fords of Isen
+    // in arms.
+    "erkenbrand": ["l",
+      "Master of Westfold on the borders of the Mark, who dwelt in the Hornburg at Helm's Gate and made the fastness strong against Saruman.",
+      "Saruman's host beat him at the Second Battle of the Fords of Isen on 2 March 3019, and he drew off the men he could gather towards his fastness in Helm's Deep. At dawn on the Rock he came down from the hills beside Gandalf and the king's company, blowing a great black horn, and the besiegers broke before him. Afterwards he made his men swear an oath: never again to pass the Fords of Isen in arms, nor march with the enemies of Men."],
+
+    // gwindor: previous deep said he "laboured as a thrall fourteen years" (not attested)
+    // and that he "found a raving man over a fresh grave" (in the books Beleg found him;
+    // together they found Túrin fettered, Túrin slew Beleg, and they buried him).
+    "gwindor": ["s",
+      "A lord of Nargothrond, son of Guilin and brother of Gelmir, who grieved for Gelmir's death at Dagor Bragollach and rode to the Nirnaeth with rash courage to the very doors of Angband — all were slain save Gwindor only, whom they took alive.",
+      "He was not slain, but put to labour in the mines of the North, whence the mining Elves might sometimes escape by secret tunnels — and so Beleg found him spent and bewildered in Taur-nu-Fuin. Together they found Túrin fettered in an orc camp; Túrin awoke in rage, mistook Beleg for a foe, and slew him; Gwindor helped lay Beleg in a shallow grave beside Belthronding his great bow, took Anglachel from his friend's hand, and later gave it to Túrin at Eithel Ivrin. He spoke ever against Túrin's bridge and open war in the council of Nargothrond, and was overruled. At Tumhalad Túrin bore him from the rout, wounded to the death; Gwindor said his body was marred beyond healing — 'I must leave Middle-earth' — and bade him save Finduilas: 'she alone stands between thee and thy doom.'"],
+
+    // nain: tighten the ending with the books' own words — the mattock splintering on
+    // the stone, the mail-collar withstanding the edge, Dáin "a stripling" with his red axe.
+    "nain": ["l",
+      "Dáin's father, who led his mail-clad warriors of the Iron Hills to the very gates of Moria at the Battle of Azanulbizar.",
+      "Náin stood before the Gate and cried with a great voice: 'Azog! If you are in come out! Or is the play in the valley too rough?' — 'half blind with rage, and also very weary with battle, whereas Azog was fresh and fell and full of guile'. Azog darted aside and kicked Náin's leg, so that the mattock splintered on the stone where he had stood, then hewed his neck; 'his mail-collar withstood the edge, but so heavy was the blow that Náin's neck was broken and he fell.' Up the steps after him leaped Dáin Ironfoot, Náin's son, 'a stripling in the reckoning of the Dwarves', and slew Azog before the doors and hewed off his head."],
   },
 
   places: [
