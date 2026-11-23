@@ -138,6 +138,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At the East-gate of Moria Azog slew Thrór: the Dwarf-king's body was flung out on the steps with his head severed, and AZOG branded on the brow in dwarf-runes — 'I wrote it! I killed him! I am the master!'",
     src: "l",
   },
+  "azog|thorin-oakenshield": {
+    note: "At Azanulbizar Azog overbore Thorin Oakenshield, who shielded himself with an oak branch and stood at bay until Dáin slew the Orc. The chronicle scores Azog the stronger, and agrees with the book.",
+    src: "l",
+    chronicle: "azog",
+  },
   "beorn|bolg": {
     note: "At the Battle of Five Armies the bear came down alone through the goblin lines, carried Thorin out of the press, and returned to crush Bolg in his arms.",
     src: "h",
