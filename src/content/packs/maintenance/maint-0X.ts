@@ -40,8 +40,8 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 2-4",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor.",
+  title: "Book-attribution corrections: batches 2-5",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquenta's own words.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -158,6 +158,23 @@ export const pack: Pack = {
     "grimbeorn": ["l",
       "Beorn's son, who kept the High Pass and the Carrock after his father.",
       "In the War of the Ring the Beornings kept open the High Pass and the Ford of Carrock — 'their tolls are high,' Glóin said, 'and like Beorn of old they are not over fond of dwarves. Still, they are trusty.' Grimbeorn the Old, son of Beorn, was lord of many sturdy men, and to their land between the Mountains and Mirkwood neither orc nor wolf dared to go."
+    ],
+
+    // Glorfindel: DESC previously claimed he was "re-embodied in Valinor" and
+    // "sent back to Middle-earth in the Second Age" — unattested in the books.
+    // His death at Cirith Thoronath is a fate, so it belongs in guide_deep, not
+    // the safe summary; the burial flowers are yellow, not "golden celandine".
+    "glorfindel": ["l,s",
+      "The Elf-lord of Gondolin, chief of the House of the Golden Flower, and by the Third Age Elrond's chief captain — driving the Riders off the Bridge of Mitheithel and facing them again at the Ford of Bruinen in TA 3018.",
+      "He held the pass of Cirith Thoronath in Gondolin's rear-guard, fighting a Balrog on a pinnacle of rock until both fell to ruin in the abyss. Thorondor bore up his body out of the abyss, and they buried him in a mound of stones beside the pass, where yellow flowers bloomed amid the barrenness of stone. At Fornost in TA 1974 the Witch-king turned to flight before him; Glorfindel forbade pursuit and foretold a doom 'not by the hand of man'."
+    ],
+
+    // Tulkas: DEEP previously claimed he is "prophesied to face Morgoth again"
+    // at the end of days — not attested in the published books. Replaced with the
+    // Valaquenta's own words.
+    "tulkas": ["s",
+      "The Vala of raw strength and good moods — greatest in strength and deeds of prowess, surnamed Astaldo the Valiant. He delights in wrestling and contests of strength; his weapons are his hands, and he laughs ever, in sport or in war.",
+      "He came last to Arda, to aid the Valar in the first battles with Melkor — a spirit of great strength who came hearing that there was battle in the Little Kingdom, and Melkor fled before his wrath and his laughter. He stood forth as champion of the Valar and wrestled with Melkor, casting him upon his face. He has little heed for either the past or the future, and is of no avail as a counsellor, but is a hardy friend."
     ],
   },
 
