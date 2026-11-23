@@ -1,7 +1,6 @@
 // Maintenance pack: book-attribution corrections (batch 2)
 // Fixes clear over-claims found by corpus sweep that maint-01.ts missed.
 // Rule: copy current text in full; only change the books tag.
-//
 // VERIFIED against corpus (.tmp-books/*.txt) by grep sweep:
 //   witch-king-of-angmar: 0 hits in Silmarillion — tag should be l, not l,s
 //   mouth-of-sauron:     0 hits in Silmarillion — tag should be l, not l,s
@@ -11,13 +10,32 @@
 //   elrond:        DESC claimed "four thousand years old" — not attested in the books. Removed.
 //   thranduil:     DEEP claimed "Son of Oropher" — Oropher is not in the corpus. Removed.
 //   samwise-gamgee: DESC claimed he led Bill out of Moria — Gandalf led Bill; Sam did not. Removed.
+//
+// Batch 3 (the Powers) — false power comparisons and one loose claim:
+//   melkor-prime:  DESC claimed "Mightier than all the other Valar combined, he could unmake
+//                  the world with a thought" — not in the books. DEEP claimed "stronger than
+//                  Tulkas in body, stronger than Manwë in mind, stronger than Varda in light" —
+//                  also not in the books, and the Valaquenta says Tulkas is "Greatest in
+//                  strength and deeds of prowess" and that Melkor "feared [Varda] more than all
+//                  others whom Eru made". Both replaced with attested wording.
+//   morgoth-diminished: DESC said "bound to a single physical form" — the books say he could
+//                  change his form early on, and lost that power; sharpened.
+//   ulmo:          DEEP said "hiding Turgon so Gondolin could be built" — the books say Ulmo
+//                  GUIDED Turgon to the hidden vale; and "sending Tuor as his messenger" —
+//                  the books say he chose Tuor as the instrument of his designs and bade him
+//                  seek out Gondolin. Corrected, with the wake-at-Vinyamar detail added.
+//   aulë:          DEEP said the Dwarves "sleep in stone until the last days" — the books say
+//                  they sleep "until the Firstborn have awakened upon Earth"; and the belief
+//                  that they would "help Aulë rebuild the world" is the Valar, not the Dwarves
+//                  (it is the Dwarves' part "to serve Aulë and to aid him in the remaking of
+//                  Arda"). Corrected.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batch 2",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee.",
+  title: "Book-attribution corrections: batch 2, plus Powers corrections",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo and aulë.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -44,6 +62,40 @@ export const pack: Pack = {
     "thranduil": ["l,h,s",
       "The Elvenking of The Hobbit — Legolas's father, he rules a woodland realm in Mirkwood, imprisons thirteen Dwarves and one hobbit for trespassing, and shows up to wars exactly when it matters.",
       "He rebuilt the Woodland Realm after the Last Alliance and held it through Mirkwood's darkening — dwarves in the dungeon, dragons in the north, necromancers in the south. He fought at the Five Armies and held his halls against Dol Guldur's assaults in the War of the Ring, and on the day of the New Year of the Elves he met Celeborn in the midst of the forest and they renamed Mirkwood Eryn Lasgalen, The Wood of Greenleaves."],
+
+    // ── Batch 3: the Powers ──
+    // Melkor (Prime): DESC said "Mightier than all the other Valar combined, he could unmake
+    // the world with a thought" — no such claim in the books; the Valaquenta says only that
+    // "the mightiest of those Ainur who came into the World was in his beginning Melkor" and
+    // that he "contended with Manwë and all the Valar". DEEP said "stronger than Tulkas in
+    // body, stronger than Manwë in mind, stronger than Varda in light" — the Valaquenta calls
+    // Tulkas "Greatest in strength and deeds of prowess", and says Melkor "feared [Varda]
+    // more than all others whom Eru made". Replaced both with the books' own words.
+    "melkor-prime": ["s",
+      "The first Dark Lord at the height of his power, before his might was dispersed into the corruption of Arda. The mightiest of the Ainur who came into the World was Melkor in his beginning, and he contended with Manwë and all the Valar.",
+      "He was the apex of created power — but the books measure him only against the Valar as a whole, and one of them: Tulkas, greatest in strength and deeds of prowess, wrestled him down and cast him upon his face, and Aulë's chain Angainor bound him. In light he stood against Varda himself, whom he feared more than all others whom Eru made. His fall came from within, as his might passed into the corruption of Arda and he could never again be whole."],
+    // Morgoth (Diminished): DESC said "Bound to a single physical form" as though it were the
+    // whole of his weakness. The books are more exact: he could change his form early on
+    // ("that power he was soon to lose for ever"), and what dispersed him was his own
+    // habit of pouring his might into his servants and works — "his might passed into them
+    // and was dispersed, and he himself became ever more bound to the earth".
+    "morgoth-diminished": ["s",
+      "The Dark Lord after ages of pouring his native power into the corruption of Arda. His might passed into his servants and works and was dispersed, and he himself became ever more bound to the earth, until even the greatest Elves and Men could wound him.",
+      "By the time of the First Age's end, Morgoth was a shadow of his former self. He came forth from Angband in black armour, iron-crowned, his vast shield casting a shadow over him like a stormcloud, and hurled Grond aloft and swung it down like a bolt of thunder; Fingolfin sprang aside and wounded him seven times, and seven times Morgoth gave a cry of anguish, until at the last he bore down his shield upon the King, who was crushed to his knees three times and rose again each time with broken shield and stricken helm. The host of Valinor broke his fortress, and he was cast through the Door of Night. In the final battle he will return, but even then he will not be the Prime Melkor."],
+    // Ulmo: DEEP said "hiding Turgon so Gondolin could be built" — the books say he GUIDED
+    // Turgon to the hidden vale of Tumladen. It also said "sending Tuor as his messenger" —
+    // the books say he chose Tuor as "the instrument of his designs" and then bade him go
+    // and seek out the hidden kingdom of Gondolin. Both corrected; the Vinyamar detail added.
+    "ulmo": ["s",
+      "Lord of all waters — rivers, seas, rain. He never abandoned Middle-earth as the other gods largely did, and kept sending dreams and warnings to those who would listen, in the voices of streams and shorelines.",
+      "It was Ulmo's hidden work that saved the remnant: guiding Turgon to the hidden vale of Tumladen so that Gondolin could be built, and choosing Tuor as the instrument of his designs — he bade Tuor seek out the hidden kingdom of Gondolin, and gave him a great cloak to mantle him in shadow from his enemies. He bore up Elwing out of the waves and gave her the likeness of a great white bird. He will remain until the end, for all waters are his roads, and by them he hears everything."],
+    // Aulë: DEEP said the Dwarves "sleep in stone until the last days" — the books say they
+    // sleep "until the Firstborn have awakened upon Earth"; and the rebuilding of the world
+    // is the Dwarves' service TO Aulë ("their part shall be to serve Aulë and to aid him in
+    // the remaking of Arda after the Last Battle"), not their own work. Corrected.
+    "aule": ["s",
+      "The smith-god, maker of mountains and crafts. He created the Dwarves in secret and was told off for it — though Ilúvatar gave them life of their own. He also taught Sauron everything Sauron knew, which he must regret.",
+      "When the Elves awoke, Aulë's impatient handiwork was set to sleep under stone, and Ilúvatar's word was that they should not come forth until the Firstborn had awakened upon Earth. Their part, it is said, is to serve Aulë and aid him in the remaking of Arda after the Last Battle; and the Seven Fathers of the Dwarves are said to return to live again in their own kin, and to bear once more their ancient names."],
 
     // Samwise: DESC said he led Bill out onto the dry ground after Moria — Gandalf led Bill,
     // not Sam. Removed the misattribution.
