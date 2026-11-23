@@ -32,7 +32,7 @@ export const pack: Pack = {
     // The one Númenor heading on the contents page: the island itself, its
     // provinces, and the havens the Faithful kept in Middle-earth.
     "Númenor (Westernesse)": [
-      "numenor", "umbar", "oromet",
+      "numenor", "oromet",
       "andustar", "andunie", "armenelos", "eldalonde", "emerie",
       "forostar", "hyarnustar", "hyarrostar", "meneltarma",
       "mittalmar", "nindamos", "nisimaldar", "ondosto",

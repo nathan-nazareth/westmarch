@@ -277,8 +277,8 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
   // The island of Númenor gets one heading, never two: the session-02 pack
   // files the island's provinces under the same key, and the two lists are
   // unioned, so the hand-written places below keep their place under it.
-  "Númenor (Westernesse)": ["numenor", "umbar", "oromet"],
-  "Harad, Khand & Rhûn": ["harad", "far-harad", "khand", "rhun"],
+  "Númenor (Westernesse)": ["numenor", "oromet"],
+  "Harad, Khand & Rhûn": ["harad", "far-harad", "khand", "rhun", "umbar"],
   "The Shire & Eriador": [
     "the-shire", "hobbiton", "bag-end", "bywater", "bree", "prancing-pony",
     "old-forest", "barrow-downs", "weathertop", "rivendell", "grey-havens",
