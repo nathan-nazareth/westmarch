@@ -7,7 +7,7 @@ import type { Pack } from "../types.js";
 export const pack: Pack = {
   id: "maint-01",
   title: "Book-attribution corrections: batch 1",
-  scope: "Fix clear over/under-claims of book tags across characters and places.",
+  scope: "Fix clear over/under-claims of book tags across characters and places; deepen quarry and trollshaws endings; add missing place Glittering Caves (Aglarond).",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -108,6 +108,9 @@ export const pack: Pack = {
     // New place: Towers of the Teeth (Carchost & Narchost)
     ["towers-of-the-teeth", "Towers of the Teeth (Carchost & Narchost)", "fortress", "l", // Verified: The Two Towers, The Return of the King, LOTR Appendices
       "The twin watchtowers on the cliffs above the Morannon, built by Gondor after the Last Alliance to guard the entrance to Mordor."],
+    // New place: Glittering Caves of Aglarond (behind Helm's Deep)
+    ["glittering-caves", "Glittering Caves (Aglarond)", "caves", "l", // Verified: The Two Towers, The Return of the King, LOTR Appendices
+      "The caverns behind Helm's Deep, where Gimli went with Legolas after the war and which he made his lordship as Lord of the Glittering Caves."],
   ],
 
   // Deepened place endings (spoiler-gated)
@@ -119,15 +122,25 @@ export const pack: Pack = {
     // in Doriath (Silmarillion ch. 15: "Taur-im-Duinath it was named, the Forest between the Rivers")
     "taur-im-duinath": "The forest between the rivers is wild; no folk dwell there, and the rivers run free. It lay between the Aros and Sirion in the realm of Doriath.",
     // towers-of-the-teeth: ending from ROTK and Appendices
-    "towers-of-the-teeth": "At the storm of the Black Gate the towers swayed, tottered, and fell down; the ground groaned and quaked, and the earth opened beneath them."
+    "towers-of-the-teeth": "At the storm of the Black Gate the towers swayed, tottered, and fell down; the ground groaned and quaked, and the earth opened beneath them.",
+    // quarry: book-attested detail — Bagshot Row below Bag End was 'a yawning sand and gravel quarry'
+    // under Sharkey's Men in the Scouring, then levelled and made a garden again.
+    "quarry": "The stone is cut still; the White Downs yield their pale rock, and the Shire's walls stand firm. In the Scouring, Bagshot Row below Bag End was 'a yawning sand and gravel quarry'; after the trouble it was levelled and made into a large sheltered garden once more.",
+    // trollshaws: book-attested detail — Pippin knew the tale of Bilbo and the three
+    // trolls and looked at the stone figures with suspicion.
+    "trollshaws": "The three trolls stand as stone still; the Road runs past them, and travellers hurry by at night. Pippin knew the story well — Bilbo and Frodo had told it often — and he looked at the stone trolls with suspicion, wondering if some magic might suddenly bring them to life again.",
+    // glittering-caves: book-attested detail — Gimli became Lord of the Glittering Caves.
+    "glittering-caves": "After the fall of Sauron, Gimli brought south Dwarf-folk of Erebor and became Lord of the Glittering Caves; Legolas went with him and they stood together among the crystals, and Gimli said never before had a Dwarf claimed a victory over an Elf in a contest of words.",
   },
 
   placeRegions: {
-    "Mordor": ["towers-of-the-teeth"]
+    "Mordor": ["towers-of-the-teeth"],
+    "Rohan & Gondor": ["glittering-caves"]
   },
 
   placeAliases: {
-    "towers-of-the-teeth": ["Carchost", "Narchost", "Towers of the Teeth", "Teeth of Mordor"]
+    "towers-of-the-teeth": ["Carchost", "Narchost", "Towers of the Teeth", "Teeth of Mordor"],
+    "glittering-caves": ["Aglarond", "the Glittering Caves", "caves of Aglarond"]
   },
 
   // No dictionary changes this batch (word-form matching requires more care).
