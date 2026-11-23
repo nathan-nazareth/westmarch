@@ -38,8 +38,8 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batch 2, plus Powers corrections",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo and aulë.",
+  title: "Book-attribution corrections: batches 2-4",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -128,6 +128,35 @@ export const pack: Pack = {
     "samwise-gamgee": ["l",
       "The gardener of Bag End, who loved his master and would not leave him. He went out of the Shire with Frodo and the others, and he was the last of the Company over the Bridge of Khazad-dûm. He fought the great spider Shelob with his own sword, and he bore the Ring for a little while. He came home to his garden and to Rose, and the Shire was a happier place for his coming.",
       "He bore the Ring himself for a little while: he took it from Frodo at the Tower of Cirith Ungol, and gave it back when Frodo asked him for it. He fought Shelob with the little sword named Sting, which Frodo had carried before him, and on the road to the Cracks of Doom he carried Frodo on his back with the Ring in his hand, and said: 'I can't carry it for you, but I can carry you and it as well.' On the Caradhras pass Boromir carried him up through the snow, and Gandalf led Bill behind them. He was Master of the Shire, and Mayor of Michel Delving seven times, and the father of Elanor the Fair, of Goldilocks, of Frodo-lad, of Rosie-lass, of Merry and of Pippin, and of more children after them. Rose died on Mid-year's Day of the year 1482 by Shire reckoning, the sixty-first year of the Fourth Age; and on the twenty-second of September he rode out from Bag End, and gave the Red Book to Elanor at the Tower Hills. The tradition of the Fairbairns is that he passed the Towers, and went to the Grey Havens, and passed over Sea, last of the Ring-bearers: for Frodo had said to him, 'Though you too were a Ring-bearer, if only for a little while. Your time may come.'"],
+
+    // Amras: DESC said "last of Fêanor's seven sons to fall" — both Amrod and Amras
+    // were slain at the Mouths of Sirion, and Maedhros and Maglor alone remained of
+    // the seven; "Fêanor" is also a misspelling of Fëanor.
+    "amras": ["s",
+      "The twin of Amrod, youngest of Fëanor's seven sons, bound by the oath that drove the Noldor to Middle-earth.",
+      "He and Amrod held the rearguard of every retreat their father's oath demanded. Both perished at the Mouths of Sirion, where the sons of Fëanor assaulted Elwing's people; they died in the surf, their oath unfulfilled. Maedhros and Maglor alone remained thereafter of the seven sons of Fëanor."
+    ],
+
+    // Bofur: DESC called him a "flute-player" and "Bombur's brother" and gave him a
+    // "yellow hood" — none of that is in the books. The books only say he was of
+    // Thorin's company, descended from Dwarves of Moria but not of Durin's line, and
+    // that he survived the Battle of Five Armies and was still at Erebor in the War
+    // of the Ring.
+    "bofur": ["h,l",
+      "One of Thorin's company — a Dwarf descended from the line of Moria, though not of Durin's own folk, who survived the Battle of Five Armies and was still at Erebor in the War of the Ring.",
+      "After the battle settled at Erebor rich as the rest. The tale lets him go gently: one of the few Dwarves of the company to reach an unhurried old age."
+    ],
+
+    // Grimbeorn: DEEP said the Beornings gave bread and showed no mercy to
+    // goblin-merchants, that their toll-gates stood "until the mountains emptied",
+    // and that "the line of the bear-men fades from record" — none of that is in
+    // the books. The books say their tolls are high, they keep open the High Pass
+    // and the Ford of Carrock, they are trusty but not over fond of dwarves, and
+    // neither orc nor wolf dared to go to their land.
+    "grimbeorn": ["l",
+      "Beorn's son, who kept the High Pass and the Carrock after his father.",
+      "In the War of the Ring the Beornings kept open the High Pass and the Ford of Carrock — 'their tolls are high,' Glóin said, 'and like Beorn of old they are not over fond of dwarves. Still, they are trusty.' Grimbeorn the Old, son of Beorn, was lord of many sturdy men, and to their land between the Mountains and Mirkwood neither orc nor wolf dared to go."
+    ],
   },
 
   places: [],
