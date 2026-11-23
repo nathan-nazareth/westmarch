@@ -77,11 +77,7 @@ export const pack: Pack = {
     ],
 
     // Nazgûl: the Witch-king fell at the Pelennor Fields ten days before the Ring was unmade
-    "nazgul": ["l",
-      "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
-      "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."
-    ],
-
+    // (the l,s tag is set below, in the batch-7 block — this comment marks the entry)
     // Elrond: DESC said "four thousand years old at the time of The Lord of the Rings" —
     // not attested in the books. Removed the unverified age claim.
     "elrond": ["l,h,s",
