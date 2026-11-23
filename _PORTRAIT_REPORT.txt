@@ -1,7 +1,6 @@
-DB rows:254 files:248 RESOLVED:234 UNRESOLVED:16 DUPLICATE-FIGHTERS:4
+DB rows:254 files:250 RESOLVED:236 UNRESOLVED:14 DUPLICATE-FIGHTERS:4
 
---- UNRESOLVED FIGHTERS (16) ---
-  beren                  | Beren | keys:[beren,erchamion,berenerchamion,berenonehand,onehand,berentheonehanded,berenofdorthonion] | near:[]
+--- UNRESOLVED FIGHTERS (14) ---
   aerin                  | Aerin | keys:[aerin,aerinofdorlomin,kinswomanofhurin,wifeofbrodda] | near:[kinswomanofhurin]
   tar-miriel             | Tar-Míriel | keys:[tarmiriel,arzimraphel,miriel,daughteroftarpalantir,fourthqueenofnumenor] | near:[]
   tar-atanamir           | Tar-Atanamir | keys:[taratanamir,thegreat] | near:[]
@@ -12,7 +11,6 @@ DB rows:254 files:248 RESOLVED:234 UNRESOLVED:16 DUPLICATE-FIGHTERS:4
   will-whitfoot          | Will Whitfoot | keys:[willwhitfoot,themayor,mayorofmicheldelving,oldwill] | near:[]
   ted-sandyman           | Ted Sandyman | keys:[tedsandyman,themillersson,millersson,themiller] | near:[]
   dis                    | Dís | keys:[dis,thorinssister,sisterofthorin,motheroffiliandkili,dwarfwomanoferebor] | near:[thorinssister,sisterofthorin,motheroffiliandkili]
-  huan                   | Huan | keys:[huan,thehoundofvalinor,huanthehound,houndofvalinor,thegreathound,wolfhound] | near:[]
   horn-of-the-mark       | Horn of the Mark | keys:[hornofthemark] | near:[]
   arkenstone             | Arkenstone | keys:[arkenstone] | near:[]
   sceptre-of-annuminas   | Sceptre of Annúminas | keys:[sceptreofannuminas] | near:[]
