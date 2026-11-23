@@ -78,6 +78,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["glaurung", "smaug", ">", "Father of Dragons — the first flame outburns the last heir"],
   ["smaug", "bard-the-bowman", ">", "It took the Black Arrow and a bare patch"],
   ["smaug", "girion", ">", "Girion's arrows bounced off"],
+  ["saruman", "theodred", ">", "Théodred fell in battle with Saruman at the Crossings of Isen (Appendix A, 'The House of Eorl')"],
 
   // ⚔️ Attested single combats (canon-duel feature) ⚔️
   ["gothmog", "fingon", ">", "Gothmog's axe came through the fire at the Nirnaeth"],

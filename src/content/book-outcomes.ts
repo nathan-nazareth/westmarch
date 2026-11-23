@@ -432,12 +432,6 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "A Balrog of Morgoth flew from Thangorodrim and lay hidden at the foundations of Moria; Durin the Deathless was slain by it.",
     src: "s", kind: "winner",
   },
-  // 🏹 The Battle of Fornost 🏹
-  "glorfindel|witch-king-of-angmar": {
-    winner: "glorfindel",
-    how: "At the Battle of Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit.",
-    src: "l", kind: "winner",
-  },
   // 🌊 The Black Water of Moria 🌊
   "watcher-in-the-water|oin": {
     winner: "watcher-in-the-water",
@@ -473,6 +467,18 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     winner: "glaurung",
     how: "At Amon Ethir Nienor stared into the eyes of Glaurung, and he put forth his power and laid a spell of utter darkness and forgetfulness upon her; the Worm's malevolence undid her, and she remembered all the days of her life.",
     src: "s", kind: "winner",
+  },
+  // 🌿 Lúthien and the Red Maw 🌿
+  "luthien|carcharoth": {
+    winner: "luthien",
+    how: "At the Gate of Angband Lúthien stood forth before Carcharoth and commanded him to sleep, and he was felled as though lightning had smitten him; her power was spent, and the wolf rose again in wrath until Huan met him in the forest of Esgalduin and they took one another's lives (The Silmarillion, 'Of Beren and Lúthien').",
+    src: "s", kind: "override",
+  },
+  // 🌄 The Crossings of Isen 🌄
+  "saruman|theodred": {
+    winner: "saruman",
+    how: "In the War of the Ring Théodred fell in battle with Saruman at the Crossings of Isen (The Lord of the Rings, Appendix A, 'The House of Eorl').",
+    src: "l", kind: "winner",
   },
 };
 
