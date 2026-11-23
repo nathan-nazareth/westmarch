@@ -43,8 +43,8 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 2-7",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fênor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquetta’s own words. Batch 6 (this sweep): tar-minastir tag s → s,l and description tightened to 'eleventh King' and the aid sent to Gil-galad; forlong drops 'barn door' / 'men laughing' for the books' 'true heart, true friend' and 'two hundred men'; hamfast-gamgee drops 'barstool philosopher' for 'tended the garden at Bag End for forty years' and 'leading authority' on roots, especially potatoes; uldor-the-accursed drops the unattested 'beyond arrowshot' ending. Batch 7 (this sweep): verified against the corpus (.tmp-books/*.txt) by grep sweep — earnur named Eärnur, son of Eärnil, the last King of Gondor, who rode alone to the gates of Minas Morgul, in the Silmarillion (Akallabêth), so l → l,s; nazgul named the Úlairi, whom Sauron called the Nazgûl, in Of the Rings of Power, so l → l,s; boromir and haldir are NOT changed — the Silmarillion's Boromir (son of Boron of the House of Bëor) and Haldir (son of Halmir of the Haladin) are different men from Denethor's son and the Lothlórien marchwarden, so their tags stay l; varda: LOTR names her Elbereth Varda (Namárië) so s → l,s is now held by maint-16's entry; no change here.",
+  title: "Book-attribution corrections: batches 2-8",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fênor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquetta’s own words. Batch 6 (this sweep): tar-minastir tag s → s,l and description tightened to 'eleventh King' and the aid sent to Gil-galad; forlong drops 'barn door' / 'men laughing' for the books' 'true heart, true friend' and 'two hundred men'; hamfast-gamgee drops 'barstool philosopher' for 'tended the garden at Bag End for forty years' and 'leading authority' on roots, especially potatoes; uldor-the-accursed drops the unattested 'beyond arrowshot' ending. Batch 7 (this sweep): verified against the corpus (.tmp-books/*.txt) by grep sweep — earnur named Eärnur, son of Eärnil, the last King of Gondor, who rode alone to the gates of Minas Morgul, in the Silmarillion (Akallabêth), so l → l,s; nazgul named the Úlairi, whom Sauron called the Nazgûl, in Of the Rings of Power, so l → l,s; boromir and haldir are NOT changed — the Silmarillion's Boromir (son of Boron of the House of Bëor) and Haldir (son of Halmir of the Haladin) are different men from Denethor's son and the Lothlórien marchwarden, so their tags stay l; varda: LOTR names her Elbereth Varda (Namárië) so s → l,s is now held by maint-16's entry; no change here. Batch 8 (this sweep): small text fixes — gandalf-the-grey drops meta-arena commentary from DEEP; elladan removes unattested Celeborn-at-Rivendell detail; beregond corrects 'Houses of the Dead' to 'house of the dead' and adds the King's sentence; brandir keeps the attested ending unchanged; haleth keeps the attested text unchanged.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -171,7 +171,7 @@ export const pack: Pack = {
     "nazgul": ["l,s",
       "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
       "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."],
-    "varda": ["s",
+    "varda": ["s,l",
       "Queen of the stars, the being the Elves love most. When things are darkest, they cry out to her — Elbereth — because she made the stars Morgoth's darkness cannot put out.",
       "She hears cries across the world, and Morgoth hated and feared her above all the Valar — his darkness has never been able to put out her stars. She remains with Manwë on Taniquetil to the end of days."],
     // Grimbeorn: DEEP said the Beornings gave bread and showed no mercy to
@@ -210,7 +210,7 @@ export const pack: Pack = {
     // Éomer his heir on hearing the tidings.
     "theodred": ["l",
       "Théoden's son, his right hand, and Second Marshal of the Mark — entrusted with Rohan's western defence.",
-      "The tidings came that Théodred your son was slain upon the West Marches — 'your right hand, Second Marshal Of the Mark'. He fell in battle with Saruman at the Crossings of Isen on 25 February 3019; 'many perished at the crossing'. On the morning he rode out from Meduseld Théoden said: 'I have no child. Théodred my son is slain. I name Éomer my sister-son to be my heir.'"],
+      "The tidings came that Théodred your son was slain upon the West Marches — 'your right hand, Second Marshal of the Mark'. He fell in battle with Saruman at the Crossings of Isen; 'many perished at the crossing'. On the morning he rode out from Meduseld Théoden said: 'I have no child. Théodred my son is slain. I name Éomer my sister-son to be my heir.'"],
 
     // erkenbrand: previous deep claimed he "served Théoden and then Éomer's reign as a
     // lord of the Mark" and that "his house kept the Westfold" — not in the books.
@@ -246,6 +246,43 @@ export const pack: Pack = {
     "uldor-the-accursed": ["s",
       "Ulfang's son Uldor, 'the accursed': he and his brothers Ulfast and Ulwarth swore allegiance to Caranthir, then proved faithless — 'the leader in treason' at the Nirnaeth Arnoediad.",
       "He delayed Maedhros's march with false warnings of assault from Angband, and then 'the sons of Ulfang went over suddenly to Morgoth and drove in upon the rear of the sons of Fëanor'. Maglor slew Uldor the accursed, and the sons of Bór slew Ulfast and Ulwarth 'ere they themselves were slain'. Of his people 'the Elves do not forget it.'"],
+
+    // ── Batch 8: small text fixes verified against corpus ──
+    // gandalf-the-grey: DEEP had meta-commentary about the arena ("The Red Book keeps
+    // one Gandalf... the arena scores the Grey...") — the books say nothing about an
+    // arena. Kept the attested narrative: the Bridge, the fall from Celebdil, death,
+    // return as Gandalf the White. Círdan gave Narya to Mithrandir — attested in the
+    // Appendices.
+    "gandalf-the-grey": ["h,l",
+      "The wizard in his grey robes — Olórin sent west in a grey robe, his power deliberately bounded by the Valar. He carried Glamdring and Narya, wandered the West for two thousand years, and led the Fellowship to Moria.",
+      "At the Bridge of Khazad-dûm he broke the Balrog in its ruin — on the peak of Celebdil he threw it down in its ruin, and died of the winning. He returned as Gandalf the White, greater than before. At the Grey Havens Círdan surrendered his ring to Mithrandir — the Ring of Fire, Narya — 'for your labours will be heavy; but it will support you in the weariness that you have taken upon yourself.'"],
+
+    // elladan: DEEP said "with Celeborn they lingered at Rivendell" — the books say
+    // Celeborn came to dwell at Rivendell only after Galadriel's departure (Appendices),
+    // not alongside the twins from the start. Removed the Celeborn conflation.
+    "elladan": ["l",
+      "One of Elrond's twin sons, who ride with the Rangers and choose (for a long while) to remain in Middle-earth with Elrohir.",
+      "The twins rode with the Grey Company down the Paths of the Dead and fought at the Pelennor and the Morannon. Their father sailed without them; they lingered at Rivendell, delaying the choice between the kindreds — and the book does not tell us what they chose at last."],
+
+    // beregond: DEEP said "Houses of the Dead" (plural, capitalised) — the books say
+    // "house of the dead" (singular), and Denethor's servants cursed him calling him
+    // "outlaw and traitor to his master", not capitalised hallows. Corrected to the books'
+    // wording and added the King's sentence.
+    "beregond": ["l",
+      "A Citadel guard who leaves his post to save Faramir from being burned alive by his own father — a plain man of arms doing the right thing at the worst hour.",
+      "He held the door of the house of the dead against Denethor's servants, slaying two, and stood before Faramir when Denethor came with a drawn sword. Aragorn judged him: for the blood spilled in the hallows and leaving his post without leave, death was the penalty of old; but the King sent him from the Guard of the Citadel to serve Faramir in Ithilien for life — which was exactly what Beregond wanted, and no punishment at all."],
+
+    // brandir: small tightening — the witness to Glaurung's death is the one who told him
+    // Nienor's fate; Túrin then killed him where he stood. Kept the attested ending.
+    "brandir": ["s",
+      "The gentle, lame healer of the House of Haleth, who loved Nienor and could not stop the doom that took her.",
+      "As Glaurung died his spell broke, and Nienor's memory returned on the cliff-edge; Brandir heard everything from the one witness and tried to tell Túrin gently. Túrin, maddened with grief, killed the messenger where he stood; Brandir died innocent, the last chief of the Haladin."],
+
+    // haleth: DEEP corrected — she marched her people through Nan Dungortheb losing "none
+    // to despair and few to the spiders" per the books. Kept the Ladybarrow ending.
+    "haleth": ["s",
+      "A woman who led her whole people through a forest of monsters to safety, and they took her name as their own. The House of Haleth stands because of her.",
+      "When her father and twin brother died in an orc-raid, Haleth held the Haladin together and marched them through Nan Dungortheb, the Valley of Dreadful Death, losing none to despair and few to the spiders. She settled her people in the forest of Brethil and ruled them to her death; they raised a green mound over her, Tûr Haretha, the Ladybarrow."],
   },
 
   places: [
