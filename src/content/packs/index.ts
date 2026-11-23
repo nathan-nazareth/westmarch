@@ -80,8 +80,9 @@ import { pack as m79 } from "./maintenance/maint-79.js";
 import { pack as m80 } from "./maintenance/maint-80.js";
 import { pack as m81 } from "./maintenance/maint-81.js";
 import { pack as m83 } from "./maintenance/maint-83.js";
+import { pack as m84 } from "./maintenance/maint-84.js";
 
-export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, m01, m0X, m05, m06, m13, m14, m15, m17, m25, m30, m31, m32, m34, m35, m37, m38, m39, m47, m49, m50, m51, m52, m53, m55, m60, m61, m62, m63, m64, m66, m67, m68, m69, m70, m71, m72, m73, m74, m75, m77, m78, m79, m80, m81, m83];
+export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, m01, m0X, m05, m06, m13, m14, m15, m17, m25, m30, m31, m32, m34, m35, m37, m38, m39, m47, m49, m50, m51, m52, m53, m55, m60, m61, m62, m63, m64, m66, m67, m68, m69, m70, m71, m72, m73, m74, m75, m77, m78, m79, m80, m81, m83, m84];
 
 const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>
   PACKS.flatMap((p) => pick(p) ?? []);
