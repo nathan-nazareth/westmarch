@@ -160,7 +160,7 @@ export const pack: Pack = {
     // the books. The books say their tolls are high, they keep open the High Pass
     // and the Ford of Carrock, they are trusty but not over fond of dwarves, and
     // neither orc nor wolf dared to go to their land.
-    "grimbeorn": ["l",
+    "grimbeorn": ["h,l",
       "Beorn's son, who kept the High Pass and the Carrock after his father.",
       "In the War of the Ring the Beornings kept open the High Pass and the Ford of Carrock — 'their tolls are high,' Glóin said, 'and like Beorn of old they are not over fond of dwarves. Still, they are trusty.' Grimbeorn the Old, son of Beorn, was lord of many sturdy men, and to their land between the Mountains and Mirkwood neither orc nor wolf dared to go."
     ],
