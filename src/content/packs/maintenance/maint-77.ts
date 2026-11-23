@@ -38,6 +38,16 @@ export const pack: Pack = {
       "The Isle of Werewolves is clean; Lúthien and Huan threw down the tower, and the grass is green. " +
       "Long before, Finrod built upon it a mighty watch-tower, Minas Tirith, to guard the western pass " +
       "of Sirion; but after Dagor Bragollach Sauron took it by assault and the fair isle became accursed.",
+
+    // ethir-anduin: the ending behind the lamp — the delta, the Sea-birds,
+    // the fishers of the Ethir, and the Corsairs who came up to the mouths of
+    // Anduin in the War of the Ring.
+    "ethir-anduin":
+      "The wide mouths and delta of Anduin lie where the Great River spreads into the Bay of Belfalas, " +
+      "and myriads of sea-birds whirled like a white dust in the sun when Gandalf saw it from Amon Hen. " +
+      "Fishers of the Ethir live on its shores and rode to the aid of Minas Tirith; " +
+      "but the Corsairs of Umbar came up the river to the mouths of Anduin in the War of the Ring, " +
+      "and the delta is quiet again now that the Corsairs are broken.",
   },
 
   // ── One missing place: Ethir Anduin, the mouths of Anduin ──
