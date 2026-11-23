@@ -45,14 +45,14 @@ export const pack: Pack = {
     // Meneldor: fix the "Morannon rescue trio" error — the trio (Gwaihir, Landroval, Meneldor)
     // flew the last flight to Mount Doom, not the Morannon; remove unsourced "song" claim.
     "meneldor": ["l",
-      "The swift young eagle — the third of the three who carried Gandalf to Mount Doom and lifted the two hobbits from the Mountain's foot.",
+      "The swift young eagle \u2014 the third of the three who carried Gandalf to Mount Doom and lifted the two hobbits from the Mountain's foot.",
       "He flew the last flight into Mordor beside Gwaihir and Landroval, and the three lifted Frodo and Sam from a low ashen hill at the Mountain's foot, bearing them far away out of the darkness and the fire to Ithilien. The eagles returned to their northern eyries after the war."],
 
     // Grimbeorn: sharpen the deep text with book-attested detail from the Appendices —
     // "the Beornings kept the High Pass and the Carrock... toll, bread and no mercy for goblin-merchants"
     "grimbeorn": ["l",
       "Beorn's son, who kept the High Pass and the Carrock after his father.",
-      "In the War of the Ring the Beornings held the passes of the Misty Mountains against the Enemy's agents — their tolls are high, giving bread, and showing no mercy to goblin-merchants. Their toll-gates stood until the mountains emptied; the line of the bear-men fades from record thereafter."],
+      "In the War of the Ring the Beornings held the passes of the Misty Mountains against the Enemy's agents \u2014 their tolls are high, giving bread, and showing no mercy to goblin-merchants. Their toll-gates stood until the mountains emptied; the line of the bear-men fades from record thereafter."],
 
     // Amras: fix the "last of the seven sons to fall" — Amras and Amrod fell together at the Mouths of Sirion.
     // Add the book-attested detail: they died at the Mouths of Sirion, not "trying to take the Silmaril from Elwing by force" —
@@ -63,13 +63,13 @@ export const pack: Pack = {
 
     // Bofur: fix books tag to 'h,l' (The Hobbit + LOTR Appendices)
     "bofur": ["h,l",
-      "The cheerful yellow-hooded flute-player of the company — Bombur's brother.",
+      "The cheerful yellow-hooded flute-player of the company \u2014 Bombur's brother.",
       "After the battle settled at Erebor rich as the rest. The tale lets him go gently: one of the few Dwarves of the company to reach an unhurried old age."],
 
     // Dori: books tag "h" → "h,l"
     "dori": ["h,l",
-      "The strongest carrier of the company — always the one hauling Bilbo through goblin tunnels, complaining all the way.",
-      "He grumbled and carried, carried and grumbled — up goblin ladders and out of pine forests — and lived through the Quest to grow old and honoured in Dale. The last the tale sees of Dori is wealth, weig..."],
+      "The strongest carrier of the company \u2014 always the one hauling Bilbo through goblin tunnels, complaining all the way.",
+      "He grumbled and carried, carried and grumbled \u2014 up goblin ladders and out of pine forests \u2014 and lived through the Quest to grow old and honoured in Dale. The last the tale sees of Dori is wealth, weig..."],
 
     // Nori: books tag "h" → "h,l"
     "nori": ["h,l",
@@ -100,7 +100,30 @@ export const pack: Pack = {
 
     // From session-01.ts (Ilmarin)
     ["ilmarin", "Ilmarin", "hall", "l", "The dwelling of Manw\u00eb and Varda on the summit of Taniquetil, from whose windows they look out over all Arda."],
+
+    // New place: Towers of the Teeth (Carchost & Narchost)
+    ["towers-of-the-teeth", "Towers of the Teeth (Carchost & Narchost)", "fortress", "l", "The twin watchtowers on the cliffs above the Morannon, built by Gondor after the Last Alliance to guard the entrance to Mordor."],
   ],
+
+  // Deepened place endings (spoiler-gated)
+  placeDeep: {
+    // estolad: add book-attested detail — in the ruin of Beleriand the remaining
+    // Edain were overwhelmed or fled back into the East (Silmarillion ch. 17)
+    "estolad": "The plain is green again; the Edain's fires are cold, and the sheep graze undisturbed. In the ruin of Beleriand the remaining Edain were overwhelmed or fled back into the East.",
+    // taur-im-duinath: add book-attested detail — lay between the Aros and Sirion
+    // in Doriath (Silmarillion ch. 15: "Taur-im-Duinath it was named, the Forest between the Rivers")
+    "taur-im-duinath": "The forest between the rivers is wild; no folk dwell there, and the rivers run free. It lay between the Aros and Sirion in the realm of Doriath.",
+    // towers-of-the-teeth: ending from ROTK and Appendices
+    "towers-of-the-teeth": "At the storm of the Black Gate the towers swayed, tottered, and fell down; the ground groaned and quaked, and the earth opened beneath them."
+  },
+
+  placeRegions: {
+    "Mordor": ["towers-of-the-teeth"]
+  },
+
+  placeAliases: {
+    "towers-of-the-teeth": ["Carchost", "Narchost", "Towers of the Teeth", "Teeth of Mordor"]
+  },
 
   // No dictionary changes this batch (word-form matching requires more care).
   // No canon duel changes (all h-sourced are correct).
