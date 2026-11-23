@@ -12,10 +12,12 @@ export const pack: Pack = {
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
     // ── Powers ──
-    "witch-king-of-angmar": ["l,s",
+    "witch-king-of-angmar": ["l",
+
       "The chief of the nine Nazg\u00fbl \u2014 the Black Captain, first of all the slaves of the Ring. Glorfindel foretold at Fornost: 'Far off yet is his doom, and not by the hand of man will he fall.'",
       "He was a sorcerer-king \u2014 likely a N\u00famen\u00f3rean lord \u2014 who took one of the Nine from Sauron's hand and faded into wraithhood. As the Witch-king he destroyed the northern realm of Arnor kingdom by kingdom over six centuries. At Fornost in TA 1974, E\u00e4rnur's cavalry of Gondor scattered Angmar's host; Glorfindel came up out of Rivendell at the same time, and the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse. Glorfindel forbade pursuit and foretold: 'Far off yet is his doom, and not by the hand of man will he fall.' He stabbed Frodo on Weathertop, breached Minas Tirith's gate with Grond \u2014 and on the Pelennor, 15 March 3019, Merry's barrow-blade of Westernesse pierced the sinew behind his mighty knee; \u00c9owyn drove her sword between crown and mantle. The sword broke into shards; the crown rolled away with a clang; and the mantle and hauberk lay empty. His cloak collapsed empty; a thin cry went up into the sky and passed away."],
-    "mouth-of-sauron": ["l,s",
+    "mouth-of-sauron": ["l",
+
       "Sauron's Lieutenant of the Tower of Barad-d\u00fbr, and the man who rode out of the Black Gate to treat with the Captains of the West. His own name is remembered in no tale: he himself had forgotten it, and he called himself the Mouth of Sauron. He laughed a great deal for someone on the wrong side.",
       "He was a renegade of the race of the Black N\u00famen\u00f3reans, who established their dwellings in Middle-earth in the years of Sauron's domination and worshipped him, being enamoured of evil knowledge. He entered the service of the Dark Tower when it first rose again \u2014 Sauron had raised Barad-d\u00fbr in the days of Tar-Minastir, and the War of the Wrath levelled it to the ground, and Sauron built it anew above the valley of Gorgoroth \u2014 and because of his cunning he grew ever higher in the Lord's favour, learning great sorcery and knowing much of the mind of Sauron, until he was more cruel than any orc. He came out of the Black Gate on a black horse, huge and hideous, his face a frightful mask more like a skull than a living head, with flame burning in the sockets of his eyes and in his nostrils, robed all in black with a black lofty helm; and yet this was no Ringwraith but a living man. He brought the tokens of the Ring-bearer out to break their hearts: Sam's short sword, a grey cloak with an elven-brooch, and the coat of mithril-mail that Frodo had worn. Then he named Sauron's terms \u2014 withdraw beyond the Anduin, the lands east of it for ever Sauron's, the rest tributary and weaponless, Isengard rebuilt for Sauron with a lieutenant to dwell there, 'not Saruman, but one more worthy of trust' \u2014 and the Captains read his thought in his eyes and were not wrong: he was to be that lieutenant, to gather all that remained of the West under his sway, and to be their tyrant while they were his slaves. Gandalf refused the terms, took back the tokens, and told him his embassy was over and death was near. The gate opened behind him and the host of Mordor came out, and there the books leave him: there is no tale of his end."],
 
@@ -44,13 +46,13 @@ export const pack: Pack = {
 
     // Meneldor: fix the "Morannon rescue trio" error — the trio (Gwaihir, Landroval, Meneldor)
     // flew the last flight to Mount Doom, not the Morannon; remove unsourced "song" claim.
-    "meneldor": ["l",
+    "meneldor": ["h,l",
       "The swift young eagle \u2014 the third of the three who carried Gandalf to Mount Doom and lifted the two hobbits from the Mountain's foot.",
       "He flew the last flight into Mordor beside Gwaihir and Landroval, and the three lifted Frodo and Sam from a low ashen hill at the Mountain's foot, bearing them far away out of the darkness and the fire to Ithilien. The eagles returned to their northern eyries after the war."],
 
     // Grimbeorn: sharpen the deep text with book-attested detail from the Appendices —
     // "the Beornings kept the High Pass and the Carrock... toll, bread and no mercy for goblin-merchants"
-    "grimbeorn": ["l",
+    "grimbeorn": ["h,l",
       "Beorn's son, who kept the High Pass and the Carrock after his father.",
       "In the War of the Ring the Beornings held the passes of the Misty Mountains against the Enemy's agents \u2014 their tolls are high, giving bread, and showing no mercy to goblin-merchants. Their toll-gates stood until the mountains emptied; the line of the bear-men fades from record thereafter."],
 
