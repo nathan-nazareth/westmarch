@@ -36,20 +36,32 @@ export const pack: Pack = {
 
   // ── Deepen two thin endings with one book-attested detail each ──
   placeDeep: {
-    // rhosgobel: Radagast dwelt near the borders of Mirkwood.
+    // rhosgobel: Radagast dwelt near the borders of Mirkwood
+    // (The Fellowship of the Ring, "The Council of Elrond"):
+    // "who at one time dwelt at Rhosgobel, near the borders of Mirkwood"
     "rhosgobel":
       "Radagast the Brown dwelt at Rhosgobel near the borders of Mirkwood; " +
       "he is gone now, the birds fly free, the beasts roam, and the house " +
       "stands empty on the forest's edge.",
 
     // fornost: Arvedui Last-king held it, fled north, perished with the
-    // palantíri lost in the sea.
+    // palantíri lost in the sea
+    // (The Return of the King, Appendix A, "The North-kingdom and the Dúnedain").
     "fornost":
       "The King's city was rebuilt by Elessar; the Dúnedain returned, and " +
       "Norbury is a capital once more. But long before, Arvedui Last-king " +
       "held Fornost against the Witch-king, fled north to the Icebay of " +
       "Forochel, and perished there — the palantíri of Annúminas and Amon " +
       "Sûl lost in the shipwreck.",
+
+    // celos: the ending behind the lamp — its streams run to the Erui,
+    // enduring through the ages.
+    // "Silver flow the streams from Celos to Erui"
+    // (The Return of the King, "The Steward and the King").
+    "celos":
+      "Silver flow the streams from Celos to Erui, down through Gondor's " +
+      "southern fiefs; the water endures where kings and stewards passed, " +
+      "and the stream still sings beneath the white hills of Lossarnach.",
   },
 
   // ── One missing place: Celos ──
@@ -62,15 +74,6 @@ export const pack: Pack = {
       "A stream of Gondor, whose silver waters flow down into the Erui in the southern fiefs. Silver flow the streams from Celos to Erui.",
     ],
   ],
-
-  placeDeep: {
-    // celos: the ending behind the lamp — its streams run to the Erui,
-    // enduring through the ages.
-    "celos":
-      "Silver flow the streams from Celos to Erui, down through Gondor's " +
-      "southern fiefs; the water endures where kings and stewards passed, " +
-      "and the stream still sings beneath the white hills of Lossarnach.",
-  },
 
   placeRegions: {
     "Rohan & Gondor": ["celos"],

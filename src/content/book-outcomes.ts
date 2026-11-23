@@ -60,6 +60,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At Eithel Sirion Gothmog, captain of the Balrogs, smote Fëanor down.",
     src: "s", kind: "override",
   },
+  "fingon|glaurung": {
+    winner: "fingon",
+    how: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband (The Silmarillion, 'Of the Ruin of Beleriand').",
+    src: "s", kind: "override",
+  },
   "fingon|gothmog": {
     winner: "gothmog",
     how: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames.",
@@ -182,6 +187,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "azog|thror": {
     winner: "azog",
     how: "At Moria Azog killed Thrór, severed his head, and branded the name AZOG upon his brow; Dáin Ironfoot, Náin's son, caught Azog and slew him before the gates (The Lord of the Rings, Appendix A).",
+    src: "l", kind: "winner",
+  },
+  "azog|thorin-oakenshield": {
+    winner: "azog",
+    how: "At Azanulbizar Azog overbore Thorin Oakenshield, who shielded himself with an oak branch and stood at bay until Dáin slew the Orc (The Lord of the Rings, Appendix A).",
     src: "l", kind: "winner",
   },
   "beorn|bolg": {
