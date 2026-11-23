@@ -73,6 +73,21 @@ export const pack: Pack = {
       "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."
     ],
 
+    // Galadriel: DESC said "older than the sun and moon" and "banned from the West for six
+    // and a half thousand years" — neither attested in the books. Replaced with attested
+    // wording: yearned to rule a realm at her own will, crossed the Helcaraxë, dwelt in
+    // Doriath, keeper of Nenya, sailed West as one of the Three Keepers.
+    "galadriel": ["l,s",
+      "The Lady of Lothlórien — the mightiest and fairest Elf remaining in Middle-earth. She saw the light of the Two Trees, yearned to see the wide unguarded lands and to rule there a realm at her own will, left Valinor in despite of the Valar, crossed the terror of the Helcaraxë, dwelt in Doriath under Melian's teaching, and outlasted Beleriand. She took Nenya and the golden wood, and refused the One Ring when Frodo offered it.",
+      "She was the mightiest and fairest of all the Elves that remained in Middle-earth, wife of Celeborn of Doriath, keeper of the Ring of Adamant (Nenya). But the Red Ring remained hidden until the end, and none save Elrond and Galadriel and Círdan knew to whom it had been committed. Then she sailed into the West aboard the last ship with the Three Keepers."
+    ],
+    // Gandalf: DESC said he prepared for two thousand years and Círdan gave Narya two
+    // thousand years earlier — no such date is attested. Replaced with attested wording.
+    "gandalf": ["h,l",
+      "The wizard everyone meets first — pointy hat, short temper, fireworks, and a staggering amount of hidden power. He is actually a spirit in human form, sent across the sea to oppose Sauron. He is Olórin, wisest of the Maiar, who learned pity from Nienna. He fell in Moria fighting the Balrog — 'I am a servant of the Secret Fire' — died, and was sent back as Gandalf the White, greater than before. He orchestrated the War of the Ring's every turning from Bag End to the Morannon, and when it was done he sailed West on the last ship, wearing one of the Three Rings, his task completed.",
+      "He is Olórin, wisest of the Maiar, who learned pity from Nienna. He fell in Moria fighting the Balrog — 'I am a servant of the Secret Fire' — died, and was sent back as Gandalf the White, greater than before. He orchestrated the War of the Ring's every turning from Bag End to the Morannon, and when it was done he sailed West on the last ship, wearing one of the Three Rings, his task completed."
+    ],
+
     // Elrond: DESC said "four thousand years old at the time of The Lord of the Rings" —
     // not attested in the books. Removed the unverified age claim.
     "elrond": ["l,h,s",
