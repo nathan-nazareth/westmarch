@@ -333,6 +333,13 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "l", kind: "winner",
   },
 
+  // 🌊 The Old Enemy's thrall 🌊
+  "maedhros|morgoth-diminished": {
+    winner: "morgoth-diminished",
+    how: "Morgoth feigned to treat with Maedhros, eldest son of Fëanor, and ambushed him; all his company were slain, but Maedhros himself was taken alive by Morgoth's command, brought to Angband, and hung from a precipice of Thangorodrim.",
+    src: "s", kind: "winner",
+  },
+
   // 🏰 The Tower of Cirith Ungol 🏰
   "gorbag|shagrat": {
     winner: "shagrat",

@@ -30,6 +30,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["fingolfin", "hurin", ">", "The elf-king over the mightiest mortal"],
   ["feanor", "maedhros", ">", "The father over the eldest son"],
   ["maedhros", "celegorm", ">", "Greatest of the seven"],
+  ["morgoth-diminished", "maedhros", ">", "Morgoth ambushed Maedhros and took him alive to Thangorodrim"],
   ["glorfindel", "witch-king-of-angmar", ">", "At Fornost the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\" (LOTR App. A, iv)"],
   ["beleg", "mablung", "~", "The two great captains of Doriath"],
   ["beren", "barahir", ">", "Beren son of Barahir outlived his father, who was slain at the Serech while Beren escaped to Lúthien"],
@@ -86,6 +87,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
 
   // ⚔️ Spiders, beasts & hobbitry ⚔️
   ["shelob", "samwise-gamgee", ">", "Sam's sting drove her off, but she favored no one"],
+  ["shagrat", "samwise-gamgee", ">", "Shagrat drove Sam back with the mithril coat and escaped down the stairs"],
   ["shelob", "gollum", ">", "Gollum worshipped her and feared her"],
   ["gollum", "deagol", ">", "Murder on the bank of the Anduin"],
   ["bandobras-took", "golfimbul", ">", "The head went down the rabbit-hole"],
