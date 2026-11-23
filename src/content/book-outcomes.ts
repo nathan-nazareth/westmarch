@@ -149,6 +149,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At Azanulbizar young Dáin hewed off Azog's head - payment for Thrór's.",
     src: "l", kind: "winner",
   },
+  "azog|thror": {
+    winner: "azog",
+    how: "At Moria Azog killed Thrór, severed his head, and branded the name AZOG upon his brow; Dáin Ironfoot, Náin's son, caught Azog and slew him before the gates (The Lord of the Rings, Appendix A).",
+    src: "l", kind: "winner",
+  },
   "beorn|bolg": {
     winner: "beorn",
     how: "The bear came down alone through the goblin lines, carried Thorin out of the press, and returned to crush Bolg in his arms.",
@@ -213,6 +218,22 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Helm's Deep, the running count: forty-two to forty-one — the dwarf's edge by one, for Legolas said \"You have passed my score by one.\"",
     src: "l", kind: "override",
   },
+  // ⚔️ New book-attested outcomes 🏹
+  "gandalf|saruman": {
+    winner: "gandalf",
+    how: "At Orthanc Gandalf the White broke Saruman's staff and cast him from the order and the tower.",
+    src: "l", kind: "winner",
+  },
+  "smaug|girion": {
+    winner: "smaug",
+    how: "Girion's arrows bounced off the dragon's hide; Smaug sacked Dale and took Erebor.",
+    src: "h", kind: "winner",
+  },
+  "theoden|witch-king-of-angmar": {
+    winner: "witch-king-of-angmar",
+    how: "A black dart pierced Snowmane and the king fell beneath him, and the fell beast struck him down.",
+    src: "l", kind: "winner",
+  },
 
   // 🧝 The Great Goblin 🧝
   "gandalf|great-goblin": {
@@ -255,6 +276,12 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "s", kind: "override",
   },
   // 🦅 Thorondor and the Dark Lord 🦅
+  // 🌿 Old Man Willow and Tom Bombadil 🌿
+  "old-man-willow|tom-bombadil": {
+    winner: "tom-bombadil",
+    how: "Tom Bombadil smote the side of Old Man Willow with a branch and commanded him to release the hobbits, and the willow obeyed.",
+    src: "l", kind: "winner",
+  },
 
   // 🏰 The Tower of Cirith Ungol 🏰
   "gorbag|shagrat": {
@@ -278,6 +305,82 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     winner: "morgoth-diminished",
     how: "At the Battle of Thangorodrim Thorondor pierced Morgoth's left shoulder with his sword, and later scarred his face rescuing Fingolfin's body; the Dark Lord was not defeated.",
     src: "s", kind: "winner",
+  },
+  // 👑 Eärnur and the Morgul-lord 👑
+  "earnur|witch-king-of-angmar": {
+    winner: "witch-king-of-angmar",
+    how: "Eärnur rode alone to the gates of Minas Morgul to meet the challenge of the Morgul-lord; he met him in single combat, but was betrayed by the Nazgûl and taken alive into the city of torment (The Silmarillion, Akallabêth).",
+    src: "s", kind: "winner",
+  },
+  // 🏰 Gondolin & Nargothrond 🏰
+  "tuor|maeglin": {
+    winner: "tuor",
+    how: "On the walls of Gondolin Maeglin laid hands on Idril and Eärendil; Tuor fought him there and cast him far out, and his body struck the slopes of Amon Gwareth thrice before it pitched into the flames below.",
+    src: "s", kind: "winner",
+  },
+  "turin|brandir": {
+    winner: "turin",
+    how: "Brandir named Níniel Nienor daughter of Húrin and cried out upon Turambar with the last words of Glaurung; Turambar fell into a fury, charged Brandir with leading Níniel to her death, cursed him, and slew him.",
+    src: "s", kind: "winner",
+  },
+  // 🏰 Gondolin & Nargothrond 🏰
+  "beleg|turin": {
+    winner: "turin",
+    how: "Beleg cut the fetters that bound Túrin, but the blade slipped; Túrin woke in rage and slew him, thinking him a foe.",
+    src: "s", kind: "winner",
+  },
+  "hurin|mim": {
+    winner: "hurin",
+    how: "Mîm besought Húrin to spare his life at the doors of Nargothrond; but Húrin gave no heed to his prayer, and slew him there.",
+    src: "s", kind: "winner",
+  },
+  // 🌑 The First Blood in the Blessed Realm 🌑
+  "melkor-prime|finwe": {
+    winner: "melkor-prime",
+    how: "Melkor came to the house of Fëanor at Formenos and slew Finwë King of the Noldor before his doors, and spilled the first blood in the Blessed Realm.",
+    src: "s", kind: "winner",
+  },
+  // 🗡️ The Kinslaying at the Narrowing 🌗
+  "maglor|uldor-the-accursed": {
+    winner: "maglor",
+    how: "At the Nirnaeth, Maglor slew Uldor the accursed, the leader in treason.",
+    src: "s", kind: "winner",
+  },
+  // 🕯️ Nan Elmoth 🕯️
+  "eol|aredhel": {
+    winner: "eol",
+    how: "Eöl's javelin was meant for Maeglin, but Aredhel sprang before the dart and it smote her in the shoulder; the point was poisoned, and she died in the night.",
+    src: "s", kind: "winner",
+  },
+  // 🏰 The Battle of Dale 🏰
+  "brand|dain-ironfoot": {
+    winner: "dain-ironfoot",
+    how: "At the Battle of Dale both King Brand and King Dáin Ironfoot fell defending Erebor's gate against the Easterlings.",
+    src: "l", kind: "winner",
+  },
+  // 🐺 The Fell Beast of the Nazgûl 🐺
+  "eowyn|fell-beast": {
+    winner: "eowyn",
+    how: "At the Pelennor a swift stroke she dealt, skilled and deadly, and the outstretched neck she clove asunder.",
+    src: "l", kind: "winner",
+  },
+  // ⚔️ Durin's Bane and the Deathless ⚔️
+  "durins-bane|durin-the-deathless": {
+    winner: "durins-bane",
+    how: "A Balrog of Morgoth flew from Thangorodrim and lay hidden at the foundations of Moria; Durin the Deathless was slain by it.",
+    src: "s", kind: "winner",
+  },
+  // 🏹 The Battle of Fornost 🏹
+  "glorfindel|witch-king-of-angmar": {
+    winner: "glorfindel",
+    how: "At the Battle of Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit.",
+    src: "l", kind: "winner",
+  },
+  // 🌊 The Black Water of Moria 🌊
+  "watcher-in-the-water|oin": {
+    winner: "watcher-in-the-water",
+    how: "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin.'",
+    src: "l", kind: "winner",
   },
 };
 

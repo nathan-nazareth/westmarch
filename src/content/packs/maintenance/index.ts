@@ -7,6 +7,15 @@
 // places, canon duel notes) override the shipped ones. That is deliberate —
 // maintenance is the newest word — but it means a maintenance entry replaces
 // the shipped entry whole. Always copy the current text before you edit it.
+//
+// Three packs, three files, three agents. Each scheduled maintenance pass
+// (docs/maintenance/) owns exactly one of these files, so the passes can run
+// at the same time in the same repository without ever colliding.
+//
+// The maintenance packs are merged LAST, so their keyed entries (characters,
+// places, canon duel notes) override the shipped ones. That is deliberate —
+// maintenance is the newest word — but it means a maintenance entry replaces
+// the shipped entry whole. Always copy the current text before you edit it.
 import type { Pack } from "../types.js";
 
 import { pack as m01 } from "./maint-01.js";
@@ -14,5 +23,26 @@ import { pack as m02 } from "./maint-02.js";
 import { pack as m03 } from "./maint-03.js";
 import { pack as m04 } from "./maint-04.js";
 import { pack as m07 } from "./maint-07.js";
+import { pack as m24 } from "./maint-24.js";
+import { pack as m25 } from "./maint-25.js";
+import { pack as m26 } from "./maint-26.js";
+import { pack as m30 } from "./maint-30.js";
+import { pack as m31 } from "./maint-31.js";
+import { pack as m36 } from "./maint-36.js";
+import { pack as m37 } from "./maint-37.js";
+import { pack as m39 } from "./maint-39.js";
+import { pack as m38 } from "./maint-38.js";
+import { pack as m47 } from "./maint-47.js";
+import { pack as m48 } from "./maint-48.js";
+import { pack as m49 } from "./maint-49.js";
+import { pack as m50 } from "./maint-50.js";
+import { pack as m52 } from "./maint-52.js";
+import { pack as m55 } from "./maint-55.js";
+import { pack as m56 } from "./maint-56.js";
+import { pack as m57 } from "./maint-57.js";
+import { pack as m60 } from "./maint-60.js";
+import { pack as m61 } from "./maint-61.js";
+import { pack as m62 } from "./maint-62.js";
+import { pack as m63 } from "./maint-63.js";
 
-export const MAINT_PACKS: Pack[] = [m01, m02, m03, m04, m07];
+export const MAINT_PACKS: Pack[] = [m01, m02, m03, m04, m07, m24, m25, m26, m30, m31, m36, m37, m39, m38, m47, m48, m49, m50, m52, m55, m56, m57, m60, m61, m62, m63];

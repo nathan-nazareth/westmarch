@@ -62,7 +62,7 @@ export const pack: Pack = {
       "angmar", "annuminas", "archet", "arthedain", "brandy-hall",
       "bucklebury", "cardolan", "carn-dum", "chetwood", "combe", "crickhollow",
       "deephallow", "eregion", "ettenmoors", "forlond", "fornost", "frogmorton",
-      "green-hill-country", "hardbottle", "harlond-lindon", "icebay-of-forochel",
+      "green-hill-country", "hardbottle", "harlond-lindon",
       "lindon", "lond-daer", "longbottom", "michel-delving", "midgewater-marshes",
       "minhiriath", "mithlond", "mount-gram", "oatbarton", "ost-in-edhil",
       "quarry", "rhudaur", "scary", "staddle", "stock", "tharbad",

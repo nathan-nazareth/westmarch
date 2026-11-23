@@ -22,6 +22,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["gothmog", "ecthelion", ">", "Gothmog outlived Ecthelion in the fountain"],
   ["gandalf", "durins-bane", ">", "Gandalf fell, but the Balrog fell first to blade"],
   ["gandalf-the-grey", "durins-bane", ">", "The Grey broke the Bridge of Khazad-dûm and slew the Balrog on Zirakzigil, and died of the winning"],
+  ["durins-bane", "durin-the-deathless", ">", "The Balrog of Moria slew Durin the Deathless, lying hidden in the foundations of Moria since the Host of the West came"],
   ["gandalf", "gandalf-the-grey", ">", "The White returned greater than the Grey he had been"],
 
   // ⚔️ First Age: elves ⚔️
@@ -33,6 +34,11 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["beleg", "mablung", "~", "The two great captains of Doriath"],
   ["beren", "curufin", ">", "Beren wrestled Curufin down and took his knife"],
   ["tuor", "maeglin", ">", "Tuor threw the traitor from the walls"],
+  ["turin", "brandir", ">", "Túrin slew Brandir where he stood, for naming Níniel his sister"],
+  ["hurin", "mim", ">", "Húrin slew Mîm at the doors of Nargothrond"],
+  ["melkor-prime", "finwe", ">", "Melkor slew Finwë before the doors of Formenos and took the Silmarils"],
+  ["maglor", "uldor-the-accursed", ">", "Maglor slew Uldor the Accursed at the Nirnaeth"],
+  ["eol", "aredhel", ">", "Eöl's poisoned javelin slew Aredhel"],
 
   // ⚔️ First Age: men & beasts ⚔️
   ["turin", "hurin", ">", "Túrin of greater stature than his father; the Bane of Glaurung"],
@@ -60,6 +66,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["gandalf", "witch-king-of-angmar", ">", "The White rider over the wraith"],
   ["olog-hai", "eowyn", ">", "the books do not settle this; no Olog-hai ever fights Éowyn — her arm was broken by the Witch-king's mace at the Pelennor (ROTK Ch. 6), and the troll-chief Pippin slew was a hill-troll of Gorgoroth at the Black Gate (ROTK Ch. 9); the reading is that Sauron's new breed would overbear her"],
   ["mountain-troll-of-gorgoroth", "eowyn", ">", "The hammer-blow at the Pelennor"],
+  ["eowyn", "fell-beast", ">", "At the Pelennor she clove the outstretched neck of the Fell Beast asunder (ROTK Ch. 6)"],
   ["eowyn", "cave-troll-of-moria", ">", "A trained knight over a dumb beast"],
   ["gimli", "legolas", "~", "Helm's Deep: Gimli's forty-two to Legolas's forty-one"],
   ["treebeard", "quickbeam", ">", "Eldest and strongest of the Ents"],
@@ -82,6 +89,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["gollum", "deagol", ">", "Murder on the bank of the Anduin"],
   ["bandobras-took", "golfimbul", ">", "The head went down the rabbit-hole"],
   ["shadowfax", "bill-the-pony", ">", "Chief of the Mearas"],
+  ["watcher-in-the-water", "oin", ">", "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin'"],
   ["bergil", "bill-the-pony", "~", "The boy and the pony — a comedy bout"],
 
   // 🆕 New verified duels this hour (different from prior runs) 🆕
@@ -116,7 +124,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["irmo", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
   ["este", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
   ["vaire", "morgoth-diminished", ">", "Every Vala outmatches the bound tyrant"],
-  // All Valar > All Maiar
+  // All Valar > All Maira
   ["morgoth-diminished", "eonwe", ">", "The bound tyrant still exceeds the mightiest Maia"],
 
   // ⚔️ Ungoliant (Unlight) — the shadow-weaver ⚔️
@@ -157,6 +165,10 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["elendil", "isildur", ">", "The Tall exceeds his son"],
   ["isildur", "aragorn", ">", "Isildur exceeds the Heir of Elendil"],
   ["sauron", "elendil", ">", "Even the mightiest Man falls short of the weakest Maia"],
+
+  // 🆕 New verified duels this hour 🆕
+  ["tom-bombadil", "old-man-willow", ">", "Tom Bombadil sang to Old Man Willow, smote him with a branch, and commanded him to release the hobbits (The Fellowship of the Ring)"],
+  ["witch-king-of-angmar", "earnur", ">", "Eärnur rode alone to the gates of Minas Morgul to meet the challenge of the Morgul-lord; he met him in single combat, but was betrayed by the Nazgûl and taken alive into the city of torment (The Silmarillion, Akallabêth)"],
 ];
 
 /** The canon contract: the hand-written checks plus the night-shift packs'. */

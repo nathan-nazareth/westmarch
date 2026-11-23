@@ -860,12 +860,9 @@ ok(drifted.length === 0, `portraits: the manifest agrees with the live lookup ($
 
   // A picture in images/ that belongs to no fighter is dead weight: the
   // matcher never reaches it, so it is served to nobody.
-  // Exception: these three SVG files are used as Open Graph / UI images, not fighter portraits.
-  const KNOWN_OG_IMAGES = new Set([
-    "Night Shift.svg",
-    "The Red Book.svg",
-    "Arena.svg",
-  ]);
+  // No exception list needed — all SVGs formerly used as UI/OG images were
+  // pruned as dead weight across several audit cycles; none are referenced now.
+  const KNOWN_OG_IMAGES = new Set();
   const claimed = new Set<string>();
   for (const c of roster) {
     const file = matchPortraitFile(imageFiles, portraitKeys(c));

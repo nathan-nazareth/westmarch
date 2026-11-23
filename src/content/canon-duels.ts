@@ -120,6 +120,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Azog slew Náin at that same gate - and before the day was out, Náin's son slew him.",
     src: "l",
   },
+  "azog|thror": {
+    note: "At Moria, Azog beheaded Thrór and branded his name AZOG on the brow: 'I killed him! I am the master!' (LOTR Appendix A, Durin's Folk).",
+    src: "l",
+  },
   "beorn|bolg": {
     note: "At the Battle of Five Armies the bear came down alone through the goblin lines, carried Thorin out of the press, and returned to crush Bolg in his arms.",
     src: "h",
@@ -156,6 +160,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   "barrow-wight|tom-bombadil": {
     note: "No duel at all. Tom sang, and the barrow was emptied, the wight gone wailing into the night. In his own country, the oldest one simply commands.",
+    src: "l",
+  },
+  "old-man-willow|tom-bombadil": {
+    note: "Tom Bombadil broke off a hanging branch and smote the side of Old Man Willow with it; the willow released the hobbits. Tom's word and the branch prevailed over the willow.",
     src: "l",
   },
 
@@ -220,6 +228,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Durin's Bane was one of Morgoth's Balrogs, the flame and shadow that waited under Moria; Sauron, nurtured by Morgoth and mighty in his service, rose again in the Second Age. The books record no meeting between the Dark Lord and the Balrog.",
     src: "s",
   },
+  "durins-bane|durin-the-deathless": {
+    note: "A Balrog of Morgoth flew from Thangorodrim and lay hidden at the foundations of Moria since the Host of the West came; Durin the Deathless was slain by it, and the year after Náin I, his son. The Balrog of Moria — Durin's Bane — is the one the chronicle calls Durin's Bane.",
+    src: "s",
+    chronicle: "durins-bane",
+  },
   "legolas|boromir": {
     note: "Fellowship companions out of Rivendell, and never foes. Boromir was a great captain, and even the Witch-king feared him; his battle was with the Ring, for Frodo thought 'now Boromir has fallen into evil'.",
     src: "l",
@@ -249,6 +262,16 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Cousins: 'the son of Húrin was Túrin the Bane of Glaurung; and the son of Huor was Tuor, father of Eärendil the Blessed.' The books never set them in arms.",
     src: "s",
   },
+  "gandalf|saruman": {
+    note: "At Orthanc Gandalf the White broke Saruman's staff and cast him from the order and the tower. The chronicle scores the White Wizard the stronger, and the book records his mastery.",
+    src: "l",
+    chronicle: "gandalf",
+  },
+  "smaug|girion": {
+    note: "Girion Lord of Dale loosed his arrows against Smaug, but they bounced from the dragon's hide; the dragon sacked Dale and took Erebor. The chronicle scores Smaug the stronger, and the book records the failure.",
+    src: "h",
+    chronicle: "smaug",
+  },
   "tuor|maeglin": {
     note: "On the walls of Gondolin Maeglin laid hands on Idril and Eärendil; Tuor fought him there and cast him far out, and his body struck the slopes of Amon Gwareth thrice before it pitched into the flames below. The chronicle scores Tuor the stronger, and the book records his deed.",
     src: "s",
@@ -273,6 +296,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "turin|beleg": {
     note: "Beleg Cúthalion cut the fetters that bound Túrin, and the blade slipped: Túrin woke in a waking of rage and fear and slew Beleg thinking him a foe, and then stood over him in the lightning, knowing what he had done.",
     src: "s",
+  },
+  "telchar|thingol": {
+    note: "The Dwarves of Nogrod, led by Telchar in the chronicle, slew Thingol in the treasury of Menegroth for the Nauglamír, and were themselves pursued and slain by the Elves of Doriath. The chronicle scores Thingol the stronger by a wide margin — the books record the King's death at Dwarven hands.",
+    src: "s",
+    chronicle: "thingol",
   },
   "thingol|gothmog": {
     note: "Gothmog died in the square of the King at Gondolin, where he and Ecthelion slew each other; Thingol was killed in the deep places of Menegroth by the craftsmen of Nogrod. They never met.",
@@ -304,6 +332,59 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "frodo-baggins|gollum": {
     note: "At the Crack of Doom Frodo claimed the Ring and refused to destroy it; Gollum bit the Ring from his hand, danced in triumph, and toppled into the Fire. The quest was saved by treachery — Frodo's pity let Gollum live to finish it.",
     src: "l",
+  },
+  // 🏰 Gondolin & Nargothrond 🏰
+  "turin|brandir": {
+    note: "Brandir named Níniel Nienor daughter of Húrin and cried out upon Turambar with the last words of Glaurung; Turambar fell into a fury, charged Brandir with leading Níniel to her death, cursed him, and slew him.",
+    src: "s",
+  },
+  "hurin|mim": {
+    note: "Mîm besought Húrin to spare his life at the doors of Nargothrond; but Húrin gave no heed to his prayer, and slew him there.",
+    src: "s",
+  },
+  // 🌑 The First Blood in the Blessed Realm 🌑
+  "melkor-prime|finwe": {
+    note: "Melkor came to the house of Fëanor at Formenos and slew Finwë King of the Noldor before his doors, and spilled the first blood in the Blessed Realm; and he broke the stronghold and took the Silmarils.",
+    src: "s",
+  },
+  // 🗡️ The Kinslaying at the Narrowing 🌗
+  "maglor|uldor-the-accursed": {
+    note: "At the Nirnaeth, when the sons of Ulfang betrayed the Noldor and came over suddenly to Morgoth, Maglor slew Uldor the accursed, the leader in treason.",
+    src: "s",
+  },
+  // 🕯️ Nan Elmoth 🕯️
+  "eol|aredhel": {
+    note: "Eöl sprang the javelin at Maeglin, but Aredhel sprang before the dart and it smote her in the shoulder; the point was poisoned, and she died in the night.",
+    src: "s",
+  },
+  // ⚔️ Battle of Fornost ⚔️
+  "glorfindel|witch-king-of-angmar": {
+    note: "At the Battle of Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\".",
+    src: "l",
+  },
+  // 🏰 The Battle of Dale 🏰
+  "brand|dain-ironfoot": {
+    note: "At the Battle of Dale both King Brand and King Dáin Ironfoot fell defending Erebor's gate against the Easterlings (The Return of the King, Appendix B). The chronicle scores Dáin the stronger; the books record their mutual fall.",
+    src: "l",
+    chronicle: "dain-ironfoot",
+  },
+  // 🐺 The Fell Beast of the Nazgûl 🐺
+  "eowyn|fell-beast": {
+    note: "At the Pelennor the Fell Beast came at Dernhelm in the dark, and she did not blench: a swift stroke she dealt, skilled and deadly, and the outstretched neck she clove asunder. The chronicle scores the shieldmaiden the stronger, and the book records her stroke.",
+    src: "l",
+    chronicle: "eowyn",
+  },
+  // 🌊 The Black Water of Moria 🌊
+  "watcher-in-the-water|oin": {
+    note: "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin.' The chronicle scores the Watcher the stronger, and the book records the taking.",
+    src: "l",
+    chronicle: "watcher-in-the-water",
+  },
+
+  // 👑 Eärnur and the Morgul-lord 👑
+  "earnur|witch-king-of-angmar": {
+    note: "Eärnur rode alone to the gates of Minas Morgul to meet the challenge of the Morgul-lord; he met him in single combat, but was betrayed by the Nazgûl and taken alive into the city of torment (The Silmarillion, Akallabêth).",
+    src: "s",
   },
 };
 

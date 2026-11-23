@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-19T04:23:45.133Z",
+  "generated": "2026-11-23T00:11:53.818Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -82,7 +82,7 @@
       "vigor": "I",
       "rawScore": 76.7,
       "ageMultiplier": 1,
-      "power": 76.7
+      "power": 85.2
     },
     "amras": {
       "name": "Amras",
@@ -139,7 +139,7 @@
       "vigor": "I",
       "rawScore": 76.3,
       "ageMultiplier": 1,
-      "power": 76.3
+      "power": 78.2
     },
     "anarion": {
       "name": "Anárion",
@@ -197,6 +197,25 @@
       "rawScore": 64.2,
       "ageMultiplier": 0.96,
       "power": 61.4
+    },
+    "anduril": {
+      "name": "Andúril",
+      "slug": "anduril",
+      "species": "Creature",
+      "faction": "Arnor",
+      "stats": {
+        "strength": 1,
+        "mental": 1,
+        "weapon": 1,
+        "agility": 1,
+        "experience": 1
+      },
+      "age": 1,
+      "maxAge": 8000,
+      "vigor": "T",
+      "rawScore": 1,
+      "ageMultiplier": 0.7,
+      "power": 0.7
     },
     "angbor": {
       "name": "Angbor",
@@ -311,6 +330,25 @@
       "rawScore": 85.8,
       "ageMultiplier": 0.95,
       "power": 81.7
+    },
+    "arkenstone": {
+      "name": "Arkenstone",
+      "slug": "arkenstone",
+      "species": "Creature",
+      "faction": "Erebor",
+      "stats": {
+        "strength": 1,
+        "mental": 1,
+        "weapon": 1,
+        "agility": 1,
+        "experience": 1
+      },
+      "age": 1,
+      "maxAge": 8000,
+      "vigor": "T",
+      "rawScore": 1,
+      "ageMultiplier": 0.7,
+      "power": 0.7
     },
     "arwen": {
       "name": "Arwen",
@@ -956,7 +994,7 @@
       "vigor": "I",
       "rawScore": 82.7,
       "ageMultiplier": 1,
-      "power": 82.7
+      "power": 95.2
     },
     "celebrimbor": {
       "name": "Celebrimbor",
@@ -975,7 +1013,7 @@
       "vigor": "I",
       "rawScore": 84.2,
       "ageMultiplier": 1,
-      "power": 84.2
+      "power": 84.7
     },
     "celegorm": {
       "name": "Celegorm",
@@ -1013,7 +1051,7 @@
       "vigor": "I",
       "rawScore": 82.6,
       "ageMultiplier": 1,
-      "power": 82.6
+      "power": 108.6
     },
     "curufin": {
       "name": "Curufin",
@@ -1147,6 +1185,25 @@
       "rawScore": 87.4,
       "ageMultiplier": 0.96,
       "power": 83.6
+    },
+    "dis": {
+      "name": "Dís",
+      "slug": "dis",
+      "species": "Dwarf",
+      "faction": "Erebor",
+      "stats": {
+        "strength": 75,
+        "mental": 72,
+        "weapon": 78,
+        "agility": 70,
+        "experience": 60
+      },
+      "age": 120,
+      "maxAge": 700,
+      "vigor": "T",
+      "rawScore": 71.4,
+      "ageMultiplier": 0.79,
+      "power": 56.6
     },
     "dori": {
       "name": "Dori",
@@ -1502,12 +1559,12 @@
         "agility": 80,
         "experience": 72
       },
-      "age": 30,
-      "maxAge": 90,
-      "vigor": "M",
+      "age": 60,
+      "maxAge": 100,
+      "vigor": "T",
       "rawScore": 77.4,
       "ageMultiplier": 0.99,
-      "power": 76.5
+      "power": 76.9
     },
     "eowyn": {
       "name": "Éowyn",
@@ -1564,7 +1621,7 @@
       "vigor": "I",
       "rawScore": 76.2,
       "ageMultiplier": 1,
-      "power": 76.2
+      "power": 81.5
     },
     "erkenbrand": {
       "name": "Erkenbrand",
@@ -1925,7 +1982,7 @@
       "vigor": "I",
       "rawScore": 84.3,
       "ageMultiplier": 1,
-      "power": 84.3
+      "power": 98.2
     },
     "galdor-the-tall": {
       "name": "Galdor the Tall",
@@ -1933,18 +1990,18 @@
       "species": "Man",
       "faction": "House of Hador",
       "stats": {
-        "strength": 86,
-        "mental": 78,
-        "weapon": 88,
-        "agility": 82,
-        "experience": 80
+        "strength": 82,
+        "mental": 70,
+        "weapon": 85,
+        "agility": 75,
+        "experience": 75
       },
       "age": 62,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 83.1,
+      "rawScore": 77.9,
       "ageMultiplier": 0.74,
-      "power": 61.8
+      "power": 58
     },
     "gamling": {
       "name": "Gamling",
@@ -2172,7 +2229,7 @@
       "vigor": "I",
       "rawScore": 84.8,
       "ageMultiplier": 1,
-      "power": 84.8
+      "power": 92.5
     },
     "goldberry": {
       "name": "Goldberry",
@@ -2446,18 +2503,18 @@
       "species": "Man",
       "faction": "House of Hador",
       "stats": {
-        "strength": 90,
-        "mental": 78,
-        "weapon": 88,
-        "agility": 80,
-        "experience": 80
+        "strength": 85,
+        "mental": 70,
+        "weapon": 85,
+        "agility": 75,
+        "experience": 75
       },
       "age": 66,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 83.6,
+      "rawScore": 78.6,
       "ageMultiplier": 0.71,
-      "power": 59
+      "power": 55.4
     },
     "halbarad": {
       "name": "Halbarad",
@@ -2579,18 +2636,18 @@
       "species": "Man",
       "faction": "Rohan",
       "stats": {
-        "strength": 98,
-        "mental": 75,
-        "weapon": 95,
-        "agility": 76,
-        "experience": 83
+        "strength": 96,
+        "mental": 64,
+        "weapon": 82,
+        "agility": 72,
+        "experience": 82
       },
       "age": 68,
-      "maxAge": 90,
+      "maxAge": 68,
       "vigor": "M",
-      "rawScore": 86.4,
-      "ageMultiplier": 0.69,
-      "power": 59.2
+      "rawScore": 79.9,
+      "ageMultiplier": 0.45,
+      "power": 36
     },
     "herumor": {
       "name": "Herumor",
@@ -3016,18 +3073,18 @@
       "species": "Elf",
       "faction": "Gondolin",
       "stats": {
-        "strength": 92,
-        "mental": 94,
-        "weapon": 100,
-        "agility": 89,
-        "experience": 89
+        "strength": 80,
+        "mental": 90,
+        "weapon": 80,
+        "agility": 85,
+        "experience": 80
       },
       "age": 190,
       "maxAge": 4500,
       "vigor": "I",
-      "rawScore": 93.2,
+      "rawScore": 82.7,
       "ageMultiplier": 0.64,
-      "power": 59.9
+      "power": 53.1
     },
     "maglor": {
       "name": "Maglor",
@@ -3540,7 +3597,7 @@
       "vigor": "I",
       "rawScore": 75.1,
       "ageMultiplier": 1,
-      "power": 75.1
+      "power": 100.9
     },
     "ori": {
       "name": "Ori",
@@ -3616,7 +3673,7 @@
       "vigor": "I",
       "rawScore": 76.6,
       "ageMultiplier": 1,
-      "power": 76.6
+      "power": 86.6
     },
     "osse": {
       "name": "Ossë",
@@ -3864,6 +3921,25 @@
       "rawScore": 78.4,
       "ageMultiplier": 1,
       "power": 78.4
+    },
+    "sceptre-of-annuminas": {
+      "name": "Sceptre of Annúminas",
+      "slug": "sceptre-of-annuminas",
+      "species": "Creature",
+      "faction": "Arnor",
+      "stats": {
+        "strength": 1,
+        "mental": 1,
+        "weapon": 1,
+        "agility": 1,
+        "experience": 1
+      },
+      "age": 1,
+      "maxAge": 8000,
+      "vigor": "T",
+      "rawScore": 1,
+      "ageMultiplier": 0.7,
+      "power": 0.7
     },
     "shadowfax": {
       "name": "Shadowfax",
@@ -4148,7 +4224,7 @@
       "vigor": "I",
       "rawScore": 84.8,
       "ageMultiplier": 1,
-      "power": 84.8
+      "power": 113.9
     },
     "thorin-oakenshield": {
       "name": "Thorin Oakenshield",
@@ -4188,9 +4264,9 @@
       "ageMultiplier": 0.86,
       "power": 69.8
     },
-    "thrain-ii": {
-      "name": "Thráin II",
-      "slug": "thrain-ii",
+    "thrain-i": {
+      "name": "Thrain I",
+      "slug": "thrain-i",
       "species": "Dwarf",
       "faction": "Erebor",
       "stats": {
@@ -4206,6 +4282,25 @@
       "rawScore": 80.1,
       "ageMultiplier": 0.86,
       "power": 69.1
+    },
+    "thrain-ii": {
+      "name": "Thrain II",
+      "slug": "thrain-ii",
+      "species": "Dwarf",
+      "faction": "Erebor",
+      "stats": {
+        "strength": 78,
+        "mental": 70,
+        "weapon": 76,
+        "agility": 68,
+        "experience": 60
+      },
+      "age": 180,
+      "maxAge": 350,
+      "vigor": "T",
+      "rawScore": 70.8,
+      "ageMultiplier": 0.98,
+      "power": 69.4
     },
     "thranduil": {
       "name": "Thranduil",
@@ -4224,7 +4319,7 @@
       "vigor": "I",
       "rawScore": 82.4,
       "ageMultiplier": 1,
-      "power": 82.4
+      "power": 86.4
     },
     "thror": {
       "name": "Thrór",
@@ -4518,7 +4613,7 @@
       "faction": "Angband",
       "stats": {
         "strength": 96,
-        "mental": 76,
+        "mental": 88,
         "weapon": 92,
         "agility": 83,
         "experience": 99
@@ -4526,9 +4621,9 @@
       "age": 35000,
       "maxAge": 40000,
       "vigor": "I",
-      "rawScore": 89.8,
+      "rawScore": 92,
       "ageMultiplier": 0.97,
-      "power": 87.2
+      "power": 89.4
     },
     "ungoliant-unlight": {
       "name": "Ungoliant (Unlight)",

@@ -6,6 +6,7 @@ import type { Pack } from "../types.js";
 export const pack: Pack = {
   id: "maint-04",
   title: "Aerin & Beleg: small corpus corrections, batch 4",
+  scope: "Fix Aerin safe summary error and add Beleg book-attested detail",
 
   characters: {
     // ── Corrected: fixed wrong claim about Brodda keeping Morwen fed ──

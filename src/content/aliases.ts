@@ -91,7 +91,12 @@ const BASE_ALIASES: Record<string, string> = {
   "glorfindel": "glorfindel of gondolin,glorfindel of imladris,golden warrior",
   "ecthelion": "ecthelion of the fountain,lord of the fountain,ecthelion the fair",
   "beleg": "beleg strongbow,strongbow,cúthalion,beleg cúthalion,greatest archer",
-  "mablung": "mablung,mablung the heavy hand,heavy hand,huntsman of thingol",
+  //
+// "mablung" removed to avoid key collision between First-Age elf Mablung
+// and Third-Age Ranger Mablung of Ithilien. Each roster entry carries its
+// own aliases; the shared bare key caused the ranger's portrait and links
+// to resolve to the wrong fighter.
+//
   "thingol": "elwë,elwë singollo,greycloak,king of doriath,hidden king",
   "luthien": "lúthien tinúviel,tinúviel,nightingale,nightingale of doriath,lúthien of doriath,daughter of melian",
   "melian": "melian the maia,queen of doriath,melian the wise",
@@ -240,7 +245,7 @@ const BASE_ALIASES: Record<string, string> = {
   "gimli": "gimli son of glóin,elf friend,lord of the glittering caves,son of glóin",
   "azaghal": "azaghâl of belegost,lord of belegost,dragon slayer",
   "telchar": "telchar of nogrod,smith of nogrod,forger of narsil,forger of angrist",
-  "dis": "dis,thorin's sister,sister of thorin,mother of fili and kili,dwarf woman of erebor",
+  "dis": "dis,thorins sister,sister of thorin,mother of fili and kili,dwarf woman of erebor",
 
   // Orcs
   "azog": "the great orc,the great orc of moria,iron-clad head,the iron clad head,azog of moria",

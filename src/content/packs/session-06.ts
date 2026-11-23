@@ -26,9 +26,9 @@ export const pack: Pack = {
     ["walls-of-the-sun", "Walls of the Sun", "mountains", "s", "The easternmost mountain range of Arda bordering the Ekkaia (Encircling Sea), where the Sun rises."],
   ],
   placeRegions: {
-    "The Far East, Far South & Outer World": [
+    "Harad, Khand & Rhûn": [
       "burnt-lands-of-the-sun", "cuivienen", "dark-land",
-      "dorwinion", "far-harad", "harondor", "helcar", "hildorien",
+      "dorwinion", "harondor", "helcar", "hildorien",
       "near-harad", "orocarni", "rhun-sea", "walls-of-the-sun"
     ]
   },
