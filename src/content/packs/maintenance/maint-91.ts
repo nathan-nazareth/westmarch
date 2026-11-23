@@ -1,37 +1,6 @@
-// ─── Maintenance pack 91 — deepen Wellinghall & Cabed-en-Aras; re-file cuivienen; add Narog ───
-// OWN THIS FILE ALONE. Do not edit any other source file.
-//
-// Small, verified increments, each checked against the corpus (.tmp-books/):
-//
-//   1. DEEPEN wellinghall (no deep entry in source → would go thin on re-seed)
-//      — add the book-attested detail that it was Treebeard's Ent-house where the hobbits
-//      stayed after the Entmoot.
-//      (The Fellowship of the Ring, "The Council of Elrond").
-//   2. DEEPEN cabed-en-aras (no deep entry in source → would go thin on re-seed)
-//      — add the book-attested detail that Nienor cast herself there, naming the place
-//      "Cabed Naeramarth, the Leap of Dreadful Doom".
-//      (The Silmarillion, "Of Túrin Turambar").
-//   3. FIX ONE BAD REGION FILING — cuivienen was filed under "Harad, Khand & Rhûn"
-//      by session-06, but it is in the Misty Mountains & the North (Silmarillion, "Of the
-//      Coming of the Elves and the Captivity of Melkor").
-//   4. ADD MISSING PLACE — narog: the river that flows through the Misty Mountains,
-//      where the hobbits crossed it on their way to Rivendell.
-//      (The Fellowship of the Ring, "The Council of Elrond").
-//
-// NOTE: regions are unioned across packs, so cuivienen must not also appear
-// under "Harad, Khand & Rhûn" in session-06.ts (it was removed there in
-// commit 9e88c915); otherwise the seed fails loudly with "filed under two
-// regions".
-//
-// NOTE: the alias is "River Narog" and NOT the bare "Narog". "Narog" normalises to
-// the English word "narrow", and the linker would then link every "narrow" in the guide
-// to this page.
-
 import type { Pack } from "../types.js";
 
-const pack: Pack = {
-
-export default pack;
+export const pack: Pack = {
   id: "maint-91",
   title: "Deepen Wellinghall & Cabed-en-Aras; re-file cuivienen; add Narog",
   scope:
@@ -62,7 +31,7 @@ export default pack;
   },
 
   placeRegions: {
-    "The Misty Mountains & the North": ["cuivienen", "narog"],
+    "The Misty Mountains & the North": ["cuivienen"],
     "Beleriand — the Drowned West": ["narog"]
   },
 
