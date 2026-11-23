@@ -1,6 +1,5 @@
 import fs from 'fs';
 
-// Canonical matching rule from src/portrait.js
 const normalize = (s) =>
   String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
@@ -26,10 +25,8 @@ function matchPortraitFile(files, keys) {
   return null;
 }
 
-// Read roster.ts and parse all arrays that define roster entries
+// Read roster.ts
 const rosterContent = fs.readFileSync('./src/content/roster.ts', 'utf8');
-
-// Each array defines entries like: ["Name", "aliases", ...]
 const rowPattern = /\["([^"]*)",\s*"((?:[^"\\]|\\.)*)",/g;
 const rosterEntries = [];
 let match;
@@ -42,7 +39,7 @@ const imagesDir = './images/';
 const allFiles = fs.readdirSync(imagesDir);
 const imageFiles = allFiles.filter(f => /\.(png|jpe?g|webp|gif|svg)$/i.test(f));
 
-console.log('=== ROSTER vs IMAGES AUDIT ===');
+console.log('=== ROSTER vs IMAGES AUDIT (post-fix) ===');
 console.log('Total roster entries:', rosterEntries.length);
 console.log('Total images:', imageFiles.length);
 
@@ -52,7 +49,7 @@ const matchedFilesSet = new Set();
 const fileToRosterCount = {};
 
 for (const entry of rosterEntries) {
-  const slug = clean(normalize(entry.name)); // FIXED: use normalize first
+  const slug = clean(normalize(entry.name));
   const keys = portraitKeys({ slug, name: entry.name, aliasesNorm: entry.aliases });
   const file = matchPortraitFile(imageFiles, keys);
   if (file) {
@@ -91,3 +88,10 @@ if (duplicates.length > 0) {
 }
 
 console.log('\nTotal images matched to roster:', matchedFilesSet.size);
+
+// Verify specific fixes
+console.log('\n=== Fix Verification ===');
+console.log('Eöl.png exists:', imageFiles.includes('Eöl.png'));
+console.log('Eol.png exists:', imageFiles.includes('Eol.png'));
+console.log('orphan-Night Shift.svg exists:', imageFiles.includes('orphan-Night Shift.svg'));
+console.log('Night Shift.svg exists:', imageFiles.includes('Night Shift.svg'));
