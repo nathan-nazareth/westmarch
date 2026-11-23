@@ -49,6 +49,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Merry drew the sword of the Barrow-downs that Théoden gave him and stabbed the Black Captain from behind, shearing through the black mantle and passing up beneath the hauberk to pierce the sinew behind his mighty knee; Éowyn gave the last stroke.",
     src: "l", kind: "override",
   },
+  "glorfindel|witch-king-of-angmar": {
+    winner: "glorfindel",
+    how: "At Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\".",
+    src: "l", kind: "winner",
+  },
   // 🔥 The Balrogs of Morgoth 🔥
   "feanor|gothmog": {
     winner: "gothmog",
