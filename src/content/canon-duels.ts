@@ -52,6 +52,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames - and the High King of the Noldor fell there.",
     src: "s",
   },
+  "fingon|glaurung": {
+    note: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband.",
+    src: "s",
+  },
   "ecthelion|gothmog": {
     note: "Gondolin's last great duel: wounded, Ecthelion drove his spiked helm into the Balrog's breast and held him - and both drowned in the King's fountain.",
     src: "s",
@@ -88,6 +92,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   "beren|curufin": {
     note: "Beren wrestled Curufin from the saddle and took Angrist from his belt - sparing his life, which the tale has never quite forgiven.",
+    src: "s",
+  },
+  "beleg|mim": {
+    note: "Mîm drew the sword Anglachel against Beleg, but Beleg seized it back and thrust it at the Dwarf, who fled in terror from the hill-top.",
     src: "s",
   },
   "azaghal|glaurung": {
