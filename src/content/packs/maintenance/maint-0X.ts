@@ -35,6 +35,9 @@
 //
 // Bandobras Took: tag h,l → h removed (Bandobras appears only in LOTR Prologue/Appendices,
 //                 not in The Hobbit text).
+//
+// Batch 6 (this sweep): Aulë was tagged s alone but "Aulë the Smith" is attested in the
+// LotR Appendices as well as the Silmarillion — tag corrected s → s,l.
 
 import type { Pack } from "../types.js";
 
@@ -74,7 +77,7 @@ export const pack: Pack = {
     ],
 
     // Nazgûl: the Witch-king fell at the Pelennor Fields ten days before the Ring was unmade
-    "nazgul": ["l,s",
+    "nazgul": ["l",
       "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
       "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."
     ],
@@ -121,6 +124,8 @@ export const pack: Pack = {
     // sleep "until the Firstborn have awakened upon Earth"; and the rebuilding of the world
     // is the Dwarves' service TO Aulë ("their part shall be to serve Aulë and to aid him in
     // the remaking of Arda after the Last Battle"), not their own work. Corrected.
+    // Aulë is attested in both the Silmarillion and the LotR Appendices ("Aulë the Smith"),
+    // so the tag is s,l, not s alone.
     "aule": ["s,l",
       "The smith-god, maker of mountains and crafts. He created the Dwarves in secret and was told off for it — though Ilúvatar gave them life of their own. He also taught Sauron everything Sauron knew, which he must regret.",
       "When the Elves awoke, Aulë's impatient handiwork was set to sleep under stone, and Ilúvatar's word was that they should not come forth until the Firstborn had awakened upon Earth. Their part, it is said, is to serve Aulë and aid him in the remaking of Arda after the Last Battle; and the Seven Fathers of the Dwarves are said to return to live again in their own kin, and to bear once more their ancient names."],
