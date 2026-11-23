@@ -2,10 +2,10 @@
 // Flags: broken <img> (no file), orphans (file matches nobody), duplicates
 // (two files claim one fighter). Run with `bun run audit-portraits`.
 import { readdirSync } from "node:fs";
-import { Database } from "bun:sqlite";
+import { DatabaseSync } from "node:sqlite";
 import { portraitKeys, matchPortraitFile } from "../src/portrait.js";
 
-const db = new Database("db/duels.db", { readonly: true });
+const db = new DatabaseSync("db/duels.db", { readOnly: true });
 const chars = db.prepare("SELECT slug, name, aliases_norm FROM characters").all();
 db.close();
 const files = readdirSync("images");
