@@ -339,6 +339,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Shagrat slipped aside, twisted round, and drove his knife into Gorbag's throat. Then he sprang on the fallen body and stamped and trampled it in his fury.",
     src: "l", kind: "winner",
   },
+  "samwise-gamgee|shagrat": {
+    winner: "shagrat",
+    how: "Sam sprang out at Shagrat with Sting, whose light smote the orc's eyes; but Shagrat used Frodo's mithril coat as both shield and weapon, thrust it into Sam's face, and escaped down the stairs bearing the coat away.",
+    src: "l", kind: "winner",
+  },
 
   // 🌲 The Edge of Fangorn 🌲
   "eomer|ugluk": {
@@ -442,6 +447,24 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "saeros|turin": {
     winner: "turin",
     how: "Saeros waylaid Túrin as he set out from Menegroth; Túrin overcame him and set him to flee naked through the woods, and Saeros fell into the chasm of a stream and died.",
+    src: "s", kind: "winner",
+  },
+  // 🏰 The White Tower and the Barad-dûr 🏰
+  "denethor-ii|sauron": {
+    winner: "sauron",
+    how: "Denethor looked in the palantir and challenged Sauron, buying the knowledge dearly, aged before his time by his contest with the will of Sauron; the books call it a single combat between the Lord of the White Tower and the Lord of the Barad-dur, and Sauron won it.",
+    src: "l", kind: "winner",
+  },
+  // 🗡️ Anárion at the valley of Gorgoroth 🗡️
+  "anarion|sauron": {
+    winner: "sauron",
+    how: "Anárion held Osgiliath against the Enemy and for that time drove him back to the mountains; but Sauron gathered his strength again, and Anárion son of Elendil was slain in the valley of Gorgoroth.",
+    src: "s", kind: "winner",
+  },
+  // 🐉 The Worm and the Daughter of Húrin 🐉
+  "glaurung|nienor": {
+    winner: "glaurung",
+    how: "At Amon Ethir Nienor stared into the eyes of Glaurung, and he put forth his power and laid a spell of utter darkness and forgetfulness upon her; the Worm's malevolence undid her, and she remembered all the days of her life.",
     src: "s", kind: "winner",
   },
 };
