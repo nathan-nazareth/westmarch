@@ -1,8 +1,8 @@
-import { Database } from "bun:sqlite";
+import { DatabaseSync } from "node:sqlite";
 import { readdirSync } from "node:fs";
-import { portraitKeys, matchPortraitFile } from "../src/portrait.js";
+import { portraitKeys } from "../src/portrait.js";
 
-const db = new Database("db/duels.db", { readOnly: true });
+const db = new DatabaseSync("db/duels.db", { readOnly: true });
 const chars = db.prepare("SELECT slug, name, aliases_norm FROM characters").all();
 db.close();
 const files = readdirSync("images").filter(f => /\.(png|jpe?g|webp|gif|svg)$/i.test(f));
@@ -40,7 +40,7 @@ const orphans = files.filter(f => !claimedStems.has(clean(normalize(f.replace(/\
 
 console.log("characters:", chars.length, " image files:", files.length);
 console.log("\n=== UNMATCHED (fall back to monogram) ===", unmatched.length);
-for (const c of unmatched) console.log("  ", c.slug.padEnd(28), "|", c.name);
+for (const c of unmatched) console.log("  ", c.slug.padEnd(28), "|", c.name, "| aliases:", c.aliases_norm);
 console.log("\n=== DUPLICATES (2+ files for one fighter) ===", dups.length);
 for (const d of dups) console.log("  ", d.slug, "|", d.name, "->", d.hits.join(" , "));
 console.log("\n=== ORPHANS (no fighter claims) ===", orphans.length);
