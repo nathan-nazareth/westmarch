@@ -13,7 +13,7 @@ export const pack: Pack = {
   characters: {
     // ── Powers ──
     "witch-king-of-angmar": ["l,s",
-      "The chief of the nine Nazg\u00fbl \u2014 the Black Captain with the terrible voice, first of all the slaves of the Ring. The elf Glorfindel foretold at Fornost: 'Far off yet is his doom, and not by the hand of man will he fall.'",
+      "The chief of the nine Nazg\u00fbl \u2014 the Black Captain, first of all the slaves of the Ring. Glorfindel foretold at Fornost: 'Far off yet is his doom, and not by the hand of man will he fall.'",
       "He was a sorcerer-king \u2014 likely a N\u00famen\u00f3rean lord \u2014 who took one of the Nine from Sauron's hand and faded into wraithhood. As the Witch-king he destroyed the northern realm of Arnor kingdom by kingdom over six centuries. At Fornost in TA 1974, E\u00e4rnur's cavalry of Gondor scattered Angmar's host; Glorfindel came up out of Rivendell at the same time, and the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse. Glorfindel forbade pursuit and foretold: 'Far off yet is his doom, and not by the hand of man will he fall.' He stabbed Frodo on Weathertop, breached Minas Tirith's gate with Grond \u2014 and on the Pelennor, 15 March 3019, Merry's barrow-blade of Westernesse pierced the sinew behind his mighty knee; \u00c9owyn drove her sword between crown and mantle. The sword broke into shards; the crown rolled away with a clang; and the mantle and hauberk lay empty. His cloak collapsed empty; a thin cry went up into the sky and passed away."],
     "mouth-of-sauron": ["l,s",
       "Sauron's Lieutenant of the Tower of Barad-d\u00fbr, and the man who rode out of the Black Gate to treat with the Captains of the West. His own name is remembered in no tale: he himself had forgotten it, and he called himself the Mouth of Sauron. He laughed a great deal for someone on the wrong side.",
@@ -58,8 +58,8 @@ export const pack: Pack = {
     // Add the book-attested detail: they died at the Mouths of Sirion, not "trying to take the Silmaril from Elwing by force" —
     // the sons of Fëanor attacked Elwing at the Havens of Sirion; Amras and Amrod died in the surf.
     "amras": ["s",
-      "The younger twin of Amrod, last of F\u00eanor's seven sons to fall, still holding the line of the oath.",
-      "He and Amrod were the youngest of the house, holding the rearguard of every retreat and the front of every charge their father's word demanded. Both perished at the Mouths of Sirion, where the sons of F\u00eanor assaulted Elwing's people; they died in the surf, their oath unfulfilled."],
+      "The younger twin of Amrod, one of F\u00eanor's seven sons to fall at the Mouths of Sirion.",
+      "He and Amrod were the youngest of the house. At the Mouths of Sirion, where the sons of F\u00eanor assaulted Elwing's people and took the Havens by force, both brothers died in the surf; the Silmaril escaped them, and their oath was unfulfilled."],
 
     // Bofur: fix books tag to 'h,l' (The Hobbit + LOTR Appendices)
     "bofur": ["h,l",
