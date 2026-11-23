@@ -1,0 +1,239 @@
+Aegnor.svg	->	aegnor
+Alatar.png	->	alatar
+Amdír.png	->	amdir
+Amras.png	->	amras
+Amrod.png	->	amrod
+Amroth.png	->	amroth
+Ancalagon.png	->	ancalagon
+Andróg.png	->	androg
+Angbor.png	->	angbor
+Angrod.png	->	angrod
+Anárion.png	->	anarion
+Ar-Pharazôn.png	->	ar-pharazon
+Aragorn.png	->	aragorn
+Aredhel.png	->	aredhel
+Arena.svg	->	ORPHAN
+Arien.png	->	arien
+Arwen.png	->	arwen
+Aulë.png	->	aule
+Azaghâl.png	->	azaghal
+Azog.png	->	azog
+Balin.png	->	balin
+Barahir.png	->	barahir
+Bard the Bowman.png	->	bard-the-bowman
+Barliman Butterbur.png	->	barliman-butterbur
+Barrow Wight.png	->	barrow-wight
+Beleg.png	->	beleg
+Beorn.png	->	beorn
+Beregond.png	->	beregond
+beren.png	->	beren
+Bergil.png	->	bergil
+Bert.png	->	bert
+Berúthiel.png	->	beruthiel
+Bifur.png	->	bifur
+Bilbo Baggins.png	->	bilbo-baggins
+Bill Ferny.png	->	bill-ferny
+Bill the Pony.png	->	bill-the-pony
+Bofur.png	->	bofur
+Bolg.png	->	bolg
+Bombur.png	->	bombur
+Bor the Faithful.png	->	bor-the-faithful
+Boromir.png	->	boromir
+Brand.png	->	brand
+Brandir.png	->	brandir
+Bullroarer.png	->	bandobras-took
+Bëor.png	->	beor
+Caranthir.png	->	caranthir
+Carcharoth.png	->	carcharoth
+Castamir.png	->	castamir
+Cave-troll of Moria.png	->	cave-troll-of-moria
+Celeborn.png	->	celeborn
+Celebrimbor.png	->	celebrimbor
+Celegorm.png	->	celegorm
+Curufin.png	->	curufin
+Círdan.png	->	cirdan
+Dain.png	->	dain-ironfoot
+Damrod.png	->	damrod
+Denethor II.png	->	denethor-ii
+Dior Eluchíl.png	->	dior-eluchil
+Dori.png	->	dori
+Draugluin.png	->	draugluin
+Durin the Deathless.png	->	durin-the-deathless
+Durins Bane.png	->	durins-bane
+Dwalin.png	->	dwalin
+Déagol.png	->	deagol
+Déorwine.png	->	deorwine
+Ecthelion.png	->	ecthelion
+Elendil.png	->	elendil
+Elfhelm.png	->	elfhelm
+Elladan.png	->	elladan
+Elrohir.png	->	elrohir
+Elrond.png	->	elrond
+Elros.png	->	elros
+Elwing.png	->	elwing
+Eol.png	->	eol
+Eorl.png	->	eorl
+Erestor.png	->	erestor
+Erkenbrand.png	->	erkenbrand
+Estë.png	->	este
+Eärendil.png	->	earendil
+Eärnur.png	->	earnur
+Eönwë.png	->	eonwe
+Faramir.png	->	faramir
+Farmer Maggot.png	->	farmer-maggot
+Fatty Bolger.png	->	fatty-bolger
+Fell Beast.png	->	fell-beast
+Fili.png	->	fili
+Finarfin.png	->	finarfin
+Finduilas of Dol Amroth.png	->	finduilas-of-dol-amroth
+Fingolfin.png	->	fingolfin
+Fingon.png	->	fingon
+Finrod Felagund.png	->	finrod-felagund
+Finwë.png	->	finwe
+Fire-drake of Gondolin.png	->	fire-drake-of-gondolin
+Forlong.png	->	forlong
+Frodo.png	->	frodo-baggins
+Fëanor.png	->	feanor
+Galadriel.png	->	galadriel
+Galdor the Tall.png	->	galdor-the-tall
+Gamling.png	->	gamling
+Gandalf the Grey.png	->	gandalf-the-grey
+Gerontius Took.png	->	gerontius-took
+Ghân-buri-Ghân.png	->	ghan-buri-ghan
+Gil-galad.png	->	gil-galad
+Gildor.png	->	gildor-inglorion
+Gimli.png	->	gimli
+Girion.png	->	girion
+Glaurung.png	->	glaurung
+Glorfindel.png	->	glorfindel
+Glóin.png	->	gloin
+Goldberry.png	->	goldberry
+Golfimbul.png	->	golfimbul
+Gollum.png	->	gollum
+Gorbag.png	->	gorbag
+Gothmog.png	->	gothmog
+Great Goblin.png	->	great-goblin
+Great Huorn.png	->	great-huorn
+Great Warg.png	->	great-warg
+Grima Wormtongue.png	->	grima
+Grimbeorn.png	->	grimbeorn
+Grishnákh.png	->	grishnakh
+Grór.png	->	gror
+Gwaihir.png	->	gwaihir
+Gwindor.png	->	gwindor
+Hador Lórindol.png	->	hador-lorindol
+Halbarad.png	->	halbarad
+Haldir.png	->	haldir
+Haleth.svg	->	haleth
+Hamfast Gamgee.png	->	hamfast-gamgee
+Harry Goatleaf.png	->	harry-goatleaf
+Helm Hammerhand.png	->	helm-hammerhand
+Herumor.png	->	herumor
+huan.png	->	huan
+Huor.png	->	huor
+Háma.png	->	hama
+Húrin.png	->	hurin
+Idril.png	->	idril
+Ilmarë.png	->	ilmare
+Imrahil.png	->	imrahil
+Irmo.png	->	irmo
+Isildur.png	->	isildur
+Kili.png	->	kili
+King of the Dead.png	->	king-of-the-dead
+Landroval.png	->	landroval
+Leaflock.png	->	leaflock
+Legolas.png	->	legolas
+Lobelia Sackville-Baggins.png	->	lobelia-sackville-baggins
+Lúthien.png	->	luthien
+Mablung of Doriath.svg	->	mablung
+Mablung of Ithilien.png	->	mablung-of-ithilien
+Maedhros.png	->	maedhros
+Maeglin.png	->	maeglin
+Maglor.png	->	maglor
+Mandos.jpeg	->	mandos
+Manwë.png	->	manwe
+Marach.png	->	marach
+Master of Lake-town.png	->	master-of-lake-town
+Mauhúr.png	->	mauhur
+Melian.png	->	melian
+Melkor (Prime).jpg	->	melkor-prime
+Meneldor.png	->	meneldor
+Meriadoc Brandybuck.png	->	meriadoc-brandybuck
+Morgoth.jpg	->	morgoth-diminished
+Morwen.png	->	morwen
+Mountain-troll of Gorgoroth.png	->	mountain-troll-of-gorgoroth
+Mouth of Sauron.png	->	mouth-of-sauron
+Mîm.png	->	mim
+Nazgul.png	->	nazgul
+Nessa.png	->	nessa
+Nienna.png	->	nienna
+Nienor.png	->	nienor
+Night Shift.svg	->	ORPHAN
+Nimrodel.png	->	nimrodel
+Nori.png	->	nori
+Náin.png	->	nain
+Old Man Willow.png	->	old-man-willow
+Olog-hai.png	->	olog-hai
+Olwë.png	->	olwe
+Ori.png	->	ori
+Orodreth.png	->	orodreth
+Oromë.png	->	orome
+Oropher.png	->	oropher
+Ossë.png	->	osse
+Pallando.png	->	pallando
+Pippin.png	->	peregrin-took
+Quickbeam.png	->	quickbeam
+Radagast.png	->	radagast
+Rosie Cotton.png	->	rosie-cotton
+Roäc.png	->	roac
+Saeros.png	->	saeros
+Salmar.png	->	salmar
+Samwise Gamgee.png	->	samwise-gamgee
+Saruman.png	->	saruman
+Sauron.png	->	sauron
+Scatha.png	->	scatha
+Shadowfax.png	->	shadowfax
+Shagrat.png	->	shagrat
+Shelob.png	->	shelob
+Skinbark.png	->	skinbark
+Smaug.png	->	smaug
+Tar-Aldarion.png	->	tar-aldarion
+Tar-Ancalimë.png	->	tar-ancalime
+Tar-Minastir.png	->	tar-minastir
+Telchar.png	->	telchar
+Thingol.png	->	thingol
+Thorin.png	->	thorin-oakenshield
+Thorondor.png	->	thorondor
+Thranduil.png	->	thranduil
+Thráin II.png	->	thrain-ii
+Thrór.png	->	thror
+Thuringwethil.png	->	thuringwethil
+Théoden.png	->	theoden
+Théodred.png	->	theodred
+Tilion.png	->	tilion
+Tom Bombadil.png	->	tom-bombadil
+Tom.png	->	tom
+Treebeard.png	->	treebeard
+Tulkas.png	->	tulkas
+Tuor.png	->	tuor
+Turgon.png	->	turgon
+Túrin.png	->	turin
+Uglúk.png	->	ugluk
+Uinen.png	->	uinen
+Uldor the Accursed.png	->	uldor-the-accursed
+Ulfang the Black.png	->	ulfang-the-black
+Ulmo.png	->	ulmo
+Ungoliant (Unlight).png	->	ungoliant-unlight
+Ungoliant.png	->	ungoliant-hungry
+Vairë.jpeg	->	vaire
+Varda.png	->	varda
+Voronwë.png	->	voronwe
+Vána.png	->	vana
+Watcher in the Water.png	->	watcher-in-the-water
+William Huggins.png	->	william-huggins
+Witch King of Angmar.png	->	witch-king-of-angmar
+Wulf.png	->	wulf
+Yavanna.png	->	yavanna
+Éomer.png	->	eomer
+Éowyn.png	->	eowyn
+Óin.png	->	oin

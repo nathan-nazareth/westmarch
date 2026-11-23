@@ -1,0 +1,13 @@
+import { ROSTER } from "../src/content/roster.js";
+import { EXTRA_ALIASES } from "../src/content/aliases.js";
+import { slugify } from "../src/domain/species.js";
+import { portraitKeys } from "../src/portrait.js";
+const g = ROSTER.find(r=>r[0]==="Gandalf the Grey")!;
+const slug = slugify(g[0]);
+console.log("roster aliases:", g[1]);
+console.log("EXTRA_ALIASES:", EXTRA_ALIASES[slug]);
+const all=[g[1]??"",EXTRA_ALIASES[slug]??""].filter(Boolean).join(",");
+const seen=new Set<string>();
+const aliases=all.split(",").map(t=>t.trim()).filter(t=>{const k=t.toLowerCase();if(!t||seen.has(k))return false;seen.add(k);return true;});
+console.log("merged aliases:", aliases);
+console.log("keys:", [...portraitKeys({slug,name:g[0],aliasesNorm:aliases.join(",")})]);

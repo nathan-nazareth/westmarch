@@ -1,0 +1,11 @@
+import Database from "better-sqlite3";
+const db = new Database("./db/duels.db");
+const places = db.prepare("SELECT slug, name, deep, region FROM places").all();
+console.log("Total places:", places.length);
+const thin = places.filter(p => !p.deep || p.deep.length < 80);
+console.log("Thin (< 80 chars):", thin.length);
+thin.forEach(p => console.log(" -", p.slug, ":", p.name, "deep_len=", (p.deep||"").length));
+const noreg = places.filter(p => !p.region || p.region.trim().length === 0);
+console.log("No region:", noreg.length);
+noreg.forEach(p => console.log(" -", p.slug, ":", p.name, "region='", p.region, "'", sep=""));
+db.close();
