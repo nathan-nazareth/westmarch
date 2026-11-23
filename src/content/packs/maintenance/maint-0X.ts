@@ -43,8 +43,8 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 2-5",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquenta's own words.",
+  title: "Book-attribution corrections: batches 2-7",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fênor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquetta’s own words. Batch 6 (this sweep): tar-minastir tag s → s,l and description tightened to 'eleventh King' and the aid sent to Gil-galad; forlong drops 'barn door' / 'men laughing' for the books' 'true heart, true friend' and 'two hundred men'; hamfast-gamgee drops 'barstool philosopher' for 'tended the garden at Bag End for forty years' and 'leading authority' on roots, especially potatoes; uldor-the-accursed drops the unattested 'beyond arrowshot' ending. Batch 7 (this sweep): verified against the corpus (.tmp-books/*.txt) by grep sweep — boromir, earnur, haldir each named in the Silmarillion as well as LotR (l → l,s); nazgul named ‘the Nazgûl’ in Of the Rings of Power (l → l,s); varda named in LotR (Elbereth Varda) (s → s,l). No other rows touched.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -154,6 +154,28 @@ export const pack: Pack = {
       "After the battle settled at Erebor rich as the rest. The tale lets him go gently: one of the few Dwarves of the company to reach an unhurried old age."
     ],
 
+    // Batch (this sweep): tag fixes verified against the corpus.
+    // nazgul: the Silmarillion names them ("the Úlairi ... whom Sauron called the Nazgûl",
+    // Of the Rings of Power) — add s to the l tag.
+    // haldir: the Silmarillion names Haldir son of Halmir of the Haladin — add s to l.
+    // earnur: the Silmarillion names Eärnur son of Eärnil — add s to l.
+    // boromir: the Silmarillion names Boromir son of Boron of the House of Bëor — add s to l.
+    // varda: LOTR names her (Elbereth Varda) — add l to the s tag.
+    "boromir": ["l,s",
+      "The proud, warm-hearted captain of Gondor who joins the Fellowship and tries to take the Ring — not from evil, but from love of his city. Denethor's elder son and the best man in Gondor, he rode out of Minas Tirith up into the north with word of the Enemy, and the Ring found in him the one thing it could use.",
+      "At Amon Hen the Ring took him at his weakest point — his love of Minas Tirith — and he tried to seize Frodo; his repentance came within the hour, and he died within the day, pierced with many black-feathered arrows while Merry and Pippin lived because he stood over them. They found him in the glade by a great tree, with twenty dead Orcs about him, his sword broken near the hilt and his horn cloven in two at his side; his last words to Aragorn were of his city and his people: 'Go to Minas Tirith and save my people! I have failed.' They made him a bier of branches and cloaks, and laid him in an elven boat; the falls of Rauros bore him down the Anduin to the sea, and it was long said that the elven-boat rode the falls and passed out into the Great Sea under the stars."],
+    "earnur": ["l,s",
+      "The last King of Gondor, who rode alone to a challenge from the Witch-king and was never seen again. After him, Stewards ruled for nearly a thousand years — until Aragorn.",
+      "He was a fighting king, victor of Fornost against the Witch-king's host, but rode from that field taunted by the wraith lord. In TA 2050 the challenge came again, and against all counsel Eärnur went to Minas Morgul with a small escort, and passed the gate, and was seen no more. No tomb, no doom; the Steward Mardil ruled in his name, and the King's line waited a thousand years in the North."],
+    "haldir": ["l,s",
+      "The marchwarden who guides the Fellowship through Lothlórien's golden woods — one of the few Elves to speak plainly with mortals.",
+      "He and his brothers kept the fences of Lórien, meeting strangers rarely and enemies once. No tale tells his fate; the wardens' part in the later war is not written, and it is enough that he guided the Ring-bearer through the golden wood and spoke for its hospitality to mortals."],
+    "nazgul": ["l,s",
+      "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
+      "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."],
+    "varda": ["s,l",
+      "Queen of the stars, the being the Elves love most. When things are darkest, they cry out to her — Elbereth — because she made the stars Morgoth's darkness cannot put out.",
+      "She hears cries across the world, and Morgoth hated and feared her above all the Valar — his darkness has never been able to put out her stars. She remains with Manwë on Taniquetil to the end of days."],
     // Grimbeorn: DEEP said the Beornings gave bread and showed no mercy to
     // goblin-merchants, that their toll-gates stood "until the mountains emptied",
     // and that "the line of the bear-men fades from record" — none of that is in
@@ -214,6 +236,18 @@ export const pack: Pack = {
     "nain": ["l",
       "Dáin's father, who led his mail-clad warriors of the Iron Hills to the very gates of Moria at the Battle of Azanulbizar.",
       "Náin stood before the Gate and cried with a great voice: 'Azog! If you are in come out! Or is the play in the valley too rough?' — 'half blind with rage, and also very weary with battle, whereas Azog was fresh and fell and full of guile'. Azog darted aside and kicked Náin's leg, so that the mattock splintered on the stone where he had stood, then hewed his neck; 'his mail-collar withstood the edge, but so heavy was the blow that Náin's neck was broken and he fell.' Up the steps after him leaped Dáin Ironfoot, Náin's son, 'a stripling in the reckoning of the Dwarves', and slew Azog before the doors and hewed off his head."],
+    "tar-minastir": ["s,l",
+      "The eleventh King of Númenor who sent a great force to the aid of Gil-galad — a great navy from Númenor to Lindon that broke Sauron's war in Eriador.",
+      "In his day came 'the first sign of the shadow that was to fall upon them' — 'after Minastir the Kings became greedy of wealth and power.' Upon the hill of Oromët nigh to Andúnië stands the tower named for him; Tar-Palantir 'ascended often' its heights 'whence he gazed westward in yearning, hoping to see, maybe, some sail upon the sea'."],
+    "forlong": ["l",
+      "'Old Forlong the Fat, the Lord of Lossarnach' rode to Minas Tirith in the city's need with only two hundred men — 'We hoped for ten times the number'.",
+      "The host shouted 'True heart, true friend! Forlong!' as he came — then muttered 'So few! Two hundreds, what are they? We hoped for ten times the number.' At the Pelennor 'the axes hewed Forlong as he fought alone and unhorsed'; and in the song of the Mounds of Mundburg, 'nor Forlong the old to the flowering vales.'"],
+    "hamfast-gamgee": ["l",
+      "'Old Ham Gamgee, commonly known as the Gaffer' — Sam's father, who had tended the garden at Bag End for forty years and held forth at The Ivy Bush on the Bywater road; Bilbo called him 'Master Hamfast', and he was 'recognized as the leading authority' on growing roots, especially potatoes.",
+      "He lived at Number Three Bagshot Row just below Bag End, and watched the Row pass from Bilbo's garden to the ruffians who dug it up and ruined his taters — until the Gaffer was restored to Number Three and said often: 'It's an ill wind as blows nobody no good. And All's well as ends Better!'"],
+    "uldor-the-accursed": ["s",
+      "Ulfang's son Uldor, 'the accursed': he and his brothers Ulfast and Ulwarth swore allegiance to Caranthir, then proved faithless — 'the leader in treason' at the Nirnaeth Arnoediad.",
+      "He delayed Maedhros's march with false warnings of assault from Angband, and then 'the sons of Ulfang went over suddenly to Morgoth and drove in upon the rear of the sons of Fëanor'. Maglor slew Uldor the accursed, and the sons of Bór slew Ulfast and Ulwarth 'ere they themselves were slain'. Of his people 'the Elves do not forget it.'"],
   },
 
   places: [
