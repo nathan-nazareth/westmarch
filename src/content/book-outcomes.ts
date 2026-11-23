@@ -297,6 +297,16 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "In the Second Kinslaying Caranthir fell in the Thousand Caves with his brothers Celegorm and Curufin; Dior was slain also by the cruel servants of Celegorm.",
     src: "s", kind: "winner",
   },
+  "gollum|shelob": {
+    winner: "shelob",
+    how: "In the upper chamber of Cirith Ungol Gollum led Frodo to her lair and she took him; he worshipped and feared her, and no blade went before her.",
+    src: "l", kind: "winner",
+  },
+  "bill-the-pony|shadowfax": {
+    winner: "shadowfax",
+    how: "Shadowfax was chief of the Mearas, lords of horses, and outran every common pony (The Lord of the Rings, 'The Road to Isengard').",
+    src: "l", kind: "winner",
+  },
   // 🌑 The Darkening of Valinor 🌑
   "tulkas|melkor-prime": {
     winner: "tulkas",
