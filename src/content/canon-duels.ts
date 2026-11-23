@@ -163,6 +163,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "h",
     chronicle: "gollum",
   },
+  "samwise-gamgee|gollum": {
+    note: "Sméagol slipped into Sam's camp by the Forbidden Pool and tried to take the Ring; Sam's blade at his throat made him yield, and he swore on the Precious to serve the Master. The chronicle scores Sam the stronger.",
+    src: "l",
+    chronicle: "samwise-gamgee",
+  },
   "gimli|legolas": {
     note: "Helm's Deep, the running count: forty-two to forty-one - Gimli's forty-two, and Legolas said \"You have passed my score by one.\" The chronicle gives the elf the edge by a hair; the dwarf keeps the argument.",
     src: "l",

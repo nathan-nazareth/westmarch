@@ -215,6 +215,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Bilbo won the Riddle-game in the dark. Though Gollum demanded three guesses after Bilbo asked what he had in his pocket, Gollum could not answer. Bilbo won the game and Gollum fled to murder him, but Bilbo escaped.",
     src: "l", kind: "override",
   },
+  "samwise-gamgee|gollum": {
+    winner: "samwise-gamgee",
+    how: "Sméagol crept to Sam's camp by the Forbidden Pool to take the Ring, but Sam's blade at his throat made him yield; he swore on the Precious to serve the Master.",
+    src: "l", kind: "winner",
+  },
   // 🏰 The Black Gate 🏰
   "mountain-troll-of-gorgoroth|peregrin-took": {
     winner: "mountain-troll-of-gorgoroth",
