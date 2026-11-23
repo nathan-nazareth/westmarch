@@ -433,6 +433,16 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "In the Tower of Cirith Ungol Sam sprang out at Shagrat with Sting, whose light smote the orc's eyes; but Shagrat could not both fight and keep hold of his treasure - he leapt aside, and as Sam sprang at him, using Frodo's mithril coat as both shield and weapon, he thrust it hard into Sam's face. Sam staggered, and before he could recover Shagrat darted past and down the stairs, bearing the coat away.",
     src: "l",
   },
+  // 🌿 Lúthien and the Red Maw 🌿
+  "luthien|carcharoth": {
+    note: "At the Gate of Angband Lúthien stood forth before Carcharoth and commanded him to sleep, and 'Carcharoth was felled, as though lightning had smitten him' — but her power was spent, and the wolf rose again in wrath. Huan later slew him in the forest of Esgalduin, and they took one another's lives (The Silmarillion, 'Of Beren and Lúthien').",
+    src: "s",
+  },
+  // 🌄 The Crossings of Isen 🌄
+  "saruman|theodred": {
+    note: "In the War of the Ring Théodred fell in battle with Saruman at the Crossings of Isen (The Lord of the Rings, Appendix A, 'The House of Eorl').",
+    src: "l",
+  },
 
   // 🌊 The Black Water of Moria 🌊
   "watcher-in-the-water|oin": {
