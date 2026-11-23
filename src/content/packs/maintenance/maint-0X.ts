@@ -283,6 +283,26 @@ export const pack: Pack = {
     "haleth": ["s",
       "A woman who led her whole people through a forest of monsters to safety, and they took her name as their own. The House of Haleth stands because of her.",
       "When her father and twin brother died in an orc-raid, Haleth held the Haladin together and marched them through Nan Dungortheb, the Valley of Dreadful Death, losing none to despair and few to the spiders. She settled her people in the forest of Brethil and ruled them to her death; they raised a green mound over her, Tûr Haretha, the Ladybarrow."],
+
+    // aegnor: DEEP claimed he loved the mortal woman Andreth and that their tale is told
+    // in "Morgoth's Ring" — neither Andreth nor that book appears in the corpus.
+    // Replaced with the attested Dorthonion watch and his death beside Angrod at Dagor Bragollach.
+    "aegnor": ["s",
+      "One of Finarfin's sons, fair and brave in battle. He met his end in the Battle of Sudden Flame alongside his brother Angrod.",
+      "He held Dorthonion's highlands, the marches nearest Angband, as vassal to their brother Finrod of Nargothrond. When Morgoth broke the Siege in Dagor Bragollach, the Battle of Sudden Flame, Angrod and Aegnor were slain together on Dorthonion's slopes — and beside them fell Bregolas lord of the House of Bëor."],
+
+    // ar-pharazon: tag was s alone but he is named in the LotR appendices as well — s,l.
+    // DEEP said "In ten years of counsel" but the books say "ere three years had passed"
+    // Sauron was closest to the King's secret counsels; sharpened to that attested figure.
+    "ar-pharazon": ["s,l",
+      "The Golden — the last and proudest king of Númenor. He captured Sauron, took him home as a prisoner-advisor (worst decision in history), and finally sailed a fleet against the gods themselves. Númenor drowned for it.",
+      "He took the throne by force and the queen by a forced marriage — Míriel, Tar-Palantir's daughter, whom he wed against her will and renamed Ar-Zimraphel. Then he marched on Sauron in Middle-earth; Sauron came humbled, and Ar-Pharazôn brought him back to Númenor as a hostage. Ere three years had passed Sauron was closest to the King's secret counsels; the White Tree burned, Melkor was worshipped, and at last the Great Armament of SA 3319 sailed to seize everlasting life by force. The world was bent: Ilúvatar intervened, the sea opened, the island sank, the fleet and the king were buried under falling hills. Ar-Pharazôn is named both in the Silmarillion and in the appendices of The Lord of the Rings."],
+
+    // finduilas-of-dol-amroth: books l,s confirmed (Return of the King + LotR appendices).
+    // Entries are attested and need no text change; kept whole for completeness.
+    "finduilas-of-dol-amroth": ["l,s",
+      "Denethor's wife — a lady of great beauty and gentle heart, daughter of Adrahil of Dol Amroth, and the mother of Boromir and Faramir.",
+      "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of her sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir never knew her; her shadow lay on both her sons. Her mantle, woven for her, was later given to Éowyn in the Houses of Healing."],
   },
 
   places: [
