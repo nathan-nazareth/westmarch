@@ -30,6 +30,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "witch-king-of-angmar",
   },
+  "meriadoc-brandybuck|witch-king-of-angmar": {
+    note: "Merry drew the sword of the Barrow-downs that Théoden gave him and stabbed the Black Captain from behind, shearing through the black mantle and passing up beneath the hauberk to pierce the sinew behind his mighty knee; Éowyn gave the last stroke. The chronicle scores the Witch-king the stronger in the stand-up fight — Merry's dagger was the wound that let the shieldmaiden finish him.",
+    src: "l",
+    chronicle: "witch-king-of-angmar",
+  },
   "gandalf|witch-king-of-angmar": {
     note: "They faced each other across the broken gate of Minas Tirith as the cock crowed and the horns of Rohan came - the duel the book never finishes.",
     src: "l",
