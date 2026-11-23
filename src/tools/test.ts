@@ -740,9 +740,16 @@ for (const s of exempt) {
 {
   const hook = join(import.meta.dir, "..", "..", "scripts", "git-hooks", "pre-push");
   const zero = "0000000000000000000000000000000000000000";
-  const tip = "ed34bac";        // HEAD
-  const parent = "e9740e4";      // HEAD~1
-  const ancestor = "5427c01";   // HEAD~2
+  // Resolve real commits from the current history rather than pinning SHAs:
+  // a pinned commit is orphaned by the next rewrite and the hook then refuses
+  // a fast-forward that no longer has a merge-base to check.
+  const revParse = (ref: string): string => {
+    const proc = Bun.spawnSync(["git", "rev-parse", ref], { stdout: "pipe", stderr: "pipe" });
+    return new TextDecoder().decode(proc.stdout).trim();
+  };
+  const tip = revParse("HEAD");        // HEAD
+  const parent = revParse("HEAD~1");   // HEAD~1
+  const ancestor = revParse("HEAD~2"); // HEAD~2
 
   const runHook = async (input: string): Promise<number> => {
     const proc = Bun.spawn([hook], { stdin: "pipe", stdout: "pipe", stderr: "pipe" });
