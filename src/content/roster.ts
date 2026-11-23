@@ -1,4 +1,4 @@
-﻿﻿// â”€â”€â”€ The roster (200 warriors) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+﻿﻿﻿// â”€â”€â”€ The roster (200 warriors) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Each entry:
 // [ name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb,
 //   [maxAgeOverride, vigorOverride] ]
@@ -13,7 +13,7 @@ export type Row =
 
 // â”€â”€ Valar & great spirits â”€â”€
 const VALAR: Row[] = [
-  ["Melkor (Prime)", "Melkor,Morgoth Prime,Prime", "Vala", "Angband", 100, 100, 96, 90, 100, 60000, "The first Dark Lord at his peak, before dispersing his power into Arda; mightiest being in existence."],
+  ["Melkor (Prime)", "Melkor,Prime,Bauglir,the Enemy", "Vala", "Angband", 100, 100, 96, 90, 100, 60000, "The first Dark Lord at his peak, before dispersing his power into Arda; mightiest being in existence."],
   ["Morgoth (Diminished)", "Morgoth,Bauglir,the Enemy,Melkor diminished", "Vala", "Angband", 90, 90, 86, 73, 100, 60000, "The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel."],
   ["Manwë", "Súlimo", "Vala", "Valinor", 95, 99, 88, 90, 100, 60000, "King of the Valar; elder brother of Melkor."],
   ["Tulkas", "Astaldo", "Vala", "Valinor", 100, 78, 100, 100, 100, 60000, "Wrestled Morgoth to the ground with his bare hands."],
@@ -72,7 +72,7 @@ const ELF_FIRST: Row[] = [
   ["Fingolfin", "", "Elf", "Noldor", 92, 92, 97, 88, 92, 3500, "Rode to Angband alone and wounded Morgoth seven times."],
   ["Finarfin", "", "Elf", "Noldor", 75, 94, 85, 78, 88, 4000, "The gentlest of Fëanor's kin; stayed in Valinor."],
   ["Finwë", "", "Elf", "Noldor", 80, 90, 88, 80, 88, 3000, "First High King of the Noldor; slain by Morgoth."],
-  ["Finrod Felagund", "Felagund,King of Nargothrond", "Elf", "Nargothrond", 80, 94, 90, 84, 84, 3300, "Wrestled Sauron in songs of power; died for Beren in the dark."],
+  ["Finrod Felagund", "Felagund,King of Nargothrond", "Elf", "Nargothrond", 80, 92, 90, 84, 84, 3300, "Wrestled Sauron in songs of power; died for Beren in the dark."],
   ["Maedhros", "", "Elf", "Noldor", 88, 90, 96, 82, 91, 3600, "Fought left-handed after Thangorodrim; the noblest of Fëanor's sons."],
   ["Maglor", "", "Elf", "Noldor", 78, 92, 90, 80, 89, 3600, "Mightiest singer of the Elves; sang regret by the sea forever."],
   ["Celegorm", "the Fair", "Elf", "Noldor", 85, 82, 92, 88, 88, 3500, "Master of hounds; friend of Huan."],
