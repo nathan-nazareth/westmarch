@@ -5,6 +5,8 @@
 //   witch-king-of-angmar: 0 hits in Silmarillion — tag should be l, not l,s
 //   mouth-of-sauron:     0 hits in Silmarillion — tag should be l, not l,s
 //   durins-bane:         0 hits in Silmarillion — tag should be l, not l,s
+//   esgaroth:            present in LotR appendices as well as The Hobbit — tag h → h,l
+//   numenor:             present in LotR appendices as well as the Silmarillion — tag s → s,l
 //
 // Batch 2 improvements:
 //   elrond:        DESC claimed "four thousand years old" — not attested in the books. Removed.
@@ -159,7 +161,12 @@ export const pack: Pack = {
     ],
   },
 
-  places: [],
+  places: [
+    // From world.ts — esgaroth is named in the LotR appendices too.
+    ["esgaroth", "Laketown (Esgaroth)", "city", "h,l", "The trading town on stilts in the Long Lake, last stop before the Mountain. Its people's Master cares mainly for the treasury, and the town burns when Smaug falls on it."],
+    // From world.ts — Númenor is named in the LotR appendices too.
+    ["numenor", "Númenor", "island", "s,l", "The great island given to Men who fought against Morgoth — the height of mortal power, with ships that out-ran the wind. Its kings grew proud, took Sauron's counsel, sailed against the gods, and the sea folded over it. Only Elendil's family escaped."],
+  ],
   placeRegions: {},
   placeDeep: {},
   placeAliases: {},
