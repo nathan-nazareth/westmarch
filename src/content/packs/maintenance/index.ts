@@ -44,5 +44,7 @@ import { pack as m60 } from "./maint-60.js";
 import { pack as m61 } from "./maint-61.js";
 import { pack as m62 } from "./maint-62.js";
 import { pack as m63 } from "./maint-63.js";
+import { pack as m64 } from "./maint-64.js";
+import { pack as m65 } from "./maint-65.js";
 
-export const MAINT_PACKS: Pack[] = [m01, m02, m03, m04, m07, m24, m25, m26, m30, m31, m36, m37, m39, m38, m47, m48, m49, m50, m52, m55, m56, m57, m60, m61, m62, m63];
+export const MAINT_PACKS: Pack[] = [m01, m02, m03, m04, m07, m24, m25, m26, m30, m31, m36, m37, m39, m38, m47, m48, m49, m50, m52, m55, m56, m57, m60, m61, m62, m63, m64, m65];

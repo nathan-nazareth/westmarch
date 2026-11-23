@@ -98,6 +98,8 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["morgoth-diminished", "thorondor", ">", "Thorondor wounded Morgoth's shoulder, but the Dark Lord prevailed"],
   ["sauron", "celebrimbor", ">", "The books say Sauron captured Celebrimbor, put him to the torture, then killed him (Silmarillion: 'Eregion was laid waste, and Celebrimbor slain')"],
   ["dior-eluchil", "celegorm", ">", "There fell Celegorm by Dior's hand in the Second Kinslaying (The Silmarillion, Ch. 22, 'Of the Ruin of Doriath')"],
+  ["dior-eluchil", "caranthir", ">", "Dark Caranthir fell beside Celegorm in the Thousand Caves, slain by Dior's own hand"],
+  ["dior-eluchil", "curufin", ">", "Curufin fell beside his brothers Celegorm and Caranthir in the Thousand Caves, slain by Dior"],
 
   // ⚔️ Valar hierarchy — valar_rankings.md ⚔️
   // The definitive 1v1 standings of the Powers. Adjacent ranks are asserted

@@ -55,6 +55,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames.",
     src: "s", kind: "winner",
   },
+  "fingon|glaurung": {
+    winner: "fingon",
+    how: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband.",
+    src: "s", kind: "override",
+  },
   "ecthelion|gothmog": {
     winner: "gothmog",
     how: "Ecthelion drove his spiked helm into the Balrog's breast and held it - and both drowned in the King's fountain.",
@@ -127,6 +132,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     winner: "azaghal",
     how: "The Dwarf-lord of Belegost ran his last at the Father of Dragons and stabbed him in the belly - so grievously that the Worm left the field.",
     src: "s", kind: "override",
+  },
+  "beleg|mim": {
+    winner: "beleg",
+    how: "Mîm drew the sword Anglachel against Beleg, but Beleg seized it back and thrust it at the Dwarf, who fled in terror from the hill-top.",
+    src: "s", kind: "winner",
   },
   "ancalagon|earendil": {
     winner: "earendil",
@@ -245,6 +255,16 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "celegorm|dior-eluchil": {
     winner: "dior-eluchil",
     how: "In the Second Kinslaying Dior slew Celegorm with his own hand; Curufin and Caranthir also fell, and the kingdom of Doriath was destroyed.",
+    src: "s", kind: "winner",
+  },
+  "dior-eluchil|curufin": {
+    winner: "dior-eluchil",
+    how: "In the Second Kinslaying Curufin fell in the Thousand Caves with his brother Celegorm; Dior was slain also by the cruel servants of Celegorm.",
+    src: "s", kind: "winner",
+  },
+  "dior-eluchil|caranthir": {
+    winner: "dior-eluchil",
+    how: "In the Second Kinslaying Caranthir fell in the Thousand Caves with his brothers Celegorm and Curufin; Dior was slain also by the cruel servants of Celegorm.",
     src: "s", kind: "winner",
   },
   // 🌑 The Darkening of Valinor 🌑
