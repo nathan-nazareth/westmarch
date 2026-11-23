@@ -14,7 +14,7 @@
      main.js     — wiring and start-up
 */
 import { $, hooks, state, store } from "./core.js";
-import { clearResult, copyPermalink, resolveMatchup, wireSong } from "./fight.js";
+import { clearResult, copyPermalink, resolveMatchup } from "./fight.js";
 import { pick, wireSearchBoxes } from "./picker.js";
 import { boot } from "./roster.js";
 import { updateCenter } from "./tape.js";
@@ -81,7 +81,7 @@ hooks.loadMatchup = (wa, lb) => {
 };
 
 wireSearchBoxes();
-wireSong();
+resolveMatchup();
 boot();
 
 /* ── Handle famous duel links ────────────────────────────────────── */
