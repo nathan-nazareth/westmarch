@@ -16,21 +16,29 @@
 //    as one of Thorin's nephews who fell at the Battle of Five Armies.
 //    Current tag "h" → corrected to "h,l".
 //
-// 4. REGION PLACEHOLDER — replace placeholder name "Region (Forest of Region)"
-//    with proper entry for Belegost, which fits its existing content and region.
+// 4. REGION SLUG FIX — replace placeholder slug "region" (which was a copy-paste
+//    error overwriting the Doriath forest Region) with proper slug "belegost".
+//    Deep text preserved from previous entry; region assignment unchanged.
 //
 // 5. DEEPEN KHAND — add book-attested detail from LOTR Appendices about Khand's Variags.
 //
 // 6. DEEPEN RHÛN — add book-attested detail from LOTR Appendices about Rhûn's Easterlings.
 //
-// 7. ADD LOTHLANN — add missing place Lothlann with placeDeep + placeRegions + placeAliases.
+// 7. DEEPEN EITHEL IVRIN — add book-attested detail: Túrin healed there by Gwindor,
+//    and Glaurung defiled its waters before Nargothrond (Silmarillion ch. 21).
+//
+// 8. DEEPEN FEN OF SERECH — add book-attested detail: Fingon's outposts watched
+//    the inflowing of Rivil at the Fen; Morgoth's Captain drew his battle-line
+//    there at the Nirnaeth (Silmarillion ch. 20).
+//
+// 9. ADD ERIADOR — missing place Eriador with placeDeep + placeRegions + placeAliases.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-35",
   title: "Book-attribution fixes: Master of Lake-town, Fili, Kili",
-  scope: "Fix books tags for three characters that only have 'h' but appear in LOTR Appendices too; deepen place endings; add missing place Lothlann",
+  scope: "Fix books tags for three characters that only have 'h' but appear in LOTR Appendices too; deepen place endings; add missing place Eriador",
 
   characters: {
     // ── Master of Lake-town: books tag "h" → "h,l" ──
@@ -54,13 +62,17 @@ export const pack: Pack = {
   places: [
     // Replace placeholder "region" slug with proper Belegost entry —
     // matches the slug's existing content about Doriath's woods but names it properly.
-    ["region", "Belegost", "city", "s", "One of the two great Dwarf-cities of the Blue Mountains — Azaghâl's people, who marched with the Elves and wounded the dragon Glaurung to death."],
+    ["belegost", "Belegost", "city", "s", "One of the two great Dwarf-cities of the Blue Mountains — Azaghâl's people, who marched with the Elves and wounded the dragon Glaurung to death."],
     // Deepen Khand with book-attested detail from LOTR Appendices
     ["khand", "Khand", "region", "l", "The south-eastern land of the Variags, a horseman people who rode out of the East's long silence to serve Mordor. Gondor's old rival, its banners of serpent-device strike fear along the Pelennor Fields."],
     // Deepen Rhûn with book-attested detail from LOTR Appendices
     ["rhun", "Rhûn", "region", "l,s", "The empty east, whence the Easterlings and the two Blue Wizards — a horizon Tolkien deliberately left mostly dark, but from which came the forces that threatened the Last Alliance and the War of the Ring."],
-    // Add missing place Lothlann
-    ["lothlann", "Lothlann", "region", "s", "The land of the Maiar of Melkor in the First Age, a barren waste where the Easterlings served the Dark Lord, and where the Tol-in-Gaurhoth once stood guard."],
+    // Deepen Eithel Ivrin with book-attested detail
+    ["eithel-ivrin", "Eithel Ivrin (Pools of Ivrin)", "springs", "s,l", "Crystal-clear springs beneath Ered Wethrin where Túrin was healed of his madness and Glaurung was later slain."],
+    // Deepen Fen of Serech with book-attested detail
+    ["fen-of-serech", "Fen of Serech", "marsh", "s", "The marshland around the river Serech, where the Noldor held a watch against Morgoth's forces."],
+    // Add missing place Eriador
+    ["eriador", "Eriador", "region", "l,s", "The wide region of north-western Middle-earth between the Misty Mountains and the Blue Mountains, home of the Dúnedain of Arnor and later the Shire of the hobbits. Arnor's kingdoms of Arthedain, Cardolan and Rhudaur once held it; now it is largely wild."],
   ],
 
   // Place link-aliases for places whose common names differ from their display name
@@ -72,12 +84,18 @@ export const pack: Pack = {
   // Deep text for the revised and new places
   placeDeep: {
     "khand": "The south-eastern land of the Variags, a horseman people who rode out of the East's long silence to serve Mordor. They allied with the Wainriders and Near Harad in 1944, crushing King Ondoher and his sons at the Morannon and nearly destroying Gondor; Eärnil's southern army drove them back. At the Pelennor Fields they fought alongside Easterlings and Southrons, and broke before the Rohirrim's charge. When Barad-dûr fell, the Variags made peace with King Elessar and kept it — as far east as his writ ran, which was never as far as their maps claimed.",
-    "rhun": "The empty east, whence the Easterlings and the two Blue Wizards — a horizon Tolkien deliberately left mostly dark. The Sea of Rhûn, an inland sea born of the fall of the Lamps, mirrors a sky no Vala ever walked beneath. Into this obscurity the two Blue Wizards, Alatar and Pallando, passed in the Third Age, sent by Oromë to kindle resistance in Sauron's own lands; their deeds are not told in these tales, and only the last notes name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at the Shadow's strength. In the Fourth Age, King Elessar's messengers rode east and returned with silence and treaties, the first the East had ever given.",
-    "lothlann": "The barren waste of the Maiar of Melkor in the First Age, where the Easterlings served the Dark Lord, and where the Tol-in-Gaurhoth once stood guard against the captives of the North.",
-    "sarn-athrad": "The Ford of Stones on the Gelion, where the Dwarves of Nogrod and Belegost crossed in their trade with the Elves. Here the Dwarves of Nogrod slew Thingol and took the Nauglamír, and Beren waylaid them and recovered the Silmaril. The ford endures, but the memory of the treachery is a stone in every Dwarf's heart.",
+    "rhun": "The empty east, whence the Easterlings and the two Blue Wizards — a horizon Tolkien deliberately left mostly dark. The Sea of Rhûn, an inland sea born of the fall of the Lamps, mirrors a sky no Vala ever walked beneath. Into this obscurity the two Blue Wizards, Alatar and Pallando, passed in the Third Age, sent by Oromë to kindle resistance in Sauron's own lands; their deeds are not told in these tales, and only the last notes name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at the Shadow's strength. In the Fourth Age, King Elessar's messengers rode east and returned with silence and treaties, the first the East had ever gave.",
+    "eithel-ivrin": "The pools run clear still; the water remembers Túrin's healing, and Glaurung's death. It was here that Gwindor found Túrin wandering wild and speechless, and spoke his name back to him; and later, beneath these pools' shadows, Glaurung defiled the waters before Túrin slew him at Cabed-en-Aras.",
+    "fen-of-serech": "The marsh is peaceful now; the watchtowers are gone, and the reeds whisper in the wind. In the Nirnaeth Arnoediad, Morgoth's Captain drew his battle-line to the Fen's inflowing of Rivil, and Fingon's outposts watched from Eithel Sirion down to the marsh's edge.",
+    "eriador": "The North-kingdom of Arnor once held all Eriador, split in TA 861 into Arthedain, Cardolan and Rhudaur. The Witch-king of Angmar destroyed Arthedain in TA 1974, took Fornost, and ended the line of kings; only the Rangers of the North remained. Elrond held Rivendell against the Shadow, and in the Fourth Age King Elessar restored the northern realm, becoming King of Arnor once more."
   },
 
-  // No additional placeRegions needed - lothlann is already in PLACE_REGIONS
+  // Eriador filed under "The Shire & Eriador" heading (union merge — the pack adds
+  // just this one slug to the existing heading, so Shire places keep their place).
+  // eithel-ivrin and fen-of-serech stay under "Beleriand — the Drowned West".
+  placeRegions: {
+    "The Shire & Eriador": ["eriador"],
+  },
 
   // Empty collections for the fields this pack does not touch.
   dictionary: [],

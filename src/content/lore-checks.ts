@@ -32,6 +32,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["maedhros", "celegorm", ">", "Greatest of the seven"],
   ["glorfindel", "witch-king-of-angmar", ">", "At Fornost the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\" (LOTR App. A, iv)"],
   ["beleg", "mablung", "~", "The two great captains of Doriath"],
+  ["beren", "barahir", ">", "Beren son of Barahir outlived his father, who was slain at the Serech while Beren escaped to Lúthien"],
   ["beren", "curufin", ">", "Beren wrestled Curufin down and took his knife"],
   ["tuor", "maeglin", ">", "Tuor threw the traitor from the walls"],
   ["turin", "brandir", ">", "Túrin slew Brandir where he stood, for naming Níniel his sister"],

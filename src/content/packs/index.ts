@@ -36,10 +36,12 @@ import { pack as s26 } from "./session-26.js";
 import { pack as s27 } from "./session-27.js";
 import { pack as s28 } from "./session-28.js";
 import { pack as m01 } from "./maintenance/maint-01.js";
+import { pack as m0X } from "./maintenance/maint-0X.js";
 import { pack as m05 } from "./maintenance/maint-05.js";
 import { pack as m06 } from "./maintenance/maint-06.js";
 import { pack as m13 } from "./maintenance/maint-13.js";
 import { pack as m14 } from "./maintenance/maint-14.js";
+import { pack as m15 } from "./maintenance/maint-15.js";
 import { pack as m17 } from "./maintenance/maint-17.js";
 import { pack as m25 } from "./maintenance/maint-25.js";
 import { pack as m30 } from "./maintenance/maint-30.js";
@@ -65,8 +67,22 @@ import { pack as m64 } from "./maintenance/maint-64.js";
 import { pack as m66 } from "./maintenance/maint-66.js";
 import { pack as m67 } from "./maintenance/maint-67.js";
 import { pack as m68 } from "./maintenance/maint-68.js";
+import { pack as m69 } from "./maintenance/maint-69.js";
+import { pack as m70 } from "./maintenance/maint-70.js";
+import { pack as m71 } from "./maintenance/maint-71.js";
+import { pack as m72 } from "./maintenance/maint-72.js";
+import { pack as m73 } from "./maintenance/maint-73.js";
+import { pack as m74 } from "./maintenance/maint-74.js";
+import { pack as m75 } from "./maintenance/maint-75.js";
+import { pack as m77 } from "./maintenance/maint-77.js";
+import { pack as m78 } from "./maintenance/maint-78.js";
+import { pack as m79 } from "./maintenance/maint-79.js";
+import { pack as m80 } from "./maintenance/maint-80.js";
+import { pack as m81 } from "./maintenance/maint-81.js";
+import { pack as m83 } from "./maintenance/maint-83.js";
+import { pack as m84 } from "./maintenance/maint-84.js";
 
-export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, m01, m05, m06, m13, m14, m17, m25, m30, m31, m32, m34, m35, m37, m38, m39, m47, m49, m50, m51, m52, m53, m55, m60, m61, m62, m63, m64, m66, m67, m68];
+export const PACKS: Pack[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, m01, m0X, m05, m06, m13, m14, m15, m17, m25, m30, m31, m32, m34, m35, m37, m38, m39, m47, m49, m50, m51, m52, m53, m55, m60, m61, m62, m63, m64, m66, m67, m68, m69, m70, m71, m72, m73, m74, m75, m77, m78, m79, m80, m81, m83, m84];
 
 const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>
   PACKS.flatMap((p) => pick(p) ?? []);

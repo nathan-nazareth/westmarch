@@ -8,6 +8,7 @@
     "seed": "bun src/db/seed.ts",
     "seed:full": "bun src/db/seed.ts && node scripts/gen-manifest.mjs",
     "images": "node scripts/gen-manifest.mjs",
+    "audit-portraits": "node scripts/audit-portraits.mjs",
     "lore": "bun src/tools/lore.ts",
     "test": "bun src/tools/test.ts",
     "balance": "bun src/tools/balance.ts",

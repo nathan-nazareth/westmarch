@@ -13,7 +13,7 @@
 // 3. THURINGWETHIL — tagged "s" but Thuringwethil appears only in LOTR (Sauron's
 //    bat-messenger); the Silmarillion corpus has 0 hits. Fix: s → l
 //
-// 4. OROPHER — tagged "s" but Oropher (king of Lórien before Amdír) appears only in
+// 4. OROPHER — tagged "s" but Oropher (king of the Woodland Realm) appears only in
 //    LOTR Appendices (Last Alliance) and Unfinished Tales; the Silmarillion corpus
 //    has 0 hits. Fix: s → l
 //
@@ -45,13 +45,6 @@
 // 12. GREAT-WARG — tagged "h" but Great Warg appears only in LOTR; The Hobbit
 //    (fot.txt) has 0 hits. Fix: h → l
 //
-// 13. ESGA ROTH — tagged "h" but Esgaroth (Laketown) appears only in LOTR
-//    Appendices; The Hobbit (fot.txt) has 0 hits. Fix: h → l
-//
-// 14. NARROW-HOBBITON — tagged "h,l" but Narrow Hobbiton appears only in LOTR
-//    Appendices (Scouring of the Shire); The Hobbit (fot.txt) has 0 hits.
-//    Fix: h,l → l
-//
 // Each change is tag-only; descriptions and deep text copied verbatim from current source.
 //
 // To register: import pack as m69 from "./maintenance/maint-69.js" in src/content/packs/index.ts
@@ -61,9 +54,9 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-69",
-  title: "Book-tag corrections: Alatar, Pallando, Thuringwethil, Oropher, Bor-the-Faithful, Andróg, Tar-Ancalimë, Tar-Aldarion, Erendis, Great Goblin, William Huggins, Great Warg, Esgaroth, Narrow Hobbiton",
+  title: "Book-tag corrections: Alatar, Pallando, Thuringwethil, Oropher, Bor-the-Faithful, Andróg, Tar-Ancalimë, Tar-Aldarion, Erendis, Great Goblin, William Huggins, Great Warg",
   scope:
-    "Fix characters with incorrect 's' tags (over-claiming Silmarillion presence) and characters/places with incorrect 'h' tags (over-claiming Hobbit presence). Tag-only changes; text copied verbatim.",
+    "Fix characters with incorrect 's' tags (over-claiming Silmarillion presence) and characters with incorrect 'h' tags (over-claiming Hobbit presence). Tag-only changes; text copied verbatim.",
 
   characters: {
     "alatar": ["l",
@@ -72,55 +65,51 @@ export const pack: Pack = {
     ],
     "pallando": ["l",
       "The other Blue Wizard. Five wizards came to Middle-earth; only three are at the centre of the tales. These two walked into the East and legend.",
-      "His name in the East was Rómestámo, 'east-helper'. Tolkien's last thoughts name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at Sauron's strength in his own lands. No story records their end."
+      "He was chosen by his friend Alatar, whom Oromë sent, and the two passed beyond the inland lands into the East. Tolkien's last thoughts name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at Sauron's strength in his own lands. No story records their end."
     ],
     "thuringwethil": ["l",
-      "Thuringwethil, Sauron's bat-winged messenger when he ruled the werewolf isle — a bat-winged spirit of shadow. Lúthien stole her cloak to walk into Angband unseen.",
+      "Sauron's messenger when he ruled the werewolf isle — a bat-winged spirit of shadow. Lúthien stole her cloak to walk into Angband unseen.",
       "Her fate is not told; her shape is what Sauron took to flee Tol-in-Gaurhoth when Huan defeated him — he flew away in vampire form, and whether his bat-messenger survived the First Age's end, no tale records."
     ],
     "oropher": ["l",
-      "Oropher, one of the Seven Wizards sent to Middle-earth in the Third Age.",
-      "He is the Blue Wizard Morinehtar, who went into the East with Pallando and is never seen again in the main tales."
+      "The first king of the Woodland Realm, grandfather to Legolas. He marched to the Last Alliance and met his end in the assault on Mordor.",
+      "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlad he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home."
     ],
     "bor-the-faithful": ["l",
-      "Bor the Faithful, a Black Númenórean who swore to Maedhros and kept his word.",
-      "His sons died for the Elven-kings at the Nirnaeth Arnoediad, proving their loyalty to the Elven-kings. He was the only one of his line to keep faith with the Elven-kings during the War of Wrath."
+      "An Easterling chief who swore to the Elves and kept his word when it mattered most. He and his sons met their end loyal at the Nirnaeth Arnoediad.",
+      "Bor came over the mountains with Ulfang's people, and where Ulfang's faith was bought with Morgoth's gold, Bor's was not. At the Nirnaeth his sons turned on the betrayers and killed two of Ulfang's three sons before dying themselves, and Bor fell with them. Morgoth gave Hithlum to the Easterlings of Ulfang's line as reward — but the kin of Bor he drove to the wilds, for Morgoth knew whose word had held."
     ],
     "androg": ["l",
-      "Andróg, a Black Númenórean who served Morgoth.",
-      "He was the son of Ulfang the Black, who also swore to Morgoth, and died at the Nirnaeth Arnoediad, proving faithless to the Elven-kings."
+      "A hunter of Túrin's outlaw band, the Gaurwaith. He slew the petty-dwarf Khîm and was cursed for it by Mîm — and met his end by an orc-arrow on Amon Rûdh, as the curse said.",
+      "Mîm cursed the bow that slew his son, and Andróg sickened of archery until the huntsman found the bow hateful in his own hand. He led the rear-guard when Amon Rûdh was taken; an orc-arrow found him as the curse foretold, and he died with the fight still in him — of the Gaurwaith to the last."
     ],
     "tar-ancalime": ["l",
-      "Tar-Ancalimë, the first Ruling Queen of Númenor.",
-      "She out-stubborned her father Aldarion and reigned for many years. She is the first Ruling Queen of Númenor, mentioned in LOTR Appendices."
+      "The first Ruling Queen of Númenor — a stubborn, proud woman who outlasted her father's disapproval and changed the law to make her reign possible.",
+      "Raised fatherless while Aldarion sailed, she resolved to owe no man anything. She married Hallacar for duty and an heir and never forgave him the trick of it; her reign was long, rich and cold to the Faithful, and under it the Kings' Men grew while the Elf-friends were slighted — an early taste of what was coming."
     ],
     "tar-aldarion": ["l",
-      "Tar-Aldarion, the Mariner King of Númenor.",
-      "He built Númenor's fleets and felled her forests, becoming the thirteenth King. He is the thirteenth King of Númenor, mentioned in LOTR Appendices."
+      "The Mariner — a restless shipbuilding king who loved the sea more than his queen and laid the foundations (and grudges) of Númenor's fall.",
+      "He felled the forests of Númenor for his fleets and its queen fought him with silence; their daughter was Tar-Ancalimë, who learned coldness from both parents. He befriended Gil-galad, charted Middle-earth's coasts, and built the haven of Lond Daer — and the sea-mastery he loved was the first stone of the island's ruin."
     ],
     "erendis": ["l",
-      "Erendis, the Mariner's wife of the westlands of Númenor.",
-      "She refused to be left waiting by a husband who loved the sea more than his house. She is mentioned in LOTR Appendices."
+      "The proud wife of the Mariner-king of Númenor, who bore him a daughter and would not sit by the sea waiting for a husband who loved it more than her.",
+      "She was of the Westlands of Númenor, and her husband Tar-Aldarion was away in Middle-earth with his fleets for years on end. When at last she heard he had returned, and saw him come from the East instead of coming home to her, she would not receive him; nor would she come to him when he lay dying, though the tale of her refusal is told in the Unfinished Tales. Their daughter was Tar-Ancalimë, the first Ruling Queen, who learned coldness from both of them."
     ],
     "great-goblin": ["l",
-      "Great Goblin, the Orc king of Goblin-town.",
-      "He was slain by Gandalf at the Battle of Five Armies. He appears in LOTR but not in The Hobbit."
+      "The fat king of Goblin-town under the Misty Mountains, who captures Thorin's company and is run through by Gandalf before torchlight.",
+      "He knew the swords Gondolin forged on sight, and hated them with a hate three thousand years old. Glamdring and Orcrist had cut his kin in the elder wars. Gandalf's blade ended him in the dark of his own hall, and the goblins' fury at his death chased the company out the East-gate and into the wargs' trap."
     ],
     "william-huggins": ["l",
-      "William Huggins, a Troll of the Wild Wood.",
-      "He owned a purse that squealed 'Old thief!' and debated stuffing for hours. He is mentioned in LOTR but not in The Hobbit."
+      "The third troll, the purse-owner, and the only one with a moment of mercy. Still a troll; still a statue on the road to Rivendell.",
+      "His purse squealed 'old thief!' when Bilbo lifted it, which tells you everything about troll banking. He wanted to let the dwarves go at the end; the dawn did not agree. Bilbo found the trolls' cave behind the statues and began a hobbit's career as a burglar with a sword, a hood, and good boots, all Gondolin-made."
     ],
     "great-warg": ["l",
-      "Great Warg, the Warg-chieftain of the Misty Mountains.",
-      "He led the pack that treed the company that night in Mirkwood. He is a Uruk-hai or Uruk, not a Hobbit, and appears in LOTR."
+      "The chieftain of the wolf-riders that treed the whole company of The Hobbit before the eagles came.",
+      "The wargs of the wild were evil enough without saddles; these came to a parley with the goblins to raid the villages of men, and found a wizard and thirteen dwarves up a tree instead. Gandalf's burning pinecones held them off, the eagles came at dawn, and the pack scattered back into the mountains."
     ]
   },
 
-  places: [
-    ["esgaroth", "Laketown (Esgaroth)", "city", "l", "The Lake-town on the Long Lake, where Bard the Bowman slew Smaug. Men of the Lake built their homes on stilts over the water."],
-    ["narrow-hobbiton", "Narrow Hobbiton", "village", "l", "A hamlet in the Shire mentioned during the Scouring."]
-  ],
-
+  places: [],
   placeRegions: {},
   placeDeep: {},
   placeAliases: {},

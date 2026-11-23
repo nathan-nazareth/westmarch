@@ -40,8 +40,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "glaurung",
   },
   "fingolfin|morgoth-diminished": {
-    note: "Seven wounds Fingolfin gave him before Grond the Hammer of the Underworld came down at the last. Morgoth limped from that duel ever after, and Thorondor scarred his face rescuing the body.",
+    note: "At the gate of Angband Fingolfin hewed Morgoth's foot with Ringil, and the blood gashed forth black and smoking and filled the pits of Grond; but the Hammer came down at the last, and the King of the Noldor was crushed to his knees and fell. Morgoth went ever halt of one foot after that day, and the pain of his wounds could not be healed (The Silmarillion, 'Of the Ruin of Beleriand'). The chronicle scores the Dark Lord the stronger, and the book records his victory.",
     src: "s",
+    chronicle: "morgoth-diminished",
   },
   "feanor|gothmog": {
     note: "At Eithel Sirion he fought alone against a host of Balrogs until Gothmog, their captain, smote him down. The chronicle scores him the mightiest of the Noldor - but no one stands alone against a host.",
@@ -98,6 +99,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Mîm drew the sword Anglachel against Beleg, but Beleg seized it back and thrust it at the Dwarf, who fled in terror from the hill-top.",
     src: "s",
   },
+  "barahir|beren": {
+    note: "But the Enemy was victorious and Barahir was slain, and Beren escaping through great peril came over the Mountains of Terror into the hidden Kingdom of Thingol in the forest of Neldoreth. The books settle the father's death and the son's escape; the chronicle scores the son the stronger, and agrees with the book.",
+    src: "s",
+    chronicle: "beren",
+  },
   "azaghal|glaurung": {
     note: "The Dwarf-lord of Belegost ran his last at the Father of Dragons and stabbed him in the belly - so grievously that the Worm left the field. Azaghâl did not live to see it.",
     src: "s",
@@ -136,6 +142,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At the Battle of Five Armies the bear came down alone through the goblin lines, carried Thorin out of the press, and returned to crush Bolg in his arms.",
     src: "h",
   },
+  "bandobras-took|golfimbul": {
+    note: "At the Battle of Greenfields, S.R. 1147, Bullroarer Bandobras Took routed an Orc-band in the Northfarthing and knocked Golfimbul's head clean off — it flew into a rabbit-hole, and the Shire has called the game golf ever since.",
+    src: "l",
+  },
   "bard-the-bowman|smaug": {
     note: "The last of Girion's Black Arrows found the bare patch under the dragon's left breast that the thrush had told him of. He had one arrow left, and he did not miss.",
     src: "h",
@@ -152,6 +162,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "The Riddle-game in the dark: Bilbo asked what he had in his pocket, and Gollum failed to guess it. Bilbo won the game, but Gollum meant to murder him for the Ring. Bilbo escaped by the Ring's power. The chronicle scores Gollum the stronger for the encounter.",
     src: "h",
     chronicle: "gollum",
+  },
+  "samwise-gamgee|gollum": {
+    note: "Sméagol slipped into Sam's camp by the Forbidden Pool and tried to take the Ring; Sam's blade at his throat made him yield, and he swore on the Precious to serve the Master. The chronicle scores Sam the stronger.",
+    src: "l",
+    chronicle: "samwise-gamgee",
   },
   "gimli|legolas": {
     note: "Helm's Deep, the running count: forty-two to forty-one - Gimli's forty-two, and Legolas said \"You have passed my score by one.\" The chronicle gives the elf the edge by a hair; the dwarf keeps the argument.",
@@ -173,6 +188,22 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "old-man-willow|tom-bombadil": {
     note: "Tom Bombadil broke off a hanging branch and smote the side of Old Man Willow with it; the willow released the hobbits. Tom's word and the branch prevailed over the willow.",
     src: "l",
+  },
+
+  "gollum|shelob": {
+    note: "Gollum led Frodo to her lair and she took him; he worshipped and feared her, and no blade went before her.",
+    src: "l",
+  },
+
+  "bill-the-pony|shadowfax": {
+    note: "Shadowfax was chief of the Mearas and outran every common pony.",
+    src: "l",
+  },
+
+  "carcharoth|thingol": {
+    note: "Carcharoth burst into Doriath, swept aside Beren, and felled Thingol with a bite to the breast; Huan then slew the Wolf, but the King was mortally wounded. The chronicle scores Thingol the stronger, but the books record Carcharoth felling him.",
+    src: "s",
+    chronicle: "thingol",
   },
 
   "theoden|witch-king-of-angmar": {
@@ -399,6 +430,16 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin.' The chronicle scores the Watcher the stronger, and the book records the taking.",
     src: "l",
     chronicle: "watcher-in-the-water",
+  },
+
+  // ⚔️ The Fall of Gondolin ⚔️
+  "glorfindel|gothmog": {
+    note: "At the Nirnaeth Arnoediad, Gothmog Lord of Balrogs drove a dark wedge between the Elven-hosts, surrounding King Fingon and thrusting Turgon and Húrin aside towards the Fen of Serech; then he turned upon Fingon and hewed him with his black axe. A year later, in the square of the King at Gondolin, Ecthelion of the Fountain drove his spiked helm into the Balrog's breast and held it — and both drowned in the King's fountain. Glorfindel guarded the flanks of Turgon's retreat that day, and in the Falls of Gondolin he and the Balrog fought upon the peak of Cirith Thoronath and both fell into the abyss. The books record no single sword between Glorfindel and Gothmog — the Balrog-captain slew the High King of the Noldor, and the Elf-lord slew a Balrog in the sack of Gondolin.",
+    src: "s",
+  },
+  "gothmog|turgon": {
+    note: "Gothmog died in the square of the King at Gondolin, where he and Ecthelion slew each other; Turgon fell in the ruin of his own tower when it was overthrown. The books record no meeting between the Lord of Balrogs and the hidden King of Gondolin — the Balrog-captain fought at the Nirnaeth a year before, and the King died in the sack.",
+    src: "s",
   },
 
   // 👑 Eärnur and the Morgul-lord 👑

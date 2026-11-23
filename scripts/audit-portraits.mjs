@@ -1,38 +1,42 @@
-// Audit portrait resolution against the seeded DB (same source as gen-manifest).
-// Run with: bun run scripts/audit-portraits.mjs
-import { Database } from "bun:sqlite";
+// ── Portrait audit: roster ↔ images/ via the canonical rule in src/portrait.js ─
+// Flags: broken <img> (no file), orphans (file matches nobody), duplicates
+// (two files claim one fighter). Run with `bun run audit-portraits`.
 import { readdirSync } from "node:fs";
+import { Database } from "bun:sqlite";
 import { portraitKeys, matchPortraitFile } from "../src/portrait.js";
 
 const db = new Database("db/duels.db", { readonly: true });
-const chars = db.query("SELECT slug, name, aliases_norm FROM characters").all();
+const chars = db.prepare("SELECT slug, name, aliases_norm FROM characters").all();
 db.close();
 const files = readdirSync("images");
-const imgFiles = files.filter((f) => /\.(png|jpe?g|webp|gif|svg)$/i.test(f));
 
-const claimed = new Map(); // filename -> [fighter]
-const missing = [];
-let resolved = 0;
+const usedFiles = new Set();
+const broken = [];
+const orphans = [];
+const dupes = new Map(); // file -> [slugs]
 
 for (const c of chars) {
-  const file = matchPortraitFile(imgFiles, portraitKeys(c));
-  if (file) {
-    resolved++;
-    if (!claimed.has(file)) claimed.set(file, []);
-    claimed.get(file).push(`${c.name} (${c.slug})`);
-  } else {
-    missing.push(c);
-  }
+  const keys = portraitKeys(c);
+  const match = matchPortraitFile(files, keys);
+  if (!match) { broken.push(c.slug); continue; }
+  usedFiles.add(match);
+  if (dupes.has(match)) dupes.get(match).push(c.slug);
+  else dupes.set(match, [c.slug]);
 }
 
-const orphans = imgFiles.filter((f) => !claimed.has(f));
-const dups = [...claimed.entries()].filter(([, v]) => v.length > 1);
+// Files that matched nobody.
+for (const f of files) if (!usedFiles.has(f)) orphans.push(f);
 
-console.log(`Fighters in DB: ${chars.length}, image files: ${imgFiles.length}`);
-console.log(`Resolved to a real image: ${resolved}`);
-console.log(`Falling back to SVG monogram: ${missing.length}`);
-for (const m of missing) console.log(`  MISS  ${m.name} (${m.slug})`);
-console.log(`\nORPHANS (${orphans.length}) — no fighter claims them:`);
-for (const f of orphans) console.log(`  ORPHAN  ${f}`);
-console.log(`\nFILES CLAIMED BY >1 fighter (${dups.length}):`);
-for (const [f, v] of dups) console.log(`  DUP  ${f} <- ${v.join(" | ")}`);
+// Files that matched more than one slug.
+const conflicts = [...dupes.entries()].filter(([, ss]) => ss.length > 1);
+
+console.log(`Roster: ${chars.length} fighters; images: ${files.length} files`);
+console.log(`Mapped: ${chars.length - broken.length}`);
+console.log(`Broken <img> (no file): ${broken.length}`);
+for (const s of broken) console.log(`  ✗ ${s}`);
+console.log(`Orphans (file matches no slug/alias): ${orphans.length}`);
+for (const f of orphans) console.log(`  ? ${f}`);
+console.log(`Conflicts (file claims >1 fighter): ${conflicts.length}`);
+for (const [f, ss] of conflicts) console.log(`  ⚠ ${f}  ←  ${ss.join(", ")}`);
+
+if (broken.length || orphans.length || conflicts.length) process.exit(1);

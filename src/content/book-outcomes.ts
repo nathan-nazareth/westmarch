@@ -44,6 +44,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Éowyn drew the last stroke, with Merry's barrow-blade already breaking the spell that knit the Captain's unseen sinews to his will.",
     src: "l", kind: "override",
   },
+  "meriadoc-brandybuck|witch-king-of-angmar": {
+    winner: "meriadoc-brandybuck",
+    how: "Merry drew the sword of the Barrow-downs that Théoden gave him and stabbed the Black Captain from behind, shearing through the black mantle and passing up beneath the hauberk to pierce the sinew behind his mighty knee; Éowyn gave the last stroke.",
+    src: "l", kind: "override",
+  },
   // 🔥 The Balrogs of Morgoth 🔥
   "feanor|gothmog": {
     winner: "gothmog",
@@ -73,7 +78,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   // 🌑 The Dark Lord 🌑
   "fingolfin|morgoth-diminished": {
     winner: "morgoth-diminished",
-    how: "Seven wounds Fingolfin gave him before Grond came down at the last.",
+    how: "At the gate of Angband Fingolfin hewed Morgoth's foot with Ringil, and the blood gashed forth black and smoking and filled the pits of Grond; but the Hammer came down at the last, and the King of the Noldor was crushed to his knees and fell. Morgoth went ever halt of one foot after that day.",
     src: "s", kind: "winner",
   },
   "huan|sauron": {
@@ -122,6 +127,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "The Red Maw had a Silmaril burning in his belly; Huan met him at the gates of Angband and both died of that fight.",
     src: "s", kind: "winner",
   },
+  "carcharoth|thingol": {
+    winner: "carcharoth",
+    how: "Carcharoth burst into Doriath, swept aside Beren, and felled Thingol with a bite to the breast; Huan then slew the Wolf, but the King was mortally wounded.",
+    src: "s", kind: "override",
+  },
   // 🏰 The First Age 🏰
   "turin|glaurung": {
     winner: "turin",
@@ -146,6 +156,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "beren|curufin": {
     winner: "beren",
     how: "Beren wrestled Curufin from the saddle and took Angrist from his belt - sparing his life.",
+    src: "s", kind: "winner",
+  },
+  "barahir|beren": {
+    winner: "beren",
+    how: "But the Enemy was victorious and Barahir was slain, and Beren escaping through great peril came over the Mountains of Terror into the hidden Kingdom of Thingol in the forest of Neldoreth (The Silmarillion, 'Of Beren and Lúthien').",
     src: "s", kind: "winner",
   },
   // ⚔️ Azanulbizar and the Five Armies ⚔️
@@ -200,6 +215,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Bilbo won the Riddle-game in the dark. Though Gollum demanded three guesses after Bilbo asked what he had in his pocket, Gollum could not answer. Bilbo won the game and Gollum fled to murder him, but Bilbo escaped.",
     src: "l", kind: "override",
   },
+  "samwise-gamgee|gollum": {
+    winner: "samwise-gamgee",
+    how: "Sméagol crept to Sam's camp by the Forbidden Pool to take the Ring, but Sam's blade at his throat made him yield; he swore on the Precious to serve the Master.",
+    src: "l", kind: "winner",
+  },
   // 🏰 The Black Gate 🏰
   "mountain-troll-of-gorgoroth|peregrin-took": {
     winner: "mountain-troll-of-gorgoroth",
@@ -250,6 +270,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     winner: "gandalf",
     how: "A flashing sword stabbed the Great Goblin fatally in the dark of Goblin-town, and it was Gandalf's blade Glamdring that did it.",
     src: "h", kind: "winner",
+  },
+  "bandobras-took|golfimbul": {
+    winner: "bandobras-took",
+    how: "At the Battle of Greenfields, S.R. 1147, Bullroarer Bandobras Took routed an Orc-band in the Northfarthing and knocked Golfimbul's head clean off into a rabbit-hole.",
+    src: "l", kind: "winner",
   },
   // 👑 The Second Kinslaying 👑
   "celegorm|dior-eluchil": {
@@ -401,6 +426,18 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     winner: "watcher-in-the-water",
     how: "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin.'",
     src: "l", kind: "winner",
+  },
+  // 🏰 The Nauglamír and the Thousand Caves 🏰
+  "telchar|thingol": {
+    winner: "telchar",
+    how: "The Dwarves of Nogrod, led by Telchar in the chronicle, slew Thingol in the treasury of Menegroth for the Nauglamír, and were themselves pursued and slain by the Elves of Doriath. The chronicle scores Thingol the stronger by a wide margin — the books record the King's death at Dwarven hands.",
+    src: "s", kind: "override",
+  },
+  // ⚔️ Saeros at Menegroth ⚔️
+  "saeros|turin": {
+    winner: "turin",
+    how: "Saeros waylaid Túrin as he set out from Menegroth; Túrin overcame him and set him to flee naked through the woods, and Saeros fell into the chasm of a stream and died.",
+    src: "s", kind: "winner",
   },
 };
 
