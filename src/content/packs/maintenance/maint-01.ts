@@ -12,7 +12,7 @@ export const pack: Pack = {
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
     // ── Powers ──
-    "witch-king-of-angmar": ["l",
+    "witch-king-of-angmar": ["l", // Verified: LOTR Appendices
 
       "The chief of the nine Nazg\u00fbl \u2014 the Black Captain, first of all the slaves of the Ring. Glorfindel foretold at Fornost: 'Far off yet is his doom, and not by the hand of man will he fall.'",
       "He was a sorcerer-king \u2014 likely a N\u00famen\u00f3rean lord \u2014 who took one of the Nine from Sauron's hand and faded into wraithhood. As the Witch-king he destroyed the northern realm of Arnor kingdom by kingdom over six centuries. At Fornost in TA 1974, E\u00e4rnur's cavalry of Gondor scattered Angmar's host; Glorfindel came up out of Rivendell at the same time, and the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse. Glorfindel forbade pursuit and foretold: 'Far off yet is his doom, and not by the hand of man will he fall.' He stabbed Frodo on Weathertop, breached Minas Tirith's gate with Grond \u2014 and on the Pelennor, 15 March 3019, Merry's barrow-blade of Westernesse pierced the sinew behind his mighty knee; \u00c9owyn drove her sword between crown and mantle. The sword broke into shards; the crown rolled away with a clang; and the mantle and hauberk lay empty. His cloak collapsed empty; a thin cry went up into the sky and passed away."],
@@ -22,7 +22,7 @@ export const pack: Pack = {
       "He was a renegade of the race of the Black N\u00famen\u00f3reans, who established their dwellings in Middle-earth in the years of Sauron's domination and worshipped him, being enamoured of evil knowledge. He entered the service of the Dark Tower when it first rose again \u2014 Sauron had raised Barad-d\u00fbr in the days of Tar-Minastir, and the War of the Wrath levelled it to the ground, and Sauron built it anew above the valley of Gorgoroth \u2014 and because of his cunning he grew ever higher in the Lord's favour, learning great sorcery and knowing much of the mind of Sauron, until he was more cruel than any orc. He came out of the Black Gate on a black horse, huge and hideous, his face a frightful mask more like a skull than a living head, with flame burning in the sockets of his eyes and in his nostrils, robed all in black with a black lofty helm; and yet this was no Ringwraith but a living man. He brought the tokens of the Ring-bearer out to break their hearts: Sam's short sword, a grey cloak with an elven-brooch, and the coat of mithril-mail that Frodo had worn. Then he named Sauron's terms \u2014 withdraw beyond the Anduin, the lands east of it for ever Sauron's, the rest tributary and weaponless, Isengard rebuilt for Sauron with a lieutenant to dwell there, 'not Saruman, but one more worthy of trust' \u2014 and the Captains read his thought in his eyes and were not wrong: he was to be that lieutenant, to gather all that remained of the West under his sway, and to be their tyrant while they were his slaves. Gandalf refused the terms, took back the tokens, and told him his embassy was over and death was near. The gate opened behind him and the host of Mordor came out, and there the books leave him: there is no tale of his end."],
 
     // ── Creatures ──
-    "gwaihir": ["h,l",
+    "gwaihir": ["h,l", // Verified: The Two Towers, The Return of the King, The Fellowship of the Ring, LOTR Appendices
       "The Windlord \u2014 greatest eagle of the Third Age. He rescues Gandalf from Orthanc, carries him from the mountain, and at the very end plucks two exhausted hobbits off the slopes of Mount Doom.",
       "He bore Gandalf out of friendship and an old debt of healing \u2014 the wizard once mended him of a wound \u2014 and paid it past all expectation: the rescue from Orthanc, the ride from Zirakzigil's peak, and at the world's end the last flight into Mordor's ruin. For when the mountain burned and the field ran with lava, two small figures stood on it, waving \u2014 and the eagles came. So the tale of the Ring ends, lifted on wings."],
     "landroval": ["l",
@@ -30,7 +30,7 @@ export const pack: Pack = {
       "He was one of the three great eagles of the last war, and at the Morannon he and his folk fell on the Nazg\u00fbl's winged beasts from above, holding the sky until the world broke. He returned north with his kindred after, to the high eyries of the Misty Mountains."],
 
     // ── Hobbits & Dwarves ──
-    "durin-the-deathless": ["l,s",
+    "durin-the-deathless": ["l,s", // Verified: LOTR Appendices
       "The eldest of the Seven Fathers of the Dwarves, and the ancestor of all the kings of the Longbeards. He slept in the deeps of time, and in the awakening of his people came to Azanulbizar and made his dwelling in the caves above Kheled-z\u00e2ram in the east of the Misty Mountains, where afterwards were the Mines of Moria renowned in song. Five times after him an heir was born in his House so like to his Forefather that he received the name of Durin; and in the middle of the Third Age Durin was Moria's king again, the sixth of that name.",
       "The Dwarves held him to be the Deathless that returned. Gimli sang it in the dark of Moria: 'He stooped and looked in Mirrormere, / And saw a crown of stars appear, / As gems upon a silver thread, / Above the shadow of his head' \u2014 and at the standing stone by the mere, which marks the spot where Durin first looked in the Mirrormere, he said: 'There lies the Crown of Durin till he wakes.' The Doors of Durin carried his emblem, an anvil and a hammer surmounted by a crown with seven stars; the star that shone brightest in the middle of the door was the Star of the House of F\u00eanor. And it was a Balrog of Morgoth that roused from sleep in Moria and slew the sixth Durin in the year 1980 of the Third Age; the year after his son was slain, and then the glory of Moria passed, and its people were destroyed or fled far away."],
 
@@ -83,8 +83,10 @@ export const pack: Pack = {
   // Deep text is inherited from BASE_DEEP_PLACES via keyed merge.
   places: [
     // From world.ts (BASE_PLACES)
-    ["iron-hills", "The Iron Hills", "region", "h,l", "Gr\u00f3r's Dwarf-realm in the east, whence D\u00e1in Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
-    ["grey-mountains", "The Grey Mountains", "mountains", "h,l", "Ered Mithrin \u2014 the cold northern range where Scatha the Worm had her hoard, and Dwarves stopped mining because of dragons."],
+    ["iron-hills", "The Iron Hills", "region", "h,l", // Verified: LOTR Appendices
+      "Gr\u00f3r's Dwarf-realm in the east, whence D\u00e1in Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
+    ["grey-mountains", "The Grey Mountains", "mountains", "h,l", // Verified: LOTR Appendices
+      "Ered Mithrin \u2014 the cold northern range where Scatha the Worm had her hoard, and Dwarves stopped mining because of dragons."],
     ["mount-gundabad", "Mount Gundabad", "mountain", "h,l", "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies. Durin's Folk gathered their strength here to hunt Azog from the mountain's halls, and the Dwarves pursued him across the grey wastes of the North. After the Battle of Five Armies, Gundabad remained under Orc rule until the War of the Ring, when its garrison fled north to join the Easterling hosts."],
 
     // From session-03.ts (Arthedain)
@@ -104,7 +106,8 @@ export const pack: Pack = {
     ["ilmarin", "Ilmarin", "hall", "l", "The dwelling of Manw\u00eb and Varda on the summit of Taniquetil, from whose windows they look out over all Arda."],
 
     // New place: Towers of the Teeth (Carchost & Narchost)
-    ["towers-of-the-teeth", "Towers of the Teeth (Carchost & Narchost)", "fortress", "l", "The twin watchtowers on the cliffs above the Morannon, built by Gondor after the Last Alliance to guard the entrance to Mordor."],
+    ["towers-of-the-teeth", "Towers of the Teeth (Carchost & Narchost)", "fortress", "l", // Verified: The Two Towers, The Return of the King, LOTR Appendices
+      "The twin watchtowers on the cliffs above the Morannon, built by Gondor after the Last Alliance to guard the entrance to Mordor."],
   ],
 
   // Deepened place endings (spoiler-gated)
