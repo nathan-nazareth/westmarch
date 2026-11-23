@@ -40,8 +40,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "glaurung",
   },
   "fingolfin|morgoth-diminished": {
-    note: "Seven wounds Fingolfin gave him before Grond the Hammer of the Underworld came down at the last. Morgoth limped from that duel ever after, and Thorondor scarred his face rescuing the body.",
+    note: "At the gate of Angband Fingolfin hewed Morgoth's foot with Ringil, and the blood gashed forth black and smoking and filled the pits of Grond; but the Hammer came down at the last, and the King of the Noldor was crushed to his knees and fell. Morgoth went ever halt of one foot after that day, and the pain of his wounds could not be healed (The Silmarillion, 'Of the Ruin of Beleriand'). The chronicle scores the Dark Lord the stronger, and the book records his victory.",
     src: "s",
+    chronicle: "morgoth-diminished",
   },
   "feanor|gothmog": {
     note: "At Eithel Sirion he fought alone against a host of Balrogs until Gothmog, their captain, smote him down. The chronicle scores him the mightiest of the Noldor - but no one stands alone against a host.",

@@ -73,7 +73,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   // 🌑 The Dark Lord 🌑
   "fingolfin|morgoth-diminished": {
     winner: "morgoth-diminished",
-    how: "Seven wounds Fingolfin gave him before Grond came down at the last.",
+    how: "At the gate of Angband Fingolfin hewed Morgoth's foot with Ringil, and the blood gashed forth black and smoking and filled the pits of Grond; but the Hammer came down at the last, and the King of the Noldor was crushed to his knees and fell. Morgoth went ever halt of one foot after that day.",
     src: "s", kind: "winner",
   },
   "huan|sauron": {
