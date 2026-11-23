@@ -63,7 +63,7 @@ export const pack: Pack = {
       "bucklebury", "cardolan", "carn-dum", "chetwood", "combe", "crickhollow",
       "deephallow", "eregion", "ettenmoors", "forlond", "fornost", "frogmorton",
       "green-hill-country", "hardbottle", "harlond-lindon",
-      "lindon", "lond-daer", "longbottom", "michel-delving", "midgewater-marshes",
+      "lindon", "longbottom", "michel-delving", "midgewater-marshes",
       "minhiriath", "mithlond", "mount-gram", "oatbarton", "ost-in-edhil",
       "quarry", "rhudaur", "scary", "staddle", "stock", "tharbad",
       "the-angle", "trollshaws", "tuckborough", "underhill",
