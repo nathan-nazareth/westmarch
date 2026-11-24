@@ -30,7 +30,7 @@ body {
   margin: 0 auto;
   padding: clamp(24px, 5vw, 56px) clamp(20px, 6vw, 64px) 56px;
   background: transparent;
-  border-radius: 0;
+  border-radius: var(--radius-hair);
   box-shadow: none;
   position: relative;
   min-height: 100vh;
@@ -61,7 +61,7 @@ body {
   text-decoration: none;
   white-space: nowrap;
   box-shadow: 0 2px 8px rgba(138, 47, 31, .25);
-  transition: transform .12s, box-shadow .12s, filter .12s;
+  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), filter var(--duration-fast) var(--ease);
 }
 .arena-link:hover {
   color: var(--paper);
@@ -100,11 +100,11 @@ body {
   display: inline-flex; align-items: center; gap: 7px;
   font: inherit; font-size: .82rem; color: var(--ink-soft);
   background: rgba(255,252,242,.55); border: 1px solid var(--paper-edge);
-  border-radius: 20px; padding: 6px 13px; cursor: pointer;
-  transition: border-color .15s, color .15s;
+  border-radius: var(--radius-pill); padding: 6px 13px; cursor: pointer;
+  transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease);
   user-select: none; white-space: nowrap;
 }
-.spoiler-toggle .lamp { font-size: .95rem; filter: grayscale(1) opacity(.55); transition: filter .25s; }
+.spoiler-toggle .lamp { font-size: .95rem; filter: grayscale(1) opacity(.55); transition: filter var(--duration-slow) var(--ease); }
 .spoiler-toggle:hover { border-color: var(--rubric-soft); }
 .spoiler-toggle.on { color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.06); }
 .spoiler-toggle.on .lamp { filter: none; }
@@ -170,7 +170,7 @@ body {
 .badge.book { color: var(--rubric); border-color: rgba(138,47,31,.35); }
 
 /* the reading text */
-.desc { font-size: 1.08rem; line-height: 1.78; max-width: 72ch; }
+.desc { font-size: 1.08rem; line-height: 1.78; max-width: var(--measure); }
 .desc p { margin: 0 0 1.1em; }
 .desc > p:first-of-type::first-letter {  /* the drop cap */
   float: left; font-size: 3.4em; line-height: .82;
@@ -225,20 +225,20 @@ body {
 .random-btn { font-style: italic; }
 
 /* ── the spoiler rubric ── */
-.deep { margin-top: 8px; max-width: 72ch; }
+.deep { margin-top: 8px; max-width: var(--measure); }
 .deep-gate {
   display: flex; align-items: center; justify-content: center; gap: 10px;
   width: 100%; margin: 30px 0 0; padding: 15px 20px;
   color: var(--rubric); font-size: .95rem; font-style: italic;
   cursor: pointer; font-family: inherit; text-align: center;
   background: rgba(138,47,31,.05);
-  border: 1.5px dashed rgba(138,47,31,.5); border-radius: 3px;
-  transition: background .2s ease, border-color .2s ease;
+  border: 1.5px dashed rgba(138,47,31,.5); border-radius: var(--radius-sm);
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
 }
 .deep-gate:hover { background: rgba(138,47,31,.13); border-color: var(--rubric); }
 .deep-gate:active { transform: translateY(1px); }
 .deep-body {
-  overflow: hidden; max-height: 0; opacity: 0; transition: max-height .6s ease, opacity .5s ease;
+  overflow: hidden; max-height: 0; opacity: 0; transition: max-height var(--duration-slow) var(--ease), opacity var(--duration-slow) var(--ease);
 }
 .deep-body.open { max-height: 4000px; opacity: 1; }
 .deep-inner {
@@ -261,7 +261,7 @@ body {
 .arena-cta:hover { border-color: var(--rubric); color: var(--rubric); }
 
 /* ── Book-settled duels ── */
-.book-duels { margin-top: 22px; max-width: 72ch; }
+.book-duels { margin-top: 22px; max-width: var(--measure); }
 .book-duels h3 {
   color: var(--rubric); font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
   margin: 0 0 10px; font-weight: 700;
@@ -277,7 +277,7 @@ body {
   text-decoration: none;
   color: var(--ink);
   font-size: .8rem;
-  transition: border-color .15s, transform .1s;
+  transition: border-color var(--duration) var(--ease), transform var(--duration-fast) var(--ease);
 }
 .book-duel-chip:hover {
   border-color: var(--rubric);
@@ -313,7 +313,7 @@ body {
 }
 
 /* relations */
-.rels { margin-top: 36px; max-width: 72ch; }
+.rels { margin-top: 36px; max-width: var(--measure); }
 .rels h3 {
   color: var(--rubric); font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
   margin: 26px 0 6px; font-weight: 700;
@@ -329,7 +329,7 @@ body {
 }
 
 /* article */
-.article .body { font-size: 1.08rem; line-height: 1.8; max-width: 72ch; }
+.article .body { font-size: 1.08rem; line-height: 1.8; max-width: var(--measure); }
 .article .body p { margin: 0 0 1.15em; }
 .article .body strong { color: var(--rubric); }
 .place-page h1 { margin: 4px 0 4px; font-size: 1.9rem; }
@@ -347,8 +347,8 @@ body {
 .notables .chips .pw { color: var(--ink-faint); font-size: .78em; font-variant-numeric: oldstyle-nums; }
 
 /* ── Dictionary page ── */
-.dict-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
-.input-row { position: relative; max-width: 72ch; }
+.dict-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 20px; }
+.input-row { position: relative; max-width: var(--measure); }
 .input-row input { width: 100%; padding: 11px 38px 11px 16px; }
 .input-clear {
   position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
@@ -360,16 +360,17 @@ body {
 .input-clear:hover { color: var(--rubric); background: rgba(138,47,31,.08); }
 .input-clear:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: 1px; }
 #dict-filter {
-  width: 100%; max-width: 72ch; padding: 11px 40px 11px 16px;
+  width: 100%; max-width: var(--measure); padding: 11px 40px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
-#dict-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+#dict-filter:focus { border-color: var(--rubric-soft); background: #fffcf2; }
+#dict-filter:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
 
 /* The clear-search affordance: a small × tucked inside the right end of the
    filter. It is a real button (not a CSS pseudo) so it is reachable from
    keyboard and screen readers — type a word, hit Tab, hit Enter to clear. */
-.dict-filter-wrap { position: relative; max-width: 72ch; }
+.dict-filter-wrap { position: relative; max-width: var(--measure); }
 .dict-clear {
   position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
   width: 26px; height: 26px; border-radius: var(--radius-pill);
@@ -377,7 +378,7 @@ body {
   color: var(--ink-soft); cursor: pointer;
   background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
   display: inline-flex; align-items: center; justify-content: center;
-  transition: background .15s, color .15s, border-color .15s;
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease);
 }
 .dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); }
 .dict-clear:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
@@ -387,7 +388,7 @@ body {
   color: var(--rubric); font-size: .85rem; letter-spacing: .2em; font-weight: 700;
   border-bottom: 1px solid var(--paper-edge); padding-bottom: 4px; margin: 26px 0 4px;
 }
-.dict-entry { padding: 12px 2px 10px; border-bottom: 1px dotted var(--paper-edge); max-width: 72ch; }
+.dict-entry { padding: 12px 2px 10px; border-bottom: 1px dotted var(--paper-edge); max-width: var(--measure); }
 .dict-word { font-weight: 700; font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
 .dict-origin {
   color: var(--blue-ink); font-size: .78rem; font-style: italic; font-weight: 400;
@@ -397,8 +398,8 @@ body {
   color: var(--rubric-soft); font-size: .72rem; font-style: italic; font-weight: 400;
   border: 1px dashed rgba(169,86,63,.4); border-radius: var(--radius-pill); padding: 1px 9px;
 }
-.dict-gloss { margin-top: 4px; font-size: .98rem; line-height: 1.65; color: var(--ink-soft); max-width: 72ch; }
-.dict-add { margin-top: 34px; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); background: rgba(255,252,242,.5); padding: 14px 18px; max-width: 72ch; }
+.dict-gloss { margin-top: 4px; font-size: .98rem; line-height: 1.65; color: var(--ink-soft); max-width: var(--measure); }
+.dict-add { margin-top: 34px; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); background: rgba(255,252,242,.5); padding: 14px 18px; max-width: var(--measure); }
 .dict-add summary { cursor: pointer; color: var(--rubric); font-style: italic; font-size: .95rem; }
 .dict-add summary:hover { color: var(--rubric-soft); }
 .dict-add form { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
@@ -406,26 +407,28 @@ body {
   font-family: inherit; font-size: .95rem; color: var(--ink); padding: 9px 12px;
   background: rgba(255,252,242,.85); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); resize: vertical;
 }
-.dict-add input:focus, .dict-add textarea:focus { outline: none; border-color: var(--rubric-soft); }
+.dict-add input:focus, .dict-add textarea:focus { border-color: var(--rubric-soft); }
+.dict-add input:focus-visible, .dict-add textarea:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
 .dict-add button { align-self: flex-start; cursor: pointer; }
 #dict-add-note { margin: 0; font-size: .85rem; min-height: 1.2em; }
 
 /* ── Glossary page ──
    One index of everything: people, places, words, articles. The letter rail
    sits under the controls; entries are one line each, the gloss tucked under. */
-.gloss-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
-.gloss-controls { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+.gloss-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 20px; }
+.gloss-controls { display: flex; flex-direction: column; gap: 12px; max-width: var(--measure); }
 #gloss-filter {
   width: 100%; padding: 11px 40px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
-#gloss-filter:focus { outline: none; border-color: var(--rubric-soft); background: #fffcf2; }
+#gloss-filter:focus { border-color: var(--rubric-soft); background: #fffcf2; }
+#gloss-filter:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
 
 /* The clear-search affordance: a small × tucked inside the right end of the
    filter. It is a real button (not a CSS pseudo) so it is reachable from
    keyboard and screen readers — type a word, hit Tab, hit Enter to clear. */
-.searchbox { position: relative; max-width: 72ch; }
+.searchbox { position: relative; max-width: var(--measure); }
 .clear-search {
   position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
   width: 26px; height: 26px; border-radius: var(--radius-pill);
@@ -433,7 +436,7 @@ body {
   color: var(--ink-soft); cursor: pointer;
   background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
   display: inline-flex; align-items: center; justify-content: center;
-  transition: background .15s, color .15s, border-color .15s;
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease);
   opacity: 0; pointer-events: none;
 }
 .searchbox.has-text .clear-search { opacity: 1; pointer-events: auto; }
@@ -444,7 +447,7 @@ body {
 .gloss-kind {
   font-family: inherit; font-size: .86rem; color: var(--ink-soft); cursor: pointer;
   background: rgba(255,252,242,.55); border: 1px solid var(--paper-edge); border-radius: var(--radius-pill);
-  padding: 4px 13px; transition: border-color .18s, color .18s, background .18s;
+  padding: 4px 13px; transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease), background var(--duration) var(--ease);
 }
 .gloss-kind .n { color: var(--ink-faint); font-size: .78rem; font-variant-numeric: oldstyle-nums; }
 .gloss-kind:hover { color: var(--rubric); border-color: var(--rubric-soft); }
@@ -495,12 +498,12 @@ body {
 /* ── Riddles & Chronicles ──
    The book's growing pages: tabbed, with the riddles' answers kept under a
    lamp like the endings elsewhere. */
-.verse-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 20px; }
+.verse-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 20px; }
 .verse-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
 .verse-tab {
   font-family: inherit; font-size: .88rem; color: var(--ink-soft); cursor: pointer;
   background: rgba(255,252,242,.55); border: 1px solid var(--paper-edge); border-radius: var(--radius-pill);
-  padding: 5px 14px; transition: border-color .18s, color .18s, background .18s;
+  padding: 5px 14px; transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease), background var(--duration) var(--ease);
 }
 .verse-tab .n { color: var(--ink-faint); font-size: .78rem; font-variant-numeric: oldstyle-nums; }
 .verse-tab:hover { color: var(--rubric); border-color: var(--rubric-soft); }
@@ -510,8 +513,8 @@ body {
 }
 .verse-tab.on .n { color: var(--rubric-soft); }
 .verse-kicker { margin: 4px 2px 16px; font-size: .88rem; color: var(--ink-faint); font-style: italic; }
-.verse-entry { margin: 0 0 26px; max-width: 72ch; overflow-wrap: break-word; }
-.verse-entry p { overflow-wrap: break-word; max-width: 72ch; }
+.verse-entry { margin: 0 0 26px; max-width: var(--measure); overflow-wrap: break-word; }
+.verse-entry p { overflow-wrap: break-word; max-width: var(--measure); }
 .verse-h {
   color: var(--rubric); font-size: .95rem; letter-spacing: .06em; font-weight: 700;
   margin: 20px 0 6px; line-height: 1.4;
@@ -524,10 +527,10 @@ body {
 .verse-note { color: var(--ink-faint); font-size: .92rem; font-style: italic; margin: 6px 0 0; }
 .verse-entry p { margin: 0 0 .8em; line-height: 1.72; font-size: 1rem; }
 .riddle-card {
-  margin: 0 0 28px; padding: 18px 20px; max-width: 72ch;
+  margin: 0 0 28px; padding: 18px 20px; max-width: var(--measure);
   background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
   border-radius: var(--radius-sm); box-shadow: 0 1px 3px rgba(0,0,0,.03);
-  transition: border-color .2s, background .2s;
+  transition: border-color var(--duration) var(--ease), background var(--duration) var(--ease);
 }
 .riddle-card.solved {
   background: rgba(235,245,232,.7); border-color: #7ab34d;
@@ -552,13 +555,13 @@ body {
 .riddle-gate {
   font-family: inherit; font-size: .84rem; cursor: pointer; color: var(--rubric);
   background: rgba(255,252,242,.6); border: 1px solid rgba(138,47,31,.3); border-radius: var(--radius-pill);
-  padding: 4px 14px; transition: background .18s, border-color .18s;
+  padding: 4px 14px; transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
 }
 .riddle-gate:hover { background: rgba(138,47,31,.07); border-color: var(--rubric-soft); }
 .riddle-gate.on { background: rgba(138,47,31,.1); }
 .riddle-answer {
   max-height: 0; overflow: hidden; opacity: 0;
-  transition: max-height .3s ease, opacity .25s ease, margin .3s ease;
+  transition: max-height var(--duration-slow) var(--ease), opacity var(--duration) var(--ease), margin var(--duration-slow) var(--ease);
   margin-top: 0;
 }
 .riddle-answer.open { max-height: 120px; opacity: 1; margin-top: 10px; }
@@ -574,13 +577,12 @@ body {
   font-family: inherit; font-size: .95rem; color: var(--ink);
   padding: 7px 12px; background: #fffcf2; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
-.riddle-input:focus {
-  outline: none; border-color: var(--rubric-soft);
-}
+.riddle-input:focus { border-color: var(--rubric-soft); }
+.riddle-input:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
 .riddle-check-btn {
   font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
   color: #fff; background: var(--rubric); border: 1px solid var(--rubric-soft); border-radius: var(--radius-hair);
-  padding: 7px 16px; transition: background .18s;
+  padding: 7px 16px; transition: background var(--duration) var(--ease);
 }
 .riddle-check-btn:hover { background: var(--rubric-soft); }
 .riddle-feedback {
@@ -604,7 +606,7 @@ body {
   border: 1px solid var(--rubric-soft); border-radius: var(--radius-sm);
   text-decoration: none !important; color: var(--ink) !important;
   box-shadow: 0 2px 6px rgba(0,0,0,.04);
-  transition: transform .18s, border-color .18s, box-shadow .18s;
+  transition: transform var(--duration) var(--ease), border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
 .living-card:hover {
   transform: translateY(-1px); border-color: var(--rubric);
@@ -627,7 +629,7 @@ body {
 .living-desc {
   font-size: .9rem; color: var(--ink-soft); margin: 0; line-height: 1.45;
 }
-.living-arrow { font-size: 1.4rem; color: var(--rubric); transition: transform .18s; }
+.living-arrow { font-size: 1.4rem; color: var(--rubric); transition: transform var(--duration) var(--ease); }
 .living-card:hover .living-arrow { transform: translateX(4px); }
 
 /* ── Riddles in the Dark Banner ── */
@@ -667,8 +669,8 @@ body {
 #search-drop .opt.request:hover .sub { color: var(--blue-ink-hover); }
 #search-drop .opt.request .kind { font-size: .8rem; }
 
-.request-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: 72ch; margin: 0 0 22px; }
-.request-page form { display: flex; flex-direction: column; gap: 14px; max-width: 72ch; }
+.request-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 22px; }
+.request-page form { display: flex; flex-direction: column; gap: 14px; max-width: var(--measure); }
 .request-page label { display: flex; flex-direction: column; gap: 5px; flex: 1 1 220px;
   font-size: .82rem; color: var(--ink-soft); font-style: italic; }
 .request-page .req-row { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -677,7 +679,10 @@ body {
   background: rgba(255,252,242,.85); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); resize: vertical;
 }
 .request-page input:focus, .request-page textarea:focus, .request-page select:focus {
-  outline: none; border-color: var(--rubric-soft);
+  border-color: var(--rubric-soft);
+}
+.request-page input:focus-visible, .request-page textarea:focus-visible, .request-page select:focus-visible {
+  outline: 2px solid var(--rubric); outline-offset: 2px;
 }
 .request-page button { align-self: flex-start; cursor: pointer; }
 #request-note { margin: 0; font-size: .9rem; min-height: 1.3em; line-height: 1.6; }
@@ -709,7 +714,7 @@ body {
   /* Page container: less horizontal padding, more vertical breathing room */
   .book-page {
     padding: clamp(16px, 4vw, 24px) clamp(12px, 3vw, 16px) 32px;
-    border-radius: 0;
+    border-radius: var(--radius-hair);
     max-width: 100%;
   }
 
@@ -904,7 +909,7 @@ body {
 @media (min-width: 801px) {
   
   .guide-search { max-width: 400px; }
-  .desc, .article .body { max-width: 72ch; }
+  .desc, .article .body { max-width: var(--measure); }
 }
 
 /* ---- Search dropdown: always full-width on mobile ---- */
