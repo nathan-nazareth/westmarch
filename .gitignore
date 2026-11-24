@@ -37,5 +37,16 @@ scripts/_tmp-*
 scripts/tmp/
 *.bak
 
+# Copyrighted book corpus and the scratch trees that hold it.
+# These must never be committed: the full text of the novels lives here.
+.tmp-books/
+.tmpwork/
+_after/
+_baseline/
+Python/
+
+# Root-level scratch drops (book extracts, epub pulls, chapter splits).
+.tmp-*
+
 # Data backups - timestamped snapshots in data/backups/ are tracked.
 # Only commit recent backups; cleanup old ones manually if needed.
