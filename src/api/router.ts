@@ -258,17 +258,13 @@ export function createRouter(platform: Platform) {
       const body = req.body as { a?: string; b?: string } | null;
       if (!body?.a || !body?.b) return json({ error: "Provide two fighters." }, 400);
       if (body.a === body.b) return json({ error: "A warrior cannot duel himself." }, 400);
-      const fighters = q(`SELECT id, slug, name, strength, mental, weapon, agility, experience, age, max_age, vigor
+      const fighters = q(`SELECT id, slug, name, strength, mental, weapon, agility, experience, age, max_age AS maxAge, vigor
                          FROM characters WHERE slug IN (?, ?)`).all(body.a, body.b);
       const a = fighters.find((fighter) => fighter.slug === body.a);
       const b = fighters.find((fighter) => fighter.slug === body.b);
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
 
-      const toStats = (c: any) => ({
-        slug: c.slug, name: c.name, strength: c.strength, mental: c.mental, weapon: c.weapon,
-        agility: c.agility, experience: c.experience, age: c.age, maxAge: c.max_age, vigor: c.vigor as Vigor,
-      });
-      const result = resolveFight(toStats(a), toStats(b));
+      const result = resolveFight(a, b);
       const canon = canonNote(a.slug, b.slug);
 
       if (platform.writable) {
