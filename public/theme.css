@@ -191,6 +191,11 @@ a {
   text-decoration-skip-ink: auto;
 }
 
+/* Selected text keeps the page's own ink, so both rooms retain their palette. */
+::selection {
+  background: color-mix(in srgb, currentColor 20%, transparent);
+}
+
 /* Enabled interactive controls invite a click with the same shared cursor. */
 button:not(:disabled),
 input[type="button"]:not(:disabled),
