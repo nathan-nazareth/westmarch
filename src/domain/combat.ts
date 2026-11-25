@@ -111,12 +111,14 @@ export function explainFight(
     else if (diff < 0) trailed++;
   }
 
-  const best = {
-    label: STAT_LABELS[bestKey], wv: winner[bestKey], lv: loser[bestKey], diff: bestDiff,
-  };
-  const worst = {
-    label: STAT_LABELS[worstKey], wv: winner[worstKey], lv: loser[worstKey], diff: worstDiff,
-  };
+  // Keep the selected values as locals instead of allocating two temporary
+  // objects for every duel.
+  const bestLabel = STAT_LABELS[bestKey];
+  const bestWv = winner[bestKey];
+  const bestLv = loser[bestKey];
+  const worstLabel = STAT_LABELS[worstKey];
+  const worstWv = winner[worstKey];
+  const worstLv = loser[worstKey];
 
   const wEff = winnerEffect ?? ageEffect(winner.age, winner.maxAge, winner.vigor);
   const lEff = loserEffect ?? ageEffect(loser.age, loser.maxAge, loser.vigor);
@@ -124,18 +126,18 @@ export function explainFight(
   const powerGap = wp - lp;
 
   let s: string;
-  if (best.diff <= 0) {
+  if (bestDiff <= 0) {
     s = `${winner.name} never led on a single stat, yet fought at ${Math.round(wEff * 100)}% of full vigour against ${loser.name}'s ${Math.round(lEff * 100)}% — the long years carried the day (⚡${wp} to ⚡${lp})`;
   } else if (worst.diff <= -6) {
-    s = `Even though ${loser.name}'s ${worst.label} was the better (${worst.lv} to ${worst.wv}), ${winner.name}'s ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) was too much for it to make a difference`;
+    s = `Even though ${loser.name}'s ${worstLabel} was the better (${worstLv} to ${worstWv}), ${winner.name}'s ${bestLabel} (${bestWv} to ${bestLv}) and overall power (⚡${wp} to ⚡${lp}) was too much for it to make a difference`;
   } else if (powerGap < 3) {
-    s = `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winner.name}'s ${best.label} (${best.wv} to ${best.lv}) tipped the balance`;
+    s = `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winner.name}'s ${bestLabel} (${bestWv} to ${bestLv}) tipped the balance`;
   } else if (led >= 4 && trailed === 0) {
-    s = `${winner.name} matched or beat ${loser.name} almost everywhere — ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) decided it`;
+    s = `${winner.name} matched or beat ${loser.name} almost everywhere — ${bestLabel} (${bestWv} to ${bestLv}) and overall power (⚡${wp} to ⚡${lp}) decided it`;
   } else if (led >= 3) {
-    s = `${winner.name} took ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) — leading on ${led} of the stats to ${loser.name}'s ${trailed}`;
+    s = `${winner.name} took ${bestLabel} (${bestWv} to ${bestLv}) and overall power (⚡${wp} to ⚡${lp}) — leading on ${led} of the stats to ${loser.name}'s ${trailed}`;
   } else {
-    s = `${winner.name}'s edge on ${best.label} (${best.wv} to ${best.lv}) and overall power (⚡${wp} to ⚡${lp}) were enough despite trailing on ${trailed} stats`;
+    s = `${winner.name}'s edge on ${bestLabel} (${bestWv} to ${bestLv}) and overall power (⚡${wp} to ⚡${lp}) were enough despite trailing on ${trailed} stats`;
   }
 
   if (ageGap >= 0.15) s += `, and age stood with ${winner.name} (${Math.round(wEff * 100)}% vigour to ${Math.round(lEff * 100)}%)`;
