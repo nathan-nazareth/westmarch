@@ -92,21 +92,40 @@ document.getElementById("search-form")?.addEventListener("submit", (e) => e.prev
 
 // ── Header search ─────────────────────────────────────────────────────────
 const input = $("search-input"), drop = $("search-drop");
+input.setAttribute("role", "combobox");
+input.setAttribute("aria-autocomplete", "list");
+drop.id = drop.id || "search-drop";
+input.setAttribute("aria-controls", drop.id);
+input.setAttribute("aria-expanded", "false");
+drop.setAttribute("role", "listbox");
 let token = 0;
 let highlight = -1;
 const opts = () => [...drop.querySelectorAll(".opt")];
 function paintHighlight() {
-  opts().forEach((el, i) => {
+  const list = opts();
+  list.forEach((el, i) => {
     const active = i === highlight;
+    el.setAttribute("role", "option");
+    el.setAttribute("aria-selected", String(active));
+    if (!el.id) el.id = `guide-search-option-${i}`;
     el.classList.toggle("active", active);
     if (active) el.scrollIntoView({ block: "nearest" });
   });
+  const active = list[highlight];
+  if (active) input.setAttribute("aria-activedescendant", active.id);
+  else input.removeAttribute("aria-activedescendant");
+  drop.setAttribute("aria-expanded", "true");
 }
 function pickOpt(el) {
   if (!el) return;
   el.dispatchEvent(new MouseEvent("mousedown", { cancelable: true }));
 }
-function closeDrop() { drop.innerHTML = ""; highlight = -1; }
+function closeDrop() {
+  drop.innerHTML = "";
+  drop.setAttribute("aria-expanded", "false");
+  input.removeAttribute("aria-activedescendant");
+  highlight = -1;
+}
 
 input.addEventListener("input", () => {
   const q = input.value.trim();
@@ -162,6 +181,7 @@ input.addEventListener("input", () => {
       navigate(`/guide/request?q=${encodeURIComponent(q)}&type=other`);
     });
     drop.appendChild(req);
+    paintHighlight();
   }, 80);
 });
 input.addEventListener("keydown", (e) => {
