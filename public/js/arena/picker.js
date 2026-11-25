@@ -160,6 +160,15 @@ export function wireSearchBoxes() {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
     const clearBtn = $(`clear-${side}`);
+
+    // Expose the search field and result list as one combobox to assistive tech.
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-haspopup", "listbox");
+    const dropId = drop.id || `drop-${side}`;
+    drop.id = dropId;
+    input.setAttribute("aria-controls", dropId);
+    drop.setAttribute("role", "listbox");
     const searchbox = input.closest(".searchbox");
     let searchTimer;
 
