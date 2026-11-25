@@ -16,7 +16,7 @@ function lev(a, b) {
   return prev[n];
 }
 
-function scoreTokens(tokens, qn) {
+function scoreTokens(tokens, qn, query = qn) {
   const qc = clean(qn);
   if (!qc) return 0;
   let best = 0;
@@ -33,6 +33,17 @@ function scoreTokens(tokens, qn) {
       if (sim >= 0.55) s = Math.round(sim * 60);
     }
     if (s > best) best = s;
+  }
+
+  // A multi-word query may draw from the name and one of its aliases.
+  // Score each word independently, then keep the strongest signal.
+  const words = String(query).split(/\s+/).map(clean).filter(Boolean);
+  if (words.length > 1) {
+    const scores = words.map((word) => scoreTokens(tokens, word));
+    if (scores.every((score) => score > 0)) {
+      const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
+      best = Math.max(best, Math.round(average));
+    }
   }
   return best;
 }

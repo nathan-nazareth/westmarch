@@ -70,10 +70,17 @@ h1 {
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-lg);
   outline: none;
-  transition: border-color var(--duration) var(--ease);
+  transition:
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
 }
 .searchbox input:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
-.searchbox input:focus { border-color: var(--gold); }
+.searchbox input:focus {
+  border-color: var(--gold);
+  background: var(--panel-raised);
+  box-shadow: 0 0 0 3px var(--gold-wash);
+}
 .searchbox input::placeholder { color: #5d5344; }
 
 /* The clear-search affordance: a small × tucked inside the right end of the
