@@ -44,6 +44,10 @@ function reset() {
   for (const side of ["a", "b"]) {
     closeDrop(side);
     $(`input-${side}`).value = "";
+    $(const clearBtn = $(`clear-${side}`);
+    $(if (clearBtn) clearBtn.hidden = true;
+    $(const searchbox = $(`input-${side}`).closest(".searchbox");
+    $(if (searchbox) searchbox.classList.remove("has-text");
     state[side] = null;
     $(`card-${side}`).hidden = true;
     $(`hint-${side}`).hidden = false;
