@@ -13,6 +13,7 @@
 //   */15 * * * * /path/to/scripts/15min-arena-duel-validator.cron
 import { ROSTER, type Row } from "../src/content/roster.js";
 import { SPECIES, slugify as canonicalSlugify } from "../src/domain/species.js";
+import { ageEffect, powerScore, rawScore, resolveFight } from "../src/domain/combat.ts";
 import { canonNote } from "../src/content/canon-duels.js";
 import { bookOutcome } from "../src/content/book-outcomes.js";
 import type { Vigor } from "../src/domain/species.js";
