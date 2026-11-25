@@ -1,5 +1,6 @@
 /* ── Westmarch · the arena ── */
 :root {
+  color-scheme: dark;
   --bg: #0d0b08;
   --panel: #171310;
   --panel-edge: #2e2620;
@@ -10,6 +11,9 @@
   --blood: #a03325;
   --win: #7fb069;
   --bar-track: #241d16;
+  --panel-raised: #1d1813;
+  --panel-soft: #211b16;
+  --gold-wash: rgba(201, 162, 39, .12);
 }
 
 body {
@@ -19,9 +23,12 @@ body {
     radial-gradient(800px 400px at 90% 110%, #14100c 0%, transparent 50%),
     var(--bg);
   color: var(--parchment);
+  line-height: 1.6;
 }
 
-.page { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+::selection { color: #fff8e6; background: rgba(201, 162, 39, .3); }
+
+.page { max-width: var(--page-width); margin: 0 auto; padding: 24px 16px 48px; }
 
 header { text-align: center; margin: 12px 0 28px; }
 h1 {
@@ -236,6 +243,7 @@ h1 {
   border: none;
   border-radius: var(--radius-xl);
   padding: 14px 22px;
+  min-height: var(--control-height);
   cursor: pointer;
   box-shadow: 0 4px 18px rgba(201, 162, 39, .3);
   transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), opacity var(--duration) var(--ease);
@@ -256,6 +264,7 @@ h1 {
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-lg);
   padding: 8px 13px;
+  min-height: 38px;
   cursor: pointer;
   transition: border-color var(--duration) var(--ease);
 }
@@ -280,7 +289,7 @@ h1 {
 
 .arena-error {
   margin: 0; text-align: center; font-size: .85rem; color: #d9a08d;
-  background: #2a1512; border: 1px solid #5a2a22; border-radius: var(--radius-lg);
+  background: #2a1512; border: 1px solid #5a2a22; border-radius: var(--radius-md);
   padding: 9px 12px;
 }
 
@@ -458,6 +467,11 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-lg);
   padding: 12px 14px;
+  min-height: var(--control-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--control-height);
 }
 .example-col h3 {
   margin: 0 0 6px;

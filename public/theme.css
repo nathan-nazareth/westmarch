@@ -15,6 +15,10 @@
 
   /* ── The measure: how wide a page of text may run ── */
   --measure: 68ch;
+  --measure-wide: 76ch;
+  --page-width: 1200px;
+  --control-height: 44px;
+  --focus-width: 2px;
 
   /* ── Radii ──
      A hairline for rules and chips, soft corners for cards, and the full
@@ -53,6 +57,10 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -67,6 +75,19 @@ input,
 select,
 textarea {
   font: inherit;
+}
+
+button,
+[role="button"],
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+[role="button"],
+summary {
+  touch-action: manipulation;
 }
 
 /* ── Keyboard focus must always be visible ──
@@ -121,6 +142,7 @@ h2,
 h3,
 h4 {
   text-wrap: balance;
+  line-height: 1.18;
 }
 
 /* Keep prose lines even without forcing rigid columns. */

@@ -3,6 +3,7 @@
    One typographic flourish: the drop cap. Spoilers live behind a rubric rule. */
 
 :root {
+  color-scheme: light;
   --paper: #f2e8d3;
   --paper-deep: #e9dcc0;
   --paper-edge: #d8c8a4;
@@ -13,6 +14,9 @@
   --rubric-soft: #a9563f;
   --blue-ink: #2c4a6e;      /* manuscript blue for links */
   --blue-ink-hover: #3d6a9e;
+  --paper-raised: #fffcf2;
+  --paper-soft: #f8f0df;
+  --rubric-wash: rgba(138, 47, 31, .07);
 }
 html { background: var(--paper); }
 body {
@@ -21,8 +25,11 @@ body {
     linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
   color: var(--ink);
   font-variant-numeric: oldstyle-nums;
+  line-height: 1.65;
   min-height: 100vh;
 }
+
+::selection { color: var(--ink); background: rgba(138, 47, 31, .2); }
 
 /* the page itself: a leaf of the Red Book */
 .book-page {
@@ -57,7 +64,8 @@ body {
   background: linear-gradient(180deg, var(--rubric), var(--rubric-soft));
   border: 1px solid var(--rubric-soft);
   border-radius: var(--radius-pill);
-  padding: 6px 14px;
+  padding: 7px 14px;
+  min-height: 36px;
   text-decoration: none;
   white-space: nowrap;
   box-shadow: 0 2px 8px rgba(138, 47, 31, .25);
@@ -100,8 +108,9 @@ body {
   display: inline-flex; align-items: center; gap: 7px;
   font: inherit; font-size: .82rem; color: var(--ink-soft);
   background: rgba(255,252,242,.55); border: 1px solid var(--paper-edge);
-  border-radius: var(--radius-pill); padding: 6px 13px; cursor: pointer;
-  transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease);
+  border-radius: var(--radius-pill); padding: 7px 13px; cursor: pointer;
+  min-height: 38px;
+  transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease), background var(--duration) var(--ease);
   user-select: none; white-space: nowrap;
 }
 .spoiler-toggle .lamp { font-size: .95rem; filter: grayscale(1) opacity(.55); transition: filter var(--duration-slow) var(--ease); }
@@ -218,10 +227,12 @@ body {
 .retry-btn {
   font: inherit; font-size: .88rem; cursor: pointer;
   color: var(--rubric); background: rgba(138,47,31,.06);
-  border: 1px solid rgba(138,47,31,.35); border-radius: var(--radius-hair);
-  padding: 7px 16px;
+  border: 1px solid rgba(138,47,31,.35); border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  min-height: 40px;
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease), transform var(--duration-fast) var(--ease);
 }
-.retry-btn:hover { background: rgba(138,47,31,.12); }
+.retry-btn:hover { background: rgba(138,47,31,.12); border-color: var(--rubric-soft); transform: translateY(-1px); }
 .random-btn { font-style: italic; }
 
 /* ── the spoiler rubric ── */
@@ -254,7 +265,7 @@ body {
 
 .arena-cta {
   display: inline-block; margin-top: 22px; padding: 9px 18px;
-  border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
+  border: 1px solid var(--paper-edge); border-radius: var(--radius-sm);
   color: var(--ink-soft); text-decoration: none; font-size: .88rem; font-style: italic;
   background: rgba(255,252,242,.5);
 }
@@ -582,9 +593,12 @@ body {
 .riddle-check-btn {
   font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
   color: #fff; background: var(--rubric); border: 1px solid var(--rubric-soft); border-radius: var(--radius-hair);
-  padding: 7px 16px; transition: background var(--duration) var(--ease);
+  padding: 8px 16px;
+  min-height: 40px;
+  color: #fff; background: var(--rubric); border: 1px solid var(--rubric-soft); border-radius: var(--radius-sm);
 }
 .riddle-check-btn:hover { background: var(--rubric-soft); }
+.riddle-check-btn:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
 .riddle-feedback {
   margin-top: 8px; font-size: .9rem; font-style: italic; min-height: 1.2em;
 }

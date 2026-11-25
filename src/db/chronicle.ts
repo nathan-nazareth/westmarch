@@ -36,8 +36,9 @@ export function fightTotal(db: ChronicleDb): number {
 
 /** Drop every fight row older than the newest FIGHT_CAP. Idempotent. */
 export function trimFights(db: ChronicleDb): number {
-  const total = fightTotal(db);
-  if (total <= FIGHT_CAP) return 0;
-  const res = db.prepare("DELETE FROM fights WHERE id <= ?").run(total - FIGHT_CAP);
+  // Compute the cutoff in the DELETE itself: one SQLite statement instead of
+  // a separate MAX(id) query followed by a write, with no gap between reads.
+  const res = db.prepare(`DELETE FROM fights
+                          WHERE id <= (SELECT MAX(id) - ? FROM fights)`).run(FIGHT_CAP);
   return res?.changes ?? 0;
 }

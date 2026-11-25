@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
+  <!-- Accessible skip link; the target follows the introductory panels. -->
+  <a class="skip-link" href="#arena">Skip to the duel arena</a>
+
   <div class="page">
     <header>
       <h1>⚔️ Westmarch</h1>
@@ -107,9 +110,25 @@
 
           <div class="verdict" id="verdict" hidden aria-live="polite">
             <h2 id="verdict-title"></h2>
-            <div class="verdict-bar" id="verdict-bar">
-              <span class="vfill winner" id="vfill-w"></span>
-              <span class="vfill loser" id="vfill-l"></span>
+            <div class="verdict-bar" id="verdict-bar" role="img" aria-label="Verdict power comparison">
+              <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <clipPath id="verdict-clip"><rect x="0" y="0" width="100" height="10" rx="2" /></clipPath>
+                  <linearGradient id="winner-gradient" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#e6c75a" />
+                    <stop offset="1" stop-color="#8a6d1f" />
+                  </linearGradient>
+                  <linearGradient id="loser-gradient" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#a03325" />
+                    <stop offset="1" stop-color="#7a2d1f" />
+                  </linearGradient>
+                </defs>
+                <g clip-path="url(#verdict-clip)">
+                  <rect class="verdict-track" x="0" y="0" width="100" height="10" />
+                  <rect class="vfill winner" id="vfill-w" x="0" y="0" width="50" height="10" />
+                  <rect class="vfill loser" id="vfill-l" x="50" y="0" width="50" height="10" />
+                </g>
+              </svg>
             </div>
             <div class="verdict-scores" id="verdict-scores"></div>
             <p class="verdict-margin" id="verdict-margin"></p>
