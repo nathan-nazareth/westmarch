@@ -166,3 +166,10 @@ a {
   text-decoration-thickness: from-font;
   text-decoration-skip-ink: auto;
 }
+
+/* Enabled interactive controls invite a click with the same shared cursor. */
+button:not(:disabled),
+[role="button"],
+summary {
+  cursor: pointer;
+}
