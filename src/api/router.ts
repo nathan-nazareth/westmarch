@@ -117,9 +117,26 @@ export function createRouter(platform: Platform) {
     return (h >>> 0).toString(36);
   };
   let rosterCache: { etag: string; body: string } | null = null;
+  // The data_version the cached roster was built from (writable server only).
+  let rosterVersion: number | null = null;
   function rosterPayload(): { etag: string; body: string } {
     // The read-only deployment's payload is stable per build, so a warm cache
-    // is always right. The writable one re-checks the ETag to stay fresh.
+    // is always right — serve it without rebuilding the JSON at all.
+    if (!platform.writable && rosterCache) return rosterCache;
+    // The writable server can be re-seeded under it (`bun run seed` is another
+    // process). PRAGMA data_version moves whenever another connection commits,
+    // so it is a cheap change detector: the roster is rebuilt only when the
+    // data actually moved. The server's own fight writes do not touch the
+    // roster and do not bump the version.
+    let version = -1;
+    if (platform.writable) {
+      try {
+        version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
+      } catch { version = -1; }
+    }
+    if (platform.writable && version >= 0 && rosterCache && rosterVersion === version) {
+      return rosterCache;
+    }
     const characters = q(`SELECT slug, name, aliases, species, faction, strength, mental, weapon, agility,
                           experience, age, max_age, vigor, power, blurb FROM characters ORDER BY name_norm`)
       .all()
@@ -141,7 +158,8 @@ export function createRouter(platform: Platform) {
     };
     const body = JSON.stringify(payload);
     const etag = `"${rosterHash(body)}"`;
-    if (platform.writable || !rosterCache || rosterCache.etag !== etag) rosterCache = { etag, body };
+    rosterCache = { etag, body };
+    rosterVersion = version >= 0 ? version : null;
     return rosterCache;
   }
 
