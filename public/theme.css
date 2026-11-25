@@ -208,6 +208,7 @@ button:not(:disabled),
 input[type="button"]:not(:disabled),
 input[type="submit"]:not(:disabled),
 input[type="reset"]:not(:disabled),
+select:not(:disabled),
 [role="button"],
 summary {
   cursor: pointer;
