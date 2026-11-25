@@ -124,7 +124,6 @@ textarea:disabled {
 :focus-visible {
   outline: var(--focus-width) solid currentColor;
   outline-offset: 2px;
-  border-radius: var(--radius-hair);
 }
 
 /* Skip links stay off the page until a keyboard reader asks for them. */
