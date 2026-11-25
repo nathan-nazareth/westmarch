@@ -72,6 +72,19 @@ export function createRouter(platform: Platform) {
   // Duel counter since the last trim — the chronicle is trimmed in batches.
   let fightsSinceTrim = 0;
 
+  // Portrait assets do not change while the server is running. Enumerate and
+  // match them once per fighter instead of reading the asset directory and
+  // rescanning every filename on each portrait request.
+  let portraitFiles: string[] | null = null;
+  const portraitFileCache = new Map<string, string | null>();
+  function portraitFile(c: any): string | null {
+    if (!portraitFileCache.has(c.slug)) {
+      portraitFiles ??= platform.imageFiles();
+      portraitFileCache.set(c.slug, matchPortraitFile(portraitFiles, portraitKeys(c)) ?? null);
+    }
+    return portraitFileCache.get(c.slug) ?? null;
+  }
+
   let placesData: { home: Map<string, string>; notables: Map<string, any[]> } | null = null;
   function placeData() {
     if (!placesData) {
@@ -168,7 +181,7 @@ export function createRouter(platform: Platform) {
       if (!c) return { type: "body", status: 404, body: "Not found", mime: "text/plain" };
       // The single canonical matching rule (src/portrait.js) decides which
       // picture belongs to whom — the same rule the manifest is built with.
-      const file = matchPortraitFile(platform.imageFiles(), portraitKeys(c));
+      const file = portraitFile(c);
       if (file) {
         const ext = "." + (file.split(".").pop() ?? "").toLowerCase();
         return {
