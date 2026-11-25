@@ -120,6 +120,7 @@ function renderOptions(side, list, opponent) {
     div.id = `opt-${side}-${i}`;
     div.setAttribute("role", "option");
     div.setAttribute("tabindex", "-1");
+    div.setAttribute("aria-selected", i === 0 ? "true" : "false");
     div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${isEldest(c) ? UNKNOWN : c.power}</span>`;
     div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
     div.addEventListener("mouseenter", () => setActive(side, i));
@@ -144,6 +145,7 @@ function setActive(side, i) {
   kids.forEach((el, k) => {
     el.classList.toggle("active", k === i);
     el.classList.toggle("keyboard-focused", k === i);
+    el.setAttribute("aria-selected", k === i ? "true" : "false");
   });
   const el = kids[i];
   if (el) {
