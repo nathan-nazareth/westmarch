@@ -9,8 +9,9 @@
 //
 //   · the ROWS kept — the newest FIGHT_CAP fights, enough for the history
 //     panel and any page that wants recent bouts;
-//   · the TOTAL judged — MAX(id), because ids are handed out by AUTOINCREMENT
-//     and never reused, so the highest id is the count of duels ever judged,
+//   · the TOTAL judged — MAX(id). The bounded table always retains the
+//     newest rows, so SQLite's implicit rowid remains greater than every
+//     historical id and the highest id is the count of duels ever judged,
 //     even after the old rows are gone. That is the number the footer shows,
 //     and it never goes backwards.
 

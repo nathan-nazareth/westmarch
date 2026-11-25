@@ -54,7 +54,7 @@ export function createSchema() {
   `);
   db.exec(`
     CREATE TABLE IF NOT EXISTS fights (
-      id           INTEGER PRIMARY KEY AUTOINCREMENT,
+      id           INTEGER PRIMARY KEY,
       winner_id    INTEGER NOT NULL REFERENCES characters(id),
       loser_id     INTEGER NOT NULL REFERENCES characters(id),
       winner_power REAL NOT NULL,
