@@ -128,7 +128,7 @@ export function explainFight(
   let s: string;
   if (bestDiff <= 0) {
     s = `${winner.name} never led on a single stat, yet fought at ${Math.round(wEff * 100)}% of full vigour against ${loser.name}'s ${Math.round(lEff * 100)}% — the long years carried the day (⚡${wp} to ⚡${lp})`;
-  } else if (worst.diff <= -6) {
+  } else if (worstDiff <= -6) {
     s = `Even though ${loser.name}'s ${worstLabel} was the better (${worstLv} to ${worstWv}), ${winner.name}'s ${bestLabel} (${bestWv} to ${bestLv}) and overall power (⚡${wp} to ⚡${lp}) was too much for it to make a difference`;
   } else if (powerGap < 3) {
     s = `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winner.name}'s ${bestLabel} (${bestWv} to ${bestLv}) tipped the balance`;
