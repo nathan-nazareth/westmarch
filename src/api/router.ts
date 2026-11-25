@@ -80,6 +80,42 @@ export function createRouter(platform: Platform) {
   // Duel counter since the last trim — the chronicle is trimmed in batches.
   let fightsSinceTrim = 0;
 
+  // Combat profiles are stable, but the writable server can be reseeded by a
+  // separate process. Cache them until that connection reports a new SQLite
+  // data version so the duel hot path avoids two character lookups per fight.
+  let fightCharacterCache: {
+    version: number;
+    bySlug: Map<string, any | null>;
+  } | null = null;
+
+  function fightCharacters(aSlug: string, bSlug: string): [any | null, any | null] {
+    let version = 0;
+    if (platform.writable) {
+      try {
+        version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? 0);
+      } catch {
+        version = -1;
+      }
+    }
+
+    let cache = fightCharacterCache;
+    if (!cache || cache.version !== version) {
+      cache = { version, bySlug: new Map() };
+      fightCharacterCache = cache;
+    }
+
+    const load = (slug: string): any | null => {
+      if (cache.bySlug.has(slug)) return cache.bySlug.get(slug)!;
+      const fighter = q(`SELECT id, slug, name, strength, mental, weapon, agility, experience, age,
+                               max_age AS maxAge, vigor
+                        FROM characters WHERE slug = ?`).get(slug) ?? null;
+      cache.bySlug.set(slug, fighter);
+      return fighter;
+    };
+
+    return [load(aSlug), load(bSlug)];
+  };
+
   // Search is called repeatedly while the visitor types. Keep its small,
   // read-only roster snapshot in memory and refresh it only when another
   // process changes the seeded character data.
@@ -258,10 +294,7 @@ export function createRouter(platform: Platform) {
       const body = req.body as { a?: string; b?: string } | null;
       if (!body?.a || !body?.b) return json({ error: "Provide two fighters." }, 400);
       if (body.a === body.b) return json({ error: "A warrior cannot duel himself." }, 400);
-      const fighters = q(`SELECT id, slug, name, strength, mental, weapon, agility, experience, age, max_age AS maxAge, vigor
-                         FROM characters WHERE slug IN (?, ?)`).all(body.a, body.b);
-      const a = fighters.find((fighter) => fighter.slug === body.a);
-      const b = fighters.find((fighter) => fighter.slug === body.b);
+      const [a, b] = fightCharacters(body.a, body.b);
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
 
       const result = resolveFight(a, b);
