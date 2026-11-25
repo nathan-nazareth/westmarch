@@ -244,6 +244,7 @@ export function wireSearchBoxes() {
           if (opponent && normalize(opponent.name) === q) { input.value = ""; return; }
           const hit = store.searchIndex.find((c) => c.slug !== opponent?.slug && c.tokens.some((t) => t === q));
           if (hit) pick(side, store.bySlug.get(hit.slug), { setInput: true });
+          else if (state[side]) input.value = state[side].name;
         }
       }, 80);
     });
