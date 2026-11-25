@@ -113,7 +113,7 @@ export function createRouter(platform: Platform) {
   // Generated portrait cards are deterministic but relatively expensive to
   // lay out. Cache one card per fighter; the fingerprint invalidates it
   // when a reseed changes the metadata shown on the card.
-  const portraitSvgCache = new Map<string, { fingerprint: string; svg: string }>();
+  const portraitSvgCache = new Map<string, { fingerprint: string; svg: string; etag: string }>();
 
   let placesData: { home: Map<string, string>; notables: Map<string, any[]> } | null = null;
   function placeData() {
@@ -240,12 +240,17 @@ export function createRouter(platform: Platform) {
       const fingerprint = `${c.name}\0${c.species}\0${c.faction}`;
       let cachedPortrait = portraitSvgCache.get(c.slug);
       if (!cachedPortrait || cachedPortrait.fingerprint !== fingerprint) {
-        cachedPortrait = { fingerprint, svg: portraitSVG(c) };
+        const svg = portraitSVG(c);
+        cachedPortrait = { fingerprint, svg, etag: `"portrait-${rosterHash(svg)}"` };
         portraitSvgCache.set(c.slug, cachedPortrait);
+      }
+      const headers = { "cache-control": "public, max-age=86400", etag: cachedPortrait.etag };
+      if (req.headers["if-none-match"] === cachedPortrait.etag) {
+        return { type: "body", status: 304, body: "", mime: "text/plain", headers };
       }
       return {
         type: "body", status: 200, body: cachedPortrait.svg, mime: "image/svg+xml; charset=utf-8",
-        headers: { "cache-control": "public, max-age=86400" },
+        headers,
       };
     }
 
