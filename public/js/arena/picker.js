@@ -125,8 +125,8 @@ function renderOptions(side, list, opponent) {
   const input = $(`input-${side}`);
   input.setAttribute("aria-expanded", String(list.length > 0));
   if (list.length) {
+    // Keep typing in the search box; the active option is announced via ARIA.
     input.setAttribute("aria-activedescendant", `opt-${side}-0`);
-    $(`opt-${side}-0`).focus();
   } else input.removeAttribute("aria-activedescendant");
 }
 
@@ -141,7 +141,6 @@ function setActive(side, i) {
   if (el) {
     el.scrollIntoView({ block: "nearest" });
     $(`input-${side}`).setAttribute("aria-activedescendant", el.id);
-    el.focus();
   }
 }
 
