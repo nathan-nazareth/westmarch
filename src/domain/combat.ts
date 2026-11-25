@@ -71,7 +71,9 @@ export interface FightResult {
   why: string;
 }
 
-const STAT_LABELS: Record<string, string> = {
+const STAT_KEYS = ["weapon", "strength", "experience", "mental", "agility"] as const;
+type StatKey = (typeof STAT_KEYS)[number];
+const STAT_LABELS: Record<StatKey, string> = {
   weapon: "weapon skill",
   strength: "strength",
   experience: "experience",
@@ -86,21 +88,40 @@ export function explainFight(
   wp: number, lp: number,
   winnerEffect?: number, loserEffect?: number
 ): string {
-  const keys = Object.keys(STAT_LABELS) as (keyof Stats)[];
-  const edges = keys
-    .map((k) => ({ k, label: STAT_LABELS[k], wv: winner[k] as number, lv: loser[k] as number, diff: (winner[k] as number) - (loser[k] as number) }))
-    .sort((a, b) => b.diff - a.diff);
-  const best = edges[0];              // winner's biggest edge
-  const worst = edges[edges.length - 1]; // loser's biggest edge
+  let bestKey: StatKey = STAT_KEYS[0];
+  let worstKey: StatKey = STAT_KEYS[0];
+  let bestDiff = Number.NEGATIVE_INFINITY;
+  let worstDiff = Number.POSITIVE_INFINITY;
+  let led = 0;
+  let trailed = 0;
+
+  // Scan the five stats in place: no per-duel key list, edge objects, sort, or filters.
+  for (const key of STAT_KEYS) {
+    const diff = winner[key] - loser[key];
+    if (diff > bestDiff) {
+      bestDiff = diff;
+      bestKey = key;
+    }
+    // Keep the last equally-small stat to preserve the former sort tie order.
+    if (diff <= worstDiff) {
+      worstDiff = diff;
+      worstKey = key;
+    }
+    if (diff > 0) led++;
+    else if (diff < 0) trailed++;
+  }
+
+  const best = {
+    label: STAT_LABELS[bestKey], wv: winner[bestKey], lv: loser[bestKey], diff: bestDiff,
+  };
+  const worst = {
+    label: STAT_LABELS[worstKey], wv: winner[worstKey], lv: loser[worstKey], diff: worstDiff,
+  };
 
   const wEff = winnerEffect ?? ageEffect(winner.age, winner.maxAge, winner.vigor);
   const lEff = loserEffect ?? ageEffect(loser.age, loser.maxAge, loser.vigor);
   const ageGap = wEff - lEff;
   const powerGap = wp - lp;
-
-  // Count how many of the five stats the winner leads, trails, or ties.
-  const led = edges.filter((e) => e.diff > 0).length;
-  const trailed = edges.filter((e) => e.diff < 0).length;
 
   let s: string;
   if (best.diff <= 0) {
