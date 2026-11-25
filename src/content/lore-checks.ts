@@ -30,6 +30,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["fingolfin", "hurin", ">", "The elf-king over the mightiest mortal"],
   ["feanor", "maedhros", ">", "The father over the eldest son"],
   ["maedhros", "celegorm", ">", "Greatest of the seven"],
+  ["morgoth-diminished", "maedhros", ">", "Morgoth ambushed Maedhros and took him alive to Thangorodrim"],
   ["glorfindel", "witch-king-of-angmar", ">", "At Fornost the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\" (LOTR App. A, iv)"],
   ["beleg", "mablung", "~", "The two great captains of Doriath"],
   ["beren", "barahir", ">", "Beren son of Barahir outlived his father, who was slain at the Serech while Beren escaped to Lúthien"],
@@ -77,6 +78,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["glaurung", "smaug", ">", "Father of Dragons — the first flame outburns the last heir"],
   ["smaug", "bard-the-bowman", ">", "It took the Black Arrow and a bare patch"],
   ["smaug", "girion", ">", "Girion's arrows bounced off"],
+  ["saruman", "theodred", ">", "Théodred fell in battle with Saruman at the Crossings of Isen (Appendix A, 'The House of Eorl')"],
 
   // ⚔️ Attested single combats (canon-duel feature) ⚔️
   ["gothmog", "fingon", ">", "Gothmog's axe came through the fire at the Nirnaeth"],
@@ -86,6 +88,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
 
   // ⚔️ Spiders, beasts & hobbitry ⚔️
   ["shelob", "samwise-gamgee", ">", "Sam's sting drove her off, but she favored no one"],
+  ["shagrat", "samwise-gamgee", ">", "Shagrat drove Sam back with the mithril coat and escaped down the stairs"],
   ["shelob", "gollum", ">", "Gollum worshipped her and feared her"],
   ["gollum", "deagol", ">", "Murder on the bank of the Anduin"],
   ["bandobras-took", "golfimbul", ">", "The head went down the rabbit-hole"],
@@ -175,7 +178,17 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["azog", "thror", ">", "Azog slew Thrór at the gate of Moria and branded his name on the severed head"],
   ["turin", "saeros", ">", "Túrin overcame Saeros and drove him to his death in the chasm"],
   ["beleg", "mim", ">", "Beleg drove Mîm off the hill-top with Anglachel"],
-  ["witch-king-of-angmar", "theoden", ">", "The Witch-king slew Théoden at the Pelennor with his mace"],];
+  ["witch-king-of-angmar", "theoden", ">", "The Witch-king slew Théoden at the Pelennor with his mace"],
+
+  // 🏰 The White Tower and the Barad-dûr 🏰
+  // The books call the palantír a single combat between the two, and
+  // Sauron's will prevailed - Denethor's mind broke under it.
+  ["sauron", "denethor-ii", ">", "The Dark Lord's will broke the Steward of Gondor through the Stone"],
+  // 🗡️ Anárion at the valley of Gorgoroth 🗡️
+  ["sauron", "anarion", ">", "Anárion held Osgiliath and for a time drove Sauron back, but Sauron gathered his strength again and Anárion was slain in the valley of Gorgoroth"],
+  // 🐉 The Worm and the Daughter of Húrin 🐉
+  ["glaurung", "nienor", ">", "At Amon Ethir the Worm put forth his power and laid a spell of darkness and forgetfulness upon Nienor, and his malevolence undid her"],
+];
 
 /** The canon contract: the hand-written checks plus the night-shift packs'. */
 export const LORE_CHECKS: LoreCheck[] = [...BASE_LORE_CHECKS, ...PACK_LORE_CHECKS];

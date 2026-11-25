@@ -138,6 +138,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At the East-gate of Moria Azog slew Thrór: the Dwarf-king's body was flung out on the steps with his head severed, and AZOG branded on the brow in dwarf-runes — 'I wrote it! I killed him! I am the master!'",
     src: "l",
   },
+  "azog|thorin-oakenshield": {
+    note: "At Azanulbizar Azog overbore Thorin Oakenshield, who shielded himself with an oak branch and stood at bay until Dáin slew the Orc. The chronicle scores Azog the stronger, and agrees with the book.",
+    src: "l",
+    chronicle: "azog",
+  },
   "beorn|bolg": {
     note: "At the Battle of Five Armies the bear came down alone through the goblin lines, carried Thorin out of the press, and returned to crush Bolg in his arms.",
     src: "h",
@@ -251,8 +256,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "meriadoc-brandybuck|witch-king-of-angmar": {
-    note: "Merry drew the sword of the Barrow-downs that Théoden gave him and stabbed the Black Captain from behind, shearing through the black mantle and passing up beneath the hauberk to pierce the sinew behind his mighty knee; Éowyn gave the last stroke.",
+    note: "Merry drew the sword of the Barrow-downs that Théoden gave him and stabbed the Black Captain from behind, shearing through the black mantle and passing up beneath the hauberk to pierce the sinew behind his mighty knee; Éowyn gave the last stroke. The chronicle scores the Witch-king the stronger in the stand-up fight — Merry's dagger was the wound that let the shieldmaiden finish him.",
     src: "l",
+    chronicle: "witch-king-of-angmar",
   },
   // 🏹 The hour of the bracket — 17 November 2026 🏹
   "gil-galad|elrond": {
@@ -330,6 +336,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   "maedhros|thingol": {
     note: "Maedhros and his brothers sent to Thingol to demand the Silmaril, and Celegorm and Curufin vowed to slay him; but Maedhros made no answer, and afterwards he repented of the Second Kinslaying and sought long in the woods of Doriath for the sons of Dior. Threat and answer, not steel.",
+    src: "s",
+  },
+  "maedhros|morgoth-diminished": {
+    note: "Morgoth feigned to treat with Maedhros, eldest son of Feanor, and ambushed him; all his company were slain, but Maedhros himself was taken alive by Morgoth's command, brought to Angband, and hung from a precipice of Thangorodrim.",
     src: "s",
   },
   "thingol|turin": {
@@ -425,6 +435,21 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "eowyn",
   },
+  "samwise-gamgee|shagrat": {
+    note: "In the Tower of Cirith Ungol Sam sprang out at Shagrat with Sting, whose light smote the orc's eyes; but Shagrat could not both fight and keep hold of his treasure - he leapt aside, and as Sam sprang at him, using Frodo's mithril coat as both shield and weapon, he thrust it hard into Sam's face. Sam staggered, and before he could recover Shagrat darted past and down the stairs, bearing the coat away.",
+    src: "l",
+  },
+  // 🌿 Lúthien and the Red Maw 🌿
+  "luthien|carcharoth": {
+    note: "At the Gate of Angband Lúthien stood forth before Carcharoth and commanded him to sleep, and 'Carcharoth was felled, as though lightning had smitten him' — but her power was spent, and the wolf rose again in wrath. Huan later slew him in the forest of Esgalduin, and they took one another's lives (The Silmarillion, 'Of Beren and Lúthien').",
+    src: "s",
+  },
+  // 🌄 The Crossings of Isen 🌄
+  "saruman|theodred": {
+    note: "In the War of the Ring Théodred fell in battle with Saruman at the Crossings of Isen (The Lord of the Rings, Appendix A, 'The House of Eorl').",
+    src: "l",
+  },
+
   // 🌊 The Black Water of Moria 🌊
   "watcher-in-the-water|oin": {
     note: "The last words of the Book of Mazarbul: 'The Watcher in the Water took Óin.' The chronicle scores the Watcher the stronger, and the book records the taking.",
@@ -446,6 +471,32 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "earnur|witch-king-of-angmar": {
     note: "Eärnur rode alone to the gates of Minas Morgul to meet the challenge of the Morgul-lord; he met him in single combat, but was betrayed by the Nazgûl and taken alive into the city of torment (The Silmarillion, Akallabêth).",
     src: "s",
+  },
+
+  // 🏰 The White Tower and the Barad-dûr 🏰
+  // The books call it "a single combat between the Lord of the White Tower and
+  // the Lord of the Barad-dûr" - a contest of wills through the Stone, and
+  // Sauron's will prevailed.
+  "denethor-ii|sauron": {
+    note: "The Steward of Gondor looked in the palantir and challenged Sauron: 'he bought the knowledge dearly, being aged before his time by his contest with the will of Sauron ... until he saw in all the deeds of that time only a single combat between the Lord of the White Tower and the Lord of the Barad-dur' (The Return of the King, Appendix A). Sauron won that combat - Denethor's mind broke under it, and he died by his own hand. The chronicle scores the Dark Lord the stronger, and agrees with the book.",
+    src: "l",
+    chronicle: "sauron",
+  },
+  // 🗡️ Anárion at the valley of Gorgoroth 🗡️
+  // Anárion held Osgiliath and drove Sauron back once; but Sauron gathered
+  // his strength again, and Anárion was slain in the valley of Gorgoroth.
+  "anarion|sauron": {
+    note: "Anárion held Osgiliath against the Enemy and for that time drove him back to the mountains; but Sauron gathered his strength again, and in the valley of Gorgoroth Anárion son of Elendil was slain (The Silmarillion, 'Of the Rings of Power and the Third Age'). Sauron was the only one of the three who left that valley alive; the chronicle scores him the stronger, and agrees with the book.",
+    src: "s",
+    chronicle: "sauron",
+  },
+  // 🐉 The Worm and the Daughter of Húrin 🐉
+  // Glaurung's curse undid her: he laid a spell of darkness and forgetfulness
+  // on her, and when the veil was taken from her she remembered all.
+  "glaurung|nienor": {
+    note: "At Amon Ethir Nienor stared into the eyes of Glaurung, and he put forth his power and constrained her to gaze into his eyes and laid a spell of utter darkness and forgetfulness upon her; when at last he died the veil of his malice was taken from her and she remembered all the days of her life (The Silmarillion, 'Of the Children of Hurin'). The chronicle scores the Worm the stronger, and agrees with the book.",
+    src: "s",
+    chronicle: "glaurung",
   },
 };
 

@@ -49,10 +49,20 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Merry drew the sword of the Barrow-downs that Théoden gave him and stabbed the Black Captain from behind, shearing through the black mantle and passing up beneath the hauberk to pierce the sinew behind his mighty knee; Éowyn gave the last stroke.",
     src: "l", kind: "override",
   },
+  "glorfindel|witch-king-of-angmar": {
+    winner: "glorfindel",
+    how: "At Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\".",
+    src: "l", kind: "winner",
+  },
   // 🔥 The Balrogs of Morgoth 🔥
   "feanor|gothmog": {
     winner: "gothmog",
     how: "At Eithel Sirion Gothmog, captain of the Balrogs, smote Fëanor down.",
+    src: "s", kind: "override",
+  },
+  "fingon|glaurung": {
+    winner: "fingon",
+    how: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband (The Silmarillion, 'Of the Ruin of Beleriand').",
     src: "s", kind: "override",
   },
   "fingon|gothmog": {
@@ -179,6 +189,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At Moria Azog killed Thrór, severed his head, and branded the name AZOG upon his brow; Dáin Ironfoot, Náin's son, caught Azog and slew him before the gates (The Lord of the Rings, Appendix A).",
     src: "l", kind: "winner",
   },
+  "azog|thorin-oakenshield": {
+    winner: "azog",
+    how: "At Azanulbizar Azog overbore Thorin Oakenshield, who shielded himself with an oak branch and stood at bay until Dáin slew the Orc (The Lord of the Rings, Appendix A).",
+    src: "l", kind: "winner",
+  },
   "beorn|bolg": {
     winner: "beorn",
     how: "The bear came down alone through the goblin lines, carried Thorin out of the press, and returned to crush Bolg in his arms.",
@@ -292,6 +307,16 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "In the Second Kinslaying Caranthir fell in the Thousand Caves with his brothers Celegorm and Curufin; Dior was slain also by the cruel servants of Celegorm.",
     src: "s", kind: "winner",
   },
+  "gollum|shelob": {
+    winner: "shelob",
+    how: "In the upper chamber of Cirith Ungol Gollum led Frodo to her lair and she took him; he worshipped and feared her, and no blade went before her.",
+    src: "l", kind: "winner",
+  },
+  "bill-the-pony|shadowfax": {
+    winner: "shadowfax",
+    how: "Shadowfax was chief of the Mearas, lords of horses, and outran every common pony (The Lord of the Rings, 'The Road to Isengard').",
+    src: "l", kind: "winner",
+  },
   // 🌑 The Darkening of Valinor 🌑
   "tulkas|melkor-prime": {
     winner: "tulkas",
@@ -328,10 +353,22 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "l", kind: "winner",
   },
 
+  // 🌊 The Old Enemy's thrall 🌊
+  "maedhros|morgoth-diminished": {
+    winner: "morgoth-diminished",
+    how: "Morgoth feigned to treat with Maedhros, eldest son of Fëanor, and ambushed him; all his company were slain, but Maedhros himself was taken alive by Morgoth's command, brought to Angband, and hung from a precipice of Thangorodrim.",
+    src: "s", kind: "winner",
+  },
+
   // 🏰 The Tower of Cirith Ungol 🏰
   "gorbag|shagrat": {
     winner: "shagrat",
     how: "Shagrat slipped aside, twisted round, and drove his knife into Gorbag's throat. Then he sprang on the fallen body and stamped and trampled it in his fury.",
+    src: "l", kind: "winner",
+  },
+  "samwise-gamgee|shagrat": {
+    winner: "shagrat",
+    how: "Sam sprang out at Shagrat with Sting, whose light smote the orc's eyes; but Shagrat used Frodo's mithril coat as both shield and weapon, thrust it into Sam's face, and escaped down the stairs bearing the coat away.",
     src: "l", kind: "winner",
   },
 
@@ -415,12 +452,6 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "A Balrog of Morgoth flew from Thangorodrim and lay hidden at the foundations of Moria; Durin the Deathless was slain by it.",
     src: "s", kind: "winner",
   },
-  // 🏹 The Battle of Fornost 🏹
-  "glorfindel|witch-king-of-angmar": {
-    winner: "glorfindel",
-    how: "At the Battle of Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit.",
-    src: "l", kind: "winner",
-  },
   // 🌊 The Black Water of Moria 🌊
   "watcher-in-the-water|oin": {
     winner: "watcher-in-the-water",
@@ -438,6 +469,36 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     winner: "turin",
     how: "Saeros waylaid Túrin as he set out from Menegroth; Túrin overcame him and set him to flee naked through the woods, and Saeros fell into the chasm of a stream and died.",
     src: "s", kind: "winner",
+  },
+  // 🏰 The White Tower and the Barad-dûr 🏰
+  "denethor-ii|sauron": {
+    winner: "sauron",
+    how: "Denethor looked in the palantir and challenged Sauron, buying the knowledge dearly, aged before his time by his contest with the will of Sauron; the books call it a single combat between the Lord of the White Tower and the Lord of the Barad-dur, and Sauron won it.",
+    src: "l", kind: "winner",
+  },
+  // 🗡️ Anárion at the valley of Gorgoroth 🗡️
+  "anarion|sauron": {
+    winner: "sauron",
+    how: "Anárion held Osgiliath against the Enemy and for that time drove him back to the mountains; but Sauron gathered his strength again, and Anárion son of Elendil was slain in the valley of Gorgoroth.",
+    src: "s", kind: "winner",
+  },
+  // 🐉 The Worm and the Daughter of Húrin 🐉
+  "glaurung|nienor": {
+    winner: "glaurung",
+    how: "At Amon Ethir Nienor stared into the eyes of Glaurung, and he put forth his power and laid a spell of utter darkness and forgetfulness upon her; the Worm's malevolence undid her, and she remembered all the days of her life.",
+    src: "s", kind: "winner",
+  },
+  // 🌿 Lúthien and the Red Maw 🌿
+  "luthien|carcharoth": {
+    winner: "luthien",
+    how: "At the Gate of Angband Lúthien stood forth before Carcharoth and commanded him to sleep, and he was felled as though lightning had smitten him; her power was spent, and the wolf rose again in wrath until Huan met him in the forest of Esgalduin and they took one another's lives (The Silmarillion, 'Of Beren and Lúthien').",
+    src: "s", kind: "override",
+  },
+  // 🌄 The Crossings of Isen 🌄
+  "saruman|theodred": {
+    winner: "saruman",
+    how: "In the War of the Ring Théodred fell in battle with Saruman at the Crossings of Isen (The Lord of the Rings, Appendix A, 'The House of Eorl').",
+    src: "l", kind: "winner",
   },
 };
 

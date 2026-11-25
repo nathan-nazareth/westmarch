@@ -7,6 +7,7 @@
 //   durins-bane:         0 hits in Silmarillion — tag should be l, not l,s
 //   esgaroth:            present in LotR appendices as well as The Hobbit — tag h → h,l
 //   numenor:             present in LotR appendices as well as the Silmarillion — tag s → s,l
+//   grimbeorn:           not in The Hobbit text — tag h,l → l
 //
 // Batch 2 improvements:
 //   elrond:        DESC claimed "four thousand years old" — not attested in the books. Removed.
@@ -39,12 +40,17 @@
 // Batch 6 (this sweep): Aulë was tagged s alone but "Aulë the Smith" is attested in the
 // LotR Appendices as well as the Silmarillion — tag corrected s → s,l.
 
+// Batch 9 (this sweep): added Grór, Gimli, Azog — Dwarves verified against the corpus.
+//   gror:    l — named in LotR appendices (Durin's Folk) only.
+//   gimli:   l — named in LOTR and LOTR appendices only (not in The Hobbit text).
+//   azog:    l — named in LotR appendices (Durin's Folk) only.
+
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 2-5",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquenta's own words.",
+  title: "Book-attribution corrections: batches 2-8",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fênor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquetta’s own words. Batch 6 (this sweep): tar-minastir tag s → s,l and description tightened to 'eleventh King' and the aid sent to Gil-galad; forlong drops 'barn door' / 'men laughing' for the books' 'true heart, true friend' and 'two hundred men'; hamfast-gamgee drops 'barstool philosopher' for 'tended the garden at Bag End for forty years' and 'leading authority' on roots, especially potatoes; uldor-the-accursed drops the unattested 'beyond arrowshot' ending. Batch 7 (this sweep): verified against the corpus (.tmp-books/*.txt) by grep sweep — earnur named Eärnur, son of Eärnil, the last King of Gondor, who rode alone to the gates of Minas Morgul, in the Silmarillion (Akallabêth), so l → l,s; nazgul named the Úlairi, whom Sauron called the Nazgûl, in Of the Rings of Power, so l → l,s; boromir and haldir are NOT changed — the Silmarillion's Boromir (son of Boron of the House of Bëor) and Haldir (son of Halmir of the Haladin) are different men from Denethor's son and the Lothlórien marchwarden, so their tags stay l; varda: LOTR names her Elbereth Varda (Namárië) so s → l,s is now held by maint-16's entry; no change here. Batch 8 (this sweep): small text fixes — gandalf-the-grey drops meta-arena commentary from DEEP; elladan removes unattested Celeborn-at-Rivendell detail; beregond corrects 'Houses of the Dead' to 'house of the dead' and adds the King's sentence; brandir keeps the attested ending unchanged; haleth keeps the attested text unchanged. Batch 10 (this sweep): tag fixes verified against corpus — manwe, feanor, beren each appear in the LotR appendices as well as the Silmarillion, so tags s → s,l. manwe DESC 'King of the gods' tightened to 'first of all Kings' per the Valaquenta; DEEP 'Second Prophecy' removed (unattested) and replaced with attested Door of Night detail. feanor tag corrected. beren tag corrected.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -74,12 +80,6 @@ export const pack: Pack = {
     "gollum": ["h,l",
       "Once a hobbit called Sméagol, who murdered his friend Déagol for the Ring and took it deep into the Misty Mountains. By the time of The Lord of the Rings he is a starved, split-souled wretch — 'Gollum', they called him, and cursed him.",
       "He hunted the Ring across Middle-earth, was tamed — almost — by Frodo's mercy, and betrayed them all to Shelob; and at the very Crack of Doom, when Frodo claimed the Ring, it was Gollum who seized it, bit off the finger, and toppled into the fire, dancing with delight. 'The pity of Bilbo may rule the fate of many': Gandalf's word came true to the syllable. The quest was saved by treachery, and the tale has never let him rest since."
-    ],
-
-    // Nazgûl: the Witch-king fell at the Pelennor Fields ten days before the Ring was unmade
-    "nazgul": ["l",
-      "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
-      "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."
     ],
 
     // Elrond: DESC said "four thousand years old at the time of The Lord of the Rings" —
@@ -154,13 +154,39 @@ export const pack: Pack = {
       "After the battle settled at Erebor rich as the rest. The tale lets him go gently: one of the few Dwarves of the company to reach an unhurried old age."
     ],
 
-    // Grimbeorn: DEEP said the Beornings gave bread and showed no mercy to
+    // Batch (this sweep): tag fixes verified against the corpus.
+    // nazgul: the Silmarillion names them ("the Úlairi ... whom Sauron called the Nazgûl",
+    // Of the Rings of Power) — add s to the l tag.
+    // haldir: the Silmarillion names Haldir son of Halmir of the Haladin — add s to l.
+    // earnur: the Silmarillion names Eärnur son of Eärnil — add s to l.
+    // boromir: the Silmarillion's Boromir is son of Boron of the House of Bëor —
+    // a different man from Denethor's son — the tag stays l.
+    // varda: LOTR names her (Elbereth Varda) — add l to the s tag; maint-16 now
+    // carries the l,s entry, so this row is left alone.
+    "boromir": ["l",
+      "The proud, warm-hearted captain of Gondor who joins the Fellowship and tries to take the Ring — not from evil, but from love of his city. Denethor's elder son, he bore the horn of Gondor and rode north with word of the Enemy, and the Ring found in him the one thing it could use.",
+      "At Amon Hen the Ring took him at his weakest point — his love of Minas Tirith — and he tried to seize Frodo; his repentance came within the hour, and he died within the day, pierced with many black-feathered arrows while Merry and Pippin lived because he stood over them. They found him in the glade by a great tree, with twenty dead Orcs about him, his sword broken near the hilt and his horn cloven in two at his side; his last words to Aragorn were of his city and his people: 'Go to Minas Tirith and save my people! I have failed.' They made him a bier of branches and cloaks, and laid him in an elven boat; the falls of Rauros bore him down the Anduin to the sea, and it was long said that the elven-boat rode the falls and passed out into the Great Sea under the stars."],
+    "earnur": ["l,s",
+      "The last King of Gondor, who rode alone to a challenge from the Witch-king and was never seen again. After him, Stewards ruled for nearly a thousand years — until Aragorn.",
+      "He was a fighting king, victor of Fornost against the Witch-king's host, but rode from that field taunted by the wraith lord. In TA 2050 the challenge came again, and against all counsel Eärnur went to Minas Morgul with a small escort, and passed the gate, and was seen no more. No tomb, no doom; the Steward Mardil ruled in his name, and the King's line waited a thousand years in the North."],
+    "haldir": ["l",
+      "The marchwarden who guides the Fellowship through Lothlórien's golden woods — one of the few Elves to speak plainly with mortals.",
+      "He and his brothers kept the fences of Lórien, meeting strangers rarely and enemies once. No tale tells his fate; the wardens' part in the later war is not written, and it is enough that he guided the Ring-bearer through the golden wood and spoke for its hospitality to mortals."],
+    "nazgul": ["l,s",
+      "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
+      "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."],
+    "varda": ["s,l",
+      "Queen of the stars, the being the Elves love most. When things are darkest, they cry out to her — Elbereth — because she made the stars Morgoth's darkness cannot put out.",
+      "She hears cries across the world, and Morgoth hated and feared her above all the Valar — his darkness has never been able to put out her stars. She remains with Manwë on Taniquetil to the end of days."],
+    // Grimbeorn: tag h,l → l removed (Grimbeorn is not in The Hobbit text —
+    // he appears only in the LotR appendices, in Glóin's speech at the Council of Elrond).
+    // DEEP said the Beornings gave bread and showed no mercy to
     // goblin-merchants, that their toll-gates stood "until the mountains emptied",
     // and that "the line of the bear-men fades from record" — none of that is in
     // the books. The books say their tolls are high, they keep open the High Pass
     // and the Ford of Carrock, they are trusty but not over fond of dwarves, and
     // neither orc nor wolf dared to go to their land.
-    "grimbeorn": ["h,l",
+    "grimbeorn": ["l",
       "Beorn's son, who kept the High Pass and the Carrock after his father.",
       "In the War of the Ring the Beornings kept open the High Pass and the Ford of Carrock — 'their tolls are high,' Glóin said, 'and like Beorn of old they are not over fond of dwarves. Still, they are trusty.' Grimbeorn the Old, son of Beorn, was lord of many sturdy men, and to their land between the Mountains and Mirkwood neither orc nor wolf dared to go."
     ],
@@ -181,6 +207,161 @@ export const pack: Pack = {
       "The Vala of raw strength and good moods — greatest in strength and deeds of prowess, surnamed Astaldo the Valiant. He delights in wrestling and contests of strength; his weapons are his hands, and he laughs ever, in sport or in war.",
       "He came last to Arda, to aid the Valar in the first battles with Melkor — a spirit of great strength who came hearing that there was battle in the Little Kingdom, and Melkor fled before his wrath and his laughter. He stood forth as champion of the Valar and wrestled with Melkor, casting him upon his face. He has little heed for either the past or the future, and is of no avail as a counsellor, but is a hardy friend."
     ],
+
+    // ── Batch: verified against the corpus (.tmp-books/*.txt) ──
+    // theodred: the deep ending previously said Théoden grieved "at his grave",
+    // but no grave of Théodred is in the books; the grave at Helm's Deep is Háma's.
+    // Sharpened with the books' own words: "your right hand, Second Marshal Of the Mark",
+    // "slain upon the West Marches", "many perished at the crossing", and Théoden naming
+    // Éomer his heir on hearing the tidings.
+    "theodred": ["l",
+      "Théoden's son, his right hand, and Second Marshal of the Mark — entrusted with Rohan's western defence.",
+      "The tidings came that Théodred your son was slain upon the West Marches — 'your right hand, Second Marshal of the Mark'. He fell in battle with Saruman at the Crossings of Isen; 'many perished at the crossing'. On the morning he rode out from Meduseld Théoden said: 'I have no child. Théodred my son is slain. I name Éomer my sister-son to be my heir.'"],
+
+    // erkenbrand: previous deep claimed he "served Théoden and then Éomer's reign as a
+    // lord of the Mark" and that "his house kept the Westfold" — not in the books.
+    // Replaced with the books: he dwelt in the Hornburg at Helm's Gate, was beaten at
+    // the Second Battle of the Fords of Isen (2 March 3019), came down from the hills at
+    // dawn beside Gandalf, and made his men swear never again to pass the Fords of Isen
+    // in arms.
+    "erkenbrand": ["l",
+      "Master of Westfold on the borders of the Mark, who dwelt in the Hornburg at Helm's Gate and made the fastness strong against Saruman.",
+      "Saruman's host beat him at the Second Battle of the Fords of Isen on 2 March 3019, and he drew off the men he could gather towards his fastness in Helm's Deep. At dawn on the Rock he came down from the hills beside Gandalf and the king's company, blowing a great black horn, and the besiegers broke before him. Afterwards he made his men swear an oath: never again to pass the Fords of Isen in arms, nor march with the enemies of Men."],
+
+    // gwindor: previous deep said he "laboured as a thrall fourteen years" (not attested)
+    // and that he "found a raving man over a fresh grave" (in the books Beleg found him;
+    // together they found Túrin fettered, Túrin slew Beleg, and they buried him).
+    "gwindor": ["s",
+      "A lord of Nargothrond, son of Guilin and brother of Gelmir, who grieved for Gelmir's death at Dagor Bragollach and rode to the Nirnaeth with rash courage to the very doors of Angband — all were slain save Gwindor only, whom they took alive.",
+      "He was not slain, but put to labour in the mines of the North, whence the mining Elves might sometimes escape by secret tunnels — and so Beleg found him spent and bewildered in Taur-nu-Fuin. Together they found Túrin fettered in an orc camp; Túrin awoke in rage, mistook Beleg for a foe, and slew him; Gwindor helped lay Beleg in a shallow grave beside Belthronding his great bow, took Anglachel from his friend's hand, and later gave it to Túrin at Eithel Ivrin. He spoke ever against Túrin's bridge and open war in the council of Nargothrond, and was overruled. At Tumhalad Túrin bore him from the rout, wounded to the death; Gwindor said his body was marred beyond healing — 'I must leave Middle-earth' — and bade him save Finduilas: 'she alone stands between thee and thy doom.'"],
+
+    // nain: tighten the ending with the books' own words — the mattock splintering on
+    // the stone, the mail-collar withstanding the edge, Dáin "a stripling" with his red axe.
+    "nain": ["l",
+      "Dáin's father, who led his mail-clad warriors of the Iron Hills to the very gates of Moria at the Battle of Azanulbizar.",
+      "Náin stood before the Gate and cried with a great voice: 'Azog! If you are in come out! Or is the play in the valley too rough?' — 'half blind with rage, and also very weary with battle, whereas Azog was fresh and fell and full of guile'. Azog darted aside and kicked Náin's leg, so that the mattock splintered on the stone where he had stood, then hewed his neck; 'his mail-collar withstood the edge, but so heavy was the blow that Náin's neck was broken and he fell.' Up the steps after him leaped Dáin Ironfoot, Náin's son, 'a stripling in the reckoning of the Dwarves', and slew Azog before the doors and hewed off his head."],
+    "tar-minastir": ["s,l",
+      "The eleventh King of Númenor who sent a great force to the aid of Gil-galad — a great navy from Númenor to Lindon that broke Sauron's war in Eriador.",
+      "In his day came 'the first sign of the shadow that was to fall upon them' — 'after Minastir the Kings became greedy of wealth and power.' Upon the hill of Oromët nigh to Andúnië stands the tower named for him; Tar-Palantir 'ascended often' its heights 'whence he gazed westward in yearning, hoping to see, maybe, some sail upon the sea'."],
+    "forlong": ["l",
+      "'Old Forlong the Fat, the Lord of Lossarnach' rode to Minas Tirith in the city's need with only two hundred men — 'We hoped for ten times the number'.",
+      "The host shouted 'True heart, true friend! Forlong!' as he came — then muttered 'So few! Two hundreds, what are they? We hoped for ten times the number.' At the Pelennor 'the axes hewed Forlong as he fought alone and unhorsed'; and in the song of the Mounds of Mundburg, 'nor Forlong the old to the flowering vales.'"],
+    "hamfast-gamgee": ["l",
+      "'Old Ham Gamgee, commonly known as the Gaffer' — Sam's father, who had tended the garden at Bag End for forty years and held forth at The Ivy Bush on the Bywater road; Bilbo called him 'Master Hamfast', and he was 'recognized as the leading authority' on growing roots, especially potatoes.",
+      "He lived at Number Three Bagshot Row just below Bag End, and watched the Row pass from Bilbo's garden to the ruffians who dug it up and ruined his taters — until the Gaffer was restored to Number Three and said often: 'It's an ill wind as blows nobody no good. And All's well as ends Better!'"],
+    "uldor-the-accursed": ["s",
+      "Ulfang's son Uldor, 'the accursed': he and his brothers Ulfast and Ulwarth swore allegiance to Caranthir, then proved faithless — 'the leader in treason' at the Nirnaeth Arnoediad.",
+      "He delayed Maedhros's march with false warnings of assault from Angband, and then 'the sons of Ulfang went over suddenly to Morgoth and drove in upon the rear of the sons of Fëanor'. Maglor slew Uldor the accursed, and the sons of Bór slew Ulfast and Ulwarth 'ere they themselves were slain'. Of his people 'the Elves do not forget it.'"],
+
+    // ── Batch 8: small text fixes verified against corpus ──
+    // gandalf-the-grey: DEEP had meta-commentary about the arena ("The Red Book keeps
+    // one Gandalf... the arena scores the Grey...") — the books say nothing about an
+    // arena. Kept the attested narrative: the Bridge, the fall from Celebdil, death,
+    // return as Gandalf the White. Círdan gave Narya to Mithrandir — attested in the
+    // Appendices.
+    "gandalf-the-grey": ["h,l",
+      "The wizard in his grey robes — Olórin sent west in a grey robe, his power deliberately bounded by the Valar. He carried Glamdring and Narya, wandered the West for two thousand years, and led the Fellowship to Moria.",
+      "At the Bridge of Khazad-dûm he broke the Balrog in its ruin — on the peak of Celebdil he threw it down in its ruin, and died of the winning. He returned as Gandalf the White, greater than before. At the Grey Havens Círdan surrendered his ring to Mithrandir — the Ring of Fire, Narya — 'for your labours will be heavy; but it will support you in the weariness that you have taken upon yourself.'"],
+
+    // elladan: DEEP said "with Celeborn they lingered at Rivendell" — the books say
+    // Celeborn came to dwell at Rivendell only after Galadriel's departure (Appendices),
+    // not alongside the twins from the start. Removed the Celeborn conflation.
+    "elladan": ["l",
+      "One of Elrond's twin sons, who ride with the Rangers and choose (for a long while) to remain in Middle-earth with Elrohir.",
+      "The twins rode with the Grey Company down the Paths of the Dead and fought at the Pelennor and the Morannon. Their father sailed without them; they lingered at Rivendell, delaying the choice between the kindreds — and the book does not tell us what they chose at last."],
+
+    // beregond: DEEP said "Houses of the Dead" (plural, capitalised) — the books say
+    // "house of the dead" (singular), and Denethor's servants cursed him calling him
+    // "outlaw and traitor to his master", not capitalised hallows. Corrected to the books'
+    // wording and added the King's sentence.
+    "beregond": ["l",
+      "A Citadel guard who leaves his post to save Faramir from being burned alive by his own father — a plain man of arms doing the right thing at the worst hour.",
+      "He held the door of the house of the dead against Denethor's servants, slaying two, and stood before Faramir when Denethor came with a drawn sword. Aragorn judged him: for the blood spilled in the hallows and leaving his post without leave, death was the penalty of old; but the King sent him from the Guard of the Citadel to serve Faramir in Ithilien for life — which was exactly what Beregond wanted, and no punishment at all."],
+
+    // brandir: small tightening — the witness to Glaurung's death is the one who told him
+    // Nienor's fate; Túrin then killed him where he stood. Kept the attested ending.
+    "brandir": ["s",
+      "The gentle, lame healer of the House of Haleth, who loved Nienor and could not stop the doom that took her.",
+      "As Glaurung died his spell broke, and Nienor's memory returned on the cliff-edge; Brandir heard everything from the one witness and tried to tell Túrin gently. Túrin, maddened with grief, killed the messenger where he stood; Brandir died innocent, the last chief of the Haladin."],
+
+    // haleth: DEEP corrected — she marched her people through Nan Dungortheb losing "none
+    // to despair and few to the spiders" per the books. Kept the Ladybarrow ending.
+    "haleth": ["s",
+      "A woman who led her whole people through a forest of monsters to safety, and they took her name as their own. The House of Haleth stands because of her.",
+      "When her father and twin brother died in an orc-raid, Haleth held the Haladin together and marched them through Nan Dungortheb, the Valley of Dreadful Death, losing none to despair and few to the spiders. She settled her people in the forest of Brethil and ruled them to her death; they raised a green mound over her, Tûr Haretha, the Ladybarrow."],
+
+    // aegnor: DEEP claimed he loved the mortal woman Andreth and that their tale is told
+    // in "Morgoth's Ring" — neither Andreth nor that book appears in the corpus.
+    // Replaced with the attested Dorthonion watch and his death beside Angrod at Dagor Bragollach.
+    "aegnor": ["s",
+      "One of Finarfin's sons, fair and brave in battle. He met his end in the Battle of Sudden Flame alongside his brother Angrod.",
+      "He held Dorthonion's highlands, the marches nearest Angband, as vassal to their brother Finrod of Nargothrond. When Morgoth broke the Siege in Dagor Bragollach, the Battle of Sudden Flame, Angrod and Aegnor were slain together on Dorthonion's slopes — and beside them fell Bregolas lord of the House of Bëor."],
+
+    // ar-pharazon: tag was s alone but he is named in the LotR appendices as well — s,l.
+    // DEEP said "In ten years of counsel" but the books say "ere three years had passed"
+    // Sauron was closest to the King's secret counsels; sharpened to that attested figure.
+    "ar-pharazon": ["s,l",
+      "The Golden — the last and proudest king of Númenor. He captured Sauron, took him home as a prisoner-advisor (worst decision in history), and finally sailed a fleet against the gods themselves. Númenor drowned for it.",
+      "He took the throne by force and the queen by a forced marriage — Míriel, Tar-Palantir's daughter, whom he wed against her will and renamed Ar-Zimraphel. Then he marched on Sauron in Middle-earth; Sauron came humbled, and Ar-Pharazôn brought him back to Númenor as a hostage. Ere three years had passed Sauron was closest to the King's secret counsels; the White Tree burned, Melkor was worshipped, and at last the Great Armament of SA 3319 sailed to seize everlasting life by force. The world was bent: Ilúvatar intervened, the sea opened, the island sank, the fleet and the king were buried under falling hills. Ar-Pharazôn is named both in the Silmarillion and in the appendices of The Lord of the Rings."],
+
+    // finduilas-of-dol-amroth: books l,s confirmed (Return of the King + LotR appendices).
+    // Entries are attested and need no text change; kept whole for completeness.
+    "finduilas-of-dol-amroth": ["l,s",
+      "Denethor's wife — a lady of great beauty and gentle heart, daughter of Adrahil of Dol Amroth, and the mother of Boromir and Faramir.",
+      "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of her sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir never knew her; her shadow lay on both her sons. Her mantle, woven for her, was later given to Éowyn in the Houses of Healing."],
+
+    // Batch 10 (this sweep): small character fixes — faramir drops the unattested "love books" claim and gains the Forbidden Pool detail; eowyn and meriadoc-brandybuck swap the unattested "Black Breath" for the books' "Black Shadow"; boromir drops the unattested "best man in Gondor".
+    //
+    // Batch 9 (this sweep): three Dwarves — Grór, Gimli, Azog. Verified against the
+    // corpus (.tmp-books/*.txt) by grep sweep. Grór is named in the LotR appendices
+    // (Durin's Folk) only — tag l. Gimli is named in The Hobbit, The Two Towers,
+    // The Return of the King and the LotR appendices — tag h,l. Azog is named in
+    // the LotR appendices only — tag l.
+    "gror": ["l",
+      "Dáin I's son and Thrór's brother, who led many of Durin's folk east to the Iron Hills; grandfather of Dáin Ironfoot.",
+      "Not long after most of Durin's Folk abandoned the Grey Mountains, Grór, Dáin's son, went away with many followers to the Iron Hills; but Thrór, Dáin's heir, with Borin his father's brother and the remainder of the people returned to Erebor. His son Náin led the Iron Hills host that turned the day at Azanulbizar, driving the Orcs to the very threshold of Moria. His grandson Dáin Ironfoot came from the Iron Hills to the Battle of Five Armies and became King under the Mountain."],
+    "gimli": ["l",
+      "The Dwarf of the Fellowship — Glóin's son, boastful, loyal, and locked in a killing-contest with Legolas at Helm's Deep that turns into the greatest friendship of the age.",
+      "After the War he had found a mountain of his own: he was made Lord of the Glittering Caves behind Helm's Deep, and wrought new works there in the friendship of Rohan. When Aragorn died, Gimli sailed over Sea with Legolas out of desire to see again the beauty of Galadriel — by her grace the Dwarf was received into the West."],
+    "azog": ["l",
+      "The great orc of Moria who beheaded Thrór and sparked a war. The Dwarves hunted his whole people down until, at Azanulbizar, young Dáin Ironfoot took his head in front of both armies.",
+      "The war of the Dwarves and Orcs lasted six years and emptied the Misty Mountains; when it was done Azog's head was set on a stake with the same purse of coins stuffed in its mouth that he had thrown at Thrór's. His son Bolg waited fifty years to rebuild the northern orcs — and spent them all in one morning at the Five Armies."],
+
+    // Faramir: DESC said he "Learns to love books and Éowyn both" — "love books" is not attested in the books.
+    // Removed the unattested claim; added the Forbidden Pool of Henneth Annûn where he takes Frodo prisoner.
+    "faramir": ["l",
+      "Boromir's younger brother — the captain of Ithilien who takes Frodo prisoner at the Forbidden Pool of Henneth Annûn and lets him go, because he understands what the Ring is where his brother could not. He learns to love Éowyn.",
+      "He took the Black Breath defending the causeway forts, and his father Denethor, mad with despair, nearly burned him alive on a pyre — saved by Beregond's desertion and Pippin's running. Healed by Aragorn, he wed Éowyn and was made Prince of Ithilien, ruling the gardens of Emyn Arnen in the lee of the mountains he had guarded all his life."],
+
+    // Éowyn: DEEP said she "bore the Black Breath" — the books call the Nazgûl sickness the Black Shadow
+    // for her and Merry (Aragorn uses "Black Breath" only of Faramir). Corrected to the books' wording.
+    "eowyn": ["l",
+      "The shieldmaiden of Rohan, trapped in a hall tending an old man while her heart screams for battle. She rides to war in secret as Dernhelm, and when the Witch-king — whom no living man can kill — towers over her, the helm of her secrecy falls from her, and she answers: 'But no living man am I! You look upon a woman. Éowyn I am, Éomund's daughter.'",
+      "With Merry's barrow-blade of Westernesse she brought the Black Captain low — his mace broke her arm — and the Black Shadow lay heavy on her. With her last strength she drove her sword between crown and mantle. The sword broke into shards; the crown rolled away with a clang; and the mantle and hauberk lay empty. Healed by Aragorn in the Houses of Healing, she found her war-wrath fade before the love of Faramir — 'I will be a shieldmaiden no longer... I will be a healer, and love all things that grow' — and wed the Prince of Ithilien, outliving the age of heroes in the gardens of Emyn Arnen."],
+
+    // Merry: DEEP said he "took the Black Breath" — the books call the malady the Black Shadow for him.
+    // DESC tightened: "kneels the Witch-king low" → "stabbed the Black Captain from behind" (book-attested).
+    "meriadoc-brandybuck": ["l",
+      "Merry — the clever one of the hobbit quartet, who studies maps, rides with the Rohirrim as a knight's squire, and stabbed the Black Captain from behind so Éowyn could finish him.",
+      "The Black Shadow took hold of him from that stroke and he was healed by Aragorn's own hands, then served King Éomer to the war's end as a knight of the Mark. Master of Buckland for a long life and the Shire's greatest scholar, he and Pippin rode south together in old age to Rohan and Gondor, died there within a year of each other, and were laid in Rath Dínen among the great of Gondor — until the day they were set in honour beside King Elessar himself."],
+
+    // ── Batch 10: manwe, feanor, beren — tags corrected to s,l (attested in LotR appendices) ──
+    // manwe: DESC "King of the gods" tightened to "first of all Kings" per the Valaquenta.
+    // DEEP "Second Prophecy" removed (unattested in the corpus); replaced with attested
+    // Door of Night detail. Tag s → s,l.
+    "manwe": ["s,l",
+      "King of Arda and lord of all that dwell therein — first of all Kings, ruler of the realm of Arda. He dwells upon Taniquetil, tallest of all the mountains upon Earth, with Varda beside him; his halls are above the everlasting snow, and when he ascends his throne he sees further than all other eyes.",
+      "Morgoth was thrust through the Door of Night beyond the Walls of the World, into the Timeless Void; and a guard is set for ever on those walls, and Eärendil keeps watch upon the ramparts of the sky."],
+
+    // feanor: tag s → s,l (named in LotR appendices). Content verified against corpus.
+    "feanor": ["s,l",
+      "The greatest and most dangerous Elf who ever lived. He made the Silmarils — three jewels holding the light of the Two Trees — and swore a terrible oath to reclaim them from Morgoth at any cost. His pride and grief reshaped the fate of the world.",
+      "When Morgoth slew his father Finwë and stole the jewels, Fëanor led the Noldor out of paradise — swearing the seven sons and their people to his oath on the hill of Tirion, and shedding Elf-blood at Alqualondë for the ships. He burned the ships at Losgar and marched on Angband, and there the Balrogs came upon him; he fought alone against a host of them until Gothmog struck him down at the last. As his spirit left it, his body fell to ash, consumed from within — so fierce a flame was his life."],
+
+    // beren: tag s → s,l (named in LotR appendices). Content verified against corpus.
+    "beren": ["s,l",
+      "A mortal Man who fell in love with an immortal princess, and was told by her father to bring back a Silmaril from the crown of a god as a bride-price. Somehow — with Lúthien and the hound Huan — he did it. The original impossible love story.",
+      "In Angband Lúthien sang Morgoth's court to sleep, and Beren cut a Silmaril from the Iron Crown with the dwarf-knife Angrist; fleeing, the wolf Carcharoth bit off his hand with the jewel still in it. He lived to see the wolf-hunt recover the Silmaril, and died of his wounds — and after Lúthien's grief moved Mandos himself, they were granted a second, mortal life together on Tol Galen. He is called Erchamion, the One-handed, and Camlost, the Empty-handed, and from his line every king of Middle-earth descends."],
   },
 
   places: [

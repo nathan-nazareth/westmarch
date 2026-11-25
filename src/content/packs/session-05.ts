@@ -50,7 +50,7 @@ export const pack: Pack = {
       "gondor", "minas-tirith", "osgiliath", "minas-morgul", "ithilien",
       "cirith-ungol", "dol-amroth", "pelennor", "anduin", "argonath", "amon-hen", "rauros",
       "aldburg", "anfalas", "anorien", "belfalas", "cair-andros", "calembel",
-      "cross-roads", "druadan-forest", "dwimorberg", "emyn-muil", "ephel-duath",
+      "cross-roads", "druadan-forest", "dwimorberg", "emyn-muil",
       "erech", "ethring", "henneth-annun",
       "lamedon", "lebenin", "linhir", "lossarnach",
       "pelargir", "pelennor-fields", "the-wold", "westfold",

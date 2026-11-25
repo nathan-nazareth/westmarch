@@ -27,8 +27,8 @@ export const pack: Pack = {
   ],
   placeRegions: {
     "Harad, Khand & Rhûn": [
-      "burnt-lands-of-the-sun", "cuivienen", "dark-land",
-      "dorwinion", "harondor", "helcar", "hildorien",
+      "burnt-lands-of-the-sun", "dark-land",
+      "dorwinion", "helcar", "hildorien",
       "near-harad", "orocarni", "rhun-sea", "walls-of-the-sun"
     ]
   },
