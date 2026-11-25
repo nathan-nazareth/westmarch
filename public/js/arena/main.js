@@ -63,7 +63,16 @@ document.addEventListener("keydown", (e) => {
   $("input-a").select();
 });
 
-// "c" copies the duel link — only when a verdict is on the board.
+// "r" rolls a random matchup from anywhere outside the search fields.
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "r" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  e.preventDefault();
+  randomMatchup();
+});
+
+// "c" copies the duel link - only when a verdict is on the board.
 document.addEventListener("keydown", (e) => {
   if (e.key !== "c" || e.defaultPrevented) return;
   const t = e.target;
