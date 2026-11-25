@@ -273,9 +273,16 @@ h1 {
   padding: 8px 13px;
   min-height: 38px;
   cursor: pointer;
-  transition: border-color var(--duration) var(--ease);
+  transition:
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
 }
-.ghost-btn:hover { border-color: var(--gold); }
+.ghost-btn:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+  background-color: var(--gold-wash);
+}
 
 /* The copy-link button: a chain drawn with two slanted bars, so it reads
    as "share this" without needing an icon asset. */
