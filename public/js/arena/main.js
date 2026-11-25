@@ -34,6 +34,7 @@ $("random-btn").addEventListener("click", () => {
   if (j >= i) j++;
   pick("a", store.roster.characters[i], { setInput: true, quiet: true });
   pick("b", store.roster.characters[j], { setInput: true, quiet: true });
+  $("fight-btn").focus();
 });
 
 function reset() {
