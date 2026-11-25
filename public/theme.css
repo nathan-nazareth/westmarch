@@ -153,4 +153,5 @@ p {
 /* Links keep a little breathing room between the words and their underline. */
 a {
   text-underline-offset: .15em;
+  text-decoration-thickness: from-font;
 }
