@@ -751,28 +751,46 @@ for (const s of exempt) {
   const parent = revParse("HEAD~1");   // HEAD~1
   const ancestor = revParse("HEAD~2"); // HEAD~2
 
+  // The hook is a POSIX shell script. Windows cannot exec a shebang file
+  // directly, so go through sh there; when sh is not on PATH the guard
+  // assertions are skipped rather than failed on a platform quirk.
+  const shOnPath = ((): boolean => {
+    if (process.platform !== "win32") return true;
+    try {
+      Bun.spawnSync(["sh", "--version"], { stdout: "pipe", stderr: "pipe" });
+      return true;
+    } catch {
+      return false;
+    }
+  })();
+  const hookCmd = process.platform === "win32" ? ["sh", hook] : [hook];
+
   const runHook = async (input: string): Promise<number> => {
-    const proc = Bun.spawn([hook], { stdin: "pipe", stdout: "pipe", stderr: "pipe" });
+    const proc = Bun.spawn(hookCmd, { stdin: "pipe", stdout: "pipe", stderr: "pipe" });
     proc.stdin.write(input);
     proc.stdin.end();
     return await proc.exited;
   };
 
-  // fast-forward: pushing tip when remote is at parent
-  const ffInput = `refs/heads/main ${tip} refs/heads/main ${parent}\n`;
-  ok(await runHook(ffInput) === 0, "push-guard: fast-forward to main passes");
+  if (!shOnPath) {
+    console.log("· push-guard assertions skipped (no sh on PATH)");
+  } else {
+    // fast-forward: pushing tip when remote is at parent
+    const ffInput = `refs/heads/main ${tip} refs/heads/main ${parent}\n`;
+    ok(await runHook(ffInput) === 0, "push-guard: fast-forward to main passes");
 
-  // non-fast-forward: pushing ancestor when remote is at tip
-  const forceInput = `refs/heads/main ${parent} refs/heads/main ${tip}\n`;
-  ok(await runHook(forceInput) === 1, "push-guard: non-fast-forward to main refused");
+    // non-fast-forward: pushing ancestor when remote is at tip
+    const forceInput = `refs/heads/main ${parent} refs/heads/main ${tip}\n`;
+    ok(await runHook(forceInput) === 1, "push-guard: non-fast-forward to main refused");
 
-  // delete main should refuse
-  const delInput = `refs/heads/main ${zero} refs/heads/main ${tip}\n`;
-  ok(await runHook(delInput) === 1, "push-guard: delete main refused");
+    // delete main should refuse
+    const delInput = `refs/heads/main ${zero} refs/heads/main ${tip}\n`;
+    ok(await runHook(delInput) === 1, "push-guard: delete main refused");
 
-  // other branch rewritten should pass (not guarded)
-  const otherInput = `refs/heads/feature ${parent} refs/heads/feature ${tip}\n`;
-  ok(await runHook(otherInput) === 0, "push-guard: non-main branch rewritten passes");
+    // other branch rewritten should pass (not guarded)
+    const otherInput = `refs/heads/feature ${parent} refs/heads/feature ${tip}\n`;
+    ok(await runHook(otherInput) === 0, "push-guard: non-main branch rewritten passes");
+  }
 }
 
 // 12. Portraits — the image files and the manifest must agree with the disk
