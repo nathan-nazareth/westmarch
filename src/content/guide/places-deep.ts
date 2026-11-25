@@ -104,7 +104,7 @@ const BASE_DEEP_PLACES: Record<string, string> = {
   "quarry": "The old quarry near Michel Delving in the White Downs, where stone for the Shire was cut. The stone is cut still; the White Downs yield their pale rock, and the Shire's walls stand firm.",
   "green-hill-country": "The rolling hills of the Shire's Westfarthing, where the Bagginses and Tooks had their lands. The hills roll on; the Bagginses and Tooks still walk them, and the Party Tree's mallorn grows.",
   "icebay-of-forochel": "The great ice-bay in the far north, where the Lossoth dwelt on the ice and Arvedui perished. The ice still grips the bay; the Lossoth dwell on the floes, and Arvedui's crown is lost in the deeps.",
-  "dwimorberg": "The Haunted Mountain at the head of Harrowdale, beneath which lay the Paths of the Dead. The Door of the Dead is shut forever, the oath is fulfilled, and no ghost walks the dark.",
+  "dwimorberg": "The Haunted Mountain at the head of Harrowdale, beneath which ran the ancient road of the dead. In *The Two Towers*, Book III, "The King of the Golden Hall," [[gandalf]] tells [[aragorn]] that the road was made by the Men of the Mountain in the days of Sauron, before he came to the Dark Tower; it runs beneath Dwimorberg and comes out in Harrowdale. [[legolas]] and [[gimli]] accompany Aragorn into the mountain, where the Oathbreakers dwell. In "The Voice of Saruman," the King of the Dead declares that the Oath is broken, allows the Fellowship to pass, and vanishes when the blade he carries breaks. The books do not describe the mountain's later condition.",
   "pelennor-fields": "The Mounds of Mundburg stand; the fallen are honoured, the walls are rebuilt, and the grass grows over the battle.",
 
   // Shire villages from session-03
