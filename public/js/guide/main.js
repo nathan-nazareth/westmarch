@@ -92,7 +92,11 @@ let token = 0;
 let highlight = -1;
 const opts = () => [...drop.querySelectorAll(".opt")];
 function paintHighlight() {
-  opts().forEach((el, i) => el.classList.toggle("active", i === highlight));
+  opts().forEach((el, i) => {
+    const active = i === highlight;
+    el.classList.toggle("active", active);
+    if (active) el.scrollIntoView({ block: "nearest" });
+  });
 }
 function pickOpt(el) {
   if (!el) return;

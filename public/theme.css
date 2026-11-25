@@ -71,11 +71,15 @@ body {
 /* Page chrome is an application surface. Form controls inherit the page's
    type stack so a browser or assistive technology never inserts a mismatched
    sans-serif control into the manuscript. */
-button,
-input,
-select,
-textarea {
   font: inherit;
+
+}
+
+/* Native controls inherit the active ink, keeping their accents in the page palette. */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: currentColor;
 }
 
 button,
