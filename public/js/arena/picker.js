@@ -256,6 +256,11 @@ export function wireSearchBoxes() {
 
     input.addEventListener("input", () => {
       toggleClearBtn();
+      // A new query invalidates the old card; keep the board from showing a
+      // fighter who no longer matches what the search box says.
+      if (state[side] && normalize(input.value.trim()) !== normalize(state[side].name)) {
+        clearSide(side);
+      }
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
         const q = input.value.trim();
