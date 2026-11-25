@@ -281,7 +281,7 @@ export function createRouter(platform: Platform) {
         cachedPortrait = { fingerprint, svg, etag: `"portrait-${rosterHash(svg)}"` };
         portraitSvgCache.set(c.slug, cachedPortrait);
       }
-      const headers = { "cache-control": "public, max-age=86400", etag: cachedPortrait.etag };
+      const headers = { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag: cachedPortrait.etag };
       if (req.headers["if-none-match"] === cachedPortrait.etag) {
         return { type: "body", status: 304, body: "", mime: "text/plain", headers };
       }
