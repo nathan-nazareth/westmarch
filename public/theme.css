@@ -204,6 +204,15 @@ a {
   text-underline-offset: .15em;
   text-decoration-thickness: from-font;
   text-decoration-skip-ink: auto;
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+  transition:
+    color var(--duration-fast) var(--ease),
+    text-decoration-color var(--duration-fast) var(--ease);
+}
+
+a[href]:hover,
+a[href]:focus-visible {
+  text-decoration-color: currentColor;
 }
 
 /* Selected text keeps the page's own ink, so both rooms retain their palette. */
