@@ -85,11 +85,14 @@ export function showVerdict(result) {
 
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
-  wFill.style.width = lFill.style.width = "50%";
+  wFill.setAttribute("width", "50");
+  lFill.setAttribute("width", "50");
+  lFill.setAttribute("x", "50");
   const wShare = (wp / (wp + lp)) * 100;
   requestAnimationFrame(() => setTimeout(() => {
-    wFill.style.width = `${wShare}%`;
-    lFill.style.width = `${100 - wShare}%`;
+    wFill.setAttribute("width", String(wShare));
+    lFill.setAttribute("x", String(wShare));
+    lFill.setAttribute("width", String(100 - wShare));
   }, 10));
 
   recordMatchup(result.winner.name, result.loser.name);

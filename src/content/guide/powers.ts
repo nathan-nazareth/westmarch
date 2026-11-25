@@ -61,8 +61,8 @@ export const POWERS: Record<string, [string, string, string]> = {
     "The great mystery of The Lord of the Rings — a singing, skipping fellow in yellow boots who is older than the world and completely unbothered by the Ring. The books never explain what he is. Nobody has ever explained it better.",
     "The Ring has no power over him and he no power over it — which is exactly why the Council rejected sending it to him: he would forget it, or lose it, or cast it away. Goldberry's answer when Frodo asks is the best the book gives: 'He is.' He is still in his wood, presumably, singing."],
   "goldberry": ["l",
-    "Tom Bombadil's wife, the River-daughter. She appears like spring itself in the middle of the Old Forest, and the hobbits never quite work out what she is either.",
-    "When asked who Tom is, she answers only that he is the Master of wood, water and hill — older than the Old Forest, and no fear in him. She and Tom remain beyond the War of the Ring entirely, untouched."],
+    "Goldberry, the River-daughter and wife of Tom Bombadil, welcomes Frodo, Sam, Merry, and Pippin into Tom's house in the Old Forest. She calls herself the daughter of the River and identifies her husband as Master of wood, water, and hill, but the books never explain what either of them is.",
+    "Goldberry receives the four hobbits in The Lord of the Rings, Book I, chapter 7, calling herself 'daughter of the River' and telling Frodo that Tom Bombadil is 'the Master of wood, water, and hill.' She prepares the house for her guests, tends them with songs, and helps Tom welcome them as if spring itself had entered the room. In chapter 8 she bids them farewell from the hill above Tom's house, calls Frodo 'Elf-friend,' and vanishes behind the hill as they ride toward the East Road. Tom says that Goldberry is waiting for him in the next chapter. The books never reveal her nature or what becomes of her after that meeting; nor do they place her among the events of the War of the Ring."],
 
   // ── Maiar & wizards ──
   "sauron": ["l,s",

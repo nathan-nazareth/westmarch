@@ -39,17 +39,17 @@ function renderTape() {
     const unknownA = isEldest(state.a), unknownB = isEldest(state.b);
     div.innerHTML =
       `<span class="tv left${unknownA ? " unknown" : ""}">${unknownA ? "?" : fmt(va)}</span>` +
-      `<span class="tbar left"><span class="tfill${unknownA ? " unknown" : ""}"></span></span>` +
+      `<span class="tbar left"><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="tfill${unknownA ? " unknown" : ""}" x="0" y="0" width="0" height="6" rx="3" /></svg></span>` +
       `<span class="tlabel">${row.label}${wt}</span>` +
-      `<span class="tbar right"><span class="tfill${unknownB ? " unknown" : ""}"></span></span>` +
+      `<span class="tbar right"><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="tfill${unknownB ? " unknown" : ""}" x="0" y="0" width="0" height="6" rx="3" /></svg></span>` +
       `<span class="tv right${unknownB ? " unknown" : ""}">${unknownB ? "?" : fmt(vb)}</span>`;
     tape.appendChild(div);
-    const wl = div.querySelector(".tbar.left .tfill").style;
-    const wr = div.querySelector(".tbar.right .tfill").style;
+    const wl = div.querySelector(".tbar.left .tfill");
+    const wr = div.querySelector(".tbar.right .tfill");
     if (unknownA || unknownB) continue; // an unknowable bar is left to the CSS
     requestAnimationFrame(() => setTimeout(() => {
-      wl.width = `${Math.min(100, va)}%`;
-      wr.width = `${Math.min(100, vb)}%`;
+      wl.setAttribute("width", String(Math.min(100, va)));
+      wr.setAttribute("width", String(Math.min(100, vb)));
     }, 8));
   }
 }

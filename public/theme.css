@@ -73,10 +73,29 @@ textarea {
    The pages style their own controls, but the ring that says "you are here"
    belongs to the book, not to either room. */
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: var(--focus-width) solid currentColor;
   outline-offset: 2px;
   border-radius: var(--radius-hair);
 }
+
+/* Skip links stay off the page until a keyboard reader asks for them. */
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: #fff;
+  background: #1a1206;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(0,0,0,.28);
+  transform: translateY(calc(-100% - var(--space-5)));
+  transition: transform var(--duration-fast) var(--ease);
+}
+.skip-link:focus { transform: translateY(0); }
 
 /* ── Respect the reader's wish for stillness ── */
 @media (prefers-reduced-motion: reduce) {
@@ -102,4 +121,9 @@ h2,
 h3,
 h4 {
   text-wrap: balance;
+}
+
+/* Keep prose lines even without forcing rigid columns. */
+p {
+  text-wrap: pretty;
 }
