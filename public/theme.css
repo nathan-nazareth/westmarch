@@ -189,6 +189,7 @@ h4 {
 /* Keep prose lines even without forcing rigid columns. */
 p {
   text-wrap: pretty;
+  text-wrap: pretty;
 }
 
 /* Links keep a little breathing room between the words and their underline. */
