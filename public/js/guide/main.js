@@ -173,9 +173,8 @@ input.addEventListener("keydown", (e) => {
     e.preventDefault();
     pickOpt(list[highlight] || list[0]);
   } else if (e.key === "Escape") {
-    input.value = "";
+    e.preventDefault();
     closeDrop();
-    input.blur();
   }
 });
 input.addEventListener("blur", () => setTimeout(() => closeDrop(), 80));
