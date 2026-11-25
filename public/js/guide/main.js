@@ -117,8 +117,7 @@ function paintHighlight() {
   drop.setAttribute("aria-expanded", "true");
 }
 function pickOpt(el) {
-  if (!el) return;
-  el.dispatchEvent(new MouseEvent("mousedown", { cancelable: true }));
+  if (el) el.click();
 }
 function closeDrop() {
   drop.innerHTML = "";
@@ -126,6 +125,16 @@ function closeDrop() {
   input.removeAttribute("aria-activedescendant");
   highlight = -1;
 }
+
+// One delegated listener handles suggestions on both mouse and touch devices.
+drop.addEventListener("click", (e) => {
+  const option = e.target.closest(".opt[data-guide-href]");
+  if (!option) return;
+  e.preventDefault();
+  input.value = "";
+  closeDrop();
+  navigate(option.dataset.guideHref);
+});
 
 input.addEventListener("input", () => {
   const q = input.value.trim();
@@ -148,38 +157,22 @@ input.addEventListener("input", () => {
       div.className = "opt";
       const kindLabel = ({ character: "person", place: "place", article: "article", dictionary: "word" })[r.kind] || "page";
       div.innerHTML = `<span>${esc(r.name)} <span class="sub">${esc(r.sub || "")}</span></span><span class="kind">${kindLabel}</span>`;
-      div.addEventListener("mousedown", (e) => {
-        e.preventDefault();
-        input.value = "";
-        closeDrop();
-        const href = r.kind === "dictionary"
-          ? `/guide/dictionary?q=${encodeURIComponent(r.name)}`
-          : `/guide/${r.kind}/${r.slug}`;
-        navigate(href);
-      });
+      div.dataset.guideHref = r.kind === "dictionary"
+        ? `/guide/dictionary?q=${encodeURIComponent(r.name)}`
+        : `/guide/${r.kind}/${r.slug}`;
       drop.appendChild(div);
     }
     // …then the full index, for anything the short list missed.
     const all = document.createElement("div");
     all.className = "opt request";
     all.innerHTML = `<span class="sub">See all ${res.length + 1}+ matches in the glossary</span><span class="kind">📖</span>`;
-    all.addEventListener("mousedown", (e) => {
-      e.preventDefault();
-      input.value = "";
-      closeDrop();
-      navigate(`/guide/glossary?q=${encodeURIComponent(q)}`);
-    });
+    all.dataset.guideHref = `/guide/glossary?q=${encodeURIComponent(q)}`;
     drop.appendChild(all);
     // …and always, at the bottom of the list, the open door:
     const req = document.createElement("div");
     req.className = "opt request";
     req.innerHTML = `<span class="sub">Can't find what you want? Give feedback</span><span class="kind">✉️</span>`;
-    req.addEventListener("mousedown", (e) => {
-      e.preventDefault();
-      input.value = "";
-      closeDrop();
-      navigate(`/guide/request?q=${encodeURIComponent(q)}&type=other`);
-    });
+    req.dataset.guideHref = `/guide/request?q=${encodeURIComponent(q)}&type=other`;
     drop.appendChild(req);
     paintHighlight();
   }, 80);
