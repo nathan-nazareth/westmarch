@@ -39,7 +39,14 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
 }
 
 export function renderCard(side, c) {
-  $(`card-${side}`).hidden = false;
+  const card = $(`card-${side}`);
+  card.hidden = false;
+  card.classList.remove("victorious", "defeated");
+  const badge = $(`badge-${side}`);
+  if (badge) {
+    badge.hidden = true;
+    badge.textContent = "";
+  }
   $(`hint-${side}`).hidden = true;
   const img = $(`img-${side}`);
   img.src = `/api/portrait/${c.slug}`;
