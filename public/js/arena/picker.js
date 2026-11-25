@@ -74,6 +74,7 @@ export function clearSide(side) {
   $(`card-${side}`).classList.remove("victorious", "defeated");
   clearResult();
   updateCenter();
+  syncUrl();
 }
 
 export function closeDrop(side) {
