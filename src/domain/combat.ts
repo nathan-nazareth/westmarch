@@ -27,13 +27,16 @@ export const WEIGHTS = {
 // Fighters have a fixed age profile, so repeated duels otherwise recompute
 // the same square roots and powers. Keep this cache deliberately small: the
 // live roster is tiny, while an unbounded map would retain needless data.
-const AGE_EFFECT_CACHE = new Map<string, number>();
+// Numeric nested maps avoid allocating a temporary string key for every duel.
+// The leaf count remains bounded so the cache cannot retain endless profiles.
+const AGE_EFFECT_CACHE = new Map<Vigor, Map<number, Map<number, number>>>();
 const AGE_EFFECT_CACHE_LIMIT = 256;
+let ageEffectCacheSize = 0;
 
 /** Effect of age on combat power, 0..1 - see species.ts for the lore. */
 export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
-  const key = `${vigor}\0${age}\0${maxAge}`;
-  const cached = AGE_EFFECT_CACHE.get(key);
+  let ageCache = AGE_EFFECT_CACHE.get(vigor)?.get(age);
+  const cached = ageCache?.get(maxAge);
   if (cached !== undefined) return cached;
 
   // Immortal: power grows with age, never declines.
@@ -54,8 +57,23 @@ export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
       : 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3);
   }
 
-  if (AGE_EFFECT_CACHE.size >= AGE_EFFECT_CACHE_LIMIT) AGE_EFFECT_CACHE.clear();
-  AGE_EFFECT_CACHE.set(key, effect);
+  if (ageEffectCacheSize >= AGE_EFFECT_CACHE_LIMIT) {
+    AGE_EFFECT_CACHE.clear();
+    ageEffectCacheSize = 0;
+    ageCache = undefined;
+  }
+
+  let vigorCache = AGE_EFFECT_CACHE.get(vigor);
+  if (!vigorCache) {
+    vigorCache = new Map<number, Map<number, number>>();
+    AGE_EFFECT_CACHE.set(vigor, vigorCache);
+  }
+  if (!ageCache) {
+    ageCache = new Map<number, number>();
+    vigorCache.set(age, ageCache);
+  }
+  ageCache.set(maxAge, effect);
+  ageEffectCacheSize++;
   return effect;
 }
 export function rawScore(s: Stats): number {
