@@ -26,7 +26,7 @@ $("copy-btn").addEventListener("click", () => {
   if (!state.a || !state.b) return;
   copyPermalink($("copy-btn"));
 });
-$("random-btn").addEventListener("click", () => {
+function randomMatchup() {
   if (!store.roster || store.roster.characters.length < 2) return;
   clearResult();
   let i = Math.floor(Math.random() * store.roster.characters.length);
@@ -35,7 +35,9 @@ $("random-btn").addEventListener("click", () => {
   pick("a", store.roster.characters[i], { setInput: true, quiet: true });
   pick("b", store.roster.characters[j], { setInput: true, quiet: true });
   $("fight-btn").focus();
-});
+}
+
+$("random-btn").addEventListener("click", randomMatchup);
 
 function reset() {
   clearResult();
