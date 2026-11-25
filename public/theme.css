@@ -211,6 +211,7 @@ a {
 }
 
 /* Enabled interactive controls invite a click with the same shared cursor. */
+a[href],
 button:not(:disabled),
 input[type="button"]:not(:disabled),
 input[type="submit"]:not(:disabled),
