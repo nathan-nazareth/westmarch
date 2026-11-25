@@ -246,6 +246,7 @@ export function wireSearchBoxes() {
     drop.setAttribute("role", "listbox");
     const searchbox = input.closest(".searchbox");
     let searchTimer;
+    let selectedBeforeSearch = null;
 
     // Toggle clear button visibility based on input content
     function toggleClearBtn() {
@@ -259,6 +260,7 @@ export function wireSearchBoxes() {
       // A new query invalidates the old card; keep the board from showing a
       // fighter who no longer matches what the search box says.
       if (state[side] && normalize(input.value.trim()) !== normalize(state[side].name)) {
+        selectedBeforeSearch = state[side];
         clearSide(side);
       }
       clearTimeout(searchTimer);
@@ -276,6 +278,7 @@ export function wireSearchBoxes() {
 
     // Clear button click handler
     clearBtn.addEventListener("click", () => {
+      selectedBeforeSearch = null;
       input.value = "";
       toggleClearBtn();
       closeDrop(side);
@@ -302,11 +305,15 @@ export function wireSearchBoxes() {
           if (state[side] && state[side].slug === choice.slug) advanceFocus(side);
         }
       } else if (e.key === "Escape") {
-        const selected = state[side];
+        const selected = state[side] ?? selectedBeforeSearch;
         closeDrop(side);
         // Cancel the search: restore the chosen fighter, or leave an empty slot blank.
-        input.value = selected ? selected.name : "";
-        toggleClearBtn();
+        if (selected) {
+          pick(side, selected, { setInput: true, quiet: true });
+        } else {
+          input.value = "";
+          toggleClearBtn();
+        }
       }
     });
     input.addEventListener("blur", () => {
