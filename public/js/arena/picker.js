@@ -6,6 +6,7 @@ import { updateCenter } from "./tape.js";
 
 const opts = { a: [], b: [] };
 const activeIdx = { a: -1, b: -1 };
+let searchShortcutWired = false;
 
 export function pick(side, c, { setInput = false, quiet = false } = {}) {
   // Dropdown/Enter passes the lean search-index entry; always upgrade to the
@@ -163,6 +164,23 @@ function setActive(side, i) {
 
 /* ── Search box wiring (instant, keyboard-navigable) ── */
 export function wireSearchBoxes() {
+  const firstInput = $("input-a");
+  firstInput.setAttribute("aria-keyshortcuts", "/");
+  firstInput.title = "Press / to focus";
+  if (!searchShortcutWired) {
+    searchShortcutWired = true;
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "/" || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target;
+      if (target instanceof HTMLElement &&
+          (target.matches("input, textarea, select") || target.isContentEditable)) return;
+      e.preventDefault();
+      firstInput.focus();
+      firstInput.select();
+    });
+  }
+
+  for (const side of ["a", "b"]) {
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
