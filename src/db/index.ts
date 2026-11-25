@@ -14,7 +14,12 @@ export const db = new Database(DB_PATH);
 // the Cloudflare/Vercel deploys. WAL is opt-in for heavy arena sessions via
 // WESTMARCH_DB_WAL=1; concurrent writers on the sealed file are serialized
 // by busy_timeout below.
-if (process.env.WESTMARCH_DB_WAL === "1") db.exec("PRAGMA journal_mode = WAL;");
+if (process.env.WESTMARCH_DB_WAL === "1") {
+  db.exec("PRAGMA journal_mode = WAL;");
+  // WAL + NORMAL avoids an fsync for every duel insert; transactions stay
+  // crash-consistent while recent fight history may be lost on power loss.
+  db.exec("PRAGMA synchronous = NORMAL;");
+}
 // Wait for a held write lock (concurrent arena runs, watchdog sweeps) instead
 // of failing mid-seed with SQLITE_BUSY.
 db.exec("PRAGMA busy_timeout = 30000;");
