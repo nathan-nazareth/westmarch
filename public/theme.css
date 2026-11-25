@@ -84,6 +84,7 @@ textarea {
 input,
 select,
 textarea {
+  color: inherit;
   max-width: 100%;
   min-width: 0;
 }
