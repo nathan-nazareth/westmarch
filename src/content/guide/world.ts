@@ -404,29 +404,49 @@ Two things worth keeping straight. The One was not evil magic in itself — it w
     slug: "little-dictionary",
     title: "A Little Dictionary of the Deep Words",
     kicker: "small keys to the deep words",
-    body: `The words the tales keep using, in one place. Each is a door; every name here links to its own page. For the full index of every person, place and word in the book, see the Glossary.
+    body: `The words the tales keep using, in one place. Each linked name opens its own page; the fuller index remains in the Glossary. This is a safe-reference key: it gives the setting and historical shape of each term without recounting individual fates.
 
-**Arda** — the whole world, made by the Valar for the Children of Ilúvatar.
-**Valar** — the Powers; the great spirits who shaped Arda and govern it.
-**Maia** (plural Maiar) — the lesser spirits who serve the Valar. Sauron, the Balrogs, and the five Wizards are all Maiar.
-**Eldar** — the Elves; properly, those who set out on the Great Journey toward the West at the world's beginning.
-**Edain** — the Three Houses of Men who were friends of the Elves in the First Age; their descendants are the Dúnedain.
-**Dúnedain** — the Men of the West: Númenor's descendants, long-lived and tall, Aragorn's people.
-**Númenórean** — of Númenor, the great island-kingdom of Men that drowned.
-**Silmarils** — the three jewels Fëanor made, holding the light of the Two Trees. Most of the First Age is fought over them.
-**Two Trees** — Telperion the silver and Laurelin the gold, the lights of Valinor before the Sun and Moon.
-**Melkor** (Morgoth) — the first Dark Lord; the Vala who marred the world. Sauron was his servant.
-**Balrog** — a Maia of fire and shadow corrupted by Morgoth; they were in the host that broke Gondolin, and one woke under Moria.
-**Nazgûl** — the Ringwraiths: the nine Men who wore the Nine rings until they faded.
-**Istari** — the Wizards: five Maiar sent in the Third Age to counsel and resist Sauron — Gandalf, Saruman, Radagast, and the two who went East.
-**Palantír** — the seven seeing-stones, brought out of drowned Númenor by Elendil's folk, by which far-off places could be spied and wills could touch.
-**Mithril** — the true-silver of Moria, lighter than a feather and harder than dragon-scale, worth more than gold.
-**Half-elven** — the lines in which Elf and Man mingled: Eärendil's children, given the choice of which kindred to belong to.
-**Halfling** — the name in Gondor for the hobbits.
-**Kinslaying** — the Noldor's first and greatest crime: the slaying of Elf for Elf at Alqualondë, for the swan-ships.
-**First Age** — the age of the Silmarils and Beleriand, ended by the War of Wrath.
-**Second Age** — Númenor rises and drowns; the rings are made and Sauron falls to the Last Alliance.
-**Third Age** — the long watch of the Wizards and the Rings, ending with the War of the Ring.`,
+**Arda** — the world in which the Valar and the Children of [[iluvatar]] dwell; Middle-earth is the broad region within Arda containing Beleriand and the lands of the Third Age. The Valar prepared Middle-earth for the Children, who entered it after the Valar had shaped it for them. (*The Silmarillion*, "Ainulindalë" and "Of the Valar".)
+
+**Valar** — the Powers, the mightiest of the Ainur. They entered Arda and shaped it for the Children of Ilúvatar; their several charges are given in "Of the Valar". [[manwe]] is their king, while [[melkor-prime]] was once among them before becoming Morgoth. (*The Silmarillion*, "Ainulindalë" and "Of the Valar".)
+
+**Maia** (plural **Maiar**) — lesser Ainur who entered Arda as servants of the Valar. [[sauron]], the Balrogs, and the Istari were Maiar. Gandalf explains the difference to [[frodo-baggins]]: Sauron was a Maia whose power was great among the servants of Morgoth, while he himself was also a Maia sent into Middle-earth. (*The Silmarillion*, "Of the Valar"; *The Fellowship of the Ring*, II.2, "The Council of Elrond".)
+
+**Eldar** — properly, the name for all who joined the Great Journey from Valinor to the West. It includes the Elves and also the Maiar and Vanyë who went with them, not merely every being of Elven kind. (*The Silmarillion*, "Of the Great Journey" and "Of the Elves".)
+
+**Edain** — the Men of the Three Houses who came into Beleriand and became allies of the Elves. The word also came to include their descendants; the western branch of that kindred was called the Dúnedain. (*The Silmarillion*, "Of Beleriand and Its Realms"; *The Lord of the Rings*, Appendix B.)
+
+**Dúnedain** — the Men of the West, renowned among Men for their long lives and tall stature. They included the Men of Númenor, and [[aragorn]] belonged to their line though he was not descended from the kings of [[elendil]]. (*The Silmarillion*, "Of the Rings of Power and the Three Heavens"; *The Return of the King*, "The Steward and the King".)
+
+**Númenórean** — of Númenor, the western island realm founded by the Edain and raised to a power and glory that ended in the Downfall. (*The Silmarillion*, "Akallabêth: The Downfall of Númenor".)
+
+**Silmarils** — the three jewels made by [[feanor]] in Valinor, holding the light of the Two Trees. Their making and the wars for them form the central narrative of *The Silmarillion*. (*The Silmarillion*, "Of the Silmarils" and "Of the Children of Fëanor".)
+
+**Two Trees** — Telperion the silver and Laurelin the gold, the lights of Valinor before the Sun and Moon were made. Their light was preserved in the Silmarils. (*The Silmarillion*, "Of the Sun and Moon" and "Of the Silmarils".)
+
+**Melkor** (also called **Morgoth**) — the first Dark Lord, an Ainur who was one of the Valar before his defeat and escape. [[sauron]] was his chief servant. (*The Silmarillion*, "Ainulindalë", "Of the Valar", and "Of the Darkening of Valinor".)
+
+**Balrog** — a Maia of fire and shadow corrupted by Morgoth and made his servant. Gandalf tells Frodo that the creature he met beneath Moria was one of these; the fuller account of their making and service is given in *The Silmarillion*. (*The Silmarillion*, "Of Balrogs"; *The Fellowship of the Ring*, II.3, "The Bridge of Khazad-dûm".)
+
+**Nazgûl** — the Ringwraiths, nine Men who received Sauron's rings and became his servants. As their mortal lives ended, their spirits remained bound to the rings as wraiths. (*The Silmarillion*, "Of the Rings of Power"; *The Return of the King*, "The Black Gate Opens".)
+
+**Istari** — the Wizards: five Maiar sent into Middle-earth in the Third Age to counsel the free peoples and oppose Sauron. [[gandalf]] and [[saruman]] are named among them; Gandalf also names Radagast the Brown and says that two others went east. (*The Fellowship of the Ring*, II.2, "The Council of Elrond"; *The Return of the King*, Appendix B.)
+
+**Palantír** — the seven seeing-stones of the Númenóreans, saved by Elendil from the Downfall. They allowed those who could use them to see far away and, in some cases, to speak with one another in thought. (*The Silmarillion*, "Of the Rings of Power" and "Akallabêth: The Downfall of Númenor"; *The Return of the King*, "The Palantír and the Stone of Elendil".)
+
+**Mithril** — the true-silver found in Moria, lighter than a feather and harder than dragon-scale, and valued above gold by Dwarves such as [[gimli]] and [[thorin-oakenshield]]. (*The Hobbit*, Chapter 19, "The History of the Kings of Erebor".)
+
+**Half-elven** — the peculiar kinship of [[earendil]], a Man who married the Elf [[elwing]], and their children [[elrond]] and [[elros]]. Each child was permitted to choose the Elf or Man kindred rather than being bound to one. (*The Silmarillion*, "Of the Rings of Power and the Third Age" and "Of the Children of Lúthien".)
+
+**Halfling** — the name used in Gondor for the folk Tolkien calls Hobbits; it is not a lesser kind of Man. (*The Fellowship of the Ring*, II.4, "A Journey in the Dark"; *The Return of the King*, "The Scouring of the Shire".)
+
+**Kinslaying** — the Noldor's first and greatest crime: Elves killing Elves for the Swan-ships at Alqualondë. [[feanor]] set the kindred on the road to it, and the later Second Kinslaying was its echo. (*The Silmarillion*, "Of the Flight of the Noldor" and "Of the Second Kinslaying".)
+
+**First Age** — the age of the Silmarils and the kingdoms in Beleriand, ending with the War of Wrath. (*The Silmarillion*, "Of the Days of the Eldar"; *The Lord of the Rings*, Appendix B.)
+
+**Second Age** — the age in which the Rings were made, Númenor rose and was brought down, and Sauron was defeated in the Last Alliance of Elves and Men. (*The Silmarillion*, "Of the Rings of Power"; *The Lord of the Rings*, Appendix B.)
+
+**Third Age** — the age of the long watch of the Istari and the Rings, ending with the War of the Ring. (*The Lord of the Rings*, Appendix B.)`,
   },
   {
     slug: "white-tree-of-gondor",
