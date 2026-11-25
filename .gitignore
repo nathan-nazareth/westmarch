@@ -39,3 +39,12 @@ scripts/tmp/
 
 # Data backups - timestamped snapshots in data/backups/ are tracked.
 # Only commit recent backups; cleanup old ones manually if needed.
+
+# Copyrighted book corpus and the scratch trees that hold it.
+# Never commit these: the full text of the novels lives here.
+.tmp-books/
+.tmpwork/
+.tmp-*
+_after/
+_baseline/
+Python/
