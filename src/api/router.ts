@@ -39,6 +39,9 @@ const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
 
 export function createRouter(platform: Platform) {
   const db: Db = platform.db;
+  // Reuse one compiled statement on the duel hot path instead of preparing
+  // the same INSERT for every request.
+  const insertFight = db.prepare("INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES (?,?,?,?)");
   const statements = new Map<string, ReturnType<Db["prepare"]>>();
   const q = (sql: string) => {
     let statement = statements.get(sql);
@@ -307,7 +310,7 @@ export function createRouter(platform: Platform) {
       const canon = canonNote(a.slug, b.slug);
 
       if (platform.writable) {
-        q("INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES (?,?,?,?)").run(
+        insertFight.run(
           result.winner.slug === a.slug ? a.id : b.id,
           result.winner.slug === a.slug ? b.id : a.id,
           result.winner.power, result.loser.power,
