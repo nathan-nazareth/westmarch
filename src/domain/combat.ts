@@ -76,13 +76,22 @@ export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
   ageEffectCacheSize++;
   return effect;
 }
+const {
+  weapon: WEAPON_WEIGHT,
+  strength: STRENGTH_WEIGHT,
+  experience: EXPERIENCE_WEIGHT,
+  mental: MENTAL_WEIGHT,
+  agility: AGILITY_WEIGHT,
+} = WEIGHTS;
+
 export function rawScore(s: Stats): number {
+  const { weapon, strength, experience, mental, agility } = s;
   return (
-    s.strength * WEIGHTS.strength +
-    s.mental * WEIGHTS.mental +
-    s.weapon * WEIGHTS.weapon +
-    s.agility * WEIGHTS.agility +
-    s.experience * WEIGHTS.experience
+    weapon * WEAPON_WEIGHT +
+    strength * STRENGTH_WEIGHT +
+    experience * EXPERIENCE_WEIGHT +
+    mental * MENTAL_WEIGHT +
+    agility * AGILITY_WEIGHT
   );
 }
 
