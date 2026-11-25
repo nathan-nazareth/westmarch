@@ -18,6 +18,19 @@ const IMAGES = join(ROOT, "images");
 const PUBLIC = join(ROOT, "public");
 const DATA = join(ROOT, "data");
 
+// Portrait matching needs the image directory's file names. Keep a short-lived
+// snapshot so repeated portrait requests do not rescan the directory on disk;
+// newly-dropped images still appear without requiring a server restart.
+const IMAGE_FILES_TTL_MS = 30_000;
+let imageFilesSnapshot: { at: number; files: string[] } | null = null;
+function imageFiles(): string[] {
+  const now = Date.now();
+  if (!imageFilesSnapshot || now - imageFilesSnapshot.at >= IMAGE_FILES_TTL_MS) {
+    imageFilesSnapshot = { at: now, files: readdirSync(IMAGES) };
+  }
+  return imageFilesSnapshot.files;
+}
+
 /** The data/ directory, read live off disk. */
 const dataFs: DataFs = {
   readText: (name) => {
@@ -32,7 +45,7 @@ const dataFs: DataFs = {
 const router = createRouter({
   db: dbFromQuery((sql) => stmtFrom(db.query(sql))),
   writable: true,
-  imageFiles: () => readdirSync(IMAGES),
+  imageFiles,
   dataFs,
   requestEmail: process.env.REQUEST_EMAIL || "",
 });
