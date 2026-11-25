@@ -193,8 +193,11 @@ export function wireSearchBoxes() {
         e.preventDefault();
         if (list.length) pick(side, list[Math.max(activeIdx[side], 0)], { setInput: true });
       } else if (e.key === "Escape") {
+        const selected = state[side];
         closeDrop(side);
-        if (!opts[side].length && input.value) { input.value = ""; clearSide(side); }
+        // Preserve a chosen fighter; restore its name if the box was edited.
+        if (selected) input.value = selected.name;
+        else if (input.value) { input.value = ""; clearSide(side); }
       }
     });
     input.addEventListener("blur", () => {
