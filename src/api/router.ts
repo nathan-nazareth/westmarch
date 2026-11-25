@@ -80,6 +80,23 @@ export function createRouter(platform: Platform) {
   // Duel counter since the last trim — the chronicle is trimmed in batches.
   let fightsSinceTrim = 0;
 
+  // Search is called repeatedly while the visitor types. Keep its small,
+  // read-only roster snapshot in memory and refresh it only when another
+  // process changes the seeded character data.
+  let searchRowsCache: { version: number; rows: any[] } | null = null;
+  function searchRows(): any[] {
+    let version = -1;
+    if (platform.writable) {
+      try {
+        version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
+      } catch { version = -1; }
+    }
+    if (searchRowsCache?.version === version) return searchRowsCache.rows;
+    const rows = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm FROM characters").all();
+    searchRowsCache = { version, rows };
+    return rows;
+  }
+
   // Portrait assets do not change while the server is running. Enumerate and
   // match them once per fighter instead of reading the asset directory and
   // rescanning every filename on each portrait request.
@@ -185,7 +202,7 @@ export function createRouter(platform: Platform) {
     if (path === "/api/search") {
       const qn = normalize((req.query.get("q") ?? "").trim());
       if (!qn) return json([]);
-      const all = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm FROM characters").all();
+      const all = searchRows();
       const scored = all
         .map((c: any) => ({ c, score: scoreMatch(c, qn) }))
         .filter((x: any) => x.score > 0)
