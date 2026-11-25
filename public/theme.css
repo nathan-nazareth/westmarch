@@ -246,3 +246,7 @@ h3,
 h4 {
   text-wrap: balance;
 }
+/* Native buttons inherit the surrounding ink so controls never introduce a mismatched color. */
+button {
+  color: inherit;
+}
