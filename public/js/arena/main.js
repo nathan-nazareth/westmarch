@@ -85,7 +85,7 @@ hooks.loadMatchup = (wa, lb) => {
   clearResult();
   pick("a", store.bySlug.get(wa), { setInput: true, quiet: true });
   pick("b", store.bySlug.get(lb), { setInput: true, quiet: true });
-  $("input-a").focus();
+  $("fight-btn").focus();
 };
 
 wireSearchBoxes();
