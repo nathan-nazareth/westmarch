@@ -272,9 +272,17 @@ export function createRouter(platform: Platform) {
       const file = portraitFile(c);
       if (file) {
         const ext = "." + (file.split(".").pop() ?? "").toLowerCase();
+        const etag = `"portrait-file-${rosterHash(file)}"`;
+        const headers = {
+          "cache-control": "public, max-age=86400, stale-while-revalidate=604800",
+          etag,
+        };
+        if (req.headers["if-none-match"] === etag) {
+          return { type: "body", status: 304, body: "", mime: "text/plain", headers };
+        }
         return {
           type: "portrait", status: 200, file, mime: IMG_MIME[ext] ?? "application/octet-stream",
-          headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800" },
+          headers,
         };
       }
       const fingerprint = `${c.name}\0${c.species}\0${c.faction}`;
