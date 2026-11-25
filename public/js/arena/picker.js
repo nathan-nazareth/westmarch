@@ -132,7 +132,7 @@ function renderOptions(side, list, opponent) {
   const status = document.getElementById(`search-status-${side}`);
   if (status) {
     status.textContent = list.length
-      ? `${list.length} ${list.length === 1 ? "warrior" : "warriors"} found.`
+      ? `${list.length} ${list.length === 1 ? "warrior" : "warriors"} found. Use arrow keys and Enter to choose.`
       : opponent
         ? `${opponent.name} is already in this duel. Choose another warrior.`
         : "No warriors found.";
