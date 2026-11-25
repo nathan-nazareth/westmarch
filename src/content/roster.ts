@@ -1,4 +1,4 @@
-﻿﻿﻿// â”€â”€â”€ The roster (200 warriors) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+﻿﻿// â”€â”€â”€ The roster (200 warriors) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Each entry:
 // [ name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb,
 //   [maxAgeOverride, vigorOverride] ]
@@ -72,7 +72,7 @@ const ELF_FIRST: Row[] = [
   ["Fingolfin", "", "Elf", "Noldor", 92, 92, 97, 88, 92, 3500, "Rode to Angband alone and wounded Morgoth seven times."],
   ["Finarfin", "", "Elf", "Noldor", 75, 94, 85, 78, 88, 4000, "The gentlest of Fëanor's kin; stayed in Valinor."],
   ["Finwë", "", "Elf", "Noldor", 80, 90, 88, 80, 88, 3000, "First High King of the Noldor; slain by Morgoth."],
-  ["Finrod Felagund", "Felagund,King of Nargothrond", "Elf", "Nargothrond", 80, 92, 90, 84, 84, 3300, "Wrestled Sauron in songs of power; died for Beren in the dark."],
+  ["Finrod Felagund", "Felagund,King of Nargothrond", "Elf", "Nargothrond", 80, 94, 90, 84, 84, 3300, "Wrestled Sauron in songs of power; died for Beren in the dark."],
   ["Maedhros", "", "Elf", "Noldor", 88, 90, 96, 82, 91, 3600, "Fought left-handed after Thangorodrim; the noblest of Fëanor's sons."],
   ["Maglor", "", "Elf", "Noldor", 78, 92, 90, 80, 89, 3600, "Mightiest singer of the Elves; sang regret by the sea forever."],
   ["Celegorm", "the Fair", "Elf", "Noldor", 85, 82, 92, 88, 88, 3500, "Master of hounds; friend of Huan."],
