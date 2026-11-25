@@ -51,7 +51,11 @@ function route() {
   if (!m) return renderHome(navigate);
   if (m[1] === "character") {
     const moved = LEGACY_CHARACTER_SLUGS[m[2]];
-    if (moved) return navigate(`/guide/character/${moved}`);
+    if (moved) {
+      // Replace the legacy URL so Back does not bounce through it again.
+      history.replaceState(null, "", `/guide/character/${moved}`);
+      return renderCharacter(moved);
+    }
     return renderCharacter(m[2]);
   }
   if (m[1] === "place") return renderPlace(m[2]);
