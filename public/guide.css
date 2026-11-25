@@ -90,6 +90,10 @@ body {
   border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); outline: none;
 }
 .guide-search input:focus { border-color: var(--rubric-soft); background: #fffcf2; }
+.guide-search input:focus-visible {
+  outline: var(--focus-width) solid var(--rubric);
+  outline-offset: 2px;
+}
 #search-drop {
   position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40;
   background: #fbf5e4; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
