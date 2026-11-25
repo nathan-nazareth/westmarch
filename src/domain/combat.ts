@@ -83,7 +83,8 @@ const STAT_LABELS: Record<string, string> = {
 export function explainFight(
   winner: Stats & { name: string },
   loser: Stats & { name: string },
-  wp: number, lp: number
+  wp: number, lp: number,
+  winnerEffect?: number, loserEffect?: number
 ): string {
   const keys = Object.keys(STAT_LABELS) as (keyof Stats)[];
   const edges = keys
@@ -92,8 +93,8 @@ export function explainFight(
   const best = edges[0];              // winner's biggest edge
   const worst = edges[edges.length - 1]; // loser's biggest edge
 
-  const wEff = ageEffect(winner.age, winner.maxAge, winner.vigor);
-  const lEff = ageEffect(loser.age, loser.maxAge, loser.vigor);
+  const wEff = winnerEffect ?? ageEffect(winner.age, winner.maxAge, winner.vigor);
+  const lEff = loserEffect ?? ageEffect(loser.age, loser.maxAge, loser.vigor);
   const ageGap = wEff - lEff;
   const powerGap = wp - lp;
 
@@ -129,17 +130,21 @@ export function explainFight(
  * fighters) breaks deterministically: raw score, then strength, then name. */
 export function resolveFight(a: Stats & { slug: string; name: string },
                              b: Stats & { slug: string; name: string }): FightResult {
-  const pa = powerScore(a);
-  const pb = powerScore(b);
-  const sideA: FightSide = { slug: a.slug, name: a.name, power: pa, effect: Math.round(ageEffect(a.age, a.maxAge, a.vigor) * 100) / 100 };
-  const sideB: FightSide = { slug: b.slug, name: b.name, power: pb, effect: Math.round(ageEffect(b.age, b.maxAge, b.vigor) * 100) / 100 };
+  const aRaw = rawScore(a);
+  const bRaw = rawScore(b);
+  const aEffect = ageEffect(a.age, a.maxAge, a.vigor);
+  const bEffect = ageEffect(b.age, b.maxAge, b.vigor);
+  const ta = aRaw * aEffect;
+  const tb = bRaw * bEffect;
+  const pa = Math.round(ta * 10) / 10;
+  const pb = Math.round(tb * 10) / 10;
+  const sideA: FightSide = { slug: a.slug, name: a.name, power: pa, effect: Math.round(aEffect * 100) / 100 };
+  const sideB: FightSide = { slug: b.slug, name: b.name, power: pb, effect: Math.round(bEffect * 100) / 100 };
 
   // Higher effective power wins. The displayed power is rounded to a tenth,
   // so two fighters can show the same ⚡ and still differ: the model's own
   // unrounded number decides such a tie, or the age effect would drop out of
   // the verdict altogether.
-  const ta = rawScore(a) * ageEffect(a.age, a.maxAge, a.vigor);
-  const tb = rawScore(b) * ageEffect(b.age, b.maxAge, b.vigor);
   let cmp = tb - ta;                       // higher power wins
   if (cmp === 0) cmp = pb - pa;            // rounded power (equal above)
   if (cmp === 0) cmp = rawScore(b) - rawScore(a);  // tiebreak: raw talent
@@ -151,6 +156,9 @@ export function resolveFight(a: Stats & { slug: string; name: string },
   return {
     winner: aWins ? sideA : sideB,
     loser: aWins ? sideB : sideA,
-    why: explainFight(aWins ? a : b, aWins ? b : a, aWins ? pa : pb, aWins ? pb : pa),
+    why: explainFight(
+      aWins ? a : b, aWins ? b : a, aWins ? pa : pb, aWins ? pb : pa,
+      aWins ? aEffect : bEffect, aWins ? bEffect : aEffect
+    ),
   };
 }
