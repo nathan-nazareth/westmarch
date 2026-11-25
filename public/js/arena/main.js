@@ -58,16 +58,6 @@ function reset() {
   $("input-a").focus();
 }
 
-/* ── "/" focuses the first search from anywhere (parity with the guide) ── */
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "/" || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  e.preventDefault();
-  $("input-a").focus();
-  $("input-a").select();
-});
-
 // "r" rolls a random matchup from anywhere outside the search fields.
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "r" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
