@@ -29,20 +29,30 @@ for (const job of paused) {
   console.log(`re-enabled paused job ${job.id.slice(0, 8)} (${job.name ?? "unnamed"})`);
 }
 
-// 2. Clear a lock whose run is no longer in flight.
-const stale = db
-  .query(
-    `SELECT j.id, j.locked_at
-       FROM cron_jobs j
-      WHERE j.locked_at IS NOT NULL
-        AND NOT EXISTS (
-              SELECT 1 FROM cron_runs r
-               WHERE r.job_id = j.id
-                 AND r.finished_at IS NULL
-                 AND r.started_at >= datetime(j.locked_at, '-5 minutes')
-            )`,
-  )
+// 2. Clear a lock whose run is no longer in flight. The comparison is done in
+// JS on purpose: SQLite's date functions cannot parse the nanosecond ISO
+// timestamps ZeroClaw writes, and a string comparison across the two
+// timestamp formats would silently treat every live run as finished.
+const locked = db
+  .query("SELECT id, locked_at FROM cron_jobs WHERE locked_at IS NOT NULL")
   .all();
+const active = db
+  .query("SELECT job_id, started_at FROM cron_runs WHERE finished_at IS NULL")
+  .all()
+  .map((run) => ({
+    jobId: run.job_id,
+    startedAt: Date.parse(run.started_at),
+  }))
+  .filter((run) => Number.isFinite(run.startedAt));
+
+const stale = locked.filter((job) => {
+  const lockedAt = Date.parse(job.locked_at);
+  if (!Number.isFinite(lockedAt)) return true;
+  // A run started within a minute of the claim and still open is live work.
+  return !active.some(
+    (run) => run.jobId === job.id && Math.abs(run.startedAt - lockedAt) < 120_000,
+  );
+});
 for (const job of stale) {
   db.prepare("UPDATE cron_jobs SET locked_at = NULL, lock_token = NULL WHERE id = ?").run(job.id);
   console.log(`cleared stale lock on ${job.id.slice(0, 8)} (held since ${job.locked_at})`);

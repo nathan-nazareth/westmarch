@@ -127,3 +127,8 @@ h4 {
 p {
   text-wrap: pretty;
 }
+
+/* Links keep a little breathing room between the words and their underline. */
+a {
+  text-underline-offset: .15em;
+}
