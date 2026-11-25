@@ -175,8 +175,11 @@ export function wireSearchBoxes() {
       if (target instanceof HTMLElement &&
           (target.matches("input, textarea, select") || target.isContentEditable)) return;
       e.preventDefault();
-      firstInput.focus();
-      firstInput.select();
+            // Continue the matchup where the user left off: once one fighter is
+      // chosen, the slash shortcut takes them straight to the other slot.
+      const targetInput = state.a && !state.b ? $("input-b") : firstInput;
+      targetInput.focus();
+      targetInput.select();
     });
   }
 
