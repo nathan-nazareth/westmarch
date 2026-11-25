@@ -83,6 +83,22 @@ export function createRouter(platform: Platform) {
   // Duel counter since the last trim — the chronicle is trimmed in batches.
   let fightsSinceTrim = 0;
 
+  // PRAGMA data_version changes only when another connection commits. Polling
+  // it on every duel adds a database round trip to the hottest route, so
+  // coalesce checks into a short window; roster reseeds remain visible almost
+  // immediately without penalising every request.
+  let dataVersionCache = { version: -1, checkedAt: -Infinity };
+  function currentDataVersion(): number {
+    const now = Date.now();
+    if (now - dataVersionCache.checkedAt < 250) return dataVersionCache.version;
+    let version = -1;
+    try {
+      version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
+    } catch { version = -1; }
+    dataVersionCache = { version, checkedAt: now };
+    return version;
+  }
+
   // Combat profiles are stable, but the writable server can be reseeded by a
   // separate process. Cache them until that connection reports a new SQLite
   // data version so the duel hot path avoids two character lookups per fight.
@@ -93,14 +109,7 @@ export function createRouter(platform: Platform) {
   } | null = null;
 
   function fightCharacters(aSlug: string, bSlug: string): [any | null, any | null] {
-    let version = 0;
-    if (platform.writable) {
-      try {
-        version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? 0);
-      } catch {
-        version = -1;
-      }
-    }
+    const version = platform.writable ? currentDataVersion() : 0;
 
     let cache = fightCharacterCache;
     if (!cache || cache.version !== version) {
@@ -125,12 +134,7 @@ export function createRouter(platform: Platform) {
   // process changes the seeded character data.
   let searchRowsCache: { version: number; rows: any[] } | null = null;
   function searchRows(): any[] {
-    let version = -1;
-    if (platform.writable) {
-      try {
-        version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
-      } catch { version = -1; }
-    }
+    const version = platform.writable ? currentDataVersion() : -1;
     if (searchRowsCache?.version === version) return searchRowsCache.rows;
     const rows = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm FROM characters").all();
     searchRowsCache = { version, rows };
@@ -198,12 +202,7 @@ export function createRouter(platform: Platform) {
     // so it is a cheap change detector: the roster is rebuilt only when the
     // data actually moved. The server's own fight writes do not touch the
     // roster and do not bump the version.
-    let version = -1;
-    if (platform.writable) {
-      try {
-        version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
-      } catch { version = -1; }
-    }
+    const version = platform.writable ? currentDataVersion() : -1;
     if (platform.writable && version >= 0 && rosterCache && rosterVersion === version) {
       return rosterCache;
     }
