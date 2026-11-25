@@ -73,9 +73,13 @@ const SECURITY_HEADERS: Record<string, string> = {
 
 /** Attach the security headers to a response. */
 function secure(res: Response): Response {
-  const headers = new Headers(res.headers);
-  for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
-  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  // Headers on a Response created with `new Response` are mutable. Apply the
+  // policy in place to avoid another Headers/Response allocation on every
+  // request, while leaving file and body streams intact.
+  for (const key of Object.keys(SECURITY_HEADERS)) {
+    res.headers.set(key, SECURITY_HEADERS[key]);
+  }
+  return res;
 }
 
 /** Translate a platform-neutral ApiResult into a Bun Response. */
