@@ -16,3 +16,8 @@ data/*.md text eol=lf
 *.jpeg binary
 *.webp binary
 *.gif  binary
+
+# The chronicle is a binary SQLite database that the arena writes to while
+# the routines commit. Two routines finishing together must not turn it into
+# a merge conflict - resolve it by keeping the incoming side.
+db/duels.db binary merge=ours

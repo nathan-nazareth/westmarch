@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+#
+# Serialised commit + push for the Westmarch cron routines.
+#
+# All five routines share one working tree, so two of them finishing at the
+# same time used to race on git: one pushed, the other rebased or stashed and
+# lost work (80 orphaned stashes and a binary conflict on db/duels.db were
+# the symptom). This helper takes a lock first, so only one routine touches
+# git at a time, and it never stashes - stashing is what destroyed work.
+#
+# Usage: scripts/cron-commit.sh "<commit message>"
+#
+set -uo pipefail
+
+MSG="${1:-}"
+if [ -z "$MSG" ]; then
+  echo "usage: cron-commit.sh \"<commit message>\"" >&2
+  exit 2
+fi
+
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO" || exit 1
+
+LOCK_DIR="$REPO/.git/cron-commit.lock"
+LOCK_WAIT="${CRON_COMMIT_LOCK_WAIT:-300}"
+
+# mkdir is atomic on every filesystem we care about, so it is a safe mutex.
+acquired=0
+for _ in $(seq 1 "$LOCK_WAIT"); do
+  if mkdir "$LOCK_DIR" 2>/dev/null; then
+    acquired=1
+    echo "lock acquired"
+    break
+  fi
+  sleep 1
+done
+if [ "$acquired" -ne 1 ]; then
+  echo "ERROR: could not acquire $LOCK_DIR within ${LOCK_WAIT}s" >&2
+  exit 1
+fi
+trap 'rmdir "$LOCK_DIR" 2>/dev/null || true' EXIT INT TERM
+
+# Never throw work away. If the tree is dirty from another actor, we commit
+# it rather than stashing it.
+if ! git rev-parse --git-dir >/dev/null 2>&1; then
+  echo "ERROR: not a git repository" >&2
+  exit 1
+fi
+
+git add -A
+if git diff --cached --quiet; then
+  echo "nothing to commit - worktree already clean"
+else
+  if ! git commit -m "$MSG"; then
+    echo "ERROR: commit failed" >&2
+    exit 1
+  fi
+fi
+
+# Rebase onto the remote so the push is a fast-forward. The merge driver in
+# .gitattributes resolves the binary chronicle for us.
+if ! git fetch --quiet origin main; then
+  echo "ERROR: fetch failed" >&2
+  exit 1
+fi
+if ! git merge-base --is-ancestor HEAD origin/main; then
+  echo "rebasing onto origin/main"
+  if ! git rebase origin/main; then
+    git rebase --abort 2>/dev/null || true
+    echo "ERROR: rebase conflicted - changes left uncommitted in the worktree" >&2
+    exit 1
+  fi
+fi
+
+if ! git push origin main; then
+  echo "ERROR: push failed" >&2
+  exit 1
+fi
+
+echo "PUSHED: $(git log --oneline -1)"
