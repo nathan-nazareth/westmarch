@@ -65,17 +65,31 @@ export function lev(a: string, b: string): number {
   return levPrev![n];
 }
 
+// Search rows are stable snapshots in the Bun router. Cache tokenization on
+// the row identity so each keystroke reuses the split name and aliases instead
+// of allocating and splitting them again for every fighter.
+type MatchCandidate = { name_norm: string; aliases_norm: string };
+const candidateTokenCache = new WeakMap<MatchCandidate, readonly string[]>();
+
+function candidateTokens(c: MatchCandidate): readonly string[] {
+  const cached = candidateTokenCache.get(c);
+  if (cached) return cached;
+
+  const tokens = [c.name_norm, ...(c.aliases_norm || "").split(",")]
+    .map((t) => t.trim()).filter(Boolean);
+  candidateTokenCache.set(c, tokens);
+  return tokens;
+}
+
 // Exact > prefix > whole word > substring > Levenshtein similarity.
-export function scoreMatch(c: { name_norm: string; aliases_norm: string }, qn: string): number {
+export function scoreMatch(c: MatchCandidate, qn: string): number {
   // Fast path: empty query
   if (!qn) return 0;
 
   const qc = cleanCached(qn);
   if (!qc) return 0;
 
-  // Build tokens array once
-  const tokens = [c.name_norm, ...(c.aliases_norm || "").split(",")]
-    .map((t) => t.trim()).filter(Boolean);
+  const tokens = candidateTokens(c);
 
   let best = 0;
   for (const t of tokens) {
