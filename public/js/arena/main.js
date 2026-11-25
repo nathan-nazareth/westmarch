@@ -42,6 +42,7 @@ $("random-btn").addEventListener("click", randomMatchup);
 function reset() {
   clearResult();
   for (const side of ["a", "b"]) {
+    closeDrop(side);
     $(`input-${side}`).value = "";
     state[side] = null;
     $(`card-${side}`).hidden = true;
