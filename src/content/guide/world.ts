@@ -350,17 +350,19 @@ After that: Unfinished Tales (more depth on Númenor and the First Age), and The
     slug: "the-three-ages",
     title: "The Three Ages, In One Page",
     kicker: "the whole history, briefly",
-    body: `Tolkien's history is enormous, but the frame is simple.
+    body: `Tolkien's history is enormous, but the frame is simple. One useful correction to the usual one-page version is that the Years of the Trees come **before** the First Age, not within it.
 
-**Before the sun and moon:** the world is made. The gods dwell in Valinor; the Two Trees light the age. Morgoth, the first Dark Lord, destroys the Trees with the spider Ungoliant and steals the Silmarils — three jewels of that lost light.
+**Years of the Trees - before the First Age.** Eru Iluvatar began the making of Arda, and the Ainur entered it; the Valar shaped the world and dwelt in Valinor. Telperion and Laurelin lit Valinor while Yavanna and the Valar tended the land. Morgoth rebelled against the Valar, and with Ungoliant and Gothmog he destroyed the Two Trees and stole the Silmarils of Fëanor. (*The Silmarillion*, "Of the Beginning of Days," "Of the Sun and Moon," and "Of the Silmarils.")
 
-**Years of the Trees in Middle-earth:** the Elves who rebel leave paradise to pursue Morgoth. This is The Silmarillion's heart: Fëanor's oath, Lúthien and Beren, the hidden cities of Gondolin and Nargothrond, the dragon Glaurung, and the drowning of Beleriand at the war's end.
+**First Age - 590 years.** When the Sun first rose, the Noldor returned to Middle-earth and met the Exiles, while the other Elves remained in Beleriand under Thingol. The age's stories turn on Fëanor and his sons, the Oath of Fëanor, Beren and Lúthien, Turin Turambar, and the hidden realms of Gondolin and Nargothrond. In its final war the Host of the Valar overtook Morgoth, the War of Wrath ended, and Beleriand was drowned beneath the sea. (*The Silmarillion*, "Of Beleriand and the First Age" and the narrative chapters it opens.)
 
-**The Second Age:** Morgoth is gone; his lieutenant Sauron rises. In the west, the island of Númenor grows mighty and drowns in pride. In Middle-earth, Elves and Sauron forge the Rings of Power — and Sauron makes the One Ring to rule them. The Last Alliance of Elves and Men defeats him, but Isildur keeps the Ring, and everything after follows from that choice.
+**Second Age - 3,500 years.** Númenor rose in the West, while Sauron, Morgoth's chief captain, became the dominant power in Middle-earth. The Great Storm destroyed Númenor; Elendil and his sons Anárion and Isildur escaped to Middle-earth. Elven-smiths forged the Rings of Power with Sauron's teaching, and he made the One Ring in Sammath Naur. When Sauron turned against his students, Gil-galad and Elendil formed the Last Alliance of Elves and Men. Sauron was overthrown, Isildur escaped with the One Ring, and the survivors of Númenor began their new age in Middle-earth. (*The Silmarillion*, "Of the Rings of Power" and "Of the Drowning of Anadûnê"; *The Lord of the Rings*, Appendix B.)
 
-**The Third Age:** three thousand quiet years while the Ring waits. Then a hobbit finds it, a wizard learns what it is, and the story you know begins: The Hobbit is the doorstep, The Lord of the Rings is the house.
+**Third Age - 3,021 years.** For most of the age the One Ring was lost or guarded, while Sauron rose again in Middle-earth and Elendil's folk built kingdoms in Arnor and Gondor. The Ring passed from Isildur's line to Déagol and then to Gollum; Bilbo Baggins found it and later gave it to Frodo Baggins. Gandalf recognized that the Ring had returned to Middle-earth, and the Fellowship set out to destroy it. The War of the Ring closed the age Tolkien had charted. (*The Hobbit*, Chapter 1; *The Fellowship of the Ring*, "The Shadow of the Past" and Book I; *The Lord of the Rings*, Appendix B.)
 
-Everything in this guide is tagged with where it appears — so you can read about anything here without jumping ahead of the books, mostly.`
+**A source trail.** The creation and the First Age come chiefly from *The Silmarillion*'s "Of the Beginning of Days," "Of the Sun and Moon," and "Of Beleriand and the First Age." The Rings, the Last Alliance, and the Drowning of Anadûnê come from "Of the Rings of Power" and "Of the Drowning of Anadûnê." The chronology and age-lengths are set out in *The Lord of the Rings*, Appendix B; the familiar opening belongs to *The Hobbit*, Chapter 1, and *The Fellowship of the Ring*, Book I.
+
+**Spoiler boundary:** this page gives the large shape of the Ages only; it does not describe individual fates.`,
   },
   {
     slug: "how-to-say-the-names",
