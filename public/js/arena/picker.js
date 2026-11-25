@@ -34,6 +34,8 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   if (state[side] && state[side].slug === c.slug) return;
   if (!quiet) clearResult();
   state[side] = c;
+  const searchStatus = document.getElementById(search-status-);
+  if (searchStatus) searchStatus.textContent = `${c.name} selected.`;
   renderCard(side, c);
   updateCenter();
   syncUrl();
