@@ -130,6 +130,13 @@ a[href] {
   touch-action: manipulation;
 }
 
+/* Pointer feedback belongs on controls that can act. ARIA-disabled buttons
+   remain visually and behaviourally inactive. */
+button:not(:disabled):not([aria-disabled="true"]),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
 /* Disabled controls stay legible and clearly signal that they cannot act. */
 button:disabled,
 input:disabled,
