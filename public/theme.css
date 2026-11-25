@@ -89,6 +89,12 @@ textarea {
 textarea {
   resize: vertical;
 }
+
+/* Responsive artwork must never force the manuscript wider than its page. */
+img {
+  max-width: 100%;
+  height: auto;
+}
 /* Native controls inherit the active ink, keeping their accents in the page palette. */
 input[type="checkbox"],
 input[type="radio"],
