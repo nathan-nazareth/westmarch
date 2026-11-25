@@ -23,11 +23,11 @@ export interface ChronicleDb {
 }
 
 /** Rows of fight history the database keeps. */
-export const FIGHT_CAP = 5000;
+export const FIGHT_CAP = 4096;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request). */
-export const FIGHT_SLACK = 1024;
+export const FIGHT_SLACK = 2048;
 
 /** Total duels ever judged — the highest id ever handed out. */
 export function fightTotal(db: ChronicleDb): number {
