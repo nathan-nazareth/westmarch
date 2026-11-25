@@ -181,7 +181,6 @@ export function wireSearchBoxes() {
   }
 
   for (const side of ["a", "b"]) {
-  for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
     const clearBtn = $(`clear-${side}`);
