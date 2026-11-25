@@ -19,8 +19,10 @@ export const pack: Pack = {
     "Fix one under-claimed books tag (s -> s,l) for a character the LOTR Appendices also attest.",
 
   // ── Gorgrond: in the Silmarillion AND the LOTR Appendices ──
-  "gorgrond": ["s,l",
-    "The dark land of the dragons, where Ancalagon the Black dwelt at the end of the First Age - he fell upon the towers of Thangorodrim and they were broken in his ruin.",
-    "Gorgrond was the realm of dragons in the First Age; Ancalagon the Black was its mightiest dragon, thrown down by Eärendil. The towers of Thangorodrim were broken in his ruin, and well-nigh all the dragons were destroyed."],
+  characters: {
+    "gorgrond": ["s,l",
+      "The dark land of the dragons, where Ancalagon the Black dwelt at the end of the First Age - he fell upon the towers of Thangorodrim and they were broken in his ruin.",
+      "Gorgrond was the realm of dragons in the First Age; Ancalagon the Black was its mightiest dragon, thrown down by Eärendil. The towers of Thangorodrim were broken in his ruin, and well-nigh all the dragons were destroyed."],
+  },
 };
 

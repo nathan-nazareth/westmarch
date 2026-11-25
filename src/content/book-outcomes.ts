@@ -70,11 +70,6 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames.",
     src: "s", kind: "winner",
   },
-  "fingon|glaurung": {
-    winner: "fingon",
-    how: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband.",
-    src: "s", kind: "override",
-  },
   "ecthelion|gothmog": {
     winner: "gothmog",
     how: "Ecthelion drove his spiked helm into the Balrog's breast and held it - and both drowned in the King's fountain.",
