@@ -43,9 +43,34 @@ const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
 
 export function createRouter(platform: Platform) {
   const db: Db = platform.db;
-  // Reuse one compiled statement on the duel hot path instead of preparing
-  // the same INSERT for every request.
-  const insertFight = db.prepare("INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES (?,?,?,?)");
+  // The duel hot path writes one chronicle row per bout. Left to itself
+  // SQLite runs every INSERT in its own transaction: a rollback journal, a
+  // page write and a commit for each single fight. The rows are queued in
+  // memory and written with one multi-row INSERT instead, so a batch of
+  // duels costs one journal write rather than one per duel - the chronicle's
+  // write amplification falls by the size of the batch.
+  // The queue is flushed before anything reads the table, so the history
+  // panel and the duel counter see exactly what they saw before.
+  const FIGHT_BATCH = 32;
+  const batchStatements = new Map<number, ReturnType<Db["prepare"]>>();
+  const batchStatement = (rows: number) => {
+    let statement = batchStatements.get(rows);
+    if (!statement) {
+      const placeholders = new Array(rows).fill("(?,?,?,?)").join(",");
+      statement = db.prepare(
+        `INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES ${placeholders}`,
+      );
+      batchStatements.set(rows, statement);
+    }
+    return statement;
+  };
+  const fightQueue: [number, number, number, number][] = [];
+  /** Write the queued duels to the chronicle in a single statement. */
+  const flushFights = () => {
+    if (!fightQueue.length) return;
+    const rows = fightQueue.splice(0, fightQueue.length);
+    batchStatement(rows.length).run(...rows.flat());
+  };
   const statements = new Map<string, ReturnType<Db["prepare"]>>();
   const q = (sql: string) => {
     let statement = statements.get(sql);
@@ -328,17 +353,21 @@ export function createRouter(platform: Platform) {
       const canon = canonNote(a.slug, b.slug);
 
       if (platform.writable) {
-        insertFight.run(
+        // The duel is queued rather than written immediately; the queue is
+        // flushed with the next read of the chronicle or when it fills up.
+        fightQueue.push(
           result.winner.slug === a.slug ? a.id : b.id,
           result.winner.slug === a.slug ? b.id : a.id,
           result.winner.power, result.loser.power,
         );
+        fightsSinceTrim++;
+        if (fightQueue.length >= FIGHT_BATCH) flushFights();
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
         // batches so the duel path stays cheap. MAX(id) still counts them all.
-        fightsSinceTrim++;
         if (fightsSinceTrim >= FIGHT_SLACK) {
           fightsSinceTrim = 0;
+          flushFights();
           trimFights(db);
         }
       }
