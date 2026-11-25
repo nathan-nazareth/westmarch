@@ -276,8 +276,9 @@ export function wireSearchBoxes() {
       } else if (e.key === "Escape") {
         const selected = state[side];
         closeDrop(side);
-        // Keep the search text; restore a chosen fighter's name if the box was edited.
-        if (selected) input.value = selected.name;
+        // Cancel the search: restore the chosen fighter, or leave an empty slot blank.
+        input.value = selected ? selected.name : "";
+        toggleClearBtn();
       }
     });
     input.addEventListener("blur", () => {
