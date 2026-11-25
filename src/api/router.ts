@@ -229,7 +229,7 @@ export function createRouter(platform: Platform) {
         const ext = "." + (file.split(".").pop() ?? "").toLowerCase();
         return {
           type: "portrait", status: 200, file, mime: IMG_MIME[ext] ?? "application/octet-stream",
-          headers: { "cache-control": "public, max-age=86400" },
+          headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800" },
         };
       }
       return {
