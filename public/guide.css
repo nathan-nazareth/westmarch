@@ -153,7 +153,10 @@ body {
   text-decoration: none; color: var(--ink); font-size: 1.02rem;
 }
 .toc-row:hover .toc-name { color: var(--rubric); }
-.toc-name { white-space: nowrap; }
+.toc-name {
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease);
+}
 .toc-row .leader { flex: 1; border-bottom: 2px dotted var(--paper-edge); transform: translateY(-4px); }
 .toc-row .toc-sub { color: var(--ink-faint); font-size: .82rem; font-style: italic; text-align: right; }
 .home-try { margin-top: 34px; }
