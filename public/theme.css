@@ -225,3 +225,11 @@ select:not(:disabled),
 summary {
   cursor: pointer;
 }
+
+/* Keep heading lines balanced without changing their type scale or rhythm. */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
