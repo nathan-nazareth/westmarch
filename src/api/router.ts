@@ -242,8 +242,10 @@ export function createRouter(platform: Platform) {
       const body = req.body as { a?: string; b?: string } | null;
       if (!body?.a || !body?.b) return json({ error: "Provide two fighters." }, 400);
       if (body.a === body.b) return json({ error: "A warrior cannot duel himself." }, 400);
-      const a = q("SELECT * FROM characters WHERE slug = ?").get(body.a);
-      const b = q("SELECT * FROM characters WHERE slug = ?").get(body.b);
+      const a = q(`SELECT id, slug, name, strength, mental, weapon, agility, experience, age, max_age, vigor
+                   FROM characters WHERE slug = ?`).get(body.a);
+      const b = q(`SELECT id, slug, name, strength, mental, weapon, agility, experience, age, max_age, vigor
+                   FROM characters WHERE slug = ?`).get(body.b);
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
 
       const toStats = (c: any) => ({
