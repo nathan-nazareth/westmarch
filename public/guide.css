@@ -347,6 +347,13 @@ body {
 .article .body { font-size: 1.08rem; line-height: 1.8; max-width: var(--measure); }
 .article .body p { margin: 0 0 1.15em; }
 .article .body strong { color: var(--rubric); }
+/* An article paragraph usually opens with a bold lead-in — "**The weapontake.**"
+   — so set that lead as a small-caps head in the rubric ink: the eye finds the
+   subject of the paragraph before the sentence unfolds. */
+.article .body p > strong:first-child {
+  font-variant: small-caps;
+  letter-spacing: .04em;
+}
 .place-page h1 { margin: 4px 0 4px; font-size: 1.9rem; }
 .place-page .meta { color: var(--ink-soft); font-style: italic; margin: 0 0 14px; }
 
