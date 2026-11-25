@@ -86,6 +86,7 @@ export function createRouter(platform: Platform) {
   let fightCharacterCache: {
     version: number;
     bySlug: Map<string, any | null>;
+    results: Map<string, ReturnType<typeof resolveFight>>;
   } | null = null;
 
   function fightCharacters(aSlug: string, bSlug: string): [any | null, any | null] {
@@ -100,7 +101,7 @@ export function createRouter(platform: Platform) {
 
     let cache = fightCharacterCache;
     if (!cache || cache.version !== version) {
-      cache = { version, bySlug: new Map() };
+      cache = { version, bySlug: new Map(), results: new Map() };
       fightCharacterCache = cache;
     }
 
@@ -297,7 +298,12 @@ export function createRouter(platform: Platform) {
       const [a, b] = fightCharacters(body.a, body.b);
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
 
-      const result = resolveFight(a, b);
+      const pairKey = a.slug < b.slug ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
+      let result = fightCharacterCache?.results.get(pairKey);
+      if (!result) {
+        result = resolveFight(a, b);
+        fightCharacterCache?.results.set(pairKey, result);
+      }
       const canon = canonNote(a.slug, b.slug);
 
       if (platform.writable) {
