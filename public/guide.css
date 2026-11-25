@@ -88,8 +88,9 @@ body {
   width: 100%; padding: 9px 14px; font: inherit; font-size: .98rem;
   color: var(--ink); background: rgba(255,252,242,.65);
   border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); outline: none;
+  transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
-.guide-search input:focus { border-color: var(--rubric-soft); background: #fffcf2; }
+.guide-search input:focus { border-color: var(--rubric-soft); background: #fffcf2; box-shadow: 0 0 0 3px var(--rubric-wash); }
 .guide-search input:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
   outline-offset: 2px;
