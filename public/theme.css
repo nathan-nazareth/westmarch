@@ -132,7 +132,7 @@ textarea:disabled {
    belongs to the book, not to either room. */
 :focus-visible {
   outline: var(--focus-width) solid currentColor;
-  outline-offset: 2px;
+  outline-offset: var(--space-1);
 }
 
 @media (forced-colors: active) {
