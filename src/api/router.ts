@@ -30,6 +30,10 @@ import type { Vigor } from "../domain/species.js";
 
 const GUIDE_CACHE = "public, max-age=120, s-maxage=600, stale-while-revalidate=86400";
 
+// Fight explanations are comparatively large. Keep the duel-result cache
+// bounded so a long-running server cannot retain every pair it has ever seen.
+const FIGHT_CACHE_LIMIT = 512;
+
 // Guide pages for fighters that were later split into two forms. The old
 // links are still in the wild, so they resolve to the nearer of the two.
 const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
@@ -312,7 +316,14 @@ export function createRouter(platform: Platform) {
       let result = fightCharacterCache?.results.get(pairKey);
       if (!result) {
         result = resolveFight(a, b);
-        fightCharacterCache?.results.set(pairKey, result);
+        const cache = fightCharacterCache;
+        if (cache) {
+          cache.results.set(pairKey, result);
+          if (cache.results.size > FIGHT_CACHE_LIMIT) {
+            const oldest = cache.results.keys().next();
+            if (!oldest.done) cache.results.delete(oldest.value);
+          }
+        }
       }
       const canon = canonNote(a.slug, b.slug);
 
