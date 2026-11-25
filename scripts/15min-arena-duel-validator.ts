@@ -58,6 +58,8 @@ function toFighter(r: Row): FighterInput {
 
 function toStats(f: FighterInput) {
   return {
+    slug: f.slug,
+    name: f.name,
     strength: f.STR,
     mental: f.MENT,
     weapon: f.WEAPON,
