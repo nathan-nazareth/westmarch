@@ -92,11 +92,7 @@ let token = 0;
 let highlight = -1;
 const opts = () => [...drop.querySelectorAll(".opt")];
 function paintHighlight() {
-  opts().forEach((el, i) => {
-    const active = i === highlight;
-    el.classList.toggle("active", active);
-    if (active) el.scrollIntoView({ block: "nearest" });
-  });
+  opts().forEach((el, i) => el.classList.toggle("active", i === highlight));
 }
 function pickOpt(el) {
   if (!el) return;
@@ -173,8 +169,9 @@ input.addEventListener("keydown", (e) => {
     e.preventDefault();
     pickOpt(list[highlight] || list[0]);
   } else if (e.key === "Escape") {
-    e.preventDefault();
+    input.value = "";
     closeDrop();
+    input.blur();
   }
 });
 input.addEventListener("blur", () => setTimeout(() => closeDrop(), 80));

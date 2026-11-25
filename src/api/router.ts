@@ -39,15 +39,7 @@ const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
 
 export function createRouter(platform: Platform) {
   const db: Db = platform.db;
-  const statements = new Map<string, ReturnType<Db["prepare"]>>();
-  const q = (sql: string) => {
-    let statement = statements.get(sql);
-    if (!statement) {
-      statement = db.prepare(sql);
-      statements.set(sql, statement);
-    }
-    return statement;
-  };
+  const q = (sql: string) => db.prepare(sql);
 
   const json = (data: unknown, status = 200, headers?: Record<string, string>): ApiResult =>
     ({ type: "json", status, data, headers });

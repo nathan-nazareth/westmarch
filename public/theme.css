@@ -78,19 +78,6 @@ textarea {
   font: inherit;
 }
 
-/* Form fields never force their surrounding layout wider than the page. */
-input,
-select,
-textarea {
-  max-width: 100%;
-}
-/* Native controls inherit the active ink, keeping their accents in the page palette. */
-input[type="checkbox"],
-input[type="radio"],
-input[type="range"] {
-  accent-color: currentColor;
-}
-
 button,
 [role="button"],
 a,
