@@ -24,25 +24,40 @@ export const WEIGHTS = {
   agility: 0.16,
 };
 
-/** Effect of age on combat power, 0..1 — see species.ts for the lore. */
+// Fighters have a fixed age profile, so repeated duels otherwise recompute
+// the same square roots and powers. Keep this cache deliberately small: the
+// live roster is tiny, while an unbounded map would retain needless data.
+const AGE_EFFECT_CACHE = new Map<string, number>();
+const AGE_EFFECT_CACHE_LIMIT = 256;
+
+/** Effect of age on combat power, 0..1 - see species.ts for the lore. */
 export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
+  const key = `${vigor}\0${age}\0${maxAge}`;
+  const cached = AGE_EFFECT_CACHE.get(key);
+  if (cached !== undefined) return cached;
+
   // Immortal: power grows with age, never declines.
   // Allow frac > 1 when age > maxAge so older immortals are more powerful.
   const frac = vigor === "I" ? age / maxAge : Math.max(0, Math.min(1, age / maxAge));
+  let effect: number;
   if (vigor === "I") {
-    // Immortal: power grows with age, never declines.
-    return 0.55 + 0.45 * Math.sqrt(frac);
-  }
-  if (vigor === "T") {
+    effect = 0.55 + 0.45 * Math.sqrt(frac);
+  } else if (vigor === "T") {
     // Tough-bred: long plateau, barely fades (dwarves die fighting).
-    if (frac < 0.55) return 0.7 + 0.3 * (frac / 0.55);
-    return 1 - 0.15 * Math.pow((frac - 0.55) / 0.45, 1.5);
+    effect = frac < 0.55
+      ? 0.7 + 0.3 * (frac / 0.55)
+      : 1 - 0.15 * Math.pow((frac - 0.55) / 0.45, 1.5);
+  } else {
+    // Mortal: peak near 30% of life, then decline.
+    effect = frac < 0.3
+      ? 0.5 + 0.5 * (frac / 0.3)
+      : 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3);
   }
-  // Mortal: peak near 30% of life, then decline.
-  if (frac < 0.3) return 0.5 + 0.5 * (frac / 0.3);
-  return 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3);
-}
 
+  if (AGE_EFFECT_CACHE.size >= AGE_EFFECT_CACHE_LIMIT) AGE_EFFECT_CACHE.clear();
+  AGE_EFFECT_CACHE.set(key, effect);
+  return effect;
+}
 export function rawScore(s: Stats): number {
   return (
     s.strength * WEIGHTS.strength +
