@@ -123,35 +123,40 @@ export function explainFight(
 ): string {
   let bestKey: StatKey = STAT_KEYS[0];
   let worstKey: StatKey = STAT_KEYS[0];
+  let bestWv = 0;
+  let bestLv = 0;
+  let worstWv = 0;
+  let worstLv = 0;
   let bestDiff = Number.NEGATIVE_INFINITY;
   let worstDiff = Number.POSITIVE_INFINITY;
   let led = 0;
   let trailed = 0;
 
   // Scan the five stats in place: no per-duel key list, edge objects, sort, or filters.
+  // Retain the selected values here to avoid four dynamic property lookups later.
   for (const key of STAT_KEYS) {
-    const diff = winner[key] - loser[key];
+    const winnerValue = winner[key];
+    const loserValue = loser[key];
+    const diff = winnerValue - loserValue;
     if (diff > bestDiff) {
       bestDiff = diff;
       bestKey = key;
+      bestWv = winnerValue;
+      bestLv = loserValue;
     }
     // Keep the last equally-small stat to preserve the former sort tie order.
     if (diff <= worstDiff) {
       worstDiff = diff;
       worstKey = key;
+      worstWv = winnerValue;
+      worstLv = loserValue;
     }
     if (diff > 0) led++;
     else if (diff < 0) trailed++;
   }
 
-  // Keep the selected values as locals instead of allocating two temporary
-  // objects for every duel.
   const bestLabel = STAT_LABELS[bestKey];
-  const bestWv = winner[bestKey];
-  const bestLv = loser[bestKey];
   const worstLabel = STAT_LABELS[worstKey];
-  const worstWv = winner[worstKey];
-  const worstLv = loser[worstKey];
 
   const wEff = winnerEffect ?? ageEffect(winner.age, winner.maxAge, winner.vigor);
   const lEff = loserEffect ?? ageEffect(loser.age, loser.maxAge, loser.vigor);
