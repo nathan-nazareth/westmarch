@@ -263,9 +263,8 @@ export function wireSearchBoxes() {
       } else if (e.key === "Escape") {
         const selected = state[side];
         closeDrop(side);
-        // Preserve a chosen fighter; restore its name if the box was edited.
+        // Keep the search text; restore a chosen fighter's name if the box was edited.
         if (selected) input.value = selected.name;
-        else if (input.value) { input.value = ""; clearSide(side); }
       }
     });
     input.addEventListener("blur", () => {
