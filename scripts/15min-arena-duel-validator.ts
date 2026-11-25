@@ -18,30 +18,6 @@ import { canonNote } from "../src/content/canon-duels.js";
 import { bookOutcome } from "../src/content/book-outcomes.js";
 import type { Vigor } from "../src/domain/species.js";
 
-// Stat weights per the prompt spec (sum = 1.0)
-const WEIGHTS = {
-  STR: 0.30,
-  MENT: 0.20,
-  WEAPON: 0.25,
-  AGI: 0.15,
-  EXP: 0.10,
-};
-
-// Age effect formula per the prompt spec
-function computeAgeEffect(age: number, maxAge: number, vigour: Vigor): number {
-  const frac = age / maxAge;
-  if (vigour === "I") {
-    // Immortal: 1.0
-    return 1.0;
-  }
-  if (vigour === "T") {
-    // Tough: max(0.5, 1 - (age/maxAge)×0.5)
-    return Math.max(0.5, 1 - frac * 0.5);
-  }
-  // Mortal: max(0.2, 1 - (age/maxAge)×0.8)
-  return Math.max(0.2, 1 - frac * 0.8);
-}
-
 interface FighterInput {
   name: string;
   slug: string;
@@ -80,60 +56,35 @@ function toFighter(r: Row): FighterInput {
   };
 }
 
-function computeCombat(a: FighterInput, b: FighterInput): CombatResult {
-  // Raw Power: STR×0.30 + MENT×0.20 + WEAPON×0.25 + AGI×0.15 + EXP×0.10
-  const rawA = a.STR * WEIGHTS.STR + a.MENT * WEIGHTS.MENT + a.WEAPON * WEIGHTS.WEAPON + a.AGI * WEIGHTS.AGI + a.EXP * WEIGHTS.EXP;
-  const rawB = b.STR * WEIGHTS.STR + b.MENT * WEIGHTS.MENT + b.WEAPON * WEIGHTS.WEAPON + b.AGI * WEIGHTS.AGI + b.EXP * WEIGHTS.EXP;
-  
-  // Age Effect (vigourCurve):
-  // - immortal: 1.0
-  // - tough: max(0.5, 1 - (age/maxAge)×0.5)
-  // - mortal: max(0.2, 1 - (age/maxAge)×0.8)
-  const ageEffA = computeAgeEffect(a.age, a.maxAge, a.vigour);
-  const ageEffB = computeAgeEffect(b.age, b.maxAge, b.vigour);
-  
-  // Effective Power (⚡): rawPower × ageEffect
-  const effPowerA = rawA * ageEffA;
-  const effPowerB = rawB * ageEffB;
-  
-  const powerA = Math.round(effPowerA * 10) / 10;
-  const powerB = Math.round(effPowerB * 10) / 10;
-  
-  // Winner: Higher ⚡
-  let winner: FighterInput;
-  let winnerSlug: string;
-  if (effPowerA > effPowerB) {
-    winner = a;
-    winnerSlug = a.slug;
-  } else if (effPowerB > effPowerA) {
-    winner = b;
-    winnerSlug = b.slug;
-  } else {
-    // Tiebreaker: alphabetical
-    if (a.slug < b.slug) {
-      winner = a;
-      winnerSlug = a.slug;
-    } else {
-      winner = b;
-      winnerSlug = b.slug;
-    }
-  }
-  
-  // Explanation: names winner + quotes both ⚡
-  const explanation = `${winner.name} wins with ⚡${powerA} to ⚡${powerB}.`;
-  
+function toStats(f: FighterInput) {
   return {
-    rawPowerA: rawA,
-    rawPowerB: rawB,
-    ageEffectA: ageEffA,
-    ageEffectB: ageEffB,
-    effectivePowerA: powerA,
-    effectivePowerB: powerB,
-    winner: winnerSlug,
-    explanation,
+    strength: f.STR,
+    mental: f.MENT,
+    weapon: f.WEAPON,
+    agility: f.AGI,
+    experience: f.EXP,
+    age: f.age,
+    maxAge: f.maxAge,
+    vigor: f.vigour,
   };
 }
 
+function computeCombat(first: FighterInput, second: FighterInput): CombatResult {
+  const firstStats = toStats(first);
+  const secondStats = toStats(second);
+  const result = resolveFight(firstStats, secondStats);
+
+  return {
+    rawPowerA: rawScore(firstStats),
+    rawPowerB: rawScore(secondStats),
+    ageEffectA: ageEffect(first.age, first.maxAge, first.vigour),
+    ageEffectB: ageEffect(second.age, second.maxAge, second.vigour),
+    effectivePowerA: powerScore(firstStats),
+    effectivePowerB: powerScore(secondStats),
+    winner: result.winner.slug,
+    explanation: result.why,
+  };
+}
 // Check lore consistency according to hard rules
 function checkLoreConsistency(a: FighterInput, b: FighterInput, aWins: boolean, aPower: number, bPower: number): { plausible: boolean; reasoning: string; concerns: string[] } {
   const concerns: string[] = [];
