@@ -168,7 +168,7 @@ export function resolveFight(a: Stats & { slug: string; name: string },
   // the verdict altogether.
   let cmp = tb - ta;                       // higher power wins
   if (cmp === 0) cmp = pb - pa;            // rounded power (equal above)
-  if (cmp === 0) cmp = rawScore(b) - rawScore(a);  // tiebreak: raw talent
+  if (cmp === 0) cmp = bRaw - aRaw;  // tiebreak: raw talent
   if (cmp === 0) cmp = b.strength - a.strength;    // tiebreak: muscle
   let aWins: boolean;
   if (cmp === 0) aWins = a.name < b.name;          // final: alphabetical
