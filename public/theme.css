@@ -120,7 +120,8 @@ summary {
 
 button:not(:disabled),
 [role="button"],
-summary {
+summary,
+a[href] {
   touch-action: manipulation;
 }
 
