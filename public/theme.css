@@ -93,6 +93,12 @@ textarea {
   resize: vertical;
 }
 
+/* Placeholder text uses the surrounding ink, softened without losing its role as an example rather than a value. */
+::placeholder {
+  color: color-mix(in srgb, currentColor 55%, transparent);
+  opacity: 1;
+}
+
 /* Responsive artwork must never force the manuscript wider than its page. */
 img {
   max-width: 100%;
