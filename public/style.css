@@ -658,3 +658,16 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
   outline: 2px solid var(--gold-bright); 
   outline-offset: 2px; 
 }
+
+/* Visually hidden picker announcements for assistive technology. */
+.search-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

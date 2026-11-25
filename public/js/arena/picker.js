@@ -118,6 +118,8 @@ export function closeDrop(side) {
   drop.innerHTML = "";
   opts[side] = [];
   activeIdx[side] = -1;
+  const status = document.getElementById(`search-status-${side}`);
+  if (status) status.textContent = "";
   $(`input-${side}`).removeAttribute("aria-activedescendant");
   $(`input-${side}`).setAttribute("aria-expanded", "false");
 }
@@ -127,6 +129,14 @@ function renderOptions(side, list, opponent) {
   opts[side] = list;
   activeIdx[side] = list.length ? 0 : -1;
   drop.innerHTML = "";
+  const status = document.getElementById(`search-status-${side}`);
+  if (status) {
+    status.textContent = list.length
+      ? `${list.length} ${list.length === 1 ? "warrior" : "warriors"} found.`
+      : opponent
+        ? `${opponent.name} is already in this duel. Choose another warrior.`
+        : "No warriors found.";
+  }
   if (!list.length) {
     const none = document.createElement("div");
     none.className = "opt none";
@@ -203,6 +213,17 @@ export function wireSearchBoxes() {
     const input = $(`input-${side}`);
     const drop = $(`drop-${side}`);
     const clearBtn = $(`clear-${side}`);
+
+    // Keep search-result feedback available to screen-reader users without
+    // adding visual clutter to the picker.
+    const searchStatus = document.createElement("div");
+    searchStatus.className = "search-status";
+    searchStatus.id = `search-status-${side}`;
+    searchStatus.setAttribute("role", "status");
+    searchStatus.setAttribute("aria-live", "polite");
+    searchStatus.setAttribute("aria-atomic", "true");
+    input.setAttribute("aria-describedby", searchStatus.id);
+    input.closest(".searchbox").appendChild(searchStatus);
 
     // Handle pointer and touch activation through one delegated listener.
     drop.addEventListener("click", (e) => {
