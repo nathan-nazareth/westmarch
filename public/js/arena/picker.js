@@ -39,6 +39,18 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   syncUrl();
 }
 
+/* After a warrior is chosen, put the hands where the work continues: the
+   other slot, if it is still empty. Keyboard users keep the caret where they
+   left it; only the mouse-pick hands over the baton. */
+function advanceFocus(side) {
+  const other = side === "a" ? "b" : "a";
+  if (state[other]) return;
+  const otherInput = $(`input-${other}`);
+  if (!otherInput) return;
+  otherInput.focus();
+  otherInput.select();
+}
+
 export function renderCard(side, c) {
   const card = $(`card-${side}`);
   card.hidden = false;
@@ -130,7 +142,7 @@ function renderOptions(side, list, opponent) {
     div.setAttribute("tabindex", "-1");
     div.setAttribute("aria-selected", i === 0 ? "true" : "false");
     div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${isEldest(c) ? UNKNOWN : c.power}</span>`;
-    div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); });
+    div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); if (state[side] && state[side].slug === c.slug) advanceFocus(side); });
     div.addEventListener("mouseenter", () => setActive(side, i));
     div.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
