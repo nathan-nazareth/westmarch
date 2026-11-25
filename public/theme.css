@@ -171,6 +171,7 @@ h3,
 h4 {
   text-wrap: balance;
   line-height: 1.18;
+  scroll-margin-top: var(--space-6);
 }
 
 /* Keep prose lines even without forcing rigid columns. */
