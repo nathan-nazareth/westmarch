@@ -15,7 +15,7 @@
 */
 import { $, hooks, state, store } from "./core.js";
 import { clearResult, copyPermalink, resolveMatchup } from "./fight.js";
-import { pick, wireSearchBoxes } from "./picker.js";
+import { closeDrop, pick, wireSearchBoxes } from "./picker.js";
 import { boot } from "./roster.js";
 import { updateCenter } from "./tape.js";
 
