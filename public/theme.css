@@ -91,6 +91,15 @@ summary {
   touch-action: manipulation;
 }
 
+/* Disabled controls stay legible and clearly signal that they cannot act. */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
 /* ── Keyboard focus must always be visible ──
    The pages style their own controls, but the ring that says "you are here"
    belongs to the book, not to either room. */
