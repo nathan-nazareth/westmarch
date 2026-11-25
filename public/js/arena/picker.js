@@ -255,7 +255,11 @@ export function wireSearchBoxes() {
       else if (e.key === "End" && list.length) { e.preventDefault(); setActive(side, list.length - 1); }
       else if (e.key === "Enter") {
         e.preventDefault();
-        if (list.length) pick(side, list[Math.max(activeIdx[side], 0)], { setInput: true });
+        if (list.length) {
+          const choice = list[Math.max(activeIdx[side], 0)];
+          pick(side, choice, { setInput: true });
+          if (state[side] && state[side].slug === choice.slug) advanceFocus(side);
+        }
       } else if (e.key === "Escape") {
         const selected = state[side];
         closeDrop(side);
