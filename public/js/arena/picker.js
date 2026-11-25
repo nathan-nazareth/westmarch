@@ -44,11 +44,15 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
    left it; only the mouse-pick hands over the baton. */
 function advanceFocus(side) {
   const other = side === "a" ? "b" : "a";
-  if (state[other]) return;
-  const otherInput = $(`input-${other}`);
-  if (!otherInput) return;
-  otherInput.focus();
-  otherInput.select();
+  if (!state[other]) {
+    const otherInput = $(`input-${other}`);
+    if (!otherInput) return;
+    otherInput.focus();
+    otherInput.select();
+    return;
+  }
+  // Both sides are ready: put the user at the action that resolves the duel.
+  $("fight-btn").focus();
 }
 
 export function renderCard(side, c) {
