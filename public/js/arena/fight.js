@@ -11,6 +11,7 @@ export async function resolveMatchup() {
   const btn = $("fight-btn");
   btn.textContent = "Resolving…";
   btn.classList.add("is-resolving");
+  btn.setAttribute("aria-busy", "true");
 
   try {
     const [result] = await Promise.all([
@@ -34,6 +35,7 @@ export async function resolveMatchup() {
     state.resolving = false;
     btn.textContent = "Resolve the duel";
     btn.classList.remove("is-resolving");
+    btn.setAttribute("aria-busy", "false");
     updateFightButton();
   }
 }
