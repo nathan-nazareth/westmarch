@@ -135,6 +135,10 @@ textarea:disabled {
   outline-offset: 2px;
 }
 
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}
+
 /* Skip links stay off the page until a keyboard reader asks for them. */
 .skip-link {
   position: fixed;
