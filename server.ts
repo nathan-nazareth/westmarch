@@ -55,6 +55,12 @@ const CSP = [
   "manifest-src 'self'",
 ].join("; ");
 
+// Frontend modules and styles are stable URL-addressable assets, but the
+// deployment does not fingerprint them. A short shared/browser cache avoids
+// refetching them on every navigation, while stale-while-revalidate keeps a
+// fresh copy ready without blocking the request on the origin.
+const STATIC_ASSET_CACHE = "public, max-age=300, stale-while-revalidate=86400";
+
 const SECURITY_HEADERS: Record<string, string> = {
   "content-security-policy": CSP,
   "x-content-type-options": "nosniff",
@@ -130,7 +136,11 @@ Bun.serve({
       if (path === "/nightshift" || path === "/nightshift/") return secure(new Response(Bun.file(join(PUBLIC, "nightshift.html"))));
 
       const file = join(PUBLIC, path);
-      if (file.startsWith(PUBLIC) && existsSync(file)) return secure(new Response(Bun.file(file)));
+      if (file.startsWith(PUBLIC) && existsSync(file)) {
+        return secure(new Response(Bun.file(file), {
+          headers: { "cache-control": STATIC_ASSET_CACHE },
+        }));
+      }
 
       return new Response("Not found", { status: 404 });
     } catch (err) {
