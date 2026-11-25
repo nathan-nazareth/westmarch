@@ -155,4 +155,5 @@ p {
 a {
   text-underline-offset: .15em;
   text-decoration-thickness: from-font;
+  text-decoration-skip-ink: auto;
 }
