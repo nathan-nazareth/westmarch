@@ -1,35 +1,37 @@
 // The Free Fair of the Shire
 //
 // Books-only. Everything below is drawn from the Prologue, "Of the Ordering of
-// the Shire" (The Fellowship of the Ring, I.1), and the passage in The Return
-// of the King, "The Grey Havens", where Sam resigns the office of Deputy
-// Mayor. The books do not describe the Fair's doings beyond the election, so
-// the page says so rather than filling the gap.
+// the Shire" (The Fellowship of the Ring, I.1), and the passages in The Return
+// of the King, "The Scouring of the Shire" and "The Grey Havens", together with
+// Appendix B, "The Tale of Years". The books do not describe the Fair's
+// doings beyond the election, so the page says so rather than filling the gap.
 
 const article: { slug: string; title: string; kicker?: string; body: string } = {
   slug: "free-fair",
   title: "The Free Fair of the Shire",
   kicker: "the one office the Shire ever chose",
   body: `
-The **Free Fair** was held on the **White Downs** at the **Lithe**, that is, at Midsummer. It was the occasion on which the Shire chose its one elected officer, the **Mayor of Michel Delving**, or of the Shire. The books say the Mayor was "elected every seven years at the Free Fair on the White Downs at the Lithe, that is at Midsummer".
+The **Free Fair** was held on the **White Downs** at the **Lithe**, that is, at Midsummer. It was the occasion on which the Shire chose its one elected officer, the **Mayor of Michel Delving**, or of the Shire. The Prologue states that the Mayor was "elected every seven years at the Free Fair on the White Downs at the Lithe, that is at Midsummer" (*The Fellowship of the Ring*, "Of the Ordering of the Shire").
 
 **The Shire's only real official**
 The Prologue is plain about how little government the Shire had: "The Shire at this time had hardly any 'government'. Families for the most part managed their own affairs." What office there was came to the Mayor. "The only real official in the Shire at this date was the Mayor of Michel Delving (or of the Shire)", and the offices of **Postmaster** and **First Shirriff** were attached to the mayoralty, so that he "managed both the Messenger Service and the Watch. These were the only Shire-services, and the Messengers were the most numerous, and much the busier of the two."
 
-The Mayor's own work was mostly to preside: "As mayor almost his only duty was to preside at banquets, given on the Shire-holidays, which occurred at frequent intervals."
+The Mayoralty therefore covered both ceremony and local government. Its titular head was the Mayor, but he also supervised the Watch and the Messengers. The latter were no mere ornament: the Prologue observes that even Hobbits who could not write employed them to keep in touch with friends and relatives farther away than an afternoon's walk.
+
+The Mayor's own visible work was mostly to preside: "As mayor almost his only duty was to preside at banquets, given on the Shire-holidays, which occurred at frequent intervals." The contrast is deliberate: a plentiful calendar of festivals and very little compulsory government.
 
 **The Thain, and what was not an election**
-Beside the Mayor stood the **Thain**, whose office had passed to the Took family some centuries before and "had ceased to be more than a nominal dignity" — the master of the Shire-moot, and captain of the Shire-muster and the Hobbitry-in-arms, though "as muster and moot were only held in times of emergency, which no longer occurred". The head of the Took family was styled The Took, with a number added if required, "such as Isengrim the Second, for instance."
+Beside the Mayor stood the **Thain**, whose office had passed to the Took family some centuries before and "had ceased to be more than a nominal dignity". The Thain was the master of the Shire-moot and captain of the Shire-muster and the Hobbitry-in-arms, though "as muster and moot were only held in times of emergency, which no longer occurred". The head of the Took family was styled The Took, with a number added if required, "such as Isengrim the Second, for instance." Unlike the Mayor, the Thain was not chosen at the Free Fair.
 
 **What the books do not say**
-They do not describe how the vote was taken, who stood for it, or what else was done on the Downs. They do not describe the Fair as a market, and they give no list of what was sold there. Nor do they describe fireworks, booths, or a second fair at Bywater. The name appears twice in the whole of the books — the Index of *The Lord of the Rings* gives it only two page references, 10 and 1025: the Prologue, and the closing pages of *The Return of the King*.
+They do not describe how the vote was taken, who stood for it, or what else was done on the Downs. They do not describe the Fair as a market, and they give no list of what was sold there. Nor do they describe fireworks, booths, or a second fair at Bywater. In short, the name is attested as the Shire's electoral occasion, not as a catalogue of its entertainments.
 
 **The Fair in the Fourth Age**
-After the Scouring of the Shire the Fair went on, as elections do. Frodo agreed to act as Deputy Mayor until old Will Whitfoot was fit to be Mayor again, and the one thing the Deputy did "as Deputy Mayor was to reduce the Shirriffs to their proper functions and numbers". Later, in *The Return of the King*, the Red Book records that Sam "resigned the office of Deputy Mayor at the Free Fair that mid-summer, and dear old Will Whitfoot had another seven years of presiding at Banquets."
+After the Scouring of the Shire the Fair went on, as elections do. **Frodo Baggins** agreed to act as Deputy Mayor until old Will Whitfoot was fit to be Mayor again. The one thing the Deputy did "as Deputy Mayor was to reduce the Shirriffs to their proper functions and numbers" (*The Return of the King*, "The Scouring of the Shire"). The Grey Havens later records that Frodo "resigned the office of Deputy Mayor at the Free Fair that Midsummer, and dear old Will Whitfoot had another seven years of presiding at Banquets."
 
-Sam himself was Mayor of Michel Delving several times over — the annals of the Fourth Age count his mayoralties — and he was still tending his garden and reading out of the Red Book years after the Ring was gone.
+The annals are still more concise. Appendix B, "The Tale of Years", records that Will Whitfoot resigned and "Samwise is elected Mayor of the Shire". Thus **Samwise Gamgee** did hold the office that the Free Fair conferred, although the books give neither a procedure for the election nor a length for his term. The later Shire history also connects the office with **Peregrin Took**, of the family that held the Thainship, but assigns no part in the Fair to him.
 
-*Sources: The Fellowship of the Ring, Prologue ("Of the Ordering of the Shire"); The Return of the King, "The Scouring of the Shire" and "The Grey Havens", and Appendix B (The Tale of Years).*
+*Sources: The Fellowship of the Ring, Prologue ("Of the Ordering of the Shire"); The Return of the King, "The Scouring of the Shire" and "The Grey Havens", and Appendix B ("The Tale of Years").*
 `,
 };
 
