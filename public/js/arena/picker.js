@@ -145,8 +145,8 @@ function renderOptions(side, list, opponent) {
     div.setAttribute("role", "option");
     div.setAttribute("tabindex", "-1");
     div.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    div.dataset.slug = c.slug;
     div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${isEldest(c) ? UNKNOWN : c.power}</span>`;
-    div.addEventListener("mousedown", (e) => { e.preventDefault(); pick(side, c, { setInput: true }); if (state[side] && state[side].slug === c.slug) advanceFocus(side); });
     div.addEventListener("mouseenter", () => setActive(side, i));
     div.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
@@ -204,6 +204,15 @@ export function wireSearchBoxes() {
     const drop = $(`drop-${side}`);
     const clearBtn = $(`clear-${side}`);
 
+    // Handle pointer and touch activation through one delegated listener.
+    drop.addEventListener("click", (e) => {
+      const option = e.target instanceof Element ? e.target.closest(".opt") : null;
+      if (!option || !option.dataset.slug) return;
+      const choice = opts[side].find((c) => c.slug === option.dataset.slug);
+      if (!choice) return;
+      pick(side, choice, { setInput: true });
+      if (state[side] && state[side].slug === choice.slug) advanceFocus(side);
+    });
     // Expose the search field and result list as one combobox to assistive tech.
     input.setAttribute("role", "combobox");
     input.setAttribute("aria-autocomplete", "list");
