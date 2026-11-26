@@ -354,10 +354,15 @@ export function createRouter(platform: Platform) {
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
 
       const pairKey = a.slug < b.slug ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
-      let result = fightCharacterCache?.results.get(pairKey);
-      if (!result) {
+      const cache = fightCharacterCache;
+      let result = cache?.results.get(pairKey);
+      if (result) {
+        // Refresh insertion order on a hit so the bounded cache evicts the
+        // least-recently-used pair instead of a popular older duel.
+        cache?.results.delete(pairKey);
+        cache?.results.set(pairKey, result);
+      } else {
         result = resolveFight(a, b);
-        const cache = fightCharacterCache;
         if (cache) {
           cache.results.set(pairKey, result);
           if (cache.results.size > FIGHT_CACHE_LIMIT) {
