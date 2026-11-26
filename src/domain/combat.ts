@@ -97,7 +97,7 @@ export function rawScore(s: Stats): number {
 
 /** Effective power 0–100 (age-adjusted). */
 export function powerScore(s: Stats): number {
-  return Math.round(rawScore(s) * ageEffect(s.age, s.maxAge, s.vigor) * 10) / 10;
+  return combatProfile(s).power;
 }
 
 export interface FightSide {
