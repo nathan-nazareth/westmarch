@@ -290,7 +290,22 @@ export function wireSearchBoxes() {
       const list = opts[side];
       if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
-        if (state.a && state.b) $("fight-btn").click();
+        if (state.a && state.b) {
+          $("fight-btn").click();
+        } else {
+          const missingSide = state.a ? "b" : "a";
+          const missingInput = $(`input-${missingSide}`);
+          if (missingInput) {
+            missingInput.focus();
+            missingInput.select();
+          }
+          const missingStatus = document.getElementById(`search-status-${missingSide}`);
+          if (missingStatus) {
+            missingStatus.textContent = state.a || state.b
+              ? "Choose the other warrior before starting the duel."
+              : "Choose a warrior before starting the duel.";
+          }
+        }
         return;
       }
       if (e.key === "ArrowDown" && list.length) { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
