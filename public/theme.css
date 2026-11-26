@@ -304,5 +304,5 @@ summary {
 }
 /* Disclosure markers stay in the surrounding ink rather than the browser default. */
 summary::marker {
-  color: currentColor;
+  color: color-mix(in srgb, currentColor 75%, transparent);
 }
