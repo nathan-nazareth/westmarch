@@ -24,9 +24,35 @@ function redirectArenaParams() {
 
 /** Go to a path inside the book, without a page load. */
 function navigate(href) {
+  const main = document.getElementById("content");
+  const before = main ? main.querySelector("h1") : null; // the heading we leave
   history.pushState(null, "", href);
   route();
   window.scrollTo(0, 0); // a fresh page opens at its top, not mid-scroll
+  focusThePage(main, before); // ...and the reader follows it to the page that opened
+}
+
+// Moving between pages inside the book swaps the content in place, so the
+// browser's own "a new page has loaded" cues never fire: the focus stays on
+// the link that was clicked and a screen reader announces nothing about what
+// has just opened. Put the focus on the heading of the page that landed, so
+// keyboard and screen-reader users begin at the top of the page they asked
+// for instead of tabbing on from a link that is no longer there.
+function focusThePage(main, before) {
+  if (!main) return;
+  const settle = () => {
+    const heading = main.querySelector("h1");
+    if (!heading || heading === before) return false;
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+    return true;
+  };
+  if (settle()) return; // the page was rendered at once
+  const observer = new MutationObserver(() => {
+    if (settle()) observer.disconnect();
+  });
+  observer.observe(main, { childList: true, subtree: true });
+  setTimeout(() => observer.disconnect(), 5000); // a page with no heading at all
 }
 
 // Guide pages for fighters that were later split into two forms. The old
