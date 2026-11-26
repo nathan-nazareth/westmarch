@@ -215,6 +215,11 @@ p, li, td, th, h1, h2, h3, h4, dd, dt, blockquote, figcaption, summary {
   overflow-wrap: break-word;
 }
 
+/* Selected passages pick up the ink of the page they sit on. */
+::selection {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
 /* Shared panel rhythm: headings begin with breathing room, but never strand
    a heading at the foot of a panel. */
 h1,
