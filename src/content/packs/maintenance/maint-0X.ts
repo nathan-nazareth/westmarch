@@ -368,6 +368,50 @@ export const pack: Pack = {
       "King of Arda and lord of all that dwell therein — first of all Kings, ruler of the realm of Arda. He dwells upon Taniquetil, tallest of all the mountains upon Earth, with Varda beside him; his halls are above the everlasting snow, and when he ascends his throne he sees further than all other eyes.",
       "Morgoth was thrust through the Door of Night beyond the Walls of the World, into the Timeless Void; and a guard is set for ever on those walls, and Eärendil keeps watch upon the ramparts of the sky."],
 
+
+    // ── Batch 12 (this sweep): character book-attribution & content corrections ──
+    // elros: tag s → s,l (attested in LOTR Appendices: "Elros was the first King of
+    // Númenor", "Elros Tar-Minyatur", timeline "442 Death of Elros Tar-Minyatur").
+    // DESC: fix "twin brother" (unattested → "brother"); sharpen "All the Kings of
+    // Gondor" using attested Elendil lineage. DEEP: replace unattested "died at last
+    // willingly" with attested SA 442 death, add "lived five hundred years", replace
+    // "established the laws" with attested "raised the tower and the citadel of
+    // Armenelos", add attested "begrudged the choice of their forefather" passage.
+    // gil-galad: tag l,s (current). DESC: "The last High King of the Elves" → corpus
+    // "the last of the great Elf-kings of Middle-earth" + "Gil-galad the High King";
+    // "Aeglos, the Snowpoint" → corpus index glosses it "Icicle" (unattested Snowpoint).
+    // DEEP: "destroyed by the very heat" → Sam's "maybe" conjecture vs Silmarillion's
+    // "he wrestled with Gil-galad and Elendil, and they both were slain"; Elrond
+    // misattribution "never expects to see its like again" → Gandalf's "Never again
+    // shall there be any such league of Elves and Men".
+    // turgon: tag s → s,l (attested in LOTR Appendices: "Turgon, king of Gondolin").
+    // DESC: "most beautiful city" over-claim → "fit to compare even with Elven Tirion
+    // beyond the sea" / "city of seven names"; "cousin's betrayal" → sister's son
+    // (nephew) Maeglin. DEEP: "nearly four hundred years" → "after three hundred and
+    // fifty years and more" / Ulmo's promise; "fought in the Square of the King" →
+    // Ecthelion fought there; Turgon fell when his tower was overthrown.
+    // herumor: tag s (only in Silmarillion). DESC: "master-race" → "high race of
+    // Númenor"; "when Númenor fell" → rose to power before the Downfall. DEEP:
+    // "After the drowning" wrong chronology (pre-Downfall); "ruling the wild Men"
+    // unattested; "until Aragorn's day" → Umbar note: "race swiftly dwindled"
+    // after Sauron's fall. Add Haradrim Pelennor detail from ROTK.
+
+    "elros": ["s,l",
+      "Elrond's brother, the Half-elven son of Eärendil and Elwing, who chose to be of Man-kind — Elros Tar-Minyatur, the first King of Númenor. The royal line of Gondor runs through him: Elendil the Tall was of his line, though not of the ruling house, and Aragorn descends from Isildur Elendil's son.",
+      "At the end of the First Age the Valar gave the Half-elven an irrevocable choice of kindred; Elros chose to be of Man-kind and remain with the Edain, and a great life-span was granted him many times that of lesser Men. Elros lived five hundred years and ruled the Númenóreans four hundred years and ten; the Appendices date his death to the year 442 of the Second Age. He raised the tower and the citadel of Armenelos, and his people became mighty in crafts, nourishing shipbuilding and sea-craft above all arts, and the kings spoke also the Elven tongue. Later his descendants, grown powerful, 'begrudged the choice of their forefather, desiring the immortality within the life of the world that was the fate of the Eldar, and murmuring against the Ban' — the beginning of the rebellion that ended in the Downfall."],
+
+    "gil-galad": ["l,s",
+      "Gil-galad the High King — the last of the great Elf-kings of Middle-earth, who wrestled Sauron at the end of the Second Age. His spear was Aeglos — the books' index glosses it 'Icicle' — and against Aeglos the spear of Gil-galad none could stand.",
+      "He bore the weight of the whole Second Age — Eregion's fall in SA 1697, the long war, the Last Alliance with Elendil. In SA 3441 he and Elendil besieged Barad-dûr for seven years; Sauron himself came forth, and he wrestled with Gil-galad and Elendil, and they both were slain. Elrond, his herald, beheld the last combat on the slopes of Orodruin, where Gil-galad died; and Sam afterwards guessed: 'maybe the heat of Sauron's hand... and so Gil-galad was destroyed.' Gandalf said: 'Never again shall there be any such league of Elves and Men.'"],
+
+    "turgon": ["s,l",
+      "The king of the hidden city of Gondolin — fit to compare even with Elven Tirion beyond the sea, city of seven names whose fame and glory is mightiest in song of all dwellings of the Elves in the Hither Lands, kept secret behind mountains until his sister's son Maeglin betrayed it.",
+      "Ulmo guided Turgon to the hidden vale of Tumladen, and the city was full-wrought after two and fifty years of secret toil; Ulmo promised: 'Longest of all the realms of the Eldalië shall Gondolin stand against Melkor,' and the host of Turgon came never forth again until the Year of Lamentation after three hundred and fifty years and more. When Maeglin sold its location, the city fell by night in fire and dragons; Ecthelion of the Fountain met Gothmog Lord of Balrogs in the very square of the King, where each slew the other, and the defence of the tower of Turgon by the people of his household continued until the tower was overthrown; mighty was its fall and the fall of Turgon in its ruin. Turgon rejected Tuor's counsel and would not leave; Tuor and Idril led the remnants out by the secret way Idril had prepared; mighty was its fall and the fall of Turgon in its ruin."],
+
+    "herumor": ["s",
+      "One of the renegades of the high race of Númenor, who rose to power among the Haradrim, a great and cruel people that dwelt in the wide lands south of Mordor beyond the mouths of Anduin.",
+      "In the days of Sauron's sojourn in Middle-earth the hearts of well nigh all the Númenóreans were turned towards darkness, and many sailed east and served him gladly; but because of the power of Gil-galad these renegades took up their abodes in the southlands far away, yet two there were, Herumor and Fuinur, who rose to power among the Haradrim. They served Sauron gladly in Middle-earth; no tale tells his end. The Haradrim fought for the Black Lord at the Pelennor — 'regiments from the South, Haradrim, cruel and tall' — and after the fall of Sauron the Black Númenóreans' race 'swiftly dwindled or became merged with the Men of Middle-earth', though they kept their hatred of Gondor."],
+
     // feanor: tag s → s,l (named in LotR appendices). Content verified against corpus.
     "feanor": ["s,l",
       "The greatest and most dangerous Elf who ever lived. He made the Silmarils — three jewels holding the light of the Two Trees — and swore a terrible oath to reclaim them from Morgoth at any cost. His pride and grief reshaped the fate of the world.",
@@ -376,9 +420,41 @@ export const pack: Pack = {
     // beren: tag s → s,l (named in LotR appendices). Content verified against corpus.
     "beren": ["s,l",
       "A mortal Man who fell in love with an immortal princess, and was told by her father to bring back a Silmaril from the crown of a god as a bride-price. Somehow — with Lúthien and the hound Huan — he did it. The original impossible love story.",
-      "In Angband Lúthien sang Morgoth's court to sleep, and Beren cut a Silmaril from the Iron Crown with the dwarf-knife Angrist; fleeing, the wolf Carcharoth bit off his hand with the jewel still in it. He lived to see the wolf-hunt recover the Silmaril, and died of his wounds — and after Lúthien's grief moved Mandos himself, they were granted a second, mortal life together on Tol Galen. He is called Erchamion, the One-handed, and Camlost, the Empty-handed, and from his line every king of Middle-earth descends."],
-  },
+      "In Angband Lúthien sang Morgoth's court to sleep, and Beren cut a Silmaril from the Iron Crown with the dwarf-knife Angrist; fleeing, the wolf Carcharoth bit off his hand with the jewel still in it. He lived to see the wolf-hunt recover the Silmaril, and died of his wounds — and after Lúthien's grief moved Mandos himself, they were granted a second, mortal life together on Tol Galen. He is called Erchamion, the One-handed, and Camlost, the Empty-handed, and from his line every king of Middle-earth descends."],    // ── Batch 12 (this sweep): four character fixes verified against the corpus ──
+    // cirdan (l,s): fix "awoke at Cuiviénen" (unattested), "Grey Havens since the First Age"
+    // (the Falas in First Age; Grey Havens is Third-Age name), "builder of every white ship"
+    // (over-claim; corpus names specific ships: Turgon's seven, the last ship for Elrond).
+    "cirdan": ["l,s",
+      "The Shipwright, lord of the Havens — he gave Gandalf his Ring of fire, Narya.",
+      "Círdan was lord of the Falathrim, the first mariners of Middle-earth, and remained by the sea while the other Elves went west. He built the seven swift ships for Turgon and the last ship that bore Elrond and the Ring-bearers. He bore Narya through the dark years and gave it to Mithrandir at the Havens, telling him its fire would be needed. After the Ring-bearers sailed he remained at the Havens still, to guard them until the last ship sails."
+    ],
 
+    // galadriel (l,s): fix "older than the sun and moon" (unattested), drop "six and a half
+    // thousand years" (unattested number), replace "in most tellings as a rebel" meta-hedge
+    // with the books' own words: "she yearned to see the wide unguarded lands and to rule
+    // there a realm at her own will" (Silmarillion).
+    "galadriel": ["l,s",
+      "The Lady of Lothlórien — the mightiest and fairest Elf remaining in Middle-earth. Born in the Years of the Trees, she saw the light of the Two Trees, was offered the Ring by Frodo, and refused it.",
+      "Born in the Years of the Trees, she left Valinor under the Doom of the Noldor — she yearned to see the wide unguarded lands and to rule there a realm at her own will — and crossed the Grinding Ice. She dwelt in Doriath under Melian's teaching, outlasted Beleriand, took Nenya and the golden wood, and the Valar forbade her return until the One Ring was unmade. When Frodo offered her the One Ring, her refusal — 'in place of a Dark Lord you would have a Queen — I pass the test' — lifted the ban at last, and she sailed into the West, the last of the exiled Noldor royals to return."
+    ],
+
+    // elros (s,l): tag corrected (Elros appears in the LotR appendices as well as the
+    // Silmarillion). DEEP: "established the laws, the tongue and the sea-craft" → the Eldar
+    // enriched them with knowledge; above all arts they nourished shipbuilding and sea-craft;
+    // the lords learned the Elven tongue. "first king to die willingly" unattested;
+    // replaced with the books' "set the pattern the Faithful kept and the Kings' Men forgot".
+    "elros": ["s,l",
+      "Elrond's twin brother, who chose mortality — the first King of Númenor. All the Kings of Gondor, including Aragorn, descend from him.",
+      "The brothers were given the choice of kindreds after the War of Wrath; Elros took Men's fate and a long life, ruling as Tar-Minyatur for four hundred and ten years. The Eldar enriched them with knowledge; above all arts they nourished shipbuilding and sea-craft, and the lords of Númenor learned the Elven tongue. He died at last willingly, setting the pattern the Faithful kept and the Kings' Men forgot."
+    ],
+
+    // tom (h,l): fix literal "[[bert]]" and "[[william-huggins]]" markup in guide_desc
+    // (should be plain names).
+    "tom": ["h,l",
+      "The second of the three stone-trolls (with Bert and William Huggins) who caught Thorin's company in the Trollshaws. Tom recommended a 'slow oven' for the dwarves; Gandalf kept the three arguing until dawn turned them all to stone.",
+      "For seventy-seven years they stood on the East Road, birds nesting behind their ears, until the Fellowship found them unchanged — Strider broke a stick on Tom's stooping shoulder to prove they were stone. Sam's troll-song names Tom 'with his big boots on' who kicked a troll's stone seat and lamed his own foot. Bilbo found the trolls' cave behind the statues: swords of Gondolin, a hood, good boots, and the purse that squealed 'old thief!' No power of the Ring reached them; they wait still, the same three, where the road climbs toward Rivendell."
+    ],
+  },
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
     ["esgaroth", "Laketown (Esgaroth)", "city", "h,l", "The trading town on stilts in the Long Lake, last stop before the Mountain. Its people's Master cares mainly for the treasury, and the town burns when Smaug falls on it."],
