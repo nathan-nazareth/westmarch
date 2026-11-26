@@ -11,16 +11,19 @@
 //
 //   CLOUDFLARE_API_TOKEN=... node scripts/setup-workers-builds.mjs
 //
-// It is safe to re-run. The Git provider connection is upserted, and the
-// trigger is updated in place rather than duplicated.
+// It is safe to re-run. The trigger is updated in place, never duplicated.
 //
-// Two details the API does not explain:
+// Three details the API does not explain:
 //
 //   · a trigger binds to the Worker's system-generated tag, not to the Worker
 //     name — "external_script_id ... is not the Worker name" — and the tag
-//     changes on every deploy, so the tag is read and refreshed here;
-//   · the connection is created by the dashboard's GitHub App flow, so a
-//     connection that already exists is reused rather than replaced.
+//     changes on every deploy, so the tag is read and written here;
+//   · the build command is left empty on purpose: Cloudflare installs the
+//     dependencies itself, and wrangler.jsonc's build.command prepares the
+//     assets before the deploy;
+//   · the listing endpoints (/builds/triggers, /builds/repos/connections) are
+//     closed to a scoped token, but reading a build by id returns the trigger
+//     and the connection it used, so the wiring is found that way.
 //
 // The account id defaults to the one this project deploys to and can be
 // overridden with CLOUDFLARE_ACCOUNT_ID.
@@ -93,46 +96,42 @@ async function ensureBuildToken() {
 }
 
 /**
- * The Git provider connection. The dashboard's GitHub App flow creates it, so
- * an existing connection is reused: re-creating one fails with a server error
- * because the app is already bound to the repository.
+ * The trigger and the Git provider connection the account's builds already
+ * used. A build carries both — the trigger's uuid, and the connection's uuid
+ * with the repository it points at — which is the only way to find them with
+ * a scoped token, since the listing endpoints are closed to it.
+ *
+ * The builds endpoint is keyed on the Worker's system-generated tag, not on
+ * its name, so the tag has to be read first.
  */
-async function ensureRepoConnection() {
-  const connections = await cf(
+async function findWiring(externalScriptId) {
+  const builds = await cf(
     "GET",
-    `/accounts/${ACCOUNT_ID}/builds/repos/connections?per_page=100`,
+    `/accounts/${ACCOUNT_ID}/builds/workers/${externalScriptId}/builds?per_page=20`,
   ).catch(() => null);
-  const found = (connections ?? []).find?.(
-    (c) => c.provider_type === "github" && c.repo_name === REPO_NAME,
-  );
-  if (found) return found;
 
-  return cf("PUT", `/accounts/${ACCOUNT_ID}/builds/repos/connections`, {
-    provider_type: "github",
-    provider_account_id: REPO_OWNER,
-    provider_account_name: REPO_OWNER,
-    repo_id: `${REPO_OWNER}/${REPO_NAME}`,
-    repo_name: REPO_NAME,
-  });
+  for (const build of builds ?? []) {
+    const trigger = build.trigger ?? {};
+    const connection = trigger.repo_connection ?? {};
+    if (connection.repo_name !== REPO_NAME) continue;
+    if (!(trigger.branch_includes ?? []).includes(BRANCH)) continue;
+    return { trigger, connection };
+  }
+  return null;
 }
 
-/**
- * The trigger the account's existing builds ran under. The trigger's id is
- * not in the build metadata, so the trigger list is tried first and the
- * build history is the fallback.
- */
-async function findTrigger() {
-  const triggers = await cf(
+/** The most recent build for the Worker, read in full. */
+async function findWiringFromLastBuild(externalScriptId) {
+  const builds = await cf(
     "GET",
-    `/accounts/${ACCOUNT_ID}/builds/triggers?per_page=100`,
+    `/accounts/${ACCOUNT_ID}/builds/workers/${externalScriptId}/builds?per_page=1`,
   ).catch(() => null);
-  const found = (triggers ?? []).find?.(
-    (t) =>
-      t.trigger_name === `${WORKER} — ${BRANCH}` ||
-      ((t.branch_includes ?? []).includes(BRANCH) &&
-        t.repo_connection?.repo_name === REPO_NAME),
-  );
-  return found ?? null;
+  const build = (builds ?? [])[0];
+  if (!build) return null;
+  const full = await cf("GET", `/accounts/${ACCOUNT_ID}/builds/builds/${build.id}`).catch(() => null);
+  const trigger = full?.trigger;
+  if (!trigger?.repo_connection) return null;
+  return { trigger, connection: trigger.repo_connection };
 }
 
 async function main() {
@@ -148,23 +147,31 @@ async function main() {
   const buildToken = await ensureBuildToken();
   console.log(`Build token: ${buildToken.build_token_name} (${buildToken.build_token_uuid})`);
 
-  // 3. The Git provider connection.
-  const connection = await ensureRepoConnection();
-  const connectionUuid = connection?.repo_connection_uuid ?? connection?.connection_id;
-  console.log(`Connection: ${connectionUuid}`);
+  // 3. The Git provider connection and the trigger that uses it. The
+  //    dashboard's GitHub App flow creates the connection; when it is already
+  //    there, the existing trigger is updated rather than a second one made.
+  const wiring =
+    (await findWiring(externalScriptId)) ?? (await findWiringFromLastBuild(externalScriptId));
 
-  // 4. The trigger: one per (Worker, branch). Update it if it is already
-  //    there, so the Worker tag stays current.
-  const triggers = await cf(
-    "GET",
-    `/accounts/${ACCOUNT_ID}/builds/triggers?per_page=100`,
-  ).catch(() => null);
-  const existing = (triggers ?? []).find?.(
-    (t) =>
-      t.trigger_name === `${WORKER} — ${BRANCH}` ||
-      (t.repo_connection?.repo_connection_uuid === connectionUuid &&
-        (t.branch_includes ?? []).includes(BRANCH)),
-  );
+  let connectionUuid;
+  let triggerUuid;
+  if (wiring) {
+    connectionUuid = wiring.connection?.repo_connection_uuid;
+    triggerUuid = wiring.trigger?.trigger_uuid;
+    console.log(`Connection: ${connectionUuid}`);
+    console.log(`Trigger: ${triggerUuid}`);
+  } else {
+    console.log("No existing connection found — creating one.");
+    const connection = await cf("PUT", `/accounts/${ACCOUNT_ID}/builds/repos/connections`, {
+      provider_type: "github",
+      provider_account_id: REPO_OWNER,
+      provider_account_name: REPO_OWNER,
+      repo_id: `${REPO_OWNER}/${REPO_NAME}`,
+      repo_name: REPO_NAME,
+    });
+    connectionUuid = connection?.repo_connection_uuid ?? connection?.connection_id;
+    console.log(`Connection: ${connectionUuid}`);
+  }
 
   const body = {
     trigger_name: `${WORKER} — ${BRANCH}`,
@@ -180,16 +187,11 @@ async function main() {
     root_directory: "/",
   };
 
-  let trigger;
-  if (existing) {
-    trigger = await cf(
-      "PATCH",
-      `/accounts/${ACCOUNT_ID}/builds/triggers/${existing.trigger_uuid}`,
-      body,
-    );
-    console.log(`Trigger: ${existing.trigger_uuid} (updated)`);
+  if (triggerUuid) {
+    await cf("PATCH", `/accounts/${ACCOUNT_ID}/builds/triggers/${triggerUuid}`, body);
+    console.log(`Trigger: ${triggerUuid} (updated)`);
   } else {
-    trigger = await cf("POST", `/accounts/${ACCOUNT_ID}/builds/triggers`, body);
+    const trigger = await cf("POST", `/accounts/${ACCOUNT_ID}/builds/triggers`, body);
     console.log(`Trigger: ${trigger?.trigger_uuid ?? "created"}`);
   }
 
