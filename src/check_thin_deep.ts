@@ -1,6 +1,8 @@
 import { db } from "./db/index.ts";
 
-const thin = db.query('SELECT slug, name, deep FROM places WHERE deep IS NULL OR length(deep) < 40 ORDER BY slug').all();
+type PlaceRow = { slug: string; name: string; deep: string | null };
+
+const thin = db.query('SELECT slug, name, deep FROM places WHERE deep IS NULL OR length(deep) < 40 ORDER BY slug').all() as PlaceRow[];
 console.log("Places with missing or thin deep (<40):");
 thin.forEach(p => {
   const deepLen = p.deep ? p.deep.length : 0;
@@ -8,7 +10,7 @@ thin.forEach(p => {
 });
 
 console.log("\n---\nAll places deep lengths:");
-const all = db.query('SELECT slug, name, deep FROM places ORDER BY length(deep)').all();
+const all = db.query('SELECT slug, name, deep FROM places ORDER BY length(deep)').all() as PlaceRow[];
 all.forEach(p => {
   const deepLen = p.deep ? p.deep.length : 0;
   if (deepLen < 100) {

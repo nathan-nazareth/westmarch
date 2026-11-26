@@ -26,6 +26,14 @@ interface SnapshotFighter {
     agility: number;
     experience: number;
   };
+  // Older snapshots stored the five stats at the top level instead of
+  // nesting them under `stats`. Both shapes are still on disk, so the
+  // fallback in determineChangeType() reads them from here.
+  strength?: number;
+  mental?: number;
+  weapon?: number;
+  agility?: number;
+  experience?: number;
   age: number;
   maxAge: number;
   vigor: Vigor;
