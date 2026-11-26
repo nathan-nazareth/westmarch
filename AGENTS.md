@@ -109,8 +109,8 @@ Worker, so the `fights` table cannot be allowed to grow without bound: an hour
 of arena dueling writes ~110,000 rows. The chronicle is therefore bounded, and
 keeps two numbers apart (`src/domain/chronicle.ts`):
 
-- **the rows kept** — the newest `FIGHT_CAP` (5,000) fights, trimmed in
-  batches of `FIGHT_SLACK` (256) so the duel path stays cheap;
+- **the rows kept** — the newest `FIGHT_CAP` (4,096) fights, trimmed in
+  batches of `FIGHT_SLACK` (4,096) so the duel path stays cheap;
 - **the duels judged** — `MAX(id)`, because ids come from `AUTOINCREMENT` and
   are never reused, so the highest id counts every duel ever fought even after
   the old rows are gone. This is what `/api/stats` reports.
@@ -164,10 +164,13 @@ when it says so and its checks pass — the board never assumes.
 5. **Lore Suite**: Run `bun run lore` before finishing any character edit.
 6. **Guide Content**: new guide text must respect the spoiler split — safe summary in `guide_desc`, endings and fates in `guide_deep`.
 7. **One route, one place**: never re-implement a route in `server.ts` or `api/[...path].ts` — change `src/api/router.ts`.
+8. **Scratch files**: never leave a scratch script in the root of the tree — the routines commit from the root. Put one-off scripts in `scripts/` and delete them when done. Root-level `tmp-*` is ignored by `.gitignore` as a backstop.
+9. **Never commit another actor's work**: `scripts/cron-commit.sh` stages with `git add -u` plus an explicit `CRON_COMMIT_PATHS` allowlist. Never use `git add -A` in the shared worktree — it commits whatever another session left dirty.
 
 ## Additional Information
 
 - **Guide Content**: Make the Red Book content simple, mention related people with clickable words, and structure it well.
+- **Guide Schema**: a guide entry is exactly `[bookTag, desc, deep]` — `seed.ts` reads `guide[1]` (safe summary) and `guide[2]` (spoiler-gated ending) and ignores anything past the third element. An entry with a 4th element silently loses its deep text from the page. `scripts/repair-guide.js` folds such entries back into three elements; it is idempotent, so it is safe to re-run.
 - **Line endings**: `.gitattributes` keeps `data/*.md` and all source files LF. The verse parsers split on `\n\n`, so CRLF would break them.
 - **Wrangler CLI**: `wrangler` is a dev dependency; run `npm run deploy` to verify the build passes.
 
