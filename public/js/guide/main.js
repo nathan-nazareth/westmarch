@@ -240,9 +240,9 @@ input.addEventListener("blur", () => setTimeout(() => closeDrop(), 80));
 
 // "/" focuses the search from anywhere.
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "/" || e.defaultPrevented) return;
+  const slash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;   const searchKey = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";   if ((!slash && !searchKey) || e.defaultPrevented) return;
   const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable) && !searchKey) return;
   e.preventDefault();
   input.focus();
   input.select();
