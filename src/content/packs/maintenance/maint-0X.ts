@@ -197,7 +197,7 @@ export const pack: Pack = {
     "boromir": ["l",
       "The proud, warm-hearted captain of Gondor who joins the Fellowship and tries to take the Ring — not from evil, but from love of his city. Denethor's elder son, he bore the horn of Gondor and rode north to Rivendell seeking the meaning of a dream, and the Ring found in him the one thing it could use.",
       "At Amon Hen the Ring took him at his weakest point — his love of Minas Tirith — and he tried to seize Frodo; his repentance came within the hour, and he died within the day, pierced with many black-feathered arrows while Merry and Pippin lived because he stood over them. They found him in the glade by a great tree, with twenty dead Orcs about him, his sword broken near the hilt and his horn cloven in two at his side; his last words to Aragorn were of his city and his people: 'Go to Minas Tirith and save my people! I have failed.' They made him a bier of branches and cloaks, and laid him in an elven boat; the falls of Rauros bore him down the Anduin to the sea, and it was long said that the elven-boat rode the falls and passed out into the Great Sea under the stars."],
-    "earnur": ["l,s",
+    "earnur": ["l",
       "The last King of Gondor, who rode alone to a challenge from the Witch-king and was never seen again. After him, Stewards ruled for nearly a thousand years — until Aragorn.",
       "He was a fighting king, victor of Fornost against the Witch-king's host, but rode from that field taunted by the wraith lord. In TA 2050 the challenge came again, and against all counsel Eärnur went to Minas Morgul with a small escort, and passed the gate, and was seen no more. No tomb, no doom; the Steward Mardil ruled in his name, and the King's line waited a thousand years in the North."],
     "haldir": ["l",
@@ -431,10 +431,11 @@ export const pack: Pack = {
     "beren": ["s,l",
       "A mortal Man who fell in love with an immortal princess, and was told by her father to bring back a Silmaril from the crown of a god as a bride-price. Somehow — with Lúthien and the hound Huan — he did it. The original impossible love story.",
       "In Angband Lúthien sang Morgoth's court to sleep, and Beren cut a Silmaril from the Iron Crown with the dwarf-knife Angrist; fleeing, the wolf Carcharoth bit off his hand with the jewel still in it. He lived to see the wolf-hunt recover the Silmaril, and died of his wounds — and after Lúthien's grief moved Mandos himself, they were granted a second, mortal life together on Tol Galen. He is called Erchamion, the One-handed, and Camlost, the Empty-handed, and from his line every king of Middle-earth descends."],    // ── Batch 12 (this sweep): four character fixes verified against the corpus ──
-    // cirdan (l,s): fix "awoke at Cuiviénen" (unattested), "Grey Havens since the First Age"
+    // cirdan (l): corpus has Círdan in LotR (fot.txt, lotrCombined.txt) only, 0 Silmarillion hits.
+    // Removed s tag (over-claim). Also fixes: "awoke at Cuiviénen" (unattested), "Grey Havens since the First Age"
     // (the Falas in First Age; Grey Havens is Third-Age name), "builder of every white ship"
     // (over-claim; corpus names specific ships: Turgon's seven, the last ship for Elrond).
-    "cirdan": ["l,s",
+    "cirdan": ["l",
       "The Shipwright, lord of the Havens — he gave Gandalf his Ring of fire, Narya.",
       "Círdan was lord of the Falathrim, the first mariners of Middle-earth, and remained by the sea while the other Elves went west. He built the seven swift ships for Turgon and the last ship that bore Elrond and the Ring-bearers. He bore Narya through the dark years and gave it to Mithrandir at the Havens, telling him its fire would be needed. After the Ring-bearers sailed he remained at the Havens still, to guard them until the last ship sails."
     ],
@@ -510,8 +511,9 @@ export const pack: Pack = {
       "Estë the Gentle, healer of hurts and weariness, spouse of Irmo (Lórien). Grey is her raiment; rest is her gift. She walks not by day, but sleeps upon an island in the tree-shadowed lake of Lórellin. From the fountains of Irmo and Estë all who dwell in Valinor draw refreshment, and the Valar themselves come to Lórien to find repose and easing of the burden of Arda.",
       "When the Sun and Moon were set in motion, the prayers of Lórien and Estë moved Varda to allow shadow and half-light, for sleep and rest had been banished from the Earth. Her fountains are grey, and grief and weariness dissolve in them. She is the healer the Valar seek when the weight of the world grows too heavy; her island in Lórellin's lake is the quietest place in all Aman. No tale tells of her coming to Middle-earth; she remains in Valinor, the gentle healer whose fountains wash away the weariness of ages."],
 
-    // osse: appears in Silmarillion and LotR appendices (Ossë named 4x in appendices) — tag s → s,l.
-    "osse": ["s,l",
+    // osse: corpus has Ossë in Silmarillion only (Valaquenta), 0 LotR appendices hits.
+    // Removed l tag (over-claim).
+    "osse": ["s",
       "The storm-spirit of the coasts, a vassal of Ulmo and master of the seas that wash the shores of Middle-earth. He does not go in the deeps, but loves the coasts and the isles, and rejoices in the winds of Manwë; for in storm he delights, and laughs amid the roaring of the waves. Melkor won him for a time with the promise of all the realm and power of Ulmo, and his storms broke coastlands in sport or in wrath ever after.",
       "It is said that in the making of Arda Melkor endeavoured to draw Ossë to his allegiance; so it was that long ago there arose great tumults in the sea that wrought ruin to the lands. But Uinen, at the prayer of Aulë, restrained Ossë and brought him before Ulmo; and he was pardoned and returned to his allegiance, to which he has remained faithful. For the most part; for the delight in violence has never wholly departed from him, and at times he will rage in his wilfulness without any command from Ulmo his lord. Therefore those who dwell by the sea or go up in ships may love him, but they do not trust him. He raised the island of Andor out of the depths of the Great Water for the Edain, and the Valar laid a peace upon the sea for many days while the Edain sailed west to their new home. What Ossë made of the drowning of that island no tale tells."],
 
@@ -669,10 +671,10 @@ export const pack: Pack = {
       "The river of Nargothrond in Beleriand, flowing from the Ivrin springs through the caves of the Noldor. Finrod Felagund built Nargothrond in its gorge. Glaurung sacked it and defiled its waters; the river ran red with the blood of the Elves. In the Narn i Chîn Húrin it is the river Túrin crossed at the Ford of Brithiach."
     ],
 
-    // nulukkizdin: session-11 had "s" but merged tag became "h,l". Nulukkizdîn is
-    // the Dwarvish name for Belegost (Gabilgathol), a First Age Dwarf-city of the
-    // Blue Mountains, only in the Silmarillion. Not in The Hobbit or LotR.
-    ["nulukkizdin", "Nulukkizdîn (Belegost)", "city", "s",
+    // nulukkizdin: corpus has Belegost in Silmarillion AND LotR appendices ("much lore and craft when
+    // the ancient cities of Nogrod and Belegost in the Blue Mountains were ruined at the breaking of
+    // Thangorodrim. Belegost 1071"). Added l tag (was under-claim).
+    ["nulukkizdin", "Nulukkizdîn (Belegost)", "city", "s,l",
       "Belegost, in the Dwarves' own tongue Gabilgathol, Mickleburg, was the northern of the two Dwarf-cities of the Blue Mountains, delved beneath the shoulders of Mount Dolmed; Azaghâl was its lord, and his people made a great road that passed under the mountain and followed the River Ascar, crossing Gelion at Sarn Athrad, the Ford of Stones, where battle after befell. They trafficked into Beleriand, and with Melian's teaching devised for Thingol the halls of Menegroth, the Thousand Caves. In the war against Morgoth the Dwarves made a circle about Glaurung when he assailed them, and Azaghâl, Lord of Belegost, was struck down and crawled over; with his last stroke he drove a knife into the dragon's belly, and so wounded him that he fled the field. But the Dwarves of Nogrod, who had been set to finish the work of the Nauglamír, rose against Thingol in the sack of Menegroth, and Mablung of the Heavy Hand fell before the doors of the treasury. The halls stand empty; the rebel Dwarves' last stand and their sack of Menegroth are part of the elder days' tale."
     ],
 
