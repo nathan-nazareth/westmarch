@@ -366,7 +366,6 @@ export function wireSearchBoxes() {
         }
         if (choice) {
           pick(side, choice, { setInput: true });
-          if (state[side] && state[side].slug === choice.slug) advanceFocus(side);
         } else {
           const searchStatus = document.getElementById(`search-status-${side}`);
           if (searchStatus) {
