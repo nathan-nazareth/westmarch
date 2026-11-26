@@ -51,7 +51,7 @@ export function createRouter(platform: Platform) {
   // write amplification falls by the size of the batch.
   // The queue is flushed before anything reads the table, so the history
   // panel and the duel counter see exactly what they saw before.
-  const FIGHT_BATCH = 500;
+  const FIGHT_BATCH = FIGHT_SLACK;
   const batchStatements = new Map<number, ReturnType<Db["prepare"]>>();
   const batchStatement = (rows: number) => {
     let statement = batchStatements.get(rows);

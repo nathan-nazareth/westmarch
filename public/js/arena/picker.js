@@ -135,7 +135,7 @@ export function closeDrop(side) {
 function renderOptions(side, list, opponent) {
   const drop = $(`drop-${side}`);
   opts[side] = list;
-  activeIdx[side] = list.length ? 0 : -1;
+  activeIdx[side] = -1;
   drop.innerHTML = "";
   const status = document.getElementById(`search-status-${side}`);
   if (status) {
@@ -158,11 +158,11 @@ function renderOptions(side, list, opponent) {
   }
   list.forEach((c, i) => {
     const div = document.createElement("div");
-    div.className = "opt" + (i === 0 ? " active" : "");
+    div.className = "opt";
     div.id = `opt-${side}-${i}`;
     div.setAttribute("role", "option");
     div.setAttribute("tabindex", "-1");
-    div.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    div.setAttribute("aria-selected", "false");
     div.dataset.slug = c.slug;
     div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${isEldest(c) ? UNKNOWN : c.power}</span>`;
     div.addEventListener("mouseenter", () => setActive(side, i));
@@ -175,10 +175,7 @@ function renderOptions(side, list, opponent) {
   });
   const input = $(`input-${side}`);
   input.setAttribute("aria-expanded", String(list.length > 0));
-  if (list.length) {
-    // Keep typing in the search box; the active option is announced via ARIA.
-    input.setAttribute("aria-activedescendant", `opt-${side}-0`);
-  } else input.removeAttribute("aria-activedescendant");
+  input.removeAttribute("aria-activedescendant");
 }
 
 function setActive(side, i) {
