@@ -119,6 +119,10 @@ export function clearSide(side) {
   clearResult();
   updateCenter();
   syncUrl();
+  const searchStatus = document.getElementById(`search-status-${side}`);
+  if (searchStatus) {
+    searchStatus.textContent = `${side === "a" ? "First" : "Second"} fighter cleared. Search for another warrior.`;
+  }
 }
 
 export function closeDrop(side) {
