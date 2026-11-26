@@ -19,6 +19,20 @@ import { closeDrop, pick, wireSearchBoxes } from "./picker.js";
 import { boot } from "./roster.js";
 import { updateCenter } from "./tape.js";
 
+// Press / to jump straight to fighter search from anywhere on the page.
+const firstSearch = $("input-a");
+firstSearch.setAttribute("aria-keyshortcuts", "/");
+firstSearch.title = "Press / to jump to fighter search";
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  e.preventDefault();
+  firstSearch.focus();
+  firstSearch.select();
+});
+
+
 /* ── Tools ── */
 $("fight-btn").addEventListener("click", resolveMatchup);
 $("new-btn").addEventListener("click", reset);
