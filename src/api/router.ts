@@ -54,8 +54,8 @@ export function createRouter(platform: Platform) {
   // memory and written with one multi-row INSERT instead, so a batch of
   // duels costs one journal write rather than one per duel - the chronicle's
   // write amplification falls by the size of the batch.
-  // The queue is flushed before anything reads the table, so the history
-  // panel and the duel counter see exactly what they saw before.
+  // Pending bouts are overlaid on history reads, so reads do not force a
+  // write while the duel counter still accounts for every queued fight.
   const FIGHT_BATCH = FIGHT_SLACK;
   // A history read can flush a different number of rows each time. One
   // prepared statement per size meant every distinct flush size paid the
@@ -80,6 +80,9 @@ export function createRouter(platform: Platform) {
   // Keep bind parameters flat so a flush can spread them directly into the
   // prepared INSERT without allocating a second flattened array.
   const fightQueue: number[] = [];
+  // Serve pending bouts from memory so history reads do not force a tiny
+  // SQLite transaction; the database flush can wait for a full batch.
+  const pendingFights: { winner: string; loser: string; fought_at: string }[] = [];
   /** Write the queued duels in chunked INSERTs. The caller owns the
    *  transaction - use flushFights() unless a transaction is already open. */
   const flushFightsInTx = () => {
@@ -97,7 +100,8 @@ export function createRouter(platform: Platform) {
     beginFightWrite.run();
     try {
       flushFightsInTx();
-      commitFightWrite.run();
+commitFightWrite.run();
+      pendingFights.length = 0;
     } catch (error) {
       rollbackFightWrite.run();
       throw error;
@@ -440,14 +444,19 @@ export function createRouter(platform: Platform) {
       const canon = canonNote(a.slug, b.slug);
 
       if (platform.writable) {
-        // The duel is queued rather than written immediately; the queue is
-        // flushed with the next read of the chronicle or when it fills up.
+        // The duel is queued rather than written immediately; history reads
+        // overlay the pending rows until a full batch can be flushed.
         const winnerIsA = result.winner.slug === a.slug;
         fightQueue.push(
           winnerIsA ? a.id : b.id,
           winnerIsA ? b.id : a.id,
           result.winner.power, result.loser.power,
         );
+        pendingFights.push({
+          winner: winnerIsA ? a.name : b.name,
+          loser: winnerIsA ? b.name : a.name,
+          fought_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+        });
         fightsSinceTrim++;
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
@@ -458,7 +467,8 @@ export function createRouter(platform: Platform) {
           try {
             flushFightsInTx();
             trimFights(db);
-            commitFightWrite.run();
+      commitFightWrite.run();
+      pendingFights.length = 0;
           } catch (error) {
             rollbackFightWrite.run();
             throw error;
@@ -472,12 +482,13 @@ export function createRouter(platform: Platform) {
 
     if (path === "/api/fights") {
       if (!platform.writable) return json([]); // history is client-side on serverless
-      flushFights();
-      const rows = q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
-                      FROM fights f
-                      JOIN characters w ON w.id = f.winner_id
-                      JOIN characters l ON l.id = f.loser_id
-                      ORDER BY f.id DESC LIMIT 8`).all();
+      const rows = pendingFights.length >= 8
+        ? pendingFights.slice(0, 8)
+        : [...pendingFights, ...q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
+                                  FROM fights f
+                                  JOIN characters w ON w.id = f.winner_id
+                                  JOIN characters l ON l.id = f.loser_id
+                                  ORDER BY f.id DESC LIMIT 8`).all()].slice(0, 8);
       return json(rows);
     }
 
