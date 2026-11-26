@@ -552,7 +552,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
     border-radius: var(--radius-lg); 
     color: var(--gold); 
   }
-  .guide-cta a:hover { background: var(--panel-deep); color: var(--gold-bright); }
+  .guide-cta a:hover { background: var(--panel-raised); color: var(--gold-bright); }
 
   .house-rules,
   .worked-example {
