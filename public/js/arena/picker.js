@@ -344,6 +344,11 @@ export function wireSearchBoxes() {
       }
       else if (e.key === "Home" && list.length) { e.preventDefault(); setActive(side, 0); }
       else if (e.key === "End" && list.length) { e.preventDefault(); setActive(side, list.length - 1); }
+      else if (e.key === "Enter" && state.a && state.b && !list.length) {
+        e.preventDefault();
+        clearTimeout(searchTimer);
+        $("fight-btn").click();
+      }
       else if (e.key === "Enter") {
         e.preventDefault();
         // Cancel any pending debounced search so choosing a quick matchup does not reopen the results.
