@@ -52,39 +52,51 @@ export function createRouter(platform: Platform) {
   // The queue is flushed before anything reads the table, so the history
   // panel and the duel counter see exactly what they saw before.
   const FIGHT_BATCH = FIGHT_SLACK;
-  // A history read can flush a different number of rows each time. Caching
-  // one prepared statement per size would eventually retain every possible
-  // batch (and all of its placeholder-heavy SQL). Bound the total cached
-  // row slots instead, while leaving enough room for the full hot batch.
-  const MAX_CACHED_BATCH_ROWS = FIGHT_BATCH * 2;
-  const batchStatements = new Map<number, ReturnType<Db["prepare"]>>();
-  let cachedBatchRows = 0;
-  const batchStatement = (rows: number) => {
-    let statement = batchStatements.get(rows);
+  // A history read can flush a different number of rows each time. One
+  // prepared statement per size meant every distinct flush size paid the
+  // SQL parse cost again - and a 4096-row INSERT is 16384 placeholders of
+  // SQL to parse - while the cache retained megabytes of that SQL. Fixed-
+  // size chunks parse at most FIGHT_CHUNK_ROWS + 1 statements, once, and
+  // keep the retained SQL tiny. Every chunk of one flush shares ONE
+  // explicit transaction, so the journal write count per flush is the same.
+  const FIGHT_CHUNK_ROWS = 64;
+  const chunkStatements = new Map<number, ReturnType<Db["prepare"]>>();
+  const chunkStatement = (rows: number) => {
+    let statement = chunkStatements.get(rows);
     if (!statement) {
       const placeholders = new Array(rows).fill("(?,?,?,?)").join(",");
       statement = db.prepare(
         `INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES ${placeholders}`,
       );
-      batchStatements.set(rows, statement);
-      cachedBatchRows += rows;
-      while (cachedBatchRows > MAX_CACHED_BATCH_ROWS) {
-        const oldest = batchStatements.keys().next();
-        if (oldest.done) break;
-        batchStatements.delete(oldest.value);
-        cachedBatchRows -= oldest.value;
-      }
+      chunkStatements.set(rows, statement);
     }
     return statement;
   };
   // Keep bind parameters flat so a flush can spread them directly into the
   // prepared INSERT without allocating a second flattened array.
   const fightQueue: number[] = [];
-  /** Write the queued duels to the chronicle in a single statement. */
-  const flushFights = () => {
+  /** Write the queued duels in chunked INSERTs. The caller owns the
+   *  transaction - use flushFights() unless a transaction is already open. */
+  const flushFightsInTx = () => {
     if (!fightQueue.length) return;
     const params = fightQueue.splice(0, fightQueue.length);
-    batchStatement(params.length / 4).run(...params);
+    const chunkParams = FIGHT_CHUNK_ROWS * 4;
+    for (let i = 0; i < params.length; i += chunkParams) {
+      const end = Math.min(i + chunkParams, params.length);
+      chunkStatement((end - i) / 4).run(...params.slice(i, end));
+    }
+  };
+  /** Write the queued duels to the chronicle in one transaction. */
+  const flushFights = () => {
+    if (!fightQueue.length) return;
+    db.prepare("BEGIN IMMEDIATE").run();
+    try {
+      flushFightsInTx();
+      db.prepare("COMMIT").run();
+    } catch (error) {
+      db.prepare("ROLLBACK").run();
+      throw error;
+    }
   };
   const statements = new Map<string, ReturnType<Db["prepare"]>>();
   const q = (sql: string) => {
@@ -407,7 +419,7 @@ export function createRouter(platform: Platform) {
           fightsSinceTrim = 0;
           db.prepare("BEGIN IMMEDIATE").run();
           try {
-            flushFights();
+            flushFightsInTx();
             trimFights(db);
             db.prepare("COMMIT").run();
           } catch (error) {
