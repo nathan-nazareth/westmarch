@@ -83,7 +83,7 @@ document.body.addEventListener("click", (e) => {
   const href = a.getAttribute("href");
   if (!href || !href.startsWith("/guide")) return;
   // Preserve native browser actions for new tabs, downloads, and modifier-clicks.
-  if (a.target === "_blank" || a.hasAttribute("download") || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if ((a.target && a.target !== "_self") || a.hasAttribute("download") || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   navigate(href);
 });
