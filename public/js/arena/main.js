@@ -29,6 +29,20 @@ copyBtn.addEventListener("click", () => {
   if (!state.a || !state.b) return;
   copyPermalink($("copy-btn"));
 });
+
+// "f" puts keyboard users one keystroke away from resolving a ready duel.
+const fightBtn = $("fight-btn");
+fightBtn.setAttribute("aria-keyshortcuts", "f");
+fightBtn.title = "Press F to focus the duel button";
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "f" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (!state.a || !state.b) return;
+  e.preventDefault();
+  fightBtn.focus();
+});
+
 function randomMatchup() {
   if (!store.roster || store.roster.characters.length < 2) return;
   clearResult();
