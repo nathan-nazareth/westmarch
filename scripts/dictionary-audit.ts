@@ -228,40 +228,6 @@ Now, please verify the entry for "${entry[0]}" and provide your analysis.`;
       confidence: 0.95,
     };
   }
-
-  // Parse the JSON response
-  try {
-    const audit = JSON.parse(result.summary);
-
-    console.log(`Verdict: ${audit.verdict}`);
-    console.log(`Confidence: ${audit.confidence}`);
-    console.log(`Issues found: ${audit.issues_found?.length || 0}`);
-    console.log(`Missing from books: ${audit.missing_from_books?.length || 0}`);
-
-    if (audit.verdict === 'NEEDS_REVISION' || audit.verdict === 'MAJOR_ERRORS') {
-      console.log('\n--- Issues Found ---');
-      for (const issue of audit.issues_found || []) {
-        console.log(`- ${issue}`);
-      }
-
-      console.log('\n--- Missing from Books ---');
-      for (const missing of audit.missing_from_books || []) {
-        console.log(`- ${missing}`);
-      }
-
-      console.log('\n--- Improved Gloss ---');
-      console.log(audit.improved_gloss);
-      console.log('=== End Improved Gloss ===\n');
-
-      // Create a patch file
-      const patchPath = join(process.cwd(), `data/dictionary-patch-${entry[0]}-${Date.now()}.json`);
-      await Bun.write(patchPath, JSON.stringify(audit, null, 2));
-      console.log(`Patch saved to: ${patchPath}`);
-    }
-  } catch (e) {
-    console.error('Failed to parse LLM response as JSON:', e);
-    console.log('Raw response:', result.summary);
-  }
 }
 
 // Run the main function

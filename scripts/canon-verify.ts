@@ -413,8 +413,8 @@ function main() {
 
   // Verify canon duels
   console.log(`Verifying ${canonSample.length} canon duels...`);
-  for (const [key, note] of canonSample) {
-    const results = verifyCanonDuel(key, note);
+  for (const [key, duel] of canonSample) {
+    const results = verifyCanonDuel(key, duel.note);
     for (const r of results) {
       report.entries.push(r);
       report.totalChecked++;
