@@ -21,6 +21,10 @@ if (process.env.WESTMARCH_DB_WAL === "1") {
 // (and the per-insert WAL sync in WAL mode), reducing chronicle write overhead
 // while SQLite still provides atomic, crash-consistent transactions.
 db.exec("PRAGMA synchronous = NORMAL;");
+// Chronicle entries are public match history, not private records. Avoid
+// overwriting every deleted row when the bounded table is trimmed; this keeps
+// trim writes proportional to the changed pages instead of the removed data.
+db.exec("PRAGMA secure_delete = OFF;");
 // Wait for a held write lock (concurrent arena runs, watchdog sweeps) instead
 // of failing mid-seed with SQLITE_BUSY.
 db.exec("PRAGMA busy_timeout = 30000;");
