@@ -143,7 +143,8 @@ export function explainFight(
 
   // Scan the five stats in place: no per-duel key list, edge objects, sort, or filters.
   // Retain the selected values here to avoid four dynamic property lookups later.
-  for (const key of STAT_KEYS) {
+  for (let i = 0; i < STAT_KEYS.length; i++) {
+    const key = STAT_KEYS[i]!;
     const winnerValue = winner[key];
     const loserValue = loser[key];
     const diff = winnerValue - loserValue;
