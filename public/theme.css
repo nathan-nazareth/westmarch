@@ -90,6 +90,7 @@ input,
 select,
 textarea {
   color: inherit;
+  caret-color: currentColor;
   max-width: 100%;
   min-width: 0;
 }
