@@ -403,6 +403,17 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Mîm besought Húrin to spare his life at the doors of Nargothrond; but Húrin gave no heed to his prayer, and slew him there.",
     src: "s",
   },
+  // ⚔️ The Nirnaeth Arnoediad ⚔️
+  "hurin|gothmog": {
+    note: "At the Nirnaeth, Húrin stood alone and hewed a path of trolls until the Orcs grappled him and buried him beneath their numbers; Gothmog bound him and dragged him to Angband with mockery. The chronicle scores Gothmog the stronger, and agrees with the book.",
+    src: "s",
+    chronicle: "gothmog",
+  },
+  "hurin|morgoth-diminished": {
+    note: "Húrin was brought before Morgoth and defied him; Morgoth cursed him, set him in a chair of stone upon Thangorodrim, and bound him there to watch the ruin of his kin. The chronicle scores Morgoth the stronger, and agrees with the book.",
+    src: "s",
+    chronicle: "morgoth-diminished",
+  },
   // 🌑 The First Blood in the Blessed Realm 🌑
   "melkor-prime|finwe": {
     note: "Melkor came to the house of Fëanor at Formenos and slew Finwë King of the Noldor before his doors, and spilled the first blood in the Blessed Realm; and he broke the stronghold and took the Silmarils.",

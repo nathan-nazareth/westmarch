@@ -416,6 +416,17 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Mîm besought Húrin to spare his life at the doors of Nargothrond; but Húrin gave no heed to his prayer, and slew him there.",
     src: "s", kind: "winner",
   },
+  // ⚔️ The Nirnaeth Arnoediad ⚔️
+  "hurin|gothmog": {
+    winner: "gothmog",
+    how: "At the Nirnaeth, Húrin stood alone and hewed a path of trolls until the Orcs grappled him and buried him beneath their numbers; Gothmog bound him and dragged him to Angband with mockery (The Silmarillion, 'Of the Ruin of Beleriand').",
+    src: "s", kind: "winner",
+  },
+  "hurin|morgoth-diminished": {
+    winner: "morgoth-diminished",
+    how: "Húrin was brought before Morgoth and defied him; Morgoth cursed him, set him in a chair of stone upon Thangorodrim, and bound him there to watch the ruin of his kin (The Silmarillion, 'Of the Ruin of Beleriand').",
+    src: "s", kind: "winner",
+  },
   // 🌑 The First Blood in the Blessed Realm 🌑
   "melkor-prime|finwe": {
     winner: "melkor-prime",
