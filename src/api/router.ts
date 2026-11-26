@@ -309,7 +309,7 @@ export function createRouter(platform: Platform) {
 
     if (path.startsWith("/api/portrait/")) {
       const slug = decodeURIComponent(path.slice("/api/portrait/".length));
-      const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
+      const c = q("SELECT slug, name, species, faction, aliases_norm FROM characters WHERE slug = ?").get(slug);
       if (!c) return { type: "body", status: 404, body: "Not found", mime: "text/plain" };
       // The single canonical matching rule (src/portrait.js) decides which
       // picture belongs to whom — the same rule the manifest is built with.
