@@ -387,8 +387,9 @@ footer code { color: var(--gold); background: #1d1813; padding: 1px 6px; border-
 .guide-link { display: inline-block; margin: 2px 0 8px; font-size: .78rem; color: var(--gold); text-decoration: none; border-bottom: 1px dotted #6d5a2a; }
 .guide-link:hover { color: var(--gold-bright); }
 details.block { margin-top: 14px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-xl); padding: 10px 16px 14px; }
-details.block summary { cursor: pointer; color: var(--quiet); font-size: .85rem; letter-spacing: .04em; user-select: none; }
-details.block summary:hover { color: var(--gold); }
+details.block summary { cursor: pointer; color: var(--quiet); font-size: .85rem; letter-spacing: .04em; user-select: none; transition: color var(--duration-fast) var(--ease); }
+details.block summary::marker { color: var(--gold); }
+details.block summary:hover { color: var(--gold-bright); }
 details.block summary:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
 details.block[open] summary { margin-bottom: 8px; }
 details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8px 0; }

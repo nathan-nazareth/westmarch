@@ -9,7 +9,9 @@ const ROUTINE = /^(chore: arena duel validation|docs: expand guide entry|feat: i
 
 // map blob sha -> packed size
 const packSizes = new Map<string, number>();
-for (const line of git(["verify-pack", "-v", ".git/objects/pack/pack-*.idx"]).split(/\r?\n/)) {
+const idxPath = globSyncIdx();
+function globSyncIdx(): string { const fs = require("node:fs") as typeof import("node:fs"); const d = `${CWD}/.git/objects/pack`; const f = fs.readdirSync(d).filter(x=>x.endsWith(".idx")); return `${d}/${f[0]}`; }
+for (const line of git(["verify-pack", "-v", idxPath]).split(String.fromCharCode(10))) {
   const m = /^([0-9a-f]{40}) blob (\d+) (\d+) (\d+)/.exec(line);
   if (m) packSizes.set(m[1], Number(m[4])); // compressed size in pack
 }
@@ -21,9 +23,9 @@ const raw = git([
 ]);
 let cur = "";
 let routineDb = 0, routineDbPacked = 0, allDb = 0, allDbPacked = 0, n = 0;
-for (const line of raw.split(/\r?\n/)) {
+for (const line of raw.split(String.fromCharCode(10))) {
   if (line.startsWith("@@@")) { cur = line.slice(3).split("|")[1] ?? ""; continue; }
-  const m = /^:\d+ \d+ ([0-9a-f]{40}) ([A-Z])\t/.exec(line);
+  const m = /^:(\d+) (\d+) ([0-9a-f]{40}) ([A-Z])	/.exec(line);
   if (!m) continue;
   n++;
   const sha = m[1];
@@ -43,7 +45,7 @@ for (const [sha, size] of packSizes) {
   totalPacked += size;
   const p = git(["rev-list", "--all", "--objects"]).includes(sha) ? null : null;
 }
-const objs = git(["rev-list", "--all", "--objects"]).split(/\r?\n");
+const objs = git(["rev-list", "--all", "--objects"]).split(String.fromCharCode(10));
 const pathOf = new Map<string, string>();
 for (const l of objs) { const [s, ...rest] = l.split(" "); if (rest.length) pathOf.set(s, rest.join(" ")); }
 for (const [sha, size] of packSizes) {
