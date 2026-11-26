@@ -144,8 +144,16 @@ input.addEventListener("input", () => {
   setTimeout(async () => {
     if (token !== t) return;
     const res = await getJson(`/api/guide/search?q=${encodeURIComponent(q)}`);
-    if (token !== t || !Array.isArray(res)) return;
+    if (token !== t) return;
     closeDrop();
+    if (!Array.isArray(res)) {
+      const div = document.createElement("div");
+      div.className = "opt none";
+      div.innerHTML = '<span class="sub">search is unavailable — try again</span>';
+      drop.appendChild(div);
+      drop.setAttribute("aria-expanded", "true");
+      return;
+    }
     if (!res.length) {
       const div = document.createElement("div");
       div.className = "opt none";

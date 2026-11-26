@@ -1,11 +1,11 @@
-// ─── Portrait-file matching — the single canonical rule ────────────────────
+// ДДД Portrait-file matching - the single canonical rule ДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДДД
 // Plain JavaScript on purpose: this one rule is needed by the Bun server, the
 // Cloudflare Worker AND the build scripts, which run under both runtimes.
 // Every consumer resolves portraits through these two functions, so a change
 // here (like the Mablung alias collision) is a change everywhere at once.
 //
 // A character's portrait is images/<file> when the file's stem normalizes to
-// the character's slug, full name, or any alias — case, accents, spaces and
+// the character's slug, full name, or any alias - case, accents, spaces and
 // apostrophes are all ignored.
 
 /**
@@ -40,20 +40,51 @@ export function portraitKeys(char) {
   return keys;
 }
 
+const PORTRAIT_EXTENSION = /\.(png|jpe?g|webp|gif|svg)$/i;
+const PORTRAIT_INDEX_CACHE = new WeakMap();
+
+/**
+ * Index an immutable image-file snapshot by normalized stem. The original
+ * matching rule scans every file for every fighter; sharing this index means
+ * each filename is normalized once even when the roster contains many
+ * fighters and aliases.
+ *
+ * @param {string[]} files
+ * @returns {Map<string, { file: string, order: number }>}
+ */
+function portraitIndex(files) {
+  const cached = PORTRAIT_INDEX_CACHE.get(files);
+  if (cached) return cached;
+
+  const index = new Map();
+  for (let order = 0; order < files.length; order++) {
+    const file = files[order];
+    if (!PORTRAIT_EXTENSION.test(file)) continue;
+    const stem = clean(normalize(file.replace(/\.[^.]+$/, "")));
+    // Preserve the old first-file-wins behavior for duplicate stems.
+    if (!index.has(stem)) index.set(stem, { file, order });
+  }
+  PORTRAIT_INDEX_CACHE.set(files, index);
+  return index;
+}
+
 /**
  * The first of `files` (image filenames) that matches one of `keys`, or null.
+ * The selected file retains directory order, so alias collisions behave exactly
+ * as they did when the list was scanned directly.
  *
  * @param {string[]} files
  * @param {Set<string>} keys
  * @returns {string | null}
  */
 export function matchPortraitFile(files, keys) {
-  for (const f of files) {
-    if (!/\.(png|jpe?g|webp|gif|svg)$/i.test(f)) continue;
-    const stem = clean(normalize(f.replace(/\.[^.]+$/, "")));
-    if (keys.has(stem)) return f;
+  const index = portraitIndex(files);
+  let match = null;
+  for (const key of keys) {
+    const candidate = index.get(key);
+    if (candidate && (!match || candidate.order < match.order)) match = candidate;
   }
-  return null;
+  return match?.file ?? null;
 }
 
 export const IMG_MIME = {

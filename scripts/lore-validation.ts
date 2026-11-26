@@ -138,8 +138,8 @@ function validateFight(): {
 } {
   const [a, b] = pickTwo();
 
-  const statsA = { strength: a.strength, mental: a.mental, weapon: a.weapon, agility: a.agility, experience: a.experience };
-  const statsB = { strength: b.strength, mental: b.mental, weapon: b.weapon, agility: b.agility, experience: b.experience };
+  const statsA = { strength: a.strength, mental: a.mental, weapon: a.weapon, agility: a.agility, experience: a.experience, age: a.age, maxAge: a.maxAge, vigor: a.vigor };
+  const statsB = { strength: b.strength, mental: b.mental, weapon: b.weapon, agility: b.agility, experience: b.experience, age: b.age, maxAge: b.maxAge, vigor: b.vigor };
 
   const rawPowerA = rawScore(statsA);
   const rawPowerB = rawScore(statsB);

@@ -16,10 +16,10 @@ const src = ROSTER.map((row) => {
   const name = row[0]; const slug = slugify(name);
   const all = [row[1] ?? "", EXTRA_ALIASES[slug] ?? ""].filter(Boolean).join(",");
   const seen = new Set<string>();
-  const aliases = all.split(",").map(t=>t.trim()).filter(t=>{const k=t.toLowerCase(); if(!t||seen.has(k))return false; seen.add(k); return true;});
+  const aliases = all.split(",").map((t: string) => t.trim()).filter((t: string) => {const k=t.toLowerCase(); if(!t||seen.has(k))return false; seen.add(k); return true;});
   return { name, slug, aliasStr: aliases.join(","), keys: portraitKeys({slug,name,aliasesNorm:aliases.join(",")}) };
 });
-const srcBySlug = new Map(src.map(s => [s.slug, s]));
+const srcBySlug = new Map<string, (typeof src)[number]>(src.map(s => [s.slug, s]));
 
 console.log(`source roster: ${src.length}   db rows: ${dbChars.length}`);
 const dbSlugs = new Set(dbChars.map(c=>c.slug));
