@@ -23,9 +23,7 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     return;
   }
   if (setInput) {
-    const input = ;
-    input.setAttribute("aria-keyshortcuts", "/");
-    input.title = "Press / to jump to a fighter search box";
+    const input = $(`input-${side}`);
     input.value = c.name;
     const clearBtn = $(`clear-${side}`);
     const searchbox = input.closest(".searchbox");
@@ -214,7 +212,7 @@ export function wireSearchBoxes() {
   }
 
   for (const side of ["a", "b"]) {
-    const input = ;
+    const input = $(`input-${side}`);
     input.setAttribute("aria-keyshortcuts", "/");
     input.title = "Press / to jump to a fighter search box";
     const drop = $(`drop-${side}`);
