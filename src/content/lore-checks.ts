@@ -198,6 +198,12 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["sauron", "anarion", ">", "Anárion held Osgiliath and for a time drove Sauron back, but Sauron gathered his strength again and Anárion was slain in the valley of Gorgoroth"],
   // 🐉 The Worm and the Daughter of Húrin 🐉
   ["glaurung", "nienor", ">", "At Amon Ethir the Worm put forth his power and laid a spell of darkness and forgetfulness upon Nienor, and his malevolence undid her"],
+
+  // 🆕 Additional book-attested outcomes (power order agrees) 🆕
+  ["gothmog", "hurin", ">", "At the Nirnaeth, Húrin stood alone and hewed a path of trolls until the Orcs grappled him and buried him beneath their numbers; Gothmog bound him and dragged him to Angband with mockery (The Silmarillion, 'Of the Ruin of Beleriand')"],
+  ["morgoth-diminished", "hurin", ">", "Húrin was brought before Morgoth and defied him; Morgoth cursed him, set him in a chair of stone upon Thangorodrim, and bound him there to watch the ruin of his kin (The Silmarillion, 'Of the Ruin of Beleriand')"],
+  ["curufin", "eol", ">", "At the Fords of Aros Curufin's riders waylaid Eöl and took him captive; Curufin released him with a warning never to return (The Silmarillion, 'Of Maeglin')"],
+  ["beren", "telchar", ">", "In that battle by Sarn Athrad Beren fought his last fight, and himself slew the Lord of Nogrod, and wrested from him the Necklace of the Dwarves (The Silmarillion, 'Of the Ruin of Doriath')"],
 ];
 
 /** The canon contract: the hand-written checks plus the night-shift packs'. */
