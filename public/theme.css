@@ -84,6 +84,10 @@ select,
 textarea {
   font: inherit;
 }
+/* Numeric fields use the same aligned figures as the book's tables. */
+input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
 
 /* Labels for enabled controls carry the same click affordance as the control. */
 label:has(input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled)) {
