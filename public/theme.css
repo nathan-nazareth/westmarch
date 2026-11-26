@@ -227,7 +227,8 @@ h4 {
 }
 
 /* Keep prose lines even without forcing rigid columns. */
-p {
+p,
+li {
   text-wrap: pretty;
 }
 
