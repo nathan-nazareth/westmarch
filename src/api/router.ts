@@ -388,7 +388,7 @@ export function createRouter(platform: Platform) {
             db.prepare("ROLLBACK").run();
             throw error;
           }
-        } else if (fightQueue.length >= FIGHT_BATCH) {
+        } else if (fightQueue.length >= FIGHT_BATCH * 4) {
           flushFights();
         }
       }
