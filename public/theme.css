@@ -257,6 +257,7 @@ a {
 a[href]:hover,
 a[href]:focus-visible {
   text-decoration-color: currentColor;
+  text-decoration-thickness: .14em;
 }
 
 /* Selected text keeps the page's own ink, so both rooms retain their palette. */
