@@ -43,6 +43,11 @@ const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
 
 export function createRouter(platform: Platform) {
   const db: Db = platform.db;
+  // Transaction control is on the duel hot path. Prepare these statements
+  // once so each chronicle flush does not recompile the same three commands.
+  const beginFightWrite = db.prepare("BEGIN IMMEDIATE");
+  const commitFightWrite = db.prepare("COMMIT");
+  const rollbackFightWrite = db.prepare("ROLLBACK");
   // The duel hot path writes one chronicle row per bout. Left to itself
   // SQLite runs every INSERT in its own transaction: a rollback journal, a
   // page write and a commit for each single fight. The rows are queued in
@@ -89,12 +94,12 @@ export function createRouter(platform: Platform) {
   /** Write the queued duels to the chronicle in one transaction. */
   const flushFights = () => {
     if (!fightQueue.length) return;
-    db.prepare("BEGIN IMMEDIATE").run();
+    beginFightWrite.run();
     try {
       flushFightsInTx();
-      db.prepare("COMMIT").run();
+      commitFightWrite.run();
     } catch (error) {
-      db.prepare("ROLLBACK").run();
+      rollbackFightWrite.run();
       throw error;
     }
   };
@@ -417,13 +422,13 @@ export function createRouter(platform: Platform) {
         // batches so the duel path stays cheap. MAX(id) still counts them all.
         if (fightsSinceTrim >= FIGHT_SLACK) {
           fightsSinceTrim = 0;
-          db.prepare("BEGIN IMMEDIATE").run();
+          beginFightWrite.run();
           try {
             flushFightsInTx();
             trimFights(db);
-            db.prepare("COMMIT").run();
+            commitFightWrite.run();
           } catch (error) {
-            db.prepare("ROLLBACK").run();
+            rollbackFightWrite.run();
             throw error;
           }
         } else if (fightQueue.length >= FIGHT_BATCH * 4) {
