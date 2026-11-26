@@ -131,6 +131,11 @@ export function createRouter(platform: Platform) {
   // Combat profiles are stable, but the writable server can be reseeded by a
   // separate process. Cache them until that connection reports a new SQLite
   // data version so the duel hot path avoids two character lookups per fight.
+  // PRAGMA data_version is cheap but still adds a query to every duel. A
+  // reseed performed by another process remains visible within one second.
+  const DATA_VERSION_CHECK_MS = 1000;
+  let dataVersionCheckedAt = 0;
+
   let fightCharacterCache: {
     version: number;
     bySlug: Map<string, any | null>;
@@ -138,7 +143,12 @@ export function createRouter(platform: Platform) {
   } | null = null;
 
   function fightCharacters(aSlug: string, bSlug: string): [any | null, any | null] {
-    const version = platform.writable ? currentDataVersion() : 0;
+    const now = Date.now();
+    let version = fightCharacterCache?.version ?? 0;
+    if (platform.writable && now - dataVersionCheckedAt >= DATA_VERSION_CHECK_MS) {
+      dataVersionCheckedAt = now;
+      version = currentDataVersion();
+    }
 
     let cache = fightCharacterCache;
     if (!cache || cache.version !== version) {
