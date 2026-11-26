@@ -64,16 +64,6 @@ function reset() {
   $("input-a").focus();
 }
 
-// "/" focuses the fighter search from anywhere outside a form field.
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
-  e.preventDefault();
-  const input = $("input-a");
-  input.focus();
-  input.select();
-});
 // "r" rolls a random matchup from anywhere outside the search fields.
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "r" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
