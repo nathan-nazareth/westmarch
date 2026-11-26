@@ -224,7 +224,13 @@ input.addEventListener("keydown", (e) => {
     paintHighlight();
   } else if (e.key === "Enter") {
     e.preventDefault();
-    pickOpt(list[highlight] || list[0]);
+    const selected = list[highlight] || list[0];
+    if (selected?.dataset.guideHref) {
+      pickOpt(selected);
+    } else {
+      const q = input.value.trim();
+      if (q) navigate(`/guide/glossary?q=${encodeURIComponent(q)}`);
+    }
   } else if (e.key === "Escape") {
     e.preventDefault();
     closeDrop();
