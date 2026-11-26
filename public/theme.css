@@ -294,3 +294,11 @@ button {
 summary {
   touch-action: manipulation;
 }
+
+/* Controls should not select their labels when activated. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+summary {
+  -webkit-user-select: none;
+  user-select: none;
+}
