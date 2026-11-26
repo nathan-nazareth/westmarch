@@ -1,0 +1,61 @@
+# Westmarch deploy — publishes the Worker to Cloudflare on every push to main.
+#
+# The account's GitHub Actions minutes are not paid for, so CI never runs and
+# cannot gate this. The deploy therefore stands on its own: it installs the
+# dependencies, prepares the Cloudflare assets, and ships the Worker.
+#
+#   CLOUDFLARE_API_TOKEN   repo secret   Account -> Workers Scripts -> Edit
+#   CLOUDFLARE_ACCOUNT_ID  repo variable  the account that owns the Worker
+#
+# The token is passed through the environment, never written into a file or an
+# argument, so it cannot leak into a build log.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The build scripts (prepare-cloudflare.mjs) need Node's own sqlite
+      # module, so they run under Node — not bun.
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      # Cloudflare builds with `bun install --frozen-lockfile`, so a stale
+      # bun.lock fails the deploy even when `npm ci` is happy.
+      - name: Check bun lockfile
+        run: bun install --frozen-lockfile --lockfile-only
+
+      # Mirrors the portraits into public/images and bundles data/ into
+      # public/data/index.json for the Worker.
+      - name: Prepare Cloudflare assets
+        run: npm run prepare:cf
+
+      - name: Deploy to Cloudflare
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
