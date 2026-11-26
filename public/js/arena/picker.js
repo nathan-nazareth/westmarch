@@ -35,7 +35,7 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   if (!quiet) clearResult();
   state[side] = c;
   const searchStatus = document.getElementById(`search-status-${side}`);
-  if (searchStatus) searchStatus.textContent = `${c.name} selected.`;
+  if (searchStatus) searchStatus.textContent = `${c.name} selected. You can now choose the other warrior or start the duel.`;
   renderCard(side, c);
   updateCenter();
   syncUrl();
