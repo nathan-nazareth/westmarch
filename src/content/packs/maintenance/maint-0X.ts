@@ -677,6 +677,18 @@ export const pack: Pack = {
       "The Balrog of Moria — the thing under the mountain that the Dwarves dug too deep to find. It waited in the dark for thousands of years, and then Gandalf stood on the Bridge of Khazad-dûm and said the famous words.",
       "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out its people — and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"
     ],
+
+    // Batch 15 (this sweep): character book-tag corrections — oropher and amdir
+    // do not appear in the published books (Hobbit, LotR, Silmarillion) at all.
+    // Their entries derive from Unfinished Tales; tags cleared from 's' to ''.
+    "oropher": ["",
+      "The first king of the Woodland Realm, grandfather to Legolas. He marched to the Last Alliance and met his end in the assault on Mordor.",
+      "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlad he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home. (This account is from Unfinished Tales; Oropher does not appear in The Hobbit, The Lord of the Rings, or The Silmarillion.)"
+    ],
+    "amdir": ["",
+      "The king of Lórien before its golden age, who met his end with two-thirds of his army on the plain of Dagorlad fighting Sauron.",
+      "Called Malgalad in some tellings, he led Lórien's host to the Last Alliance beside Oropher's Silvan folk, both eager and both unadvised in the ways of Sauron's war. The marshland trapped their charge; Amdír fell with the greater part of his people where the Dead Marshes now spread, and the candles of the dead light his grave-ground. (This account is from Unfinished Tales; Amdir does not appear in The Hobbit, The Lord of the Rings, or The Silmarillion.)"
+    ],
   },
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
