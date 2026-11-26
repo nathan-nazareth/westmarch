@@ -258,6 +258,9 @@ export function wireSearchBoxes() {
     }
 
     input.addEventListener("input", () => {
+      // Invalidate stale matches immediately so Enter cannot select a
+      // fighter from the previous query while the next search is debouncing.
+      closeDrop(side);
       toggleClearBtn();
       // A new query invalidates the old card; keep the board from showing a
       // fighter who no longer matches what the search box says.
