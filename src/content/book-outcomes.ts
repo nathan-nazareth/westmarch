@@ -155,7 +155,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   },
   "ancalagon|earendil": {
     winner: "earendil",
-    how: "Eärendil came against him out of the West in his shining ship, and cast him down - and Thangorodrim broke beneath his fall.",
+    how: "Before the rising of the sun Eärendil slew Ancalagon the Black, the mightiest of the dragon-host, and cast him from the sky; and he fell upon the towers of Thangorodrim, and they were broken in his ruin.",
     src: "s", kind: "override",
   },
   "beren|curufin": {
