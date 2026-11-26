@@ -371,6 +371,7 @@ export function wireSearchBoxes() {
         }
         if (choice) {
           pick(side, choice, { setInput: true });
+          advanceFocus(side);
         } else {
           const searchStatus = document.getElementById(`search-status-${side}`);
           if (searchStatus) {
