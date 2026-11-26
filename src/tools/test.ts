@@ -740,9 +740,17 @@ for (const s of exempt) {
 {
   const hook = join(import.meta.dir, "..", "..", "scripts", "git-hooks", "pre-push");
   const zero = "0000000000000000000000000000000000000000";
-  const tip = "ed34bac";        // HEAD
-  const parent = "e9740e4";      // HEAD~1
-  const ancestor = "5427c01";   // HEAD~2
+  // Resolve the commits from the repository at run time. Hard-coding hashes
+  // broke as soon as the published history was rewritten and the old commits
+  // became unreachable — the guard then had nothing to test against.
+  const git = (rev: string): string => {
+    const proc = Bun.spawnSync(["git", "rev-parse", rev], { cwd: join(import.meta.dir, "..", "..") });
+    if (proc.exitCode !== 0) throw new Error(`git rev-parse ${rev} failed`);
+    return proc.stdout.toString().trim();
+  };
+  const tip = git("HEAD");
+  const parent = git("HEAD~1");
+  const ancestor = git("HEAD~2");
 
   const runHook = async (input: string): Promise<number> => {
     const proc = Bun.spawn([hook], { stdin: "pipe", stdout: "pipe", stderr: "pipe" });
