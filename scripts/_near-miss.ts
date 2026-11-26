@@ -39,7 +39,7 @@ console.log("\n── NEAR-MISS: a fighter with NO image whose slug/name is 1-2 
 let m=0;
 for(const f of fighters){
   if([...f.keys].some(k=>files.some(file=>clean(norm(file.replace(/\.[^.]+$/,"")))===k)))continue;
-  const cand=f.keys.filter(k=>k.length>=4);
+  const cand=[...f.keys].filter(k=>k.length>=4);
   for(const file of files){
     const stem=clean(norm(file.replace(/\.[^.]+$/,"")));
     for(const k of cand){

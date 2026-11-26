@@ -1,4 +1,4 @@
-const dictNorm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const dictNorm = (s: string) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 const sampleWords = Array.from({ length: 400 }, (_, i) => ({
   word: `Word_${i}_mithril_${i % 10}`,

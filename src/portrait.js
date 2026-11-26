@@ -8,20 +8,31 @@
 // the character's slug, full name, or any alias — case, accents, spaces and
 // apostrophes are all ignored.
 
+/**
+ * @param {unknown} s
+ * @returns {string}
+ */
 const normalize = (s) =>
   String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
+/**
+ * @param {string} s
+ * @returns {string}
+ */
 const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
 
 /**
  * Every normalized key a portrait file may be named after for `char`.
  * Accepts the alias list under either `aliasesNorm` or the database's
  * `aliases_norm` column name, so callers can pass a raw row straight through.
+ *
+ * @param {{ slug?: string, name?: string, aliasesNorm?: string, aliases_norm?: string }} char
+ * @returns {Set<string>}
  */
 export function portraitKeys(char) {
   const { slug, name } = char;
   const aliasList = char.aliasesNorm ?? char.aliases_norm ?? "";
-  const keys = new Set([clean(slug), clean(normalize(name))]);
+  const keys = new Set([clean(normalize(slug)), clean(normalize(name))]);
   for (const a of String(aliasList).split(",")) {
     const t = clean(normalize(a.trim()));
     if (t) keys.add(t);
@@ -29,7 +40,13 @@ export function portraitKeys(char) {
   return keys;
 }
 
-/** The first of `files` (image filenames) that matches one of `keys`, or null. */
+/**
+ * The first of `files` (image filenames) that matches one of `keys`, or null.
+ *
+ * @param {string[]} files
+ * @param {Set<string>} keys
+ * @returns {string | null}
+ */
 export function matchPortraitFile(files, keys) {
   for (const f of files) {
     if (!/\.(png|jpe?g|webp|gif|svg)$/i.test(f)) continue;
