@@ -9,7 +9,7 @@ export const pack: Pack = {
   title: "Heirloom: the Horn of the Mark",
   scope: "One hour on the Horn of the Mark — its making by Dwarves from Scatha the Worm's hoard, its bearing by Eorl the Young and later by Meriadoc (Merry), and its fate in the Shire.",
   roster: [
-    ["Horn of the Mark", "", "Creature", "Rohan", 1, 1, 1, 1, 1, 1, "An heirloom of the house of Eorl, made by Dwarves from the hoard of Scatha the Worm."],
+    ["Horn of the Mark", "", "Relic", "Rohan", 1, 1, 1, 1, 1, 1, "An heirloom of the house of Eorl, made by Dwarves from the hoard of Scatha the Worm."],
   ],
   characters: {
     "horn-of-the-mark": ["l",

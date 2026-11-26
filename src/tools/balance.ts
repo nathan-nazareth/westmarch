@@ -78,7 +78,10 @@ const TIER_OVERRIDES: Record<string, number> = {
   gollum: 4.75,
 };
 
-function tierOf(f: Fighter): number {
+function tierOf(f: Fighter): number | null {
+  // Relics are heirlooms, not combatants. They carry a page in the Red Book
+  // and no place in the arena, so no tier is expected of them.
+  if (f.species === "Relic") return null;
   return TIER_OVERRIDES[f.slug] ?? SPECIES_TIER[f.species] ?? 5;
 }
 
@@ -87,6 +90,7 @@ const GAP = 1.5; // tier separation required for an enforced expectation
 /** Expected winner of a duel, or null if too close to call. */
 function shouldWin(a: Fighter, b: Fighter): Fighter | null {
   const ta = tierOf(a), tb = tierOf(b);
+  if (ta === null || tb === null) return null;
   if (ta - tb >= GAP) return a;
   if (tb - ta >= GAP) return b;
   return null;
@@ -133,13 +137,16 @@ function rand(): number { // LCG for reproducible sampling
 
 console.log("── Balance soak: random duels vs lore expectation ──\n");
 
+// Relics are heirlooms, not combatants: they never appear in a sampled duel.
+const COMBATANTS = FIGHTERS.filter((f) => f.species !== "Relic");
+
 let totalDuels = 0, totalUpsets = 0;
 for (let round = 1; round <= rounds; round++) {
   let upsets = 0;
   const samples: string[] = [];
   for (let d = 0; d < duelsPerRound; d++) {
-    const a = FIGHTERS[Math.floor(rand() * FIGHTERS.length)];
-    let b = FIGHTERS[Math.floor(rand() * FIGHTERS.length)];
+    const a = COMBATANTS[Math.floor(rand() * COMBATANTS.length)];
+    let b = COMBATANTS[Math.floor(rand() * COMBATANTS.length)];
     if (b.slug === a.slug) continue;
     totalDuels++;
     const winner = resolveDuel(a, b);
@@ -166,11 +173,12 @@ const upsets = audit();
 //   must beat every fighter with tier >= own + GAP  → power > mustBeatMax
 //   must lose to every fighter with tier >= own + GAP → power < mustLoseMin
 const bounds = new Map<string, { f: Fighter; beatMax: number; loseMin: number }>();
-for (const f of FIGHTERS) bounds.set(f.slug, { f, beatMax: -Infinity, loseMin: Infinity });
-for (let i = 0; i < FIGHTERS.length; i++) {
-  for (let j = i + 1; j < FIGHTERS.length; j++) {
-    const a = FIGHTERS[i], b = FIGHTERS[j];
+for (const f of COMBATANTS) bounds.set(f.slug, { f, beatMax: -Infinity, loseMin: Infinity });
+for (let i = 0; i < COMBATANTS.length; i++) {
+  for (let j = i + 1; j < COMBATANTS.length; j++) {
+    const a = COMBATANTS[i], b = COMBATANTS[j];
     const ta = tierOf(a), tb = tierOf(b);
+    if (ta === null || tb === null) continue;
     if (ta - tb >= GAP) {
       const w = bounds.get(a.slug)!; w.beatMax = Math.max(w.beatMax, b.power);
     } else if (tb - ta >= GAP) {

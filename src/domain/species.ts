@@ -45,6 +45,10 @@ export const SPECIES: Record<string, SpeciesDef> = {
   "Fell beast":   { maxAge: 500,   vigor: "T" },
   "Eagle":        { maxAge: 8000,  vigor: "T" },
   "Creature":     { maxAge: 8000,  vigor: "T" },
+  // Heirlooms: swords, crowns and gems that have a page in the Red Book but
+  // cannot fight. They are kept in the roster so their pages and links work,
+  // and the arena leaves them out of the duellable cast.
+  "Relic":        { maxAge: 8000,  vigor: "T" },
   "Raven":        { maxAge: 200,   vigor: "T" },
   "Mearas":       { maxAge: 90,    vigor: "T" },
   "Man":          { maxAge: 90,    vigor: "M" },

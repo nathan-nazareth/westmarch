@@ -250,6 +250,10 @@ export function createRouter(platform: Platform) {
     const characters = q(`SELECT slug, name, aliases, species, faction, strength, mental, weapon, agility,
                           experience, age, max_age, vigor, power, blurb FROM characters ORDER BY name_norm`)
       .all()
+      // Relics are heirlooms with a page in the Red Book, not duellable
+      // fighters. They stay in the roster so their pages and links resolve,
+      // but the arena does not offer them in the picker.
+      .filter((c: any) => c.species !== "Relic")
       .map((c: any) => ({
         slug: c.slug, name: c.name, aliases: c.aliases, species: c.species, faction: c.faction,
         kind: kindOf(c.slug, c.species),

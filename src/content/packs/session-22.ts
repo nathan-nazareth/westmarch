@@ -9,7 +9,7 @@ export const pack: Pack = {
   title: "Heirloom: the Arkenstone",
   scope: "One hour on the Arkenstone, Heart of the Mountain — its finding beneath Erebor, its keeping by the Kings under the Mountain, its loss to Smaug, its recovery by Bilbo, and its final rest on Thorin's tomb.",
   roster: [
-    ["Arkenstone", "", "Creature", "Erebor", 1, 1, 1, 1, 1, 1, "The great white gem of Erebor, Heart of the Mountain, found by Thráin I and kept as the crown jewel of the Kings under the Mountain."],
+    ["Arkenstone", "", "Relic", "Erebor", 1, 1, 1, 1, 1, 1, "The great white gem of Erebor, Heart of the Mountain, found by Thráin I and kept as the crown jewel of the Kings under the Mountain."],
   ],
   characters: {
     "arkenstone": ["h",
