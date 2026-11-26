@@ -5,7 +5,7 @@
 // static frontend. The Cloudflare Worker (worker/index.ts) is the other
 // adapter for the same routes.
 import { join, extname } from "node:path";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { db, ensureSeeded } from "./src/db/index.js";
 import { createRouter } from "./src/api/router.js";
 import { dbFromQuery, stmtFrom, type ApiRequest, type ApiResult, type DataFs } from "./src/api/platform.js";
@@ -95,18 +95,22 @@ function secure(res: Response): Response {
   return res;
 }
 
-// Cache static asset handles so repeat requests avoid a filesystem lookup and
-// a fresh file handle. Public assets are stable for the lifetime of a build.
-const staticFiles = new Map<string, ReturnType<typeof Bun.file>>();
+// Cache static asset handles and their validators so repeat requests avoid a
+// filesystem lookup, a fresh file handle, and a full response body. Public
+// assets are stable for the lifetime of a build.
+type StaticAsset = { file: ReturnType<typeof Bun.file>; etag: string };
+const staticFiles = new Map<string, StaticAsset>();
 
-function staticAsset(path: string): ReturnType<typeof Bun.file> | null {
+function staticAsset(path: string): StaticAsset | null {
   const cached = staticFiles.get(path);
   if (cached) return cached;
 
   const file = join(PUBLIC, path);
   if (!file.startsWith(PUBLIC) || !existsSync(file)) return null;
 
-  const asset = Bun.file(file);
+  const stat = statSync(file);
+  const etag = `"static-${stat.size.toString(16)}-${Math.trunc(stat.mtimeMs).toString(16)}"`;
+  const asset = { file: Bun.file(file), etag };
   staticFiles.set(path, asset);
   return asset;
 }
@@ -180,9 +184,14 @@ Bun.serve({
 
       const asset = staticAsset(path);
       if (asset) {
-        return secure(new Response(asset, {
-          headers: { "cache-control": STATIC_ASSET_CACHE },
-        }));
+        const headers = {
+          "cache-control": STATIC_ASSET_CACHE,
+          etag: asset.etag,
+        };
+        if (req.headers.get("if-none-match") === asset.etag) {
+          return secure(new Response(null, { status: 304, headers }));
+        }
+        return secure(new Response(asset.file, { headers }));
       }
 
       return new Response("Not found", { status: 404 });
