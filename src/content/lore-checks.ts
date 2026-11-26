@@ -66,6 +66,8 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   // ⚔️ Third Age: the War of the Ring ⚔️
   ["witch-king-of-angmar", "eowyn", ">", "No living man - she needed Merry's dagger"],
   ["gandalf", "witch-king-of-angmar", ">", "The White rider over the wraith"],
+  ["aragorn", "witch-king-of-angmar", ">", "At Weathertop the name of Elbereth hurt the pale king and Strider's flaming brands drove the Riders off into the night (The Fellowship of the Ring, Ch. 10, 'A Knife in the Dark')"],
+  ["witch-king-of-angmar", "frodo-baggins", ">", "At Weathertop the pale king's Morgul-knife pierced Frodo's shoulder, and the wound would have taken him within days (The Fellowship of the Ring, Ch. 10, 'A Knife in the Dark')"],
   ["olog-hai", "eowyn", ">", "the books do not settle this; no Olog-hai ever fights Éowyn — her arm was broken by the Witch-king's mace at the Pelennor (ROTK Ch. 6), and the troll-chief Pippin slew was a hill-troll of Gorgoroth at the Black Gate (ROTK Ch. 9); the reading is that Sauron's new breed would overbear her"],
   ["mountain-troll-of-gorgoroth", "eowyn", ">", "The hammer-blow at the Pelennor"],
   ["eowyn", "fell-beast", ">", "At the Pelennor she clove the outstretched neck of the Fell Beast asunder (ROTK Ch. 6)"],

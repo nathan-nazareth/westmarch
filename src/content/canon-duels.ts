@@ -434,6 +434,17 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At the Battle of Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\".",
     src: "l",
   },
+  // 🌧️ Weathertop: the Riders are driven off 🌧️
+  "aragorn|witch-king-of-angmar": {
+    note: "At Weathertop the pale king with the crown on his helm was the first of the five that came up against Frodo; and when the sword-stroke of Frodo could not pierce him, for all blades perish that pierce that dreadful King, it was the name of Elbereth that hurt him - and Strider leaping out of the darkness with a flaming brand in either hand, the Riders drew off into the night. The books record the flight, and no death.",
+    src: "l",
+  },
+  // 🌧️ Weathertop: the Morgul-knife 🌧️
+  "frodo-baggins|witch-king-of-angmar": {
+    note: "At Weathertop the pale king's Morgul-knife pierced Frodo's left shoulder, and the wound would have taken him within days, had not Elrond's house and Athelas saved him. The chronicle scores the Witch-king the stronger, and the book records the blow.",
+    src: "l",
+    chronicle: "witch-king-of-angmar",
+  },
   // 🏰 The Battle of Dale 🏰
   "brand|dain-ironfoot": {
     note: "At the Battle of Dale both King Brand and King Dáin Ironfoot fell defending Erebor's gate against the Easterlings (The Return of the King, Appendix B). The chronicle scores Dáin the stronger; the books record their mutual fall.",

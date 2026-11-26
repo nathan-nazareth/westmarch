@@ -54,6 +54,17 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\".",
     src: "l", kind: "winner",
   },
+  // 🌧️ Weathertop 🌧️
+  "aragorn|witch-king-of-angmar": {
+    winner: "aragorn",
+    how: "At Weathertop the pale king with the crown on his helm was first of the five to come up against Frodo; the sword-stroke of Frodo could not pierce him, for all blades perish that pierce that dreadful King, and it was the name of Elbereth that hurt him - and Strider leaping out of the darkness with a flaming brand in either hand, the Riders drew off into the night. The books record the flight, and no death.",
+    src: "l", kind: "winner",
+  },
+  "frodo-baggins|witch-king-of-angmar": {
+    winner: "witch-king-of-angmar",
+    how: "At Weathertop the pale king's Morgul-knife pierced Frodo's left shoulder, and the wound would have taken him within days, had not Elrond's house and Athelas saved him.",
+    src: "l", kind: "winner",
+  },
   // 🔥 The Balrogs of Morgoth 🔥
   "feanor|gothmog": {
     winner: "gothmog",
@@ -69,11 +80,6 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     winner: "gothmog",
     how: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames.",
     src: "s", kind: "winner",
-  },
-  "fingon|glaurung": {
-    winner: "fingon",
-    how: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband.",
-    src: "s", kind: "override",
   },
   "ecthelion|gothmog": {
     winner: "gothmog",
