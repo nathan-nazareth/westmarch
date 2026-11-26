@@ -396,7 +396,7 @@ export const pack: Pack = {
 
     "gil-galad": ["l,s",
       "Gil-galad the High King — the last of the great Elf-kings of Middle-earth, who wrestled Sauron at the end of the Second Age. His spear was Aeglos — the books' index glosses it 'Icicle' — and against Aeglos the spear of Gil-galad none could stand.",
-      "He bore the weight of the whole Second Age — Eregion's fall in SA 1697, the long war, the Last Alliance with Elendil. In SA 3441 he and Elendil besieged Barad-dûr for seven years; Sauron himself came forth, and he wrestled with Gil-galad and Elendil, and they both were slain. Elrond, his herald, beheld the last combat on the slopes of Orodruin, where Gil-galad died; and Sam afterwards guessed: 'maybe the heat of Sauron's hand... and so Gil-galad was destroyed.' Gandalf said: 'Never again shall there be any such league of Elves and Men.'"],
+      "He bore the weight of the whole Second Age — Eregion's fall in SA 1697, the long war, the Last Alliance with Elendil. In SA 3441 he and Elendil besieged Barad-dûr for seven years; Sauron himself came forth, and he wrestled with Gil-galad and Elendil, and they both were slain. Elrond, his herald, beheld the last combat on the slopes of Orodruin, where Gil-galad died; and Gandalf said: 'The Ring misseth, maybe, the heat of Sauron's hand, which was black and yet burned like fire, and so Gil-galad was destroyed.' He also said: 'Never again shall there be any such league of Elves and Men.'"],
 
     "turgon": ["s,l",
       "The king of the hidden city of Gondolin — fit to compare even with Elven Tirion beyond the sea, city of seven names whose fame and glory is mightiest in song of all dwellings of the Elves in the Hither Lands, kept secret behind mountains until his sister's son Maeglin betrayed it.",
@@ -458,14 +458,14 @@ export const pack: Pack = {
       "She weeps for the marring of Arda itself, and those who hearken to her learn pity in grief — chief among them Olórin, the Maia who would become Gandalf, who said he learned more from her than from any other."],
 
     // ── Batch 14 (this sweep): character book-attribution corrections verified against corpus ──
-    // amrod: tag s → s,l (Amrod appears in the LotR appendices as well as the Silmarillion).
-    "amrod": ["s,l",
+    // amrod: tag s,l → s (LotR appendices name Damrod, a Ranger of Ithilien — not Amrod son of Fëanor; Amrod is Silmarillion-only).
+    "amrod": ["s",
       "One of the seven sons of Fëanor and the youngest of them, twin brother to Amras — the Silmarillion gives him no separate tale beyond the oath and the burning of the ships at Losgar.",
       "When the Noldor marched north, Amrod and Amras were tasked with guarding the southern flank of the host; later they held the lands east of Ered Luin, the furthest eastern reach of the Noldor, where they dwelt in their own realm. They were the first to be attacked when Morgoth's forces returned in the Dagor Bragollach; both fell fighting in the passes of the Ered Luin, and so the eastern march was lost."],
 
-    // ecthelion: tag s → s,l (Ecthelion appears in the LotR appendices as well as the Silmarillion).
-    "ecthelion": ["s,l",
-      "The captain of Gondolin's fountain, who met Gothmog the Lord of Balrogs at the gates and slew him — the one Elf to kill a Balrog lord in single combat.",
+    // ecthelion: tag s,l → s (LotR appendices name Ecthelion I & II, Stewards of Gondor — different men; the Gondolin captain is Silmarillion-only). Fixed guide_desc "at the gates" → "in the square of the King" per Silmarillion Ch. 23.
+    "ecthelion": ["s",
+      "The captain of Gondolin's fountain, who met Gothmog the Lord of Balrogs in the square of the King and slew him — the one Elf to kill a Balrog lord in single combat.",
       "He had already fought through the gates' defence with wounds past counting when Gothmog came against him; and they wrestled in the very Square of the King, where Ecthelion's helm was stove in and his spirit departed — but he drove his spear-thrust through Gothmog's body, and both fell into the Fountain of the King. The Silmarillion says: 'Thus it was that the Fountain of the King was defiled, and the water ran red with the blood of the Balrog and of Ecthelion.'"],
 
     // elwing: tag s → s,l (Elwing appears in the LotR appendices as well as the Silmarillion).
@@ -478,8 +478,8 @@ export const pack: Pack = {
       "Finrod the faithful, called Felagund, Lord of Caves — the Elf-king of Nargothrond, and the first of the Noldor to befriend Men, guiding Bëor's people to Estolad.",
       "He gave the crown of Nargothrond to his brother Orodreth to govern in his stead, and marched with Beren on the quest for the Silmaril. Captured by Sauron on Tol-in-Gaurhoth, he fought Sauron in songs of power and was defeated; stripped of his disguise, he and his companions were thrown into the pit. When the wolf came for Beren, Finrod broke his chains and slew the beast with his bare hands and teeth, dying of his wounds. 'Thus died King Finrod Felagund, fairest and most beloved of the house of Finwë.'"],
 
-    // brandir: tag s → s,l (Brandir appears in the LotR appendices as well as the Silmarillion).
-    "brandir": ["s,l",
+    // brandir: tag s,l → s (LotR mentions Tol Brandir the island peak — not Brandir the Haladin; Brandir is Silmarillion-only).
+    "brandir": ["s",
       "The gentle, lame healer of the House of Haleth, who loved Nienor and could not stop the doom that took her.",
       "As Glaurung died his spell broke, and Nienor's memory returned on the cliff-edge; Brandir heard everything from the one witness and tried to tell Túrin gently. Túrin, maddened with grief, killed the messenger where he stood; Brandir died innocent, the last chief of the Haladin."],
 
