@@ -190,18 +190,24 @@ export function createRouter(platform: Platform) {
 
     // Resolve both participants with one prepared query. The fixed two-slug
     // statement avoids allocating a new SQL shape for every fighter pairing.
-    const missing = [aSlug, bSlug].filter((slug) => !cache.bySlug.has(slug));
-    if (missing.length) {
+    // Cached fighters are fetched directly first, so the steady-state duel
+    // path allocates no missing-slug array or temporary lookup map.
+    let a = cache.bySlug.get(aSlug);
+    let b = cache.bySlug.get(bSlug);
+    if (a === undefined || b === undefined) {
       const fighters = q(`SELECT id, slug, name, strength, mental, weapon, agility, experience, age,
                                  max_age AS maxAge, vigor
-                          FROM characters WHERE slug IN (?, ?)`).all(aSlug, bSlug);
-      const bySlug = new Map<string, any>(
-        fighters.map((fighter: any) => [fighter.slug, fighter] as const),
-      );
-      for (const slug of missing) cache.bySlug.set(slug, bySlug.get(slug) ?? null);
+                           FROM characters WHERE slug IN (?, ?)`).all(aSlug, bSlug);
+      for (const fighter of fighters) {
+        if (!cache.bySlug.has(fighter.slug)) cache.bySlug.set(fighter.slug, fighter);
+      }
+      if (!cache.bySlug.has(aSlug)) cache.bySlug.set(aSlug, null);
+      if (!cache.bySlug.has(bSlug)) cache.bySlug.set(bSlug, null);
+      a = cache.bySlug.get(aSlug) ?? null;
+      b = cache.bySlug.get(bSlug) ?? null;
     }
 
-    return [cache.bySlug.get(aSlug)!, cache.bySlug.get(bSlug)!];
+    return [a, b];
   };
 
   // Search is called repeatedly while the visitor types. Keep its small,
