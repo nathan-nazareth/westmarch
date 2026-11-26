@@ -317,6 +317,11 @@ summary::marker {
 /* Abbreviations reveal their expanded meaning on hover and to assistive technology. */
 abbr[title] {
   text-decoration: underline dotted;
+  text-decoration-thickness: .1em;
   text-underline-offset: .15em;
   cursor: help;
+}
+
+abbr[title]:hover {
+  text-decoration-thickness: .14em;
 }
