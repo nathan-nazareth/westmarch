@@ -85,6 +85,11 @@ textarea {
   font: inherit;
 }
 
+/* Labels for enabled controls carry the same click affordance as the control. */
+label:has(input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled)) {
+  cursor: pointer;
+}
+
 /* Form fields never force their surrounding layout wider than the page. */
 input,
 select,
