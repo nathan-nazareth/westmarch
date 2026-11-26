@@ -95,3 +95,11 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
   .session-scope { max-width: none; }
   .board-summary { flex-direction: column; }
 }
+
+/* Refresh control - the board is read live, not frozen at first paint. */
+.board-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: center; margin-top: var(--space-3); }
+.refresh-btn { font-family: var(--font-serif-plain); font-size: .95rem; color: var(--gold-bright); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-pill); padding: .35rem 1rem; cursor: pointer; transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease); }
+.refresh-btn:hover:not(:disabled) { border-color: var(--gold); }
+.refresh-btn:disabled { opacity: .6; cursor: progress; }
+.refresh-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.updated-at { font-size: .8rem; color: var(--ink-faint); }

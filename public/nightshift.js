@@ -9,6 +9,11 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ESCAPES[m]);
 
 const STALE_AFTER_MS = 45 * 60 * 1000;
 
+// The countdown runs on one animation frame. A refresh must not leave an old
+// loop ticking behind the new one, so the handle is kept and cancelled.
+let rafId = null;
+let refreshing = false;
+
 async function fetchJSON(url) {
   try {
     const r = await fetch(url);
@@ -31,7 +36,7 @@ function renderSession(s) {
   const ageMs = s.updatedAt ? Date.now() - Date.parse(s.updatedAt) : null;
   // Stale means "was working and went quiet" — a session that never started
   // is idle, not stale.
-  const stale = s.state !== "done" && s.state !== "idle" && s.updatedAt && (Date.now() - Date.parse(s.updatedAt) > 45 * 60 * 1000);
+  const stale = s.state !== "done" && s.state !== "idle" && s.updatedAt && (Date.now() - Date.parse(s.updatedAt) > STALE_AFTER_MS);
   const pill = `<span class="state ${s.state} ${stale ? "stale" : ""}">${s.state.toUpperCase()}</span>`;
   const checks = s.checks && Object.keys(s.checks).length
     ? `<div class="session-checks">${Object.entries(s.checks).map(([k, v]) => `<span class="check"><span class="check-key">${esc(k)}</span> <span class="check-value">${esc(v)}</span></span>`).join("")}</div>`
@@ -61,7 +66,7 @@ function renderSession(s) {
 }
 
 function render() {
-  fetchJSON("/api/nightshift").then(data => {
+  return fetchJSON("/api/nightshift").then(data => {
     if (!data) {
       document.getElementById("content").innerHTML = `<p class="empty">No shift data yet. Start the shift with <code>bun run shift:start</code>.</p>`;
       return;
@@ -89,6 +94,11 @@ function render() {
       <div class="board-main">${sessionsHTML}</div>
     `;
 
+    // Say when this picture of the shift was taken, so a reader knows how old
+    // the numbers on the board are.
+    const stamp = document.getElementById("updated-at");
+    if (stamp) stamp.textContent = `updated ${new Date().toLocaleTimeString()}`;
+
     // Live countdown - update both timer elements
     if (endsAt) {
       const endMs = Date.parse(endsAt);
@@ -99,8 +109,10 @@ function render() {
         const el2 = document.getElementById("timer-header");
         if (el1) el1.textContent = timerText;
         if (el2) el2.textContent = timerText;
-        if (left > 0) requestAnimationFrame(tick);
+        if (left > 0) rafId = requestAnimationFrame(tick);
+        else rafId = null;
       };
+      if (rafId) cancelAnimationFrame(rafId);
       tick();
     }
   });
@@ -109,5 +121,42 @@ function render() {
 /* ── Boot ── */
 document.addEventListener("DOMContentLoaded", render);
 
+/* Refresh */
+// The board is read live, not frozen at first paint: one delegated listener
+// handles the button, and "r" refreshes from anywhere on the board.
+function refreshBoard() {
+  if (refreshing) return;
+  refreshing = true;
+  const btn = document.getElementById("refresh-btn");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Refreshing\u2026";
+  }
+  return Promise.resolve(render()).finally(() => {
+    refreshing = false;
+    const b = document.getElementById("refresh-btn");
+    if (b) {
+      b.disabled = false;
+      b.textContent = "Refresh board";
+    }
+  });
+}
+
+document.addEventListener("click", (e) => {
+  const target = e.target instanceof Element ? e.target.closest("#refresh-btn") : null;
+  if (!target) return;
+  e.preventDefault();
+  refreshBoard();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "r" || e.repeat) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  e.preventDefault();
+  refreshBoard();
+});
+
 // Expose for manual refresh from console
-window.refreshBoard = render;
+window.refreshBoard = refreshBoard;
