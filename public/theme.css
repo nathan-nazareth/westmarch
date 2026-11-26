@@ -231,6 +231,13 @@ p {
   text-wrap: pretty;
 }
 
+/* Selected text receives a quiet wash of the surrounding ink, preserving each
+   room's palette instead of introducing a third shared accent. */
+::selection {
+  color: inherit;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
 /* Small raised and lowered notes must not stretch the lines they sit in. */
 sup,
 sub {
