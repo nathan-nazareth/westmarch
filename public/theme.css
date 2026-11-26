@@ -325,3 +325,7 @@ abbr[title] {
 abbr[title]:hover {
   text-decoration-thickness: .14em;
 }
+abbr[title]:focus-visible {
+  text-decoration-color: currentColor;
+   text-decoration-thickness: .14em;
+}
