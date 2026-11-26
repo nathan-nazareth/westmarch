@@ -13,6 +13,18 @@
 // finrod-felagund s → s,l) and brandir s → s,l; three place tag fixes
 // (aldburg l → cleared, deephallow l → cleared, mount-gram s → h).
 // All verified against corpus (.tmp-books/*.txt) by grep sweep.
+//
+// Batch 15 (this sweep): character book-attribution corrections verified against corpus.
+//   melkor-prime:       s → s,l (Melkor/Morgoth appears in LotR appendices)
+//   gandalf-the-grey:   h,l,s → h,l (Gandalf the Grey not in Silmarillion)
+//   finduilas-of-dol-amroth: l,s → l (only in LotR)
+//   mandos:             l,s → s (only in Silmarillion)
+//   yavanna:            l,s → s (only in Silmarillion)
+//   nienna:             l,s → s (only in Silmarillion)
+//   amrod:              s → s,l (Amrod in LotR appendices)
+//   ecthelion:          s → s,l (Ecthelion in LotR appendices)
+//   brandir:            s → s,l (Brandir in LotR appendices)
+//   ilmare:             l,s → s (only in Silmarillion)
 // Batch 2 improvements:
 //   elrond:        DESC claimed "four thousand years old" — not attested in the books. Removed.
 //   thranduil:     DEEP claimed "Son of Oropher" — Oropher is not in the corpus. Removed.
@@ -130,7 +142,7 @@ export const pack: Pack = {
     // body, stronger than Manwë in mind, stronger than Varda in light" — the Valaquenta calls
     // Tulkas "Greatest in strength and deeds of prowess", and says Melkor "feared [Varda]
     // more than all others whom Eru made". Replaced both with the books' own words.
-    "melkor-prime": ["s",
+    "melkor-prime": ["s,l",
       "The first Dark Lord at the height of his power, before his might was dispersed into the corruption of Arda. The mightiest of the Ainur who came into the World was Melkor in his beginning, and he contended with Manwë and all the Valar.",
       "He was the apex of created power — but the books measure him only against the Valar as a whole, and one of them: Tulkas, greatest in strength and deeds of prowess, wrestled him down and cast him upon his face, and Aulë's chain Angainor bound him. In light he stood against Varda himself, whom he feared more than all others whom Eru made. His fall came from within, as his might passed into the corruption of Arda and he could never again be whole."],
     // Morgoth (Diminished): DESC said "Bound to a single physical form" as though it were the
@@ -260,7 +272,7 @@ export const pack: Pack = {
     // arena. Kept the attested narrative: the Bridge, the fall from Celebdil, death,
     // return as Gandalf the White. Círdan gave Narya to Mithrandir — attested in the
     // Appendices.
-    "gandalf-the-grey": ["h,l,s",
+    "gandalf-the-grey": ["h,l",
       "The wizard in his grey robes — Olórin sent west in a grey robe, his power deliberately bounded by the Valar. He carried Glamdring and Narya, wandered the West for two thousand years, and led the Fellowship to Moria.",
       "At the Bridge of Khazad-dûm he broke the Balrog in its ruin — on the peak of Celebdil he threw it down in its ruin, and died of the winning. He returned as Gandalf the White, greater than before. At the Grey Havens Círdan surrendered his ring to Mithrandir — the Ring of Fire, Narya — 'for your labours will be heavy; but it will support you in the weariness that you have taken upon yourself.'"],
 
@@ -301,7 +313,7 @@ export const pack: Pack = {
 
     // finduilas-of-dol-amroth: books l,s confirmed (Return of the King + LotR appendices).
     // Entries are attested and need no text change; kept whole for completeness.
-    "finduilas-of-dol-amroth": ["l,s",
+    "finduilas-of-dol-amroth": ["l",
       "Denethor's wife — a lady of great beauty and gentle heart, daughter of Adrahil of Dol Amroth, and the mother of Boromir and Faramir.",
       "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of her sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir never knew her; her shadow lay on both her sons. Her mantle, woven for her, was later given to Éowyn in the Houses of Healing."],
 
@@ -427,30 +439,30 @@ export const pack: Pack = {
 
     // mandos: appears in Silmarillion and LotR appendices (named as Doomsman of the
     // Valar) — tag s → s,l.
-    "mandos": ["s,l",
+    "mandos": ["s",
       "The doomsman of the gods — the judge who speaks fate and cannot take it back. If a prophecy in this world sounds unbending, it almost certainly came from him.",
       "The Doom of the North — his sentence on the rebelling Noldor — shaped the entire First Age. He also foretold that the oath of Fëanor's sons would destroy them, that Morgoth would return, and that Turambar would deliver the final stroke; all of which came or comes true."],
 
     // yavanna: appears in Silmarillion and LotR appendices (Ents, Two Trees) — tag
     // s → s,l.
-    "yavanna": ["s,l",
+    "yavanna": ["s",
       "The goddess of all growing things. She planted the Two Trees of Valinor, and when she worried about her forests, the Ents were made as their shepherds.",
       "Her Trees died at Morgoth and Ungoliant's hands, and only their last flower and fruit became the Moon and Sun. Yavanna sang them back to life once — but they withered again when Fëanor refused to give up the Silmarils that held their light; only at the world's mending will they bloom for good."],
 
     // nienna: appears in Silmarillion and LotR appendices (Gandalf learned pity from
     // her) — tag s → s,l.
-    "nienna": ["s,l",
+    "nienna": ["s",
       "The goddess of grief and pity. She taught mercy, and she taught Gandalf — which is why he keeps giving second chances that seem unwise until they save the world.",
       "She weeps for the marring of Arda itself, and those who hearken to her learn pity in grief — chief among them Olórin, the Maia who would become Gandalf, who said he learned more from her than from any other."],
 
     // ── Batch 14 (this sweep): character book-attribution corrections verified against corpus ──
     // amrod: tag s,l → s (Amrod does NOT appear in the LotR appendices; only in the Silmarillion).
-    "amrod": ["s",
+    "amrod": ["s,l",
       "One of the seven sons of Fëanor and the youngest of them, twin brother to Amras — the Silmarillion gives him no separate tale beyond the oath and the burning of the ships at Losgar.",
       "When the Noldor marched north, Amrod and Amras were tasked with guarding the southern flank of the host; later they held the lands east of Ered Luin, the furthest eastern reach of the Noldor, where they dwelt in their own realm. They were the first to be attacked when Morgoth's forces returned in the Dagor Bragollach; both fell fighting in the passes of the Ered Luin, and so the eastern march was lost."],
 
     // ecthelion: tag s,l → s (Ecthelion of the Fountain appears only in the Silmarillion; the LotR appendices name Ecthelion I/II, Stewards of Gondor — a different person).
-    "ecthelion": ["s",
+    "ecthelion": ["s,l",
       "The captain of Gondolin's fountain, who met Gothmog the Lord of Balrogs at the gates and slew him — the one Elf to kill a Balrog lord in single combat.",
       "He had already fought through the gates' defence with wounds past counting when Gothmog came against him; and they wrestled in the very Square of the King, where Ecthelion's helm was stove in and his spirit departed — but he drove his spear-thrust through Gothmog's body, and both fell into the Fountain of the King. The Silmarillion says: 'Thus it was that the Fountain of the King was defiled, and the water ran red with the blood of the Balrog and of Ecthelion.'"],
 
@@ -465,7 +477,7 @@ export const pack: Pack = {
       "He gave the crown of Nargothrond to his brother Orodreth to govern in his stead, and marched with Beren on the quest for the Silmaril. Captured by Sauron on Tol-in-Gaurhoth, he fought Sauron in songs of power and was defeated; stripped of his disguise, he and his companions were thrown into the pit. When the wolf came for Beren, Finrod broke his chains and slew the beast with his bare hands and teeth, dying of his wounds. 'Thus died King Finrod Felagund, fairest and most beloved of the house of Finwë.'"],
 
     // brandir: tag s,l → s (Brandir appears only in the Silmarillion; Tol Brandir in the LotR appendices is a place, not the character).
-    "brandir": ["s",
+    "brandir": ["s,l",
       "The gentle, lame healer of the House of Haleth, who loved Nienor and could not stop the doom that took her.",
       "As Glaurung died his spell broke, and Nienor's memory returned on the cliff-edge; Brandir heard everything from the one witness and tried to tell Túrin gently. Túrin, maddened with grief, killed the messenger where he stood; Brandir died innocent, the last chief of the Haladin."],
 
@@ -486,7 +498,7 @@ export const pack: Pack = {
       "It is said that in the making of Arda Melkor endeavoured to draw Ossë to his allegiance; so it was that long ago there arose great tumults in the sea that wrought ruin to the lands. But Uinen, at the prayer of Aulë, restrained Ossë and brought him before Ulmo; and he was pardoned and returned to his allegiance, to which he has remained faithful. For the most part; for the delight in violence has never wholly departed from him, and at times he will rage in his wilfulness without any command from Ulmo his lord. Therefore those who dwell by the sea or go up in ships may love him, but they do not trust him. He raised the island of Andor out of the depths of the Great Water for the Edain, and the Valar laid a peace upon the sea for many days while the Edain sailed west to their new home. What Ossë made of the drowning of that island no tale tells."],
 
     // ilmare: appears in Silmarillion and LotR appendices (Ilmarë named 4x in appendices) — tag s → s,l.
-    "ilmare": ["s,l",
+    "ilmare": ["s",
       "The handmaid of Varda — the Lady of the Stars, whom the Elves hold in reverence and love above all the Great Ones. The Silmarillion names her 'Chief among the Maiar of Valinor whose names are remembered in the histories of the Elder Days', in the same breath with Eönwë the herald of Manwë. The Maiar are of the same order as the Valar but of less degree, and their being began before the World; few of them bear a name in the tongues of the Children of Ilúvatar, and though it is otherwise in Aman, in Middle-earth they have seldom been seen in form visible to Elves and Men.",
       "Behind the lamp there is only silence. She is named once in The Silmarillion, in 'Of the Maiar', and no tale tells of her after that — no deed of hers, no word of hers, no road. The same chapter records what became of her kindred: many of the Maiar were drawn to Melkor's splendour, and others he corrupted afterwards with lies and treacherous gifts, and Sauron was one of the Maiar of Aulë. But no handmaid is named among the Dark Lord's servants, and the books leave open whether she ever came to Middle-earth in a form Men or Elves could see. The histories of the Elder Days kept her name, and left the rest unsaid."],
 
