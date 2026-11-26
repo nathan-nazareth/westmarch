@@ -75,7 +75,7 @@ const ELF_FIRST: Row[] = [
   ["Finrod Felagund", "Felagund,King of Nargothrond", "Elf", "Nargothrond", 80, 92, 90, 84, 84, 3300, "Wrestled Sauron in songs of power; died for Beren in the dark."],
   ["Maedhros", "", "Elf", "Noldor", 88, 90, 96, 82, 91, 3600, "Fought left-handed after Thangorodrim; the noblest of Fëanor's sons."],
   ["Maglor", "", "Elf", "Noldor", 78, 92, 90, 80, 89, 3600, "Mightiest singer of the Elves; sang regret by the sea forever."],
-  ["Celegorm", "the Fair", "Elf", "Noldor", 85, 82, 92, 88, 88, 3500, "Master of hounds; friend of Huan."],
+  ["Celegorm", "Celegorm the Fair", "Elf", "Noldor", 85, 82, 92, 88, 88, 3500, "Master of hounds; friend of Huan."],
   ["Caranthir", "the Dark", "Elf", "Noldor", 84, 78, 88, 80, 86, 3400, "Harshest and quickest to anger of Fëanor's seven."],
   ["Curufin", "", "Elf", "Noldor", 78, 88, 90, 78, 80, 3400, "Most like his father Fëanor in skill and cunning."],
   ["Amrod", "", "Elf", "Noldor", 80, 78, 88, 84, 84, 3300, "Elder twin of Amras; youngest of Fëanor's sons."],
