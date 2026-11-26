@@ -251,11 +251,9 @@ summary {
   cursor: pointer;
 }
 
-/* Keep heading lines balanced without changing their type scale or rhythm. */
-h1,
-h2,
-h3,
-h4 {
+/* Keep lower-level heading lines balanced without changing their type scale or rhythm. */
+h5,
+h6 {
   text-wrap: balance;
 }
 /* Native buttons inherit the surrounding ink so controls never introduce a mismatched color. */
