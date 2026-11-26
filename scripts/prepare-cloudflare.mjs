@@ -13,7 +13,7 @@
 //
 // The database needs no copying: wrangler bundles db/duels.db straight into
 // the script, where the Worker opens it through SQLite-in-WebAssembly.
-import { copyFileSync, mkdirSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, existsSync, readdirSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -49,13 +49,27 @@ if (!existsSync(IMAGES)) {
   process.exit(1);
 }
 mkdirSync(PUBLIC_IMAGES, { recursive: true });
+
+// Prune stale files from public/images/ that no longer exist in images/.
+// This prevents renamed images from leaving orphan assets in the deployed bundle.
+const sourceFiles = new Set(
+  readdirSync(IMAGES).filter((f) => IMG_EXTS.has("." + f.split(".").pop().toLowerCase())),
+);
+let pruned = 0;
+for (const f of readdirSync(PUBLIC_IMAGES)) {
+  if (!sourceFiles.has(f)) {
+    unlinkSync(join(PUBLIC_IMAGES, f));
+    pruned++;
+  }
+}
+
 let copied = 0;
 for (const f of readdirSync(IMAGES)) {
   if (!IMG_EXTS.has("." + f.split(".").pop().toLowerCase())) continue;
   copyFileSync(join(IMAGES, f), join(PUBLIC_IMAGES, f));
   copied++;
 }
-console.log(`Synced ${copied} images from images/ -> public/images/`);
+console.log(`Synced ${copied} images from images/ -> public/images/ (pruned ${pruned} stale)`);
 
 // ── 3. Refresh the portrait manifest ───────────────────────────────────────
 const manifestDb = new DatabaseSync(DB, { readOnly: true });
