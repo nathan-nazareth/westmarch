@@ -270,3 +270,8 @@ h6 {
 button {
   color: inherit;
 }
+
+/* Native disclosure controls receive the same direct-manipulation affordance as links and buttons. */
+summary {
+  touch-action: manipulation;
+}
