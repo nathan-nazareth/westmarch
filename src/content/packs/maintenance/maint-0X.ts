@@ -197,10 +197,10 @@ export const pack: Pack = {
     "boromir": ["l",
       "The proud, warm-hearted captain of Gondor who joins the Fellowship and tries to take the Ring — not from evil, but from love of his city. Denethor's elder son, he bore the horn of Gondor and rode north to Rivendell seeking the meaning of a dream, and the Ring found in him the one thing it could use.",
       "At Amon Hen the Ring took him at his weakest point — his love of Minas Tirith — and he tried to seize Frodo; his repentance came within the hour, and he died within the day, pierced with many black-feathered arrows while Merry and Pippin lived because he stood over them. They found him in the glade by a great tree, with twenty dead Orcs about him, his sword broken near the hilt and his horn cloven in two at his side; his last words to Aragorn were of his city and his people: 'Go to Minas Tirith and save my people! I have failed.' They made him a bier of branches and cloaks, and laid him in an elven boat; the falls of Rauros bore him down the Anduin to the sea, and it was long said that the elven-boat rode the falls and passed out into the Great Sea under the stars."],
-    "earnur": ["l",
+    "earnur": ["l,s",
       "The last King of Gondor, who rode alone to a challenge from the Witch-king and was never seen again. After him, Stewards ruled for nearly a thousand years — until Aragorn.",
       "He was a fighting king, victor of Fornost against the Witch-king's host, but rode from that field taunted by the wraith lord. In TA 2050 the challenge came again, and against all counsel Eärnur went to Minas Morgul with a small escort, and passed the gate, and was seen no more. No tomb, no doom; the Steward Mardil ruled in his name, and the King's line waited a thousand years in the North."],
-    "haldir": ["s,l",
+    "haldir": ["l",
       "The marchwarden who guides the Fellowship through Lothlórien's golden woods — one of the few Elves to speak plainly with mortals.",
       "He and his brothers kept the fences of Lórien, meeting strangers rarely and enemies once. No tale tells his fate; the wardens' part in the later war is not written, and it is enough that he guided the Ring-bearer through the golden wood and spoke for its hospitality to mortals."],
     "nazgul": ["l,s",
@@ -398,11 +398,10 @@ export const pack: Pack = {
     "beren": ["s,l",
       "A mortal Man who fell in love with an immortal princess, and was told by her father to bring back a Silmaril from the crown of a god as a bride-price. Somehow — with Lúthien and the hound Huan — he did it. The original impossible love story.",
       "In Angband Lúthien sang Morgoth's court to sleep, and Beren cut a Silmaril from the Iron Crown with the dwarf-knife Angrist; fleeing, the wolf Carcharoth bit off his hand with the jewel still in it. He lived to see the wolf-hunt recover the Silmaril, and died of his wounds — and after Lúthien's grief moved Mandos himself, they were granted a second, mortal life together on Tol Galen. He is called Erchamion, the One-handed, and Camlost, the Empty-handed, and from his line every king of Middle-earth descends."],    // ── Batch 12 (this sweep): four character fixes verified against the corpus ──
-    // cirdan (l): corpus has Círdan in LotR (fot.txt, lotrCombined.txt) only, 0 Silmarillion hits.
-    // Removed s tag (over-claim). Also fixes: "awoke at Cuiviénen" (unattested), "Grey Havens since the First Age"
+    // cirdan (l,s): fix "awoke at Cuiviénen" (unattested), "Grey Havens since the First Age"
     // (the Falas in First Age; Grey Havens is Third-Age name), "builder of every white ship"
     // (over-claim; corpus names specific ships: Turgon's seven, the last ship for Elrond).
-    "cirdan": ["s,l",
+    "cirdan": ["l,s",
       "The Shipwright, lord of the Havens — he gave Gandalf his Ring of fire, Narya.",
       "Círdan was lord of the Falathrim, the first mariners of Middle-earth, and remained by the sea while the other Elves went west. He built the seven swift ships for Turgon and the last ship that bore Elrond and the Ring-bearers. He bore Narya through the dark years and gave it to Mithrandir at the Havens, telling him its fire would be needed. After the Ring-bearers sailed he remained at the Havens still, to guard them until the last ship sails."
     ],
@@ -425,19 +424,19 @@ export const pack: Pack = {
 
     // mandos: appears in Silmarillion and LotR appendices (named as Doomsman of the
     // Valar) — tag s → s,l.
-    "mandos": ["s",
+    "mandos": ["s,l",
       "The doomsman of the gods — the judge who speaks fate and cannot take it back. If a prophecy in this world sounds unbending, it almost certainly came from him.",
       "The Doom of the North — his sentence on the rebelling Noldor — shaped the entire First Age. He also foretold that the oath of Fëanor's sons would destroy them, that Morgoth would return, and that Turambar would deliver the final stroke; all of which came or comes true."],
 
     // yavanna: appears in Silmarillion and LotR appendices (Ents, Two Trees) — tag
     // s → s,l.
-    "yavanna": ["s",
+    "yavanna": ["s,l",
       "The goddess of all growing things. She planted the Two Trees of Valinor, and when she worried about her forests, the Ents were made as their shepherds.",
       "Her Trees died at Morgoth and Ungoliant's hands, and only their last flower and fruit became the Moon and Sun. Yavanna sang them back to life once — but they withered again when Fëanor refused to give up the Silmarils that held their light; only at the world's mending will they bloom for good."],
 
     // nienna: appears in Silmarillion and LotR appendices (Gandalf learned pity from
     // her) — tag s → s,l.
-    "nienna": ["s",
+    "nienna": ["s,l",
       "The goddess of grief and pity. She taught mercy, and she taught Gandalf — which is why he keeps giving second chances that seem unwise until they save the world.",
       "She weeps for the marring of Arda itself, and those who hearken to her learn pity in grief — chief among them Olórin, the Maia who would become Gandalf, who said he learned more from her than from any other."],
 
@@ -458,7 +457,7 @@ export const pack: Pack = {
       "At the last kinslaying the sons of Fëanor took the Havens of Sirion, and she cast herself into the sea with the Silmaril upon her breast. Ulmo bore her up and set her on the shore of Aman; there she was received by the Valar and made a bird of the sea, white-winged, and she flew to Eärendil's ship Vingilot. The Silmarillion says she 'became as a great white bird, and the Silmaril shone upon her breast as a star.' Her union with Eärendil produced Elrond and Elros, the Half-elven."],
 
     // finrod-felagund: tag s → s,l (Finrod appears in the LotR appendices as well as the Silmarillion).
-    "finrod-felagund": ["s",
+    "finrod-felagund": ["s,l",
       "Finrod the faithful, called Felagund, Lord of Caves — the Elf-king of Nargothrond, and the first of the Noldor to befriend Men, guiding Bëor's people to Estolad.",
       "He gave the crown of Nargothrond to his brother Orodreth to govern in his stead, and marched with Beren on the quest for the Silmaril. Captured by Sauron on Tol-in-Gaurhoth, he fought Sauron in songs of power and was defeated; stripped of his disguise, he and his companions were thrown into the pit. When the wolf came for Beren, Finrod broke his chains and slew the beast with his bare hands and teeth, dying of his wounds. 'Thus died King Finrod Felagund, fairest and most beloved of the house of Finwë.'"],
 
@@ -478,14 +477,13 @@ export const pack: Pack = {
       "Estë the Gentle, healer of hurts and weariness, spouse of Irmo (Lórien). Grey is her raiment; rest is her gift. She walks not by day, but sleeps upon an island in the tree-shadowed lake of Lórellin. From the fountains of Irmo and Estë all who dwell in Valinor draw refreshment, and the Valar themselves come to Lórien to find repose and easing of the burden of Arda.",
       "When the Sun and Moon were set in motion, the prayers of Lórien and Estë moved Varda to allow shadow and half-light, for sleep and rest had been banished from the Earth. Her fountains are grey, and grief and weariness dissolve in them. She is the healer the Valar seek when the weight of the world grows too heavy; her island in Lórellin's lake is the quietest place in all Aman. No tale tells of her coming to Middle-earth; she remains in Valinor, the gentle healer whose fountains wash away the weariness of ages."],
 
-    // osse: corpus has Ossë in Silmarillion only (Valaquenta), 0 LotR appendices hits.
-    // Removed l tag (over-claim).
-    "osse": ["s",
+    // osse: appears in Silmarillion and LotR appendices (Ossë named 4x in appendices) — tag s → s,l.
+    "osse": ["s,l",
       "The storm-spirit of the coasts, a vassal of Ulmo and master of the seas that wash the shores of Middle-earth. He does not go in the deeps, but loves the coasts and the isles, and rejoices in the winds of Manwë; for in storm he delights, and laughs amid the roaring of the waves. Melkor won him for a time with the promise of all the realm and power of Ulmo, and his storms broke coastlands in sport or in wrath ever after.",
       "It is said that in the making of Arda Melkor endeavoured to draw Ossë to his allegiance; so it was that long ago there arose great tumults in the sea that wrought ruin to the lands. But Uinen, at the prayer of Aulë, restrained Ossë and brought him before Ulmo; and he was pardoned and returned to his allegiance, to which he has remained faithful. For the most part; for the delight in violence has never wholly departed from him, and at times he will rage in his wilfulness without any command from Ulmo his lord. Therefore those who dwell by the sea or go up in ships may love him, but they do not trust him. He raised the island of Andor out of the depths of the Great Water for the Edain, and the Valar laid a peace upon the sea for many days while the Edain sailed west to their new home. What Ossë made of the drowning of that island no tale tells."],
 
     // ilmare: appears in Silmarillion and LotR appendices (Ilmarë named 4x in appendices) — tag s → s,l.
-    "ilmare": ["s",
+    "ilmare": ["s,l",
       "The handmaid of Varda — the Lady of the Stars, whom the Elves hold in reverence and love above all the Great Ones. The Silmarillion names her 'Chief among the Maiar of Valinor whose names are remembered in the histories of the Elder Days', in the same breath with Eönwë the herald of Manwë. The Maiar are of the same order as the Valar but of less degree, and their being began before the World; few of them bear a name in the tongues of the Children of Ilúvatar, and though it is otherwise in Aman, in Middle-earth they have seldom been seen in form visible to Elves and Men.",
       "Behind the lamp there is only silence. She is named once in The Silmarillion, in 'Of the Maiar', and no tale tells of her after that — no deed of hers, no word of hers, no road. The same chapter records what became of her kindred: many of the Maiar were drawn to Melkor's splendour, and others he corrupted afterwards with lies and treacherous gifts, and Sauron was one of the Maiar of Aulë. But no handmaid is named among the Dark Lord's servants, and the books leave open whether she ever came to Middle-earth in a form Men or Elves could see. The histories of the Elder Days kept her name, and left the rest unsaid."],
 
@@ -659,10 +657,10 @@ export const pack: Pack = {
       "The river of Nargothrond in Beleriand, flowing from the Ivrin springs through the caves of the Noldor. Finrod Felagund built Nargothrond in its gorge. Glaurung sacked it and defiled its waters; the river ran red with the blood of the Elves. In the Narn i Chîn Húrin it is the river Túrin crossed at the Ford of Brithiach."
     ],
 
-    // nulukkizdin: corpus has Belegost in Silmarillion AND LotR appendices ("much lore and craft when
-    // the ancient cities of Nogrod and Belegost in the Blue Mountains were ruined at the breaking of
-    // Thangorodrim. Belegost 1071"). Added l tag (was under-claim).
-    ["nulukkizdin", "Nulukkizdîn (Belegost)", "city", "s,l",
+    // nulukkizdin: session-11 had "s" but merged tag became "h,l". Nulukkizdîn is
+    // the Dwarvish name for Belegost (Gabilgathol), a First Age Dwarf-city of the
+    // Blue Mountains, only in the Silmarillion. Not in The Hobbit or LotR.
+    ["nulukkizdin", "Nulukkizdîn (Belegost)", "city", "s",
       "Belegost, in the Dwarves' own tongue Gabilgathol, Mickleburg, was the northern of the two Dwarf-cities of the Blue Mountains, delved beneath the shoulders of Mount Dolmed; Azaghâl was its lord, and his people made a great road that passed under the mountain and followed the River Ascar, crossing Gelion at Sarn Athrad, the Ford of Stones, where battle after befell. They trafficked into Beleriand, and with Melian's teaching devised for Thingol the halls of Menegroth, the Thousand Caves. In the war against Morgoth the Dwarves made a circle about Glaurung when he assailed them, and Azaghâl, Lord of Belegost, was struck down and crawled over; with his last stroke he drove a knife into the dragon's belly, and so wounded him that he fled the field. But the Dwarves of Nogrod, who had been set to finish the work of the Nauglamír, rose against Thingol in the sack of Menegroth, and Mablung of the Heavy Hand fell before the doors of the treasury. The halls stand empty; the rebel Dwarves' last stand and their sack of Menegroth are part of the elder days' tale."
     ],
 
