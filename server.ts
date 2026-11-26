@@ -50,6 +50,19 @@ const router = createRouter({
   requestEmail: process.env.REQUEST_EMAIL || "",
 });
 
+// Portrait responses repeatedly reference the same files. Cache the lazy file
+// handles so the server does not recreate a filesystem-backed handle for every
+// portrait request; the browser still handles cache validation via ETags.
+const portraitAssets = new Map<string, ReturnType<typeof Bun.file>>();
+function portraitAsset(file: string): ReturnType<typeof Bun.file> {
+  let asset = portraitAssets.get(file);
+  if (!asset) {
+    asset = Bun.file(join(IMAGES, file));
+    portraitAssets.set(file, asset);
+  }
+  return asset;
+}
+
 // ── Security headers ───────────────────────────────────────────────────────
 // The same policy the Cloudflare Worker sends, so a
 // Content-Security-Policy mistake shows up on localhost rather than in
@@ -148,7 +161,7 @@ function toResponse(result: ApiResult, acceptEncoding?: string | null): Response
         headers: { "content-type": result.mime, ...headers },
       });
     case "portrait":
-      return new Response(Bun.file(join(IMAGES, result.file)), {
+      return new Response(portraitAsset(result.file), {
         status: result.status,
         headers: { "content-type": result.mime, ...headers },
       });
