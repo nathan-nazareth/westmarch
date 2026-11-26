@@ -309,12 +309,6 @@ export const pack: Pack = {
       "A Citadel guard who leaves his post to save Faramir from being burned alive by his own father — a plain man of arms doing the right thing at the worst hour.",
       "He held the door of the house of the dead against Denethor's servants, slaying two, and stood before Faramir when Denethor came with a drawn sword. Aragorn judged him: for the blood spilled in the hallows and leaving his post without leave, death was the penalty of old; but the King sent him from the Guard of the Citadel to serve Faramir in Ithilien for life — which was exactly what Beregond wanted, and no punishment at all."],
 
-    // brandir: small tightening — the witness to Glaurung's death is the one who told him
-    // Nienor's fate; Túrin then killed him where he stood. Kept the attested ending.
-    "brandir": ["s",
-      "The gentle, lame healer of the House of Haleth, who loved Nienor and could not stop the doom that took her.",
-      "As Glaurung died his spell broke, and Nienor's memory returned on the cliff-edge; Brandir heard everything from the one witness and tried to tell Túrin gently. Túrin, maddened with grief, killed the messenger where he stood; Brandir died innocent, the last chief of the Haladin."],
-
     // haleth: DEEP corrected — she marched her people through Nan Dungortheb losing "none
     // to despair and few to the spiders" per the books. Kept the Ladybarrow ending.
     "haleth": ["s",
@@ -560,6 +554,32 @@ export const pack: Pack = {
     "golfimbul": ["h",
       "A minor goblin king whose severed head, knocked down a rabbit-hole by Bullroarer Took, gave hobbits both a victory and, allegedly, the game of golf.",
       "The Battle of Greenfields was a hobbit affair, small and comic to the wide world, absolute to the Shire: a goblin host from Mount Gram come down for plunder, and the Tooks' mustered bowmen waiting. Golfimbul is the only goblin-king a hobbit ever killed, and he is remembered less for that than for the game his head invented."],
+
+    // ── Batch 15 (this sweep): four character book-attribution corrections verified against corpus ──
+    // thorondor: appears in the LotR appendices ("of old Thorondor, who built his eyries...") as
+    // well as the Silmarillion — tag s → s,l. DESC: "the rescue of Maedhros" tightened to
+    // "he bore Fingon to the precipice of Thangorodrim to rescue Maedhros" (book-attested).
+    "thorondor": ["s,l",
+      "The ancient king of eagles of the First Age, so vast he nested on the peaks above Gondolin. He scarred Morgoth's own face and carried Fingolfin's body down from the gates of Angband.",
+      "Three times he served the great: he bore Fingon to the precipice of Thangorodrim to rescue Maedhros, he bore Fingolfin's body from Angband's gates — Morgoth's face he scarred as he passed — and he carried Beren and Lúthien out of Angband itself when its halls were roused. When Gondolin fell, his eagles sheltered the flight of its survivors. He passed out of the tales at the First Age's end; his house diminished after, and by the Third Age his like were smaller — but the blood ran on in Gwaihir's line."],
+
+    // orodreth: appears in the LotR appendices ("Orod-na-Thôn see Dorthonion Orodreth") as well
+    // as the Silmarillion — tag s → s,l. Content verified against corpus; no text changes.
+    "orodreth": ["s,l",
+      "The reluctant king of Nargothrond after Finrod, father of Finduilas. He listened when he should not have — to Túrin — and the hidden city was lost for it.",
+      "Crowned reluctantly after Finrod's departure, he was a quiet king — until Túrin's bold counsel steered him wrong: the great bridge over the Narog, open war instead of stealth. Glaurung needed only to follow the river-road. At Tumhalad Orodreth fell with his host, and days later the city itself; his daughter Finduilas died in the sack."],
+
+    // hador-lorindol: appears in the LotR appendices ("Hador the Goldenhaired, the Elf-friend")
+    // as well as the Silmarillion — tag s → s,l. Content verified against corpus; no text changes.
+    "hador-lorindol": ["s,l",
+      "The goldenheaded lord of Dor-lómin, the mightiest of the Houses of Men in their prime — the whole house took his name.",
+      "Fingolfin gave him the lordship of Dor-lómin, and into that land he gathered most of the people of his kin, so that he became the mightiest of the chieftains of the Edain; his house was the greatest of the three, and the peer of the Elven-lords. He was the son of Hathol, son of Magor, son of Malach Aradan, of the people of Marach. His folk, hardy to endure cold and long wandering, sometimes went far north to keep watch upon the movements of the Enemy. In the Battle of Sudden Flame he fell before the walls of Eithel Sirion, defending the rearguard of his lord Fingolfin, being then sixty and six years of age, and with him fell Gundor his younger son, pierced with many arrows; and they were mourned by the Elves. Then Galdor the Tall took the lordship of his father."],
+
+    // melian: appears in the LotR appendices ("her mother was Melian of the...") as well as the
+    // Silmarillion — tag s → s,l. DEEP: "unseen wail of shadow" → "unseen wall of shadow" (corpus: "an unseen wall of shadow and bewilderment").
+    "melian": ["s,l",
+      "Melian the Maia, of the race of the Valar and akin to Yavanna herself, who served both Vána and Estë and dwelt long in Lórien, tending the trees that flower in the gardens of Irmo, ere she came to Middle-earth. Nightingales went always with her, for she taught them their song. She met Elwë in the starlit wood of Nan Elmoth, and there a spell was laid on them both, and they stood so while long years were measured by the wheeling stars above them; he never saw Valinor again, and Olwë took the kingship of the Teleri in his stead. Melian was his queen in Doriath, and their hidden halls were Menegroth, the Thousand Caves. Her power fenced the kingdom about with an unseen wall of shadow and bewilderment — the Girdle of Melian — and none thereafter could pass against her will or Thingol's, save one with a power greater than hers. Galadriel abode with her and learned of her great lore and wisdom; and Lúthien Tinúviel was their daughter.",
+      "For love of Elwë Singollo she took upon herself the form of the Elder Children of Ilúvatar, and in that form she became bound by the chain and trammels of the flesh of Arda, and in that form she bore Lúthien; and so it was that of her there came among both Elves and Men a strain of the Ainur who were with Ilúvatar before Eä. She told Galadriel that one of Men would come, and that the Girdle of Melian should not restrain him, for doom greater than her power would send him. The Dwarves of Nogrod came to Doriath for the Nauglamír, the Necklace of the Dwarves, in whose countless jewels the light of the Silmaril was caught; they murdered Thingol in his own treasury at Menegroth, and in the days that followed her power was withdrawn from the forests of Neldoreth and Region, Esgalduin the enchanted river spoke with a different voice, and Doriath lay open to its enemies. She spoke to none save Mablung, bidding him take heed to the Silmaril and send word speedily to Beren and Lúthien; then she vanished out of Middle-earth and passed to the land of the Valar beyond the western sea, to muse upon her sorrows in the gardens of Lórien, whence she came, and this tale speaks of her no more."],
 
   },
   places: [
