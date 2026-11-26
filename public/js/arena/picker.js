@@ -316,8 +316,26 @@ export function wireSearchBoxes() {
         }
         return;
       }
-      if (e.key === "ArrowDown" && list.length) { e.preventDefault(); setActive(side, activeIdx[side] >= list.length - 1 ? 0 : activeIdx[side] + 1); }
-      else if (e.key === "ArrowUp" && list.length) { e.preventDefault(); setActive(side, activeIdx[side] <= 0 ? list.length - 1 : activeIdx[side] - 1); }
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && input.value.trim()) {
+        e.preventDefault();
+        if (!list.length) {
+          // Do not swallow the first arrow key while the 60 ms search debounce
+          // is pending: show the matches now and let the user choose at once.
+          clearTimeout(searchTimer);
+          const q = input.value.trim();
+          const opponent = opponentOf(side);
+          const matches = searchRoster(q, opponent?.slug);
+          const onlyTheOpponent = opponent && !matches.length && searchRoster(q).some((c) => c.slug === opponent.slug);
+          if (matches.length || onlyTheOpponent) {
+            renderOptions(side, matches, onlyTheOpponent ? opponent : null);
+            if (matches.length) setActive(side, e.key === "ArrowDown" ? 0 : matches.length - 1);
+          }
+        } else {
+          setActive(side, e.key === "ArrowDown"
+            ? activeIdx[side] >= list.length - 1 ? 0 : activeIdx[side] + 1
+            : activeIdx[side] <= 0 ? list.length - 1 : activeIdx[side] - 1);
+        }
+      }
       else if (e.key === "Home" && list.length) { e.preventDefault(); setActive(side, 0); }
       else if (e.key === "End" && list.length) { e.preventDefault(); setActive(side, list.length - 1); }
       else if (e.key === "Enter") {
