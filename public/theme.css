@@ -139,6 +139,8 @@ button:not(:disabled):not([aria-disabled="true"]),
 
 /* Disabled controls stay legible and clearly signal that they cannot act. */
 button:disabled,
+button[aria-disabled="true"],
+[role="button"][aria-disabled="true"],
 input:disabled,
 select:disabled,
 textarea:disabled {
