@@ -299,10 +299,12 @@ body {
   text-decoration: none;
   color: var(--ink);
   font-size: .8rem;
-  transition: border-color var(--duration) var(--ease), transform var(--duration-fast) var(--ease);
+  transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease), transform var(--duration-fast) var(--ease);
 }
-.book-duel-chip:hover {
+.book-duel-chip:hover,
+.book-duel-chip:focus-visible {
   border-color: var(--rubric);
+  color: var(--rubric);
   transform: translateY(-1px);
 }
 .book-duel-result {
