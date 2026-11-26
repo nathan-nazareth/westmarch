@@ -37,7 +37,10 @@ function randomMatchup() {
   $("fight-btn").focus();
 }
 
-$("random-btn").addEventListener("click", randomMatchup);
+const randomBtn = $("random-btn");
+randomBtn.setAttribute("aria-keyshortcuts", "r");
+randomBtn.title = "Press R to roll a random matchup";
+randomBtn.addEventListener("click", randomMatchup);
 
 function reset() {
   clearResult();
