@@ -23,7 +23,9 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     return;
   }
   if (setInput) {
-    const input = $(`input-${side}`);
+    const input = ;
+    input.setAttribute("aria-keyshortcuts", "/");
+    input.title = "Press / to jump to a fighter search box";
     input.value = c.name;
     const clearBtn = $(`clear-${side}`);
     const searchbox = input.closest(".searchbox");
@@ -194,7 +196,7 @@ function setActive(side, i) {
 export function wireSearchBoxes() {
   const firstInput = $("input-a");
   firstInput.setAttribute("aria-keyshortcuts", "/");
-  firstInput.title = "Press / to focus";
+  firstInput.title = "Press / to jump to a fighter search box";
   if (!searchShortcutWired) {
     searchShortcutWired = true;
     document.addEventListener("keydown", (e) => {
@@ -212,7 +214,9 @@ export function wireSearchBoxes() {
   }
 
   for (const side of ["a", "b"]) {
-    const input = $(`input-${side}`);
+    const input = ;
+    input.setAttribute("aria-keyshortcuts", "/");
+    input.title = "Press / to jump to a fighter search box";
     const drop = $(`drop-${side}`);
     const clearBtn = $(`clear-${side}`);
 
