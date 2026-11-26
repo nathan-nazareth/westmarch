@@ -67,6 +67,16 @@ document.addEventListener("keydown", (e) => {
   randomMatchup();
 });
 
+// "/" jumps to the first search box, so a new matchup can begin without hunting for the field.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  e.preventDefault();
+  $("input-a").focus();
+  $("input-a").select();
+});
+
 // "c" copies the duel link - only when a verdict is on the board.
 document.addEventListener("keydown", (e) => {
   if (e.key !== "c" || e.defaultPrevented) return;

@@ -4,6 +4,9 @@ import { setFooter, renderRanks, loadHistory, refreshFooter } from "./history.js
 import { prefill } from "./prefill.js";
 
 const STORE_KEY = "westmarch:roster";
+// The server stamps the roster with an ETag. Keeping it beside the cached
+// payload lets the next visit ask for a revalidation instead of a download.
+const ETAG_KEY = "westmarch:roster:etag";
 
 export function applyRoster(data) {
   store.roster = data;
@@ -33,15 +36,33 @@ export function applyRoster(data) {
 export async function boot() {
   let cached = null;
   try { cached = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null"); } catch {}
+  let etag = null;
+  try { etag = sessionStorage.getItem(ETAG_KEY); } catch {}
   if (cached && Array.isArray(cached.characters) && cached.characters.length) applyRoster(cached);
 
   try {
-    const res = await fetch("/api/roster");
-    const data = res.ok ? await res.json() : null;
-    if (!data || !Array.isArray(data.characters) || !data.characters.length) return;
-    if (!cached || cached.v !== data.v) { // unchanged since the cached copy
-      applyRoster(data);
-      try { sessionStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch {}
+    // The roster payload is ~100 kB of JSON for the whole company. The server
+    // already stamps it with an ETag and answers If-None-Match with 304, so
+    // ask for a revalidation instead of a fresh download: an unchanged roster
+    // then costs no body, no JSON parse and no re-render of the tables.
+    const res = await fetch("/api/roster", {
+      headers: etag ? { "if-none-match": etag } : {},
+    });
+    const serverEtag = res.headers.get("etag");
+    // 304 means our copy is current; a matching ETag on a cached response
+    // means the same thing (the browser merged the revalidation itself).
+    const unchanged = res.status === 304 || (!!etag && !!serverEtag && serverEtag === etag);
+    if (!unchanged && res.ok) {
+      const data = await res.json();
+      if (data && Array.isArray(data.characters) && data.characters.length) {
+        if (!cached || cached.v !== data.v) { // the roster really moved
+          applyRoster(data);
+          try { sessionStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch {}
+        }
+      }
+    }
+    if (serverEtag && serverEtag !== etag) {
+      try { sessionStorage.setItem(ETAG_KEY, serverEtag); } catch {}
     }
   } catch { /* offline: the cached roster (if any) still runs the arena */ }
   refreshFooter(); // the fight count is no longer part of the roster payload

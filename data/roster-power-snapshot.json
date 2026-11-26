@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-23T00:11:53.818Z",
+  "generated": "2026-11-26T03:06:42.726Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -251,7 +251,7 @@
       "age": 3200,
       "maxAge": 4500,
       "vigor": "I",
-      "rawScore": 83.7,
+      "rawScore": 83.8,
       "ageMultiplier": 0.93,
       "power": 77.8
     },
@@ -517,7 +517,7 @@
       "age": 50,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 46.9,
+      "rawScore": 47,
       "ageMultiplier": 0.85,
       "power": 40
     },
@@ -1877,7 +1877,7 @@
       "faction": "Nargothrond",
       "stats": {
         "strength": 80,
-        "mental": 92,
+        "mental": 94,
         "weapon": 90,
         "agility": 84,
         "experience": 84
@@ -1885,9 +1885,9 @@
       "age": 3300,
       "maxAge": 4500,
       "vigor": "I",
-      "rawScore": 86.1,
+      "rawScore": 86.5,
       "ageMultiplier": 0.94,
-      "power": 80.6
+      "power": 80.9
     },
     "finwe": {
       "name": "Finwë",
@@ -3367,7 +3367,7 @@
       "age": 850,
       "maxAge": 900,
       "vigor": "T",
-      "rawScore": 79.7,
+      "rawScore": 79.6,
       "ageMultiplier": 0.88,
       "power": 69.8
     },
@@ -4070,7 +4070,7 @@
       "age": 380,
       "maxAge": 500,
       "vigor": "T",
-      "rawScore": 71.9,
+      "rawScore": 72,
       "ageMultiplier": 0.95,
       "power": 68.5
     },
