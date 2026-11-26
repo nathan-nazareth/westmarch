@@ -166,20 +166,20 @@ Bun.serve({
       // Guide SPA — every /guide path serves the same shell
       if (path === "/guide" || path.startsWith("/guide/")) {
         const shell = staticAsset("guide.html");
-        if (shell) return secure(new Response(shell));
+        if (shell) return secure(new Response(shell.file));
       }
       // The Red Book is the front door; the arena lives one door down.
       if (path === "/") {
         const shell = staticAsset("guide.html");
-        if (shell) return secure(new Response(shell));
+        if (shell) return secure(new Response(shell.file));
       }
       if (path === "/arena" || path === "/arena/") {
         const shell = staticAsset("arena.html");
-        if (shell) return secure(new Response(shell));
+        if (shell) return secure(new Response(shell.file));
       }
       if (path === "/nightshift" || path === "/nightshift/") {
         const shell = staticAsset("nightshift.html");
-        if (shell) return secure(new Response(shell));
+        if (shell) return secure(new Response(shell.file));
       }
 
       const asset = staticAsset(path);
