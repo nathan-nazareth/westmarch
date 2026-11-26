@@ -355,11 +355,11 @@ export function createRouter(platform: Platform) {
       if (platform.writable) {
         // The duel is queued rather than written immediately; the queue is
         // flushed with the next read of the chronicle or when it fills up.
-        fightQueue.push(
+        fightQueue.push([
           result.winner.slug === a.slug ? a.id : b.id,
           result.winner.slug === a.slug ? b.id : a.id,
           result.winner.power, result.loser.power,
-        );
+        ]);
         fightsSinceTrim++;
         if (fightQueue.length >= FIGHT_BATCH) flushFights();
         // The chronicle is bounded: db/duels.db is committed and bundled into
@@ -376,6 +376,7 @@ export function createRouter(platform: Platform) {
 
     if (path === "/api/fights") {
       if (!platform.writable) return json([]); // history is client-side on serverless
+      flushFights();
       const rows = q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
                       FROM fights f
                       JOIN characters w ON w.id = f.winner_id
@@ -397,6 +398,7 @@ export function createRouter(platform: Platform) {
       if (platform.writable) {
         // MAX(id), not COUNT(*): the rows are trimmed to keep the table
         // bounded, but the highest id still counts every duel ever judged.
+        flushFights();
         const f = fightTotal(db);
         return json({ characters: n, fights: f, weights: WEIGHTS });
       }
