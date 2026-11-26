@@ -106,7 +106,7 @@ export function fmtAge(age) {
 export function clearSide(side) {
   state[side] = null;
   const clearBtn = $(`clear-${side}`);
-  if (clearBtn) clearBtn.setAttribute("aria-label", "Clear search");
+  if (clearBtn) clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter search`);
   $(`card-${side}`).hidden = true;
   $(`hint-${side}`).hidden = false;
   $(`badge-${side}`).hidden = true;
