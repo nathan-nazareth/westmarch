@@ -47,7 +47,7 @@ export const pack: Pack = {
   placeRegions: {
     "Rohan & Gondor": [
       "rohan", "edoras", "meduseld", "helms-deep", "dunharrow", "paths-of-the-dead",
-      "gondor", "minas-tirith", "osgiliath", "minas-morgul", "ithilien",
+      "gondor", "minas-tirith", "osgiliath", "ithilien",
       "cirith-ungol", "dol-amroth", "pelennor", "anduin", "argonath", "amon-hen", "rauros",
       "aldburg", "anfalas", "anorien", "belfalas", "cair-andros", "calembel",
       "cross-roads", "druadan-forest", "dwimorberg", "emyn-muil",
