@@ -37,6 +37,10 @@ scripts/_tmp-*
 scripts/tmp/
 *.bak
 
+# Root-level scratch scripts. The cron routines used to sweep these into
+# commits (git add -A), so they are ignored everywhere, not just in scripts/.
+tmp-*
+
 # Copyrighted book corpus and the scratch trees that hold it.
 # These must never be committed: the full text of the novels lives here.
 .tmp-books/

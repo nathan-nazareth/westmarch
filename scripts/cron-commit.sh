@@ -47,7 +47,15 @@ if ! git rev-parse --git-dir >/dev/null 2>&1; then
   exit 1
 fi
 
-git add -A
+# Stage ONLY tracked-file modifications plus the content paths a routine is
+# allowed to create. `git add -A` used to sweep every untracked scratch file
+# in the shared worktree into the routine's commit, which is how tmp-*.ts
+# one-off scripts and stray backups ended up in the history.
+# CRON_COMMIT_PATHS (space separated) lists the trees a routine may add to.
+git add -u
+for p in ${CRON_COMMIT_PATHS:-}; do
+  git add -- "$p"
+done
 if git diff --cached --quiet; then
   echo "nothing to commit - worktree already clean"
 else
