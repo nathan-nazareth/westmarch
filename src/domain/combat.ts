@@ -113,15 +113,13 @@ export interface FightResult {
   why: string;
 }
 
-const STAT_KEYS = ["weapon", "strength", "experience", "mental", "agility"] as const;
-type StatKey = (typeof STAT_KEYS)[number];
-const STAT_LABELS: Record<StatKey, string> = {
+const STAT_LABELS = {
   weapon: "weapon skill",
   strength: "strength",
   experience: "experience",
   mental: "mental strength",
   agility: "agility",
-};
+} as const;
 
 /** A short, generated reason for the outcome — based on the real numbers. */
 export function explainFight(
@@ -130,43 +128,96 @@ export function explainFight(
   wp: number, lp: number,
   winnerEffect?: number, loserEffect?: number
 ): string {
-  let bestKey: StatKey = STAT_KEYS[0];
-  let worstKey: StatKey = STAT_KEYS[0];
-  let bestWv = 0;
-  let bestLv = 0;
-  let worstWv = 0;
-  let worstLv = 0;
-  let bestDiff = Number.NEGATIVE_INFINITY;
-  let worstDiff = Number.POSITIVE_INFINITY;
-  let led = 0;
-  let trailed = 0;
+  const wWeapon = winner.weapon;
+  const lWeapon = loser.weapon;
+  const wStrength = winner.strength;
+  const lStrength = loser.strength;
+  const wExperience = winner.experience;
+  const lExperience = loser.experience;
+  const wMental = winner.mental;
+  const lMental = loser.mental;
+  const wAgility = winner.agility;
+  const lAgility = loser.agility;
 
-  // Scan the five stats in place: no per-duel key list, edge objects, sort, or filters.
-  // Retain the selected values here to avoid four dynamic property lookups later.
-  for (let i = 0; i < STAT_KEYS.length; i++) {
-    const key = STAT_KEYS[i]!;
-    const winnerValue = winner[key];
-    const loserValue = loser[key];
-    const diff = winnerValue - loserValue;
-    if (diff > bestDiff) {
-      bestDiff = diff;
-      bestKey = key;
-      bestWv = winnerValue;
-      bestLv = loserValue;
-    }
-    // Keep the last equally-small stat to preserve the former sort tie order.
-    if (diff <= worstDiff) {
-      worstDiff = diff;
-      worstKey = key;
-      worstWv = winnerValue;
-      worstLv = loserValue;
-    }
-    if (diff > 0) led++;
-    else if (diff < 0) trailed++;
+  const weaponDiff = wWeapon - lWeapon;
+  const strengthDiff = wStrength - lStrength;
+  const experienceDiff = wExperience - lExperience;
+  const mentalDiff = wMental - lMental;
+  const agilityDiff = wAgility - lAgility;
+
+  // Scan the five stats without dynamic property lookups or per-duel arrays.
+  // Strictly-greater keeps the first best stat; less-than-or-equal keeps the
+  // last worst stat, preserving the former tie order.
+  let bestLabel = STAT_LABELS.weapon;
+  let worstLabel = STAT_LABELS.weapon;
+  let bestWv = wWeapon;
+  let bestLv = lWeapon;
+  let worstWv = wWeapon;
+  let worstLv = lWeapon;
+  let bestDiff = weaponDiff;
+  let worstDiff = weaponDiff;
+  let led = weaponDiff > 0 ? 1 : 0;
+  let trailed = weaponDiff < 0 ? 1 : 0;
+
+  if (strengthDiff > bestDiff) {
+    bestDiff = strengthDiff;
+    bestLabel = STAT_LABELS.strength;
+    bestWv = wStrength;
+    bestLv = lStrength;
   }
+  if (strengthDiff <= worstDiff) {
+    worstDiff = strengthDiff;
+    worstLabel = STAT_LABELS.strength;
+    worstWv = wStrength;
+    worstLv = lStrength;
+  }
+  if (strengthDiff > 0) led++;
+  else if (strengthDiff < 0) trailed++;
 
-  const bestLabel = STAT_LABELS[bestKey];
-  const worstLabel = STAT_LABELS[worstKey];
+  if (experienceDiff > bestDiff) {
+    bestDiff = experienceDiff;
+    bestLabel = STAT_LABELS.experience;
+    bestWv = wExperience;
+    bestLv = lExperience;
+  }
+  if (experienceDiff <= worstDiff) {
+    worstDiff = experienceDiff;
+    worstLabel = STAT_LABELS.experience;
+    worstWv = wExperience;
+    worstLv = lExperience;
+  }
+  if (experienceDiff > 0) led++;
+  else if (experienceDiff < 0) trailed++;
+
+  if (mentalDiff > bestDiff) {
+    bestDiff = mentalDiff;
+    bestLabel = STAT_LABELS.mental;
+    bestWv = wMental;
+    bestLv = lMental;
+  }
+  if (mentalDiff <= worstDiff) {
+    worstDiff = mentalDiff;
+    worstLabel = STAT_LABELS.mental;
+    worstWv = wMental;
+    worstLv = lMental;
+  }
+  if (mentalDiff > 0) led++;
+  else if (mentalDiff < 0) trailed++;
+
+  if (agilityDiff > bestDiff) {
+    bestDiff = agilityDiff;
+    bestLabel = STAT_LABELS.agility;
+    bestWv = wAgility;
+    bestLv = lAgility;
+  }
+  if (agilityDiff <= worstDiff) {
+    worstDiff = agilityDiff;
+    worstLabel = STAT_LABELS.agility;
+    worstWv = wAgility;
+    worstLv = lAgility;
+  }
+  if (agilityDiff > 0) led++;
+  else if (agilityDiff < 0) trailed++;
 
   const wEff = winnerEffect ?? ageEffect(winner.age, winner.maxAge, winner.vigor);
   const lEff = loserEffect ?? ageEffect(loser.age, loser.maxAge, loser.vigor);
