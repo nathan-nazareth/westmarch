@@ -440,6 +440,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Eöl's javelin was meant for Maeglin, but Aredhel sprang before the dart and it smote her in the shoulder; the point was poisoned, and she died in the night.",
     src: "s", kind: "winner",
   },
+  "curufin|eol": {
+    winner: "curufin",
+    how: "At the Fords of Aros Curufin's riders waylaid Eöl and took him captive; Curufin released him with a warning never to return.",
+    src: "s", kind: "winner",
+  },
   // 🏰 The Battle of Dale 🏰
   "brand|dain-ironfoot": {
     winner: "dain-ironfoot",
