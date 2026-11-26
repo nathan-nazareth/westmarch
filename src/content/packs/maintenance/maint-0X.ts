@@ -59,6 +59,15 @@
 //   eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie,
 //     meneltarma, arvernien, ered-gorgoroth: s → s,l. All are named in the
 //     appendices as well as the Silmarillion.
+//
+// Batch 12 (this sweep): four Valar book-attribution corrections (orome, mandos,
+// yavanna, nienna) and four character content fixes (cirdan, galadriel, elros, turgon,
+// herumor) — all tags corrected to s,l where attested in LotR appendices.
+//
+// Batch 13 (this sweep): character book-attribution corrections — irmo, este, osse,
+// ilmare (s → s,l); bifur, bombur, dori, nori (h → h,l); bert, william-huggins
+// (h → h,l); golfimbul (h,l → h). Place corrections — iron-hills, mount-gundabad
+// (h,s → h,l). All verified against corpus (.tmp-books/*.txt) by grep sweep.
 
 import type { Pack } from "../types.js";
 
@@ -436,16 +445,6 @@ export const pack: Pack = {
     "galadriel": ["l,s",
       "The Lady of Lothlórien — the mightiest and fairest Elf remaining in Middle-earth. Born in the Years of the Trees, she saw the light of the Two Trees, was offered the Ring by Frodo, and refused it.",
       "Born in the Years of the Trees, she left Valinor under the Doom of the Noldor — she yearned to see the wide unguarded lands and to rule there a realm at her own will — and crossed the Grinding Ice. She dwelt in Doriath under Melian's teaching, outlasted Beleriand, took Nenya and the golden wood, and the Valar forbade her return until the One Ring was unmade. When Frodo offered her the One Ring, her refusal — 'in place of a Dark Lord you would have a Queen — I pass the test' — lifted the ban at last, and she sailed into the West, the last of the exiled Noldor royals to return."
-    ],
-
-    // elros (s,l): tag corrected (Elros appears in the LotR appendices as well as the
-    // Silmarillion). DEEP: "established the laws, the tongue and the sea-craft" → the Eldar
-    // enriched them with knowledge; above all arts they nourished shipbuilding and sea-craft;
-    // the lords learned the Elven tongue. "first king to die willingly" unattested;
-    // replaced with the books' "set the pattern the Faithful kept and the Kings' Men forgot".
-    "elros": ["s,l",
-      "Elrond's twin brother, who chose mortality — the first King of Númenor. All the Kings of Gondor, including Aragorn, descend from him.",
-      "The brothers were given the choice of kindreds after the War of Wrath; Elros took Men's fate and a long life, ruling as Tar-Minyatur for four hundred and ten years. The Eldar enriched them with knowledge; above all arts they nourished shipbuilding and sea-craft, and the lords of Númenor learned the Elven tongue. He died at last willingly, setting the pattern the Faithful kept and the Kings' Men forgot."
     ],
 
     // ── Batch 12 (this sweep): four Valar book-attribution corrections ──
