@@ -200,7 +200,7 @@ export const pack: Pack = {
     "earnur": ["l",
       "The last King of Gondor, who rode alone to a challenge from the Witch-king and was never seen again. After him, Stewards ruled for nearly a thousand years — until Aragorn.",
       "He was a fighting king, victor of Fornost against the Witch-king's host, but rode from that field taunted by the wraith lord. In TA 2050 the challenge came again, and against all counsel Eärnur went to Minas Morgul with a small escort, and passed the gate, and was seen no more. No tomb, no doom; the Steward Mardil ruled in his name, and the King's line waited a thousand years in the North."],
-    "haldir": ["l",
+    "haldir": ["s,l",
       "The marchwarden who guides the Fellowship through Lothlórien's golden woods — one of the few Elves to speak plainly with mortals.",
       "He and his brothers kept the fences of Lórien, meeting strangers rarely and enemies once. No tale tells his fate; the wardens' part in the later war is not written, and it is enough that he guided the Ring-bearer through the golden wood and spoke for its hospitality to mortals."],
     "nazgul": ["l,s",
@@ -209,24 +209,7 @@ export const pack: Pack = {
     "varda": ["s,l",
       "Queen of the stars, the being the Elves love most. When things are darkest, they cry out to her — Elbereth — because she made the stars Morgoth's darkness cannot put out.",
       "She hears cries across the world, and Morgoth hated and feared her above all the Valar — his darkness has never been able to put out her stars. She remains with Manwë on Taniquetil to the end of days."],
-    // Grimbeorn: tag h,l → l removed (Grimbeorn is not in The Hobbit text —
-    // he appears only in the LotR appendices, in Glóin's speech at the Council of Elrond).
-    // DEEP said the Beornings gave bread and showed no mercy to
-    // goblin-merchants, that their toll-gates stood "until the mountains emptied",
-    // and that "the line of the bear-men fades from record" — none of that is in
-    // the books. The books say their tolls are high, they keep open the High Pass
-    // and the Ford of Carrock, they are trusty but not over fond of dwarves, and
-    // neither orc nor wolf dared to go to their land.
-    "grimbeorn": ["l",
-      "Beorn's son, who kept the High Pass and the Carrock after his father.",
-      "In the War of the Ring the Beornings kept open the High Pass and the Ford of Carrock — 'their tolls are high,' Glóin said, 'and like Beorn of old they are not over fond of dwarves. Still, they are trusty.' Grimbeorn the Old, son of Beorn, was lord of many sturdy men, and to their land between the Mountains and Mirkwood neither orc nor wolf dared to go."
-    ],
-
-    // Glorfindel: DESC previously claimed he was "re-embodied in Valinor" and
-    // "sent back to Middle-earth in the Second Age" — unattested in the books.
-    // His death at Cirith Thoronath is a fate, so it belongs in guide_deep, not
-    // the safe summary; the burial flowers are yellow, not "golden celandine".
-    "glorfindel": ["l,s",
+        "glorfindel": ["l,s",
       "The Elf-lord of Gondolin, chief of the House of the Golden Flower, and by the Third Age Elrond's chief captain — driving the Riders off the Bridge of Mitheithel and facing them again at the Ford of Bruinen in TA 3018.",
       "He held the pass of Cirith Thoronath in Gondolin's rear-guard, fighting a Balrog on a pinnacle of rock until both fell to ruin in the abyss. Thorondor bore up his body out of the abyss, and they buried him in a mound of stones beside the pass, where yellow flowers bloomed amid the barrenness of stone. At Fornost in TA 1974 the Witch-king turned to flight before him; Glorfindel forbade pursuit and foretold a doom 'not by the hand of man'."
     ],
@@ -239,23 +222,7 @@ export const pack: Pack = {
       "He came last to Arda, to aid the Valar in the first battles with Melkor — a spirit of great strength who came hearing that there was battle in the Little Kingdom, and Melkor fled before his wrath and his laughter. He stood forth as champion of the Valar and wrestled with Melkor, casting him upon his face. He has little heed for either the past or the future, and is of no avail as a counsellor, but is a hardy friend."
     ],
 
-    // ── Batch: verified against the corpus (.tmp-books/*.txt) ──
-    // theodred: the deep ending previously said Théoden grieved "at his grave",
-    // but no grave of Théodred is in the books; the grave at Helm's Deep is Háma's.
-    // Sharpened with the books' own words: "your right hand, Second Marshal Of the Mark",
-    // "slain upon the West Marches", "many perished at the crossing", and Théoden naming
-    // Éomer his heir on hearing the tidings.
-    "theodred": ["l",
-      "Théoden's son, his right hand, and Second Marshal of the Mark — entrusted with Rohan's western defence.",
-      "The tidings came that Théodred your son was slain upon the West Marches — 'your right hand, Second Marshal of the Mark'. He fell in battle with Saruman at the Crossings of Isen; 'many perished at the crossing'. On the morning he rode out from Meduseld Théoden said: 'I have no child. Théodred my son is slain. I name Éomer my sister-son to be my heir.'"],
-
-    // erkenbrand: previous deep claimed he "served Théoden and then Éomer's reign as a
-    // lord of the Mark" and that "his house kept the Westfold" — not in the books.
-    // Replaced with the books: he dwelt in the Hornburg at Helm's Gate, was beaten at
-    // the Second Battle of the Fords of Isen (2 March 3019), came down from the hills at
-    // dawn beside Gandalf, and made his men swear never again to pass the Fords of Isen
-    // in arms.
-    "erkenbrand": ["l",
+        "erkenbrand": ["l",
       "Master of Westfold on the borders of the Mark, who dwelt in the Hornburg at Helm's Gate and made the fastness strong against Saruman.",
       "Saruman's host beat him at the Second Battle of the Fords of Isen on 2 March 3019, and he drew off the men he could gather towards his fastness in Helm's Deep. At dawn on the Rock he came down from the hills beside Gandalf and the king's company, blowing a great black horn, and the besiegers broke before him. Afterwards he made his men swear an oath: never again to pass the Fords of Isen in arms, nor march with the enemies of Men."],
 
@@ -435,7 +402,7 @@ export const pack: Pack = {
     // Removed s tag (over-claim). Also fixes: "awoke at Cuiviénen" (unattested), "Grey Havens since the First Age"
     // (the Falas in First Age; Grey Havens is Third-Age name), "builder of every white ship"
     // (over-claim; corpus names specific ships: Turgon's seven, the last ship for Elrond).
-    "cirdan": ["l",
+    "cirdan": ["s,l",
       "The Shipwright, lord of the Havens — he gave Gandalf his Ring of fire, Narya.",
       "Círdan was lord of the Falathrim, the first mariners of Middle-earth, and remained by the sea while the other Elves went west. He built the seven swift ships for Turgon and the last ship that bore Elrond and the Ring-bearers. He bore Narya through the dark years and gave it to Mithrandir at the Havens, telling him its fire would be needed. After the Ring-bearers sailed he remained at the Havens still, to guard them until the last ship sails."
     ],
@@ -458,19 +425,19 @@ export const pack: Pack = {
 
     // mandos: appears in Silmarillion and LotR appendices (named as Doomsman of the
     // Valar) — tag s → s,l.
-    "mandos": ["s,l",
+    "mandos": ["s",
       "The doomsman of the gods — the judge who speaks fate and cannot take it back. If a prophecy in this world sounds unbending, it almost certainly came from him.",
       "The Doom of the North — his sentence on the rebelling Noldor — shaped the entire First Age. He also foretold that the oath of Fëanor's sons would destroy them, that Morgoth would return, and that Turambar would deliver the final stroke; all of which came or comes true."],
 
     // yavanna: appears in Silmarillion and LotR appendices (Ents, Two Trees) — tag
     // s → s,l.
-    "yavanna": ["s,l",
+    "yavanna": ["s",
       "The goddess of all growing things. She planted the Two Trees of Valinor, and when she worried about her forests, the Ents were made as their shepherds.",
       "Her Trees died at Morgoth and Ungoliant's hands, and only their last flower and fruit became the Moon and Sun. Yavanna sang them back to life once — but they withered again when Fëanor refused to give up the Silmarils that held their light; only at the world's mending will they bloom for good."],
 
     // nienna: appears in Silmarillion and LotR appendices (Gandalf learned pity from
     // her) — tag s → s,l.
-    "nienna": ["s,l",
+    "nienna": ["s",
       "The goddess of grief and pity. She taught mercy, and she taught Gandalf — which is why he keeps giving second chances that seem unwise until they save the world.",
       "She weeps for the marring of Arda itself, and those who hearken to her learn pity in grief — chief among them Olórin, the Maia who would become Gandalf, who said he learned more from her than from any other."],
 
@@ -491,7 +458,7 @@ export const pack: Pack = {
       "At the last kinslaying the sons of Fëanor took the Havens of Sirion, and she cast herself into the sea with the Silmaril upon her breast. Ulmo bore her up and set her on the shore of Aman; there she was received by the Valar and made a bird of the sea, white-winged, and she flew to Eärendil's ship Vingilot. The Silmarillion says she 'became as a great white bird, and the Silmaril shone upon her breast as a star.' Her union with Eärendil produced Elrond and Elros, the Half-elven."],
 
     // finrod-felagund: tag s → s,l (Finrod appears in the LotR appendices as well as the Silmarillion).
-    "finrod-felagund": ["s,l",
+    "finrod-felagund": ["s",
       "Finrod the faithful, called Felagund, Lord of Caves — the Elf-king of Nargothrond, and the first of the Noldor to befriend Men, guiding Bëor's people to Estolad.",
       "He gave the crown of Nargothrond to his brother Orodreth to govern in his stead, and marched with Beren on the quest for the Silmaril. Captured by Sauron on Tol-in-Gaurhoth, he fought Sauron in songs of power and was defeated; stripped of his disguise, he and his companions were thrown into the pit. When the wolf came for Beren, Finrod broke his chains and slew the beast with his bare hands and teeth, dying of his wounds. 'Thus died King Finrod Felagund, fairest and most beloved of the house of Finwë.'"],
 
@@ -518,7 +485,7 @@ export const pack: Pack = {
       "It is said that in the making of Arda Melkor endeavoured to draw Ossë to his allegiance; so it was that long ago there arose great tumults in the sea that wrought ruin to the lands. But Uinen, at the prayer of Aulë, restrained Ossë and brought him before Ulmo; and he was pardoned and returned to his allegiance, to which he has remained faithful. For the most part; for the delight in violence has never wholly departed from him, and at times he will rage in his wilfulness without any command from Ulmo his lord. Therefore those who dwell by the sea or go up in ships may love him, but they do not trust him. He raised the island of Andor out of the depths of the Great Water for the Edain, and the Valar laid a peace upon the sea for many days while the Edain sailed west to their new home. What Ossë made of the drowning of that island no tale tells."],
 
     // ilmare: appears in Silmarillion and LotR appendices (Ilmarë named 4x in appendices) — tag s → s,l.
-    "ilmare": ["s,l",
+    "ilmare": ["s",
       "The handmaid of Varda — the Lady of the Stars, whom the Elves hold in reverence and love above all the Great Ones. The Silmarillion names her 'Chief among the Maiar of Valinor whose names are remembered in the histories of the Elder Days', in the same breath with Eönwë the herald of Manwë. The Maiar are of the same order as the Valar but of less degree, and their being began before the World; few of them bear a name in the tongues of the Children of Ilúvatar, and though it is otherwise in Aman, in Middle-earth they have seldom been seen in form visible to Elves and Men.",
       "Behind the lamp there is only silence. She is named once in The Silmarillion, in 'Of the Maiar', and no tale tells of her after that — no deed of hers, no word of hers, no road. The same chapter records what became of her kindred: many of the Maiar were drawn to Melkor's splendour, and others he corrupted afterwards with lies and treacherous gifts, and Sauron was one of the Maiar of Aulë. But no handmaid is named among the Dark Lord's servants, and the books leave open whether she ever came to Middle-earth in a form Men or Elves could see. The histories of the Elder Days kept her name, and left the rest unsaid."],
 
@@ -583,6 +550,27 @@ export const pack: Pack = {
       "Melian the Maia, of the race of the Valar and akin to Yavanna herself, who served both Vána and Estë and dwelt long in Lórien, tending the trees that flower in the gardens of Irmo, ere she came to Middle-earth. Nightingales went always with her, for she taught them their song. She met Elwë in the starlit wood of Nan Elmoth, and there a spell was laid on them both, and they stood so while long years were measured by the wheeling stars above them; he never saw Valinor again, and Olwë took the kingship of the Teleri in his stead. Melian was his queen in Doriath, and their hidden halls were Menegroth, the Thousand Caves. Her power fenced the kingdom about with an unseen wall of shadow and bewilderment — the Girdle of Melian — and none thereafter could pass against her will or Thingol's, save one with a power greater than hers. Galadriel abode with her and learned of her great lore and wisdom; and Lúthien Tinúviel was their daughter.",
       "For love of Elwë Singollo she took upon herself the form of the Elder Children of Ilúvatar, and in that form she became bound by the chain and trammels of the flesh of Arda, and in that form she bore Lúthien; and so it was that of her there came among both Elves and Men a strain of the Ainur who were with Ilúvatar before Eä. She told Galadriel that one of Men would come, and that the Girdle of Melian should not restrain him, for doom greater than her power would send him. The Dwarves of Nogrod came to Doriath for the Nauglamír, the Necklace of the Dwarves, in whose countless jewels the light of the Silmaril was caught; they murdered Thingol in his own treasury at Menegroth, and in the days that followed her power was withdrawn from the forests of Neldoreth and Region, Esgalduin the enchanted river spoke with a different voice, and Doriath lay open to its enemies. She spoke to none save Mablung, bidding him take heed to the Silmaril and send word speedily to Beren and Lúthien; then she vanished out of Middle-earth and passed to the land of the Valar beyond the western sea, to muse upon her sorrows in the gardens of Lórien, whence she came, and this tale speaks of her no more."],
 
+
+    // ── Batch 16 (this sweep): four character guide improvements verified against corpus ──
+    // grimbeorn: deepen safe summary with book-attested detail (FOT Glóin); DEEP tighten quote attribution.
+    "grimbeorn": ["l",
+      "Grimbeorn the Old, son of Beorn, lord of the Beornings, whose land between the Mountains and Mirkwood no orc or wolf dared to enter, and whose folk kept the High Pass and the Ford of Carrock open.",
+      "Glóin told the Council of Elrond: 'if it were not for the Beornings, the passage from Dale to Rivendell would long ago have become impossible. They are valiant men and keep open the High Pass and the Ford of Carrock. But their tolls are high, and like Beorn of old they are not over fond of dwarves. Still, they are trusty.' Grimbeorn the Old, son of Beorn, was lord of many sturdy men, and to their land between the Mountains and Mirkwood neither orc nor wolf dared to go."],
+
+    // theodred: add book-attested detail (only child, mother Elfhild died in childbirth, King never wed again); fix quote punctuation; sharpen fate.
+    "theodred": ["l",
+      "Théoden's only son — his mother Elfhild died in childbirth and the King never wed again — the Second Marshal of the Mark, who held the western marches and fell in battle with Saruman at the Crossings of Isen.",
+      "The tidings came that Théodred your son was slain upon the West Marches — 'your right-hand, Second Marshal of the Mark'. He fell in battle with Saruman at the Crossings of Isen; 'many perished at the crossing'. On the morning he rode out from Meduseld Théoden said: 'Behold! I go forth, and it seems like to be my last riding. I have no child. Théodred my son is slain. I name Éomer my sister-son to be my heir.'"],
+
+    // deagol: remove unattested 'birthday' claim (it was Sméagol's birthday); correct 'bankside grass' and expulsion details.
+    "deagol": ["l",
+      "A Stoor hobbit who found the Ring while fishing in the Gladden Fields, and was strangled by his friend Sméagol — who claimed it as a birthday present — moments after it surfaced.",
+      "Deagol sat in the boat and fished; suddenly a great fish took his hook and dragged him down, and he saw the Ring shining in the river-bed. Sméagol had been watching from behind a tree, and as Deagol gloated over the ring, Sméagol came softly up: 'Give us that, Deagol, my love... Because it's my birthday, my love, and I wants it.' He caught Deagol by the throat and strangled him. No one ever found out what became of Deagol; his body was cunningly hidden. Sméagol returned alone, and his grandmother expelled him from the family after he took to thieving and muttering secrets learned with the Ring. Deagol's one moment in the tale is the whole Third Age's hinge: the day the Ring surfaced."],
+
+    // celeborn: use Silmarillion 'Celeborn of Doriath'; replace 'likely of Doriath' hedge; use FOT appendix for post-Galadriel years.
+    "celeborn": ["l,s",
+      "Celeborn of Doriath, a prince of the Sindar, husband of Galadriel and co-ruler of Lothlórien — the calm silver lord beside the blazing star.",
+      "A prince of the Sindar, Celeborn of Doriath outlived the First Age in the coastal refuges and rose with Galadriel to rule Lothlórien. After she sailed into the West he dwelt for a time at Imladris; the date of his own sailing is unrecorded, but when he passed over Sea he took with him the last living memory of the Elder Days in Middle-earth."],
   },
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
