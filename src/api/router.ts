@@ -361,14 +361,22 @@ export function createRouter(platform: Platform) {
           result.winner.power, result.loser.power,
         ]);
         fightsSinceTrim++;
-        if (fightQueue.length >= FIGHT_BATCH) flushFights();
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
         // batches so the duel path stays cheap. MAX(id) still counts them all.
         if (fightsSinceTrim >= FIGHT_SLACK) {
           fightsSinceTrim = 0;
+          db.prepare("BEGIN IMMEDIATE").run();
+          try {
+            flushFights();
+            trimFights(db);
+            db.prepare("COMMIT").run();
+          } catch (error) {
+            db.prepare("ROLLBACK").run();
+            throw error;
+          }
+        } else if (fightQueue.length >= FIGHT_BATCH) {
           flushFights();
-          trimFights(db);
         }
       }
       return json(canon ? { ...result, canon } : result);
