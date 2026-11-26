@@ -5,6 +5,11 @@
 import { $, content, esc, setTitle, getJson, errorPanel, saveHub } from "./core.js";
 
 let verseCache = null;
+
+// The riddle run: one riddle at a time, the next taking its place. Kept
+// outside the page so switching tabs does not lose the run.
+const riddleRun = { chunks: [], idx: 0, solved: new Set(), guesses: new Map() };
+
 async function getVerse() {
   if (verseCache) return verseCache;
   const d = await getJson("/api/guide/verse");
@@ -75,24 +80,32 @@ function checkRiddleGuess(rawGuess, rawAnswer) {
   return false;
 }
 
-// A riddle: interactive game card with guessing box and Gollum-style reveals.
-function riddleHtml(chunk, idx) {
-  const nl = chunk.indexOf("\n");
-  const head = chunk.slice(0, nl).trim();
-  const rest = chunk.slice(nl + 1).trim();
-  const m = rest.match(/\n\n\*([^*]+)\*\s*$/);
-  const answer = m ? m[1].trim() : "";
-  const verse = (m ? rest.slice(0, m.index) : rest).trim();
-  const stanzas = verse.split(/\n{2,}/)
-    .map((s) => s.split(/\n/).map(mdInline).join("<br />"))
-    .map((s) => `<span class="riddle-stanza">${s}</span>`)
-    .join("");
-  return `<div class="riddle-card" data-answer="${esc(answer)}" data-idx="${idx}">
+// The riddles file, split into playable riddles: a heading, the verse, and
+// the answer in italics at the end.
+function parseRiddles(body) {
+  return body.split(/^### /m).slice(1).map((chunk) => {
+    const nl = chunk.indexOf("\n");
+    const head = chunk.slice(0, nl).trim();
+    const rest = chunk.slice(nl + 1).trim();
+    const m = rest.match(/\n\n\*([^*]+)\*\s*$/);
+    const answer = m ? m[1].trim() : "";
+    const verse = (m ? rest.slice(0, m.index) : rest).trim();
+    const stanzas = verse.split(/\n{2,}/)
+      .map((s) => s.split(/\n/).map(mdInline).join("<br />"))
+      .map((s) => `<span class="riddle-stanza">${s}</span>`)
+      .join("");
+    return { head, answer, stanzas };
+  });
+}
+
+// A riddle: one card, with a guessing box and a Gollum-style lamp.
+function riddleHtml(riddle, idx) {
+  return `<div class="riddle-card" data-answer="${esc(riddle.answer)}" data-idx="${idx}">
     <div class="riddle-card-head">
-      <h4 class="verse-h">${mdInline(head)}</h4>
+      <h4 class="verse-h">${mdInline(riddle.head)}</h4>
       <span class="riddle-badge">Unsolved</span>
     </div>
-    <p class="riddle-verse">${stanzas}</p>
+    <p class="riddle-verse">${riddle.stanzas}</p>
     <form class="riddle-guess-form">
       <div class="riddle-input-group">
         <input type="text" class="riddle-input" placeholder="What is it, precious? Type your guess..." autocomplete="off" spellcheck="false" />
@@ -101,7 +114,10 @@ function riddleHtml(chunk, idx) {
       </div>
       <div class="riddle-feedback"></div>
     </form>
-    <div class="riddle-answer"><span>Answer: ${mdInline(answer)}</span></div>
+    <div class="riddle-answer">
+      <span class="riddle-answer-you"></span>
+      <span class="riddle-answer-right">Answer: ${mdInline(riddle.answer)}</span>
+    </div>
   </div>`;
 }
 
@@ -129,7 +145,10 @@ function verseDocHtml(doc) {
           <strong>📜 Note on origins:</strong> These riddles are modern fan-composed verses written in the manner of Bilbo and Gollum’s contest beneath the Misty Mountains, grounded strictly in Tolkien’s books. They are not original verses by J.R.R. Tolkien.
         </div>
       </div>`;
-    return caveHeader + `<div class="riddles-list">${chunks.map((c, i) => riddleHtml(c, i)).join("")}</div>`;
+    return caveHeader + `<div class="riddle-stage" id="riddle-stage"></div>
+      <div class="riddle-nav">
+        <button type="button" class="riddle-next" id="riddle-next" disabled>Next riddle →</button>
+      </div>`;
   }
   const { preamble, entries } = verseEntries(doc.body, doc.slug === "duels" || doc.slug === "anthology");
   const intro = preamble.split(/\n{2,}/).map(mdBlock).join("");
@@ -146,6 +165,9 @@ export async function renderVerse() {
   const docs = await getVerse();
   if (!docs) return errorPanel("The chronicles");
   saveHub("/guide/verse", "Riddles & Chronicles");
+
+  const riddlesDoc = docs.find((d) => d.slug === "riddles");
+  if (riddlesDoc) riddleRun.chunks = parseRiddles(riddlesDoc.body);
 
   const counts = {};
   for (const d of docs) {
@@ -174,6 +196,7 @@ export async function renderVerse() {
     const doc = docs.find((d) => d.slug === slug) || docs[0];
     kickerEl.textContent = doc.kicker;
     bodyEl.innerHTML = verseDocHtml(doc);
+    if (doc.slug === "riddles") renderStage();
     bodyEl.scrollIntoView({ block: "nearest" });
   }
 
@@ -187,21 +210,97 @@ export async function renderVerse() {
   function updateRiddleScore() {
     const scoreEl = $("riddles-score");
     if (!scoreEl) return;
-    const cards = bodyEl.querySelectorAll(".riddle-card");
-    const solved = bodyEl.querySelectorAll(".riddle-card.solved").length;
-    scoreEl.textContent = `${solved} / ${cards.length}`;
+    scoreEl.textContent = `${riddleRun.solved.size} / ${riddleRun.chunks.length}`;
+  }
+
+  // One riddle on the stage at a time; the next one takes its place.
+  function renderStage() {
+    const stage = $("riddle-stage");
+    if (!stage) return;
+    const total = riddleRun.chunks.length;
+    if (!total) {
+      stage.innerHTML = `<p class="quiet">No riddles yet.</p>`;
+      return;
+    }
+    if (riddleRun.idx >= total) riddleRun.idx = 0;
+    const idx = riddleRun.idx;
+    stage.innerHTML = riddleHtml(riddleRun.chunks[idx], idx);
+    const card = stage.querySelector(".riddle-card");
+    const guess = riddleRun.guesses.get(idx);
+    if (guess && card) {
+      const youEl = card.querySelector(".riddle-answer-you");
+      if (youEl) youEl.textContent = `Your answer: ${guess}`;
+    }
+    const next = $("riddle-next");
+    if (next) {
+      next.disabled = true;
+      next.textContent = "Next riddle →";
+    }
+    if (riddleRun.solved.has(idx)) markSolved(card);
+    updateRiddleScore();
+  }
+
+  // The answer is out, so the next riddle may be called in.
+  function unlockNext(card) {
+    const next = $("riddle-next");
+    if (!next) return;
+    const idx = card ? Number(card.dataset.idx) : riddleRun.idx;
+    next.disabled = false;
+    next.textContent = idx === riddleRun.chunks.length - 1 ? "Start again ↺" : "Next riddle →";
+  }
+
+  // A riddle answered: solved badge, answer under the lamp, next unlocked.
+  function markSolved(card) {
+    if (!card) return;
+    card.classList.add("solved");
+    const badge = card.querySelector(".riddle-badge");
+    if (badge) badge.textContent = "✓ Solved";
+    const ansDiv = card.querySelector(".riddle-answer");
+    if (ansDiv) ansDiv.classList.add("open");
+    const gate = card.querySelector(".riddle-gate");
+    if (gate) {
+      gate.textContent = "🕯️ Hide";
+      gate.classList.add("on");
+    }
+    const feedback = card.querySelector(".riddle-feedback");
+    if (feedback) {
+      feedback.className = "riddle-feedback correct";
+      feedback.innerHTML = `✨ Correct, my preciousss! It is <strong>${esc(card.dataset.answer || "")}</strong>.`;
+    }
+    unlockNext(card);
+  }
+
+  // The next riddle takes the current one's place.
+  function advance() {
+    const total = riddleRun.chunks.length;
+    if (!total) return;
+    if (riddleRun.idx + 1 >= total) {
+      riddleRun.idx = 0;
+      riddleRun.solved.clear();
+      riddleRun.guesses.clear();
+    } else {
+      riddleRun.idx += 1;
+    }
+    renderStage();
+    const input = bodyEl.querySelector(".riddle-input");
+    if (input) input.focus();
   }
 
   // The reveal gate: one click, one answer.
   bodyEl.addEventListener("click", (e) => {
     const gate = e.target.closest(".riddle-gate");
-    if (!gate) return;
-    const card = gate.closest(".riddle-card");
-    const answer = card ? card.querySelector(".riddle-answer") : gate.nextElementSibling;
-    if (!answer) return;
-    const open = answer.classList.toggle("open");
-    gate.textContent = open ? "🕯️ Hide" : "🕯️ Reveal";
-    gate.classList.toggle("on", open);
+    if (gate) {
+      const card = gate.closest(".riddle-card");
+      const answer = card ? card.querySelector(".riddle-answer") : gate.nextElementSibling;
+      if (!answer) return;
+      const open = answer.classList.toggle("open");
+      gate.textContent = open ? "🕯️ Hide" : "🕯️ Reveal";
+      gate.classList.toggle("on", open);
+      if (open) unlockNext(card);
+      return;
+    }
+    const next = e.target.closest(".riddle-next");
+    if (next) advance();
   });
 
   // The guess gate: type a name, hit Guess, and see if it matches the verse.
@@ -214,27 +313,18 @@ export async function renderVerse() {
     const answer = card.dataset.answer || "";
     const input = form.querySelector(".riddle-input");
     const feedback = form.querySelector(".riddle-feedback");
-    const badge = card.querySelector(".riddle-badge");
     const guess = input.value.trim();
 
     if (!guess) return;
 
+    const idx = Number(card.dataset.idx);
+    riddleRun.guesses.set(idx, guess);
+    const youEl = card.querySelector(".riddle-answer-you");
+    if (youEl) youEl.textContent = `Your answer: ${guess}`;
+
     if (checkRiddleGuess(guess, answer)) {
-      card.classList.add("solved");
-      if (badge) {
-        badge.textContent = "✓ Solved";
-      }
-      if (feedback) {
-        feedback.className = "riddle-feedback correct";
-        feedback.innerHTML = `✨ Correct, my preciousss! It is <strong>${esc(answer)}</strong>.`;
-      }
-      const ansDiv = card.querySelector(".riddle-answer");
-      if (ansDiv) ansDiv.classList.add("open");
-      const gate = form.querySelector(".riddle-gate");
-      if (gate) {
-        gate.textContent = "🕯️ Hide";
-        gate.classList.add("on");
-      }
+      markSolved(card);
+      riddleRun.solved.add(idx);
       updateRiddleScore();
     } else {
       if (feedback) {

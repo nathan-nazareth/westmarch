@@ -593,11 +593,17 @@ body {
   transition: max-height var(--duration-slow) var(--ease), opacity var(--duration) var(--ease), margin var(--duration-slow) var(--ease);
   margin-top: 0;
 }
-.riddle-answer.open { max-height: 120px; opacity: 1; margin-top: 10px; }
+.riddle-answer.open { max-height: 220px; opacity: 1; margin-top: 10px; }
 .riddle-answer span {
+  display: block; width: fit-content;
   color: var(--rubric); font-weight: 700; font-size: 1.06rem;
   border-bottom: 1px solid rgba(138,47,31,.25); padding-bottom: 1px;
 }
+.riddle-answer .riddle-answer-you {
+  color: var(--ink-soft); font-size: .92rem; font-style: italic; font-weight: 600;
+  border-bottom: none; padding-bottom: 0; margin-bottom: 6px;
+}
+.riddle-answer .riddle-answer-you:empty { display: none; }
 .riddle-input-group {
   display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;
 }
@@ -626,6 +632,19 @@ body {
 .riddle-feedback.incorrect {
   color: var(--rubric);
 }
+
+/* One riddle at a time: the stage, and the button that calls in the next. */
+.riddle-nav { max-width: var(--measure); margin: -8px 0 30px; }
+.riddle-next {
+  font-family: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
+  color: var(--rubric); background: rgba(255,252,242,.6);
+  border: 1px solid rgba(138,47,31,.3); border-radius: var(--radius-hair);
+  padding: 8px 16px; min-height: 40px;
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+.riddle-next:hover:not(:disabled) { background: rgba(138,47,31,.07); border-color: var(--rubric-soft); }
+.riddle-next:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+.riddle-next:disabled { opacity: .4; cursor: default; }
 
 /* ── Living Banner (Featured on /guide Contents page) ── */
 .living-banner {
@@ -871,7 +890,7 @@ body {
   .verse-tabs { gap: 6px; }
   .verse-tab { font-size: .84rem; padding: 7px 12px; }
   .verse-entry { max-width: none; }
-  .riddle { max-width: none; padding: 14px 0 12px; }
+  .riddle-card { max-width: none; padding: 14px 16px 12px; }
   .riddle-verse { font-size: 1.04rem; line-height: 1.8; }
   .riddle-gate { font-size: .9rem; padding: 8px 15px; }
 
