@@ -123,6 +123,11 @@ export function clearSide(side) {
   if (searchStatus) {
     searchStatus.textContent = `${side === "a" ? "First" : "Second"} fighter cleared. Search for another warrior.`;
   }
+  const input = $(`input-${side}`);
+  if (input) {
+    input.focus();
+    input.select();
+  }
 }
 
 export function closeDrop(side) {
