@@ -120,8 +120,15 @@ export function copyPermalink(btn) {
     // whose toast is missed still gets the confirmation (and the existing
     // [aria-label="Copied!"] rule paints it green).
     if (btn) {
+      const originalText = btn.textContent;
+      const originalLabel = btn.getAttribute("aria-label");
+      btn.textContent = "Copied!";
       btn.setAttribute("aria-label", "Copied!");
-      setTimeout(() => btn.removeAttribute("aria-label"), 1800);
+      setTimeout(() => {
+        btn.textContent = originalText;
+        if (originalLabel) btn.setAttribute("aria-label", originalLabel);
+        else btn.removeAttribute("aria-label");
+      }, 1800);
     }
     if (!toast) return;
     toast.classList.add("show");
