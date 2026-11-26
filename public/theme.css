@@ -245,7 +245,7 @@ caption {
 /* Links keep a little breathing room between the words and their underline. */
 a {
   text-underline-offset: .15em;
-  text-decoration-thickness: from-font;
+  text-decoration-thickness: .1em;
   text-decoration-skip-ink: auto;
   text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
   transition:
