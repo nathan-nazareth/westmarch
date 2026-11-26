@@ -5,18 +5,13 @@
 //
 // Usage: bun run tools/dictionary-audit.ts
 //
-import { BASE_DICTIONARY } from "../content/guide/dictionary.js";
-import { PACK_DICTIONARY } from "../content/packs/index.js";
+import { DICTIONARY } from "../content/guide/dictionary.js";
 import { writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const allEntries: [string, string, string, string][] = [];
-
-// Merge BASE_DICTIONARY
-allEntries.push(...BASE_DICTIONARY);
-
-// Merge packs — PACK_DICTIONARY is already a flat array
-allEntries.push(...PACK_DICTIONARY);
+// DICTIONARY is the merged list: the hand-written words plus the packs'.
+// Each entry is [word, gloss, origin, books].
+const allEntries: [string, string, string, string][] = [...DICTIONARY];
 
 // Pick one random entry (no persistence, no logging of which was picked)
 const entry = allEntries[Math.floor(Math.random() * allEntries.length)];

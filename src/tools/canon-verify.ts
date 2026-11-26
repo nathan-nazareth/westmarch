@@ -8,9 +8,8 @@
 // 3. Flags inaccuracies in a JSON report
 import { Database } from "bun:sqlite";
 import { join, dirname } from "node:path";
-import { DICTIONARY as BASE_DICTIONARY } from "../content/guide/dictionary.ts";
+import { DICTIONARY } from "../content/guide/dictionary.ts";
 import { BASE_CANON_DUELS } from "../content/canon-duels.ts";
-import { BASE_LORE_CHECKS } from "../content/lore-checks.ts";
 import { BOOK_OUTCOMES, bookOutcome } from "../content/book-outcomes.ts";
 import { canonNote } from "../content/canon-duels.ts";
 import { LORE_CHECKS } from "../content/lore-checks.ts";
@@ -233,7 +232,7 @@ async function runCanonVerification(): Promise<VerificationResult[]> {
   const results: VerificationResult[] = [];
   
   // Select random dictionary entries (3)
-  const dictEntries = selectRandom(BASE_DICTIONARY, 3);
+  const dictEntries = selectRandom(DICTIONARY, 3);
   for (const entry of dictEntries) {
     results.push(verifyDictionaryEntry(entry));
   }
