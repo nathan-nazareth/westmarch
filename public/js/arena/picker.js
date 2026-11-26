@@ -20,6 +20,8 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   if (opponent && opponent.slug === c.slug) {
     closeDrop(side);
     if (setInput) $(`input-${side}`).value = state[side] ? state[side].name : "";
+    const searchStatus = document.getElementById(`search-status-${side}`);
+    if (searchStatus) searchStatus.textContent = `${opponent.name} is already in the other slot. Choose a different warrior.`;
     return;
   }
   if (setInput) {
