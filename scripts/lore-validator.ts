@@ -44,10 +44,16 @@ interface FighterData {
   effectivePower: number;
 }
 
+// The DB row for a fighter: the stored columns, before the derived values.
+type FighterRow = Omit<FighterData, "rawPower" | "ageEffect" | "effectivePower"> & {
+  max_age: number;
+  vigor: string;
+};
+
 const FIGHTERS = new Map<string, FighterData>();
 
 // Populate from DB
-const dbRows = database.query("SELECT slug, name, species, faction, strength, mental, weapon, agility, experience, age, max_age, vigor, power FROM characters").all();
+const dbRows = database.query("SELECT slug, name, species, faction, strength, mental, weapon, agility, experience, age, max_age, vigor, power FROM characters").all() as (FighterRow & { max_age: number })[];
 for (const row of dbRows) {
   const species = row.species;
   const vigor = row.vigor as Vigor;
@@ -221,7 +227,8 @@ function validateDuel(slugA: string, slugB: string): ValidationVerdict {
   const B = FIGHTERS.get(slugB);
   
   if (!A || !B) {
-    result.assessments = "Fighter not found in roster";
+    result.lore_assessment.concerns.push("Fighter not found in roster");
+    result.verdict = "CALCULATION_ERROR";
     result.overall_confidence = 0;
     result.flag_for_review = true;
     return result;

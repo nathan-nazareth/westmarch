@@ -1,8 +1,10 @@
 import { db } from "./db/index.ts";
-import { BASE_PLACE_REGIONS } from "./content/guide/world.ts";
+import { PLACE_REGIONS } from "./content/guide/world.ts";
+
+type PlaceRow = { slug: string; name: string; region: string | null };
 
 // Check places with empty or missing region
-const noRegion = db.query('SELECT slug, name, region FROM places WHERE region IS NULL OR region = "" ORDER BY slug').all();
+const noRegion = db.query('SELECT slug, name, region FROM places WHERE region IS NULL OR region = "" ORDER BY slug').all() as PlaceRow[];
 console.log("Places with empty/missing region:");
 noRegion.forEach(p => {
   console.log(`${p.slug} | ${p.name} | region:"${p.region}"`);
@@ -10,13 +12,13 @@ noRegion.forEach(p => {
 
 // Also check regions against BASE_PLACE_REGIONS
 const allRegions = new Set<string>();
-for (const slugs of Object.values(BASE_PLACE_REGIONS)) {
+for (const slugs of Object.values(PLACE_REGIONS)) {
   for (const slug of slugs) {
     allRegions.add(slug);
   }
 }
 
-const allPlaces = db.query('SELECT slug, name, region FROM places ORDER BY slug').all();
+const allPlaces = db.query('SELECT slug, name, region FROM places ORDER BY slug').all() as PlaceRow[];
 console.log("\nPlaces with regions not in BASE_PLACE_REGIONS:");
 for (const p of allPlaces) {
   if (p.region && !allRegions.has(p.slug)) {

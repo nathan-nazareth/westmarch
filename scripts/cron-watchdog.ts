@@ -23,7 +23,10 @@ const DB =
 const db = new Database(DB, { readwrite: true });
 
 // 1. Re-enable any job the agent paused.
-const paused = db.query("SELECT id, name FROM cron_jobs WHERE enabled = 0").all();
+const paused = db.query("SELECT id, name FROM cron_jobs WHERE enabled = 0").all() as {
+  id: string;
+  name: string | null;
+}[];
 for (const job of paused) {
   db.prepare("UPDATE cron_jobs SET enabled = 1 WHERE id = ?").run(job.id);
   console.log(`re-enabled paused job ${job.id.slice(0, 8)} (${job.name ?? "unnamed"})`);
@@ -51,7 +54,7 @@ const SELF_JOB_ID = process.env.ZEROCLAW_WATCHDOG_JOB_ID ?? "";
 
 const locked = db
   .query("SELECT id, locked_at FROM cron_jobs WHERE locked_at IS NOT NULL")
-  .all();
+  .all() as { id: string; locked_at: string }[];
 
 const stale = locked.filter((job) => {
   // Never touch the watchdog's own lock - it is running right now.
