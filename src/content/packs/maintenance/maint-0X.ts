@@ -99,7 +99,7 @@ export const pack: Pack = {
     // Golfimbul never appears in them). Replaced with the books' own account: the
     // Prologue's Battle of Greenfields, S.R. 1147, and Bullroarer's four-foot-five
     // stature.
-    "bandobras-took": ["l",
+    "bandobras-took": ["h,l",
       "Bullroarer Took — a hobbit so tall (four foot five) he rode a horse. At the Battle of Greenfields, S.R. 1147, he routed an invasion of Orcs — the Shire's one field-battle — and Tooks still measure themselves against him.",
       "The Battle of Greenfields, S.R. 1147 (TA 2747), was the Shire's one field-battle of the age: Bullroarer routed an invasion of Orcs there. He was surpassed in all Hobbit records only by two famous characters of old."
     ],
@@ -569,6 +569,30 @@ export const pack: Pack = {
     "celeborn": ["l,s",
       "Celeborn of Doriath, a prince of the Sindar, husband of Galadriel and co-ruler of Lothlórien — the calm silver lord beside the blazing star.",
       "A prince of the Sindar, Celeborn of Doriath outlived the First Age in the coastal refuges and rose with Galadriel to rule Lothlórien. After she sailed into the West he dwelt for a time at Imladris; the date of his own sailing is unrecorded, but when he passed over Sea he took with him the last living memory of the Elder Days in Middle-earth."],
+
+    // ── Maintenance batch 15: small content fixes verified against corpus ──
+    // aragorn: DESC "best swordsman of his age" not attested; DEEP "hunted the Enemy
+    // for sixty years before Frodo was born" not accurate (journeys 2957–80, Frodo born
+    // 2968); "rebuilt the North and South Kingdoms" overstated — restored the Kingship
+    // of Arnor and Gondor. Tag l,s correct (appears in Silmarillion Of the Rings of Power).
+    "aragorn": ["l,s",
+      "The Ranger called Strider, who sits in the corner of an inn smoking a pipe — and is secretly the heir of Isildur and the throne of Gondor. Eighty-seven years old at the War of the Ring, in love with Arwen. 'All that is gold does not glitter.'",
+      "He was fostered as Estel in Rivendell, served in disguise under the name Thorongil in both Gondor and Rohan, and hunted the Enemy for many years before Frodo was born. Crowned King Elessar after the War, he wed Arwen, ruled for one hundred and twenty years, restored the Kingship of Arnor and Gondor, and at the last, aged two hundred and ten, laid himself down in the House of the Kings and gave back the gift willingly — the last king to die in peace for many an age."],
+
+    // arwen: DEEP "weaving the great standard he unfurled at Pelargir" — the books say
+    // Aragorn unfurled her standard at the Fields of Pelennor, not Pelargir. Corrected.
+    // Tag l correct (only in LOTR and appendices, not Silmarillion).
+    "arwen": ["l",
+      "The Evenstar — Elrond's daughter and the great love of Aragorn's life. She is Lúthien's echo: an immortal Elf-maiden who chooses a mortal man and a mortal fate.",
+      "She and Aragorn plighted troth in Lórien, and she waited out the whole war while weaving the great standard he unfurled at the Fields of Pelennor. Queen of Elves and Men for a hundred and twenty years, she chose at the last the fate of Men. When Aragorn died she rode alone to a Lórien now empty of its people, laid herself on Cerin Amroth where they had plighted troth, and there her life ended — the passing of the Elder Days made flesh."],
+
+    // barahir: DESC "ten thousand years later" exaggerates the span (First Age to Third
+    // Age is ~3,500 years); "battle field of the North" vague — the books say the Pen
+    // of Serech. DEEP "three hundred leagues" not exact — Beren pursued to Rivil's Well
+    // above the Fen of Serech. Tag s correct (only in Silmarillion).
+    "barahir": ["s",
+      "Beren's father, who saved an Elven-king's life in battle at the Pen of Serech and received a ring in thanks — the same ring Aragorn wears three thousand years later.",
+      "When Dorthonion burned, Barahir's outlaw band shrank month by month until only twelve remained — betrayed at last from within, for the traitor Gorlim, tortured with a vision of his dead wife, sold them to Sauron's hunters. The orcs slew Barahir's men at Tarn Aeluin and cut off his hand for the ring; Beren pursued the killers to Rivil's Well above the Fen of Serech, recovered it, and lived to make it the heirloom of kings."],
   },
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
