@@ -331,3 +331,11 @@ abbr[title]:focus-visible {
   text-decoration-color: currentColor;
    text-decoration-thickness: .14em;
 }
+
+/* Let link underlines thicken with the same quick, calm motion as their ink. */
+a[href] {
+  transition:
+    color var(--duration-fast) var(--ease),
+    text-decoration-color var(--duration-fast) var(--ease),
+    text-decoration-thickness var(--duration-fast) var(--ease);
+}
