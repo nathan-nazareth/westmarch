@@ -121,6 +121,8 @@ const STAT_LABELS = {
   agility: "agility",
 } as const;
 
+type StatLabel = (typeof STAT_LABELS)[keyof typeof STAT_LABELS];
+
 /** A short, generated reason for the outcome — based on the real numbers. */
 export function explainFight(
   winner: Stats & { name: string },
@@ -148,8 +150,8 @@ export function explainFight(
   // Scan the five stats without dynamic property lookups or per-duel arrays.
   // Strictly-greater keeps the first best stat; less-than-or-equal keeps the
   // last worst stat, preserving the former tie order.
-  let bestLabel = STAT_LABELS.weapon;
-  let worstLabel = STAT_LABELS.weapon;
+  let bestLabel: StatLabel = STAT_LABELS.weapon;
+  let worstLabel: StatLabel = STAT_LABELS.weapon;
   let bestWv = wWeapon;
   let bestLv = lWeapon;
   let worstWv = wWeapon;
