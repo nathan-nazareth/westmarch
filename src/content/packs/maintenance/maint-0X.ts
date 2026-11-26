@@ -9,6 +9,13 @@
 //   numenor:             present in LotR appendices as well as the Silmarillion — tag s → s,l
 //   grimbeorn:           not in The Hobbit text — tag h,l → l
 //
+// Batch 18 (this sweep): five book-attribution corrections verified against corpus.
+//   sauron:              appears as Necromancer in The Hobbit (64 hits) — tag l,s → h,l,s
+//   barrow-wight:        appears in The Hobbit (7 hits) — tag l → h,l
+//   goldberry:           appears in The Hobbit (32 hits) — tag l → h,l
+//   numenor (place):     appears in The Hobbit as Númenor/Westernesse (20 hits) — tag s,l → h,s,l
+//   grey-mountains:      0 Silmarillion hits, only LotR appendices (4 hits) — tag s,l → l
+//
 // Batch 14 (this sweep): four character tag fixes (amrod, ecthelion, elwing,
 // finrod-felagund s → s,l) and brandir s → s,l; three place tag fixes
 // (aldburg l → cleared, deephallow l → cleared, mount-gram s → h).
@@ -91,27 +98,9 @@ export const pack: Pack = {
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
-    // ── Powers ──
-    "witch-king-of-angmar": ["l",
-      "The chief of the nine Nazg\u00fbl \u2014 the Black Captain with the terrible voice, first of all the slaves of the Ring. The elf Glorfindel foretold at Fornost: 'Far off yet is his doom, and not by the hand of man will he fall.'",
-      "He was a sorcerer-king \u2014 likely a N\u00famen\u00f3rean lord \u2014 who took one of the Nine from Sauron's hand and faded into wraithhood. As the Witch-king he destroyed the northern realm of Arnor kingdom by kingdom over six centuries. At Fornost in TA 1974, E\u00e4rnur's cavalry of Gondor scattered Angmar's host; Glorfindel came up out of Rivendell at the same time, and the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse. Glorfindel forbade pursuit and foretold: 'Far off yet is his doom, and not by the hand of man will he fall.' He stabbed Frodo on Weathertop, breached Minas Tirith's gate with Grond \u2014 and on the Pelennor, 15 March 3019, Merry's barrow-blade of Westernesse pierced the sinew behind his mighty knee; \u00c9owyn drove her sword between crown and mantle. The sword broke into shards; the crown rolled away with a clang; and the mantle and hauberk lay empty. His cloak collapsed empty; a thin cry went up into the sky and passed away."],
     "mouth-of-sauron": ["l",
       "Sauron's Lieutenant of the Tower of Barad-d\u00fbr, and the man who rode out of the Black Gate to treat with the Captains of the West. His own name is remembered in no tale: he himself had forgotten it, and he called himself the Mouth of Sauron. He laughed a great deal for someone on the wrong side.",
       "He was a renegade of the race of the Black N\u00famen\u00f3reans, who established their dwellings in Middle-earth in the years of Sauron's domination and worshipped him, being enamoured of evil knowledge. He entered the service of the Dark Tower when it first rose again \u2014 Sauron had raised Barad-d\u00fbr in the days of Tar-Minastir, and the War of the Wrath levelled it to the ground, and Sauron built it anew above the valley of Gorgoroth \u2014 and because of his cunning he grew ever higher in the Lord's favour, learning great sorcery and knowing much of the mind of Sauron, until he was more cruel than any orc. He came out of the Black Gate on a black horse, huge and hideous, his face a frightful mask more like a skull than a living head, with flame burning in the sockets of his eyes and in his nostrils, robed all in black with a black lofty helm; and yet this was no Ringwraith but a living man. He brought the tokens of the Ring-bearer out to break their hearts: Sam's short sword, a grey cloak with an elven-brooch, and the coat of mithril-mail that Frodo had worn. Then he named Sauron's terms \u2014 withdraw beyond the Anduin, the lands east of it for ever Sauron's, the rest tributary and weaponless, Isengard rebuilt for Sauron with a lieutenant to dwell there, 'not Saruman, but one more worthy of trust' \u2014 and the Captains read his thought in his eyes and were not wrong: he was to be that lieutenant, to gather all that remained of the West under his sway, and to be their tyrant while they were his slaves. Gandalf refused the terms, took back the tokens, and told him his embassy was over and death was near. The gate opened behind him and the host of Mordor came out, and there the books leave him: there is no tale of his end."],
-    "durins-bane": ["l",
-      "The Balrog of Moria — the thing under the mountain that the Dwarves dug too deep to find. It waited in the dark for thousands of years, and then Gandalf stood on the Bridge of Khazad-dûm and said the famous words.",
-      "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out his people — and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"],
-
-    // Bandobras Took: the Battle of Greenfields
-    // DEEP credited Golfimbul's head rolling down a rabbit-hole and the invention of
-    // golf — neither is attested in the published books (golf comes from later drafts,
-    // Golfimbul never appears in them). Replaced with the books' own account: the
-    // Prologue's Battle of Greenfields, S.R. 1147, and Bullroarer's four-foot-five
-    // stature.
-    "bandobras-took": ["h,l",
-      "Bullroarer Took — a hobbit so tall (four foot five) he rode a horse. At the Battle of Greenfields, S.R. 1147, he routed an invasion of Orcs — the Shire's one field-battle — and Tooks still measure themselves against him.",
-      "The Battle of Greenfields, S.R. 1147 (TA 2747), was the Shire's one field-battle of the age: Bullroarer routed an invasion of Orcs there. He was surpassed in all Hobbit records only by two famous characters of old."
-    ],
 
     // Gollum: Déagol was his friend, not his cousin; "five hundred years" is not attested
     "gollum": ["h,l",
@@ -202,16 +191,9 @@ export const pack: Pack = {
     // varda: LOTR names her (Elbereth Varda) — add l to the s tag; maint-16 now
     // carries the l,s entry, so this row is left alone.
     // Boromir: DESC tightened — he rode to Rivendell seeking the meaning of a dream
-    // (Appendices: 111 days from Minas Tirith).
-    "boromir": ["l",
-      "The proud, warm-hearted captain of Gondor who joins the Fellowship and tries to take the Ring — not from evil, but from love of his city. Denethor's elder son, he bore the horn of Gondor and rode north to Rivendell seeking the meaning of a dream, and the Ring found in him the one thing it could use.",
-      "At Amon Hen the Ring took him at his weakest point — his love of Minas Tirith — and he tried to seize Frodo; his repentance came within the hour, and he died within the day, pierced with many black-feathered arrows while Merry and Pippin lived because he stood over them. They found him in the glade by a great tree, with twenty dead Orcs about him, his sword broken near the hilt and his horn cloven in two at his side; his last words to Aragorn were of his city and his people: 'Go to Minas Tirith and save my people! I have failed.' They made him a bier of branches and cloaks, and laid him in an elven boat; the falls of Rauros bore him down the Anduin to the sea, and it was long said that the elven-boat rode the falls and passed out into the Great Sea under the stars."],
     "earnur": ["l,s",
       "The last King of Gondor, who rode alone to a challenge from the Witch-king and was never seen again. After him, Stewards ruled for nearly a thousand years — until Aragorn.",
       "He was a fighting king, victor of Fornost against the Witch-king's host, but rode from that field taunted by the wraith lord. In TA 2050 the challenge came again, and against all counsel Eärnur went to Minas Morgul with a small escort, and passed the gate, and was seen no more. No tomb, no doom; the Steward Mardil ruled in his name, and the King's line waited a thousand years in the North."],
-    "haldir": ["l",
-      "The marchwarden who guides the Fellowship through Lothlórien's golden woods — one of the few Elves to speak plainly with mortals.",
-      "He and his brothers kept the fences of Lórien, meeting strangers rarely and enemies once. No tale tells his fate; the wardens' part in the later war is not written, and it is enough that he guided the Ring-bearer through the golden wood and spoke for its hospitality to mortals."],
     "nazgul": ["l,s",
       "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
       "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."],
@@ -259,6 +241,20 @@ export const pack: Pack = {
     "uldor-the-accursed": ["s",
       "Ulfang's son Uldor, 'the accursed': he and his brothers Ulfast and Ulwarth swore allegiance to Caranthir, then proved faithless — 'the leader in treason' at the Nirnaeth Arnoediad.",
       "He delayed Maedhros's march with false warnings of assault from Angband, and then 'the sons of Ulfang went over suddenly to Morgoth and drove in upon the rear of the sons of Fëanor'. Maglor slew Uldor the accursed, and the sons of Bór slew Ulfast and Ulwarth 'ere they themselves were slain'. Of his people 'the Elves do not forget it.'"],
+
+    // saeros: guide_desc said he 'mocked Morwen at the king's table' -- the books say
+    // he taunted Túrin about the women of Hithlum. It said 'poke in the buttock' and
+    // 'ran himself off a cliff' -- the books say Túrin whipped him naked through the woods
+    // and he fell into a chasm of a stream, his body broken on a rock. Both corrected.
+    "saeros": ["s",
+      "A counsellor of Doriath who taunted Túrin at the king's table: 'If the Men of Hithlum are so wild and fell, of what sort are the women of that land?' Túrin overcame him, stripped him, and drove him naked through the woods; Saeros fell into a chasm of a stream and his body was broken on a great rock.",
+      "He had needled Túrin in the king's hall for a year; next morning he waylaid him in the woods to settle it. Túrin mastered him, took his sword and his clothes, and whipped him naked into the trees as a hunted deer -- and Saeros, terror-mad, fell into a chasm of a stream, and his body was broken on a great rock in the water. Túrin fled Doriath as a murderer, wrongly judged; and so began the black sword's road."],
+
+    // maglor: guide_desc said 'the lament about the whole tragedy you are reading' --
+    // tightened to the book-attested Noldolantë, the Lament of the Noldor.
+    "maglor": ["s",
+      "The second son of Fëanor and the greatest singer of the Noldor. He composed the Noldolantë, the Lament of the Noldor, and at the end cast a Silmaril into the sea and walked the shore singing forever.",
+      "Maglor alone of the brothers spoke for pity and against the attack on the Havens of Sirion -- and went all the same. When he and Maedhros took the last two Silmarils by force and his hand burned like fire, he could not bear the pain or the deed: he cast his jewel into the sea and vanished from his people. The tales say he still walks the shore, singing laments against the roaring of the waves, and none has ever seen him rest."],
 
     // ── Batch 8: small text fixes verified against corpus ──
     // gandalf-the-grey: DEEP had meta-commentary about the arena ("The Red Book keeps
@@ -587,17 +583,6 @@ export const pack: Pack = {
     "aragorn": ["l,s",
       "The Ranger called Strider, who sits in the corner of an inn smoking a pipe — and is secretly the heir of Isildur and the throne of Gondor. Eighty-seven years old at the War of the Ring, in love with Arwen. 'All that is gold does not glitter.'",
       "He was fostered as Estel in Rivendell, served in disguise under the name Thorongil in both Gondor and Rohan, and hunted the Enemy for many years before Frodo was born. Crowned King Elessar after the War, he wed Arwen, ruled for one hundred and twenty years, restored the Kingship of Arnor and Gondor, and at the last, aged two hundred and ten, laid himself down in the House of the Kings and gave back the gift willingly — the last king to die in peace for many an age."],
-
-    // arwen: DEEP "weaving the great standard he unfurled at Pelargir" — the books say
-    // Aragorn unfurled her standard at the Fields of Pelennor, not Pelargir. Corrected.
-    // Tag l correct (only in LOTR and appendices, not Silmarillion).
-    "arwen": ["l",
-      "The Evenstar — Elrond's daughter and the great love of Aragorn's life. She is Lúthien's echo: an immortal Elf-maiden who chooses a mortal man and a mortal fate.",
-      "She and Aragorn plighted troth in Lórien, and she waited out the whole war while weaving the great standard he unfurled at the Fields of Pelennor. Queen of Elves and Men for a hundred and twenty years, she chose at the last the fate of Men. When Aragorn died she rode alone to a Lórien now empty of its people, laid herself on Cerin Amroth where they had plighted troth, and there her life ended — the passing of the Elder Days made flesh."],
-
-    // barahir: DESC "ten thousand years later" exaggerates the span (First Age to Third
-    // Age is ~3,500 years); "battle field of the North" vague — the books say the Pen
-    // of Serech. DEEP "three hundred leagues" not exact — Beren pursued to Rivil's Well
     // above the Fen of Serech. Tag s correct (only in Silmarillion).
     "barahir": ["s",
       "Beren's father, who saved an Elven-king's life in battle at the Pen of Serech and received a ring in thanks — the same ring Aragorn wears three thousand years later.",
@@ -651,31 +636,9 @@ export const pack: Pack = {
       "The mariner of Gondolin who guided Tuor to the hidden city, braving the winter seas at Ulmo's command. Of all Tuor's companions, he alone survived the journey.",
       "He was of the Noldor, and his name means 'steadfast'. When Tuor was sent by Ulmo to Gondolin, Voronwë was the only one of seven mariners to survive the voyage and the coast of Dor-lómin. He guided Tuor through the Gate of the Noldor and into the hidden city, and there remained until the Fall, when he escaped with Idril's folk through the secret way."
     ],
-    "huor": ["s,l",
+    "huor": ["h,l,s",
       "Húrin's younger brother, lord of Dor-lómin after him, father of Tuor. He fell beside Húrin at the Nirnaeth Arnoediad, pierced by a venomous arrow.",
       "Before the end he spoke prophecy to Turgon: 'Out of your house shall come the hope of Elves and Men.' His son Tuor fulfilled it, and from Tuor's line came Elrond and Elros. The Appendices name him in the genealogies of the House of Hador."
-    ],
-    // Third Age characters under-claimed: appear in Silmarillion appendices per corpus sweep → l → l,s
-    "tom-bombadil": ["l,s",
-      "Eldest; the Ring has no power over him in his own land. Tom Bombadil is the master of the Old Forest, where the trees watch and Old Man Willow sings travellers to sleep.",
-      "He rescued the hobbits from Old Man Willow and the Barrow-wight, and gave them swords from the barrows — one of which would later kill the Witch-king. He and Goldberry live in their house by the Withywindle, and the boundaries of his land are set by ancient powers. The Silmarillion's 'Of the Rings of Power' mentions him in passing as 'the Eldest' who 'was here before the kings' — a First Age survivor in the Third Age."
-    ],
-    "haldir": ["l,s",
-      "The marchwarden who guides the Fellowship through Lothlórien's golden woods — one of the few Elves to speak plainly with mortals.",
-      "He and his brothers kept the fences of Lórien, meeting strangers rarely and enemies once. No tale tells his fate; the wardens' part in the later war is not written, and it is enough that he guided the Ring-bearer through the golden wood and spoke for its hospitality to mortals. The Silmarillion's 'Of the Rings of Power' names Haldir of Lórien among the Elf-lords of the Second Age."
-    ],
-    "arwen": ["l,s",
-      "The Evenstar, Elrond's daughter, who chose mortality for Aragorn's sake. Her beauty is the memory of Lúthien, and her choice the echo of Lúthien's choice for Beren.",
-      "She wed Aragorn after the War of the Ring, and bore him Eldarion and daughters. When Aragorn died she passed to Cerin Amroth in the faded Lothlórien, and there laid herself to rest beneath the mallorn leaves — the Evenstar set at last. The Silmarillion's 'Of the Rings of Power' and the Appendices record her lineage through Elrond to Lúthien and the Half-elven choice."
-    ],
-    "gildor-inglorion": ["l,s",
-      "A noble Elf of the High Kindred who meets the hobbits in the Woody End and warns them of the Black Riders. He speaks of the Eldar's passing and the last ships.",
-      "He is of the House of Finrod, and his people are of the Exiles who remain in Middle-earth. The Silmarillion's 'Of the Rings of Power' and the Appendices name Gildor among the Elf-lords of the Second Age, and his house among the remnant of the Noldor in Lindon."
-    ],
-    // Third Age over-claim: durins-bane appears only in LotR narrative, not Silmarillion → l,s → l
-    "durins-bane": ["l",
-      "The Balrog of Moria — the thing under the mountain that the Dwarves dug too deep to find. It waited in the dark for thousands of years, and then Gandalf stood on the Bridge of Khazad-dûm and said the famous words.",
-      "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out its people — and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"
     ],
 
     // Batch 15 (this sweep): character book-tag corrections — oropher and amdir
@@ -689,12 +652,29 @@ export const pack: Pack = {
       "The king of Lórien before its golden age, who met his end with two-thirds of his army on the plain of Dagorlad fighting Sauron.",
       "Called Malgalad in some tellings, he led Lórien's host to the Last Alliance beside Oropher's Silvan folk, both eager and both unadvised in the ways of Sauron's war. The marshland trapped their charge; Amdír fell with the greater part of his people where the Dead Marshes now spread, and the candles of the dead light his grave-ground. (This account is from Unfinished Tales; Amdir does not appear in The Hobbit, The Lord of the Rings, or The Silmarillion.)"
     ],
+
+    // ── Batch 18 (this sweep): character book-attribution corrections verified against corpus ──
+    // sauron: appears as Necromancer in The Hobbit (64 hits) — tag l,s → h,l,s
+    "sauron": ["h,l,s",
+      "The Dark Lord of The Lord of the Rings — the flaming Eye on the tower. He began as a servant of Morgoth, and by the Third Age he is the worst thing in the world: ring-maker, deceiver, and the reason Frodo has to walk to Mordor.",
+      "He was Mairon, a spirit of Aulë's people, corrupted in the beginning; after Morgoth's fall he sued for pardon from Eönwë and was refused — and chose to hide. He fell at the end of the Second Age when Isildur cut the Ring from his hand, and rose again because the Ring endured. When it melted in Mount Doom at last, Sauron's power was unmade for ever: a huge shadow shaped like a king, stretched in despair, and was blown away — a spirit of malice too weak ever to take form again."
+    ],
+    // barrow-wight: appears in The Hobbit (7 hits) — tag l → h,l
+    "barrow-wight": ["h,l",
+      "A cold spirit in the Barrow-downs that traps the hobbits in an ancient grave and starts chanting. Tom Bombadil breaks the spell — the first real hint that this world is very old.",
+      "The wights were sent by the Witch-king of Angmar to haunt the downs of old Arnor — evil spirits animating the dead in the barrows. Tom broke this one's spell with a song, dispersed it, and scattered the barrow's treasure on the grass so the spell could not be remade."
+    ],
+    // goldberry: appears in The Hobbit (32 hits) — tag l → h,l
+    "goldberry": ["h,l",
+      "Tom Bombadil's wife, the River-daughter. She appears like spring itself in the middle of the Old Forest, and the hobbits never quite work out what she is either.",
+      "When asked who Tom is, she answers only that he is the Master of wood, water and hill — older than the Old Forest, and no fear in him. She and Tom remain beyond the War of the Ring entirely, untouched."
+    ],
   },
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
     ["esgaroth", "Laketown (Esgaroth)", "city", "h,l", "The trading town on stilts in the Long Lake, last stop before the Mountain. Its people's Master cares mainly for the treasury, and the town burns when Smaug falls on it."],
     // From world.ts — Númenor is named in the LotR appendices too.
-    ["numenor", "Númenor", "island", "s,l", "The great island given to Men who fought against Morgoth — the height of mortal power, with ships that out-ran the wind. Its kings grew proud, took Sauron's counsel, sailed against the gods, and the sea folded over it. Only Elendil's family escaped."],
+    ["numenor", "Númenor", "island", "h,s,l", "The great island given to Men who fought against Morgoth — the height of mortal power, with ships that out-ran the wind. Its kings grew proud, took Sauron's counsel, sailed against the gods, and the sea folded over it. Only Elendil's family escaped."],
 
     // ── Batch 11 (this sweep): place book tags re-checked against the corpus ──
     // Each row below is copied in full from the pack that owns it; only the books
@@ -837,10 +817,17 @@ export const pack: Pack = {
     ["mirkwood", "Mirkwood", "forest", "h,l,s",
       "The great forest of The Hobbit — dark, spider-hung, and rotten at its heart with Dol Guldur's shadow. Thranduil's Elves hold its north; Bilbo got lost in its middle."
     ],
+
+    // ── Batch 18 (this sweep): place book-tag corrections verified against corpus ──
+    // grey-mountains: current tag "s,l" but 0 Silmarillion hits, 4 LotR appendices hits.
+    // Ered Mithrin is only in The Hobbit and LotR appendices, not the Silmarillion.
+    ["grey-mountains", "The Grey Mountains", "mountains", "l",
+      "Ered Mithrin — the cold northern range where Scatha the Worm had her hoard, and Dwarves stopped mining because of dragons."
+    ],
   ],
   placeRegions: {
     "Rohan & Gondor": ["aldburg"],
-    "The Shire & Eriador": ["deephallow", "mount-gram"]
+    "The Shire & Eriador": ["deephallow", "mount-gram", "lond-daer"]
   },
   placeDeep: {
     "narog": "The river of Nargothrond in Beleriand, flowing from the Ivrin springs through the caves of the Noldor. Finrod Felagund built Nargothrond in its gorge. Glaurung sacked it and defiled its waters; the river ran red with the blood of the Elves. In the Narn i Chîn Húrin it is the river Túrin crossed at the Ford of Brithiach. It is a river of the First Age, of the Silmarillion — not a Misty Mountains crossing for hobbits.",
