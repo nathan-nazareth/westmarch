@@ -7,6 +7,20 @@ const localMatches = () => {
   try { return JSON.parse(localStorage.getItem("matchups") || "[]"); } catch { return []; }
 };
 
+let historyClickWired = false;
+
+function wireHistoryList(ul) {
+  if (historyClickWired) return;
+  historyClickWired = true;
+  ul.addEventListener("click", (e) => {
+    const button = e.target instanceof Element ? e.target.closest("button[data-winner-slug]") : null;
+    if (!button) return;
+    const winner = button.dataset.winnerSlug;
+    const loser = button.dataset.loserSlug;
+    if (winner && loser) hooks.loadMatchup?.(winner, loser);
+  });
+}
+
 export const recordMatchup = (winner, loser) => {
   if (!store.roster?.readonly) return; // the Bun server records it in the fights table
   const list = localMatches();
@@ -21,6 +35,7 @@ export async function loadHistory() {
   }
   if (!Array.isArray(list) || !list.length) list = localMatches();
   const ul = $("history-list");
+  wireHistoryList(ul);
   if (!list.length) {
     ul.innerHTML = '<li class="quiet">No matchups yet. The chronicle awaits.</li>';
     return;
@@ -31,10 +46,7 @@ export async function loadHistory() {
     const lb = store.nameToSlug.get(normalize(f.loser));
     const li = document.createElement("li");
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
-      li.innerHTML = `<button class="hist-row" type="button" title="Load this matchup"><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
-      li.querySelector("button").addEventListener("click", () => {
-        hooks.loadMatchup?.(wa, lb);
-      });
+      li.innerHTML = `<button class="hist-row" type="button" title="Replay this matchup" aria-label="Replay matchup: ${esc(f.winner)} defeated ${esc(f.loser)}" data-winner-slug="${wa}" data-loser-slug="${lb}"><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
     } else {
       li.innerHTML = `<span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span>`;
     }
