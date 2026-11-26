@@ -312,3 +312,10 @@ summary {
 summary::marker {
   color: color-mix(in srgb, currentColor 75%, transparent);
 }
+
+/* Abbreviations reveal their expanded meaning on hover and to assistive technology. */
+abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: .15em;
+  cursor: help;
+}
