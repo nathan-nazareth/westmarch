@@ -317,8 +317,8 @@ export function wireSearchBoxes() {
         }
         return;
       }
-      if (e.key === "ArrowDown" && list.length) { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
-      else if (e.key === "ArrowUp" && list.length) { e.preventDefault(); setActive(side, Math.max(activeIdx[side] - 1, 0)); }
+      if (e.key === "ArrowDown" && list.length) { e.preventDefault(); setActive(side, activeIdx[side] >= list.length - 1 ? 0 : activeIdx[side] + 1); }
+      else if (e.key === "ArrowUp" && list.length) { e.preventDefault(); setActive(side, activeIdx[side] <= 0 ? list.length - 1 : activeIdx[side] - 1); }
       else if (e.key === "Home" && list.length) { e.preventDefault(); setActive(side, 0); }
       else if (e.key === "End" && list.length) { e.preventDefault(); setActive(side, list.length - 1); }
       else if (e.key === "Enter") {
