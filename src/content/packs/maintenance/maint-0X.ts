@@ -241,6 +241,9 @@ export const pack: Pack = {
     "tar-minastir": ["s,l",
       "The eleventh King of Númenor who sent a great force to the aid of Gil-galad — a great navy from Númenor to Lindon that broke Sauron's war in Eriador.",
       "In his day came 'the first sign of the shadow that was to fall upon them' — 'after Minastir the Kings became greedy of wealth and power.' Upon the hill of Oromët nigh to Andúnië stands the tower named for him; Tar-Palantir 'ascended often' its heights 'whence he gazed westward in yearning, hoping to see, maybe, some sail upon the sea'."],
+    "tar-atanamir": ["s,l",
+      "The thirteenth King of Númenor, called the Great, in whose day the realm had endured for more than two thousand years. He was the first to refuse to lay down his life and surrender the sceptre, clinging to life until it became a misery.",
+      "The Messengers of the Valar came to Tar-Atanamir, and he was ill pleased with their counsel, giving little heed to it; the greater part of his people followed him, for they wished to escape death in their own day. He lived to a great age, clinging to his life beyond the end of all joy, and was the first of the Númenóreans to refuse to depart until he was witless and unmanned, denying to his son Tar-Ancalimon the kingship at the height of his days. He died in SA 2251, and with Tar-Ancalimon's taking of the sceptre the rebellion and division of the Númenóreans began: the King's Men and the Elendili, the Elf-friends, and about this time the Nazgûl first appeared. The offering of the first fruits to Eru was neglected after his days, and men went seldom to the Hallow on Meneltarma."],
     "forlong": ["l",
       "'Old Forlong the Fat, the Lord of Lossarnach' rode to Minas Tirith in the city's need with only two hundred men — 'We hoped for ten times the number'.",
       "The host shouted 'True heart, true friend! Forlong!' as he came — then muttered 'So few! Two hundreds, what are they? We hoped for ten times the number.' At the Pelennor 'the axes hewed Forlong as he fought alone and unhorsed'; and in the song of the Mounds of Mundburg, 'nor Forlong the old to the flowering vales.'"],
@@ -441,13 +444,13 @@ export const pack: Pack = {
       "She weeps for the marring of Arda itself, and those who hearken to her learn pity in grief — chief among them Olórin, the Maia who would become Gandalf, who said he learned more from her than from any other."],
 
     // ── Batch 14 (this sweep): character book-attribution corrections verified against corpus ──
-    // amrod: tag s → s,l (Amrod appears in the LotR appendices as well as the Silmarillion).
-    "amrod": ["s,l",
+    // amrod: tag s,l → s (Amrod does NOT appear in the LotR appendices; only in the Silmarillion).
+    "amrod": ["s",
       "One of the seven sons of Fëanor and the youngest of them, twin brother to Amras — the Silmarillion gives him no separate tale beyond the oath and the burning of the ships at Losgar.",
       "When the Noldor marched north, Amrod and Amras were tasked with guarding the southern flank of the host; later they held the lands east of Ered Luin, the furthest eastern reach of the Noldor, where they dwelt in their own realm. They were the first to be attacked when Morgoth's forces returned in the Dagor Bragollach; both fell fighting in the passes of the Ered Luin, and so the eastern march was lost."],
 
-    // ecthelion: tag s → s,l (Ecthelion appears in the LotR appendices as well as the Silmarillion).
-    "ecthelion": ["s,l",
+    // ecthelion: tag s,l → s (Ecthelion of the Fountain appears only in the Silmarillion; the LotR appendices name Ecthelion I/II, Stewards of Gondor — a different person).
+    "ecthelion": ["s",
       "The captain of Gondolin's fountain, who met Gothmog the Lord of Balrogs at the gates and slew him — the one Elf to kill a Balrog lord in single combat.",
       "He had already fought through the gates' defence with wounds past counting when Gothmog came against him; and they wrestled in the very Square of the King, where Ecthelion's helm was stove in and his spirit departed — but he drove his spear-thrust through Gothmog's body, and both fell into the Fountain of the King. The Silmarillion says: 'Thus it was that the Fountain of the King was defiled, and the water ran red with the blood of the Balrog and of Ecthelion.'"],
 
@@ -461,8 +464,8 @@ export const pack: Pack = {
       "Finrod the faithful, called Felagund, Lord of Caves — the Elf-king of Nargothrond, and the first of the Noldor to befriend Men, guiding Bëor's people to Estolad.",
       "He gave the crown of Nargothrond to his brother Orodreth to govern in his stead, and marched with Beren on the quest for the Silmaril. Captured by Sauron on Tol-in-Gaurhoth, he fought Sauron in songs of power and was defeated; stripped of his disguise, he and his companions were thrown into the pit. When the wolf came for Beren, Finrod broke his chains and slew the beast with his bare hands and teeth, dying of his wounds. 'Thus died King Finrod Felagund, fairest and most beloved of the house of Finwë.'"],
 
-    // brandir: tag s → s,l (Brandir appears in the LotR appendices as well as the Silmarillion).
-    "brandir": ["s,l",
+    // brandir: tag s,l → s (Brandir appears only in the Silmarillion; Tol Brandir in the LotR appendices is a place, not the character).
+    "brandir": ["s",
       "The gentle, lame healer of the House of Haleth, who loved Nienor and could not stop the doom that took her.",
       "As Glaurung died his spell broke, and Nienor's memory returned on the cliff-edge; Brandir heard everything from the one witness and tried to tell Túrin gently. Túrin, maddened with grief, killed the messenger where he stood; Brandir died innocent, the last chief of the Haladin."],
 
