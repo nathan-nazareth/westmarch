@@ -423,8 +423,10 @@ export function createRouter(platform: Platform) {
       if (platform.writable) {
         // MAX(id), not COUNT(*): the rows are trimmed to keep the table
         // bounded, but the highest id still counts every duel ever judged.
-        flushFights();
-        const f = fightTotal(db);
+        // Pending rows have not reached SQLite yet, but their ids will extend
+        // MAX(id) by exactly one each; count them without flushing. This
+        // keeps frequent stats reads off the chronicle write path.
+        const f = fightTotal(db) + fightQueue.length / 4;
         return json({ characters: n, fights: f, weights: WEIGHTS });
       }
       // Deterministic read-only payloads cache safely at the edge.
