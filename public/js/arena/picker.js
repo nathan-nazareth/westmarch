@@ -325,10 +325,23 @@ export function wireSearchBoxes() {
       else if (e.key === "End" && list.length) { e.preventDefault(); setActive(side, list.length - 1); }
       else if (e.key === "Enter") {
         e.preventDefault();
-        if (list.length) {
-          const choice = list[Math.max(activeIdx[side], 0)];
+        let choice = list.length ? list[Math.max(activeIdx[side], 0)] : null;
+        if (!choice) {
+          // The 60 ms search debounce may not have populated the dropdown yet.
+          // Search immediately so a quick type-and-Enter still selects a match.
+          const q = input.value.trim();
+          if (q) choice = searchRoster(q, opponentOf(side)?.slug)[0] ?? null;
+        }
+        if (choice) {
           pick(side, choice, { setInput: true });
           if (state[side] && state[side].slug === choice.slug) advanceFocus(side);
+        } else {
+          const searchStatus = document.getElementById(`search-status-${side}`);
+          if (searchStatus) {
+            searchStatus.textContent = input.value.trim()
+              ? "No warriors found."
+              : "Enter a warrior's name to search.";
+          }
         }
       } else if (e.key === "Escape") {
         const selected = state[side] ?? selectedBeforeSearch;

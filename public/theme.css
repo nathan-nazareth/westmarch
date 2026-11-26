@@ -302,3 +302,7 @@ summary {
   -webkit-user-select: none;
   user-select: none;
 }
+/* Disclosure markers stay in the surrounding ink rather than the browser default. */
+summary::marker {
+  color: currentColor;
+}
