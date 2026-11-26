@@ -593,6 +593,24 @@ export const pack: Pack = {
     "barahir": ["s",
       "Beren's father, who saved an Elven-king's life in battle at the Pen of Serech and received a ring in thanks — the same ring Aragorn wears three thousand years later.",
       "When Dorthonion burned, Barahir's outlaw band shrank month by month until only twelve remained — betrayed at last from within, for the traitor Gorlim, tortured with a vision of his dead wife, sold them to Sauron's hunters. The orcs slew Barahir's men at Tarn Aeluin and cut off his hand for the ring; Beren pursued the killers to Rivil's Well above the Fen of Serech, recovered it, and lived to make it the heirloom of kings."],
+    // ── Batch 16 (this sweep): character book-attribution corrections verified against corpus ──
+    // hurin: appears in LotR appendices (genealogies) as well as Silmarillion — tag s → s,l.
+    "hurin": ["s,l",
+      "The mightiest warrior of mortal Men, called the Steadfast. He was captured at the great battle and made to sit on a mountain chair for twenty-eight years, watching Morgoth's curse work itself out on his family. His endurance is the spine of the darkest tale Tolkien wrote.",
+      "At the Nirnaeth he cried 'Aurë entuluva!' — day shall come again — seventy times as he hewed orcs, until he was taken alive at the pile of his own dead. Morgoth chained him to a stone chair above the battlefield to watch his children's ruin, and at last released him, a broken man whose very help became poison. He brought the Nauglamír to Thingol and so began Doriath's doom, slew Mîm in Nargothrond's ruin, and went down alone to the western sea, out of the tales of Men."
+    ],
+
+    // turin: appears in LotR appendices (genealogies and historical notes) as well as Silmarillion — tag s → s,l.
+    "turin": ["s,l",
+      "Húrin's son — cursed by Morgoth, raised in Doriath, haunted at every turn. He is the strongest Man alive and everything he loves burns: his legend ends with the black sword Gurthang and the dragon Glaurung. The Children of Húrin is his book.",
+      "The dragon's dying words revealed to Nienor that her husband was her brother; she leapt from the cliff at Cabed-en-Aras, and Túrin, learning everything at last, killed the messenger Brandir and fell on his own sword. The blade itself spoke, was laid beside him, and Morwen came at last to her son's grave and died there; the Stone of the Hapless stands over mother and both children. The later prophecy says he shall return at the world's last battle to drive Morgoth from the dark for ever."
+    ],
+
+    // tuor: appears in LotR appendices (genealogies) as well as Silmarillion — tag s → s,l.
+    "tuor": ["s,l",
+      "The mortal who came to the hidden city of Gondolin as a messenger of Ulmo, married the king's daughter Idril, and led the survivors out when it burned. Grandfather of Elrond — the reason there is a Half-elven line at all.",
+      "He rose from a thrall of the Easterlings to the lordship of Gondolin, fought through the city's fall, and led the survivors out by Idril's secret way; their son was Eärendil the mariner. In old age he built the ship Eärrámë, Sea-Wing, and sailed into the West with Idril — and the tales say that alone of mortal Men he was counted among the elder kindred, and still lives in Valinor."
+    ],
   },
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
@@ -720,6 +738,26 @@ export const pack: Pack = {
     // Greenfields). Not in LotR or Silmarillion. Tag corrected to h.
     ["mount-gram", "Mount Gram", "mountain", "h",
       "A mountain in the Ettenmoors where Golfimbul of the Orcs was defeated by Bandobras Took in TA 2747."
+    ],
+
+    // ── Batch 15 (this sweep): place book-tag corrections verified against corpus ──
+    // isengard: current tag "h,l" but 5 Silmarillion hits (Angrenost named in
+    // "Of the Rings of Power and the Third Age"). Tag corrected to h,l,s.
+    ["isengard", "Isengard", "fortress", "h,l,s",
+      "The ring of walls at the south end of the Misty Mountains, where the wizard Saruman sits in the tower of Orthanc, breeding orcs and tearing down forests — until the Ents pull it all apart."
+    ],
+
+    // dol-guldur: current tag "h,l" but 5 Silmarillion hits (named in "Of the
+    // Rings of Power and the Third Age"). Tag corrected to h,l,s.
+    ["dol-guldur", "Dol Guldur", "fortress", "h,l,s",
+      "The hill of sorcery in southern Mirkwood where Sauron hid for centuries, calling himself the Necromancer, before revealing himself and returning to Mordor."
+    ],
+
+    // mirkwood: current tag "h,l" but 5 Silmarillion hits (named as the new
+    // name of Greenwood the Great in "Of the Rings of Power and the Third Age").
+    // Tag corrected to h,l,s.
+    ["mirkwood", "Mirkwood", "forest", "h,l,s",
+      "The great forest of The Hobbit — dark, spider-hung, and rotten at its heart with Dol Guldur's shadow. Thranduil's Elves hold its north; Bilbo got lost in its middle."
     ],
   ],
   placeRegions: {
