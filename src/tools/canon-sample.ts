@@ -139,7 +139,7 @@ function auditBookOutcome(key: string, outcome: any): AuditResult {
     sourceMatches.push(...winnerMatches);
 
     // Search for key phrases from "how"
-    const phrases = how.split(/[,.]/).map(s => s.trim()).filter(s => s.length > 15);
+    const phrases = how.split(/[,.]/).map((s: string) => s.trim()).filter((s: string) => s.length > 15);
     for (const phrase of phrases.slice(0, 3)) {
       const phraseMatches = searchInBook(phrase, book);
       sourceMatches.push(...phraseMatches);

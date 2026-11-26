@@ -3,6 +3,7 @@ import { BASE_CANON_DUELS } from "../content/canon-duels.ts";
 import { BOOK_OUTCOMES } from "../content/book-outcomes.ts";
 import { canonNote } from "../content/canon-duels.ts";
 import { LORE_CHECKS } from "../content/lore-checks.ts";
+import { join } from "node:path";
 
 type BookRef = "h" | "l" | "s";
 type SourceInfo = {
