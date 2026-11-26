@@ -484,9 +484,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
 
   // 👑 Eärnur and the Morgul-lord 👑
+  // Eärnur's ride to Minas Morgul is attested in LotR Appendices (TA 2050),
+  // not Silmarillion — Akallabêth does not name Eärnur. Corrected src s → l.
   "earnur|witch-king-of-angmar": {
-    note: "Eärnur rode alone to the gates of Minas Morgul to meet the challenge of the Morgul-lord; he met him in single combat, but was betrayed by the Nazgûl and taken alive into the city of torment (The Silmarillion, Akallabêth).",
-    src: "s",
+    note: "In TA 2050 the challenge came again, and against all counsel Eärnur went to Minas Morgul with a small escort, and passed the gate, and was seen no more. The Witch-king's triumph was complete (The Lord of the Rings, Appendix A).",
+    src: "l",
   },
 
   // 🏰 The White Tower and the Barad-dûr 🏰
@@ -499,11 +501,13 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "sauron",
   },
   // 🗡️ Anárion at the valley of Gorgoroth 🗡️
-  // Anárion held Osgiliath and drove Sauron back once; but Sauron gathered
-  // his strength again, and Anárion was slain in the valley of Gorgoroth.
+  // Anárion's death at the siege of Barad-dûr is attested in LotR
+  // Appendices (SA 3440), not Silmarillion — 'Of the Rings of Power'
+  // is in the Silmarillion but the Anárion detail is from the Appendices.
+  // Corrected src s → l.
   "anarion|sauron": {
-    note: "Anárion held Osgiliath against the Enemy and for that time drove him back to the mountains; but Sauron gathered his strength again, and in the valley of Gorgoroth Anárion son of Elendil was slain (The Silmarillion, 'Of the Rings of Power and the Third Age'). Sauron was the only one of the three who left that valley alive; the chronicle scores him the stronger, and agrees with the book.",
-    src: "s",
+    note: "Anárion was slain by a stone from Barad-dûr during the siege, his helm crushed; his father Elendil and Gil-galad pressed on without him (The Lord of the Rings, Appendix A). The chronicle scores Sauron the stronger.",
+    src: "l",
     chronicle: "sauron",
   },
   // 🐉 The Worm and the Daughter of Húrin 🐉

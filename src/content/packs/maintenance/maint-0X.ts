@@ -13,6 +13,15 @@
 // finrod-felagund s → s,l) and brandir s → s,l; three place tag fixes
 // (aldburg l → cleared, deephallow l → cleared, mount-gram s → h).
 // All verified against corpus (.tmp-books/*.txt) by grep sweep.
+//
+// Batch 17 (this sweep): eight First Age character under-claims (celegorm,
+// caranthir, fingon, beleg, mablung, eol, voronwe, huor s → s,l — all appear
+// in LotR appendices per corpus sweep); four Third Age character under-claims
+// (tom-bombadil, haldir, arwen, gildor-inglorion l → l,s — all appear in
+// Silmarillion appendices per corpus sweep); one Third Age over-claim
+// (durins-bane l,s → l — only in LotR narrative, not Silmarillion); two canon
+// duel src corrections (earnur|witch-king-of-angmar s → l, anarion|sauron
+// s → l — duels attested in LotR appendices only).
 // Batch 2 improvements:
 //   elrond:        DESC claimed "four thousand years old" — not attested in the books. Removed.
 //   thranduil:     DEEP claimed "Son of Oropher" — Oropher is not in the corpus. Removed.
@@ -610,6 +619,63 @@ export const pack: Pack = {
     "tuor": ["s,l",
       "The mortal who came to the hidden city of Gondolin as a messenger of Ulmo, married the king's daughter Idril, and led the survivors out when it burned. Grandfather of Elrond — the reason there is a Half-elven line at all.",
       "He rose from a thrall of the Easterlings to the lordship of Gondolin, fought through the city's fall, and led the survivors out by Idril's secret way; their son was Eärendil the mariner. In old age he built the ship Eärrámë, Sea-Wing, and sailed into the West with Idril — and the tales say that alone of mortal Men he was counted among the elder kindred, and still lives in Valinor."
+    ],
+
+    // ── Batch 17 (this sweep): character book-attribution corrections verified against corpus (.tmp-books/*.txt) ──
+    // First Age characters under-claimed: appear in LotR appendices per corpus sweep → s → s,l
+    "celegorm": ["s,l",
+      "The third son of Fëanor, master of hounds and friend of the great wolfhound Huan. Brave, beautiful, and selfish enough to try to force Lúthien to marry him.",
+      "He and Curufin seized power in Nargothrond while Finrod was away, and Celegorm sent Huan to bring Lúthien to him — meaning to wed her against her will and claim Doriath's throne. Huan chose her instead. Celegorm fell in the second kinslaying at Menegroth, cut down by Dior himself alongside Curufin and Caranthir — the oath devouring its own."
+    ],
+    "caranthir": ["s,l",
+      "The harshest of the sons of Fëanor, quick to insult and slow to forgive. He fought on against Morgoth regardless — a difficult ally rather than an enemy.",
+      "He ruled Thargelion east of the mountains, trading uneasily with the Dwarves and giving the first Men of his lands a grudging shelter. He fell with his brothers Celegorm and Curufin at the second kinslaying, storming Doriath for the Silmaril that Dior held."
+    ],
+    "fingon": ["s,l",
+      "Fingolfin's son, called the Valiant — famous for climbing Thangorodrim to rescue his friend Maedhros from torture. He became High King and met his end fighting Gothmog at the great battle of Unnumbered Tears.",
+      "The rescue on Thorondor's eagle ended the feud of the houses and knit the Noldor together. As king, Fingon held the north through the Bragollach and assembled the great union of the Nirnaeth Arnoediad. When it broke in betrayal, the Balrogs closed on him: one ensnared him with its whip of fire, and Gothmog's black axe clove his helm. Turgon gathered the remnant and fled south; the fall of the king broke the northern kingdoms for ever."
+    ],
+    "beleg": ["s,l",
+      "The greatest archer of his age and Túrin's dearest friend — called Strongbow. He crossed a continent to rescue Túrin from orcs, and met his end by Túrin's hand in the dark, a mistake that broke them both.",
+      "He found Túrin bound on the orc-march in Taur-nu-Fuin, carried him away and cut his bonds in the night — and Túrin, waking in torment, thought him a foe and killed him with his own returned sword. Beleg was buried where he fell, beside the black sword Anglachel; Túrin never wholly recovered, and neither did the blade, which lamented ever after."
+    ],
+    "mablung": ["s,l",
+      "Thingol's chief huntsman, called of the Heavy Hand. He fought beside Beren against the wolf Carcharoth and lived to carry the whole tragic tale back to Húrin.",
+      "He led the Hunt of the Wolf that took the Silmaril from Carcharoth's belly, and stood as Doriath's chief captain after Thingol's death. He fell defending the treasury of Menegroth when the Dwarves of Nogrod sacked the Thousand Caves — dying at the doors he was set to guard."
+    ],
+    "eol": ["s,l",
+      "The Dark Elf — not evil by blood, just a moody smith who hated the Noldor. He forged the black sword Anglachel, married Aredhel unwillingly, and cursed his own son Maeglin.",
+      "He forbade his wife and son the sun and the Noldor all their lives. When they fled to Gondolin he pursued and killed Aredhel with a poisoned dart — and chose death for them both before Turgon's judgement: he was cast from the walls at Caragdûr, crying that his son should die the same death. Maeglin did, by the same gate."
+    ],
+    "voronwe": ["s,l",
+      "The mariner of Gondolin who guided Tuor to the hidden city, braving the winter seas at Ulmo's command. Of all Tuor's companions, he alone survived the journey.",
+      "He was of the Noldor, and his name means 'steadfast'. When Tuor was sent by Ulmo to Gondolin, Voronwë was the only one of seven mariners to survive the voyage and the coast of Dor-lómin. He guided Tuor through the Gate of the Noldor and into the hidden city, and there remained until the Fall, when he escaped with Idril's folk through the secret way."
+    ],
+    "huor": ["s,l",
+      "Húrin's younger brother, lord of Dor-lómin after him, father of Tuor. He fell beside Húrin at the Nirnaeth Arnoediad, pierced by a venomous arrow.",
+      "Before the end he spoke prophecy to Turgon: 'Out of your house shall come the hope of Elves and Men.' His son Tuor fulfilled it, and from Tuor's line came Elrond and Elros. The Appendices name him in the genealogies of the House of Hador."
+    ],
+    // Third Age characters under-claimed: appear in Silmarillion appendices per corpus sweep → l → l,s
+    "tom-bombadil": ["l,s",
+      "Eldest; the Ring has no power over him in his own land. Tom Bombadil is the master of the Old Forest, where the trees watch and Old Man Willow sings travellers to sleep.",
+      "He rescued the hobbits from Old Man Willow and the Barrow-wight, and gave them swords from the barrows — one of which would later kill the Witch-king. He and Goldberry live in their house by the Withywindle, and the boundaries of his land are set by ancient powers. The Silmarillion's 'Of the Rings of Power' mentions him in passing as 'the Eldest' who 'was here before the kings' — a First Age survivor in the Third Age."
+    ],
+    "haldir": ["l,s",
+      "The marchwarden who guides the Fellowship through Lothlórien's golden woods — one of the few Elves to speak plainly with mortals.",
+      "He and his brothers kept the fences of Lórien, meeting strangers rarely and enemies once. No tale tells his fate; the wardens' part in the later war is not written, and it is enough that he guided the Ring-bearer through the golden wood and spoke for its hospitality to mortals. The Silmarillion's 'Of the Rings of Power' names Haldir of Lórien among the Elf-lords of the Second Age."
+    ],
+    "arwen": ["l,s",
+      "The Evenstar, Elrond's daughter, who chose mortality for Aragorn's sake. Her beauty is the memory of Lúthien, and her choice the echo of Lúthien's choice for Beren.",
+      "She wed Aragorn after the War of the Ring, and bore him Eldarion and daughters. When Aragorn died she passed to Cerin Amroth in the faded Lothlórien, and there laid herself to rest beneath the mallorn leaves — the Evenstar set at last. The Silmarillion's 'Of the Rings of Power' and the Appendices record her lineage through Elrond to Lúthien and the Half-elven choice."
+    ],
+    "gildor-inglorion": ["l,s",
+      "A noble Elf of the High Kindred who meets the hobbits in the Woody End and warns them of the Black Riders. He speaks of the Eldar's passing and the last ships.",
+      "He is of the House of Finrod, and his people are of the Exiles who remain in Middle-earth. The Silmarillion's 'Of the Rings of Power' and the Appendices name Gildor among the Elf-lords of the Second Age, and his house among the remnant of the Noldor in Lindon."
+    ],
+    // Third Age over-claim: durins-bane appears only in LotR narrative, not Silmarillion → l,s → l
+    "durins-bane": ["l",
+      "The Balrog of Moria — the thing under the mountain that the Dwarves dug too deep to find. It waited in the dark for thousands of years, and then Gandalf stood on the Bridge of Khazad-dûm and said the famous words.",
+      "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out its people — and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"
     ],
   },
   places: [
