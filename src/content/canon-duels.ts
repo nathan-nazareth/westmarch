@@ -54,7 +54,8 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "fingon|glaurung": {
-    note: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband.",
+    note: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband. The chronicle scores the Worm the stronger in a stand-up fight.",
+    chronicle: "glaurung",
     src: "s",
   },
   "ecthelion|gothmog": {
@@ -253,6 +254,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   "celebrimbor|sauron": {
     note: "Sauron broke into Eregion and took Celebrimbor captive, and put him to the torture for the hiding of the Seven Rings. He was shot with arrows, and his body was set upon a pole — and he would not betray the Three.",
+    src: "s",
+  },
+  "curufin|eol": {
+    note: "At the Fords of Aros Curufin's riders waylaid Eöl and took him captive; Curufin released him with a warning never to return.",
     src: "s",
   },
   "meriadoc-brandybuck|witch-king-of-angmar": {
@@ -508,6 +513,19 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At Amon Ethir Nienor stared into the eyes of Glaurung, and he put forth his power and constrained her to gaze into his eyes and laid a spell of utter darkness and forgetfulness upon her; when at last he died the veil of his malice was taken from her and she remembered all the days of her life (The Silmarillion, 'Of the Children of Hurin'). The chronicle scores the Worm the stronger, and agrees with the book.",
     src: "s",
     chronicle: "glaurung",
+  },
+  // ⚔️ The Battle of Sarn Athrad ⚔️
+  // Beren's last fight: he slew the Lord of Nogrod (Telchar) and took the Nauglamír.
+  "beren|telchar": {
+    note: "In that battle by Sarn Athrad Beren fought his last fight, and himself slew the Lord of Nogrod, and wrested from him the Necklace of the Dwarves; but he dying laid his curse upon all the treasure (The Silmarillion, 'Of the Ruin of Doriath'). The chronicle scores Beren the stronger, and agrees with the book.",
+    src: "s",
+    chronicle: "beren",
+  },
+  // Mablung fell before the doors of the treasury at the sack of Menegroth.
+  "mablung|telchar": {
+    note: "At the sack of Menegroth the craftsmen of Nogrod, led by Telchar in the chronicle, were victorious; there fell Mablung of the Heavy Hand before the doors of the treasury wherein lay the Nauglamír, and the Silmaril was taken. The chronicle scores Mablung the stronger, but the books record Telchar's victory.",
+    src: "s",
+    chronicle: "mablung",
   },
 };
 

@@ -70,11 +70,6 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames.",
     src: "s", kind: "winner",
   },
-  "fingon|glaurung": {
-    winner: "fingon",
-    how: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband.",
-    src: "s", kind: "override",
-  },
   "ecthelion|gothmog": {
     winner: "gothmog",
     how: "Ecthelion drove his spiked helm into the Balrog's breast and held it - and both drowned in the King's fountain.",
@@ -473,6 +468,19 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "telchar|thingol": {
     winner: "telchar",
     how: "The Dwarves of Nogrod, led by Telchar in the chronicle, slew Thingol in the treasury of Menegroth for the Nauglamír, and were themselves pursued and slain by the Elves of Doriath. The chronicle scores Thingol the stronger by a wide margin — the books record the King's death at Dwarven hands.",
+    src: "s", kind: "override",
+  },
+  // ⚔️ The Battle of Sarn Athrad ⚔️
+  // Beren's last fight: he slew the Lord of Nogrod (Telchar) and took the Nauglamír.
+  "beren|telchar": {
+    winner: "beren",
+    how: "In that battle by Sarn Athrad Beren fought his last fight, and himself slew the Lord of Nogrod, and wrested from him the Necklace of the Dwarves; but he dying laid his curse upon all the treasure (The Silmarillion, 'Of the Ruin of Doriath').",
+    src: "s", kind: "winner",
+  },
+  // Mablung fell before the doors of the treasury at the sack of Menegroth.
+  "mablung|telchar": {
+    winner: "telchar",
+    how: "At the sack of Menegroth the craftsmen of Nogrod, led by Telchar in the chronicle, were victorious; there fell Mablung of the Heavy Hand before the doors of the treasury wherein lay the Nauglamír, and the Silmaril was taken.",
     src: "s", kind: "override",
   },
   // ⚔️ Saeros at Menegroth ⚔️
