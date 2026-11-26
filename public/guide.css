@@ -78,8 +78,8 @@ body {
 }
 .arena-link:active { transform: translateY(0); }
 .arena-link:focus-visible {
-  outline: 2px solid var(--rubric);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--rubric);
+  outline-offset: var(--space-1);
 }
 .spacer { flex: 1; }
 
