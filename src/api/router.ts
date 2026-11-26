@@ -171,16 +171,20 @@ export function createRouter(platform: Platform) {
       fightCharacterCache = cache;
     }
 
-    const load = (slug: string): any | null => {
-      if (cache.bySlug.has(slug)) return cache.bySlug.get(slug)!;
-      const fighter = q(`SELECT id, slug, name, strength, mental, weapon, agility, experience, age,
-                               max_age AS maxAge, vigor
-                        FROM characters WHERE slug = ?`).get(slug) ?? null;
-      cache.bySlug.set(slug, fighter);
-      return fighter;
-    };
+    // Resolve both participants with one prepared query. The fixed two-slug
+    // statement avoids allocating a new SQL shape for every fighter pairing.
+    const missing = [aSlug, bSlug].filter((slug) => !cache.bySlug.has(slug));
+    if (missing.length) {
+      const fighters = q(`SELECT id, slug, name, strength, mental, weapon, agility, experience, age,
+                                 max_age AS maxAge, vigor
+                          FROM characters WHERE slug IN (?, ?)`).all(aSlug, bSlug);
+      const bySlug = new Map<string, any>(
+        fighters.map((fighter: any) => [fighter.slug, fighter] as const),
+      );
+      for (const slug of missing) cache.bySlug.set(slug, bySlug.get(slug) ?? null);
+    }
 
-    return [load(aSlug), load(bSlug)];
+    return [cache.bySlug.get(aSlug)!, cache.bySlug.get(bSlug)!];
   };
 
   // Search is called repeatedly while the visitor types. Keep its small,
