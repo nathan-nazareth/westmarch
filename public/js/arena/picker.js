@@ -21,12 +21,30 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     closeDrop(side);
     if (setInput) $(`input-${side}`).value = state[side] ? state[side].name : "";
     const searchStatus = document.getElementById(`search-status-${side}`);
-    if (searchStatus) {
-      const bothReady = Boolean(state.a && state.b);
-      searchStatus.textContent = bothReady
-        ? `${c.name} selected. Both warriors are ready; start the duel.`
-        : `${c.name} selected. Choose the other warrior to continue.`;
-    }
+    if (searchStatus) searchStatus.textContent = `${opponent.name} is already in the other slot. Choose a different warrior.`;
+    return;
+  }
+  if (setInput) {
+    const input = $(`input-${side}`);
+    input.value = c.name;
+    const clearBtn = $(`clear-${side}`);
+    const searchbox = input.closest(".searchbox");
+    if (clearBtn) clearBtn.hidden = false;
+    if (searchbox) searchbox.classList.add("has-text");
+  }
+  closeDrop(side);
+  if (state[side] && state[side].slug === c.slug) return;
+  if (!quiet) clearResult();
+  state[side] = c;
+  const clearBtn = $(`clear-${side}`);
+  if (clearBtn) clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter`);
+  const searchStatus = document.getElementById(`search-status-${side}`);
+  if (searchStatus) {
+    const bothReady = Boolean(state.a && state.b);
+    searchStatus.textContent = bothReady
+      ? `${c.name} selected. Both warriors are ready; start the duel.`
+      : `${c.name} selected. Choose the other warrior to continue.`;
+  }
   renderCard(side, c);
   updateCenter();
   syncUrl();
