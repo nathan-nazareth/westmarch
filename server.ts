@@ -95,6 +95,22 @@ function secure(res: Response): Response {
   return res;
 }
 
+// Cache static asset handles so repeat requests avoid a filesystem lookup and
+// a fresh file handle. Public assets are stable for the lifetime of a build.
+const staticFiles = new Map<string, ReturnType<typeof Bun.file>>();
+
+function staticAsset(path: string): ReturnType<typeof Bun.file> | null {
+  const cached = staticFiles.get(path);
+  if (cached) return cached;
+
+  const file = join(PUBLIC, path);
+  if (!file.startsWith(PUBLIC) || !existsSync(file)) return null;
+
+  const asset = Bun.file(file);
+  staticFiles.set(path, asset);
+  return asset;
+}
+
 /** Translate a platform-neutral ApiResult into a Bun Response. */
 function toResponse(result: ApiResult, acceptEncoding?: string | null): Response {
   const headers = result.headers ?? {};
@@ -152,9 +168,9 @@ Bun.serve({
       if (path === "/arena" || path === "/arena/") return secure(new Response(Bun.file(join(PUBLIC, "arena.html"))));
       if (path === "/nightshift" || path === "/nightshift/") return secure(new Response(Bun.file(join(PUBLIC, "nightshift.html"))));
 
-      const file = join(PUBLIC, path);
-      if (file.startsWith(PUBLIC) && existsSync(file)) {
-        return secure(new Response(Bun.file(file), {
+      const asset = staticAsset(path);
+      if (asset) {
+        return secure(new Response(asset, {
           headers: { "cache-control": STATIC_ASSET_CACHE },
         }));
       }
