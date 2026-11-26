@@ -1,9 +1,11 @@
-// one-shot: repair the parse breaks in the guide content files.
+// one-shot: repair the guide content parse breaks and schema violations.
 // Idempotent: safe to re-run after a cron rewrite reverts the tree.
 //
 //  1. places-deep.ts — inner double quotes inside a double-quoted string
 //     must be escaped (\").
-//  2. elves.ts — a split tuple: the deep text was broken across lines.
+//  2. elves.ts — a split tuple: the deep text was broken across lines, and
+//     some entries carry an extra paragraph that overflows the 3-tuple
+//     guide schema [slug, summary, deep].
 //  3. world.ts — the shire-messenger-service article lost its body.
 
 const fs = require("fs");
@@ -18,12 +20,6 @@ function parseDiags(f) {
     ts.ScriptKind.TS,
   );
   return sf.parseDiagnostics || [];
-}
-
-function report(label, f) {
-  const d = parseDiags(f);
-  console.log(`${label}: ${d.length} parse diagnostics`);
-  return d;
 }
 
 // ── 1. places-deep.ts ────────────────────────────────────────────────────────
@@ -111,6 +107,79 @@ function fixElves(f) {
   console.log(`  ${f}: ${changed ? "repaired" : "no change needed"}`);
 }
 
+// ── 2b. elves.ts — entries with more than 3 elements ────────────────────────
+// The guide schema is [slug, summary, deep]. Extra paragraphs overflow it.
+// Fold every element after the third into the third, as one string.
+function foldExtraParagraphs(f) {
+  const lines = fs.readFileSync(f, "utf8").split("\n");
+
+  /** Strip the surrounding quotes from a line that holds one string literal. */
+  function literalText(line) {
+    const s = line.replace(/\r$/, "");
+    const first = s.indexOf('"');
+    const last = s.lastIndexOf('"');
+    if (first < 0 || last <= first) return null;
+    return s.slice(first + 1, last);
+  }
+
+  function fold(keyIdx, deepIdx) {
+    const key = lines[keyIdx].match(/"([^"]+)":/);
+    if (!key) return;
+
+    const extras = [];
+    for (let i = deepIdx + 1; i < lines.length; i++) {
+      const l = lines[i].replace(/\r$/, "");
+      if (!l.trim()) continue;
+      const t = literalText(l);
+      if (t === null) break;
+      extras.push({ idx: i, text: t, closes: /"\],?\s*$/.test(l) });
+      if (extras[extras.length - 1].closes) break;
+    }
+    if (!extras.length) return;
+
+    const deepRaw = lines[deepIdx].replace(/\r$/, "");
+    const deepText = literalText(deepRaw);
+    if (deepText === null) return;
+
+    const merged = deepText + " " + extras.map((e) => e.text).join(" ");
+    const cr = /\r$/.test(lines[deepIdx]) ? "\r" : "";
+    lines[deepIdx] = '    "' + merged + '"],' + cr;
+    for (const e of extras) lines[e.idx] = "";
+    console.log(`  ${f}: ${key[1]} folded ${extras.length} extra paragraph(s)`);
+  }
+
+  // Find the key lines first, then fold the later one first so the earlier
+  // one's line numbers stay valid.
+  const keys = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/^  "([^"]+)": \[/);
+    if (m) keys.push({ name: m[1], idx: i });
+  }
+
+  // Only the entries that overflow the schema need folding; find them by
+  // counting the string literals between a key line and its array closer.
+  const overflow = [];
+  for (const k of keys) {
+    let count = 0;
+    let closer = -1;
+    for (let i = k.idx + 1; i < lines.length; i++) {
+      const l = lines[i].replace(/\r$/, "");
+      if (!l.trim()) continue;
+      if (literalText(l) === null) break;
+      count++;
+      if (/"\],?\s*$/.test(l)) {
+        closer = i;
+        break;
+      }
+    }
+    if (count > 2 && closer >= 0) overflow.push({ ...k, count, deeper: k.idx + 2 });
+  }
+
+  for (const o of overflow.slice().reverse()) fold(o.idx, o.deeper);
+  if (overflow.length) fs.writeFileSync(f, lines.join("\n"));
+  console.log(`  ${f}: folded ${overflow.length} over-long entry/entries`);
+}
+
 // ── 3. world.ts ──────────────────────────────────────────────────────────────
 // The shire-messenger-service entry lost its body: the slot holds a copy of
 // the start-here body. Restore the real one from the commit that had it.
@@ -141,6 +210,7 @@ function fixWorld(f) {
 console.log("repairing guide content parse breaks");
 fixInnerQuotes("src/content/guide/places-deep.ts");
 fixElves("src/content/guide/elves.ts");
+foldExtraParagraphs("src/content/guide/elves.ts");
 fixWorld("src/content/guide/world.ts");
 
 for (const f of [
@@ -148,5 +218,5 @@ for (const f of [
   "src/content/guide/elves.ts",
   "src/content/guide/world.ts",
 ]) {
-  report(f, f);
+  console.log(`${f}: ${parseDiags(f).length} parse diagnostics`);
 }
