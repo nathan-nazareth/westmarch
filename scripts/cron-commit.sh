@@ -51,10 +51,28 @@ fi
 # allowed to create. `git add -A` used to sweep every untracked scratch file
 # in the shared worktree into the routine's commit, which is how tmp-*.ts
 # one-off scripts and stray backups ended up in the history.
+#
 # CRON_COMMIT_PATHS (space separated) lists the trees a routine may add to.
+# It defaults to the content trees a routine legitimately creates files in;
+# a routine that touches something else should set it explicitly.
 git add -u
-for p in ${CRON_COMMIT_PATHS:-}; do
-  git add -- "$p"
+CRON_PATHS="${CRON_COMMIT_PATHS:-src/content src/tools src/domain public/js public/css scripts}"
+for p in ${CRON_PATHS}; do
+  [ -e "$p" ] && git add -- "$p"
+done
+# Anything the routine staged that is not a tracked edit or an allowed path
+# is dropped, so a leftover scratch file never rides along. An allowed path
+# is a directory prefix, so `src/content` covers `src/content/packs/x.ts`.
+git diff --cached --name-only --diff-filter=A | while read -r added; do
+  allowed=no
+  for p in ${CRON_PATHS}; do
+    case "$added" in
+      "$p"/*|"$p") allowed=yes ;;
+    esac
+  done
+  if [ "$allowed" = "no" ]; then
+    git restore --staged -- "$added" 2>/dev/null || true
+  fi
 done
 if git diff --cached --quiet; then
   echo "nothing to commit - worktree already clean"
