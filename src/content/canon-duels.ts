@@ -127,6 +127,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "He only did the taking: the Ring came from a hand already overthrown, its owner beaten by the kings who died doing it.",
     src: "l",
   },
+  "elendil|isildur": {
+    note: "Elendil the Tall was mightier than his son Isildur; the books record the father's stature exceeded the son's, though both were great among the Dúnedain.",
+    src: "s",
+  },
   "azog|dain-ironfoot": {
     note: "At Azanulbizar, before the East-gate of Moria, young Dáin hewed off Azog's head - payment for Thrór's.",
     src: "l",
