@@ -116,6 +116,25 @@ async function ensureRepoConnection() {
   });
 }
 
+/**
+ * The trigger the account's existing builds ran under. The trigger's id is
+ * not in the build metadata, so the trigger list is tried first and the
+ * build history is the fallback.
+ */
+async function findTrigger() {
+  const triggers = await cf(
+    "GET",
+    `/accounts/${ACCOUNT_ID}/builds/triggers?per_page=100`,
+  ).catch(() => null);
+  const found = (triggers ?? []).find?.(
+    (t) =>
+      t.trigger_name === `${WORKER} — ${BRANCH}` ||
+      ((t.branch_includes ?? []).includes(BRANCH) &&
+        t.repo_connection?.repo_name === REPO_NAME),
+  );
+  return found ?? null;
+}
+
 async function main() {
   console.log(`Account:  ${ACCOUNT_ID}`);
   console.log(`Worker:   ${WORKER}`);
