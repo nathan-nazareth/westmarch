@@ -64,12 +64,14 @@ export function createRouter(platform: Platform) {
     }
     return statement;
   };
-  const fightQueue: [number, number, number, number][] = [];
+  // Keep bind parameters flat so a flush can spread them directly into the
+  // prepared INSERT without allocating a second flattened array.
+  const fightQueue: number[] = [];
   /** Write the queued duels to the chronicle in a single statement. */
   const flushFights = () => {
     if (!fightQueue.length) return;
-    const rows = fightQueue.splice(0, fightQueue.length);
-    batchStatement(rows.length).run(...rows.flat());
+    const params = fightQueue.splice(0, fightQueue.length);
+    batchStatement(params.length / 4).run(...params);
   };
   const statements = new Map<string, ReturnType<Db["prepare"]>>();
   const q = (sql: string) => {
@@ -365,11 +367,12 @@ export function createRouter(platform: Platform) {
       if (platform.writable) {
         // The duel is queued rather than written immediately; the queue is
         // flushed with the next read of the chronicle or when it fills up.
-        fightQueue.push([
-          result.winner.slug === a.slug ? a.id : b.id,
-          result.winner.slug === a.slug ? b.id : a.id,
+        const winnerIsA = result.winner.slug === a.slug;
+        fightQueue.push(
+          winnerIsA ? a.id : b.id,
+          winnerIsA ? b.id : a.id,
           result.winner.power, result.loser.power,
-        ]);
+        );
         fightsSinceTrim++;
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
