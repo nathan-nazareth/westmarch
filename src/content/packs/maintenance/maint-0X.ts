@@ -171,6 +171,12 @@ export const pack: Pack = {
       "He and Amrod held the rearguard of every retreat their father's oath demanded. Both perished at the Mouths of Sirion, where the sons of Fëanor assaulted Elwing's people; they died in the surf, their oath unfulfilled. Maedhros and Maglor alone remained thereafter of the seven sons of Fëanor."
     ],
 
+    // Arien: verified against corpus (.tmp-books/*.txt). Only in Silmarillion (Of the Sun and Moon).
+    // DESC: tightened "daylight itself has a pilot" → added book-attested origin. DEEP: kept attested ending.
+    "arien": ["s",
+      "The Maia who pilots the vessel of the Sun — Anar, the Fire-golden, fruit of Laurelin. She was a spirit of fire from Vána's gardens, who tended Laurelin's golden flowers and did not fear its heat, so Morgoth could not endure her gaze.",
+      "Arien was a fire-spirit from the gardens of Vána, who tended the golden flowers of Laurelin and watered them with its bright dews; chosen to steer the last fruit of the golden tree, she would not forsake the light. Too bright were the eyes of Arien for even the Eldar to look on; leaving Valinor she forsook the form and raiment of the Valar and became as a naked flame, terrible in her splendour. Morgoth feared her with a great fear but dared not come nigh, hiding his lands in vapours rather than face her. She steers the Sun still."],
+
     // Bofur: DESC called him a "flute-player" and "Bombur's brother" and gave him a
     // "yellow hood" — none of that is in the books. The books only say he was of
     // Thorin's company, descended from Dwarves of Moria but not of Durin's line, and
@@ -204,6 +210,12 @@ export const pack: Pack = {
       "The Elf-lord of Gondolin, chief of the House of the Golden Flower, and by the Third Age Elrond's chief captain — driving the Riders off the Bridge of Mitheithel and facing them again at the Ford of Bruinen in TA 3018.",
       "He held the pass of Cirith Thoronath in Gondolin's rear-guard, fighting a Balrog on a pinnacle of rock until both fell to ruin in the abyss. Thorondor bore up his body out of the abyss, and they buried him in a mound of stones beside the pass, where yellow flowers bloomed amid the barrenness of stone. At Fornost in TA 1974 the Witch-king turned to flight before him; Glorfindel forbade pursuit and foretold a doom 'not by the hand of man'."
     ],
+
+    // Tilion: verified against corpus (.tmp-books/*.txt). Only in Silmarillion (Of the Sun and Moon).
+    // DESC: kept attested wording. DEEP: tightened ending.
+    "tilion": ["s",
+      "The hunter of Oromë's company who steers the Moon — Rána, the Wayward. He was a lover of silver who begged to tend the last Flower of Telperion; wayward and uncertain in his speed, he sought Arien's splendour and was scorched by Anar's flame.",
+      "He was a hunter of the company of Oromë, and he had a silver bow; when he would rest he forsook the woods of Oromë and, going into Lórien, lay his dream by the pools of Estë in Telperion's flickering beams, and begged to be given the task of tending for ever the last Flower of Silver. Arien the maiden was mightier than he, and she was chosen for the Sun; Tilion was given the Moon. Tilion had traversed the heaven seven times before the vessel of Arien was made ready. Afterwards Tilion was wayward and uncertain in speed, and held not to his appointed path; he sought to come near to Arien, being drawn by her splendour, though the flame of Anar scorched him, and the island of the Moon was darkened. Because of the waywardness of Tilion, and the prayers of Lórien and Estë, Varda allowed a time wherein the world should still have shadow and half-light. Morgoth assailed Tilion, sending spirits of shadow against him, and there was strife in Ilmen beneath the paths of the stars; but Tilion was victorious. He goes still, as he shall ever be."],
 
     // Tulkas: DEEP previously claimed he is "prophesied to face Morgoth again"
     // at the end of days — not attested in the published books. Replaced with the
@@ -433,15 +445,15 @@ export const pack: Pack = {
       "The doomsman of the gods — the judge who speaks fate and cannot take it back. If a prophecy in this world sounds unbending, it almost certainly came from him.",
       "The Doom of the North — his sentence on the rebelling Noldor — shaped the entire First Age. He also foretold that the oath of Fëanor's sons would destroy them, that Morgoth would return, and that Turambar would deliver the final stroke; all of which came or comes true."],
 
-    // yavanna: appears in Silmarillion and LotR appendices (Ents, Two Trees) — tag
-    // s → s,l.
-    "yavanna": ["s,l",
+    // yavanna: appears in Silmarillion only (0 hits in LotR appendices or main text) — tag
+    // s,l → s.
+    "yavanna": ["s",
       "The goddess of all growing things. She planted the Two Trees of Valinor, and when she worried about her forests, the Ents were made as their shepherds.",
       "Her Trees died at Morgoth and Ungoliant's hands, and only their last flower and fruit became the Moon and Sun. Yavanna sang them back to life once — but they withered again when Fëanor refused to give up the Silmarils that held their light; only at the world's mending will they bloom for good."],
 
-    // nienna: appears in Silmarillion and LotR appendices (Gandalf learned pity from
-    // her) — tag s → s,l.
-    "nienna": ["s,l",
+    // nienna: appears in Silmarillion only (0 hits in LotR appendices or main text) — tag
+    // s,l → s.
+    "nienna": ["s",
       "The goddess of grief and pity. She taught mercy, and she taught Gandalf — which is why he keeps giving second chances that seem unwise until they save the world.",
       "She weeps for the marring of Arda itself, and those who hearken to her learn pity in grief — chief among them Olórin, the Maia who would become Gandalf, who said he learned more from her than from any other."],
 
@@ -472,23 +484,27 @@ export const pack: Pack = {
       "As Glaurung died his spell broke, and Nienor's memory returned on the cliff-edge; Brandir heard everything from the one witness and tried to tell Túrin gently. Túrin, maddened with grief, killed the messenger where he stood; Brandir died innocent, the last chief of the Haladin."],
 
     // ── Batch 13 (this sweep): character book-attribution corrections verified against corpus ──
-    // irmo: appears in Silmarillion and LotR appendices (Lórien named 111x in appendices) — tag s → s,l.
-    "irmo": ["s,l",
+    // irmo: appears in Silmarillion only (Lórien hits in appendices refer to Lothlórien the
+    // realm, not Irmo the Vala) — tag s,l → s.
+    "irmo": ["s",
       "The younger of the Fëanturi, masters of spirits — his true name is Irmo, though he is called Lórien for his gardens, the fairest of all places in the world, filled with many spirits. He is the master of visions and dreams; from his fountains, with Estë his spouse, all who dwell in Valinor draw refreshment, and the Valar themselves come to Lórien to find repose and easing of the burden of Arda.",
       "His brother is Námo (Mandos), the elder Fëanturi. Irmo's gardens are the fairest in the world, filled with many spirits; there Olórin wisest of the Maiar dwelt, and Melian tended the trees that flower in Irmo's gardens ere she came to Middle-earth. Estë the gentle, healer of hurts and weariness, is his spouse; grey is her raiment, and she sleeps upon an island in the tree-shadowed lake of Lórellin. The fountains of Irmo and Estë refresh all in Valinor. When the Sun and Moon were set in motion, the prayers of Lórien and Estë moved Varda to allow shadow and half-light, for sleep and rest had been banished from the Earth. No tale tells of Irmo after the First Age; his gardens remain in Valinor, fairest of all places."],
 
-    // este: appears in Silmarillion and LotR appendices (Estë named 15x in appendices) — tag s → s,l.
-    "este": ["s,l",
+    // este: appears in Silmarillion only (Estë hits in appendices are false matches) — tag
+    // s,l → s.
+    "este": ["s",
       "Estë the Gentle, healer of hurts and weariness, spouse of Irmo (Lórien). Grey is her raiment; rest is her gift. She walks not by day, but sleeps upon an island in the tree-shadowed lake of Lórellin. From the fountains of Irmo and Estë all who dwell in Valinor draw refreshment, and the Valar themselves come to Lórien to find repose and easing of the burden of Arda.",
       "When the Sun and Moon were set in motion, the prayers of Lórien and Estë moved Varda to allow shadow and half-light, for sleep and rest had been banished from the Earth. Her fountains are grey, and grief and weariness dissolve in them. She is the healer the Valar seek when the weight of the world grows too heavy; her island in Lórellin's lake is the quietest place in all Aman. No tale tells of her coming to Middle-earth; she remains in Valinor, the gentle healer whose fountains wash away the weariness of ages."],
 
-    // osse: appears in Silmarillion and LotR appendices (Ossë named 4x in appendices) — tag s → s,l.
-    "osse": ["s,l",
+    // osse: appears in Silmarillion only (Ossë hits in appendices are false matches from
+    // "possess") — tag s,l → s.
+    "osse": ["s",
       "The storm-spirit of the coasts, a vassal of Ulmo and master of the seas that wash the shores of Middle-earth. He does not go in the deeps, but loves the coasts and the isles, and rejoices in the winds of Manwë; for in storm he delights, and laughs amid the roaring of the waves. Melkor won him for a time with the promise of all the realm and power of Ulmo, and his storms broke coastlands in sport or in wrath ever after.",
       "It is said that in the making of Arda Melkor endeavoured to draw Ossë to his allegiance; so it was that long ago there arose great tumults in the sea that wrought ruin to the lands. But Uinen, at the prayer of Aulë, restrained Ossë and brought him before Ulmo; and he was pardoned and returned to his allegiance, to which he has remained faithful. For the most part; for the delight in violence has never wholly departed from him, and at times he will rage in his wilfulness without any command from Ulmo his lord. Therefore those who dwell by the sea or go up in ships may love him, but they do not trust him. He raised the island of Andor out of the depths of the Great Water for the Edain, and the Valar laid a peace upon the sea for many days while the Edain sailed west to their new home. What Ossë made of the drowning of that island no tale tells."],
 
-    // ilmare: appears in Silmarillion and LotR appendices (Ilmarë named 4x in appendices) — tag s → s,l.
-    "ilmare": ["s,l",
+    // ilmare: appears in Silmarillion only (0 hits in LotR appendices or main text) — tag
+    // s,l → s.
+    "ilmare": ["s",
       "The handmaid of Varda — the Lady of the Stars, whom the Elves hold in reverence and love above all the Great Ones. The Silmarillion names her 'Chief among the Maiar of Valinor whose names are remembered in the histories of the Elder Days', in the same breath with Eönwë the herald of Manwë. The Maiar are of the same order as the Valar but of less degree, and their being began before the World; few of them bear a name in the tongues of the Children of Ilúvatar, and though it is otherwise in Aman, in Middle-earth they have seldom been seen in form visible to Elves and Men.",
       "Behind the lamp there is only silence. She is named once in The Silmarillion, in 'Of the Maiar', and no tale tells of her after that — no deed of hers, no word of hers, no road. The same chapter records what became of her kindred: many of the Maiar were drawn to Melkor's splendour, and others he corrupted afterwards with lies and treacherous gifts, and Sauron was one of the Maiar of Aulë. But no handmaid is named among the Dark Lord's servants, and the books leave open whether she ever came to Middle-earth in a form Men or Elves could see. The histories of the Elder Days kept her name, and left the rest unsaid."],
 
@@ -549,8 +565,9 @@ export const pack: Pack = {
 
     // melian: appears in the LotR appendices ("her mother was Melian of the...") as well as the
     // Silmarillion — tag s → s,l. DEEP: "unseen wail of shadow" → "unseen wall of shadow" (corpus: "an unseen wall of shadow and bewilderment").
+    // Tightened "of the race of the Valar and akin to Yavanna herself" → "akin to Yavanna" (Maia are already of the Valar's order).
     "melian": ["s,l",
-      "Melian the Maia, of the race of the Valar and akin to Yavanna herself, who served both Vána and Estë and dwelt long in Lórien, tending the trees that flower in the gardens of Irmo, ere she came to Middle-earth. Nightingales went always with her, for she taught them their song. She met Elwë in the starlit wood of Nan Elmoth, and there a spell was laid on them both, and they stood so while long years were measured by the wheeling stars above them; he never saw Valinor again, and Olwë took the kingship of the Teleri in his stead. Melian was his queen in Doriath, and their hidden halls were Menegroth, the Thousand Caves. Her power fenced the kingdom about with an unseen wall of shadow and bewilderment — the Girdle of Melian — and none thereafter could pass against her will or Thingol's, save one with a power greater than hers. Galadriel abode with her and learned of her great lore and wisdom; and Lúthien Tinúviel was their daughter.",
+      "Melian the Maia, akin to Yavanna herself, who served both Vána and Estë and dwelt long in Lórien, tending the trees that flower in the gardens of Irmo, ere she came to Middle-earth. Nightingales went always with her, for she taught them their song. She met Elwë in the starlit wood of Nan Elmoth, and there a spell was laid on them both, and they stood so while long years were measured by the wheeling stars above them; he never saw Valinor again, and Olwë took the kingship of the Teleri in his stead. Melian was his queen in Doriath, and their hidden halls were Menegroth, the Thousand Caves. Her power fenced the kingdom about with an unseen wall of shadow and bewilderment — the Girdle of Melian — and none thereafter could pass against her will or Thingol's, save one with a power greater than hers. Galadriel abode with her and learned of her great lore and wisdom; and Lúthien Tinúviel was their daughter.",
       "For love of Elwë Singollo she took upon herself the form of the Elder Children of Ilúvatar, and in that form she became bound by the chain and trammels of the flesh of Arda, and in that form she bore Lúthien; and so it was that of her there came among both Elves and Men a strain of the Ainur who were with Ilúvatar before Eä. She told Galadriel that one of Men would come, and that the Girdle of Melian should not restrain him, for doom greater than her power would send him. The Dwarves of Nogrod came to Doriath for the Nauglamír, the Necklace of the Dwarves, in whose countless jewels the light of the Silmaril was caught; they murdered Thingol in his own treasury at Menegroth, and in the days that followed her power was withdrawn from the forests of Neldoreth and Region, Esgalduin the enchanted river spoke with a different voice, and Doriath lay open to its enemies. She spoke to none save Mablung, bidding him take heed to the Silmaril and send word speedily to Beren and Lúthien; then she vanished out of Middle-earth and passed to the land of the Valar beyond the western sea, to muse upon her sorrows in the gardens of Lórien, whence she came, and this tale speaks of her no more."],
 
 
