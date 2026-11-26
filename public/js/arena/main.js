@@ -22,7 +22,10 @@ import { updateCenter } from "./tape.js";
 /* ── Tools ── */
 $("fight-btn").addEventListener("click", resolveMatchup);
 $("new-btn").addEventListener("click", reset);
-$("copy-btn").addEventListener("click", () => {
+const copyBtn = $("copy-btn");
+copyBtn.setAttribute("aria-keyshortcuts", "c");
+copyBtn.title = "Press C to copy the duel link";
+copyBtn.addEventListener("click", () => {
   if (!state.a || !state.b) return;
   copyPermalink($("copy-btn"));
 });
