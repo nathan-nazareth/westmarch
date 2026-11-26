@@ -58,6 +58,18 @@ const randomBtn = $("random-btn");
 randomBtn.setAttribute("aria-keyshortcuts", "r");
 randomBtn.title = "Press R to roll a random matchup";
 randomBtn.addEventListener("click", randomMatchup);
+// After a verdict, "n" starts the next duel without hunting for the button.
+const newBtn = $("new-btn");
+newBtn.setAttribute("aria-keyshortcuts", "n");
+newBtn.title = "Press N to start a new duel";
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "n" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if ($("verdict").hidden) return;
+  e.preventDefault();
+  newBtn.click();
+});
 
 function reset() {
   clearResult();
