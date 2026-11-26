@@ -52,7 +52,13 @@ export function createRouter(platform: Platform) {
   // The queue is flushed before anything reads the table, so the history
   // panel and the duel counter see exactly what they saw before.
   const FIGHT_BATCH = FIGHT_SLACK;
+  // A history read can flush a different number of rows each time. Caching
+  // one prepared statement per size would eventually retain every possible
+  // batch (and all of its placeholder-heavy SQL). Bound the total cached
+  // row slots instead, while leaving enough room for the full hot batch.
+  const MAX_CACHED_BATCH_ROWS = FIGHT_BATCH * 2;
   const batchStatements = new Map<number, ReturnType<Db["prepare"]>>();
+  let cachedBatchRows = 0;
   const batchStatement = (rows: number) => {
     let statement = batchStatements.get(rows);
     if (!statement) {
@@ -61,6 +67,13 @@ export function createRouter(platform: Platform) {
         `INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES ${placeholders}`,
       );
       batchStatements.set(rows, statement);
+      cachedBatchRows += rows;
+      while (cachedBatchRows > MAX_CACHED_BATCH_ROWS) {
+        const oldest = batchStatements.keys().next();
+        if (oldest.done) break;
+        batchStatements.delete(oldest.value);
+        cachedBatchRows -= oldest.value;
+      }
     }
     return statement;
   };
