@@ -76,7 +76,7 @@ const summary = db
             SUM(CASE WHEN locked_at IS NOT NULL THEN 1 ELSE 0 END) AS locked
        FROM cron_jobs`,
   )
-  .get();
+  .get() as { total: number; enabled: number; locked: number };
 const held = locked.length - stale.length;
 console.log(
   `watchdog: ${summary.enabled}/${summary.total} enabled, ${summary.locked} locked, ${paused.length} re-enabled, ${stale.length} locks cleared, ${held} still running`,
