@@ -95,6 +95,11 @@ textarea {
   min-width: 0;
 }
 
+/* A fieldset may shrink inside a grid without forcing its controls wider than the page. */
+fieldset {
+  min-width: 0;
+}
+
 textarea {
   min-height: calc(var(--control-height) * 2);
   resize: vertical;

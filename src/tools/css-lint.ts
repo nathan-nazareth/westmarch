@@ -212,7 +212,7 @@ function main() {
   // Read all CSS files
   const cssFiles = scanDirectory(PUBLIC_DIR, [".css"]);
   const allDefinedClasses = new Set<string>();
-  const spacingViolations: Array<{ file: string; line: number; property: string; value: string; suggestion: string }> = [];
+  const spacingViolations: Array<{ file: string; line: number; property: string; value: string; suggestion?: string }> = [];
 
   for (const { file, content } of cssFiles) {
     const defined = extractDefinedClasses(content, file);

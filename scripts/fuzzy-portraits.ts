@@ -4,9 +4,13 @@ import { readdirSync } from "node:fs";
 import { portraitKeys, matchPortraitFile } from "../src/portrait.js";
 
 const db = new DatabaseSync("db/duels.db", { readOnly: true });
-const chars = db.prepare("SELECT slug, name, aliases_norm FROM characters").all();
+const chars = db.prepare("SELECT slug, name, aliases_norm FROM characters").all() as {
+  slug: string;
+  name: string;
+  aliases_norm: string;
+}[];
 db.close();
-const files = readdirSync("images").filter((f) => /\.(png|jpe?g|webp|gif|svg)$/i.test(f));
+const files = readdirSync("images").filter((f: string) => /\.(png|jpe?g|webp|gif|svg)$/i.test(f));
 
 const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
 const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
