@@ -79,7 +79,7 @@ export function createRouter(platform: Platform) {
   };
   // Keep bind parameters flat so a flush can spread them directly into the
   // prepared INSERT without allocating a second flattened array.
-  const fightQueue: number[] = [];
+  let fightQueue: number[] = [];
   // Serve pending bouts from memory so history reads do not force a tiny
   // SQLite transaction; the database flush can wait for a full batch.
   const pendingFights: { winner: string; loser: string; fought_at: string }[] = [];
@@ -87,7 +87,8 @@ export function createRouter(platform: Platform) {
    *  transaction - use flushFights() unless a transaction is already open. */
   const flushFightsInTx = () => {
     if (!fightQueue.length) return;
-    const params = fightQueue.splice(0, fightQueue.length);
+    const params = fightQueue;
+    fightQueue = [];
     const chunkParams = FIGHT_CHUNK_ROWS * 4;
     for (let i = 0; i < params.length; i += chunkParams) {
       const end = Math.min(i + chunkParams, params.length);
