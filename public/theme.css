@@ -323,10 +323,12 @@ summary {
   cursor: pointer;
 }
 
-/* Keep lower-level heading lines balanced without changing their type scale or rhythm. */
+/* Keep lower-level headings balanced, wrap safely, and clear any sticky page chrome. */
 h5,
 h6 {
   text-wrap: balance;
+  overflow-wrap: break-word;
+  scroll-margin-top: var(--space-6);
 }
 /* Native buttons inherit the surrounding ink so controls never introduce a mismatched color. */
 button {
