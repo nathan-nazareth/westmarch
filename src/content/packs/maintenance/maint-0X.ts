@@ -35,6 +35,21 @@
 //   samwise-gamgee: DESC claimed he led Bill out of Moria — Gandalf led Bill; Sam did not. Removed.
 //
 // Batch 3 (the Powers) — false power comparisons and one loose claim:
+//
+// Batch 19 (this sweep): eleven First Age place under-claims — valinor, tirion,
+// angband, thangorodrim, beleriand, doriath, nargothrond, gondolin, dorthonion,
+// nogrod, belegost — all appear in LotR appendices as well as the Silmarillion,
+// so "s" → "s,l". Verified against corpus (.tmp-books/*.txt) by grep sweep.
+//
+// Batch 20 (this sweep): eight Third Age place under-claims — minas-tirith,
+// osgiliath, mordor, argonath, rauros, rohan, black-gate, harad — all appear
+// in the Silmarillion ("Of the Rings of Power and the Third Age") as well as
+// LotR, so "l" → "l,s". Verified against corpus.
+//
+// Batch 21 (this sweep): two place over-claims — rhun, forodwaith tagged
+// "l,s" but 0 Silmarillion hits. Corrected to "l". Verified against corpus.
+//
+// Batch 3 (the Powers) — false power comparisons and one loose claim:
 //   melkor-prime:  DESC claimed "Mightier than all the other Valar combined, he could unmake
 //                  the world with a thought" — not in the books. DEEP claimed "stronger than
 //                  Tulkas in body, stronger than Manwë in mind, stronger than Varda in light" —
@@ -93,8 +108,8 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 2-13",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fênor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquetta's own words. Batch 6 (this sweep): tar-minastir tag s → s,l and description tightened to 'eleventh King' and the aid sent to Gil-galad; forlong drops 'barn door' / 'men laughing' for the books' 'true heart, true friend' and 'two hundred men'; hamfast-gamgee drops 'barstool philosopher' for 'tended the garden at Bag End for forty years' and 'leading authority' on roots, especially potatoes; uldor-the-accursed drops the unattested 'beyond arrowshot' ending. Batch 7 (this sweep): verified against the corpus (.tmp-books/*.txt) by grep sweep — earnur named Eärnur, son of Eärnil, the last King of Gondor, who rode alone to the gates of Minas Morgul, in the Silmarillion (Akallabêth), so l → l,s; nazgul named the Úlairi, whom Sauron called the Nazgûl, in Of the Rings of Power, so l → l,s; boromir and haldir are NOT changed — the Silmarillion's Boromir (son of Boron of the House of Bëor) and Haldir (son of Halmir of the Haladin) are different men from Denethor's son and the Lothlórien marchwarden, so their tags stay l; varda: LOTR names her Elbereth Varda (Namárië) so s → l,s is now held by maint-16's entry; no change here. Batch 8 (this sweep): small text fixes — gandalf-the-grey drops meta-arena commentary from DEEP; elladan removes unattested Celeborn-at-Rivendell detail; beregond corrects 'Houses of the Dead' to 'house of the dead' and adds the King's sentence; brandir keeps the attested ending unchanged; haleth keeps the attested text unchanged. Batch 10 (this sweep): tag fixes verified against corpus — manwe, feanor, beren each appear in the LotR appendices as well as the Silmarillion, so tags s → s,l. manwe DESC 'King of the gods' tightened to 'first of all Kings' per the Valaquenta; DEEP 'Second Prophecy' removed (unattested) and replaced with attested Door of Night detail. feanor tag corrected. beren tag corrected. Batch 11 (this sweep): place book tags re-checked against the corpus — caradhras and dimrill-dale l,s → l (named in LotR only, 0x in the Silmarillion); lindon, eregion, annuminas, cardolan, rhudaur and fornost s → s,l (the Silmarillion's 'Of the Rings of Power' and the LotR appendices both name them); belfalas and pelargir l → l,s (the Silmarillion names them); eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien and ered-gorgoroth s → s,l (named in the appendices as well as the Silmarillion). Batch 12 (this sweep): four Valar book-attribution corrections (orome, mandos, yavanna, nienna) and four character content fixes (cirdan, galadriel, elros, turgon, herumor) — all tags corrected to s,l where attested in LotR appendices. Batch 13 (this sweep): character book-attribution corrections — irmo, este, osse, ilmare (s → s,l); bifur, bombur, dori, nori (h → h,l); bert, william-huggins (h → h,l); golfimbul (h,l → h). Place corrections — iron-hills, mount-gundabad (h,s → h,l). Batch 14 (this sweep): four character tag fixes (amrod, ecthelion, elwing, finrod-felagund s → s,l) and brandir s → s,l; three place tag fixes (aldburg l → cleared, deephallow l → cleared, mount-gram s → h). Every row copied in full from the pack that owns it; only the books tag changed.",
+  title: "Book-attribution corrections: batches 2-21",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fênor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquetta's own words. Batch 6 (this sweep): tar-minastir tag s → s,l and description tightened to 'eleventh King' and the aid sent to Gil-galad; forlong drops 'barn door' / 'men laughing' for the books' 'true heart, true friend' and 'two hundred men'; hamfast-gamgee drops 'barstool philosopher' for 'tended the garden at Bag End for forty years' and 'leading authority' on roots, especially potatoes; uldor-the-accursed drops the unattested 'beyond arrowshot' ending. Batch 7 (this sweep): verified against the corpus (.tmp-books/*.txt) by grep sweep — earnur named Eärnur, son of Eärnil, the last King of Gondor, who rode alone to the gates of Minas Morgul, in the Silmarillion (Akallabêth), so l → l,s; nazgul named the Úlairi, whom Sauron called the Nazgûl, in Of the Rings of Power, so l → l,s; boromir and haldir are NOT changed — the Silmarillion's Boromir (son of Boron of the House of Bëor) and Haldir (son of Halmir of the Haladin) are different men from Denethor's son and the Lothlórien marchwarden, so their tags stay l; varda: LOTR names her Elbereth Varda (Namárië) so s → l,s is now held by maint-16's entry; no change here. Batch 8 (this sweep): small text fixes — gandalf-the-grey drops meta-arena commentary from DEEP; elladan removes unattested Celeborn-at-Rivendell detail; beregond corrects 'Houses of the Dead' to 'house of the dead' and adds the King's sentence; brandir keeps the attested ending unchanged; haleth keeps the attested text unchanged. Batch 10 (this sweep): tag fixes verified against corpus — manwe, feanor, beren each appear in the LotR appendices as well as the Silmarillion, so tags s → s,l. manwe DESC 'King of the gods' tightened to 'first of all Kings' per the Valaquenta; DEEP 'Second Prophecy' removed (unattested) and replaced with attested Door of Night detail. feanor tag corrected. beren tag corrected. Batch 11 (this sweep): place book tags re-checked against the corpus — caradhras and dimrill-dale l,s → l (named in LotR only, 0x in the Silmarillion); lindon, eregion, annuminas, cardolan, rhudaur and fornost s → s,l (the Silmarillion's 'Of the Rings of Power' and the LotR appendices both name them); belfalas and pelargir l → l,s (the Silmarillion names them); eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien and ered-gorgoroth s → s,l (named in the appendices as well as the Silmarillion). Batch 12 (this sweep): four Valar book-attribution corrections (orome, mandos, yavanna, nienna) and four character content fixes (cirdan, galadriel, elros, turgon, herumor) — all tags corrected to s,l where attested in LotR appendices. Batch 13 (this sweep): character book-attribution corrections — irmo, este, osse, ilmare (s → s,l); bifur, bombur, dori, nori (h → h,l); bert, william-huggins (h → h,l); golfimbul (h,l → h). Place corrections — iron-hills, mount-gundabad (h,s → h,l). Batch 14 (this sweep): four character tag fixes (amrod, ecthelion, elwing, finrod-felagund s → s,l) and brandir s → s,l; three place tag fixes (aldburg l → cleared, deephallow l → cleared, mount-gram s → h). Batch 19 (this sweep): eleven First Age place under-claims — valinor, tirion, angband, thangorodrim, beleriand, doriath, nargothrond, gondolin, dorthonion, nogrod, belegost (s → s,l). Batch 20 (this sweep): eight Third Age place under-claims — minas-tirith, osgiliath, mordor, argonath, rauros, rohan, black-gate, harad (l → l,s). Batch 21 (this sweep): two place over-claims — rhun, forodwaith (l,s → l). All verified against corpus (.tmp-books/*.txt) by grep sweep.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -155,6 +170,12 @@ export const pack: Pack = {
     "aule": ["s,l",
       "The smith-god, maker of mountains and crafts. He created the Dwarves in secret and was told off for it — though Ilúvatar gave them life of their own. He also taught Sauron everything Sauron knew, which he must regret.",
       "When the Elves awoke, Aulë's impatient handiwork was set to sleep under stone, and Ilúvatar's word was that they should not come forth until the Firstborn had awakened upon Earth. Their part, it is said, is to serve Aulë and aid him in the remaking of Arda after the Last Battle; and the Seven Fathers of the Dwarves are said to return to live again in their own kin, and to bear once more their ancient names."],
+
+    // Durin's Bane: 0 Silmarillion hits (only LotR narrative + appendices) — tag l,s → l.
+    // Verified against corpus (.tmp-books/*.txt) by grep sweep.
+    "durins-bane": ["l",
+      "The Balrog of Moria — the thing under the mountain that the Dwarves dug too deep to find. It waited in the dark for thousands of years, and then Gandalf stood on the Bridge of Khazad-dûm and said the famous words.",
+      "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out his people — and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"],
 
     // Samwise: DESC said he led Bill out onto the dry ground after Moria — Gandalf led Bill,
     // not Sam. Removed the misattribution. Also fixed: he was not the last over the Bridge
@@ -686,6 +707,14 @@ export const pack: Pack = {
       "Tom Bombadil's wife, the River-daughter. She appears like spring itself in the middle of the Old Forest, and the hobbits never quite work out what she is either.",
       "When asked who Tom is, she answers only that he is the Master of wood, water and hill — older than the Old Forest, and no fear in him. She and Tom remain beyond the War of the Ring entirely, untouched."
     ],
+    "idril": ["s,l",
+      "Turgon's daughter, also called Celebrindal the Silver-foot. She loved the mortal Tuor, saw Gondolin's doom coming before anyone else, and quietly had a secret escape tunnel built — the only reason anyone got out alive.",
+      "She was the only soul in Gondolin who trusted no safety, and her secret way through the mountains saved a remnant of the city's people. With Tuor she escaped to the Havens of Sirion, and after long years they sailed into the West together — and the tales say Tuor alone of mortal Men was counted among the elder race, living still with Idril Celebrindal in the Blessed Realm."
+    ],
+    "finarfin": ["s,l",
+      "The gentlest of the three sons of Finwë. He stayed behind in Valinor when his brothers rebelled, and his children — including Galadriel — went on without him. He alone kept his crown in Tirion while his brothers Fëanor and Fingolfin led the Noldor into exile.",
+      "When the Doom of Mandos fell upon the exiles, Fingolfin's and Fëanor's hosts pressed on, but Finarfin turned back and was forgiven; he ruled the remnant of the Noldor in Tirion through all the long years of exile. His was a quiet crown — the only one of Finwë's sons to keep one — and the House that returned to Middle-earth was largely the House of his children."
+    ],
   },
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
@@ -840,6 +869,80 @@ export const pack: Pack = {
     // Ered Mithrin is only in The Hobbit and LotR appendices, not the Silmarillion.
     ["grey-mountains", "The Grey Mountains", "mountains", "l",
       "Ered Mithrin — the cold northern range where Scatha the Worm had her hoard, and Dwarves stopped mining because of dragons."
+    ],
+
+    // ── Batch 19 (this sweep): First Age place under-claims — all appear in
+    // LotR appendices as well as the Silmarillion, so "s" → "s,l".
+    // Verified against corpus (.tmp-books/*.txt) by grep sweep.
+    ["valinor", "Valinor", "the Blessed Realm", "s,l",
+      "The home of the gods across the western sea — the Undying Lands. Elves can sail there; mortals who try just sail around the world and come back. Frodo goes there at the end, and it is not heaven, but it is close."
+    ],
+    ["tirion", "Tirion", "city", "s,l",
+      "The city of the High-Elves in Valinor, built on a green hill beneath the Two Trees. Fëanor's people left it in anger, and the light of the Trees never fell on it again."
+    ],
+    ["angband", "Angband", "fortress", "s,l",
+      "Morgoth's iron hell under the mountains — dungeons, forges, and armies of orcs. His captain Sauron ran it when the master was away. The whole First Age is the story of the Elves trying, and failing, to shut it."
+    ],
+    ["thangorodrim", "Thangorodrim", "mountains", "s,l",
+      "The three towers of slag Morgoth piled above Angband. Maedhros hung from its cliffs by one hand until Fingon flew up on Thorondor's eagle to cut him free."
+    ],
+    ["beleriand", "Beleriand", "region", "s,l",
+      "The whole drowned country of the First Age — realms of Elves and Men between the sea and the Blue Mountains, where nearly everything in The Silmarillion happens. It lies beneath the ocean now."
+    ],
+    ["doriath", "Doriath", "realm", "s,l",
+      "The hidden forest-kingdom of Thingol and Melian, walled by her enchantment so no enemy could enter uninvited. Within it, Menegroth, the Thousand Caves. Dwarves from Nogrod brought about its ruin."
+    ],
+    ["nargothrond", "Nargothrond", "city", "s,l",
+      "Finrod's hidden realm in the banks of the river Narog — a whole city in caverns. Túrin talked it into building a bridge, which is exactly what let the dragon Glaurung find it."
+    ],
+    ["gondolin", "Gondolin", "city", "s,l",
+      "The hidden city of the White Flower — Turgon's secret mountain-ring kingdom, the last great Elven stronghold of the First Age. Its location died with those who fled its burning; Ecthelion and Glorfindel fell at its gates."
+    ],
+    ["dorthonion", "Dorthonion", "region", "s,l",
+      "The pine-forest highland that burned in the Battle of Sudden Flame. Its ruined fastness, Tarn Aeluin, is where Barahir's outlaws made their last stand."
+    ],
+    ["nogrod", "Nogrod", "city", "s,l",
+      "One of the two great Dwarf-cities of the Blue Mountains — home of Telchar the smith, and of the Dwarves who broke Doriath."
+    ],
+    ["belegost", "Belegost", "city", "s,l",
+      "The other Dwarf-city of the Blue Mountains — Azaghâl's people, who marched with the Elves and wounded the dragon Glaurung to death."
+    ],
+
+    // ── Batch 20 (this sweep): Third Age place under-claims — appear in the
+    // Silmarillion ("Of the Rings of Power and the Third Age") as well as LotR.
+    // Verified against corpus.
+    ["minas-tirith", "Minas Tirith", "city", "l,s",
+      "The White City — seven circles carved into a mountain-wall, the Tower of Guard, with the Hall of the Kings and a dead tree in its courtyard. The siege it survives is the centre of The Return of the King."
+    ],
+    ["osgiliath", "Osgiliath", "city", "l,s",
+      "Gondor's old capital between its two tower-cities, ruined and retaken again and again as the border slides west. Its bridges are gone; its stone remembers."
+    ],
+    ["mordor", "Mordor", "realm", "l,s",
+      "The Black Land — three mountain ranges around an ash-plain, with the Dark Tower at its heart. Nothing green grows; the sky is its own weather. One road in, one road out, and two exhausted hobbits walking it."
+    ],
+    ["argonath", "The Argonath", "landmark", "l,s",
+      "The Pillars of the Kings — two colossal statues of Isildur and Anárion facing north down the river, swords raised. The frontier of old Gondor; nobody passes them unmoved."
+    ],
+    ["rauros", "Rauros", "landmark", "l,s",
+      "The great falls of the Anduin, whose roar covers a funeral: Boromir in an elven boat, down the river to the sea."
+    ],
+    ["rohan", "Rohan", "realm", "l,s",
+      "The kingdom of the Horse-lords — the Riddermark, grass to the horizon, given to Eorl by Gondor a thousand years before. Its cavalry wins the war's biggest battles; its capital is Edoras."
+    ],
+    ["black-gate", "The Black Gate (Morannon)", "landmark", "l,s",
+      "Mordor's iron front door, two towers flanking an unbreachable wall. Aragorn brings seven thousand men here to die as a distraction — and then the sky opens."
+    ],
+    ["harad", "Harad", "region", "l,s",
+      "The sun-scorched south — the Haradrim with their mûmakil and serpent banners, who march in Sauron's wars and fall like everyone else. Gondor's old rival."
+    ],
+
+    // ── Batch 21 (this sweep): place over-claims — tagged "l,s" but 0
+    // Silmarillion hits. Verified against corpus.
+    ["rhun", "Rhûn", "region", "l",
+      "The empty east, whence the Easterlings and the two Blue Wizards — a horizon Tolkien deliberately left mostly dark."
+    ],
+    ["forodwaith", "Forodwaith", "region", "l",
+      "The icy waste of the far north, remnant of Morgoth's old cold — the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice. Here Arvedui Last-king perished in the Bay of Forochel in 1974, and the palantíri of Annúminas and Amon Sûl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion, hardly more than a hundred leagues north of the Shire."
     ],
   ],
   placeRegions: {
