@@ -115,6 +115,21 @@ function staticAsset(path: string): StaticAsset | null {
   return asset;
 }
 
+/** Serve a cached public asset, including a cheap 304 for repeat requests. */
+function staticResponse(req: Request, path: string): Response | null {
+  const asset = staticAsset(path);
+  if (!asset) return null;
+
+  const headers = {
+    "cache-control": STATIC_ASSET_CACHE,
+    etag: asset.etag,
+  };
+  if (req.headers.get("if-none-match") === asset.etag) {
+    return new Response(null, { status: 304, headers });
+  }
+  return new Response(asset.file, { headers });
+}
+
 /** Translate a platform-neutral ApiResult into a Bun Response. */
 function toResponse(result: ApiResult, acceptEncoding?: string | null): Response {
   const headers = result.headers ?? {};
@@ -163,36 +178,28 @@ Bun.serve({
         return secure(response);
       }
 
-      // Guide SPA — every /guide path serves the same shell
+      // SPA shells use the same cached handle and validator as other public
+      // assets, avoiding a full HTML transfer on repeat navigation.
       if (path === "/guide" || path.startsWith("/guide/")) {
-        const shell = staticAsset("guide.html");
-        if (shell) return secure(new Response(shell.file));
+        const shell = staticResponse(req, "guide.html");
+        if (shell) return secure(shell);
       }
       // The Red Book is the front door; the arena lives one door down.
       if (path === "/") {
-        const shell = staticAsset("guide.html");
-        if (shell) return secure(new Response(shell.file));
+        const shell = staticResponse(req, "guide.html");
+        if (shell) return secure(shell);
       }
       if (path === "/arena" || path === "/arena/") {
-        const shell = staticAsset("arena.html");
-        if (shell) return secure(new Response(shell.file));
+        const shell = staticResponse(req, "arena.html");
+        if (shell) return secure(shell);
       }
       if (path === "/nightshift" || path === "/nightshift/") {
-        const shell = staticAsset("nightshift.html");
-        if (shell) return secure(new Response(shell.file));
+        const shell = staticResponse(req, "nightshift.html");
+        if (shell) return secure(shell);
       }
 
-      const asset = staticAsset(path);
-      if (asset) {
-        const headers = {
-          "cache-control": STATIC_ASSET_CACHE,
-          etag: asset.etag,
-        };
-        if (req.headers.get("if-none-match") === asset.etag) {
-          return secure(new Response(null, { status: 304, headers }));
-        }
-        return secure(new Response(asset.file, { headers }));
-      }
+      const asset = staticResponse(req, path);
+      if (asset) return secure(asset);
 
       return new Response("Not found", { status: 404 });
     } catch (err) {
