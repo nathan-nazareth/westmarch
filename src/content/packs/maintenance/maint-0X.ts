@@ -448,12 +448,31 @@ export const pack: Pack = {
       "The brothers were given the choice of kindreds after the War of Wrath; Elros took Men's fate and a long life, ruling as Tar-Minyatur for four hundred and ten years. The Eldar enriched them with knowledge; above all arts they nourished shipbuilding and sea-craft, and the lords of Númenor learned the Elven tongue. He died at last willingly, setting the pattern the Faithful kept and the Kings' Men forgot."
     ],
 
-    // tom (h,l): fix literal "[[bert]]" and "[[william-huggins]]" markup in guide_desc
-    // (should be plain names).
-    "tom": ["h,l",
-      "The second of the three stone-trolls (with Bert and William Huggins) who caught Thorin's company in the Trollshaws. Tom recommended a 'slow oven' for the dwarves; Gandalf kept the three arguing until dawn turned them all to stone.",
-      "For seventy-seven years they stood on the East Road, birds nesting behind their ears, until the Fellowship found them unchanged — Strider broke a stick on Tom's stooping shoulder to prove they were stone. Sam's troll-song names Tom 'with his big boots on' who kicked a troll's stone seat and lamed his own foot. Bilbo found the trolls' cave behind the statues: swords of Gondolin, a hood, good boots, and the purse that squealed 'old thief!' No power of the Ring reached them; they wait still, the same three, where the road climbs toward Rivendell."
-    ],
+    // ── Batch 12 (this sweep): four Valar book-attribution corrections ──
+    // orome: appears in Silmarillion and LotR appendices (Akallabêth: 'hill of Oromët
+    // nigh to Andúnië') — tag s → s,l.
+    "orome": ["s,l",
+      "Lord of the forests and the great hunter of the Valar: Tauron in Sindarin, Aldaron in Quenya, for he loves all trees. Nahar is his horse, white in the sun and shining silver at night, and the Valaróma his great horn, whose sound is like the sheer lightning cleaving the clouds. He found the Elves by the waters of Cuiviénen, 'as it were by chance', gave them the name of Eldar, and led their host west on Nahar shod with gold. Vána the Ever-young is his wife.",
+      "In the Darkening of Valinor his pursuit failed: he rode after Melkor, and 'the fire that was stricken from the hooves of Nahar was the first light that returned to Valinor', but the Valaróma faltered before the Cloud of Ungoliant and Melkor got away to Angband (Ch. 8, 'Of the Darkening of Valinor'). In the First Age he still rode over Beleriand 'passing like a wind over the mountains' (Ch. 10, 'Of the Sindar'); all who beheld Fingolfin's onset fled in amaze, 'thinking that Oromë himself was come' (Ch. 18, 'Of the Ruin of Beleriand and the Fall of Fingolfin'), and in the baying of Huan against Carcharoth was heard 'the voice of the horns of Oromë and the wrath of the Valar' (Ch. 19, 'Of Beren and Lúthien'). Even in Númenor his name stands in the 'hill of Oromët nigh to Andúnië' (Akallabêth). The books give him no death and no ending: at the last the Valar 'still dwell and watch the unfolding of the story of the world'."],
+
+    // mandos: appears in Silmarillion and LotR appendices (named as Doomsman of the
+    // Valar) — tag s → s,l.
+    "mandos": ["s,l",
+      "The doomsman of the gods — the judge who speaks fate and cannot take it back. If a prophecy in this world sounds unbending, it almost certainly came from him.",
+      "The Doom of the North — his sentence on the rebelling Noldor — shaped the entire First Age. He also foretold that the oath of Fëanor's sons would destroy them, that Morgoth would return, and that Turambar would deliver the final stroke; all of which came or comes true."],
+
+    // yavanna: appears in Silmarillion and LotR appendices (Ents, Two Trees) — tag
+    // s → s,l.
+    "yavanna": ["s,l",
+      "The goddess of all growing things. She planted the Two Trees of Valinor, and when she worried about her forests, the Ents were made as their shepherds.",
+      "Her Trees died at Morgoth and Ungoliant's hands, and only their last flower and fruit became the Moon and Sun. Yavanna sang them back to life once — but they withered again when Fëanor refused to give up the Silmarils that held their light; only at the world's mending will they bloom for good."],
+
+    // nienna: appears in Silmarillion and LotR appendices (Gandalf learned pity from
+    // her) — tag s → s,l.
+    "nienna": ["s,l",
+      "The goddess of grief and pity. She taught mercy, and she taught Gandalf — which is why he keeps giving second chances that seem unwise until they save the world.",
+      "She weeps for the marring of Arda itself, and those who hearken to her learn pity in grief — chief among them Olórin, the Maia who would become Gandalf, who said he learned more from her than from any other."],
+
   },
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
@@ -533,9 +552,26 @@ export const pack: Pack = {
     // s05 — Pelargir: the Silmarillion names it ("their haven was Pelargir
     // above the mouths of Anduin the Great") — l,s.
     ["pelargir", "Pelargir", "city", "l,s", "The great southern port of Gondor on the Anduin, ancient haven of the Faithful, where Aragorn captured the Corsair fleet."],
+
+    // ── Batch 12 (this sweep): place book-tag corrections verified against corpus ──
+    // narog: current tag "l" but 30 Silmarillion hits, 0 LOTR hits. Narog is the
+    // river of Nargothrond in Beleriand (First Age), only in the Silmarillion.
+    // Also fixes the factually wrong description (it is NOT a Misty Mountains river).
+    ["narog", "Narog", "river", "s",
+      "The river of Nargothrond in Beleriand, flowing from the Ivrin springs through the caves of the Noldor. Finrod Felagund built Nargothrond in its gorge. Glaurung sacked it and defiled its waters; the river ran red with the blood of the Elves. In the Narn i Chîn Húrin it is the river Túrin crossed at the Ford of Brithiach."
+    ],
+
+    // nulukkizdin: session-11 had "s" but merged tag became "h,l". Nulukkizdîn is
+    // the Dwarvish name for Belegost (Gabilgathol), a First Age Dwarf-city of the
+    // Blue Mountains, only in the Silmarillion. Not in The Hobbit or LotR.
+    ["nulukkizdin", "Nulukkizdîn (Belegost)", "city", "s",
+      "Belegost, in the Dwarves' own tongue Gabilgathol, Mickleburg, was the northern of the two Dwarf-cities of the Blue Mountains, delved beneath the shoulders of Mount Dolmed; Azaghâl was its lord, and his people made a great road that passed under the mountain and followed the River Ascar, crossing Gelion at Sarn Athrad, the Ford of Stones, where battle after befell. They trafficked into Beleriand, and with Melian's teaching devised for Thingol the halls of Menegroth, the Thousand Caves. In the war against Morgoth the Dwarves made a circle about Glaurung when he assailed them, and Azaghâl, Lord of Belegost, was struck down and crawled over; with his last stroke he drove a knife into the dragon's belly, and so wounded him that he fled the field. But the Dwarves of Nogrod, who had been set to finish the work of the Nauglamír, rose against Thingol in the sack of Menegroth, and Mablung of the Heavy Hand fell before the doors of the treasury. The halls stand empty; the rebel Dwarves' last stand and their sack of Menegroth are part of the elder days' tale."
+    ],
   ],
   placeRegions: {},
-  placeDeep: {},
+  placeDeep: {
+    "narog": "The river of Nargothrond in Beleriand, flowing from the Ivrin springs through the caves of the Noldor. Finrod Felagund built Nargothrond in its gorge. Glaurung sacked it and defiled its waters; the river ran red with the blood of the Elves. In the Narn i Chîn Húrin it is the river Túrin crossed at the Ford of Brithiach. It is a river of the First Age, of the Silmarillion — not a Misty Mountains crossing for hobbits."
+  },
   placeAliases: {},
   dictionary: [],
   articles: [],
