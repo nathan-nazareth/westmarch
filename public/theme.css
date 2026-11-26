@@ -287,6 +287,7 @@ h6 {
 /* Native buttons inherit the surrounding ink so controls never introduce a mismatched color. */
 button {
   color: inherit;
+  max-width: 100%;
 }
 
 /* Native disclosure controls receive the same direct-manipulation affordance as links and buttons. */
