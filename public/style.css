@@ -76,7 +76,7 @@ h1 {
     background-color var(--duration) var(--ease),
     box-shadow var(--duration) var(--ease);
 }
-.searchbox input:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+.searchbox input:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
 .searchbox input:focus {
   border-color: var(--gold);
   background: var(--panel-raised);
@@ -112,7 +112,7 @@ h1 {
 }
 .searchbox.has-text .search-clear { opacity: 1; pointer-events: auto; }
 .search-clear:hover { color: var(--gold-bright); border-color: var(--gold); background: rgba(201,162,39,.15); }
-.search-clear:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 1px; }
+.search-clear:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: 1px; }
 .search-clear[hidden] { display: none; }
 
 .dropdown {
@@ -135,7 +135,7 @@ h1 {
 }
 .dropdown .opt .who { font-size: 1rem; }
 .dropdown .opt .what { font-size: .75rem; color: var(--quiet); white-space: nowrap; }
-.dropdown .opt:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.dropdown .opt:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: -2px; }
 
 .empty-hint {
   margin-top: 110px; text-align: center; color: #4d4436;
