@@ -259,7 +259,7 @@ export const pack: Pack = {
     // arena. Kept the attested narrative: the Bridge, the fall from Celebdil, death,
     // return as Gandalf the White. Círdan gave Narya to Mithrandir — attested in the
     // Appendices.
-    "gandalf-the-grey": ["h,l",
+    "gandalf-the-grey": ["h,l,s",
       "The wizard in his grey robes — Olórin sent west in a grey robe, his power deliberately bounded by the Valar. He carried Glamdring and Narya, wandered the West for two thousand years, and led the Fellowship to Moria.",
       "At the Bridge of Khazad-dûm he broke the Balrog in its ruin — on the peak of Celebdil he threw it down in its ruin, and died of the winning. He returned as Gandalf the White, greater than before. At the Grey Havens Círdan surrendered his ring to Mithrandir — the Ring of Fire, Narya — 'for your labours will be heavy; but it will support you in the weariness that you have taken upon yourself.'"],
 
