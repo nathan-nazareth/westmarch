@@ -9,7 +9,11 @@ const IMG_RE = /\.(png|jpe?g|webp|gif|svg)$/i;
 const files = readdirSync("images").filter(f => IMG_RE.test(f)).sort();
 
 const db = new Database("db/duels.db", { readonly: true });
-const dbChars = db.prepare("SELECT slug, name, aliases_norm FROM characters").all() as any[];
+const dbChars = db.prepare("SELECT slug, name, aliases_norm FROM characters").all() as {
+  slug: string;
+  name: string;
+  aliases_norm: string;
+}[];
 db.close();
 
 const src = ROSTER.map((row) => {
@@ -32,8 +36,8 @@ console.log("\n── alias drift (source aliases vs db aliases_norm) ──");
 for (const c of dbChars) {
   const s = srcBySlug.get(c.slug);
   if (!s) continue;
-  const a = new Set(c.aliases_norm.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean));
-  const b = new Set(s.aliasStr.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean));
+  const a = new Set(c.aliases_norm.split(",").map((x: string) => x.trim().toLowerCase()).filter(Boolean));
+  const b = new Set(s.aliasStr.split(",").map((x: string) => x.trim().toLowerCase()).filter(Boolean));
   const missing = [...b].filter(x=>!a.has(x));
   const extra = [...a].filter(x=>!b.has(x));
   if (missing.length || extra.length) {
