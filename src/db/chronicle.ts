@@ -22,6 +22,25 @@ export interface ChronicleDb {
   };
 }
 
+type ChronicleStatement = ReturnType<ChronicleDb["prepare"]>;
+
+// Reuse statements across requests so frequent counter reads and periodic
+// trims do not pay SQLite's SQL preparation cost every time.
+const statementCache = new WeakMap<ChronicleDb, Map<string, ChronicleStatement>>();
+function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
+  let cache = statementCache.get(db);
+  if (!cache) {
+    cache = new Map();
+    statementCache.set(db, cache);
+  }
+  let statement = cache.get(sql);
+  if (!statement) {
+    statement = db.prepare(sql);
+    cache.set(sql, statement);
+  }
+  return statement;
+}
+
 /** Rows of fight history the database keeps. */
 export const FIGHT_CAP = 4096;
 
@@ -31,7 +50,7 @@ export const FIGHT_SLACK = 4096;
 
 /** Total duels ever judged — the highest id ever handed out. */
 export function fightTotal(db: ChronicleDb): number {
-  const row = db.prepare("SELECT MAX(id) AS n FROM fights").get() as { n: number | null } | undefined;
+  const row = chronicleStatement(db, "SELECT MAX(id) AS n FROM fights").get() as { n: number | null } | undefined;
   return row?.n ?? 0;
 }
 
@@ -39,7 +58,7 @@ export function fightTotal(db: ChronicleDb): number {
 export function trimFights(db: ChronicleDb): number {
   // Compute the cutoff in the DELETE itself: one SQLite statement instead of
   // a separate MAX(id) query followed by a write, with no gap between reads.
-  const res = db.prepare(`DELETE FROM fights
-                          WHERE id <= (SELECT MAX(id) - ? FROM fights)`).run(FIGHT_CAP);
+  const res = chronicleStatement(db, `DELETE FROM fights
+                                       WHERE id <= (SELECT MAX(id) - ? FROM fights)`).run(FIGHT_CAP);
   return res?.changes ?? 0;
 }
