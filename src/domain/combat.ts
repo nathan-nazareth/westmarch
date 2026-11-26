@@ -113,6 +113,36 @@ export interface FightResult {
   why: string;
 }
 
+/**
+ * A fighter's stats are immutable roster data. Cache the derived combat
+ * profile on the fighter object so each fighter is scored once across all
+ * of its different opponents, rather than once for every pair.
+ * WeakMap keys avoid retaining fighters after the roster releases them.
+ */
+interface CombatProfile {
+  raw: number;
+  effective: number;
+  effect: number;
+  power: number;
+}
+
+const COMBAT_PROFILE_CACHE = new WeakMap<Stats, CombatProfile>();
+
+function combatProfile(s: Stats): CombatProfile {
+  let profile = COMBAT_PROFILE_CACHE.get(s);
+  if (!profile) {
+    const raw = rawScore(s);
+    const effect = ageEffect(s.age, s.maxAge, s.vigor);
+    profile = {
+      raw,
+      effective: raw * effect,
+      effect,
+      power: Math.round(raw * effect * 10) / 10,
+    };
+    COMBAT_PROFILE_CACHE.set(s, profile);
+  }
+  return profile;
+}
 const STAT_LABELS = {
   weapon: "weapon skill",
   strength: "strength",
@@ -254,14 +284,16 @@ export function explainFight(
  * fighters) breaks deterministically: raw score, then strength, then name. */
 export function resolveFight(a: Stats & { slug: string; name: string },
                              b: Stats & { slug: string; name: string }): FightResult {
-  const aRaw = rawScore(a);
-  const bRaw = rawScore(b);
-  const aEffect = ageEffect(a.age, a.maxAge, a.vigor);
-  const bEffect = ageEffect(b.age, b.maxAge, b.vigor);
-  const ta = aRaw * aEffect;
-  const tb = bRaw * bEffect;
-  const pa = Math.round(ta * 10) / 10;
-  const pb = Math.round(tb * 10) / 10;
+  const aProfile = combatProfile(a);
+  const bProfile = combatProfile(b);
+  const aRaw = aProfile.raw;
+  const bRaw = bProfile.raw;
+  const aEffect = aProfile.effect;
+  const bEffect = bProfile.effect;
+  const ta = aProfile.effective;
+  const tb = bProfile.effective;
+  const pa = aProfile.power;
+  const pb = bProfile.power;
   const sideA: FightSide = { slug: a.slug, name: a.name, power: pa, effect: Math.round(aEffect * 100) / 100 };
   const sideB: FightSide = { slug: b.slug, name: b.name, power: pb, effect: Math.round(bEffect * 100) / 100 };
 
