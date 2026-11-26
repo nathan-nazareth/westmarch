@@ -85,6 +85,11 @@ export function showVerdict(result) {
   $("verdict").hidden = false;
   $("again-buttons").hidden = false;
 
+  // Keep keyboard and screen-reader users oriented after the duel resolves.
+  const verdictTitle = $("verdict-title");
+  verdictTitle.setAttribute("tabindex", "-1");
+  verdictTitle.focus({ preventScroll: true });
+
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
   wFill.setAttribute("width", "50");
