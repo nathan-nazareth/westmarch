@@ -227,6 +227,18 @@ p {
   text-wrap: pretty;
 }
 
+/* Small raised and lowered notes must not stretch the lines they sit in. */
+sup,
+sub {
+  font-size: .75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sup { top: -.5em; }
+sub { bottom: -.25em; }
+
 /* ── Tables of names and numbers ──
    The Red Book is full of them: bestiary tables, battle tallies, the
    roster's own figures. Digits in a column must line up, so figures are

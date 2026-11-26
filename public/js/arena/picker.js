@@ -341,6 +341,8 @@ export function wireSearchBoxes() {
       else if (e.key === "End" && list.length) { e.preventDefault(); setActive(side, list.length - 1); }
       else if (e.key === "Enter") {
         e.preventDefault();
+        // Cancel any pending debounced search so choosing a quick matchup does not reopen the results.
+        clearTimeout(searchTimer);
         let choice = list.length ? list[Math.max(activeIdx[side], 0)] : null;
         if (!choice) {
           // The 60 ms search debounce may not have populated the dropdown yet.
