@@ -28,9 +28,11 @@ export const pack: Pack = {
     // DEEP fixes (corpus-verified):
     // - "racked" and "shot through with orc-arrows, body carried on a pole as a banner" removed — the Silmarillion only says "Eregion was laid waste, and Celebrimbor slain"
     // - Three Rings distribution corrected: Gil-galad, Galadriel, Círdan (not Gandalf); Gandalf received Narya from Círdan later
+    // DESC fix (corpus-verified): "was deceived by Sauron in disguise, who used him to forge the rings"
+    // → Sauron as Annatar aided the Gwaith-i-Mírdain with the Seven and Nine; Celebrimbor forged the Three alone and perceived Sauron's designs.
     "celebrimbor": ["s,l",
-      "Last of Fëanor's line, the greatest smith of the Second Age. He made the Three Elven Rings — and was deceived by Sauron in disguise, who used him to forge the rings that started the whole war of the Second and Third Ages.",
-      "He saw through Annatar too late, hid the Three, and died for it. When Sauron took Eregion in SA 1697, Celebrimbor was slain; the Three he had saved went to Gil-galad, Galadriel, and Círdan. In the fullness of time Círdan gave Narya to Gandalf."],
+      "Last of Fëanor's line, the greatest smith of the Second Age. He made the Three Elven Rings alone; Sauron as Annatar aided the Gwaith-i-Mírdain in forging the Seven and Nine, but Celebrimbor perceived his designs when Sauron put on the One Ring.",
+      "He saw through Annatar in time, hid the Three, and died for it. When Sauron took Eregion in SA 1697, Celebrimbor was slain; the Three he had saved went to Gil-galad, Galadriel, and Círdan. In the fullness of time Círdan gave Narya to Gandalf."],
   },
   places: [],
   placeRegions: {},
