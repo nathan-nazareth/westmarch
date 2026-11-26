@@ -63,6 +63,12 @@ export const pack: Pack = {
       "Underharrow and Upbourn, and to the willow-thickets twelve leagues " +
       "east of Edoras where it meets the Entwash. The Riders of the Mark " +
       "camped there on the march to Gondor, and the river endures.",
+    "narog":
+      "The river of Nargothrond in Beleriand, flowing from the Ivrin " +
+      "springs through the caves of the Noldor. Finrod Felagund built " +
+      "Nargothrond in its gorge. Glaurung sacked it and defiled its waters; " +
+      "the river ran red with the blood of the Elves. In the Narn i Chîn " +
+      "Húrin it is the river Túrin crossed at the Ford of Brithiach.",
   },
 
   // ── Fix narog: correct description, books tag, and deep ──
