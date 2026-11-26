@@ -14,14 +14,43 @@
 import { Database } from "bun:sqlite";
 import { join } from "node:path";
 import { BOOK_OUTCOMES, bookOutcome } from "../src/content/book-outcomes.ts";
-import { CANON_DUELS, canonNote } from "../src/content/canon-duels.ts";
+import { BASE_CANON_DUELS, canonNote } from "../src/content/canon-duels.ts";
 import { ROSTER } from "../src/content/roster.ts";
 import { powerScore } from "../src/domain/combat.js";
+import type { Stats } from "../src/domain/combat.js";
+import { slugify } from "../src/domain/species.js";
 
 const DB = join("db", "duels.db");
 const db = new Database(DB, { readonly: true });
 
-const bySlug = new Map(ROSTER.map(r => [r.slug, r]));
+/**
+ * A roster row is a tuple:
+ *   [name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb, [maxAge, vigor]?]
+ * The arena scores a fighter from the five stats plus the age effect, so the
+ * tuple is unpacked into the Stats shape the combat model expects.
+ */
+type RosterRow = typeof ROSTER[number];
+
+function toStats(row: RosterRow): Stats {
+  const [, , , , str, ment, weapon, agi, exp, age, , vigorTuple] = row;
+  const [maxAge, vigor] = vigorTuple ?? [900, "Tough"];
+  return {
+    strength: str,
+    mental: ment,
+    weapon,
+    agility: agi,
+    experience: exp,
+    age,
+    maxAge,
+    vigor: vigor as Stats["vigor"],
+  };
+}
+
+// The roster slug is the slugified fighter name — the same rule the seed
+// uses when it writes the characters table.
+const bySlug = new Map<string, Stats>(
+  ROSTER.map((r) => [slugify(r[0]), toStats(r)] as const),
+);
 
 let errors = 0;
 
