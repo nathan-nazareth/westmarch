@@ -9,7 +9,7 @@ export const pack: Pack = {
   title: "Heirloom: Andúril, Flame of the West",
   scope: "One hour on Andúril — its making as Narsil, the sword of Elendil in the Last Alliance, its breaking when Elendil fell, its keeping by Isildur, and its reforging for Aragorn at the crowning of the King Elessar.",
   roster: [
-    ["Andúril", "", "Creature", "Arnor", 1, 1, 1, 1, 1, 1, "The sword reforged from Narsil, the blade of Elendil, chief heirloom of the house of Isildur."],
+    ["Anduril", "", "Creature", "Arnor", 1, 1, 1, 1, 1, 1, "The sword reforged from Narsil, the blade of Elendil, chief heirloom of the house of Isildur."],
   ],
   characters: {
     "anduril": ["h,l,s",

@@ -9,7 +9,7 @@ export const pack: Pack = {
   title: "Heirloom: the Sceptre of Annúminas",
   scope: "One hour on the Sceptre of Annúminas — its making as the silver rod of the Lords of Andúnië in Númenor, its bearing by the Kings of Arnor and later the Chieftains of the Dúnedain, and its surrender by Elrond to Aragorn at the crowning of the King Elessar.",
   roster: [
-    ["Sceptre of Annúminas", "", "Creature", "Arnor", 1, 1, 1, 1, 1, 1, "The ancient silver rod of the Lords of Andúnië, chief mark of royalty in Arnor, kept by the Chieftains in Rivendell and surrendered to Aragorn."],
+    ["Sceptre of Annuminas", "", "Creature", "Arnor", 1, 1, 1, 1, 1, 1, "The ancient silver rod of the Lords of Andúnië, chief mark of royalty in Arnor, kept by the Chieftains in Rivendell and surrendered to Aragorn."],
   ],
   characters: {
     "sceptre-of-annuminas": ["l,s",
