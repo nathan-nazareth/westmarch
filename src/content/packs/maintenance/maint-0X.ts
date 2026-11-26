@@ -89,8 +89,33 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 2-13",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fênor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquetta's own words. Batch 6 (this sweep): tar-minastir tag s → s,l and description tightened to 'eleventh King' and the aid sent to Gil-galad; forlong drops 'barn door' / 'men laughing' for the books' 'true heart, true friend' and 'two hundred men'; hamfast-gamgee drops 'barstool philosopher' for 'tended the garden at Bag End for forty years' and 'leading authority' on roots, especially potatoes; uldor-the-accursed drops the unattested 'beyond arrowshot' ending. Batch 7 (this sweep): verified against the corpus (.tmp-books/*.txt) by grep sweep — earnur named Eärnur, son of Eärnil, the last King of Gondor, who rode alone to the gates of Minas Morgul, in the Silmarillion (Akallabêth), so l → l,s; nazgul named the Úlairi, whom Sauron called the Nazgûl, in Of the Rings of Power, so l → l,s; boromir and haldir are NOT changed — the Silmarillion's Boromir (son of Boron of the House of Bëor) and Haldir (son of Halmir of the Haladin) are different men from Denethor's son and the Lothlórien marchwarden, so their tags stay l; varda: LOTR names her Elbereth Varda (Namárië) so s → l,s is now held by maint-16's entry; no change here. Batch 8 (this sweep): small text fixes — gandalf-the-grey drops meta-arena commentary from DEEP; elladan removes unattested Celeborn-at-Rivendell detail; beregond corrects 'Houses of the Dead' to 'house of the dead' and adds the King's sentence; brandir keeps the attested ending unchanged; haleth keeps the attested text unchanged. Batch 10 (this sweep): tag fixes verified against corpus — manwe, feanor, beren each appear in the LotR appendices as well as the Silmarillion, so tags s → s,l. manwe DESC 'King of the gods' tightened to 'first of all Kings' per the Valaquenta; DEEP 'Second Prophecy' removed (unattested) and replaced with attested Door of Night detail. feanor tag corrected. beren tag corrected. Batch 11 (this sweep): place book tags re-checked against the corpus — caradhras and dimrill-dale l,s → l (named in LotR only, 0x in the Silmarillion); lindon, eregion, annuminas, cardolan, rhudaur and fornost s → s,l (the Silmarillion's 'Of the Rings of Power' and the LotR appendices both name them); belfalas and pelargir l → l,s (the Silmarillion names them); eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien and ered-gorgoroth s → s,l (named in the appendices as well as the Silmarillion). Batch 12 (this sweep): four Valar book-attribution corrections (orome, mandos, yavanna, nienna) and four character content fixes (cirdan, galadriel, elros, turgon, herumor) — all tags corrected to s,l where attested in LotR appendices. Batch 13 (this sweep): character book-attribution corrections — irmo, este, osse, ilmare (s → s,l); bifur, bombur, dori, nori (h → h,l); bert, william-huggins (h → h,l); golfimbul (h,l → h). Place corrections — iron-hills, mount-gundabad (h,s → h,l). Batch 14 (this sweep): four character tag fixes (amrod, ecthelion, elwing, finrod-felagund s → s,l) and brandir s → s,l; three place tag fixes (aldburg l → cleared, deephallow l → cleared, mount-gram s → h). Every row copied in full from the pack that owns it; only the books tag changed.",
+  title: "Book-attribution corrections: batches 2-17",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fênor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquetta's own words. Batch 6 (this sweep): tar-minastir tag s → s,l and description tightened to 'eleventh King' and the aid sent to Gil-galad; forlong drops 'barn door' / 'men laughing' for the books' 'true heart, true friend' and 'two hundred men'; hamfast-gamgee drops 'barstool philosopher' for 'tended the garden at Bag End for forty years' and 'leading authority' on roots, especially potatoes; uldor-the-accursed drops the unattested 'beyond arrowshot' ending. Batch 7 (this sweep): verified against the corpus (.tmp-books/*.txt) by grep sweep — earnur named Eärnur, son of Eärnil, the last King of Gondor, who rode alone to the gates of Minas Morgul, in the Silmarillion (Akallabêth), so l → l,s; nazgul named the Úlairi, whom Sauron called the Nazgûl, in Of the Rings of Power, so l → l,s; boromir and haldir are NOT changed — the Silmarillion's Boromir (son of Boron of the House of Bëor) and Haldir (son of Halmir of the Haladin) are different men from Denethor's son and the Lothlórien marchwarden, so their tags stay l; varda: LOTR names her Elbereth Varda (Namárië) so s → l,s is now held by maint-16's entry; no change here. Batch 8 (this sweep): small text fixes — gandalf-the-grey drops meta-arena commentary from DEEP; elladan removes unattested Celeborn-at-Rivendell detail; beregond corrects 'Houses of the Dead' to 'house of the dead' and adds the King's sentence; brandir keeps the attested ending unchanged; haleth keeps the attested text unchanged. Batch 10 (this sweep): tag fixes verified against corpus — manwe, feanor, beren each appear in the LotR appendices as well as the Silmarillion, so tags s → s,l. manwe DESC 'King of the gods' tightened to 'first of all Kings' per the Valaquenta; DEEP 'Second Prophecy' removed (unattested) and replaced with attested Door of Night detail. feanor tag corrected. beren tag corrected. Batch 11 (this sweep): place book tags re-checked against the corpus — caradhras and dimrill-dale l,s → l (named in LotR only, 0x in the Silmarillion); lindon, eregion, annuminas, cardolan, rhudaur and fornost s → s,l (the Silmarillion's 'Of the Rings of Power' and the LotR appendices both name them); belfalas and pelargir l → l,s (the Silmarillion names them); eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien and ered-gorgoroth s → s,l (named in the appendices as well as the Silmarillion). Batch 12 (this sweep): four Valar book-attribution corrections (orome, mandos, yavanna, nienna) and four character content fixes (cirdan, galadriel, elros, turgon, herumor) — all tags corrected to s,l where attested in LotR appendices. Batch 13 (this sweep): character book-attribution corrections — irmo, este, osse, ilmare (s → s,l); bifur, bombur, dori, nori (h → h,l); bert, william-huggins (h → h,l); golfimbul (h,l → h). Place corrections — iron-hills, mount-gundabad (h,s → h,l). Batch 14 (this sweep): four character tag fixes (amrod, ecthelion, elwing, finrod-felagund s → s,l) and brandir s → s,l; three place tag fixes (aldburg l → cleared, deephallow l → cleared, mount-gram s → h). Batch 15 (this sweep): four character book-attribution corrections (thorondor, orodreth, hador-lorindol, melian s → s,l). Batch 16 (this sweep): four character guide improvements (grimbeorn, theodred, deagol, celeborn). Batch 17 (this sweep): four major character corrections (aragorn, sauron, saruman, tom-bombadil) — all verified against corpus.",
+
+// Batch 14 (this sweep): four character tag fixes (amrod, ecthelion, elwing,
+// finrod-felagund s → s,l) and brandir s → s,l; three place tag fixes
+// (aldburg l → cleared, deephallow l → cleared, mount-gram s → h).
+// Every row copied in full from the pack that owns it; only the books tag changed.
+
+// Batch 15 (this sweep): four character book-attribution corrections verified against corpus.
+//   thorondor:       s → s,l (appears in LotR appendices)
+//   orodreth:        s → s,l (appears in LotR appendices)
+//   hador-lorindol:  s → s,l (appears in LotR appendices)
+//   melian:          s → s,l (appears in LotR appendices)
+
+// Batch 16 (this sweep): four character guide improvements verified against corpus.
+//   grimbeorn: deepen safe summary with book-attested detail; DEEP tighten quote attribution.
+//   theodred: add book-attested detail (only child, mother Elfhild died in childbirth).
+//   deagol: remove unattested 'birthday' claim; correct expulsion details.
+//   celeborn: use Silmarillion 'Celeborn of Doriath'; replace hedge; use FOT appendix.
+
+// Batch 17 (this sweep): four major character corrections verified against corpus.
+//   aragorn:    DESC drop '87 years old' (actually 88) and 'best swordsman'; drop '60 years
+//               before Frodo born' (impossible); DEEP all attested.
+//   sauron:     DESC drop 'Mairon' (not in published books); fix Eönwë sequence;
+//               DEEP fix 'shadow shaped like king' to 'huge shape of shadow, lightning-crowned'.
+//   saruman:    DEEP fix 'naked and shrinking spirit' to 'pale shrouded figure' from books.
+//   tom-bombadil: DESC 'older than world' → 'older than the old'; meta-commentary softened.
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -584,6 +609,43 @@ export const pack: Pack = {
     "celeborn": ["l,s",
       "Celeborn of Doriath, a prince of the Sindar, husband of Galadriel and co-ruler of Lothlórien — the calm silver lord beside the blazing star.",
       "A prince of the Sindar, Celeborn of Doriath outlived the First Age in the coastal refuges and rose with Galadriel to rule Lothlórien. After she sailed into the West he dwelt for a time at Imladris; the date of his own sailing is unrecorded, but when he passed over Sea he took with him the last living memory of the Elder Days in Middle-earth."],
+
+    // ── Batch 17 (this sweep): four major character corrections verified against corpus ──
+    // aragorn: tag l,s (current). DESC: drop unattested "Eighty-seven years old" (born TA 2931,
+    // War TA 3019 = 88) and "best swordsman of his age" (not in books). "hunted the Enemy
+    // for sixty years before Frodo was born" impossible (Frodo born TA 2968; Aragorn born TA 2931).
+    // Books: hunted Gollum for eight years (TA 3009-3017). DEEP: all attested — fostered as Estel,
+    // served as Thorongil in Gondor/Rohan, ruled 120 years (six-score), died at 210, laid down
+    // in House of the Kings.
+    "aragorn": ["l,s",
+      "The Ranger called Strider, who sits in the corner of an inn smoking a pipe — and is secretly the heir of Isildur and the throne of Gondor. In love with Arwen, he bore the shards of Narsil and the weight of his lineage.",
+      "He was fostered as Estel in Rivendell, served in disguise as Thorongil in both Gondor and Rohan, and hunted Gollum for eight years before the War of the Ring. Crowned King Elessar after the War, he wed Arwen, ruled for one hundred and twenty years, rebuilt the North and South Kingdoms, and at the last, aged two hundred and ten, laid himself down in the House of the Kings and gave back the gift willingly — the last king to die in peace for many an age."],
+
+    // sauron: tag l,s (current). DESC: drop "Mairon" (not in published books; only in later writings).
+    // "corrupted in the beginning" overstates — books: Melkor seduced him. "sued for pardon
+    // from Eönwë and was refused" wrong sequence — books: did obeisance, abjured evil, Eönwë
+    // commanded return to Aman, Sauron hid instead. DEEP: "huge shadow shaped like a king"
+    // not exact — books: "huge shape of shadow, impenetrable, lightning-crowned... stretched
+    // out... a vast threatening hand... a great wind took it, and it was all blown away".
+    "sauron": ["l,s",
+      "The Dark Lord of The Lord of the Rings — the Eye on Barad-dûr. He began as a Maia of Aulë's people, seduced by Morgoth, and by the Third Age became the Shadow that drove Frodo to Mordor.",
+      "He was of the Maiar of Aulë, and remained mighty in that lore. After Morgoth's fall he did obeisance to Eönwë and abjured his evil deeds; but Eönwë could not pardon him and commanded him to return to Aman for judgement. Unwilling to return in humiliation, he hid in Middle-earth and fell back into evil. At the end of the Second Age Isildur cut the Ring from his hand; he rose again because the Ring endured. When it melted in Mount Doom, a huge shape of shadow rose, lightning-crowned, stretching out a vast threatening hand — but a great wind took it, and it was blown away, a mere spirit of malice that gnaws itself in the shadows, never to take shape again."],
+
+    // saruman: tag l,s (current). DEEP: "naked and shrinking" not in books — books: "a grey mist
+    // gathered... as a pale shrouded figure it loomed over the Hill... out of the West came a
+    // cold wind, and it bent away, and with a sigh dissolved into nothing." "Denied return by
+    // the West" is interpretation.
+    "saruman": ["l,s",
+      "The head of the wizards — the one who was supposed to be the best of them. He studied the enemy too closely, wanted the Ring for himself, and turned Isengard into a war factory before the end.",
+      "Curunír, 'man of skill', came first of the Five, arrayed in white, and took the headship of the White Council though Galadriel had wanted Gandalf. His army broke at Helm's Deep and his machines at Isengard; the Ents caged him in his tower until he talked his way out and crawled to the Shire, where he ruled a petty tyranny of ruffians as 'Sharkey'. Frodo spared him; his own slave Wormtongue cut his throat at Bag End — and about his body a grey mist gathered, rising like smoke as a pale shrouded figure that wavered, looking West, until a cold wind bent it away and it dissolved into nothing."],
+
+    // tom-bombadil: tag l (current). DESC: "older than the world" — books say "older than the
+    // old" (Goldberry: "He is the Master of wood, water, and hill"). "The books never explain
+    // what he is" is meta-commentary; kept but softened. DEEP: all attested — Ring has no
+    // power over him, he would forget/lose it, Goldberry's "He is", he remains in his land.
+    "tom-bombadil": ["l",
+      "The great mystery of The Lord of the Rings — a singing, skipping fellow in yellow boots, older than the old, completely unbothered by the Ring. The books do not explain what he is.",
+      "The Ring has no power over him and he no power over it — which is exactly why the Council rejected sending it to him: he would forget it, or lose it, or cast it away. Goldberry's answer when Frodo asks is the best the book gives: 'He is.' He is still in his wood, presumably, singing."],
   },
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
@@ -711,6 +773,24 @@ export const pack: Pack = {
     // Greenfields). Not in LotR or Silmarillion. Tag corrected to h.
     ["mount-gram", "Mount Gram", "mountain", "h",
       "A mountain in the Ettenmoors where Golfimbul of the Orcs was defeated by Bandobras Took in TA 2747."
+    ],
+
+    // ── Batch 15 (this sweep): place book-tag corrections verified against corpus ──
+    // valinor: current tag "s" but appears in LotR appendices ("of Valinor",
+    // "Eldamar", "Valinorean") — tag s → s,l.
+    ["valinor", "Valinor", "the Blessed Realm", "s,l",
+      "The home of the gods across the western sea — the Undying Lands. Elves can sail there; mortals who try just sail around the world and come back. Frodo goes there at the end, and it is not heaven, but it is close."
+    ],
+    // mirkwood: current tag "h,l" but appears in the Silmarillion ("Of the Rings
+    // of Power and the Third Age" names Mirkwood extensively) — tag h,l → h,l,s.
+    ["mirkwood", "Mirkwood", "forest", "h,l,s",
+      "The great forest of The Hobbit — dark, spider-hung, and rotten at its heart with Dol Guldur's shadow. Thranduil's Elves hold its north; Bilbo got lost in its middle."
+    ],
+    // dol-guldur: current tag "h,l" but appears in the Silmarillion ("Of the
+    // Rings of Power and the Third Age" names Dol Guldur multiple times) —
+    // tag h,l → h,l,s.
+    ["dol-guldur", "Dol Guldur", "fortress", "h,l,s",
+      "The hill of sorcery in southern Mirkwood where Sauron hid for centuries, calling himself the Necromancer, before revealing himself and returning to Mordor."
     ],
   ],
   placeRegions: {
