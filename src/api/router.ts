@@ -113,6 +113,10 @@ export function createRouter(platform: Platform) {
     return statement;
   };
 
+  // The roster is immutable for the lifetime of the router, so its count does
+  // not need to rescan the characters table on every stats request.
+  const characterTotal = q("SELECT COUNT(*) AS n FROM characters").get().n;
+
   const json = (data: unknown, status = 200, headers?: Record<string, string>): ApiResult =>
     ({ type: "json", status, data, headers });
 
@@ -486,7 +490,7 @@ export function createRouter(platform: Platform) {
     }
 
     if (path === "/api/stats") {
-      const n = q("SELECT COUNT(*) AS n FROM characters").get().n;
+      const n = characterTotal;
       if (platform.writable) {
         // MAX(id), not COUNT(*): the rows are trimmed to keep the table
         // bounded, but the highest id still counts every duel ever judged.
