@@ -224,6 +224,24 @@ p {
   text-wrap: pretty;
 }
 
+/* ── Tables of names and numbers ──
+   The Red Book is full of them: bestiary tables, battle tallies, the
+   roster's own figures. Digits in a column must line up, so figures are
+   set with tabular numerals, and a table never pushes its page wider
+   than the measure allows. */
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  max-width: 100%;
+}
+
+/* A caption belongs to its table, in a quieter voice than the headings. */
+caption {
+  text-align: start;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  font-size: .9em;
+}
+
 /* Links keep a little breathing room between the words and their underline. */
 a {
   text-underline-offset: .15em;
