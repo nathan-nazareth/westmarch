@@ -173,6 +173,10 @@ textarea:disabled {
   outline-offset: var(--space-1);
 }
 
+@media (prefers-contrast: more) {
+  :root { --focus-width: 3px; }
+}
+
 @media (forced-colors: active) {
   :focus-visible { outline-color: Highlight; }
 }
