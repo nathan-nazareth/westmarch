@@ -299,7 +299,7 @@ h1 {
 }
 #copy-btn[aria-label="Copied!"] { border-color: var(--win); color: var(--win); }
 .ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible {
-  outline: 2px solid var(--gold-bright); outline-offset: 2px;
+  outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1);
 }
 
 .arena-error {
@@ -390,7 +390,7 @@ details.block { margin-top: 14px; background: var(--panel); border: 1px solid va
 details.block summary { cursor: pointer; color: var(--quiet); font-size: .85rem; letter-spacing: .04em; user-select: none; transition: color var(--duration-fast) var(--ease); }
 details.block summary::marker { color: var(--gold); }
 details.block summary:hover { color: var(--gold-bright); }
-details.block summary:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+details.block summary:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
 details.block[open] summary { margin-bottom: 8px; }
 details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8px 0; }
 .rank-list { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 3px 22px; counter-reset: rank; }
@@ -403,7 +403,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: 8
 .history li { padding: 0; }
 .history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: var(--radius-lg); font: inherit; }
 .history button.hist-row:hover { background: #1d1813; }
-.history button.hist-row:focus-visible { outline: 2px solid var(--gold); }
+.history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold); }
 
 /* ── House rules panel ────────────────────────────────────────────────────── */
 .house-rules {
