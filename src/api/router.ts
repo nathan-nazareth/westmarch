@@ -235,6 +235,28 @@ export function createRouter(platform: Platform) {
     return portraitFileCache.get(c.slug) ?? null;
   }
 
+  // The same portrait is requested repeatedly by character cards and guide
+  // pages. Cache the character metadata used for asset matching and generated
+  // SVG fallback, invalidated when another process reseeds the roster.
+  // Only known characters are retained, so this cache stays bounded by the
+  // roster size even when clients probe unknown slugs.
+  let portraitCharacterCache: {
+    version: number;
+    bySlug: Map<string, any>;
+  } | null = null;
+
+  function portraitCharacter(slug: string): any | null {
+    const version = platform.writable ? currentDataVersion() : -1;
+    if (!portraitCharacterCache || portraitCharacterCache.version !== version) {
+      portraitCharacterCache = { version, bySlug: new Map() };
+    }
+    const cached = portraitCharacterCache.bySlug.get(slug);
+    if (cached !== undefined) return cached;
+    const character = q("SELECT slug, name, species, faction, aliases_norm FROM characters WHERE slug = ?").get(slug);
+    if (character) portraitCharacterCache.bySlug.set(slug, character);
+    return character ?? null;
+  }
+
   // Generated portrait cards are deterministic but relatively expensive to
   // lay out. Cache one card per fighter; the fingerprint invalidates it
   // when a reseed changes the metadata shown on the card.
@@ -349,7 +371,7 @@ export function createRouter(platform: Platform) {
 
     if (path.startsWith("/api/portrait/")) {
       const slug = decodeURIComponent(path.slice("/api/portrait/".length));
-      const c = q("SELECT slug, name, species, faction, aliases_norm FROM characters WHERE slug = ?").get(slug);
+      const c = portraitCharacter(slug);
       if (!c) return { type: "body", status: 404, body: "Not found", mime: "text/plain" };
       // The single canonical matching rule (src/portrait.js) decides which
       // picture belongs to whom — the same rule the manifest is built with.
