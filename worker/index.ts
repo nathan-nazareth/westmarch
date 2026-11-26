@@ -8,7 +8,7 @@
 //      pre-seeded db/duels.db is bundled into the script and opened through
 //      SQLite compiled to WebAssembly (sql.js). It is read-only: the
 //      deployment never writes, so duel history lives in the visitor's
-//      browser, exactly as it did on Vercel.
+//      browser, exactly as it always did.
 //   2. the data/ directory — the verse markdown and the night-shift board
 //      are bundled as one static asset (public/data/index.json, written by
 //      scripts/prepare-cloudflare.mjs) and read through the assets binding,
@@ -195,8 +195,8 @@ async function getRouter(env: Env, origin: string) {
 }
 
 // ── Responses ──────────────────────────────────────────────────────────────
-// The same policy the dev server sends (see server.ts) and the Vercel
-// deployment used (vercel.json). The static pages get theirs from
+// The same policy the dev server sends (see server.ts). The static pages
+// get theirs from
 // public/_headers; these cover the API's own responses.
 const SECURITY_HEADERS: Record<string, string> = {
   "content-security-policy": [

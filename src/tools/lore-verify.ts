@@ -180,7 +180,9 @@ function assessLore(
   }
 
   // Hobbit > Nazgûl flag
-  if (winner.species === "Hobbit" && loser.species === "Nazgûl") {
+  const winnerSpecies = winner.slug === fighterA.slug ? fighterA.species : fighterB.species;
+  const loserSpecies = loser.slug === fighterA.slug ? fighterA.species : fighterB.species;
+  if (winnerSpecies === "Hobbit" && loserSpecies === "Nazgûl") {
     concerns.push(`Hobbit (${winner.name}) defeating Nazgûl (${loser.name}) — should not happen in straight combat`);
   }
 
@@ -189,13 +191,11 @@ function assessLore(
   const isBalrog = balrogSlugs.includes(winner.slug) || balrogSlugs.includes(loser.slug);
   const dwarfSpecies = ["Dwarf", "Petty-dwarf"];
   if (isBalrog && (dwarfSpecies.includes(fighterA.species) || dwarfSpecies.includes(fighterB.species))) {
-    if (winner.species === "Dwarf" || winner.species === "Petty-dwarf") {
+    if (winnerSpecies === "Dwarf" || winnerSpecies === "Petty-dwarf") {
       concerns.push(`Dwarf (${winner.name}) defeating Balrog — should not happen in straight combat`);
     }
   }
 
-  const winnerSpecies = winner.slug === fighterA.slug ? fighterA.species : fighterB.species;
-  const loserSpecies = loser.slug === fighterA.slug ? fighterA.species : fighterB.species;
   const reasoning = `${winner.name} (${winner.slug}, ${winnerSpecies}) at ⚡${Math.round(result.winner.power)} wins over ${loser.name} (${loser.slug}, ${loserSpecies}) at ⚡${Math.round(result.loser.power)} — gap ${Math.abs(pa - pb).toFixed(1)}`;
 
   return {

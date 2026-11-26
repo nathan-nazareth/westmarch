@@ -130,12 +130,11 @@ const loser = result.winner.slug === fighterA.slug ? fighterB : fighterA;
 const SPECIES_TIER: Record<string, number> = {
   "Vala": 10, "Maia": 8.5, Dragon: 8.5, Spirit: 8, "Half-Maia": 8,
   Elf: 6.5, "Half-elf": 6.5, Man: 5, Dúnedain: 6, Númenórean: 6,
-  "Skin-changer": 6, Nazgûl: 6, Undead: 5, Dwarf: 5, "Petty-dwarf": 4.5,
+  "Skin-changer": 6, Undead: 5, Nazgûl: 6, Dwarf: 5, "Petty-dwarf": 4.5,
   Orc: 4.5, Uruk: 5, Troll: 4.5, Olog: 5, Wolf: 5, Warg: 4.5,
-  Spider: 5.5, Eagle: 5.5, Huorn: 5.5, "Fell beast": 4.5,
+  Spider: 5.5, Eagle: 5.5, Huorn: 5.5, "Fell beast": 5,
   Hobbit: 4.25, Mearas: 4.25, Raven: 4.25, Pony: 2,
-  Hound: 6, "Fell beast": 5,
-  "Undead": 5, Nazgûl: 6,
+  Hound: 6,
 };
 
 function tierOf(f: FighterData): number {

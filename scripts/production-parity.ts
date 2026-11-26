@@ -7,9 +7,7 @@
 //
 // The site's home is the Cloudflare Worker. The base URL is taken from, in
 // order: the argument, WESTMATCH_PROD_BASE, the live host recorded in
-// .westmarch-prod-host (first line), and only then the Vercel URL the repo
-// retired in "Move the deployment from Vercel to Cloudflare Workers" — its
-// API answers 500 on every route, so it is a last resort, not a default.
+// .westmarch-prod-host (first line), and only then the canonical Worker URL.
 import { ROSTER } from "../src/content/roster.ts";
 import { EXTRA_ALIASES } from "../src/content/aliases.ts";
 import { PLACES, ARTICLES } from "../src/content/guide/world.ts";
@@ -57,7 +55,7 @@ const BASE = (
   process.argv[2] ??
   process.env.WESTMATCH_PROD_BASE ??
   readRecordedHost() ??
-  "https://westmarch.vercel.app"
+  "https://westmarch.n8-nazareth.workers.dev"
 ).replace(/\/$/, "");
 const out: string[] = [];
 const log = (s = "") => { out.push(s); console.log(s); };

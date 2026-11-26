@@ -86,7 +86,7 @@ function deploy(): string {
 function recordHost(host: string, expiry: string | undefined, previous: string | undefined): void {
   const notes = [
     host,
-    "# Live production = Cloudflare Worker (NOT westmarch.vercel.app, which 500s on every /api route).",
+    "# Live production = Cloudflare Worker.",
     `# Deployed ${new Date().toISOString().replace(/\.\d+Z$/, "Z")} via: bun node_modules/wrangler/bin/wrangler.js deploy --temporary`,
     "#   (needs a `node` on PATH for the build step; `node` is absent, so shim node -> /data/.bun/bin/bun)",
     "# The temporary Cloudflare account's token expires ~1h after the account was created; when it",

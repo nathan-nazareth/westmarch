@@ -11,7 +11,7 @@ export const db = new Database(DB_PATH);
 // The committed db/duels.db artifact must stay sealed in rollback-journal
 // (DELETE) mode: a WAL header flips on every open of the shared file, and a
 // WAL-mode blob without its -wal/-shm sidecars breaks read-only mounts and
-// the Cloudflare/Vercel deploys. WAL is opt-in for heavy arena sessions via
+// the Cloudflare deploy. WAL is opt-in for heavy arena sessions via
 // WESTMARCH_DB_WAL=1; concurrent writers on the sealed file are serialized
 // by busy_timeout below.
 if (process.env.WESTMARCH_DB_WAL === "1") {

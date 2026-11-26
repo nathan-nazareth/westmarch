@@ -1,5 +1,5 @@
 // ── History, footer and the leaderboard ───────────────────────────────────
-// On serverless (Vercel, readonly roster) matchups live in this browser's
+// On serverless (the Worker, readonly roster) matchups live in this browser's
 // localStorage; on the Bun server the chronicle is authoritative.
 import { $, esc, hooks, normalize, store } from "./core.js";
 

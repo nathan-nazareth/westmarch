@@ -1,5 +1,5 @@
 // ─── Platform seam — one API implementation, three adapters ────────────────
-// The Bun dev server, the Cloudflare Worker and the (retired) Vercel
+// The Bun dev server, the Cloudflare Worker and the
 // serverless function speak the same routes but differ in exactly four ways:
 //
 //   1. database driver   (bun:sqlite vs node:sqlite vs SQLite-in-WebAssembly)

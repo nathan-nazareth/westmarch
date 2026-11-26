@@ -8,8 +8,8 @@
  * The FreeLLM API proxy should be running on http://localhost:3001/v1
  */
 
-import { readFile, writeFile } from "bun";
-import { execSync } from "bun";
+import { readFileSync, writeFileSync } from "node:fs";
+import { execSync } from "node:child_process";
 
 const RIDDLES_FILE = "data/riddles.md";
 const RIDDLE_SAMPLES_FILE = "data/riddle-samples.json";
@@ -61,7 +61,7 @@ async function getRiddleFromLLM(prompt: string): Promise<string> {
 
 async function runOnce() {
   // Read current riddles
-  const content = await readFile(RIDDLES_FILE, "utf-8");
+  const content = readFileSync(RIDDLES_FILE, "utf-8");
   const count = (content.match(/^### Riddle \d+/gm) || []).length;
   const nextNum = count + 1;
   
@@ -70,7 +70,7 @@ async function runOnce() {
   
   // Get last 5 riddles for style reference
   const sections = content.split(/^### Riddle \d+/m);
-  const lastFive = sections.slice(-5).map(r => "### Riddle" + r.trim()).join("\n\n");
+  const lastFive = sections.slice(-5).map((r: string) => "### Riddle" + r.trim()).join("\n\n");
   
   // Build prompt
   const prompt = `You are a Tolkien scholar generating a single riddle in the style of J.R.R. Tolkien's works.
@@ -121,7 +121,7 @@ Output ONLY the markdown, no JSON:
   
   // Append
   const newContent = content.trimEnd() + "\n\n" + newRiddle.trim() + "\n";
-  await writeFile(RIDDLES_FILE, newContent);
+  writeFileSync(RIDDLES_FILE, newContent);
   
   console.log(`Successfully appended Riddle ${nextNum}`);
 }

@@ -27,7 +27,6 @@ data/arena-server.*
 .env*.local
 .env*
 data/duel-watchdog.status.json
-.vercel
 .tmp/
 
 # Scratch files: one-off scripts and stale backups that used to be tracked.

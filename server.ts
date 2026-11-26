@@ -51,7 +51,7 @@ const router = createRouter({
 });
 
 // ── Security headers ───────────────────────────────────────────────────────
-// The same policy the Vercel deployment sends (see vercel.json), so a
+// The same policy the Cloudflare Worker sends, so a
 // Content-Security-Policy mistake shows up on localhost rather than in
 // production. Kept in one place to keep the two in step.
 const CSP = [

@@ -22,16 +22,11 @@ export async function backupDatabase(): Promise<string> {
 
   const backupPath = join(BACKUP_DIR, `duels-${timestamp()}.db`);
 
-  // SQLite's backup API: create a new database and copy page-by-page
-  const backupDb = new Database(backupPath);
-  try {
-    // Use the backup API - this is the proper way to backup SQLite databases
-    // It creates a consistent snapshot even if the source DB is being written to
-    db.backup(backupPath);
-    console.log(`✅ Backed up to ${backupPath}`);
-  } finally {
-    backupDb.close();
-  }
+  // SQLite's VACUUM INTO: writes a consistent copy of the database to a new
+  // file. It is the portable way to snapshot a database that may be being
+  // written to, and it works on every SQLite build.
+  db.exec(`VACUUM INTO ${JSON.stringify(backupPath)}`);
+  console.log(`✅ Backed up to ${backupPath}`);
 
   return backupPath;
 }
