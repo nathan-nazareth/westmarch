@@ -296,6 +296,11 @@ summary {
   touch-action: manipulation;
 }
 
+/* Disclosure markers share the control's ink without introducing another accent. */
+summary::marker {
+  color: color-mix(in srgb, currentColor 75%, transparent);
+}
+
 /* Controls should not select their labels when activated. */
 button:not(:disabled),
 [role="button"]:not([aria-disabled="true"]),
