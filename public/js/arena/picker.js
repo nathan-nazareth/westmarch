@@ -164,7 +164,8 @@ function renderOptions(side, list, opponent) {
     div.setAttribute("tabindex", "-1");
     div.setAttribute("aria-selected", "false");
     div.dataset.slug = c.slug;
-    div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)} · ⚡${isEldest(c) ? UNKNOWN : c.power}</span>`;
+    const faction = c.faction ? ` · ${esc(c.faction)}` : "";
+    div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)}${faction} · ⚡${isEldest(c) ? UNKNOWN : c.power}</span>`;
     div.addEventListener("mouseenter", () => setActive(side, i));
     div.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
