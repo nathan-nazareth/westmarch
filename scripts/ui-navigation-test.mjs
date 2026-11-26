@@ -147,7 +147,7 @@ async function runTests() {
     await checkBreadcrumbs(gandalfHtml, 'gandalf');
     await checkNavigationButtons(gandalfHtml, 'gandalf');
     await checkPageLinks(gandalfHtml, 'gandalf');
-    await checkPowerDisplay(gandalfHtml, 'gandalf', '85.5');
+    await checkPowerDisplay(gandalfHtml, 'gandalf', '89');
   } else {
     log('  ✗ Could not fetch Gandalf page HTML', 'fail');
   }

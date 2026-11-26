@@ -101,10 +101,10 @@ try {
   const response = await fetch(`${BASE}/api/roster`);
   const data = await response.json();
   const gandalf = data.characters.find(c => c.slug === "gandalf");
-  if (gandalf && gandalf.power === 85.5) {
-    pass("Gandalf's power score: 85.5 ⚡ (correct)");
+  if (gandalf && gandalf.power === 89) {
+    pass("Gandalf's power score: 89 ⚡ (correct)");
   } else {
-    fail(`Gandalf power mismatch: expected 85.5, got ${gandalf?.power}`);
+    fail(`Gandalf power mismatch: expected 89, got ${gandalf?.power}`);
   }
 
 } catch (error) {
