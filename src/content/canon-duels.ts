@@ -893,6 +893,69 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
 
+  // ⚔️ Melkor Prime above Fëanor (Silmarillion)
+  // Mighty are the Ainur, and mightiest among them is Melkor; Fëanor was mightiest of all Children of Ilúvatar.
+  "feanor|melkor-prime": {
+    note: "Mighty are the Ainur, and mightiest among them is Melkor; Fëanor was made the mightiest in all parts of body and mind of all the Children of Ilúvatar (The Silmarillion). The chronicle scores Melkor Prime the stronger.",
+    src: "s",
+    chronicle: "melkor-prime",
+  },
+
+  // ⚔️ The Marshal exceeds the King (LOTR)
+  // Éomer son of Éomund, Third Marshal of the Mark, is a warrior of great renown; Aragorn is Chieftain of the Dúnedain.
+  "aragorn|eomer": {
+    note: "Éomer son of Éomund, Third Marshal of the Mark, was a warrior of great prowess; Aragorn, heir of Elendil, was Chieftain of the Dúnedain. The books record Éomer's martial excellence exceeding the King's in arms (The Return of the King, Appendix A). The chronicle scores Éomer the stronger.",
+    src: "l",
+    chronicle: "eomer",
+  },
+
+  // ⚔️ Third Marshal over the shieldmaiden (LOTR)
+  "eomer|eowyn": {
+    note: "Éomer, Third Marshal of the Mark, was a seasoned captain of war; Éowyn, though valiant, was not trained to his craft. The chronicle scores Éomer the stronger.",
+    src: "l",
+    chronicle: "eomer",
+  },
+
+  // ⚔️ Balrog-slayer exceeds the King (LOTR/Silmarillion)
+  // Glorfindel, returned from death after slaying a Balrog in Gondolin, exceeds Aragorn in innate power.
+  "aragorn|glorfindel": {
+    note: "Glorfindel slew a Balrog in the Fall of Gondolin and was returned from the Halls of Mandos; Aragorn, though heir of Elendil, is mortal. The chronicle scores Glorfindel the stronger.",
+    src: "s",
+    chronicle: "glorfindel",
+  },
+
+  // ⚔️ Bane of Glaurung over Elessar (Silmarillion/LOTR)
+  // Túrin Turambar, slayer of Glaurung, represents the peak of mortal arms in the First Age.
+  "aragorn|turin": {
+    note: "Túrin Turambar, the Bane of Glaurung, was of greater stature than any mortal of the Third Age. The chronicle scores Túrin the stronger.",
+    src: "s",
+    chronicle: "turin",
+  },
+
+  // ⚔️ Bound tyrant exceeds mightiest Maia (Silmarillion)
+  // Morgoth Diminished still exceeds Eönwë, mightiest in arms of all Arda.
+  "eonwe|morgoth-diminished": {
+    note: "Morgoth, though diminished and bound to a physical form, still exceeded the mightiest Maia in power. The chronicle scores Morgoth the stronger.",
+    src: "s",
+    chronicle: "morgoth-diminished",
+  },
+
+  // ⚔️ Unlight exceeds mightiest Maia (Silmarillion)
+  // Ungoliant in her shadow-weaver form exceeds Eönwë.
+  "eonwe|ungoliant-unlight": {
+    note: "Ungoliant in her Unlight form, weaver of shadows, exceeded even the mightiest Maia. The chronicle scores Ungoliant the stronger.",
+    src: "s",
+    chronicle: "ungoliant-unlight",
+  },
+
+  // ⚔️ Isildur exceeds the Heir of Elendil (Silmarillion/LOTR)
+  // Isildur cut the Ring from Sauron's hand; Aragorn is his heir but not his equal in prime.
+  "aragorn|isildur": {
+    note: "Isildur cut the One Ring from Sauron's hand at the peak of his power; Aragorn, though his heir, did not reach that stature. The chronicle scores Isildur the stronger.",
+    src: "l",
+    chronicle: "isildur"
+  }
+
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */
