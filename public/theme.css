@@ -355,11 +355,6 @@ summary {
   touch-action: manipulation;
 }
 
-/* Disclosure markers share the control's ink without introducing another accent. */
-summary::marker {
-  color: color-mix(in srgb, currentColor 75%, transparent);
-}
-
 /* Controls should not select their labels when activated. */
 button:not(:disabled),
 [role="button"]:not([aria-disabled="true"]),
@@ -367,7 +362,9 @@ summary {
   -webkit-user-select: none;
   user-select: none;
 }
-/* Disclosure markers stay in the surrounding ink rather than the browser default. */
+
+/* Disclosure markers stay in the surrounding ink rather than the browser
+   default, and warm to full ink as the reader reaches for them. */
 summary::marker {
   color: color-mix(in srgb, currentColor 75%, transparent);
   transition: color var(--duration-fast) var(--ease);
@@ -376,6 +373,15 @@ summary::marker {
 summary:hover::marker,
 summary:focus-visible::marker {
   color: currentColor;
+}
+
+/* ── A folded panel belongs to the book ──
+   Both rooms fold matter away behind a disclosure: the guide's dictionary
+   form, the arena's ledgers. When a panel opens, the summary keeps a
+   measure of air between itself and what it revealed, so the contents never
+   crowd the handle that opened them. */
+details[open] > summary {
+  margin-bottom: var(--space-2);
 }
 
 /* Abbreviations reveal their expanded meaning on hover and to assistive technology. */
