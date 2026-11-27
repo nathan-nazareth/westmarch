@@ -1,4 +1,4 @@
-// Maintenance pack: book-attribution corrections (batches 19-32)
+// Maintenance pack: book-attribution corrections (batches 19-36)
 // Fixes clear over-claims and under-claims found by corpus sweep against
 // .tmp-books/*.txt (LotR + Silmarillion; The Hobbit not in corpus).
 // Rule: copy current text in full; only change the books tag.
@@ -68,13 +68,21 @@
 // Batch 26 (this batch): character book-attribution corrections
 //   gwaihir: tag l,s → l (Silmarillion does NOT name Gwaihir - fixed in characters guide via pack)
 //   landroval: tag l,s → l (Silmarillion does NOT name Landroval - fixed in characters guide via pack)
+// Batch 27 (this sweep): character book-attribution corrections verified against corpus
+//   mablung-of-ithilien, durins-bane, mouth-of-sauron l,s → l (Silmarillion does not name them)
+// Batch 34: character book-attribution corrections verified against corpus
+//   witch-king-of-angmar l,s → l (not in Silmarillion); durin-the-deathless l,s → l (not in Silmarillion)
+// Batch 36 (this sweep):
+//   Places: lond-daer, tharbad, mount-gram s → l (Silmarillion does not name them; LotR appendices do)
+//   Characters: anarion s → s,l (in Silmarillion and LotR appendices); beruthiel s → l (only in LotR appendices); erendis s → "" (only in Unfinished Tales)
+// Every row copied in full from the pack that owns it; only the books tag and guide text changed.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 19-26",
-  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Batch 23: character book-attribution corrections — morwen l,s → s (Morwen Eledhwen vs Lossarnach confusion), tar-miriel s,l → s (Akallabêth only). Also fixed spoiler-gating: moved morwen and tar-miriel fates from guide_desc to guide_deep. Batch 24: character book-attribution & guide improvements — aredhel (tighten DESC, tag s confirmed), beleg (tag l,s → s, add Cúthalion/march-warden), celebrimbor (add Lord of Eregion/Doors of Durin, Three forged alone). Batch 25: place book-attribution corrections — ered-lithui, lithlad, nurn, udun l,s → l; dorwinion s,l → h; harondor, near-harad, rhun-sea s,l → l. Dictionary: Red Book of Westmarch h,l,s → h,l; warg h,l,s → h,l. Character correction: tar-miriel s → s,l (she IS in LotR appendices). Batch 26: character corrections — gwaihir, landroval l,s → l (Silmarillion does not name them). Batch 27: character corrections — mablung-of-ithilien, durins-bane, mouth-of-sauron l,s → l (Silmarillion does not name them). Batch 34: character book-attribution corrections — witch-king-of-angmar l,s → l (not in Silmarillion); durin-the-deathless l,s → l (not in Silmarillion). Every row copied in full from the pack that owns it; only the books tag and guide text changed.",
+  title: "Book-attribution corrections: batches 19-36",
+  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Batch 23: character book-attribution corrections — morwen l,s → s (Morwen Eledhwen vs Lossarnach confusion), tar-miriel s,l → s (Akallabêth only). Also fixed spoiler-gating: moved morwen and tar-miriel fates from guide_desc to guide_deep. Batch 24: character book-attribution & guide improvements — aredhel (tighten DESC, tag s confirmed), beleg (tag l,s → s, add Cúthalion/march-warden), celebrimbor (add Lord of Eregion/Doors of Durin, Three forged alone). Batch 25: place book-attribution corrections — ered-lithui, lithlad, nurn, udun l,s → l; dorwinion s,l → h; harondor, near-harad, rhun-sea s,l → l. Dictionary: Red Book of Westmarch h,l,s → h,l; warg h,l,s → h,l. Character correction: tar-miriel s → s,l (she IS in LotR appendices). Batch 26: character corrections — gwaihir, landroval l,s → l (Silmarillion does not name them). Batch 27: character corrections — mablung-of-ithilien, durins-bane, mouth-of-sauron l,s → l (Silmarillion does not name them). Batch 34: character book-attribution corrections — witch-king-of-angmar l,s → l (not in Silmarillion); durin-the-deathless l,s → l (not in Silmarillion). Batch 36: place corrections — lond-daer, tharbad, mount-gram s → l; character corrections — anarion s → s,l, beruthiel s → l, erendis s → "". Every row copied in full from the pack that owns it; only the books tag and guide text changed.",
 
   // Places: keyed by slug; later packs override. Copy full [slug, name, type, books, description].
   places: [
@@ -214,6 +222,17 @@ export const pack: Pack = {
     // grey-mountains: Silmarillion does NOT name Grey Mountains (Ered Mithrin); LotR appendices name it — tag s,l → l
     ["grey-mountains", "The Grey Mountains", "mountains", "l",
       "Ered Mithrin — the cold northern range where Scatha the Worm had her hoard, and Dwarves stopped mining because of dragons."],
+
+    // ── Batch 36 (this sweep): place book-attribution corrections verified against corpus ──
+    // lond-daer: Silmarillion does NOT name Lond Daer (Vinyalondë); LotR appendices name it — tag s → l
+    ["lond-daer", "Lond Daer (Vinyalondë)", "haven", "l",
+      "The great haven on the Gwathló, founded by Aldarion in the Second Age, ruin by the Third. The Númenórean stones sink in the marshes; the Gwathló flows past silent quays."],
+    // tharbad: Silmarillion does NOT name Tharbad; LotR appendices name it — tag s → l
+    ["tharbad", "Tharbad", "city", "l",
+      "The ruined city on the Gwathló, once a great port of the Númenóreans, abandoned and marshy by the Third Age."],
+    // mount-gram: Silmarillion does NOT name Mount Gram; LotR appendices name it (Battle of Greenfields) — tag s → l
+    ["mount-gram", "Mount Gram", "mountain", "l",
+      "A mountain in the Ettenmoors where Golfimbul of the Orcs was defeated by Bandobras Took in TA 2747."],
   ],
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
@@ -573,6 +592,23 @@ export const pack: Pack = {
     "tar-atanamir": ["s,l",
       "Thirteenth King of Númenor, called the Great, in whose day the realm had endured more than two thousand years. He was the first to refuse to lay down his life, clinging to the sceptre until it became misery.",
       "The Valar's Messengers came to him and he gave little heed; the greater part of his people followed him, wishing to escape death in their own day. He lived to great age, witless and unmanned, denying his son Tar-Ancalimon the kingship. He died in SA 2251; with Tar-Ancalimon's taking of the sceptre the Númenóreans split into King's Men and Elendili, the first Nazgûl appeared, and the offering of first fruits to Eru was neglected."
+    ],
+
+    // ── Batch 36 (this sweep): character book-attribution corrections verified against corpus ──
+    // anarion: appears in Silmarillion AND LotR appendices — tag s → s,l
+    "anarion": ["s,l",
+      "Elendil's younger son, who ruled Minas Anor and met his end in the siege of Barad-dûr. The Stewards of Gondor trace their line to him.",
+      "He and Isildur held the south-realm while their father ruled the north, and Anárion defended Osgiliath and Minas Anor through the war's worst years. In the last siege of Barad-dûr a stone cast from the tower struck his helm and killed him, SA 3440; his line ruled Gondor until the last king, and the Stewards served in his name for a thousand years."
+    ],
+    // beruthiel: appears ONLY in LotR appendices; 0× in Silmarillion — tag s → l
+    "beruthiel": ["l",
+      "Queen Berúthiel of Gondor, called the cat-queen. She kept ten cats as spies and one white cat to spy on the others; the Red Book records her name in a single line, yet her memory has outlived the kings she served.",
+      "She was a Black Númenórean princess wed to King Tarannon of Gondor for alliance, and loathed the sea, the city and her husband. Her ten cats went out at night and came back and whispered to her, and the white one eavesdropped on them; all Gondor feared her. At last Tarannon put her and her cats aboard a ship and set it adrift, and the last anyone saw of Queen Berúthiel, she was standing at the stern, watching Gondor diminish."
+    ],
+    // erendis: appears ONLY in Unfinished Tales; 0× in Silmarillion, 0× in LotR — tag s → ""
+    "erendis": ["",
+      "Erendis, wife of [[tar-aldarion]] and mother of [[tar-ancalime]], was the Lady of the Star-brow: Aldarion gave her a diamond, which she wore in a silver fillet across her brow.",
+      "Erendis was the daughter of Beregar of the House of Bëor and was long attached to Emeriú in western Númenor. In *Unfinished Tales*, 'Aldarion and Erendis: The Mariner's Wife,' Tolkien recounts how she met the young Aldarion at the feast when he was named heir, and how she brought him an oiolairë even though his family was forbidden to bless his departure. He gave her a diamond in gratitude; she set it in a silver fillet and became known as Tar-Elestirnë, the Lady of the Star-brow. Their marriage was marred by Aldarion's repeated voyages to Middle-earth. Erendis took their daughter [[tar-ancalime]] to her farm in Emeriú and did not return to court. The tale does not settle their final meeting: the surviving account says that, hearing of Aldarion's last return, the aged Erendis went secretly to Rómenna and there 'perished in the water.' **Book source:** *Unfinished Tales*, 'Aldarion and Erendis: The Mariner's Wife,' ed. Christopher Tolkien."
     ],
   },
 
