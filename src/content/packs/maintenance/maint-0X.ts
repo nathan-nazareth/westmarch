@@ -188,6 +188,26 @@ export const pack: Pack = {
     // rhun-sea: Silmarillion does NOT name Sea of Rhûn; LotR appendices name it — tag s,l → l.
     ["rhun-sea", "Rhûn (Sea of Rhûn)", "sea", "l",
       "The large inland sea in eastern Middle-earth around which the Easterlings dwelt, fed by the River Running (Carnen)."],
+
+    // ── Batch 28: book-attribution corrections verified against corpus ──
+    // eregion: LotR (Fellowship narrative + appendices) names Eregion — tag s → s,l
+    ["eregion", "Eregion (Hollin)", "realm", "s,l",
+      "The realm of the Gwaith-i-Mírdain, the Jewel-smiths, where Celebrimbor forged the Rings of Power. Destroyed by Sauron in SA 1697."],
+    // lindon: LotR appendices name Lindon — tag s → s,l
+    ["lindon", "Lindon", "realm", "s,l",
+      "The land of the Elves west of the Blue Mountains, realm of Gil-galad and later Círdan, the last green shore of Beleriand."],
+    // belegost: LotR appendices name Belegost — tag s → s,l
+    ["belegost", "Belegost", "city", "s,l",
+      "One of the two great Dwarf-cities of the Blue Mountains — Azaghâl's people, who marched with the Elves and wounded the dragon Glaurung to death."],
+    // eithel-ivrin: Silmarillion names Pools of Ivrin; LotR does not — tag s,l → s
+    ["eithel-ivrin", "Eithel Ivrin (Pools of Ivrin)", "springs", "s",
+      "Crystal-clear springs beneath Ered Wethrin where Túrin was healed of his madness and Glaurung was later slain."],
+    // narog: Silmarillion names River Narog (First Age); LotR does not — tag l → s
+    ["narog", "Narog", "river", "s",
+      "A river that flows through the Misty Mountains, where the hobbits crossed it on their way to Rivendell. It was a swift and deep river, and the hobbits had to ford it, but they were saved by the Ents who guided them across."],
+    // nulukkizdin: Silmarillion names Nulukkizdîn — tag h,l → h,l,s
+    ["nulukkizdin", "Nulukkizdîn (Belegost)", "city", "h,l,s",
+      "The great halls of Belegost in the eastern side of Ered Luin — the northern of the two cities the Naugrim delved, north of the great height of Mount Dolmed. The Dwarvish name the books keep for them is Nulukkizdîn, for 'before the proud ones came from over the Sea, Dwarves delved the halls of Nulukkizdîn,' said Mîm, the last of his people. Its smiths were the first to make the mail of linked rings, and their work had no rival; with Nogrod they wrought the Nauglamír, the Necklace of the Dwarves, for Finrod Felagund, and the chieftain of Belegost prized the pearl Nimphelos above a mountain of wealth. Thingol sought their counsel and their labour when he raised Menegroth, and paid them with fair pearls from the shallow waters about the Isle of Balar. Few of the Eldar ever went thither, save Eöl of Nan Elmoth and Maeglin his son; the rest of their traffic ran down a great road beneath the shoulders of Mount Dolmed, crossing Gelion at the Ford of Stones."],
   ],
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
@@ -230,15 +250,16 @@ export const pack: Pack = {
       "He ruled Gundabad and remembered his father. At the Five Armies his host had the field won until the eagles came, and then Beorn came — and the great bear carried Thorin wounded from the wreck, broke Bolg's guard, and crushed him. After that battle the north's goblins never truly recovered."],
 
     // ── Batch 19 (character guide improvements): verified against corpus ──
-    // saeros: fix factual error — he mocked Túrin, not Morwen.
+    // saeros: fix mock target (women of Hithlum, not Túrin), remove 'poke in the buttock',
+    // correct death (fell into chasm of a stream, body broken on great rock).
     "saeros": ["s",
-      "The proud counsellor of Doriath who mocked [[turin]] at the king's table. Túrin stripped him and drove him naked through the woods at sword-point — the poke in the buttock — and Saeros ran himself off a cliff.",
-      "He had needled Túrin in the king's hall for a year; next morning he waylaid him in the woods to settle it. Túrin mastered him, took his sword and his clothes, and whipped him naked into the trees as a hunted deer — and Saeros, terror-mad, leapt a stream and dashed his head on the rocks below. Túrin fled Doriath as a murderer, wrongly judged; and so began the black sword's road."],
+      "The proud counsellor of Doriath who mocked the women of Hithlum at the king's table. Túrin threw a drinking-vessel at him in anger; next day Saeros waylaid Túrin, but Túrin overcame him and set him to run naked as a hunted beast through the woods. Saeros, fleeing in terror, fell into the chasm of a stream and his body was broken on a great rock.",
+      "He had needled Túrin in the king's hall for a year; next morning he waylaid him in the woods. Túrin overcame him and set him to run naked as a hunted beast through the woods; Saeros, fleeing in terror, fell into the chasm of a stream and his body was broken on a great rock. Túrin fled Doriath as a murderer, wrongly judged; and so began the black sword's road."],
 
-    // huan: tighten colloquial 'very good dog' phrasing.
+    // huan: correct Sauron encounter (wolf-form, held him), fix Carcharoth location (woods by Esgalduin falls).
     "huan": ["s",
-      "The great hound of Valinor, fated to face the mightiest wolf that would ever live. He fought Sauron himself and won, loved Lúthien, and met his end at last in joy — faithful to his doom.",
-      "He was granted speech three times only, and each time he spent it for love of Lúthien — counsel, warning, and farewell. He bore her to Angband beneath the bat-cloak, broke Carcharoth at the gates of Doriath as the prophecy required, and died of his wounds with his head in her lap: the fate he was born to, met gladly."],
+      "The great hound of Valinor, fated to face the mightiest wolf that would ever live. He fought Sauron in wolf-form and held him, loved Lúthien, and met his end at last in joy — faithful to his doom.",
+      "He was granted speech three times only, and each time he spent it for love of Lúthien — counsel, warning, and farewell. He bore her to Angband beneath the bat-cloak, slew Carcharoth in the woods of Doriath by the falls of Esgalduin as the prophecy required, and died of his wounds with his head in her lap: the fate he was born to, met gladly."],
 
     // brandir: add book-attested 'heir of the house of Haleth', tighten phrasing.
     "brandir": ["s",
@@ -341,6 +362,62 @@ export const pack: Pack = {
     "mouth-of-sauron": ["l",
       "His old name is forgotten; only Sauron's will speaks in him. He parleyed with the Captains of the West at the Black Gate, and showed them Frodo's mithril-coat as a token.",
       "When the Ring was unmade his master's power failed, and he was left nameless and powerless. The books do not say what became of him afterward; he may have perished in the ruin of Barad-dûr, or wandered as a witless ghost."],
+
+    // ── Batch 28 (this sweep): character guide corrections verified against .tmp-books ──
+    // amras: fix diacritic (Fênor → Fëanor) and remove the death from the safe summary
+    // (fates belong in guide_deep); drop the unsupported 'died in the surf' (the Silmarillion
+    // says only 'both Amrod and Amras were slain'); add the book-attested detail that the two
+    // were 'great hunters in the woods of Middle-earth'; tighten 'younger twin' → twin brother
+    // (the Silmarillion calls them 'the youngest Amrod and Amras, who were twin brothers').
+    "amras": ["s",
+      "Twin brother of Amrod, and with him the youngest of Fëanor's seven sons; in later days the two were great hunters in the woods of Middle-earth, alike in mood and face.",
+      "At the Mouths of Sirion the sons of Fëanor fell upon the exiles of Gondolin and the remnant of Doriath — the last and cruellest of the slayings of Elf by Elf, and the third of the great wrongs achieved by the accursed oath. In that battle both Amrod and Amras were slain, and Maedhros and Maglor alone remained thereafter of the sons of Fëanor; some of their own people rebelled and were slain aiding Elwing against their lords. Elwing, bearing the Silmaril, cast herself into the sea, and though Maedhros and Maglor gained not the jewel, it was not lost, for Ulmo bore her up out of the waves and gave her the likeness of a great white bird. The knowledge of their oath unfulfilled returned to torment the survivors."],
+
+    // beor: fix 'found his people' (Finrod found Bëor's people, not his own) and the misplaced
+    // 'they named him Nóm' (Men named Felagund Nóm); fix the descendants — Húrin, Túrin and Tuor
+    // are of the house of Hador, the Third House of the Edain, while Bëor's line runs through
+    // Boromir, Bregor and Barahir to Beren, and so to the Kings of Númenor; add the
+    // book-attested 'four and forty of which he had served King Felagund'.
+    "beor": ["s",
+      "The first of Men to enter Beleriand, whose people Finrod Felagund found asleep by their dying fire in the north of Ossiriand; Finrod was the first of the Eldar they met, and they called him Nóm, meaning Wisdom, and took him for their lord.",
+      "Finrod Felagund found the people of Bëor asleep round their dying fire in a valley among the foothills below the springs of Thalos, and it was not long before he could hold converse with Bëor. He took up the rude harp Bëor had laid aside and played music such as the ears of Men had not heard, and sang to them of the making of Arda and the bliss of Aman; and Men called him Nóm, that is Wisdom, and after him they named their folk Nómin, the Wise. Bëor begged leave to go with him and remained in the service of the King of Nargothrond while his life lasted. At last Bëor the Old died when he had lived three and ninety years, for four and forty of which he had served King Felagund — of no wound or grief, but stricken by age, he passed in peace, so that the Eldar saw for the first time the swift waning of the life of Men. His line ran through Boromir son of Boron, grandson of Bëor the Old, who held Dorthonion and Ladros; Boromir's son Bregor was father of Bregolas and Barahir, and Barahir's son was Beren, who won the Silmaril — from Beren and Lúthien came Dior, Elwing and Elros, and the Kings of Númenor after. Húrin, Túrin and Tuor were of the house of Hador, the Third House of the Edain, though Morwen, Túrin's mother, was of Bëor's house."],
+
+    // tar-minastir: tag s → s,l (named in the Silmarillion and in the LotR appendices king list
+    // and Tale of Years); DESC 'broke Sauron's first rise to power' → what the books say;
+    // DEEP: Eregion was laid waste in 1697, not 1700, and Elrond founded the refuge of Imladris
+    // (he was not 'penned' there); the tower is the 'ancient tower of King Minastir', not one he
+    // is said to have built; add the book-attested 'He loved the Eldar but envied them'.
+    "tar-minastir": ["s,l",
+      "The eleventh King of Númenor, who sent a great force to the aid of Gil-galad and a great navy from Númenor to Lindon that drove Sauron out of Eriador.",
+      "Already in the days of Tar-Minastir the eleventh King, Sauron had fortified the land of Mordor and built there the Tower of Barad-dûr, and thereafter he strove ever for the dominion of Middle-earth; and he never forgot the aid this king had rendered to Gil-galad in the time when the One Ring was forged and there was war between Sauron and the Elves in Eriador. The first sign of the shadow that was to fall upon Númenor appeared in his days; he loved the Eldar but envied them. Sauron's forces invaded Eriador in 1695 and laid Eregion waste in 1697, and Elrond founded the refuge of Imladris; in 1699 Sauron overran Eriador. In 1700 Tar-Minastir sent a great navy from Númenor to Lindon: Sauron was defeated, and the next year driven out of Eriador, and the Westlands had peace for a long while. There stood an ancient tower of King Minastir upon the hill of Oromët nigh to Andúnië, which his descendant Tar-Palantir ascended often, gazing westward in yearning, hoping to see, maybe, some sail upon the sea. But no ship came ever again from the West to Númenor."],
+
+    // marach: 'Third House of Men' → 'Third House of the Edain' (the appendices' own phrase);
+    // DEEP: add the book-attested Amlach (a grandson of Marach who led the Estolad discontent,
+    // then repented and entered Maedhros's service); tighten Magor's descent to Beleriand to
+    // what the Silmarillion says.
+    "marach": ["s",
+      "The patriarch who led the Third House of the Edain over the Blue Mountains into Beleriand — a tall and warlike folk marching in ordered companies, and ancestor of Hador and all his line.",
+      "Marach came last of the three kindreds of the Edain. Hearing that the people of Bëor were dwelling in a green and fertile land, he came down the Dwarf-road and settled in the country south and east of the dwellings of Baran son of Bëor; and he remained in Estolad until his death. His son Malach (called Aradan) dwelt in Hithlum for fourteen years and learned the Elven-tongue, and his grandson Magor passed down Sirion into Beleriand with many of the people, and they dwelt a while in the vales of the southern slopes of Ered Wethrin. One of Marach's grandsons, Amlach, led the discontent in Estolad with the leaders of the sons of Bëor, then repented and went north into the service of Maedhros; those who followed him turned back over the mountains into Eriador and were forgotten. His line runs through Hador to Húrin, Túrin, Tuor and Eärendil, and from Eärendil's sons came the Kings of Númenor."],
+
+    // ── Batch 28: character book-attribution corrections verified against corpus ──
+    // thuringwethil: Silmarillion names Thuringwethil (bat-fell of Thuringwethil); LotR does not — tag l → s
+    "thuringwethil": ["s",
+      "Sauron's messenger when he ruled the werewolf isle — a bat-winged spirit of shadow. Lúthien stole her cloak to walk into Angband unseen.",
+      "Her fate is not told; her shape is what Sauron took to flee Tol-in-Gaurhoth when Huan defeated him — he flew away in vampire form, and whether his bat-messenger survived the First Age's end, no tale records."],
+
+    // ── Batch 29 (this sweep): character guide corrections verified against .tmp-books ──
+    // gildor-inglorion: fix quote — 'A star rests on the bearer' is not in the books;
+    // Gildor's actual words are 'I name you Elf-friend; and may the stars shine upon the end of your road!'
+    "gildor-inglorion": ["l",
+      "The first Elf Frodo ever meets properly — a wandering lord whose company lights the Road and sings away a Black Rider's evening. 'I name you Elf-friend; and may the stars shine upon the end of your road!'",
+      "His wandering companies kept the roads of Eriador through the last years of the Third Age. He met Frodo on the eve of everything, gave him word, song and warning, and passed on — over sea in time, like all his people, his own particular ending untold."],
+
+    // finduilas-of-dol-amroth: tag l,s → l (Silmarillion's Finduilas is a different person,
+    // daughter of Orodreth, wife of Gwindor; this Finduilas of Dol Amroth is LotR appendices only).
+    // DEEP: fix 'Her son Faramir never knew her' — he was 5 when she died; use book phrasing.
+    "finduilas-of-dol-amroth": ["l",
+      "Denethor's wife — a lady of great beauty and gentle heart, daughter of Adrahil of Dol Amroth, and the mother of Boromir and Faramir.",
+      "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of her sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir was young when she died; she was to him but a memory of loveliness in far days and of his first grief. Her mantle, woven for her, was later sent by Faramir and wrapped about Éowyn on the city walls."],
   },
 
   placeRegions: {},
