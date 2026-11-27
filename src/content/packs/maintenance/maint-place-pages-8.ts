@@ -34,6 +34,11 @@ export const pack: Pack = {
       "In the year 2912 of the Third Age, great floods devastated Enedwaith and Minhiriath; Tharbad was ruined and deserted. " +
       "The North-kingdom of Arnor broke up; the Rangers of the North took up their watch over the empty land, " +
       "and the grass grew wild over the ruins of Tharbad and the old fords of the Greyflood.",
+
+    morthond:
+      "The long chill river of the south of Gondor, rising in the mountains and flowing at last to the sea that washes the walls of Dol Amroth. " +
+      "The great Blackroot Vale through which it runs was the muster-point for Duinhir's bowmen marching to Minas Tirith. " +
+      "The Morthond Vale made a great bay that beat up against the sheer southern faces of the mountains.",
   },
 
   // ─── Contents-page regions ────────────────────────────────────────────────
