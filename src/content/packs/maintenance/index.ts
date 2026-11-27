@@ -24,7 +24,6 @@ import { pack as m04 } from "./maint-04.js";
 import { pack as m07 } from "./maint-07.js";
 import { pack as m24 } from "./maint-24.js";
 import { pack as m100 } from "./maint-100.js";
-import { pack as m0X } from "./maint-0X.js";
 import { pack as m25 } from "./maint-25.js";
 import { pack as m26 } from "./maint-26.js";
 import { pack as m30 } from "./maint-30.js";
@@ -68,4 +67,4 @@ import { pack as m105 } from "./maint-105.js";
 import { pack as m107 } from "./maint-107.js";
 import { pack as m108 } from "./maint-108.js";
 
-export const MAINT_PACKS: Pack[] = [m01, m03, m04, m07, m24, m25, m26, m30, m31, m36, m37, m39, m38, m47, m48, m49, m50, m52, m55, m56, m57, m60, m61, m62, m63, m64, m65, m67, m68, m69, m70, m73, m79, m80, m81, m83, m84, m86, m87, m89, m90, m92, m96, m99, m100, m0X, m105, m107, m108];
+export const MAINT_PACKS: Pack[] = [m01, m03, m04, m07, m24, m25, m26, m30, m31, m36, m37, m39, m38, m47, m48, m49, m50, m52, m55, m56, m57, m60, m61, m62, m63, m64, m65, m67, m68, m69, m70, m73, m79, m80, m81, m83, m84, m86, m87, m89, m90, m92, m96, m99, m100, m105, m107, m108];
