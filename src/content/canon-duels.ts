@@ -35,6 +35,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "olog-hai",
   },
+  "eowyn|mountain-troll-of-gorgoroth": {
+    note: "The books attribute the hammer-blow that broke Éowyn's arm to the Witch-king's mace, not a troll (ROTK Ch. 6). The mountain-troll (hill-troll) that Pippin slew at the Black Gate was a separate encounter (ROTK Ch. 9). The chronicle scores the troll the stronger by a hair.",
+    src: "l",
+    chronicle: "mountain-troll-of-gorgoroth",
+  },
   "gandalf|witch-king-of-angmar": {
     note: "They faced each other across the broken gate of Minas Tirith as the cock crowed and the horns of Rohan came - the duel the book never finishes.",
     src: "l",
