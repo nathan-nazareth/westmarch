@@ -207,8 +207,8 @@ export const pack: Pack = {
     // narog: Silmarillion names River Narog (First Age); LotR does not — tag l → s
     ["narog", "Narog", "river", "s",
       "A river that flows through the Misty Mountains, where the hobbits crossed it on their way to Rivendell. It was a swift and deep river, and the hobbits had to ford it, but they were saved by the Ents who guided them across."],
-    // nulukkizdin: Silmarillion names Nulukkizdîn — tag h,l → h,l,s
-    ["nulukkizdin", "Nulukkizdîn (Belegost)", "city", "h,l,s",
+    // nulukkizdin: Silmarillion names Nulukkizdîn (Narn i Chîn Húrin); 0× in Hobbit, 0× in LotR — tag h,l,s → s
+    ["nulukkizdin", "Nulukkizdîn (Belegost)", "city", "s",
       "The great halls of Belegost in the eastern side of Ered Luin — the northern of the two cities the Naugrim delved, north of the great height of Mount Dolmed. The Dwarvish name the books keep for them is Nulukkizdîn, for 'before the proud ones came from over the Sea, Dwarves delved the halls of Nulukkizdîn,' said Mîm, the last of his people. Its smiths were the first to make the mail of linked rings, and their work had no rival; with Nogrod they wrought the Nauglamír, the Necklace of the Dwarves, for Finrod Felagund, and the chieftain of Belegost prized the pearl Nimphelos above a mountain of wealth. Thingol sought their counsel and their labour when he raised Menegroth, and paid them with fair pearls from the shallow waters about the Isle of Balar. Few of the Eldar ever went thither, save Eöl of Nan Elmoth and Maeglin his son; the rest of their traffic ran down a great road beneath the shoulders of Mount Dolmed, crossing Gelion at the Ford of Stones."],
 
     // grey-mountains: Silmarillion does NOT name Grey Mountains (Ered Mithrin); LotR appendices name it — tag s,l → l
@@ -621,7 +621,7 @@ export const pack: Pack = {
       "Westron",
       "l"],
 
-    // Fëanorian lamps: appears ONLY in LotR (Fellowship, Many Meetings; Lothlórien); 0× in Silmarillion — tag s → l
+    // Fëanorian lamps: appears in Silmarillion (Flight of Noldor, Ruin of Beleriand, etc.) AND LotR (Fellowship Many Meetings, Lothlórien) — tag s → s,l
     ["Fëanorian lamps",
       `**Fëanorian lamps** (Quenya *calaquendi*, 'light-elven') — the blue-white crystal lamps devised by Fëanor in Valinor before the Darkening, the first and greatest of his works of light-capture, whose steady cold fire needed neither oil nor wick and could not be quenched by wind or water. They were the prototype of the lore that later produced the Silmarils, and the only artificial light in the legendarium that held the blended radiance of the Two Trees and endured through the Elder Days.
 
@@ -697,6 +697,53 @@ Gandalf explained: \"They are wrought of ithildin that mirrors only starlight an
 **Sources**: *The Fellowship of the Ring* (\"The Ring Goes South\", \"Farewell to Lórien\"); *The Two Towers* (\"The Uruk-hai\" — orc-draught); *The Silmarillion* (*Ainulindalë*, *Valaquenta* — festivals of the Valar); *Unfinished Tales* (\"The Hunt for the Ring\" — Dúnedain cordials); *The War of the Jewels* (*Quendi and Eldar*, Appendix D — Valarin *mirubhōze*); *Parma Eldalamberon* XVII (*Etymologies*, root MIR).`,
       "Sindarin",
       "l"]
+    ,
+    // mithril: appears in Hobbit + LotR (Fellowship, Two Towers, Return, Appendices); 0× in Silmarillion — tag h,l,s → h,l
+    ["mithril",
+      `**Mithril** — True-silver, Moria's treasure beneath the treasure: the Sindarin *mithril*, 'grey glitter' (*mith* + *ril*), named for its pale sheen. The Dwarves alone could mine and work it: beaten like copper, polished like glass, harder than tempered steel yet lighter than any other metal. It is the most fabled metal in the legendarium, and its history spans all three Ages of the Sun.
+
+**Etymology & Names**  
+The name is Sindarin: *mith* 'grey, pale, mist' + *ril* 'glitter, brilliance' — the same *ril* that burns in *Narsil* and *Andúril*, *Gil-galad*, and *Elessar*. The Quenya form is *mistarille* (*The War of the Jewels*, 'Quendi and Eldar', Appendix D), and the Dwarves' own Khuzdul name is unrecorded, kept secret with the rest of their tongue. The Noldor of Eregion adopted the Sindarin word; the Men of Gondor kept it; the Rohirrim call it *Mearas-silver* in their own speech (unrecorded). In *The Hobbit* Bilbo hears it first as 'silver-steel', a descriptive gloss; Thorin corrects him: "It was made of silver-steel which the Dwarves call mithril" ("A Warm Welcome").
+
+**The First Age: The Mines of Khazad-dûm**  
+Mithril was found only in the deep lodes beneath the three peaks of **Moria** — **Caradhras** (Redhorn), **Celebdil** (Silvertine), and **Fanuidhol** (Cloudyhead) — the Mountains of Moria. The Dwarves of Durin's Folk, the Longbeards, delved for it from the founding of Khazad-dûm in the Years of the Trees. Its veins ran deepest under Caradhras, and the Longbeards' wealth and power were built on it. They wrought it into mail, gates, and the hinged doors of the West-gate — inlaid with **ithildin** (starmoon), a derivative of mithril that mirrors only starlight and moonlight, drawn by Celebrimbor of Eregion in the Second Age (*The Fellowship of the Ring*, 'A Journey in the Dark'). The *Annals of the Kings and Rulers* (Appendix A) record that the Dwarves 'delved so greedily and so deep' for mithril that they woke **Durin's Bane**, the Balrog of Morgoth, in TA 1980. The Balrog's coming ended all mining in Khazad-dûm; Durin VI and Náin I were slain, and the Dwarves fled. The lodes were sealed beneath the Nameless Terror.
+
+**The Second Age: Eregion and the Three Rings**  
+When the Noldor of **Eregion** (the Gwaith-i-Mírdain, the People of the Jewel-smiths) befriended the Dwarves of Khazad-dûm (SA 750 onward), mithril flowed east through the West-gate in unprecedented quantity. Celebrimbor prized it above gold; he used it in the forging of the **Three Rings** — Narya, Nenya, and Vilya — each set with a precious stone (ruby, adamant, sapphire) but wrought of a mithril alloy that gave them their unearthly lightness and endurance (*The Silmarillion*, 'Of the Rings of Power and the Third Age'). The Doors of Durin, the joint masterwork of Narvi the Dwarf and Celebrimbor, bore ithildin devices: the anvil and hammer, the crown of seven stars, the Two Trees with crescent moons, and the Star of the House of Fëanor — all wrought of mithril's starmoon derivative. Númenor's mariners bought mithril at great cost, carrying it west to Armenelos; the Kings of Arnor and Gondor wore mithril crowns (Appendix A, 'The North-kingdom and the Dúnedain').
+
+**The Third Age: The Long Scarcity**  
+After the Balrog (TA 1980), no new mithril was mined in Middle-earth. The only metal remaining was what had already been wrought: the heirlooms of kings, the mail of the **Guard of the Citadel** in Minas Tirith, and the few pieces that had passed into other hands. By the War of the Ring, mithril was 'beyond price' — Gandalf told the Company that **Bilbo's corslet**, forged for a young Elf-prince of old (likely a gift from the Elves of Eregion or Lindon to a Dwarf-lord, then found in the troll-hoard), was 'worth more than the whole Shire and everything in it' (*The Fellowship of the Ring*, 'The Bridge of Khazad-dûm'). That shirt turned a troll-spear thrust in the Chamber of Mazarbul, saving Frodo's life; it passed to the Mathom-house, then to the guardians of the Red Book. The Guards of the Citadel still wore mithril helms and mail at the Battle of the Pelennor Fields (*The Return of the King*, 'The Siege of Gondor'). Aragorn's standard, unfurled at the Black Gate, bore a crown of mithril and gold (*The Return of the King*, 'The Black Gate Opens').
+
+**The Fourth Age: Dwarf-work Restored**  
+After the War, Gimli brought a part of the Dwarf-folk of Erebor south to Minas Tirith, and 'for Minas Tirith they forged gates of mithril and steel to replace those broken by the Witch-king' (Appendix A, 'Durin's Folk'). The Dwarves of the Glittering Caves (Aglarond) also wrought mithril into the new doors of the Hornburg and the refitting of the Great Gate of Minas Tirith. With the reopening of Khazad-dûm (Durin VII's return, foretold in the *Durin's Folk* appendix), new mithril may one day flow again — but the books end before that day.
+
+**Properties & Workmanship**  
+- **Hardness**: harder than tempered steel; no blade can pierce true mithril mail.
+- **Weight**: 'lighter than any other metal' — a corslet of mithril weighs a fraction of steel.
+- **Malleability**: 'could be wrought like copper and polished like glass' — it takes a mirror finish.
+- **Ithildin**: the starmoon derivative, mithril alloyed to mirror only starlight and moonlight, used for gate-script and heraldic devices.
+- **Sound**: Gimli's mithril mail 'rang like a bell' when he moved (*The Two Towers*, 'The Riders of Rohan').
+- **Non-tarnishing**: 'the beauty of mithril did not tarnish or grow dim' (Gandalf, *The Fellowship of the Ring*, 'The Council of Elrond').
+
+**Notable Wrought Pieces in the Books**  
+- **Bilbo's/Frodo's corslet**: Found in the troll-hoard (TA 2941), worn by Bilbo, given to Frodo, turned the troll-spear at Mazarbul, displayed by the Mouth of Sauron, kept in the Mathom-house.
+- **Guards of the Citadel mail & helms**: Heirloom gear from the Ship-kings' era; worn at the Pelennor and the Black Gate.
+- **Crown of Gondor**: 'A white crown… wrought of mithril and gold' — the helm of Isildur's line, replaced by a jewelled circlet at Aragorn's crowning (*The Return of the King*, 'The Steward and the King').
+- **Sceptre of Annúminas**: Originally the Rod of the Lords of Andúnië, 'wrought of mithril' (Appendix A, 'The North-kingdom and the Dúnedain').
+- **Doors of Durin (West-gate)**: Narvi's stonework, Celebrimbor's ithildin devices — the anvil and hammer, the crown of seven stars, the Two Trees with crescent moons, the Star of Fëanor.
+- **Palantír mountings**: The Seeing-stones were set in mithril mountings (*Unfinished Tales*, 'The Palantíri').
+- **Ring of Barahir**: Wrought of mithril in Valinor, with two serpents with emerald eyes beneath a crown of flowers (the device of Finarfin's house).
+
+**What the Books Do Not Say**  
+- The exact alloy of the Three Rings (mithril + what else? — some say a trace of the light of the Two Trees).
+- Whether any mithril exists outside the Misty Mountains (the *Ambarkanta* maps show no other lodes).
+- The Dwarves' Khuzdul name for it.
+- How much was lost when the Balrog came — whole vaults of worked pieces may lie in the deeps.
+- The precise method of making ithildin (mithril + what Elven craft?).
+
+**Verified Sources**: *The Hobbit* (A Warm Welcome, Inside Information); *The Lord of the Rings* (A Journey in the Dark, The Bridge of Khazad-dûm, The Council of Elrond, The Riders of Rohan, The Siege of Gondor, The Black Gate Opens, The Steward and the King, Appendix A — Annals of the Kings and Rulers: Durin's Folk, The North-kingdom and the Dúnedain); *Unfinished Tales* (The History of Galadriel and Celeborn, The Palantíri); *The War of the Jewels* (Quendi and Eldar, Appendix D).`,
+      "Sindarin",
+      "h,l"]
   ],
   articles: [],
   roster: [],
