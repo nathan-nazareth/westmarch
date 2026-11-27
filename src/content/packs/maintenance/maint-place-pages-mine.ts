@@ -6,7 +6,7 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-mine",
-  title: "Place pages — deepen thin endings, add Torech Ungol & three-farthing-stone, fix Cirith Ungol region",
+  title: "Place pages — deepen thin endings, add Torech Ungol & Durthang, fix Cirith Ungol region",
   scope: "Small, verified increments only.",
 
   // ─── Place regions ──────────────────────────────────────────────────────────
@@ -14,7 +14,17 @@ export const pack: Pack = {
   // fast-fail check passes — every place must be filed under a region.
   placeRegions: {
     "The Shire & Eriador": ["calen", "combe", "three-farthing-stone", "green-dragon"],
-    "Mordor": ["minas-morgul", "cirith-ungol", "torech-ungol"],  // fix: Cirith Ungol & Torech Ungol belong in Mordor
+    // fix: Cirith Ungol, Torech Ungol and Durthang all lie in Mordor, on the
+    // north side of the Ephel Dúath: Cirith Ungol is the spider's stair up
+    // to the Tower of the Moon (*The Return of the King*, "The Land of
+    // Shadow"), and Durthang was an orc-castle in the dale of Udûn.
+    "Mordor": ["minas-morgul", "cirith-ungol", "torech-ungol", "durthang"],
+    // fix: Eregion (Hollin) and Ost-in-Edhil are in the Misty Mountains, not
+    // Eriador. *The Silmarillion*, "Of the Rings of Power and the Third Age":
+    // "Eregion was nigh to the great mansions of the Dwarves that were named
+    // Khazad-dûm", and "From Ost-in-Edhil, the city of the Elves, the highroad
+    // ran to the west gate of Khazad-dûm".
+    "The Misty Mountains & the North": ["eregion", "ost-in-edhil"],
     "Valinor & the Blessed Realm": [],
   },
 
@@ -58,6 +68,15 @@ export const pack: Pack = {
       "cave",
       "l",
       "The tunnel-lair of Shelob beneath the pass of Cirith Ungol, a labyrinth of foul passages where the Great Spider dwelt. Frodo and Sam entered it on their desperate march to Mount Doom; Sam wounded Shelob there with Sting and the Phial of Galadriel (*The Two Towers*, \"Shelob's Lair\")."
+    ],
+    // Durthang: the old orc-castle in the angle of the western spur, above
+    // the dale of Udûn, with the road that ran down to the Isenmouthe.
+    [
+      "durthang",
+      "Durthang",
+      "fortress",
+      "l",
+      "The old castle of Durthang, high in the angle where the western spur of the Ephel Dúath branched from the main range, one of the many orc-holds that clustered about the dale of Udûn. The road from it wound down along a shelf cut in the spur and away to the Isenmouthe (*The Return of the King*, \"The Land of Shadow\")."
     ],
   ],
 
@@ -122,6 +141,23 @@ export const pack: Pack = {
     "torech-ungol":
       "The lair collapsed in the quaking of the land when the Ring was unmade; the tunnels are sealed, and no spider of that breed walks Middle-earth again. " +
       "Shelob's fate is not told in the Red Book; she fled wounded into her tunnels, and whether she died there or survived in the dark, none can say (*The Two Towers*, \"Shelob's Lair\"; *The Return of the King*, \"Mount Doom\").",
+
+  // durthang deep ending with book-attested detail
+    "durthang":
+      "The castle was emptied when Sauron's host was broken; the road from it ran down to the Isenmouthe and the plain of Udûn, and the spur above it is bare rock again. " +
+      "On the day of the Host of the West a troop of heavy-armed uruks from Barad-dûr charged into the Durthang line at the road-meeting before the gate at the bridge-end and threw them into confusion (*The Return of the King*, \"The Land of Shadow\").",
+
+  // udun deepened with one book-attested detail: the tunnels and deep
+  // armouries of Mordor, dug behind the Morannon to defend the Black Gate.
+  "udun":
+    "The valley is open; the Black Gate is thrown down, the Isenmouthe is free, and the passes into Mordor stand wide. " +
+    "Behind the Morannon, in that dale, were the tunnels and deep armouries the servants of Mordor had made for the defence of the Black Gate, and there Sauron gathered his forces in haste to meet the onslaught of the Captains of the West; upon the out-thrust spurs forts and towers were built and watch-fires burned, and across the gap an earth-wall was raised with a deep trench across it, crossed only by a single bridge (*The Return of the King*, \"The Land of Shadow\").",
+
+  // eregion deepened with one book-attested detail: the realm laid waste,
+  // Celebrimbor slain, and the doors of Moria shut.
+  "eregion":
+    "The realm is ruins; the Gwaith-i-Mírdain are gone, the forges cold, and only the stones of Ost-in-Edhil remain. " +
+    "Eregion was nigh to the great mansions of the Dwarves named Khazad-dûm, and in it the craftsmen of the Gwaith-i-Mírdain surpassed in cunning all that had ever wrought save only Fëanor himself; and there Sauron's counsels were most gladly received, until in the end \"Eregion was laid waste, and Celebrimbor slain, and the doors of Moria were shut\" (*The Silmarillion*, \"Of the Rings of Power and the Third Age\").",
   },
 
   // Place aliases for the new places.
@@ -131,6 +167,7 @@ export const pack: Pack = {
     "dol-amroth": ["the Swan-knights' city"],
     "green-dragon": ["The Green Dragon Inn", "Green Dragon at Bywater", "Bywater inn"],
     "torech-ungol": ["Shelob's Lair", "Torech Ungol", "Shelob's Cave", "the Spider's Tunnel"],
+    "durthang": ["the castle of Durthang", "the Durthang line"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
