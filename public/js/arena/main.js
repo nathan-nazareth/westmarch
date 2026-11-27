@@ -128,6 +128,8 @@ function reset() {
     if (clearBtn) clearBtn.hidden = true;
     const searchbox = $(`input-${side}`).closest(".searchbox");
     if (searchbox) searchbox.classList.remove("has-text");
+    const searchStatus = document.getElementById(`search-status-${side}`);
+    if (searchStatus) searchStatus.textContent = "Enter a warrior's name to search.";
     state[side] = null;
     $(`card-${side}`).hidden = true;
     $(`hint-${side}`).hidden = false;
