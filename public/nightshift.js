@@ -14,10 +14,6 @@ const STALE_AFTER_MS = 45 * 60 * 1000;
 let rafId = null;
 let refreshing = false;
 
-// The board can be narrowed to one kind of session. The chosen filter
-// survives refreshes, so a reader watching the blocked work keeps that view
-// while the numbers underneath keep moving.
-let activeFilter = "all";
 // A filter click redraws the whole board, so the button the reader pressed
 // is replaced. Remember the choice so the focus can be put back afterwards.
 let restoreFilterFocus = false;
@@ -29,6 +25,22 @@ const FILTERS = [
   { key: "idle", label: "Idle" },
   { key: "stale", label: "Stale" },
 ];
+// The board can be narrowed to one kind of session. The chosen filter
+// survives refreshes, so a reader watching the blocked work keeps that view
+// while the numbers underneath keep moving. It also rides in the address
+// bar, so the view survives a reload and can be shared as a plain link.
+const FILTER_KEYS = new Set(FILTERS.map((f) => f.key));
+const wantedFilter = new URLSearchParams(location.search).get("filter");
+let activeFilter = FILTER_KEYS.has(wantedFilter) ? wantedFilter : "all";
+
+// Keep the address bar in step with the filter, so the board can be reloaded
+// or handed to a colleague without losing the reader's chosen view.
+function syncFilterUrl() {
+  const url = new URL(location.href);
+  if (activeFilter === "all") url.searchParams.delete("filter");
+  else url.searchParams.set("filter", activeFilter);
+  history.replaceState(null, "", url.pathname + url.search + url.hash);
+}
 
 // A session is stale when it was working and then went quiet. The summary
 // has always counted those, but the reader had no way to narrow the board
@@ -131,7 +143,7 @@ function render() {
     const sessionsHTML = shown.length
       ? shown.map(renderSession).join("")
       : sessions.length
-        ? `<p class="empty">No sessions are ${activeFilter} right now.</p>`
+        ? `<p class="empty">No sessions are ${(FILTERS.find((f) => f.key === activeFilter)?.label || activeFilter).toLowerCase()} right now.</p>`
         : `<p class="empty">No session reports yet. Create <code>data/nightshift/session-01.json</code> to start.</p>`;
 
     document.getElementById("content").innerHTML = `
@@ -215,6 +227,7 @@ document.addEventListener("click", (e) => {
   const key = btn.dataset.filter;
   if (!FILTERS.some((f) => f.key === key) || key === activeFilter) return;
   activeFilter = key;
+  syncFilterUrl();
   // The redraw below replaces the button that was clicked, so remember to
   // hand the focus back to the filter once the new board is in place.
   restoreFilterFocus = true;
