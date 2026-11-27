@@ -527,6 +527,86 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "frealaf",
   },
+  // ⚔️ Sauron above the Lord of Balrogs ⚔️
+  // Silmarillion: Sauron, greatest of Morgoth's servants, above Gothmog.
+  "gothmog|sauron": {
+    note: "Sauron was the greatest of Morgoth's servants, and Gothmog Lord of Balrogs was his captain. The chronicle scores Sauron the stronger, and the books set him above all Balrogs.",
+    src: "s",
+    chronicle: "sauron",
+  },
+
+  // ⚔️ Lord of Balrogs above the Balrog of Moria ⚔️
+  // Silmarillion: Gothmog is captain of the Balrogs; Durin's Bane is one of them.
+  "durins-bane|gothmog": {
+    note: "Gothmog was the Lord of Balrogs, high-captain of Angband; Durin's Bane was one of the Balrogs that served under him. The chronicle scores Gothmog the stronger.",
+    src: "s",
+    chronicle: "gothmog",
+  },
+
+  // ⚔️ Fëanor mightiest of the Noldor ⚔️
+  // Silmarillion: Fëanor greatest in body and mind among the Noldor.
+  "feanor|fingolfin": {
+    note: "Fëanor was the mightiest of all the Noldor in body and mind, and Fingolfin his half-brother, though a great king, did not equal him. The chronicle scores Fëanor the stronger.",
+    src: "s",
+    chronicle: "feanor",
+  },
+
+  // ⚔️ Gil-galad exceeds Elendil ⚔️
+  // Silmarillion: Gil-galad the High King surpassed Elendil the Tall.
+  "elendil|gil-galad": {
+    note: "Gil-galad was the last High King of the Noldor in Middle-earth, and his power exceeded even Elendil the Tall, though both fell against Sauron. The chronicle scores Gil-galad the stronger.",
+    src: "s",
+    chronicle: "gil-galad",
+  },
+
+  // ⚔️ Galadriel mightiest of the Eldar remaining ⚔️
+  // LOTR/Silmarillion: Galadriel surpasses Elrond in power and wisdom.
+  "elrond|galadriel": {
+    note: "Galadriel was the mightiest and fairest of all the Elves that remained in Middle-earth; Elrond was her herald and did not equal her in power. The chronicle scores Galadriel the stronger.",
+    src: "s",
+    chronicle: "galadriel",
+  },
+
+  // ⚔️ Father of Dragons above the last great worm ⚔️
+  // Silmarillion/Hobbit: Glaurung the first flame outburns Smaug the last heir.
+  "glaurung|smaug": {
+    note: "Glaurung was the Father of Dragons, the first of the fire-drakes; Smaug was the last of his kind. The first flame outburns the last heir. The chronicle scores Glaurung the stronger.",
+    src: "s",
+    chronicle: "glaurung",
+  },
+
+  // ⚔️ Elendil the Tall above his son Isildur ⚔️
+  // Silmarillion/LOTR: Elendil exceeds Isildur in stature and power.
+  "elendil|isildur": {
+    note: "Elendil the Tall was the mightiest of the Exiles of Númenor; Isildur his son, though great, did not reach his father's stature. The chronicle scores Elendil the stronger.",
+    src: "s",
+    chronicle: "elendil",
+  },
+
+  // ⚔️ Túrin the Bane of Glaurung above Húrin Thalion ⚔️
+  // Silmarillion: Túrin of greater stature than his father.
+  "hurin|turin": {
+    note: "Túrin was of greater stature than his father Húrin, and became the Bane of Glaurung; Húrin was the mightiest mortal warrior of his time, but the son surpassed him. The chronicle scores Túrin the stronger.",
+    src: "s",
+    chronicle: "turin",
+  },
+
+  // ⚔️ Fingolfin High King above Húrin Thalion ⚔️
+  // Silmarillion: The elf-king over the mightiest mortal.
+  "fingolfin|hurin": {
+    note: "Fingolfin was High King of the Noldor and rode alone to Angband; Húrin was the mightiest mortal warrior, but the Elven-king exceeded him. The chronicle scores Fingolfin the stronger.",
+    src: "s",
+    chronicle: "fingolfin",
+  },
+
+  // ⚔️ Eldest Ent above the hasty Ent ⚔️
+  // LOTR: Treebeard is eldest and strongest of the Ents.
+  "quickbeam|treebeard": {
+    note: "Treebeard was the Eldest of the Ents, and the strongest; Quickbeam was hasty and younger, and did not equal him. The chronicle scores Treebeard the stronger.",
+    src: "l",
+    chronicle: "treebeard",
+  },
+
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */

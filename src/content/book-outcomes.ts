@@ -523,6 +523,86 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Fréaláf son of Hild, Helm's nephew, came with a small company of desperate men and surprised Wulf in Meduseld, slaying him and regaining Edoras (The Lord of the Rings, Appendix A).",
     src: "l", kind: "winner",
   },
+  // ⚔️ Sauron above the Lord of Balrogs ⚔️
+  // Silmarillion: Sauron, greatest of Morgoth's servants, above Gothmog.
+  "gothmog|sauron": {
+    winner: "sauron",
+    how: "Sauron was the greatest of Morgoth's servants; Gothmog Lord of Balrogs was his captain. The books set Sauron above all Balrogs.",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Lord of Balrogs above the Balrog of Moria ⚔️
+  // Silmarillion: Gothmog is captain of the Balrogs; Durin's Bane is one of them.
+  "durins-bane|gothmog": {
+    winner: "gothmog",
+    how: "Gothmog was the Lord of Balrogs, high-captain of Angband; Durin's Bane was one of the Balrogs that served under him.",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Fëanor mightiest of the Noldor ⚔️
+  // Silmarillion: Fëanor greatest in body and mind among the Noldor.
+  "feanor|fingolfin": {
+    winner: "feanor",
+    how: "Fëanor was the mightiest of all the Noldor in body and mind; Fingolfin his half-brother, though a great king, did not equal him.",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Gil-galad exceeds Elendil ⚔️
+  // Silmarillion: Gil-galad the High King surpassed Elendil the Tall.
+  "elendil|gil-galad": {
+    winner: "gil-galad",
+    how: "Gil-galad was the last High King of the Noldor in Middle-earth, and his power exceeded even Elendil the Tall, though both fell against Sauron.",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Galadriel mightiest of the Eldar remaining ⚔️
+  // LOTR/Silmarillion: Galadriel surpasses Elrond in power and wisdom.
+  "elrond|galadriel": {
+    winner: "galadriel",
+    how: "Galadriel was the mightiest and fairest of all the Elves that remained in Middle-earth; Elrond was her herald and did not equal her in power.",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Father of Dragons above the last great worm ⚔️
+  // Silmarillion/Hobbit: Glaurung the first flame outburns Smaug the last heir.
+  "glaurung|smaug": {
+    winner: "glaurung",
+    how: "Glaurung was the Father of Dragons, the first of the fire-drakes; Smaug was the last of his kind. The first flame outburns the last heir.",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Elendil the Tall above his son Isildur ⚔️
+  // Silmarillion/LOTR: Elendil exceeds Isildur in stature and power.
+  "elendil|isildur": {
+    winner: "elendil",
+    how: "Elendil the Tall was the mightiest of the Exiles of Númenor; Isildur his son, though great, did not reach his father's stature.",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Túrin the Bane of Glaurung above Húrin Thalion ⚔️
+  // Silmarillion: Túrin of greater stature than his father.
+  "hurin|turin": {
+    winner: "turin",
+    how: "Túrin was of greater stature than his father Húrin, and became the Bane of Glaurung; Húrin was the mightiest mortal warrior of his time, but the son surpassed him.",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Fingolfin High King above Húrin Thalion ⚔️
+  // Silmarillion: The elf-king over the mightiest mortal.
+  "fingolfin|hurin": {
+    winner: "fingolfin",
+    how: "Fingolfin was High King of the Noldor and rode alone to Angband; Húrin was the mightiest mortal warrior, but the Elven-king exceeded him.",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Eldest Ent above the hasty Ent ⚔️
+  // LOTR: Treebeard is eldest and strongest of the Ents.
+  "quickbeam|treebeard": {
+    winner: "treebeard",
+    how: "Treebeard was the Eldest of the Ents, and the strongest; Quickbeam was hasty and younger, and did not equal him.",
+    src: "l", kind: "winner",
+  },
+
 };
 
 /**
