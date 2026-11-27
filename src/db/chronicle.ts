@@ -1,4 +1,4 @@
-// ─── The chronicle — the arena's bounded memory ─────────────────────────────
+// ִִִ The chronicle - the arena's bounded memory ִִִִִִִִִִִִִִִִִִִִִִִִ
 // Every duel the writable server judges is recorded in the `fights` table.
 // That table lives inside db/duels.db, which is committed to the repository
 // and bundled into the Cloudflare Worker, so it cannot be allowed to grow
@@ -7,9 +7,9 @@
 //
 // Two numbers therefore live apart:
 //
-//   · the ROWS kept — the newest FIGHT_CAP fights, enough for the history
+//   ת the ROWS kept - the newest FIGHT_CAP fights, enough for the history
 //     panel and any page that wants recent bouts;
-//   · the TOTAL judged — MAX(id). The bounded table always retains the
+//   ת the TOTAL judged - MAX(id). The bounded table always retains the
 //     newest rows, so SQLite's implicit rowid remains greater than every
 //     historical id and the highest id is the count of duels ever judged,
 //     even after the old rows are gone. That is the number the footer shows,
@@ -48,9 +48,9 @@ export const FIGHT_CAP = 4096;
  *  the hot duel path free of a DELETE on every request). */
 export const FIGHT_SLACK = FIGHT_CAP * 4;
 
-/** Total duels ever judged — the highest id ever handed out. */
+/** Total duels ever judged - AUTOINCREMENT's persistent sequence counter. */
 export function fightTotal(db: ChronicleDb): number {
-  const row = chronicleStatement(db, "SELECT MAX(id) AS n FROM fights").get() as { n: number | null } | undefined;
+  const row = chronicleStatement(db, "SELECT seq AS n FROM sqlite_sequence WHERE name = 'fights'").get() as { n: number | null } | undefined;
   return row?.n ?? 0;
 }
 
