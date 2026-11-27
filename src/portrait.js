@@ -25,13 +25,29 @@ const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
  * Every normalized key a portrait file may be named after for `char`.
  * Accepts the alias list under either `aliasesNorm` or the database's
  * `aliases_norm` column name, so callers can pass a raw row straight through.
+ * Also accepts array format from src/content/roster.ts: [name, aliases, ...]
  *
- * @param {{ slug?: string, name?: string, aliasesNorm?: string, aliases_norm?: string }} char
+ * @param {{ slug?: string, name?: string, aliasesNorm?: string, aliases_norm?: string } | [string, string, ...]} char
  * @returns {Set<string>}
  */
 export function portraitKeys(char) {
-  const { slug, name } = char;
-  const aliasList = char.aliasesNorm ?? char.aliases_norm ?? "";
+  let slug, name, aliasList;
+  if (typeof char === "object" && !Array.isArray(char)) {
+    // Object format: { slug, name, aliasesNorm | aliases_norm }
+    slug = char.slug;
+    name = char.name;
+    aliasList = char.aliasesNorm ?? char.aliases_norm ?? "";
+  } else if (Array.isArray(char)) {
+    // Array format: [name, aliases, species, faction, ...]
+    name = char[0];
+    aliasList = char[1] ?? "";
+    // Derive slug from name: lowercase, replace non-alphanumeric with -
+    slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  } else {
+    slug = String(char);
+    name = String(char);
+    aliasList = "";
+  }
   const keys = new Set([clean(normalize(slug)), clean(normalize(name))]);
   for (const a of String(aliasList).split(",")) {
     const t = clean(normalize(a.trim()));
