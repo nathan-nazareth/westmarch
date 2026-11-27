@@ -90,7 +90,7 @@ ${placeholders}`,
   // Only the eight newest pending bouts can appear in the history response,
   // so retaining the entire batch needlessly grows the Bun server's heap.
   const PENDING_HISTORY_LIMIT = 8;
-  const pendingFights: { winner: string; loser: string; fought_at: string }[] = [];
+  const pendingFights: { winner: string; loser: string; foughtAt: number }[] = [];
   /** Write the queued duels in chunked INSERTs. The caller owns the
    *  transaction - use flushFights() unless a transaction is already open. */
   const flushFightsInTx = () => {
@@ -467,7 +467,7 @@ commitFightWrite.run();
         pendingFights.push({
           winner: winnerIsA ? a.name : b.name,
           loser: winnerIsA ? b.name : a.name,
-          fought_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+          foughtAt: Date.now(),
         });
         if (pendingFights.length > PENDING_HISTORY_LIMIT) {
           pendingFights.shift();
@@ -497,7 +497,11 @@ commitFightWrite.run();
 
     if (path === "/api/fights") {
       if (!platform.writable) return json([]); // history is client-side on serverless
-      const recentPending = pendingFights.slice(-8).reverse();
+      const recentPending = pendingFights.slice(-8).reverse().map(({ winner, loser, foughtAt }) => ({
+        winner,
+        loser,
+        fought_at: new Date(foughtAt).toISOString().slice(0, 19).replace("T", " "),
+      }));
       const rows = pendingFights.length >= 8
         ? recentPending
         : [...recentPending, ...q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
