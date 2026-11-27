@@ -51,7 +51,7 @@ const BASE_ALIASES: Record<string, string> = {
   // epithet swallows the article and breaks the epithet link.
   "sauron": "the dark lord,dark lord sauron,sauron the deceiver,annatar,lord of gifts,necromancer,the eye,eye of sauron,second dark lord,gorthaur",
   "gandalf": "mithrandir,olórin,incanus,gandalf the white,white rider,stormcrow",
-  "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard,gandalf",
+  "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard",
   "saruman": "curunír,sharkey,man of skill,head of the order,chief of the wizards",
   "radagast": "radagast the brown,the brown,bird tamer,friend of beasts,radagast the bird tamer",
   "alatar": "morinehtar,blue wizard,the second blue wizard",
