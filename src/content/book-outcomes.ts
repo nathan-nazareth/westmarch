@@ -173,6 +173,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Beren wrestled Curufin from the saddle and took Angrist from his belt - sparing his life.",
     src: "s", kind: "winner",
   },
+  "beren|telchar": {
+    winner: "beren",
+    how: "At Sarn Athrad Beren fought his last fight and slew the Lord of Nogrod, wresting the Nauglamír from him; the dying Dwarf laid his curse upon all the treasure.",
+    src: "s", kind: "winner",
+  },
   "barahir|beren": {
     winner: "beren",
     how: "But the Enemy was victorious and Barahir was slain, and Beren escaping through great peril came over the Mountains of Terror into the hidden Kingdom of Thingol in the forest of Neldoreth (The Silmarillion, 'Of Beren and Lúthien').",

@@ -104,6 +104,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Beren wrestled Curufin from the saddle and took Angrist from his belt - sparing his life, which the tale has never quite forgiven.",
     src: "s",
   },
+  "beren|telchar": {
+    note: "At Sarn Athrad Beren fought his last fight and slew the Lord of Nogrod, wresting the Nauglamír from him; the dying Dwarf laid his curse upon all the treasure.",
+    src: "s",
+  },
   "beleg|mim": {
     note: "Mîm drew the sword Anglachel against Beleg, but Beleg seized it back and thrust it at the Dwarf, who fled in terror from the hill-top.",
     src: "s",
@@ -247,6 +251,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores Ungoliant the stronger in the duel (the amped Spider above the diminished Dark Lord), and the book gives Morgoth the Silmarils in the end.",
     src: "s",
     chronicle: "ungoliant-hungry",
+  },
+  "morgoth-diminished|ungoliant-unlight": {
+    note: "After the Balrogs drove her from Lammoth, Ungoliant in her shadow-weaver form returned to attack Morgoth once more; the Dark Lord drove her off in the end.",
+    src: "s",
   },
   "celegorm|dior-eluchil": {
     note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. (Vigour corrected — Dior is mortal, not a near-immortal Elven youth.)",
