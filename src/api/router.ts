@@ -82,6 +82,9 @@ export function createRouter(platform: Platform) {
   let fightQueue: number[] = [];
   // Serve pending bouts from memory so history reads do not force a tiny
   // SQLite transaction; the database flush can wait for a full batch.
+  // Only the eight newest pending bouts can appear in the history response,
+  // so retaining the entire batch needlessly grows the Bun server's heap.
+  const PENDING_HISTORY_LIMIT = 8;
   const pendingFights: { winner: string; loser: string; fought_at: string }[] = [];
   /** Write the queued duels in chunked INSERTs. The caller owns the
    *  transaction - use flushFights() unless a transaction is already open. */
@@ -458,6 +461,9 @@ commitFightWrite.run();
           loser: winnerIsA ? b.name : a.name,
           fought_at: new Date().toISOString().slice(0, 19).replace("T", " "),
         });
+        if (pendingFights.length > PENDING_HISTORY_LIMIT) {
+          pendingFights.shift();
+        }
         fightsSinceTrim++;
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
