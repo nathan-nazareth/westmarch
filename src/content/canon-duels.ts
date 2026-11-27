@@ -174,9 +174,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "samwise-gamgee",
   },
   "gimli|legolas": {
-    note: "Helm's Deep, the running count: forty-two to forty-one - Gimli's forty-two, and Legolas said \"You have passed my score by one.\" The chronicle gives the elf the edge by a hair; the dwarf keeps the argument.",
+    note: "Helm's Deep, the running count: forty-two to forty-one - Gimli's forty-two, and Legolas said \"You have passed my score by one.\" The chronicle scores the dwarf the stronger by a hair, matching the book's count.",
     src: "l",
-    chronicle: "legolas",
+    chronicle: "gimli",
   },
   "mountain-troll-of-gorgoroth|peregrin-took": {
     note: "The last stroke of a halfling at the Black Gate: Pippin's sword found the great troll-chief, and the troll fell on him. But the tale was not done with him yet.",
@@ -388,6 +388,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   "grishnakh|legolas": {
     note: "Grishnákh drew his sword to kill his captives rather than let them escape; but an arrow from the gloom pierced his right hand. Even as he leaped up and ran, a rider rode him down and a spear passed through him.",
+    src: "l",
+  },
+  "great-warg|legolas": {
+    note: "The last arrow of Legolas kindled in the air as it flew, and plunged burning into the heart of a great wolf-chieftain. All the others fled.",
     src: "l",
   },
   "frodo-baggins|gollum": {
