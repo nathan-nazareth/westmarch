@@ -28,7 +28,8 @@
 //     Tag h → h,l
 //   william-huggins: Stone-troll from The Hobbit — appears as statue in LotR (Fellowship finds them).
 //     Tag h → h,l
-//   beleg: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   beleg: CORRECTION — Beleg Strongbow appears ONLY in Silmarillion. The "Beleg 1039"
+//     in LotR Appendices is a different person (King of Arnor). Tag s,l → s
 //
 // Batch 43 (this sweep): corpus-verified place book-tag corrections (world.ts)
 //   mirkwood: appears in Hobbit, LotR, AND Silmarillion (Of the Rings of Power) — tag h,l → h,l,s
@@ -39,13 +40,20 @@
 //   esgaroth: appears in Hobbit AND LotR; NOT in Silmarillion — tag h → h,l
 //   forodwaith: appears in LotR Appendices; NOT in Silmarillion — tag l,s → l
 //   rhun: appears in LotR Appendices; NOT in Silmarillion — tag l,s → l
+//
+// Batch 44 (this sweep): corpus-verified character book-tag corrections
+//   anárion: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   fili: appears in The Hobbit AND LotR Appendices ("There fell also Fíli and Kíli") — tag h → h,l
+//   kili: appears in The Hobbit AND LotR Appendices ("There fell also Fíli and Kíli") — tag h → h,l
+//   dis: appears in The Hobbit AND LotR Appendices ("Dís was the daughter of Thráin II") — tag h → h,l
+//   thrain-i: appears ONLY in LotR Appendices; guide's Hobbit reference is erroneous — tag h,l → l
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 40-43",
-  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + tag s→s,l. Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion — different character from 1st Age Mablung); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR); beleg (s→s,l, appears in Silmarillion and LotR Appendices). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l).",
+  title: "Book-attribution corrections: batches 40-44",
+  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + tag s→s,l. Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR); beleg CORRECTION (s,l→s, only Silmarillion — Beleg 1039 in Appendices is a different person). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices).",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -89,8 +97,9 @@ export const pack: Pack = {
 
     // Beleg: DEEP claimed "March of Esgaroth" — Esgaroth is Third Age Laketown, not in Silmarillion.
     // Corpus: "wooded lands south of Teiglin".
-    // Also appears in LotR Appendices (Beleg 1039). Tag s → s,l
-    "beleg": ["s,l",
+    // CORRECTION: Beleg Strongbow appears ONLY in Silmarillion. The "Beleg 1039"
+    // in LotR Appendices is a different person (King of Arnor). Tag s,l → s
+    "beleg": ["s",
       "Beleg Cuthalion, called Strongbow, was fostered by [[thingol]] and served him as captain. The greatest archer then known in Middle-earth, he became the close companion of the young exile [[turin]] in the wilds of Beleriand.",
       "Beleg was fostered by [[thingol]] and Melian and served Thingol as captain of the people of Doriath; the book calls him 'the greatest archer that had ever yet been seen in Middle-earth' (*The Silmarillion*, 'Of Turin Turambar'). He met [[turin]] in the forest, first taking him for an orc, and the two became close companions. Beleg later tracked Túrin to an orc-camp in the wooded lands south of Teiglin, killed the guards, and freed him, hoping to bring him home to Doriath. That night, as Beleg tried to restrain the distraught Túrin, Túrin drew the black sword Gurthang, which he had taken from [[curufin]], and slew him. Beleg's own sword was Anglachel, not the blade that killed him. Beleg was buried where he fell beneath a green mound; its turf remained green through Túrin's lifetime and withered only when Túrin died (*The Silmarillion*, 'Of Turin Turambar')."
     ],
@@ -123,6 +132,33 @@ export const pack: Pack = {
     "william-huggins": ["h,l",
       "The third troll, the purse-owner, and the only one with a moment of mercy. Still a troll; still a statue on the road to Rivendell.",
       "His purse squealed 'old thief!' when Bilbo lifted it, which tells you everything about troll banking. He wanted to let the dwarves go at the end; the dawn did not agree. Bilbo found the trolls' cave behind the statues and began a hobbit's career as a burglar with a sword, a hood, and good boots, all Gondolin-made."
+    ],
+
+    // ── Batch 44: corpus-verified character book-tag corrections ──
+    // anárion: appears in Silmarillion AND LotR Appendices — tag s → s,l
+    "anarion": ["s,l",
+      "Elendil's younger son, who ruled Minas Anor and met his end in the siege of Barad-dûr. The Stewards of Gondor trace their line to him.",
+      "He and Isildur held the south-realm while their father ruled the north, and Anárion defended Osgiliath and Minas Anor through the war's worst years. In the last siege of Barad-dûr a stone cast from the tower struck his helm and killed him, SA 3440; his line ruled Gondor until the last king, and the Stewards served in his name for a thousand years."
+    ],
+    // fili: appears in The Hobbit AND LotR Appendices ("There fell also Fíli and Kíli") — tag h → h,l
+    "fili": ["h,l",
+      "One of Thorin's two young nephews — golden-bearded, cheerful, brave. He and his brother Kíli die defending Thorin's body at the Battle of Five Armies.",
+      "The brothers fell together over their wounded uncle at Ravenhill, hewn down shielding his body with their own — sons of Dís, the king's sister, the youngest hope of the elder line. The crown passed to Dáin, and the songs of Erebor name the three together."
+    ],
+    // kili: appears in The Hobbit AND LotR Appendices ("There fell also Fíli and Kíli") — tag h → h,l
+    "kili": ["h,l",
+      "The younger nephew — the fastest, friendliest Dwarf of the company. Falls beside Fíli and Thorin at the last.",
+      "He was the company's scout and finest bow, and he died as he had lived, close to his brother: both fell at Ravenhill defending Thorin's body, sons of Dís, sister of the king."
+    ],
+    // dis: appears in The Hobbit AND LotR Appendices ("Dís was the daughter of Thráin II") — tag h → h,l
+    "dis": ["h,l",
+      "Sister of Thorin Oakenshield; mother of Fíli and Kíli; the only Dwarf-woman named in the genealogies.",
+      "She was born in the Third Age and lived through the Quest of Erebor, the Battle of Five Armies, and the War of the Ring. Her husband was also of Durin's line. Though the books do not record her death, she was among the Dwarves who returned to Erebor after the Dragon's fall, and her sons Fíli and Kíli became heirs of Thorin until their end at Ravenhill."
+    ],
+    // thrain-i: appears ONLY in LotR Appendices; guide's Hobbit reference is erroneous — tag h,l → l
+    "thrain-i": ["l",
+      "A king of Durin's folk whose people fled Khazad-dûm after the Balrog killed his grandfather and father, Thráin established the kingdom of Erebor. In Third Age 1999 he became its first King under the Mountain, and his people found the Arkenstone in the mountain's roots (*The Lord of the Rings*, Appendix A, III, 'Durin's Tale'; Appendix B, 'The Third Age').",
+      "Thráin reigned for 209 years, dying in 2190 at the age of 256; his son Thorin I succeeded him. His long line included Thrór and Thráin II and eventually [[thorin-oakenshield]]. The kingdom established at Erebor outlived him by 271 years, until [[smaug]] seized its halls in 2461 (*The Lord of the Rings*, Appendix A, III, 'Durin's Tale'; Appendix B, 'The Third Age')."
     ],
   },
 
