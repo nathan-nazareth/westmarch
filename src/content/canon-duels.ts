@@ -256,6 +256,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "After the Balrogs drove her from Lammoth, Ungoliant in her shadow-weaver form returned to attack Morgoth once more; the Dark Lord drove her off in the end.",
     src: "s",
   },
+  "melkor-prime|ungoliant-hungry": {
+    note: "At the height of his power Melkor would have crushed the bloated Spider instantly; at Lammoth she overpowered the diminished Morgoth only because he had dispersed his might into Arda. The chronicle scores Melkor Prime the stronger, and the book bears this out.",
+    src: "s",
+    chronicle: "melkor-prime",
+  },
   "celegorm|dior-eluchil": {
     note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. (Vigour corrected — Dior is mortal, not a near-immortal Elven youth.)",
     src: "s",
