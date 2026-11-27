@@ -59,6 +59,16 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
     chronicle: "morgoth-diminished",
   },
+  "tulkas|morgoth-diminished": {
+    note: "Tulkas stood forth as champion of the Valar and wrestled with him, and cast him upon his face; and he was bound with the chain Angainor that Aulë had wrought, and led captive (The Silmarillion, 'Of the Coming of the Elves'). That was Melkor before his power was dispersed into Arda - the same Dark Lord the chronicle scores here in his diminished form. The chronicle scores the Valar the stronger.",
+    src: "s",
+    chronicle: "tulkas",
+  },
+  "beren|morgoth-diminished": {
+    note: "The books do not give this to Beren. He drew the knife Angrist and cut a Silmaril from the Iron Crown, but the knife snapped, and only a shard flying smote Morgoth's cheek; Morgoth lived, and Beren fled Angband and was slain (The Silmarillion, 'Of Beren and Lúthien'). The chronicle scores Morgoth the stronger.",
+    src: "s",
+    chronicle: "morgoth-diminished",
+  },
   "feanor|gothmog": {
     note: "At Eithel Sirion he fought alone against a host of Balrogs until Gothmog, their captain, smote him down. The chronicle scores him the mightiest of the Noldor - but no one stands alone against a host.",
     src: "s",

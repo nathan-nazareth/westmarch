@@ -60,6 +60,16 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At Eithel Sirion Gothmog, captain of the Balrogs, smote Fëanor down.",
     src: "s", kind: "override",
   },
+  "beren|morgoth-diminished": {
+    winner: "morgoth-diminished",
+    how: "Beren drew the knife Angrist and cut a Silmaril from the Iron Crown, but the knife snapped and only a shard smote Morgoth's cheek; Morgoth lived and rose, and Beren fled Angband and was slain (The Silmarillion, 'Of Beren and Lúthien').",
+    src: "s", kind: "winner",
+  },
+  "tulkas|morgoth-diminished": {
+    winner: "tulkas",
+    how: "Then Tulkas stood forth as champion of the Valar and wrestled with him, and cast him upon his face; and he was bound with the chain Angainor that Aulë had wrought, and led captive (The Silmarillion, 'Of the Coming of the Elves').",
+    src: "s", kind: "winner",
+  },
   "fingon|glaurung": {
     winner: "fingon",
     how: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband (The Silmarillion, 'Of the Ruin of Beleriand').",
