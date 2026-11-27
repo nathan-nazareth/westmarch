@@ -319,22 +319,38 @@ function resolveFightUncached(a: Stats & { slug: string; name: string },
   };
 }
 
-// Repeated matchups are common in the arena. The roster is immutable, so the
-// complete deterministic result (including its explanation) can be reused.
-// Keep the cache bounded; a pair that later becomes hot is simply rebuilt.
-const FIGHT_RESULT_CACHE = new Map<string, FightResult>();
+/**
+ * Repeated matchups are common in the arena, so reuse the complete
+ * deterministic result (including its explanation). Key the cache by fighter
+ * object identity instead of slug: a reseeded roster may replace an object
+ * while retaining its slug, and identity avoids allocating a string key for
+ * every duel. Weak entries disappear with the roster; the size counter keeps
+ * the cache bounded between rebuilds.
+ */
+let fightResultCache = new WeakMap<Stats, WeakMap<Stats, FightResult>>();
+let fightResultCacheSize = 0;
 const FIGHT_RESULT_CACHE_LIMIT = 512;
 
 export function resolveFight(a: Stats & { slug: string; name: string },
                              b: Stats & { slug: string; name: string }): FightResult {
-  const key = `${a.slug}\u0000${b.slug}`;
-  const cached = FIGHT_RESULT_CACHE.get(key);
+  // Canonicalise by slug so either participant order finds the same entry.
+  const first = a.slug < b.slug ? a : b;
+  const second = first === a ? b : a;
+  let byOpponent = fightResultCache.get(first);
+  const cached = byOpponent?.get(second);
   if (cached) return cached;
 
   const result = resolveFightUncached(a, b);
-  if (FIGHT_RESULT_CACHE.size >= FIGHT_RESULT_CACHE_LIMIT) {
-    FIGHT_RESULT_CACHE.clear();
+  if (fightResultCacheSize >= FIGHT_RESULT_CACHE_LIMIT) {
+    fightResultCache = new WeakMap<Stats, WeakMap<Stats, FightResult>>();
+    fightResultCacheSize = 0;
+    byOpponent = undefined;
   }
-  FIGHT_RESULT_CACHE.set(key, result);
+  if (!byOpponent) {
+    byOpponent = new WeakMap<Stats, FightResult>();
+    fightResultCache.set(first, byOpponent);
+  }
+  byOpponent.set(second, result);
+  fightResultCacheSize++;
   return result;
 }
