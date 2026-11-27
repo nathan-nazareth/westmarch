@@ -188,6 +188,24 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["sauron", "anarion", ">", "Anárion held Osgiliath and for a time drove Sauron back, but Sauron gathered his strength again and Anárion was slain in the valley of Gorgoroth"],
   // 🐉 The Worm and the Daughter of Húrin 🐉
   ["glaurung", "nienor", ">", "At Amon Ethir the Worm put forth his power and laid a spell of darkness and forgetfulness upon Nienor, and his malevolence undid her"],
+  // 🗡️ Beleg and Túrin 🗡️
+  ["turin", "beleg", ">", "Beleg cut the fetters that bound Túrin, but the blade slipped; Túrin woke in rage and slew him, thinking him a foe (The Silmarillion, 'Of Túrin Turambar')"],
+  // 🏰 The Tower of Cirith Ungol 🏰
+  ["shagrat", "gorbag", ">", "Shagrat slipped aside, twisted round, and drove his knife into Gorbag's throat, then sprang on the fallen body and stamped and trampled it in his fury (The Return of the King, 'The Tower of Cirith Ungol')"],
+  // 🌲 The Edge of Fangorn 🌲
+  ["eomer", "ugluk", ">", "Uglúk was overtaken and brought to bay at the very edge of Fangorn. Éomer dismounted and fought him sword to sword, and slew him there (The Two Towers, 'The Riders of Rohan')"],
+  // 🏹 Grishnákh and the Great Warg 🏹
+  ["legolas", "grishnakh", ">", "Grishnákh drew his sword to kill his captives; an arrow from the gloom pierced his right hand, and even as he leaped up and ran, a rider rode him down and a spear passed through him (The Two Towers, 'The Uruk-hai')"],
+  ["legolas", "great-warg", ">", "The last arrow of Legolas kindled in the air as it flew, and plunged burning into the heart of a great wolf-chieftain. All the others fled (The Fellowship of the Ring, 'The Ring Goes South')"],
+  // ⚔️ Brand and Dáin Ironfoot ⚔️
+  ["dain-ironfoot", "brand", ">", "At the Battle of Dale both King Brand and King Dáin Ironfoot fell defending Erebor's gate against the Easterlings; Dáin was the stronger (The Return of the King, Appendix B)"],
+  // 🏰 Fréaláf and Wulf 🏰
+  ["frealaf", "wulf", ">", "Fréaláf son of Hild, Helm's nephew, came with a small company of desperate men and surprised Wulf in Meduseld, slaying him and regaining Edoras (The Lord of the Rings, Appendix A)"],
+  // 🏰 The Black Gate — Aragorn and Gandalf vs the Mouth of Sauron 🏰
+  ["aragorn", "mouth-of-sauron", ">", "At the Black Gate Aragorn held the Mouth's gaze and the Lieutenant quailed, giving back as if menaced with a blow, though Aragorn did not stir nor move hand to weapon (The Return of the King, 'The Black Gate Opens')"],
+  ["gandalf", "mouth-of-sauron", ">", "At the Black Gate Gandalf rejected the Messenger's terms, cast aside his cloak, and a white light shone forth; the Mouth recoiled before his upraised hand and Gandalf seized the tokens from him (The Return of the King, 'The Black Gate Opens')"],
+  // 👑 The Kin-strife 👑
+  ["eldacar", "castamir", ">", "Eldacar returned from exile in Rhovanion with a great host and met Castamir at the Crossings of Erui; much blood was shed, and Eldacar himself slew Castamir in combat, avenging his son Ornendil (The Lord of the Rings, Appendix A)"],
 ];
 
 /** The canon contract: the hand-written checks plus the night-shift packs'. */
