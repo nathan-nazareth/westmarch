@@ -50,7 +50,7 @@ export const pack: Pack = {
   placeRegions: {
     "Valinor & the Blessed Realm": ["kortirion"],
     "Rohan & Gondor": ["tol-brandir", "amon-lhaw"],
-    "Harad, Khand & Rhûn": ["umbar", "khand", "rhun", "eryn-vorn"],
+    "Harad, Khand & Rhûn": ["umbar", "khand", "rhun"],
     "Mordor": ["carach-angren"],
   },
 
