@@ -372,61 +372,8 @@ export const pack: Pack = {
     // rhun: appears in LotR Appendices; NOT in Silmarillion — tag l,s → l
     ["rhun", "Rhûn", "region", "l",
       "The empty east, whence the Easterlings and the two Blue Wizards — a horizon Tolkien deliberately left mostly dark."],
-    "aragorn": ["l,h,s",
-      "The Ranger called Strider, who sits in the corner of an inn smoking a pipe — and is secretly the heir of Isildur and the throne of Gondor. Eighty-seven years old at the War of the Ring, in love with Arwen, and the best swordsman of his age. 'All that is gold does not glitter.',
-      "He was fostered as Estel in Rivendell, served in disguise under the names Thorongil in both Gondor and Rohan, and hunted the Enemy for sixty years before Frodo was born. Crowned King Elessar after the War, he wed Arwen, ruled for one hundred and twenty years, rebuilt the North and South Kingdoms, and at the last, aged two hundred and ten, laid himself down in the House of the Kings and gave back the gift willingly — the last king to die in peace for many an age."
-    ],
-    "gimli": ["l",
-      "The Dwarf of the Fellowship — boastful, loyal, and locked in a friendship-contest with Legolas that turns into the greatest friendship of the age.",
-      "After the War he had found a mountain of his own: he was made Lord of the Glittering Caves behind Helm's Deep, and wrought new works there in the friendship of Rohan. When Aragorn died, Gimli sailed over Sea with Legolas out of desire to see again the beauty of Galadriel — by her grace the Dwarf was received into the West."
-    ],
-    "legolas": ["l",
-      "The Elf of the Fellowship — prince of Mirkwood, keen-eyed, who rarely misses his mark and never stops making polite jabs at Gimli the Dwarf.",
-      "He walked into the Council of Elrond as a messenger and left as one of the Nine Walkers. After the War he brought a company of Elves south to the woods of Ithilien, in the heart of Gondor's lands. After Aragorn's death he built a grey ship and sailed West — and took Gimli with him, as the appendices record the great friendship between Elf and Dwarf. Legolas sailed thereafter, seeking the Undying Lands with the memory of the War behind him."
-    ],
-
-    // ─── Batch 49: corpus-verified book-tag corrections ───
-    // varda: appears in Silmarillion AND LotR Appendices (Elbereth invocations, Valaquenta refs) — tag s → s,l
-    "varda": ["s,l",
-      "Queen of the stars, the being the Elves love most. When things are darkest, they cry out to her — Elbereth — because she made the stars Morgoth's darkness cannot put out.",
-      "She hears cries across the world, and Morgoth hated and feared her above all the Valar — his darkness has never been able to put out her stars. She remains with Manwë on Taniquetil to the end of days."
-    ],
-    // orome: appears in Silmarillion AND LotR Appendices (Nahar, Valaróma, hill of Oromët) — tag s → s,l
-    "orome": ["s,l",
-      "Lord of the forests and the great hunter of the Valar: Tauron in Sindarin, Aldaron in Quenya, for he loves all trees. Nahar is his horse, white in the sun and shining silver at night, and the Valaróma his great horn, whose sound is like the sheer lightning cleaving the clouds. He found the Elves by the waters of Cuiviénen, 'as it were by chance', gave them the name of Eldar, and led their host west on Nahar shod with gold. Vána the Ever-young is his wife.",
-      "In the Darkening of Valinor his pursuit failed: he rode after Melkor, and 'the fire that was stricken from the hooves of Nahar was the first light that returned to Valinor', but the Valaróma faltered before the Cloud of Ungoliant and Melkor got away to Angband (Ch. 8, 'Of the Darkening of Valinor'). In the First Age he still rode over Beleriand 'passing like a wind over the mountains' (Ch. 10, 'Of the Sindar'); all who beheld Fingolfin's onset fled in amaze, 'thinking that Oromë himself was come' (Ch. 18, 'Of the Ruin of Beleriand and the Fall of Fingolfin'), and in the baying of Huan against Carcharoth was heard 'the voice of the horns of Oromë and the wrath of the Valar' (Ch. 19, 'Of Beren and Lúthien'). Even in Númenor his name stands in the 'hill of Oromët nigh to Andúnië' (Akallabêth). The books give him no death and no ending: at the last the Valar 'still dwell and watch the unfolding of the story of the world.'"
-    ],
-    // aule: appears in Silmarillion AND LotR Appendices (Dwarves, Sauron, craft) — tag s → s,l
-    "aule": ["s,l",
-      "The smith-god, maker of mountains and crafts. He created the Dwarves in secret and was told off for it — though Ilúvatar gave them life of their own. He also taught Sauron everything Sauron knew, which he must regret.",
-      "When the Elves awoke, Aulë's impatient handiwork was set to sleep under stone until their coming — hence the Dwarves' belief that they sleep in stone until the last days, and will help Aulë rebuild the world after."
-    ],
-    // witch-king-of-angmar: appears ONLY in LotR (Third Age); NOT in Silmarillion — tag l,s → l
-    "witch-king-of-angmar": ["l",
-      "The chief of the nine Nazgûl — the Black Captain with the terrible voice, first of all the slaves of the Ring. The elf Glorfindel foretold at Fornost: 'Far off yet is his doom, and not by the hand of man will he fall.'",
-      "He was a sorcerer-king — likely a Númenórean lord — who took one of the Nine from Sauron's hand and faded into wraithhood. As the Witch-king he destroyed the northern realm of Arnor kingdom by kingdom over six centuries. At Fornost in TA 1974, Eärnur's cavalry of Gondor scattered Angmar's host; Glorfindel came up out of Rivendell at the same time, and the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse. Glorfindel forbade pursuit and foretold: 'Far off yet is his doom, and not by the hand of man will he fall.' He stabbed Frodo on Weathertop, breached Minas Tirith's gate with Grond — and on the Pelennor, 15 March 3019, Merry's barrow-blade of Westernesse pierced the sinew behind his mighty knee; Éowyn drove her sword between crown and mantle. The sword broke into shards; the crown rolled away with a clang; and the mantle and hauberk lay empty. His cloak collapsed empty; a thin cry went up into the sky and passed away."
-    ],
-    // mouth-of-sauron: appears ONLY in LotR (Black Gate parley); NOT in Silmarillion — tag l,s → l
-    "mouth-of-sauron": ["l",
-      "Sauron's lieutenant at Barad-dûr, the Mouth of Sauron, who comes out of the Black Gate to parley with Gandalf, Aragorn, and the other Captains of the West. He demands the Ring-bearer's surrender and Sauron's terms; Gandalf refuses them (The Return of the King, Book VI, ch. 4, The Black Gate Opens).",
-      "The Return of the King, Book VI, chapter 4, The Black Gate Opens, says that this man's own name is remembered in no tale because he had forgotten it. When Gandalf asks who he is, he answers: I am the Mouth of Sauron. But I am not of his race. I am only a man, yet declares that he has served Sauron since before Sauron was Lord of Mordor. The narrative calls him a renegade of the Black Númenóreans, who entered the Dark Tower's service, learned great sorcery and much of the mind of Sauron, and grew more cruel than any orc. Riding a black horse from the Black Gate, he presents the tokens taken from Frodo Baggins and Samwise Gamgee—Sam's sword, Frodo's grey cloak and mithril coat—and demands that the West withdraw beyond the Anduin, leave the lands east of it for ever to Sauron, and accept a tributary, weaponless realm with Isengard rebuilt for a lieutenant other than Saruman. Gandalf rejects the terms and tells the Mouth that death is near. The gate opens behind the envoy, the host of Mordor issues forth, and the books never tell the lieutenant's subsequent fate."
-    ],
-    // durins-bane: appears ONLY in LotR (Balrog of Moria); NOT in Silmarillion — tag l,s → l
-    "durins-bane": ["l",
-      "The Balrog of Moria — the thing under the mountain that the Dwarves dug too deep to find. It waited in the dark for thousands of years, and then Gandalf stood on the Bridge of Khazad-dûm and said the famous words.",
-      "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out its people — and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"
-    ],
-    // gwaihir: appears ONLY in LotR (Third Age eagle); NOT in Silmarillion — tag l,s → l
-    "gwaihir": ["l",
-      "The Windlord — greatest eagle of the Third Age. He rescues Gandalf from Orthanc, carries him from the mountain, and at the very end plucks two exhausted hobbits off the slopes of Mount Doom.",
-      "He bore Gandalf out of friendship and an old debt of healing — the wizard once mended him of a wound — and paid it past all expectation: the rescue from Orthanc, the ride from Zirakzigil's peak, and at the world's end the last flight into Mordor's ruin. For when the mountain burned and the field ran with lava, two small figures stood on it, waving — and the eagles came. So the tale of the Ring ends, lifted on wings."
-    ],
-    // landroval: appears ONLY in LotR (Third Age eagle); NOT in Silmarillion — tag l,s → l
-    "landroval": ["l",
-      "Gwaihir's brother, broad-winged, who flies at the Black Gate when the eagles come at last.",
-      "He was one of the three great eagles of the last war, and at the Morannon he and his folk fell on the Nazgûl's winged beasts from above, holding the sky until the world broke. He returned north with his kindred after, to the high eyries of the Misty Mountains."
-    ],
   ],
+
   placeRegions: {},
   placeDeep: {},
   placeAliases: {},
