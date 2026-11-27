@@ -1,27 +1,42 @@
-// Maintenance pack: book-attribution corrections (batch 19)
+// Maintenance pack: book-attribution corrections (batches 19-21)
 // Fixes clear over-claims and under-claims found by corpus sweep against
 // .tmp-books/*.txt (LotR + Silmarillion; The Hobbit not in corpus).
 // Rule: copy current text in full; only change the books tag.
 // VERIFIED against corpus:
+// Batch 19 (places):
 //   lothlorien:         Silmarillion "Of the Rings of Power" names Lothlórien — add s → h,l,s
 //   minas-tirith:       Silmarillion names First Age Minas Tirith on Tol Sirion — add s → l,s
 //   black-gate:         Silmarillion names "Black Gates of Mordor" — add s → l,s
 //   harad:              Silmarillion names Haradrim — add s → l,s
 //   rhun:               Silmarillion does NOT name Rhûn — remove s → l
 //   forodwaith:         Silmarillion does NOT name Forodwaith — remove s → l
+// Batch 19 (characters):
 //   ungoliant-hungry:   LotR mentions Ungoliant (Shelob's mother) — add l → l,s
 //   ungoliant-unlight:  LotR mentions Ungoliant — add l → l,s
 //   ancagalon:          LotR mentions Ancalagon (Gandalf at Council of Elrond) — add l → l,s
 //   gwaihir:            Silmarillion does NOT name Gwaihir — remove s → l
 //   landroval:          Silmarillion does NOT name Landroval — remove s → l
 //   bolg:               LotR appendices name Bolg — add l → h,l
+// Batch 19 (character guide improvements):
+//   saeros: fix factual error — he mocked Túrin, not Morwen
+//   huan: tighten colloquial 'very good dog' phrasing
+//   brandir: add book-attested 'heir of the house of Haleth', tighten phrasing
+// Batch 20 (places):
+//   caradhras, dimrill-dale: l,s → l (named in LotR only, 0x in Silmarillion)
+//   annuminas, cardolan, fornost, rhudaur: s → s,l (named in Silmarillion 'Of the Rings of Power' and LotR appendices)
+//   belfalas, pelargir: l → l,s (named in Silmarillion 'Of the Rings of Power' and LotR)
+//   eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth: s → s,l (named in LotR appendices as well as Silmarillion)
+//   iron-hills, mount-gundabad: h,s → h,l (named in The Hobbit and LotR appendices)
+// Batch 21 (characters):
+//   elwing: s → s,l (named in Silmarillion and LotR appendices)
+//   finrod-felagund: s → s,l (named in Silmarillion and LotR appendices)
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batch 19",
-  scope: "Fix book tags for 6 places and 6 characters verified against corpus (.tmp-books/*.txt). Places: lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Every row copied in full from the pack that owns it; only the books tag changed.",
+  title: "Book-attribution corrections: batches 19-21",
+  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Every row copied in full from the pack that owns it; only the books tag changed.",
 
   // Places: keyed by slug; later packs override. Copy full [slug, name, type, books, description].
   places: [
@@ -48,10 +63,74 @@ export const pack: Pack = {
     // forodwaith: Silmarillion does NOT name Forodwaith — remove s
     // tag l,s → l
     ["forodwaith", "Forodwaith", "region", "l", "The icy waste of the far north, remnant of Morgoth's old cold — the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice. Here Arvedui Last-king perished in the Bay of Forochel in 1974, and the palantíri of Annúminas and Amon Sûl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion, hardly more than a hundred leagues north of the Shire."],
+
+    // ── Batch 20 (this sweep): place book-attribution corrections verified against corpus ──
+    // caradhras: appears in LotR only (0x in Silmarillion) — tag l,s → l.
+    ["caradhras", "Caradhras (Redhorn)", "mountain", "l",
+      "The cruel Redhorn, highest of the Mountains of Moria, whose pass the Fellowship attempted and whose snow defeated them. Called Barazinbar by the Dwarves."],
+    // dimrill-dale: appears in LotR only (0x in Silmarillion) — tag l,s → l.
+    ["dimrill-dale", "Dimrill Dale (Azanulbizar)", "valley", "l",
+      "The valley east of Moria, called Azanulbizar by Dwarves, where the Battle of Azanulbizar was fought and Durin's Stone stands."],
+    // annuminas: appears in Silmarillion 'Of the Rings of Power' and LotR appendices — tag s → s,l.
+    ["annuminas", "Annúminas", "city", "s,l",
+      "The first capital of Arnor on the shores of Lake Nenuial. Abandoned in TA 861 when the kingdom split, its ruins stood by the lake for millennia."],
+    // cardolan: appears in Silmarillion 'Of the Rings of Power' and LotR appendices — tag s → s,l.
+    ["cardolan", "Cardolan", "realm", "s,l",
+      "The middle realm of Arnor, between the Baranduin and the Gwathló. Its people dwelt in the downs and were destroyed by the Witch-king in TA 1409."],
+    // fornost: appears in Silmarillion 'Of the Rings of Power' and LotR appendices — tag s → s,l.
+    ["fornost", "Fornost Erain (Norbury)", "city", "s,l",
+      "The capital of Arthedain after Annúminas was abandoned, called Norbury by the Bree-folk. The Witch-king took it in TA 1945 and was its master again in TA 1974, when Arvedui was lost in the Bay of Forochel."],
+    // rhudaur: appears in Silmarillion 'Of the Rings of Power' and LotR appendices — tag s → s,l.
+    ["rhudaur", "Rhudaur", "realm", "s,l",
+      "The eastern realm of Arnor, hill-country between the Weather Hills and the Misty Mountains, fell to Angmar early."],
+    // belfalas: appears in Silmarillion 'Of the Rings of Power' ("Bay of Belfalas") and LotR — tag l → l,s.
+    ["belfalas", "Belfalas", "bay", "l,s",
+      "The great bay of Gondor into which the Anduin flows, bordered by Dol Amroth and the coasts of Anfalas and Dor-en-Ernil."],
+    // pelargir: appears in Silmarillion 'Of the Rings of Power' ("their haven was Pelargir above the mouths of Anduin the Great") and LotR — tag l → l,s.
+    ["pelargir", "Pelargir", "city", "l,s",
+      "The great southern port of Gondor on the Anduin, ancient haven of the Faithful, where Aragorn captured the Corsair fleet."],
+    // eldamar: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["eldamar", "Eldamar", "region", "s,l",
+      "Elvenhome, the green coastal land of Aman where the Vanyar, Noldor, and Teleri dwelt before the Noldor's rebellion."],
+    // calacirya: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["calacirya", "Calacirya", "pass", "s,l",
+      "The Pass of Light, the only cleft in the Pelóri, through which the light of the Two Trees reached the shore of Eldamar."],
+    // taniquetil: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["taniquetil", "Taniquetil (Oiolossë)", "mountain", "s,l",
+      "The highest mountain in Arda, the White Peak, throne of Manwë and Varda. From its summit the Powers look over all Arda."],
+    // ossiriand: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["ossiriand", "Ossiriand (Land of Seven Rivers)", "region", "s,l",
+      "The green land of the Seven Rivers (Gelion and its tributaries), home of the Green-elves."],
+    // neldoreth: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["neldoreth", "Neldoreth (Forest of Neldoreth)", "forest", "s,l",
+      "The northern forest of Doriath, bounded by the Esgalduin and the Aros, home of the Nivrim."],
+    // tumladen: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["tumladen", "Tumladen (Valley of Tumladen)", "valley", "s,l",
+      "The level plain within the Echoriath where Gondolin stood, encircled by the Encircling Mountains."],
+    // andunie: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["andunie", "Andúnië", "city", "s,l",
+      "The great western port of Númenor and seat of the Lords of Andúnië, ancestors of Elendil. From its quays the Faithful watched the fleets of Ar-Pharazôn sail west."],
+    // meneltarma: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["meneltarma", "Meneltarma (Pillar of Heaven)", "mountain", "s,l",
+      "The sacred central mountain of Númenor, where Eru Ilúvatar was worshipped in the Hallow at its summit. No building stood upon its slopes."],
+    // arvernien: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["arvernien", "Arvernien", "region", "s,l",
+      "The southern coastal land of Beleriand near the Mouths of Sirion, where Elwing and the survivors of Doriath and Gondolin dwelt."],
+    // ered-gorgoroth: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["ered-gorgoroth", "Ered Gorgoroth (Mountains of Terror)", "mountains", "s,l",
+      "The precipitous range south of Dorthonion haunted by Ungoliant's spawn and the spiders of Nan Dungortheb."],
+
+    // iron-hills: appears in The Hobbit and LotR appendices (Durin's Folk) — tag h,s → h,l.
+    ["iron-hills", "The Iron Hills", "region", "h,l",
+      "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
+    // mount-gundabad: appears in The Hobbit and LotR appendices (capital of Orcs) — tag h,s → h,l.
+    ["mount-gundabad", "Mount Gundabad", "mountain", "h,l",
+      "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies. Durin's Folk gathered their strength here to hunt Azog from the mountain's halls, and the Dwarves pursued him across the grey wastes of the North. After the Battle of Five Armies, Gundabad remained under Orc rule until the War of the Ring, when its garrison fled north to join the Easterling hosts."],
   ],
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
+    // ── Batch 19: character book-attribution corrections verified against corpus ──
     // ungoliant-hungry: LotR mentions Ungoliant (Shelob's mother) in "Shelob's Lair"
     // tag s → l,s
     "ungoliant-hungry": ["l,s",
@@ -87,6 +166,33 @@ export const pack: Pack = {
     "bolg": ["h,l",
       "Azog's son, who brought the whole northern orc-world down upon Erebor for the Battle of Five Armies — and was smashed by Beorn in bear-shape.",
       "He ruled Gundabad and remembered his father. At the Five Armies his host had the field won until the eagles came, and then Beorn came — and the great bear carried Thorin wounded from the wreck, broke Bolg's guard, and crushed him. After that battle the north's goblins never truly recovered."],
+
+    // ── Batch 19 (character guide improvements): verified against corpus ──
+    // saeros: fix factual error — he mocked Túrin, not Morwen.
+    "saeros": ["s",
+      "The proud counsellor of Doriath who mocked [[turin]] at the king's table. Túrin stripped him and drove him naked through the woods at sword-point — the poke in the buttock — and Saeros ran himself off a cliff.",
+      "He had needled Túrin in the king's hall for a year; next morning he waylaid him in the woods to settle it. Túrin mastered him, took his sword and his clothes, and whipped him naked into the trees as a hunted deer — and Saeros, terror-mad, leapt a stream and dashed his head on the rocks below. Túrin fled Doriath as a murderer, wrongly judged; and so began the black sword's road."],
+
+    // huan: tighten colloquial 'very good dog' phrasing.
+    "huan": ["s",
+      "The great hound of Valinor, fated to face the mightiest wolf that would ever live. He fought Sauron himself and won, loved Lúthien, and met his end at last in joy — faithful to his doom.",
+      "He was granted speech three times only, and each time he spent it for love of Lúthien — counsel, warning, and farewell. He bore her to Angband beneath the bat-cloak, broke Carcharoth at the gates of Doriath as the prophecy required, and died of his wounds with his head in her lap: the fate he was born to, met gladly."],
+
+    // brandir: add book-attested 'heir of the house of Haleth', tighten phrasing.
+    "brandir": ["s",
+      "Brandir the Lame, heir of the house of Haleth, ruled the People of Brethil from Ephel Brandir upon Amon Obel. A healer and a kindly man, he trusted in secrecy over war. He sheltered [[nienor]] while [[glaurung]]'s enchantment had stripped away her memories, and loved her although she could not love him in return.",
+      "In *The Silmarillion*, \"Of Túrin Turámbar,\" Brandir takes in the wanderer whose memories Glaurung's enchantment has taken. Though he loves her and asks her to stay, she says that a doom awaits her and must be sought. When Glaurung's death restores her memory, Nienor remembers that she is the sister and wife of [[turin]]. Brandir finds her on the cliff of Cabed-en-Aras; she tells him who she is and then throws herself from the cliff. Brandir carries the news to Turin, who kills him in his grief. The book identifies Brandir as the last chief of the Haleth."],
+
+    // ── Batch 21 (this sweep): character book-attribution corrections verified against corpus ──
+    // elwing: appears in Silmarillion and LotR appendices — tag s → s,l.
+    "elwing": ["s,l",
+      "The granddaughter of Lúthien who leapt into the sea holding a Silmaril rather than surrender it — and was turned into a white bird to fly to Eärendil. Mother of Elrond, grandmother-figure to every Half-elven tale after.",
+      "At the last kinslaying the sons of F\u00ebanor took the Havens, and she cast herself into the sea with the Silmaril rather than yield it \u2014 and Ulmo bore her up, giving her the wings of a white bird to fly to E\u00e4rendil's ship. In Valinor she chose the fate of the Eldar, and dwells still in a white tower by the northern sea, where the sea-birds come to her, while her husband sails the sky."],
+
+    // finrod-felagund: appears in Silmarillion and LotR appendices — tag s → s,l.
+    "finrod-felagund": ["s,l",
+      "Finrod the faithful, called Felagund, Lord of Caves — the Elf-king of Nargothrond, and the first of the Eldar to come among Men. They named him Nóm, that is Wisdom, and his folk the Nómin, the Wise; he dwelt with them and taught them, and they loved him and took him for their lord, and were ever after loyal to the house of Finarfin. He gave Barahir his ring in token of an oath of abiding friendship and aid in every need; and when Beren came for the impossible bride-price he kept that oath, though it cost him the love of his own people.",
+      "He gave the crown of Nargothrond to his brother Orodreth to govern in his stead, and marched with Beren and his ten companions. Sauron was ware of them in the pass, and there befell the contest of Sauron and Felagund in songs of power, as the Lay of Leithian tells it, and Finrod fell before the throne. Sauron cast them into a deep pit in Tol-in-Gaurhoth: a werewolf devoured one of the companions, and none betrayed their lord. But when the wolf came for Beren, Felagund put forth all his power and burst his bonds, and he wrestled with the werewolf and slew it with his hands and teeth; yet he himself was wounded to the death. 'I go now to my long rest in the timeless halls beyond the seas and the Mountains of Aman,' he said, and he died then in the dark, in Tol-in-Gaurhoth, whose great tower he himself had built. They buried the body of Felagund upon the hill-top of his own isle, and it was clean again; and 'the green grave of Finrod Finarfin's son, fairest of all the princes of the Elves, remained inviolate, until the land was changed and broken, and foundered under destroying seas.' But Finrod walks with Finarfin his father beneath the trees in Eldamar."],
   },
 
   placeRegions: {},
