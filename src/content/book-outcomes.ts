@@ -651,6 +651,19 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Mandos, the Doomsman, exceeds the diminished Morgoth — Rank 8 over Rank 9 in the Valar hierarchy.",
     src: "s", kind: "winner",
   },
+  // 🏰 The Black Gate — Aragorn and the Mouth of Sauron 🏰
+  "aragorn|mouth-of-sauron": {
+    winner: "aragorn",
+    how: "At the Black Gate Aragorn held the Mouth's gaze and the Lieutenant quailed, giving back as if menaced with a blow, though Aragorn did not stir nor move hand to weapon.",
+    src: "l", kind: "winner",
+  },
+
+  // 🏰 The Black Gate — Gandalf and the Mouth of Sauron 🏰
+  "gandalf|mouth-of-sauron": {
+    winner: "gandalf",
+    how: "At the Black Gate Gandalf rejected the Messenger's terms, cast aside his cloak, and a white light shone forth; the Mouth recoiled before his upraised hand and Gandalf seized the tokens from him.",
+    src: "l", kind: "winner",
+  },
 
 };
 

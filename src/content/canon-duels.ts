@@ -673,6 +673,20 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "faramir",
   },
+  // 🏰 The Black Gate — Aragorn and the Mouth of Sauron 🏰
+  "aragorn|mouth-of-sauron": {
+    note: "At the Black Gate Aragorn held the Mouth's gaze and the Lieutenant quailed, giving back as if menaced with a blow, though Aragorn did not stir nor move hand to weapon (The Return of the King, 'The Black Gate Opens'). The chronicle scores Aragorn the stronger.",
+    src: "l",
+    chronicle: "aragorn",
+  },
+
+  // 🏰 The Black Gate — Gandalf and the Mouth of Sauron 🏰
+  "gandalf|mouth-of-sauron": {
+    note: "At the Black Gate Gandalf rejected the Messenger's terms, cast aside his cloak, and a white light shone forth; the Mouth recoiled before his upraised hand and Gandalf seized the tokens from him (The Return of the King, 'The Black Gate Opens'). The chronicle scores Gandalf the stronger.",
+    src: "l",
+    chronicle: "gandalf",
+  },
+
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */
