@@ -651,6 +651,13 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
     chronicle: "thingol",
   },
+
+  // Boromir and Faramir — sons of Denethor, captains of Ithilien (LOTR)
+  "boromir|faramir": {
+    note: "Boromir and Faramir are both sons of Denethor II and captains of the Rangers of Ithilien. The books record their shared service against the forces of Mordor, but do not depict a duel between them. This note records their power parity for the arena.",
+    src: "l",
+    chronicle: "faramir",
+  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */
