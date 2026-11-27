@@ -86,6 +86,52 @@
 //   bofur: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
 //   bombur: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
 //   bolg: appears in The Hobbit AND LotR Appendices (son of Azog) — tag h → h,l
+//
+// Batch 47: corpus-verified character book-tag corrections
+//   oin: appears in The Hobbit (Thorin's company) AND LotR (Fellowship, Book of Mazarbul); NOT in Silmarillion — tag l → h,l
+//   ori: appears in The Hobbit (Thorin's company) AND LotR (Fellowship, Book of Mazarbul); NOT in Silmarillion — tag l → h,l
+//   morwen/Túrin's mother: appears ONLY in Silmarillion; the Morwen in LotR Appendices is
+//     Morwen of Lossarnach (Thengel's wife), a different person — tag l,s → s
+//   manwe: appears ONLY in Silmarillion (Ainulindalë, Valaquenta, Akallabêth); NOT in LotR — tag l,s → s
+//   melian: appears ONLY in Silmarillion; NOT in LotR — tag l,s → s
+//   oropher: appears ONLY in Unfinished Tales; NOT in Silmarillion or LotR — tag s → ""
+//
+// Batch 48: corpus-verified character book-tag corrections (Lothlórien & First Age)
+//   haldir: the Silmarillion Haldir is a DIFFERENT character (lord of the Haladin, slain at Nirnaeth).
+//     The Lothlórien marchwarden appears ONLY in LotR — tag l,s → l
+//   cirdan: appears in Silmarillion (Havens of the Falas, Isle of Balar, Balar, Sirion) AND LotR — tag l → l,s
+//   voronwe: the LotR Appendices mention Mardil Voronwë (first Ruling Steward), a DIFFERENT person.
+//     Voronwë the mariner of Gondolin appears ONLY in Silmarillion — tag l,s → s
+//     Also fix diacritic: Voronwe → Voronwë
+//   arwen: appears in LotR (Fellowship, Return, Appendices); NOT in Silmarillion (Haudh-en-Arwen is Haleth's mound).
+//     Tag l,s → l
+//
+// Batch 49: corpus-verified character book-tag corrections (Valar & Third Age)
+//   varda: appears in Silmarillion AND LotR (main text hymn, appendices) — tag s → s,l
+//   orome: appears in Silmarillion AND LotR Appendices (pronunciation guide) — tag s → s,l
+//   witch-king-of-angmar: appears ONLY in LotR; NOT in Silmarillion (Nazgûl as a group are mentioned, but not the Witch-king individually) — tag l,s → l
+//   mouth-of-sauron: appears ONLY in LotR; NOT in Silmarillion — tag l,s → l
+//   durins-bane: appears ONLY in LotR (Balrog of Moria); NOT in Silmarillion (Balrogs as a group are mentioned, but not Durin's Bane individually) — tag l,s → l
+//   gwaihir: appears ONLY in LotR (Third Age eagle); NOT in Silmarillion (Thorondor is the First Age eagle-king) — tag l,s → l
+//   landroval: appears ONLY in LotR (Third Age eagle); NOT in Silmarillion — tag l,s → l
+//
+// Batch 50 (this sweep): corpus-verified character book-tag additions for First Age figures mentioned in LotR
+//   aragorn: mentioned in Akallabêth (Silmarillion) — tag l,h → l,h,s
+//   aule: mentioned in LotR (Appendices) — tag s → s,l
+//   elwing: mentioned in LotR (Eärendil's tale) — tag s → s,l
+//   telchar: mentioned in LotR (smith of Narsil) — tag s → s,l
+//   uinen: mentioned in LotR — tag s → s,l
+//   thorondor: mentioned in LotR (ancestor of Gwaihir) — tag s → s,l
+//   osse: mentioned in LotR (in Elvish hymn) — tag s → s,l
+//   hador-lorindol: mentioned in LotR Appendices — tag s → s,l
+//
+// Batch 51 (this sweep): corpus-verified guide corrections for First Age Noldor
+//   finarfin: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   finwe: typo "Valkar" → "Valar" in guide_deep (corpus uses Valar only)
+//   maglor: remove non-book "Recommenced Lay of Leithian" reference; the Lay of Leithian is the poem in Silmarillion/Lays of Beleriand
+//
+// Batch 52 (this sweep): corpus-verified dictionary book-tag corrections
+//   Ainur: the word appears ONLY in Silmarillion (Ainulindalë, Valaquenta); NOT in LotR — tag l,s → s
 
 import type { Pack } from "../types.js";
 
