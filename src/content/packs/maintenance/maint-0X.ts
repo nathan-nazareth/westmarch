@@ -54,7 +54,7 @@ import type { Pack } from "../types.js";
 export const pack: Pack = {
   id: "maint-0X",
   title: "Book-attribution corrections: batches 2-7",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane, nazgul, melkor-prime — none appear in the Silmarillion corpus. Fix orome: tag corrected s → l,s (Oromë appears in LotR appendices as Aldaron). Fix irmo: drop false l tags (only in Silmarillion). Fix thranduil: drop false s tag (not in Silmarillion), add h tag (The Hobbit). Fix finduilas-of-dol-amroth: drop false s tag (Third Age character). Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquenta's own words. Batch 6: Aulë tag corrected s → s,l. Batch 7 (this sweep): nazgul, melkor-prime drop false s tags; orome, irmo drop false l tags; thranduil drop s add h; finduilas-of-dol-amroth drop s; alatar/pallando l → s; thuringwethil l → s; varda keep l,s. Batch 8 (this sweep): place & dictionary tag corrections: grey-mountains s,l → l; rhun l,s → l; forodwaith l,s → l; mount-gundabad h,s → h,l; mirkwood h,l → h,l,s; dol-guldur h,l → h,l,s; iron-hills h,s → h,l; Arkenstone h → h,l.",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane. Fix orome: tag corrected s → l,s (Oromë appears in LotR appendices as Aldaron). Fix irmo: drop false l tags (only in Silmarillion). Fix melkor-prime: tag l,s → s (name 'Melkor' not in LOTR; only 'Morgoth' in appendices). Fix thranduil: tag h,l → h,l,s (Thranduil appears in Silmarillion Of the Rings of Power ch.). Fix alatar/pallando: tag s → '' (not in published Silmarillion or LOTR; Unfinished Tales only). Fix finduilas-of-dol-amroth: drop false s tag (Third Age character). Place tags: grey-mountains s,l → l; rhun l,s → l; forodwaith l,s → l; mount-gundabad h,s → h,l; mirkwood h,l → h,l,s; dol-guldur h,l → h,l,s; iron-hills h,s → h,l. Dictionary: Arkenstone h → h,l. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims and fix Fêanor → Fëanor. Batch 5: glorfindel drops unattested 're-embodied' claim; tulkas drops unattested 'prophesied to face Morgoth again'.,
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -100,14 +100,16 @@ export const pack: Pack = {
 
     // Thranduil: DEEP said "Son of Oropher" — Oropher is not in the corpus. Removed.
     // "lived on into the Fourth Age" — not attested either; softened.
-    "thranduil": ["h,l",
+    // Tag corrected: Thranduil appears in Silmarillion (Of the Rings of Power ch.) — h,l,s
+    "thranduil": ["h,l,s",
       "The Elvenking of The Hobbit — Legolas's father, he rules a woodland realm in Mirkwood, imprisons thirteen Dwarves and one hobbit for trespassing, and shows up to wars exactly when it matters.",
       "He rebuilt the Woodland Realm after the Last Alliance and held it through Mirkwood's darkening — dwarves in the dungeon, dragons in the north, necromancers in the south. He fought at the Five Armies and held his halls against Dol Guldur's assaults in the War of the Ring, and on the day of the New Year of the Elves he met Celeborn in the midst of the forest and they renamed Mirkwood Eryn Lasgalen, The Wood of Greenleaves."
     ],
 
     // ── Batch 3: the Powers ──
-    // Melkor (Prime): tag corrected s → l,s (Melkor appears as Morgoth in LOTR).
-    "melkor-prime": ["l,s",
+    // Melkor (Prime): tag corrected l,s → s (name "Melkor" does not appear in LOTR;
+    // only "Morgoth" in appendices). Prime Melkor is Silmarillion-only.
+    "melkor-prime": ["s",
       "The first Dark Lord at the height of his power, before his might was dispersed into the corruption of Arda. The mightiest of the Ainur who came into the World was Melkor in his beginning, and he contended with Manwë and all the Valar.",
       "He was the apex of created power — but the books measure him only against the Valar as a whole, and one of them: Tulkas, greatest in strength and deeds of prowess, wrestled him down and cast him upon his face, and Aulë's chain Angainor bound him. In light he stood against Varda himself, whom he feared more than all others whom Eru made. His fall came from within, as his might passed into the corruption of Arda and he could never again be whole."],
     // Morgoth (Diminished): DESC said "Bound to a single physical form" as though it were the
@@ -205,18 +207,20 @@ export const pack: Pack = {
       "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of her sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir never knew her; her shadow lay on both her sons. Her mantle, woven for her, was later given to Éowyn in the Houses of Healing."
     ],
 
-    // alatar: Istari (Blue Wizard) from Silmarillion lore. 0 hits in LotR corpus, 0 in Silmarillion
+    // alatar: Istari (Blue Wizard). 0 hits in LOTR corpus, 0 in published Silmarillion
     // (published Silmarillion names only Gandalf, Saruman, Radagast among the Istari).
-    // Alatar/Pallando appear in Unfinished Tales. Tag l → s (Silmarillion lore).
-    "alatar": ["s",
+    // Alatar/Pallando appear only in Unfinished Tales — not in the three published books.
+    // Tag corrected: s → "" (empty = not in Hobbit, LOTR, or Silmarillion).
+    "alatar": ["","]
       "One of the two Blue Wizards, who went into the East with Pallando and vanished from the story. Even the loremasters argue about what became of them.",
       "Their names in the East were Morinehtar and Rómestámo, darkness-slayer and east-helper — and Tolkien's last thoughts were that they likely seeded cults and resistance that kept Sauron's eastern armies smaller than they might have been. No story tells their end."
     ],
 
-    // pallando: Istari (Blue Wizard) from Silmarillion lore. 0 hits in LotR corpus, 0 in Silmarillion
+    // pallando: Istari (Blue Wizard). 0 hits in LOTR corpus, 0 in published Silmarillion
     // (published Silmarillion names only Gandalf, Saruman, Radagast among the Istari).
-    // Alatar/Pallando appear in Unfinished Tales. Tag l → s (Silmarillion lore).
-    "pallando": ["s",
+    // Alatar/Pallando appear only in Unfinished Tales — not in the three published books.
+    // Tag corrected: s → "" (empty = not in Hobbit, LOTR, or Silmarillion).
+    "pallando": ["","]
       "The other Blue Wizard. Five wizards came to Middle-earth; only three are at the centre of the tales. These two walked into the East and legend.",
       "He was chosen by his friend Alatar, whom Oromë sent, and the two passed beyond the inland lands into the East. Tolkien's last thoughts name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at Sauron's strength in his own lands. No story records their end."
     ],
@@ -240,6 +244,18 @@ export const pack: Pack = {
       "The younger of the Fênturi, masters of spirits — his true name is Irmo, though he is called Lórien for his gardens, the fairest of all places in the world, filled with many spirits. He is the master of visions and dreams; from his fountains, with Estë his spouse, all who dwell in Valinor draw refreshment, and the Valar themselves come to Lórien to find repose and easing of the burden of Arda.",
       "His brother is Námo (Mandos), the elder Fênturi. Irmo's gardens are the fairest in the world, filled with many spirits; there Olórin wisest of the Maiar dwelt, and Melian tended the trees that flower in Irmo's gardens ere she came to Middle-earth. Estë the gentle, healer of hurts and weariness, is his spouse; grey is her raiment, and she sleeps upon an island in the tree-shadowed lake of Lórellin. The fountains of Irmo and Estë refresh all in Valinor. When the Sun and Moon were set in motion, the prayers of Lórien and Estë moved Varda to allow shadow and half-light, for sleep and rest had been banished from the Earth. No tale tells of Irmo after the First Age; his gardens remain in Valinor, fairest of all places."
     ],
+
+
+    // Batch 39: character book-attribution corrections and guide improvements
+    "beor": ["s",
+      "The first Man the Noldor met in Beleriand — ancient, faithful, and ancestor of the greatest houses of the Edain. His name was Balan until Finrod Felagund gave him Bëor, 'Vassal', when he entered the King's service. He was the oldest of the three kindreds of the Edain, later called the house of Bëor.",
+      "Finrod Felagund found his people asleep round their fire in Ossiriand, and between the two peoples speech was first learned; he took up the rude harp Bëor had laid aside and sang to them of the making of Arda, and they named him Nóm, that is Wisdom, and took him for their lord. Bëor went with him to Nargothrond and remained in the service of the King while his life lasted, and at last he died when he had lived three and ninety years, of no wound or grief, but stricken by age, and passed in peace; so that the Eldar saw for the first time the swift waning of the life of Men. His descendants include Beren, Morwen (mother of Túrin), and Rían (mother of Tuor); his was the House that held Dorthonion to the last acre."],
+    "brandir": ["s",
+      "Brandir the Lame, heir of the house of Haleth, chief of the Haleth in Brethil, was a healer and a kindly man. He sheltered [[nienor]] while [[glaurung]]'s enchantment had stripped away her memories, and loved her although she could not love him in return.",
+      "In *The Silmarillion*, "Of Túrin Turámbar," Brandir takes in the wanderer whose memories Glaurung's enchantment has taken. Though he loves her and asks her to stay, she says that a doom awaits her and must be sought. When Glaurung's death restores her memory, Nienor remembers that she is the sister and wife of [[turin]]. Brandir finds her on the cliff of Cabed-en-Aras; she tells him who she is and then throws herself from the cliff. Brandir carries the news to Turin, who kills him in his grief. The book identifies Brandir as the last chief of the Haleth."],
+    "huan": ["s",
+      "The great hound of Valinor, fated to face the mightiest wolf that would ever live. He fought Sauron himself and won, loved Lúthien, and met his end at last in joy.",
+      "He was granted speech three times only, and each time he spent it for love of Lúthien — counsel, warning, and farewell. He bore her to Angband beneath the bat-cloak, broke Carcharoth at the gates of Doriath as the prophecy required, and died of his wounds with his head in her lap: the fate he was born to, met gladly."],
   },
 
   places: [
@@ -259,5 +275,21 @@ export const pack: Pack = {
   relations: [],
   groups: [],
   canonDuels: {},
-  loreChecks: [],
+  
+    "aerin": ["s",
+      "Aerin was Hurin's kinswoman in occupied Dor-lómin and the unwilling wife of the Easterling Brodda. She secretly succoured Morwen, Húrin's wife, when Morwen was poor and without aid; in The Silmarillion, Aerin — not Brodda — passes the bread hidden under her cloak.",
+      "Aerin told the returned Túrin in Brodda's hall that Morwen had gone north to Doriath to seek their son. When Túrin slew Brodda, the book records no more of Aerin; her fate is not told. The Silmarillion, Of Túrin Turámbar, recounts her aid to Morwen and the feast at Brodda's hall."],
+
+    "saeros": ["s",
+      "Saeros was a proud and overbearing courtier of [[thingol]] in Doriath, hostile to [[morwen]] and [[turin]]. His taunts at the king's table and his attempt to waylay Túrin in the woods helped drive Túrin from his first home in Doriath.",
+      "At the feast in Menegroth, Saeros mocked Morwen and Túrin; Morwen answered him sharply, and Thingol rebuked him for his discourtesy. Later Saeros drew his sword against Túrin in the woods. Túrin overcame him and set him to run naked as a hunted beast through the woods. Saeros fleeing in terror fell into the chasm of a stream, and his body was broken on a great rock in the water. The Elves blamed Túrin, who could not make them believe the truth and fled Doriath in exile; the tale follows his long road toward Nargothrond and [[glaurung]]."],
+
+    "mim": ["s",
+      "The last of the petty-dwarves, who let Túrin's outlaws into his home on Amon Rûdh and then sold them to orcs when they broke faith. His curse on Andróg came true to the arrow.",
+      "He fled the sack of Amon Rûdh and came to the ruined halls of Nargothrond, sitting in Glaurung's waste-hoard. There Húrin, returned from Angband, found him before the doors of Nargothrond and slew him."],
+
+    "finduilas": ["s",
+      "Orodreth's daughter of Nargothrond, loved by Gwindor and by Túrin, who could not see it. She was taken by orcs and pinned to a tree with a spear; her grave-mound is the Haudh-en-Elleth.",
+      "When Nargothrond fell she was driven out with the captives and called to Túrin by name as the column passed — but Túrin, held by Glaurung's words, stood frozen while the orcs drove her away. The folk of Brethil found her dead, pinned to a tree with a spear at the Crossings of Teiglin, and raised the Haudh-en-Elleth, the Mound of the Elf-maid, over her; her last words were: 'Tell the Mormegil that Finduilas is here.' The wise said Túrin's doom might yet have been turned if he had saved her."],
+loreChecks: [],
 };
