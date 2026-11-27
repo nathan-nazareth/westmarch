@@ -13,7 +13,7 @@
 //
 // The database needs no copying: wrangler bundles db/duels.db straight into
 // the script, where the Worker opens it through SQLite-in-WebAssembly.
-import { copyFileSync, mkdirSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, existsSync, readdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -47,6 +47,15 @@ if (!roster || roster.n === 0) {
 if (!existsSync(IMAGES)) {
   console.error("images/ directory not found");
   process.exit(1);
+}
+// Clean stale files first (e.g., previously removed portraits like Gandalf the Grey.png)
+if (existsSync(PUBLIC_IMAGES)) {
+  for (const f of readdirSync(PUBLIC_IMAGES)) {
+    const ext = "." + f.split(".").pop().toLowerCase();
+    if (IMG_EXTS.has(ext)) {
+      rmSync(join(PUBLIC_IMAGES, f));
+    }
+  }
 }
 mkdirSync(PUBLIC_IMAGES, { recursive: true });
 let copied = 0;
