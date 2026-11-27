@@ -329,6 +329,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "gandalf",
   },
+  "radagast|saruman": {
+    note: "Saruman was the chief of the Istari, appointed to head the Order; Radagast, though of the same order, devoted himself to birds and beasts. The chronicle scores Saruman the stronger.",
+    src: "l",
+    chronicle: "saruman",
+  },
   "smaug|girion": {
     note: "Girion Lord of Dale loosed his arrows against Smaug, but they bounced from the dragon's hide; the dragon sacked Dale and took Erebor. The chronicle scores Smaug the stronger, and the book records the failure.",
     src: "h",
@@ -560,6 +565,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   // Silmarillion: Fëanor greatest in body and mind among the Noldor.
   "feanor|fingolfin": {
     note: "Fëanor was the mightiest of all the Noldor in body and mind, and Fingolfin his half-brother, though a great king, did not equal him. The chronicle scores Fëanor the stronger.",
+    src: "s",
+    chronicle: "feanor",
+  },
+  "feanor|maedhros": {
+    note: "Fëanor was the mightiest of the Noldor; Maedhros, his eldest son, though great, did not equal his father. The chronicle scores Fëanor the stronger.",
     src: "s",
     chronicle: "feanor",
   },
