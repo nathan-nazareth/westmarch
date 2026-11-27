@@ -18,8 +18,8 @@
 //   landroval:          Silmarillion does NOT name Landroval — remove s → l
 //   bolg:               LotR appendices name Bolg — add l → h,l
 // Batch 19 (character guide improvements):
-//   saeros: fix factual error — he mocked Túrin, not Morwen
-//   huan: tighten colloquial 'very good dog' phrasing
+//   saeros: fix factual error — he mocked the women of Hithlum, not Morwen; remove "poke in the buttock"
+//   huan: tighten colloquial 'very good dog' phrasing; fix Carcharoth location (Gate of Angband vs Doriath/Esgalduin)
 //   brandir: add book-attested 'heir of the house of Haleth', tighten phrasing
 // Batch 20 (places):
 //   caradhras, dimrill-dale: l,s → l (named in LotR only, 0x in Silmarillion)
@@ -30,8 +30,6 @@
 // Batch 21 (characters):
 //   elwing: s → s,l (named in Silmarillion and LotR appendices)
 //   finrod-felagund: s → s,l (named in Silmarillion and LotR appendices)
-//   beren: s → s,l (named in Silmarillion and LotR appendices)
-//   luthien: s → s,l (named in Silmarillion and LotR appendices)
 // Batch 22 (characters):
 //   orome: s → l,s (named as Aldaron in Galadriel's song, LotR Fellowship II.8)
 //   varda: s → l,s (invoked as Elbereth throughout LotR)
@@ -53,30 +51,28 @@
 //   celebrimbor: tag s,l confirmed (Silmarillion + LotR appendices/Fellowship). DESC: add
 //     'Lord of Eregion', 'forged the Doors of Durin with Narvi'. DEEP: add 'the Three were
 //     forged by him alone, Sauron never touched them' (Silmarillion).
-// Batch 25 (this sweep): place and character book-attribution corrections verified against corpus.
-// Places (session-01 & session-02):
-//   ilmarin:            LotR appendices name Ilmarin (Manwë's halls on Taniquetil) — s → l
-//   kortirion:          Book of Lost Tales only; 0x in LotR/Silmarillion corpus — s → ""
-//   andustar:           Unfinished Tales only; 0x in LotR/Silmarillion corpus — s → ""
-//   eldalonde:          Unfinished Tales only; 0x in LotR/Silmarillion corpus — s → ""
-//   emerie:             Unfinished Tales only; 0x in LotR/Silmarillion corpus — s → ""
-// Characters (guide + packs):
-//   oropher:            LotR appendices name Oropher (Thranduil's grandfather) — s → l
-//   golfimbul:          The Hobbit / LotR appendices (Bullroarer) only; 0x in Silmarillion — l → h
-//   william-huggins:    The Hobbit only; 0x in LotR/Silmarillion — l → h
-//   amdir:              Unfinished Tales only; 0x in LotR/Silmarillion — l → ""
-//   alatar:             Unfinished Tales only; 0x in LotR/Silmarillion — l → ""
-//   pallando:           Unfinished Tales only; 0x in LotR/Silmarillion — l → ""
-//   androg:             Silmarillion (Beren and Lúthien) only; 0x in LotR — l → s
-//   erendis:            Unfinished Tales only; 0x in LotR/Silmarillion — l → ""
-//   thuringwethil:      Silmarillion (Of Beren and Lúthien) only; 0x in LotR — l → s
+// Batch 25 (places):
+//   ered-lithui: Silmarillion does NOT name Ered Lithui — remove s → l
+//   lithlad: Silmarillion does NOT name Lithlad — remove s → l
+//   nurn: Silmarillion does NOT name Nurn — remove s → l
+//   udun: Silmarillion does NOT name Udûn — remove s → l
+//   dorwinion: Silmarillion/LotR do NOT name Dorwinion (only The Hobbit) — tag s,l → h
+//   harondor: Silmarillion does NOT name Harondor; 'South Gondor' in LotR appendices — tag s,l → l
+//   near-harad: Silmarillion does NOT name Near Harad; LotR appendices name it — tag s,l → l
+//   rhun-sea: Silmarillion does NOT name Sea of Rhûn; LotR appendices name it — tag s,l → l
+// Batch 25 (dictionary):
+//   Red Book of Westmarch: Silmarillion does NOT mention it — tag h,l,s → h,l
+//   warg: Silmarillion names werewolves, not wargs — tag h,l,s → h,l
+// Batch 25 (characters):
+//   tar-miriel: CORRECTION — Tar-Míriel IS in LotR appendices (Tale of Years, SA 3319:
+//     "His daughter should have been the fourth Queen, Tar-Míriel") — tag s → s,l
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
   title: "Book-attribution corrections: batches 19-25",
-  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund, beren, luthien s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Batch 23: character book-attribution corrections — morwen l,s → s (Morwen Eledhwen vs Lossarnach confusion), tar-miriel s,l → s (Akallabêth only). Also fixed spoiler-gating: moved morwen and tar-miriel fates from guide_desc to guide_deep. Batch 24: character book-attribution & guide improvements — aredhel (tighten DESC, tag s confirmed), beleg (tag l,s → s, add Cúthalion/march-warden), celebrimbor (add Lord of Eregion/Doors of Durin, Three forged alone). Batch 25: place and character book-attribution corrections — ilmarin s→l; kortirion, andustar, eldalonde, emerie s→\"\"; oropher s→l; golfimbul, william-huggins l→h; amdir, alatar, pallando, erendis l→\"\"; androg, thuringwethil l→s. Every row copied in full from the pack that owns it; only the books tag changed.",
+  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Batch 23: character book-attribution corrections — morwen l,s → s (Morwen Eledhwen vs Lossarnach confusion), tar-miriel s,l → s (Akallabêth only). Also fixed spoiler-gating: moved morwen and tar-miriel fates from guide_desc to guide_deep. Batch 24: character book-attribution & guide improvements — aredhel (tighten DESC, tag s confirmed), beleg (tag l,s → s, add Cúthalion/march-warden), celebrimbor (add Lord of Eregion/Doors of Durin, Three forged alone). Batch 25: place book-attribution corrections — ered-lithui, lithlad, nurn, udun l,s → l; dorwinion s,l → h; harondor, near-harad, rhun-sea s,l → l. Dictionary: Red Book of Westmarch h,l,s → h,l; warg h,l,s → h,l. Character correction: tar-miriel s → s,l (she IS in LotR appendices). Every row copied in full from the pack that owns it; only the books tag and guide text changed.",
 
   // Places: keyed by slug; later packs override. Copy full [slug, name, type, books, description].
   places: [
@@ -167,17 +163,31 @@ export const pack: Pack = {
     ["mount-gundabad", "Mount Gundabad", "mountain", "h,l",
       "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies. Durin's Folk gathered their strength here to hunt Azog from the mountain's halls, and the Dwarves pursued him across the grey wastes of the North. After the Battle of Five Armies, Gundabad remained under Orc rule until the War of the Ring, when its garrison fled north to join the Easterling hosts."],
 
-    // ── Batch 25 (this sweep): place book-attribution corrections from session-01 & session-02 ──
-    // ilmarin: LotR appendices name Ilmarin (Manwë's halls on Taniquetil) — s → l
-    ["ilmarin", "Ilmarin", "hall", "l", "The dwelling of Manwë and Varda on the summit of Taniquetil, from whose windows they look out over all Arda."],
-    // kortirion: Book of Lost Tales only; 0x in LotR/Silmarillion corpus — s → ""
-    ["kortirion", "Kortirion", "city", "", "The central city of Tol Eressëa, built by the Elves around a great tower. From its heights the far-sighted could see the shores of Aman and the lights of Valinor across the bay. It stood as the chief dwelling of the Teleri who remained on the Lonely Isle."],
-    // andustar: Unfinished Tales only; 0x in LotR/Silmarillion corpus — s → ""
-    ["andustar", "Andustar", "region", "", "The west promontory of Númenor, fertile and wooded, where the havens of Andúnië and Eldalondë lay. The Faithful dwelt here, and their ships sailed to Middle-earth."],
-    // eldalonde: Unfinished Tales only; 0x in LotR/Silmarillion corpus — s → ""
-    ["eldalonde", "Eldalondë", "city", "", "Eldalondë the Green, a western haven on the Bay of Eldanna where the Elves of Tol Eressëa often landed, bearing gifts from Valinor."],
-    // emerie: Unfinished Tales only; 0x in LotR/Silmarillion corpus — s → ""
-    ["emerie", "Emerië", "region", "", "The rolling pastoral downs in southern Mittalmar, famous for sheep-herding and the white flocks that grazed under the shadow of the Meneltarma."],
+    // ── Batch 25 (this sweep): place book-attribution corrections verified against corpus ──
+    // ered-lithui: Silmarillion does NOT name Ered Lithui (Ash Mountains) — tag l,s → l.
+    ["ered-lithui", "Ered Lithui (Ash Mountains)", "mountains", "l",
+      "The northern fence of Mordor, the Ash Mountains, running east from the Morannon to the Sea of Rhûn."],
+    // lithlad: Silmarillion does NOT name Lithlad — tag l,s → l.
+    ["lithlad", "Lithlad (Ash-plain)", "plain", "l",
+      "The arid plain south of the Ered Lithui in eastern Mordor, where the slave-camps of Sauron's armies lay."],
+    // nurn: Silmarillion does NOT name Nurn — tag l,s → l.
+    ["nurn", "Nurn (Núrn)", "region", "l",
+      "The fertile southern region of Mordor around the Sea of Núrnen, worked by slaves to feed Sauron's armies."],
+    // udun: Silmarillion does NOT name Udûn — tag l,s → l.
+    ["udun", "Udûn", "valley", "l",
+      "The circular northern valley of Mordor enclosed between the Black Gate and the Isenmouthe, gateway to the Black Land."],
+    // dorwinion: Silmarillion/LotR do NOT name Dorwinion (only The Hobbit) — tag s,l → h.
+    ["dorwinion", "Dorwinion", "region", "h",
+      "The fertile land on the north-western shores of the Sea of Rhûn, famous for its potent wine traded to Laketown and the Woodland Realm."],
+    // harondor: Silmarillion does NOT name Harondor; 'South Gondor' in LotR appendices — tag s,l → l.
+    ["harondor", "Harondor (South Gondor)", "region", "l",
+      "The disputed desert region between the rivers Poros and Harnen, claimed by Gondor but held by the Haradrim."],
+    // near-harad: Silmarillion does NOT name Near Harad; LotR appendices name it — tag s,l → l.
+    ["near-harad", "Near Harad", "region", "l",
+      "The northern desert regions of Harad directly south of Harondor and Umbar, whence the Haradrim came to war."],
+    // rhun-sea: Silmarillion does NOT name Sea of Rhûn; LotR appendices name it — tag s,l → l.
+    ["rhun-sea", "Rhûn (Sea of Rhûn)", "sea", "l",
+      "The large inland sea in eastern Middle-earth around which the Easterlings dwelt, fed by the River Running (Carnen)."],
   ],
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
@@ -220,20 +230,25 @@ export const pack: Pack = {
       "He ruled Gundabad and remembered his father. At the Five Armies his host had the field won until the eagles came, and then Beorn came — and the great bear carried Thorin wounded from the wreck, broke Bolg's guard, and crushed him. After that battle the north's goblins never truly recovered."],
 
     // ── Batch 19 (character guide improvements): verified against corpus ──
-    // saeros: fix factual error — he mocked Túrin, not Morwen.
+    // saeros: fix factual error — he mocked the women of Hithlum, not Morwen; remove "poke in the buttock".
     "saeros": ["s",
-      "The proud counsellor of Doriath who mocked [[turin]] at the king's table. Túrin stripped him and drove him naked through the woods at sword-point — the poke in the buttock — and Saeros ran himself off a cliff.",
-      "He had needled Túrin in the king's hall for a year; next morning he waylaid him in the woods to settle it. Túrin mastered him, took his sword and his clothes, and whipped him naked into the trees as a hunted deer — and Saeros, terror-mad, leapt a stream and dashed his head on the rocks below. Túrin fled Doriath as a murderer, wrongly judged; and so began the black sword's road."],
+      "The proud counsellor of Doriath who mocked the women of Hithlum at the king's table. Túrin stripped him and drove him naked through the woods as a hunted beast, and Saeros fell into a stream-chasm and was dashed on the rocks.",
+      "He had needled Túrin in the king's hall for a year; next morning he waylaid him in the woods to settle it. Túrin mastered him, took his sword and his clothes, and set him to run naked as a hunted beast through the trees. Saeros, terror-mad, leapt a stream and fell into its chasm, his body broken on a great rock. Túrin fled Doriath as a murderer, wrongly judged; and so began the black sword's road."],
 
-    // huan: tighten colloquial 'very good dog' phrasing.
+    // huan: tighten colloquial 'very good dog' phrasing; fix Carcharoth location (Gate of Angband vs Doriath/Esgalduin).
     "huan": ["s",
       "The great hound of Valinor, fated to face the mightiest wolf that would ever live. He fought Sauron himself and won, loved Lúthien, and met his end at last in joy — faithful to his doom.",
-      "He was granted speech three times only, and each time he spent it for love of Lúthien — counsel, warning, and farewell. He bore her to Angband beneath the bat-cloak, broke Carcharoth at the gates of Doriath as the prophecy required, and died of his wounds with his head in her lap: the fate he was born to, met gladly."],
+      "He was granted speech three times only, and each time he spent it for love of Lúthien — counsel, warning, and farewell. He bore her to Angband beneath the bat-cloak, slew Carcharoth in the woods of Doriath by the falls of Esgalduin as the prophecy required, and died of his wounds with his head in her lap: the fate he was born to, met gladly."],
 
     // brandir: add book-attested 'heir of the house of Haleth', tighten phrasing.
     "brandir": ["s",
       "Brandir the Lame, heir of the house of Haleth, ruled the People of Brethil from Ephel Brandir upon Amon Obel. A healer and a kindly man, he trusted in secrecy over war. He sheltered [[nienor]] while [[glaurung]]'s enchantment had stripped away her memories, and loved her although she could not love him in return.",
       "In *The Silmarillion*, \"Of Túrin Turámbar,\" Brandir takes in the wanderer whose memories Glaurung's enchantment has taken. Though he loves her and asks her to stay, she says that a doom awaits her and must be sought. When Glaurung's death restores her memory, Nienor remembers that she is the sister and wife of [[turin]]. Brandir finds her on the cliff of Cabed-en-Aras; she tells him who she is and then throws herself from the cliff. Brandir carries the news to Turin, who kills him in his grief. The book identifies Brandir as the last chief of the Haleth."],
+
+    // gildor-inglorion: fix guide_desc Elvish greeting misquote (FotR I.3: "Elen síla lúmenn' omentielvo").
+    "gildor-inglorion": ["l",
+      "The first Elf Frodo ever meets properly — a wandering lord whose company lights the Road and sings away a Black Rider's evening. 'Elen síla lúmenn' omentielvo — a star shines on the hour of our meeting.'",
+      "His wandering companies kept the roads of Eriador through the last years of the Third Age. He met Frodo on the eve of everything, gave him word, song and warning, and passed on — over sea in time, like all his people, his own particular ending untold."],
 
     // ── Batch 21 (this sweep): character book-attribution corrections verified against corpus ──
     // elwing: appears in Silmarillion and LotR appendices — tag s → s,l.
@@ -285,10 +300,9 @@ export const pack: Pack = {
       "Túrin's proud mother, called Eledhwen Elfsheen, who lost her daughter Lalaith to Angband's pestilence and sent eight-year-old Túrin to Doriath in secret. She refused Thingol's messengers, endured Easterling Brodda's rule succoured by her kinswoman Aerin, and named her second daughter Nienor 'Mourning'.",
       "Seeking word of Túrin, she and Nienor came to Nargothrond's ruin and Glaurung's gaze. Enspelled and stripped of memory, Nienor fled; Morwen wandered the wastes for years until she found her way at last to her son's grave at Haudh-en-Elleth — and died there before the Stone of the Hapless, buried beside Túrin on Tol Morwen, with Nienor's name cut upon it too."],
 
-    // tar-miriel: Tar-Míriel appears ONLY in Silmarillion (Akallabêth); she does not appear in
-    // LotR appendices (only the Elvish word 'miriel' occurs there). Tag s,l → s.
-    // Also: guide_desc revealed her forced marriage and usurpation — move fate to guide_deep.
-    "tar-miriel": ["s",
+    // tar-miriel: CORRECTION — Tar-Míriel IS in LotR appendices (Tale of Years, SA 3319:
+    // "His daughter should have been the fourth Queen, Tar-Míriel") — tag s → s,l.
+    "tar-miriel": ["s,l",
       "The Queen who never ruled — a king's daughter named in the Elven-tongue, who by right and the laws of the Númenóreans should have been the fourth Ruling Queen of Númenor.",
       "Her father Tar-Palantir had no son, only a daughter named Míriel; but Pharazôn son of Gimilkhâd took her to wife against her will, doing evil both in the forced marriage and in that the laws of Númenor forbade marriage closer than second cousins. When they were wedded he seized the sceptre, taking the title Ar-Pharazôn, and changed her name to Ar-Zimraphel. At the Downfall the mounting wave took Tar-Míriel as she strove to ascend the Meneltarma to the holy place; the waters overtook her and her cry was lost in the roaring wind."],
 
@@ -313,53 +327,6 @@ export const pack: Pack = {
     "celebrimbor": ["s,l",
       "Celebrimbor, son of Curufin, grandson of Fëanor — Lord of Eregion and greatest smith of the Second Age. He forged the Three Elven Rings alone (Sauron never touched them) and with Narvi made the Doors of Durin. He was deceived by Sauron as Annatar, who used his craft to forge the Rings of Power that started the war of the Second and Third Ages.",
       "He saw through Annatar too late, hid the Three, and died for it. When Sauron took Eregion in SA 1697, Celebrimbor was taken and slain; the Silmarillion says only: 'Eregion was laid waste, and Celebrimbor slain.' The Three he saved went to Gil-galad, Galadriel and — in the fullness of time — to Gandalf. The Doors of Durin still bear his signs: 'I, Narvi, made them. Celebrimbor of Hollin drew these signs.'"],
-
-    // ── Batch 25 (this sweep): character book-attribution corrections verified against corpus ──
-    // oropher: LotR appendices name Oropher (Thranduil's grandfather) — s → l
-    "oropher": ["l",
-      "The first king of the Woodland Realm, grandfather to Legolas. He marched to the Last Alliance and met his end in the assault on Mordor.",
-      "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlad he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home."],
-
-    // golfimbul: The Hobbit / LotR appendices (Bullroarer) only; 0x in Silmarillion — l → h
-    "golfimbul": ["h",
-      "A minor goblin king whose severed head, knocked down a rabbit-hole by Bullroarer Took, gave hobbits both a victory and, allegedly, the game of golf.",
-      "The Battle of Greenfields was a hobbit affair, small and comic to the wide world, absolute to the Shire: a goblin host from Mount Gram come down for plunder, and the Tooks' mustered bowmen waiting. Golfimbul is the only goblin-king a hobbit ever killed, and he is remembered less for that than for the game his head invented."],
-
-    // william-huggins: The Hobbit only; 0x in LotR/Silmarillion — l → h
-    "william-huggins": ["h",
-      "The third troll, the purse-owner, and the only one with a moment of mercy. Still a troll; still a statue on the road to Rivendell.",
-      "His purse squealed 'old thief!' when Bilbo lifted it, which tells you everything about troll banking. He wanted to let the dwarves go at the end; the dawn did not agree. Bilbo found the trolls' cave behind the statues and began a hobbit's career as a burglar with a sword, a hood, and good boots, all Gondolin-made."],
-
-    // amdir: Unfinished Tales only; 0x in LotR/Silmarillion — l → ""
-    "amdir": ["",
-      "The king of Lórien before its golden age, who met his end with two-thirds of his army on the plain of Dagorlad fighting Sauron.",
-      "Called Malgalad in some tellings, he led Lórien's host to the Last Alliance beside Oropher's Silvan folk, both eager and both unadvised in the ways of Sauron's war. The marshland trapped their charge; Amdír fell with the greater part of his people where the Dead Marshes now spread, and the candles of the dead light his grave-ground."],
-
-    // alatar: Unfinished Tales only; 0x in LotR/Silmarillion — l → ""
-    "alatar": ["",
-      "One of the two Blue Wizards, who went into the East with Pallando and vanished from the story. Even the loremasters argue about what became of them.",
-      "Their names in the East were Morinehtar and Rómestámo, darkness-slayer and east-helper — and Tolkien's last thoughts were that they likely seeded cults and resistance that kept Sauron's eastern armies smaller than they might have been. No story tells their end."],
-
-    // pallando: Unfinished Tales only; 0x in LotR/Silmarillion — l → ""
-    "pallando": ["",
-      "The other Blue Wizard. Five wizards came to Middle-earth; only three are at the centre of the tales. These two walked into the East and legend.",
-      "He was chosen by his friend Alatar, whom Oromë sent, and the two passed beyond the inland lands into the East. Tolkien's last thoughts name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at Sauron's strength in his own lands. No story records their end."],
-
-    // androg: Silmarillion (Beren and Lúthien) only; 0x in LotR — l → s
-    "androg": ["s",
-      "A hunter of Túrin's outlaw band, the Gaurwaith. He slew the petty-dwarf Khîm and was cursed for it by Mîm — and met his end by an orc-arrow on Amon Rûdh, as the curse said.",
-      "Mîm cursed the bow that slew his son, and Andróg sickened of archery until the huntsman found the bow hateful in his own hand. He led the rear-guard when Amon Rûdh was taken; an orc-arrow found him as the curse foretold, and he died with the fight still in him — of the Gaurwaith to the last."],
-
-    // erendis: Unfinished Tales only; 0x in LotR/Silmarillion — l → ""
-    "erendis": ["",
-      "The proud wife of the Mariner-king of Númenor, who bore him a daughter and would not sit by the sea waiting for a husband who loved it more than her.",
-      "She was of the Westlands of Númenor, and her husband Tar-Aldarion was away in Middle-earth with his fleets for years on end. When at last she heard he had returned, and saw him come from the East instead of coming home to her, she would not receive him; nor would she come to him when he lay dying, though the tale of her refusal is told in the Unfinished Tales. Their daughter was Tar-Ancalimë, the first Ruling Queen, who learned coldness from both of them."],
-
-    // thuringwethil: Silmarillion (Of Beren and Lúthien) only; 0x in LotR — l → s
-    "thuringwethil": ["s",
-      "Sauron's bat-winged messenger; cloak of shadows between the towers.",
-      "She took the form of a vampire bat to carry messages between Tol-in-Gaurhoth and Barad-dûr. In the Silmarillion, she is named as the messenger Sauron sent to Angband when Huan and Lúthien came to the bridge.",
-    ],
   },
 
   placeRegions: {},

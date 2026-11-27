@@ -1,39 +1,66 @@
-import fs from 'fs';
-import puppeteer from 'puppeteer-core';
+import { ROSTER } from './src/content/roster.ts';
+import { readdirSync } from 'fs';
+import { portraitKeys, matchPortraitFile } from './src/portrait.js';
 
-const axeSource = fs.readFileSync('./node_modules/axe-core/axe.min.js', 'utf8');
+const files = readdirSync('./images');
+console.log(`Total image files: ${files.length}`);
+console.log(`Total roster entries: ${ROSTER.length}`);
 
-(async () => {
-  const browser = await puppeteer.launch({
-    executablePath: '/home/obi-wan-kenobi/.cache/puppeteer/chrome/linux-158.0.8127.36/chrome-linux64/chrome',
-    headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
+// Build character objects with slugs
+const chars = ROSTER.map(([name, aliases, species, faction, ...rest]) => {
+  const slug = name.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return { name, aliases, slug, species, faction };
+});
+
+// For each character, find matching image
+let matched = 0;
+let unmatched = [];
+let matchedFiles = new Set();
+
+for (const char of chars) {
+  const keys = portraitKeys(char);
+  const match = matchPortraitFile(files, keys);
+  if (match) {
+    matched++;
+    matchedFiles.add(match);
+  } else {
+    unmatched.push({ name: char.name, slug: char.slug, keys: Array.from(keys).slice(0, 5) });
+  }
+}
+
+console.log(`\nMatched: ${matched}`);
+console.log(`Unmatched: ${unmatched.length}`);
+
+if (unmatched.length > 0) {
+  console.log('\n--- UNMATCHED CHARACTERS ---');
+  for (const u of unmatched) {
+    console.log(`${u.name} (slug: ${u.slug}) - keys: ${u.keys.join(', ')}`);
+  }
+}
+
+// Orphan files (images not matched to any character)
+const allFilesSet = new Set(files);
+const orphanFiles = files.filter(f => !matchedFiles.has(f));
+console.log(`\n--- ORPHAN FILES (${orphanFiles.length}) ---`);
+for (const f of orphanFiles) {
+  console.log(f);
+}
+
+// Check for duplicates (multiple files matching same character)
+console.log('\n--- DUPLICATE CHECK ---');
+const charToFiles = new Map();
+for (const char of chars) {
+  const keys = portraitKeys(char);
+  const matchingFiles = files.filter(f => {
+    const stem = f.replace(/\.[^.]+$/, '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '');
+    return keys.has(stem);
   });
-  const page = await browser.newPage();
-  await page.goto('http://localhost:3000/arena', { waitUntil: 'networkidle0', timeout: 60000 });
-  
-  // Inject axe-core
-  await page.evaluate(axeSource);
-  
-  // Run axe
-  const results = await page.evaluate(async () => {
-    return await axe.run({ runOnly: { type: 'tag', values: ['wcag2aa'] } });
-  });
-  
-  console.log('Violations:', results.violations.length);
-  results.violations.forEach(v => {
-    console.log('\n---');
-    console.log('Rule:', v.id);
-    console.log('Impact:', v.impact);
-    console.log('Description:', v.description);
-    console.log('Help:', v.help);
-    console.log('Nodes:', v.nodes.length);
-    v.nodes.forEach(n => {
-      console.log('  Target:', n.target);
-      console.log('  HTML:', n.html.substring(0, 200));
-      console.log('  Failure:', n.failureSummary);
-    });
-  });
-  
-  await browser.close();
-})();
+  if (matchingFiles.length > 1) {
+    console.log(`${char.name}: ${matchingFiles.join(', ')}`);
+  }
+}
