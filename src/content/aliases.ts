@@ -193,6 +193,7 @@ const BASE_ALIASES: Record<string, string> = {
   "beorn": "the skin changer,skinchanger,chieftain of the beornings,bear man,bear warrior,beorn the bear",
   "grimbeorn": "grimbeorn the old,son of beorn,lord of the beornings,grimbeorn the bear",
   "eorl": "eorl,first king of rohan,eorl of the éothéod,the young king",
+  "fram": "fram son of frumgar,slayer of scatha,scatha's bane,lord of the éothéod",
   "helm-hammerhand": "helm,hammerhand,king helm,helm of rohan",
   "wulf": "wulf of dunland,dunlending lord,wulf the usurper",
   "castamir": "castamir the usurper,the usurper,captain of ships",
