@@ -6,7 +6,7 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-mine",
-  title: "Place pages — deepen thin endings, add Green Dragon & three-farthing-stone, fix minas-morgul region",
+  title: "Place pages — deepen thin endings, add Torech Ungol & three-farthing-stone, fix Cirith Ungol region",
   scope: "Small, verified increments only.",
 
   // ─── Place regions ──────────────────────────────────────────────────────────
@@ -14,7 +14,7 @@ export const pack: Pack = {
   // fast-fail check passes — every place must be filed under a region.
   placeRegions: {
     "The Shire & Eriador": ["calen", "three-farthing-stone", "green-dragon"],
-    "Mordor": ["minas-morgul"],  // fix: Tower of Sorcery belongs in Mordor, not Rohan & Gondor
+    "Mordor": ["minas-morgul", "cirith-ungol", "torech-ungol"],  // fix: Cirith Ungol & Torech Ungol belong in Mordor
     "Valinor & the Blessed Realm": [],
   },
 
@@ -42,6 +42,14 @@ export const pack: Pack = {
       "inn",
       "l",
       "The Green Dragon at Bywater, the last house on the Hobbiton side of the village, where hobbits gathered to drink and talk. Sam Gamgee waited for Frodo outside its doors on the morning of the Scouring, and in quieter days its conversation reached even the Ivy Bush at Hobbiton."
+    ],
+    // Torech Ungol: Shelob's Lair, distinct from the Tower of Cirith Ungol
+    [
+      "torech-ungol",
+      "Torech Ungol (Shelob's Lair)",
+      "cave",
+      "l",
+      "The tunnel-lair of Shelob beneath the pass of Cirith Ungol, a labyrinth of foul passages where the Great Spider dwelt. Frodo and Sam entered it on their desperate march to Mount Doom; Sam wounded Shelob there with Sting and the Phial of Galadriel (*The Two Towers*, \"Shelob's Lair\")."
     ],
   ],
 
@@ -83,6 +91,21 @@ export const pack: Pack = {
       "The Green Dragon was the last house on the Hobbiton side of Bywater, its windows broken and its doors shut during the ruffians' rule. " +
       "Sam waited for Frodo outside it on the morning of the Scouring, and in quieter days its conversation reached the Ivy Bush at Hobbiton. " +
       "After the War it reopened, and the ale flowed again for the hobbits of the Eastfarthing (*The Return of the King*, \"The Scouring of the Shire\"; \"The Grey Havens\").",
+
+    // Deepened helcaraxe with one book-attested detail
+    helcaraxe:
+      "When the world was bent and Númenor drowned, the straight road and the grinding ice both passed out of mortal reach. No ship crosses it now; only in the oldest maps does the strait remain. " +
+      "Few deeds of the Noldor surpassed the desperate crossing of Fingolfin's host; Elenwë, Turgon's wife, was lost in the ice, and many perished before they set foot on Middle-earth (*The Silmarillion*, \"Of the Return of the Noldor\").",
+
+    // Deepened thangorodrim with one book-attested detail
+    thangorodrim:
+      "Cast down utterly when Ancalagon the Black fell out of the sky upon the towers; where three mountains stood, a broken heave of slag remains under the later sea. " +
+      "Fëanor with his dying eyes beheld the peaks of Thangorodrim and knew no power of the Noldor would ever overthrow them; Maedhros was hung by his wrist from a precipice of Thangorodrim (*The Silmarillion*, \"Of the Return of the Noldor\").",
+
+    // torech-ungol deep ending with book-attested detail
+    "torech-ungol":
+      "The lair collapsed in the quaking of the land when the Ring was unmade; the tunnels are sealed, and no spider of that breed walks Middle-earth again. " +
+      "Shelob's fate is not told in the Red Book; she fled wounded into her tunnels, and whether she died there or survived in the dark, none can say (*The Two Towers*, \"Shelob's Lair\"; *The Return of the King*, \"Mount Doom\").",
   },
 
   // Place aliases for the new places.
@@ -91,6 +114,7 @@ export const pack: Pack = {
     "three-farthing-stone": ["Three Farthing Stone", "the Three-Farthing Stone", "centre of the Shire"],
     "dol-amroth": ["the Swan-knights' city"],
     "green-dragon": ["The Green Dragon Inn", "Green Dragon at Bywater", "Bywater inn"],
+    "torech-ungol": ["Shelob's Lair", "Torech Ungol", "Shelob's Cave", "the Spider's Tunnel"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
