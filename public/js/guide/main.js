@@ -9,6 +9,13 @@ import { renderVerse } from "./verse.js";
 import { renderDictionary } from "./dictionary.js";
 import { renderRequest } from "./request.js";
 
+// The book swaps its pages without a reload, so the browser's own scroll
+// restoration gets in the way: on Back it would drop the reader at the
+// scroll offset of a page that no longer exists. The book restores its own
+// scroll position instead — every page opens at its top, whether it was
+// reached by a link or by the Back button.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
 // A shared duel link (?a=…&b=…) belongs to the arena, not the book. Older
 // links point at the front door, so a guide that is handed one hands it on.
 function redirectArenaParams() {
@@ -113,7 +120,19 @@ document.body.addEventListener("click", (e) => {
   e.preventDefault();
   navigate(href);
 });
-window.addEventListener("popstate", route);
+// The browser's own Back and Forward buttons swap the page without a reload,
+// exactly like a link inside the book. Left alone, the reader lands part way
+// down a page they never chose, the focus stays on the link they came from,
+// and nothing is announced. Give Back and Forward the same welcome as an
+// in-book link: start at the top of the page that opened, and put the focus
+// on its heading.
+window.addEventListener("popstate", () => {
+  const main = document.getElementById("content");
+  const before = main ? main.querySelector("h1") : null; // the heading we leave
+  route();
+  window.scrollTo(0, 0);
+  focusThePage(main, before);
+});
 
 // The header search form must never submit — it searches as you type.
 document.getElementById("search-form")?.addEventListener("submit", (e) => e.preventDefault());
