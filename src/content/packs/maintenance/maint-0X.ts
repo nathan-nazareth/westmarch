@@ -64,7 +64,7 @@ import type { Pack } from "../types.js";
 export const pack: Pack = {
   id: "maint-0X",
   title: "Book-attribution corrections: batches 2-7",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane. Fix orome: tag corrected s → l,s (Oromë appears in LotR appendices as Aldaron). Fix irmo: drop false l tags (only in Silmarillion). Fix melkor-prime: tag l,s → s (name 'Melkor' not in LOTR; only 'Morgoth' in appendices). Fix thranduil: tag h,l → h,l,s (Thranduil appears in Silmarillion Of the Rings of Power ch.). Fix alatar/pallando: tag s → '' (not in published Silmarillion or LOTR; Unfinished Tales only). Fix finduilas-of-dol-amroth: drop false s tag (Third Age character). Place tags: grey-mountains s,l → l; rhun l,s → l; forodwaith l,s → l; mount-gundabad h,s → h,l; mirkwood h,l → h,l,s; dol-guldur h,l → h,l,s; iron-hills h,s → h,l. Dictionary: Arkenstone h → h,l. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims and fix Fêanor → Fëanor. Batch 5: glorfindel drops unattested 're-embodied' claim; tulkas drops unattested 'prophesied to face Morgoth again'.,
+  scope: "Fix clear over-claims of book tags (l,s -> l) for witch-king, mouth-of-sauron, durins-bane. Fix orome: tag corrected s -> l,s (Orome appears in LotR appendices as Aldaron). Fix irmo: drop false l tags (only in Silmarillion). Fix melkor-prime: tag l,s -> s (name Melkor not in LOTR; only Morgoth in appendices). Fix thranduil: tag h,l -> h,l,s (Thranduil appears in Silmarillion Of the Rings of Power ch.). Fix alatar/pallando: tag s -> (not in published Silmarillion or LOTR; Unfinished Tales only). Fix finduilas-of-dol-amroth: drop false s tag (Third Age character). Place tags: grey-mountains s,l -> l; rhun l,s -> l; forodwaith l,s -> l; mount-gundabad h,s -> h,l; mirkwood h,l -> h,l,s; dol-guldur h,l -> h,l,s; iron-hills h,s -> h,l. Dictionary: Arkenstone h -> h,l. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aule (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims and fix Feanor -> Feanor. Batch 5: glorfindel drops unattested re-embodied claim; tulkas drops unattested prophesied to face Morgoth again.,
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -288,6 +288,16 @@ export const pack: Pack = {
     ["dol-guldur", "Dol Guldur", "fortress", "h,l,s", "The hill of sorcery in southern Mirkwood where Sauron hid for centuries, calling himself the Necromancer, before revealing himself and returning to Mordor."],
     // iron-hills: h,s → h,l (0 hits in Silmarillion; 11 in LotR appendices)
     ["iron-hills", "The Iron Hills", "region", "h,l", "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
+    // Batch 10: corpus-verified place tag corrections for major First Age realms
+    // and key Third Age realms mentioned in Silmarillion's "Of the Rings of Power" chapter.
+    // valinor:     s → l,s (mentioned in LotR appendices)
+    ["valinor", "Valinor", "the Blessed Realm", "l,s", "The home of the gods across the western sea — the Undying Lands. Elves can sail there; mortals who try just sail around the world and come back. Frodo goes there at the end, and it is not heaven, but it is close."],
+    // beleriand:   s → l,s (mentioned in LotR appendices)
+    ["beleriand", "Beleriand", "region", "l,s", "The whole drowned country of the First Age — realms of Elves and Men between the sea and the Blue Mountains, where nearly everything in The Silmarillion happens. It lies beneath the ocean now."],
+    // weathertop:  l → l,s (Amon Sûl mentioned in Silmarillion)
+    ["weathertop", "Weathertop (Amon Sûl)", "hill", "l,s", "The watch-hill where a great tower once held the chief Palantír. Frodo is stabbed here by the Witch-king's Morgul-knife, and Aragorn's fire holds the Nine off until dawn."],
+    // mordor:      l → l,s (mentioned in Silmarillion)
+    ["mordor", "Mordor", "realm", "l,s", "The Black Land — three mountain ranges around an ash-plain, with the Dark Tower at its heart. Nothing green grows; the sky is its own weather. One road in, one road out, and two exhausted hobbits walking it."],
   ],
   placeRegions: {},
   placeDeep: {},
