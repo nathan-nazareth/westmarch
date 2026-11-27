@@ -30,6 +30,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "witch-king-of-angmar",
   },
+  "eowyn|olog-hai": {
+    note: "The books do not settle this: no Olog-hai ever fights Éowyn. Her arm was broken by the Witch-king's mace at the Pelennor (ROTK Ch. 6), and the troll-chief Pippin slew at the Black Gate was a hill-troll of Gorgoroth (ROTK Ch. 9). The chronicle scores the Olog-hai the stronger — Sauron's new breed overbearing her.",
+    src: "l",
+    chronicle: "olog-hai",
+  },
   "gandalf|witch-king-of-angmar": {
     note: "They faced each other across the broken gate of Minas Tirith as the cock crowed and the horns of Rohan came - the duel the book never finishes.",
     src: "l",
