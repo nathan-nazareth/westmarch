@@ -467,19 +467,22 @@ export const PLACES: [string, string, string, string, string][] = (() => {
 /**
  * Contents-page regions: the hand-written set plus the packs'.
  *
- * A region is a heading with a list of places under it, so the sets are
- * UNIONED rather than replaced: a pack that files a place under a heading
- * the hand-written list also uses adds to that heading, and the places
- * already filed there keep their place on the contents page. The old
- * keyed merge let the later pack's list win outright, which silently
- * dropped every place the earlier list held — and it forced every pack to
- * restate the whole hand-written list by hand to keep its places visible.
+ * Each place belongs to exactly one region. BASE_PLACE_REGIONS and
+ * PACK_PLACE_REGIONS (slug -> region, last write wins) are merged into
+ * a slug->region map, then inverted back to region->slugs[] for the
+ * contents page. This avoids duplicate-region conflicts.
  */
 export const PLACE_REGIONS: Record<string, string[]> = (() => {
+  const slugToRegion: Record<string, string> = {};
+  for (const [region, slugs] of Object.entries(BASE_PLACE_REGIONS)) {
+    for (const slug of slugs) slugToRegion[slug] = region;
+  }
+  for (const [slug, region] of Object.entries(PACK_PLACE_REGIONS)) {
+    slugToRegion[slug] = region;
+  }
   const out: Record<string, string[]> = {};
-  for (const [region, slugs] of Object.entries(BASE_PLACE_REGIONS)) out[region] = [...slugs];
-  for (const [region, slugs] of Object.entries(PACK_PLACE_REGIONS)) {
-    out[region] = [...new Set([...(out[region] ?? []), ...slugs])];
+  for (const [slug, region] of Object.entries(slugToRegion)) {
+    out[region] = [...(out[region] ?? []), slug];
   }
   return out;
 })();
