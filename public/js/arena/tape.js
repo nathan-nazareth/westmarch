@@ -80,5 +80,12 @@ export function updateFightButton() {
   else hideError();
 }
 
-export function showError(msg) { const el = $("arena-error"); el.textContent = msg; el.hidden = false; }
+export function showError(msg) {
+  const el = $("arena-error");
+  el.textContent = msg;
+  el.hidden = false;
+  el.setAttribute("tabindex", "-1");
+  el.focus({ preventScroll: true });
+  el.scrollIntoView({ block: "nearest" });
+}
 export function hideError() { $("arena-error").hidden = true; }
