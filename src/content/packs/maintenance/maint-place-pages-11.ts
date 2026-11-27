@@ -1,13 +1,13 @@
-// ─── Place pages: deepen thin endings, fix cuivienen region, add River Harnen ──────────────────
+// ─── Place pages: deepen thin endings, add River Harnen ─────────────────────────────────────
 // Verified against the corpus (.tmp-books/). Small increments only; no rewrites.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-11",
-  title: "Place pages — deepen eldamar & minhiriath endings; fix cuivienen region; add River Harnen",
+  title: "Place pages — deepen eldamar & minhiriath endings; add River Harnen",
   scope:
-    "Deepen two thin spoiler-gated endings with book-attested details; re-file cuivienen from The Misty Mountains & the North to Harad, Khand & Rhûn (with the Orocarni); add River Harnen with deep ending, region, and aliases.",
+    "Deepen two thin spoiler-gated endings with book-attested details; add River Harnen with deep ending, region, and aliases.",
 
   // ─── Spoiler-gated endings: add one book detail each ───────────────────────────────────────
   placeDeep: {
@@ -38,11 +38,8 @@ export const pack: Pack = {
   },
 
   // ─── Contents-page regions ──────────────────────────────────────────────────────────────────
-  // Fix cuivienen: move from The Misty Mountains & the North to Harad, Khand & Rhûn
-  // (The Inland Sea of Helcar and Cuiviénen lay far off in the east of Middle-earth,
-  // near the Orocarni — Mountains of the East — which are filed under Harad, Khand & Rhûn).
+  // Add harnen to Rohan & Gondor (it forms the southern border of Gondor in Harondor)
   placeRegions: {
-    "Harad, Khand & Rhûn": ["cuivienen"],
     "Rohan & Gondor": ["harnen"]
   },
 
