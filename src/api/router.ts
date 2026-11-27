@@ -484,6 +484,7 @@ commitFightWrite.run();
     if (path === "/api/fights") {
       if (!platform.writable) return json([]); // history is client-side on serverless
       const recentPending = pendingFights.slice(-8).reverse();
+      const rows = pendingFights.length >= 8
         ? recentPending
         : [...recentPending, ...q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
                                   FROM fights f
