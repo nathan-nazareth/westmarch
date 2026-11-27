@@ -390,6 +390,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Grishnákh drew his sword to kill his captives rather than let them escape; but an arrow from the gloom pierced his right hand. Even as he leaped up and ran, a rider rode him down and a spear passed through him.",
     src: "l",
   },
+  "great-warg|legolas": {
+    note: "The last arrow of Legolas kindled in the air as it flew, and plunged burning into the heart of a great wolf-chieftain. All the others fled (The Fellowship of the Ring, Book II, 'The Ring Goes South').",
+    src: "l",
+  },
   "frodo-baggins|gollum": {
     note: "At the Crack of Doom Frodo claimed the Ring and refused to destroy it; Gollum bit the Ring from his hand, danced in triumph, and toppled into the Fire. The quest was saved by treachery — Frodo's pity let Gollum live to finish it.",
     src: "l",
