@@ -46,8 +46,9 @@ export const pack: Pack = {
   // Other Misty Mountains foothill places (High Pass, Goblin-town, Carrock, Beorn's House) file under "The Misty Mountains & the North".
   // Add Cape of Forochel to "Harad, Khand & Rhûn" — it lies on the northern shores of the Bay of Forochel,
   // in the region of the Forodwaith, which files under "Harad, Khand & Rhûn" (session-06: forodwaith, icebay-of-forochel).
+  // Helcar (Inland Sea of Helcar) belongs in the far east (Harad, Khand & Rhûn), not the Misty Mountains.
+  // The earlier misfiling is corrected in maint-place-pages-19.
   placeRegions: {
-    "The Misty Mountains & the North": ["helcar"],
     "Harad, Khand & Rhûn": ["cape-of-forochel"],
   },
 

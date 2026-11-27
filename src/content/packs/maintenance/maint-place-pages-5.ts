@@ -37,10 +37,10 @@ export const pack: Pack = {
   },
 
   // ─── Contents-page regions ────────────────────────────────────────────────
-  // Move helcar from "Harad, Khand & Rhûn" to "The Misty Mountains & the North"
+  // Helcar (Inland Sea of Helcar) belongs in the far east (Harad, Khand & Rhûn),
+  // not the Misty Mountains. The earlier misfiling is corrected in maint-place-pages-19.
   // Add greyflood to "The Shire & Eriador"
   placeRegions: {
-    "The Misty Mountains & the North": ["helcar"],
     "The Shire & Eriador": ["greyflood"],
   },
 
