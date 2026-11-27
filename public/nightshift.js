@@ -27,7 +27,16 @@ const FILTERS = [
   { key: "done", label: "Done" },
   { key: "blocked", label: "Blocked" },
   { key: "idle", label: "Idle" },
+  { key: "stale", label: "Stale" },
 ];
+
+// A session is stale when it was working and then went quiet. The summary
+// has always counted those, but the reader had no way to narrow the board
+// down to them, so the filter list carries them as a view of their own.
+function isStale(s) {
+  if (!s || s.state === "done" || s.state === "idle" || !s.updatedAt) return false;
+  return Date.now() - Date.parse(s.updatedAt) > STALE_AFTER_MS;
+}
 
 async function fetchJSON(url) {
   try {
@@ -51,7 +60,7 @@ function renderSession(s) {
   const ageMs = s.updatedAt ? Date.now() - Date.parse(s.updatedAt) : null;
   // Stale means "was working and went quiet" - a session that never started
   // is idle, not stale.
-  const stale = s.state !== "done" && s.state !== "idle" && s.updatedAt && (Date.now() - Date.parse(s.updatedAt) > STALE_AFTER_MS);
+  const stale = isStale(s);
   const pill = `<span class="state ${s.state} ${stale ? "stale" : ""}">${s.state.toUpperCase()}</span>`;
   const checks = s.checks && Object.keys(s.checks).length
     ? `<div class="session-checks">${Object.entries(s.checks).map(([k, v]) => `<span class="check"><span class="check-key">${esc(k)}</span> <span class="check-value">${esc(v)}</span></span>`).join("")}</div>`
@@ -101,10 +110,17 @@ function render() {
     // Sessions - narrowed to the chosen filter. The filter buttons carry the
     // count beside each state, so the reader sees what a click will show.
     const counts = { all: sessions.length };
-    for (const s of sessions) counts[s.state] = (counts[s.state] || 0) + 1;
+    for (const s of sessions) {
+      counts[s.state] = (counts[s.state] || 0) + 1;
+      // Stale sessions also carry their own state, so the stale view counts
+      // them without taking them away from the working/blocked views.
+      if (isStale(s)) counts.stale = (counts.stale || 0) + 1;
+    }
     const shown = activeFilter === "all"
       ? sessions
-      : sessions.filter((s) => s.state === activeFilter);
+      : activeFilter === "stale"
+        ? sessions.filter((s) => isStale(s))
+        : sessions.filter((s) => s.state === activeFilter);
     const filterBar = `<div class="board-filter" role="group" aria-label="Filter sessions by state">${FILTERS.map((f) => {
       const n = counts[f.key] || 0;
       const on = f.key === activeFilter;
