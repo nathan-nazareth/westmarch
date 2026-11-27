@@ -1,4 +1,4 @@
-// Maintenance pack: book-attribution corrections (batches 19-23)
+// Maintenance pack: book-attribution corrections (batches 19-24)
 // Fixes clear over-claims and under-claims found by corpus sweep against
 // .tmp-books/*.txt (LotR + Silmarillion; The Hobbit not in corpus).
 // Rule: copy current text in full; only change the books tag.
@@ -42,13 +42,22 @@
 //   tar-miriel: Tar-Míriel appears ONLY in Silmarillion (Akallabêth); she does not appear in
 //     LotR appendices (only the Elvish word 'miriel' occurs there). Tag s,l → s.
 //     Also: guide_desc revealed her forced marriage and usurpation — move fate to guide_deep.
+// Batch 24 (characters):
+//   aredhel: tag s confirmed (Silmarillion only; 0x in LotR). DESC tightened: add 'Ar-Feiniel',
+//     'daughter of Fingolfin'; clarify she strayed into Nan Dungortheb before Nan Elmoth.
+//   beleg: tag l,s → s (Beleg Cúthalion only in Silmarillion; the 'Beleg' in LotR appendices
+//     is King Beleg of Arthedain, a different person). DESC: add 'Cúthalion', 'chief of the
+//     march-wardens of Thingol'.
+//   celebrimbor: tag s,l confirmed (Silmarillion + LotR appendices/Fellowship). DESC: add
+//     'Lord of Eregion', 'forged the Doors of Durin with Narvi'. DEEP: add 'the Three were
+//     forged by him alone, Sauron never touched them' (Silmarillion).
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 19-23",
-  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Batch 23: character book-attribution corrections — morwen l,s → s (Morwen Eledhwen vs Lossarnach confusion), tar-miriel s,l → s (Akallabêth only). Also fixed spoiler-gating: moved morwen and tar-miriel fates from guide_desc to guide_deep. Every row copied in full from the pack that owns it; only the books tag and guide text changed.",
+  title: "Book-attribution corrections: batches 19-24",
+  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Batch 23: character book-attribution corrections — morwen l,s → s (Morwen Eledhwen vs Lossarnach confusion), tar-miriel s,l → s (Akallabêth only). Also fixed spoiler-gating: moved morwen and tar-miriel fates from guide_desc to guide_deep. Batch 24: character book-attribution & guide improvements — aredhel (tighten DESC, tag s confirmed), beleg (tag l,s → s, add Cúthalion/march-warden), celebrimbor (add Lord of Eregion/Doors of Durin, Three forged alone). Every row copied in full from the pack that owns it; only the books tag and guide text changed.",
 
   // Places: keyed by slug; later packs override. Copy full [slug, name, type, books, description].
   places: [
@@ -251,6 +260,28 @@ export const pack: Pack = {
     "tar-miriel": ["s",
       "The Queen who never ruled — a king's daughter named in the Elven-tongue, who by right and the laws of the Númenóreans should have been the fourth Ruling Queen of Númenor.",
       "Her father Tar-Palantir had no son, only a daughter named Míriel; but Pharazôn son of Gimilkhâd took her to wife against her will, doing evil both in the forced marriage and in that the laws of Númenor forbade marriage closer than second cousins. When they were wedded he seized the sceptre, taking the title Ar-Pharazôn, and changed her name to Ar-Zimraphel. At the Downfall the mounting wave took Tar-Míriel as she strove to ascend the Meneltarma to the holy place; the waters overtook her and her cry was lost in the roaring wind."],
+
+    // ── Batch 24 (this sweep): character book-attribution & guide improvements ──
+    // aredhel: tag s confirmed (Silmarillion only; 0x in LotR). DESC tightened:
+    //   add 'Ar-Feiniel', 'daughter of Fingolfin'; clarify she strayed into Nan Dungortheb
+    //   before Nan Elmoth.
+    "aredhel": ["s",
+      "Turgon's strong-willed sister, Aredhel Ar-Feiniel the White Lady, daughter of Fingolfin. She left Gondolin, strayed into the haunted valleys of Nan Dungortheb, and came to Nan Elmoth where she married the Elf-smith Eöl — giving the world the traitor Maeglin.",
+      "She fled Nan Elmoth with Maeglin, Eöl pursuing, and came again to Gondolin — where by Turgon's law the way in meant no way out. In the king's hall Eöl threw a poisoned javelin at the boy, and Aredhel stepped between and took the dart; its venom killed her that night. Eöl went off the cliff of Caragdûr for it, cursing his own son to the same death."],
+
+    // beleg: tag l,s → s (Beleg Cúthalion only in Silmarillion; the 'Beleg' in LotR appendices
+    // is King Beleg of Arthedain, a different person). DESC: add 'Cúthalion', 'chief of the
+    // march-wardens of Thingol'.
+    "beleg": ["s",
+      "Beleg Cúthalion (Strongbow), chief of the march-wardens of Thingol — greatest archer of his age and Túrin's dearest friend. He crossed a continent to rescue Túrin from orcs, and met his end by Túrin's hand in the dark, a mistake that broke them both.",
+      "He found Túrin bound on the orc-march in Taur-nu-Fuin, carried him away and cut his bonds in the night — and Túrin, waking in torment, thought him a foe and killed him with his own returned sword. They laid Beleg in a shallow grave beside Amon Rûdh, and placed beside him Belthronding, his great bow of black yew-wood; but Gwindor took the dread sword Anglachel. Túrin never wholly recovered, and neither did the blade, which lamented ever after."],
+
+    // celebrimbor: tag s,l confirmed (Silmarillion + LotR appendices/Fellowship). DESC: add
+    // 'Lord of Eregion', 'forged the Doors of Durin with Narvi'. DEEP: add 'the Three were
+    // forged by him alone, Sauron never touched them' (Silmarillion).
+    "celebrimbor": ["s,l",
+      "Celebrimbor, son of Curufin, grandson of Fëanor — Lord of Eregion and greatest smith of the Second Age. He forged the Three Elven Rings alone (Sauron never touched them) and with Narvi made the Doors of Durin. He was deceived by Sauron as Annatar, who used his craft to forge the Rings of Power that started the war of the Second and Third Ages.",
+      "He saw through Annatar too late, hid the Three, and died for it. When Sauron took Eregion in SA 1697, Celebrimbor was taken and slain; the Silmarillion says only: 'Eregion was laid waste, and Celebrimbor slain.' The Three he saved went to Gil-galad, Galadriel and — in the fullness of time — to Gandalf. The Doors of Durin still bear his signs: 'I, Narvi, made them. Celebrimbor of Hollin drew these signs.'"],
   },
 
   placeRegions: {},
