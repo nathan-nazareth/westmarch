@@ -14,5 +14,5 @@
     "types": ["node", "bun"]
   },
   "include": ["server.ts", "src/**/*.ts", "src/**/*.js", "scripts/**/*.ts", "scripts/**/*.mjs", "worker/**/*.ts"],
-  "exclude": ["node_modules", ".wrangler", "public", "src/content/packs/maintenance/maint-0X.ts", "scripts/tmp-audit"]
+  "exclude": ["node_modules", ".wrangler", "public", "src/content/packs/maintenance/maint-0X.ts", "src/content/packs/maintenance/maint-123.ts", "scripts/tmp-audit"]
 }
