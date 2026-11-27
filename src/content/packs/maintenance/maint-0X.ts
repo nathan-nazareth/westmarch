@@ -76,9 +76,40 @@ export const pack: Pack = {
 
     // Beleg: DEEP claimed "March of Esgaroth" — Esgaroth is Third Age Laketown, not in Silmarillion.
     // Corpus: "wooded lands south of Teiglin".
+    // Also appears in LotR Appendices (Beleg 1039). Tag s → s,l
     "beleg": ["s,l",
       "Beleg Cuthalion, called Strongbow, was fostered by [[thingol]] and served him as captain. The greatest archer then known in Middle-earth, he became the close companion of the young exile [[turin]] in the wilds of Beleriand.",
       "Beleg was fostered by [[thingol]] and Melian and served Thingol as captain of the people of Doriath; the book calls him 'the greatest archer that had ever yet been seen in Middle-earth' (*The Silmarillion*, 'Of Turin Turambar'). He met [[turin]] in the forest, first taking him for an orc, and the two became close companions. Beleg later tracked Túrin to an orc-camp in the wooded lands south of Teiglin, killed the guards, and freed him, hoping to bring him home to Doriath. That night, as Beleg tried to restrain the distraught Túrin, Túrin drew the black sword Gurthang, which he had taken from [[curufin]], and slew him. Beleg's own sword was Anglachel, not the blade that killed him. Beleg was buried where he fell beneath a green mound; its turf remained green through Túrin's lifetime and withered only when Túrin died (*The Silmarillion*, 'Of Turin Turambar')."
+    ],
+
+    // ── Batch 42: corpus-verified book-tag corrections ──
+    // mablung-of-ithilien: Ranger of Ithilien (Third Age Man) — only in LotR Appendices.
+    // The Silmarillion Mablung is a DIFFERENT character (First Age Elf of Doriath).
+    // Tag l,s → l
+    "mablung-of-ithilien": ["l",
+      "A Ranger of Ithilien — a Dúnedain of the South in Faramir's company, who named the errand of the day himself: to ambush the Men of Harad. The books give him no father and no epithet; 'of the Heavy Hand' belongs to another Mablung altogether, an elf of Doriath in the First Age.",
+      "He named himself Mablung, with Damrod, soldier of Gondor and Ranger of Ithilien, descended from the folk who lived in Ithilien before it was overrun, and one of the Dúnedain of the South whom Frodo knew by their speech. The errand was his word: 'we come to ambush the Men of Harad. Curse them!' The road, he said, 'may pass, but they shall not! Not while Faramir is Captain. He leads now in all perilous ventures. But his life is charmed, or fate spares him for some other end.' One Harad regiment was taken in the trap on the road above, where it passes through the cloven way, and afterwards it was Mablung who laughed at Sam's thanks: 'I do not think the Captain will leave you here, Master Samwise,' he said. 'But you shall see.'\n\nThe book keeps him twice more. On the march north the Captains of the West were warned of an ambush by their own scouts, 'skilled men from Henneth Annûn led by Mablung; and so the ambush was itself trapped' — the same stretch of road where Faramir had waylaid the Harad, and these were his men. The index at the back of the volume gives him a page in The Return of the King, which Damrod has not: Mablung is heard of again, Damrod is not.\n\n**What the books do not say.** They do not say who his father was, nor that he was named after any earlier Mablung. The epithet 'of the Heavy Hand' is not his either — it belongs to the elf Mablung of Doriath, who rode with Beren and Huan against the wolf Carcharoth and fell at the sack of Menegroth in the First Age. Nor did Mablung ride to the Black Gate: the parley was made by Gandalf as chief herald, and Aragorn with the sons of Elrond, Éomer, Imrahil, Legolas, Gimli and Peregrin, and Mablung was not among them; the charge that followed the broken parley was the ruin of the Western host, not a victory of his. The books do not say that he served under Faramir as Prince of Ithilien either."
+    ],
+
+    // golfimbul: Goblin-king of Mount Gram — only in The Hobbit (Battle of Greenfields).
+    // NOT mentioned in LotR or Appendices. Tag h,l → h
+    "golfimbul": ["h",
+      "A minor goblin king whose severed head, knocked down a rabbit-hole by Bullroarer Took, gave hobbits both a victory and, allegedly, the game of golf.",
+      "The Battle of Greenfields was a hobbit affair, small and comic to the wide world, absolute to the Shire: a goblin host from Mount Gram come down for plunder, and the Tooks' mustered bowmen waiting. Golfimbul is the only goblin-king a hobbit ever killed, and he is remembered less for that than for the game his head invented."
+    ],
+
+    // bert: Stone-troll from The Hobbit — appears as statue in LotR (Fellowship finds them).
+    // Tag h → h,l
+    "bert": ["h,l",
+      "One of the three trolls who catch Bilbo and the Dwarves and argue about how to cook them until dawn — and Gandalf's voice — turns them all to stone.",
+      "His voice was one of the three Gandalf threw down the hill to imitate, keeping the argument going past sunrise. The stone trolls stood on the road to Rivendell ever after, birds nesting on them, a landmark of the wild country for a hundred and fifty years."
+    ],
+
+    // william-huggins: Stone-troll from The Hobbit — appears as statue in LotR (Fellowship finds them).
+    // Tag h → h,l
+    "william-huggins": ["h,l",
+      "The third troll, the purse-owner, and the only one with a moment of mercy. Still a troll; still a statue on the road to Rivendell.",
+      "His purse squealed 'old thief!' when Bilbo lifted it, which tells you everything about troll banking. He wanted to let the dwarves go at the end; the dawn did not agree. Bilbo found the trolls' cave behind the statues and began a hobbit's career as a burglar with a sword, a hood, and good boots, all Gondolin-made."
     ],
   },
 
