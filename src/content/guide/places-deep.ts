@@ -121,6 +121,7 @@ const BASE_DEEP_PLACES: Record<string, string> = {
   "frogmorton": "In *The Return of the King*, Book V, Chapter 5, \"The House of the Shirriff,\" [[frodo]] and [[samwise]] stop at the village on their journey east to the Crickhollow. They learn that [[meriadoc-brandybuck]] has raised a company of hobbit-soldiers and appointed [[pippin]] as its Captain of the Shire; the little ale-house becomes the rallying-place for the uprising. After the War, the Shire's new officers set up their Shiriff-house in the old inn, which [[samwise]] later visits with [[frodo]] and [[meriadoc-brandybuck]]. The books do not say that the original Shirriff-house stood in pale brick or was destroyed, nor that a Floating Log served travellers there.",
   "combe": "A village in Bree-land, in a deep valley on the other side of the hill from Staddle. The valley is quiet; the Bree-folk tend their fields, and the Road runs over the hill.",
   "stock": "A village in the Eastfarthing of the Shire, on the Road. The Road runs through it; the Eastfarthing folk go about their business, and the Shire is at peace.",
+  "narog": "A river that flows through the mountains east of Beleriand, watering the hidden city of Nargothrond where Finrod dwelt. The hobbits' crossing of the river on their way to Rivendell is one of the last memories of their long road.",
 };
 
 /** The endings behind the lamp: the hand-written set plus the packs'. */

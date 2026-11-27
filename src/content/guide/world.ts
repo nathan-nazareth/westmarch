@@ -273,7 +273,7 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
     "helcaraxe", "angband", "thangorodrim", "beleriand", "doriath", "menegroth",
     "nargothrond", "gondolin", "hithlum", "dor-lomin", "dorthonion", "anfauglith",
     "nan-elmoth", "tol-in-gaurhoth", "amon-rudh", "brethil", "havens-of-sirion",
-    "ered-luin", "nogrod", "belegost",
+    "ered-luin", "nogrod", "belegost", "narog",
   ],
   // The island of Númenor gets one heading, never two: the session-02 pack
   // files the island's provinces under the same key, and the two lists are
