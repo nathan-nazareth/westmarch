@@ -257,11 +257,10 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "gimli|legolas": {
     // Gimli had the forty-two; Legolas had forty-one and said "You have passed
     // my score by one" (The Two Towers, "The Road to Isengard"). The books
-    // settle the count for the dwarf - the chronicle scores the elf stronger,
-    // so this one is a deliberate override.
+    // settle the count for the dwarf - the chronicle now agrees.
     winner: "gimli",
     how: "Helm's Deep, the running count: forty-two to forty-one — the dwarf's edge by one, for Legolas said \"You have passed my score by one.\"",
-    src: "l", kind: "override",
+    src: "l", kind: "winner",
   },
   // 🐺 The Great Warg of the Misty Mountains 🐺
   "great-warg|legolas": {
