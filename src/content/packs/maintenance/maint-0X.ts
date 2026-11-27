@@ -818,6 +818,18 @@ export const pack: Pack = {
     ["arnor", "Arnor", "realm", "s,l",
       "The North-kingdom of the Dúnedain, founded by Elendil in SA 3320, with its capital first at Annúminas and later at Fornost Erain; it split into Arthedain, Cardolan and Rhudaur in TA 861, and Arthedain fell to the Witch-king in TA 1974."
     ],
+    // ── Batch 19 (this sweep): place book-tag corrections verified against corpus ──
+    // gorgoroth: the Silmarillion names it 10 times and LotR names it 16 times
+    // (text and appendices) — under-claims the Silmarillion.
+    ["gorgoroth", "Gorgoroth (Plateau of Gorgoroth)", "plain", "s,l",
+      "The ash-plain of Mordor between the Ephel Dúath and the Ered Lithui, where Mount Doom stands and the slave-fields of Núrn lie beyond."
+    ],
+    // arnor: the Silmarillion names it in "Of the Rings of Power and the Third Age"
+    // (the North-kingdom of Arnor), and the LotR appendices name it extensively —
+    // under-claims the Silmarillion.
+    ["arnor", "Arnor", "realm", "s,l",
+      "The North-kingdom of the Dúnedain, founded by Elendil in SA 3320, with its capital first at Annúminas and later at Fornost Erain; it split into Arthedain, Cardolan and Rhudaur in TA 861, and Arthedain fell to the Witch-king in TA 1974."
+    ],
 ],
   placeRegions: {
     "Rohan & Gondor": ["aldburg"],
