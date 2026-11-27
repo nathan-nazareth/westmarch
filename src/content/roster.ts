@@ -182,7 +182,7 @@ const MEN_THIRD: Row[] = [
   ["Déorwine", "", "Man", "Rohan", 80, 72, 85, 76, 70, 48, "Chief of the King's knights; fell on the fields of Pelennor."],
   ["Imrahil", "Prince of Dol Amroth", "Dúnedain", "Gondor", 86, 82, 90, 82, 78, 55, "Prince of the Swan-knights; elven blood in the line."],
   ["Beregond", "", "Man", "Gondor", 78, 78, 84, 76, 64, 40, "Left his post at the Citadel to save Faramir from the fire."],
-["Finduilas of Dol Amroth", "Denethor's wife", "Man", "Gondor", 25, 76, 10, 40, 18, 36, "Denethor's wife of Dol Amroth; a flower of the seaward vales set on a barren rock."],  ["Lothíriel", "of Dol Amroth", "Man", "Gondor", 30, 72, 28, 55, 20, 24, "Imrahil's daughter, wedded to Éomer in the last year of the Third Age."],
+["Finduilas of Dol Amroth", "Finduilas", "Man", "Gondor", 25, 76, 10, 40, 18, 36, "Denethor's wife of Dol Amroth; a flower of the seaward vales set on a barren rock."],  ["Lothíriel", "of Dol Amroth", "Man", "Gondor", 30, 72, 28, 55, 20, 24, "Imrahil's daughter, wedded to Éomer in the last year of the Third Age."],
   ["Forlong", "the Fat", "Man", "Gondor", 82, 70, 80, 60, 72, 60, "Lord of Lossarnach; fell at the Pelennor with his great spear."],
   ["Angbor", "the Fearless", "Man", "Gondor", 78, 72, 82, 78, 68, 45, "The only captain whose men stood firm when the Dead came by."],
   ["Damrod", "", "Man", "Gondor", 74, 72, 80, 80, 62, 35, "Ranger of Ithilien; ambushed a mûmak in the wild."],

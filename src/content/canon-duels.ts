@@ -127,6 +127,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Mîm drew the sword Anglachel against Beleg, but Beleg seized it back and thrust it at the Dwarf, who fled in terror from the hill-top.",
     src: "s",
   },
+  "beleg|turin": {
+    note: "Beleg cut the fetters that bound Túrin, but Túrin woke in rage and slew him, thinking him a foe. The chronicle scores Túrin the stronger.",
+    chronicle: "turin",
+    src: "s",
+  },
   "barahir|beren": {
     note: "But the Enemy was victorious and Barahir was slain, and Beren escaping through great peril came over the Mountains of Terror into the hidden Kingdom of Thingol in the forest of Neldoreth. The books settle the father's death and the son's escape; the chronicle scores the son the stronger, and agrees with the book.",
     src: "s",
