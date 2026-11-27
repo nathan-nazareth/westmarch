@@ -343,6 +343,29 @@ export const pack: Pack = {
       "The first king of the Woodland Realm, grandfather to Legolas. He marched to the Last Alliance and met his end in the assault on Mordor.",
       "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlad he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home."
     ],
+    // ── Batch 48: corpus-verified guide content corrections ──
+    // legolas: DEEP "took Gimli's son" — Appendices say "Legolas took Gimli Glóin's son" (i.e. Gimli himself), not Gimli's son.
+    //   Also tightened hyperbolic "never misses, never sleeps" → "keen-eyed, needing no sleep like Men".
+    "legolas": ["l",
+      "The Elf of the Fellowship — prince of Mirkwood, keen-eyed, needing no sleep like Men, who rarely misses his mark and never stops making polite jabs at Gimli the Dwarf. Their contest at Helm's Deep is the best running joke in the book.",
+      "He walked into the Council of Elrond as a messenger and left as one of the Nine Walkers. After the War he brought a company of Elves south to the woods of Ithilien, in the heart of Gondor's lands. After Aragorn's death he built a grey ship and sailed West — and took Gimli with him, as the appendices record the great friendship between Elf and Dwarf. Legolas sailed thereafter, seeking the Undying Lands with the memory of the War behind him."
+    ],
+
+    // imrahil: DESC/DEEP "Elven-blooded" — corpus says "he was of high blood" and "Imrahil is a Númenórean name" (App. F); Elven blood not explicit in published texts.
+    //   Changed to "of high Númenórean blood" to match corpus.
+    "imrahil": ["l",
+      "The Prince of Dol Amroth, who rides to Minas Tirith with swan-knights and learns in the Houses of Healing that Éowyn still lives — he is the one who tells Éomer she was borne there alive.",
+      "Of high Númenórean blood, wise in war and in council, he led the sortie that saved Faramir from the field and commanded a third of the last army at the Black Gate. He sat among the captains who resolved to march on the Morannon, and ruled Dol Amroth long into the Fourth Age; the swan-knights' house endured after him. When Éomer asked for his sister, Imrahil said: 'But the Lady Éowyn was yet living when they bore her hither. Did you not know?' — giving Éomer the first hope she had survived."
+    ],
+
+    // faramir: DESC "Learns to love books" — books say "wise and learned in the scrolls of lore and song" (Beregond's words).
+    //   Changed "books" to "lore" for book accuracy.
+    "faramir": ["l",
+      "Boromir's younger brother — the captain of Ithilien who captures Frodo and lets him go, because he understands what the Ring is where his brother could not. Learns to love lore and Éowyn both.",
+      "He took the Black Breath defending the causeway forts, and his father Denethor, mad with despair, nearly burned him alive on a pyre — saved by Beregond's desertion and Pippin's running. Healed by Aragorn, he wed Éowyn and was made the first Prince of Ithilien, ruling the gardens of Emyn Arnen in the lee of the mountains he had guarded all his life."
+    ],
+
+
   },
 
   // Places: [slug, name, type, books, description] — override by slug
