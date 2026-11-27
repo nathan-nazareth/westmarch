@@ -6,7 +6,7 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-mine",
-  title: "Place pages — deepen thin endings, add Torech Ungol & Durthang, fix Cirith Ungol region",
+  title: "Place pages — deepen thin endings, add Torech Ungol & Durthang & Haudh-en-Nirnaeth, fix Cirith Ungol region",
   scope: "Small, verified increments only.",
 
   // ─── Place regions ──────────────────────────────────────────────────────────
@@ -120,6 +120,16 @@ export const pack: Pack = {
       "l",
       "The capital of Angmar, north of the Misty Mountains, where the Witch-king's forces gathered and from which he launched his attacks. The city fell when the combined forces of the Free Peoples attacked after the Battle of Fornost (*The Return of the King*, Appendix A; *The Silmarillion*, \"Of the Rings of Power and the Third Age\")."
     ],
+    // Haudh-en-Nirnaeth: the Hill of Tears on Anfauglith, where the dead of
+    // the Nirnaeth Arnoediad were piled. *The Silmarillion*, "Of the Fifth
+    // Battle: Nirnaeth Arnoediad".
+    [
+      "haudh-en-nirnaeth",
+      "Haudh-en-Nirnaeth (Hill of Tears)",
+      "mound",
+      "s",
+      "The great mound raised by Morgoth's Orcs on the plain of Anfauglith, where all the bodies of the fallen in the Nirnaeth Arnoediad were gathered — Elves, Men, and Dwarves alike. The Elves named it Haudh-en-Ndengin, the Hill of Slain, and Haudh-en-Nirnaeth, the Hill of Tears. Grass grew green upon it alone in all the desert of Anfauglith, and no creature of Morgoth trod there (*The Silmarillion*, \"Of the Fifth Battle: Nirnaeth Arnoediad\")."
+    ],
   ],
 
   // Deep text for the new and revised places (required — the seed checks every slug).
@@ -182,7 +192,7 @@ export const pack: Pack = {
     // torech-ungol deep ending with book-attested detail
     "torech-ungol":
       "The lair collapsed in the quaking of the land when the Ring was unmade; the tunnels are sealed, and no spider of that breed walks Middle-earth again. " +
-      "Shelob's fate is not told in the Red Book; she fled wounded into her tunnels, and whether she died there or survived in the dark, none can say (*The Two Towers*, \"Shelob's Lair\"; *The Return of the King\", \"Mount Doom\").",
+      "Shelob's fate is not told in the Red Book; she fled wounded into her tunnels, and whether she died there or survived in the dark, none can say (*The Two Towers*, \"Shelob's Lair\"; *The Return of the King*, \"Mount Doom\").",
 
     // durthang deep ending with book-attested detail
     "durthang":
@@ -242,6 +252,22 @@ export const pack: Pack = {
       "Carn Dûm was the capital of Angmar, perched on a hill north of the Misty Mountains. " +
       "Its walls were broken when the combined forces of the Free Peoples attacked after the Battle of Fornost; the ruins became a haunted height where Orcs sometimes gathered, " +
       "but by the War of the Ring it was deserted, its dark memory faded into legend (*The Return of the King*, Appendix A; *The Silmarillion*, \"Of the Rings of Power and the Third Age\").",
+
+    // Lebennin deep ending with book-attested detail: the Five Streams land
+    // where Forlong the Fat brought only two hundred men to Minas Tirith.
+    lebenin:
+      "The Five Rivers run clear; the olive-groves thrive, the port of Pelargir is busy, and the south is at peace. " +
+      "Forlong the Fat, Lord of Lossarnach, brought only two hundred men to Minas Tirith, sparing but a tithe of Lebennin's strength; Aragorn later sent four thousand from Pelargir through Lossarnach to the Black Gate (*The Return of the King*, \"Minas Tirith\"; \"The Muster of Rohan\"; \"The Last Debate\").",
+
+    // Lossarnach deep ending with book-attested detail: Forlong's small host.
+    lossarnach:
+      "The Flower-vales bloom; the White Tree's scion grows, the fruit is sweet, and the people of Gondor love this land. " +
+      "Forlong the Fat, its lord, led only two hundred men to the Pelennor — \"So few! Two hundreds, what are they? We hoped for ten times the number\" — yet they stood firm under the south walls (*The Return of the King*, \"Minas Tirith\"; \"The Muster of Rohan\").",
+
+    // Haudh-en-Nirnaeth deep ending with book-attested detail: the green mound
+    // alone in Anfauglith.
+    "haudh-en-nirnaeth":
+      "The Hill of Tears stands yet in the wastes of Anfauglith, its grass green while all around is dust and ash. It drowned with Beleriand at the War of Wrath; the swords of the Eldar and the Edain crumble to rust beneath the waves, and the green hill is a reef now (*The Silmarillion*, \"Of the Fifth Battle: Nirnaeth Arnoediad\"; \"Of the Ruin of Beleriand and the Fall of Fingolfin\").",
   },
 
   // Place aliases for the new places.
@@ -259,6 +285,8 @@ export const pack: Pack = {
     "carn-dum": ["Angmar's citadel", "Carn Dúm", "the Hill of Carn Dûm"],
     // Ered Nimrais aliases
     "ered-nimrais": ["White Mountains", "Ered Nimrais", "the White Mountains", "Mountains of the White Realm"],
+    // Haudh-en-Nirnaeth aliases
+    "haudh-en-nirnaeth": ["Haudh-en-Ndengin", "Hill of Slain", "Hill of Tears", "the Green Mound"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
