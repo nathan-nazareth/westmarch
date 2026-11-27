@@ -10,13 +10,13 @@ export const pack: Pack = {
 
   // ─── Deepen eldar & mouthe deep endings with one book-attested detail each ────
   placeDeep: {
-    eldar:
+    "eldamar":
       "The Elves who remain dwell still in the green coastal plain, ever watching the sunset over the sea. " +
       "The palantíri were made in Eldamar by the Noldor, and Fëanor himself may have wrought them. " +
       "Beneath the stars of Ever-eve in Eldamar the light endured, and the memory " +
       "of that light was preserved in the Phial of Galadriel.",
 
-    mouthe:
+    "carach-angren":
       "The Crossings of the Langwell and the Morgulduin mark the northern border of Mordor's deadlands, " +
       "where once the captains of Gondor kept watch on the plains of Gorgoroth. " +
       "Even now the stone watches, and the wind carries the memory of the White Tree's banners breaking.",
@@ -31,8 +31,8 @@ export const pack: Pack = {
   // as the Tower of Sorcery, once Minas Ithil, fallen to the Nazgûl.
   // Union adds it to Mordor; the old heading entry is cleared so it does not retain the wrong region.
   placeRegions: {
+    "Rohan & Gondor": ["lost-quean"],
     "Mordor": ["minas-morgul"],
-    "Rohan & Gondor": ["lost-quean"],  // Remove minas-morgul from incorrect region; lost-quean added to correct region
   },
 
   // ─── New place: Lost Queen's Bower (a formerly forgotten haven in Ithilien) ────
@@ -50,7 +50,7 @@ export const pack: Pack = {
 
   // ─── Search/auto-link aliases ─────────────────────────────────────────────
   placeAliases: {
-    "lost-quean": ["Lost Queen's Bower", "the Bower", "Queen's Bower"],
+    "lost-quean": ["the Bower", "Queen's Bower", "Beloved Bower"],
   },
 
 
