@@ -830,9 +830,10 @@ export const pack: Pack = {
     ["arnor", "Arnor", "realm", "s,l",
       "The North-kingdom of the Dúnedain, founded by Elendil in SA 3320, with its capital first at Annúminas and later at Fornost Erain; it split into Arthedain, Cardolan and Rhudaur in TA 861, and Arthedain fell to the Witch-king in TA 1974."
     ],
+
     // ─── Batch 21 (this sweep): additional place book-tag corrections verified against corpus ───
     // tirion: named in LotR appendices ("the lamplit towers of Tirion") — tag s → s,l.
-    ["tirion", "Tirion", "city", "s,l", "The city of the High-Elves in Valinor, built on a green hill beneath the Two Trees. Fênor's people left it in anger, and the light of the Trees never fell on it again."],
+    ["tirion", "Tirion", "city", "s,l", "The city of the High-Elves in Valinor, built on a green hill beneath the Two Trees. Fêanor's people left it in anger, and the light of the Trees never fell on it again."],
     // angband: named in LotR appendices ("dwelt in Angband in the North") — tag s → s,l.
     ["angband", "Angband", "fortress", "s,l", "Morgoth's iron hell under the mountains — dungeons, forges, and armies of orcs. His captain Sauron ran it when the master was away. The whole First Age is the story of the Elves trying, and failing, to shut it."],
     // isengard: not in The Hobbit; named in Silmarillion ("Angrenost, which Men called Isengard") and LotR appendices — tag h,l → l,s.
