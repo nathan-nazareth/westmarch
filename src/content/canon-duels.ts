@@ -64,12 +64,14 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "fingon|maedhros": {
-    note: "Fingon found Maedhros bound to Thangorodrim; he cut off Maedhros's hand above the wrist to free him from Morgoth's chain. The books never set them in arms as foes.",
+    note: "Fingon found Maedhros bound to Thangorodrim; he cut off Maedhros's hand above the wrist to free him from Morgoth's chain. The books never set them in arms as foes. The chronicle scores Maedhros the stronger.",
     src: "s",
+    chronicle: "maedhros",
   },
   "fingon|glaurung": {
-    note: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband.",
+    note: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband. The chronicle scores Glaurung the stronger in a stand-up fight.",
     src: "s",
+    chronicle: "glaurung",
   },
   "ecthelion|gothmog": {
     note: "Gondolin's last great duel: wounded, Ecthelion drove his spiked helm into the Balrog's breast and held him - and both drowned in the King's fountain.",
@@ -94,12 +96,14 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "sauron",
   },
   "luthien|sauron": {
-    note: "Wolves went out to take her, one after another, and did not come back. When Sauron himself took shape to meet them, he met Huan's grip; the gates were thrown down and the pits laid bare, but Beren came not out of them - Lúthien found him mourning by Felagund, and her song loosed his bonds.",
+    note: "Wolves went out to take her, one after another, and did not come back. When Sauron himself took shape to meet them, he met Huan's grip; the gates were thrown down and the pits laid bare, but Beren came not out of them - Lúthien found him mourning by Felagund, and her song loosed his bonds. The chronicle scores Sauron the stronger in a stand-up fight.",
     src: "s",
+    chronicle: "sauron",
   },
   "luthien|morgoth-diminished": {
-    note: "She danced before Morgoth's throne until all Angband slept - Morgoth, who hated her, deepest of all - and down he slid from it. Then Beren cut a Silmaril from the Iron Crown. Armed might is not everything.",
+    note: "She danced before Morgoth's throne until all Angband slept - Morgoth, who hated her, deepest of all - and down he slid from it. Then Beren cut a Silmaril from the Iron Crown. Armed might is not everything. The chronicle scores Morgoth the stronger in a stand-up fight.",
     src: "s",
+    chronicle: "morgoth-diminished",
   },
   "finrod-felagund|sauron": {
     note: "In the pits of the isle they fought with songs of power, each straining to pierce the other's veil. Sauron took that contest - and Finrod paid for it with his life, buying Beren's way out.",
@@ -110,8 +114,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "beren|telchar": {
-    note: "At Sarn Athrad Beren fought his last fight and slew the Lord of Nogrod, wresting the Nauglamír from him; the dying Dwarf laid his curse upon all the treasure.",
+    note: "At Sarn Athrad Beren fought his last fight and slew the Lord of Nogrod, wresting the Nauglamír from him; the dying Dwarf laid his curse upon all the treasure. The chronicle scores Beren the stronger, and agrees with the book.",
     src: "s",
+    chronicle: "beren",
   },
   "beleg|mim": {
     note: "Mîm drew the sword Anglachel against Beleg, but Beleg seized it back and thrust it at the Dwarf, who fled in terror from the hill-top.",
@@ -123,8 +128,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "beren",
   },
   "azaghal|glaurung": {
-    note: "The Dwarf-lord of Belegost ran his last at the Father of Dragons and stabbed him in the belly - so grievously that the Worm left the field. Azaghâl did not live to see it.",
+    note: "The Dwarf-lord of Belegost ran his last at the Father of Dragons and stabbed him in the belly - so grievously that the Worm left the field. Azaghâl did not live to see it. The chronicle scores Glaurung the stronger in a stand-up fight.",
     src: "s",
+    chronicle: "glaurung",
   },
   "ancalagon|earendil": {
     note: "Mightiest of dragon-kind, he came out of Angband's storms at the War of Wrath. Eärendil came against him out of the West in his shining ship, and cast him down - and Thangorodrim broke beneath his fall. The chronicle scores the Black the stronger in the duel.",
@@ -137,12 +143,14 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "sauron",
   },
   "gil-galad|sauron": {
-    note: "The last High King of the Eldar helped overthrow the Dark Lord - and died of it, burned by the very heat of Sauron's hand, spear Aeglos in his fist to the last.",
+    note: "The last High King of the Eldar helped overthrow the Dark Lord - and died of it, burned by the very heat of Sauron's hand, spear Aeglos in his fist to the last. The chronicle scores Sauron the stronger in a stand-up fight.",
     src: "l",
+    chronicle: "sauron",
   },
   "isildur|sauron": {
-    note: "He only did the taking: the Ring came from a hand already overthrown, its owner beaten by the kings who died doing it.",
+    note: "He only did the taking: the Ring came from a hand already overthrown, its owner beaten by the kings who died doing it. The chronicle scores Sauron the stronger in a stand-up fight.",
     src: "l",
+    chronicle: "sauron",
   },
   "azog|dain-ironfoot": {
     note: "At Azanulbizar, before the East-gate of Moria, young Dáin hewed off Azog's head - payment for Thrór's.",
@@ -170,12 +178,14 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
   "bard-the-bowman|smaug": {
-    note: "The last of Girion's Black Arrows found the bare patch under the dragon's left breast that the thrush had told him of. He had one arrow left, and he did not miss.",
+    note: "The last of Girion's Black Arrows found the bare patch under the dragon's left breast that the thrush had told him of. He had one arrow left, and he did not miss. The chronicle scores Smaug the stronger in a stand-up fight.",
     src: "h",
+    chronicle: "smaug",
   },
   "samwise-gamgee|shelob": {
-    note: "No blade had ever touched her before. Sting and the Phial drove her off into the outer dark - and no more is told of her.",
+    note: "No blade had ever touched her before. Sting and the Phial drove her off into the outer dark - and no more is told of her. The chronicle scores Shelob the stronger in a stand-up fight.",
     src: "l",
+    chronicle: "shelob",
   },
   "deagol|gollum": {
     note: "Murder on the bank of the Anduin: Déagol found the Ring in the silt, and Sméagol wanted it. That was the beginning of all of it.",
@@ -201,8 +211,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
   "grima|saruman": {
-    note: "The fallen wizard, chief of the Five, undone at last by his own creature's knife at the door of Bag End. Power is not fate.",
+    note: "The fallen wizard, chief of the Five, undone at last by his own creature's knife at the door of Bag End. Power is not fate. The chronicle scores Saruman the stronger in a stand-up fight.",
     src: "l",
+    chronicle: "saruman",
   },
   "barrow-wight|tom-bombadil": {
     note: "No duel at all. Tom sang, and the barrow was emptied, the wight gone wailing into the night. In his own country, the oldest one simply commands.",
@@ -241,8 +252,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "h",
   },
   "beren|carcharoth": {
-    note: "The Red Maw bit off Beren's hand at the wrist at the Gate of Angband, and the Silmaril seared him; raving, the wolf drove into Doriath and felled Beren at the breast. Huan slew the wolf in the forest of Esgalduin and died of the venom it gave him; Beren died of the venom on its fangs.",
+    note: "The Red Maw bit off Beren's hand at the wrist at the Gate of Angband, and the Silmaril seared him; raving, the wolf drove into Doriath and felled Beren at the breast. Huan slew the wolf in the forest of Esgalduin and died of the venom it gave him; Beren died of the venom on its fangs. The chronicle scores Beren the stronger in a stand-up fight.",
     src: "s",
+    chronicle: "beren",
   },
   "thorondor|morgoth-diminished": {
     note: "In the Battle of Thangorodrim Thorondor pierced Morgoth's left shoulder with his sword, and later scarred his face rescuing Fingolfin's body; the Dark Lord was not defeated.",
@@ -445,8 +457,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
   "melkor-prime|tilion": {
-    note: "At the rising of the Sun, Melkor assailed Tilion, sending spirits of shadow against him, and there was strife in Ilmen beneath the paths of the stars; and Tilion was victorious. (The Silmarillion, Chapter 8)",
+    note: "At the rising of the Sun, Melkor assailed Tilion, sending spirits of shadow against him, and there was strife in Ilmen beneath the paths of the stars; and Tilion was victorious. (The Silmarillion, Chapter 8) The chronicle scores Melkor the stronger in a stand-up fight.",
     src: "s",
+    chronicle: "melkor-prime",
   },
   // 🗡️ The Kinslaying at the Narrowing 🌗
   "maglor|uldor-the-accursed": {
@@ -481,8 +494,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   // 🌿 Lúthien and the Red Maw 🌿
   "luthien|carcharoth": {
-    note: "At the Gate of Angband Lúthien stood forth before Carcharoth and commanded him to sleep, and 'Carcharoth was felled, as though lightning had smitten him' — but her power was spent, and the wolf rose again in wrath. Huan later slew him in the forest of Esgalduin, and they took one another's lives (The Silmarillion, 'Of Beren and Lúthien').",
+    note: "At the Gate of Angband Lúthien stood forth before Carcharoth and commanded him to sleep, and 'Carcharoth was felled, as though lightning had smitten him' — but her power was spent, and the wolf rose again in wrath. Huan later slew him in the forest of Esgalduin, and they took one another's lives (The Silmarillion, 'Of Beren and Lúthien'). The chronicle scores Carcharoth the stronger in a stand-up fight.",
     src: "s",
+    chronicle: "carcharoth",
   },
   // 🌄 The Crossings of Isen 🌄
   "saruman|theodred": {
