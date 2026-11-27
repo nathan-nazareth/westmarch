@@ -34,6 +34,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "They faced each other across the broken gate of Minas Tirith as the cock crowed and the horns of Rohan came - the duel the book never finishes.",
     src: "l",
   },
+  "frodo-baggins|witch-king-of-angmar": {
+    note: "At the Ford of Bruinen the Black Captain led the Nine across the water; Frodo stood with the Phial and his sword broke, but the river rose at Elrond's command and swept the Riders away.",
+    src: "l",
+  },
   "turin|glaurung": {
     note: "Gurthang found the Worm's soft belly as the Worm lay in the ravine of Cabed-en-Aras - and Glaurung's dying eyes did more harm than all his fire. The chronicle scores the Worm stronger in a stand-up fight.",
     src: "s",
@@ -223,6 +227,20 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
 
   // 🆕 New verified duels this hour (different from prior runs) 🆕
+  "legolas|great-warg": {
+    note: "The last arrow of Legolas kindled in the air as it flew, and plunged burning into the heart of a great wolf-chieftain (The Fellowship of the Ring, Book II, 'The Ring Goes South').",
+    src: "l",
+  },
+
+  "legolas|great-warg": {
+    note: "The last arrow of Legolas kindled in the air as it flew, and plunged burning into the heart of a great wolf-chieftain (The Fellowship of the Ring, Book II, 'The Ring Goes South').",
+    src: "l",
+  },
+
+  "legolas|great-warg": {
+    note: "The last arrow of Legolas kindled in the air as it flew, and plunged burning into the heart of a great wolf-chieftain (The Fellowship of the Ring, Book II, 'The Ring Goes South').",
+    src: "l",
+  },
   "gandalf|great-goblin": {
     note: "In the tunnel of Goblin-town a flashing sword stabbed the Great Goblin fatally — it was Gandalf's Glamdring that found its mark.",
     src: "h",
@@ -234,6 +252,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "thorondor|morgoth-diminished": {
     note: "In the Battle of Thangorodrim Thorondor pierced Morgoth's left shoulder with his sword, and later scarred his face rescuing Fingolfin's body; the Dark Lord was not defeated.",
     src: "s",
+  },
+  "frodo-baggins|cave-troll-of-moria": {
+    note: "In the Chamber of Mazarbul Frodo stabbed the cave-troll's foot with Sting, and the hideous foot jerked back, nearly wrenching Sting from his arm (The Fellowship of the Ring, Book II, 'The Bridge of Khazad-dûm').",
+    src: "l",
   },
   "frodo-baggins|shelob": {
     note: "He drew his sword and advanced on her holding up the Phial, and she fled before its brightness. She came back and stung him in the neck, and no sword-work could have saved him.",
