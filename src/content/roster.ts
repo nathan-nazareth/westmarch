@@ -186,7 +186,7 @@ const MEN_THIRD: Row[] = [
   ["Forlong", "the Fat", "Man", "Gondor", 82, 70, 80, 60, 72, 60, "Lord of Lossarnach; fell at the Pelennor with his great spear."],
   ["Angbor", "the Fearless", "Man", "Gondor", 78, 72, 82, 78, 68, 45, "The only captain whose men stood firm when the Dead came by."],
   ["Damrod", "", "Man", "Gondor", 74, 72, 80, 80, 62, 35, "Ranger of Ithilien; ambushed a mûmak in the wild."],
-["Mablung of Ithilien", "mablung,ranger mablung", "Man", "Gondor", 74, 72, 80, 80, 62, 35, "Ranger of Ithilien; watched the South Road."],  ["Bard the Bowman", "Bard", "Man", "Dale", 80, 82, 93, 84, 65, 45, "Black Arrow to the hollow of the left breast."],
+["Mablung of Ithilien", "ranger mablung", "Man", "Gondor", 74, 72, 80, 80, 62, 35, "Ranger of Ithilien; watched the South Road."],  ["Bard the Bowman", "Bard", "Man", "Dale", 80, 82, 93, 84, 65, 45, "Black Arrow to the hollow of the left breast."],
   ["Girion", "Lord of Dale", "Man", "Dale", 78, 75, 85, 78, 72, 50, "Lord of Dale when Smaug came; his arrows bounced off."],
   ["Brand", "King of Dale", "Man", "Dale", 76, 74, 82, 78, 70, 60, "Fell with Dáin defending Erebor's gate."],
   ["Beorn", "the Skin-changer", "Skin-changer", "the Beornings", 94, 77, 88, 90, 77, 60, "Fell on the goblin lines as a bear at the Five Armies."],
