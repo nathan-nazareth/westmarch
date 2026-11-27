@@ -613,6 +613,45 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "l", kind: "winner",
   },
 
+
+  // ⚔️ Valar hierarchy — valar_rankings.md (Silmarillion) ⚔️
+  // Adjacent ranks: Tulkas > Varda > Manwë > Ulmo > Aulë > Oromë > Mandos > Morgoth (Diminished)
+  "tulkas|varda": {
+    winner: "tulkas",
+    how: "Tulkas the Wrestler, champion of the Valar, exceeds Varda in raw strength. The Silmarillion ranks him above her in the hierarchy of the Powers.",
+    src: "s", kind: "winner",
+  },
+  "varda|manwe": {
+    winner: "varda",
+    how: "Varda Elbereth, Queen of Stars, surpasses Manwë Súlimo in the canon order of the Valar — celestial light over the skies.",
+    src: "s", kind: "winner",
+  },
+  "manwe|ulmo": {
+    winner: "manwe",
+    how: "Manwë, King of the Valar, holds dominion over the airs above Ulmo, Lord of Waters — the skies over the seas.",
+    src: "s", kind: "winner",
+  },
+  "ulmo|aule": {
+    winner: "ulmo",
+    how: "Ulmo, Lord of Waters, exceeds Aulë the Smith in the Valar hierarchy — the fluid over the earth.",
+    src: "s", kind: "winner",
+  },
+  "aule|orome": {
+    winner: "aule",
+    how: "Aulë the Smith surpasses Oromë the Hunter in the ordering of the Powers — craft over the chase.",
+    src: "s", kind: "winner",
+  },
+  "orome|mandos": {
+    winner: "orome",
+    how: "Oromë, the Great Hunter, exceeds Mandos the Doomsman — the martial hunter over abstract doom.",
+    src: "s", kind: "winner",
+  },
+  "mandos|morgoth-diminished": {
+    winner: "mandos",
+    how: "Mandos, the Doomsman, exceeds the diminished Morgoth — Rank 8 over Rank 9 in the Valar hierarchy.",
+    src: "s", kind: "winner",
+  },
+
 };
 
 /**
