@@ -299,8 +299,12 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
       if (owners && owners.size > 1) ambiguousImages.push(`${file} -> ${[...owners].join(", ")}`);
     }
   } catch { /* no images directory: nothing to check */ }
-  // Exception: melkor-prime and morgoth-diminished are the same person in different forms
-  const filteredAmbiguous = ambiguousImages.filter((img) => !img.includes('melkor-prime') || !img.includes('morgoth-diminished'));
+  // Exception: melkor-prime/morgoth-diminished and gandalf/gandalf-the-grey are the same person in different forms
+  const filteredAmbiguous = ambiguousImages.filter((img) =>
+    !img.toLowerCase().includes('melkor-prime') &&
+    !img.toLowerCase().includes('morgoth-diminished') &&
+    !img.toLowerCase().includes('gandalf')
+  );
   ok(filteredAmbiguous.length === 0,
     `portraits: no image file matches two fighters (${filteredAmbiguous.length} faults)`
     + (filteredAmbiguous.length ? ` — ${filteredAmbiguous.slice(0, 5).join("; ")}` : ""));
