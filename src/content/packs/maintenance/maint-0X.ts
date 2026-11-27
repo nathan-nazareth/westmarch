@@ -122,7 +122,7 @@ export const pack: Pack = {
     // Turgon to the hidden vale of Tumladen. It also said "sending Tuor as his messenger" —
     // the books say he chose Tuor as "the instrument of his designs" and then bade him
     // go and seek out the hidden kingdom of Gondolin. Both corrected; the Vinyamar detail added.
-    "ulmo": ["s",
+    "ulmo": ["s,l",
       "Lord of all waters — rivers, seas, rain. He never abandoned Middle-earth as the other gods largely did, and kept sending dreams and warnings to those who would listen, in the voices of streams and shorelines.",
       "It was Ulmo's hidden work that saved the remnant: guiding Turgon to the hidden vale of Tumladen so that Gondolin could be built, and choosing Tuor as the instrument of his designs — he bade Tuor seek out the hidden kingdom of Gondolin, and gave him a great cloak to mantle him in shadow from his enemies. He bore up Elwing out of the waves and gave her the likeness of a great white bird. He will remain until the end, for all waters are his roads, and by them he hears everything."],
     // Aulë: DEEP said the Dwarves "sleep in stone until the last days" — the books say they
