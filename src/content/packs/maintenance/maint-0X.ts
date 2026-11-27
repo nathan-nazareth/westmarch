@@ -418,6 +418,22 @@ export const pack: Pack = {
     "finduilas-of-dol-amroth": ["l",
       "Denethor's wife — a lady of great beauty and gentle heart, daughter of Adrahil of Dol Amroth, and the mother of Boromir and Faramir.",
       "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of her sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir was young when she died; she was to him but a memory of loveliness in far days and of his first grief. Her mantle, woven for her, was later sent by Faramir and wrapped about Éowyn on the city walls."],
+
+    // ── Batch 32 (this sweep): character book-attribution corrections verified against corpus ──
+    // golfimbul: only in The Hobbit (Battle of Greenfields); not in LotR — tag l → h
+    "golfimbul": ["h",
+      "A minor goblin king whose severed head, knocked down a rabbit-hole by Bullroarer Took, gave hobbits both a victory and, allegedly, the game of golf.",
+      "The Battle of Greenfields was a hobbit affair, small and comic to the wide world, absolute to the Shire: a goblin host from Mount Gram come down for plunder, and the Tooks' mustered bowmen waiting. Golfimbul is the only goblin-king a hobbit ever killed, and he is remembered less for that than for the game his head invented."],
+
+    // william-huggins: William the troll, only in The Hobbit (Ch. 2 'Roast Mutton'); not in LotR — tag l → h
+    "william-huggins": ["h",
+      "The third troll, the purse-owner, and the only one with a moment of mercy. Still a troll; still a statue on the road to Rivendell.",
+      "His purse squealed 'old thief!' when Bilbo lifted it, which tells you everything about troll banking. He wanted to let the dwarves go at the end; the dawn did not agree. Bilbo found the trolls' cave behind the statues and began a hobbit's career as a burglar with a sword, a hood, and good boots, all Gondolin-made."],
+
+    // androg: Silmarillion only (Túrin's outlaw band, the Gaurwaith); not in LotR — tag l → s
+    "androg": ["s",
+      "A hunter of Túrin's outlaw band, the Gaurwaith. He slew the petty-dwarf Khîm and was cursed for it by Mîm — and met his end by an orc-arrow on Amon Rûdh, as the curse said.",
+      "Mîm cursed the bow that slew his son, and Andróg sickened of archery until the huntsman found the bow hateful in his own hand. He led the rear-guard when Amon Rûdh was taken; an orc-arrow found him as the curse foretold, and he died with the fight still in him — of the Gaurwaith to the last."],
   },
 
   placeRegions: {},
@@ -430,6 +446,20 @@ export const pack: Pack = {
   females: [],
   relations: [],
   groups: [],
-  canonDuels: {},
+  canonDuels: {
+    // ── Batch 32 (this sweep): canon duel source corrections verified against corpus ──
+    // durins-bane|durin-the-deathless: Durin's Bane is a LotR name; the note is from LotR appendices — src s → l
+    "durins-bane|durin-the-deathless": {
+      "note": "A Balrog of Morgoth flew from Thangorodrim and lay hidden at the foundations of Moria since the Host of the West came; Durin the Deathless was slain by it, and the year after Náin I, his son. The Balrog of Moria — Durin's Bane — is the one the chronicle calls Durin's Bane.",
+      "src": "l",
+      "chronicle": "durins-bane"
+    },
+    // durins-bane|gothmog: Durin's Bane is a LotR name; Gothmog is Silmarillion — the pairing note is from LotR — src s → l
+    "durins-bane|gothmog": {
+      "note": "Gothmog was the Lord of Balrogs, high-captain of Angband; Durin's Bane was one of the Balrogs that served under him. The chronicle scores Gothmog the stronger.",
+      "src": "l",
+      "chronicle": "gothmog"
+    },
+  },
   loreChecks: [],
 };
