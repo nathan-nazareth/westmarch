@@ -163,12 +163,6 @@ export const pack: Pack = {
     ["mount-gundabad", "Mount Gundabad", "mountain", "h,l",
       "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies. Durin's Folk gathered their strength here to hunt Azog from the mountain's halls, and the Dwarves pursued him across the grey wastes of the North. After the Battle of Five Armies, Gundabad remained under Orc rule until the War of the Ring, when its garrison fled north to join the Easterling hosts."],
 
-    // ── Batch 31 (this sweep): place book-attribution corrections verified against corpus ──
-    // esgaroth: The Hobbit + LotR appendices (named as Esgaroth/Laketown) — tag h → h,l
-    // (corpus: 12 occurrences in LotR appendices, 0 in Silmarillion)
-    ["esgaroth", "Laketown (Esgaroth)", "city", "h,l",
-      "The trading town on stilts in the Long Lake, last stop before the Mountain. Its people's Master cares mainly for the treasury, and the town burns when Smaug falls on it."],
-
     // ── Batch 25 (this sweep): place book-attribution corrections verified against corpus ──
     // ered-lithui: Silmarillion does NOT name Ered Lithui (Ash Mountains) — tag l,s → l.
     ["ered-lithui", "Ered Lithui (Ash Mountains)", "mountains", "l",
@@ -195,7 +189,7 @@ export const pack: Pack = {
     ["rhun-sea", "Rhûn (Sea of Rhûn)", "sea", "l",
       "The large inland sea in eastern Middle-earth around which the Easterlings dwelt, fed by the River Running (Carnen)."],
 
-    // ── Batch 28: book-attribution corrections verified against corpus ──
+    // ── Batch 28 (this sweep): place book-attribution corrections verified against corpus ──
     // eregion: LotR (Fellowship narrative + appendices) names Eregion — tag s → s,l
     ["eregion", "Eregion (Hollin)", "realm", "s,l",
       "The realm of the Gwaith-i-Mírdain, the Jewel-smiths, where Celebrimbor forged the Rings of Power. Destroyed by Sauron in SA 1697."],
@@ -256,9 +250,10 @@ export const pack: Pack = {
       "He ruled Gundabad and remembered his father. At the Five Armies his host had the field won until the eagles came, and then Beorn came — and the great bear carried Thorin wounded from the wreck, broke Bolg's guard, and crushed him. After that battle the north's goblins never truly recovered."],
 
     // ── Batch 19 (character guide improvements): verified against corpus ──
-    // saeros: fix mock target — he mocked Túrin, not the women of Hithlum (Silmarillion Ch. 16).
+    // saeros: fix mock target (women of Hithlum, not Túrin), remove 'poke in the buttock',
+    // correct death (fell into chasm of a stream, body broken on great rock).
     "saeros": ["s",
-      "The proud counsellor of Doriath who mocked Túrin at the king's table. Túrin threw a drinking-vessel at him in anger; next day Saeros waylaid Túrin, but Túrin overcame him and set him to run naked as a hunted beast through the woods. Saeros, fleeing in terror, fell into the chasm of a stream and his body was broken on a great rock.",
+      "The proud counsellor of Doriath who mocked the women of Hithlum at the king's table. Túrin threw a drinking-vessel at him in anger; next day Saeros waylaid Túrin, but Túrin overcame him and set him to run naked as a hunted beast through the woods. Saeros, fleeing in terror, fell into the chasm of a stream and his body was broken on a great rock.",
       "He had needled Túrin in the king's hall for a year; next morning he waylaid him in the woods. Túrin overcame him and set him to run naked as a hunted beast through the woods; Saeros, fleeing in terror, fell into the chasm of a stream and his body was broken on a great rock. Túrin fled Doriath as a murderer, wrongly judged; and so began the black sword's road."],
 
     // huan: correct Sauron encounter (wolf-form, held him), fix Carcharoth location (woods by Esgalduin falls).
@@ -394,7 +389,7 @@ export const pack: Pack = {
     // is said to have built; add the book-attested 'He loved the Eldar but envied them'.
     "tar-minastir": ["s,l",
       "The eleventh King of Númenor, who sent a great force to the aid of Gil-galad and a great navy from Númenor to Lindon that drove Sauron out of Eriador.",
-      "Already in the days of Tar-Minastir the eleventh King, Sauron had fortified the land of Mordor and built there the Tower of Barad-dûr, and thereafter he strove ever for the dominion of Middle-earth; and he never forgot the aid this king had rendered to Gil-galad in the time when the One Ring was forged and there was war between Sauron and the Elves in Eriador. The first sign of the shadow that was to fall upon Númenor appeared in his days; he loved the Eldar but envied them. Sauron's forces invaded Eriador in 1695 and laid Eregion waste in 1697, and Elrond founded the refuge of Imladris; in 1699 Sauron overran Eriador. In 1700 Tar-Minastir sent a great navy from Númenor to Lindon: Sauron was defeated, and the next year driven out of Eriador, and the Westlands had peace for a long while. There stood an ancient tower of King Minastir upon the hill of Oromët nigh to Andúnië, which his descendant Tar-Palantir ascended often, gazing westward in yearning, hoping to see, maybe, some sail upon the sea. But no ship came ever again from the West to Númenor."],
+      "Already in the days of Tar-Minastir the eleventh King, Sauron had fortified the land of Mordor and built there the Tower of Barad-dûr, and thereafter he strove ever for the dominion of Middle-earth; and he never forgot the aid this king had rendered to Gil-galad in the time when the One Ring was forged and there was war between Sauron and the Elves in Eriador. The first sign of the shadow that was to fall upon Númenor appeared in his days; he loved the Eldar but envied them. Sauron's forces invaded Eriador in 1695 and laid Eregion waste in 1697, and Elrond founded the refuge of Imladris; in 1699 Sauron overran Eriador. In 1699 Sauron overran Eriador. In 1700 Tar-Minastir sent a great navy from Númenor to Lindon: Sauron was defeated, and the next year driven out of Eriador, and the Westlands had peace for a long while. There stood an ancient tower of King Minastir upon the hill of Oromët nigh to Andúnië, which his descendant Tar-Palantir ascended often, gazing westward in yearning, hoping to see, maybe, some sail upon the sea. But no ship came ever again from the West to Númenor."],
 
     // marach: 'Third House of Men' → 'Third House of the Edain' (the appendices' own phrase);
     // DEEP: add the book-attested Amlach (a grandson of Marach who led the Estolad discontent,
@@ -422,7 +417,45 @@ export const pack: Pack = {
     // DEEP: fix 'Her son Faramir never knew her' — he was 5 when she died; use book phrasing.
     "finduilas-of-dol-amroth": ["l",
       "Denethor's wife — a lady of great beauty and gentle heart, daughter of Adrahil of Dol Amroth, and the mother of Boromir and Faramir.",
-      "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of her sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir was young when she died; she was to him but a memory of loveliness in far days and of his first grief. Her mantle, woven for her, was later sent by Faramir and wrapped about Éowyn on the city walls."],
+      "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of his sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir was young when she died; she was to him but a memory of loveliness in far days and of his first grief. Her mantle, woven for her, was later sent by Faramir and wrapped about Éowyn on the city walls."],
+
+    // nienor: Silmarillion only. DESC had fate (leapt into ravine) in safe summary — move to DEEP.
+    // DEEP already has the fate; trim DESC to end before the leap.
+    "nienor": ["s",
+      "Húrin and Morwen's daughter, named Nienor 'Mourning' at birth. Sent to seek Túrin, she met Glaurung's eyes at Amon Ethir and his spell wiped her memory clean. Found on Haudh-en-Elleth by Turambar, she was named Níniel 'Tear-maiden' and wed him not knowing he was her brother.",
+      "Sent by Morwen to seek Túrin, she came to Nargothrond's ruin and met Glaurung's eyes: the dragon's spell wiped her memory clean. Found and named Níniel — tear-maiden — she wed Turambar in Brethil not knowing he was her brother; when the dragon died his spell broke with him, and the truth came on the cliff-edge all at once. She leapt into the ravine of Cabed-en-Aras, whose name became Cabed Naeramarth, the Leap of Dreadful Doom."],
+
+    // aegnor: Silmarillion only. DESC had 'Slain in the Dagor Bragollach.' (spoiler) — move to DEEP.
+    // DEEP already has the death; trim DESC to remove the fate sentence.
+    "aegnor": ["s",
+      "Youngest son of Finarfin, brother of Finrod, Orodreth, and Angrod. He held the northern marches of Dorthonion with Angrod and urged Fingolfin to renew the Siege of Angband.",
+      "The Silmarillion names Aegnor among the sons of Finarfin (Ch. 13). With Angrod he dwelt on the northern slopes of Dorthonion as vassal of Finrod, and alone among the chieftains they supported Fingolfin's plan to assault Angband (Ch. 15). In the Dagor Bragollach, Morgoth's flame broke over Ard-galen; the sons of Finarfin bore the brunt, and Angrod and Aegnor were slain (Ch. 18). No tale in the published books tells of a mortal love; the story of Andreth belongs to Morgoth's Ring, not the Silmarillion."],
+
+    // ── Batch 29 (this sweep): character guide corrections verified against .tmp-books ──
+    // gildor-inglorion: fix quote — 'A star rests on the bearer' is not in the books;
+    // Gildor's actual words are 'I name you Elf-friend; and may the stars shine upon the end of your road!'
+    "gildor-inglorion": ["l",
+      "The first Elf Frodo ever meets properly — a wandering lord whose company lights the Road and sings away a Black Rider's evening. 'I name you Elf-friend; and may the stars shine upon the end of your road!'",
+      "His wandering companies kept the roads of Eriador through the last years of the Third Age. He met Frodo on the eve of everything, gave him word, song and warning, and passed on — over sea in time, like all his people, his own particular ending untold."],
+
+    // finduilas-of-dol-amroth: tag l,s → l (Silmarillion's Finduilas is a different person,
+    // daughter of Orodreth, wife of Gwindor; this Finduilas of Dol Amroth is LotR appendices only).
+    // DEEP: fix 'Her son Faramir never knew her' — he was 5 when she died; use book phrasing.
+    "finduilas-of-dol-amroth": ["l",
+      "Denethor's wife — a lady of great beauty and gentle heart, daughter of Adrahil of Dol Amroth, and the mother of Boromir and Faramir.",
+      "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of his sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir was young when she died; she was to him but a memory of loveliness in far days and of his first grief. Her mantle, woven for her, was later sent by Faramir and wrapped about Éowyn on the city walls."],
+
+    // nienor: Silmarillion only. DESC had fate (leapt into ravine) in safe summary — move to DEEP.
+    // DEEP already has the fate; trim DESC to end before the leap.
+    "nienor": ["s",
+      "Húrin and Morwen's daughter, named Nienor 'Mourning' at birth. Sent to seek Túrin, she met Glaurung's eyes at Amon Ethir and his spell wiped her memory clean. Found on Haudh-en-Elleth by Turambar, she was named Níniel 'Tear-maiden' and wed him not knowing he was her brother.",
+      "Sent by Morwen to seek Túrin, she came to Nargothrond's ruin and met Glaurung's eyes: the dragon's spell wiped her memory clean. Found and named Níniel — tear-maiden — she wed Turambar in Brethil not knowing he was her brother; when the dragon died his spell broke with him, and the truth came on the cliff-edge all at once. She leapt into the ravine of Cabed-en-Aras, whose name became Cabed Naeramarth, the Leap of Dreadful Doom."],
+
+    // aegnor: Silmarillion only. DESC had 'Slain in the Dagor Bragollach.' (spoiler) — move to DEEP.
+    // DEEP already has the death; trim DESC to remove the fate sentence.
+    "aegnor": ["s",
+      "Youngest son of Finarfin, brother of Finrod, Orodreth, and Angrod. He held the northern marches of Dorthonion with Angrod and urged Fingolfin to renew the Siege of Angband.",
+      "The Silmarillion names Aegnor among the sons of Finarfin (Ch. 13). With Angrod he dwelt on the northern slopes of Dorthonion as vassal of Finrod, and alone among the chieftains they supported Fingolfin's plan to assault Angband (Ch. 15). In the Dagor Bragollach, Morgoth's flame broke over Ard-galen; the sons of Finarfin bore the brunt, and Angrod and Aegnor were slain (Ch. 18). No tale in the published books tells of a mortal love; the story of Andreth belongs to Morgoth's Ring, not the Silmarillion."],
 
     // ── Batch 32 (this sweep): character book-attribution corrections verified against corpus ──
     // golfimbul: only in The Hobbit (Battle of Greenfields); not in LotR — tag l → h
@@ -439,13 +472,12 @@ export const pack: Pack = {
     "androg": ["s",
       "A hunter of Túrin's outlaw band, the Gaurwaith. He slew the petty-dwarf Khîm and was cursed for it by Mîm — and met his end by an orc-arrow on Amon Rûdh, as the curse said.",
       "Mîm cursed the bow that slew his son, and Andróg sickened of archery until the huntsman found the bow hateful in his own hand. He led the rear-guard when Amon Rûdh was taken; an orc-arrow found him as the curse foretold, and he died with the fight still in him — of the Gaurwaith to the last."],
-  },
 
     // ── Batch 32 (this sweep): character book-attribution corrections verified against corpus ──
     // oropher: Silmarillion 0, LotR 0 — name appears only in Unfinished Tales/HoME; remove false s
     "oropher": ["",
       "The first king of the Woodland Realm, grandfather to Legolas. He marched to the Last Alliance and met his end in the assault on Mordor.",
-      "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlab he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home."],
+      "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlad he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home."],
 
     // amdir: Silmarillion 0, LotR 0 — name appears only in Unfinished Tales/HoME; remove false l
     "amdir": ["",
@@ -462,22 +494,43 @@ export const pack: Pack = {
       "The other Blue Wizard. Five wizards came to Middle-earth; only three are at the centre of the tales. These two walked into the East and legend.",
       "He was chosen by his friend Alatar, whom Oromë sent, and the two passed beyond the inland lands into the East. Tolkien's last thoughts name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at Sauron's strength in his own lands. No story records their end."],
 
-
-    // ── Batch 33 (this sweep): character guide corrections verified against .tmp-books corpus ──
-    // ecthelion: remove Unfinished Tales reference (outside corpus); keep only Silmarillion-attested text
-    "ecthelion": ["s",
-      "Ecthelion was captain of Gondolin's fountains and Warden of the Great Gate, as The Silmarillion records in 'Of Tuor and the Fall of Gondolin.' He slew many Balrogs and at last Gothmog Lord of Balrogs at the Gate of Steel, falling together into the fountain.",
-      "At Gondolin's fall, the Silmarillion says Ecthelion slew many Balrogs and at last Gothmog Lord of Balrogs at the Gate of Steel; they 'fell together into the fountain.' Thus Turgon's Gondolin lost its Warden, while Morgoth lost the commander of his Balrogs."],
-
-    // glorfindel: fix 'golden celandine flowers' → 'yellow flowers' (Silmarillion text); remove re-embodiment detail (outside corpus)
-    "glorfindel": ["l,s",
-      "The Elf-lord who held the pass of Cirith Thoronath holding the rear-guard, slaying the Balrog; Thorondor retrieved his body and buried it under a mound of yellow flowers. By the Third Age he was Elrond's chief captain, driving the Riders off the Bridge of Mitheithel and at the Ford of Bruinen in TA 3018.",
-      "At Fornost in TA 1974 the Witch-king turned to flight before him; he forbade pursuit and foretold a doom 'not by the hand of man'. He sailed West at the end of the age."],
-
-    // turgon: tag s,l confirmed (Silmarillion + LotR appendices); guide already well-attested, minor polish
-    "turgon": ["s,l",
-      "The king of the hidden city of Gondolin — fit to compare even with Elven Tirion beyond the sea, city of seven names whose fame and glory is mightiest in song of all dwellings of the Elves in the Hither Lands, kept secret behind mountains until his sister's son Maeglin betrayed it.",
-      "Ulmo guided Turgon to the hidden vale of Tumladen, and the city was full-wrought after two and fifty years of secret toil; Ulmo promised: 'Longest of all the realms of the Eldalië shall Gondolin stand against Melkor,' and the host of Turgon came never forth again until the Year of Lamentation after three hundred and fifty years and more. When Maeglin sold its location, the city fell by night in fire and dragons; Ecthelion of the Fountain met Gothmog Lord of Balrogs in the very square of the King, where each slew the other, and the defence of the tower of Turgon by the people of his household continued until the tower was overthrown; mighty was its fall and the fall of Turgon in its ruin. Turgon rejected Tuor's counsel and would not leave; Tuor and Idril led the remnants out by the secret way Idril had prepared."],
+    // ── Batch 33 (this sweep): character book-attribution corrections verified against corpus ──
+    // brand: King of Dale, Third Age; Silmarillion 0, LotR many → l,s → l
+    "brand": ["l",
+      "King of Dale at the time of the War of the Ring, who fought at the gates of Erebor beside Dáin Ironfoot.",
+      "Sauron's eastern host drove King Brand back to Dale, and there was a great battle at the Mountain's feet that lasted three days. In the end both King Brand and King Dáin Ironfoot were slain, and the Easterlings had the victory — but they could not take the Gate, and many, both Dwarves and Men, took refuge in Erebor and withstood a siege. When news came of the great victories in the South, the northern army fled into the East, and Bard II, Brand's son, became King in Dale."
+    ],
+    // dain-ironfoot: Dáin Ironfoot, Third Age; Silmarillion 0, Hobbit+LotR → l,s → h,l
+    "dain-ironfoot": ["h,l",
+      "Dáin Ironfoot, son of Náin, grandson of Grór — King under the Mountain after the Battle of Five Armies. He brought the Dwarves of the Iron Hills to Thorin's aid and ruled Erebor until the War of the Ring, when he fell at the gates of the Mountain beside King Brand.",
+      "He was of the Iron Hills. His great-grandfather of the same name, Dáin I, was slain by a dragon in the Grey Mountains in the year 2589, and his two sons parted company in 2590: 'Thrór returns to Erebor. Grór his brother goes to the Iron Hills.' Náin was the son of Grór, and Dáin the son of Náin. The War of the Dwarves and Orcs was fought in the Misty Mountains in the years 2793 to 2799, and at the Battle of Nanduhirion his father's people came up with the mailed warriors of Náin, Grór's son, crying 'Azog! Azog!' Azog hewed off Náin's neck before the gate, and after him 'Up the steps after him leaped a Dwarf with a red axe. It was Dáin Ironfoot, Náin's son. Right before the doors he caught Azog, and there he slew him, and hewed off his head.' They took the head of Azog and thrust into its mouth the purse of small money, and set it on a stake. 'But long life and many battles lay before him, until old but unbowed he fell at last in the War of the Ring.' The tale of Durin's Folk in the Unfinished Tales makes him King Dáin II, Thorin Oakenshield's cousin and rightful heir, who came from the Iron Hills to his aid; and the annal in the Appendices to The Return of the King for 2941 says: 'Dáin of the Iron Hills becomes King under the Mountain (Dáin II).' On the seventeenth of March 3019, two days after the Pelennor, Sauron's eastern hosts came down on Dale: 'Battle of Dale. King Brand and King Dáin Ironfoot fall.' There Dáin stood over his friend's body as a hill of iron, and died there aged two hundred and fifty-two, axe in hand as a Dwarf hopes to. The news came west to Minas Tirith with the first messengers of spring. The books give him three names in one family — Dáin, Dáin II and Dáin Ironfoot — and set down both that he was Náin's son and that he was Thorin's cousin; that he was of the Iron Hills they all agree."
+    ],
+    // dori: Dori the dwarf, Third Age; Silmarillion 0, Hobbit+LotR → h,l,s → h,l
+    "dori": ["h,l",
+      "One of Thorin Oakenshield's companions to Erebor, of the House of Durin. He survived the Battle of Five Armies and lived out his days in Dale.",
+      "Of the companions who went with Thorin to Erebor, Ori, Nori, and Dori were of Durin's Folk, remote kinsmen of Thorin. Seven survived the Battle of Five Armies: Dwalin, Glóin, Dori, Nori, Bifur, Bofur, and Bombur. Dori dwelt thereafter in Dale under the Mountain, honoured and wealthy, until his long life ended."
+    ],
+    // ori: Ori the dwarf, Third Age; Silmarillion 0, Hobbit+LotR → l,s → h,l
+    "ori": ["h,l",
+      "Ori, a Dwarf of the company, younger cousin of Dori and Nori. He survived the Battle of Five Armies and followed Balin to Moria — his hand wrote the last pages of the Book of Mazarbul.",
+      "He was one of the ten survivors of the Battle of Five Armies. When Balin's colony went to Moria, Ori went with them and became the scribe of the Book of Mazarbul. The final pages are in his hand: 'We cannot get out... they are coming... The Watcher in the Water took Óin.' His fate is bound to the colony's end."
+    ],
+    // oin: Óin, Third Age; Silmarillion 0, Hobbit+LotR → l,s → h,l
+    "oin": ["h,l",
+      "Óin, son of Gróin — Glóin's brother, one of Thorin's company. He survived the Battle of Five Armies, followed Balin to Moria, and was taken by the Watcher in the Water at the West-gate. The Book of Mazarbul's last words name him: 'The Watcher in the Water took Óin'.",
+      "He and Glóin were brothers, both of Thorin's company. When Balin's colony went to Moria, Óin went with them. He was the one taken by the Watcher in the Water at the West-gate of Moria — the Book of Mazarbul ends with his name. The books do not record how he died, only that he was taken."
+    ],
+    // dis: Dís, Third Age; Silmarillion 0, Appendix A only → l,s → l
+    "dis": ["l",
+      "Sister of Thorin Oakenshield; mother of Fíli and Kíli; the only Dwarf-woman named in the genealogies.",
+      "**Dís, daughter of Thráin II.** \\\"They had very few women-folk. Dís Thrain's daughter was there. She was the mother of Fíli and Kíli, who were born in the closing years of the Third Age\\\" (*The Lord of the Rings*, Appendix A, \\\"Durin's Folk\\\"). She is the sole Dwarf-woman named in all of Tolkien's published writings. Her father Thráin II gave her the Ring of Durin's Folk — the last of the Seven Rings — but it was taken from him in Dol Guldur. Her brothers were Thorin and Frerin; Frerin fell at the Battle of Azanulbizar. Her sons Fíli and Kíli fell defending Thorin at the Battle of Five Armies. Dís herself survived the War of the Ring; her fate after the crowning of King Dáin is not recorded."
+    ],
+    // frodo-baggins: Frodo Baggins, Third Age; Silmarillion 0, LotR only → l,s → l
+    "frodo-baggins": ["l",
+      "The Ring-bearer — a gentle hobbit who volunteers to carry the One Ring to Mount Doom because someone must. He loses a finger, and more, and gets no throne at the end: just the sea, and the West.",
+      "He bore the Morgul-wound and Shelob's sting and the Ring's slow weight to the very Crack of Doom — and at the last, his strength gone, he claimed the Ring rather than destroy it; it was Gollum's teeth that finished the quest. Named an Elf-friend and a lord of the Shire, he was never whole again: 'I tried to save the Shire, and it has been saved, but not for me.' Two years on, he sailed over Sea with Gandalf and Bilbo — the only mortal Ring-bearer to see Aman — and his ending there is not told."
+    ],
+  },
 
   placeRegions: {},
   placeDeep: {},
@@ -491,7 +544,18 @@ export const pack: Pack = {
   groups: [],
   canonDuels: {
     // ── Batch 32 (this sweep): canon duel source corrections verified against corpus ──
-
+    // durins-bane|durin-the-deathless: Durin's Bane is a LotR name; the note is from LotR appendices — src s → l
+    "durins-bane|durin-the-deathless": {
+      "note": "A Balrog of Morgoth flew from Thangorodrim and lay hidden at the foundations of Moria since the Host of the West came; Durin the Deathless was sl� by it, and the year after Náin I, his son. The Balrog of Moria — Durin's Bane — is the one the chronicle calls Durin's Bane.",
+      "src": "l",
+      "chronicle": "durins-bane"
+    },
+    // durins-bane|gothmog: Durin's Bane is a LotR name; Gothmog is Silmarillion — the pairing note is from LotR — src s → l
+    "durins-bane|gothmog": {
+      "note": "Gothmog was the Lord of Balrogs, high-captain of Angband; Durin's Bane was one of the Balrogs that served under him. The chronicle scores Gothmog the stronger.",
+      "src": "l",
+      "chronicle": "gothmog"
+    },
   },
   loreChecks: [],
-} as Pack;
+};
