@@ -17,8 +17,6 @@ Canon duels (30): all First Age matchups where at least one participant appears 
 
   // ── Places: "s" → "s,l" ───────────────────────────────────────────────
   places: [
-    // TypeScript needs explicit PlaceRow typing for comma-separated book tags
-    [] as unknown as PlaceRow,
     ["valinor", "Valinor", "the Blessed Realm", "s,l", "The home of the gods across the western sea — the Undying Lands. Elves can sail there; mortals who try just sail around the world and come back. Frodo goes there at the end, and it is not heaven, but it is close."],
     ["tirion", "Tirion", "city", "s,l", "The city of the High-Elves in Valinor, built on a green hill beneath the Two Trees. Fëanor's people left it in anger, and the light of the Trees never fell on it again."],
     ["angband", "Angband", "fortress", "s,l", "Morgoth's iron hell under the mountains — dungeons, forges, and armies of orcs. His captain Sauron ran it when the master was away. The whole First Age is the story of the Elves trying, and failing, to shut it."],
