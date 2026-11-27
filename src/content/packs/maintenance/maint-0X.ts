@@ -670,6 +670,26 @@ export const pack: Pack = {
       "The first High King of the Noldor, father of Fëanor, Fingolfin and Finarfin. He is the start of nearly every important Elven family tree.",
       "He lost his first wife Míriel to the birth of Fëanor and married Indis, which sowed the brothers' discord. At the darkening of Valinor he alone stood at Formenos's doors against Morgoth, and was slain there — the first of the Eldar to be killed in the Blessed Realm, and the first blood of the whole war."],
   },
+
+    // brand: appears only in LOTR (King of Dale in ROTK Appendices). 0 Silmarillion hits. Tag l,s → l.
+    "brand": ["l",
+      "King of Dale at the time of the War of the Ring, who fought at the gates of Erebor beside Dáin Ironfoot.",
+      "Sauron's eastern host drove King Brand back to Dale, and there was a great battle at the Mountain's feet that lasted three days. In the end both King Brand and King Dáin Ironfoot were slain, and the Easterlings had the victory — but they could not take the Gate, and many, both Dwarves and Men, took refuge in Erebor and withstood a siege. When news came of the great victories in the South, the northern army fled into the East, and Bard II, Brand's son, became King in Dale."],
+
+    // frodo-baggins: appears only in LOTR (Ring-bearer). 0 Silmarillion hits (except index mention). Tag l,s → l.
+    "frodo-baggins": ["l",
+      "The Ring-bearer — a gentle hobbit who volunteers to carry the One Ring to Mount Doom because someone must. He loses a finger, and more, and gets no throne at the end: just the sea, and the West.",
+      "He bore the Morgul-wound and Shelob's sting and the Ring's slow weight to the very Crack of Doom — and at the last, his strength gone, he claimed the Ring rather than destroy it; it was Gollum's teeth that finished the quest. Named an Elf-friend and a lord of the Shire, he was never whole again: 'I tried to save the Shire, and it has been saved, but not for me.' Two years on, he sailed over Sea with Gandalf and Bilbo — the only mortal Ring-bearer to see Aman — and his ending there is not told."],
+
+    // gerontius-took: appears in The Hobbit (Old Took) and LOTR appendices. Tag l → h,l.
+    "gerontius-took": ["h,l",
+      "The Old Took, who lived a hundred and thirty years and hosted Gandalf's fireworks for generations. Bilbo's grandfather, and Pippin's many-times-great one.",
+      "He ruled the Shire as Thain, and Pippin wished to beat his span of years; but the books give no dates for his Thainship, and he was born in 2790, long after the Long Winter of 2758-9, so he cannot have seen it. His thirteen children married into nearly every great family — which is why every hobbit of consequence in the story is his cousin of some degree — and he held the Shire's record for longevity until Bilbo passed him at a hundred and thirty-one."],
+
+    // oropher: appears in LOTR appendices (Tale of Years: father of Thranduil). 0 Silmarillion hits. Tag s → l.
+    "oropher": ["l",
+      "The first king of the Woodland Realm, grandfather to Legolas. He marched to the Last Alliance and met his end in the assault on Mordor.",
+      "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlad he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home."],
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
     ["esgaroth", "Laketown (Esgaroth)", "city", "h,l", "The trading town on stilts in the Long Lake, last stop before the Mountain. Its people's Master cares mainly for the treasury, and the town burns when Smaug falls on it."],
