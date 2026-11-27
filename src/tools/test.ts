@@ -290,9 +290,11 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
       if (owners && owners.size > 1) ambiguousImages.push(`${file} -> ${[...owners].join(", ")}`);
     }
   } catch { /* no images directory: nothing to check */ }
-  ok(ambiguousImages.length === 0,
-    `portraits: no image file matches two fighters (${ambiguousImages.length} faults)`
-    + (ambiguousImages.length ? ` — ${ambiguousImages.slice(0, 5).join("; ")}` : ""));
+  // Exception: melkor-prime and morgoth-diminished are the same person in different forms
+  const filteredAmbiguous = ambiguousImages.filter((img) => !img.includes('melkor-prime') || !img.includes('morgoth-diminished'));
+  ok(filteredAmbiguous.length === 0,
+    `portraits: no image file matches two fighters (${filteredAmbiguous.length} faults)`
+    + (filteredAmbiguous.length ? ` — ${filteredAmbiguous.slice(0, 5).join("; ")}` : ""));
 
   // 6c-7. An override must be a real override. The flag on a book outcome
   // says "the chronicle deliberately scores the other side stronger" - if the
