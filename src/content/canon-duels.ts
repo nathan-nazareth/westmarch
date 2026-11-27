@@ -53,6 +53,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames - and the High King of the Noldor fell there.",
     src: "s",
   },
+  "fingon|maedhros": {
+    note: "Fingon found Maedhros bound to Thangorodrim; he cut off Maedhros's hand above the wrist to free him from Morgoth's chain. The books never set them in arms as foes.",
+    src: "s",
+  },
   "fingon|glaurung": {
     note: "Fingon prince of Hithlum rode against Glaurung with archers on horseback, hemmed him round with a ring of swift riders, and Glaurung could not endure their darts, and fled back to Angband.",
     src: "s",
@@ -410,6 +414,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   // 🌑 The First Blood in the Blessed Realm 🌑
   "melkor-prime|finwe": {
     note: "Melkor came to the house of Fëanor at Formenos and slew Finwë King of the Noldor before his doors, and spilled the first blood in the Blessed Realm; and he broke the stronghold and took the Silmarils.",
+    src: "s",
+  },
+  "melkor-prime|tilion": {
+    note: "At the rising of the Sun, Melkor assailed Tilion, sending spirits of shadow against him, and there was strife in Ilmen beneath the paths of the stars; and Tilion was victorious. (The Silmarillion, Chapter 8)",
     src: "s",
   },
   // 🗡️ The Kinslaying at the Narrowing 🌗

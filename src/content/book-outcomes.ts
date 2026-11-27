@@ -70,6 +70,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At the Nirnaeth, ringed in fire, Fingon fought on alone until Gothmog's axe came through the flames.",
     src: "s", kind: "winner",
   },
+  "fingon|maedhros": {
+    winner: "fingon",
+    how: "Fingon cut off Maedhros's hand above the wrist to free him from Morgoth's chain at Thangorodrim.",
+    src: "s", kind: "override",
+  },
   "ecthelion|gothmog": {
     winner: "gothmog",
     how: "Ecthelion drove his spiked helm into the Balrog's breast and held it - and both drowned in the King's fountain.",
@@ -426,6 +431,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     winner: "melkor-prime",
     how: "Melkor came to the house of Fëanor at Formenos and slew Finwë King of the Noldor before his doors, and spilled the first blood in the Blessed Realm.",
     src: "s", kind: "winner",
+  },
+  "melkor-prime|tilion": {
+    winner: "tilion",
+    how: "At the rising of the Sun, Melkor assailed Tilion, sending spirits of shadow against him, and there was strife in Ilmen beneath the paths of the stars; and Tilion was victorious. (The Silmarillion, Chapter 8)",
+    src: "s", kind: "override",
   },
   // 🗡️ The Kinslaying at the Narrowing 🌗
   "maglor|uldor-the-accursed": {
