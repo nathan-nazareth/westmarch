@@ -7,9 +7,7 @@ export const pack: Pack = {
   id: "maint-place-pages-15",
   title: "Place pages — deepen Tirion & Menegroth endings; fix Ettenmoors region; add Cape of Forochel",
   scope:
-    "Deepen two thin spoiler-gated endings with one book-attested detail each; move Ettenmoors from The Shire & Eriador to The Misty Mountains & the North; add missing place Cape of Forochel with deep ending, region (Misty Mountains & the North in maint-place-pages-23), and aliases.",
-
-  // ─── Spoiler-gated endings (placeDeep) ────────────────────────────────────────────────────────
+    "Deepen two thin spoiler-gated endings with one book-attested detail each; move Ettenmoors from The Shire & Eriador to The Misty Mountains & the North; fix Cape of Forochel region from Harad to The Misty Mountains & the North; add missing place Cape of Forochel with deep ending, region, and aliases.",  // ─── Spoiler-gated endings (placeDeep) ────────────────────────────────────────────────────────
   placeDeep: {
     // tirion: current deep is 166 chars. Add book-attested detail:
     //   - After the Exile of the Noldor, Finarfin ruled the remnant of the Noldor in Tirion (Silmarillion,
@@ -28,7 +26,7 @@ export const pack: Pack = {
     //     "Of the Ruin of Doriath": "the sons of Fëanor... attacked the Elves gathered there; many were slain").
     //   - Doriath and Menegroth were drowned with all Beleriand in the War of Wrath.
     "menegroth":
-      "The Thousand Caves saw its king murdered in his own treasury, his heir cut down in the halls, and at last the sea. No diver will ever find its pillars. " +
+      "The Thousand Caves saw its king murdered in his own treasury, his heir cut down in the halls, and at last the sea. " +
       "After Thingol's death the Girdle of Melian failed; the Dwarves of Nogrod crossed unhindered, sacked the Thousand Caves, slew Mablung, and took the Nauglamír with the Silmaril. " +
       "Later the sons of Fëanor came for the jewel and wrought the Second Kinslaying; then the War of Wrath drowned all beneath the waves.",
 
@@ -44,7 +42,9 @@ export const pack: Pack = {
   // Book evidence: "the Ettenmoors, the troll-fells north of Rivendell" (LotR, "A Knife in the Dark").
   // The Ettenmoors lie in the foothills of the Misty Mountains, north of Rivendell; the Hoarwell rises there.
   // Other Misty Mountains foothill places (High Pass, Goblin-town, Carrock, Beorn's House) file under "The Misty Mountains & the North".
-  // Cape of Forochel region moved to "The Misty Mountains & the North" (corrected from Harad).
+  // Fix: Cape of Forochel — move from "Harad, Khand & Rhûn" to "The Misty Mountains & the North"
+  // The Cape of Forochel is the north-west cape of the Bay of Forochel, in the far North where the Lossoth dwell;
+  // it belongs with icebay-of-forochel and forodwaith under "The Misty Mountains & the North".
   placeRegions: {
     "The Misty Mountains & the North": ["cape-of-forochel"],
   },
