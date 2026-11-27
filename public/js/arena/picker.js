@@ -146,7 +146,19 @@ export function closeDrop(side) {
   $(`input-${side}`).setAttribute("aria-expanded", "false");
 }
 
-function renderOptions(side, list, opponent) {
+/* When a warrior is found by another of their names, say so: "Tinuviel"
+   matches "Luthien", and the result should explain itself. */
+function matchedAlias(c, query) {
+  const qn = normalize(query);
+  if (!qn) return "";
+  const aliases = String(store.bySlug.get(c.slug)?.aliases || "").split(",").map((a) => a.trim()).filter(Boolean);
+  for (const a of aliases) {
+    const an = normalize(a);
+    if (an && (an === qn || an.startsWith(qn) || qn.startsWith(an))) return a;
+  }
+  return "";
+}
+function renderOptions(side, list, opponent, query = "") {
   const drop = $(`drop-${side}`);
   opts[side] = list;
   activeIdx[side] = -1;
@@ -178,8 +190,9 @@ function renderOptions(side, list, opponent) {
     div.setAttribute("tabindex", "-1");
     div.setAttribute("aria-selected", "false");
     div.dataset.slug = c.slug;
+    const aka = matchedAlias(c, query);
     const faction = c.faction ? ` · ${esc(c.faction)}` : "";
-    div.innerHTML = `<span class="who">${esc(c.name)}</span><span class="what">${esc(c.kind ?? c.species)}${faction} · ⚡${isEldest(c) ? UNKNOWN : c.power}</span>`;
+    div.innerHTML = `<span class="who">${esc(c.name)}${aka ? " <span class=\"what\">aka " + esc(aka) + "</span>" : ""}</span><span class="what">${esc(c.kind ?? c.species)}${faction} · ⚡${isEldest(c) ? UNKNOWN : c.power}</span>`;
     div.addEventListener("mouseenter", () => setActive(side, i));
     div.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
@@ -295,7 +308,7 @@ export function wireSearchBoxes() {
         // If the only match is the warrior already in this duel, say so plainly
         // rather than the usual "no warrior by that name".
         const onlyTheOpponent = opponent && !list.length && searchRoster(q).some((c) => c.slug === opponent.slug);
-        renderOptions(side, list, onlyTheOpponent ? opponent : null);
+        renderOptions(side, list, onlyTheOpponent ? opponent : null, q);
       }, 60);
     });
 
@@ -342,7 +355,7 @@ export function wireSearchBoxes() {
           const matches = searchRoster(q, opponent?.slug);
           const onlyTheOpponent = opponent && !matches.length && searchRoster(q).some((c) => c.slug === opponent.slug);
           if (matches.length || onlyTheOpponent) {
-            renderOptions(side, matches, onlyTheOpponent ? opponent : null);
+            renderOptions(side, matches, onlyTheOpponent ? opponent : null, q);
             if (matches.length) setActive(side, e.key === "ArrowDown" ? 0 : matches.length - 1);
           }
         } else {
