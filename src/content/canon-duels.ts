@@ -495,6 +495,15 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
 
+  // 🏰 The Kin-strife of Gondor 🏰
+  // Eldacar returned from Rhovanion with a great army of Northmen and
+  // defeated Castamir at the Crossings of Erui; Eldacar himself slew Castamir
+  // in single combat (The Lord of the Rings, Appendix A).
+  "castamir|eldacar": {
+    note: "Eldacar himself slew Castamir in combat at the Crossings of Erui, ending the Kin-strife and reclaiming the crown of Gondor (The Lord of the Rings, Appendix A).",
+    src: "l",
+  },
+
   // 🏰 The White Tower and the Barad-dûr 🏰
   // The books call it "a single combat between the Lord of the White Tower and
   // the Lord of the Barad-dûr" - a contest of wills through the Stone, and

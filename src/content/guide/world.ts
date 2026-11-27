@@ -294,7 +294,7 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
     "goblin-town", "high-pass", "mirrormere", "mountains-of-mirkwood",
     "redhorn-gate", "rhosgobel", "silverlode", "the-carrock",
     "wellinghall", "withered-heath", "woodland-realm",
-    "nimrodel", "ered-engrin"
+    "nimrodel", "ered-engrin", "carn-dum"
   ],
   "Rohan & Gondor": [
     "rohan", "edoras", "meduseld", "helms-deep", "dunharrow", "paths-of-the-dead",

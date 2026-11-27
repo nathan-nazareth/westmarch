@@ -494,6 +494,12 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Saeros waylaid Túrin as he set out from Menegroth; Túrin overcame him and set him to flee naked through the woods, and Saeros fell into the chasm of a stream and died.",
     src: "s", kind: "winner",
   },
+  // 🏰 The Kin-strife of Gondor 🏰
+  "castamir|eldacar": {
+    winner: "eldacar",
+    how: "Eldacar himself slew Castamir in combat at the Crossings of Erui, ending the Kin-strife and reclaiming the crown of Gondor (The Lord of the Rings, Appendix A).",
+    src: "l", kind: "winner",
+  },
   // 🏰 The White Tower and the Barad-dûr 🏰
   "denethor-ii|sauron": {
     winner: "sauron",

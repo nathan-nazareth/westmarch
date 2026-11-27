@@ -198,6 +198,7 @@ const MEN_THIRD: Row[] = [
   ["Helm Hammerhand", "", "Man", "Rohan", 96, 64, 82, 72, 82, 68, "Slew many men with his hands in the siege of the Hornburg; found standing, knees unbent.", [68, "M"]],
   ["Wulf", "", "Man", "Dunland", 84, 62, 84, 72, 70, 35, "Dunlending lord who took Edoras; slain by Fréaláf."],
   ["Castamir", "the Usurper", "Man", "Gondor", 80, 65, 85, 70, 74, 55, "The Usurper; his kin-strife bled Gondor white."],
+  ["Eldacar", "", "Dúnedain", "Gondor", 84, 86, 88, 82, 80, 235, "King of Gondor of mixed blood; fled to Rhovanion, returned with a great army and slew Castamir at the Crossings of Erui.", [250, "T"]],
   ["Eärnur", "", "Dúnedain", "Gondor", 96, 73, 99, 88, 84, 45, "Last King of Gondor; rode to Minas Morgul and was never seen again."],
   ["Gríma", "Wormtongue", "Man", "Rohan", 45, 70, 50, 66, 55, 45, "His tongue was his weapon; Saruman's hand up his back."],
   ["Barliman Butterbur", "", "Man", "Bree", 50, 55, 40, 50, 42, 50, "Host of the Prancing Pony; forgot the letter, made up for it later."],
