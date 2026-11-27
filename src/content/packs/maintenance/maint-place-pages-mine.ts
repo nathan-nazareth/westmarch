@@ -16,7 +16,8 @@ export const pack: Pack = {
     "The Shire & Eriador": ["calen", "combe", "three-farthing-stone", "green-dragon", "white-downs"],
     // fix: cuivienen (Cuiviénen, Bay of the Awakening) is the bay on the
     // Inland Sea of Helcar in Beleriand, not Harad or the Far East.
-    "Beleriand — the Drowned West": ["cuivienen"],
+    // fix: haudh-en-nirnaeth (Hill of Tears) stands on Anfauglith in Beleriand.
+    "Beleriand — the Drowned West": ["cuivienen", "haudh-en-nirnaeth"],
     // fix: Cirith Ungol, Torech Ungol and Durthang all lie in Mordor, on the
     // north side of the Ephel Dúath: Cirith Ungol is the spider's stair up
     // to the Tower of the Moon (*The Return of the King*, "The Land of

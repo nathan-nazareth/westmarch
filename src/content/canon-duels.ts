@@ -313,6 +313,31 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
     chronicle: "melkor-prime",
   },
+  "tulkas|ungoliant-hungry": {
+    note: "Tulkas the Wrestler, who cast down Melkor and bound him with Angainor, would shatter the Spider's physical form. The chronicle scores Tulkas the stronger.",
+    src: "s",
+    chronicle: "tulkas",
+  },
+  "orome|ungoliant-hungry": {
+    note: "Oromë the Great Hunter, who pursued the Quendi across Middle-earth, destroys monsters of darkness. The chronicle scores Oromë the stronger.",
+    src: "s",
+    chronicle: "orome",
+  },
+  "manwe|ungoliant-hungry": {
+    note: "Manwë Súlimo, King of the Valar, holds dominion over the airs; his winds scatter Ungoliant's clouds of Unlight. The chronicle scores Manwë the stronger.",
+    src: "s",
+    chronicle: "manwe",
+  },
+  "varda|ungoliant-hungry": {
+    note: "Varda Elbereth, Queen of Stars, kindled the stars to combat the dark; her blinding cosmic light burns away the Spider's shadow-form. The chronicle scores Varda the stronger.",
+    src: "s",
+    chronicle: "varda",
+  },
+  "ulmo|ungoliant-hungry": {
+    note: "Ulmo, Lord of Waters, exceeds the Spider in the Valar hierarchy — the fluid over the earth, and water drowns her webs. The chronicle scores Ulmo the stronger.",
+    src: "s",
+    chronicle: "ulmo",
+  },
   "celegorm|dior-eluchil": {
     note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. (Vigour corrected — Dior is mortal, not a near-immortal Elven youth.)",
     src: "s",
