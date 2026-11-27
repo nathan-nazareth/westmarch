@@ -75,21 +75,11 @@
 //   bombur: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
 //   bolg: appears in The Hobbit AND LotR Appendices (son of Azog) — tag h → h,l
 
-// Batch 49 (this sweep): corpus-verified book-tag corrections
-//   varda: appears in Silmarillion AND LotR Appendices (Elbereth invocations, Valaquenta refs) — tag s → s,l
-//   orome: appears in Silmarillion AND LotR Appendices (Nahar, Valaróma, hill of Oromët) — tag s → s,l
-//   aule: appears in Silmarillion AND LotR Appendices (Dwarves, Sauron, craft) — tag s → s,l
-//   witch-king-of-angmar: appears ONLY in LotR (Third Age); NOT in Silmarillion — tag l,s → l
-//   mouth-of-sauron: appears ONLY in LotR (Black Gate parley); NOT in Silmarillion — tag l,s → l
-//   durins-bane: appears ONLY in LotR (Balrog of Moria); NOT in Silmarillion — tag l,s → l
-//   gwaihir: appears ONLY in LotR (Third Age eagle); NOT in Silmarillion — tag l,s → l
-//   landroval: appears ONLY in LotR (Third Age eagle); NOT in Silmarillion — tag l,s → l
-
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 40-49",
+  title: "Book-attribution corrections: batches 40-48",
   scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + CORRECTION tag s,l→s (Beleg 1039 in Appendices is a different person). Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices). Batch 45: guide book-tag corrections — elros (s→s,l), tar-ancalime (s→l), tar-minastir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-atanamir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-aldarion (s→l), erendis (s→\"\"), beruthiel (s→\"\"), amdir (s→\"\"). Batch 46: First Age character book-tag corrections — feanor, turgon, idril, dior-eluchil, beren, hurin, huor, tuor, barahir, luthien (all s→s,l); Thorin's companions dori, nori, bifur, bofur, bombur (h→h,l); bolg (h→h,l). Batch 47: character book-tag corrections — oin (l,s→l, only LotR), ori (l,s→l, only LotR), morwen/Túrin's mother (l,s→s, only Silmarillion), manwe (l,s→s, only Silmarillion), melian (l,s→s, only Silmarillion), oropher (s→\"\", only Unfinished Tales).",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
@@ -408,116 +398,6 @@ export const pack: Pack = {
       "The dragon's dying words revealed to Nienor that her husband was her brother; she leapt from the cliff at Cabed-en-Aras, and Túrin, learning everything at last, killed the messenger Brandir and fell on his own sword. The blade itself spoke, was laid beside him, and Morwen came at last to her son's grave and died there; the Stone of the Hapless stands over mother and both children. An earlier draft prophecy (not in the published Silmarillion) says Túrin shall return at the Dagor Dagorath to drive Morgoth from the dark for ever."
     ],
 
-    // ── Batch 49: corpus-verified book-tag corrections ──
-//   varda: appears in Silmarillion AND LotR (Elbereth invocations) — tag s → s,l
-//   orome: appears in Silmarillion AND LotR (Appendices, Tale of Years) — tag s → s,l
-//   aule: appears in Silmarillion AND LotR (Appendices) — tag s → s,l
-//   irmo: appears ONLY in Silmarillion (Valaquenta, Quenta); NOT in LotR — tag s only
-//   este: appears ONLY in Silmarillion (Valaquenta, Quenta); NOT in LotR — tag s only
-//   mandos: appears ONLY in Silmarillion (Valaquenta, Quenta); NOT in LotR — tag s only
-//   witch-king-of-angmar: appears ONLY in LotR (Third Age); NOT in Silmarillion — tag l
-//   mouth-of-sauron: appears ONLY in LotR (Black Gate parley); NOT in Silmarillion — tag l
-//   durins-bane: appears ONLY in LotR (Balrog of Moria); Silmarillion has "Durin's Bane"
-//     as the name of Gurthang (Túrin's sword), not the Balrog — tag l
-//   gwaihir: appears ONLY in LotR (Third Age eagle); NOT in Silmarillion — tag l
-//   landroval: appears ONLY in LotR (Third Age eagle); NOT in Silmarillion — tag l
-//
-// Batch 50: corpus-verified dictionary tag corrections
-//   Ainur: appears in Silmarillion (Ainulindalë, Valaquenta); NOT in LotR — tag s
-//   Entwives: appears in LotR (TT, RK, Appendices); NOT in Silmarillion — tag l
-//   Andúril: appears in LotR (RotK, Appendices); NOT in Silmarillion — tag l
-//   Elessar: appears in LotR (RotK, Appendices); NOT in Silmarillion — tag l
-//   miruvor: appears in LotR (Fellowship, Appendices); NOT in Silmarillion — tag l
-    "varda": ["s,l",
-      "Queen of the stars, the being the Elves love most. When things are darkest, they cry out to her — Elbereth — because she made the stars Morgoth's darkness cannot put out.",
-      "She hears cries across the world, and Morgoth hated and feared her above all the Valar — his darkness has never been able to put out her stars. She remains with Manwë on Taniquetil to the end of days."
-    ],
-    "orome": ["s,l",
-      "Lord of the forests and the great hunter of the Valar: Tauron in Sindarin, Aldaron in Quenya, for he loves all trees. Nahar is his horse, white in the sun and shining silver at night, and the Valaróma his great horn, whose sound is like the sheer lightning cleaving the clouds. He found the Elves by the waters of Cuiviénen, 'as it were by chance', gave them the name of Eldar, and led their host west on Nahar shod with gold. Vána the Ever-young is his wife.",
-      "In the Darkening of Valinor his pursuit failed: he rode after Melkor, and 'the fire that was stricken from the hooves of Nahar was the first light that returned to Valinor', but the Valaróma faltered before the Cloud of Ungoliant and Melkor got away to Angband (Ch. 8, 'Of the Darkening of Valinor'). In the First Age he still rode over Beleriand 'passing like a wind over the mountains' (Ch. 10, 'Of the Sindar'); all who beheld Fingolfin's onset fled in amaze, 'thinking that Oromë himself was come' (Ch. 18, 'Of the Ruin of Beleriand and the Fall of Fingolfin'), and in the baying of Huan against Carcharoth was heard 'the voice of the horns of Oromë and the wrath of the Valar' (Ch. 19, 'Of Beren and Lúthien'). Even in Númenor his name stands in the 'hill of Oromët nigh to Andúnië' (Akallabêth). The books give him no death and no ending: at the last the Valar 'still dwell and watch the unfolding of the story of the world'."
-    ],
-    "aule": ["s,l",
-      "The smith-god, maker of mountains and crafts. He created the Dwarves in secret and was told off for it — though Ilúvatar gave them life of their own. He also taught Sauron everything Sauron knew, which he must regret.",
-      "When the Elves awoke, Aulë's impatient handiwork was set to sleep under stone until their coming — hence the Dwarves' belief that they sleep in stone until the last days, and will help Aulë rebuild the world after."
-    ],
-    "irmo": ["s",
-      "The younger of the Fëanturi, masters of spirits — his true name is Irmo, though he is called Lórien for his gardens, the fairest of all places in the world, filled with many spirits. He is the master of visions and dreams; from his fountains, with Estë his spouse, all who dwell in Valinor draw refreshment, and the Valar themselves come to Lórien to find repose and easing of the burden of Arda.",
-      "His brother is Námo (Mandos), the elder Fëanturi. Irmo's gardens are the fairest in the world, filled with many spirits; there Olórin wisest of the Maiar dwelt, and Melian tended the trees that flower in Irmo's gardens ere she came to Middle-earth. Estë the gentle, healer of hurts and weariness, is his spouse; grey is her raiment, and she sleeps upon an island in the tree-shadowed lake of Lórellin. The fountains of Irmo and Estë refresh all in Valinor. When the Sun and Moon were set in motion, the prayers of Lórien and Estë moved Varda to allow shadow and half-light, for sleep and rest had been banished from the Earth. No tale tells of Irmo after the First Age; his gardens remain in Valinor, fairest of all places."
-    ],
-    "este": ["s",
-      "Estë the Gentle, healer of hurts and weariness, spouse of Irmo (Lórien). Grey is her raiment; rest is her gift. She walks not by day, but sleeps upon an island in the tree-shadowed lake of Lórellin. From the fountains of Irmo and Estë all who dwell in Valinor draw refreshment, and the Valar themselves come to Lórien to find repose and easing of the burden of Arda.",
-      "When the Sun and Moon were set in motion, the prayers of Lórien and Estë moved Varda to allow shadow and half-light, for sleep and rest had been banished from the Earth. Her fountains are grey, and grief and weariness dissolve in them. She is the healer the Valar seek when the weight of the world grows too heavy; her island in Lórellin's lake is the quietest place in all Aman. No tale tells of her coming to Middle-earth; she remains in Valinor, the gentle healer whose fountains wash away the weariness of ages."
-    ],
-    "mandos": ["s",
-      "The doomsman of the gods — the judge who speaks fate and cannot take it back. If a prophecy in this world sounds unbending, it almost certainly came from him.",
-      "The Doom of the North — his sentence on the rebelling Noldor — shaped the entire First Age. He also foretold that the oath of Fëanor's sons would destroy them, that Morgoth would return, and that Turambar would deliver the final stroke; all of which came or comes true."
-    ],
-    "witch-king-of-angmar": ["l",
-      "The chief of the nine Nazgûl — the Black Captain with the terrible voice, first of all the slaves of the Ring. The elf Glorfindel foretold at Fornost: 'Far off yet is his doom, and not by the hand of man will he fall.'",
-      "He was a sorcerer-king — likely a Númenórean lord — who took one of the Nine from Sauron's hand and faded into wraithhood. As the Witch-king he destroyed the northern realm of Arnor kingdom by kingdom over six centuries. At Fornost in TA 1974, Eärnur's cavalry of Gondor scattered Angmar's host; Glorfindel came up out of Rivendell at the same time, and the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse. Glorfindel forbade pursuit and foretold: 'Far off yet is his doom, and not by the hand of man will he fall.' He stabbed Frodo on Weathertop, breached Minas Tirith's gate with Grond — and on the Pelennor, 15 March 3019, Merry's barrow-blade of Westernesse pierced the sinew behind his mighty knee; Éowyn drove her sword between crown and mantle. The sword broke into shards; the crown rolled away with a clang; and the mantle and hauberk lay empty. His cloak collapsed empty; a thin cry went up into the sky and passed away."
-    ],
-    "mouth-of-sauron": ["l",
-      "Sauron's lieutenant at Barad-dûr, the “Mouth of Sauron,” who comes out of the Black Gate to parley with Gandalf, Aragorn, and the other Captains of the West. He demands the Ring-bearer's surrender and Sauron's terms; Gandalf refuses them " +”
-      "(The Return of the King, Book VI, ch. 4, “The Black Gate Opens.”",
-      "The Return of the King, Book VI, chapter 4, “The Black Gate Opens,” says that this man's own name is remembered in no tale because he had forgotten it. When Gandalf asks who he is, he answers: “I am the Mouth of Sauron. But I am not of his race. I am only a man,” yet declares that he has served Sauron since before Sauron was Lord of Mordor. The narrative calls him a renegade of the Black Númenóreans, who entered the Dark Tower's service, learned great sorcery and “much of the mind of Sauron,” and grew more cruel than any orc. Riding a black horse from the Black Gate, he presents the tokens taken from Frodo Baggins and Samwise Gamgee—Sam's sword, Frodo's grey cloak and mithril coat—and demands that the West withdraw beyond the Anduin, leave the lands east of it for ever to Sauron, and accept a tributary, weaponless realm with Isengard rebuilt for a lieutenant other than Saruman. Gandalf rejects the terms and tells the Mouth that death is near. The gate opens behind the envoy, the host of Mordor issues forth, and the books never tell the lieutenant's subsequent fate."
-    ],
-    "durins-bane": ["l",
-      "The Balrog of Moria — the thing under the mountain that the Dwarves dug too deep to find. It waited in the dark for thousands of years, and then Gandalf stood on the Bridge of Khazad-dûm and said the famous words.",
-      "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out his people — and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"
-    ],
-    "gwaihir": ["l",
-      "The Windlord — greatest eagle of the Third Age. He rescues Gandalf from Orthanc, carries him from the mountain, and at the very end plucks two exhausted hobbits off the slopes of Mount Doom.",
-      "He bore Gandalf out of friendship and an old debt of healing \u2014 the wizard once mended him of a wound \u2014 and paid it past all expectation: the rescue from Orthanc, the ride from Zirakzigil's peak, and at the world's end the last flight into Mordor's ruin. For when the mountain burned and the field ran with lava, two small figures stood on it, waving \u2014 and the eagles came. So the tale of the Ring ends, lifted on wings."
-    ],
-    "landroval": ["l",
-      "Gwaihir's brother, broad-winged, who flies at the Black Gate when the eagles come at last.",
-      "He was one of the three great eagles of the last war, and at the Morannon he and his folk fell on the Nazg\u00fbl's winged beasts from above, holding the sky until the world broke. He returned north with his kindred after, to the high eyries of the Misty Mountains."
-    ],
-    // glorfindel: corpus fixes — First Age Glorfindel (Golden Flower of Gondolin) fell with the Balrog at Cirith Thoronath (both fell to ruin in the abyss, Silm); buried in a mound of stones with green turf and yellow flowers, not celandine. Third Age Glorfindel of Rivendell: drove Riders at Bridge of Mitheithel and Ford of Bruinen (TA 3018); at Fornost 1974 forbade pursuit of Witch-king ("Do not pursue him! ... not by the hand of man will he fall"); books do not record he sailed West. Second Age re-embodiment and "chief captain" are Unfinished Tales, not published books — omitted.
-    "glorfindel": ["l,s",
-      "The Elf-lord of Rivendell who drove the Riders off the Bridge of Mitheithel and at the Ford of Bruinen in TA 3018, and led a force from Rivendell at Fornost in 1974 where the Witch-king turned to flight. His namesake in the First Age, chief of the House of the Golden Flower of Gondolin, fell with a Balrog at Cirith Thoronath; Thorondor bore up his body and they buried him in a mound of stones, where a green turf grew and yellow flowers bloomed.",
-      "At Fornost in TA 1974 the Witch-king turned to flight before him; he forbade pursuit, saying: 'Do not pursue him! He will not return to this land. Far off yet is his doom, and not by the hand of man will he fall.' In TA 3018 he left Rivendell, drove the Riders off the Bridge of Mitheithel, found Frodo at dusk, and drove them back at the Ford of Bruinen. He rode with Elrond's household to Minas Tirith on the eve of Midsummer, and the books say no more of his end."
-    ],
-    // barliman-butterbur: corpus fixes — tag l (FotR/ROTK). DESC: "the reason the hobbits met Aragorn" → the letter named Strider as Aragorn and told Frodo to trust him. DEEP: "nearly lost the Ring" tightened to letter's delay cost them Rivendell safety; "hosted the King himself" removed (Gandalf told him a king is coming, Sam revealed Strider is the King). Added: Gandalf's PS about his memory (lumber-room), and Bill the pony returned to Sam.
-    "barliman-butterbur": ["l",
-      "The flustered innkeeper of the Prancing Pony at Bree — forgetful, loyal, and the innkeeper whose three-months-late letter from Gandalf named Strider as Aragorn and told Frodo to trust him. 'One thing drives out another.'",
-      "Gandalf's letter sat in his pocket for three months before he remembered it; Frodo said, 'If I had got this at once, we might all have been safe in Rivendell by now.' After the War Gandalf told him, 'There is a king again, Barliman,' and Sam let slip, 'He's Strider. The chief of the Rangers.' Butterbur was astonished: 'Strider! Him with a crown and all!' He kept Bill the pony safe through the trouble and gave him back to Sam, and had paid for the pony himself with another eighteen pence for Merry's lost animals."
-    ],
-    // bill-ferny: corpus fixes — tag l. DESC: quote corrected to exact "at least three times the pony's value in those parts"; added Butterbur paid and gave Merry 18p. DEEP: chronological fix — sided with strangers at Bree fight (early New Year, before Scouring); during Scouring was Shiriff at Brandywine gate, Merry made him fling key and he fled, 'never heard of again'. Added Sam's apple (FoTR: hit Bill Ferny; ROTK: 'Do you think you killed him with that apple, Sam?').
-    "bill-ferny": ["l",
-      "A Bree ruffian who sold the hobbits a bony, underfed pony for twelve silver pennies — 'at least three times the pony's value in those parts.' Mr. Butterbur paid for it himself and gave Merry another eighteen pence as compensation for the lost animals.",
-      "At Bree he sided with the ruffians at the fight early in the New Year, before the Scouring of the Shire. During the Scouring he kept the Brandywine gate for the Chief; Merry demanded the key, he flung it at Merry's head and darted into the night, and was never heard of again. Sam's parting apple in Bree struck him — Pippin later joked, 'Do you think you killed him with that apple, Sam?'"
-    ],
-    // nessa: small gain — add book-attested detail: one of the seven Valar-Queens (corpus lists her among the Queens). DEEP already matches corpus. Tighten "dancer of the gods" → "dancer whose deer follow her train" and add Queen detail to safe summary.
-    "nessa": ["s",
-      "One of the seven Queens of the Valar — sister of Oromë, spouse of Tulkas, the dancer whose deer follow her train and who outruns them swift as an arrow with the wind in her hair. She delights in dancing on the ever-green lawns of Valimar.",
-      "At the feast of the Spring of Arda on Almaren, Tulkas espoused Nessa and she danced before the Valar upon the green grass. She dances still in Valimar on lawns of never-fading green."
-    ],
-
-    // ── Batch 50: corpus-verified guide content corrections ──
-    // forlong: DESC "arrives with axes and dies there respected" — corpus: Forlong rode with two hundred men bearing great battle-axes, he himself bore a long heavy spear; fell at Pelennor Fields hewed by axes, not in city. DEEP "Old and broad as a barn door" — corpus: "a man of wide shoulders and huge girth, but old and grey-bearded" (no "barn door"). "men laughing behind him" — corpus: crowd cheered "True heart, true friend!" then muttered "So few! Two hundreds." "lament for the fallen asks after him by name; the Mounds of Mundburg bear it in stone" — corpus: song by "a maker in Rohan" (not stone), Forlong's body "under grass in Gondor by the Great River" (not Mounds). Tag l (RotK + Appendices index).
-    "forlong": ["l",
-      "The Lord of Lossarnach, called old Forlong the Fat, who rode to Minas Tirith with two hundred men bearing great battle-axes, himself bearing a long heavy spear.",
-      "A man of wide shoulders and huge girth, old and grey-bearded, he rode in at the city's need with his men, who were cheered as 'True heart, true friend!' until the onlookers muttered at their small number: 'So few! Two hundreds.' He fell at the Pelennor Fields, hewed by axes as he fought alone and unhorsed. A maker in Rohan afterward sang the Song of the Mounds of Mundburg, naming Forlong among those who did not return: 'nor Forlong the old to the flowering vales... returned in triumph.' His body lay under grass in Gondor by the Great River."
-    ],
-
-    // herumor: DESC "took thrones among the Haradrim when Númenor fell" — corpus: Herumor and Fuinur rose to power among the Haradrim in the Second Age during Sauron's sojourn, BEFORE the drowning (SA 3310). DEEP "After the drowning, the King's Men who survived scattered..." — chronology reversed. "no tale tells his end, only that the pride of the Black Númenóreans endured in Umbar and the south until Aragorn's day" — corpus (RotK): Black Númenóreans "established their dwellings in Middle-earth during the years of Sauron's domination" and worshipped him. Tag s only.
-    "herumor": ["s",
-      "A renegade Númenórean who, with his fellow Fuinur, rose to power among the Haradrim in the Second Age during Sauron's sojourn in Middle-earth.",
-      "In the days of Sauron's sojourn, the hearts of many Númenóreans were turned to darkness; those who sailed east were bent to his will and served him gladly. Herumor and Fuinur rose to lordship among the Haradrim, and when Sauron saw his time he came against the new realm of Gondor and took Minas Ithil. No tale tells their end; the Black Númenóreans established their dwellings in Middle-earth during the years of Sauron's domination and worshipped him, being enamoured of evil knowledge."
-    ],
-
-    // marach: DEEP "his son Malach (called Aradan) dwelt in Hithlum for fourteen years and learned the Elven-tongue" — corpus: no "fourteen years" attested; Elven-tongue spoken in Hador's house ("In his house only the Elven-tongue was spoken"), not Malach's. "He came last of the three kindreds" — corpus: Haladin came first, then Marach led his people over the mountains the next year. Third House of the Edain confirmed in appendices ("Tuor was the son of Huor of the House of Hador, the Third House of the Edain"). Tag s.
-    "marach": ["s",
-      "The patriarch who led the Third House of the Edain over the mountains into Beleriand — ancestor of Hador and all his line.",
-      "A tall and warlike folk, marching in ordered companies, they came over the mountains the year after the Haladin arrived. Marach settled in the country south and east of the dwellings of Baran son of Bëor, and remained in Estolad until his death. His son Malach (called Aradan) was the father of Magor, who led many of their people down Sirion into Beleriand, dwelling a while in the vales of the southern slopes of Ered Wethrin. The line runs through Hador to Húrin, Túrin, Tuor, Eärendil, and every king after."
-    ],
-
-    // uldor-the-accursed: DESC "the actual betrayer" — corpus: Ulfang's plots were revealed; Uldor was "the leader in treason". DEEP "no Easterling of that line was ever again trusted beyond arrowshot" — fabricated. Corpus: "a great part of the sons of Men, whether of the people of Uldor or others new-come out of the east, marched with the Enemy; and the Elves do not forget it." Tag s.
-    "uldor-the-accursed": ["s",
-      "Ulfang's son, the leader in treason at the Nirnaeth, called Uldor the Accursed.",
-      "He deceived Maedhros with false warnings of assault from Angband, delaying the eastern host's setting-forth. At the Nirnaeth the sons of Ulfang went over to Morgoth and drove in upon the rear of the sons of Fëanor; Uldor was among them. Maglor slew Uldor, the leader in treason, and the sons of Bór slew Ulfast and Ulwarth ere they themselves were slain. A great part of the sons of Men, whether of the people of Uldor or others new-come out of the east, marched with the Enemy, and the Elves do not forget it."
-    ],
 
   },
 
