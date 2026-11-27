@@ -668,6 +668,26 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
     chronicle: "mandos",
   },
+  "mandos|nienna": {
+    note: "Nienna, Lady of Pity, exceeds Mandos the Doomsman in the Valar hierarchy — the Queens of the Valar stand above the Doomsman. The chronicle scores Nienna the stronger.",
+    src: "s",
+    chronicle: "nienna",
+  },
+  "mandos|vana": {
+    note: "Vána, the Ever-young, exceeds Mandos the Doomsman in the Valar hierarchy — the Queens of the Valar stand above the Doomsman. The chronicle scores Vána the stronger.",
+    src: "s",
+    chronicle: "vana",
+  },
+  "mandos|nessa": {
+    note: "Nessa, the Dancer, exceeds Mandos the Doomsman in the Valar hierarchy — the Queens of the Valar stand above the Doomsman. The chronicle scores Nessa the stronger.",
+    src: "s",
+    chronicle: "nessa",
+  },
+  "mandos|yavanna": {
+    note: "Yavanna, Giver of Fruits, exceeds Mandos the Doomsman in the Valar hierarchy — the Queens of the Valar stand above the Doomsman. The chronicle scores Yavanna the stronger.",
+    src: "s",
+    chronicle: "yavanna",
+  },
 
 
   // 📖 Book-attested comparisons (power hierarchy, no sword between them) 📖
