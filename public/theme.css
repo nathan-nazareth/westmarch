@@ -215,6 +215,17 @@ textarea:disabled {
   }
 }
 
+/* ── A deep-linked passage says where you landed ──
+   The guide's pages are linked by fragment (a heading, a glossary word),
+   and the reader deserves to see the arrival rather than hunt for it.
+   The ring is drawn in the page's own ink, so it belongs to whichever
+   room the reader is in. */
+:target {
+  outline: var(--focus-width) solid color-mix(in srgb, currentColor 30%, transparent);
+  outline-offset: var(--space-1);
+  border-radius: var(--radius-sm);
+}
+
 /* ── Long words (Eärendil, Nienor) must not burst their column ── */
 p, li, td, th, h1, h2, h3, h4, dd, dt, blockquote, figcaption, summary, a {
   overflow-wrap: break-word;
