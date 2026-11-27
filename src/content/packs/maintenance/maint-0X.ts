@@ -555,20 +555,6 @@ export const pack: Pack = {
   females: [],
   relations: [],
   groups: [],
-  canonDuels: {
-    // ── Batch 32 (this sweep): canon duel source corrections verified against corpus ──
-    // durins-bane|durin-the-deathless: Durin's Bane is a LotR name; the note is from LotR appendices — src s → l
-    "durins-bane|durin-the-deathless": {
-      "note": "A Balrog of Morgoth flew from Thangorodrim and lay hidden at the foundations of Moria since the Host of the West came; Durin the Deathless was sl� by it, and the year after Náin I, his son. The Balrog of Moria — Durin's Bane — is the one the chronicle calls Durin's Bane.",
-      "src": "l",
-      "chronicle": "durins-bane"
-    },
-    // durins-bane|gothmog: Durin's Bane is a LotR name; Gothmog is Silmarillion — the pairing note is from LotR — src s → l
-    "durins-bane|gothmog": {
-      "note": "Gothmog was the Lord of Balrogs, high-captain of Angband; Durin's Bane was one of the Balrogs that served under him. The chronicle scores Gothmog the stronger.",
-      "src": "l",
-      "chronicle": "gothmog"
-    },
-  },
+    canonDuels: {},
   loreChecks: [],
 };
