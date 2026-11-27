@@ -495,6 +495,24 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "In the War of the Ring Théodred fell in battle with Saruman at the Crossings of Isen (The Lord of the Rings, Appendix A, 'The House of Eorl').",
     src: "l", kind: "winner",
   },
+  // 👑 The Kin-strife 👑
+  "castamir|eldacar": {
+    winner: "eldacar",
+    how: "Eldacar returned from exile in Rhovanion with a great host and met Castamir at the Crossings of Erui; much blood was shed, and Eldacar himself slew Castamir in combat, avenging his son Ornendil (The Lord of the Rings, Appendix A).",
+    src: "l", kind: "winner",
+  },
+  // 🐉 Fram and Scatha 🐉
+  "fram|scatha": {
+    winner: "fram",
+    how: "Fram son of Frumgar slew Scatha the long-worm of the Grey Mountains and won his hoard (The Lord of the Rings, Appendix A). The chronicle scores the dragon's bulk against the man's cunning as evenly matched; the book gives the victory to Fram.",
+    src: "l", kind: "override",
+  },
+  // 🏰 Fréaláf and Wulf 🏰
+  "frealaf|wulf": {
+    winner: "frealaf",
+    how: "Fréaláf son of Hild, Helm's nephew, came with a small company of desperate men and surprised Wulf in Meduseld, slaying him and regaining Edoras (The Lord of the Rings, Appendix A).",
+    src: "l", kind: "winner",
+  },
 };
 
 /**
