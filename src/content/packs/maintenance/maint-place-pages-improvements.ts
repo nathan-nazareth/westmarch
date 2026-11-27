@@ -37,5 +37,7 @@ export const pack: Pack = {
   // ─── Search/auto-link aliases ─────────────────────────────────────────────
   placeAliases: {
     narog: ["River Narog", "Narog River"],
+    // Fix eryn-vorn alias: remove self-linking "Eryn Vorn" (from maint-105.ts) which would cause page to link to itself
+    "eryn-vorn": ["The Woods of the Coast"],
   },
 };
