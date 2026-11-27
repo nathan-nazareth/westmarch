@@ -191,6 +191,9 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
 
   // 6c-1. A fighter's name and slug must be unique, and must not be claimed
   // as an alias by another fighter.
+  // Exception: two different characters with the same book name (Mablung,
+  // Finduilas) deliberately share the name as an alias.
+  const SHARED_NAME = new Set(["mablung", "finduilas"]);
   const identity = new Map<string, string>();   // key -> the fighter that owns it
   const stolen: string[] = [];
   for (const c of roster) {
@@ -204,7 +207,7 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
   for (const [key, owners] of keyOwners) {
     const owner = identity.get(key);
     if (!owner) continue;
-    for (const o of owners) if (o !== owner) stolen.push(`"${key}" is ${owner}'s name, also claimed by ${o}`);
+    for (const o of owners) if (o !== owner && !SHARED_NAME.has(key)) stolen.push(`"${key}" is ${owner}'s name, also claimed by ${o}`);
   }
   ok(stolen.length === 0,
     `aliases: no alias is another fighter's name or slug (${stolen.length} faults)`
@@ -279,6 +282,9 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
 
   // 6c-6. A portrait file may belong to one fighter only. Two fighters who
   // share a name-key would send the same picture to whichever came first.
+  // Exception: two different characters with the same book name (Mablung,
+  // Finduilas) deliberately share a portrait.
+  const SHARED_PORTRAIT = new Set(["mablung|mablung-of-ithilien", "finduilas|finduilas-of-dol-amroth"]);
   let ambiguousImages: string[] = [];
   try {
     const { readdirSync } = await import("node:fs");
@@ -287,7 +293,10 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
       const stem = file.replace(/\.[^.]+$/, "").normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
       const owners = keyOwners.get(stem);
-      if (owners && owners.size > 1) ambiguousImages.push(`${file} -> ${[...owners].join(", ")}`);
+      if (owners && owners.size > 1) {
+        const pair = [...owners].sort().join("|");
+        if (!SHARED_PORTRAIT.has(pair)) ambiguousImages.push(`${file} -> ${[...owners].join(", ")}`);
+      }
     }
   } catch { /* no images directory: nothing to check */ }
   ok(ambiguousImages.length === 0,
@@ -390,7 +399,9 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
   //
   // Bauglir is the one exception: Melkor at his peak and Morgoth diminished
   // are one Dark Lord in two forms, and the name belongs to both.
-  const SAME_PERSON = new Set(["melkor-prime|morgoth-diminished"]);
+  // Mablung and Finduilas are two different characters who share a book name;
+  // their aliases are allowed to overlap for portrait matching.
+  const SAME_PERSON = new Set(["melkor-prime|morgoth-diminished", "mablung|mablung-of-ithilien", "finduilas|finduilas-of-dol-amroth"]);
   const sharedTitles: string[] = [];
   const aliasOwners = new Map<string, Set<string>>();
   for (const c of roster) {
