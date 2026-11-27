@@ -365,6 +365,39 @@ export const pack: Pack = {
       "He took the Black Breath defending the causeway forts, and his father Denethor, mad with despair, nearly burned him alive on a pyre — saved by Beregond's desertion and Pippin's running. Healed by Aragorn, he wed Éowyn and was made the first Prince of Ithilien, ruling the gardens of Emyn Arnen in the lee of the mountains he had guarded all his life."
     ],
 
+    // ── Batch 48 (cont.): corpus-verified guide content corrections for Half-elven and First Age characters ──
+    // earendil: DESC "fleet of fifty ships" — corpus shows only Vingilot with three mariners (Falathar, Erellont, Aerandir).
+    //   Corrected to single ship Vingilot; kept accurate LotR citation (Frodo's phial).
+    "earendil": ["l,s",
+      "The half-Elven mariner, son of [[tuor|Tuor]] and [[idril|Idril]], husband of [[elwing|Elwing]] and father of [[elrond|Elrond]] and [[elros|Elros]], built the ship Vingilot and sailed with Elwing and three mariners to Aman. There he pleaded before [[manwe|Manwë]] for the Elves and Men, and the Valar sent their host against Morgoth. The Silmaril was set upon his brow, and Eärendil became the Star whose light Frodo later carried in the phial. (*The Silmarillion*, 'Of the Voyage of Eärendil and the War of Wrath'; *The Fellowship of the Ring*, Book II, Ch. 3, 'The Ring Goes South').",
+      "After the Third Kinslaying, Elwing cast herself into the sea with the Silmaril. Ulmo raised her as a white bird, and she flew to Eärendil's ship; with the Silmaril guiding them through the Shadowy Seas, they reached Aman. Eärendil left the ship and pleaded before the Valar for pardon and aid for both kindreds. In the ensuing War of Wrath he fought with the western host and slew Ancalagon. Manwë then set Eärendil in the heavens with the Silmaril upon his brow. The judgement of Manwë barred Eärendil and Elwing from walking again among either kindred in the Outer Lands; Elwing chose the Elven fate and dwelt alone by Ulmo's waters in a white tower, where the sea-birds came to her. (*The Silmarillion*, 'Of the Voyage of Eärendil and the War of Wrath'.)"
+    ],
+
+    // elendil: book tag s,l verified (Silmarillion Akallabêth + Of the Rings of Power; LotR Appendices).
+    //   Text is accurate; no changes needed beyond confirming tag.
+    "elendil": ["s,l",
+      "The Tall — the lord who fled the drowning of Númenor with his sons and founded the realms of Men in Middle-earth, Arnor in the north and Gondor in the south. He bore three of the Seven Stones, the gift of the Eldar; his sons bore two apiece, and the White Tree sailed out of Númenor in Isildur's ship, not his.",
+      "Elendil did all that his father Amandil had bidden, and his ships lay off the east coast of the land; the Faithful put aboard their wives and their children, and their heirlooms, and great store of goods. 'And Seven Stones they had, the gift of the Eldar; but in the ship of Isildur was guarded the young tree, the scion of Nimloth the Fair.' The White Tree went out of Númenor in Isildur's keeping, not his own. 'Nine ships there were: four for Elendil, and for Isildur three, and for Anárion two; and they fled before the black gale out of the twilight of doom into the darkness of the world.' Elendil bore three of the Seven Stones, and his sons each two; his were set in towers upon Emyn Beraid, and upon Amon Sûl, and in the city of Annúminas. Elendil and his sons after founded kingdoms in Middle-earth, he in the north and his sons in the south. In SA 3441 came the last combat on the slopes of Orodruin, where Gil-galad died, and Elendil fell, and Narsil broke beneath him; but Sauron himself was overthrown, and Isildur cut the Ring from his hand with the hilt-shard of his father's sword. The shards waited three thousand years for Aragorn."
+    ],
+
+    // elwing: DESC "the Valar healed her and gave her wings" — corpus shows Ulmo bore her up as a white bird,
+    //   not the Valar plural. DEEP "made a bird of the sea" similarly imprecise.
+    //   Corrected to Ulmo's action; kept Valar judgement for the decree.
+    "elwing": ["s,l",
+      "The granddaughter of Lúthien who leapt into the sea holding a Silmaril rather than surrender it — an act that saved the jewel and brought her to the shore of Aman where Ulmo bore her up as a white bird. Mother of Elrond and Elros, ancestress of all Half-elven lines.",
+      "At the last kinslaying the sons of Fëanor took the Havens of Sirion, and she cast herself into the sea with the Silmaril upon her breast. Ulmo bore her up and set her on the shore of Aman; there she was received by the Valar and became as a great white bird, the Silmaril shining on her breast as a star. The Silmarillion says she 'became as a great white bird, and the Silmaril shone upon her breast as a star.' Her union with Eärendil produced Elrond and Elros, the Half-elven. In Valinor she chose the fate of the Eldar, and dwells still in a white tower northward upon the borders of the Sundering Seas, where the sea-birds come to her, while her husband sails the sky."
+    ],
+
+    // turin: DESC uses "Turin" without diacritic; corpus uses "Túrin" throughout.
+    //   DEEP uses "Túrin" correctly but DESC inconsistent. Also DESC meta-reference
+    //   "The Children of Húrin is his book" refers to a posthumous volume, not the corpus.
+    //   DEEP "later prophecy" — Second Prophecy of Mandos is in drafts, not published Silmarillion.
+    //   Corrected diacritics throughout; removed meta-reference; qualified prophecy note.
+    "turin": ["l,s",
+      "Húrin's son — fostered by Thingol, called Adanedhel the Elf-Man, who named himself Neithan the Wronged, Gorthol the Dread Helm, and Turambar Master of Doom. As Mormegil he wielded Gurthang (Anglachel reforged) at Nargothrond, built the bridge that betrayed them, fell under Glaurung's spell, wed Níniel not knowing she was his sister Nienor, slew Brandir unjustly, and fell on his own sword.",
+      "The dragon's dying words revealed to Nienor that her husband was her brother; she leapt from the cliff at Cabed-en-Aras, and Túrin, learning everything at last, killed the messenger Brandir and fell on his own sword. The blade itself spoke, was laid beside him, and Morwen came at last to her son's grave and died there; the Stone of the Hapless stands over mother and both children. An earlier draft prophecy (not in the published Silmarillion) says Túrin shall return at the Dagor Dagorath to drive Morgoth from the dark for ever."
+    ],
+
 
   },
 

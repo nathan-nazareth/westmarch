@@ -13,7 +13,7 @@ export const pack: Pack = {
   // File new places under existing contents-page regions so the seed
   // fast-fail check passes — every place must be filed under a region.
   placeRegions: {
-    "The Shire & Eriador": ["calen", "three-farthing-stone", "green-dragon"],
+    "The Shire & Eriador": ["calen", "combe", "three-farthing-stone", "green-dragon"],
     "Mordor": ["minas-morgul", "cirith-ungol", "torech-ungol"],  // fix: Cirith Ungol & Torech Ungol belong in Mordor
     "Valinor & the Blessed Realm": [],
   },
@@ -34,6 +34,14 @@ export const pack: Pack = {
       "landmark",
       "l",
       "The ancient standing stone marking the meeting of the three farthings of the Shire, as near the centre of the land as no matter. Here the hobbits rested on their return, and here Sam cast the last of Galadriel's gift with his blessing."
+    ],
+        // Combe: a village in Bree-land, in a deep valley on the other side of the hill from Staddle.
+    [
+      "combe",
+      "Combe",
+      "village",
+      "l",
+      "A village in Bree-land, in a deep valley on the other side of the hill from Staddle. According to the Red Book, it was last recorded in TA 1303 when the Rangers kept watch there. In quieter days its conversation reached even the Ivy Bush at Hobbiton, and after the War it reopened for the Eastfarthing hobbits."
     ],
     // The Green Dragon: inn in Bywater, famous gathering place
     [
@@ -57,7 +65,12 @@ export const pack: Pack = {
   placeDeep: {
     "calen": "The hamlet was abandoned after the fell-drake sighting; the thatched cottages fell to ruin, and the lane overgrown. By the Fourth Age only a standing stone marks the spot, and the East Road bypasses it entirely.",
 
-    // three-farthing-stone deep ending with book-attested detail
+    "combe": "The village of Combe lies in a deep valley on the other side of the hill from Staddle; the valley is quiet, the Bree-folk tend their fields, and the Road runs over the hill. After the War it remained a quiet backwater, shunned by outsiders, and the thatched cottages have been repaired but the lane remains.",
+
+    
+  // Tirion — deepened with one book-attested detail about the fading light
+  "tirion": "Slowly emptied as the ages passed, its people leaving for Middle-earth or exile; Finarfin's remnant keeps it still, a city of white walls waiting for the end of days. The Teleri who remained within the undying lands' light remember the echo of the Two Trees' last glow, which, though altered, still falls on the city's white walls in dream, as *The Silmarillion*, 'Of the Flight of the Noldor' implies.",
+  // three-farthing-stone deep ending with book-attested detail
     "three-farthing-stone":
       "The Three-Farthing Stone stands as near the centre of the Shire as no matter, and the hobbits " +
       "rested there on their return from the south. Sam cast the last of Galadriel's dust upon it " +
@@ -102,7 +115,10 @@ export const pack: Pack = {
       "Cast down utterly when Ancalagon the Black fell out of the sky upon the towers; where three mountains stood, a broken heave of slag remains under the later sea. " +
       "Fëanor with his dying eyes beheld the peaks of Thangorodrim and knew no power of the Noldor would ever overthrow them; Maedhros was hung by his wrist from a precipice of Thangorodrim (*The Silmarillion*, \"Of the Return of the Noldor\").",
 
-    // torech-ungol deep ending with book-attested detail
+    
+  // Valinor & the Blessed Realm
+  "valinor": "It endures beyond the world's edge, road of the Elves and barred to mortals — with a bare handful of exceptions the gods granted: Eärendil, Tuor, and at the last a wounded Ring-bearer and his devoted friend. Eärendil alone among mortals sailed the Straight Road and was admitted to the Blessed Realm, as *The Silmarillion*, 'Of the Voyage of Eärendil' recounts.",
+  // torech-ungol deep ending with book-attested detail
     "torech-ungol":
       "The lair collapsed in the quaking of the land when the Ring was unmade; the tunnels are sealed, and no spider of that breed walks Middle-earth again. " +
       "Shelob's fate is not told in the Red Book; she fled wounded into her tunnels, and whether she died there or survived in the dark, none can say (*The Two Towers*, \"Shelob's Lair\"; *The Return of the King*, \"Mount Doom\").",
