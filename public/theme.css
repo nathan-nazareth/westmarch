@@ -365,15 +365,15 @@ abbr[title] {
   text-decoration-thickness: .1em;
   text-underline-offset: .15em;
   cursor: help;
-  transition: text-decoration-thickness var(--duration-fast) var(--ease);
+  transition:
+    text-decoration-color var(--duration-fast) var(--ease),
+    text-decoration-thickness var(--duration-fast) var(--ease);
 }
 
-abbr[title]:hover {
-  text-decoration-thickness: .14em;
-}
+abbr[title]:hover,
 abbr[title]:focus-visible {
   text-decoration-color: currentColor;
-   text-decoration-thickness: .14em;
+  text-decoration-thickness: .14em;
 }
 
 /* Let link underlines thicken with the same quick, calm motion as their ink. */
