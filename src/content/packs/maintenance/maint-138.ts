@@ -1,13 +1,14 @@
-// Maintenance pack: corpus-verified book-tag corrections for Húrin and Túrin
+// Maintenance pack: corpus-verified book-tag corrections for Húrin, Túrin, and Isengard
 // Fix incorrect "l" tag on two First Age characters who appear only in The Silmarillion.
+// Fix Isengard place tag: appears in LotR and Silmarillion, NOT in Hobbit — tag h,l → l,s.
 // Rule: copy current text in full; only change what needs fixing.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-138",
-  title: "Book-tag corrections: Húrin, Túrin (remove spurious LotR tag)",
-  scope: "Húrin and Túrin appear only in The Silmarillion. The 'l' tag is a carry-over error; corpus sweep finds zero mentions in LotR or Appendices. Change books tag from 'l,s' to 's'.",
+  title: "Book-tag corrections: Húrin, Túrin, Isengard",
+  scope: "Húrin and Túrin appear only in The Silmarillion. The 'l' tag is a carry-over error; corpus sweep finds zero mentions in LotR or Appendices. Change books tag from 'l,s' to 's'. Isengard appears in LotR and Silmarillion (Of the Rings of Power), not Hobbit — tag h,l → l,s.",
 
   characters: {
     // Húrin: appears ONLY in Silmarillion (Nirnaeth, Angband captivity, Nauglamír, death at sea).
@@ -24,4 +25,10 @@ export const pack: Pack = {
       "The dragon's dying words revealed to Nienor that her husband was her brother; she leapt from the cliff at Cabed-en-Aras, and Túrin, learning everything at last, killed the messenger Brandir and fell on his own sword. The blade itself spoke, was laid beside him, and Morwen came at last to her son's grave and died there; the Stone of the Hapless stands over mother and both children. The later prophecy says he shall return at the world's last battle to drive Morgoth from the dark for ever."
     ],
   },
+
+  places: [
+    // isengard: appears in LotR AND Silmarillion (Of the Rings of Power); NOT in Hobbit — tag h,l → l,s
+    ["isengard", "Isengard", "fortress", "l,s",
+      "The ring of walls at the south end of the Misty Mountains, where the wizard Saruman sits in the tower of Orthanc, breeding orcs and tearing down forests — until the Ents pull it all apart."],
+  ],
 };
