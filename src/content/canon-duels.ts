@@ -40,6 +40,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "mountain-troll-of-gorgoroth",
   },
+  "eowyn|mouth-of-sauron": {
+    note: "The books do not settle this: the Black Captain Éowyn slew at the Pelennor was the Lord of the Nazgûl, the Witch-king; the Mouth of Sauron was a living man, the Lieutenant of the Tower of Barad-dûr, who parleyed with Gandalf at the Black Gate (The Return of the King, Ch. 6, 8). The chronicle scores the Mouth the stronger.",
+    src: "l",
+    chronicle: "mouth-of-sauron",
+  },
   "gandalf|witch-king-of-angmar": {
     note: "They faced each other across the broken gate of Minas Tirith as the cock crowed and the horns of Rohan came - the duel the book never finishes.",
     src: "l",
@@ -264,6 +269,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "He drew his sword and advanced on her holding up the Phial, and she fled before its brightness. She came back and stung him in the neck, and no sword-work could have saved him.",
     src: "l",
   },
+  "frodo-baggins|witch-king-of-angmar": {
+    note: "At Weathertop the pale king bore down on Frodo with a Morgul-knife and pierced his left shoulder; Frodo's own sword-stroke was the only hurt that it did to his enemy (The Fellowship of the Ring, Ch. 11). The chronicle scores the Witch-king the stronger.",
+    src: "l",
+    chronicle: "witch-king-of-angmar",
+  },
   "morgoth-diminished|ungoliant-hungry": {
     note: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; his cry reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder; she fled south and he kept the Silmarils. The chronicle scores Ungoliant the stronger in the duel (the amped Spider above the diminished Dark Lord), and the book gives Morgoth the Silmarils in the end.",
     src: "s",
@@ -298,6 +308,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Merry drew the sword of the Barrow-downs that Théoden gave him and stabbed the Black Captain from behind, shearing through the black mantle and passing up beneath the hauberk to pierce the sinew behind his mighty knee; Éowyn gave the last stroke. The chronicle scores the Witch-king the stronger in the stand-up fight — Merry's dagger was the wound that let the shieldmaiden finish him.",
     src: "l",
     chronicle: "witch-king-of-angmar",
+  },
+  "meriadoc-brandybuck|ugluk": {
+    note: "The books do not settle this: Uglúk captured Merry and healed his head wound; Merry never fought Uglúk (the stabbing of Uglúk by Merry is a film invention). Uglúk was slain by Éomer at the Fords of Isen (The Two Towers, Ch. 4). The chronicle scores Uglúk the stronger.",
+    src: "l",
+    chronicle: "ugluk",
   },
   // 🏹 The hour of the bracket — 17 November 2026 🏹
   "gil-galad|elrond": {
