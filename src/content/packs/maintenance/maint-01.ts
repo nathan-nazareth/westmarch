@@ -77,6 +77,15 @@ export const pack: Pack = {
     "nori": ["h,l",
       "A Dwarf of the company with a scattered past and a flute. Of the House of Durin, a more remote kinsman of Thorin.",
       "A Dwarf of the company with a scattered past and a flute. The books never quite explain what he did ..."],
+    // Beorn: books tag h,l (The Hobbit, LOTR Appendices)
+    "beorn": ["h,l",
+      "The Skin-changer whom Gandalf calls to aid Thorin and Company in The Hobbit: a huge woodsman who can assume the form of a great bear. Beorn keeps bees and cattle at his hall between the Misty Mountains and Mirkwood, and is a bitter enemy of the goblins who have scattered his kindred. He is the chief of the Beorings, a people who dwell in the woods between the Mountains and Mirkwood.",
+      "Gandalf's account of Beorn's kindred says that the skin-changers were once numerous but dwindled and were driven from their homes by goblins. When goblins overrun the Company's camp, Gandalf sounds his horn and Beorn arrives in bear-form, killing many and routing the rest. At the Battle of the Five Armies he returns as a great bear, breaks the goblin ranks, and slays Bolg. His son Grimbeorn, 'old and strong,' later keeps the High Pass and the Carrock after him. In the War of the Ring the Beornings held the passes of the Misty Mountains against the Enemy's agents — their tolls are high, giving bread, and showing no mercy to goblin-merchants. (*The Hobbit/, 'A Short Rest/, 'The Hall of Beorn/, 'The Battle of the Five Armies/, and 'The End of the Battle of the Five Armies/; *The Return of the King/, Appendix A/, 'The House of Eorl./)"],
+    // Frodo Baggins: books tag l,s (LOTR, Silmarillion)
+    "frodo-baggins": ["l,s",
+      "The Ring-bearer — a gentle hobbit who volunteers to carry the One Ring to Mount Doom because someone must. He loses a finger and bears many wounds, and gets no throne at the end: just the sea, and the West.",
+      "He bore the Morgul-wound and Shelob's sting and the Ring's slow weight to the very Crack of Doom — and at the last, his strength gone, he claimed the Ring rather than destroy it; it was Gollum's teeth that finished the quest. Named an Elf-friend and a lord of the Shire, he was never whole again: 'I tried to save the Shire, and it has been saved, but not for me.' Two years on, he sailed over Sea with Gandalf and Bilbo — the only mortal Ring-bearer to see Aman — and his ending there is not told.",
+    ],
   },
 
   // Places: full PlaceRow [slug, name, type, books, description].
