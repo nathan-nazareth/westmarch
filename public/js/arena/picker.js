@@ -381,6 +381,8 @@ export function wireSearchBoxes() {
           }
         }
       } else if (e.key === "Escape") {
+        e.preventDefault();
+        clearTimeout(searchTimer);
         const selected = state[side] ?? selectedBeforeSearch;
         closeDrop(side);
         // Cancel the search: restore the chosen fighter, or leave an empty slot blank.
