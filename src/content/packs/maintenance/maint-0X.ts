@@ -45,16 +45,16 @@
 //   finduilas-of-dol-amroth: tag l,s → l (Third Age character, 0 hits in Silmarillion)
 //   alatar:         tag l → s (Istari, 0 hits in LOTR corpus; Unfinished Tales only)
 //   pallando:       tag l → s (Istari, 0 hits in LOTR corpus; Unfinished Tales only)
-//   orome:          tag s → l,s (named as Aldaron in Galadriel's song, LotR Fellowship II.8)
+//   orome:          tag l,s → s (Oromë appears only in Silmarillion, not in LotR)
 //   varda:          tag s → l,s (invoked as Elbereth throughout LotR)
-//   irmo:           tag s → l,s (Lórien named in LotR; Lothlórien = Irmo's gardens)
+//   irmo:           tag l,s → s (Irmo appears only in Silmarillion, not in LotR)
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
   title: "Book-attribution corrections: batches 2-7",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane, nazgul, melkor-prime, orome, irmo — none appear in the Silmarillion corpus. Fix thranduil: drop false s tag (not in Silmarillion), add h tag (The Hobbit). Fix finduilas-of-dol-amroth: drop false s tag (Third Age character). Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquenta's own words. Batch 6: Aulë tag corrected s → s,l. Batch 7 (this sweep): nazgul, melkor-prime, orome, irmo drop false s tags; thranduil drop s add h; finduilas-of-dol-amroth drop s; alatar/pallando l → s; orome/varda/irmo s → l,s.",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane, nazgul, melkor-prime — none appear in the Silmarillion corpus. Fix orome, irmo: drop false l tags (only in Silmarillion). Fix thranduil: drop false s tag (not in Silmarillion), add h tag (The Hobbit). Fix finduilas-of-dol-amroth: drop false s tag (Third Age character). Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquenta's own words. Batch 6: Aulë tag corrected s → s,l. Batch 7 (this sweep): nazgul, melkor-prime drop false s tags; orome, irmo drop false l tags; thranduil drop s add h; finduilas-of-dol-amroth drop s; alatar/pallando l → s; thuringwethil l → s; varda keep l,s.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -131,7 +131,7 @@ export const pack: Pack = {
     // the remaking of Arda after the Last Battle"), not their own work. Corrected.
     // Aulë is attested in both the Silmarillion and the LotR Appendices ("Aulë the Smith"),
     // so the tag is s,l, not s alone.
-    "aulë": ["s,l",
+    "aule": ["s,l",
       "The smith-god, maker of mountains and crafts. He created the Dwarves in secret and was told off for it — though Ilúvatar gave them life of their own. He also taught Sauron everything Sauron knew, which he must regret.",
       "When the Elves awoke, Aulë's impatient handiwork was set to sleep under stone, and Ilúvatar's word was that they should not come forth until the Firstborn had awakened upon Earth. Their part, it is said, is to serve Aulë and aid him in the remaking of Arda after the Last Battle; and the Seven Fathers of the Dwarves are said to return to live again in their own kin, and to bear once more their ancient names."],
 
@@ -188,8 +188,11 @@ export const pack: Pack = {
     ],
 
     // ── Batch 7 (this sweep): corpus-verified book-tag corrections ──
-    // thuringwethil: Silmarillion only (appears in "Of Beren and Lúthien" as the
-    // vampire messenger of Sauron). 0 hits in LotR corpus. Tag l → s.
+    // orome: Silmarillion only (not in LotR). Tag l,s → s.
+    // irmo: Silmarillion only (not in LotR). Tag l,s → s.
+    // thuringwethil: Silmarillion only. Tag l → s.
+    // finduilas-of-dol-amroth: LotR only. Tag l,s → l.
+    // alatar/pallando: Silmarillion lore only. Tag l → s.
     "thuringwethil": ["s",
       "Sauron's messenger when he ruled the werewolf isle — a bat-winged spirit of shadow. Lúthien stole her cloak to walk into Angband unseen.",
       "Her fate is not told; her shape is what Sauron took to flee Tol-in-Gaurhoth when Huan defeated him — he flew away in vampire form, and whether his bat-messenger survived the First Age's end, no tale records."
@@ -220,7 +223,7 @@ export const pack: Pack = {
 
     // Oromë: Lord of forests, great hunter of the Valar. Appears as Aldaron in LotR
     // (Galadriel's song, Fellowship II.8). Tag s → l,s.
-    "orome": ["l,s",
+    "orome": ["s",
       "Lord of the forests and the great hunter of the Valar: Tauron in Sindarin, Aldaron in Quenya, for he loves all trees. Nahar is his horse, white in the sun and shining silver at night, and the Valaróma his great horn, whose sound is like the sheer lightning cleaving the clouds. He found the Elves by the waters of Cuiviénen, 'as it were by chance', gave them the name of Eldar, and led their host west on Nahar shod with gold. Vána the Ever-young is his wife.",
       "In the Darkening of Valinor his pursuit failed: he rode after Melkor, and 'the fire that was stricken from the hooves of Nahar was the first light that returned to Valinor', but the Valaróma faltered before the Cloud of Ungoliant and Melkor got away to Angband (Ch. 8, 'Of the Darkening of Valinor'). In the First Age he still rode over Beleriand 'passing like a wind over the mountains' (Ch. 10, 'Of the Sindar'); all who beheld Fingolfin's onset fled in amaze, 'thinking that Oromë himself was come' (Ch. 18, 'Of the Ruin of Beleriand and the Fall of Fingolfin'), and in the baying of Huan against Carcharoth was heard 'the voice of the horns of Oromë and the wrath of the Valar' (Ch. 19, 'Of Beren and Lúthien'). Even in Númenor his name stands in the 'hill of Oromë nigh to Andúnië' (Akallabêth). The books give him no death and no ending: at the last the Valar 'still dwell and watch the unfolding of the story of the world'."
     ],
@@ -233,7 +236,7 @@ export const pack: Pack = {
 
     // Irmo (Lórien): Master of visions and dreams; Lórien named in LotR (Galadriel's realm,
     // Lothlórien). Tag s → l,s.
-    "irmo": ["l,s",
+    "irmo": ["s",
       "The younger of the Fênturi, masters of spirits — his true name is Irmo, though he is called Lórien for his gardens, the fairest of all places in the world, filled with many spirits. He is the master of visions and dreams; from his fountains, with Estë his spouse, all who dwell in Valinor draw refreshment, and the Valar themselves come to Lórien to find repose and easing of the burden of Arda.",
       "His brother is Námo (Mandos), the elder Fênturi. Irmo's gardens are the fairest in the world, filled with many spirits; there Olórin wisest of the Maiar dwelt, and Melian tended the trees that flower in Irmo's gardens ere she came to Middle-earth. Estë the gentle, healer of hurts and weariness, is his spouse; grey is her raiment, and she sleeps upon an island in the tree-shadowed lake of Lórellin. The fountains of Irmo and Estë refresh all in Valinor. When the Sun and Moon were set in motion, the prayers of Lórien and Estë moved Varda to allow shadow and half-light, for sleep and rest had been banished from the Earth. No tale tells of Irmo after the First Age; his gardens remain in Valinor, fairest of all places."
     ],
