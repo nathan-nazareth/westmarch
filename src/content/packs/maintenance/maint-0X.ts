@@ -38,13 +38,23 @@
 //
 // Batch 6 (this sweep): Aulë was tagged s alone but "Aulë the Smith" is attested in the
 // LotR Appendices as well as the Silmarillion — tag corrected s → s,l.
+//
+// Batch 7 (this sweep): corpus-verified book-tag corrections
+//   melkor-prime:   tag s → l,s (Melkor appears as Morgoth in LOTR appendices + Council of Elrond)
+//   thuringwethil:  tag l → s (Silmarillion only, 0 hits in LOTR corpus)
+//   finduilas-of-dol-amroth: tag l,s → l (Third Age character, 0 hits in Silmarillion)
+//   alatar:         tag l → s (Istari, 0 hits in LOTR corpus; Unfinished Tales only)
+//   pallando:       tag l → s (Istari, 0 hits in LOTR corpus; Unfinished Tales only)
+//   orome:          tag s → l,s (named as Aldaron in Galadriel's song, LotR Fellowship II.8)
+//   varda:          tag s → l,s (invoked as Elbereth throughout LotR)
+//   irmo:           tag s → l,s (Lórien named in LotR; Lothlórien = Irmo's gardens)
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 2-5",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquenta's own words.",
+  title: "Book-attribution corrections: batches 2-7",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane, nazgul, melkor-prime, orome, irmo — none appear in the Silmarillion corpus. Fix thranduil: drop false s tag (not in Silmarillion), add h tag (The Hobbit). Fix finduilas-of-dol-amroth: drop false s tag (Third Age character). Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquenta's own words. Batch 6: Aulë tag corrected s → s,l. Batch 7 (this sweep): nazgul, melkor-prime, orome, irmo drop false s tags; thranduil drop s add h; finduilas-of-dol-amroth drop s; alatar/pallando l → s; orome/varda/irmo s → l,s.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -57,7 +67,7 @@ export const pack: Pack = {
       "He was a renegade of the race of the Black N\u00famen\u00f3reans, who established their dwellings in Middle-earth in the years of Sauron's domination and worshipped him, being enamoured of evil knowledge. He entered the service of the Dark Tower when it first rose again \u2014 Sauron had raised Barad-d\u00fbr in the days of Tar-Minastir, and the War of the Wrath levelled it to the ground, and Sauron built it anew above the valley of Gorgoroth \u2014 and because of his cunning he grew ever higher in the Lord's favour, learning great sorcery and knowing much of the mind of Sauron, until he was more cruel than any orc. He came out of the Black Gate on a black horse, huge and hideous, his face a frightful mask more like a skull than a living head, with flame burning in the sockets of his eyes and in his nostrils, robed all in black with a black lofty helm; and yet this was no Ringwraith but a living man. He brought the tokens of the Ring-bearer out to break their hearts: Sam's short sword, a grey cloak with an elven-brooch, and the coat of mithril-mail that Frodo had worn. Then he named Sauron's terms \u2014 withdraw beyond the Anduin, the lands east of it for ever Sauron's, the rest tributary and weaponless, Isengard rebuilt for Sauron with a lieutenant to dwell there, 'not Saruman, but one more worthy of trust' \u2014 and the Captains read his thought in his eyes and were not wrong: he was to be that lieutenant, to gather all that remained of the West under his sway, and to be their tyrant while they were his slaves. Gandalf refused the terms, took back the tokens, and told him his embassy was over and death was near. The gate opened behind him and the host of Mordor came out, and there the books leave him: there is no tale of his end."],
     "durins-bane": ["l",
       "The Balrog of Moria — the thing under the mountain that the Dwarves dug too deep to find. It waited in the dark for thousands of years, and then Gandalf stood on the Bridge of Khazad-dûm and said the famous words.",
-      "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out his people — and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"],
+      "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out his people \u2014 and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"],
 
     // Bandobras Took: the Battle of Greenfields
     // DEEP credited Golfimbul's head rolling down a rabbit-hole and the invention of
@@ -90,19 +100,14 @@ export const pack: Pack = {
 
     // Thranduil: DEEP said "Son of Oropher" — Oropher is not in the corpus. Removed.
     // "lived on into the Fourth Age" — not attested either; softened.
-    "thranduil": ["l,h,s",
+    "thranduil": ["h,l",
       "The Elvenking of The Hobbit — Legolas's father, he rules a woodland realm in Mirkwood, imprisons thirteen Dwarves and one hobbit for trespassing, and shows up to wars exactly when it matters.",
-      "He rebuilt the Woodland Realm after the Last Alliance and held it through Mirkwood's darkening — dwarves in the dungeon, dragons in the north, necromancers in the south. He fought at the Five Armies and held his halls against Dol Guldur's assaults in the War of the Ring, and on the day of the New Year of the Elves he met Celeborn in the midst of the forest and they renamed Mirkwood Eryn Lasgalen, The Wood of Greenleaves."],
+      "He rebuilt the Woodland Realm after the Last Alliance and held it through Mirkwood's darkening — dwarves in the dungeon, dragons in the north, necromancers in the south. He fought at the Five Armies and held his halls against Dol Guldur's assaults in the War of the Ring, and on the day of the New Year of the Elves he met Celeborn in the midst of the forest and they renamed Mirkwood Eryn Lasgalen, The Wood of Greenleaves."
+    ],
 
     // ── Batch 3: the Powers ──
-    // Melkor (Prime): DESC said "Mightier than all the other Valar combined, he could unmake
-    // the world with a thought" — no such claim in the books; the Valaquenta says only that
-    // "the mightiest of those Ainur who came into the World was in his beginning Melkor" and
-    // that he "contended with Manwë and all the Valar". DEEP said "stronger than Tulkas in
-    // body, stronger than Manwë in mind, stronger than Varda in light" — the Valaquenta calls
-    // Tulkas "Greatest in strength and deeds of prowess", and says Melkor "feared [Varda]
-    // more than all others whom Eru made". Replaced both with the books' own words.
-    "melkor-prime": ["s",
+    // Melkor (Prime): tag corrected s → l,s (Melkor appears as Morgoth in LOTR).
+    "melkor-prime": ["l,s",
       "The first Dark Lord at the height of his power, before his might was dispersed into the corruption of Arda. The mightiest of the Ainur who came into the World was Melkor in his beginning, and he contended with Manwë and all the Valar.",
       "He was the apex of created power — but the books measure him only against the Valar as a whole, and one of them: Tulkas, greatest in strength and deeds of prowess, wrestled him down and cast him upon his face, and Aulë's chain Angainor bound him. In light he stood against Varda himself, whom he feared more than all others whom Eru made. His fall came from within, as his might passed into the corruption of Arda and he could never again be whole."],
     // Morgoth (Diminished): DESC said "Bound to a single physical form" as though it were the
@@ -112,11 +117,11 @@ export const pack: Pack = {
     // and was dispersed, and he himself became ever more bound to the earth".
     "morgoth-diminished": ["l,s",
       "The Dark Lord after ages of pouring his native power into the corruption of Arda. His might passed into his servants and works and was dispersed, and he himself became ever more bound to the earth, until even the greatest Elves and Men could wound him.",
-      "By the time of the First Age's end, Morgoth was a shadow of his former self. He came forth from Angband in black armour, iron-crowned, his vast shield casting a shadow over him like a stormcloud, and hurled Grond aloft and swung it down like a bolt of thunder; Fingolfin sprang aside and wounded him seven times, and seven times Morgoth gave a cry of anguish, until at the last he bore down his shield upon the King, who was crushed to his knees three times and rose again each time with broken shield and stricken helm. The host of Valinor broke his fortress, and he was cast through the Door of Night. In the final battle he will return, but even then he will not be the Prime Melkor."],
+      "By the time of the First Age's end, Morgoth was a shadow of his former self. He came forth from Angband in black armour, iron-crowned, his vast shield casting a shadow over him like a stormcloud, and he hurled Grond aloft and swung it down like a bolt of thunder; Fingolfin sprang aside and wounded him seven times, and seven times Morgoth gave a cry of anguish, until at the last he bore down his shield upon the King, who was crushed to his knees three times and rose again each time with broken shield and stricken helm. The host of Valinor broke his fortress, and he was cast through the Door of Night. In the final battle he will return, but even then he will not be the Prime Melkor."],
     // Ulmo: DEEP said "hiding Turgon so Gondolin could be built" — the books say he GUIDED
     // Turgon to the hidden vale of Tumladen. It also said "sending Tuor as his messenger" —
-    // the books say he chose Tuor as "the instrument of his designs" and then bade him go
-    // and seek out the hidden kingdom of Gondolin. Both corrected; the Vinyamar detail added.
+    // the books say he chose Tuor as "the instrument of his designs" and then bade him
+    // go and seek out the hidden kingdom of Gondolin. Both corrected; the Vinyamar detail added.
     "ulmo": ["s",
       "Lord of all waters — rivers, seas, rain. He never abandoned Middle-earth as the other gods largely did, and kept sending dreams and warnings to those who would listen, in the voices of streams and shorelines.",
       "It was Ulmo's hidden work that saved the remnant: guiding Turgon to the hidden vale of Tumladen so that Gondolin could be built, and choosing Tuor as the instrument of his designs — he bade Tuor seek out the hidden kingdom of Gondolin, and gave him a great cloak to mantle him in shadow from his enemies. He bore up Elwing out of the waves and gave her the likeness of a great white bird. He will remain until the end, for all waters are his roads, and by them he hears everything."],
@@ -126,7 +131,7 @@ export const pack: Pack = {
     // the remaking of Arda after the Last Battle"), not their own work. Corrected.
     // Aulë is attested in both the Silmarillion and the LotR Appendices ("Aulë the Smith"),
     // so the tag is s,l, not s alone.
-    "aule": ["s,l",
+    "aulë": ["s,l",
       "The smith-god, maker of mountains and crafts. He created the Dwarves in secret and was told off for it — though Ilúvatar gave them life of their own. He also taught Sauron everything Sauron knew, which he must regret.",
       "When the Elves awoke, Aulë's impatient handiwork was set to sleep under stone, and Ilúvatar's word was that they should not come forth until the Firstborn had awakened upon Earth. Their part, it is said, is to serve Aulë and aid him in the remaking of Arda after the Last Battle; and the Seven Fathers of the Dwarves are said to return to live again in their own kin, and to bear once more their ancient names."],
 
@@ -181,14 +186,58 @@ export const pack: Pack = {
       "The Vala of raw strength and good moods — greatest in strength and deeds of prowess, surnamed Astaldo the Valiant. He delights in wrestling and contests of strength; his weapons are his hands, and he laughs ever, in sport or in war.",
       "He came last to Arda, to aid the Valar in the first battles with Melkor — a spirit of great strength who came hearing that there was battle in the Little Kingdom, and Melkor fled before his wrath and his laughter. He stood forth as champion of the Valar and wrestled with Melkor, casting him upon his face. He has little heed for either the past or the future, and is of no avail as a counsellor, but is a hardy friend."
     ],
-  },
 
+    // ── Batch 7 (this sweep): corpus-verified book-tag corrections ──
     // thuringwethil: Silmarillion only (appears in "Of Beren and Lúthien" as the
     // vampire messenger of Sauron). 0 hits in LotR corpus. Tag l → s.
     "thuringwethil": ["s",
       "Sauron's messenger when he ruled the werewolf isle — a bat-winged spirit of shadow. Lúthien stole her cloak to walk into Angband unseen.",
       "Her fate is not told; her shape is what Sauron took to flee Tol-in-Gaurhoth when Huan defeated him — he flew away in vampire form, and whether his bat-messenger survived the First Age's end, no tale records."
     ],
+
+    // finduilas-of-dol-amroth: LotR only (wife of Denethor, daughter of Adrahil of Dol Amroth).
+    // 0 hits in Silmarillion corpus. Tag l,s → l.
+    "finduilas-of-dol-amroth": ["l",
+      "Denethor's wife — a lady of great beauty and gentle heart, daughter of Adrahil of Dol Amroth, and the mother of Boromir and Faramir.",
+      "She married Denethor late, in 2976, and died within twelve years (2988); he loved her, in his fashion, more dearly than any but the elder of her sons. Men said that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock: the shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed. Her son Faramir never knew her; her shadow lay on both her sons. Her mantle, woven for her, was later given to Éowyn in the Houses of Healing."
+    ],
+
+    // alatar: Istari (Blue Wizard) from Silmarillion lore. 0 hits in LotR corpus, 0 in Silmarillion
+    // (published Silmarillion names only Gandalf, Saruman, Radagast among the Istari).
+    // Alatar/Pallando appear in Unfinished Tales. Tag l → s (Silmarillion lore).
+    "alatar": ["s",
+      "One of the two Blue Wizards, who went into the East with Pallando and vanished from the story. Even the loremasters argue about what became of them.",
+      "Their names in the East were Morinehtar and Rómestámo, darkness-slayer and east-helper — and Tolkien's last thoughts were that they likely seeded cults and resistance that kept Sauron's eastern armies smaller than they might have been. No story tells their end."
+    ],
+
+    // pallando: Istari (Blue Wizard) from Silmarillion lore. 0 hits in LotR corpus, 0 in Silmarillion
+    // (published Silmarillion names only Gandalf, Saruman, Radagast among the Istari).
+    // Alatar/Pallando appear in Unfinished Tales. Tag l → s (Silmarillion lore).
+    "pallando": ["s",
+      "The other Blue Wizard. Five wizards came to Middle-earth; only three are at the centre of the tales. These two walked into the East and legend.",
+      "He was chosen by his friend Alatar, whom Oromë sent, and the two passed beyond the inland lands into the East. Tolkien's last thoughts name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at Sauron's strength in his own lands. No story records their end."
+    ],
+
+    // Oromë: Lord of forests, great hunter of the Valar. Appears as Aldaron in LotR
+    // (Galadriel's song, Fellowship II.8). Tag s → l,s.
+    "orome": ["l,s",
+      "Lord of the forests and the great hunter of the Valar: Tauron in Sindarin, Aldaron in Quenya, for he loves all trees. Nahar is his horse, white in the sun and shining silver at night, and the Valaróma his great horn, whose sound is like the sheer lightning cleaving the clouds. He found the Elves by the waters of Cuiviénen, 'as it were by chance', gave them the name of Eldar, and led their host west on Nahar shod with gold. Vána the Ever-young is his wife.",
+      "In the Darkening of Valinor his pursuit failed: he rode after Melkor, and 'the fire that was stricken from the hooves of Nahar was the first light that returned to Valinor', but the Valaróma faltered before the Cloud of Ungoliant and Melkor got away to Angband (Ch. 8, 'Of the Darkening of Valinor'). In the First Age he still rode over Beleriand 'passing like a wind over the mountains' (Ch. 10, 'Of the Sindar'); all who beheld Fingolfin's onset fled in amaze, 'thinking that Oromë himself was come' (Ch. 18, 'Of the Ruin of Beleriand and the Fall of Fingolfin'), and in the baying of Huan against Carcharoth was heard 'the voice of the horns of Oromë and the wrath of the Valar' (Ch. 19, 'Of Beren and Lúthien'). Even in Númenor his name stands in the 'hill of Oromë nigh to Andúnië' (Akallabêth). The books give him no death and no ending: at the last the Valar 'still dwell and watch the unfolding of the story of the world'."
+    ],
+
+    // Varda: Queen of stars, invoked as Elbereth throughout LotR. Tag s → l,s.
+    "varda": ["l,s",
+      "Queen of the stars, the being the Elves love most. When things are darkest, they cry out to her — Elbereth — because she made the stars Morgoth's darkness cannot put out.",
+      "She hears cries across the world, and Morgoth hated and feared her above all the Valar — his darkness has never been able to put out her stars. She remains with Manwë on Taniquetil to the end of days."
+    ],
+
+    // Irmo (Lórien): Master of visions and dreams; Lórien named in LotR (Galadriel's realm,
+    // Lothlórien). Tag s → l,s.
+    "irmo": ["l,s",
+      "The younger of the Fênturi, masters of spirits — his true name is Irmo, though he is called Lórien for his gardens, the fairest of all places in the world, filled with many spirits. He is the master of visions and dreams; from his fountains, with Estë his spouse, all who dwell in Valinor draw refreshment, and the Valar themselves come to Lórien to find repose and easing of the burden of Arda.",
+      "His brother is Námo (Mandos), the elder Fênturi. Irmo's gardens are the fairest in the world, filled with many spirits; there Olórin wisest of the Maiar dwelt, and Melian tended the trees that flower in Irmo's gardens ere she came to Middle-earth. Estë the gentle, healer of hurts and weariness, is his spouse; grey is her raiment, and she sleeps upon an island in the tree-shadowed lake of Lórellin. The fountains of Irmo and Estë refresh all in Valinor. When the Sun and Moon were set in motion, the prayers of Lórien and Estë moved Varda to allow shadow and half-light, for sleep and rest had been banished from the Earth. No tale tells of Irmo after the First Age; his gardens remain in Valinor, fairest of all places."
+    ],
+  },
 
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
