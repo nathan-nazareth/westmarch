@@ -74,6 +74,8 @@ export function updateFightButton() {
   const both = !!(state.a && state.b);
   const same = both && state.a.slug === state.b.slug;
   btn.disabled = !both || same || state.resolving;
+  const swap = $("swap-btn");
+  if (swap) swap.disabled = !both || same || state.resolving;
   if (same) showError("Choose two different warriors — no warrior duels himself.");
   else hideError();
 }

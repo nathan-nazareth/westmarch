@@ -91,6 +91,35 @@ export function renderCard(side, c) {
   $(`power-${side}`).textContent = isEldest(c) ? `⚡ ${UNKNOWN}` : `⚡ ${c.power}`;
 }
 
+/* ── Swap sides: the same duel, read the other way round ── */
+export function swapSides() {
+  const a = state.a;
+  const b = state.b;
+  if (!a || !b) return false;
+  clearResult();
+  state.a = b;
+  state.b = a;
+  for (const [side, c] of [["a", b], ["b", a]]) {
+    const input = $(`input-${side}`);
+    if (input) {
+      input.value = c.name;
+      const searchbox = input.closest(".searchbox");
+      if (searchbox) searchbox.classList.add("has-text");
+    }
+    const clearBtn = $(`clear-${side}`);
+    if (clearBtn) {
+      clearBtn.hidden = false;
+      clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter`);
+    }
+    const searchStatus = document.getElementById(`search-status-${side}`);
+    if (searchStatus) searchStatus.textContent = `${c.name} now stands on this side.`;
+    renderCard(side, c);
+  }
+  updateCenter();
+  syncUrl();
+  return true;
+}
+
 /* ── URL & title stay in step with the matchup, so any duel is shareable ── */
 export function syncUrl() {
   const p = new URLSearchParams();

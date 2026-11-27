@@ -65,18 +65,23 @@ export function createRouter(platform: Platform) {
   // keep the retained SQL tiny. Every chunk of one flush shares ONE
   // explicit transaction, so the journal write count per flush is the same.
   const FIGHT_CHUNK_ROWS = 128;
-  const chunkStatements = new Map<number, ReturnType<Db["prepare"]>>();
-  const chunkStatement = (rows: number) => {
-    let statement = chunkStatements.get(rows);
-    if (!statement) {
-      const placeholders = new Array(rows).fill("(?,?,?,?)").join(",");
-      statement = db.prepare(
-        `INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES ${placeholders}`,
-      );
-      chunkStatements.set(rows, statement);
-    }
-    return statement;
-  };
+  // Bound both statement preparation and retained SQL to eight fixed sizes.
+  // Decomposing a flush from largest to smallest preserves row order while
+  // avoiding a separate cached INSERT statement for every possible remainder.
+  const fightInsertRows: number[] = [];
+  for (let rows = FIGHT_CHUNK_ROWS; rows >= 1; rows = Math.floor(rows / 2)) {
+    fightInsertRows.push(rows);
+  }
+  const fightInsertStatements = fightInsertRows.map((rows) => {
+    const placeholders = new Array(rows).fill("(?,?,?,?)").join(",");
+    return {
+      rows,
+      statement: db.prepare(
+        `INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES
+${placeholders}`,
+      ),
+    };
+  });
   // Keep bind parameters flat so a flush can spread them directly into the
   // prepared INSERT without allocating a second flattened array.
   let fightQueue: number[] = [];
@@ -92,10 +97,13 @@ export function createRouter(platform: Platform) {
     if (!fightQueue.length) return;
     const params = fightQueue;
     fightQueue = [];
-    const chunkParams = FIGHT_CHUNK_ROWS * 4;
-    for (let i = 0; i < params.length; i += chunkParams) {
-      const end = Math.min(i + chunkParams, params.length);
-      chunkStatement((end - i) / 4).run(...params.slice(i, end));
+    let offset = 0;
+    for (const { rows, statement } of fightInsertStatements) {
+      const rowParams = rows * 4;
+      while (params.length - offset >= rowParams) {
+        statement.run(...params.slice(offset, offset + rowParams));
+        offset += rowParams;
+      }
     }
   };
   /** Write the queued duels to the chronicle in one transaction. */
