@@ -395,14 +395,14 @@ body {
   display: flex; align-items: center; justify-content: center;
 }
 .input-clear:hover { color: var(--rubric); background: rgba(138,47,31,.08); }
-.input-clear:focus-visible { outline: 2px solid var(--rubric-soft); outline-offset: 1px; }
+.input-clear:focus-visible { outline: var(--focus-width) solid var(--rubric-soft); outline-offset: 1px; }
 #dict-filter {
   width: 100%; max-width: var(--measure); padding: 11px 40px 11px 16px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #dict-filter:focus { border-color: var(--rubric-soft); background: #fffcf2; }
-#dict-filter:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+#dict-filter:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
 
 /* The clear-search affordance: a small × tucked inside the right end of the
    filter. It is a real button (not a CSS pseudo) so it is reachable from
@@ -418,7 +418,7 @@ body {
   transition: background var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease);
 }
 .dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); }
-.dict-clear:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.dict-clear:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 1px; }
 .dict-clear[hidden] { display: none; }
 .dict-page #dict-count { margin: 8px 2px 14px; font-size: .85rem; }
 .dict-letter {
@@ -445,7 +445,7 @@ body {
   background: rgba(255,252,242,.85); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); resize: vertical;
 }
 .dict-add input:focus, .dict-add textarea:focus { border-color: var(--rubric-soft); }
-.dict-add input:focus-visible, .dict-add textarea:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+.dict-add input:focus-visible, .dict-add textarea:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
 .dict-add button { align-self: flex-start; cursor: pointer; }
 #dict-add-note { margin: 0; font-size: .85rem; min-height: 1.2em; }
 
@@ -460,7 +460,7 @@ body {
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #gloss-filter:focus { border-color: var(--rubric-soft); background: #fffcf2; }
-#gloss-filter:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+#gloss-filter:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
 
 /* The clear-search affordance: a small × tucked inside the right end of the
    filter. It is a real button (not a CSS pseudo) so it is reachable from
@@ -478,7 +478,7 @@ body {
 }
 .searchbox.has-text .clear-search { opacity: 1; pointer-events: auto; }
 .clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
-.clear-search:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+.clear-search:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 1px; }
 .clear-search[hidden] { display: none; }
 .gloss-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
 .gloss-kind {
@@ -621,7 +621,7 @@ body {
   padding: 7px 12px; background: #fffcf2; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 .riddle-input:focus { border-color: var(--rubric-soft); }
-.riddle-input:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+.riddle-input:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
 .riddle-check-btn {
   font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
   color: #fff; background: var(--rubric); border: 1px solid var(--rubric-soft); border-radius: var(--radius-hair);
@@ -630,7 +630,7 @@ body {
   color: #fff; background: var(--rubric); border: 1px solid var(--rubric-soft); border-radius: var(--radius-sm);
 }
 .riddle-check-btn:hover { background: var(--rubric-soft); }
-.riddle-check-btn:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+.riddle-check-btn:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
 .riddle-feedback {
   margin-top: 8px; font-size: .9rem; font-style: italic; min-height: 1.2em;
 }
@@ -651,7 +651,7 @@ body {
   transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
 }
 .riddle-next:hover:not(:disabled) { background: rgba(138,47,31,.07); border-color: var(--rubric-soft); }
-.riddle-next:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+.riddle-next:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
 .riddle-next:disabled { opacity: .4; cursor: default; }
 
 /* ── Living Banner (Featured on /guide Contents page) ── */
@@ -741,7 +741,7 @@ body {
   border-color: var(--rubric-soft);
 }
 .request-page input:focus-visible, .request-page textarea:focus-visible, .request-page select:focus-visible {
-  outline: 2px solid var(--rubric); outline-offset: 2px;
+  outline: var(--focus-width) solid var(--rubric); outline-offset: 2px;
 }
 .request-page button { align-self: flex-start; cursor: pointer; }
 #request-note { margin: 0; font-size: .9rem; min-height: 1.3em; line-height: 1.6; }
