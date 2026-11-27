@@ -437,3 +437,14 @@ blockquote > :last-child { margin-bottom: 0; }
 li::marker {
   color: color-mix(in srgb, currentColor 60%, transparent);
 }
+
+/* -- A plain rule divides the book without shouting ----------------------
+   Where a page needs only a quiet division, the rule is a hairline in the
+   page's own ink, set on the shared spacing scale. Pages that want a
+   decorated rule give it their own class; this is the resting default. */
+hr {
+  height: 1px;
+  margin: var(--space-6) 0;
+  border: 0;
+  background: color-mix(in srgb, currentColor 20%, transparent);
+}
