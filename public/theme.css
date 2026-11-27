@@ -219,11 +219,6 @@ p, li, td, th, h1, h2, h3, h4, dd, dt, blockquote, figcaption, summary, a {
   overflow-wrap: break-word;
 }
 
-/* Selected passages pick up the ink of the page they sit on. */
-::selection {
-  background: color-mix(in srgb, currentColor 18%, transparent);
-}
-
 /* Shared panel rhythm: headings begin with breathing room, but never strand
    a heading at the foot of a panel. */
 h1,
@@ -239,13 +234,6 @@ h4 {
 p,
 li {
   text-wrap: pretty;
-}
-
-/* Selected text receives a quiet wash of the surrounding ink, preserving each
-   room's palette instead of introducing a third shared accent. */
-::selection {
-  color: inherit;
-  background: color-mix(in srgb, currentColor 18%, transparent);
 }
 
 /* Long code spans, keyboard keys, and samples must not burst their line. */
@@ -303,7 +291,9 @@ a[href]:focus-visible {
   text-underline-offset: .2em;
 }
 
-/* Selected text keeps the page's own ink, so both rooms retain their palette. */
+/* One selection wash for both rooms: the page's own ink, lightly laid over.
+   The Red Book and the Arena each tint it in their own palette, but there is
+   only one rule here. */
 ::selection {
   color: currentColor;
   background: color-mix(in srgb, currentColor 20%, transparent);
