@@ -381,7 +381,8 @@ a[href] {
   transition:
     color var(--duration-fast) var(--ease),
     text-decoration-color var(--duration-fast) var(--ease),
-    text-decoration-thickness var(--duration-fast) var(--ease);
+    text-decoration-thickness var(--duration-fast) var(--ease),
+    text-underline-offset var(--duration-fast) var(--ease);
 }
 
 /* Respect reduced-motion preferences without changing the shared layout. */
