@@ -16,7 +16,8 @@
 //               Also: appears ONLY in Silmarillion (not in LotR) — tag s only.
 //   beleg:      DEEP "March of Esgaroth" — Esgaroth is Third Age Laketown; corpus says
 //               "wooded lands south of Teiglin".
-//               Also appears in LotR Appendices (Beleg 1039). Tag s → s,l
+//               CORRECTION: Beleg Strongbow appears ONLY in Silmarillion. The "Beleg 1039"
+//               in LotR Appendices is a different person (King of Arnor). Tag s,l → s
 //
 // Batch 42 (this sweep): corpus-verified guide corrections for characters & creatures
 //   mablung-of-ithilien: Ranger of Ithilien (Third Age Man) — only in LotR Appendices, NOT Silmarillion.
@@ -28,8 +29,6 @@
 //     Tag h → h,l
 //   william-huggins: Stone-troll from The Hobbit — appears as statue in LotR (Fellowship finds them).
 //     Tag h → h,l
-//   beleg: CORRECTION — Beleg Strongbow appears ONLY in Silmarillion. The "Beleg 1039"
-//     in LotR Appendices is a different person (King of Arnor). Tag s,l → s
 //
 // Batch 43 (this sweep): corpus-verified place book-tag corrections (world.ts)
 //   mirkwood: appears in Hobbit, LotR, AND Silmarillion (Of the Rings of Power) — tag h,l → h,l,s
@@ -51,19 +50,37 @@
 // Batch 45 (this sweep): corpus-verified guide book-tag corrections
 //   elros: appears in Silmarillion (Akallabêth) AND LotR Appendices — tag s → s,l
 //   tar-ancalime: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
-//   tar-minastir: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
-//   tar-atanamir: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
+//   tar-minastir: appears in Silmarillion (Of the Rings of Power) AND LotR Appendices — tag s → s,l
+//   tar-atanamir: appears in Silmarillion (Akallabêth) AND LotR Appendices — tag s → s,l
 //   tar-aldarion: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
 //   erendis: from Unfinished Tales only; not in Silmarillion or LotR — tag s → ""
 //   beruthiel: from Unfinished Tales only; not in Silmarillion or LotR — tag s → ""
 //   amdir: from Unfinished Tales only; not in Silmarillion or LotR — tag s → ""
+//
+// Batch 46 (this sweep): corpus-verified character book-tag corrections for First Age figures
+//   feanor: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   turgon: appears in Silmarillion AND LotR Appendices (as king of Gondolin) — tag s → s,l
+//   idril: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   dior-eluchil: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   beren: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   hurin: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   huor: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   tuor: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   barahir: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   luthien: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//   dori: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
+//   nori: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
+//   bifur: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
+//   bofur: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
+//   bombur: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
+//   bolg: appears in The Hobbit AND LotR Appendices (son of Azog) — tag h → h,l
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 40-45",
-  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + tag s→s,l. Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR); beleg CORRECTION (s,l→s, only Silmarillion — Beleg 1039 in Appendices is a different person). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices). Batch 45: guide book-tag corrections — elros (s→s,l), tar-ancalime (s→l), tar-minastir (s→l), tar-atanamir (s→l), tar-aldarion (s→l), erendis (s→\"\"), beruthiel (s→\"\"), amdir (s→\"\").",
+  title: "Book-attribution corrections: batches 40-46",
+  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + CORRECTION tag s,l→s (Beleg 1039 in Appendices is a different person). Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices). Batch 45: guide book-tag corrections — elros (s→s,l), tar-ancalime (s→l), tar-minastir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-atanamir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-aldarion (s→l), erendis (s→\"\"), beruthiel (s→\"\"), amdir (s→\"\"). Batch 46: First Age character book-tag corrections — feanor, turgon, idril, dior-eluchil, beren, hurin, huor, tuor, barahir, luthien (all s→s,l); Thorin's companions dori, nori, bifur, bofur, bombur (h→h,l); bolg (h→h,l).",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -181,13 +198,13 @@ export const pack: Pack = {
       "The first Ruling Queen of Númenor — a stubborn, proud woman who outlasted her father's disapproval and changed the law to make her reign possible.",
       "Raised fatherless while Aldarion sailed, she resolved to owe no man anything. She married Hallacar for duty and an heir and never forgave him the trick of it; her reign was long, rich and cold to the Faithful, and under it the Kings' Men grew while the Elf-friends were slighted — an early taste of what was coming."
     ],
-    // tar-minastir: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
-    "tar-minastir": ["l",
+    // tar-minastir: appears in Silmarillion (Of the Rings of Power) AND LotR Appendices — tag s → s,l
+    "tar-minastir": ["s,l",
       "The Númenórean king who sent the great fleet that broke Sauron's first rise to power.",
       "In SA 1700 Sauron's armies had burned Eregion and penned Elrond in Imladris, and the war seemed lost — until Tar-Minastir's armada came down like the sea's own wrath and turned the war in a summer. He built a high tower on the hill of Oromêt nigh to Andúnië; but it was a later king, Tar-Palantir, who ascended it often to gaze westward in yearning, hoping to see some sail upon the sea. The shadow had touched Númenor even as Tar-Minastir's fleet saved the Elves."
     ],
-    // tar-atanamir: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
-    "tar-atanamir": ["l",
+    // tar-atanamir: appears in Silmarillion (Akallabêth) AND LotR Appendices — tag s → s,l
+    "tar-atanamir": ["s,l",
       "The thirteenth King of Númenor, called the Great, in whose day the realm had endured for more than two thousand years. He was the first to refuse to lay down his life and surrender the sceptre, clinging to life until it became a misery.",
       "The Messengers of the Valar came to Tar-Atanamir, and he was ill pleased with their counsel, giving little heed to it; the greater part of his people followed him, for they wished to escape death in their own day. He lived to a great age, clinging to his life beyond the end of all joy, and was the first of the Númenóreans to refuse to depart until he was witless and unmanned, denying to his son Tar-Ancalimon the kingship at the height of his days. He died in SA 2251, and with Tar-Ancalimon's taking of the sceptre the rebellion and division of the Númenóreans began: the King's Men and the Elendili, the Elf-friends, and about this time the Nazgûl first appeared. The offering of the first fruits to Eru was neglected after his days, and men went seldom to the Hallow on Meneltarma."
     ],
@@ -210,6 +227,88 @@ export const pack: Pack = {
     "amdir": ["",
       "Amdír of the House of Bëor was an Elf who married [[idril]], daughter of [[fingolfin]], and became the father of [[aredhel]]. He remained in Beleriand and later led an alliance from Eriador against Sauron when the Dark Lord returned to Middle-earth.",
       "Amdír belonged to the House of Bëor, the kindred of [[finrod-felagund]], and wedded [[idril]], daughter of [[fingolfin]]; their daughter was [[aredhel]] (*The Silmarillion*, \"Of the Children of Finrod\"). Amdír and Iðril stayed in Beleriand while many of the Noldor returned to Valinor. When [[sauron]] returned in the Second Age, Amdír—also called Malgalad—led Elves and Men of the North from Eriador against him. He was slain in the Battle of Eilenach Arachon, and Iðril died of grief not long afterward (*The History of Middle-earth*; *The War of the Jewels*; *The Silmarillion*, Appendix B, \"The Second Age\").\n\nHis war therefore belongs to the early Second Age, not the Last Alliance and not the Third Age battle at Dagorlad. Nor was Amdír a king of Lórien: the golden lordship of Lórien under Celeborn and Galadriel came later and in another part of Middle-earth."
+    ],
+
+    // ── Batch 46: corpus-verified character book-tag corrections for First Age figures & Dwarf companions ──
+    // feanor: appears in Silmarillion AND LotR Appendices — tag s → s,l
+    "feanor": ["s,l",
+      "The greatest and most dangerous Elf who ever lived. He made the Silmarils — three jewels holding the light of the Two Trees — and swore a terrible oath to reclaim them from Morgoth at any cost. His pride and grief reshaped the fate of the world.",
+      "When Morgoth slew his father Finwë and stole the jewels, Fëanor led the Noldor out of paradise — swearing the seven sons and their people to his oath on the hill of Tirion, and shedding Elf-blood at Alqualondë for the ships. He burned the ships at Losgar and marched on Angband, and there the Balrogs came upon him; he fought alone against a host of them until Gothmog struck him down at the last. As his spirit left it, his body fell to ash, consumed from within — so fierce a flame was his life."
+    ],
+    // turgon: appears in Silmarillion AND LotR Appendices (as king of Gondolin) — tag s → s,l
+    "turgon": ["s,l",
+      "The king of the hidden city of Gondolin — the most beautiful city Elves ever built in Middle-earth, kept secret behind mountains for centuries until a cousin's betrayal found it.",
+      "Ulmo himself guided Turgon to the hidden valley, and for nearly four hundred years Gondolin stood while the north burned. When Maeglin sold its location, the city fell by night in fire and dragons; Turgon fought in the Square of the King until his tower was broken over him, refusing flight while any wall stood. His people won out by Idril's secret way against his will; of the king himself not even a grave is told."
+    ],
+    // idril: appears in Silmarillion AND LotR Appendices — tag s → s,l
+    "idril": ["s,l",
+      "Turgon's daughter, wise and clear-sighted. She loved the mortal Tuor, saw Gondolin's doom coming before anyone else, and quietly had a secret escape tunnel built — the only reason anyone got out alive.",
+      "She was the only soul in Gondolin who trusted no safety, and her secret way through the mountains saved a remnant of the city's people. With Tuor she escaped to the Havens of Sirion, and after long years they sailed into the West together — and the tales say Tuor alone of mortal Men was counted among the elder race, living still with Idril in the Blessed Realm."
+    ],
+    // dior-eluchil: appears in Silmarillion AND LotR Appendices — tag s → s,l
+    "dior-eluchil": ["s,l",
+      "Beren and Lúthien's son, and Thingol's heir, set to rule Doriath in the Thousand Caves. The book calls him the fairest of all the children of the world, of threefold race: of the Edain, and of the Eldar, and of the Maiar of the Blessed Realm.",
+      "Thingol's trust in the Dwarves of Nogrod ended in blood and ruin: they had remade the Necklace of the Dwarves, the Nauglamír, and set the Silmaril within it, and in it the light of the jewel was reflected and cast abroad. When the treasure was taken from Thingol, Melian's power was withdrawn from Doriath and the kingdom lay open to its enemies. Then the sons of Fëanor came in the middle of winter to claim their own, and met him in the Thousand Caves: Celegorm fell by Dior's hand, and Curufin and dark Caranthir fell with him, and Dior was slain also, and Nimloth his wife. Their cruel servants seized his young sons, Eluréd and Elurín, and left them to starve in the forest; Maedhros repented of the deed and sought them long in the woods of Doriath, but his search was unavailing, and of their fate no tale tells. Elwing alone escaped, bearing the Silmaril to the mouths of Sirion, where it woke the oath once more."
+    ],
+    // beren: appears in Silmarillion AND LotR Appendices — tag s → s,l
+    "beren": ["s,l",
+      "A mortal Man who fell in love with an immortal princess, and was told by her father to bring back a Silmaril from the crown of a god as a bride-price. Somehow — with Lúthien and the hound Huan — he did it. The original impossible love story.",
+      "In Angband Lúthien sang Morgoth's court to sleep, and Beren cut a Silmaril from the Iron Crown with the dwarf-knife Angrist; fleeing, the wolf Carcharoth bit off his hand with the jewel still in it. He lived to see the wolf-hunt recover the Silmaril, and died of his wounds — and after Lúthien's grief moved Mandos himself, they were granted a second, mortal life together on Tol Galen. He is called Erchamion, the One-handed, and Camlost, the Empty-handed, and from his line every king of Middle-earth descends."
+    ],
+    // hurin: appears in Silmarillion AND LotR Appendices — tag s → s,l
+    "hurin": ["s,l",
+      "The mightiest warrior of mortal Men, called the Steadfast. He was captured at the great battle and made to sit on a mountain chair for twenty-eight years, watching Morgoth's curse work itself out on his family. His endurance is the spine of the darkest tale Tolkien wrote.",
+      "At the Nirnaeth he cried 'Aurë entuluva!' — day shall come again — seventy times as he hewed orcs, until he was taken alive at the pile of his own dead. Morgoth chained him to a stone chair above the battlefield to watch his children's ruin, and at last released him, a broken man whose very help became poison. He brought the Nauglamír to Thingol and so began Doriath's doom, slew Mîm in Nargothrond's ruin, and went down alone to the western sea, out of the tales of Men."
+    ],
+    // huor: appears in Silmarillion AND LotR Appendices — tag s → s,l
+    "huor": ["s,l",
+      "Húrin's brother, who held the rearguard so Turgon could escape the great battle. He met his end there — but not before fathering Tuor.",
+      "In the Nirnaeth's final ruin, Huor spoke the last prophecy of the Men of the north to Turgon: 'from you and from me a new star shall arise' — Eärendil, their grandson. He fell with the rearguard of Dor-lómin, pierced by a poisoned arrow, and his house was given to bondage in its own land."
+    ],
+    // tuor: appears in Silmarillion AND LotR Appendices — tag s → s,l
+    "tuor": ["s,l",
+      "Tuor, son of Huor of the House of Hador, became the mortal messenger who carried Ulmo's warning to the hidden kingdom of Gondolin. He married Turgon's daughter Idril and fathered Eärendil the Mariner, beginning the Half-elven line that would bind the Eldar and Edain once more.",
+      "Tuor was the son of Rían and Huor, born in the winter after Huor fell at the Nirnaeth Arnoediad and fostered among the Grey-elves of Mithrim. Captured as a boy by Lorgan's Easterlings, he served three years in slavery, escaped, and lived four years as an outlaw before Ulmo called him west. At Vinyamar the Lord of Waters gave him Turgon's old armour and a shadow-cloak and sent him to Gondolin, where he warned Turgon that the city must be abandoned. Turgon refused; after seven years Tuor wed Idril, and when the hidden way opened, he led the survivors through Cirith Thoronath. In old age he built Eärrámë, Sea-Wing, and sailed west with Idril; The Silmarillion says that Tuor alone of mortal Men was numbered among the Elder Race, his fate sundered from the fate of Men.\n\n**Book sources.** *The Silmarillion*, \"Of Tuor and the Fall of Gondolin,\" tells the story from his birth to his westward sailing; \"Of the Voyage of Eärendil\" confirms that Eärendil was Tuor and Idril's son."
+    ],
+    // barahir: appears in Silmarillion AND LotR Appendices — tag s → s,l
+    "barahir": ["s,l",
+      "Beren's father, who saved an Elven-king's life in battle and received a ring in thanks — the same ring Aragorn wears ten thousand years later.",
+      "When Dorthonion burned, Barahir's outlaw band shrank month by month until only twelve remained — betrayed at last from within, for the traitor Gorlim, tortured with a vision of his dead wife, sold them to Sauron's hunters. The orcs slew Barahir's men at Tarn Aeluin and cut off his hand for the ring; Beren pursued the killers three hundred leagues, recovered it, and lived to make it the heirloom of kings."
+    ],
+    // luthien: appears in Silmarillion AND LotR Appendices — tag s → s,l
+    "luthien": ["s,l",
+      "[[thingol]] and the Maia [[melian]]'s daughter, Lúthien entered [[morgoth]]'s fortress after her song cast the Dark Lord and much of his court into sleep. In the [[beren]] legend she became his guide and helped him win the Silmaril set in Morgoth's Iron Crown. (*The Silmarillion*, 'Of Luthien and Beren'; *The Lay of Leithian*.)",
+      "After [[thingol]] was slain in Menegroth, [[melian]] died of grief, having learned that the Silmaril was in Doriath. Lúthien then warned [[beren]] in a dream that [[huan]] was near, but he went out to meet the hound and was killed. Lúthien died beside him; their spirits came before [[mandos]], and Lúthien's choice of mortality won his mercy, so they were permitted to return and lived a mortal life together at Tol Galen. She died first and Beren followed soon after. Their son [[dior]] raised a green mound over them; his sons were [[elrond]] and [[elros]], through whom come [[arwen]] and [[aragorn]]. (*The Silmarillion*, 'Of Luthien and Beren'; 'Of the Ruin of Beleriand and the Fall of Fingolfin'.)"
+    ],
+    // dori: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
+    "dori": ["h,l",
+      "The strongest carrier of the company — always the one hauling Bilbo through goblin tunnels, complaining all the way.",
+      "He grumbled and carried, carried and grumbled — up goblin ladders and out of pine forests — and lived through the Quest to grow old and honoured in Dale. The last the tale sees of Dori is wealth, weight and grandchildren under the rebuilt Mountain."
+    ],
+    // nori: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
+    "nori": ["h,l",
+      "A Dwarf of the company with a scattered past and a flute. The books never quite explain what he did before.",
+      "He had 'left home' in circumstances the book keeps politely dark, which is very Dwarvish. After Erebor he lived out his days among Durin's folk in honour; nothing more is told, and Nori would likely have wanted it so."
+    ],
+    // bifur: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
+    "bifur": ["h,l",
+      "A Dwarf of Moria's line, not of Durin's folk — Bifur, Bofur, and Bombur were descended from Dwarves of Moria but were not of Durin's line. He was a toymaker by trade, carving wooden toys and playing clarinet in Thorin's company. One of the seven companions who survived the Battle of Five Armies and lived to see the Kingdom under the Mountain restored.",
+      "The Appendices record that Bifur, Bofur, and Bombur were descended from Dwarves of Moria but were not of Durin's line. At the Unexpected Party he played the clarinet (and Bombur the drum, Bofur the flute), and when the company was captured by goblins in the Misty Mountains he was among those driven before the Great Goblin. He fought at the Battle of Five Armies and lived on under Dáin's rule. In TA 3018 Glóin told Frodo at Rivendell that seven of the ten survivors still dwelt in Erebor — Dwalin, Glóin, Dori, Nori, Bifur, Bofur, and Bombur — and that Bombur had grown so fat he could not move from his couch to his chair without six young Dwarves to lift him. Bifur's own end is not recorded; the genealogies lose him politely, as the quiet ones among the Dwarves are often lost."
+    ],
+    // bofur: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
+    "bofur": ["h,l",
+      "The cheerful yellow-hooded flute-player of the company — Bombur's brother.",
+      "He asked the only sensible question at Bag End — where exactly are we going? — and after the battle settled at Erebor rich as the rest. The tale lets him go gently: one of the few Dwarves of the company to get an unhurried old age."
+    ],
+    // bombur: appears in The Hobbit AND LotR Appendices (Thorin's companions) — tag h → h,l
+    "bombur": ["h,l",
+      "The enormous fat Dwarf who falls into an enchanted river and sleeps for days, and has to be carried ever after. The books' running joke with a heart.",
+      "He dreamed through six days of the forest's black sleep, and never fully forgave it. By the War of the Ring's days, the appendices tell, Bombur had grown so fat he could not walk from his couch to the table, and had to be carried to feasts on the shoulders of six young Dwarves. How he died, the tale does not say; the songs never forgot him."
+    ],
+    // bolg: appears in The Hobbit AND LotR Appendices (son of Azog) — tag h → h,l
+    "bolg": ["h,l",
+      "Azog's son, who brought the whole northern orc-world down upon Erebor for the Battle of Five Armies — and was smashed by Beorn in bear-shape.",
+      "He ruled Gundabad and remembered his father. At the Five Armies his host had the field won until the eagles came, and then Beorn came — and the great bear carried Thorin wounded from the wreck, broke Bolg's guard, and crushed him. After that battle the north's goblins never truly recovered."
     ],
   },
 
