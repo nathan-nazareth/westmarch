@@ -348,6 +348,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; but the cry he raised reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder and drove her off. Morgoth kept the Silmarils.",
     src: "s", kind: "override",
   },
+  "morgoth-diminished|ungoliant-unlight": {
+    winner: "morgoth-diminished",
+    how: "After the Balrogs drove her from Lammoth, Ungoliant in her shadow-weaver form returned to attack Morgoth once more; the Dark Lord drove her off in the end.",
+    src: "s", kind: "winner",
+  },
   // ⚫ The Black Years ⚫
   "celebrimbor|sauron": {
     winner: "sauron",
