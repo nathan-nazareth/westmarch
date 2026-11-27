@@ -6,14 +6,14 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-mine",
-  title: "Place pages — deepen thin endings, add Torech Ungol & Durthang & Haudh-en-Nirnaeth, fix Cirith Ungol region",
+  title: "Place pages — deepen thin endings, add Torech Ungol & Durthang & Haudh-en-Nirnaeth & Bucklebury Ferry, fix Ettenmoors & Mount Gram region",
   scope: "Small, verified increments only.",
 
   // ─── Place regions ──────────────────────────────────────────────────────────
   // File new places under existing contents-page regions so the seed
   // fast-fail check passes — every place must be filed under a region.
   placeRegions: {
-    "The Shire & Eriador": ["calen", "combe", "three-farthing-stone", "green-dragon", "white-downs"],
+    "The Shire & Eriador": ["calen", "combe", "three-farthing-stone", "green-dragon", "white-downs", "bucklebury-ferry"],
     // fix: cuivienen (Cuiviénen, Bay of the Awakening) is the bay on the
     // Inland Sea of Helcar in Beleriand, not Harad or the Far East.
     // fix: haudh-en-nirnaeth (Hill of Tears) stands on Anfauglith in Beleriand.
@@ -30,7 +30,9 @@ export const pack: Pack = {
     // ran to the west gate of Khazad-dûm".
     // fix: moria-gate (the Doors of Durin) is the western entrance to Khazad-dûm,
     // squarely in the Misty Mountains, not the Shire.
-    "The Misty Mountains & the North": ["eregion", "ost-in-edhil", "moria-gate", "carn-dum"],
+    // fix: ettenmoors (Ettenmoors) and mount-gram (Mount Gram) lie in the
+    // foothills of the Misty Mountains north of Rivendell, not in the Shire.
+    "The Misty Mountains & the North": ["eregion", "ost-in-edhil", "moria-gate", "carn-dum", "ettenmoors", "mount-gram"],
     "Rohan & Gondor": ["snowbourn", "ered-nimrais"],
     "Valinor & the Blessed Realm": [],
   },
@@ -129,6 +131,15 @@ export const pack: Pack = {
       "mound",
       "s",
       "The great mound raised by Morgoth's Orcs on the plain of Anfauglith, where all the bodies of the fallen in the Nirnaeth Arnoediad were gathered — Elves, Men, and Dwarves alike. The Elves named it Haudh-en-Ndengin, the Hill of Slain, and Haudh-en-Nirnaeth, the Hill of Tears. Grass grew green upon it alone in all the desert of Anfauglith, and no creature of Morgoth trod there (*The Silmarillion*, \"Of the Fifth Battle: Nirnaeth Arnoediad\")."
+    ],
+    // Bucklebury Ferry: the crossing of the Brandywine on the road to Buckland.
+    // *The Fellowship of the Ring*, Book I, Chapter 4.
+    [
+      "bucklebury-ferry",
+      "Bucklebury Ferry",
+      "ferry",
+      "l",
+      "The ferry at Bucklebury on the Brandywine River, the main crossing into Buckland from the Shire. Frodo and his companions crossed here on their flight from the Shire, pursued by the Black Riders, who were forced to ride north to the Brandywine Bridge (*The Fellowship of the Ring*, \"A Short Cut to Mushrooms\")."
     ],
   ],
 
@@ -268,6 +279,20 @@ export const pack: Pack = {
     // alone in Anfauglith.
     "haudh-en-nirnaeth":
       "The Hill of Tears stands yet in the wastes of Anfauglith, its grass green while all around is dust and ash. It drowned with Beleriand at the War of Wrath; the swords of the Eldar and the Edain crumble to rust beneath the waves, and the green hill is a reef now (*The Silmarillion*, \"Of the Fifth Battle: Nirnaeth Arnoediad\"; \"Of the Ruin of Beleriand and the Fall of Fingolfin\").",
+
+    // longbottom deep ending with book-attested detail: Tobold Hornblower.
+    longbottom:
+      "The pipe-weed grows sweet; the Southfarthing folk tend their fields, and the village sleeps by the Water. " +
+      "Tobold Hornblower first grew the true pipe-weed in his gardens here about SR 1070 (TA 2740), and the best home-grown still comes from this district — Longbottom Leaf, Old Toby, and Southern Star (*The Fellowship of the Ring*, Prologue; *The Two Towers*, \"Flotsam and Jetsam\").",
+
+    // bucklebury deep ending with book-attested detail: the Ferry and Frodo's flight.
+    bucklebury:
+      "The village thrives on the Brandywine; the ferry runs, the Hall glows, and the Bucklanders keep their boats. " +
+      "Frodo walked from Hobbiton to Bucklebury Ferry on September 20th, 3018, crossing the Brandywine by night with Merry, Pippin, and Sam; the Black Riders reached the ferry-bank moments later but could not follow, having to ride north to the Bridge (*The Fellowship of the Ring*, \"A Short Cut to Mushrooms\"; \"A Conspiracy Unmasked\").",
+
+    // bucklebury-ferry deep ending with book-attested detail.
+    "bucklebury-ferry":
+      "The ferry-boat still crosses the Brandywine at Bucklebury; the Black Riders dared not enter the water, and rode twenty miles north to the Bridge instead. The ferryman's cottage stands empty now, but the landing is kept clear by the Bucklanders (*The Fellowship of the Ring*, \"A Short Cut to Mushrooms\").",
   },
 
   // Place aliases for the new places.
@@ -287,6 +312,8 @@ export const pack: Pack = {
     "ered-nimrais": ["White Mountains", "Ered Nimrais", "the White Mountains", "Mountains of the White Realm"],
     // Haudh-en-Nirnaeth aliases
     "haudh-en-nirnaeth": ["Haudh-en-Ndengin", "Hill of Slain", "Hill of Tears", "the Green Mound"],
+    // Bucklebury Ferry aliases
+    "bucklebury-ferry": ["the Ferry at Bucklebury", "Brandywine Ferry"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
