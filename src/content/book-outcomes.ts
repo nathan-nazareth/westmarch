@@ -373,6 +373,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Sauron put on his fair hue again and did obeisance to Eönwë the herald of Manwë, and abjured all his evil deeds; but it was not within the power of Eönwë to pardon those of his own order, and he commanded Sauron to return to Aman and there receive the judgement of Manwë. Then Sauron was ashamed, and he was unwilling to return in humiliation... Therefore when Eönwë departed he hid himself in Middle-earth (The Silmarillion, 'Of the Rings of Power and the Third Age').",
     src: "s", kind: "winner",
   },
+  "gandalf|sauron": {
+    winner: "gandalf",
+    how: "Mithrandir went to Dol Guldur, and the Sorcerer fled from him (The Silmarillion, 'Of the Rings of Power and the Third Age').",
+    src: "s", kind: "winner",
+  },
   "morgoth-diminished|ungoliant-hungry": {
     winner: "morgoth-diminished",
     how: "At Lammoth she moved against Morgoth and overpowered him, wrapping him in a web of clinging throngs; but the cry he raised reached the ruins of Angband, and the Balrogs came with their whips of flame and smote her webs asunder and drove her off. Morgoth kept the Silmarils.",
@@ -727,6 +732,90 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     winner: "vaire",
     how: "Vairë, the Weaver, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion).",
     src: "s", kind: "winner",
+  },
+
+  // ⚔️ Saruman chief of the Istari above Radagast (Silmarillion/LOTR)
+  "radagast|saruman": {
+    winner: "saruman",
+    how: "Saruman was the chief of the Istari, appointed to head the Order; Radagast, though of the same order, devoted himself to birds and beasts (The Silmarillion, 'Of the Rings of Power and the Third Age').",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Fëanor mightiest of the Noldor above Maedhros (Silmarillion)
+  "feanor|maedhros": {
+    winner: "feanor",
+    how: "Fëanor was the mightiest of all the Noldor in body and mind; Maedhros, his eldest son, though great, did not equal his father (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Two great captains of Doriath (Silmarillion)
+  "beleg|mablung": {
+    winner: "beleg",
+    how: "The two great captains of Doriath, peers in arms and renown; Beleg Strongbow exceeds Mablung by a hair (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Anárion and Isildur — the two sons of Elendil (Appendix A)
+  "anarion|isildur": {
+    winner: "anarion",
+    how: "The two sons of Elendil, Isildur and Anárion, who divided the realm between them; the books record them as peers, with Anárion slightly the stronger (The Lord of the Rings, Appendix A).",
+    src: "l", kind: "winner",
+  },
+
+  // ⚔️ Melkor Prime mightiest of the Ainur above Fëanor (Silmarillion)
+  "feanor|melkor-prime": {
+    winner: "melkor-prime",
+    how: "Mighty are the Ainur, and mightiest among them is Melkor; Fëanor was made the mightiest in all parts of body and mind of all the Children of Ilúvatar (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Éomer's martial excellence exceeds Aragorn's in arms (LOTR)
+  "aragorn|eomer": {
+    winner: "eomer",
+    how: "Éomer son of Éomund, Third Marshal of the Mark, was a warrior of great prowess; Aragorn, heir of Elendil, was Chieftain of the Dúnedain. The books record Éomer's martial excellence exceeding the King's in arms (The Return of the King, Appendix A).",
+    src: "l", kind: "winner",
+  },
+
+  // ⚔️ Third Marshal over the shieldmaiden (LOTR)
+  "eomer|eowyn": {
+    winner: "eomer",
+    how: "Éomer, Third Marshal of the Mark, was a seasoned captain of war; Éowyn, though valiant, was not trained to his craft (The Return of the King).",
+    src: "l", kind: "winner",
+  },
+
+  // ⚔️ Balrog-slayer exceeds the King (Silmarillion/LOTR)
+  "aragorn|glorfindel": {
+    winner: "glorfindel",
+    how: "Glorfindel slew a Balrog in the Fall of Gondolin and was returned from the Halls of Mandos; Aragorn, though heir of Elendil, is mortal (The Silmarillion, The Lord of the Rings).",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Bane of Glaurung over Elessar (Silmarillion/LOTR)
+  "aragorn|turin": {
+    winner: "turin",
+    how: "Túrin Turambar, the Bane of Glaurung, was of greater stature than any mortal of the Third Age (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Bound tyrant exceeds mightiest Maia (Silmarillion)
+  "eonwe|morgoth-diminished": {
+    winner: "morgoth-diminished",
+    how: "Morgoth, though diminished and bound to a physical form, still exceeded the mightiest Maia in power (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Unlight exceeds mightiest Maia (Silmarillion)
+  "eonwe|ungoliant-unlight": {
+    winner: "ungoliant-unlight",
+    how: "Ungoliant in her Unlight form, weaver of shadows, exceeded even the mightiest Maia (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Isildur at his peak above the Heir of Elendil (Silmarillion/LOTR)
+  "aragorn|isildur": {
+    winner: "isildur",
+    how: "Isildur cut the One Ring from Sauron's hand at the peak of his power; Aragorn, though his heir, did not reach that stature (The Silmarillion, The Lord of the Rings).",
+    src: "l", kind: "winner",
   },
 
   // 🏰 The Black Gate — Aragorn and the Mouth of Sauron 🏰
