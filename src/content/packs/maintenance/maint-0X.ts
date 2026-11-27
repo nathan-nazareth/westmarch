@@ -77,7 +77,7 @@ export const pack: Pack = {
     ],
 
     // Nazgûl: the Witch-king fell at the Pelennor Fields ten days before the Ring was unmade
-    "nazgul": ["l,s",
+    "nazgul": ["l",
       "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
       "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."
     ],
@@ -102,8 +102,7 @@ export const pack: Pack = {
     // body, stronger than Manwë in mind, stronger than Varda in light" — the Valaquenta calls
     // Tulkas "Greatest in strength and deeds of prowess", and says Melkor "feared [Varda]
     // more than all others whom Eru made". Replaced both with the books' own words.
-    // Tag s → l,s: Melkor appears as Morgoth in the LotR (Akallabêth, Council of Elrond).
-    "melkor-prime": ["l,s",
+    "melkor-prime": ["s",
       "The first Dark Lord at the height of his power, before his might was dispersed into the corruption of Arda. The mightiest of the Ainur who came into the World was Melkor in his beginning, and he contended with Manwë and all the Valar.",
       "He was the apex of created power — but the books measure him only against the Valar as a whole, and one of them: Tulkas, greatest in strength and deeds of prowess, wrestled him down and cast him upon his face, and Aulë's chain Angainor bound him. In light he stood against Varda himself, whom he feared more than all others whom Eru made. His fall came from within, as his might passed into the corruption of Arda and he could never again be whole."],
     // Morgoth (Diminished): DESC said "Bound to a single physical form" as though it were the
@@ -161,7 +160,7 @@ export const pack: Pack = {
     // the books. The books say their tolls are high, they keep open the High Pass
     // and the Ford of Carrock, they are trusty but not over fond of dwarves, and
     // neither orc nor wolf dared to go to their land.
-    "grimbeorn": ["l",
+    "grimbeorn": ["h,l",
       "Beorn's son, who kept the High Pass and the Carrock after his father.",
       "In the War of the Ring the Beornings kept open the High Pass and the Ford of Carrock — 'their tolls are high,' Glóin said, 'and like Beorn of old they are not over fond of dwarves. Still, they are trusty.' Grimbeorn the Old, son of Beorn, was lord of many sturdy men, and to their land between the Mountains and Mirkwood neither orc nor wolf dared to go."
     ],
