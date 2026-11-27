@@ -308,6 +308,7 @@ export function wireSearchBoxes() {
     const dropId = drop.id || `drop-${side}`;
     drop.id = dropId;
     input.setAttribute("aria-controls", dropId);
+    input.setAttribute("aria-describedby", `search-status-${side}`);
     drop.setAttribute("role", "listbox");
     const searchbox = input.closest(".searchbox");
     let searchTimer;
