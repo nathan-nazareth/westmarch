@@ -556,7 +556,14 @@ body {
   color: var(--rubric); font-size: .95rem; letter-spacing: .06em; font-weight: 700;
   margin: 20px 0 6px; line-height: 1.4;
 }
-.verse-hr { border: none; border-top: 1px solid var(--paper-edge); margin: 22px 0; }
+/* The rule between verses fades at its ends like an ink line laid by hand,
+   and sits on the shared spacing scale like every other gap in the book. */
+.verse-hr {
+  border: none;
+  height: 1px;
+  margin: var(--space-5) 0;
+  background: linear-gradient(to right, transparent, var(--paper-edge) 15%, var(--paper-edge) 85%, transparent);
+}
 .verse-quote {
   margin: 8px 0; padding: 2px 0 2px 16px; border-left: 3px solid var(--paper-edge);
   color: var(--ink-soft); font-style: italic;
