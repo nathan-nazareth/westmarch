@@ -717,6 +717,20 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Aragorn, heir of Elendil and Isildur, Chieftain of the Dúnedain, exceeds Boromir the Captain of Gondor in lineage and stature (The Return of the King).",
     src: "l", kind: "winner",
   },
+  // 🏰 The Pelennor — Faramir and the Witch-king 🏰
+  "faramir|witch-king-of-angmar": {
+    winner: "witch-king-of-angmar",
+    how: "Even as the Nazgûl swerved aside from the onset of the White Rider, there came flying a deadly dart, and Faramir, as he held at bay a mounted champion of Harad, had fallen to the earth.",
+    src: "l", kind: "winner",
+  },
+
+  // 🏰 The Pelennor — Beregond and the troll-chief 🏰
+  "beregond|mountain-troll-of-gorgoroth": {
+    winner: "mountain-troll-of-gorgoroth",
+    how: "At the Pelennor a great company of hill-trolls out of Gorgoroth broke upon the line; Beregond was stunned and overborne by the troll-chief, and would have been bitten, but Pippin stabbed the troll from below and slew it.",
+    src: "l", kind: "override",
+  },
+
 
 };
 

@@ -786,6 +786,26 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "aragorn",
   },
 
+  // 🏰 The Pelennor — Faramir and the Witch-king 🏰
+  "faramir|witch-king-of-angmar": {
+    note: "Even as the Nazgûl swerved aside from the onset of the White Rider, there came flying a deadly dart, and Faramir, as he held at bay a mounted champion of Harad, had fallen to the earth. The chronicle scores the Witch-king the stronger — the dart from the air decided it.",
+    src: "l",
+    chronicle: "witch-king-of-angmar",
+  },
+
+  // 🏰 The Pelennor — Beregond and the troll-chief 🏰
+  "beregond|mountain-troll-of-gorgoroth": {
+    note: "At the Pelennor a great company of hill-trolls out of Gorgoroth broke upon the line; Beregond was stunned and overborne by the troll-chief, and would have been bitten, but Pippin stabbed the troll from below and slew it. The chronicle scores Beregond the stronger — the troll's weight and surprise prevailed in the moment.",
+    src: "l",
+    chronicle: "beregond",
+  },
+
+  // 🏰 The Pelennor — Imrahil and the Nazgûl dart 🏰
+  "imrahil|witch-king-of-angmar": {
+    note: "Imrahil drew the dart from Faramir's wound and staunched it; he believed it came from the Shadows above, for else the fever was not to be understood, though Aragorn judged it a Southron arrow and the Black Breath the true peril. No blade passed between them.",
+    src: "l",
+  },
+
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */
