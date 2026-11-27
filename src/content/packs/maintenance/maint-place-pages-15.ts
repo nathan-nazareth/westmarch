@@ -44,8 +44,10 @@ export const pack: Pack = {
   // Book evidence: "the Ettenmoors, the troll-fells north of Rivendell" (LotR, "A Knife in the Dark").
   // The Ettenmoors lie in the foothills of the Misty Mountains, north of Rivendell; the Hoarwell rises there.
   // Other Misty Mountains foothill places (High Pass, Goblin-town, Carrock, Beorn's House) file under "The Misty Mountains & the North".
-  // Cape of Forochel region moved to "The Misty Mountains & the North" (see maint-place-pages-23).
-  placeRegions: {},
+  // Cape of Forochel region moved to "The Misty Mountains & the North" (corrected from Harad).
+  placeRegions: {
+    "The Misty Mountains & the North": ["cape-of-forochel"],
+  },
 
   // ─── Search/auto-link aliases ──────────────────────────────────────────────────────────────────
   placeAliases: {

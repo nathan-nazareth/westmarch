@@ -53,7 +53,7 @@ export const pack: Pack = {
   // ─── Search/auto-link aliases ─────────────────────────────────────────────────────────────
   placeAliases: {
     "arossiach": ["Arossiach", "Fords of Aros", "the Arossiach"],
-    "cape-of-forochel": ["Cape of Forochel", "Forochel Cape"],
+    "cape-of-forochel": ["Forochel Cape"],
   },
 
   // ─── Empty collections for fields this pack does not touch ──────────────────────────────
