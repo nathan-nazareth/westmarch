@@ -79,7 +79,7 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 40-48",
+  title: "Book-attribution corrections: batches 40-47",
   scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + CORRECTION tag s,l→s (Beleg 1039 in Appendices is a different person). Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices). Batch 45: guide book-tag corrections — elros (s→s,l), tar-ancalime (s→l), tar-minastir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-atanamir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-aldarion (s→l), erendis (s→\"\"), beruthiel (s→\"\"), amdir (s→\"\"). Batch 46: First Age character book-tag corrections — feanor, turgon, idril, dior-eluchil, beren, hurin, huor, tuor, barahir, luthien (all s→s,l); Thorin's companions dori, nori, bifur, bofur, bombur (h→h,l); bolg (h→h,l). Batch 47: character book-tag corrections — oin (l,s→l, only LotR), ori (l,s→l, only LotR), morwen/Túrin's mother (l,s→s, only Silmarillion), manwe (l,s→s, only Silmarillion), melian (l,s→s, only Silmarillion), oropher (s→\"\", only Unfinished Tales).",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
@@ -343,62 +343,6 @@ export const pack: Pack = {
       "The first king of the Woodland Realm, grandfather to Legolas. He marched to the Last Alliance and met his end in the assault on Mordor.",
       "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlad he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home."
     ],
-    // ── Batch 48: corpus-verified guide content corrections ──
-    // legolas: DEEP "took Gimli's son" — Appendices say "Legolas took Gimli Glóin's son" (i.e. Gimli himself), not Gimli's son.
-    //   Also tightened hyperbolic "never misses, never sleeps" → "keen-eyed, needing no sleep like Men".
-    "legolas": ["l",
-      "The Elf of the Fellowship — prince of Mirkwood, keen-eyed, needing no sleep like Men, who rarely misses his mark and never stops making polite jabs at Gimli the Dwarf. Their contest at Helm's Deep is the best running joke in the book.",
-      "He walked into the Council of Elrond as a messenger and left as one of the Nine Walkers. After the War he brought a company of Elves south to the woods of Ithilien, in the heart of Gondor's lands. After Aragorn's death he built a grey ship and sailed West — and took Gimli with him, as the appendices record the great friendship between Elf and Dwarf. Legolas sailed thereafter, seeking the Undying Lands with the memory of the War behind him."
-    ],
-
-    // imrahil: DESC/DEEP "Elven-blooded" — corpus says "he was of high blood" and "Imrahil is a Númenórean name" (App. F); Elven blood not explicit in published texts.
-    //   Changed to "of high Númenórean blood" to match corpus.
-    "imrahil": ["l",
-      "The Prince of Dol Amroth, who rides to Minas Tirith with swan-knights and learns in the Houses of Healing that Éowyn still lives — he is the one who tells Éomer she was borne there alive.",
-      "Of high Númenórean blood, wise in war and in council, he led the sortie that saved Faramir from the field and commanded a third of the last army at the Black Gate. He sat among the captains who resolved to march on the Morannon, and ruled Dol Amroth long into the Fourth Age; the swan-knights' house endured after him. When Éomer asked for his sister, Imrahil said: 'But the Lady Éowyn was yet living when they bore her hither. Did you not know?' — giving Éomer the first hope she had survived."
-    ],
-
-    // faramir: DESC "Learns to love books" — books say "wise and learned in the scrolls of lore and song" (Beregond's words).
-    //   Changed "books" to "lore" for book accuracy.
-    "faramir": ["l",
-      "Boromir's younger brother — the captain of Ithilien who captures Frodo and lets him go, because he understands what the Ring is where his brother could not. Learns to love lore and Éowyn both.",
-      "He took the Black Breath defending the causeway forts, and his father Denethor, mad with despair, nearly burned him alive on a pyre — saved by Beregond's desertion and Pippin's running. Healed by Aragorn, he wed Éowyn and was made the first Prince of Ithilien, ruling the gardens of Emyn Arnen in the lee of the mountains he had guarded all his life."
-    ],
-
-    // ── Batch 48 (cont.): corpus-verified guide content corrections for Half-elven and First Age characters ──
-    // earendil: DESC "fleet of fifty ships" — corpus shows only Vingilot with three mariners (Falathar, Erellont, Aerandir).
-    //   Corrected to single ship Vingilot; kept accurate LotR citation (Frodo's phial).
-    "earendil": ["l,s",
-      "The half-Elven mariner, son of [[tuor|Tuor]] and [[idril|Idril]], husband of [[elwing|Elwing]] and father of [[elrond|Elrond]] and [[elros|Elros]], built the ship Vingilot and sailed with Elwing and three mariners to Aman. There he pleaded before [[manwe|Manwë]] for the Elves and Men, and the Valar sent their host against Morgoth. The Silmaril was set upon his brow, and Eärendil became the Star whose light Frodo later carried in the phial. (*The Silmarillion*, 'Of the Voyage of Eärendil and the War of Wrath'; *The Fellowship of the Ring*, Book II, Ch. 3, 'The Ring Goes South').",
-      "After the Third Kinslaying, Elwing cast herself into the sea with the Silmaril. Ulmo raised her as a white bird, and she flew to Eärendil's ship; with the Silmaril guiding them through the Shadowy Seas, they reached Aman. Eärendil left the ship and pleaded before the Valar for pardon and aid for both kindreds. In the ensuing War of Wrath he fought with the western host and slew Ancalagon. Manwë then set Eärendil in the heavens with the Silmaril upon his brow. The judgement of Manwë barred Eärendil and Elwing from walking again among either kindred in the Outer Lands; Elwing chose the Elven fate and dwelt alone by Ulmo's waters in a white tower, where the sea-birds came to her. (*The Silmarillion*, 'Of the Voyage of Eärendil and the War of Wrath'.)"
-    ],
-
-    // elendil: book tag s,l verified (Silmarillion Akallabêth + Of the Rings of Power; LotR Appendices).
-    //   Text is accurate; no changes needed beyond confirming tag.
-    "elendil": ["s,l",
-      "The Tall — the lord who fled the drowning of Númenor with his sons and founded the realms of Men in Middle-earth, Arnor in the north and Gondor in the south. He bore three of the Seven Stones, the gift of the Eldar; his sons bore two apiece, and the White Tree sailed out of Númenor in Isildur's ship, not his.",
-      "Elendil did all that his father Amandil had bidden, and his ships lay off the east coast of the land; the Faithful put aboard their wives and their children, and their heirlooms, and great store of goods. 'And Seven Stones they had, the gift of the Eldar; but in the ship of Isildur was guarded the young tree, the scion of Nimloth the Fair.' The White Tree went out of Númenor in Isildur's keeping, not his own. 'Nine ships there were: four for Elendil, and for Isildur three, and for Anárion two; and they fled before the black gale out of the twilight of doom into the darkness of the world.' Elendil bore three of the Seven Stones, and his sons each two; his were set in towers upon Emyn Beraid, and upon Amon Sûl, and in the city of Annúminas. Elendil and his sons after founded kingdoms in Middle-earth, he in the north and his sons in the south. In SA 3441 came the last combat on the slopes of Orodruin, where Gil-galad died, and Elendil fell, and Narsil broke beneath him; but Sauron himself was overthrown, and Isildur cut the Ring from his hand with the hilt-shard of his father's sword. The shards waited three thousand years for Aragorn."
-    ],
-
-    // elwing: DESC "the Valar healed her and gave her wings" — corpus shows Ulmo bore her up as a white bird,
-    //   not the Valar plural. DEEP "made a bird of the sea" similarly imprecise.
-    //   Corrected to Ulmo's action; kept Valar judgement for the decree.
-    "elwing": ["s,l",
-      "The granddaughter of Lúthien who leapt into the sea holding a Silmaril rather than surrender it — an act that saved the jewel and brought her to the shore of Aman where Ulmo bore her up as a white bird. Mother of Elrond and Elros, ancestress of all Half-elven lines.",
-      "At the last kinslaying the sons of Fëanor took the Havens of Sirion, and she cast herself into the sea with the Silmaril upon her breast. Ulmo bore her up and set her on the shore of Aman; there she was received by the Valar and became as a great white bird, the Silmaril shining on her breast as a star. The Silmarillion says she 'became as a great white bird, and the Silmaril shone upon her breast as a star.' Her union with Eärendil produced Elrond and Elros, the Half-elven. In Valinor she chose the fate of the Eldar, and dwells still in a white tower northward upon the borders of the Sundering Seas, where the sea-birds come to her, while her husband sails the sky."
-    ],
-
-    // turin: DESC uses "Turin" without diacritic; corpus uses "Túrin" throughout.
-    //   DEEP uses "Túrin" correctly but DESC inconsistent. Also DESC meta-reference
-    //   "The Children of Húrin is his book" refers to a posthumous volume, not the corpus.
-    //   DEEP "later prophecy" — Second Prophecy of Mandos is in drafts, not published Silmarillion.
-    //   Corrected diacritics throughout; removed meta-reference; qualified prophecy note.
-    "turin": ["l,s",
-      "Húrin's son — fostered by Thingol, called Adanedhel the Elf-Man, who named himself Neithan the Wronged, Gorthol the Dread Helm, and Turambar Master of Doom. As Mormegil he wielded Gurthang (Anglachel reforged) at Nargothrond, built the bridge that betrayed them, fell under Glaurung's spell, wed Níniel not knowing she was his sister Nienor, slew Brandir unjustly, and fell on his own sword.",
-      "The dragon's dying words revealed to Nienor that her husband was her brother; she leapt from the cliff at Cabed-en-Aras, and Túrin, learning everything at last, killed the messenger Brandir and fell on his own sword. The blade itself spoke, was laid beside him, and Morwen came at last to her son's grave and died there; the Stone of the Hapless stands over mother and both children. An earlier draft prophecy (not in the published Silmarillion) says Túrin shall return at the Dagor Dagorath to drive Morgoth from the dark for ever."
-    ],
-
-
   },
 
   // Places: [slug, name, type, books, description] — override by slug
