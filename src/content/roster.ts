@@ -14,7 +14,7 @@ export type Row =
 // â”€â”€ Valar & great spirits â”€â”€
 const VALAR: Row[] = [
   ["Melkor (Prime)", "Melkor,Prime,Bauglir,the Enemy", "Vala", "Angband", 100, 100, 96, 90, 100, 60000, "The first Dark Lord at his peak, before dispersing his power into Arda; mightiest being in existence."],
-  ["Morgoth (Diminished)", "Morgoth,Bauglir,the Enemy,Melkor diminished", "Vala", "Angband", 90, 90, 86, 73, 100, 60000, "The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel."],
+  ["Morgoth (Diminished)", "Morgoth,Bauglir,the Enemy,Melkor diminished,Melkor", "Vala", "Angband", 90, 90, 86, 73, 100, 60000, "The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel."],
   ["Manwë", "Súlimo", "Vala", "Valinor", 95, 99, 88, 90, 100, 60000, "King of the Valar; elder brother of Melkor."],
   ["Tulkas", "Astaldo", "Vala", "Valinor", 100, 78, 100, 100, 100, 60000, "Wrestled Morgoth to the ground with his bare hands."],
   ["Oromë", "", "Vala", "Valinor", 95, 84, 91, 90, 100, 60000, "The great hunter; first Vala to find the Elves."],
@@ -195,9 +195,12 @@ const MEN_THIRD: Row[] = [
   ["Beorn", "the Skin-changer", "Skin-changer", "the Beornings", 94, 77, 88, 90, 77, 60, "Fell on the goblin lines as a bear at the Five Armies."],
   ["Grimbeorn", "the Old", "Skin-changer", "the Beornings", 88, 72, 84, 80, 74, 65, "Son of Beorn; lord of the Carrock in the War of the Ring."],
   ["Eorl", "the Young", "Man", "Rohan", 80, 72, 82, 80, 72, 60, "First King of the Mark; his riders broke the enemy at the Field of Celebrant.", [100, "T"]],
+  ["Fram", "", "Man", "Éothéod", 80, 85, 90, 80, 85, 40, "Son of Frumgar; slew Scatha the Worm and won his hoard; the Dwarves slew him for it."],
   ["Helm Hammerhand", "", "Man", "Rohan", 96, 64, 82, 72, 82, 68, "Slew many men with his hands in the siege of the Hornburg; found standing, knees unbent.", [100, "T"]],
   ["Wulf", "", "Man", "Dunland", 84, 62, 84, 72, 70, 35, "Dunlending lord who took Edoras; slain by Fréaláf."],
+  ["Fréaláf", "", "Man", "Rohan", 86, 70, 86, 74, 75, 35, "Helm's nephew; surprised Wulf in Meduseld and slew him, regaining Edoras. Second line of Kings."],
   ["Castamir", "the Usurper", "Man", "Gondor", 80, 65, 85, 70, 74, 55, "The Usurper; his kin-strife bled Gondor white."],
+  ["Eldacar", "Vinitharya", "Dúnedain", "Gondor", 82, 80, 86, 72, 80, 120, "Rightful King of Gondor; returned from exile and slew Castamir in combat at the Crossings of Erui.", [240, "M"]],
   ["Eärnur", "", "Dúnedain", "Gondor", 96, 73, 99, 88, 84, 45, "Last King of Gondor; rode to Minas Morgul and was never seen again."],
   ["Gríma", "Wormtongue", "Man", "Rohan", 45, 70, 50, 66, 55, 45, "His tongue was his weapon; Saruman's hand up his back."],
   ["Barliman Butterbur", "", "Man", "Bree", 50, 55, 40, 50, 42, 50, "Host of the Prancing Pony; forgot the letter, made up for it later."],
