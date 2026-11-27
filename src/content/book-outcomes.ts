@@ -317,6 +317,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "In the Second Kinslaying Dior slew Celegorm with his own hand; Curufin and Caranthir also fell, and the kingdom of Doriath was destroyed.",
     src: "s", kind: "winner",
   },
+  "celegorm|huan": {
+    winner: "huan",
+    how: "Huan forsook the service of Celegorm and sprang upon him, so that his horse swerved aside and would not approach Beren; Celegorm cursed both hound and horse, but Huan was unmoved (The Silmarillion, 'Of Beren and Lúthien').",
+    src: "s", kind: "override",
+  },
   "dior-eluchil|curufin": {
     winner: "dior-eluchil",
     how: "In the Second Kinslaying Curufin fell in the Thousand Caves with his brother Celegorm; Dior was slain also by the cruel servants of Celegorm.",

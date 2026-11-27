@@ -118,6 +118,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Beren wrestled Curufin from the saddle and took Angrist from his belt - sparing his life, which the tale has never quite forgiven.",
     src: "s",
   },
+  "beren|celegorm": {
+    note: "Celegorm spurred his horse upon Beren, purposing to ride him down; but Curufin swerving stooped and lifted Lúthien to his saddle. Then Beren sprang from before Celegorm full upon the speeding horse of Curufin, and the Leap of Beren is renowned among Men and Elves. He took Curufin by the throat from behind, and hurled him backward; but Celegorm rode upon him with a spear. In that hour Huan forsook the service of Celegorm, and sprang upon him, so that his horse swerved aside and would not approach Beren. The chronicle scores Celegorm the stronger in a stand-up fight.",
+    src: "s",
+    chronicle: "celegorm",
+  },
   "beren|telchar": {
     note: "At Sarn Athrad Beren fought his last fight and slew the Lord of Nogrod, wresting the Nauglamír from him; the dying Dwarf laid his curse upon all the treasure. The chronicle scores Beren the stronger, and agrees with the book.",
     src: "s",
@@ -296,6 +301,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "celegorm|dior-eluchil": {
     note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. (Vigour corrected — Dior is mortal, not a near-immortal Elven youth.)",
     src: "s",
+  },
+  "celegorm|huan": {
+    note: "Huan forsook the service of Celegorm and sprang upon him, so that his horse swerved aside and would not approach Beren; Celegorm cursed both hound and horse, but Huan was unmoved. The chronicle scores Celegorm the stronger in a stand-up fight; the book records the hound's defiance.",
+    src: "s",
+    chronicle: "celegorm",
   },
   "caranthir|dior-eluchil": {
     note: "In the Second Kinslaying at the Thousand Caves of Doriath, Dior Eluchíl slew dark Caranthir too — Celegorm and Curufin fell beside him, and Dior himself was slain by Celegorm's cruel servants.",
@@ -569,6 +579,16 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   // on her, and when the veil was taken from her she remembered all.
   "glaurung|nienor": {
     note: "At Amon Ethir Nienor stared into the eyes of Glaurung, and he put forth his power and constrained her to gaze into his eyes and laid a spell of utter darkness and forgetfulness upon her; when at last he died the veil of his malice was taken from her and she remembered all the days of her life (The Silmarillion, 'Of the Children of Hurin'). The chronicle scores the Worm the stronger, and agrees with the book.",
+    src: "s",
+    chronicle: "glaurung",
+  },
+  "glaurung|gwindor": {
+    note: "At the Battle of Tumhalad Gwindor son of Guilin was wounded to the death by Glaurung and the Orcs; he bore Glaurung's blast and the spear-thrusts of the enemy, and Túrin bore him out of the rout. The chronicle scores Glaurung the stronger, and the book records Gwindor's fall.",
+    src: "s",
+    chronicle: "glaurung",
+  },
+  "glaurung|orodreth": {
+    note: "At the Battle of Tumhalad Orodreth was slain in the forefront of the battle by Glaurung and the Orcs; all the pride and host of Nargothrond withered away. The chronicle scores Glaurung the stronger, and the book records Orodreth's fall.",
     src: "s",
     chronicle: "glaurung",
   },
