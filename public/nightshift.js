@@ -1,6 +1,6 @@
-// ─── Night-shift board ──────────────────────────────────────────────────
+// ── Night-shift board ─────────────────────────────────────────────────
 // Fetches the shift window and session reports, renders the board, and
-// updates a live countdown timer locally (no polling — the server just
+// updates a live countdown timer locally (no polling - the server just
 // serves static JSON, the browser counts down from the shift window).
 
 const $ = (id) => document.getElementById(id);
@@ -13,6 +13,18 @@ const STALE_AFTER_MS = 45 * 60 * 1000;
 // loop ticking behind the new one, so the handle is kept and cancelled.
 let rafId = null;
 let refreshing = false;
+
+// The board can be narrowed to one kind of session. The chosen filter
+// survives refreshes, so a reader watching the blocked work keeps that view
+// while the numbers underneath keep moving.
+let activeFilter = "all";
+const FILTERS = [
+  { key: "all", label: "All" },
+  { key: "working", label: "Working" },
+  { key: "done", label: "Done" },
+  { key: "blocked", label: "Blocked" },
+  { key: "idle", label: "Idle" },
+];
 
 async function fetchJSON(url) {
   try {
@@ -34,7 +46,7 @@ function formatDuration(ms) {
 
 function renderSession(s) {
   const ageMs = s.updatedAt ? Date.now() - Date.parse(s.updatedAt) : null;
-  // Stale means "was working and went quiet" — a session that never started
+  // Stale means "was working and went quiet" - a session that never started
   // is idle, not stale.
   const stale = s.state !== "done" && s.state !== "idle" && s.updatedAt && (Date.now() - Date.parse(s.updatedAt) > STALE_AFTER_MS);
   const pill = `<span class="state ${s.state} ${stale ? "stale" : ""}">${s.state.toUpperCase()}</span>`;
@@ -60,7 +72,7 @@ function renderSession(s) {
       ${checks}
       ${notes}
       <footer class="session-meta">
-        <span class="value">${meta || "—"}</span>
+        <span class="value">${meta || "-"}</span>
       </footer>
     </article>`;
 }
@@ -83,14 +95,30 @@ function render() {
       <div class="summary-item"><span class="num">${totals.sessions}</span><span class="label">total</span></div>
     `;
 
-    // Sessions
-    const sessionsHTML = data.sessions.length
-      ? data.sessions.map(renderSession).join("")
-      : `<p class="empty">No session reports yet. Create <code>data/nightshift/session-01.json</code> to start.</p>`;
+    // Sessions - narrowed to the chosen filter. The filter buttons carry the
+    // count beside each state, so the reader sees what a click will show.
+    const counts = { all: sessions.length };
+    for (const s of sessions) counts[s.state] = (counts[s.state] || 0) + 1;
+    const shown = activeFilter === "all"
+      ? sessions
+      : sessions.filter((s) => s.state === activeFilter);
+    const filterBar = `<div class="board-filter" role="group" aria-label="Filter sessions by state">${FILTERS.map((f) => {
+      const n = counts[f.key] || 0;
+      const on = f.key === activeFilter;
+      const disabled = n === 0 && f.key !== "all" ? " disabled" : "";
+      return `<button type="button" class="filter-btn${on ? " active" : ""}" data-filter="${f.key}" aria-pressed="${on ? "true" : "false"}"${disabled}>${f.label} <span class="filter-count">${n}</span></button>`;
+    }).join("")}</div>`;
+
+    const sessionsHTML = shown.length
+      ? shown.map(renderSession).join("")
+      : sessions.length
+        ? `<p class="empty">No sessions are ${activeFilter} right now.</p>`
+        : `<p class="empty">No session reports yet. Create <code>data/nightshift/session-01.json</code> to start.</p>`;
 
     document.getElementById("content").innerHTML = `
-      <div class="timer-bar" id="timer-bar">Shift ends in <span id="timer">—</span></div>
+      <div class="timer-bar" id="timer-bar">Shift ends in <span id="timer">-</span></div>
       <div class="board-summary">${summary}</div>
+      ${filterBar}
       <div class="board-main">${sessionsHTML}</div>
     `;
 
@@ -147,6 +175,19 @@ document.addEventListener("click", (e) => {
   if (!target) return;
   e.preventDefault();
   refreshBoard();
+});
+
+// Filter buttons are rendered fresh on every refresh, so they are handled by
+// one delegated listener on the document rather than by handlers attached to
+// each button as it appears.
+document.addEventListener("click", (e) => {
+  const btn = e.target instanceof Element ? e.target.closest("[data-filter]") : null;
+  if (!btn || btn.disabled) return;
+  e.preventDefault();
+  const key = btn.dataset.filter;
+  if (!FILTERS.some((f) => f.key === key) || key === activeFilter) return;
+  activeFilter = key;
+  render();
 });
 
 document.addEventListener("keydown", (e) => {

@@ -75,6 +75,16 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 .summary-item.stale .num { color: var(--blood); }
 .summary-item .label { color: var(--ink-soft); text-transform: uppercase; font-size: .75rem; letter-spacing: .05em; }
 
+/* Filter row - narrow the board to one kind of session. */
+.board-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-bottom: var(--space-4); }
+.filter-btn { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--font-serif-plain); font-size: .9rem; color: var(--ink-soft); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-pill); padding: .3rem .9rem; cursor: pointer; transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease); }
+.filter-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--ink); }
+.filter-btn:disabled { opacity: .45; cursor: default; }
+.filter-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.filter-btn.active { border-color: var(--gold); color: var(--gold-bright); background: rgba(201,162,39,.12); }
+.filter-count { font-size: .75rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.filter-btn.active .filter-count { color: var(--gold-bright); }
+
 /* Timer bar */
 .timer-bar { position: sticky; top: 0; z-index: 10; background: var(--panel); border-bottom: 1px solid var(--panel-edge); padding: var(--space-3) var(--space-4); text-align: center; font-family: var(--font-serif); font-size: 1.5rem; color: var(--gold-bright); }
 
@@ -94,6 +104,7 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
   .session-head { flex-direction: column; align-items: flex-start; }
   .session-scope { max-width: none; }
   .board-summary { flex-direction: column; }
+  .board-filter { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: .25rem; }
 }
 
 /* Refresh control - the board is read live, not frozen at first paint. */
