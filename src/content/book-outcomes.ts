@@ -75,6 +75,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Ecthelion drove his spiked helm into the Balrog's breast and held it - and both drowned in the King's fountain.",
     src: "s", kind: "winner",
   },
+  "gothmog|hurin": {
+    winner: "gothmog",
+    how: "At the Nirnaeth Arnoediad Húrin stood alone against the troll-guard of Gothmog, hewing them down until his axe smoked, and cried 'Aurë entuluva!' seventy times; but the Orcs grappled him by Morgoth's command, and Gothmog bound him and dragged him to Angband with mockery.",
+    src: "s", kind: "winner",
+  },
   "glorfindel|durins-bane": {
     winner: "durins-bane",
     how: "Glorfindel and the Balrog fought upon the peak of Cirith Thoronath in the Falls of Gondolin; both fell into the abyss. The chronicle scores the Dark Lord the stronger — the Balrog's power exceeds even the mightiest Elf-lord.",

@@ -462,6 +462,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "At the Nirnaeth Arnoediad, Gothmog Lord of Balrogs drove a dark wedge between the Elven-hosts, surrounding King Fingon and thrusting Turgon and Húrin aside towards the Fen of Serech; then he turned upon Fingon and hewed him with his black axe. A year later, in the square of the King at Gondolin, Ecthelion of the Fountain drove his spiked helm into the Balrog's breast and held it — and both drowned in the King's fountain. Glorfindel guarded the flanks of Turgon's retreat that day, and in the Falls of Gondolin he and the Balrog fought upon the peak of Cirith Thoronath and both fell into the abyss. The books record no single sword between Glorfindel and Gothmog — the Balrog-captain slew the High King of the Noldor, and the Elf-lord slew a Balrog in the sack of Gondolin.",
     src: "s",
   },
+  "gothmog|hurin": {
+    note: "At the Nirnaeth Arnoediad Húrin stood alone against the troll-guard of Gothmog, hewing them down until his axe smoked, and cried 'Aurë entuluva!' seventy times; but the Orcs grappled him by Morgoth's command, and Gothmog bound him and dragged him to Angband with mockery.",
+    src: "s",
+  },
   "gothmog|turgon": {
     note: "Gothmog died in the square of the King at Gondolin, where he and Ecthelion slew each other; Turgon fell in the ruin of his own tower when it was overthrown. The books record no meeting between the Lord of Balrogs and the hidden King of Gondolin — the Balrog-captain fought at the Nirnaeth a year before, and the King died in the sack.",
     src: "s",
