@@ -736,6 +736,43 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "yavanna",
   },
 
+  // ⚔️ Valar vs Morgoth Diminished — every Vala outmatches the bound tyrant (Silmarillion)
+  "yavanna|morgoth-diminished": {
+    note: "Yavanna, Giver of Fruits, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion). The chronicle scores Yavanna the stronger.",
+    src: "s",
+    chronicle: "yavanna",
+  },
+  "nienna|morgoth-diminished": {
+    note: "Nienna, Lady of Pity, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion). The chronicle scores Nienna the stronger.",
+    src: "s",
+    chronicle: "nienna",
+  },
+  "vana|morgoth-diminished": {
+    note: "Vána, the Ever-young, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion). The chronicle scores Vána the stronger.",
+    src: "s",
+    chronicle: "vana",
+  },
+  "nessa|morgoth-diminished": {
+    note: "Nessa, the Dancer, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion). The chronicle scores Nessa the stronger.",
+    src: "s",
+    chronicle: "nessa",
+  },
+  "irmo|morgoth-diminished": {
+    note: "Irmo, Master of Dreams, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion). The chronicle scores Irmo the stronger.",
+    src: "s",
+    chronicle: "irmo",
+  },
+  "este|morgoth-diminished": {
+    note: "Estë, the Gentle, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion). The chronicle scores Estë the stronger.",
+    src: "s",
+    chronicle: "este",
+  },
+  "vaire|morgoth-diminished": {
+    note: "Vairë, the Weaver, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion). The chronicle scores Vairë the stronger.",
+    src: "s",
+    chronicle: "vaire",
+  },
+
 
   // 📖 Book-attested comparisons (power hierarchy, no sword between them) 📖
   // Beleg and Mablung — the two great captains of Doriath (Silmarillion)

@@ -666,6 +666,44 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Mandos, the Doomsman, exceeds the diminished Morgoth — Rank 8 over Rank 9 in the Valar hierarchy.",
     src: "s", kind: "winner",
   },
+
+  // ⚔️ Valar vs Morgoth Diminished — every Vala outmatches the bound tyrant (Silmarillion)
+  "yavanna|morgoth-diminished": {
+    winner: "yavanna",
+    how: "Yavanna, Giver of Fruits, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+  "nienna|morgoth-diminished": {
+    winner: "nienna",
+    how: "Nienna, Lady of Pity, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+  "vana|morgoth-diminished": {
+    winner: "vana",
+    how: "Vána, the Ever-young, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+  "nessa|morgoth-diminished": {
+    winner: "nessa",
+    how: "Nessa, the Dancer, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+  "irmo|morgoth-diminished": {
+    winner: "irmo",
+    how: "Irmo, Master of Dreams, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+  "este|morgoth-diminished": {
+    winner: "este",
+    how: "Estë, the Gentle, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+  "vaire|morgoth-diminished": {
+    winner: "vaire",
+    how: "Vairë, the Weaver, exceeds the diminished Morgoth — every Vala outmatches the bound tyrant (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+
   // 🏰 The Black Gate — Aragorn and the Mouth of Sauron 🏰
   "aragorn|mouth-of-sauron": {
     winner: "aragorn",
