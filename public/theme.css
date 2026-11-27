@@ -257,6 +257,12 @@ samp {
   overflow-wrap: anywhere;
 }
 
+/* Long code blocks scroll within the page instead of widening it. */
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 /* Small raised and lowered notes must not stretch the lines they sit in. */
 sup,
 sub {
