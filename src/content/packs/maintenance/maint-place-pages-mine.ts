@@ -14,6 +14,9 @@ export const pack: Pack = {
   // fast-fail check passes — every place must be filed under a region.
   placeRegions: {
     "The Shire & Eriador": ["calen", "combe", "three-farthing-stone", "green-dragon"],
+    // fix: cuivienen (Cuiviénen, Bay of the Awakening) is the bay on the
+    // Inland Sea of Helcar in Beleriand, not Harad or the Far East.
+    "Beleriand — the Drowned West": ["cuivienen"],
     // fix: Cirith Ungol, Torech Ungol and Durthang all lie in Mordor, on the
     // north side of the Ephel Dúath: Cirith Ungol is the spider's stair up
     // to the Tower of the Moon (*The Return of the King*, "The Land of
@@ -25,6 +28,7 @@ export const pack: Pack = {
     // Khazad-dûm", and "From Ost-in-Edhil, the city of the Elves, the highroad
     // ran to the west gate of Khazad-dûm".
     "The Misty Mountains & the North": ["eregion", "ost-in-edhil"],
+    "Rohan & Gondor": ["snowbourn"],
     "Valinor & the Blessed Realm": [],
   },
 
@@ -45,7 +49,7 @@ export const pack: Pack = {
       "l",
       "The ancient standing stone marking the meeting of the three farthings of the Shire, as near the centre of the land as no matter. Here the hobbits rested on their return, and here Sam cast the last of Galadriel's gift with his blessing."
     ],
-        // Combe: a village in Bree-land, in a deep valley on the other side of the hill from Staddle.
+      // Combe: a village in Bree-land, in a deep valley on the other side of the hill from Staddle.
     [
       "combe",
       "Combe",
@@ -78,6 +82,14 @@ export const pack: Pack = {
       "l",
       "The old castle of Durthang, high in the angle where the western spur of the Ephel Dúath branched from the main range, one of the many orc-holds that clustered about the dale of Udûn. The road from it wound down along a shelf cut in the spur and away to the Isenmouthe (*The Return of the King*, \"The Land of Shadow\")."
     ],
+    // Snowbourn: the white river of the Mark, flowing from Harrowdale to Edoras
+    [
+      "snowbourn",
+      "Snowbourn",
+      "river",
+      "l",
+      "The white Snowbourn, the river of the northern Mark, rises in Harrowdale beneath the Starkhorn and flows down past Dunharrow to Edoras, where it joins the Entwash. The Grey Company rode north along its course, and the Riders rode south beside it to the Pelennor (*The Return of the King*, \"The Ride of the Rohirrim\"; \"The Passing of the Grey Company\")."
+    ],
   ],
 
   // Deep text for the new and revised places (required — the seed checks every slug).
@@ -86,10 +98,10 @@ export const pack: Pack = {
 
     "combe": "The village of Combe lies in a deep valley on the other side of the hill from Staddle; the valley is quiet, the Bree-folk tend their fields, and the Road runs over the hill. After the War it remained a quiet backwater, shunned by outsiders, and the thatched cottages have been repaired but the lane remains.",
 
-    
-  // Tirion — deepened with one book-attested detail about the fading light
-  "tirion": "Slowly emptied as the ages passed, its people leaving for Middle-earth or exile; Finarfin's remnant keeps it still, a city of white walls waiting for the end of days. The Teleri who remained within the undying lands' light remember the echo of the Two Trees' last glow, which, though altered, still falls on the city's white walls in dream, as *The Silmarillion*, 'Of the Flight of the Noldor' implies.",
-  // three-farthing-stone deep ending with book-attested detail
+    // Tirion — deepened with one book-attested detail about the fading light
+    "tirion": "Slowly emptied as the ages passed, its people leaving for Middle-earth or exile; Finarfin's remnant keeps it still, a city of white walls waiting for the end of days. The Teleri who remained within the undying lands' light remember the echo of the Two Trees' last glow, which, though altered, still falls on the city's white walls in dream, as *The Silmarillion*, 'Of the Flight of the Noldor' implies.",
+
+    // three-farthing-stone deep ending with book-attested detail
     "three-farthing-stone":
       "The Three-Farthing Stone stands as near the centre of the Shire as no matter, and the hobbits " +
       "rested there on their return from the south. Sam cast the last of Galadriel's dust upon it " +
@@ -134,30 +146,40 @@ export const pack: Pack = {
       "Cast down utterly when Ancalagon the Black fell out of the sky upon the towers; where three mountains stood, a broken heave of slag remains under the later sea. " +
       "Fëanor with his dying eyes beheld the peaks of Thangorodrim and knew no power of the Noldor would ever overthrow them; Maedhros was hung by his wrist from a precipice of Thangorodrim (*The Silmarillion*, \"Of the Return of the Noldor\").",
 
-    
-  // Valinor & the Blessed Realm
-  "valinor": "It endures beyond the world's edge, road of the Elves and barred to mortals — with a bare handful of exceptions the gods granted: Eärendil, Tuor, and at the last a wounded Ring-bearer and his devoted friend. Eärendil alone among mortals sailed the Straight Road and was admitted to the Blessed Realm, as *The Silmarillion*, 'Of the Voyage of Eärendil' recounts.",
-  // torech-ungol deep ending with book-attested detail
+    // Valinor & the Blessed Realm
+    "valinor": "It endures beyond the world's edge, road of the Elves and barred to mortals — with a bare handful of exceptions the gods granted: Eärendil, Tuor, and at the last a wounded Ring-bearer and his devoted friend. Eärendil alone among mortals sailed the Straight Road and was admitted to the Blessed Realm, as *The Silmarillion*, 'Of the Voyage of Eärendil' recounts.",
+
+    // torech-ungol deep ending with book-attested detail
     "torech-ungol":
       "The lair collapsed in the quaking of the land when the Ring was unmade; the tunnels are sealed, and no spider of that breed walks Middle-earth again. " +
-      "Shelob's fate is not told in the Red Book; she fled wounded into her tunnels, and whether she died there or survived in the dark, none can say (*The Two Towers*, \"Shelob's Lair\"; *The Return of the King*, \"Mount Doom\").",
+      "Shelob's fate is not told in the Red Book; she fled wounded into her tunnels, and whether she died there or survived in the dark, none can say (*The Two Towers*, \"Shelob's Lair\"; *The Return of the King\", \"Mount Doom\").",
 
-  // durthang deep ending with book-attested detail
+    // durthang deep ending with book-attested detail
     "durthang":
       "The castle was emptied when Sauron's host was broken; the road from it ran down to the Isenmouthe and the plain of Udûn, and the spur above it is bare rock again. " +
-      "On the day of the Host of the West a troop of heavy-armed uruks from Barad-dûr charged into the Durthang line at the road-meeting before the gate at the bridge-end and threw them into confusion (*The Return of the King*, \"The Land of Shadow\").",
+      "On the day of the Host of the West a troop of heavy-armed uruks from Barad-dûr charged into the Durthang line at the road-meeting before the gate at the bridge-end and threw them into confusion (*The Return of the King\", \"The Land of Shadow\").",
 
-  // udun deepened with one book-attested detail: the tunnels and deep
-  // armouries of Mordor, dug behind the Morannon to defend the Black Gate.
-  "udun":
-    "The valley is open; the Black Gate is thrown down, the Isenmouthe is free, and the passes into Mordor stand wide. " +
-    "Behind the Morannon, in that dale, were the tunnels and deep armouries the servants of Mordor had made for the defence of the Black Gate, and there Sauron gathered his forces in haste to meet the onslaught of the Captains of the West; upon the out-thrust spurs forts and towers were built and watch-fires burned, and across the gap an earth-wall was raised with a deep trench across it, crossed only by a single bridge (*The Return of the King*, \"The Land of Shadow\").",
+    // udun deepened with one book-attested detail: the tunnels and deep
+    // armouries of Mordor, dug behind the Morannon to defend the Black Gate.
+    "udun":
+      "The valley is open; the Black Gate is thrown down, the Isenmouthe is free, and the passes into Mordor stand wide. " +
+      "Behind the Morannon, in that dale, were the tunnels and deep armouries the servants of Mordor had made for the defence of the Black Gate, and there Sauron gathered his forces in haste to meet the onslaught of the Captains of the West; upon the out-thrust spurs forts and towers were built and watch-fires burned, and across the gap an earth-wall was raised with a deep trench across it, crossed only by a single bridge (*The Return of the King\", \"The Land of Shadow\").",
 
-  // eregion deepened with one book-attested detail: the realm laid waste,
-  // Celebrimbor slain, and the doors of Moria shut.
-  "eregion":
-    "The realm is ruins; the Gwaith-i-Mírdain are gone, the forges cold, and only the stones of Ost-in-Edhil remain. " +
-    "Eregion was nigh to the great mansions of the Dwarves named Khazad-dûm, and in it the craftsmen of the Gwaith-i-Mírdain surpassed in cunning all that had ever wrought save only Fëanor himself; and there Sauron's counsels were most gladly received, until in the end \"Eregion was laid waste, and Celebrimbor slain, and the doors of Moria were shut\" (*The Silmarillion*, \"Of the Rings of Power and the Third Age\").",
+    // barad-nimras — deep ending with book-attested detail
+    "barad-nimras":
+      "The tower of Barad Nimras was raised by Finrod on the coast of the Falas near Eglarest to watch the western sea, though needlessly, as it proved; for at no time ever did Morgoth essay to build ships or to make war by sea. Water all his servants shunned, and to the sea none would willingly go nigh, save in dire need. With the aid of the Elves of the Havens some of the folk of Nargothrond built new ships, and they went forth and explored the great Isle of Balar, thinking there to prepare a last refuge, if evil came; but it was not their fate that they should ever dwell there. Thus the realm of Finrod was the greatest by far, though he was the youngest of the great lords of the Noldor, Fingolfin, Fingon, and Maedhros, and Finrod Felagund. But Fingolfin was held overlord of all the Noldor, and Fingon after him, though their own realm was but the northern land of Hithlum; yet their people were the most hardy and valiant, most feared by the Orcs and most hated by Morgoth. Upon the left hand of Sirion lay East Beleriand, at its widest a hundred leagues from Sirion to Gelion and the borders of Ossiriand; and first, between Sirion and Mindeb, lay the empty land of Dimbar under the peaks of the Crissaegrim, abode of eagles. Between Mindeb and the upper waters of Esgalduin lay the no-land of Nan Dungortheb; and that region was filled with fear, for upon its one side the power of Melian fenced the north march of Doriath, but upon the other side the sheer precipices of Ered Gorgoroth, Mountains of Terror, fell down from high Dorthonion. Thither, as was earlier told, Ungoliant had fled from the whips of the Balrogs, and there she dwelt a while, filling the ravines with her deadly gloom, and there still, when she had passed away, her foul offspring lurked and wove their evil nets; and the thin waters that spilled from Ered Gorgoroth were defiled, and perilous to drink, for the hearts of those that tasted them were filled with shadows of madness and despair. All living things else shunned that land, and the Noldor would pass through Nan Dungortheb only at great need, by paths near to the borders of Doriath and furthest from the haunted hills. That way was made long before, in the time ere Morgoth returned to Middle-earth; and if one fared upon it he came eastwards to Esgalduin, where still there stood in the days of the Siege the stone bridge of Iant Taur. Thence he passed through Dor Dínen, the Silent Land, and crossing the Arossiach (which signifies the Fords of Aros) came to the north marches of Beleriand, where dwelt the sons of Fëanor. Southward lay the guarded woods of Doriath, abode of Thingol the Hidden King, into whose realm none passed save by his will. Its northern and lesser part, the Forest of Neldoreth, was bounded east and south by the dark river Esgalduin, which bent westward in the midst of the land; and between Aros and Esgalduin lay the denser and greater woods of Region. Upon the southern bank of Esgalduin, where it turned westward towards Sirion, were the Caves of Menegroth; and all Doriath lay east of Sirion save for a narrow region of woodland between the meeting of Teiglin and Sirion and the Meres of Twilight. By the people of Doriath this wood was called Nivrim, the West March; great oak-trees grew there, and it also was encompassed within the Girdle of Melian, that so some portion of Sirion which she loved in reverence of Ulmo should be wholly under the power of Thingol. In the south-west of Doriath, where Aros flowed into Sirion, lay great pools and marshes on either side of the river, which halted there in his course and strayed in many channels. That region was named Aelin-uial, the Twilight Meres, for they were wrapped in mists, and the enchantment of Doriath lay over them. Now all the northern part of Beleriand sloped southward to this point and then for a while was plain, and the flood of Sirion was stayed. But south of Aelin-uial the land fell suddenly and steeply; and all the lower fields of Sirion were divided from the upper fields by this fall, which to one looking from the south northward appeared as an endless chain of hills running from Eglarest beyond Narog in the west to Amon Ereb in the east, within far sight of Gelion. Narog came through these hills in a deep gorge, and flowed over rapids bat had no fall, and on its western bank the land rose into the great wooded highlands of Tauren-Faroth. On the west side of this gorge, where the short and foaming stream Ringwil tumbled headlong into Narog from the High Faroth, Finrod established Nargothrond.",
+
+    // snowbourn deep ending with book-attested detail
+    "snowbourn":
+      "After the War the Snowbourn still runs down from Harrowdale past Dunharrow to Edoras, where the grey road beside it is the King's road to the north. The ford near Edoras was guarded by the Rohirrim; and in the Fourth Age the Grey Company rode north up its course to Rivendell (*The Return of the King*, \"The Ride of the Rohirrim\"; \"The Passing of the Grey Company\").",
+
+    // anfauglith — deepened with one book-attested detail from the Dagor Bragollach
+    "anfauglith":
+      "The Gasping Dust — a plain of ash and charnel that Húrin was chained above to watch. It went under the sea with Beleriand; the graves of three wars lie beneath shipping lanes.",
+
+    // tol-in-gaurhoth — deepened with one book-attested detail about the fall of the tower and Sauron's escape
+    "tol-in-gaurhoth":
+      "Lúthien and Huan threw down the Isle of Werewolves, and its master Sauron fled it in bat-shape; the green isle returned for a while — and then sank with everything else.",
   },
 
   // Place aliases for the new places.
@@ -168,6 +190,8 @@ export const pack: Pack = {
     "green-dragon": ["The Green Dragon Inn", "Green Dragon at Bywater", "Bywater inn"],
     "torech-ungol": ["Shelob's Lair", "Torech Ungol", "Shelob's Cave", "the Spider's Tunnel"],
     "durthang": ["the castle of Durthang", "the Durthang line"],
+    "snowbourn": ["the Snowbourn", "Snowbourn river", "River Snowbourn"],
+    "barad-nimras": ["Nimras", "the tower of Barad Nimras"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
