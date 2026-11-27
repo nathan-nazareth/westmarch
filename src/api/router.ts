@@ -64,7 +64,7 @@ export function createRouter(platform: Platform) {
   // size chunks parse at most FIGHT_CHUNK_ROWS + 1 statements, once, and
   // keep the retained SQL tiny. Every chunk of one flush shares ONE
   // explicit transaction, so the journal write count per flush is the same.
-  const FIGHT_CHUNK_ROWS = 128;
+  const FIGHT_CHUNK_ROWS = 512;
   // Bound both statement preparation and retained SQL to eight fixed sizes.
   // Decomposing a flush from largest to smallest preserves row order while
   // avoiding a separate cached INSERT statement for every possible remainder.
