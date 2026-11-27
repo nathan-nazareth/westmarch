@@ -57,7 +57,7 @@ export const pack: Pack = {
 
     // Orodreth: DESC claimed "He listened when he should not have — to Túrin" but the books show
     // Orodreth was troubled by Ulmo's warning and Túrin would not hearken.
-    "orodreth": ["s",
+    "orodreth": ["s,l",
       "The reluctant king of Nargothrond after Finrod, father of Finduilas. He heard Ulmo's warning but could not master Túrin's pride, and the hidden city was lost.",
       "Crowned reluctantly after Finrod's departure, he was a quiet king — until Túrin's bold counsel steered him wrong: the great bridge over the Narog, open war instead of stealth. When Ulmo's messengers warned him to shut the doors and cast the stones of pride into the river, Orodreth was troubled but Túrin would not hearken. Glaurung needed only to follow the river-road. At Tumhalad Orodreth fell with his host, and days later the city itself; his daughter Finduilas died in the sack."
     ],
