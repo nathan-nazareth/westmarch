@@ -125,6 +125,15 @@ function render() {
       <div class="board-main">${sessionsHTML}</div>
     `;
 
+    // A filter click redraws the board, and the redraw replaces the button
+    // the reader pressed. Put the focus back on the active filter so
+    // keyboard and screen-reader users do not lose their place.
+    if (restoreFilterFocus) {
+      restoreFilterFocus = false;
+      const activeBtn = document.querySelector(`#content [data-filter="${activeFilter}"]`);
+      if (activeBtn) activeBtn.focus();
+    }
+
     // Say when this picture of the shift was taken, so a reader knows how old
     // the numbers on the board are.
     const stamp = document.getElementById("updated-at");
@@ -190,6 +199,9 @@ document.addEventListener("click", (e) => {
   const key = btn.dataset.filter;
   if (!FILTERS.some((f) => f.key === key) || key === activeFilter) return;
   activeFilter = key;
+  // The redraw below replaces the button that was clicked, so remember to
+  // hand the focus back to the filter once the new board is in place.
+  restoreFilterFocus = true;
   render();
 });
 
