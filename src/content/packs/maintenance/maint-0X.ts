@@ -646,6 +646,29 @@ export const pack: Pack = {
     "tom-bombadil": ["l",
       "The great mystery of The Lord of the Rings — a singing, skipping fellow in yellow boots, older than the old, completely unbothered by the Ring. The books do not explain what he is.",
       "The Ring has no power over him and he no power over it — which is exactly why the Council rejected sending it to him: he would forget it, or lose it, or cast it away. Goldberry's answer when Frodo asks is the best the book gives: 'He is.' He is still in his wood, presumably, singing."],
+
+    // ── Batch 19 (this sweep): three character guide improvements verified against corpus ──
+    // bilbo-baggins: DEEP said "the only one to touch the Undying Lands before Sam" — Frodo
+    // and Bilbo sailed together on the same ship (Appendices: "Frodo and Bilbo depart over
+    // Sea with the Three Keepers"), so Bilbo was not the only one. Changed to "one of the
+    // first to touch the Undying Lands, before Sam".
+    "bilbo-baggins": ["h,l",
+      "The original hobbit: a respectable gentlehobbit who is talked into burglary by thirteen Dwarves and a wizard, riddles a dragon, and comes home with a magic ring he thinks is just a trinket. Sixty years later that ring nearly ends the world.",
+      "He gave up the Ring at Bag End on Gandalf's word — the first bearer ever to surrender it alive — and spent his last years in Rivendell writing memoirs and translating elvish lore. On 29 September 3019 he sailed over Sea with Frodo and the Ring-bearers, aged one hundred and thirty-one: the oldest hobbit who ever lived, and one of the first to touch the Undying Lands, before Sam."],
+
+    // fingon: DEEP said "one ensnared him with its whip of fire" — the Silmarillion says
+    // "another Balrog came behind and cast a thong of fire about him". "Thong" is the
+    // book's word; tightened.
+    "fingon": ["s",
+      "Fingolfin's son, called the Valiant — famous for climbing Thangorodrim to rescue his friend Maedhros from torture. He became High King and met his end fighting Gothmog at the great battle of Unnumbered Tears.",
+      "The rescue on Thorondor's eagle ended the feud of the houses and knit the Noldor together. As king, Fingon held the north through the Bragollach and assembled the great union of the Nirnaeth Arnoediad. When it broke in betrayal, the Balrogs closed on him: one ensnared him with a thong of fire, and Gothmog's black axe clove his helm. Turgon gathered the remnant and fled south; the fall of the king broke the northern kingdoms for ever."],
+
+    // finwe: verified against corpus. Míriel (with accent) consumed in bearing Fëanor;
+    // Finwë wed Indis, sowing discord; slain at Formenos doors, first blood in Aman.
+    // Text already accurate; copied in full for completeness.
+    "finwe": ["s",
+      "The first High King of the Noldor, father of Fëanor, Fingolfin and Finarfin. He is the start of nearly every important Elven family tree.",
+      "He lost his first wife Míriel to the birth of Fëanor and married Indis, which sowed the brothers' discord. At the darkening of Valinor he alone stood at Formenos's doors against Morgoth, and was slain there — the first of the Eldar to be killed in the Blessed Realm, and the first blood of the whole war."],
   },
   places: [
     // From world.ts — esgaroth is named in the LotR appendices too.
