@@ -279,8 +279,14 @@ body {
   border: 1px solid var(--paper-edge); border-radius: var(--radius-sm);
   color: var(--ink-soft); text-decoration: none; font-size: .88rem; font-style: italic;
   background: rgba(255,252,242,.5);
+  transition: color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease),
+    background-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
 }
-.arena-cta:hover { border-color: var(--rubric); color: var(--rubric); }
+.arena-cta:hover {
+  border-color: var(--rubric); color: var(--rubric); background: var(--rubric-wash);
+  transform: translateY(-1px);
+}
+.arena-cta:active { transform: translateY(0); }
 
 /* ── Book-settled duels ── */
 .book-duels { margin-top: 22px; max-width: var(--measure); }
