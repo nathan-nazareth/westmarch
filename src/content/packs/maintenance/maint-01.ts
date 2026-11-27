@@ -75,6 +75,14 @@ export const pack: Pack = {
     "nori": ["h,l",
       "A Dwarf of the company with a scattered past and a flute. Of the House of Durin, a more remote kinsman of Thorin.",
       "A Dwarf of the company with a scattered past and a flute. The books never quite explain what he did ..."],
+  // Celeborn: add book-attested detail + tighten vague "refuges of the coast"
+  "celeborn": ["l,s",
+    "Galadriel's husband and co-ruler of Lothlórien — the calm silver lord beside the blazing star. Lord of the Galadhrim, who gave the phial of Galadriel to Frodo.",
+    "Celeborn of Doriath, kinsman of Thingol, outlasted the First Age and rose with Galadriel to rule Lothlórien. When she sailed he could not go with her: he stayed behind, lord of an emptying wood, and only after years followed her down to the Havens and over sea. Even among the Wise, some partings are slower than others."],
+  // Imrahil: correct the army-command claim, add Silver Swan standard to safe summary
+  "imrahil": ["l",
+    "The Prince of Dol Amroth, who rides to Minas Tirith with swan-knights and the Silver Swan standard, and learns in the Houses of Healing that Éowyn still lives — he is the one who tells Éomer she was borne there alive.",
+    "Elven-blooded, wise in war and in council, he led the sortie that saved Faramir from the field and was a captain at the Black Gate with the men of Dol Amroth. He sat among the captains who resolved to march on the Morannon, and ruled Dol Amroth long into the Fourth Age; the swan-knights' house endured after him. When Éomer asked for his sister, Imrahil said: 'But the Lady Éowyn was yet living when they bore her hither. Did you not know?' — giving Éomer the first hope she had survived."],
   },
 
   // Places: full PlaceRow [slug, name, type, books, description].

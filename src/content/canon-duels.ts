@@ -414,10 +414,6 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Maedhros fell in the east at the Nirnaeth Arnoediad; Túrin was then a child of eight years, born in the year Beren came upon Lúthien. The books never bring them together.",
     src: "s",
   },
-  "turin|beleg": {
-    note: "Beleg Cúthalion cut the fetters that bound Túrin, and the blade slipped: Túrin woke in a waking of rage and fear and slew Beleg thinking him a foe, and then stood over him in the lightning, knowing what he had done.",
-    src: "s",
-  },
   "saeros|turin": {
     note: "On the next day Saeros waylaid Túrin as he set out from Menegroth to return to the marches; Túrin overcame him and set him to run naked as a hunted beast through the woods; Saeros, fleeing in terror before him, fell into the chasm of a stream and his body was broken on a great rock in the water.",
     src: "s",
