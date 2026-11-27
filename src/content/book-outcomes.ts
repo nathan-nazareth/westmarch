@@ -661,6 +661,27 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
 
   // ⚔️ Valar hierarchy — valar_rankings.md (Silmarillion) ⚔️
   // Adjacent ranks: Tulkas > Varda > Manwë > Ulmo > Aulë > Oromë > Mandos > Morgoth (Diminished)
+  // Queens of the Valar above Mandos the Doomsman
+  "mandos|nienna": {
+    winner: "nienna",
+    how: "Nienna, Lady of Pity, exceeds Mandos the Doomsman in the Valar hierarchy — the Queens of the Valar stand above the Doomsman (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+  "mandos|vana": {
+    winner: "vana",
+    how: "Vána, the Ever-young, exceeds Mandos the Doomsman in the Valar hierarchy — the Queens of the Valar stand above the Doomsman (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+  "mandos|nessa": {
+    winner: "nessa",
+    how: "Nessa, the Dancer, exceeds Mandos the Doomsman in the Valar hierarchy — the Queens of the Valar stand above the Doomsman (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+  "mandos|yavanna": {
+    winner: "yavanna",
+    how: "Yavanna, Giver of Fruits, exceeds Mandos the Doomsman in the Valar hierarchy — the Queens of the Valar stand above the Doomsman (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
   "tulkas|varda": {
     winner: "tulkas",
     how: "Tulkas the Wrestler, champion of the Valar, exceeds Varda in raw strength. The Silmarillion ranks him above her in the hierarchy of the Powers.",
