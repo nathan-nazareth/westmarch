@@ -108,8 +108,11 @@ export function scoreMatch(c: MatchCandidate, qn: string): number {
       s = 70;
     } else if (qc.length >= 3) {
       // Only compute Levenshtein for reasonably long queries
-      const distance = lev(qc, tc);
       const maxLen = Math.max(qc.length, tc.length);
+      // The length difference is a lower bound on edit distance. Skip
+      // candidates that cannot reach the fuzzy-match threshold.
+      if (Math.abs(qc.length - tc.length) > maxLen * 0.45) continue;
+      const distance = lev(qc, tc);
       const sim = 1 - distance / maxLen;
       if (sim >= 0.55) {
         s = Math.round(sim * 60);
