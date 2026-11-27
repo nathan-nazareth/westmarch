@@ -675,6 +675,27 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "l", kind: "winner",
   },
 
+  // 🧝 Galadriel vs Celeborn & Melian 🧝
+  // Silmarillion/LOTR: Galadriel was the mightiest and fairest of the Elves remaining.
+  "celeborn|galadriel": {
+    winner: "galadriel",
+    how: "Galadriel was the mightiest and fairest of all the Elves that remained in Middle-earth; Celeborn, prince of Doriath of old, was her lord but did not equal her in power.",
+    src: "s", kind: "winner",
+  },
+  "galadriel|melian": {
+    winner: "galadriel",
+    how: "Galadriel was the mightiest and fairest of all the Elves that remained in Middle-earth; Melian the Maia queen guarded Doriath with her girdle.",
+    src: "s", kind: "winner",
+  },
+
+  // 👑 Thingol vs Melian 👑
+  // Silmarillion: Thingol was King of Doriath and saw the Light of the Trees before the Sun.
+  "melian|thingol": {
+    winner: "thingol",
+    how: "Thingol was King of Doriath and saw the Light of the Trees before the Sun; Melian his queen was a Maia of great power.",
+    src: "s", kind: "winner",
+  },
+
 };
 
 /**
