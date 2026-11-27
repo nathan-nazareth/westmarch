@@ -79,8 +79,8 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 40-47",
-  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + CORRECTION tag s,l→s (Beleg 1039 in Appendices is a different person). Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices). Batch 45: guide book-tag corrections — elros (s→s,l), tar-ancalime (s→l), tar-minastir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-atanamir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-aldarion (s→l), erendis (s→\"\"), beruthiel (s→\"\"), amdir (s→\"\"). Batch 46: First Age character book-tag corrections — feanor, turgon, idril, dior-eluchil, beren, hurin, huor, tuor, barahir, luthien (all s→s,l); Thorin's companions dori, nori, bifur, bofur, bombur (h→h,l); bolg (h→h,l). Batch 47: character book-tag corrections — oin (l,s→l, only LotR), ori (l,s→l, only LotR), morwen/Túrin's mother (l,s→s, only Silmarillion), manwe (l,s→s, only Silmarillion), melian (l,s→s, only Silmarillion), oropher (s→\"\", only Unfinished Tales).",
+  title: "Book-attribution corrections: batches 40-48",
+  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + CORRECTION tag s,l→s (Beleg 1039 in Appendices is a different person). Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices). Batch 45: guide book-tag corrections — elros (s→s,l), tar-ancalime (s→l), tar-minastir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-atanamir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-aldarion (s→l), erendis (s→\"\"), beruthiel (s→\"\"), amdir (s→\"\"). Batch 46: First Age character book-tag corrections — feanor, turgon, idril, dior-eluchil, beren, hurin, huor, tuor, barahir, luthien (all s→s,l); Thorin's companions dori, nori, bifur, bofur, bombur (h→h,l); bolg (h→h,l). Batch 47: character book-tag corrections — oin (l,s→l, only LotR), ori (l,s→l, only LotR), morwen/Túrin's mother (l,s→s, only Silmarillion), manwe (l,s→s, only Silmarillion), melian (l,s→s, only Silmarillion), oropher (s→\"\", only Unfinished Tales). Batch 48: character book-tag corrections — haldir (l,s→l, Silmarillion Haldir is different), cirdan (l→l,s, appears in Silmarillion), voronwe (l,s→s, LotR Mardil Voronwë is different, fix diacritic), arwen (l,s→l, not in Silmarillion).",
     // Batch 49 (corpus-verified): varda/orome/aule (s to s,l, appear in LotR Appendices); witch-king/mouth-of-sauron/durins-bane/gwaihir/landroval (l,s to l, only in LotR).
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
@@ -225,9 +225,10 @@ export const pack: Pack = {
       "She was a Black Númenórean princess wed to King Tarannon of Gondor for alliance, and loathed the sea, the city and her husband. Her ten cats went out at night and came back and whispered to her, and the white one eavesdropped on them; all Gondor feared her. At last Tarannon put her and her cats aboard a ship and set it adrift, and the last anyone saw of Queen Berúthiel, she was standing at the stern, watching Gondor diminish."
     ],
     // amdir: from Unfinished Tales only; not in Silmarillion or LotR — tag s → ""
+    // Fixed guide_deep: removed false Silmarillion citations (no "Of the Children of Finrod" chapter, no Appendix B)
     "amdir": ["",
       "Amdír of the House of Bëor was an Elf who married [[idril]], daughter of [[fingolfin]], and became the father of [[aredhel]]. He remained in Beleriand and later led an alliance from Eriador against Sauron when the Dark Lord returned to Middle-earth.",
-      "Amdír belonged to the House of Bëor, the kindred of [[finrod-felagund]], and wedded [[idril]], daughter of [[fingolfin]]; their daughter was [[aredhel]] (*The Silmarillion*, \"Of the Children of Finrod\"). Amdír and Iðril stayed in Beleriand while many of the Noldor returned to Valinor. When [[sauron]] returned in the Second Age, Amdír—also called Malgalad—led Elves and Men of the North from Eriador against him. He was slain in the Battle of Eilenach Arachon, and Iðril died of grief not long afterward (*The History of Middle-earth*; *The War of the Jewels*; *The Silmarillion*, Appendix B, \"The Second Age\").\n\nHis war therefore belongs to the early Second Age, not the Last Alliance and not the Third Age battle at Dagorlad. Nor was Amdír a king of Lórien: the golden lordship of Lórien under Celeborn and Galadriel came later and in another part of Middle-earth."
+      "Amdír belonged to the House of Bëor, the kindred of [[finrod-felagund]], and wedded [[idril]], daughter of [[fingolfin]]; their daughter was [[aredhel]]. Amdír and Iðril stayed in Beleriand while many of the Noldor returned to Valinor. When [[sauron]] returned in the Second Age, Amdír—also called Malgalad—led Elves and Men of the North from Eriador against him. He was slain in the Battle of Eilenach Arachon, and Iðril died of grief not long afterward (*The History of Middle-earth*; *The War of the Jewels*).\n\nHis war therefore belongs to the early Second Age, not the Last Alliance and not the Third Age battle at Dagorlad. Nor was Amdír a king of Lórien: the golden lordship of Lórien under Celeborn and Galadriel came later and in another part of Middle-earth."
     ],
 
     // ── Batch 46: corpus-verified character book-tag corrections for First Age figures & Dwarf companions ──
@@ -343,6 +344,32 @@ export const pack: Pack = {
     "oropher": ["",
       "The first king of the Woodland Realm, grandfather to Legolas. He marched to the Last Alliance and met his end in the assault on Mordor.",
       "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlad he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home."
+    ],
+
+    // ── Batch 48: corpus-verified character book-tag corrections (Lothlórien & First Age) ──
+    // haldir: the Silmarillion Haldir is a DIFFERENT character (lord of the Haladin, slain at Nirnaeth).
+    //   The Lothlórien marchwarden appears ONLY in LotR — tag l,s → l
+    "haldir": ["l",
+      "The marchwarden who guides the Fellowship through Lothlórien's golden woods — one of the few Elves to speak plainly with mortals.",
+      "He and his brothers kept the fences of Lórien, meeting strangers rarely and enemies once. No tale tells his fate; the wardens' part in the later war is not written, and it is enough that he guided the Ring-bearer through the golden wood and spoke for its hospitality to mortals."
+    ],
+    // cirdan: appears in Silmarillion (Havens of the Falas, Isle of Balar, Balar, Sirion) AND LotR — tag l → l,s
+    "cirdan": ["l,s",
+      "The Shipwright, the oldest Elf remaining in Middle-earth during the War of the Ring. He has built ships at the Grey Havens since the First Age — and gave Narya to Gandalf.",
+      "Círdan awoke at Cuiviénen with the first Elves, and a chance of the Great Journey held him by the sea for all the ages since — the builder of every white ship that ever sailed West. He bore Narya through the dark years and gave it to Gandalf at the landings, telling him its fire would be needed. After the Ring-bearers sailed he remained at the Havens still, to build and launch the last ship whenever the last of his people are ready."
+    ],
+    // voronwe: the LotR Appendices mention Mardil Voronwë (first Ruling Steward), a DIFFERENT person.
+    //   Voronwë the mariner of Gondolin appears ONLY in Silmarillion — tag l,s → s
+    //   Also fix diacritic: Voronwe → Voronwë
+    "voronwe": ["s",
+      "The mariner who alone survived Ulmo's storm and guided the mortal Tuor to the hidden gates of Gondolin. A small role on which the world's fate turned.",
+      "His ship foundered in the great storm Ulmo sent to test the messengers; he alone was washed ashore. He found Tuor in the wilds of Dor-lómin and brought him through the Gate of the Noldor to Gondolin, where Turgon received Ulmo's warning. After the Fall he escaped with Tuor and Idril; the books do not tell his later fate. (*The Silmarillion*, \"Of Tuor and the Fall of Gondolin.\")"
+    ],
+    // arwen: appears in LotR (Fellowship, Return, Appendices); NOT in Silmarillion (Haudh-en-Arwen is Haleth's mound).
+    //   Tag l,s → l
+    "arwen": ["l",
+      "The Evenstar — Elrond's daughter and the great love of Aragorn's life. She is Lúthien's echo: an immortal Elf-maiden who chooses a mortal man and a mortal fate.",
+      "She and Aragorn plighted troth in Lórien, and she waited out the whole war while weaving the great standard he unfurled at Pelargir. Queen of Gondor for a hundred and twenty years, she chose at the last the fate of Men. When Aragorn died she rode alone to a Lórien now empty of its people, laid herself on Cerin Amroth where they had plighted troth, and there her life ended — the passing of the Elder Days made flesh."
     ],
   },
 
