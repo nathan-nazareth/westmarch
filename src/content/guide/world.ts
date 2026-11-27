@@ -299,7 +299,7 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
   ],
   "Rohan & Gondor": [
     "rohan", "edoras", "meduseld", "helms-deep", "dunharrow", "paths-of-the-dead",
-    "gondor", "minas-tirith", "osgiliath", "minas-morgul", "ithilien",
+    "gondor", "minas-tirith", "osgiliath", "ithilien",
     "cirith-ungol", "dol-amroth", "pelennor", "anduin", "argonath", "amon-hen", "tol-brandir", "rauros",
   ],
   "Mordor": ["mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes", "carach-angren"],
