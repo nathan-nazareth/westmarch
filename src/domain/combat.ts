@@ -282,7 +282,7 @@ export function explainFight(
  * is rounded to a tenth, and two fighters can show the same ⚡ while their
  * effective powers differ. Those are not ties. A true tie (identical
  * fighters) breaks deterministically: raw score, then strength, then name. */
-export function resolveFight(a: Stats & { slug: string; name: string },
+function resolveFightUncached(a: Stats & { slug: string; name: string },
                              b: Stats & { slug: string; name: string }): FightResult {
   const aProfile = combatProfile(a);
   const bProfile = combatProfile(b);
@@ -317,4 +317,24 @@ export function resolveFight(a: Stats & { slug: string; name: string },
       aWins ? aEffect : bEffect, aWins ? bEffect : aEffect
     ),
   };
+}
+
+// Repeated matchups are common in the arena. The roster is immutable, so the
+// complete deterministic result (including its explanation) can be reused.
+// Keep the cache bounded; a pair that later becomes hot is simply rebuilt.
+const FIGHT_RESULT_CACHE = new Map<string, FightResult>();
+const FIGHT_RESULT_CACHE_LIMIT = 512;
+
+export function resolveFight(a: Stats & { slug: string; name: string },
+                             b: Stats & { slug: string; name: string }): FightResult {
+  const key = `${a.slug}\u0000${b.slug}`;
+  const cached = FIGHT_RESULT_CACHE.get(key);
+  if (cached) return cached;
+
+  const result = resolveFightUncached(a, b);
+  if (FIGHT_RESULT_CACHE.size >= FIGHT_RESULT_CACHE_LIMIT) {
+    FIGHT_RESULT_CACHE.clear();
+  }
+  FIGHT_RESULT_CACHE.set(key, result);
+  return result;
 }
