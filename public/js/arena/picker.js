@@ -108,7 +108,7 @@ export function fmtAge(age) {
   return age >= 10000 ? `${(age / 1000).toFixed(0)},000+ yrs` : age >= 1000 ? `${(age / 1000).toFixed(1)}k yrs` : age;
 }
 
-export function clearSide(side) {
+export function clearSide(side, { focus = true } = {}) {
   state[side] = null;
   const clearBtn = $(`clear-${side}`);
   if (clearBtn) clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter search`);
@@ -124,7 +124,7 @@ export function clearSide(side) {
     searchStatus.textContent = `${side === "a" ? "First" : "Second"} fighter cleared. Search for another warrior.`;
   }
   const input = $(`input-${side}`);
-  if (input) {
+  if (input && focus) {
     input.focus();
     input.select();
   }
@@ -297,7 +297,7 @@ export function wireSearchBoxes() {
       // fighter who no longer matches what the search box says.
       if (state[side] && normalize(input.value.trim()) !== normalize(state[side].name)) {
         selectedBeforeSearch = state[side];
-        clearSide(side);
+        clearSide(side, { focus: false });
       }
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
