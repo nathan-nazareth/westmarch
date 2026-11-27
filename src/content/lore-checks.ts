@@ -84,6 +84,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["samwise-gamgee", "gollum", ">", "Sméagol crept to Sam's camp by the Forbidden Pool to take the Ring, but Sam's blade at his throat made him yield; he swore on the Precious to serve the Master"],
   ["eomer", "ugluk", ">", "Ugluk was overtaken and brought to bay at the very edge of Fangorn. Éomer dismounted and fought him sword to sword, and slew him there"],
   ["legolas", "grishnakh", ">", "Grishnakh drew his sword to kill his captives rather than let them escape; but an arrow from the gloom pierced his right hand. Even as he leaped up and ran, a rider rode him down and a spear passed through him"],
+    ["legolas", "great-warg", ">", "Legolas slew the great wolf-chieftain with his last arrow (The Fellowship of the Ring, Book II, 'The Ring Goes South')"],
   ["shagrat", "gorbag", ">", "Shagrat slipped aside, twisted round, and drove his knife into Gorbag's throat. Then he sprang on the fallen body and stamped and trampled it in his fury"],
   ["turin", "beleg", ">", "Beleg cut the fetters that bound Túrin, but the blade slipped; Túrin woke in rage and slew him, thinking him a foe"],
   ["mountain-troll-of-gorgoroth", "peregrin-took", ">", "The last stroke of a halfling at the Black Gate: Pippin's sword found the great troll-chief, and the troll fell on him"],

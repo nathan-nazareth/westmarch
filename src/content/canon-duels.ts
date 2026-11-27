@@ -232,15 +232,6 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
   },
 
-  "legolas|great-warg": {
-    note: "The last arrow of Legolas kindled in the air as it flew, and plunged burning into the heart of a great wolf-chieftain (The Fellowship of the Ring, Book II, 'The Ring Goes South').",
-    src: "l",
-  },
-
-  "legolas|great-warg": {
-    note: "The last arrow of Legolas kindled in the air as it flew, and plunged burning into the heart of a great wolf-chieftain (The Fellowship of the Ring, Book II, 'The Ring Goes South').",
-    src: "l",
-  },
   "gandalf|great-goblin": {
     note: "In the tunnel of Goblin-town a flashing sword stabbed the Great Goblin fatally — it was Gandalf's Glamdring that found its mark.",
     src: "h",

@@ -751,9 +751,20 @@ for (const s of exempt) {
 {
   const hook = join(import.meta.dir, "..", "..", "scripts", "git-hooks", "pre-push");
   const zero = "0000000000000000000000000000000000000000";
-  const tip = "ed34bac";        // HEAD
-  const parent = "e9740e4";      // HEAD~1
-  const ancestor = "5427c01";   // HEAD~2
+
+  // Resolve the three commits at run time rather than hard-coding their
+  // SHAs: a hard-coded tip goes stale the moment the branch moves, and the
+  // hook then refuses a push it should allow (git merge-base cannot find an
+  // object it has never heard of). HEAD, HEAD~1 and HEAD~2 always exist.
+  const rev = async (ref: string): Promise<string> => {
+    const proc = Bun.spawnSync(["git", "rev-parse", ref]);
+    const out = proc.stdout.toString().trim();
+    if (proc.exitCode !== 0 || !out) throw new Error(`cannot resolve ${ref}`);
+    return out;
+  };
+  const tip = await rev("HEAD");
+  const parent = await rev("HEAD~1");
+  const ancestor = await rev("HEAD~2");
 
   const runHook = async (input: string): Promise<number> => {
     const proc = Bun.spawn([hook], { stdin: "pipe", stdout: "pipe", stderr: "pipe" });
