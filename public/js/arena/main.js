@@ -62,6 +62,30 @@ const randomBtn = $("random-btn");
 randomBtn.setAttribute("aria-keyshortcuts", "r");
 randomBtn.title = "Press R to roll a random matchup";
 randomBtn.addEventListener("click", randomMatchup);
+
+// The swap button turns the duel around: the same two warriors, read the
+// other way round. One delegated listener serves the button, so the markup
+// carries no inline handler and the control keeps working wherever it sits.
+const swapBtn = $("swap-btn");
+if (swapBtn) {
+  swapBtn.setAttribute("aria-keyshortcuts", "s");
+  swapBtn.title = "Press S to swap the two sides";
+}
+document.addEventListener("click", (e) => {
+  const target = e.target instanceof Element ? e.target.closest("#swap-btn") : null;
+  if (!target) return;
+  swapSides();
+});
+
+// "s" swaps the two sides for keyboard users.
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (!state.a || !state.b || state.resolving) return;
+  e.preventDefault();
+  swapSides();
+});
 // After a verdict, "n" starts the next duel without hunting for the button.
 const newBtn = $("new-btn");
 newBtn.setAttribute("aria-keyshortcuts", "n");
