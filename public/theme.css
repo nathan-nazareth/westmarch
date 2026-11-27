@@ -348,6 +348,12 @@ summary {
 /* Disclosure markers stay in the surrounding ink rather than the browser default. */
 summary::marker {
   color: color-mix(in srgb, currentColor 75%, transparent);
+  transition: color var(--duration-fast) var(--ease);
+}
+
+summary:hover::marker,
+summary:focus-visible::marker {
+  color: currentColor;
 }
 
 /* Abbreviations reveal their expanded meaning on hover and to assistive technology. */
