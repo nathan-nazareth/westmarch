@@ -41,8 +41,8 @@ export function portraitKeys(char) {
     // Array format: [name, aliases, species, faction, ...]
     name = char[0];
     aliasList = char[1] ?? "";
-    // Derive slug from name: lowercase, replace non-alphanumeric with -
-    slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    // Derive slug from name: normalize accents, lowercase, replace non-alphanumeric with -
+    slug = normalize(name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   } else {
     slug = String(char);
     name = String(char);
