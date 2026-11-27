@@ -72,7 +72,7 @@ import type { Pack } from "../types.js";
 export const pack: Pack = {
   id: "maint-0X",
   title: "Book-attribution corrections: batches 19-26",
-  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Batch 23: character book-attribution corrections — morwen l,s → s (Morwen Eledhwen vs Lossarnach confusion), tar-miriel s,l → s (Akallabêth only). Also fixed spoiler-gating: moved morwen and tar-miriel fates from guide_desc to guide_deep. Batch 24: character book-attribution & guide improvements — aredhel (tighten DESC, tag s confirmed), beleg (tag l,s → s, add Cúthalion/march-warden), celebrimbor (add Lord of Eregion/Doors of Durin, Three forged alone). Batch 25: place book-attribution corrections — ered-lithui, lithlad, nurn, udun l,s → l; dorwinion s,l → h; harondor, near-harad, rhun-sea s,l → l. Dictionary: Red Book of Westmarch h,l,s → h,l; warg h,l,s → h,l. Character correction: tar-miriel s → s,l (she IS in LotR appendices). Batch 26: character corrections — gwaihir, landroval l,s → l (Silmarillion does not name them). Every row copied in full from the pack that owns it; only the books tag and guide text changed.",
+  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Batch 23: character book-attribution corrections — morwen l,s → s (Morwen Eledhwen vs Lossarnach confusion), tar-miriel s,l → s (Akallabêth only). Also fixed spoiler-gating: moved morwen and tar-miriel fates from guide_desc to guide_deep. Batch 24: character book-attribution & guide improvements — aredhel (tighten DESC, tag s confirmed), beleg (tag l,s → s, add Cúthalion/march-warden), celebrimbor (add Lord of Eregion/Doors of Durin, Three forged alone). Batch 25: place book-attribution corrections — ered-lithui, lithlad, nurn, udun l,s → l; dorwinion s,l → h; harondor, near-harad, rhun-sea s,l → l. Dictionary: Red Book of Westmarch h,l,s → h,l; warg h,l,s → h,l. Character correction: tar-miriel s → s,l (she IS in LotR appendices). Batch 26: character corrections — gwaihir, landroval l,s → l (Silmarillion does not name them). Batch 27: character corrections — mablung-of-ithilien, durins-bane, mouth-of-sauron l,s → l (Silmarillion does not name them). Every row copied in full from the pack that owns it; only the books tag and guide text changed.",
 
   // Places: keyed by slug; later packs override. Copy full [slug, name, type, books, description].
   places: [
@@ -322,6 +322,25 @@ export const pack: Pack = {
     "celebrimbor": ["s,l",
       "Celebrimbor, son of Curufin, grandson of Fëanor — Lord of Eregion and greatest smith of the Second Age. He forged the Three Elven Rings alone (Sauron never touched them) and with Narvi made the Doors of Durin. He was deceived by Sauron as Annatar, who used his craft to forge the Rings of Power that started the war of the Second and Third Ages.",
       "He saw through Annatar too late, hid the Three, and died for it. When Sauron took Eregion in SA 1697, Celebrimbor was taken and slain; the Silmarillion says only: 'Eregion was laid waste, and Celebrimbor slain.' The Three he saved went to Gil-galad, Galadriel and — in the fullness of time — to Gandalf. The Doors of Durin still bear his signs: 'I, Narvi, made them. Celebrimbor of Hollin drew these signs.'"],
+
+    // ── Batch 27 (this sweep): character book-attribution corrections verified against corpus ──
+    // mablung-of-ithilien: Silmarillion's Mablung is of Doriath; the Ithilien ranger is LotR only
+    // tag l,s → l
+    "mablung-of-ithilien": ["l",
+      "A Ranger of Ithilien, comrade of [[damrod]], who ambushed the Haradrim on the North Road and watched the South Road for Faramir. He was among those who found [[frodo-baggins]] and [[samwise-gamgee]] in the woods and brought them to Henneth Annûn.",
+      "After the War, he served Faramir in the principality of Ithilien, and the books give no further account of his life."],
+
+    // durins-bane: Silmarillion mentions a Balrog slaying Durin VI, but not the name 'Durin's Bane'
+    // tag l,s → l
+    "durins-bane": ["l",
+      "The Balrog of Moria — the thing under the mountain that the Dwarves dug too deep to find. It waited in the dark for thousands of years, and then Gandalf stood on the Bridge of Khazad-dûm and said the famous words.",
+      "It fled the War of Wrath at the end of the First Age and hid beneath the Misty Mountains before the Dwarves ever came. It slew Durin VI and drove out his people — and was destroyed in its turn in January 3019 by Gandalf, who pursued it up the Endless Stair from the deepest depths to the peak of Celebdil, where both fell, and the wizard's body burned. 'The dark fire will not avail you, flame of Udûn.'"],
+
+    // mouth-of-sauron: Silmarillion never mentions 'Mouth of Sauron' — LotR only
+    // tag l,s → l
+    "mouth-of-sauron": ["l",
+      "His old name is forgotten; only Sauron's will speaks in him. He parleyed with the Captains of the West at the Black Gate, and showed them Frodo's mithril-coat as a token.",
+      "When the Ring was unmade his master's power failed, and he was left nameless and powerless. The books do not say what became of him afterward; he may have perished in the ruin of Barad-dûr, or wandered as a witless ghost."],
   },
 
   placeRegions: {},
