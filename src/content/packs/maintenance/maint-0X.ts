@@ -122,6 +122,18 @@ export const pack: Pack = {
 //   huan: tighten colloquial 'very good dog' phrasing.
 //   brandir: fix tag s,l → s (Brandir appears only in the Silmarillion); add book-attested 'heir of the house of Haleth'; tighten phrasing.
 
+// Batch 20 (this sweep): place book-attribution corrections verified against corpus.
+//   caradhras, dimrill-dale: l,s → l (named in LotR only, 0x in Silmarillion).
+//   annuminas, cardolan, fornost, rhudaur: s → s,l (named in Silmarillion 'Of the Rings of Power' and LotR appendices).
+//   belfalas, pelargir: l → l,s (named in Silmarillion 'Of the Rings of Power' and LotR).
+//   eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma,
+//   arvernien, ered-gorgoroth: s → s,l (named in LotR appendices as well as Silmarillion).
+// All rows copied in full from the pack that owns them; only the books tag changed.
+
+// Batch 21 (this sweep): character book-attribution corrections verified against corpus.
+//   elwing: s → s,l (named in Silmarillion and LotR appendices).
+//   finrod-felagund: s → s,l (named in Silmarillion and LotR appendices).
+
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
     // ── Powers ──
@@ -379,7 +391,6 @@ export const pack: Pack = {
       "King of Arda and lord of all that dwell therein — first of all Kings, ruler of the realm of Arda. He dwells upon Taniquetil, tallest of all the mountains upon Earth, with Varda beside him; his halls are above the everlasting snow, and when he ascends his throne he sees further than all other eyes.",
       "Morgoth was thrust through the Door of Night beyond the Walls of the World, into the Timeless Void; and a guard is set for ever on those walls, and Eärendil keeps watch upon the ramparts of the sky."],
 
-
     // ── Batch 12 (this sweep): character book-attribution & content corrections ──
     // elros: tag s → s,l (attested in LOTR Appendices: "Elros was the first King of
     // Númenor", "Elros Tar-Minyatur", timeline "442 Death of Elros Tar-Minyatur").
@@ -426,22 +437,22 @@ export const pack: Pack = {
 
     // ── Batch 13 (this sweep): character book-attribution corrections verified against corpus ──
     // irmo: appears in Silmarillion and LotR appendices (Lórien named 111x in appendices) — tag s → s,l.
-    "irmo": ["s",
+    "irmo": ["s,l",
       "The younger of the Fëanturi, masters of spirits — his true name is Irmo, though he is called Lórien for his gardens, the fairest of all places in the world, filled with many spirits. He is the master of visions and dreams; from his fountains, with Estë his spouse, all who dwell in Valinor draw refreshment, and the Valar themselves come to Lórien to find repose and easing of the burden of Arda.",
       "His brother is Námo (Mandos), the elder Fëanturi. Irmo's gardens are the fairest in the world, filled with many spirits; there Olórin wisest of the Maiar dwelt, and Melian tended the trees that flower in Irmo's gardens ere she came to Middle-earth. Estë the gentle, healer of hurts and weariness, is his spouse; grey is her raiment, and she sleeps upon an island in the tree-shadowed lake of Lórellin. The fountains of Irmo and Estë refresh all in Valinor. When the Sun and Moon were set in motion, the prayers of Lórien and Estë moved Varda to allow shadow and half-light, for sleep and rest had been banished from the Earth. No tale tells of Irmo after the First Age; his gardens remain in Valinor, fairest of all places."],
 
     // este: appears in Silmarillion and LotR appendices (Estë named 15x in appendices) — tag s → s,l.
-    "este": ["s",
+    "este": ["s,l",
       "Estë the Gentle, healer of hurts and weariness, spouse of Irmo (Lórien). Grey is her raiment; rest is her gift. She walks not by day, but sleeps upon an island in the tree-shadowed lake of Lórellin. From the fountains of Irmo and Estë all who dwell in Valinor draw refreshment, and the Valar themselves come to Lórien to find repose and easing of the burden of Arda.",
       "When the Sun and Moon were set in motion, the prayers of Lórien and Estë moved Varda to allow shadow and half-light, for sleep and rest had been banished from the Earth. Her fountains are grey, and grief and weariness dissolve in them. She is the healer the Valar seek when the weight of the world grows too heavy; her island in Lórellin's lake is the quietest place in all Aman. No tale tells of her coming to Middle-earth; she remains in Valinor, the gentle healer whose fountains wash away the weariness of ages."],
 
     // osse: appears in Silmarillion and LotR appendices (Ossë named 4x in appendices) — tag s → s,l.
-    "osse": ["s",
+    "osse": ["s,l",
       "The storm-spirit of the coasts, a vassal of Ulmo and master of the seas that wash the shores of Middle-earth. He does not go in the deeps, but loves the coasts and the isles, and rejoices in the winds of Manwë; for in storm he delights, and laughs amid the roaring of the waves. Melkor won him for a time with the promise of all the realm and power of Ulmo, and his storms broke coastlands in sport or in wrath ever after.",
       "It is said that in the making of Arda Melkor endeavoured to draw Ossë to his allegiance; so it was that long ago there arose great tumults in the sea that wrought ruin to the lands. But Uinen, at the prayer of Aulë, restrained Ossë and brought him before Ulmo; and he was pardoned and returned to his allegiance, to which he has remained faithful. For the most part; for the delight in violence has never wholly departed from him, and at times he will rage in his wilfulness without any command from Ulmo his lord. Therefore those who dwell by the sea or go up in ships may love him, but they do not trust him. He raised the island of Andor out of the depths of the Great Water for the Edain, and the Valar laid a peace upon the sea for many days while the Edain sailed west to their new home. What Ossë made of the drowning of that island no tale tells."],
 
     // ilmare: appears in Silmarillion and LotR appendices (Ilmarë named 4x in appendices) — tag s → s,l.
-    "ilmare": ["s",
+    "ilmare": ["s,l",
       "The handmaid of Varda — the Lady of the Stars, whom the Elves hold in reverence and love above all the Great Ones. The Silmarillion names her 'Chief among the Maiar of Valinor whose names are remembered in the histories of the Elder Days', in the same breath with Eönwë the herald of Manwë. The Maiar are of the same order as the Valar but of less degree, and their being began before the World; few of them bear a name in the tongues of the Children of Ilúvatar, and though it is otherwise in Aman, in Middle-earth they have seldom been seen in form visible to Elves and Men.",
       "Behind the lamp there is only silence. She is named once in The Silmarillion, in 'Of the Maiar', and no tale tells of her after that — no deed of hers, no word of hers, no road. The same chapter records what became of her kindred: many of the Maiar were drawn to Melkor's splendour, and others he corrupted afterwards with lies and treacherous gifts, and Sauron was one of the Maiar of Aulë. But no handmaid is named among the Dark Lord's servants, and the books leave open whether she ever came to Middle-earth in a form Men or Elves could see. The histories of the Elder Days kept her name, and left the rest unsaid."],
 
@@ -495,10 +506,76 @@ export const pack: Pack = {
     "huan": ["s",
       "The great hound of Valinor, fated to face the mightiest wolf that would ever live. He fought Sauron himself and won, loved Lúthien, and met his end at last in joy — faithful to his doom.",
       "He was granted speech three times only, and each time he spent it for love of Lúthien — counsel, warning, and farewell. He bore her to Angband beneath the bat-cloak, broke Carcharoth at the gates of Doriath as the prophecy required, and died of his wounds with his head in her lap: the fate he was born to, met gladly."],
+
+    // ── Batch 21 (this sweep): character book-attribution corrections verified against corpus ──
+    // elwing: appears in Silmarillion and LotR appendices — tag s → s,l.
+    "elwing": ["s,l",
+      "The granddaughter of Lúthien who leapt into the sea holding a Silmaril rather than surrender it — and was turned into a white bird to fly to Eärendil. Mother of Elrond, grandmother-figure to every Half-elven tale after.",
+      "At the last kinslaying the sons of F\u00ebanor took the Havens, and she cast herself into the sea with the Silmaril rather than yield it \u2014 and Ulmo bore her up, giving her the wings of a white bird to fly to E\u00e4rendil's ship. In Valinor she chose the fate of the Eldar, and dwells still in a white tower by the northern sea, where the sea-birds come to her, while her husband sails the sky."],
+
+    // finrod-felagund: appears in Silmarillion and LotR appendices — tag s → s,l.
+    "finrod-felagund": ["s,l",
+      "Finrod the faithful, called Felagund, Lord of Caves — the Elf-king of Nargothrond, and the first of the Eldar to come among Men. They named him Nóm, that is Wisdom, and his folk the Nómin, the Wise; he dwelt with them and taught them, and they loved him and took him for their lord, and were ever after loyal to the house of Finarfin. He gave Barahir his ring in token of an oath of abiding friendship and aid in every need; and when Beren came for the impossible bride-price he kept that oath, though it cost him the love of his own people.",
+      "He gave the crown of Nargothrond to his brother Orodreth to govern in his stead, and marched with Beren and his ten companions. Sauron was ware of them in the pass, and there befell the contest of Sauron and Felagund in songs of power, as the Lay of Leithian tells it, and Finrod fell before the throne. Sauron cast them into a deep pit in Tol-in-Gaurhoth: a werewolf devoured one of the companions, and none betrayed their lord. But when the wolf came for Beren, Felagund put forth all his power and burst his bonds, and he wrestled with the werewolf and slew it with his hands and teeth; yet he himself was wounded to the death. 'I go now to my long rest in the timeless halls beyond the seas and the Mountains of Aman,' he said, and he died then in the dark, in Tol-in-Gaurhoth, whose great tower he himself had built. They buried the body of Felagund upon the hill-top of his own isle, and it was clean again; and 'the green grave of Finrod Finarfin's son, fairest of all the princes of the Elves, remained inviolate, until the land was changed and broken, and foundered under destroying seas.' But Finrod walks with Finarfin his father beneath the trees in Eldamar."],
   },
 
   // Places: full PlaceRow [slug, name, type, books, description].
   places: [
+    // caradhras: appears in LotR only (0x in Silmarillion) — tag l,s → l.
+    ["caradhras", "Caradhras (Redhorn)", "mountain", "l",
+      "The cruel Redhorn, highest of the Mountains of Moria, whose pass the Fellowship attempted and whose snow defeated them. Called Barazinbar by the Dwarves."],
+    // dimrill-dale: appears in LotR only (0x in Silmarillion) — tag l,s → l.
+    ["dimrill-dale", "Dimrill Dale (Azanulbizar)", "valley", "l",
+      "The valley east of Moria, called Azanulbizar by Dwarves, where the Battle of Azanulbizar was fought and Durin's Stone stands."],
+    // annuminas: appears in Silmarillion 'Of the Rings of Power' and LotR appendices — tag s → s,l.
+    ["annuminas", "Annúminas", "city", "s,l",
+      "The first capital of Arnor on the shores of Lake Nenuial. Abandoned in TA 861 when the kingdom split, its ruins stood by the lake for millennia."],
+    // cardolan: appears in Silmarillion 'Of the Rings of Power' and LotR appendices — tag s → s,l.
+    ["cardolan", "Cardolan", "realm", "s,l",
+      "The middle realm of Arnor, between the Baranduin and the Gwathló. Its people dwelt in the downs and were destroyed by the Witch-king in TA 1409."],
+    // fornost: appears in Silmarillion 'Of the Rings of Power' and LotR appendices — tag s → s,l.
+    ["fornost", "Fornost Erain (Norbury)", "city", "s,l",
+      "The capital of Arthedain after Annúminas was abandoned, called Norbury by the Bree-folk. The Witch-king took it in TA 1945 and was its master again in TA 1974, when Arvedui was lost in the Bay of Forochel."],
+    // rhudaur: appears in Silmarillion 'Of the Rings of Power' and LotR appendices — tag s → s,l.
+    ["rhudaur", "Rhudaur", "realm", "s,l",
+      "The eastern realm of Arnor, hill-country between the Weather Hills and the Misty Mountains, fell to Angmar early."],
+    // belfalas: appears in Silmarillion 'Of the Rings of Power' ("Bay of Belfalas") and LotR — tag l → l,s.
+    ["belfalas", "Belfalas", "bay", "l,s",
+      "The great bay of Gondor into which the Anduin flows, bordered by Dol Amroth and the coasts of Anfalas and Dor-en-Ernil."],
+    // pelargir: appears in Silmarillion 'Of the Rings of Power' ("their haven was Pelargir above the mouths of Anduin the Great") and LotR — tag l → l,s.
+    ["pelargir", "Pelargir", "city", "l,s",
+      "The great southern port of Gondor on the Anduin, ancient haven of the Faithful, where Aragorn captured the Corsair fleet."],
+    // eldamar: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["eldamar", "Eldamar", "region", "s,l",
+      "Elvenhome, the green coastal land of Aman where the Vanyar, Noldor, and Teleri dwelt before the Noldor's rebellion."],
+    // calacirya: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["calacirya", "Calacirya", "pass", "s,l",
+      "The Pass of Light, the only cleft in the Pelóri, through which the light of the Two Trees reached the shore of Eldamar."],
+    // taniquetil: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["taniquetil", "Taniquetil (Oiolossë)", "mountain", "s,l",
+      "The highest mountain in Arda, the White Peak, throne of Manwë and Varda. From its summit the Powers look over all Arda."],
+    // ossiriand: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["ossiriand", "Ossiriand (Land of Seven Rivers)", "region", "s,l",
+      "The green land of the Seven Rivers (Gelion and its tributaries), home of the Green-elves."],
+    // neldoreth: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["neldoreth", "Neldoreth (Forest of Neldoreth)", "forest", "s,l",
+      "The northern forest of Doriath, bounded by the Esgalduin and the Aros, home of the Nivrim."],
+    // tumladen: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["tumladen", "Tumladen (Valley of Tumladen)", "valley", "s,l",
+      "The level plain within the Echoriath where Gondolin stood, encircled by the Encircling Mountains."],
+    // andunie: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["andunie", "Andúnië", "city", "s,l",
+      "The great western port of Númenor and seat of the Lords of Andúnië, ancestors of Elendil. From its quays the Faithful watched the fleets of Ar-Pharazôn sail west."],
+    // meneltarma: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["meneltarma", "Meneltarma (Pillar of Heaven)", "mountain", "s,l",
+      "The sacred central mountain of Númenor, where Eru Ilúvatar was worshipped in the Hallow at its summit. No building stood upon its slopes."],
+    // arvernien: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["arvernien", "Arvernien", "region", "s,l",
+      "The southern coastal land of Beleriand near the Mouths of Sirion, where Elwing and the survivors of Doriath and Gondolin dwelt."],
+    // ered-gorgoroth: appears in Silmarillion and LotR appendices — tag s → s,l.
+    ["ered-gorgoroth", "Ered Gorgoroth (Mountains of Terror)", "mountains", "s,l",
+      "The precipitous range south of Dorthonion haunted by Ungoliant's spawn and the spiders of Nan Dungortheb."],
+
     // iron-hills: appears in The Hobbit and LotR appendices (Durin's Folk) — tag h,s → h,l.
     ["iron-hills", "The Iron Hills", "region", "h,l",
       "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
