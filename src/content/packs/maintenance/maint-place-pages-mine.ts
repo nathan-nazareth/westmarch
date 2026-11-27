@@ -190,9 +190,23 @@ export const pack: Pack = {
     "tol-in-gaurhoth":
       "Lúthien and Huan threw down the Isle of Werewolves, and its master Sauron fled it in bat-shape; the green isle returned for a while — and then sank with everything else.",
 
+    // cair-andros deepened with book-attested detail: the long isle held
+    // by Faramir's garrison, fell to the enemy, then retaken.
+    "cair-andros":
+      "The Ship of Long Foam stands in the river; the garrison is Gondor's, the crossing is safe, and the orcs are gone. " +
+      "Faramir held the long isle northward against the Enemy; it fell when the host from the Black Gate crossed from the north-east, " +
+      "but was retaken by the Captains of the West (*The Return of the King*, \"Minas Tirith\"; \"The Last Debate\").",
+
+    // lamedon deepened with book-attested detail: the upland vales and
+    // the rivers Ringló and Ciril.
+    "lamedon":
+      "The upland vales are green; the Ringló and Ciril flow sweet, the fiefs are loyal, and the White Mountains watch. " +
+      "Lamedon's lord Angbor brought its levies to the Pelennor, and after the War its hills saw the King's peace restored " +
+      "(*The Return of the King*, \"The Muster of Rohan\"; \"The Last Debate\").",
+
     // white-downs deep ending with book-attested detail
     "white-downs":
-      "The Free Fair on the White Downs was last held in TA 3019, the year of the Scouring; the chalk slopes still bear the scars of the ruffians' digging, but the grass grows over them. Michel Delving's Lockholes were filled, the Mayor's seat restored, and the seven-yearly fair resumes under the King's peace (*The Return of the King*, "The Scouring of the Shire"; Appendix B).",
+      "The Free Fair on the White Downs was last held in TA 3019, the year of the Scouring; the chalk slopes still bear the scars of the ruffians' digging, but the grass grows over them. Michel Delving's Lockholes were filled, the Mayor's seat restored, and the seven-yearly fair resumes under the King's peace (*The Return of the King*, 'The Scouring of the Shire'; Appendix B).",
   },
 
   // Place aliases for the new places.
