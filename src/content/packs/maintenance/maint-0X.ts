@@ -190,14 +190,14 @@ export const pack: Pack = {
       "Thráin reigned for 209 years, dying in 2190 at the age of 256; his son Thorin I succeeded him. His long line included Thrór and Thráin II and eventually [[thorin-oakenshield]]. The kingdom established at Erebor outlived him by 271 years, until [[smaug]] seized its halls in 2461 (*The Lord of the Rings*, Appendix A, III, 'Durin's Tale'; Appendix B, 'The Third Age')."
     ],
     // ── Batch 45: corpus-verified guide book-tag corrections ──
-    // elros: appears in The Hobbit (appendix), LotR Appendices, AND Silmarillion (Akallabêth) — tag s,l → h,l,s
+    // elros: appears in Silmarillion (Akallabêth) AND LotR Appendices — tag s → s,l
     //   guide_deep fixes: removed unattested "Eonë"; fixed "grandson of Elrond" → "father of Elrond"
-    "elros": ["h,l,s",
+    "elros": ["s,l",
       "Elrond's twin brother, who chose mortality and became the first King of Númenor. From him descended the royal line that gave Gondor its kings and, after many ages, Aragorn.",
       "*The Silmarillion*, \"The History of the Kings of Númenor,\" recounts that Manwë allowed [[elrond]] and Elros to choose their kindreds; Elros chose Men. As Tar-Minyatur he founded and ruled the island-kingdom for four hundred and ten years. The account says he was the first king to die of his own will, establishing the royal custom later kept by the Faithful of Númenor. It traces his descendants through Elendil to the kings of Gondor and Arnor, and ends the line with [[ar-pharazon]], the Golden. \"Of the Voyage of Eärendil\" further identifies Eärendil as the son of Tuor and Idril and thus the father of Elrond, binding Elros's house by kinship to the last alliance with the West."
     ],
-    // tar-ancalime: appears in The Hobbit (appendix) AND LotR Appendices; not in Silmarillion — tag l → h,l
-    "tar-ancalime": ["h,l",
+    // tar-ancalime: appears ONLY in LotR Appendices; not in Silmarillion or Hobbit — tag l
+    "tar-ancalime": ["l",
       "The first Ruling Queen of Númenor — a stubborn, proud woman who outlasted her father's disapproval and changed the law to make her reign possible.",
       "Raised fatherless while Aldarion sailed, she resolved to owe no man anything. She married Hallacar for duty and an heir and never forgave him the trick of it; her reign was long, rich and cold to the Faithful, and under it the Kings' Men grew while the Elf-friends were slighted — an early taste of what was coming."
     ],
@@ -211,8 +211,8 @@ export const pack: Pack = {
       "The thirteenth King of Númenor, called the Great, in whose day the realm had endured for more than two thousand years. He was the first to refuse to lay down his life and surrender the sceptre, clinging to life until it became a misery.",
       "The Messengers of the Valar came to Tar-Atanamir, and he was ill pleased with their counsel, giving little heed to it; the greater part of his people followed him, for they wished to escape death in their own day. He lived to a great age, clinging to his life beyond the end of all joy, and was the first of the Númenóreans to refuse to depart until he was witless and unmanned, denying to his son Tar-Ancalimon the kingship at the height of his days. He died in SA 2251, and with Tar-Ancalimon's taking of the sceptre the rebellion and division of the Númenóreans began: the King's Men and the Elendili, the Elf-friends, and about this time the Nazgûl first appeared. The offering of the first fruits to Eru was neglected after his days, and men went seldom to the Hallow on Meneltarma."
     ],
-    // tar-aldarion: appears in The Hobbit (appendix) AND LotR Appendices; not in Silmarillion — tag l → h,l
-    "tar-aldarion": ["h,l",
+    // tar-aldarion: appears ONLY in LotR Appendices; not in Silmarillion or Hobbit — tag l
+    "tar-aldarion": ["l",
       "The Mariner — a restless shipbuilding king who loved the sea more than his queen and laid the foundations (and grudges) of Númenor's fall.",
       "He felled the forests of Númenor for his fleets and its queen fought him with silence; their daughter was Tar-Ancalimë, who learned coldness from both parents. He befriended Gil-galad, charted Middle-earth's coasts, and built the haven of Lond Daer — and the sea-mastery he loved was the first stone of the island's ruin."
     ],
@@ -221,9 +221,9 @@ export const pack: Pack = {
       "Erendis, wife of [[tar-aldarion]] and mother of [[tar-ancalime]], was the Lady of the Star-brow: Aldarion gave her a diamond, which she wore in a silver fillet across her brow.",
       "Erendis was the daughter of Beregar of the House of Bëor and was long attached to Emeriú in western Númenor. In *Unfinished Tales*, 'Aldarion and Erendis: The Mariner's Wife,' Tolkien recounts how she met the young Aldarion at the feast when he was named heir, and how she brought him an oiolairë even though his family was forbidden to bless his departure. He gave her a diamond in gratitude; she set it in a silver fillet and became known as Tar-Elestirnë, the Lady of the Star-brow. Their marriage was marred by Aldarion's repeated voyages to Middle-earth. Erendis took their daughter [[tar-ancalime]] to her farm in Emeriú and did not return to court. The tale does not settle their final meeting: the surviving account says that, hearing of Aldarion's last return, the aged Erendis went secretly to Rómenna and there 'perished in the water.' **Book source:** *Unfinished Tales*, 'Aldarion and Erendis: The Mariner's Wife,' ed. Christopher Tolkien."
     ],
-    // beruthiel: appears in The Hobbit (Fellowship quote) AND LotR Appendices — tag "" → h,l
+    // beruthiel: from Unfinished Tales only; one passing mention in LotR (Fellowship) — tag "" → l
     //   guide_desc tightened to reflect only book-attested single quote; deep keeps UT citation
-    "beruthiel": ["h,l",
+    "beruthiel": ["l",
       "Queen Berúthiel of Gondor — the Red Book records her name in a single line: Aragorn's comparison of a sure pathfinder to 'the cats of Queen Berúthiel.'",
       "She was a Black Númenórean princess wed to King Tarannon of Gondor for alliance, and loathed the sea, the city and her husband. Her ten cats went out at night and came back and whispered to her, and the white one eavesdropped on them; all Gondor feared her. At last Tarannon put her and her cats aboard a ship and set it adrift, and the last anyone saw of Queen Berúthiel, she was standing at the stern, watching Gondor diminish. **Book source:** *Unfinished Tales*, 'The Palantíri,' ed. Christopher Tolkien."
     ],
