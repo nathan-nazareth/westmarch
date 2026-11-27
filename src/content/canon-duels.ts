@@ -607,6 +607,42 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "treebeard",
   },
 
+
+  // 📖 Book-attested comparisons (power hierarchy, no sword between them) 📖
+  // Beleg and Mablung — the two great captains of Doriath (Silmarillion)
+  "beleg|mablung": {
+    note: "The two great captains of Doriath, peers in arms and renown. The chronicle scores Beleg the stronger by a hair.",
+    src: "s",
+    chronicle: "beleg",
+  },
+
+  // Isildur and Anárion — the two sons of Elendil (Appendix A)
+  "anarion|isildur": {
+    note: "The two sons of Elendil, Isildur and Anárion, who divided the realm between them. The books record them as peers; the chronicle scores Anárion slightly stronger.",
+    src: "l",
+    chronicle: "anarion",
+  },
+
+  // Galadriel and Celeborn — the Lady of Light (Silmarillion/LOTR)
+  "celeborn|galadriel": {
+    note: "Galadriel was the mightiest and fairest of all the Elves that remained in Middle-earth; Celeborn, prince of Doriath of old, was her lord but did not equal her in power. The chronicle scores Galadriel the stronger.",
+    src: "s",
+    chronicle: "galadriel",
+  },
+
+  // Galadriel and Melian — the Lady of Light exceeds the Maia queen (Silmarillion)
+  "galadriel|melian": {
+    note: "Galadriel was the mightiest and fairest of all the Elves that remained in Middle-earth; Melian the Maia queen guarded Doriath with her girdle. The chronicle scores Galadriel the stronger.",
+    src: "s",
+    chronicle: "galadriel",
+  },
+
+  // Thingol and Melian — the King of Doriath exceeds the Maia queen (Silmarillion)
+  "melian|thingol": {
+    note: "Thingol was King of Doriath and saw the Light of the Trees before the Sun; Melian his queen was a Maia of great power. The chronicle scores Thingol the stronger.",
+    src: "s",
+    chronicle: "thingol",
+  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */

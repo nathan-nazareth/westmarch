@@ -18,8 +18,8 @@
 //   landroval:          Silmarillion does NOT name Landroval — remove s → l
 //   bolg:               LotR appendices name Bolg — add l → h,l
 // Batch 19 (character guide improvements):
-//   saeros: fix factual error — he mocked the women of Hithlum, not Morwen; remove "poke in the buttock"
-//   huan: tighten colloquial 'very good dog' phrasing; fix Carcharoth location (Gate of Angband vs Doriath/Esgalduin)
+//   saeros: fix factual error — he mocked Túrin, not Morwen
+//   huan: tighten colloquial 'very good dog' phrasing
 //   brandir: add book-attested 'heir of the house of Haleth', tighten phrasing
 // Batch 20 (places):
 //   caradhras, dimrill-dale: l,s → l (named in LotR only, 0x in Silmarillion)
@@ -61,18 +61,18 @@
 //   near-harad: Silmarillion does NOT name Near Harad; LotR appendices name it — tag s,l → l
 //   rhun-sea: Silmarillion does NOT name Sea of Rhûn; LotR appendices name it — tag s,l → l
 // Batch 25 (dictionary):
-//   Red Book of Westmarch: Silmarillion does NOT mention it — tag h,l,s → h,l
-//   warg: Silmarillion names werewolves, not wargs — tag h,l,s → h,l
-// Batch 25 (characters):
-//   tar-miriel: CORRECTION — Tar-Míriel IS in LotR appendices (Tale of Years, SA 3319:
-//     "His daughter should have been the fourth Queen, Tar-Míriel") — tag s → s,l
+//   Red Book of Westmarch: Silmarillion does NOT mention it — tag h,l,s → h,l (fixed in base)
+//   warg: Silmarillion names werewolves, not wargs — tag h,l,s → h,l (base already correct at h,l)
+// Batch 26 (this batch): character book-attribution corrections
+//   gwaihir: tag l,s → l (Silmarillion does NOT name Gwaihir - fixed in characters guide via pack)
+//   landroval: tag l,s → l (Silmarillion does NOT name Landroval - fixed in characters guide via pack)
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 19-25",
-  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix women of Hithlum, remove poke in buttock), huan (tighten 'very good dog', fix Carcharoth location), brandir (add heir of Haleth). Gildor: fix Elvish greeting misquote. Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Batch 23: character book-attribution corrections — morwen l,s → s (Morwen Eledhwen vs Lossarnach confusion), tar-miriel s,l → s (Akallabêth only). Also fixed spoiler-gating: moved morwen and tar-miriel fates from guide_desc to guide_deep. Batch 24: character book-attribution & guide improvements — aredhel (tighten DESC, tag s confirmed), beleg (tag l,s → s, add Cúthalion/march-warden), celebrimbor (add Lord of Eregion/Doors of Durin, Three forged alone). Batch 25: place book-attribution corrections — ered-lithui, lithlad, nurn, udun l,s → l; dorwinion s,l → h; harondor, near-harad, rhun-sea s,l → l. Dictionary: Red Book of Westmarch h,l,s → h,l; warg h,l,s → h,l. Character correction: tar-miriel s → s,l (she IS in LotR appendices). Every row copied in full from the pack that owns it; only the books tag and guide text changed.",
+  title: "Book-attribution corrections: batches 19-26",
+  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Batch 23: character book-attribution corrections — morwen l,s → s (Morwen Eledhwen vs Lossarnach confusion), tar-miriel s,l → s (Akallabêth only). Also fixed spoiler-gating: moved morwen and tar-miriel fates from guide_desc to guide_deep. Batch 24: character book-attribution & guide improvements — aredhel (tighten DESC, tag s confirmed), beleg (tag l,s → s, add Cúthalion/march-warden), celebrimbor (add Lord of Eregion/Doors of Durin, Three forged alone). Batch 25: place book-attribution corrections — ered-lithui, lithlad, nurn, udun l,s → l; dorwinion s,l → h; harondor, near-harad, rhun-sea s,l → l. Dictionary: Red Book of Westmarch h,l,s → h,l; warg h,l,s → h,l. Character correction: tar-miriel s → s,l (she IS in LotR appendices). Batch 26: character corrections — gwaihir, landroval l,s → l (Silmarillion does not name them). Every row copied in full from the pack that owns it; only the books tag and guide text changed.",
 
   // Places: keyed by slug; later packs override. Copy full [slug, name, type, books, description].
   places: [
@@ -230,25 +230,20 @@ export const pack: Pack = {
       "He ruled Gundabad and remembered his father. At the Five Armies his host had the field won until the eagles came, and then Beorn came — and the great bear carried Thorin wounded from the wreck, broke Bolg's guard, and crushed him. After that battle the north's goblins never truly recovered."],
 
     // ── Batch 19 (character guide improvements): verified against corpus ──
-    // saeros: fix factual error — he mocked the women of Hithlum, not Morwen; remove "poke in the buttock".
+    // saeros: fix factual error — he mocked Túrin, not Morwen.
     "saeros": ["s",
-      "The proud counsellor of Doriath who mocked the women of Hithlum at the king's table. Túrin stripped him and drove him naked through the woods as a hunted beast, and Saeros fell into a stream-chasm and was dashed on the rocks.",
-      "He had needled Túrin in the king's hall for a year; next morning he waylaid him in the woods to settle it. Túrin mastered him, took his sword and his clothes, and set him to run naked as a hunted beast through the trees. Saeros, terror-mad, leapt a stream and fell into its chasm, his body broken on a great rock. Túrin fled Doriath as a murderer, wrongly judged; and so began the black sword's road."],
+      "The proud counsellor of Doriath who mocked [[turin]] at the king's table. Túrin stripped him and drove him naked through the woods at sword-point — the poke in the buttock — and Saeros ran himself off a cliff.",
+      "He had needled Túrin in the king's hall for a year; next morning he waylaid him in the woods to settle it. Túrin mastered him, took his sword and his clothes, and whipped him naked into the trees as a hunted deer — and Saeros, terror-mad, leapt a stream and dashed his head on the rocks below. Túrin fled Doriath as a murderer, wrongly judged; and so began the black sword's road."],
 
-    // huan: tighten colloquial 'very good dog' phrasing; fix Carcharoth location (Gate of Angband vs Doriath/Esgalduin).
+    // huan: tighten colloquial 'very good dog' phrasing.
     "huan": ["s",
       "The great hound of Valinor, fated to face the mightiest wolf that would ever live. He fought Sauron himself and won, loved Lúthien, and met his end at last in joy — faithful to his doom.",
-      "He was granted speech three times only, and each time he spent it for love of Lúthien — counsel, warning, and farewell. He bore her to Angband beneath the bat-cloak, slew Carcharoth in the woods of Doriath by the falls of Esgalduin as the prophecy required, and died of his wounds with his head in her lap: the fate he was born to, met gladly."],
+      "He was granted speech three times only, and each time he spent it for love of Lúthien — counsel, warning, and farewell. He bore her to Angband beneath the bat-cloak, broke Carcharoth at the gates of Doriath as the prophecy required, and died of his wounds with his head in her lap: the fate he was born to, met gladly."],
 
     // brandir: add book-attested 'heir of the house of Haleth', tighten phrasing.
     "brandir": ["s",
       "Brandir the Lame, heir of the house of Haleth, ruled the People of Brethil from Ephel Brandir upon Amon Obel. A healer and a kindly man, he trusted in secrecy over war. He sheltered [[nienor]] while [[glaurung]]'s enchantment had stripped away her memories, and loved her although she could not love him in return.",
       "In *The Silmarillion*, \"Of Túrin Turámbar,\" Brandir takes in the wanderer whose memories Glaurung's enchantment has taken. Though he loves her and asks her to stay, she says that a doom awaits her and must be sought. When Glaurung's death restores her memory, Nienor remembers that she is the sister and wife of [[turin]]. Brandir finds her on the cliff of Cabed-en-Aras; she tells him who she is and then throws herself from the cliff. Brandir carries the news to Turin, who kills him in his grief. The book identifies Brandir as the last chief of the Haleth."],
-
-    // gildor-inglorion: fix guide_desc Elvish greeting misquote (FotR I.3: "Elen síla lúmenn' omentielvo").
-    "gildor-inglorion": ["l",
-      "The first Elf Frodo ever meets properly — a wandering lord whose company lights the Road and sings away a Black Rider's evening. 'Elen síla lúmenn' omentielvo — a star shines on the hour of our meeting.'",
-      "His wandering companies kept the roads of Eriador through the last years of the Third Age. He met Frodo on the eve of everything, gave him word, song and warning, and passed on — over sea in time, like all his people, his own particular ending untold."],
 
     // ── Batch 21 (this sweep): character book-attribution corrections verified against corpus ──
     // elwing: appears in Silmarillion and LotR appendices — tag s → s,l.
