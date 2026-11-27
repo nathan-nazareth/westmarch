@@ -13,8 +13,10 @@
 //               (inaccurate: saw Túrin driven northward by Orcs).
 //   orodreth:   DESC "listened when he should not have — to Túrin" — books show he heard
 //               Ulmo's warning but Túrin would not hearken.
+//               Also: appears ONLY in Silmarillion (not in LotR) — tag s only.
 //   beleg:      DEEP "March of Esgaroth" — Esgaroth is Third Age Laketown; corpus says
 //               "wooded lands south of Teiglin".
+//               Also appears in LotR Appendices (Beleg 1039). Tag s → s,l
 //
 // Batch 42 (this sweep): corpus-verified guide corrections for characters & creatures
 //   mablung-of-ithilien: Ranger of Ithilien (Third Age Man) — only in LotR Appendices, NOT Silmarillion.
@@ -27,13 +29,23 @@
 //   william-huggins: Stone-troll from The Hobbit — appears as statue in LotR (Fellowship finds them).
 //     Tag h → h,l
 //   beleg: appears in Silmarillion AND LotR Appendices — tag s → s,l
+//
+// Batch 43 (this sweep): corpus-verified place book-tag corrections (world.ts)
+//   mirkwood: appears in Hobbit, LotR, AND Silmarillion (Of the Rings of Power) — tag h,l → h,l,s
+//   dol-guldur: appears in Hobbit, LotR, AND Silmarillion (Of the Rings of Power) — tag h,l → h,l,s
+//   iron-hills: appears in Hobbit AND LotR Appendices; NOT in Silmarillion — tag h,s → h,l
+//   grey-mountains: appears in Hobbit context AND LotR Appendices; NOT in Silmarillion — tag s,l → h,l
+//   mount-gundabad: appears in Hobbit AND LotR Appendices; NOT in Silmarillion — tag h,s → h,l
+//   esgaroth: appears in Hobbit AND LotR; NOT in Silmarillion — tag h → h,l
+//   forodwaith: appears in LotR Appendices; NOT in Silmarillion — tag l,s → l
+//   rhun: appears in LotR Appendices; NOT in Silmarillion — tag l,s → l
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 40-42",
-  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin'). Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion — different character from 1st Age Mablung); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR); beleg (s→s,l, appears in Silmarillion and LotR Appendices).",
+  title: "Book-attribution corrections: batches 40-43",
+  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + tag s→s,l. Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion — different character from 1st Age Mablung); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR); beleg (s→s,l, appears in Silmarillion and LotR Appendices). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l).",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -54,7 +66,7 @@ export const pack: Pack = {
     // finrod-felagund: appears in Silmarillion AND LotR (Fellowship, Gildor of House of Finrod) — tag s → l,s
     // Also corrected "Nómín" → "Nómin" (corpus uses plain i).
     "finrod-felagund": ["l,s",
-      "Finrod the faithful, called Felagund, Lord of Caves — the Elf-king of Nargothrond, and the first of the Eldar to come among Men. They named him Nóm, that is Wisdom, and his folk the Nómín, the Wise; he dwelt with them and taught them, and they loved him and took him for their lord, and were ever after loyal to the house of Finarfin. He gave Barahir his ring in token of an oath of abiding friendship and aid in every need; and when Beren came for the impossible bride-price he kept that oath, though it cost him the love of his own people.",
+      "Finrod the faithful, called Felagund, Lord of Caves — the Elf-king of Nargothrond, and the first of the Eldar to come among Men. They named him Nóm, that is Wisdom, and his folk the Nómin, the Wise; he dwelt with them and taught them, and they loved him and took him for their lord, and were ever after loyal to the house of Finarfin. He gave Barahir his ring in token of an oath of abiding friendship and aid in every need; and when Beren came for the impossible bride-price he kept that oath, though it cost him the love of his own people.",
       "He gave the crown of Nargothrond to his brother Orodreth to govern in his stead, and marched with Beren and his ten companions. Sauron was ware of them in the pass, and there befell the contest of Sauron and Felagund in songs of power, as the Lay of Leithian tells it, and Finrod fell before the throne. Sauron cast them into a deep pit in Tol-in-Gaurhoth: a werewolf devoured one of the companions, and none betrayed their lord. But when the wolf came for Beren, Felagund put forth all his power and burst his bonds, and he wrestled with the werewolf and slew it with his hands and teeth; yet he himself was wounded to the death. 'I go now to my long rest in the timeless halls beyond the seas and the Mountains of Aman,' he said, and he died then in the dark, in Tol-in-Gaurhoth, whose great tower he himself had built. They buried the body of Felagund upon the hill-top of his own isle, and it was clean again; and 'the green grave of Finrod Finarfin's son, fairest of all the princes of the Elves, remained inviolate, until the land was changed and broken, and foundered under destroying seas.' But Finrod walks with Finarfin his father beneath the trees in Eldamar."
     ],
 
@@ -69,7 +81,8 @@ export const pack: Pack = {
 
     // Orodreth: DESC claimed "He listened when he should not have — to Túrin" but the books show
     // Orodreth was troubled by Ulmo's warning and Túrin would not hearken.
-    "orodreth": ["s,l",
+    // Also: appears ONLY in Silmarillion (not in LotR) — tag s only.
+    "orodreth": ["s",
       "The reluctant king of Nargothrond after Finrod, father of Finduilas. He heard Ulmo's warning but could not master Túrin's pride, and the hidden city was lost.",
       "Crowned reluctantly after Finrod's departure, he was a quiet king — until Túrin's bold counsel steered him wrong: the great bridge over the Narog, open war instead of stealth. When Ulmo's messengers warned him to shut the doors and cast the stones of pride into the river, Orodreth was troubled but Túrin would not hearken. Glaurung needed only to follow the river-road. At Tumhalad Orodreth fell with his host, and days later the city itself; his daughter Finduilas died in the sack."
     ],
@@ -113,7 +126,35 @@ export const pack: Pack = {
     ],
   },
 
-  places: [],
+  // Places: [slug, name, type, books, description] — override by slug
+  places: [
+    // Batch 43: place book-tag corrections (world.ts)
+    // mirkwood: appears in Hobbit, LotR, AND Silmarillion (Of the Rings of Power) — tag h,l → h,l,s
+    ["mirkwood", "Mirkwood", "forest", "h,l,s",
+      "The great forest of The Hobbit — dark, spider-hung, and rotten at its heart with Dol Guldur's shadow. Thranduil's Elves hold its north; Bilbo got lost in its middle."],
+    // dol-guldur: appears in Hobbit, LotR, AND Silmarillion (Of the Rings of Power) — tag h,l → h,l,s
+    ["dol-guldur", "Dol Guldur", "fortress", "h,l,s",
+      "The hill of sorcery in southern Mirkwood where Sauron hid for centuries, calling himself the Necromancer, before revealing himself and returning to Mordor."],
+    // iron-hills: appears in Hobbit AND LotR Appendices; NOT in Silmarillion — tag h,s → h,l
+    ["iron-hills", "The Iron Hills", "region", "h,l",
+      "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
+    // grey-mountains: appears in Hobbit context AND LotR Appendices; NOT in Silmarillion — tag s,l → h,l
+    ["grey-mountains", "The Grey Mountains", "mountains", "h,l",
+      "Ered Mithrin — the cold northern range where Scatha the Worm had her hoard, and Dwarves stopped mining because of dragons."],
+    // mount-gundabad: appears in Hobbit AND LotR Appendices; NOT in Silmarillion — tag h,s → h,l
+    ["mount-gundabad", "Mount Gundabad", "mountain", "h,l",
+      "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies. Durin's Folk gathered their strength here to hunt Azog from the mountain's halls, and the Dwarves pursued him across the grey wastes of the North. After the Battle of Five Armies, Gundabad remained under Orc rule until the War of the Ring, when its garrison fled north to join the Easterling hosts."],
+    // esgaroth: appears in Hobbit AND LotR; NOT in Silmarillion — tag h → h,l
+    ["esgaroth", "Laketown (Esgaroth)", "city", "h,l",
+      "The trading town on stilts in the Long Lake, last stop before the Mountain. Its people's Master cares mainly for the treasury, and the town burns when Smaug falls on it."],
+    // forodwaith: appears in LotR Appendices; NOT in Silmarillion — tag l,s → l
+    ["forodwaith", "Forodwaith", "region", "l",
+      "The icy waste of the far north, remnant of Morgoth's old cold — the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice. Here Arvedui Last-king perished in the Bay of Forochel in 1974, and the palantíri of Annúminas and Amon Sûl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion, hardly more than a hundred leagues north of the Shire."],
+    // rhun: appears in LotR Appendices; NOT in Silmarillion — tag l,s → l
+    ["rhun", "Rhûn", "region", "l",
+      "The empty east, whence the Easterlings and the two Blue Wizards — a horizon Tolkien deliberately left mostly dark."],
+  ],
+
   placeRegions: {},
   placeDeep: {},
   placeAliases: {},
