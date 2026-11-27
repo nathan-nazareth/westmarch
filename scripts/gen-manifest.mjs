@@ -4,11 +4,11 @@
 //
 // The matching rule itself lives in src/portrait.js — the same module the
 // servers use — so the manifest and the live lookup can never disagree.
-import { DatabaseSync } from "node:sqlite";
+import { Database } from "bun:sqlite";
 import { readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { portraitKeys, matchPortraitFile } from "../src/portrait.js";
 
-const db = new DatabaseSync("db/duels.db", { readOnly: true });
+const db = new Database("db/duels.db", { readonly: true });
 const chars = db.prepare("SELECT slug, name, aliases_norm FROM characters").all();
 db.close();
 const files = readdirSync("images");
