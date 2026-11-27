@@ -159,7 +159,25 @@ commitFightWrite.run();
     return linkifyFn(text, selfSlug);
   }
 
-  const nameOf = (slug: string) => q("SELECT name FROM characters WHERE slug = ?").get(slug)?.name ?? null;
+  // The relations table and the names it points at are read together on every
+  // guide page. Cache both together and refresh them only when the SQLite
+  // data version moves (a re-seed from another process), so a character page
+  // costs two queries in total instead of one query per relation row.
+  let relationsCache: { version: number; rows: RelationRow[]; names: Map<string, string> } | null = null;
+  function relationsData(): { rows: RelationRow[]; names: Map<string, string> } {
+    const version = platform.writable ? currentDataVersion() : -1;
+    if (relationsCache && relationsCache.version === version) return relationsCache;
+    const rows = q("SELECT owner, other, relation, note FROM relations").all() as RelationRow[];
+    const names = new Map<string, string>();
+    for (const row of q("SELECT slug, name FROM characters").all() as { slug: string; name: string }[]) {
+      names.set(row.slug, row.name);
+    }
+    relationsCache = { version, rows, names };
+    return relationsCache;
+  }
+  // A display name comes from the cached roster map, not from a fresh query
+  // for every relation the page happens to mention.
+  const nameOf = (slug: string) => relationsData().names.get(slug) ?? null;
 
   // Duel counter since the last trim — the chronicle is trimmed in batches.
   let fightsSinceTrim = 0;
@@ -598,7 +616,7 @@ commitFightWrite.run();
           books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
           desc_html: linkify(c.guide_desc || c.blurb, c.slug),
           deep_html: c.guide_deep ? linkify(c.guide_deep, c.slug) : "",
-          relations: relationsForRows(c.slug, q("SELECT owner, other, relation, note FROM relations").all() as RelationRow[], nameOf),
+          relations: relationsForRows(c.slug, relationsData().rows, nameOf),
           home,
           bookDuels,
         }, 200, cache);

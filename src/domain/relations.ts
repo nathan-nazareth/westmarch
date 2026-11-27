@@ -18,9 +18,17 @@ export function relationsFor(
   rows: RelationRow[],
   nameOf: (slug: string) => string | null,
 ): { other: string; name: string; relation: string; note: string }[] {
-  const parents = (s: string) =>
-    new Set(rows.filter((r) => r.owner === s && (r.relation === "father" || r.relation === "mother")).map((r) => r.other));
-  const mine = parents(slug);
+  // One pass over the rows builds the parent map. Filtering the whole table
+  // for every candidate sibling made the page quadratic in the number of
+  // relations, and each row paid a fresh name lookup in the caller.
+  const parentsOf = new Map<string, string[]>();
+  for (const r of rows) {
+    if (r.relation !== "father" && r.relation !== "mother") continue;
+    const list = parentsOf.get(r.owner);
+    if (list) list.push(r.other);
+    else parentsOf.set(r.owner, [r.other]);
+  }
+  const mine = new Set(parentsOf.get(slug) ?? []);
 
   const out: { other: string; name: string; relation: string; note: string }[] = [];
   const seen = new Set<string>();
@@ -40,7 +48,7 @@ export function relationsFor(
   // auto siblings: anyone sharing a parent with slug
   for (const r of rows) {
     if (r.owner !== slug && (r.relation === "father" || r.relation === "mother")
-        && mine.has(r.other) && parents(r.owner).size && !out.some((o) => o.other === r.owner)) {
+        && mine.has(r.other) && (parentsOf.get(r.owner)?.length ?? 0) > 0 && !seen.has(r.owner)) {
       push(r.owner, "sibling", "");
     }
   }

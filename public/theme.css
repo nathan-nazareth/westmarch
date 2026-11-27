@@ -225,6 +225,7 @@ textarea:disabled {
   background-color: color-mix(in srgb, currentColor 6%, transparent);
   outline: var(--focus-width) solid color-mix(in srgb, currentColor 30%, transparent);
   outline-offset: var(--space-1);
+  scroll-margin-top: var(--space-6);
   border-radius: var(--radius-sm);
 }
 
