@@ -18,6 +18,9 @@ let refreshing = false;
 // survives refreshes, so a reader watching the blocked work keeps that view
 // while the numbers underneath keep moving.
 let activeFilter = "all";
+// A filter click redraws the whole board, so the button the reader pressed
+// is replaced. Remember the choice so the focus can be put back afterwards.
+let restoreFilterFocus = false;
 const FILTERS = [
   { key: "all", label: "All" },
   { key: "working", label: "Working" },

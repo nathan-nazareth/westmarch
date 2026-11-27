@@ -422,3 +422,10 @@ blockquote {
 
 blockquote > :first-child { margin-top: 0; }
 blockquote > :last-child { margin-bottom: 0; }
+
+/* -- List markers belong to the book ---------------------------------------
+   A bullet opens a line the author wrote; it wears the same ink, softened,
+   so the marker never outshouts the sentence it introduces. */
+li::marker {
+  color: color-mix(in srgb, currentColor 60%, transparent);
+}
