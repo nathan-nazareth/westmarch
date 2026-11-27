@@ -84,8 +84,9 @@ select,
 textarea {
   font: inherit;
 }
-/* Numeric fields use the same aligned figures as the book's tables. */
-input[type="number"] {
+/* Numeric fields and table figures use the same aligned figures. */
+input[type="number"],
+table {
   font-variant-numeric: tabular-nums;
 }
 
