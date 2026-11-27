@@ -901,11 +901,26 @@ export const CANON_DUELS: Record<string, CanonDuel> = { ...BASE_CANON_DUELS, ...
 /** The book-attested note for a pairing, if the books record one.
  *  Order-independent both ways: keys are normalized to "a|b" (sorted) at
  *  module load, so authoring order never matters. */
-const LOOKUP: Map<string, CanonDuel> = new Map(
-  Object.entries(CANON_DUELS).map(([k, v]) => [k.split("|").sort().join("|"), v] as const),
-);
+const LOOKUP: Map<string, Map<string, CanonDuel>> = (() => {
+  const lookup = new Map<string, Map<string, CanonDuel>>();
+  for (const [key, duel] of Object.entries(CANON_DUELS)) {
+    const [first, second] = key.split("|").sort();
+    if (!first || !second) continue;
+    let opponents = lookup.get(first);
+    if (!opponents) {
+      opponents = new Map<string, CanonDuel>();
+      lookup.set(first, opponents);
+    }
+    opponents.set(second, duel);
+  }
+  return lookup;
+})();
 
 export function canonNote(a: string, b: string): CanonDuel | null {
   if (!a || !b || a === b) return null;
-  return LOOKUP.get([a, b].sort().join("|")) ?? null;
+  // Compare without allocating a sorted array or joined lookup key on the
+  // duel hot path. The module-load map above already stores sorted pairs.
+  const first = a < b ? a : b;
+  const second = a < b ? b : a;
+  return LOOKUP.get(first)?.get(second) ?? null;
 }
