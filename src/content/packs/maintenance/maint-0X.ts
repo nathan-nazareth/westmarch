@@ -1,4 +1,4 @@
-// Maintenance pack: book-attribution corrections (batches 19-21)
+// Maintenance pack: book-attribution corrections (batches 19-22)
 // Fixes clear over-claims and under-claims found by corpus sweep against
 // .tmp-books/*.txt (LotR + Silmarillion; The Hobbit not in corpus).
 // Rule: copy current text in full; only change the books tag.
@@ -30,13 +30,18 @@
 // Batch 21 (characters):
 //   elwing: s → s,l (named in Silmarillion and LotR appendices)
 //   finrod-felagund: s → s,l (named in Silmarillion and LotR appendices)
+// Batch 22 (characters):
+//   orome: s → l,s (named as Aldaron in Galadriel's song, LotR Fellowship II.8)
+//   varda: s → l,s (invoked as Elbereth throughout LotR)
+//   thingol: s → l,s (referenced in Aragorn's Lay of Lúthien, LotR Fellowship I.11)
+//   idril: s → l,s (named in LotR appendices among three unions of Eldar and Edain)
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
   title: "Book-attribution corrections: batches 19-21",
-  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Every row copied in full from the pack that owns it; only the books tag changed.",
+  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Every row copied in full from the pack that owns it; only the books tag changed.",
 
   // Places: keyed by slug; later packs override. Copy full [slug, name, type, books, description].
   places: [
@@ -203,6 +208,27 @@ export const pack: Pack = {
     "luthien": ["s,l",
       "[[thingol]] and the Maia [[melian]]'s daughter, Lúthien entered [[morgoth]]'s fortress after her song cast the Dark Lord and much of his court into sleep. In the [[beren]] legend she became his guide and helped him win the Silmaril set in Morgoth's Iron Crown. (*The Silmarillion*, 'Of Luthien and Beren'; *The Lay of Leithian*).",
       "After [[thingol]] was slain in Menegroth, [[melian]] died of grief, having learned that the Silmaril was in Doriath. Lúthien then warned [[beren]] in a dream that [[huan]] was near, but he went out to meet the hound and was killed. Lúthien died beside him; their spirits came before [[mandos]], and Lúthien's choice of mortality won his mercy, so they were permitted to return and lived a mortal life together at Tol Galen. She died first and Beren followed soon after. Their son [[dior]] raised a green mound over them; his sons were [[elrond]] and [[elros]], through whom come [[arwen]] and [[aragorn]]. (*The Silmarillion*, 'Of Luthien and Beren'; 'Of the Ruin of Beleriand and the Fall of Fingolfin')."],
+
+    // ── Batch 22 (this sweep): character book-attribution corrections verified against corpus ──
+    // orome: appears in LotR (as Aldaron in Galadriel's song) and Silmarillion — tag s → l,s.
+    "orome": ["l,s",
+      "Lord of the forests and the great hunter of the Valar: Tauron in Sindarin, Aldaron in Quenya, for he loves all trees. Nahar is his horse, white in the sun and shining silver at night, and the Valaróma his great horn, whose sound is like the sheer lightning cleaving the clouds. He found the Elves by the waters of Cuiviénen, 'as it were by chance', gave them the name of Eldar, and led their host west on Nahar shod with gold. Vána the Ever-young is his wife.",
+      "In the Darkening of Valinor his pursuit failed: he rode after Melkor, and 'the fire that was stricken from the hooves of Nahar was the first light that returned to Valinor', but the Valaróma faltered before the Cloud of Ungoliant and Melkor got away to Angband (Ch. 8, 'Of the Darkening of Valinor'). In the First Age he still rode over Beleriand 'passing like a wind over the mountains' (Ch. 10, 'Of the Sindar'); all who beheld Fingolfin's onset fled in amaze, 'thinking that Oromë himself was come' (Ch. 18, 'Of the Ruin of Beleriand and the Fall of Fingolfin'), and in the baying of Huan against Carcharoth was heard 'the voice of the horns of Oromë and the wrath of the Valar' (Ch. 19, 'Of Beren and Lúthien'). Even in Númenor his name stands in the 'hill of Oromët nigh to Andúnië' (Akallabêth). In Lothlórien Galadriel sings of him as Aldaron (Fellowship II.8). The books give him no death and no ending: at the last the Valar 'still dwell and watch the unfolding of the story of the world'."],
+
+    // varda: appears in LotR (invoked as Elbereth) and Silmarillion — tag s → l,s.
+    "varda": ["l,s",
+      "Queen of the stars, the being the Elves love most. When things are darkest, they cry out to her — Elbereth — because she made the stars Morgoth's darkness cannot put out.",
+      "She hears cries across the world, and Morgoth hated and feared her above all the Valar — his darkness has never been able to put out her stars. She remains with Manwë on Taniquetil to the end of days. In The Lord of the Rings Frodo, Sam, Aragorn, Legolas and others invoke Elbereth by name in peril, and Galadriel's song in Lothlórien names her Varda (Fellowship II.8)."],
+
+    // thingol: appears in LotR (Aragorn's telling of the Lay of Lúthien) and Silmarillion — tag s → l,s.
+    "thingol": ["l,s",
+      "The king of Doriath, husband of the Maia Melian and father of Lúthien. The Silmaril of Fëanor lay in his keeping; he had the Dwarves of Nogrod set it in the Nauglamír they had made for Finrod, and their lust for the jewel drove them to slay him.",
+      "He was Elwë of the Great Journey, who strayed in Nan Elmoth and was loved by Melian, and for love of her stayed while his people sailed. His kingdom lasted the whole First Age. The Dwarves of Nogrod, commissioned to set the Silmaril in the Nauglamír, coveted the work and the jewel; alone among them Thingol was slain in his own treasury. Doriath fell soon after; his was the greatest and longest of the Beleriand realms, and it ended in the curse of Mandos and the Nauglamír's doom. Aragorn recounts his realm and Lúthien's lineage in the Lay of Lúthien (Fellowship I.11)."],
+
+    // idril: appears in LotR appendices (listed among the three unions of Eldar and Edain) and Silmarillion — tag s → l,s.
+    "idril": ["l,s",
+      "Turgon's daughter, wise and clear-sighted. She loved the mortal Tuor, saw Gondolin's doom coming before anyone else, and quietly had a secret escape tunnel built — the only reason anyone got out alive.",
+      "She was the only soul in Gondolin who trusted no safety, and her secret way through the mountains saved a remnant of the city's people. With Tuor she escaped to the Havens of Sirion, and after long years they sailed into the West together — and the tales say Tuor alone of mortal Men was counted among the elder race, living still with Idril in the Blessed Realm. The appendices name her with Lúthien and Arwen as the three unions of Eldar and Edain (Appendix A)."],
   },
 
   placeRegions: {},
