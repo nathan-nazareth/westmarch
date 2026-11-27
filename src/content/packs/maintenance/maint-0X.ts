@@ -15,13 +15,25 @@
 //               Ulmo's warning but Túrin would not hearken.
 //   beleg:      DEEP "March of Esgaroth" — Esgaroth is Third Age Laketown; corpus says
 //               "wooded lands south of Teiglin".
+//
+// Batch 42 (this sweep): corpus-verified guide corrections for characters & creatures
+//   mablung-of-ithilien: Ranger of Ithilien (Third Age Man) — only in LotR Appendices, NOT Silmarillion.
+//     The Silmarillion Mablung is a DIFFERENT character (First Age Elf of Doriath).
+//     Tag l,s → l
+//   golfimbul: Goblin-king of Mount Gram — only in The Hobbit (Battle of Greenfields).
+//     NOT mentioned in LotR or Appendices. Tag h,l → h
+//   bert: Stone-troll from The Hobbit — appears as statue in LotR (Fellowship finds them).
+//     Tag h → h,l
+//   william-huggins: Stone-troll from The Hobbit — appears as statue in LotR (Fellowship finds them).
+//     Tag h → h,l
+//   beleg: appears in Silmarillion AND LotR Appendices — tag s → s,l
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 40-41",
-  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin').",
+  title: "Book-attribution corrections: batches 40-42",
+  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin'). Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion — different character from 1st Age Mablung); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR); beleg (s→s,l, appears in Silmarillion and LotR Appendices).",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -64,7 +76,7 @@ export const pack: Pack = {
 
     // Beleg: DEEP claimed "March of Esgaroth" — Esgaroth is Third Age Laketown, not in Silmarillion.
     // Corpus: "wooded lands south of Teiglin".
-    "beleg": ["s",
+    "beleg": ["s,l",
       "Beleg Cuthalion, called Strongbow, was fostered by [[thingol]] and served him as captain. The greatest archer then known in Middle-earth, he became the close companion of the young exile [[turin]] in the wilds of Beleriand.",
       "Beleg was fostered by [[thingol]] and Melian and served Thingol as captain of the people of Doriath; the book calls him 'the greatest archer that had ever yet been seen in Middle-earth' (*The Silmarillion*, 'Of Turin Turambar'). He met [[turin]] in the forest, first taking him for an orc, and the two became close companions. Beleg later tracked Túrin to an orc-camp in the wooded lands south of Teiglin, killed the guards, and freed him, hoping to bring him home to Doriath. That night, as Beleg tried to restrain the distraught Túrin, Túrin drew the black sword Gurthang, which he had taken from [[curufin]], and slew him. Beleg's own sword was Anglachel, not the blade that killed him. Beleg was buried where he fell beneath a green mound; its turf remained green through Túrin's lifetime and withered only when Túrin died (*The Silmarillion*, 'Of Turin Turambar')."
     ],
