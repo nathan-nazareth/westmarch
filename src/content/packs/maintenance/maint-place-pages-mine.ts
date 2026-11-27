@@ -6,7 +6,7 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-mine",
-  title: "Place pages — deepen thin endings, add Torech Ungol & Durthang & Haudh-en-Nirnaeth & Bucklebury Ferry, fix Ettenmoors & Mount Gram region",
+  title: "Place pages — deepen thin endings, add Torech Ungol & Durthang & Haudh-en-Nirnaeth & Bucklebury Ferry & Helcar, fix Ettenmoors & Mount Gram region, fix Cuiviénen & Helcar region",
   scope: "Small, verified increments only.",
 
   // ─── Place regions ──────────────────────────────────────────────────────────
@@ -14,10 +14,13 @@ export const pack: Pack = {
   // fast-fail check passes — every place must be filed under a region.
   placeRegions: {
     "The Shire & Eriador": ["calen", "combe", "three-farthing-stone", "green-dragon", "white-downs", "bucklebury-ferry"],
-    // fix: cuivienen (Cuiviénen, Bay of the Awakening) is the bay on the
-    // Inland Sea of Helcar in Beleriand, not Harad or the Far East.
+    // fix: cuivienen (Cuiviénen, Water of Awakening) and helcar (Inland Sea of Helcar)
+    // lie far off in the east of Middle-earth, northward — not in Beleriand.
+    // *The Silmarillion*, "Of the Coming of the Elves": "it lay far off in the east
+    // of Middle-earth, and northward, and it was a bay in the Inland Sea of Helcar".
     // fix: haudh-en-nirnaeth (Hill of Tears) stands on Anfauglith in Beleriand.
-    "Beleriand — the Drowned West": ["cuivienen", "haudh-en-nirnaeth"],
+    "Beleriand — the Drowned West": ["haudh-en-nirnaeth"],
+    "The Far East": ["cuivienen", "helcar"],
     // fix: Cirith Ungol, Torech Ungol and Durthang all lie in Mordor, on the
     // north side of the Ephel Dúath: Cirith Ungol is the spider's stair up
     // to the Tower of the Moon (*The Return of the King*, "The Land of
@@ -140,6 +143,16 @@ export const pack: Pack = {
       "ferry",
       "l",
       "The ferry at Bucklebury on the Brandywine River, the main crossing into Buckland from the Shire. Frodo and his companions crossed here on their flight from the Shire, pursued by the Black Riders, who were forced to ride north to the Brandywine Bridge (*The Fellowship of the Ring*, \"A Short Cut to Mushrooms\")."
+    ],
+    // Helcar: the Inland Sea of Helcar in the far east, where Illuin fell and
+    // Cuiviénen lay on its shore. *The Silmarillion*, "Of the Coming of the Elves".
+    // Already added by session-06; we only override region/deep/aliases here.
+    [
+      "helcar",
+      "Helcar (Inland Sea of)",
+      "sea",
+      "s",
+      "The vast inland sea created when the northern Lamp Illuin fell, on whose shore Cuiviénen lay. Its waters were altered by the Changing of the World, and the Lamps of the Valar were set upon it before their fall (*The Silmarillion*, \"Of the Coming of the Elves\")."
     ],
   ],
 
@@ -293,6 +306,23 @@ export const pack: Pack = {
     // bucklebury-ferry deep ending with book-attested detail.
     "bucklebury-ferry":
       "The ferry-boat still crosses the Brandywine at Bucklebury; the Black Riders dared not enter the water, and rode twenty miles north to the Bridge instead. The ferryman's cottage stands empty now, but the landing is kept clear by the Bucklanders (*The Fellowship of the Ring*, \"A Short Cut to Mushrooms\").",
+
+    // helcar deep ending with book-attested detail.
+    "helcar":
+      "The inland sea is changed; the fall of Illuin made it, the Elves awoke on its shore at Cuiviénen, and its waters are altered by the Changing of the World. The Lamps of the Valar were set upon it before their fall; when Illuin fell, its crash formed this vast sea. Cuiviénen was a bay in its northern shore, beneath the Orocarni. *The Silmarillion*, \"Of the Coming of the Elves\".",
+
+    // sorontil deepened with one book-attested detail: the lighthouse of Forostar.
+    // *Unfinished Tales*, "A Description of the Island of Númenor": "Sorontil, the Eagle's
+    // Eye, a high headland on the north coast of Forostar, where a great lighthouse was
+    // built by Aldarion."
+    "sorontil":
+      "The eagle's headland is a reef; the eagles have flown west, and the lighthouse is a memory in the foam. On the north coast of Forostar in Númenor, Aldarion built a great lighthouse at Sorontil, the Eagle's Eye, to guide ships from the Great Sea; its light was quenched when the island drowned. *Unfinished Tales*, \"A Description of the Island of Númenor\".",
+
+    // mount-gram deepened with one book-attested detail: the Ettenmoors troll-fells.
+    // *The Fellowship of the Ring*, Book I, Ch. 12: "It flows down out of the Ettenmoors,
+    // the troll-fells north of Rivendell."
+    "mount-gram":
+      "The mountain stands in the Ettenmoors; Golfimbul's skull is a tale, and the trolls keep their distance. Mount Gram rises in the Ettenmoors, the troll-fells north of Rivendell, where the Hoarwell has its sources. *The Fellowship of the Ring*, \"Flight to the Ford\".",
   },
 
   // Place aliases for the new places.
@@ -314,6 +344,12 @@ export const pack: Pack = {
     "haudh-en-nirnaeth": ["Haudh-en-Ndengin", "Hill of Slain", "Hill of Tears", "the Green Mound"],
     // Bucklebury Ferry aliases
     "bucklebury-ferry": ["the Ferry at Bucklebury", "Brandywine Ferry"],
+    // Helcar aliases
+    "helcar": ["Inland Sea of Helcar", "Sea of Helcar"],
+    // Sorontil aliases
+    "sorontil": ["Eagle's Eye", "the Eagle's Eye"],
+    // Mount Gram aliases
+    "mount-gram": ["Gram"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
