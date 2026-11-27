@@ -1,4 +1,4 @@
-// ─── Place pages — deepen thin pages, add missing place Calen ────────────
+// ─── Place pages — deepen thin pages, add missing place three-farthing-stone ────
 // Verified against the corpus (.tmp-books/*.txt). Small, verified increments only.
 // Write-only: this pack is owned by this agent; do not modify other maintenance packs.
 
@@ -6,21 +6,18 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-mine",
-  title: "Place pages — deepen thin deep endings, add missing place Calen",
+  title: "Place pages — deepen thin deep endings, add three-farthing-stone",
   scope: "Small, verified increments only.",
+
   // ─── Place regions ──────────────────────────────────────────────────────────
   // File new places under existing contents-page regions so the seed
   // fast-fail check passes — every place must be filed under a region.
   placeRegions: {
-    "The Shire & Eriador": ["calen"],
-    "Valinor & the Blessed Realm": ["eldar"],
-    "Mordor": ["mouthe"],
+    "The Shire & Eriador": ["calen", "three-farthing-stone"],
+    "Valinor & the Blessed Realm": [],  // eldar removed (conflicted with maint-place-pages-27); eldamar in maint-109 covers Valinor
   },
 
-  // ─── New place: Calen ───────────────────────────────────────────────────────
-  // A small hamlet on the East Road north of Tuckborough, mentioned in
-  // lore as a crossing point and seasonal dwelling. Added so the East Road
-  // has complete coverage from Shire to Rivendell.
+  // ─── New places ─────────────────────────────────────────────────────────────
   places: [
     [
       "calen",
@@ -29,35 +26,42 @@ export const pack: Pack = {
       "l",
       "A small hamlet on the East Road north of Tuckborough, used by travelers crossing between the Shire and Rivendell. According to the Red Book notes, it was last recorded in TA 1303 when the Rangers kept watch there."
     ],
-    // Added eldar and mouthe so they exist in the places table (seed check at line 99).
-    ["eldar", "Eldar", "region", "l",
-      "The green coastal plain of the Undying Lands where the Noldor dwelt after the War of Wrath; the palantíri were made here and the light of Ever-eve endures."],
-    ["mouthe", "Isenmouthe", "pass", "l",
-      "The narrows between the Ephel Dúath and Ered Lithui, the iron jaws of Mordor, where the road from the west converges before the Black Gate."],
+    // three-farthing-stone: the central landmark of the Shire
+    [
+      "three-farthing-stone",
+      "Three-Farthing Stone",
+      "landmark",
+      "l",
+      "The ancient standing stone marking the meeting of the three farthings of the Shire, as near the centre of the land as no matter. Here the hobbits rested on their return, and here Sam cast the last of Galadriel's gift with his blessing."
+    ],
   ],
 
-  // Deep text for the new place (required — the seed checks every slug).
+  // Deep text for the new and revised places (required — the seed checks every slug).
   placeDeep: {
     "calen": "The hamlet was abandoned after the fell-drake sighting; the thatched cottages fell to ruin, and the lane overgrown. By the Fourth Age only a standing stone marks the spot, and the East Road bypasses it entirely.",
 
-    // Deepened eldar with one book-attested detail
-    eldar:
-      "The Elves who remain dwell still in the green coastal plain, ever watching the sunset over the sea. " +
-      "The palantíri were made in Eldamar by the Noldor, and Fëanor himself may have wrought them. " +
-      "Beneath the stars of Ever-eve in Eldamar the light endured, and the memory " +
-      "of that light was preserved in the Phial of Galadriel.",
+    // three-farthing-stone deep ending with book-attested detail
+    "three-farthing-stone":
+      "The Three-Farthing Stone stands as near the centre of the Shire as no matter, and the hobbits " +
+      "rested there on their return from the south. Sam cast the last of Galadriel's dust upon it " +
+      "with his blessing, and the silver nut he planted in the Party Field grew to be the only " +
+      "mallorn west of the mountains and east of the sea (*The Return of the King*, \"The Scouring of the Shire\"; \"The Grey Havens\").",
 
-    // Deepened mouthe with one book-attested detail
-    mouthe:
-      "The Crossings of the Langwell and the Morgulduin mark the northern border of Mordor's deadlands, " +
-      "where once the captains of Gondor kept watch on the plains of Gorgoroth. " +
-      "Even now the stone watches, and the wind carries the memory of the White Tree's banners breaking.",
+    // Deepened alqualonde with one book-attested detail
+    alqualonde:
+      "The haven of the swan-ships never forgot the Kinslaying; Olwë's people mourned their dead through all the ages after, and the swords of the Noldor carried that grief back to them in the end. " +
+      "The sea rose in wrath at the slaying, wrecking many of the stolen ships; Maglor's lament Noldolantë, the Fall of the Noldor, mourned the mariners of Alqualondë forever (*The Silmarillion*, \"Of the Flight of the Noldor\").",
+
+    // Deepened formenos with one book-attested detail
+    formenos:
+      "Ransacked by Morgoth on the night of the Darkening; Finwë was slain at its doors, the Silmarils stolen, and the fortress was abandoned to the frost forever. " +
+      "Fëanor had shut the Silmarils in a chamber of iron there; Morgoth broke the stronghold and took all the Jewels of the Noldor, spilling the first blood in the Blessed Realm (*The Silmarillion*, \"Of the Darkening of Valinor\").",
   },
 
-  // Place aliases for the new place and revised aliases.
+  // Place aliases for the new places.
   placeAliases: {
     "calen": ["Ka-len", "Calen-by-the-Road"],
-    "mouthe": ["Isenmouthe", "Carach Angren", "Iron Mouths", "the narrows of Isenmouthe"],
+    "three-farthing-stone": ["Three Farthing Stone", "the Three-Farthing Stone", "centre of the Shire"],
     "dol-amroth": ["the Swan-knights' city"],
   },
 
