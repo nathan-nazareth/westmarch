@@ -463,6 +463,23 @@ export const pack: Pack = {
       "The goldenheaded lord of Dor-lómin, the mightiest of the Houses of Men in their prime — the whole house took his name, and his son Galdor and grandson Húrin carried his greatness forward.",
       "Fingolfin gave him the lordship of Dor-lómin, and into that land he gathered most of the people of his kin, so that he became the mightiest of the chieftains of the Edain; his house was the greatest of the Three Houses. He fell in the Dagor Bragollach when he rode out to defend the rearguard of the Elves; his son Galdor succeeded him, and then Húrin the Steadfast. The Silmarillion tells his tale in 'Of the Coming of Men into the West' and 'Of the Ruin of Beleriand'."
     ],
+
+    // ── Batch 51 (this sweep): corpus-verified guide corrections for First Age Noldor ──
+    // finarfin: appears in Silmarillion AND LotR Appendices — tag s → s,l
+    "finarfin": ["s,l",
+      "The gentlest of the three sons of Finwë. He stayed behind in Valinor when his brothers rebelled, and his children — including Galadriel — went on without him.",
+      "When the Doom of Mandos fell upon the exiles, Fingolfin's and Fëanor's hosts pressed on, but Finarfin turned back and was forgiven; he ruled the remnant of the Noldor in Tirion through all the long years of exile. His was a quiet crown — the only one of Finwë's sons to keep one — and the House that returned to Middle-earth was largely the House of his children."
+    ],
+    // finwe: typo "Valkar" → "Valar" in guide_deep (corpus uses Valar only)
+    "finwe": ["s",
+      "Finwë, the first High King of the Noldor and father of [[feanor]], [[fingolfin]], and [[finarfin]], alone among the Noldor was permitted to see the light of the Two Trees. His special love for Fëanor helped sharpen the half-brothers' rivalry and the tragedy of the First Age.",
+      "By Míriel, Finwë fathered Fëanor; after she died before Fëanor had grown to manhood, Finwë married Indis and fathered Fingolfin and Finarfin. The published *Silmarillion* says that Fingolfin bore no envy toward Fëanor because their father loved Fëanor above all his other sons; Finarfin, it adds, loved Fëanor and never spoke ill of him (*The Silmarillion*, 'Of the Noldor and the Valar'). In Beleriand, Fingolfin's sons [[fingon]] and [[turgon]], and Finarfin's son [[finrod-felagund]], became kings (*The Silmarillion*, 'Of Beleriand and Its Realms').\n\nAt the Darkening, [[melkor-prime]] came secretly by night to the treasure-house of Formenos, slew Finwë before its doors, killed many of his servants, and took the Silmarils (*The Silmarillion*, 'Of the Darkening of Valinor'). Fëanor faced Morgoth with the stolen jewel in his hand and named him; Morgoth fled, but the Silmarils were lost. The murder and theft hardened Fëanor's grief and anger into the challenge that began the Flight of the Noldor and the war of the First Age."
+    ],
+    // maglor: remove non-book "Recommenced Lay of Leithian" reference; the Lay of Leithian is the poem in Silmarillion/Lays of Beleriand
+    "maglor": ["s",
+      "The second son of [[feanor]] and the greatest singer among the Noldor. He shared his father's oath with his elder brother [[maedhros]].",
+      "Maglor was Fëanor's second son and 'the greatest of the Noldor in song' (*The Silmarillion*, 'Of the Children of Fëanor'). The pass between the arms of the Gelion where his people dwelt came to bear his name, Maglor's Gap. At the Second Kinslaying, Maglor alone among Fëanor's sons spoke in support of pity and not of the Oath, yet he afterward shared in the renewed struggle to recover the Silmarils; at the Battle of the Unnumbered Tears he fought beside [[maedhros]] and slew Uldor the Accursed (*The Silmarillion*, 'Of the Second Kinslaying' and 'Of the Fifth Battle: Nirnaeth Arnoediad'). After the Third Kinslaying, Maglor and Maedhros stole the two remaining Silmarils from Eönwë's host. The jewels burned their hands: Maedhros cast himself into a fiery chasm, while Maglor cast his jewel into the sea (*The Silmarillion*, 'Of the Third Kinslaying' and 'Of the Children of Fëanor'). Tolkien later wrote that the brothers 'at last they perished each with a jewel: one in a fiery cleft in the earth, and one in the Sea' (Letter 296, 5 March 1964). The books do not say that Maglor walks the shore singing for ever; that later image belongs to tradition surrounding the *Lay of Leithian* (*The Lays of Beleriand*)."
+    ],
   },
 
   // Places: [slug, name, type, books, description] — override by slug
