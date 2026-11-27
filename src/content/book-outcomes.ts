@@ -342,6 +342,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Huan forsook the service of Celegorm and sprang upon him, so that his horse swerved aside and would not approach Beren; Celegorm cursed both hound and horse, but Huan was unmoved (The Silmarillion, 'Of Beren and Lúthien').",
     src: "s", kind: "override",
   },
+  "curufin|huan": {
+    winner: "huan",
+    how: "After Curufin shot at Lúthien and Huan caught the arrow, Huan pursued both Curufin and Celegorm, and they fled in fear (The Silmarillion, 'Of Beren and Lúthien').",
+    src: "s", kind: "winner",
+  },
   "dior-eluchil|curufin": {
     winner: "dior-eluchil",
     how: "In the Second Kinslaying Curufin fell in the Thousand Caves with his brother Celegorm; Dior was slain also by the cruel servants of Celegorm.",

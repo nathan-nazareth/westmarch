@@ -347,6 +347,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
     chronicle: "celegorm",
   },
+  "curufin|huan": {
+    note: "After Curufin shot at Lúthien and Huan caught the arrow, Huan pursued both Curufin and Celegorm, and they fled in fear. The chronicle scores Huan the stronger.",
+    src: "s",
+    chronicle: "huan",
+  },
   "caranthir|dior-eluchil": {
     note: "In the Second Kinslaying at the Thousand Caves of Doriath, Dior Eluchíl slew dark Caranthir too — Celegorm and Curufin fell beside him, and Dior himself was slain by Celegorm's cruel servants.",
     src: "s",
