@@ -370,7 +370,7 @@ export const pack: Pack = {
     // were 'great hunters in the woods of Middle-earth'; tighten 'younger twin' → twin brother
     // (the Silmarillion calls them 'the youngest Amrod and Amras, who were twin brothers').
     "amras": ["s",
-      "Twin brother of Amrod, and with him the youngest of Fëanor's seven sons; in later days the two were great hunters in the woods of Middle-earth, alike in mood and face.",
+      "Twin brother of Amrod, youngest of Fëanor's seven sons; in later days the two were great hunters in the woods of Middle-earth, alike in mood and face.",
       "At the Mouths of Sirion the sons of Fëanor fell upon the exiles of Gondolin and the remnant of Doriath — the last and cruellest of the slayings of Elf by Elf, and the third of the great wrongs achieved by the accursed oath. In that battle both Amrod and Amras were slain, and Maedhros and Maglor alone remained thereafter of the sons of Fëanor; some of their own people rebelled and were slain aiding Elwing against their lords. Elwing, bearing the Silmaril, cast herself into the sea, and though Maedhros and Maglor gained not the jewel, it was not lost, for Ulmo bore her up out of the waves and gave her the likeness of a great white bird. The knowledge of their oath unfulfilled returned to torment the survivors."],
 
     // beor: fix 'found his people' (Finrod found Bëor's people, not his own) and the misplaced
