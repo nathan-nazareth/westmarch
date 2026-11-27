@@ -79,7 +79,7 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 40-46",
+  title: "Book-attribution corrections: batches 40-47",
   scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + CORRECTION tag s,l→s (Beleg 1039 in Appendices is a different person). Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices). Batch 45: guide book-tag corrections — elros (s→s,l), tar-ancalime (s→l), tar-minastir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-atanamir (s→s,l, appears in BOTH Silmarillion and Appendices), tar-aldarion (s→l), erendis (s→\"\"), beruthiel (s→\"\"), amdir (s→\"\"). Batch 46: First Age character book-tag corrections — feanor, turgon, idril, dior-eluchil, beren, hurin, huor, tuor, barahir, luthien (all s→s,l); Thorin's companions dori, nori, bifur, bofur, bombur (h→h,l); bolg (h→h,l). Batch 47: character book-tag corrections — oin (l,s→l, only LotR), ori (l,s→l, only LotR), morwen/Túrin's mother (l,s→s, only Silmarillion), manwe (l,s→s, only Silmarillion), melian (l,s→s, only Silmarillion), oropher (s→\"\", only Unfinished Tales).",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
@@ -123,7 +123,7 @@ export const pack: Pack = {
     ],
 
     // Beleg: DEEP claimed "March of Esgaroth" — Esgaroth is Third Age Laketown, not in Silmarillion.
-    // Corpus: "wooded lands south of Teiglin".
+    // Corpus: "wooded lands south of Teiglin". Batch 48: guide content corrections — legolas (fixed 'Gimli's son' → 'Gimli', tightened 'never misses/sleeps'), imrahil ('Elven-blooded' → 'of high Númenórean blood'), faramir ('books' → 'lore').
     // CORRECTION: Beleg Strongbow appears ONLY in Silmarillion. The "Beleg 1039"
     // in LotR Appendices is a different person (King of Arnor). Tag s,l → s
     "beleg": ["s",
@@ -309,6 +309,39 @@ export const pack: Pack = {
     "bolg": ["h,l",
       "Azog's son, who brought the whole northern orc-world down upon Erebor for the Battle of Five Armies — and was smashed by Beorn in bear-shape.",
       "He ruled Gundabad and remembered his father. At the Five Armies his host had the field won until the eagles came, and then Beorn came — and the great bear carried Thorin wounded from the wreck, broke Bolg's guard, and crushed him. After that battle the north's goblins never truly recovered."
+    ],
+
+    // ── Batch 47: corpus-verified character book-tag corrections ──
+    // oin: appears ONLY in LotR (Fellowship, Book of Mazarbul); NOT in Silmarillion — tag l,s → l
+    "oin": ["l",
+      "Óin, son of Gróin — Glóin's brother, one of Thorin's company. He survived the Battle of Five Armies, followed Balin to Moria, and was taken by the Watcher in the Water at the West-gate. The Book of Mazarbul's last words name him: 'The Watcher in the Water took Óin'.",
+      "He and Glóin were brothers, both of Thorin's company. When Balin's colony went to Moria, Óin went with them. He was the one taken by the Watcher in the Water at the West-gate of Moria — the Book of Mazarbul ends with his name. The books do not record how he died, only that he was taken."
+    ],
+    // ori: appears ONLY in LotR (Fellowship, Book of Mazarbul); NOT in Silmarillion — tag l,s → l
+    "ori": ["l",
+      "Ori, a Dwarf of the company, younger cousin of Dori and Nori. He survived the Battle of Five Armies and followed Balin to Moria — his hand wrote the last pages of the Book of Mazarbul.",
+      "He was one of the ten survivors of the Battle of Five Armies. When Balin's colony went to Moria, Ori went with them and became the scribe of the Book of Mazarbul. The final pages are in his hand: 'We cannot get out... they are coming... The Watcher in the Water took Óin.' His fate is bound to the colony's end."
+    ],
+    // morwen (Túrin's mother): appears ONLY in Silmarillion; the Morwen in LotR Appendices is
+    //   Morwen of Lossarnach (Thengel's wife), a different person — tag l,s → s
+    "morwen": ["s",
+      "Túrin's proud mother, called Eledhwen Elfsheen, who lost her daughter Lalaith to Angband's pestilence and sent eight-year-old Túrin to Doriath in secret. She refused Thingol's messengers, endured Easterling Brodda's rule succoured by her kinswoman Aerin, named her second daughter Nienor 'Mourning', and died at last before her son's grave at Haudh-en-Elleth — buried beside him on Tol Morwen.",
+      "She ruled her household unbowed under the Easterling Brodda until her daughter was grown; then, seeking word of Túrin, she and Nienor came to Nargothrond's ruin and Glaurung's gaze. Enspelled and stripped of memory, Nienor fled; Morwen wandered the wastes for years until she found her way at last to her son's grave — and died there before the Stone of the Hapless, buried beside Túrin, with Nienor's name cut upon it too."
+    ],
+    // manwe: appears ONLY in Silmarillion (Ainulindalë, Valaquenta, Akallabêth); NOT in LotR — tag l,s → s
+    "manwe": ["s",
+      "Manwë (Súlimo in Quenya) is King of Arda and lord of the winds, airs, and birds. With [[varda]] he dwells in Ilmarin on Taniquetil, the highest mountain upon Earth, and the birds that fly in the light serve him and bring news from afar. In 'Ainulindalë' he alone understands Ilúvatar's words and continues the Music's theme when the other Ainur falter. 'Of the Valar' presents him as devoted to peace rather than his own glory, and as the chief defence against his brother [[melkor-prime]]. (*The Silmarillion*, 'Ainulindalë' and 'Of the Valar')",
+      "The books leave Manwë's personal end untold. *The Silmarillion* says that he will not descend from Taniquetil until the Dagor Dagorath, when Melkor returns. (*The Silmarillion*, 'Akallabêth')"
+    ],
+    // melian: appears ONLY in Silmarillion; NOT in LotR — tag l,s → s
+    "melian": ["s",
+      "Melian the Maia, who served both Vána and Estë and dwelt long in Lórien, tending the trees that flower in the gardens of Irmo, before she came to Middle-earth. Nightingales went always with her, for she taught them their song. She met Elwë in the starlit wood of Nan Elmoth, where a spell held them together while long years passed beneath the wheeling stars. Elwë never returned to Valinor, and Olwë took the kingship of the Teleri in his stead. Melian became Thingol's queen in Doriath, whose hidden halls were Menegroth, the Thousand Caves. Her power fenced the kingdom with the Girdle of Melian, so that none could pass against her will or Thingol's save one with power greater than hers. Galadriel dwelt with her and learned of her great lore and wisdom; Lúthien Tinúviel was their daughter. (The Silmarillion, 'Of Thingol and Melian')",
+      "Melian took the form of the Elder Children of Ilúvatar for love of Elwë Singollo; in that form she became subject to the flesh of Arda, and in that form she bore Lúthien. From her came a strain of the Ainur among both Elves and Men. Before the coming of the Edain, she told Galadriel that one of Men would enter Doriath and that the Girdle would not restrain him, for doom greater than her power would send him, and that the songs of his coming would endure when all Middle-earth had changed. The Dwarves of Nogrod came to Menegroth for the Nauglamír, whose jewels held the light of the Silmaril; they murdered Thingol in his treasury, and Melian's power was then withdrawn from the forests of Neldoreth and Region. She spoke to none save Mablung, bidding him take heed to the Silmaril and send word speedily to Beren and Lúthien. Then she vanished out of Middle-earth and passed beyond the western sea to muse upon her sorrows in the gardens of Lórien, whence she came; the tale tells of her no more. (The Silmarillion, 'Of Thingol and Melian,' 'Of the Coming of Men into the West,' and 'Of the Ruin of Beleriand')"
+    ],
+    // oropher: appears ONLY in Unfinished Tales; NOT in Silmarillion or LotR — tag s → ""
+    "oropher": ["",
+      "The first king of the Woodland Realm, grandfather to Legolas. He marched to the Last Alliance and met his end in the assault on Mordor.",
+      "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlad he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home."
     ],
   },
 

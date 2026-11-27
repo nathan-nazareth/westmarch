@@ -82,8 +82,8 @@ export const pack: Pack = {
 
     // ── UNDER-CLAIMS ──
 
-    // manwe: tagged "s" but corpus [l,s] (mentioned in LotR Appendices)
-    "manwe": ["l,s",
+    // manwe: tagged "l,s" but corpus only [s] (Silmarillion only; not in LotR Appendices)
+    "manwe": ["s",
       "Manw\u00eb (S\u00falimo in Quenya) is King of Arda and lord of the winds, airs, and birds. With [[varda]] he dwells in Ilmarin on Taniquetil, the highest mountain in Middle-earth, and the birds that fly in the light serve him and bring news from afar. In \u201cAinulindal\u00eb\u201d he alone understands Il\u00favatar's words and continues the Music's theme when the other Ainur falter. \u201cOf the Valar\u201d presents him as devoted to peace rather than his own glory, and as the chief defence against his brother [[melkor-prime]]. (*The Silmarillion*, \u201cAinulindal\u00eb\u201d and \u201cOf the Valar.\u201d)",
       "The books leave Manw\u00eb's personal end untold. *The Silmarillion* says that he will not descend from Taniquetil until the Dagor Dagorath, when Melkor returns. Tolkien's Letter 131 (to Milton Waldman, 9 September 1957) gives the wider ending of his mythology as \u201cthe final breaking and remaking of the World,\u201d the recovery of the Silmarilli, and the revival of the \u201clight before the Sun\u201d; it does not say what becomes of Manw\u00eb. The fuller \u201cSecond Prophecy of Mandos\u201d survives in earlier drafts, not in the published *Silmarillion*, so it cannot supply a settled account of his final acts. (*The Silmarillion*, \u201cAkallab\u00eath\u201d and its notes; Letter 131.)"],
 
