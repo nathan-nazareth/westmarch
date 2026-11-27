@@ -753,6 +753,12 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Melkor was the mightiest of the Ainur; Sauron, though greatest of his servants, did not equal his master at his peak (The Silmarillion).",
     src: "s", kind: "winner",
   },
+  // ⚔️ Melkor Prime over Ungoliant (Silmarillion)
+  "melkor-prime|ungoliant-hungry": {
+    winner: "melkor-prime",
+    how: "At the height of his power Melkor would have crushed the bloated Spider instantly; at Lammoth she overpowered the diminished Morgoth only because he had dispersed his might into Arda.",
+    src: "s", kind: "winner",
+  },
 
   // ⚔️ Aragorn heir of Elendil above Boromir (LOTR)
   "aragorn|boromir": {
