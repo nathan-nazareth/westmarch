@@ -1,36 +1,45 @@
-// Maintenance pack: character guide improvements (batch 4)
-// Fixes: beregond tighten detail (son of Baranor, Third Company, from Ithilien).
-// bergil remove unsourced age/ITHILIEN future; keep child's-eye view.
-// beruthiel restrict to LOTR corpus only (single Aragorn line); drop Unfinished Tales backstory.
+// Maintenance pack: book-attribution corrections (batch 39)
+// Fixes clear over-claims and under-claims found by corpus sweep against
+// .tmp-books/*.txt (LotR + Silmarillion; The Hobbit not in corpus).
+// Rule: copy current text in full; only change the books tag.
+// VERIFIED against corpus:
+//
+// Places (session-06):
+//   dorwinion: appears ONLY in The Hobbit; 0× in LotR corpus, 0× in Silmarillion corpus
+//     → tag s,l → h
+//   rhun-sea: appears in LotR Appendices; 0× in Silmarillion corpus
+//     → tag s,l → l
+//
+// Dictionary fixes (mithril h,l,s → h,l; ithildin l,s → l) must be applied to
+// BASE_DICTIONARY in dictionary.ts directly, as dictionary uses list merge.
+//
+// Every row copied in full from the pack that owns it; only the books tag changed.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-116",
-  title: "Character guide improvements: batch 4",
-  scope: "Beregond: add book-attested detail (son of Baranor, Third Company, Ithilien origin). Bergil: drop unsourced 'ten-year-old' and post-war Ithilien fate. Berúthiel: restrict deep text to LOTR corpus (Aragorn's cat-line only).",
+  title: "Book-attribution corrections: batch 39",
+  scope: "Fix 2 places (dorwinion, rhun-sea) from session-06 verified against corpus. dorwinion s,l → h (only in The Hobbit); rhun-sea s,l → l (not in Silmarillion). Dictionary fixes (mithril, ithildin) applied to base dictionary.ts directly.",
 
-  characters: {
-    // ── beregond: tighten with book-attested specifics ────────────────────────
-    // Corpus: "son of Baranor", "Third Company of the Citadel", "my people came from the mountain-vales, and before that from Ithilien"
-    // Corpus: kills two servants at Hallows door; Aragorn: "by your sword blood was spilled in the Hallows... left your post without leave"
-    // Corpus: Aragorn sends him to Faramir in Ithilien: "that should be his doom... he shall go to Ithilien"
-    "beregond": ["l",
-      "A Citadel guardsman, son of Baranor of the Third Company, who leaves his post to stop Denethor burning Faramir alive — an ordinary man doing the right thing at the worst hour.",
-      "Beregond of the Third Company, whose people came from the mountain-vales and before that from Ithilien, loved Faramir as his captain. When Denethor ordered Faramir burned in the Hallows, Beregond slew two servants at the door and held it against the Lord's men. Aragorn judged him: blood spilled in the Hallows and desertion of post merited death, but he deemed Beregond a hero and sent him to serve Faramir in Ithilien for life — which was exactly what Beregond wanted. **Book source:** *The Return of the King*, \"Minas Tirith\", \"The Pyre of Denethor\", \"The Steward and the King\"."],
+  // Places: keyed by slug; later packs override. Copy full [slug, name, type, books, description].
+  places: [
+    // dorwinion: appears ONLY in The Hobbit; 0× in LotR corpus, 0× in Silmarillion corpus — tag s,l → h
+    ["dorwinion", "Dorwinion", "region", "h", "The fertile land on the north-western shores of the Sea of Rhûn, famous for its potent wine traded to Laketown and the Woodland Realm."],
 
-    // ── bergil: drop unsourced age and post-war fate; keep child's-eye view ───
-    // Corpus: "boy", "lad", son of Beregond; befriends Pippin, races to Gate, sees beacons lit, runs errands for Healers
-    // Corpus does NOT state age as ten, nor that he went to Ithilien after the War.
-    "bergil": ["l",
-      "Beregond's young son in Minas Tirith, who befriends Pippin and races him to the Great Gate — the War of the Ring seen from a child's eyes.",
-      "He saw the beacons lit and the host ride out, ran errands for the Houses of Healing, brought kingsfoil for Faramir, and waited for his father through the siege with a child's unbroken courage. The book does not record his fate after the War. **Book source:** *The Return of the King*, \"Minas Tirith\", \"The Pyre of Denethor\", \"The Steward and the King\"."],
+    // rhun-sea: appears in LotR Appendices; 0× in Silmarillion corpus — tag s,l → l
+    ["rhun-sea", "Rhûn (Sea of Rhûn)", "sea", "l", "The large inland sea in eastern Middle-earth around which the Easterlings dwelt, fed by the River Running (Carnen)."],
+  ],
 
-    // ── beruthiel: restrict to LOTR corpus (single Aragorn line) ──────────────
-    // Corpus: Aragorn: "He is surer of finding the way home in a blind night than the cats of Queen Berúthiel."
-    // Index: "Berúthiel, Queen, cats of". NO other LOTR text. Unfinished Tales backstory not in corpus.
-    "beruthiel": ["l",
-      "Queen Berúthiel of Gondor, the cat-queen — her name survives in the Red Book only in Aragorn's comparison: surer than her cats in a blind night.",
-      "The Red Book records her in a single line: Aragorn says of Gollum's guiding, 'He is surer of finding the way home in a blind night than the cats of Queen Berúthiel.' The Appendix index notes only 'Berúthiel, Queen, cats of'. Her history — Black Númenórean princess, wed to Tarannon, set adrift with her cats — is told in *Unfinished Tales*, not in *The Lord of the Rings*. **Book source:** *The Return of the King*, \"The Passage of the Marshes\"; Appendix A."],
+  // Place deep entries copied from session-06 with corrected tags (only books tag changed)
+  placeDeep: {
+    "dorwinion": "The wine still flows; the vines grow on the shores of the Sea of Rhûn, the Dorwinion merchants trade with Laketown, and the vintage is famous.",
+    "rhun-sea": "The inland sea endures; the Easterlings dwell on its shores, the River Running feeds it, and the Blue Wizards' work is untold.",
+  },
+
+  // Place aliases copied from session-06
+  placeAliases: {
+    "dorwinion": [],
+    "rhun-sea": ["Sea of Rhûn"],
   },
 };
