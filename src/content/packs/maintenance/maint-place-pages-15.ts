@@ -7,7 +7,7 @@ export const pack: Pack = {
   id: "maint-place-pages-15",
   title: "Place pages — deepen Tirion & Menegroth endings; fix Ettenmoors region; add Cape of Forochel",
   scope:
-    "Deepen two thin spoiler-gated endings with one book-attested detail each; move Ettenmoors from The Shire & Eriador to The Misty Mountains & the North; add missing place Cape of Forochel with deep ending, region, and aliases.",
+    "Deepen two thin spoiler-gated endings with one book-attested detail each; move Ettenmoors from The Shire & Eriador to The Misty Mountains & the North; add missing place Cape of Forochel with deep ending, region (Misty Mountains & the North in maint-place-pages-23), and aliases.",
 
   // ─── Spoiler-gated endings (placeDeep) ────────────────────────────────────────────────────────
   placeDeep: {
@@ -44,13 +44,8 @@ export const pack: Pack = {
   // Book evidence: "the Ettenmoors, the troll-fells north of Rivendell" (LotR, "A Knife in the Dark").
   // The Ettenmoors lie in the foothills of the Misty Mountains, north of Rivendell; the Hoarwell rises there.
   // Other Misty Mountains foothill places (High Pass, Goblin-town, Carrock, Beorn's House) file under "The Misty Mountains & the North".
-  // Add Cape of Forochel to "Harad, Khand & Rhûn" — it lies on the northern shores of the Bay of Forochel,
-  // in the region of the Forodwaith, which files under "Harad, Khand & Rhûn" (session-06: forodwaith, icebay-of-forochel).
-  // Helcar (Inland Sea of Helcar) belongs in the far east (Harad, Khand & Rhûn), not the Misty Mountains.
-  // The earlier misfiling is corrected in maint-place-pages-19.
-  placeRegions: {
-    "Harad, Khand & Rhûn": ["cape-of-forochel"],
-  },
+  // Cape of Forochel region moved to "The Misty Mountains & the North" (see maint-place-pages-23).
+  placeRegions: {},
 
   // ─── Search/auto-link aliases ──────────────────────────────────────────────────────────────────
   placeAliases: {
