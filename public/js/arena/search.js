@@ -58,6 +58,6 @@ export function searchRoster(q, excludeSlug) {
     .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
-    .slice(0, 10)
+    .slice(0, 20)
     .map((x) => x.c);
 }
