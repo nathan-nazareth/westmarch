@@ -1,94 +1,34 @@
-// ─── Place pages: fix Narog; deepen Carrock & Forlond; add Dunland ─────────────────────
-// Verified against the corpus (.tmp-books/). Small increments only.
+// Maintenance pack: place page deepening & fixes (batch 22)
+// Deepens two thin Mordor endings with book-attested details,
+// fixes a misfiled region for cape-of-forochel, and adds the missing Haudh-en-Elleth.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-22",
-  title: "Place pages — fix Narog description & ending; deepen Carrock & Forlond; add Dunland",
-  scope:
-    "Fix Narog's fabricated description and missing ending; deepen the Carrock and Forlond endings with one book-attested detail each; add the missing place Dunland with deep ending, region, and aliases.",
+  title: "Place page deepening & fixes: batch 22",
+  scope: "Deepen Mount Doom and Barad-dûr with Silmarillion/LOTR details. Move cape-of-forochel to The Misty Mountains & the North (corrected region). Add the missing Haudh-en-Elleth (Finduilas' grave-mound) with deep ending, region, and aliases.",
 
-  // ─── Places: corrected Narog + new Dunland ────────────────────────────────────────────
   places: [
-    // Narog: fix fabricated description (m0X says "hobbits crossed it" — false; Silmarillion only)
-    [
-      "narog",
-      "Narog",
-      "river",
-      "s",
-      "The river of Beleriand that rose in the falls of Ivrin in the southern face of Dor-lómin " +
-      "and ran some eighty leagues to join Sirion in Nan-tathren. Finrod built Nargothrond in its deep gorge, " +
-      "above the High Faroth.",
-    ],
-    // Dunland: missing place from the corpus (FoTR, TT, RotK, Appendix B)
-    [
-      "dunland",
-      "Dunland",
-      "region",
-      "l",
-      "The wild land west of Isengard in the north of Eriador, between the Misty Mountains and the Greyflood. " +
-      "Here the Stoors dwelt long before migrating to the Shire, and the wild Men of the Dunland fells — " +
-      "the Dunlendings — harried the borders of the Mark for centuries. The tale of Helm's horn lasted long in Dunland.",
-    ],
+    ["haudh-en-elleth", "Haudh-en-Elleth", "landmark", "s",
+      "The grave-mound of Finduilas, daughter of Orodreth, raised by the woodmen of Brethil at the Crossings of Teiglin where she was slain by Orcs during the fall of Nargothrond."],
   ],
 
-  // ─── Spoiler-gated endings (placeDeep) ───────────────────────────────────────────────────
-  placeDeep: {
-    // narog: fix missing ending and fabricated description.
-    // Corpus (Silmarillion): Narog rose in the Falls of Ivrin in Dor-lómin, flowed ~80 leagues to join Sirion at Nan-tathren.
-    // Finrod built Nargothrond in its gorge. Túrin broke the bridge over Narog after the Sack of Nargothrond.
-    // Glaurung burned the lands of Narog and defiled Ivrin. The river still runs from Ivrin to Nan-tathren.
-    "narog":
-      "Nargothrond is gone and the river that fed it still runs: Finrod built his hidden kingdom in the deep gorge of the Narog, " +
-      "and after the dragon burned the lands of Narog and sacked the halls, Túrin broke the bridge over the river himself. " +
-      "The springs of Ivrin, whence it rose, still heal the mad; it was there that Gwindor brought Túrin back to himself after the death of Beleg.",
-
-    // the-carrock: current deep is 104 chars. Add book-attested detail:
-    // The Beornings kept the High Pass and the Ford of Carrock open (FoTR, "Many Meetings").
-    // The Rohirrim came into Middle-earth over the Carrock from the north (Appendix B, TA 2510).
-    "the-carrock":
-      "Beorn's seat endures; the rock stands in the river, the steps are worn, and the Moon still shines on it. " +
-      "The Beornings kept the High Pass and the Ford of Carrock open for travellers, " +
-      "and the Rohirrim came into Middle-earth over the Carrock from the north (Appendix B).",
-
-    // forlond: current deep is 106 chars. Add book-attested detail:
-    // When Gil-galad rode to war in the Last Alliance, his ships filled both the Harlond and the Forlond (Appendix B).
-    "forlond":
-      "The haven still receives the Elven-ships; Círdan's folk tend the quays, and the Straight Road begins here. " +
-      "When Gil-galad rode to war in the Last Alliance, his ships filled both the Harlond and the Forlond (Appendix B).",
-
-    // dunland: new deep ending for the missing place Dunland
-    "dunland":
-      "The Dunlendings said that if Helm could find no food he ate men; that tale lasted long in Dunland. " +
-      "Helm's great horn echoed in the Deep, and the Dunlendings fled before it. " +
-      "At the Fords of Isen and Helm's Deep the Dunlendings fought for Saruman. " +
-      "After the War of the Ring the Company passed over the borders of Dunland; " +
-      "the Dunlendings fled and hid, for they were afraid of Elvish folk, " +
-      "and northern Dunland was green and pleasant but empty of men.",
-  },
-
-  // ─── Contents-page regions ───────────────────────────────────────────────────────────────
   placeRegions: {
-    "Beleriand — the Drowned West": ["narog"],
-    "The Shire & Eriador": ["dunland"],
+    "The Misty Mountains & the North": ["cape-of-forochel"],
+    "Beleriand — the Drowned West": ["haudh-en-elleth"],
   },
 
-  // ─── Search/auto-link aliases ─────────────────────────────────────────────────────────────
+  placeDeep: {
+    "mount-doom": "The fire-mountain of Mordor, Orodruin, where Sauron forged the One Ring in the fires of its Crack of Doom. In the War of the Ring, Frodo and Sam climbed its ash-slopes; at the edge of the Crack, Frodo claimed the Ring, but Gollum seized it and fell into the Fire, unmaking both Ring and Ring-bearer's burden. The mountain's fires sank, its cone collapsed, and Sauron's power was broken for ever. *The Return of the King*, \"Mount Doom\"; \"The Field of Cormallen\".",
+
+    "barad-dur": "The Dark Tower of Sauron, founded in the Second Age with the power of the One Ring. Its foundations were laid with the Ring's might, and it stood for thousands of years as the seat of the Dark Lord's power. When the Ring was unmade, the Tower's vast walls and battlements crumbled into ruin, and the Great Eye was no more. *The Silmarillion*, \"Of the Rings of Power\"; *The Return of the King*, \"The Field of Cormallen\".",
+
+    "haudh-en-elleth": "The mound raised by the Woodmen of Brethil over Finduilas, Orodreth's daughter, at the Crossings of Teiglin. There Túrin found her grave, and Nienor was found wandering by Turambar; Morwen later died there in Húrin's arms, and they were buried together on the island of Tol Morwen. *The Silmarillion*, \"Of Túrin Turambar\".",
+  },
+
   placeAliases: {
-    "narog": ["River Narog"],
-    "dunland": ["the Dunland fells", "Dunlendings' country", "the wild men's country"],
+    "haudh-en-elleth": ["Mound of the Elf-maid", "the Elf-maid's Mound"],
+    "cape-of-forochel": ["Cape of Forochel", "Forochel Cape"],
   },
-
-  // ─── Empty collections for fields this pack does not touch ──────────────────────────────
-  characters: {},
-  dictionary: [],
-  articles: [],
-  roster: [],
-  aliases: {},
-  females: [],
-  relations: [],
-  groups: [],
-  canonDuels: {},
-  loreChecks: [],
 };
