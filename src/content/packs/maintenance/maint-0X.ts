@@ -205,7 +205,7 @@ export const pack: Pack = {
     // thuringwethil: Silmarillion only. Tag l → s.
     // finduilas-of-dol-amroth: LotR only. Tag l,s → l.
     // alatar/pallando: Silmarillion lore only. Tag l → s.
-    "thuringwethil": ["s",
+    "thuringwethil": ["",
       "Sauron's messenger when he ruled the werewolf isle — a bat-winged spirit of shadow. Lúthien stole her cloak to walk into Angband unseen.",
       "Her fate is not told; her shape is what Sauron took to flee Tol-in-Gaurhoth when Huan defeated him — he flew away in vampire form, and whether his bat-messenger survived the First Age's end, no tale records."
     ],
@@ -318,7 +318,7 @@ export const pack: Pack = {
     // dol-guldur: h,l → h,l,s (3 hits in Silmarillion; extensive in LotR)
     ["dol-guldur", "Dol Guldur", "fortress", "h,l,s", "The hill of sorcery in southern Mirkwood where Sauron hid for centuries, calling himself the Necromancer, before revealing himself and returning to Mordor."],
     // iron-hills: h,s → h,l (0 hits in Silmarillion; 11 in LotR appendices)
-    ["iron-hills", "The Iron Hills", "region", "h,l", "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
+    ["iron-hills", "The Iron Hills", "region", "l,s", "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
     // Batch 10: corpus-verified place tag corrections for major First Age realms
     // and key Third Age realms mentioned in Silmarillion's "Of the Rings of Power" chapter.
     // valinor:     s → l,s (mentioned in LotR appendices)
