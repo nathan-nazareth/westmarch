@@ -6,8 +6,8 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-mine",
-  title: "Place pages — deepen thin endings, add Torech Ungol & Durthang & Haudh-en-Nirnaeth & Bucklebury Ferry & Helcar, fix Ettenmoors & Mount Gram region, fix Cuiviénen & Helcar region",
-  scope: "Small, verified increments only.",
+  title: "Place pages — deepen thin endings (anfauglith, tol-in-gaurhoth, belegost, dale, helcaraxe), add Tumhalad, fix Helcaraxe region to Valinor, fix Ettenmoors & Mount Gram region, fix Cuiviénen & Helcar region",
+  scope: "Small, verified increments only: deepen 5 thin pages, add 1 missing place, fix 1 region filing.",
 
   // ─── Place regions ──────────────────────────────────────────────────────────
   // File new places under existing contents-page regions so the seed
@@ -16,10 +16,13 @@ export const pack: Pack = {
     "The Shire & Eriador": ["calen", "combe", "three-farthing-stone", "green-dragon", "white-downs", "bucklebury-ferry"],
     // fix: cuivienen (Cuiviénen, Water of Awakening) and helcar (Inland Sea of Helcar)
     // lie far off in the east of Middle-earth, northward — not in Beleriand.
-    // *The Silmarillion*, "Of the Coming of the Elves": "it lay far off in the east
+    // *The Silmarillion*, \"Of the Coming of the Elves\": "it lay far off in the east
     // of Middle-earth, and northward, and it was a bay in the Inland Sea of Helcar".
     // fix: haudh-en-nirnaeth (Hill of Tears) stands on Anfauglith in Beleriand.
-    "Beleriand — the Drowned West": ["haudh-en-nirnaeth"],
+    // fix: helcaraxe (Helcaraxë) is the Grinding Ice between Valinor and Middle-earth,
+    // not part of drowned Beleriand. *The Silmarillion*, \"Of the Flight of the Noldor\".
+    "Beleriand — the Drowned West": ["haudh-en-nirnaeth", "tumhalad"],
+    "Valinor & the Blessed Realm": ["helcaraxe"],
     "The Far East": ["cuivienen", "helcar"],
     // fix: Cirith Ungol, Torech Ungol and Durthang all lie in Mordor, on the
     // north side of the Ephel Dúath: Cirith Ungol is the spider's stair up
@@ -27,7 +30,7 @@ export const pack: Pack = {
     // Shadow"), and Durthang was an orc-castle in the dale of Udûn.
     "Mordor": ["minas-morgul", "cirith-ungol", "torech-ungol", "durthang"],
     // fix: Eregion (Hollin) and Ost-in-Edhil are in the Misty Mountains, not
-    // Eriador. *The Silmarillion*, "Of the Rings of Power and the Third Age":
+    // Eriador. *The Silmarillion*, \"Of the Rings of Power and the Third Age\":
     // "Eregion was nigh to the great mansions of the Dwarves that were named
     // Khazad-dûm", and "From Ost-in-Edhil, the city of the Elves, the highroad
     // ran to the west gate of Khazad-dûm".
@@ -37,7 +40,6 @@ export const pack: Pack = {
     // foothills of the Misty Mountains north of Rivendell, not in the Shire.
     "The Misty Mountains & the North": ["eregion", "ost-in-edhil", "moria-gate", "carn-dum", "ettenmoors", "mount-gram"],
     "Rohan & Gondor": ["snowbourn", "ered-nimrais"],
-    "Valinor & the Blessed Realm": [],
   },
 
   // ─── New places ─────────────────────────────────────────────────────────────
@@ -145,7 +147,7 @@ export const pack: Pack = {
       "The ferry at Bucklebury on the Brandywine River, the main crossing into Buckland from the Shire. Frodo and his companions crossed here on their flight from the Shire, pursued by the Black Riders, who were forced to ride north to the Brandywine Bridge (*The Fellowship of the Ring*, \"A Short Cut to Mushrooms\")."
     ],
     // Helcar: the Inland Sea of Helcar in the far east, where Illuin fell and
-    // Cuiviénen lay on its shore. *The Silmarillion*, "Of the Coming of the Elves".
+    // Cuiviénen lay on its shore. *The Silmarillion*, \"Of the Coming of the Elves\".
     // Already added by session-06; we only override region/deep/aliases here.
     [
       "helcar",
@@ -153,6 +155,15 @@ export const pack: Pack = {
       "sea",
       "s",
       "The vast inland sea created when the northern Lamp Illuin fell, on whose shore Cuiviénen lay. Its waters were altered by the Changing of the World, and the Lamps of the Valar were set upon it before their fall (*The Silmarillion*, \"Of the Coming of the Elves\")."
+    ],
+    // Tumhalad: the field between Ginglith and Narog where the host of
+    // Nargothrond was defeated. *The Silmarillion*, \"Of Túrin Turambar\".
+    [
+      "tumhalad",
+      "Tumhalad",
+      "plain",
+      "s",
+      "The field of Tumhalad between the rivers Ginglith and Narog, where the host of Nargothrond met its doom. Túrin urged Orodreth to cast down the bridge, but the King's pride would not yield; Glaurung the Dragon led Morgoth's host over Anfauglith and crushed the Elves in this narrow plain, slaying Orodreth and wounding Gwindor to death (*The Silmarillion*, \"Of Túrin Turambar\")."
     ],
   ],
 
@@ -239,11 +250,13 @@ export const pack: Pack = {
 
     // anfauglith — deepened with one book-attested detail from the Dagor Bragollach
     "anfauglith":
-      "The Gasping Dust — a plain of ash and charnel that Húrin was chained above to watch. It went under the sea with Beleriand; the graves of three wars lie beneath shipping lanes.",
+      "The Gasping Dust — a plain of ash and charnel that Húrin was chained above to watch. It went under the sea with Beleriand; the graves of three wars lie beneath shipping lanes. " +
+      "Húrin Thalion sat bound in a stone chair upon its heights for twenty-eight years, forced by Morgoth to witness the ruin of his kin and the triumph of the Enemy (*The Silmarillion*, \"Of Húrin and Huor\").",
 
     // tol-in-gaurhoth — deepened with one book-attested detail about the fall of the tower and Sauron's escape
     "tol-in-gaurhoth":
-      "Lúthien and Huan threw down the Isle of Werewolves, and its master Sauron fled it in bat-shape; the green isle returned for a while — and then sank with everything else.",
+      "Lúthien and Huan threw down the Isle of Werewolves, and its master Sauron fled it in bat-shape; the green isle returned for a while — and then sank with everything else. " +
+      "Finrod Felagund perished there wrestling the werewolf for Beren, and Lúthien's song broke Sauron's tower stone by stone, winning mastery of the isle before the Dark Lord's servant fled as a vampire (*The Silmarillion*, \"Of Beren and Lúthien\").",
 
     // cair-andros deepened with book-attested detail: the long isle held
     // by Faramir's garrison, fell to the enemy, then retaken.
@@ -311,6 +324,21 @@ export const pack: Pack = {
     "helcar":
       "The inland sea is changed; the fall of Illuin made it, the Elves awoke on its shore at Cuiviénen, and its waters are altered by the Changing of the World. The Lamps of the Valar were set upon it before their fall; when Illuin fell, its crash formed this vast sea. Cuiviénen was a bay in its northern shore, beneath the Orocarni. *The Silmarillion*, \"Of the Coming of the Elves\".",
 
+    // belegost — deepened with one book-attested detail: Azaghâl's wounding of Glaurung.
+    belegost:
+      "Azaghâl's people abandoned it after the drowning of their trade-roads and moved east to Erebor and the Iron Hills. " +
+      "At the Nirnaeth Arnoediad, Azaghâl Lord of Belegost drove his knife into Glaurung's belly, wounding the dragon so grievously that he fled the field, and the Dwarves bore their lord's body away in a funeral march (*The Silmarillion*, \"Of the Fifth Battle: Nirnaeth Arnoediad\").",
+
+    // dale — deepened with one book-attested detail: Bard's Black Arrow.
+    dale:
+      "Burned by Smaug, rebuilt by Bard, burned again in the War of the Ring, and rebuilt again by his grandson Brand. " +
+      "Bard the Bowman slew Smaug with the Black Arrow, shot into the dragon's bare patch on the left breast, and the descent of the arrow was marked by a thrush (*The Hobbit*, \"Fire and Water\").",
+
+    // tumhalad — deep ending with book-attested detail: the fall of Nargothrond's host.
+    tumhalad:
+      "The field of Tumhalad drowned with Beleriand; the swords of the Eldar and the Edain crumble beneath the waves. " +
+      "Orodreth fell in the forefront of the battle, and Gwindor son of Guilin was wounded to the death; Túrin alone withstood Glaurung, but the bridge over Narog betrayed the realm to the Dragon's fire (*The Silmarillion*, \"Of Túrin Turambar\").",
+
     // sorontil deepened with one book-attested detail: the lighthouse of Forostar.
     // *Unfinished Tales*, "A Description of the Island of Númenor": "Sorontil, the Eagle's
     // Eye, a high headland on the north coast of Forostar, where a great lighthouse was
@@ -350,6 +378,8 @@ export const pack: Pack = {
     "sorontil": ["Eagle's Eye", "the Eagle's Eye"],
     // Mount Gram aliases
     "mount-gram": ["Gram"],
+    // Tumhalad aliases
+    "tumhalad": ["the Field of Tumhalad", "Tumhalad plain"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
