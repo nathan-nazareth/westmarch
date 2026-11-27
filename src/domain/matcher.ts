@@ -69,14 +69,19 @@ export function lev(a: string, b: string): number {
 // the row identity so each keystroke reuses the split name and aliases instead
 // of allocating and splitting them again for every fighter.
 type MatchCandidate = { name_norm: string; aliases_norm: string };
-const candidateTokenCache = new WeakMap<MatchCandidate, readonly string[]>();
+type CandidateToken = { normalized: string; words: readonly string[] };
+const candidateTokenCache = new WeakMap<MatchCandidate, readonly CandidateToken[]>();
 
-function candidateTokens(c: MatchCandidate): readonly string[] {
+function candidateTokens(c: MatchCandidate): readonly CandidateToken[] {
   const cached = candidateTokenCache.get(c);
   if (cached) return cached;
 
   const tokens = [c.name_norm, ...(c.aliases_norm || "").split(",")]
-    .map((t) => t.trim()).filter(Boolean);
+    .map((t) => t.trim()).filter(Boolean)
+    .map((t) => ({
+      normalized: cleanCached(t),
+      words: t.split(/[^a-z0-9]+/),
+    }));
   candidateTokenCache.set(c, tokens);
   return tokens;
 }
@@ -92,8 +97,8 @@ export function scoreMatch(c: MatchCandidate, qn: string): number {
   const tokens = candidateTokens(c);
 
   let best = 0;
-  for (const t of tokens) {
-    const tc = cleanCached(t);
+  for (const token of tokens) {
+    const tc = token.normalized;
     if (!tc) continue;
 
     let s = 0;
@@ -102,7 +107,7 @@ export function scoreMatch(c: MatchCandidate, qn: string): number {
       s = 100;
     } else if (tc.startsWith(qc)) {
       s = 85;
-    } else if (t.split(/[^a-z0-9]+/).includes(qn)) {
+    } else if (token.words.includes(qn)) {
       s = 80;
     } else if (tc.includes(qc)) {
       s = 70;
