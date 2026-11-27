@@ -1,4 +1,4 @@
-// Maintenance pack: book-attribution corrections (batches 19-31)
+// Maintenance pack: book-attribution corrections (batches 19-32)
 // Fixes clear over-claims and under-claims found by corpus sweep against
 // .tmp-books/*.txt (LotR + Silmarillion; The Hobbit not in corpus).
 // Rule: copy current text in full; only change the books tag.
@@ -38,6 +38,8 @@
 // Batch 23 (characters):
 //   morwen: Morwen Eledhwen (wife of Húrin) appears ONLY in Silmarillion; the "Morwen" in LotR
 //     appendices is Morwen of Lossarnach (Thengel's wife), a different person. Tag l,s → s.
+// Batch 32 (this sweep):
+//   grey-mountains: Silmarillion does NOT name Grey Mountains (Ered Mithrin); LotR appendices name it — tag s,l → l
 //     Also: guide_desc revealed her death (buried on Tol Morwen) — move fate to guide_deep.
 //   tar-miriel: Tar-Míriel appears ONLY in Silmarillion (Akallabêth); she does not appear in
 //     LotR appendices (only the Elvish word 'miriel' occurs there). Tag s,l → s.
@@ -208,6 +210,10 @@ export const pack: Pack = {
     // nulukkizdin: Silmarillion names Nulukkizdîn — tag h,l → h,l,s
     ["nulukkizdin", "Nulukkizdîn (Belegost)", "city", "h,l,s",
       "The great halls of Belegost in the eastern side of Ered Luin — the northern of the two cities the Naugrim delved, north of the great height of Mount Dolmed. The Dwarvish name the books keep for them is Nulukkizdîn, for 'before the proud ones came from over the Sea, Dwarves delved the halls of Nulukkizdîn,' said Mîm, the last of his people. Its smiths were the first to make the mail of linked rings, and their work had no rival; with Nogrod they wrought the Nauglamír, the Necklace of the Dwarves, for Finrod Felagund, and the chieftain of Belegost prized the pearl Nimphelos above a mountain of wealth. Thingol sought their counsel and their labour when he raised Menegroth, and paid them with fair pearls from the shallow waters about the Isle of Balar. Few of the Eldar ever went thither, save Eöl of Nan Elmoth and Maeglin his son; the rest of their traffic ran down a great road beneath the shoulders of Mount Dolmed, crossing Gelion at the Ford of Stones."],
+
+    // grey-mountains: Silmarillion does NOT name Grey Mountains (Ered Mithrin); LotR appendices name it — tag s,l → l
+    ["grey-mountains", "The Grey Mountains", "mountains", "l",
+      "Ered Mithrin — the cold northern range where Scatha the Worm had her hoard, and Dwarves stopped mining because of dragons."],
   ],
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
