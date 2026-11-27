@@ -1,8 +1,12 @@
-// ─── Maintenance pack 100 — Aegnor, Angrod — corpus-verified corrections ──────────
+// ─── Maintenance pack 100 — Aegnor, Angrod + four guide fixes — corpus-verified ──────────
 // VERIFIED against corpus (.tmp-books/*.txt) by grep sweep.
 // Aegnor: removed unverifiable Andreth claim (from Morgoth's Ring, not in corpus);
 //   tightened safe summary and deep text to Silmarillion-attested facts only.
 // Angrod: tightened deep text; added book chapter cites.
+// denethor-ii: DESC "Houses of the Dead" → "houses of the dead" (lowercase, per book).
+// mablung-of-ithilien: tag "l,s" → "l" (Silmarillion Mablung is different person).
+// barliman-butterbur: DEEP removed unattested "promised pipe-weed from King's gardens".
+// halbarad: DEEP "unfurling it on the field at dawn" → "unfurling it at the Stone of Erech in the night".
 //
 // VERIFICATION: bun run seed && bun run lore && bun run test && bun run guide:qa && bun run typecheck
 
@@ -10,9 +14,9 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-100",
-  title: "Aegnor, Angrod — corpus-verified corrections",
+  title: "Aegnor, Angrod, denethor-ii, mablung-of-ithilien, barliman-butterbur, halbarad — corpus-verified corrections",
   scope:
-    "Remove HoME-only Andreth claim from Aegnor; tighten Angrod with chapter cites.",
+    "Remove HoME-only Andreth claim from Aegnor; tighten Angrod with chapter cites; fix four guide entries with book-attested corrections.",
 
   characters: {
     // ─── Aegnor ───
@@ -29,5 +33,32 @@ export const pack: Pack = {
     "angrod": ["s",
       "Finarfin's son, Finrod Felagund's brother. First of the Exiles to enter Doriath as Finrod's messenger; he won leave for the Noldor to dwell in Hithlum and Dorthonion. With Aegnor he held Dorthonion's northern marches and urged renewal of the Siege. Slain in the Dagor Bragollach.",
       "Angrod came to Menegroth as Finrod's messenger; he spoke truly and wisely, concealing the Kinslaying, and Thingol granted the Noldor Hithlum and Dorthonion (Ch. 13). At the Mithrim council he bitterly revealed the Alqualondë bloodshed when Caranthir insulted Finarfin's house (Ch. 13). He and Aegnor dwelt on Dorthonion's northern slopes, vassals of Finrod, and were the only chieftains besides Fingon to support Fingolfin's assault plan (Ch. 15). In the Dagor Bragollach they held the line against Morgoth's fire and were both slain (Ch. 18)."],
+
+    // denethor-ii: DESC said "Houses of the Dead" (capitalised) — the books say
+    // "houses of the dead" (lowercase). Corrected.
+    "denethor-ii": ["l",
+      "The Steward of Gondor — a great man who spent too long staring into a Palantír that Sauron was also staring out of. By the end he is grief-mad, and the pyre in the houses of the dead nearly takes his living son with him.",
+      "He was the last and mightiest of the Ruling Stewards — far-sighted, iron-willed, and lost; the palantír showed him true images selected by Sauron until all hope looked like despair. When Faramir lay dying and the beacons were lit, Denethor broke: he burned himself with the palantír clenched in his hands, denying the return of the King to the very end — and so the Stewardship passed even as the King returned."],
+
+    // mablung-of-ithilien: tag was "l,s" but the Silmarillion's Mablung (of Doriath)
+    // is a different man from the Third Age Ranger of Ithilien. Tag corrected to "l".
+    "mablung-of-ithilien": ["l",
+      "A Ranger of Ithilien — a Dúnedain of the South in Faramir's company, who named the errand of the day himself: to ambush the Men of Harad.",
+      "He named himself Mablung, with Damrod, soldier of Gondor and Ranger of Ithilien, descended from the folk who lived in Ithilien before it was overrun."],
+
+    // barliman-butterbur: DEEP claimed he "was promised a pipe of the year's best
+    // pipe-weed, from the King's gardens, every year" — this is not attested in the
+    // books. Aragorn visits Bree before his coronation; no such promise is made.
+    "barliman-butterbur": ["l",
+      "The flustered innkeeper of the Prancing Pony at Bree — forgetful, loyal, and the reason the hobbits met Aragorn. 'One thing drives out another.'",
+      "His forgotten letter nearly lost the Ring and his inn kept the secrets of kings in its corners. After the War he hosted the King himself at the Prancing Pony."],
+
+    // halbarad: DEEP said he unfurled the standard "on the field at dawn" — the books
+    // say it was unfurled at the Stone of Erech in the night ("in the darkness of
+    // Mordor my hope rose... Halbarad unfurl the great standard... it was black, and
+    // if there was any device upon it, it was hidden in the darkness"). Corrected.
+    "halbarad": ["l",
+      "Aragorn's kinsman and second-in-command of the Rangers of the North, who rides the Paths of the Dead carrying Arwen's banner.",
+      "He came south with the Grey Company at Galadriel's word — thirty Rangers answering a summons out of a riddle — and bore the standard Arwen had wrought, unfurling it at the Stone of Erech in the night. He fell before the walls of Minas Tirith with the banner held up; where he fell, the King planted it."],
   },
 };
