@@ -27,8 +27,10 @@ export const pack: Pack = {
     // "Eregion was nigh to the great mansions of the Dwarves that were named
     // Khazad-dûm", and "From Ost-in-Edhil, the city of the Elves, the highroad
     // ran to the west gate of Khazad-dûm".
-    "The Misty Mountains & the North": ["eregion", "ost-in-edhil"],
-    "Rohan & Gondor": ["snowbourn"],
+    // fix: moria-gate (the Doors of Durin) is the western entrance to Khazad-dûm,
+    // squarely in the Misty Mountains, not the Shire.
+    "The Misty Mountains & the North": ["eregion", "ost-in-edhil", "moria-gate", "carn-dum"],
+    "Rohan & Gondor": ["snowbourn", "ered-nimrais"],
     "Valinor & the Blessed Realm": [],
   },
 
@@ -98,6 +100,24 @@ export const pack: Pack = {
       "hills",
       "l",
       "The White Downs in the Westfarthing of the Shire, where the chalk hills rise above the green fields. Michel Delving, the chief township of the Shire, stands on their slopes, and the Free Fair is held there every seven years at the Lithe (*The Fellowship of the Ring*, Prologue; *The Return of the King*, Appendix B)."
+    ],
+    // Ered Nimrais: the White Mountains, forming the southern border of Rohan
+    // and northern border of Gondor. *The Return of the King*, "Minas Tirith";
+    // "The Ride of the Rohirrim"; "The Passing of the Grey Company".
+    [
+      "ered-nimrais",
+      "Ered Nimrais (White Mountains)",
+      "mountains",
+      "l",
+      "The White Mountains, Ered Nimrais, run from the Gap of Rohan in the west to the Sea in the east, forming the great barrier between Rohan and Gondor. Their peaks hold everlasting snow; the Paths of the Dead wind beneath them, and Dunharrow sits in a high valley of their northern spur. Minas Tirith is built against Mount Mindolluin, their eastern sentinel (*The Return of the King*, \"Minas Tirith\"; \"The Ride of the Rohirrim\")."
+    ],
+    // Carn Dûm: the capital of Angmar, north of the Misty Mountains, where the Witch-king's forces gathered.
+    [
+      "carn-dum",
+      "Carn Dûm",
+      "city",
+      "l",
+      "The capital of Angmar, north of the Misty Mountains, where the Witch-king's forces gathered and from which he launched his attacks. The city fell when the combined forces of the Free Peoples attacked after the Battle of Fornost (*The Return of the King*, Appendix A; *The Silmarillion*, \"Of the Rings of Power and the Third Age\")."
     ],
   ],
 
@@ -207,6 +227,20 @@ export const pack: Pack = {
     // white-downs deep ending with book-attested detail
     "white-downs":
       "The Free Fair on the White Downs was last held in TA 3019, the year of the Scouring; the chalk slopes still bear the scars of the ruffians' digging, but the grass grows over them. Michel Delving's Lockholes were filled, the Mayor's seat restored, and the seven-yearly fair resumes under the King's peace (*The Return of the King*, 'The Scouring of the Shire'; Appendix B).",
+
+    // ered-nimrais deep ending with book-attested detail: the White Mountains
+    // endure, the Paths are shut, the beacon-hills keep their watch.
+    "ered-nimrais":
+      "The White Mountains stand as they did of old; the Paths of the Dead are shut forever, " +
+      "and the beacon-hills — Halifirien, Calenhad, Min-Rimmon, Erelas, Nardol, Eilenach, Amon Dîn — " +
+      "keep their watch between Rohan and Gondor. Mount Mindolluin guards the Citadel, and the snow " +
+      "on the high peaks never melts (*The Return of the King*, \"Minas Tirith\"; \"The Ride of the Rohirrim\").",
+
+    // Carn Dûm deep ending with book-attested detail
+    "carn-dum":
+      "Carn Dûm was the capital of Angmar, perched on a hill north of the Misty Mountains. " +
+      "Its walls were broken when the combined forces of the Free Peoples attacked after the Battle of Fornost; the ruins became a haunted height where Orcs sometimes gathered, " +
+      "but by the War of the Ring it was deserted, its dark memory faded into legend (*The Return of the King*, Appendix A; *The Silmarillion*, \"Of the Rings of Power and the Third Age\").",
   },
 
   // Place aliases for the new places.
@@ -220,6 +254,10 @@ export const pack: Pack = {
     "snowbourn": ["the Snowbourn", "Snowbourn river", "River Snowbourn"],
     "barad-nimras": ["Nimras", "the tower of Barad Nimras"],
     "white-downs": ["the White Downs", "White Downs of the Shire", "Michel Delving hills"],
+    // Carn Dûm aliases
+    "carn-dum": ["Angmar's citadel", "Carn Dúm", "the Hill of Carn Dûm"],
+    // Ered Nimrais aliases
+    "ered-nimrais": ["White Mountains", "Ered Nimrais", "the White Mountains", "Mountains of the White Realm"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
