@@ -158,6 +158,16 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "The Dwarf-lord of Belegost ran his last at the Father of Dragons and stabbed him in the belly - so grievously that the Worm left the field.",
     src: "s", kind: "override",
   },
+  "glaurung|gwindor": {
+    winner: "glaurung",
+    how: "At the Battle of Tumhalad Gwindor son of Guilin was wounded to the death by Glaurung and the Orcs; he bore Glaurung's blast and the spear-thrusts of the enemy, and Túrin bore him out of the rout.",
+    src: "s", kind: "winner",
+  },
+  "glaurung|orodreth": {
+    winner: "glaurung",
+    how: "At the Battle of Tumhalad Orodreth was slain in the forefront of the battle by Glaurung and the Orcs; all the pride and host of Nargothrond withered away.",
+    src: "s", kind: "winner",
+  },
   "beleg|mim": {
     winner: "beleg",
     how: "Mîm drew the sword Anglachel against Beleg, but Beleg seized it back and thrust it at the Dwarf, who fled in terror from the hill-top.",

@@ -47,13 +47,24 @@
 //   kili: appears in The Hobbit AND LotR Appendices ("There fell also Fíli and Kíli") — tag h → h,l
 //   dis: appears in The Hobbit AND LotR Appendices ("Dís was the daughter of Thráin II") — tag h → h,l
 //   thrain-i: appears ONLY in LotR Appendices; guide's Hobbit reference is erroneous — tag h,l → l
+//
+// Batch 45 (this sweep): corpus-verified guide corrections for First Age Men
+//   bor-the-faithful: DESC "Bor came over the mountains with Ulfang's people" — corpus shows
+//     Bór and Ulfang were SEPARATE chieftains, each with their own people (Silmarillion Ch. 18).
+//     DEEP "kin of Bor he drove to the wilds" — not in Silmarillion corpus; only Ulfang's
+//     Easterlings were shut in Hithlum as "reward" (Ch. 20).
+//   uldor-the-accursed: DEEP "delayed Maedhros's march with lies" — cited to War of the Jewels
+//     Grey Annals, not in Silmarillion/LotR/Hobbit corpus. Corpus only says he was
+//     "leader in treason" slain by Maglor (Ch. 20).
+//   marach: Added book-attested detail "tall and warlike folk, marching in ordered companies"
+//     from Silmarillion Ch. 17.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 40-44",
-  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + tag s→s,l. Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR); beleg CORRECTION (s,l→s, only Silmarillion — Beleg 1039 in Appendices is a different person). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices).",
+  title: "Book-attribution corrections: batches 40-45",
+  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + tag s→s,l. Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR); beleg CORRECTION (s,l→s, only Silmarillion — Beleg 1039 in Appendices is a different person). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices). Batch 45: First Age Men corrections — bor-the-faithful (separate chieftain from Ulfang, remove unverified 'drove to wilds'); uldor-the-accursed (remove unverified 'delayed Maedhros march'); marach (add 'tall and warlike folk, marching in ordered companies').",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -159,6 +170,31 @@ export const pack: Pack = {
     "thrain-i": ["l",
       "A king of Durin's folk whose people fled Khazad-dûm after the Balrog killed his grandfather and father, Thráin established the kingdom of Erebor. In Third Age 1999 he became its first King under the Mountain, and his people found the Arkenstone in the mountain's roots (*The Lord of the Rings*, Appendix A, III, 'Durin's Tale'; Appendix B, 'The Third Age').",
       "Thráin reigned for 209 years, dying in 2190 at the age of 256; his son Thorin I succeeded him. His long line included Thrór and Thráin II and eventually [[thorin-oakenshield]]. The kingdom established at Erebor outlived him by 271 years, until [[smaug]] seized its halls in 2461 (*The Lord of the Rings*, Appendix A, III, 'Durin's Tale'; Appendix B, 'The Third Age')."
+    ],
+
+    // ── Batch 45: corpus-verified guide corrections for First Age Men ──
+    // bor-the-faithful: DESC "Bor came over the mountains with Ulfang's people" — corpus shows
+    // Bór and Ulfang were SEPARATE chieftains, each with their own people (Silmarillion Ch. 18).
+    // DEEP "kin of Bor he drove to the wilds" — not in Silmarillion corpus; only Ulfang's
+    // Easterlings were shut in Hithlum as "reward" (Ch. 20).
+    "bor-the-faithful": ["s",
+      "An Easterling chief who swore to the Elves and kept his word when it mattered most. He and his sons met their end loyal at the Nirnaeth Arnoediad.",
+      "Bor came over the mountains as a chieftain of the Easterlings, alongside Ulfang, each leading their own people. Where Ulfang's faith was bought with Morgoth's gold, Bor's was not. At the Nirnaeth his sons turned on the betrayers and killed two of Ulfang's three sons before dying themselves, and Bor fell with them. The sons of Bór — Borlad, Borlach, and Borthand — followed Maedhros and Maglor, and cheated the hope of Morgoth, and were faithful."
+    ],
+
+    // uldor-the-accursed: DEEP "delayed Maedhros's march with lies" — cited to War of the Jewels
+    // Grey Annals, not in Silmarillion/LotR/Hobbit corpus. Corpus only says he was
+    // "leader in treason" slain by Maglor (Ch. 20).
+    "uldor-the-accursed": ["s",
+      "Ulfang's son, the actual betrayer at the Nirnaeth. His name became a curse in Elvish memory.",
+      "The sons of Ulfang went over suddenly to Morgoth and drove in upon the rear of the sons of Fëanor; in the confusion they came near to the standard of Maedhros. Maglor slew Uldor the accursed, the leader in treason, and the sons of Bór slew Ulfast and Ulwarth ere they themselves were slain. Of Uldor the Elves said only 'the Accursed', and no Easterling of that line was ever again trusted beyond arrowshot."
+    ],
+
+    // marach: Added book-attested detail "tall and warlike folk, marching in ordered companies"
+    // from Silmarillion Ch. 17.
+    "marach": ["s",
+      "The patriarch who led the Third House of Men over the mountains into Beleriand — ancestor of Hador and all his line. A tall and warlike folk, marching in ordered companies.",
+      "He came last of the three kindreds of the Edain. In the next year Marach led his people over the mountains; they were a tall and warlike folk, marching in ordered companies, and the Elves of Ossiriand hid themselves and did not waylay them. He settled in Estolad and remained there until his death; his son Malach (called Aradan) dwelt in Hithlum for fourteen years and learned the Elven-tongue, and his grandson Magor led their people down Sirion into Beleriand. His line runs through Hador to Húrin, Túrin, Tuor, Eärendil and every king after."
     ],
   },
 
