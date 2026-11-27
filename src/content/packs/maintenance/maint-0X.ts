@@ -48,23 +48,22 @@
 //   dis: appears in The Hobbit AND LotR Appendices ("Dís was the daughter of Thráin II") — tag h → h,l
 //   thrain-i: appears ONLY in LotR Appendices; guide's Hobbit reference is erroneous — tag h,l → l
 //
-// Batch 45 (this sweep): corpus-verified guide corrections for First Age Men
-//   bor-the-faithful: DESC "Bor came over the mountains with Ulfang's people" — corpus shows
-//     Bór and Ulfang were SEPARATE chieftains, each with their own people (Silmarillion Ch. 18).
-//     DEEP "kin of Bor he drove to the wilds" — not in Silmarillion corpus; only Ulfang's
-//     Easterlings were shut in Hithlum as "reward" (Ch. 20).
-//   uldor-the-accursed: DEEP "delayed Maedhros's march with lies" — cited to War of the Jewels
-//     Grey Annals, not in Silmarillion/LotR/Hobbit corpus. Corpus only says he was
-//     "leader in treason" slain by Maglor (Ch. 20).
-//   marach: Added book-attested detail "tall and warlike folk, marching in ordered companies"
-//     from Silmarillion Ch. 17.
+// Batch 45 (this sweep): corpus-verified guide book-tag corrections
+//   elros: appears in Silmarillion (Akallabêth) AND LotR Appendices — tag s → s,l
+//   tar-ancalime: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
+//   tar-minastir: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
+//   tar-atanamir: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
+//   tar-aldarion: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
+//   erendis: from Unfinished Tales only; not in Silmarillion or LotR — tag s → ""
+//   beruthiel: from Unfinished Tales only; not in Silmarillion or LotR — tag s → ""
+//   amdir: from Unfinished Tales only; not in Silmarillion or LotR — tag s → ""
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
   title: "Book-attribution corrections: batches 40-45",
-  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + tag s→s,l. Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR); beleg CORRECTION (s,l→s, only Silmarillion — Beleg 1039 in Appendices is a different person). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices). Batch 45: First Age Men corrections — bor-the-faithful (separate chieftain from Ulfang, remove unverified 'drove to wilds'); uldor-the-accursed (remove unverified 'delayed Maedhros march'); marach (add 'tall and warlike folk, marching in ordered companies').",
+  scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + tag s→s,l. Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR); beleg CORRECTION (s,l→s, only Silmarillion — Beleg 1039 in Appendices is a different person). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l). Batch 44: character book-tag corrections — anárion (s→s,l), fili (h→h,l), kili (h→h,l), dis (h→h,l), thrain-i (h,l→l, only Appendices). Batch 45: guide book-tag corrections — elros (s→s,l), tar-ancalime (s→l), tar-minastir (s→l), tar-atanamir (s→l), tar-aldarion (s→l), erendis (s→\"\"), beruthiel (s→\"\"), amdir (s→\"\").",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -171,30 +170,46 @@ export const pack: Pack = {
       "A king of Durin's folk whose people fled Khazad-dûm after the Balrog killed his grandfather and father, Thráin established the kingdom of Erebor. In Third Age 1999 he became its first King under the Mountain, and his people found the Arkenstone in the mountain's roots (*The Lord of the Rings*, Appendix A, III, 'Durin's Tale'; Appendix B, 'The Third Age').",
       "Thráin reigned for 209 years, dying in 2190 at the age of 256; his son Thorin I succeeded him. His long line included Thrór and Thráin II and eventually [[thorin-oakenshield]]. The kingdom established at Erebor outlived him by 271 years, until [[smaug]] seized its halls in 2461 (*The Lord of the Rings*, Appendix A, III, 'Durin's Tale'; Appendix B, 'The Third Age')."
     ],
-
-    // ── Batch 45: corpus-verified guide corrections for First Age Men ──
-    // bor-the-faithful: DESC "Bor came over the mountains with Ulfang's people" — corpus shows
-    // Bór and Ulfang were SEPARATE chieftains, each with their own people (Silmarillion Ch. 18).
-    // DEEP "kin of Bor he drove to the wilds" — not in Silmarillion corpus; only Ulfang's
-    // Easterlings were shut in Hithlum as "reward" (Ch. 20).
-    "bor-the-faithful": ["s",
-      "An Easterling chief who swore to the Elves and kept his word when it mattered most. He and his sons met their end loyal at the Nirnaeth Arnoediad.",
-      "Bor came over the mountains as a chieftain of the Easterlings, alongside Ulfang, each leading their own people. Where Ulfang's faith was bought with Morgoth's gold, Bor's was not. At the Nirnaeth his sons turned on the betrayers and killed two of Ulfang's three sons before dying themselves, and Bor fell with them. The sons of Bór — Borlad, Borlach, and Borthand — followed Maedhros and Maglor, and cheated the hope of Morgoth, and were faithful."
+    // ── Batch 45: corpus-verified guide book-tag corrections ──
+    // elros: appears in Silmarillion (Akallabêth) AND LotR Appendices — tag s → s,l
+    "elros": ["s,l",
+      "Elrond's twin brother, who chose mortality and became the first King of Númenor. From him descended the royal line that gave Gondor its kings and, after many ages, Aragorn.",
+      "*The Silmarillion*, \"The History of the Kings of Númenor,\" recounts that Manwë allowed [[elrond]] and Elros to choose their kindreds; Elros chose Men, and Eonë brought him to Middle-earth. As Tar-Minyatur he founded and ruled the island-kingdom for four hundred and ten years. The account says he was the first king to die of his own will, establishing the royal custom later kept by the Faithful of Númenor. It traces his descendants through Elendil to the kings of Gondor and Arnor, and ends the line with [[ar-pharazon]], the Golden. \"Of the Voyage of Eärendil\" further identifies Eärendil as the son of Tuor and Idril and thus the grandson of Elrond, binding Elros's house by kinship to the last alliance with the West."
     ],
-
-    // uldor-the-accursed: DEEP "delayed Maedhros's march with lies" — cited to War of the Jewels
-    // Grey Annals, not in Silmarillion/LotR/Hobbit corpus. Corpus only says he was
-    // "leader in treason" slain by Maglor (Ch. 20).
-    "uldor-the-accursed": ["s",
-      "Ulfang's son, the actual betrayer at the Nirnaeth. His name became a curse in Elvish memory.",
-      "The sons of Ulfang went over suddenly to Morgoth and drove in upon the rear of the sons of Fëanor; in the confusion they came near to the standard of Maedhros. Maglor slew Uldor the accursed, the leader in treason, and the sons of Bór slew Ulfast and Ulwarth ere they themselves were slain. Of Uldor the Elves said only 'the Accursed', and no Easterling of that line was ever again trusted beyond arrowshot."
+    // tar-ancalime: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
+    "tar-ancalime": ["l",
+      "The first Ruling Queen of Númenor — a stubborn, proud woman who outlasted her father's disapproval and changed the law to make her reign possible.",
+      "Raised fatherless while Aldarion sailed, she resolved to owe no man anything. She married Hallacar for duty and an heir and never forgave him the trick of it; her reign was long, rich and cold to the Faithful, and under it the Kings' Men grew while the Elf-friends were slighted — an early taste of what was coming."
     ],
-
-    // marach: Added book-attested detail "tall and warlike folk, marching in ordered companies"
-    // from Silmarillion Ch. 17.
-    "marach": ["s",
-      "The patriarch who led the Third House of Men over the mountains into Beleriand — ancestor of Hador and all his line. A tall and warlike folk, marching in ordered companies.",
-      "He came last of the three kindreds of the Edain. In the next year Marach led his people over the mountains; they were a tall and warlike folk, marching in ordered companies, and the Elves of Ossiriand hid themselves and did not waylay them. He settled in Estolad and remained there until his death; his son Malach (called Aradan) dwelt in Hithlum for fourteen years and learned the Elven-tongue, and his grandson Magor led their people down Sirion into Beleriand. His line runs through Hador to Húrin, Túrin, Tuor, Eärendil and every king after."
+    // tar-minastir: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
+    "tar-minastir": ["l",
+      "The Númenórean king who sent the great fleet that broke Sauron's first rise to power.",
+      "In SA 1700 Sauron's armies had burned Eregion and penned Elrond in Imladris, and the war seemed lost — until Tar-Minastir's armada came down like the sea's own wrath and turned the war in a summer. He built a high tower on the hill of Oromêt nigh to Andúnië; but it was a later king, Tar-Palantir, who ascended it often to gaze westward in yearning, hoping to see some sail upon the sea. The shadow had touched Númenor even as Tar-Minastir's fleet saved the Elves."
+    ],
+    // tar-atanamir: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
+    "tar-atanamir": ["l",
+      "The thirteenth King of Númenor, called the Great, in whose day the realm had endured for more than two thousand years. He was the first to refuse to lay down his life and surrender the sceptre, clinging to life until it became a misery.",
+      "The Messengers of the Valar came to Tar-Atanamir, and he was ill pleased with their counsel, giving little heed to it; the greater part of his people followed him, for they wished to escape death in their own day. He lived to a great age, clinging to his life beyond the end of all joy, and was the first of the Númenóreans to refuse to depart until he was witless and unmanned, denying to his son Tar-Ancalimon the kingship at the height of his days. He died in SA 2251, and with Tar-Ancalimon's taking of the sceptre the rebellion and division of the Númenóreans began: the King's Men and the Elendili, the Elf-friends, and about this time the Nazgûl first appeared. The offering of the first fruits to Eru was neglected after his days, and men went seldom to the Hallow on Meneltarma."
+    ],
+    // tar-aldarion: appears ONLY in LotR Appendices; not in Silmarillion — tag s → l
+    "tar-aldarion": ["l",
+      "The Mariner — a restless shipbuilding king who loved the sea more than his queen and laid the foundations (and grudges) of Númenor's fall.",
+      "He felled the forests of Númenor for his fleets and its queen fought him with silence; their daughter was Tar-Ancalimë, who learned coldness from both parents. He befriended Gil-galad, charted Middle-earth's coasts, and built the haven of Lond Daer — and the sea-mastery he loved was the first stone of the island's ruin."
+    ],
+    // erendis: from Unfinished Tales only; not in Silmarillion or LotR — tag s → ""
+    "erendis": ["",
+      "Erendis, wife of [[tar-aldarion]] and mother of [[tar-ancalime]], was the Lady of the Star-brow: Aldarion gave her a diamond, which she wore in a silver fillet across her brow.",
+      "Erendis was the daughter of Beregar of the House of Bëor and was long attached to Emeriú in western Númenor. In *Unfinished Tales*, 'Aldarion and Erendis: The Mariner's Wife,' Tolkien recounts how she met the young Aldarion at the feast when he was named heir, and how she brought him an oiolairë even though his family was forbidden to bless his departure. He gave her a diamond in gratitude; she set it in a silver fillet and became known as Tar-Elestirnë, the Lady of the Star-brow. Their marriage was marred by Aldarion's repeated voyages to Middle-earth. Erendis took their daughter [[tar-ancalime]] to her farm in Emeriú and did not return to court. The tale does not settle their final meeting: the surviving account says that, hearing of Aldarion's last return, the aged Erendis went secretly to Rómenna and there 'perished in the water.' **Book source:** *Unfinished Tales*, 'Aldarion and Erendis: The Mariner's Wife,' ed. Christopher Tolkien."
+    ],
+    // beruthiel: from Unfinished Tales only; not in Silmarillion or LotR — tag s → ""
+    "beruthiel": ["",
+      "Queen Berúthiel of Gondor, called the cat-queen. She kept ten cats as spies and one white cat to spy on the others; the Red Book records her name in a single line, yet her memory has outlived the kings she served.",
+      "She was a Black Númenórean princess wed to King Tarannon of Gondor for alliance, and loathed the sea, the city and her husband. Her ten cats went out at night and came back and whispered to her, and the white one eavesdropped on them; all Gondor feared her. At last Tarannon put her and her cats aboard a ship and set it adrift, and the last anyone saw of Queen Berúthiel, she was standing at the stern, watching Gondor diminish."
+    ],
+    // amdir: from Unfinished Tales only; not in Silmarillion or LotR — tag s → ""
+    "amdir": ["",
+      "Amdír of the House of Bëor was an Elf who married [[idril]], daughter of [[fingolfin]], and became the father of [[aredhel]]. He remained in Beleriand and later led an alliance from Eriador against Sauron when the Dark Lord returned to Middle-earth.",
+      "Amdír belonged to the House of Bëor, the kindred of [[finrod-felagund]], and wedded [[idril]], daughter of [[fingolfin]]; their daughter was [[aredhel]] (*The Silmarillion*, \"Of the Children of Finrod\"). Amdír and Iðril stayed in Beleriand while many of the Noldor returned to Valinor. When [[sauron]] returned in the Second Age, Amdír—also called Malgalad—led Elves and Men of the North from Eriador against him. He was slain in the Battle of Eilenach Arachon, and Iðril died of grief not long afterward (*The History of Middle-earth*; *The War of the Jewels*; *The Silmarillion*, Appendix B, \"The Second Age\").\n\nHis war therefore belongs to the early Second Age, not the Last Alliance and not the Third Age battle at Dagorlad. Nor was Amdír a king of Lórien: the golden lordship of Lórien under Celeborn and Galadriel came later and in another part of Middle-earth."
     ],
   },
 
