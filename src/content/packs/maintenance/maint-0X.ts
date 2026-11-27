@@ -237,44 +237,18 @@ export const pack: Pack = {
     "earnur": ["l,s",
       "The last King of Gondor, who rode alone to a challenge from the Witch-king and was never seen again. After him, Stewards ruled for nearly a thousand years — until Aragorn.",
       "He was a fighting king, victor of Fornost against the Witch-king's host, but rode from that field taunted by the wraith lord. In TA 2050 the challenge came again, and against all counsel Eärnur went to Minas Morgul with a small escort, and passed the gate, and was seen no more. No tomb, no doom; the Steward Mardil ruled in his name, and the King's line waited a thousand years in the North."],
-    "haldir": ["l",
-      "The marchwarden who guides the Fellowship through Lothlórien's golden woods — one of the few Elves to speak plainly with mortals.",
-      "He and his brothers kept the fences of Lórien, meeting strangers rarely and enemies once. No tale tells his fate; the wardens' part in the later war is not written, and it is enough that he guided the Ring-bearer through the golden wood and spoke for its hospitality to mortals."],
-    "nazgul": ["l,s",
-      "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
-      "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."],
-    "varda": ["s,l",
-      "Queen of the stars, the being the Elves love most. When things are darkest, they cry out to her — Elbereth — because she made the stars Morgoth's darkness cannot put out.",
-      "She hears cries across the world, and Morgoth hated and feared her above all the Valar — his darkness has never been able to put out her stars. She remains with Manwë on Taniquetil to the end of days."],
-        "glorfindel": ["l,s",
-      "The Elf-lord of Gondolin, chief of the House of the Golden Flower, and by the Third Age Elrond's chief captain — driving the Riders off the Bridge of Mitheithel and facing them again at the Ford of Bruinen in TA 3018.",
-      "He held the pass of Cirith Thoronath in Gondolin's rear-guard, fighting a Balrog on a pinnacle of rock until both fell to ruin in the abyss. Thorondor bore up his body out of the abyss, and they buried him in a mound of stones beside the pass, where yellow flowers bloomed amid the barrenness of stone. At Fornost in TA 1974 the Witch-king turned to flight before him; Glorfindel forbade pursuit and foretold a doom 'not by the hand of man'."
+        "haldir": ["l",
+      "The marchwarden who guides the Fellowship through Lothlórien's golden woods — one of the few Elves to speak plainly with mortals. His brothers Rúmil and Orophin spoke little of the Common Speech.",
+      "It was not the custom of Lórien to lead strangers through the land, and Dwarves were not permitted since the Dark Days. Haldir and his brothers Rúmil and Orophin kept the fences of the North, and he brought the message from the Lord and Lady that all were to walk free, even the Dwarf. Haldir bade them farewell and went back to the fences of the North, where great watch was kept. No tale tells his fate; the wardens' part in the later war is not written."], the first battles with Melkor — a spirit of great strength who came hearing that there was battle in the Little Kingdom, and Melkor fled before his wrath and his laughter. He stood forth as champion of the Valar and wrestled with Melkor, casting him upon his face. He has little heed for either the past or the future, and is of no avail as a counsellor, but is a hardy friend."
     ],
 
-    // Tulkas: DEEP previously claimed he is "prophesied to face Morgoth again"
-    // at the end of days — not attested in the published books. Replaced with the
-    // Valaquenta's own words.
-    "tulkas": ["s",
-      "The Vala of raw strength and good moods — greatest in strength and deeds of prowess, surnamed Astaldo the Valiant. He delights in wrestling and contests of strength; his weapons are his hands, and he laughs ever, in sport or in war.",
-      "He came last to Arda, to aid the Valar in the first battles with Melkor — a spirit of great strength who came hearing that there was battle in the Little Kingdom, and Melkor fled before his wrath and his laughter. He stood forth as champion of the Valar and wrestled with Melkor, casting him upon his face. He has little heed for either the past or the future, and is of no avail as a counsellor, but is a hardy friend."
-    ],
-
-        "erkenbrand": ["l",
+                "erkenbrand": ["l",
       "Master of Westfold on the borders of the Mark, who dwelt in the Hornburg at Helm's Gate and made the fastness strong against Saruman.",
-      "Saruman's host beat him at the Second Battle of the Fords of Isen on 2 March 3019, and he drew off the men he could gather towards his fastness in Helm's Deep. At dawn on the Rock he came down from the hills beside Gandalf and the king's company, blowing a great black horn, and the besiegers broke before him. Afterwards he made his men swear an oath: never again to pass the Fords of Isen in arms, nor march with the enemies of Men."],
-
-    // gwindor: previous deep said he "laboured as a thrall fourteen years" (not attested)
+      "Saruman's host beat him at the Second Battle of the Fords of Isen on 2 March 3019, and he drew off the men he could gather towards his fastness in Helm's Deep. At dawn he came down from the hills with his footmen, his shield red and a great black horn at his lips, and the besiegers broke before him. Afterwards he made Saruman's defeated men swear an oath: never again to pass the Fords of Isen in arms, nor march with the enemies of Men."],hrall fourteen years" (not attested)
     // and that he "found a raving man over a fresh grave" (in the books Beleg found him;
     // together they found Túrin fettered, Túrin slew Beleg, and they buried him).
-    "gwindor": ["s",
-      "A lord of Nargothrond, son of Guilin and brother of Gelmir, who grieved for Gelmir's death at Dagor Bragollach and rode to the Nirnaeth with rash courage to the very doors of Angband — all were slain save Gwindor only, whom they took alive.",
-      "He was not slain, but put to labour in the mines of the North, whence the mining Elves might sometimes escape by secret tunnels — and so Beleg found him spent and bewildered in Taur-nu-Fuin. Together they found Túrin fettered in an orc camp; Túrin awoke in rage, mistook Beleg for a foe, and slew him; Gwindor helped lay Beleg in a shallow grave beside Belthronding his great bow, took Anglachel from his friend's hand, and later gave it to Túrin at Eithel Ivrin. He spoke ever against Túrin's bridge and open war in the council of Nargothrond, and was overruled. At Tumhalad Túrin bore him from the rout, wounded to the death; Gwindor said his body was marred beyond healing — 'I must leave Middle-earth' — and bade him save Finduilas: 'she alone stands between thee and thy doom.'"],
-
-    // nain: tighten the ending with the books' own words — the mattock splintering on
-    // the stone, the mail-collar withstanding the edge, Dáin "a stripling" with his red axe.
-    "nain": ["l",
-      "Dáin's father, who led his mail-clad warriors of the Iron Hills to the very gates of Moria at the Battle of Azanulbizar.",
-      "Náin stood before the Gate and cried with a great voice: 'Azog! If you are in come out! Or is the play in the valley too rough?' — 'half blind with rage, and also very weary with battle, whereas Azog was fresh and fell and full of guile'. Azog darted aside and kicked Náin's leg, so that the mattock splintered on the stone where he had stood, then hewed his neck; 'his mail-collar withstood the edge, but so heavy was the blow that Náin's neck was broken and he fell.' Up the steps after him leaped Dáin Ironfoot, Náin's son, 'a stripling in the reckoning of the Dwarves', and slew Azog before the doors and hewed off his head."],
+          "A lord of Nargothrond, son of Guilin and brother of Gelmir, who grieved for Gelmir's death at Dagor Bragollach and rode to the Nirnaeth with rash courage to the very doors of Angband — all were slain save Gwindor only, whom they took alive.",
+      "He was not slain, but put to labour in the mines of the North, whence the mining Elves might sometimes escape by secret tunnels — and so Beleg found him spent and bewildered in Taur-nu-Fuin. Together they found Túrin fettered in an orc camp; Túrin awoke in rage, mistook Beleg for a foe, and slew him; Gwindor and Túrin laid Beleg in a shallow grave and placed beside him Belthronding, his great bow of black yew-wood. Gwindor took the dread sword Anglachel, saying it were better it should take vengeance on the servants of Morgoth than lie useless in the earth, and later gave it to Túrin at Eithel Ivrin; the sword was reforged and named Gurthang, Iron of Death. He spoke ever against Túrin in the council of the King, holding his policy ill, and was overruled. At Tumhalad Túrin bore him from the rout, wounded to the death; Gwindor said his body was marred beyond healing — 'I must leave Middle-earth' — and bade him save Finduilas: 'she alone stands between thee and thy doom.'"],)weary with battle, whereas Azog was fresh and fell and full of guile'. Azog darted aside and kicked Náin's leg, so that the mattock splintered on the stone where he had stood, then hewed his neck; 'his mail-collar withstood the edge, but so heavy was the blow that Náin's neck was broken and he fell.' Up the steps after him leaped Dáin Ironfoot, Náin's son, 'a stripling in the reckoning of the Dwarves', and slew Azog before the doors and hewed off his head."],
     "tar-minastir": ["s,l",
       "The eleventh King of Númenor who sent a great force to the aid of Gil-galad — a great navy from Númenor to Lindon that broke Sauron's war in Eriador.",
       "In his day came 'the first sign of the shadow that was to fall upon them' — 'after Minastir the Kings became greedy of wealth and power.' Upon the hill of Oromët nigh to Andúnië stands the tower named for him; Tar-Palantir 'ascended often' its heights 'whence he gazed westward in yearning, hoping to see, maybe, some sail upon the sea'."],
@@ -441,13 +415,9 @@ export const pack: Pack = {
     // cirdan (l,s): fix "awoke at Cuiviénen" (unattested), "Grey Havens since the First Age"
     // (the Falas in First Age; Grey Havens is Third-Age name), "builder of every white ship"
     // (over-claim; corpus names specific ships: Turgon's seven, the last ship for Elrond).
-    "cirdan": ["l,s",
-      "The Shipwright, lord of the Havens — he gave Gandalf his Ring of fire, Narya. One of the three greatest of the Eldar who held the Three Rings, mighty among the Wise.",
-      "Círdan was lord of the Falathrim, the first mariners in Middle-earth and the first makers of ships, and remained by the sea while the other Elves went west. At Turgon's bidding he built the seven swift ships that sought Valinor, and he made the white ship that bore Elrond and the Ring-bearers away. He held the Ring of Fire and surrendered it to Mithrandir at the Grey Havens, saying: 'For this is the Ring of Fire, and with it you may rekindle hearts in a world that grows chill. But as for me, my heart is with the Sea, and I will dwell by the grey shores, guarding the Havens until the last ship sails. I will await you.' He greeted the Ring-bearers at the gates of the Grey Havens, saying 'All is now ready,' and led them to the white ship he had made ready. The Prologue of The Fellowship says some say he dwells there still, until the Last Ship sets sail into the West."']
-
-    // galadriel (l,s): fix "older than the sun and moon" (unattested), drop "six and a half
-    // thousand years" (unattested number), replace "in most tellings as a rebel" meta-hedge
-    // with the books' own words: "she yearned to see the wide unguarded lands and to rule
+        "cirdan": ["l,s",
+      "The Shipwright, lord of the Havens — he gave Gandalf his Ring of fire, Narya. Círdan saw further and deeper than any other in Middle-earth.",
+      "Círdan was lord of the Falathrim, the first mariners of Middle-earth, and remained by the sea while the other Elves went west. At the bidding of Turgon he built seven swift ships, and later led the Ring-bearers to the white ship at the Grey Havens. He bore Narya through the dark years and gave it to Mithrandir at the Havens, telling him its fire would be needed. After the Ring-bearers sailed, some say he dwells there still."],oks' own words: "she yearned to see the wide unguarded lands and to rule
     // there a realm at her own will" (Silmarillion).
     "galadriel": ["l,s",
       "The Lady of Lothlórien — the mightiest and fairest Elf remaining in Middle-earth. Born in the Years of the Trees, she saw the light of the Two Trees, was offered the Ring by Frodo, and refused it.",
