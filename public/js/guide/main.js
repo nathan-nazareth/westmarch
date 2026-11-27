@@ -163,6 +163,10 @@ function paintHighlight() {
   if (active) input.setAttribute("aria-activedescendant", active.id);
   else input.removeAttribute("aria-activedescendant");
   drop.setAttribute("aria-expanded", "true");
+  // The combobox itself must carry the open state: a listbox cannot
+  // announce it, so a screen reader heard nothing when the suggestions
+  // appeared under the search box.
+  input.setAttribute("aria-expanded", "true");
 }
 function pickOpt(el) {
   if (el) el.click();
@@ -170,6 +174,7 @@ function pickOpt(el) {
 function closeDrop() {
   drop.innerHTML = "";
   drop.setAttribute("aria-expanded", "false");
+  input.setAttribute("aria-expanded", "false");
   input.removeAttribute("aria-activedescendant");
   highlight = -1;
 }
@@ -200,6 +205,7 @@ input.addEventListener("input", () => {
       div.innerHTML = '<span class="sub">search is unavailable — try again</span>';
       drop.appendChild(div);
       drop.setAttribute("aria-expanded", "true");
+      input.setAttribute("aria-expanded", "true");
       return;
     }
     if (!res.length) {
