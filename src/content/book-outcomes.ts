@@ -696,6 +696,28 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "s", kind: "winner",
   },
 
+
+  // ⚔️ Maedhros greatest of the Seven Sons (Silmarillion)
+  "celegorm|maedhros": {
+    winner: "maedhros",
+    how: "Maedhros was the greatest of the seven sons of Fëanor; Celegorm, though mighty, did not equal his eldest brother (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Melkor Prime above Sauron (Silmarillion)
+  "melkor-prime|sauron": {
+    winner: "melkor-prime",
+    how: "Melkor was the mightiest of the Ainur; Sauron, though greatest of his servants, did not equal his master at his peak (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+
+  // ⚔️ Aragorn heir of Elendil above Boromir (LOTR)
+  "aragorn|boromir": {
+    winner: "aragorn",
+    how: "Aragorn, heir of Elendil and Isildur, Chieftain of the Dúnedain, exceeds Boromir the Captain of Gondor in lineage and stature (The Return of the King).",
+    src: "l", kind: "winner",
+  },
+
 };
 
 /**

@@ -759,6 +759,28 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "gandalf",
   },
 
+
+  // ⚔️ Maedhros greatest of the Seven Sons (Silmarillion)
+  "celegorm|maedhros": {
+    note: "Maedhros was the greatest of the seven sons of Fëanor; Celegorm, though mighty, did not equal his eldest brother (The Silmarillion). The chronicle scores Maedhros the stronger.",
+    src: "s",
+    chronicle: "maedhros",
+  },
+
+  // ⚔️ Melkor Prime above Sauron (Silmarillion)
+  "melkor-prime|sauron": {
+    note: "Melkor was the mightiest of the Ainur; Sauron, though greatest of his servants, did not equal his master at his peak (The Silmarillion). The chronicle scores Melkor Prime the stronger.",
+    src: "s",
+    chronicle: "melkor-prime",
+  },
+
+  // ⚔️ Aragorn heir of Elendil above Boromir (LOTR)
+  "aragorn|boromir": {
+    note: "Aragorn, heir of Elendil and Isildur, Chieftain of the Dúnedain, exceeds Boromir the Captain of Gondor in lineage and stature (The Return of the King). The chronicle scores Aragorn the stronger.",
+    src: "l",
+    chronicle: "aragorn",
+  },
+
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */
