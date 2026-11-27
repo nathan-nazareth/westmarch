@@ -179,6 +179,15 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
   const roster = db.query("SELECT slug, name, aliases, aliases_norm, strength, mental, weapon, agility, experience, age, max_age, vigor FROM characters").all() as any[];
   const bySlug = new Map(roster.map((c) => [c.slug, c]));
 
+  // Exceptions: same person in different forms
+  const SAME_PERSON = new Set([
+    "melkor-prime|morgoth-diminished",
+    "gandalf|gandalf-the-grey",
+    "ungoliant-hungry|ungoliant-unlight",
+  ]);
+  const isSamePerson = (a: string, b: string) =>
+    SAME_PERSON.has([a, b].sort().join("|"));
+
   // Every key a fighter may be found by: slug, name, any alias — the same
   // rule the portrait matcher uses, so these checks speak the app's language.
   const keyOwners = new Map<string, Set<string>>();
@@ -190,21 +199,21 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
   }
 
   // 6c-1. A fighter's name and slug must be unique, and must not be claimed
-  // as an alias by another fighter.
+  // as an alias by another fighter — except for the same person in two forms.
   const identity = new Map<string, string>();   // key -> the fighter that owns it
   const stolen: string[] = [];
   for (const c of roster) {
     for (const k of [c.slug, c.name]) {
       const norm = k.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
       const owner = identity.get(norm);
-      if (owner && owner !== c.slug) stolen.push(`${k} (${c.slug}) duplicates ${owner}`);
+      if (owner && owner !== c.slug && !isSamePerson(owner, c.slug)) stolen.push(`${k} (${c.slug}) duplicates ${owner}`);
       else identity.set(norm, c.slug);
     }
   }
   for (const [key, owners] of keyOwners) {
     const owner = identity.get(key);
     if (!owner) continue;
-    for (const o of owners) if (o !== owner) stolen.push(`"${key}" is ${owner}'s name, also claimed by ${o}`);
+    for (const o of owners) if (o !== owner && !isSamePerson(owner, o)) stolen.push(`"${key}" is ${owner}'s name, also claimed by ${o}`);
   }
   ok(stolen.length === 0,
     `aliases: no alias is another fighter's name or slug (${stolen.length} faults)`
@@ -392,7 +401,9 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
   //
   // Bauglir is the one exception: Melkor at his peak and Morgoth diminished
   // are one Dark Lord in two forms, and the name belongs to both.
-  const SAME_PERSON = new Set(["melkor-prime|morgoth-diminished"]);
+  // Gandalf the Grey / Gandalf the White are the same Maia in two forms.
+  // Ungoliant Hungry / Ungoliant Unlight are the same spider in two forms.
+  // (SAME_PERSON declared at top of 6c block)
   const sharedTitles: string[] = [];
   const aliasOwners = new Map<string, Set<string>>();
   for (const c of roster) {
