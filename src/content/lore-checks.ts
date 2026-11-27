@@ -66,6 +66,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   // ⚔️ Third Age: the War of the Ring ⚔️
   ["witch-king-of-angmar", "eowyn", ">", "No living man - she needed Merry's dagger"],
   ["gandalf", "witch-king-of-angmar", ">", "The White rider over the wraith"],
+  ["witch-king-of-angmar", "frodo-baggins", ">", "The Witch-king bore down on Frodo at Weathertop and struck him in the left shoulder with a Morgul-knife; Frodo's own sword-stroke was the only hurt it did (FotR Ch. 11)"],
   ["olog-hai", "eowyn", ">", "the books do not settle this; no Olog-hai ever fights Éowyn — her arm was broken by the Witch-king's mace at the Pelennor (ROTK Ch. 6), and the troll-chief Pippin slew was a hill-troll of Gorgoroth at the Black Gate (ROTK Ch. 9); the reading is that Sauron's new breed would overbear her"],
   ["mountain-troll-of-gorgoroth", "eowyn", ">", "The hammer-blow at the Pelennor"],
   ["eowyn", "fell-beast", ">", "At the Pelennor she clove the outstretched neck of the Fell Beast asunder (ROTK Ch. 6)"],
