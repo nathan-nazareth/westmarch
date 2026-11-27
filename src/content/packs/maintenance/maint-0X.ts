@@ -479,15 +479,22 @@ export const pack: Pack = {
       "A hunter of Túrin's outlaw band, the Gaurwaith. He slew the petty-dwarf Khîm and was cursed for it by Mîm — and met his end by an orc-arrow on Amon Rûdh, as the curse said.",
       "Mîm cursed the bow that slew his son, and Andróg sickened of archery until the huntsman found the bow hateful in his own hand. He led the rear-guard when Amon Rûdh was taken; an orc-arrow found him as the curse foretold, and he died with the fight still in him — of the Gaurwaith to the last."],
 
+    // finduilas: Silmarillion only (Orodreth's daughter of Nargothrond). DESC revealed her death (nailed to a tree, Haudh-en-Elleth) — move fate to guide_deep.
+    "finduilas": ["s",
+      "Orodreth's daughter of Nargothrond, loved by Gwindor and by Túrin, who could not see it. When Nargothrond fell she was driven out with the captives.",
+      "When Nargothrond fell she was driven out with the captives and called to Túrin by name as the column passed — but Túrin, held by Glaurung's words, stood frozen while the orcs drove her away. The folk of Brethil found her dead, speared to a tree at the Crossings of Teiglin, and raised the Haudh-en-Elleth, the Mound of the Elf-maid, over her; the wise said Túrin's doom might yet have been turned if he had saved her."],
+
     // ── Batch 32 (this sweep): character book-attribution corrections verified against corpus ──
     // oropher: Silmarillion 0, LotR 0 — name appears only in Unfinished Tales/HoME; remove false s
+    // Also: guide_desc revealed his death — move fate to guide_deep.
     "oropher": ["",
-      "The first king of the Woodland Realm, grandfather to Legolas. He marched to the Last Alliance and met his end in the assault on Mordor.",
+      "The first king of the Woodland Realm, grandfather to Legolas. He led the Silvan folk east from Lindon into Greenwood and marched to the Last Alliance.",
       "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlad he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home."],
 
     // amdir: Silmarillion 0, LotR 0 — name appears only in Unfinished Tales/HoME; remove false l
+    // Also: guide_desc revealed his death — move fate to guide_deep.
     "amdir": ["",
-      "The king of Lórien before its golden age, who met his end with two-thirds of his army on the plain of Dagorlad fighting Sauron.",
+      "The king of Lórien before its golden age, called Malgalad in some tellings. He led Lórien's host to the Last Alliance beside Oropher's Silvan folk.",
       "Called Malgalad in some tellings, he led Lórien's host to the Last Alliance beside Oropher's Silvan folk, both eager and both unadvised in the ways of Sauron's war. The marshland trapped their charge; Amdír fell with the greater part of his people where the Dead Marshes now spread, and the candles of the dead light his grave-ground."],
 
     // alatar: Silmarillion 0, LotR 0 — name appears only in Unfinished Tales/HoME; remove false l

@@ -79,7 +79,7 @@ const rows: Row[] = [];
 for (const p of PLACES) rows.push({ kind: "place", key: p[0], name: p[1], books: p[3] });
 for (const [slug, g] of Object.entries(GUIDE)) rows.push({ kind: "char", key: slug, name: nameBySlug.get(slug) ?? slug, books: g[0] });
 for (const d of DICTIONARY) rows.push({ kind: "dict", key: d[0], name: d[0], books: d[3] });
-for (const [k, v] of Object.entries({ ...cd.BASE_CANON_DUELS, ...cd.PACK_CANON_DUELS })) {
+for (const [k, v] of Object.entries(cd.CANON_DUELS)) {
   const [a, b] = k.split("|");
   rows.push({ kind: "duel", key: k, name: `${nameBySlug.get(a) ?? a} ${nameBySlug.get(b) ?? b}`, books: v.src });
 }
