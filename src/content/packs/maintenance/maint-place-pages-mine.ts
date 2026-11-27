@@ -13,7 +13,7 @@ export const pack: Pack = {
   // File new places under existing contents-page regions so the seed
   // fast-fail check passes — every place must be filed under a region.
   placeRegions: {
-    "The Shire & Eriador": ["calen", "combe", "three-farthing-stone", "green-dragon"],
+    "The Shire & Eriador": ["calen", "combe", "three-farthing-stone", "green-dragon", "white-downs"],
     // fix: cuivienen (Cuiviénen, Bay of the Awakening) is the bay on the
     // Inland Sea of Helcar in Beleriand, not Harad or the Far East.
     "Beleriand — the Drowned West": ["cuivienen"],
@@ -89,6 +89,15 @@ export const pack: Pack = {
       "river",
       "l",
       "The white Snowbourn, the river of the northern Mark, rises in Harrowdale beneath the Starkhorn and flows down past Dunharrow to Edoras, where it joins the Entwash. The Grey Company rode north along its course, and the Riders rode south beside it to the Pelennor (*The Return of the King*, \"The Ride of the Rohirrim\"; \"The Passing of the Grey Company\")."
+    ],
+    // White Downs: the chalk hills of the Westfarthing, site of Michel Delving
+    // and the Free Fair. *The Fellowship of the Ring*, Prologue.
+    [
+      "white-downs",
+      "White Downs",
+      "hills",
+      "l",
+      "The White Downs in the Westfarthing of the Shire, where the chalk hills rise above the green fields. Michel Delving, the chief township of the Shire, stands on their slopes, and the Free Fair is held there every seven years at the Lithe (*The Fellowship of the Ring*, Prologue; *The Return of the King*, Appendix B)."
     ],
   ],
 
@@ -180,6 +189,10 @@ export const pack: Pack = {
     // tol-in-gaurhoth — deepened with one book-attested detail about the fall of the tower and Sauron's escape
     "tol-in-gaurhoth":
       "Lúthien and Huan threw down the Isle of Werewolves, and its master Sauron fled it in bat-shape; the green isle returned for a while — and then sank with everything else.",
+
+    // white-downs deep ending with book-attested detail
+    "white-downs":
+      "The Free Fair on the White Downs was last held in TA 3019, the year of the Scouring; the chalk slopes still bear the scars of the ruffians' digging, but the grass grows over them. Michel Delving's Lockholes were filled, the Mayor's seat restored, and the seven-yearly fair resumes under the King's peace (*The Return of the King*, "The Scouring of the Shire"; Appendix B).",
   },
 
   // Place aliases for the new places.
@@ -192,6 +205,7 @@ export const pack: Pack = {
     "durthang": ["the castle of Durthang", "the Durthang line"],
     "snowbourn": ["the Snowbourn", "Snowbourn river", "River Snowbourn"],
     "barad-nimras": ["Nimras", "the tower of Barad Nimras"],
+    "white-downs": ["the White Downs", "White Downs of the Shire", "Michel Delving hills"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
