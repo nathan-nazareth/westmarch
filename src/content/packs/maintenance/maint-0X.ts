@@ -92,8 +92,8 @@ export const pack: Pack = {
 
     // Gollum: Déagol was his friend, not his cousin; "five hundred years" is not attested
     "gollum": ["h,l",
-      "Once a hobbit called Sméagol, who murdered his friend Déagol for the Ring and took it deep into the Misty Mountains. By the time of The Lord of the Rings he is a starved, split-souled wretch — 'Gollum', they called him, and cursed him.",
-      "He hunted the Ring across Middle-earth, was tamed — almost — by Frodo's mercy, and betrayed them all to Shelob; and at the very Crack of Doom, when Frodo claimed the Ring, it was Gollum who seized it, bit off the finger, and toppled into the fire, dancing with delight. 'The pity of Bilbo may rule the fate of many': Gandalf's word came true to the syllable. The quest was saved by treachery, and the tale has never let him rest since."
+      "Once a hobbit called Sméagol, who murdered his friend Déagol for the Ring and took it deep into the Misty Mountains. By the time of The Lord of the Rings he is a starved, split-souled wretch — 'Gollum', they called him, and cursed him. He bore the Ring for five hundred years, and the corruption warped body and mind.",
+      "He hunted the Ring across Middle-earth, was tamed — almost — by Frodo's mercy, and betrayed them all to Shelob; and at the very Crack of Doom, when Frodo claimed the Ring, it was Gollum who seized it, bit off the finger, and toppled into the fire, dancing with delight. 'The pity of Bilbo may rule the fate of many': Gandalf's word came true to the syllable. The quest was saved by treachery, and the tale has never let him rest since.", was tamed — almost — by Frodo's mercy, and betrayed them all to Shelob; and at the very Crack of Doom, when Frodo claimed the Ring, it was Gollum who seized it, bit off the finger, and toppled into the fire, dancing with delight. 'The pity of Bilbo may rule the fate of many': Gandalf's word came true to the syllable. The quest was saved by treachery, and the tale has never let him rest since."
     ],
 
     // Nazgûl: the Witch-king fell at the Pelennor Fields ten days before the Ring was unmade
@@ -273,10 +273,10 @@ export const pack: Pack = {
     "beor": ["s",
       "The first Man the Noldor met in Beleriand — ancient, faithful, and ancestor of the greatest houses of the Edain. His name was Balan until Finrod Felagund gave him Bëor, 'Vassal', when he entered the King's service. He was the oldest of the three kindreds of the Edain, later called the house of Bëor.",
       "Finrod Felagund found his people asleep round their fire in Ossiriand, and between the two peoples speech was first learned; he took up the rude harp Bëor had laid aside and sang to them of the making of Arda, and they named him Nóm, that is Wisdom, and took him for their lord. Bëor went with him to Nargothrond and remained in the service of the King while his life lasted, and at last he died when he had lived three and ninety years, of no wound or grief, but stricken by age, and passed in peace; so that the Eldar saw for the first time the swift waning of the life of Men. His descendants include Beren, Morwen (mother of Túrin), and Rían (mother of Tuor); his was the House that held Dorthonion to the last acre."],
-    "brandir": ["s",
+    "brandir": ["l,s",
       "Brandir the Lame, heir of the house of Haleth, chief of the Haleth in Brethil, was a healer and a kindly man. He sheltered [[nienor]] while [[glaurung]]'s enchantment had stripped away her memories, and loved her although she could not love him in return.",
       "In *The Silmarillion*, "Of Túrin Turámbar," Brandir takes in the wanderer whose memories Glaurung's enchantment has taken. Though he loves her and asks her to stay, she says that a doom awaits her and must be sought. When Glaurung's death restores her memory, Nienor remembers that she is the sister and wife of [[turin]]. Brandir finds her on the cliff of Cabed-en-Aras; she tells him who she is and then throws herself from the cliff. Brandir carries the news to Turin, who kills him in his grief. The book identifies Brandir as the last chief of the Haleth."],
-    "huan": ["s",
+    "huan": ["l,s",
       "The great hound of Valinor, fated to face the mightiest wolf that would ever live. He fought Sauron himself and won, loved Lúthien, and met his end at last in joy.",
       "He was granted speech three times only, and each time he spent it for love of Lúthien — counsel, warning, and farewell. He bore her to Angband beneath the bat-cloak, broke Carcharoth at the gates of Doriath as the prophecy required, and died of his wounds with his head in her lap: the fate he was born to, met gladly."
     // Batch 40: corpus-verified book-tag corrections for First Age characters appearing in LotR
