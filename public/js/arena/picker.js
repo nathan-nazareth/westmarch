@@ -232,10 +232,10 @@ function renderOptions(side, list, opponent, query = "") {
   });
   // Make the top-ranked match visibly active so Enter, arrow keys, and
   // assistive technology all refer to the same highlighted result.
-  if (list.length) setActive(side, 0);
   const input = $(`input-${side}`);
   input.setAttribute("aria-expanded", String(list.length > 0));
   input.removeAttribute("aria-activedescendant");
+  if (list.length) setActive(side, 0);
 }
 
 function setActive(side, i) {
