@@ -1,4 +1,4 @@
-// Maintenance pack: book-attribution corrections (batches 19-22)
+// Maintenance pack: book-attribution corrections (batches 19-23)
 // Fixes clear over-claims and under-claims found by corpus sweep against
 // .tmp-books/*.txt (LotR + Silmarillion; The Hobbit not in corpus).
 // Rule: copy current text in full; only change the books tag.
@@ -35,13 +35,20 @@
 //   varda: s → l,s (invoked as Elbereth throughout LotR)
 //   thingol: s → l,s (referenced in Aragorn's Lay of Lúthien, LotR Fellowship I.11)
 //   idril: s → l,s (named in LotR appendices among three unions of Eldar and Edain)
+// Batch 23 (characters):
+//   morwen: Morwen Eledhwen (wife of Húrin) appears ONLY in Silmarillion; the "Morwen" in LotR
+//     appendices is Morwen of Lossarnach (Thengel's wife), a different person. Tag l,s → s.
+//     Also: guide_desc revealed her death (buried on Tol Morwen) — move fate to guide_deep.
+//   tar-miriel: Tar-Míriel appears ONLY in Silmarillion (Akallabêth); she does not appear in
+//     LotR appendices (only the Elvish word 'miriel' occurs there). Tag s,l → s.
+//     Also: guide_desc revealed her forced marriage and usurpation — move fate to guide_deep.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Book-attribution corrections: batches 19-21",
-  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Every row copied in full from the pack that owns it; only the books tag changed.",
+  title: "Book-attribution corrections: batches 19-23",
+  scope: "Fix book tags for 6 places and 6 characters (batch 19) verified against corpus. Batch 19: places lothlorien, minas-tirith, black-gate, harad (add s); rhun, forodwaith (remove s). Characters: ungoliant-hungry, ungoliant-unlight, ancagalon (add l); gwaihir, landroval (remove s); bolg (add l). Character guide improvements: saeros (fix Morwen→Túrin), huan (tighten 'very good dog'), brandir (add heir of Haleth). Batch 20: place book tags re-checked — caradhras, dimrill-dale l,s → l; annuminas, cardolan, fornost, rhudaur s → s,l; belfalas, pelargir l → l,s; eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien, ered-gorgoroth s → s,l; iron-hills, mount-gundabad h,s → h,l. Batch 21: character book-attribution corrections — elwing, finrod-felagund s → s,l. Batch 22: character book-attribution corrections — orome, varda, thingol, idril s → l,s. Batch 23: character book-attribution corrections — morwen l,s → s (Morwen Eledhwen vs Lossarnach confusion), tar-miriel s,l → s (Akallabêth only). Also fixed spoiler-gating: moved morwen and tar-miriel fates from guide_desc to guide_deep. Every row copied in full from the pack that owns it; only the books tag and guide text changed.",
 
   // Places: keyed by slug; later packs override. Copy full [slug, name, type, books, description].
   places: [
@@ -229,6 +236,21 @@ export const pack: Pack = {
     "idril": ["l,s",
       "Turgon's daughter, wise and clear-sighted. She loved the mortal Tuor, saw Gondolin's doom coming before anyone else, and quietly had a secret escape tunnel built — the only reason anyone got out alive.",
       "She was the only soul in Gondolin who trusted no safety, and her secret way through the mountains saved a remnant of the city's people. With Tuor she escaped to the Havens of Sirion, and after long years they sailed into the West together — and the tales say Tuor alone of mortal Men was counted among the elder race, living still with Idril in the Blessed Realm. The appendices name her with Lúthien and Arwen as the three unions of Eldar and Edain (Appendix A)."],
+
+    // ── Batch 23: character book-attribution corrections verified against corpus ──
+    // morwen: Morwen Eledhwen (wife of Húrin) appears ONLY in Silmarillion; the "Morwen" in LotR
+    // appendices is Morwen of Lossarnach (Thengel's wife), a different person. Tag l,s → s.
+    // Also: guide_desc revealed her death (buried on Tol Morwen) — move fate to guide_deep.
+    "morwen": ["s",
+      "Túrin's proud mother, called Eledhwen Elfsheen, who lost her daughter Lalaith to Angband's pestilence and sent eight-year-old Túrin to Doriath in secret. She refused Thingol's messengers, endured Easterling Brodda's rule succoured by her kinswoman Aerin, and named her second daughter Nienor 'Mourning'.",
+      "Seeking word of Túrin, she and Nienor came to Nargothrond's ruin and Glaurung's gaze. Enspelled and stripped of memory, Nienor fled; Morwen wandered the wastes for years until she found her way at last to her son's grave at Haudh-en-Elleth — and died there before the Stone of the Hapless, buried beside Túrin on Tol Morwen, with Nienor's name cut upon it too."],
+
+    // tar-miriel: Tar-Míriel appears ONLY in Silmarillion (Akallabêth); she does not appear in
+    // LotR appendices (only the Elvish word 'miriel' occurs there). Tag s,l → s.
+    // Also: guide_desc revealed her forced marriage and usurpation — move fate to guide_deep.
+    "tar-miriel": ["s",
+      "The Queen who never ruled — a king's daughter named in the Elven-tongue, who by right and the laws of the Númenóreans should have been the fourth Ruling Queen of Númenor.",
+      "Her father Tar-Palantir had no son, only a daughter named Míriel; but Pharazôn son of Gimilkhâd took her to wife against her will, doing evil both in the forced marriage and in that the laws of Númenor forbade marriage closer than second cousins. When they were wedded he seized the sceptre, taking the title Ar-Pharazôn, and changed her name to Ar-Zimraphel. At the Downfall the mounting wave took Tar-Míriel as she strove to ascend the Meneltarma to the holy place; the waters overtook her and her cry was lost in the roaring wind."],
   },
 
   placeRegions: {},
