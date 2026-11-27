@@ -90,7 +90,7 @@ export const pack: Pack = {
 
     // Thranduil: DEEP said "Son of Oropher" — Oropher is not in the corpus. Removed.
     // "lived on into the Fourth Age" — not attested either; softened.
-    "thranduil": ["l,h,s",
+    "thranduil": ["h,l",
       "The Elvenking of The Hobbit — Legolas's father, he rules a woodland realm in Mirkwood, imprisons thirteen Dwarves and one hobbit for trespassing, and shows up to wars exactly when it matters.",
       "He rebuilt the Woodland Realm after the Last Alliance and held it through Mirkwood's darkening — dwarves in the dungeon, dragons in the north, necromancers in the south. He fought at the Five Armies and held his halls against Dol Guldur's assaults in the War of the Ring, and on the day of the New Year of the Elves he met Celeborn in the midst of the forest and they renamed Mirkwood Eryn Lasgalen, The Wood of Greenleaves."],
 
