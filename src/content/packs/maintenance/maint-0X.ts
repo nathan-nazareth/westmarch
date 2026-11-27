@@ -756,15 +756,15 @@ export const pack: Pack = {
     ],
 
     // ── Batch 13 (this sweep): place book-tag corrections verified against corpus ──
-    // iron-hills: current tag "h,s" but 0 Silmarillion hits, 11 LotR appendices hits.
+    // iron-hills: tag corrected to l only — only in LotR appendices (0 Hobbit hits, 11 appendices hits, 0 Silmarillion).
     // Iron Hills is Grór's Dwarf-realm in the east, only in The Hobbit and LotR appendices.
-    ["iron-hills", "The Iron Hills", "region", "h,l",
+    ["iron-hills", "The Iron Hills", "region", "l",
       "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."
     ],
 
-    // mount-gundabad: current tag "h,s" but 0 Silmarillion hits, 2 LotR appendices hits.
+    // mount-gundabad: tag corrected to l only — only in LotR appendices (0 Hobbit hits, 2 appendices hits, 0 Silmarillion).
     // Mount Gundabad is the northern orc-capital, only in The Hobbit and LotR appendices.
-    ["mount-gundabad", "Mount Gundabad", "mountain", "h,l",
+    ["mount-gundabad", "Mount Gundabad", "mountain", "l",
       "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies. Durin's Folk gathered their strength here to hunt Azog from the mountain's halls, and the Dwarves pursued him across the grey wastes of the North. After the Battle of Five Armies, Gundabad remained under Orc rule until the War of the Ring, when its garrison fled north to join the Easterling hosts."
     ],
 
