@@ -17,6 +17,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["eonwe", "sauron", ">", "Sauron surrendered to Eönwë rather than fight"],
   ["sauron", "gothmog", ">", "Greatest servant of Melkor over the Balrog-captain"],
   ["gandalf", "saruman", ">", "The White returns greater than the fallen head"],
+  ["gandalf", "sauron", ">", "Mithrandir went to Dol Guldur, and the Sorcerer fled from him"],
   ["saruman", "radagast", ">", "Chief of the order over the bird-tamer"],
   ["gothmog", "durins-bane", ">", "Lord of Balrogs"],
   ["gothmog", "ecthelion", ">", "Gothmog outlived Ecthelion in the fountain"],

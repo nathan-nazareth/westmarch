@@ -168,14 +168,28 @@ for (const [input, self, want, label] of UNIT) {
 // ("Balrog", "Denethor", "Butterbur") — a case-sensitive linker left every
 // such name plain text, a cross-reference that never resolved. Epithets on the
 // poison list are meant to stay plain, so they are not asked to link.
+//
+// One case is not this check's business: an alias that is a bare lower-case
+// form of ANOTHER fighter's name. "gandalf" on Gandalf the Grey is such an
+// alias — it exists so a portrait file named Gandalf.png still resolves for
+// the second form, and the books' own capitalisation of it ("Gandalf") is the
+// White's name, so the linker rightly sends the reader there. The unit tests
+// already audit that collision strictly ("no alias is another fighter's name
+// or slug"), including the same-person-in-two-forms exemption; asking it
+// twice here only made this check contradict them.
 {
   const faults: string[] = [];
+  // Whose name each capitalised phrase belongs to.
+  const nameOwner = new Map<string, string>();
+  for (const c of chars) nameOwner.set(c.name.toLowerCase(), c.slug);
   for (const c of chars) {
     for (const a of String(c.aliases || "").split(",")) {
       const t = a.trim();
       if (t.length < 3 || !/^[a-z]/.test(t)) continue;
       if (isPoisonedPhrase(t)) continue;
       const cap = t[0].toUpperCase() + t.slice(1);
+      const owner = nameOwner.get(cap.toLowerCase());
+      if (owner && owner !== c.slug) continue;   // another fighter's own name
       if (!linkify(cap).includes(`href="/guide/character/${c.slug}"`)) faults.push(`${c.slug}: "${cap}"`);
     }
   }
