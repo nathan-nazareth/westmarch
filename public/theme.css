@@ -222,6 +222,7 @@ textarea:disabled {
    The ring is drawn in the page's own ink, so it belongs to whichever
    room the reader is in. */
 :target {
+  background-color: color-mix(in srgb, currentColor 6%, transparent);
   outline: var(--focus-width) solid color-mix(in srgb, currentColor 30%, transparent);
   outline-offset: var(--space-1);
   border-radius: var(--radius-sm);
