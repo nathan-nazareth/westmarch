@@ -121,6 +121,7 @@ document.getElementById("search-form")?.addEventListener("submit", (e) => e.prev
 // ── Header search ─────────────────────────────────────────────────────────
 const input = $("search-input"), drop = $("search-drop");
 input.setAttribute("role", "combobox");
+input.setAttribute("aria-haspopup", "listbox");
 input.setAttribute("aria-autocomplete", "list");
 drop.id = drop.id || "search-drop";
 input.setAttribute("aria-controls", drop.id);
@@ -233,7 +234,14 @@ input.addEventListener("keydown", (e) => {
     }
   } else if (e.key === "Escape") {
     e.preventDefault();
+    // Escape dismisses the whole query, not only the list of suggestions:
+    // a stale name left in the box would otherwise sit waiting for the next
+    // Enter, which would send the reader off to a glossary page they thought
+    // they had dismissed.
+    input.value = "";
     closeDrop();
+    input.focus();
+    input.select();
   }
 });
 input.addEventListener("blur", () => setTimeout(() => closeDrop(), 80));
