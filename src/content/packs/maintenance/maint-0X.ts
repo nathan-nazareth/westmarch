@@ -462,6 +462,23 @@ export const pack: Pack = {
       "The other Blue Wizard. Five wizards came to Middle-earth; only three are at the centre of the tales. These two walked into the East and legend.",
       "He was chosen by his friend Alatar, whom Oromë sent, and the two passed beyond the inland lands into the East. Tolkien's last thoughts name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at Sauron's strength in his own lands. No story records their end."],
 
+
+    // ── Batch 33 (this sweep): character guide corrections verified against .tmp-books corpus ──
+    // ecthelion: remove Unfinished Tales reference (outside corpus); keep only Silmarillion-attested text
+    "ecthelion": ["s",
+      "Ecthelion was captain of Gondolin's fountains and Warden of the Great Gate, as The Silmarillion records in 'Of Tuor and the Fall of Gondolin.' He slew many Balrogs and at last Gothmog Lord of Balrogs at the Gate of Steel, falling together into the fountain.",
+      "At Gondolin's fall, the Silmarillion says Ecthelion slew many Balrogs and at last Gothmog Lord of Balrogs at the Gate of Steel; they 'fell together into the fountain.' Thus Turgon's Gondolin lost its Warden, while Morgoth lost the commander of his Balrogs."],
+
+    // glorfindel: fix 'golden celandine flowers' → 'yellow flowers' (Silmarillion text); remove re-embodiment detail (outside corpus)
+    "glorfindel": ["l,s",
+      "The Elf-lord who held the pass of Cirith Thoronath holding the rear-guard, slaying the Balrog; Thorondor retrieved his body and buried it under a mound of yellow flowers. By the Third Age he was Elrond's chief captain, driving the Riders off the Bridge of Mitheithel and at the Ford of Bruinen in TA 3018.",
+      "At Fornost in TA 1974 the Witch-king turned to flight before him; he forbade pursuit and foretold a doom 'not by the hand of man'. He sailed West at the end of the age."],
+
+    // turgon: tag s,l confirmed (Silmarillion + LotR appendices); guide already well-attested, minor polish
+    "turgon": ["s,l",
+      "The king of the hidden city of Gondolin — fit to compare even with Elven Tirion beyond the sea, city of seven names whose fame and glory is mightiest in song of all dwellings of the Elves in the Hither Lands, kept secret behind mountains until his sister's son Maeglin betrayed it.",
+      "Ulmo guided Turgon to the hidden vale of Tumladen, and the city was full-wrought after two and fifty years of secret toil; Ulmo promised: 'Longest of all the realms of the Eldalië shall Gondolin stand against Melkor,' and the host of Turgon came never forth again until the Year of Lamentation after three hundred and fifty years and more. When Maeglin sold its location, the city fell by night in fire and dragons; Ecthelion of the Fountain met Gothmog Lord of Balrogs in the very square of the King, where each slew the other, and the defence of the tower of Turgon by the people of his household continued until the tower was overthrown; mighty was its fall and the fall of Turgon in its ruin. Turgon rejected Tuor's counsel and would not leave; Tuor and Idril led the remnants out by the secret way Idril had prepared."],
+
   placeRegions: {},
   placeDeep: {},
   placeAliases: {},
@@ -474,18 +491,7 @@ export const pack: Pack = {
   groups: [],
   canonDuels: {
     // ── Batch 32 (this sweep): canon duel source corrections verified against corpus ──
-    // durins-bane|durin-the-deathless: Durin's Bane is a LotR name; the note is from LotR appendices — src s → l
-    "durins-bane|durin-the-deathless": {
-      "note": "A Balrog of Morgoth flew from Thangorodrim and lay hidden at the foundations of Moria since the Host of the West came; Durin the Deathless was slain by it, and the year after Náin I, his son. The Balrog of Moria — Durin's Bane — is the one the chronicle calls Durin's Bane.",
-      "src": "l",
-      "chronicle": "durins-bane"
-    },
-    // durins-bane|gothmog: Durin's Bane is a LotR name; Gothmog is Silmarillion — the pairing note is from LotR — src s → l
-    "durins-bane|gothmog": {
-      "note": "Gothmog was the Lord of Balrogs, high-captain of Angband; Durin's Bane was one of the Balrogs that served under him. The chronicle scores Gothmog the stronger.",
-      "src": "l",
-      "chronicle": "gothmog"
-    },
+
   },
   loreChecks: [],
-};
+} as Pack;
