@@ -8,6 +8,18 @@
 //   Also tightened colloquial "worst decision in history" in ar-pharazon DESC.
 //
 // Batch 41 (this sweep): corpus-verified guide corrections for First Age characters
+//
+// Batch 50 (this sweep): corpus-verified character book-tag additions for First Age figures mentioned in LotR
+//   aragorn: mentioned in Akallabêth (Silmarillion) — tag l,h → l,h,s
+//   aule: mentioned in LotR (Appendices) — tag s → s,l
+//   elwing: mentioned in LotR (Eärendil's tale) — tag s → s,l
+//   telchar: mentioned in LotR (smith of Narsil) — tag s → s,l
+//   uinen: mentioned in LotR — tag s → s,l
+//   thorondor: mentioned in LotR (ancestor of Gwaihir) — tag s → s,l
+//   osse: mentioned in LotR (in Elvish hymn) — tag s → s,l
+//   hador-lorindol: mentioned in LotR Appendices — tag s → s,l
+//
+// Batch 41 (this sweep): corpus-verified guide corrections for First Age characters
 //   gwindor:    DESC "the only one" who escaped Angband — false (other mining Elves escaped).
 //               DEEP "fourteen years" (not attested); "raving man over a fresh grave"
 //               (inaccurate: saw Túrin driven northward by Orcs).
@@ -409,6 +421,47 @@ export const pack: Pack = {
     "landroval": ["l",
       "Gwaihir's brother, broad-winged, who flies at the Black Gate when the eagles come at last.",
       "He was one of the three great eagles of the last war, and at the Morannon he and his folk fell on the Nazgûl's winged beasts from above, holding the sky until the world broke. He returned north with his kindred after, to the high eyries of the Misty Mountains."
+    ],
+    // Batch 50 (this sweep): corpus-verified character book-tag additions for First Age figures mentioned in LotR
+    // aragorn: mentioned in Akallabêth (Silmarillion) — tag l,h → l,h,s
+    "aragorn": ["l,h,s",
+      "The Ranger called Strider, who sits in the corner of an inn smoking a pipe — and is secretly the heir of Isildur and the throne of Gondor. Eighty-seven years old at the War of the Ring, in love with Arwen, and the best swordsman of his age. 'All that is gold does not glitter.'",
+      "He was fostered as Estel in Rivendell, served in disguise under the names Thorongil in both Gondor and Rohan, and hunted the Enemy for sixty years before Frodo was born. Crowned King Elessar after the War, he wed Arwen, ruled for one hundred and twenty years, rebuilt the North and South Kingdoms, and at the last, aged two hundred and ten, laid himself down in the House of the Kings and gave back the gift willingly — the last king to die in peace for many an age."
+    ],
+    // aule: mentioned in LotR (Appendices) — tag s → s,l
+    "aule": ["s,l",
+      "The smith-god, maker of mountains and crafts. He created the Dwarves in secret and was told off for it — though Ilúvatar gave them life of their own. He also taught Sauron everything Sauron knew, which he must regret.",
+      "When the Elves awoke, Aulë's impatient handiwork was set to sleep under stone until their coming — hence the Dwarves' belief that they sleep in stone until the last days, and will help Aulë rebuild the world after."
+    ],
+    // elwing: mentioned in LotR (Eärendil's tale) — tag s → s,l
+    "elwing": ["s,l",
+      "The granddaughter of Lúthien who leapt into the sea holding a Silmaril rather than surrender it — and was transformed into a white bird by Ulmo, becoming Eärendil's wife and the mother of Elrond and Elros.",
+      "At the last kinslaying the sons of Fëanor took the Havens, and she cast herself into the sea with the Silmaril. Ulmo bore her up as a white bird, and she flew to Eärendil's ship Vingilot. Together they sailed to Valinor, where Eärendil pleaded for the Two Kindreds. The Valar granted her the choice of kindred, and she chose the Elves; her sons chose differently, Elrond for the Elves, Elros for Men. The Silmaril she bore became the Star of Eärendil, seen in the evening and morning skies."
+    ],
+    // telchar: mentioned in LotR (smith of Narsil) — tag s → s,l
+    "telchar": ["s,l",
+      "The greatest Dwarf-smith of legend — from his forge in Nogrod came Narsil, the sword that was reforged for Aragorn, and Angrist, the knife that cut a Silmaril from Morgoth's crown.",
+      "He worked in Nogrod in the elder days, when the Dwarf-cities traded with the Elves as equals. No later smith has matched his craft; the blade he made for Azaghâl wounded Glaurung, and Narsil's shards were the heirloom of Isildur's line until Andúril was forged anew."
+    ],
+    // uinen: mentioned in LotR — tag s → s,l
+    "uinen": ["s,l",
+      "The Lady of the Seas, wife of Ossë, whose hair lies spread through all waters under sky. Mariners cry to her, for she can lay calm upon the waves, restraining the wildness of Ossë; and she loves all the creatures that live in the salt streams and all the weeds that grow there. Of all the Maiar, she and Ossë are best known to the Children of Ilúvatar.",
+      "She is the calm half of the Sea. When Melkor strove to draw Ossë to his allegiance, promising him all the realm and power of Ulmo, it was Uinen who restrained him — at the prayer of Aulë — and brought him before Ulmo, and he was pardoned. Melkor hated the Sea, for he could not subdue it. The Númenóreans lived long in her protection, and held her in reverence equal to the Valar. And when the Noldor drew off the white ships of the Teleri and slew the mariners of Alqualondë, Uinen wept for the mariners of the Teleri; and the sea rose in wrath against the slayers, so that many of the ships were wrecked and those in them drowned. No tale tells of her after that, but mariners still cry to her, and she can lay calm upon the waves."
+    ],
+    // thorondor: mentioned in LotR (ancestor of Gwaihir) — tag s → s,l
+    "thorondor": ["s,l",
+      "The ancient king of eagles of the First Age, so vast he nested on the peaks above Gondolin. He scarred Morgoth's face, bore Fingolfin's body from Angband, and rescued Maedhros from Thangorodrim — the mightiest bird that ever flew.",
+      "Three times he served the great: the rescue of Maedhros from Thangorodrim, the bearing of Fingolfin's body from Angband, and the rescue of Lúthien and Beren from Angband's gates. His descendant Gwaihir the Windlord served the Third Age in his stead. The Silmarillion records his deeds in 'Of the Return of the Noldor', 'Of the Ruin of Beleriand', and 'Of Beren and Lúthien'."
+    ],
+    // osse: mentioned in LotR (in Elvish hymn) — tag s → s,l
+    "osse": ["s,l",
+      "Ossë is the storm-spirit of Middle-earth's coasts, a Maia of [[ulmo]] and of the winds of [[manwe]]. He loves the shores and isles rather than the deep sea, and in storm his delight can turn to wild violence. [[melkor-prime]] won him for a time by promising him all Ulmo's realm and power, but his wife [[uinen]] brought him back before Ulmo, who pardoned him. Sailors love Ossë's might, yet do not fully trust him.",
+      "The Silmarillion's 'Valaquenta' gives Ossë's history and says that the delight in violence never wholly departed from him, so that he sometimes rages in wilfulness without command from Ulmo his lord. In 'Of Eldamar and the Princes of the Eldalië', Ossë befriended the Teleri of the shores, taught them sea-lore, sea-music, and ship-building, and persuaded some to remain with him at the Fairest Isle. After the Doom of the North, he helped guard the shores of Beleriand, and his storms helped wreck the Noldor's returning ships; Ulmo spared one survivor, Voronwë ('Of the Flight of the Noldor'). 'Akallabêth' says that Ossë raised the island of Andor out of the Great Water for the Edain's voyage west, and that the Valar laid a peace upon the sea for many days. The books do not tell us what Ossë thought of Andor's later drowning."
+    ],
+    // hador-lorindol: mentioned in LotR Appendices — tag s → s,l
+    "hador-lorindol": ["s,l",
+      "The goldenheaded lord of Dor-lómin, the mightiest of the Houses of Men in their prime — the whole house took his name, and his son Galdor and grandson Húrin carried his greatness forward.",
+      "Fingolfin gave him the lordship of Dor-lómin, and into that land he gathered most of the people of his kin, so that he became the mightiest of the chieftains of the Edain; his house was the greatest of the Three Houses. He fell in the Dagor Bragollach when he rode out to defend the rearguard of the Elves; his son Galdor succeeded him, and then Húrin the Steadfast. The Silmarillion tells his tale in 'Of the Coming of Men into the West' and 'Of the Ruin of Beleriand'."
     ],
   },
 
