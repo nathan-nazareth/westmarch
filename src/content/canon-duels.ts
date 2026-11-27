@@ -631,6 +631,45 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
 
 
+  // ⚔️ Valar hierarchy — valar_rankings.md (Silmarillion) ⚔️
+  // Adjacent ranks: Tulkas > Varda > Manwë > Ulmo > Aulë > Oromë > Mandos > Morgoth (Diminished)
+  "tulkas|varda": {
+    note: "Tulkas the Wrestler, champion of the Valar, exceeds Varda in raw strength. The Silmarillion ranks Tulkas above Varda in the hierarchy of the Powers. The chronicle scores Tulkas the stronger.",
+    src: "s",
+    chronicle: "tulkas",
+  },
+  "varda|manwe": {
+    note: "Varda Elbereth, Queen of Stars, surpasses Manwë Súlimo in the canon order of the Valar — Varda's celestial light over Manwë's skies. The chronicle scores Varda the stronger.",
+    src: "s",
+    chronicle: "varda",
+  },
+  "manwe|ulmo": {
+    note: "Manwë, King of the Valar, holds dominion over the airs above Ulmo, Lord of Waters — Manwë's skies over Ulmo's seas. The chronicle scores Manwë the stronger.",
+    src: "s",
+    chronicle: "manwe",
+  },
+  "ulmo|aule": {
+    note: "Ulmo, Lord of Waters, exceeds Aulë the Smith in the Valar hierarchy — Ulmo's fluid over Aulë's earth. The chronicle scores Ulmo the stronger.",
+    src: "s",
+    chronicle: "ulmo",
+  },
+  "aule|orome": {
+    note: "Aulë the Smith surpasses Oromë the Hunter in the ordering of the Powers — Aulë's craft over Oromë's chase. The chronicle scores Aulë the stronger.",
+    src: "s",
+    chronicle: "aule",
+  },
+  "orome|mandos": {
+    note: "Oromë, the Great Hunter, exceeds Mandos the Doomsman — Oromë's martial hunter over Mandos's abstract doom. The chronicle scores Oromë the stronger.",
+    src: "s",
+    chronicle: "orome",
+  },
+  "mandos|morgoth-diminished": {
+    note: "Mandos, the Doomsman, exceeds the diminished Morgoth — Mandos the Doomsman over the bound tyrant, Rank 8 over Rank 9. The chronicle scores Mandos the stronger.",
+    src: "s",
+    chronicle: "mandos",
+  },
+
+
   // 📖 Book-attested comparisons (power hierarchy, no sword between them) 📖
   // Beleg and Mablung — the two great captains of Doriath (Silmarillion)
   "beleg|mablung": {
