@@ -498,6 +498,27 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
     chronicle: "glaurung",
   },
+  // 👑 The Kin-strife 👑
+  // Eldacar himself slew Castamir in combat at the Crossings of Erui.
+  "castamir|eldacar": {
+    note: "Eldacar returned from exile in Rhovanion with a great host and met Castamir at the Crossings of Erui; much blood was shed, and Eldacar himself slew Castamir in combat, avenging his son Ornendil (The Lord of the Rings, Appendix A). The chronicle scores Eldacar the stronger, and agrees with the book.",
+    src: "l",
+    chronicle: "eldacar",
+  },
+  // 🐉 Fram and Scatha 🐉
+  // Fram slew Scatha the Worm, but the Dwarves later slew him for the hoard.
+  "fram|scatha": {
+    note: "Fram son of Frumgar slew Scatha the long-worm of the Grey Mountains and won his hoard; but the Dwarves claimed the treasure and some say they slew Fram for it (The Lord of the Rings, Appendix A). The chronicle scores them evenly - the dragon's bulk against the man's cunning - and the book gives the victory to Fram.",
+    src: "l",
+    chronicle: "scatha",
+  },
+  // 🏰 Fréaláf and Wulf 🏰
+  // Fréaláf surprised Wulf in Meduseld and slew him, regaining Edoras.
+  "frealaf|wulf": {
+    note: "Fréaláf son of Hild, Helm's nephew, came with a small company of desperate men and surprised Wulf in Meduseld, slaying him and regaining Edoras (The Lord of the Rings, Appendix A). The chronicle scores Fréaláf the stronger, and agrees with the book.",
+    src: "l",
+    chronicle: "frealaf",
+  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */

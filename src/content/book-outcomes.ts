@@ -258,6 +258,12 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Helm's Deep, the running count: forty-two to forty-one — the dwarf's edge by one, for Legolas said \"You have passed my score by one.\"",
     src: "l", kind: "override",
   },
+  // 🐺 The Great Warg of the Misty Mountains 🐺
+  "great-warg|legolas": {
+    winner: "legolas",
+    how: "The last arrow of Legolas kindled in the air as it flew, and plunged burning into the heart of a great wolf-chieftain. All the others fled (The Fellowship of the Ring, Book II, 'The Ring Goes South').",
+    src: "l", kind: "winner",
+  },
   // ⚔️ New book-attested outcomes 🏹
   "gandalf|saruman": {
     winner: "gandalf",
