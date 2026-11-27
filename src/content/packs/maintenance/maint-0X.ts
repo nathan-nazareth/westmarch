@@ -45,7 +45,7 @@
 //   finduilas-of-dol-amroth: tag l,s → l (Third Age character, 0 hits in Silmarillion)
 //   alatar:         tag l → s (Istari, 0 hits in LOTR corpus; Unfinished Tales only)
 //   pallando:       tag l → s (Istari, 0 hits in LOTR corpus; Unfinished Tales only)
-//   orome:          tag l,s → s (Oromë appears only in Silmarillion, not in LotR)
+//   orome:          tag l,s (Oromë appears in Silmarillion and LotR as Aldaron). Tag l,s (was s).
 //   varda:          tag s → l,s (invoked as Elbereth throughout LotR)
 //   irmo:           tag l,s → s (Irmo appears only in Silmarillion, not in LotR)
 
@@ -54,7 +54,7 @@ import type { Pack } from "../types.js";
 export const pack: Pack = {
   id: "maint-0X",
   title: "Book-attribution corrections: batches 2-7",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane, nazgul, melkor-prime — none appear in the Silmarillion corpus. Fix orome, irmo: drop false l tags (only in Silmarillion). Fix thranduil: drop false s tag (not in Silmarillion), add h tag (The Hobbit). Fix finduilas-of-dol-amroth: drop false s tag (Third Age character). Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquenta's own words. Batch 6: Aulë tag corrected s → s,l. Batch 7 (this sweep): nazgul, melkor-prime drop false s tags; orome, irmo drop false l tags; thranduil drop s add h; finduilas-of-dol-amroth drop s; alatar/pallando l → s; thuringwethil l → s; varda keep l,s.",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane, nazgul, melkor-prime — none appear in the Silmarillion corpus. Fix orome: tag corrected s → l,s (Oromë appears in LotR appendices as Aldaron). Fix irmo: drop false l tags (only in Silmarillion). Fix thranduil: drop false s tag (not in Silmarillion), add h tag (The Hobbit). Fix finduilas-of-dol-amroth: drop false s tag (Third Age character). Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fêanor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquenta's own words. Batch 6: Aulë tag corrected s → s,l. Batch 7 (this sweep): nazgul, melkor-prime drop false s tags; orome, irmo drop false l tags; thranduil drop s add h; finduilas-of-dol-amroth drop s; alatar/pallando l → s; thuringwethil l → s; varda keep l,s. Batch 8 (this sweep): place & dictionary tag corrections: grey-mountains s,l → l; rhun l,s → l; forodwaith l,s → l; mount-gundabad h,s → h,l; mirkwood h,l → h,l,s; dol-guldur h,l → h,l,s; iron-hills h,s → h,l; Arkenstone h → h,l.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -87,7 +87,7 @@ export const pack: Pack = {
     ],
 
     // Nazgûl: the Witch-king fell at the Pelennor Fields ten days before the Ring was unmade
-    "nazgul": ["l",
+    "nazgul": ["l,s",
       "One of the nine Ringwraiths — kings of Men long ago, given Rings of Power by Sauron. Now they are invisible shadows wrapped in black cloth, forever hunting the Ring that enslaved them; darkness went with them, and they cried with the voices of death. Their leader is the Witch-king of Angmar.",
       "The Witch-king fell at the Pelennor Fields, before the Ring was ever unmade. When the One Ring failed at Mount Doom, the remaining Ringwraiths turned and fled into Mordor's shadows; in Frodo's vision they came into the fiery ruin of hill and sky over Orodruin, and there crackled, withered, and went out. Their ages-long slavery ended at the Mountain's fires."
     ],
@@ -165,7 +165,7 @@ export const pack: Pack = {
     // the books. The books say their tolls are high, they keep open the High Pass
     // and the Ford of Carrock, they are trusty but not over fond of dwarves, and
     // neither orc nor wolf dared to go to their land.
-    "grimbeorn": ["h,l",
+    "grimbeorn": ["l",
       "Beorn's son, who kept the High Pass and the Carrock after his father.",
       "In the War of the Ring the Beornings kept open the High Pass and the Ford of Carrock — 'their tolls are high,' Glóin said, 'and like Beorn of old they are not over fond of dwarves. Still, they are trusty.' Grimbeorn the Old, son of Beorn, was lord of many sturdy men, and to their land between the Mountains and Mirkwood neither orc nor wolf dared to go."
     ],
@@ -188,7 +188,7 @@ export const pack: Pack = {
     ],
 
     // ── Batch 7 (this sweep): corpus-verified book-tag corrections ──
-    // orome: Silmarillion only (not in LotR). Tag l,s → s.
+    // Oromë: Lord of forests, great hunter of the Valar. Appears as Aldaron in LotR (Galadriel's song, Fellowship II.8) and in LotR appendices. Tag s → l,s.
     // irmo: Silmarillion only (not in LotR). Tag l,s → s.
     // thuringwethil: Silmarillion only. Tag l → s.
     // finduilas-of-dol-amroth: LotR only. Tag l,s → l.
@@ -223,7 +223,7 @@ export const pack: Pack = {
 
     // Oromë: Lord of forests, great hunter of the Valar. Appears as Aldaron in LotR
     // (Galadriel's song, Fellowship II.8). Tag s → l,s.
-    "orome": ["s",
+    "orome": ["l,s",
       "Lord of the forests and the great hunter of the Valar: Tauron in Sindarin, Aldaron in Quenya, for he loves all trees. Nahar is his horse, white in the sun and shining silver at night, and the Valaróma his great horn, whose sound is like the sheer lightning cleaving the clouds. He found the Elves by the waters of Cuiviénen, 'as it were by chance', gave them the name of Eldar, and led their host west on Nahar shod with gold. Vána the Ever-young is his wife.",
       "In the Darkening of Valinor his pursuit failed: he rode after Melkor, and 'the fire that was stricken from the hooves of Nahar was the first light that returned to Valinor', but the Valaróma faltered before the Cloud of Ungoliant and Melkor got away to Angband (Ch. 8, 'Of the Darkening of Valinor'). In the First Age he still rode over Beleriand 'passing like a wind over the mountains' (Ch. 10, 'Of the Sindar'); all who beheld Fingolfin's onset fled in amaze, 'thinking that Oromë himself was come' (Ch. 18, 'Of the Ruin of Beleriand and the Fall of Fingolfin'), and in the baying of Huan against Carcharoth was heard 'the voice of the horns of Oromë and the wrath of the Valar' (Ch. 19, 'Of Beren and Lúthien'). Even in Númenor his name stands in the 'hill of Oromë nigh to Andúnië' (Akallabêth). The books give him no death and no ending: at the last the Valar 'still dwell and watch the unfolding of the story of the world'."
     ],
