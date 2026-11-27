@@ -1,4 +1,4 @@
-// Maintenance pack: book-attribution corrections (batches 19-25)
+// Maintenance pack: book-attribution corrections (batches 19-31)
 // Fixes clear over-claims and under-claims found by corpus sweep against
 // .tmp-books/*.txt (LotR + Silmarillion; The Hobbit not in corpus).
 // Rule: copy current text in full; only change the books tag.
@@ -163,6 +163,12 @@ export const pack: Pack = {
     ["mount-gundabad", "Mount Gundabad", "mountain", "h,l",
       "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies. Durin's Folk gathered their strength here to hunt Azog from the mountain's halls, and the Dwarves pursued him across the grey wastes of the North. After the Battle of Five Armies, Gundabad remained under Orc rule until the War of the Ring, when its garrison fled north to join the Easterling hosts."],
 
+    // ── Batch 31 (this sweep): place book-attribution corrections verified against corpus ──
+    // esgaroth: The Hobbit + LotR appendices (named as Esgaroth/Laketown) — tag h → h,l
+    // (corpus: 12 occurrences in LotR appendices, 0 in Silmarillion)
+    ["esgaroth", "Laketown (Esgaroth)", "city", "h,l",
+      "The trading town on stilts in the Long Lake, last stop before the Mountain. Its people's Master cares mainly for the treasury, and the town burns when Smaug falls on it."],
+
     // ── Batch 25 (this sweep): place book-attribution corrections verified against corpus ──
     // ered-lithui: Silmarillion does NOT name Ered Lithui (Ash Mountains) — tag l,s → l.
     ["ered-lithui", "Ered Lithui (Ash Mountains)", "mountains", "l",
@@ -250,10 +256,9 @@ export const pack: Pack = {
       "He ruled Gundabad and remembered his father. At the Five Armies his host had the field won until the eagles came, and then Beorn came — and the great bear carried Thorin wounded from the wreck, broke Bolg's guard, and crushed him. After that battle the north's goblins never truly recovered."],
 
     // ── Batch 19 (character guide improvements): verified against corpus ──
-    // saeros: fix mock target (women of Hithlum, not Túrin), remove 'poke in the buttock',
-    // correct death (fell into chasm of a stream, body broken on great rock).
+    // saeros: fix mock target — he mocked Túrin, not the women of Hithlum (Silmarillion Ch. 16).
     "saeros": ["s",
-      "The proud counsellor of Doriath who mocked the women of Hithlum at the king's table. Túrin threw a drinking-vessel at him in anger; next day Saeros waylaid Túrin, but Túrin overcame him and set him to run naked as a hunted beast through the woods. Saeros, fleeing in terror, fell into the chasm of a stream and his body was broken on a great rock.",
+      "The proud counsellor of Doriath who mocked Túrin at the king's table. Túrin threw a drinking-vessel at him in anger; next day Saeros waylaid Túrin, but Túrin overcame him and set him to run naked as a hunted beast through the woods. Saeros, fleeing in terror, fell into the chasm of a stream and his body was broken on a great rock.",
       "He had needled Túrin in the king's hall for a year; next morning he waylaid him in the woods. Túrin overcame him and set him to run naked as a hunted beast through the woods; Saeros, fleeing in terror, fell into the chasm of a stream and his body was broken on a great rock. Túrin fled Doriath as a murderer, wrongly judged; and so began the black sword's road."],
 
     // huan: correct Sauron encounter (wolf-form, held him), fix Carcharoth location (woods by Esgalduin falls).
@@ -435,6 +440,27 @@ export const pack: Pack = {
       "A hunter of Túrin's outlaw band, the Gaurwaith. He slew the petty-dwarf Khîm and was cursed for it by Mîm — and met his end by an orc-arrow on Amon Rûdh, as the curse said.",
       "Mîm cursed the bow that slew his son, and Andróg sickened of archery until the huntsman found the bow hateful in his own hand. He led the rear-guard when Amon Rûdh was taken; an orc-arrow found him as the curse foretold, and he died with the fight still in him — of the Gaurwaith to the last."],
   },
+
+    // ── Batch 32 (this sweep): character book-attribution corrections verified against corpus ──
+    // oropher: Silmarillion 0, LotR 0 — name appears only in Unfinished Tales/HoME; remove false s
+    "oropher": ["",
+      "The first king of the Woodland Realm, grandfather to Legolas. He marched to the Last Alliance and met his end in the assault on Mordor.",
+      "A lord of the Sindar out of the ruin of Doriath, he led the Silvan folk east from Lindon into Greenwood and made the Woodland Realm. At the Dagorlab he would not wait upon Gil-galad's order and charged too soon — and was slain in the Dead Marshes with two-thirds of his host. Thranduil his son brought the remnant home."],
+
+    // amdir: Silmarillion 0, LotR 0 — name appears only in Unfinished Tales/HoME; remove false l
+    "amdir": ["",
+      "The king of Lórien before its golden age, who met his end with two-thirds of his army on the plain of Dagorlad fighting Sauron.",
+      "Called Malgalad in some tellings, he led Lórien's host to the Last Alliance beside Oropher's Silvan folk, both eager and both unadvised in the ways of Sauron's war. The marshland trapped their charge; Amdír fell with the greater part of his people where the Dead Marshes now spread, and the candles of the dead light his grave-ground."],
+
+    // alatar: Silmarillion 0, LotR 0 — name appears only in Unfinished Tales/HoME; remove false l
+    "alatar": ["",
+      "One of the two Blue Wizards, who went into the East with Pallando and vanished from the story. Even the loremasters argue about what became of them.",
+      "Their names in the East were Morinehtar and Rómestámo, darkness-slayer and east-helper — and Tolkien's last thoughts were that they likely seeded cults and resistance that kept Sauron's eastern armies smaller than they might have been. No story tells their end."],
+
+    // pallando: Silmarillion 0, LotR 0 — name appears only in Unfinished Tales/HoME; remove false l
+    "pallando": ["",
+      "The other Blue Wizard. Five wizards came to Middle-earth; only three are at the centre of the tales. These two walked into the East and legend.",
+      "He was chosen by his friend Alatar, whom Oromë sent, and the two passed beyond the inland lands into the East. Tolkien's last thoughts name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at Sauron's strength in his own lands. No story records their end."],
 
   placeRegions: {},
   placeDeep: {},
