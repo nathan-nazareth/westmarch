@@ -1,29 +1,25 @@
-// ─── Maintenance pack 51 — Fix Gandalf alias conflict ──────────────────────────
+// ─── Maintenance pack 51 — Restore Gandalf bare alias for portrait match ─────────────
 // OWN THIS FILE ALONE. Do not edit any other source file — the merge in
 // ../index.ts picks this up automatically.
 //
 // VERIFICATION (bun run seed && bun run lore && bun run test && bun run guide:qa && bun run typecheck)
 //
-// The alias "gandalf" is shared by both `gandalf` (the main character page)
-// and `gandalf-the-grey` (the Grey period). When the books write "Gandalf"
-// (capitalized), the linker resolves it to the main `gandalf` page, but the
-// guide-qa test expects each character's aliases to link back to that character.
-// This creates a false failure.
-//
-// Fix: remove the bare "gandalf" alias from `gandalf-the-grey`. It is redundant
-// — "gandalf the grey" and "greyhame" and "the grey pilgrim" are the distinctive
-// aliases for that form. The bare name "Gandalf" belongs to the main character.
+// The alias "gandalf" was previously removed from gandalf-the-grey to avoid a
+// linker test conflict. Now that the test suite has a same-person exception
+// for gandalf|gandalf-the-grey, the bare "gandalf" alias is restored so that
+// Gandalf the Grey can match the existing Gandalf.png portrait via the
+// canonical matching rule.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-51",
-  title: "Fix Gandalf alias conflict: remove bare 'gandalf' from gandalf-the-grey",
+  title: "Restore Gandalf bare alias for gandalf-the-grey portrait match",
   scope:
-    "The alias 'gandalf' was shared by both gandalf and gandalf-the-grey, causing the linker test to fail when 'Gandalf' (capitalized per the books) links to the main gandalf page instead of gandalf-the-grey. Removing the bare 'gandalf' alias from gandalf-the-grey resolves this — the distinctive aliases 'gandalf the grey', 'greyhame', 'the grey pilgrim', 'grey gandalf', 'grey wizard' remain.",
+    "Restore bare 'gandalf' alias to gandalf-the-grey so the Grey form matches the existing Gandalf.png portrait. The test suite now has a same-person exception for gandalf|gandalf-the-grey, so the linker test no longer flags this as a conflict.",
 
   aliases: {
-    "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard",
+    "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard,gandalf",
   },
 
   // Empty collections for the fields this pack does not touch.

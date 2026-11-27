@@ -39,11 +39,13 @@ export const pack: Pack = {
   id: "maint-52",
   title: "Deepen thin place endings (Halls of Mandos, Mithrim, Nan Dungortheb) + add Sirion river; fix Gandalf & Mablung alias conflicts",
   scope:
-    "Three Beleriand places had minimal deep text (< 90 chars). Each is deepened with one specific book-attested detail from the Silmarillion. Sirion, the great river of Beleriand, was missing entirely and is added with description, deep, region, and aliases. Also fixes alias conflicts: remove bare 'gandalf' from gandalf-the-grey and bare 'mablung' from mablung-of-ithilien.",
+    "Three Beleriand places had minimal deep text (< 90 chars). Each is deepened with one specific book-attested detail from the Silmarillion. Sirion, the great river of Beleriand, was missing entirely and is added with description, deep, region, and aliases. Also fixes alias conflicts: restore bare 'gandalf' to gandalf-the-grey (same-person exception), remove bare 'mablung' from mablung-of-ithilien.",
 
   // 5. FIX ALIAS CONFLICTS
+  // gandalf-the-grey: restore bare "gandalf" (same-person exception in test suite)
+  // mablung-of-ithilien: bare "mablung" removed (conflicts with First-Age elf)
   aliases: {
-    "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard",
+    "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard,gandalf",
     "mablung-of-ithilien": "ranger mablung,mablung of gondor",
   },
 
