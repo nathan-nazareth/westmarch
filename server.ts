@@ -116,7 +116,7 @@ type StaticAsset = {
   etag: string;
   mime: string;
   size: number;
-  gzip?: Uint8Array;
+  gzip?: Uint8Array<ArrayBuffer>;
 };
 const staticFiles = new Map<string, StaticAsset>();
 const COMPRESSIBLE_ASSET = /\.(?:css|html|js|json|map|svg|txt|wasm|webmanifest)$/i;
