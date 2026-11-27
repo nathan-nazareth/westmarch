@@ -1,22 +1,13 @@
-import fs from 'fs';
-const manifest = JSON.parse(fs.readFileSync('./data/images.json', 'utf-8'));
-console.log("Manifest entries:", Object.keys(manifest).length);
+import { DatabaseSync } from "node:sqlite";
+import { readdirSync } from "node:fs";
+import { portraitKeys, matchPortraitFile } from "./src/portrait.js";
 
-// Check each manifest entry
-for (const [fighter, file] of Object.entries(manifest)) {
-  const path = `images/${file}`;
-  if (!fs.existsSync(path)) {
-    console.log(`MISSING: ${file} (for ${fighter})`);
-  }
-}
+const db = new DatabaseSync("db/duels.db", { readOnly: true });
+const chars = db.prepare("SELECT slug, name, aliases_norm FROM characters WHERE slug IN ('gandalf', 'gandalf-the-grey')").all();
+db.close();
+const files = readdirSync("images");
 
-// Check all image files
-const imageFiles = fs.readdirSync('./images/').filter(f => /\.(png|jpe?g|webp|gif|svg)$/i.test(f));
-console.log("\nImage files on disk:", imageFiles.length);
-
-for (const f of imageFiles) {
-  const found = Object.values(manifest).includes(f);
-  if (!found) {
-    console.log(`ORPHAN: ${f}`);
-  }
+for (const c of chars) {
+  const file = matchPortraitFile(files, portraitKeys(c));
+  console.log(`${c.slug} -> ${file}`);
 }
