@@ -117,6 +117,8 @@ type StaticAsset = {
   mime: string;
   size: number;
   gzip?: Uint8Array<ArrayBuffer>;
+  headers: Record<string, string>;
+  gzipHeaders?: Record<string, string>;
 };
 const staticFiles = new Map<string, StaticAsset>();
 const COMPRESSIBLE_ASSET = /\.(?:css|html|js|json|map|svg|txt|wasm|webmanifest)$/i;
@@ -138,11 +140,21 @@ function staticAsset(path: string): StaticAsset | null {
   const stat = statSync(file);
   const etag = `"static-${stat.size.toString(16)}-${Math.trunc(stat.mtimeMs).toString(16)}"`;
   const assetFile = Bun.file(file);
-  const asset = {
+  const mime = assetFile.type || "application/octet-stream";
+  const asset: StaticAsset = {
     file: assetFile,
     etag,
-    mime: assetFile.type || "application/octet-stream",
+    mime,
     size: stat.size,
+    // Reuse immutable header records across requests. Response constructors
+    // copy them, so callers never mutate the cached representation.
+    headers: {
+      "cache-control": STATIC_ASSET_CACHE,
+      "content-type": mime,
+      "content-length": String(stat.size),
+      vary: "Accept-Encoding",
+      etag,
+    },
   };
   staticFiles.set(path, asset);
   return asset;
@@ -156,21 +168,18 @@ function staticResponse(req: Request, path: string): Response | null {
   const acceptsGzip = /(?:^|,|\s)gzip(?:,|\s|$)/i.test(req.headers.get("accept-encoding") ?? "");
   const gzip = acceptsGzip ? gzipAsset(asset, path) : undefined;
   const etag = gzip ? `${asset.etag}-gzip` : asset.etag;
-  const headers: Record<string, string> = {
-    "cache-control": STATIC_ASSET_CACHE,
-    "content-type": asset.mime,
-    vary: "Accept-Encoding",
-    etag,
-  };
-  if (req.headers.get("if-none-match") === etag) {
+  const headers = gzip
+    ? (asset.gzipHeaders ??= {
+        ...asset.headers,
+        "content-encoding": "gzip",
+        "content-length": String(gzip.byteLength),
+        etag: `${asset.etag}-gzip`,
+      })
+    : asset.headers;
+  if (req.headers.get("if-none-match") === headers.etag) {
     return new Response(null, { status: 304, headers });
   }
-  if (gzip) {
-    headers["content-encoding"] = "gzip";
-    headers["content-length"] = String(gzip.byteLength);
-    return new Response(gzip, { headers });
-  }
-  headers["content-length"] = String(asset.size);
+  if (gzip) return new Response(gzip, { headers });
   return new Response(asset.file, { headers });
 }
 
