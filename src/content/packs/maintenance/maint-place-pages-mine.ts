@@ -21,14 +21,22 @@ export const pack: Pack = {
     // fix: haudh-en-nirnaeth (Hill of Tears) stands on Anfauglith in Beleriand.
     // fix: helcaraxe (Helcaraxë) is the Grinding Ice between Valinor and Middle-earth,
     // not part of drowned Beleriand. *The Silmarillion*, \"Of the Flight of the Noldor\".
-    "Beleriand — the Drowned West": ["haudh-en-nirnaeth", "tumhalad", "haudh-en-arwen"],
+    "Beleriand — the Drowned West": ["haudh-en-nirnaeth", "tumhalad", "haudh-en-arwen", "lake-helevorn"],
     "Valinor & the Blessed Realm": ["helcaraxe"],
-    "The Far East": ["cuivienen", "helcar"],
+    // fix: cuivienen and helcar filed under valid BASE heading "Harad, Khand & Rhûn"
+    // (the invalid "The Far East" heading removed; maint-154 also files them here).
+    "Harad, Khand & Rhûn": ["cuivienen", "helcar"],
     // fix: Cirith Ungol, Torech Ungol and Durthang all lie in Mordor, on the
     // north side of the Ephel Dúath: Cirith Ungol is the spider's stair up
     // to the Tower of the Moon (*The Return of the King*, "The Land of
     // Shadow"), and Durthang was an orc-castle in the dale of Udûn.
     "Mordor": ["minas-morgul", "cirith-ungol", "torech-ungol", "durthang"],
+    // fix: Edhellond (the Elven-haven of Belfalas) lies at the mouth of the
+    // Morthond in Belfalas, a fief of Gondor — not in Beleriand.
+    // *The Return of the King*, Appendix B: "Belfalas... the Elven-haven of
+    // Belfalas" and "Morthond... flows at last to the sea that washes the
+    // walls of Dol Amroth".
+    "Rohan & Gondor": ["edhellond"],
     // fix: Eregion (Hollin) and Ost-in-Edhil are in the Misty Mountains, not
     // Eriador. *The Silmarillion*, \"Of the Rings of Power and the Third Age"
     // "Eregion was nigh to the great mansions of the Dwarves that were named
@@ -155,6 +163,17 @@ export const pack: Pack = {
       "sea",
       "s",
       "The vast inland sea created when the northern Lamp Illuin fell, on whose shore Cuiviénen lay. Its waters were altered by the Changing of the World, and the Lamps of the Valar were set upon it before their fall (*The Silmarillion*, \"Of the Coming of the Elves\")."
+    ],
+    // Lake Helevorn: the dark lake in Thargelion defiled by Glaurung's forces.
+    // *The Silmarillion*, "Of the Ruin of Beleriand and the Fall of Fingolfin":
+    // "they defiled Lake Helevorn". It lay in the realm of Caranthir, beneath
+    // Mount Rerir.
+    [
+      "lake-helevorn",
+      "Lake Helevorn",
+      "lake",
+      "s",
+      "The dark and bitter lake in the land of Caranthir, beneath Mount Rerir in East Beleriand. Glaurung's hosts defiled its waters during the Dagor Bragollach, and the anguish of the Noldor stained it forever. *The Silmarillion*, 'Of the Ruin of Beleriand and the Fall of Fingolfin'."
     ],
     // Tumhalad: the field between Ginglith and Narog where the host of
     // Nargothrond was defeated. *The Silmarillion*, \"Of Túrin Turambar\".
