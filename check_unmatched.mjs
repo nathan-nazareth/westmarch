@@ -1,24 +1,62 @@
-import { portraitKeys } from "./src/portrait.js";
+import { portraitKeys } from './src/portrait.js';
+import { readdirSync } from 'fs';
 
+const files = readdirSync('images');
+
+// Build file keys
+const fileToKeys = new Map();
+for (const file of files) {
+  if (!/\.(png|jpe?g|webp|gif|svg)$/i.test(file)) continue;
+  const stem = file.replace(/\.[^.]+$/, '');
+  const keys = Array.from(portraitKeys({ slug: stem, name: stem, aliasesNorm: '' }));
+  fileToKeys.set(file, keys);
+}
+
+// Unmatched roster entries with their keys
 const unmatched = [
-  { slug: "aerin", name: "Aerin", aliases: "aerin-of-dor-lomin" },
-  { slug: "tar-miriel", name: "Tar-Míriel", aliases: "ar-zimraphel" },
-  { slug: "tar-atanamir", name: "Tar-Atanamir", aliases: "the great" },
-  { slug: "erendis", name: "Erendis", aliases: "erendis-of-numenor" },
-  { slug: "finduilas-of-dol-amroth", name: "Finduilas of Dol Amroth", aliases: "finduilas-of-dol-amroth" },
-  { slug: "lothiriel", name: "Lothíriel", aliases: "of dol amroth" },
-  { slug: "fram", name: "Fram", aliases: "fram-son-of-frumgar" },
-  { slug: "frealaf", name: "Fréaláf", aliases: "frealaf-hildeson" },
-  { slug: "eldacar", name: "Eldacar", aliases: "vinitharya" },
-  { slug: "ioreth", name: "Ioreth", aliases: "ioreth-of-gondor" },
-  { slug: "old-noakes", name: "Old Noakes", aliases: "" },
-  { slug: "will-whitfoot", name: "Will Whitfoot", aliases: "the mayor" },
-  { slug: "ted-sandyman", name: "Ted Sandyman", aliases: "the miller's son" },
-  { slug: "tom", name: "Tom", aliases: "tom-the-troll" },
+  { name: 'Aerin', keys: ['aerin', 'aerinofdorlomin'] },
+  { name: 'Tar-Míriel', keys: ['tarmiriel', 'arzimraphel'] },
+  { name: 'Tar-Atanamir', keys: ['taratanamir', 'thegreat'] },
+  { name: 'Erendis', keys: ['erendis', 'erendisofnumenor'] },
+  { name: 'Finduilas of Dol Amroth', keys: ['finduilasofdolamroth'] },
+  { name: 'Lothíriel', keys: ['lothiriel', 'ofdolamroth'] },
+  { name: 'Fréaláf', keys: ['frealaf', 'frealafhildeson'] },
+  { name: 'Eldacar', keys: ['eldacar', 'vinitharya'] },
+  { name: 'Ioreth', keys: ['ioreth', 'iorethofgondor'] },
+  { name: 'Old Noakes', keys: ['oldnoakes'] },
+  { name: 'Will Whitfoot', keys: ['willwhitfoot', 'themayor'] },
+  { name: 'Ted Sandyman', keys: ['tedsandyman', 'themillersson'] },
 ];
 
+// Check each unmatched against all file keys
 for (const u of unmatched) {
-  const char = { slug: u.slug, name: u.name, aliases_norm: u.aliases };
-  const keys = portraitKeys(char);
-  console.log(u.slug + " (" + u.name + "): " + [...keys].join(", "));
+  console.log(`\n--- ${u.name} ---`);
+  for (const [file, fKeys] of fileToKeys) {
+    for (const uKey of u.keys) {
+      for (const fKey of fKeys) {
+        // Exact match
+        if (uKey === fKey) {
+          console.log(`  EXACT MATCH: ${file} (${fKey})`);
+        }
+        // Close match - same normalized form
+        const uNorm = uKey.replace(/[-_]/g, '').toLowerCase();
+        const fNorm = fKey.replace(/[-_]/g, '').toLowerCase();
+        if (uNorm === fNorm && uKey !== fKey) {
+          console.log(`  CLOSE: ${file} (${fKey}) vs roster key ${uKey} [diff: hyphens/spaces]`);
+        }
+        // Substring match
+        if (uNorm.includes(fNorm) || fNorm.includes(uNorm)) {
+          if (uNorm !== fNorm) {
+            console.log(`  SUBSTRING: ${file} (${fKey}) vs roster key ${uKey}`);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Also list all file stems for manual inspection
+console.log('\n=== ALL IMAGE STEMS ===');
+for (const [file, keys] of fileToKeys) {
+  console.log(file, '->', keys.join(', '));
 }
