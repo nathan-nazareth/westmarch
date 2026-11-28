@@ -23,7 +23,7 @@ export const pack: Pack = {
     // Additional places for deep entry references
     ["moria", "Moria (Khazad-dûm)", "city", "h,l,s",
       "The great Dwarf-city under the Mountains, delved by Durin's folk until they woke the Balrog, a Maia of fire and shadow; the folk fled in TA 1981, and though Durin VII later led his folk back, the deep roads remain a byword for folly and greed."],
-    ["northern-waste", "Forodwaith (Northern Waste)", "region", "l,s",
+    ["northern-waste", "Forodwaith (Northern Waste)", "region", "l",
       "The icy waste of the far north, remnant of Morgoth's old cold — the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice."],
     ["eldar", "The Eldar", "realm", "h,l,s",
       "The people of the Stars; the Elves who set out on the Great Journey toward the West at the world's beginning. Their realms include Valinor, Tol-in-Gaurhoth, and the hidden cities of Beleriand and Middle-earth."],
