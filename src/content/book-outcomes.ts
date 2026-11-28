@@ -894,6 +894,13 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "l", kind: "winner",
   },
 
+  // 👑 The Dead Men of Dunharrow — Aragorn commands the Oathbreakers (LOTR)
+  "aragorn|king-of-the-dead": {
+    winner: "aragorn",
+    how: "The King of the Dead stood out before the host and broke his spear and cast it down, then bowed low and turned away; the Dead host withdrew at the word of the Heir of Isildur (The Return of the King, 'The Battle of the Pelennor Fields').",
+    src: "l", kind: "winner",
+  },
+
   // 🧝 Galadriel vs Celeborn & Melian 🧝
   // Silmarillion/LOTR: Galadriel was the mightiest and fairest of the Elves remaining.
   "celeborn|galadriel": {
