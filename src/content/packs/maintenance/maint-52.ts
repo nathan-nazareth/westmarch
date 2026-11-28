@@ -45,8 +45,8 @@ export const pack: Pack = {
   // gandalf-the-grey: bare "gandalf" removed (portrait uses Gandalf-the-White.png)
   // mablung-of-ithilien: bare "mablung" removed (conflicts with First-Age elf)
   aliases: {
-    "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard,gandalf",
-    "mablung-of-ithilien": "ranger mablung,mablung of gondor,mablung",
+    "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard",
+    "mablung-of-ithilien": "ranger mablung,mablung of gondor",
   },
 
   // 4. ADD SIRION — missing major river of Beleriand
