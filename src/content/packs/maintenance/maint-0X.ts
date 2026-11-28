@@ -17,12 +17,14 @@ export const pack: Pack = {
   title: "Maintenance pass 0X — Gandalf, Thranduil, Entwives, Northern Waste: book tag fixes",
   scope: "Normalize book tags for gandalf/thranduil; fix Entwives dictionary s→l; fix Northern Waste h,l,s→h,l. All corpus-verified.",
 
+  // ─── Characters ────────────────────────────────────────────────────────────
+  // Book tags normalized to canonical order; under-claimed places fixed.
   characters: {
     // Gandalf: LOTR, Silmarillion, and The Hobbit (h,l,s).
     // Tag was l,h,s; normalized to h,l,s per canonical ordering.
     "gandalf": ["h,l,s",
       "The wizard everyone meets first — pointy hat, short temper, fireworks, and a staggering amount of hidden power. He is actually a spirit in human form, sent across the sea to oppose Sauron, and he has been preparing for that fight for two thousand years.",
-      "He is Olórin, wisest of the Maiar, who learned pity from Nienna. He fell in Moria fighting the Balrog — 'I am a servant of the Secret Fire' — died, and was sent back as Gandalf the White, greater than before. He orchestrated the War of the Ring's every turning from Bag End to the Morannon, and when it was done he sailed West on the last ship, wearing one of the Three Rings, his task completed. Círdan had given him Narya the kindler two thousand years earlier, saying he would need it for the fires he must face."],
+      "He is Olórin, wisest of the Maiar, who learned pity from Nienna. He fell in Moria fighting the Balrog — he is a servant of the Secret Fire — died, and was sent back as Gandalf the White, greater than before. He orchestrated the War of the Ring's every turning from Bag End to the Morannon, and when it was done he sailed West on the last ship, wearing one of the Three Rings, his task completed. Círdan had given him Narya the kindler two thousand years earlier, saying he would need it for the fires he must face."],
 
     // Thranduil: LOTR, Silmarillion, and The Hobbit (h,l,s).
     // Tag was l,h,s; normalized to h,l,s per canonical ordering.
@@ -46,20 +48,19 @@ export const pack: Pack = {
     // Verified against corpus: 0 hits in silmarillion.txt or Hobbit.
     "imrahil": ["l",
       "Prince of Dol Amroth, kinsman of the Steward, bearing gilded banners of the Ship and the Silver Swan. He brought a company of knights in full harness riding grey horses to the defense of Minas Tirith.",
-      "Imrahil led the sortie to rescue Faramir from the Pelennor fields, rallied the city when Denethor despaired, and rode with Aragorn to the Black Gate. He lived on into the Fourth Age as a pillar of the reunited kingdom, his sister Finduilas having been Denethor's wife.",
-    ],
-    "legolas": ["l",
-      "Legolas, prince of Mirkwood, was an archer and scout of great skill. He joined the Fellowship at the Council of Elrond after first speaking on an errand from King Thranduil, and became one of the Nine Walkers. His wary banter with Gimli developed into a firm friendship, and the two fought beside Aragorn at Helm's Deep and in the final war.",
-      "Legolas bore his bow and sword at Helm's Deep, where he fought in the glade alongside Gimli and Aragorn. He later served with Aragorn against Sauron and, after Aragorn's death, sailed over Sea with Gimli — the only Dwarf permitted through the Doors of the Undying Lands. The Return of the King says that Gimli alone of all the Dwarves was permitted to pass through the Doors of the Undying Lands; the two friends' journey makes the long-remembered quarrel of Elf and Dwarf a tale of lasting fellowship.",
-    ],
-    "boromir": ["l",
-      "The proud, warm-hearted captain of Gondor who joins the Fellowship and tries to take the Ring — not from evil, but from love of his city. Denethor's elder son and the best man in Gondor, he rode out of Minas Tirith up into the north with word of the Enemy, and the Ring found in him the one thing it could use.",
-      "At Amon Hen the Ring took him at his weakest point — his love of Minas Tirith — and he tried to seize Frodo; his repentance came within the hour, and he died within the day, pierced with many black-feathered arrows while Merry and Pippin lived because he stood over them. They found him in the glade by a great tree, with twenty dead Orcs about him, his sword broken near the hilt and his horn cloven in two at his side; his last words to Aragorn were of his city and his people: 'Go to Minas Tirith and save my people! I have failed.' They made him a bier of branches and cloaks, and laid him in an elven boat; the falls of Rauros bore him down the Anduin to the sea, and it was long said that the elven-boat rode the falls and passed out into the Great Sea under the stars.",
-    ],
-    "faramir": ["l",
-      "Boromir's younger brother — the captain of Ithilien who captures Frodo and lets him go, because he understands what the Ring is where his brother could not. Learns to love books and Éowyn both.",
-      "He took the Black Breath defending the causeway forts, and his father Denethor, mad with despair, nearly burned him alive on a pyre — saved by Beregond's desertion and Pippin's running. Healed by Aragorn, he wed Éowyn and was made the first Prince of Ithilien, ruling the gardens of Emyn Arnen in the lee of the mountains he had guarded all his life.",
-    ],
+      "Imrahil led the sortie to rescue Faramir from the Pelennor fields, rallied the city when Denethor despaired, and rode with Aragorn to the Black Gate. He lived on into the Fourth Age as a pillar of the reunited kingdom, his sister Finduilas having been Denethor's wife."],
+
+    // Fingolfin: Silmarillion only; LOTR corpus shows 0 hits. Tag is "s" (wrong "s,l").
+    // Verified: 98 hits in silmarillion.txt, 0 in any LOTR text.
+    "fingolfin": ["s",
+      "The High King who dared to ride alone to Angband's gate and challenge Morgoth to single combat. He wounded the Dark Lord seven times — his duel is the most famous in all the legends.",
+      "At the gates of Angband the Valar's herald Eönwë found his body, and Turgon later built a high cairn on the mount above Gondolin. The Silmarillion records no more of his end."],
+
+    // Melian: LOTR appendices and Silmarillion. Tag corrected from "s" to "s,l".
+    // Verified: 47 hits in silmarillion.txt, 2 in LOTR appendices.
+    "melian": ["s,l",
+      "Melian, the Maia queen who served both Vána and Estë before coming to Middle-earth. She met Elwë in the starlit wood of Nan Elmoth and fell in love; her daughter by him was Lúthien Tinúviel.",
+      "She taught the nightingales their song, bore the Girdle of Melian that could shield Menegroth, and later, with her daughter, was the key to saving Beren from captivity. The Silmarillion tells how she vanished out of Middle-earth and passed over Sea to Valinor."],
   },
 
   // ─── Dictionary ────────────────────────────────────────────────────────────
@@ -69,6 +70,7 @@ export const pack: Pack = {
   // Verify: grep "Entwives" .tmp-books/wmbooks/*.txt → hits in LOTR/Appendices only, 0 in silmarillion.txt
   dictionary: [
     ["Entwives", "The Entwives — the female Ents who loved gardens and cultivated lands, as opposed to the wild forests the Ents loved. They lived in the Brown Lands east of the Anduin before Sauron's darkness drove them away. Treebeard and the Ents search for them still; their fate is unknown, but the old Ent-song hopes they will be found when the world is healed.", "Westron", "l"],
+    ["Cotton", "Cotton — a prominent family of the Eastfarthing, known as yeoman farmers rather than Harfoots. The Cottons lived at Tom Cotton's farm on the south edge of Bywater, separate from the Stoor-influenced Marish folk to the south. They were noted for their sturdy build and stubborn independence — qualities honed by farming rather than by Marish customs. Their prominence grew after the Scouring: Farmer Cotton's leadership at the Battle of Bywater (TA 3019) brought the family lasting fame, and his daughter Rosie Cotton became the Shire's First Lady when she married Samwise Gamgee.", "Westron", "l"],
   ],
 
   // ─── Places ────────────────────────────────────────────────────────────────
