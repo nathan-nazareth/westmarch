@@ -159,7 +159,6 @@ import { pack as mPlacePagesForward19 } from "./maintenance/maint-place-pages-fo
 import { pack as mPlacePagesForward20 } from "./maintenance/maint-place-pages-forward20.js";
 
 
-const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>
   PACKS.flatMap((p) => pick(p) ?? []);
 
 const keyed = <K extends string, V>(pick: (p: Pack) => Record<K, V> | undefined): Record<K, V> =>
