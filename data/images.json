@@ -1,6 +1,6 @@
 {
-  "melkor-prime": "Melkor (Prime).jpg",
-  "morgoth-diminished": "Morgoth (Diminished).jpg",
+  "melkor-prime": "Melkor-Prime.jpg",
+  "morgoth-diminished": "Morgoth-Diminished.jpg",
   "manwe": "Manwë.png",
   "tulkas": "Tulkas.png",
   "orome": "Oromë.png",
@@ -146,7 +146,6 @@
   "beorn": "Beorn.png",
   "grimbeorn": "Grimbeorn.png",
   "eorl": "Eorl.png",
-  "fram": "Fram.svg",
   "helm-hammerhand": "Helm Hammerhand.png",
   "wulf": "Wulf.png",
   "castamir": "Castamir.png",
@@ -238,5 +237,6 @@
   "skinbark": "Skinbark.png",
   "leaflock": "Leaflock.png",
   "great-huorn": "Great Huorn.png",
-  "old-man-willow": "Old Man Willow.png"
+  "old-man-willow": "Old Man Willow.png",
+  "fram": "Fram.svg"
 }
