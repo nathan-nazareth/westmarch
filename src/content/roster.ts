@@ -86,7 +86,7 @@ const ELF_FIRST: Row[] = [
   ["Glorfindel", "Lord of the Golden Flower", "Elf", "Rivendell", 80, 83, 83, 81, 74, 6000, "Slew a Balrog in Gondolin's fall; sent back from death.", [4500, "I"]],
   ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down."],
   ["Beleg", "Strongbow", "Elf", "Doriath", 76, 82, 92, 90, 84, 3500, "Greatest archer of his age; slain by his dearest friend."],
-  ["Mablung of Ithilien", "of the Heavy Hand", "Elf", "Doriath", 82, 80, 88, 82, 86, 3400, "Chief huntsman of Thingol; hunted the wolf Carcharoth."]
+  ["Mablung of Ithilien", "of the Heavy Hand", "Elf", "Doriath", 82, 80, 88, 82, 86, 3400, "Chief huntsman of Thingol; hunted the wolf Carcharoth."],
   ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 4400, "King of Doriath; saw the Light of the Trees before the Sun; slain by the Dwarves of Nogrod in Menegroth's treasury.", [4500, "I"]],
   ["Lúthien", "Tinúviel,Nightingale of Doriath", "Half-Maia", "Doriath", 91, 100, 95, 100, 100, 4000, "Her song put Morgoth's whole court to sleep in his own hall."],
   ["Eöl", "the Dark Elf", "Elf", "Nan Elmoth", 78, 80, 86, 76, 80, 3200, "Forged the black sword Anglachel in a starlit forge."],
@@ -187,7 +187,7 @@ const MEN_THIRD: Row[] = [
   ["Forlong", "the Fat", "Man", "Gondor", 82, 70, 80, 60, 72, 60, "Lord of Lossarnach; fell at the Pelennor with his great spear."],
   ["Angbor", "the Fearless", "Man", "Gondor", 78, 72, 82, 78, 68, 45, "The only captain whose men stood firm when the Dead came by."],
   ["Damrod", "", "Man", "Gondor", 74, 72, 80, 80, 62, 35, "Ranger of Ithilien; ambushed a mûmak in the wild."],
-["Mablung of Ithilien", "Mablung,ranger mablung", "Man", "Gondor", 74, 72, 80, 80, 62, 35, "Ranger of Ithilien; watched the South Road."],  ["Bard the Bowman", "Bard", "Man", "Dale", 80, 82, 93, 84, 65, 45, "Black Arrow to the hollow of the left breast."],
+  ["Bard the Bowman", "Bard", "Man", "Dale", 80, 82, 93, 84, 65, 45, "Black Arrow to the hollow of the left breast."],
   ["Girion", "Lord of Dale", "Man", "Dale", 78, 75, 85, 78, 72, 50, "Lord of Dale when Smaug came; his arrows bounced off."],
   ["Brand", "King of Dale", "Man", "Dale", 76, 74, 82, 78, 70, 60, "Fell with Dáin defending Erebor's gate."],
   ["Beorn", "the Skin-changer", "Skin-changer", "the Beornings", 94, 77, 88, 90, 77, 60, "Fell on the goblin lines as a bear at the Five Armies."],

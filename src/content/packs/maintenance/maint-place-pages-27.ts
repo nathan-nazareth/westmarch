@@ -44,13 +44,13 @@ export const pack: Pack = {
   // From The Return of the King, Book V, Chapter 4 "The Field of Cormancel"
   // The field where the coronation of King Elessar took place in Ithilien
   places: [
-    [
-      "cormallen",
-      "Cormallen (Field of Cormallen)",
-      "field",
-      "l",
-      "The Field of Cormallen in Ithilien, ringed by green hills and silver-barked trees, where the Captains of the West made their camp after the Ring's unmaking. Here the Ring-bearers were honoured before the host, and Gandalf set the crown upon the head of King Elessar."
-    ],
+    ["moria", "Moria", "city", "h,l", "The Dwarf-city under the Misty Mountains, delved by Durin's folk until they woke the Balrog and fled in TA 1981. Durin VII's folk later entered but the deep roads remain a byword for folly."],
+    ["northern-waste", "Northern Waste (Forodwaith)", "wasteland", "h,l,s", "The Forodwaith, icy wastes of the far north shaped when Melkor built Utumno and Angband. The Lossoth (Snowmen) dwell in snow-huts; Arvedui perished here when Cirdan's ship was crushed by ice in the Bay of Forochel."],
+    ["nan-elmoth", "Nan Elmoth", "wood", "h", "The starlit dark wood east of Doriath where the sun never came, realm of Eöl the Dark Elf. Aredhel wandered lost there and bore Maeglin; the wood drowned with Beleriand at the First Age's end."],
+    ["calen", "Calen", "hamlet", "h", "A hamlet on the East Road north of Tuckborough, used by travellers between the Shire and Rivendell; last recorded in TA 1303 when the Rangers kept watch there."],
+    ["eldar", "Eldar", "land", "s", "The land of the Eldar in the Undying Lands. The palantiri were made in Eldamar by the Noldor, and the memory of the Two Trees' light was preserved in Galadriel's Phial."],
+    ["mouthe", "Mouthe (Isenmouthe)", "gorge", "h,l", "The narrows of Isenmouthe, the northern border of Mordor's deadlands. Once the captains of Gondor kept watch on the plains of Gorgoroth here; the stone watches still and the wind carries memory of banners broken."],
+    ["cormallen", "Cormallen (Field of Cormallen)", "field", "l", "The Field of Cormallen in Ithilien, ringed by green hills and silver-barked trees, where the Captains of the West made their camp after the Ring's unmaking. Here the Ring-bearers were honoured before the host, and Gandalf set the crown upon the head of King Elessar."],
   ],
 
   // +++ Search/auto-link aliases +++

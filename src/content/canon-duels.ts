@@ -288,10 +288,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
     chronicle: "thingol",
   },
-  "mablung|telchar": {
+  "mablung-of-ithilien|telchar": {
     note: "In the sack of Doriath the Dwarves of Nogrod overcame the Elves of the Thousand Caves; Mablung of the Heavy Hand fell before the doors of the treasury wherein lay the Nauglamír. The chronicle scores Mablung the stronger in a stand-up fight, but the books give the victory to the Naugrim - and to the Dwarves led by Telchar, the Lord of Nogrod in the chronicle.",
     src: "s",
-    chronicle: "mablung",
+    chronicle: "mablung-of-ithilien",
   },
 
   "theoden|witch-king-of-angmar": {
@@ -916,7 +916,7 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
 
   // 📖 Book-attested comparisons (power hierarchy, no sword between them) 📖
   // Beleg and Mablung — the two great captains of Doriath (Silmarillion)
-  "beleg|mablung": {
+  "beleg|mablung-of-ithilien": {
     note: "The two great captains of Doriath, peers in arms and renown. The chronicle scores Beleg the stronger by a hair.",
     src: "s",
     chronicle: "beleg",

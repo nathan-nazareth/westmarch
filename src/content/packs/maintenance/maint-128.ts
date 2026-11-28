@@ -18,7 +18,7 @@ export const pack: Pack = {
     ],
 
     // ── Mablung: tighten "lived to carry the whole tragic tale" to "lived to carry the tale"
-    "mablung": ["s",
+    "mablung-of-ithilien": ["s",
       "Thingol's chief huntsman, called of the Heavy Hand. He fought beside Beren against the wolf Carcharoth and lived to carry the tale back to Húrin.",
       "He led the Hunt of the Wolf that took the Silmaril from Carcharoth's belly, and stood as Doriath's chief captain after Thingol's death. He fell defending the treasury of Menegroth when the Dwarves of Nogrod sacked the Thousand Caves — dying at the doors he was set to guard."
     ],

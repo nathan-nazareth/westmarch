@@ -230,7 +230,7 @@ Canon duels (30): all First Age matchups where at least one participant appears 
       src: "s,l",
       chronicle: "mandos",
     },
-    "beleg|mablung": {
+    "beleg|mablung-of-ithilien": {
       note: "The two great captains of Doriath, peers in arms and renown. The chronicle scores Beleg the stronger by a hair.",
       src: "s,l",
       chronicle: "beleg",

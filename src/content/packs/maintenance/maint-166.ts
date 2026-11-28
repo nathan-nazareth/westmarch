@@ -23,7 +23,7 @@ export const pack: Pack = {
 
   characters: {
     // mablung — currently tagged "s" (correct, only in Silmarillion)
-    "mablung": ["s",
+    "mablung-of-ithilien": ["s",
       "Thingol's chief captain, called of the Heavy Hand. He fought beside Beren against the wolf Carcharoth and lived to carry the tale to Túrin, Húrin's son. He was one of the two messengers from Doriath at the Feast of Reuniting.",
       "He rode in the Hunt of the Wolf with Huan, Beleg, Beren and Thingol; it was his knife that opened Carcharoth's belly and retrieved the Silmaril. After Thingol's death Melian spoke to none save Mablung, bidding him take heed to the Silmaril. He carried the news of his kin to Túrin at the Crossings of Teiglin, and Túrin cursed his errand; when Túrin died, Mablung said bitterly that his tidings had slain one he loved. He fell at the doors of the treasury in Menegroth where the Nauglamír lay, when the Dwarves of Nogrod came down on the Thousand Caves."
     ],

@@ -198,7 +198,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "Eärendil came against him out of the West in his shining ship, and cast him down - and Thangorodrim broke beneath his fall.",
     src: "s", kind: "override",
   },
-  "mablung|telchar": {
+  "mablung-of-ithilien|telchar": {
     winner: "telchar",
     how: "In the battle of the Thousand Caves the Dwarves of Nogrod were victorious and the halls of Thingol were plundered; Mablung of the Heavy Hand fell before the doors of the treasury (The Silmarillion, 'Of the Ruin of Doriath').",
     src: "s", kind: "override",
@@ -802,7 +802,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   },
 
   // ⚔️ Two great captains of Doriath (Silmarillion)
-  "beleg|mablung": {
+  "beleg|mablung-of-ithilien": {
     winner: "beleg",
     how: "The two great captains of Doriath, peers in arms and renown; Beleg Strongbow exceeds Mablung by a hair (The Silmarillion).",
     src: "s", kind: "winner",

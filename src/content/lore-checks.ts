@@ -35,7 +35,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["morgoth-diminished", "beren", ">", "The knife Angrist broke; a shard smote Morgoth's cheek and Beren fled Angband and was slain (The Silmarillion, 'Of Beren and Lúthien')"],
   ["tulkas", "morgoth-diminished", ">", "Tulkas cast Morgoth down and bound him with the chain Angainor (The Silmarillion, 'Of the Coming of the Elves')"],
   ["glorfindel", "witch-king-of-angmar", ">", "At Fornost the Witch-king turned to flight and passed into the shadows before Glorfindel on his white horse; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\" (LOTR App. A, iv)"],
-  ["beleg", "mablung", "~", "The two great captains of Doriath"],
+  ["beleg", "mablung-of-ithilien", "~", "The two great captains of Doriath"],
   ["beren", "barahir", ">", "Beren son of Barahir outlived his father, who was slain at the Serech while Beren escaped to Lúthien"],
   ["beren", "curufin", ">", "Beren wrestled Curufin down and took his knife"],
   ["tuor", "maeglin", ">", "Tuor threw the traitor from the walls"],
