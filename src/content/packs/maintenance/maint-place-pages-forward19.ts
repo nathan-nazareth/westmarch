@@ -95,8 +95,8 @@ export const pack: Pack = {
 
   // ─── Place aliases ───
   placeAliases: {
-    "stonewain-valley": ["Stonewain Valley", "the Stonewain", "wain-road of the Drúadan Forest"],
-    "great-smials": ["Great Smials", "the Great Smials", "Took ancestral home"],
+    "stonewain-valley": ["the Stonewain", "wain-road of the Drúadan Forest"],
+    "great-smials": ["the Great Smials", "Took ancestral home"],
   },
 
   // ─── Empty collections for fields this pack does not touch ───
