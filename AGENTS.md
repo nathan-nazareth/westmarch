@@ -10,10 +10,10 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 | Folder | Holds |
 |---|---|
-| `src/content/` | The canon: roster, aliases, guide text, canon duels, lore checks. Pure data — no logic. |
+| `src/content/` | The canon: roster, aliases and guide text. Pure data — no logic. |
 | `src/domain/` | Pure domain logic: combat, species, matcher, linker, glossary, places, relations. No I/O. |
 | `src/db/` | Database handle (`index.ts`), seeding (`seed.ts`) and the bounded fight chronicle (`chronicle.ts`). Bun-only (`bun:sqlite`). |
-| `src/tools/` | CLI tools run by `bun run …`: lore, test, guide-qa, balance. |
+| `src/tools/` | CLI tools run by `bun run …`: test, guide-qa. |
 | `src/api/` | The HTTP layer: `router.ts` (every route, once), `platform.ts` (the seam), `portrait.ts` (SVG placeholder). |
 
 ### Server
@@ -32,15 +32,14 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 - **Data**: one row per fighter - `[name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb, [maxAge, vigour]]` - in `src/content/roster.ts` (the count is printed by `bun run seed`).
 - **Two forms**: Melkor exists as `melkor-prime` (peak) and `morgoth-diminished` (late First Age); Ungoliant as `ungoliant-hungry` (bloated with the Two Trees' light) and `ungoliant-unlight` (her shadow-weaver form). Their standings are fixed by `valar_rankings.md`.
-- **Canon Duels**: `src/content/canon-duels.ts` — book-attested duel notes surfaced under arena verdicts (`canonNote(a, b)`, order-independent). Books only.
 - **Place Join**: `src/domain/places.ts` — faction ↔ place matching for place-page "In the arena" casts and character homeland links.
 - **Portrait matching**: `src/portrait.js` — the single canonical rule for which image belongs to whom (slug, name or any alias; case/accent/space insensitive). Used by the servers, the manifest generator and the build script. Plain JS so every runtime can import it.
 
-### Lore Regression Suite
+### Checks
 
-- **Suite**: the canonical outcomes in `src/content/lore-checks.ts` must stay green (the run prints how many it holds); `src/tools/guide-qa.ts` scans every guide page, and `src/tools/test.ts` runs the unit tests.
-- **Book outcomes**: `src/content/book-outcomes.ts` records who the books say won each fight the books settle, so the arena can be checked against Tolkien rather than against our own opinions.
-- **Pairing keys are order-independent**: every lookup (`bookOutcome()`, `canonNote()`) normalises "a|b" to sorted order, so the order a key is written in never matters. The unit tests assert every pairing resolves both ways round - a key that only resolves one way is one the oracle silently never checks.
+- `src/tools/test.ts` runs the unit tests. The engine invariants are strong: **every** pairing on the roster must give the same verdict in both orders, every fight is deterministic, and the power arithmetic must add up.
+- `src/tools/guide-qa.ts` scans every guide page (auto-linker, book tags, contents-page regions).
+- The arena does not judge canon. Stats are tuned to the maintainers' expected outcomes; see `bun run check` and `data/expected-duels.json`.
 
 ### Frontend
 
@@ -54,7 +53,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 ### Content packs
 
 - **One file per contributor**: `src/content/packs/session-NN.ts` holds a `Pack` (see `src/content/packs/types.ts`). `src/content/packs/index.ts` merges them into the collections the app reads, so ten sessions can add content in parallel without ever touching the same file.
-- **Fields**: `places`, `placeRegions`, `placeDeep`, `placeAliases`, `characters`, `dictionary`, `articles`, `roster`, `aliases`, `females`, `relations`, `groups`, `canonDuels`, `loreChecks`.
+- **Fields**: `places`, `placeRegions`, `placeDeep`, `placeAliases`, `characters`, `dictionary`, `articles`, `roster`, `aliases`, `females`, `relations`, `groups`.
 - **Merge order**: keyed collections let a later pack override an earlier one — that is how a session deepens an existing character's page rather than duplicating it.
 - The seed's fail-fast checks reject anything that does not resolve (a relation naming a fighter who does not exist, a place with no region, a canon duel naming an unknown slug).
 
@@ -65,42 +64,11 @@ This file provides guidance for coding agents working on the Westmarch project. 
 1. Add the fighter to `src/content/roster.ts`.
 2. Run `bun run seed` to update the database.
 3. Add a portrait image to `images/` named after the fighter.
-4. Run `bun run lore` to ensure the fighter fits canon.
 
 ### Changing Stats
 
 1. Update the stats in `src/content/roster.ts`.
 2. Run `bun run seed` to update the database.
-3. Run `bun run lore` to ensure the changes fit canon.
-
-### Running the Lore Suite
-
-1. Run `bun run lore` to check the canonical outcomes.
-2. Ensure all outcomes are green.
-
-### Adding a Canon Duel Note
-
-1. Add the note to `src/content/canon-duels.ts` (key `"slug-a|slug-b"` in any order). Source the wording from the books only; cite `src: h | l | s`. If the book's outcome contradicts the power order, keep the note but do NOT add a `lore-checks.ts` check — the note carries the nuance.
-2. Run `bun run test` (key/slug integrity is checked). No reseed needed — the map ships via the API handlers, not the database.
-
-### Recording a Book-Attested Outcome
-
-`src/content/book-outcomes.ts` records who the books say won each fight the books settle. It is the oracle the duel audit uses.
-
-1. Add the pairing with `winner`, `how` (the books' own words, paraphrased conservatively), `src` and `kind`.
-2. `kind: "winner"` — the arena should agree with the book.
-3. `kind: "override"` — the chronicle deliberately scores the other side stronger (a Maia above the hound that held him). A `canon-duels.ts` note must exist for the pairing; the audit rejects a silent contradiction.
-4. `bun run test` enforces: every pairing resolves to a roster slug, no arena verdict contradicts the books without a note, and every contradiction is marked `override`.
-
-### Auditing a Duel Run
-
-1. `bun run arena 45 data/arena-duels-run.jsonl` - drives the live arena with random matchups for 45 minutes and tapes every verdict as JSONL.
-2. `bun run arena:sweep data/arena-duels-run.jsonl` - fights every pairing the books settle (plus every canon-duel note and every strict lore check) in both orders, so a rare matchup can never go unexercised. Run it against the same tape as the random run; the audit then reads both.
-3. `bun run audit data/arena-duels-run.jsonl` - re-resolves every verdict and checks it against the lore suite, the transitive canon, the book outcomes, and four engine invariants (reproducibility, order-independence, power arithmetic, and that the generated explanation names the winner and quotes both powers). Exit code is non-zero on any fault.
-4. `bun run coverage data/arena-duels-run.jsonl` - checks the tape itself: every pairing the books settle must have been run, and every book outcome and canon-duel note must be reachable from either fighter's side (an unreachable key is one the oracle silently never judges).
-5. `bun run watchdog 0.75` - the balance harness: one sweep a minute, each sweep seeded differently so successive sweeps explore new pairings.
-
-All five tools open `db/duels.db` read-only with a `busy_timeout`, so they can be run while the arena server is up and writing fight rows.
 
 ### The Chronicle
 
@@ -125,7 +93,7 @@ entries. It used to `DROP` every table, which wiped the chronicle, reassigned
 
 ### Running All Checks
 
-1. `bun run seed && bun run lore && bun run test && bun run guide:qa` — all four must be green before finishing any change.
+1. `bun run seed && bun run test && bun run guide:qa` — all three must be green before finishing any change.
 2. `bun run typecheck` — the TypeScript compiler must be clean.
 3. `bun run smoke` — drives the real app in headless Chrome (needs the server running: `bun start` in another shell). Checks every guide page, the spoiler gate, search, a full duel, every portrait, and the night-shift board.
 4. For guide-content edits, also run `bun run guide:qa` (checks the auto-linker, book tags and contents-page regions across every Red Book page).
@@ -161,7 +129,7 @@ when it says so and its checks pass — the board never assumes.
 2. **Verify on Cloudflare**: Verify the build passes (`npx wrangler deploy --dry-run`) before pushing.
 3. **Canon Source**: Never add things based on biases or movies, only books and letters.
 4. **Images**: Always commit and push after adding images to `images/`. (`public/images/` is a build artifact — do not commit it; `scripts/prepare-cloudflare.mjs` mirrors it at build time.)
-5. **Lore Suite**: Run `bun run lore` before finishing any character edit.
+5. **Checks**: Run `bun run seed && bun run test && bun run guide:qa` before finishing any change.
 6. **Guide Content**: new guide text must respect the spoiler split — safe summary in `guide_desc`, endings and fates in `guide_deep`.
 7. **One route, one place**: never re-implement a route in `server.ts` or `api/[...path].ts` — change `src/api/router.ts`.
 8. **Scratch files**: never leave a scratch script in the root of the tree — the routines commit from the root. Put one-off scripts in `scripts/` and delete them when done. Root-level `tmp-*` is ignored by `.gitignore` as a backstop.

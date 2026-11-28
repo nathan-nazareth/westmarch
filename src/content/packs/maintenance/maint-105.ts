@@ -60,5 +60,5 @@ export const pack: Pack = {
     "eryn-vorn": ["Eryn Vorn", "The Woods of the Coast"],
   },
 
-  // No dictionary, articles, roster, aliases, females, relations, groups, canonDuels, or loreChecks changes.
+  // No dictionary, articles, roster, aliases, females, relations, groups, changes.
 };

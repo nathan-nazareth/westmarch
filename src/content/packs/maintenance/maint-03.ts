@@ -6,8 +6,6 @@
 // docs/maintenance/prompt-03-arena-canon.md).
 //
 // Shapes (see ../types.ts):
-//   canonDuels: "slug-a|slug-b" → { note, src, chronicle? }  (order-free)
-//   loreChecks: [winner, loser, ">" | "~", note]
 //   relations:  [viewer, other, relation, note?]
 //   groups:     { name, members }
 //   roster:     a new fighter row (stats must be honest)
@@ -22,8 +20,6 @@ export const pack: Pack = {
   title: "Arena canon, roster & relations",
   scope:
     "The arena's facts: honest stats, book-attested duel notes, missing lore checks, relations and companion bands that the books record but the site has forgotten.",
-  canonDuels: {},
-  loreChecks: [],
   relations: [],
   groups: [],
   roster: [],

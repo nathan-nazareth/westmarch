@@ -21,14 +21,6 @@ export type GuideRow = [string, string, string];
 /** A long-form article. */
 export interface ArticleRow { slug: string; title: string; kicker?: string; body: string }
 
-/** A book-attested duel note; src is the book it comes from.
- *  `chronicle` names the fighter the chronicle scores the stronger, when the
- *  note says so; the unit tests hold it to the arena's own order. */
-export interface CanonDuelRow { note: string; src: "h" | "l" | "s"; chronicle?: string }
-
-/** A canonical outcome the lore suite must keep green. */
-export type LoreCheckRow = [string, string, ">" | "~", string];
-
 /** [viewer, other, relation, note?] — "other is viewer's {relation}". */
 export type RelationRow = [string, string, string, string?];
 
@@ -67,8 +59,4 @@ export interface Pack {
   females?: string[];
   relations?: RelationRow[];
   groups?: GroupRow[];
-  /** key "slug-a|slug-b", both fighters already in the roster. */
-  canonDuels?: Record<string, CanonDuelRow>;
-  /** Both fighters must already be in the roster. */
-  loreChecks?: LoreCheckRow[];
 }

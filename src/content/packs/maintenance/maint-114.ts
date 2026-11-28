@@ -34,5 +34,5 @@ export const pack: Pack = {
   },
 
   // No places, dictionary, articles, roster, aliases, females, relations, groups,
-  // canonDuels, or loreChecks changes in this batch.
+  // changes in this batch.
 };

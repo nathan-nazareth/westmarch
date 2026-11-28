@@ -67,6 +67,4 @@ export const pack: Pack = {
   females: [],
   relations: [],
   groups: [],
-  canonDuels: {},
-  loreChecks: [],
 };

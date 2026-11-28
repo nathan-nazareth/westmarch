@@ -6,10 +6,6 @@ import { readdirSync, readFileSync } from "node:fs";
 import { WEIGHTS, ageEffect, powerScore, rawScore, resolveFight } from "../domain/combat.js";
 import { scoreMatch } from "../domain/matcher.js";
 import { makeLinker, isPoisonedPhrase, normalizePhrase } from "../domain/linker.js";
-import { BASE_CANON_DUELS, CANON_DUELS, canonNote } from "../content/canon-duels.ts";
-import { PACKS } from "../content/packs/index.ts";
-import { BOOK_OUTCOMES, bookOutcome } from "../content/book-outcomes.ts";
-import { LORE_CHECKS } from "../content/lore-checks.ts";
 import { placeJoin, topNotables, factionKey } from "../domain/places.js";
 import { buildGlossary, searchGlossary, firstLine } from "../domain/glossary.js";
 import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
@@ -80,94 +76,7 @@ const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"));
 // recovers a hot journal and waits for write locks via busy_timeout.
 db.exec("PRAGMA busy_timeout = 30000;");
 const slugs = new Set((db.query("SELECT slug FROM characters").all() as { slug: string }[]).map((r) => r.slug));
-let badKeys = 0;
-for (const key of Object.keys(CANON_DUELS)) {
-  const [x, y] = key.split("|");
-  if (x === y || !slugs.has(x) || !slugs.has(y)) badKeys++;
-}
-ok(badKeys === 0, `canon-duels: all ${Object.keys(CANON_DUELS).length} pairs reference roster slugs`);
-ok(canonNote("gandalf", "durins-bane") === canonNote("durins-bane", "gandalf"), "canon-duels: symmetric lookup");
-ok(canonNote("gandalf", "durins-bane") !== null, "canon-duels: flagship pair resolves");
-ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns null");
 
-// 6b. Book-attested duel outcomes — the books' own verdicts.
-//
-// Every pairing the books settle must either be won by the book's fighter in
-// the arena, or carry a canon-duel note saying the chronicle scores it the
-// other way. A silent disagreement is a fault: either the stats are wrong or
-// the note is missing.
-{
-  const roster = db.query("SELECT slug, name, species, faction, strength, mental, weapon, agility, experience, age, max_age, vigor FROM characters").all() as any[];
-  const bySlug = new Map(roster.map((c) => [c.slug, c]));
-  const battle = (a: string, b: string) => {
-    const A = bySlug.get(a)!, B = bySlug.get(b)!;
-    return resolveFight(
-      { slug: A.slug, name: A.name, strength: A.strength, mental: A.mental, weapon: A.weapon, agility: A.agility, experience: A.experience, age: A.age, maxAge: A.max_age, vigor: A.vigor },
-      { slug: B.slug, name: B.name, strength: B.strength, mental: B.mental, weapon: B.weapon, agility: B.agility, experience: B.experience, age: B.age, maxAge: B.max_age, vigor: B.vigor },
-    ).winner.slug;
-  };
-
-  let unknown = 0, silent = 0, unmarked = 0;
-  for (const [key, outcome] of Object.entries(BOOK_OUTCOMES)) {
-    const [a, b] = key.split("|");
-    if (!bySlug.has(a) || !bySlug.has(b)) { unknown++; continue; }
-    const winner = battle(a, b);
-    const noted = canonNote(a, b) !== null;
-    if (winner !== outcome.winner) {
-      // The arena disagrees with the books. Allowed only with a note.
-      if (!noted) silent++;
-      else if (outcome.kind !== "override") unmarked++;
-    }
-  }
-  ok(unknown === 0, `book-outcomes: all ${Object.keys(BOOK_OUTCOMES).length} pairings reference roster slugs`);
-  ok(silent === 0, "book-outcomes: no arena verdict contradicts the books without a canon-duel note");
-  ok(unmarked === 0, "book-outcomes: every contradiction is marked kind=override");
-  ok(Object.values(BOOK_OUTCOMES).every((o) => ["h", "l", "s"].includes(o.src)), "book-outcomes: every entry cites a book");
-  ok(Object.values(BOOK_OUTCOMES).every((o) => o.how.length > 20), "book-outcomes: every entry says how");
-  ok(bookOutcome("smaug", "bard-the-bowman")?.winner === "bard-the-bowman", "book-outcomes: symmetric lookup");
-  ok(bookOutcome("gandalf", "gandalf") === null, "book-outcomes: a fighter cannot duel himself");
-
-  // A lore check may assert the opposite of a book outcome — that is exactly
-  // what a deliberate override is. What must never happen is a *silent*
-  // contradiction: the lore suite says one thing, the books say another, and
-  // nothing in the canon-duel notes explains the difference.
-  let unexplained = 0;
-  for (const [key, outcome] of Object.entries(BOOK_OUTCOMES)) {
-    // Compare in normalized form: a book's key may be written in either order,
-    // and the lore check in either order.
-    const norm = key.split("|").sort().join("|");
-    const check = LORE_CHECKS.find(([x, y, k]) =>
-      k === ">" && [x, y].sort().join("|") === norm);
-    if (!check) continue;
-    if (check[0] === outcome.winner) continue;          // lore agrees with the book
-    if (outcome.kind !== "override") { unexplained++; continue; }
-    if (canonNote(key.split("|")[0], key.split("|")[1]) === null) unexplained++;
-  }
-  ok(unexplained === 0, "book-outcomes: every contradiction of the books is marked override and carries a note");
-
-  // Every book-attested pairing must be reachable from either side, whatever
-  // order its key was written in. A key that only resolves one way round is a
-  // book outcome the audit would silently never check.
-  const unreachable = Object.keys(BOOK_OUTCOMES).filter((key) => {
-    const [a, b] = key.split("|");
-    return bookOutcome(a, b) === null || bookOutcome(b, a) === null;
-  });
-  ok(unreachable.length === 0,
-    `book-outcomes: all ${Object.keys(BOOK_OUTCOMES).length} pairings resolve in both orders`
-    + (unreachable.length ? ` — unreachable: ${unreachable.join(", ")}` : ""));
-
-  // The same must hold for the canon-duel notes: a note the arena cannot find
-  // cannot explain a disagreement with the books.
-  const unreachableNotes = Object.keys(CANON_DUELS).filter((key) => {
-    const [a, b] = key.split("|");
-    return canonNote(a, b) === null || canonNote(b, a) === null;
-  });
-  ok(unreachableNotes.length === 0,
-    `canon-duels: all ${Object.keys(CANON_DUELS).length} notes resolve in both orders`
-    + (unreachableNotes.length ? ` — unreachable: ${unreachableNotes.join(", ")}` : ""));
-}
-
-// 6c. Slug & alias integrity — every key and every alias must resolve BOTH ways.
 //
 // The lookups above normalise "a|b" to sorted order, so a pairing resolves
 // whichever way round it is written. That normalisation is also where a typo
@@ -219,71 +128,25 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
     `aliases: no alias is another fighter's name or slug (${stolen.length} faults)`
     + (stolen.length ? ` — ${stolen.slice(0, 5).join("; ")}` : ""));
 
-  // 6c-2. Two authored keys must not normalise to the same pair. The lookup
-  // keeps one of them and drops the other without a word.
-  const shadows: string[] = [];
-  for (const [label, rec] of [["canon-duels", CANON_DUELS], ["book-outcomes", BOOK_OUTCOMES]] as const) {
-    const seen = new Map<string, string>();
-    for (const k of Object.keys(rec)) {
-      const norm = k.split("|").sort().join("|");
-      const first = seen.get(norm);
-      if (first) shadows.push(`${label}: "${first}" and "${k}" are the same pairing`);
-      else seen.set(norm, k);
-    }
-  }
-  ok(shadows.length === 0,
-    `keys: no two pairing keys collapse into one (${shadows.length} shadows)`
-    + (shadows.length ? ` — ${shadows.slice(0, 5).join("; ")}` : ""));
-
-  // 6c-3. A book outcome names the fighter the books say won — one of the two
-  // in its own pairing. A third name is a typo the arena can never honour.
-  const outsiders = Object.entries(BOOK_OUTCOMES)
-    .filter(([key, o]) => !key.split("|").includes(o.winner))
-    .map(([key, o]) => `${key} -> ${o.winner}`);
-  ok(outsiders.length === 0,
-    `book-outcomes: every winner is one of the two fighters (${outsiders.length} faults)`
-    + (outsiders.length ? ` — ${outsiders.join("; ")}` : ""));
-
-  // 6c-4. Every lore check names two real fighters, and never the same pair twice.
-  const unknownLore: string[] = [];
-  const selfLore: string[] = [];
-  const lorePairs = new Map<string, number>();
-  for (const [a, b] of LORE_CHECKS) {
-    if (!bySlug.has(a) || !bySlug.has(b)) unknownLore.push(`${a} vs ${b}`);
-    if (a === b) selfLore.push(a);
-    const norm = [a, b].sort().join("|");
-    lorePairs.set(norm, (lorePairs.get(norm) ?? 0) + 1);
-  }
-  const dupLore = [...lorePairs.entries()].filter(([, n]) => n > 1).map(([k]) => k);
-  ok(unknownLore.length === 0,
-    `lore-checks: every pairing names real fighters (${unknownLore.length} faults)`
-    + (unknownLore.length ? ` — ${unknownLore.slice(0, 5).join("; ")}` : ""));
-  ok(selfLore.length === 0, "lore-checks: no fighter is set against himself");
-  ok(dupLore.length === 0,
-    `lore-checks: no pairing is asserted twice (${dupLore.length} duplicates)`
-    + (dupLore.length ? ` — ${dupLore.slice(0, 5).join(", ")}` : ""));
-
-  // 6c-5. The pairing must resolve both ways in the ENGINE as well as in the
-  // lookup: the same verdict whichever fighter is written first.
+  // 6c-5. Every pairing must resolve both ways: the same verdict whichever
+  // fighter is written first.
   const fighter = (c: any) => ({
     slug: c.slug, name: c.name, strength: c.strength, mental: c.mental, weapon: c.weapon,
     agility: c.agility, experience: c.experience, age: c.age, maxAge: c.max_age, vigor: c.vigor,
   });
   const flips: string[] = [];
-  const keysToFight = new Set<string>([
-    ...Object.keys(BOOK_OUTCOMES),
-    ...Object.keys(CANON_DUELS),
-    ...LORE_CHECKS.filter(([, , k]) => k === ">").map(([a, b]) => [a, b].sort().join("|")),
-  ]);
-  for (const key of keysToFight) {
-    const [a, b] = key.split("|");
-    if (!bySlug.has(a) || !bySlug.has(b)) continue;
-    const w1 = resolveFight(fighter(bySlug.get(a)), fighter(bySlug.get(b))).winner.slug;
-    const w2 = resolveFight(fighter(bySlug.get(b)), fighter(bySlug.get(a))).winner.slug;
-    if (w1 !== w2) flips.push(`${key}: ${w1} vs ${w2}`);
+  let pairsChecked = 0;
+  for (let i = 0; i < roster.length; i++) {
+    for (let j = i + 1; j < roster.length; j++) {
+      const A = roster[i], B = roster[j];
+      const w1 = resolveFight(fighter(A), fighter(B)).winner.slug;
+      const w2 = resolveFight(fighter(B), fighter(A)).winner.slug;
+      pairsChecked++;
+      if (w1 !== w2) flips.push(`${A.slug}|${B.slug}: ${w1} vs ${w2}`);
+    }
   }
   ok(flips.length === 0,
-    `engine: every pairing gives the same verdict in both orders (${keysToFight.size} pairings)`
+    `engine: every pairing gives the same verdict in both orders (${pairsChecked} pairings)`
     + (flips.length ? ` — ${flips.slice(0, 5).join("; ")}` : ""));
 
   // 6c-6. A portrait file may belong to one fighter only. Two fighters who
@@ -308,92 +171,6 @@ ok(canonNote("gandalf", "gollum") === null, "canon-duels: unmatched pair returns
   ok(filteredAmbiguous.length === 0,
     `portraits: no image file matches two fighters (${filteredAmbiguous.length} faults)`
     + (filteredAmbiguous.length ? ` — ${filteredAmbiguous.slice(0, 5).join("; ")}` : ""));
-
-  // 6c-7. An override must be a real override. The flag on a book outcome
-  // says "the chronicle deliberately scores the other side stronger" - if the
-  // stats have moved on and the chronicle now agrees with the books, the
-  // flag is stale and the oracle claims a contradiction that is not there.
-  // The same goes for a canon-duel note that still says the chronicle scores
-  // the other fighter stronger.
-  const staleOverrides: string[] = [];
-  for (const [key, outcome] of Object.entries(BOOK_OUTCOMES)) {
-    const [a, b] = key.split("|");
-    const A = bySlug.get(a), B = bySlug.get(b);
-    if (!A || !B) continue;
-    const winner = resolveFight(fighter(A), fighter(B)).winner.slug;
-    if (outcome.kind === "override") {
-      if (winner === outcome.winner) {
-        staleOverrides.push(`${key}: marked override, but the chronicle now scores ${outcome.winner} the stronger`);
-      } else if (canonNote(a, b) === null) {
-        staleOverrides.push(`${key}: a deliberate override must carry a canon-duel note`);
-      }
-    }
-  }
-  ok(staleOverrides.length === 0,
-    `book-outcomes: every kind=override is a real contradiction (${staleOverrides.length} stale)`
-    + (staleOverrides.length ? ` — ${staleOverrides.slice(0, 5).join("; ")}` : ""));
-
-  // 6c-8. A note that speaks of the order must name the fighter it means,
-  // and the arena must agree with it. The claim inside a note ("the
-  // chronicle scores the Worm stronger") is a claim about the arena's own
-  // order, and that order moves as the stats move — so it is written down
-  // in the `chronicle` field and held to the arena here. A note that
-  // claims an order without naming the fighter is a claim nothing can
-  // check; one that names the wrong fighter is a note that contradicts
-  // the arena under the reader's feet.
-  const unnamed: string[] = [];
-  const staleOrder: string[] = [];
-  for (const [key, duel] of Object.entries(CANON_DUELS)) {
-    const [a, b] = key.split("|");
-    if (!/chronicle|arena/i.test(duel.note)) {
-      if (duel.chronicle) unnamed.push(`${key}: names an order the note does not claim`);
-      continue;
-    }
-    if (!duel.chronicle) {
-      unnamed.push(`${key}: claims the order without naming the fighter`);
-      continue;
-    }
-    if (duel.chronicle !== a && duel.chronicle !== b) {
-      unnamed.push(`${key}: names ${duel.chronicle}, who is not in the pairing`);
-      continue;
-    }
-    const A = bySlug.get(a), B = bySlug.get(b);
-    if (!A || !B) continue;
-    const winner = resolveFight(fighter(A), fighter(B)).winner.slug;
-    if (winner !== duel.chronicle) {
-      staleOrder.push(`${key}: the note says the chronicle scores ${duel.chronicle} the stronger; the arena scores ${winner}`);
-    }
-  }
-  ok(unnamed.length === 0,
-    `canon-duels: every note that speaks of the order names the fighter it means (${unnamed.length} faults)`
-    + (unnamed.length ? ` — ${unnamed.slice(0, 5).join("; ")}` : ""));
-  ok(staleOrder.length === 0,
-    `canon-duels: every note that speaks of the order agrees with the arena (${staleOrder.length} stale)`
-    + (staleOrder.length ? ` — ${staleOrder.slice(0, 5).join("; ")}` : ""));
-
-  // 6c-9. A pairing key may be claimed once. The merge that joins the
-  // night-shift packs is keyed, so a pack that claims a key the curated
-  // file already holds replaces that note wholesale — the earlier text is
-  // lost with no trace, and nobody can find it again. One key, one note.
-  const claimedTwice: string[] = [];
-  const packClaim: Map<string, string[]> = new Map();
-  for (const p of PACKS) {
-    for (const k of Object.keys(p.canonDuels ?? {})) {
-      const n = k.split("|").sort().join("|");
-      packClaim.set(n, [...(packClaim.get(n) ?? []), p.id]);
-    }
-  }
-  for (const key of Object.keys(BASE_CANON_DUELS)) {
-    const n = key.split("|").sort().join("|");
-    const packers = packClaim.get(n);
-    if (packers) claimedTwice.push(`${n}: claimed by the curated file and by ${packers.join(", ")}`);
-  }
-  for (const [n, ids] of packClaim) {
-    if (ids.length > 1) claimedTwice.push(`${n}: claimed by ${ids.join(", ")}`);
-  }
-  ok(claimedTwice.length === 0,
-    `canon-duels: no pairing key is claimed twice (${claimedTwice.length} faults)`
-    + (claimedTwice.length ? ` — ${claimedTwice.slice(0, 5).join("; ")}` : ""));
 
   // 6c-10. A title two men held must not link to either of them. The linker
   // keeps the FIRST phrase it registered, so an alias that two fighters

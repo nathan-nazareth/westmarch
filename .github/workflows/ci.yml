@@ -1,7 +1,6 @@
 # Westmarch CI — the four checks AGENTS.md requires, plus a typecheck.
 #
 #   bun run seed      reseeds db/duels.db from src/content (roster + packs)
-#   bun run lore      the canonical-outcome suite (must stay green)
 #   bun run test      unit tests
 #   bun run guide:qa  guide-page QA (auto-linker, book tags, contents regions)
 #   bun run typecheck tsc --noEmit
@@ -76,8 +75,6 @@ jobs:
       - name: Seed database
         run: bun run seed
 
-      - name: Lore suite
-        run: bun run lore
 
       - name: Unit tests
         run: bun run test

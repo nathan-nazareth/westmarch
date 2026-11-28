@@ -164,8 +164,6 @@ export const PACK_ALIASES = keyed((p) => p.aliases);
 export const PACK_FEMALES = list((p) => p.females);
 export const PACK_RELATIONS = list((p) => p.relations);
 export const PACK_GROUPS = list((p) => p.groups);
-export const PACK_CANON_DUELS = keyed((p) => p.canonDuels);
-export const PACK_LORE_CHECKS = list((p) => p.loreChecks);
 
 /** How much each pack has actually contributed — for the night-shift board. */
 export const PACK_SIZES = PACKS.map((p) => ({
@@ -180,8 +178,6 @@ export const PACK_SIZES = PACKS.map((p) => ({
     roster: p.roster?.length ?? 0,
     relations: p.relations?.length ?? 0,
     groups: p.groups?.length ?? 0,
-    canonDuels: Object.keys(p.canonDuels ?? {}).length,
-    loreChecks: p.loreChecks?.length ?? 0,
     aliases: Object.keys(p.aliases ?? {}).length,
     females: p.females?.length ?? 0,
   },

@@ -6,7 +6,6 @@ import { GUIDE } from "../content/guide/characters.js";
 import { RELATIONS, GROUPS, PLACES, ARTICLES, PLACE_REGIONS, PLACE_LINK_ALIASES } from "../content/guide/world.js";
 import { DEEP_PLACES } from "../content/guide/places-deep.js";
 import { DICTIONARY } from "../content/guide/dictionary.js";
-import { CANON_DUELS } from "../content/canon-duels.js";
 import { SPECIES, normalize, slugify } from "../domain/species.js";
 import { powerScore } from "../domain/combat.js";
 import type { Vigor } from "../domain/species.js";
@@ -98,8 +97,6 @@ export async function seedDatabase() {
   const placeSlugSet = new Set(PLACES.map((p) => p[0]));
   const unknownDeep = Object.keys(DEEP_PLACES).filter((k) => !placeSlugSet.has(k));
   if (unknownDeep.length) throw new Error(`DEEP_PLACES has unknown slugs: ${unknownDeep.join(", ")}`);
-  const unknownCanon = [...new Set(Object.keys(CANON_DUELS).flatMap((k) => k.split("|")))].filter((s) => !slugs.has(s));
-  if (unknownCanon.length) throw new Error(`CANON_DUELS references unknown slugs: ${unknownCanon.join(", ")}`);
 
   // UPSERT the roster, keyed by slug, so every fighter KEEPS its row id.
   // The `fights` chronicle points at characters(id); if ids moved, old fight

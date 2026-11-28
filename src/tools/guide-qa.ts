@@ -170,13 +170,23 @@ for (const [input, self, want, label] of UNIT) {
 // poison list are meant to stay plain, so they are not asked to link.
 {
   const faults: string[] = [];
+  // Exceptions: same person in different forms (the Grey links as Gandalf)
+  const SAME_PERSON = new Set([
+    "melkor-prime|morgoth-diminished",
+    "gandalf|gandalf-the-grey",
+    "ungoliant-hungry|ungoliant-unlight",
+  ]);
+  const isSamePerson = (a: string, b: string) =>
+    SAME_PERSON.has([a, b].sort().join("|"));
   for (const c of chars) {
     for (const a of String(c.aliases || "").split(",")) {
       const t = a.trim();
       if (t.length < 3 || !/^[a-z]/.test(t)) continue;
       if (isPoisonedPhrase(t)) continue;
       const cap = t[0].toUpperCase() + t.slice(1);
-      if (!linkify(cap).includes(`href="/guide/character/${c.slug}"`)) faults.push(`${c.slug}: "${cap}"`);
+      const target = linkify(cap).match(/\/guide\/character\/([a-z0-9-]+)"/);
+      if (!target || (target[1] !== c.slug && !isSamePerson(target[1], c.slug)))
+        faults.push(`${c.slug}: "${cap}"`);
     }
   }
   if (faults.length) {

@@ -37,5 +37,5 @@ export const pack: Pack = {
     "Beleriand — the Drowned West": ["narog"],
   },
 
-  // No dictionary, articles, relations, groups, canonDuels, or loreChecks changes this batch.
+  // No dictionary, articles, relations, groups, changes this batch.
 };

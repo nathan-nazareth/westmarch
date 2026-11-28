@@ -47,5 +47,5 @@ export const pack: Pack = {
     "cormallen": ["Field of Cormallen"],
   },
 
-  // No dictionary, articles, roster, aliases, females, relations, groups, canonDuels, or loreChecks changes.
+  // No dictionary, articles, roster, aliases, females, relations, groups, changes.
 };
