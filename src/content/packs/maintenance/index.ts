@@ -84,9 +84,12 @@ import { pack as m140 } from "./maint-140.js";
 import { pack as m142 } from "./maint-142.js";
 import { pack as m143 } from "./maint-143.js";
 import { pack as m146 } from "./maint-146.js";
+import { pack as m147 } from "./maint-147.js";
+import { pack as m148 } from "./maint-148.js";
+import { pack as m149 } from "./maint-149.js";
 import { pack as mPlacePagesForward3 } from "./maint-place-pages-forward3.js";
 import { pack as mPlacePagesForward4 } from "./maint-place-pages-forward4.js";
 import { pack as mPlacePagesForward7 } from "./maint-place-pages-forward7.js";
 import { pack as mPlacePagesForward15 } from "./maint-place-pages-forward15.js";
 
-export const MAINT_PACKS: Pack[] = [m01, m03, m04, m07, m24, m25, m26, m30, m31, m36, m37, m39, m38, m47, m48, m49, m50, m52, m55, m56, m57, m60, m61, m62, m63, m64, m65, m67, m68, m69, m70, m73, m79, m80, m81, m83, m84, m86, m87, m89, m90, m92, m96, m99, m100, m105, m107, m108, m112, m113, m114, m116, m117, m120, m121, m127, m130, m131, m133, m136, m137, m139, m140, m142, m143, m146, mPlacePagesForward3, mPlacePagesForward4, mPlacePagesForward7, mPlacePagesForward15, ];
+export const MAINT_PACKS: Pack[] = [m01, m03, m04, m07, m24, m25, m26, m30, m31, m36, m37, m39, m38, m47, m48, m49, m50, m52, m55, m56, m57, m60, m61, m62, m63, m64, m65, m67, m68, m69, m70, m73, m79, m80, m81, m83, m84, m86, m87, m89, m90, m92, m96, m99, m100, m105, m107, m108, m112, m113, m114, m116, m117, m120, m121, m127, m130, m131, m133, m136, m137, m139, m140, m142, m143, m146, m147, m148, m149, mPlacePagesForward3, mPlacePagesForward4, mPlacePagesForward7, mPlacePagesForward15, ];
