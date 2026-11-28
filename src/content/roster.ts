@@ -86,7 +86,7 @@ const ELF_FIRST: Row[] = [
   ["Glorfindel", "Lord of the Golden Flower", "Elf", "Rivendell", 80, 83, 83, 81, 74, 6000, "Slew a Balrog in Gondolin's fall; sent back from death.", [4500, "I"]],
   ["Ecthelion", "of the Fountain", "Elf", "Gondolin", 84, 85, 92, 86, 82, 3200, "Fought Gothmog in the fountain; both went down."],
   ["Beleg", "Strongbow", "Elf", "Doriath", 76, 82, 92, 90, 84, 3500, "Greatest archer of his age; slain by his dearest friend."],
-  ["Mablung", "of the Heavy Hand,mablung-of-doriath", "Elf", "Doriath", 82, 80, 88, 82, 86, 3400, "Chief huntsman of Thingol; hunted the wolf Carcharoth."],
+  ["Mablung", "of the Heavy Hand", "Elf", "Doriath", 82, 80, 88, 82, 86, 3400, "Chief huntsman of Thingol; hunted the wolf Carcharoth."],
   ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 82, 94, 85, 78, 84, 4400, "King of Doriath; saw the Light of the Trees before the Sun; slain by the Dwarves of Nogrod in Menegroth's treasury.", [4500, "I"]],
   ["Lúthien", "Tinúviel,Nightingale of Doriath", "Half-Maia", "Doriath", 91, 100, 95, 100, 100, 4000, "Her song put Morgoth's whole court to sleep in his own hall."],
   ["Eöl", "the Dark Elf", "Elf", "Nan Elmoth", 78, 80, 86, 76, 80, 3200, "Forged the black sword Anglachel in a starlit forge."],
@@ -145,7 +145,7 @@ const MEN_FIRST: Row[] = [
   ["Uldor the Accursed", "Uldor", "Man", "the Easterlings", 74, 50, 72, 70, 58, 34, "Whose betrayal doomed the Nirnaeth Arnoediad; Ulmo cursed his name."],
   ["Nienor", "Níniel", "Man", "Dor-lómin", 60, 55, 40, 45, 30, 21, "Daughter of Húrin; the dragon's spell and the black sword's doom."],
   ["Andróg", "", "Man", "the Gaurwaith", 68, 55, 72, 70, 55, 36, "Hunter of the outlaw band; Mîm cursed his bow for the slaying of Khîm, and an orc-arrow found him on Amon Rûdh."],
-  ["Finduilas", "Fael-ivrin,finduilas-nargothrond", "Elf", "Nargothrond", 55, 78, 48, 66, 38, 180, "Daughter of Orodreth; loved Túrin, and died speared to a tree at the Fall of Nargothrond â€” the Mound of the Elf-maid."],
+  ["Finduilas", "Fael-ivrin", "Elf", "Nargothrond", 55, 78, 48, 66, 38, 180, "Daughter of Orodreth; loved Túrin, and died speared to a tree at the Fall of Nargothrond â€” the Mound of the Elf-maid."],
   ["Saeros", "Orgof", "Elf", "Doriath", 65, 58, 66, 63, 47, 2500, "Proud counselor of Thingol who mocked Morwen; fled bare before Túrin's sword-point and fell to his death in the ravine."],
 ];
 
