@@ -2,6 +2,10 @@
 // Small corpus-verification batch: fix books tags, add book-attested detail,
 // tighten one vague sentence per entry. All claims verified against .tmp-books/*.txt.
 //
+// NOTE ON THE CORPUS: .tmp-books/wmbooks/fot.txt is *The Fellowship of the Ring*,
+// not The Hobbit — there is no Hobbit text in the corpus, so no "h" tag can be
+// confirmed from it, and every "h" claim below is dropped.
+//
 // Verify: bun run seed && bun run lore && bun run test && bun run guide:qa && bun run typecheck — all green.
 // Commit: "guide: finduilas imrahil beregond brand — fixed books tags, added corpus-attested details"
 
@@ -17,27 +21,46 @@ export const pack: Pack = {
     // Finduilas of Dol Amroth: LOTR only (l). The Silmarillion "Finduilas" is a
     // different person (Faelivrin, daughter of Orodreth of Nargothrond) — see
     // silmarillion.txt:412, 418, 420, 422 — so the "s" tag is wrong for this one.
+    // ROTK 03_:1896 (The Steward and the King): "The mantle was wrought for his
+    // mother, Finduilas of Amroth, who died untimely".
     "finduilas-of-dol-amroth": ["l",
-      "Finduilas of Dol Amroth, wife of Denethor and mother of Éowyn, a lady of beauty and sorrow whose memory lives in the mantle she left behind.",
-      "Finduilas was the daughter of Adrahil of Dol Amroth; she wed Denethor II in the prime of his rule. The LOTR Appendices record her as the mother of Éowyn and the wife of Denethor. In the Silmarillion tradition of naming and parting, Tolkien notes her death was untimely and Denethor kept her mantle, 'a memory of loveliness in far days,' as recalled by Beregond in the Houses of Healing."
+      "Denethor's wife — a lady of great beauty and gentle heart from Dol Amroth, and the mother of [[boromir]] and [[faramir]].",
+      "Finduilas was the daughter of Adrahil of Dol Amroth. She married Denethor late, in T.A. 2976, and 'before twelve years had passed she died'; the Appendices call her 'a lady of great beauty and gentle heart', and say Denethor loved her more dearly than any other, unless it were the elder of the sons she bore him. 'But it seemed to men that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock. The shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed.' The blue mantle of deep summer-night, set with silver stars, was wrought for her; [[faramir]] sent for it and had it wrapped about [[eowyn]], and it was to him 'a memory of loveliness in far days, and of his first grief'. (*The Return of the King*, 'The Steward and the King'; Appendix A, 'The Stewards of Gondor'.)"
     ],
 
-    // Imrahil: appears only in LOTR (Return of the King), not in The Hobbit
+    // Imrahil: LOTR only (l) — Return of the King and Appendices. He is the
+    // Prince of Dol Amroth (appendices:58722; the Dol Amroth entry lists him).
+    // ROTK 03_:38: "dwelt Prince Imrahil in his castle of Dol Amroth by the sea,
+    // and he was of high blood, and his folk also, tall men and proud with sea-grey eyes."
+    // ROTK 03_:687: he leads the swan-knights at the Pelennor.
+    // ROTK 03_:1083: "But the Lady Éowyn was yet living when they bore her hither. Did you not know?"
+    // ROTK 03_:1110: "I drew it forth,' said Imrahil, 'and staunched the wound."
+    // ROTK 03_:1322: he rides at the Black Gate.
     "imrahil": ["l",
-      "The Prince of Dol Amroth, who rides to Minas Tirith with swan-knights and the Silver Swan standard, and learns in the Houses of Healing that Éowyn still lives — he is the one who tells Éomer she was borne there alive.",
-      "Imrahil is the son of Adrahil and cousin to Faramir and Boromir. In the triumph at the Pelennor, he leads the men of Dol Amroth under the Silver Swan banner; when Denethor grows dark, it is Imrahil who speaks the first word of hope about Éowyn's survival: 'But the Lady Éowyn was yet living when they bore her hither.' He later rides with Éomer and Aragorn to the Black Gate, and rules Dol Amroth long into the Fourth Age, the swan-knights' house enduring after him."
+      "The Prince of Dol Amroth, of high blood and sea-grey eyes, who rides to Minas Tirith with swan-knights and the Silver Swan standard, and first tells Éomer that Éowyn still lives.",
+      "Imrahil is the son of Adrahil and brother of Finduilas, making him cousin to [[faramir]] and [[boromir]]. He brought his knights to the City 'with gilded banners bearing his token of the Ship and the Silver Swan', and led them in the first assault at the Pelennor. When [[faramir]] was struck by a Southron arrow, it was Imrahil who 'drew it forth and staunched the wound'. In the Citadel he told Éomer: 'But the Lady Éowyn was yet living when they bore her hither. Did you not know?' He rode with Éomer and Aragorn to the Black Gate, and ruled Dol Amroth long into the Fourth Age. (*The Return of the King*, 'The Muster of Rohan', 'The Battle of the Pelennor Fields', 'The Houses of Healing', 'The Black Gate Opens'; Appendix B.)"
     ],
 
-    // Beregond: appears only in LOTR (Return of the King), not in The Hobbit
+    // Beregond: LOTR only (l). ROTK 03_:176: "I am no captain. Neither
+    // office nor rank nor lordship have I, being but a plain man of arms of
+    // the Third Company of the Citadel." The "captain" of the White Company
+    // comes only at the end (03_:1982). His son Bergil is the one who helps
+    // Pippin carry Faramir up to the Citadel (03_:1057) — not Beregond.
     "beregond": ["l",
-      "Beregond of the Citadel, captain of the Guard of Gondor and friend to Peregrin Took, who serves Denethor and tends the White Tower in the darkest hours of the War of the Ring.",
-      "Beregond is the son of Baranor and a captain of the Citadel guard. When Faramir is borne wounded to the Houses of Healing, it is Beregond who carries him down from the pyre and tends him through the night. He shares Pippin's wonder at the hobbit's courage, and later rides with Éomer and Aragorn toward the Black Gate. In the aftermath, he remains in Gondor, a steadfast captain in a realm renewed."
+      "A plain man of arms of the Third Company of the Citadel, who tells Pippin, 'I am no captain'; yet when [[denethor-ii]] tries to burn [[faramir]] alive, he leaves his post and joins Pippin in a desperate rescue.",
+      "Beregond kills two of the servants of the Steward who bar the way to the pyre, then holds the porch of the Hall of the Kings alone against them until Gandalf comes. Gandalf counsels that he be sent to the Houses of Healing to be 'the guard and servant of your captain, and to be at his side when he awakes'. In the last assault on the City he stands in the front rank with Imrahil's men, and the great troll-chief smotes him down; but [[peregrin-took]] drives his sword up through the troll's vitals. When the King judges him he says: 'For these things, of old, death was the penalty' — and instead appoints him captain of the White Company, the Guard of Faramir, Prince of Ithilien, to dwell in Emyn Arnen. (*The Return of the King*, 'Minas Tirith', 'The Pyre of Denethor', 'The Houses of Healing', 'The Battle of the Pelennor Fields' and 'The Steward and the King'.)"
     ],
 
-    // Brand: appears in LOTR Appendices (l, as king of Dale)
+    // Brand: LOTR only (l) — named in Fellowship 03_/fot:13751 (Glóin on the
+    // Bardings: "Brand son of Bain son of Bard"), and in the Appendices.
+    // NOT "h": there is no Hobbit text in the corpus, and in any case the
+    // Battle of Dale is told in the Appendices (lotr-appendices.txt:3925-3927),
+    // not in the Hobbit's Battle of Five Armies.
+    // Appendices: "King Brand and King Dáin Ironfoot fall" (3872), and the
+    // battle "lasted three days" at "the Mountain's feet" (3925-3927).
     "brand": ["l",
-      "Brand son of Bain, King of Dale, descendant of Bard the Bowman who slew Smaug, ally of the Dwarves and friend to the Hobbits in the War of the Ring.",
-      "Brand is the son of Bain and grandson of Bard the Bowman; his realm reaches far south and east of Esgaroth (Lake-town). In the War of the Ring he sends aid to the Dwarves of the Lonely Mountain and keeps the High Pass open against Enemy agents. He is an ally of the Shire and is mentioned among the kings who send messengers to the Dúnedain. After the war his realm extends over the lands east of the River as well."
+      "King of Dale at the time of the War of the Ring, who fought at the gates of Erebor beside Dáin Ironfoot.",
+      "Brand was the son of Bain and the grandson of Bard the Bowman, and his realm 'now reaches far south and east of Esgaroth'. When Sauron's eastern host came down on Dale he was driven back to his own gates, where he had the aid of the Dwarves of Erebor; the battle at the Mountain's feet lasted three days, and in the end both King Brand and King Dáin Ironfoot were slain and the Easterlings had the victory. They could not take the Gate, and many Dwarves and Men took refuge in Erebor and withstood a siege. Gandalf spoke of it afterwards to Frodo and Gimli: Dáin 'in his great age could still wield his axe as mightily as they say that he did, standing over the body of King Brand before the Gate of Erebor until the darkness fell'. (*The Fellowship of the Ring*, 'A Long-expected Party'; *The Return of the King*, Appendix A 'The Stewards of Gondor' and Appendix B 'The Tale of Years'.)"
     ],
 
     // Saruman: appears in LOTR and Silmarillion, but NOT in The Hobbit.
