@@ -1,38 +1,35 @@
-// ─── Maintenance pack 167: guide-entry tightenings ─────────────────────────────
-// Verified against .tmp-books/hobbit.txt, .tmp-books/lotrCombined.txt,
-// .tmp-books/lotr-appendices.txt, .tmp-books/silmarillion.txt
+// ─── Maintenance pack 167: amroth, imrahil — punctuation fix & factual corrections ────
+// Verified against .tmp-books/fot.txt, .tmp-books/lotr-appendices.txt,
+// .tmp-books/silmarillion.txt, .tmp-books/lotrCombined.txt
 //
-// GRIMBEORN (l): Remove meta-commentary "their fate thereafter the books do not tell"
-// from deep; the corpus shows the Beornings' land was aflame but is silent on their end.
-// BOFUR (h,l): Remove unsourced "yellow-hooded flute-player" and "Bombur's brother".
-// Corpus: Appendix says "Bifur, Bofur, and Bombur were descended from Dwarves of Moria
-// but were not of Durin's line." No mention of hood colour, flute, or siblinghood.
-// AMRAS (s): Tighten deep — remove "holding the rearguard... front of every charge"
-// (unsourced); keep book-attested: twins, hunters in East Beleriand, died at Mouths of Sirion.
+// amroth (l): Fix stray em-dash after comma in deep text; tighten Dol Guldur claim
+//   to book-attested "the Dwarves awakened evil in the mountains" (Fellowship).
+// imrahil (l): Fix "led the sortie that saved Faramir" → Éomer led it; fix "a third of
+//   the last army" → "three and a half thousands of the seven thousands" (Appendix A).
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-167",
-  title: "Guide tightenings: grimbeorn, bofur, amras",
+  title: "amroth, imrahil — punctuation fix & factual corrections",
   scope:
-    "Remove unsourced claims and meta-commentary from three character entries. Keep spoiler split: fates only in deep.",
+    "Fix stray em-dash in amroth deep; tighten Dol Guldur claim to book-attested wording. Correct imrahil's sortie attribution and army size at Black Gate.",
 
   characters: {
-    // grimbeorn — books "l" (FotR Council of Elrond + Appendices)
-    "grimbeorn": ["l",
-      "Grimbeorn the Old, son of Beorn, lord of many sturdy men between the Mountains and Mirkwood where neither orc nor wolf dared to go.",
-      "The Beornings are valiant men and keep open the High Pass and the Ford of Carrock; but their tolls are high, and like Beorn of old they are not over fond of dwarves — still, they are trusty, and that is much in these days. Gimli calls them the best bakers that he knows, though none too willing to deal out their cakes to travellers. In the War of the Ring the land of the Beornings was aflame."],
+    // amroth — books "l" (Fellowship: Lay of Nimrodel; Appendices: Cerin Amroth, Amroth & Nimrodel are lost)
+    "amroth": ["l",
+      "The Elf-king of Lórien who leapt from a storm-driven ship into the bay at Belfalas to seek his lost Nimrodel. The hill of Cerin Amroth in Lothlórien keeps his name; in happier days his high house was built there.",
+      "As the Dwarves awakened evil in the mountains, he and Nimrodel agreed to sail over sea together, and were separated on the road south. Reaching the last ship at a haven on Belfalas, he watched it driven off by storm before she came; Amroth leapt into the waves to swim back to her and drowned in the bay. The haven where Elves later dwelt took his name: Dol Amroth. And when the wind is in the South the voice of Amroth comes up from the sea."],
 
-    // bofur — books "h,l" (The Hobbit quest + LotR Appendices)
-    "bofur": ["h,l",
-      "One of Thorin's company, descended from Dwarves of Moria but not of Durin's line.",
-      "After the Battle of Five Armies he settled at Erebor rich as the rest. The tale lets him go gently: one of the few Dwarves of the company to reach an unhurried old age."],
+    // imrahil — books "l" (Return of the King + Appendices)
+    "imrahil": ["l",
+      "The Prince of Dol Amroth, who rides to Minas Tirith with swan-knights and learns in the Houses of Healing that Éowyn still lives — he is the one who tells Éomer she was borne there alive.",
+      "Elven-blooded, wise in war and in council, he led the sortie to the succour of Éomer and brought three and a half thousands of the seven thousands that marched on the Black Gate. He sat among the captains who resolved to march on the Morannon, and ruled Dol Amroth long into the Fourth Age; the swan-knights' house endured after him. When Éomer asked for his sister, Imrahil said: 'But the Lady Éowyn was yet living when they bore her hither. Did you not know?' — giving Éomer the first hope she had survived."],
 
-    // amras — books "s" (Silmarillion only)
-    "amras": ["s",
-      "The younger twin of Amrod, one of Fëanor's seven sons; great hunters in the woods of Middle-earth, who fell at the Mouths of Sirion.",
-      "He and Amrod were the youngest of the house, twin brothers alike in mood and face. Their abode was in East Beleriand, south of Caranthir's realm, where they hunted the greenwoods and came seldom northward during the Siege. The Men of Bëor were settled in their lands upon the east banks of Celon, and the land was named Estolad. After the Battle of Sudden Flame they retreated with Caranthir's folk, passed Ramdal, and held watch upon Amon Ereb with the Green-elves. At the Mouths of Sirion the sons of Fëanor assaulted Elwing's people; both brothers died in the surf, the Silmaril escaped them, and their oath was unfulfilled."],
+    // damrod — books "l" (Two Towers: Window on the West, The Siege of Gondor)
+    "damrod": ["l",
+      "A Ranger of Ithilien — a Dúnedain of the South in Faramir's company, and one of the two set to guard the hobbits in the ferns while the Harad column was taken in the trap.",
+      "He and Mablung named themselves 'soldiers of Gondor, and they were Rangers of Ithilien; for they were descended from folk who lived in Ithilien at one time, before it was overrun.' From such men 'the Lord Denethor chose his forayers, who crossed the Anduin secretly (how or where, they would not say) to harry the Orcs and other enemies that roamed between the Ephel Dúath and the River.' Frodo, hearing them speak the Elven-tongue together, knew them for 'Dúnedain of the South, men of the line of the Lords of Westernesse.'\n\nDamrod it was who spoke of the old days: 'In those days our bounds were away south beyond the mouths of Anduin, and Umbar, the nearest of their realms, acknowledged our sway.' When the Harad broke from the trap and the great mûmak came crashing down the slope, his cry is the one the books keep: 'Ware! Ware!' cried Damrod to his companion. 'May the Valar turn him aside! Mûmak! Mûmak!' Afterwards Faramir could account for the Southrons all — 'All the Southrons had been accounted for, save only the great mûmak: what happened to him none could say.'\n\nWhat became of Damrod afterwards the books do not say. He is not heard of again after The Two Towers, and the index at the back of the volume gives him no page in The Return of the King, where his companion has one."],
   },
 
   places: [],
