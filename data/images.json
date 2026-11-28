@@ -21,8 +21,7 @@
   "goldberry": "Goldberry.png",
   "eonwe": "Eönwë.png",
   "sauron": "Sauron.png",
-  "gandalf": "Gandalf.png",
-  "gandalf-the-grey": "Gandalf.png",
+  "gandalf": "Gandalf-the-White.png",
   "saruman": "Saruman.png",
   "radagast": "Radagast.png",
   "alatar": "Alatar.png",
@@ -146,6 +145,7 @@
   "beorn": "Beorn.png",
   "grimbeorn": "Grimbeorn.png",
   "eorl": "Eorl.png",
+  "fram": "Fram.svg",
   "helm-hammerhand": "Helm Hammerhand.png",
   "wulf": "Wulf.png",
   "castamir": "Castamir.png",
@@ -237,6 +237,5 @@
   "skinbark": "Skinbark.png",
   "leaflock": "Leaflock.png",
   "great-huorn": "Great Huorn.png",
-  "old-man-willow": "Old Man Willow.png",
-  "fram": "Fram.svg"
+  "old-man-willow": "Old Man Willow.png"
 }
