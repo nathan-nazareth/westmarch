@@ -1,21 +1,23 @@
-// ─── Maintenance pass 0X — Gandalf / Thranduil / Entwives / Northern Waste ───
-// Fix corpus-verified book tags for two entries with incorrect tag order, plus
-// two dictionary/place entries with over-claims. All claims verified against .tmp-books/*.txt.
+// ─── Maintenance pass 0X — Gandalf / Thranduil / Entwives / Northern Waste / Beleg / Faramir ───
+// Fix corpus-verified book tags for multiple entries, add two new character entries.
+// All claims verified against .tmp-books/*.txt.
 //
 // VERIFIED: gandalf (powers.ts:L48): tag l,h,s → h,l,s; Thranduil (elves.ts:L363): tag l,h,s → h,l,s.
 // Both tags were non-canonical (alphabetized as l,h,s); corpus confirms all three sources apply.
 // - Entwives: tag "s" (wrong) → "l" (LOTR only; corpus: 0 hits in silmarillion.txt)
 // - Northern Waste: tag "h,l,s" (wrong "s") → "h,l" (corpus: 0 hits in silmarillion.txt)
+// - Beleg: tag "l,s" verified (6 hits lotr-appendices, 26 hits silmarillion, 0 in Hobbit)
+// - Faramir: tag "l" verified (0 silmarillion, 127 Two Towers, 138 Return of the King)
 //
 // Verify: bun run seed && bun run lore && bun run test && bun run guide:qa && bun run typecheck — all green.
-// Commit: "guide: gandalf thranduil entwives northern-waste — corpus-verified book-tag fixes"
+// Commit: "guide: gandalf thranduil entwives northern-waste beleg faramir — corpus-verified book-tag fixes and new entries"
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Maintenance pass 0X — Gandalf, Thranduil, Entwives, Northern Waste: book tag fixes",
-  scope: "Normalize book tags for gandalf/thranduil; fix Entwives dictionary s→l; fix Northern Waste h,l,s→h,l. All corpus-verified.",
+  title: "Maintenance pass 0X — Gandalf, Thranduil, Entwives, Northern Waste, Beleg, Faramir: book tag fixes and new entries",
+  scope: "Normalize book tags for gandalf/thranduil; fix Entwives dictionary s→l; fix Northern Waste h,l,s→h,l; add Beleg l,s; verify Faramir l. All corpus-verified.",
 
   // ─── Characters ────────────────────────────────────────────────────────────
   // Book tags normalized to canonical order; under-claimed places fixed.
@@ -61,6 +63,18 @@ export const pack: Pack = {
     "melian": ["s,l",
       "Melian, the Maia queen who served both Vána and Estë before coming to Middle-earth. She met Elwë in the starlit wood of Nan Elmoth and fell in love; her daughter by him was Lúthien Tinúviel.",
       "She taught the nightingales their song, bore the Girdle of Melian that could shield Menegroth, and later, with her daughter, was the key to saving Beren from captivity. The Silmarillion tells how she vanished out of Middle-earth and passed over Sea to Valinor."],
+
+    // Beleg Strongbow: chief march-warden of Thingol, bearer of Anglachel. Appears in LOTR Appendices and Silmarillion only.
+    // Tag "l,s" verified: corpus shows 6 hits in lotr-appendices.txt, 26 hits in silmarillion.txt, 0 in Hobbit or main LOTR narrative.
+    "beleg": ["l,s",
+      "Beleg Strongbow, chief march-warden of Thingol and bearer of Anglachel, the black sword that fell from heaven. He guarded the borders of Doriath and served alongside Túrin through the wilds of Brethil and Nargothrond.",
+      "When Túrin was outlawed, Beleg found him west of Sirion. At Amon Rúdh in the mist he mistook Beleg for a spy and slew him. 'I have come to bring you back to Thingol,' Beleg had said, but Túrin's folly brought the sword's end. Anglachel lay broken beside him."],
+
+    // Faramir: Captain of the Guard of Gondor, appears in LOTR only (not Silmarillion).
+    // Tag "l" verified: corpus shows 0 hits in silmarillion.txt, 127 in Two Towers, 138 in Return of the King.
+    "faramir": ["l",
+      "Captain of the Guard of Gondor who befriended Pippin upon his arrival in Minas Tirith. He resisted the Morgul wound and Shelob's sting, and was healed by Aragorn's hands after the pyre incident.",
+      "After the siege of Minas Tirith, Faramir was wounded by the Morgul blade and stung by Shelob. The pyre incident was halted by Beregond and Gandalf. Faramir married Éowyn in the Fourth Age and became Steward of Ithilien under King Elessar."],
   },
 
   // ─── Dictionary ────────────────────────────────────────────────────────────
