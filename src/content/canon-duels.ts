@@ -1084,6 +1084,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
   },
 
+  // Gil-galad the High King of the Noldor in the Second Age, Aragorn his heir by lineage but mortal of the Third Age
+  "aragorn|gil-galad": {
+    note: "Gil-galad the High King of the Noldor in the Second Age, wielder of Vilya and leader of the Last Alliance, perished overthrowing Sauron; Aragorn his heir was born in the Third Age and is mortal.",
+    src: "l",
+  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */

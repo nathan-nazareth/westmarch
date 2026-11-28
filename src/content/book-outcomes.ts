@@ -856,6 +856,13 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "l", kind: "winner",
   },
 
+  // ⚔️ Gil-galad the High King above Aragorn (Silmarillion)
+  "aragorn|gil-galad": {
+    winner: "gil-galad",
+    how: "Gil-galad the High King of the Noldor in the Second Age, wielder of Vilya and leader of the Last Alliance, perished overthrowing Sauron; Aragorn his heir was born in the Third Age and is mortal.",
+    src: "l",
+    kind: "winner"
+  },
   // 🏰 The Black Gate — Aragorn and the Mouth of Sauron 🏰
   "aragorn|mouth-of-sauron": {
     winner: "aragorn",

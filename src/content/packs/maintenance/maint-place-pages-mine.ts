@@ -387,7 +387,7 @@ export const pack: Pack = {
     "mount-gram": ["Gram"],
     // Tumhalad aliases
     "tumhalad": ["the Field of Tumhalad", "Tumhalad plain"],
-    \"haudh-en-arwen\": ["the Ladybarrow", "T\x{fbr}", "Haudh-en-Arwen", "Hill of Haleth"],
+    "haudh-en-arwen": ["the Ladybarrow", "Túr", "Haudh-en-Arwen", "Hill of Haleth"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
