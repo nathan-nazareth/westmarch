@@ -1,19 +1,21 @@
-// ─── Maintenance pass 0X — Gandalf / Thranduil ───────────────────────────────
-// Fix corpus-verified book tags for two entries with incorrect tag order.
-// Rule: copy current text in full; only change the books tag.
+// ─── Maintenance pass 0X — Gandalf / Thranduil / Entwives / Northern Waste ───
+// Fix corpus-verified book tags for two entries with incorrect tag order, plus
+// two dictionary/place entries with over-claims. All claims verified against .tmp-books/*.txt.
 //
 // VERIFIED: gandalf (powers.ts:L48): tag l,h,s → h,l,s; Thranduil (elves.ts:L363): tag l,h,s → h,l,s.
-// Both tags were non-canonical (alphabetized as h,l,s); corpus confirms all three sources apply.
+// Both tags were non-canonical (alphabetized as l,h,s); corpus confirms all three sources apply.
+// - Entwives: tag "s" (wrong) → "l" (LOTR only; corpus: 0 hits in silmarillion.txt)
+// - Northern Waste: tag "h,l,s" (wrong "s") → "h,l" (corpus: 0 hits in silmarillion.txt)
 //
 // Verify: bun run seed && bun run lore && bun run test && bun run guide:qa && bun run typecheck — all green.
-// Commit: "guide: gandalf thranduil — normalized book tags from l,h,s to h,l,s"
+// Commit: "guide: gandalf thranduil entwives northern-waste — corpus-verified book-tag fixes"
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Maintenance pass 0X — book tag normalization",
-  scope: "Normalize book tags for gandalf and thranduil from l,h,s to canonical h,l,s order.",
+  title: "Maintenance pass 0X — Gandalf, Thranduil, Entwives, Northern Waste: book tag fixes",
+  scope: "Normalize book tags for gandalf/thranduil; fix Entwives dictionary s→l; fix Northern Waste h,l,s→h,l. All corpus-verified.",
 
   characters: {
     // Gandalf: LOTR, Silmarillion, and The Hobbit (h,l,s).
@@ -29,5 +31,23 @@ export const pack: Pack = {
       "Son of Oropher, he rebuilt the Woodland Realm after the Last Alliance and held it through three thousand years of Mirkwood's darkening — dwarves in the dungeon, dragons in the north, necromancers in the south. He fought at the Five Armies and held his halls against Dol Guldur's assaults in the War of the Ring, and lived on into the Fourth Age, king of a wood made green again east of Anduin."],
   },
 
-  // No places, dictionary, articles, relations, groups, canon duels, or lore checks this batch.
+  // ─── Dictionary ────────────────────────────────────────────────────────────
+  // Corpus-verified book-tag correction:
+  // - Entwives: appears in LOTR and Appendices, NOT in Silmarillion.
+  //   Tag was "s" (Silmarillion-only, over-claiming); fix to "l" (LOTR only).
+  // Verify: grep "Entwives" .tmp-books/wmbooks/*.txt → hits in LOTR/Appendices only, 0 in silmarillion.txt
+  dictionary: [
+    ["Entwives", "The Entwives — the female Ents who loved gardens and cultivated lands, as opposed to the wild forests the Ents loved. They lived in the Brown Lands east of the Anduin before Sauron's darkness drove them away. Treebeard and the Ents search for them still; their fate is unknown, but the old Ent-song hopes they will be found when the world is healed.", "Westron", "l"],
+  ],
+
+  // ─── Places ────────────────────────────────────────────────────────────────
+  places: [
+    // Northern Waste (Forodwaith): LOTR and Appendices only, NOT Silmarillion.
+    // Tag was "h,l,s" (over-claiming Silmarillion); fix to "h,l" (LOTR and Appendices only).
+    // Verify: grep "Forodwaith" .tmp-books/wmbooks/*.txt → hits in LOTR/Appendices only, 0 in silmarillion.txt
+    ["northern-waste", "Northern Waste (Forodwaith)", "wasteland", "h,l",
+      "The Forodwaith, icy wastes of the far north shaped when Melkor built Utumno and Angband. The Lossoth (Snowmen) dwell in snow-huts; Arvedui perished here when Cirdan's ship was crushed by ice in the Bay of Forochel."],
+  ],
+
+  // No articles, relations, groups, canon duels, or lore checks this batch.
 };
