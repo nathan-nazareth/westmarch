@@ -46,7 +46,20 @@ export const pack: Pack = {
     // Verified against corpus: 0 hits in silmarillion.txt or Hobbit.
     "imrahil": ["l",
       "Prince of Dol Amroth, kinsman of the Steward, bearing gilded banners of the Ship and the Silver Swan. He brought a company of knights in full harness riding grey horses to the defense of Minas Tirith.",
-      "Imrahil led the sortie to rescue Faramir from the Pelennor fields, rallied the city when Denethor despaired, and rode with Aragorn to the Black Gate. He lived on into the Fourth Age as a pillar of the reunited kingdom, his sister Finduilas having been Denethor's wife."],
+      "Imrahil led the sortie to rescue Faramir from the Pelennor fields, rallied the city when Denethor despaired, and rode with Aragorn to the Black Gate. He lived on into the Fourth Age as a pillar of the reunited kingdom, his sister Finduilas having been Denethor's wife.",
+    ],
+    "legolas": ["l",
+      "Legolas, prince of Mirkwood, was an archer and scout of great skill. He joined the Fellowship at the Council of Elrond after first speaking on an errand from King Thranduil, and became one of the Nine Walkers. His wary banter with Gimli developed into a firm friendship, and the two fought beside Aragorn at Helm's Deep and in the final war.",
+      "Legolas bore his bow and sword at Helm's Deep, where he fought in the glade alongside Gimli and Aragorn. He later served with Aragorn against Sauron and, after Aragorn's death, sailed over Sea with Gimli — the only Dwarf permitted through the Doors of the Undying Lands. The Return of the King says that Gimli alone of all the Dwarves was permitted to pass through the Doors of the Undying Lands; the two friends' journey makes the long-remembered quarrel of Elf and Dwarf a tale of lasting fellowship.",
+    ],
+    "boromir": ["l",
+      "The proud, warm-hearted captain of Gondor who joins the Fellowship and tries to take the Ring — not from evil, but from love of his city. Denethor's elder son and the best man in Gondor, he rode out of Minas Tirith up into the north with word of the Enemy, and the Ring found in him the one thing it could use.",
+      "At Amon Hen the Ring took him at his weakest point — his love of Minas Tirith — and he tried to seize Frodo; his repentance came within the hour, and he died within the day, pierced with many black-feathered arrows while Merry and Pippin lived because he stood over them. They found him in the glade by a great tree, with twenty dead Orcs about him, his sword broken near the hilt and his horn cloven in two at his side; his last words to Aragorn were of his city and his people: 'Go to Minas Tirith and save my people! I have failed.' They made him a bier of branches and cloaks, and laid him in an elven boat; the falls of Rauros bore him down the Anduin to the sea, and it was long said that the elven-boat rode the falls and passed out into the Great Sea under the stars.",
+    ],
+    "faramir": ["l",
+      "Boromir's younger brother — the captain of Ithilien who captures Frodo and lets him go, because he understands what the Ring is where his brother could not. Learns to love books and Éowyn both.",
+      "He took the Black Breath defending the causeway forts, and his father Denethor, mad with despair, nearly burned him alive on a pyre — saved by Beregond's desertion and Pippin's running. Healed by Aragorn, he wed Éowyn and was made the first Prince of Ithilien, ruling the gardens of Emyn Arnen in the lee of the mountains he had guarded all his life.",
+    ],
   },
 
   // ─── Dictionary ────────────────────────────────────────────────────────────
