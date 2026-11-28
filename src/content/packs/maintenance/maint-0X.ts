@@ -24,7 +24,7 @@ export const pack: Pack = {
     // ROTK 03_:1896 (The Steward and the King): "The mantle was wrought for his
     // mother, Finduilas of Amroth, who died untimely".
     "finduilas-of-dol-amroth": ["l",
-      "Denethor's wife — a lady of great beauty and gentle heart from Dol Amroth, and the mother of [[boromir]] and [[faramir]].",
+      "Denethor's wife — mother of [[boromir]] and [[faramir]], whose blue mantle of deep summer-night, set with silver stars, was wrought for her and later wrapped about [[eowyn]], a memory of loveliness in far days.",
       "Finduilas was the daughter of Adrahil of Dol Amroth. She married Denethor late, in T.A. 2976, and 'before twelve years had passed she died'; the Appendices call her 'a lady of great beauty and gentle heart', and say Denethor loved her more dearly than any other, unless it were the elder of the sons she bore him. 'But it seemed to men that she withered in the guarded city, as a flower of the seaward vales set upon a barren rock. The shadow in the east filled her with horror, and she turned her eyes ever south to the sea that she missed.' The blue mantle of deep summer-night, set with silver stars, was wrought for her; [[faramir]] sent for it and had it wrapped about [[eowyn]], and it was to him 'a memory of loveliness in far days, and of his first grief'. (*The Return of the King*, 'The Steward and the King'; Appendix A, 'The Stewards of Gondor'.)"
     ],
 
@@ -37,7 +37,7 @@ export const pack: Pack = {
     // ROTK 03_:1110: "I drew it forth,' said Imrahil, 'and staunched the wound."
     // ROTK 03_:1322: he rides at the Black Gate.
     "imrahil": ["l",
-      "The Prince of Dol Amroth, of high blood and sea-grey eyes, who rides to Minas Tirith with swan-knights and the Silver Swan standard, and first tells Éomer that Éowyn still lives.",
+      "The Prince of Dol Amroth, leading his knights under the Silver Swan banner, who first tells Éomer that Éowyn still lives and staunches Faramir's wound.",
       "Imrahil is the son of Adrahil and brother of Finduilas, making him cousin to [[faramir]] and [[boromir]]. He brought his knights to the City 'with gilded banners bearing his token of the Ship and the Silver Swan', and led them in the first assault at the Pelennor. When [[faramir]] was struck by a Southron arrow, it was Imrahil who 'drew it forth and staunched the wound'. In the Citadel he told Éomer: 'But the Lady Éowyn was yet living when they bore her hither. Did you not know?' He rode with Éomer and Aragorn to the Black Gate, and ruled Dol Amroth long into the Fourth Age. (*The Return of the King*, 'The Muster of Rohan', 'The Battle of the Pelennor Fields', 'The Houses of Healing', 'The Black Gate Opens'; Appendix B.)"
     ],
 
@@ -47,7 +47,7 @@ export const pack: Pack = {
     // comes only at the end (03_:1982). His son Bergil is the one who helps
     // Pippin carry Faramir up to the Citadel (03_:1057) — not Beregond.
     "beregond": ["l",
-      "A plain man of arms of the Third Company of the Citadel, who tells Pippin, 'I am no captain'; yet when [[denethor-ii]] tries to burn [[faramir]] alive, he leaves his post and joins Pippin in a desperate rescue.",
+      "A plain man of the Citadel who tells Pippin 'I am no captain'; he defies the Steward to save Faramir from the pyre.",
       "Beregond kills two of the servants of the Steward who bar the way to the pyre, then holds the porch of the Hall of the Kings alone against them until Gandalf comes. Gandalf counsels that he be sent to the Houses of Healing to be 'the guard and servant of your captain, and to be at his side when he awakes'. In the last assault on the City he stands in the front rank with Imrahil's men, and the great troll-chief smotes him down; but [[peregrin-took]] drives his sword up through the troll's vitals. When the King judges him he says: 'For these things, of old, death was the penalty' — and instead appoints him captain of the White Company, the Guard of Faramir, Prince of Ithilien, to dwell in Emyn Arnen. (*The Return of the King*, 'Minas Tirith', 'The Pyre of Denethor', 'The Houses of Healing', 'The Battle of the Pelennor Fields' and 'The Steward and the King'.)"
     ],
 
@@ -59,7 +59,7 @@ export const pack: Pack = {
     // Appendices: "King Brand and King Dáin Ironfoot fall" (3872), and the
     // battle "lasted three days" at "the Mountain's feet" (3925-3927).
     "brand": ["l",
-      "King of Dale at the time of the War of the Ring, who fought at the gates of Erebor beside Dáin Ironfoot.",
+      "King of Dale, grandson of Bard the Bowman, who fell defending the Gate of Erebor after a three-day battle against Sauron's eastern host.",
       "Brand was the son of Bain and the grandson of Bard the Bowman, and his realm 'now reaches far south and east of Esgaroth'. When Sauron's eastern host came down on Dale he was driven back to his own gates, where he had the aid of the Dwarves of Erebor; the battle at the Mountain's feet lasted three days, and in the end both King Brand and King Dáin Ironfoot were slain and the Easterlings had the victory. They could not take the Gate, and many Dwarves and Men took refuge in Erebor and withstood a siege. Gandalf spoke of it afterwards to Frodo and Gimli: Dáin 'in his great age could still wield his axe as mightily as they say that he did, standing over the body of King Brand before the Gate of Erebor until the darkness fell'. (*The Fellowship of the Ring*, 'A Long-expected Party'; *The Return of the King*, Appendix A 'The Stewards of Gondor' and Appendix B 'The Tale of Years'.)"
     ],
 
