@@ -29,6 +29,24 @@ export const pack: Pack = {
     "thranduil": ["h,l,s",
       "The Elvenking of The Hobbit — Legolas's father, he rules a woodland realm in Mirkwood, imprisons thirteen Dwarves and one hobbit for trespassing, and shows up to wars exactly when it matters.",
       "Son of Oropher, he rebuilt the Woodland Realm after the Last Alliance and held it through three thousand years of Mirkwood's darkening — dwarves in the dungeon, dragons in the north, necromancers in the south. He fought at the Five Armies and held his halls against Dol Guldur's assaults in the War of the Ring, and lived on into the Fourth Age, king of a wood made green again east of Anduin."],
+
+    // Bregalad (Quickbeam): Ent of Fangorn, appears in LOTR only (The Two Towers).
+    // Verified against corpus: 0 hits in silmarillion.txt or Hobbit.
+    "bregalad": ["l",
+      "An Ent of Fangorn forest, younger son of Skinbark, known in the Westron tongue as Quickbeam because he said yes before an elder Ent finished his question. He drank quickly and kept rowan-trees in his ent-house, singing their song.",
+      "His home rowan-trees were cut down by Orcs with axes, filling him with sorrow and haste against Isengard. He walked with Merry and Pippin, showed them his ent-house beneath a green bank, and marched with Treebeard to the overthrow of Isengard."],
+
+    // Beregond: Captain of the Guard of Gondor, appears in LOTR only.
+    // Verified against corpus: 0 hits in silmarillion.txt or Hobbit.
+    "beregond": ["l",
+      "Captain of the Guard of Gondor who befriended Pippin upon his arrival in Minas Tirith. He left his post at the Citadel to save Faramir from the burning pyre in Rath Dínen.",
+      "When Faramir was brought home wounded and believed dead, the Steward ordered him burned on the pyre. Beregond drew his sword against his own captain to stop the sacrilege, and Gandalf saved Faramir from the flames. For his defiance he was banished from the City by King Elessar, who made him chief of his new guard in Ithilien."],
+
+    // Imrahil: Prince of Dol Amroth, appears in LOTR only.
+    // Verified against corpus: 0 hits in silmarillion.txt or Hobbit.
+    "imrahil": ["l",
+      "Prince of Dol Amroth, kinsman of the Steward, bearing gilded banners of the Ship and the Silver Swan. He brought a company of knights in full harness riding grey horses to the defense of Minas Tirith.",
+      "Imrahil led the sortie to rescue Faramir from the Pelennor fields, rallied the city when Denethor despaired, and rode with Aragorn to the Black Gate. He lived on into the Fourth Age as a pillar of the reunited kingdom, his sister Finduilas having been Denethor's wife."],
   },
 
   // ─── Dictionary ────────────────────────────────────────────────────────────
