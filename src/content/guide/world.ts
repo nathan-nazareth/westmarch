@@ -267,7 +267,7 @@ const BASE_PLACES: [string, string, string, string, string][] =
 
 // Editorial grouping for the contents page (region → place slugs).
 // Every place MUST appear here; seed throws if a slug is missing.
-const BASE_PLACE_REGIONS: Record<string, string[]> = {
+export const BASE_PLACE_REGIONS: Record<string, string[]> = {
   "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos", "kortirion", "almaren"],
   "Beleriand — the Drowned West": [
     "helcaraxe", "angband", "thangorodrim", "beleriand", "doriath", "menegroth",
@@ -301,6 +301,7 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
     "rohan", "edoras", "meduseld", "helms-deep", "dunharrow", "paths-of-the-dead",
     "gondor", "minas-tirith", "osgiliath", "ithilien",
     "cirith-ungol", "dol-amroth", "pelennor", "anduin", "argonath", "amon-hen", "tol-brandir", "rauros",
+    "ered-nimrais",
   ],
   "Mordor": ["mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes", "carach-angren"],
 };
@@ -327,6 +328,7 @@ const BASE_PLACE_LINK_ALIASES: Record<string, string[]> = {
   "khand": ["Variag Lands", "Land of the Variags", "Khand Plains"],
   "forodwaith": ["Northern Waste", "Land of the Forodwaith"],
   "nan-elmoth": ["Nan El-moth", "the starlit wood"],
+  "edhellond": ["Edhellond", "Haven of the Elves", "Elven-haven of Belfalas"],
 };
 
 // ─── Articles ──
