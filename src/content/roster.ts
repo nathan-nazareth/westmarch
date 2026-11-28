@@ -14,7 +14,7 @@ export type Row =
 // â”€â”€ Valar & great spirits â”€â”€
 const VALAR: Row[] = [
   ["Melkor (Prime)", "Melkor,Prime,Bauglir,the Enemy", "Vala", "Angband", 100, 100, 96, 90, 100, 60000, "The first Dark Lord at his peak, before dispersing his power into Arda; mightiest being in existence."],
-  ["Morgoth (Diminished)", "Morgoth,Bauglir,the Enemy,Melkor diminished,Melkor", "Vala", "Angband", 90, 90, 86, 73, 100, 60000, "The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel."],
+  ["Morgoth (Diminished)", "Morgoth,Melkor diminished", "Vala", "Angband", 90, 90, 86, 73, 100, 60000, "The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel."],
   ["Manwë", "Súlimo", "Vala", "Valinor", 95, 99, 88, 90, 100, 60000, "King of the Valar; elder brother of Melkor."],
   ["Tulkas", "Astaldo", "Vala", "Valinor", 100, 78, 100, 100, 100, 60000, "Wrestled Morgoth to the ground with his bare hands."],
   ["Oromë", "", "Vala", "Valinor", 95, 84, 91, 90, 100, 60000, "The great hunter; first Vala to find the Elves."],
@@ -29,8 +29,8 @@ const VALAR: Row[] = [
   ["Nessa", "the Dancer", "Vala", "Valinor", 90, 87, 82, 99, 96, 60000, "Dancer of the Valar; swifter than the deer of Oromë."],
   ["Vána", "the Ever-young", "Vala", "Valinor", 90, 97, 82, 89, 98, 60000, "The Ever-young; flowers spring where her feet pass."],
   ["Estë", "the Gentle", "Vala", "Valinor", 82, 99, 88, 74, 100, 60000, "Healer of hurts and weariness; wife of Irmo."],
-  ["Ungoliant (Unlight)", "Ungoliant the Unlight,Ungoliant Unlight,spider of the void unlight,weaver of shadows", "Spirit", "Angband", 90, 84, 93, 84, 100, 35000, "Spider of the void in her unlight form, a weaver of shadow and hunger; fled from the Balrogs at Lammoth."],
-  ["Ungoliant (Hungry)", "Ungoliant,Ungoliant Hungry,spider of the void,devourer of light", "Spirit", "Angband", 96, 88, 92, 83, 99, 35000, "Spider of the void at her peak, bloated with the light of the Two Trees; devoured the light of Laurelin and Telperion."],
+  ["Ungoliant Unlight", "Ungoliant the Unlight,Ungoliant Unlight,spider of the void unlight,weaver of shadows", "Spirit", "Angband", 90, 84, 93, 84, 100, 35000, "Spider of the void in her unlight form, a weaver of shadow and hunger; fled from the Balrogs at Lammoth."],
+  ["Ungoliant Hungry", "Ungoliant,Ungoliant Hungry,spider of the void,devourer of light", "Spirit", "Angband", 96, 88, 92, 83, 99, 35000, "Spider of the void at her peak, bloated with the light of the Two Trees; devoured the light of Laurelin and Telperion."],
   ["Tom Bombadil", "Iarwain Ben-adar,Forn,Orald", "Spirit", "the Old Forest", 70, 99, 60, 85, 99, 39000, "Eldest; the Ring has no power over him in his own land."],
   ["Goldberry", "", "Spirit", "the Old Forest", 50, 85, 25, 70, 80, 30000, "River-daughter; Tom Bombadil's fair wife."],
 ];

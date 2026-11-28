@@ -388,14 +388,14 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "vana",
   },
   "este|ungoliant-hungry": {
-    note: "Estë the Gentle exceeds the Spider — gentle Estë cannot soothe what only drinks and devours. The chronicle scores Estë the stronger.",
+    note: "The amped Spider exceeds even the gentle Estë — gentle Estë cannot soothe what only drinks and devours. The chronicle scores Ungoliant-hungry the stronger.",
     src: "s",
-    chronicle: "este",
+    chronicle: "ungoliant-hungry",
   },
   "vaire|ungoliant-hungry": {
-    note: "Vairë the Weaver exceeds the Spider — the Weaver's tapestry unravels before the Spider's voracious dark. The chronicle scores Vairë the stronger.",
+    note: "The amped Spider exceeds the Weaver — the Weaver's tapestry unravels before the Spider's voracious dark. The chronicle scores Ungoliant-hungry the stronger.",
     src: "s",
-    chronicle: "vaire",
+    chronicle: "ungoliant-hungry",
   },
   "eonwe|ungoliant-hungry": {
     note: "The amped Spider exceeds the herald of Manwë by the canon chain: she bound Morgoth at Lammoth, who exceeds Eönwë. The books record no sword between them; the chronicle scores Ungoliant-hungry the stronger.",
