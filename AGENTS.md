@@ -39,7 +39,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 - `src/tools/test.ts` runs the unit tests. The engine invariants are strong: **every** pairing on the roster must give the same verdict in both orders, every fight is deterministic, and the power arithmetic must add up.
 - `src/tools/guide-qa.ts` scans every guide page (auto-linker, book tags, contents-page regions).
-- The arena does not judge canon. Stats are tuned to the maintainers' expected outcomes; see `bun run check` and `data/expected-duels.json`.
+- `src/tools/check.ts` (`bun run check`) compares the arena's verdicts against `data/expected-duels.json` — the maintainers' list of expected winners. It is advisory: it prints mismatches and always exits 0. Stats are retuned until it reports full agreement, and it never blocks a build.
 
 ### Frontend
 
@@ -65,10 +65,18 @@ This file provides guidance for coding agents working on the Westmarch project. 
 2. Run `bun run seed` to update the database.
 3. Add a portrait image to `images/` named after the fighter.
 
-### Changing Stats
+### Changing Stats (retuning)
 
 1. Update the stats in `src/content/roster.ts`.
 2. Run `bun run seed` to update the database.
+3. Run `bun run check` — it lists which expected duels the new numbers get wrong, with both powers. Iterate 1–2 until it reports full agreement.
+4. Run `bun run drift` to refresh `data/roster-power-snapshot.json`.
+
+`data/expected-duels.json` holds the canon the numbers must reproduce: one
+`[a, b, winner]` triple per fight, names resolved like the arena's search
+(name or any alias, case/accent/space-insensitive). Paste a new tournament
+onto the list any time — the checker skips fighters not on the roster and
+says which.
 
 ### The Chronicle
 
