@@ -45,12 +45,27 @@
 //   gimli:   l — named in LOTR and LOTR appendices only (not in The Hobbit text).
 //   azog:    l — named in LotR appendices (Durin's Folk) only.
 
+// Batch 11 (this sweep): place book tags re-checked against the corpus. Each row
+// is copied in full from the pack that owns it; only the books tag changes.
+//   caradhras, dimrill-dale: l,s → l. Named 50x and 20x in LotR (text and
+//     appendices), 0x in the Silmarillion — the tag over-claimed the Silmarillion.
+//   lindon, eregion, annuminas, cardolan, rhudaur, fornost: s → s,l. The
+//     Silmarillion's "Of the Rings of Power" names them (Lindon, Annúminas,
+//     Cardolan, Rhudaur, Fornost) and the appendices name them too, so "s" alone
+//     under-claimed the appendices.
+//   belfalas, pelargir: l → l,s. The Silmarillion names them ("the Bay of
+//     Belfalas"; "their haven was Pelargir above the mouths of Anduin the Great"),
+//     so "l" alone under-claimed the Silmarillion.
+//   eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie,
+//     meneltarma, arvernien, ered-gorgoroth: s → s,l. All are named in the
+//     appendices as well as the Silmarillion.
+
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
   title: "Book-attribution corrections: batches 2-8",
-  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fênor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquetta’s own words. Batch 6 (this sweep): tar-minastir tag s → s,l and description tightened to 'eleventh King' and the aid sent to Gil-galad; forlong drops 'barn door' / 'men laughing' for the books' 'true heart, true friend' and 'two hundred men'; hamfast-gamgee drops 'barstool philosopher' for 'tended the garden at Bag End for forty years' and 'leading authority' on roots, especially potatoes; uldor-the-accursed drops the unattested 'beyond arrowshot' ending. Batch 7 (this sweep): verified against the corpus (.tmp-books/*.txt) by grep sweep — earnur named Eärnur, son of Eärnil, the last King of Gondor, who rode alone to the gates of Minas Morgul, in the Silmarillion (Akallabêth), so l → l,s; nazgul named the Úlairi, whom Sauron called the Nazgûl, in Of the Rings of Power, so l → l,s; boromir and haldir are NOT changed — the Silmarillion's Boromir (son of Boron of the House of Bëor) and Haldir (son of Halmir of the Haladin) are different men from Denethor's son and the Lothlórien marchwarden, so their tags stay l; varda: LOTR names her Elbereth Varda (Namárië) so s → l,s is now held by maint-16's entry; no change here. Batch 8 (this sweep): small text fixes — gandalf-the-grey drops meta-arena commentary from DEEP; elladan removes unattested Celeborn-at-Rivendell detail; beregond corrects 'Houses of the Dead' to 'house of the dead' and adds the King's sentence; brandir keeps the attested ending unchanged; haleth keeps the attested text unchanged. Batch 10 (this sweep): tag fixes verified against corpus — manwe, feanor, beren each appear in the LotR appendices as well as the Silmarillion, so tags s → s,l. manwe DESC 'King of the gods' tightened to 'first of all Kings' per the Valaquenta; DEEP 'Second Prophecy' removed (unattested) and replaced with attested Door of Night detail. feanor tag corrected. beren tag corrected.",
+  scope: "Fix clear over-claims of book tags (l,s → l) for witch-king, mouth-of-sauron, durins-bane — none appear in the Silmarillion corpus. Plus small content fixes for elrond, thranduil, samwise-gamgee, melkor-prime, morgoth-diminished, ulmo, aulë (batches 2-3) and amras, bofur, grimbeorn (batch 4): drop unattested claims (Amras last to fall; Bofur flute/yellow hood; Grimbeorn bread/goblin-merchants/toll-gates) and fix the misspelling Fênor → Fëanor. Batch 5: glorfindel drops the unattested 're-embodied in Valinor / sent back' claim and moves his death at Cirith Thoronath into guide_deep; tulkas drops the unattested 'prophesied to face Morgoth again' ending and keeps the Valaquetta’s own words. Batch 6 (this sweep): tar-minastir tag s → s,l and description tightened to 'eleventh King' and the aid sent to Gil-galad; forlong drops 'barn door' / 'men laughing' for the books' 'true heart, true friend' and 'two hundred men'; hamfast-gamgee drops 'barstool philosopher' for 'tended the garden at Bag End for forty years' and 'leading authority' on roots, especially potatoes; uldor-the-accursed drops the unattested 'beyond arrowshot' ending. Batch 7 (this sweep): verified against the corpus (.tmp-books/*.txt) by grep sweep — earnur named Eärnur, son of Eärnil, the last King of Gondor, who rode alone to the gates of Minas Morgul, in the Silmarillion (Akallabêth), so l → l,s; nazgul named the Úlairi, whom Sauron called the Nazgûl, in Of the Rings of Power, so l → l,s; boromir and haldir are NOT changed — the Silmarillion's Boromir (son of Boron of the House of Bëor) and Haldir (son of Halmir of the Haladin) are different men from Denethor's son and the Lothlórien marchwarden, so their tags stay l; varda: LOTR names her Elbereth Varda (Namárië) so s → l,s is now held by maint-16's entry; no change here. Batch 8 (this sweep): small text fixes — gandalf-the-grey drops meta-arena commentary from DEEP; elladan removes unattested Celeborn-at-Rivendell detail; beregond corrects 'Houses of the Dead' to 'house of the dead' and adds the King's sentence; brandir keeps the attested ending unchanged; haleth keeps the attested text unchanged. Batch 10 (this sweep): tag fixes verified against corpus — manwe, feanor, beren each appear in the LotR appendices as well as the Silmarillion, so tags s → s,l. manwe DESC 'King of the gods' tightened to 'first of all Kings' per the Valaquenta; DEEP 'Second Prophecy' removed (unattested) and replaced with attested Door of Night detail. feanor tag corrected. beren tag corrected. Batch 11 (this sweep): place book tags re-checked against the corpus — caradhras and dimrill-dale l,s → l (named in LotR only, 0x in the Silmarillion); lindon, eregion, annuminas, cardolan, rhudaur and fornost s → s,l (the Silmarillion's 'Of the Rings of Power' and the LotR appendices both name them); belfalas and pelargir l → l,s (the Silmarillion names them); eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma, arvernien and ered-gorgoroth s → s,l (named in the appendices as well as the Silmarillion). Every row copied in full from the pack that owns it; only the books tag changed.",
 
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
@@ -369,6 +384,79 @@ export const pack: Pack = {
     ["esgaroth", "Laketown (Esgaroth)", "city", "h,l", "The trading town on stilts in the Long Lake, last stop before the Mountain. Its people's Master cares mainly for the treasury, and the town burns when Smaug falls on it."],
     // From world.ts — Númenor is named in the LotR appendices too.
     ["numenor", "Númenor", "island", "s,l", "The great island given to Men who fought against Morgoth — the height of mortal power, with ships that out-ran the wind. Its kings grew proud, took Sauron's counsel, sailed against the gods, and the sea folded over it. Only Elendil's family escaped."],
+
+    // ── Batch 11 (this sweep): place book tags re-checked against the corpus ──
+    // Each row below is copied in full from the pack that owns it; only the books
+    // tag changes. The Silmarillion's "Of the Rings of Power" and the LotR
+    // appendices both name these places, so an "s"-only tag under-claimed the
+    // appendices, and an "l"-only tag under-claimed the Silmarillion.
+
+    // s04 — Caradhras: named 50x in LotR (text and appendices), 0x in the
+    // Silmarillion — the "l,s" tag over-claimed the Silmarillion. l.
+    ["caradhras", "Caradhras (Redhorn)", "mountain", "l", "The cruel Redhorn, highest of the Mountains of Moria, whose pass the Fellowship attempted and whose snow defeated them. Called Barazinbar by the Dwarves."],
+    // s04 — Dimrill Dale: named 20x in LotR (text and appendices), 0x in the
+    // Silmarillion — the "l,s" tag over-claimed the Silmarillion. l.
+    ["dimrill-dale", "Dimrill Dale (Azanulbizar)", "valley", "l", "The valley east of Moria, called Azanulbizar by Dwarves, where the Battle of Azanulbizar was fought and Durin's Stone stands."],
+
+    // s01 — Eregion: named in the Silmarillion ("Eregion was laid waste, and
+    // Celebrimbor slain") and in the appendices ("Later some of the Noldor went
+    // to Eregion") — s,l.
+    ["eregion", "Eregion (Hollin)", "realm", "s,l", "The realm of the Gwaith-i-Mírdain, the Jewel-smiths, where Celebrimbor forged the Rings of Power. Destroyed by Sauron in SA 1697."],
+    // s01 — Eldamar: named in the Silmarillion and in the appendices ("the
+    // tongue of Eldamar beyond the Sea") — s,l.
+    ["eldamar", "Eldamar", "region", "s,l", "Elvenhome, the green coastal land of Aman where the Vanyar, Noldor, and Teleri dwelt before the Noldor's rebellion."],
+    // s01 — Calacirya: named in the appendices ("mist covers the jewels of
+    // Calacirya for ever") as well as the Silmarillion — s,l.
+    ["calacirya", "Calacirya", "pass", "s,l", "The Pass of Light, the only cleft in the Pelóri, through which the light of the Two Trees reached the shore of Eldamar."],
+    // s01 — Taniquetil: named in the appendices (index entry) as well as the
+    // Silmarillion — s,l.
+    ["taniquetil", "Taniquetil (Oiolossë)", "mountain", "s,l", "The highest mountain in Arda, the White Peak, throne of Manwë and Varda. From its summit the Powers look over all Arda."],
+    // s01 — Ossiriand: named in the appendices ("I wandered in Summer in the
+    // elm-woods of Ossiriand") as well as the Silmarillion — s,l.
+    ["ossiriand", "Ossiriand (Land of Seven Rivers)", "region", "s,l", "The green land of the Seven Rivers (Gelion and its tributaries), home of the Green-elves."],
+    // s01 — Neldoreth: named in the appendices as well as the Silmarillion — s,l.
+    ["neldoreth", "Neldoreth (Forest of Neldoreth)", "forest", "s,l", "The northern forest of Doriath, bounded by the Esgalduin and the Aros, home of the Nivrim."],
+    // s01 — Tumladen: named in the appendices ("the road to the vales of
+    // Tumladen") as well as the Silmarillion — s,l.
+    ["tumladen", "Tumladen (Valley of Tumladen)", "valley", "s,l", "The level plain within the Echoriath where Gondolin stood, encircled by the Encircling Mountains."],
+    // s01 — Arvernien: named in the appendices ("that tarried in Arvernien")
+    // as well as the Silmarillion — s,l.
+    ["arvernien", "Arvernien", "region", "s,l", "The southern coastal land of Beleriand near the Mouths of Sirion, where Elwing and the survivors of Doriath and Gondolin dwelt."],
+    // s01 — Ered Gorgoroth: the appendices index it as "Mountains of Terror
+    // (= Ered Gorgoroth)" — s,l.
+    ["ered-gorgoroth", "Ered Gorgoroth (Mountains of Terror)", "mountains", "s,l", "The precipitous range south of Dorthonion haunted by Ungoliant's spawn and the spiders of Nan Dungortheb."],
+
+    // s02 — Andúnië: named in the appendices as well as the Silmarillion — s,l.
+    ["andunie", "Andúnië", "city", "s,l", "The great western port of Númenor and seat of the Lords of Andúnië, ancestors of Elendil. From its quays the Faithful watched the fleets of Ar-Pharazôn sail west."],
+    // s02 — Meneltarma: named in the appendices ("There was a tall mountain in
+    // the midst of the land, the Meneltarma") as well as the Silmarillion — s,l.
+    ["meneltarma", "Meneltarma (Pillar of Heaven)", "mountain", "s,l", "The sacred central mountain of Númenor, where Eru Ilúvatar was worshipped in the Hallow at its summit. No building stood upon its slopes."],
+
+    // s03 — Lindon: the Silmarillion's "Of the Rings of Power" names Lindon
+    // ("Elendil was cast up by the waves in the land of Lindon"), and the
+    // appendices name it — s,l.
+    ["lindon", "Lindon", "realm", "s,l", "The land of the Elves west of the Blue Mountains, realm of Gil-galad and later Círdan, the last green shore of Beleriand."],
+    // s03 — Annúminas: the Silmarillion names it ("his chief city was at
+    // Annuminas beside the water of Lake Nenuial"), and so do the appendices
+    // ("the sceptre of Annuminas") — s,l.
+    ["annuminas", "Annúminas", "city", "s,l", "The first capital of Arnor on the shores of Lake Nenuial. Abandoned in TA 861 when the kingdom split, its ruins stood by the lake for millennia."],
+    // s03 — Cardolan: named in the Silmarillion ("in Cardolan") and the
+    // appendices ("with the help of Cardolan and Lindon") — s,l.
+    ["cardolan", "Cardolan", "realm", "s,l", "The middle realm of Arnor, between the Baranduin and the Gwathló. Its people dwelt in the downs and were destroyed by the Witch-king in TA 1409."],
+    // s03 — Rhudaur: named in the Silmarillion ("in the hills of Rhudaur") and
+    // the appendices — s,l.
+    ["rhudaur", "Rhudaur", "realm", "s,l", "The eastern realm of Arnor, hill-country between the Weather Hills and the Misty Mountains, fell to Angmar early."],
+    // s03 — Fornost: the Silmarillion names it ("At Fornost upon the North
+    // Downs also the Numenoreans dwelt"), and so do the appendices — s,l.
+    ["fornost", "Fornost Erain (Norbury)", "city", "s,l", "The capital of Arthedain after Annúminas was abandoned, called Norbury by the Bree-folk. The Witch-king took it in TA 1945 and was its master again in TA 1974, when Arvedui was lost in the Bay of Forochel."],
+
+    // s05 — Belfalas: the Silmarillion names it ("flows out of Rhovanion into
+    // the western sea in the Bay of Belfalas"), so the tag was under-claiming
+    // the Silmarillion — l,s.
+    ["belfalas", "Belfalas", "bay", "l,s", "The great bay of Gondor into which the Anduin flows, bordered by Dol Amroth and the coasts of Anfalas and Dor-en-Ernil."],
+    // s05 — Pelargir: the Silmarillion names it ("their haven was Pelargir
+    // above the mouths of Anduin the Great") — l,s.
+    ["pelargir", "Pelargir", "city", "l,s", "The great southern port of Gondor on the Anduin, ancient haven of the Faithful, where Aragorn captured the Corsair fleet."],
   ],
   placeRegions: {},
   placeDeep: {},
