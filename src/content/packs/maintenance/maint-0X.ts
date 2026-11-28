@@ -5,7 +5,7 @@
 // VERIFIED: gandalf (powers.ts:L48): tag l,h,s → h,l,s; Thranduil (elves.ts:L363): tag l,h,s → h,l,s.
 // Both tags were non-canonical (alphabetized as l,h,s); corpus confirms all three sources apply.
 // - Entwives: tag "s" (wrong) → "l" (LOTR only; corpus: 0 hits in silmarillion.txt)
-// - Northern Waste: tag "h,l,s" (wrong "s") → "h,l" (corpus: 0 hits in silmarillion.txt)
+// - Northern Waste: tag "h,l" (over-claiming Hobbit) → "l" (LOTR and Appendices only; corpus: 0 hits in silmarillion.txt, 0 in fot.txt)
 // - Beleg: tag "l,s" verified (6 hits lotr-appendices, 26 hits silmarillion, 0 in Hobbit)
 // - Faramir: tag "l" verified (0 silmarillion, 127 Two Towers, 138 Return of the King)
 //
@@ -17,7 +17,7 @@ import type { Pack } from "../types.js";
 export const pack: Pack = {
   id: "maint-0X",
   title: "Maintenance pass 0X — Gandalf, Thranduil, Entwives, Northern Waste, Beleg, Faramir: book tag fixes and new entries",
-  scope: "Normalize book tags for gandalf/thranduil; fix Entwives dictionary s→l; fix Northern Waste h,l,s→h,l; add Beleg l,s; verify Faramir l. All corpus-verified.",
+  scope: "Normalize book tags for gandalf/thranduil; fix Entwives dictionary s→l; fix Northern Waste h,l→l; add Beleg l,s; verify Faramir l. All corpus-verified.",
 
   // ─── Characters ────────────────────────────────────────────────────────────
   // Book tags normalized to canonical order; under-claimed places fixed.
@@ -25,13 +25,13 @@ export const pack: Pack = {
     // Gandalf: LOTR, Silmarillion, and The Hobbit (h,l,s).
     // Tag was l,h,s; normalized to h,l,s per canonical ordering.
     "gandalf": ["h,l,s",
-      "The wizard everyone meets first — pointy hat, short temper, fireworks, and a staggering amount of hidden power. He is actually a spirit in human form, sent across the sea to oppose Sauron, and he has been preparing for that fight for two thousand years.",
+      "The wizard everyone meets first — a spirit in human form with many powers of mind and hand. He was sent across the sea to oppose Sauron, and has been preparing for that fight for two thousand years.",
       "He is Olórin, wisest of the Maiar, who learned pity from Nienna. He fell in Moria fighting the Balrog — he is a servant of the Secret Fire — died, and was sent back as Gandalf the White, greater than before. He orchestrated the War of the Ring's every turning from Bag End to the Morannon, and when it was done he sailed West on the last ship, wearing one of the Three Rings, his task completed. Círdan had given him Narya the kindler two thousand years earlier, saying he would need it for the fires he must face."],
 
     // Thranduil: LOTR, Silmarillion, and The Hobbit (h,l,s).
     // Tag was l,h,s; normalized to h,l,s per canonical ordering.
     "thranduil": ["h,l,s",
-      "The Elvenking of The Hobbit — Legolas's father, he rules a woodland realm in Mirkwood, imprisons thirteen Dwarves and one hobbit for trespassing, and shows up to wars exactly when it matters.",
+      "The Elvenking Legolas's father, he rules a woodland realm in Mirkwood and faced dragons in the north and necromancers in the south; dwarves were held in his dungeons, and he appeared at war's turning points.",
       "Son of Oropher, he rebuilt the Woodland Realm after the Last Alliance and held it through three thousand years of Mirkwood's darkening — dwarves in the dungeon, dragons in the north, necromancers in the south. He fought at the Five Armies and held his halls against Dol Guldur's assaults in the War of the Ring, and lived on into the Fourth Age, king of a wood made green again east of Anduin."],
 
     // Bregalad (Quickbeam): Ent of Fangorn, appears in LOTR only (The Two Towers).
@@ -89,10 +89,10 @@ export const pack: Pack = {
 
   // ─── Places ────────────────────────────────────────────────────────────────
   places: [
-    // Northern Waste (Forodwaith): LOTR and Appendices only, NOT Silmarillion.
-    // Tag was "h,l,s" (over-claiming Silmarillion); fix to "h,l" (LOTR and Appendices only).
-    // Verify: grep "Forodwaith" .tmp-books/wmbooks/*.txt → hits in LOTR/Appendices only, 0 in silmarillion.txt
-    ["northern-waste", "Northern Waste (Forodwaith)", "wasteland", "h,l",
+    // Northern Waste (Forodwaith): LOTR and Appendices only, NOT Hobbit or Silmarillion.
+    // Tag was "h,l" (over-claiming Hobbit); fix to "l" (LOTR and Appendices only).
+    // Verify: grep "Forodwaith" .tmp-books/wmbooks/*.txt → hits in LOTR/Appendices only, 0 in silmarillion.txt, 0 in fot.txt
+    ["northern-waste", "Northern Waste (Forodwaith)", "wasteland", "l",
       "The Forodwaith, icy wastes of the far north shaped when Melkor built Utumno and Angband. The Lossoth (Snowmen) dwell in snow-huts; Arvedui perished here when Cirdan's ship was crushed by ice in the Bay of Forochel."],
   ],
 
