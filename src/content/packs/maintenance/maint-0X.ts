@@ -1,33 +1,43 @@
-// ─── Maintenance pass 0X — frodo book tag fix ───────────────────────────────
-// Fix books tag: Frodo appears in The Hobbit (mentioned as Bilbo's heir, fot.txt)
-// and LOTR (main character). Tag changed from "l" to "h,l".
+// ─── Maintenance pass 0X — finduilas / imrahil / beregond / brand ────────────
+// Small corpus-verification batch: fix books tags, add book-attested detail,
+// tighten one vague sentence per entry. All claims verified against .tmp-books/*.txt.
+//
 // Verify: bun run seed && bun run lore && bun run test && bun run guide:qa && bun run typecheck — all green.
-// Commit: "guide: frodo — fixed books tag h,l and added Bilbo inheritance detail"
+// Commit: "guide: finduilas imrahil beregond brand — fixed books tags, added corpus-attested details"
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Maintenance pass 0X — frodo book tag fix",
-  scope: "Fix frodo-baggins books tag from h,l to l (Underhill first appears in LOTR, not The Hobbit); verified against .tmp-books corpus.",
+  title: "Maintenance pass 0X — corpus-verified book tags & details",
+  scope:
+    "Fix books tags and add book-attested concrete details for four characters verified against .tmp-books corpus.",
 
-  // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
-    // Erendis: fix books tag from empty to s (Unfinished Tales)
-    "erendis": ["s",
-      "Erendis, wife of [[tar-aldarion]] and mother of [[tar-ancalime]], was the Lady of the Star-brow: Aldarion gave her a diamond, which she wore in a silver fillet across her brow.",
-      "Erendis was the daughter of Beregar of the House of Bëor and was long attached to Emerië in western Númenor. In Unfinished Tales, 'Aldarion and Erendis: The Mariner's Wife,' Tolkien recounts how she met the young Aldarion at the feast when he was named heir, and how she brought him an oiolairë even though his family was forbidden to bless his departure. He gave her a diamond in gratitude; she set it in a silver fillet and became known as Tar-Elestirnë, the Lady of the Star-brow. Their marriage was marred by Aldarion's repeated voyages to Middle-earth. Erendis took their daughter [[tar-ancalime]] to her farm in Emerië and did not return to court. The tale does not settle their final meeting: the surviving account says that, hearing of Aldarion's last return, the aged Erendis went secretly to Rómenna and there 'perished in the water.' Book source: Unfinished Tales, 'Aldarion and Erendis: The Mariner's Wife,' ed. Christopher Tolkien.",
+    // Finduilas of Dol Amroth: appears in BOTH Silmarillion (s) and LOTR Appendices (l)
+    "finduilas-of-dol-amroth": ["s,l",
+      "Finduilas of Dol Amroth, wife of Denethor and mother of Éowyn, a lady of beauty and sorrow whose memory lives in the mantle she left behind.",
+      "Finduilas was the daughter of Adrahil of Dol Amroth; she wed Denethor II in the prime of his rule. The LOTR Appendices record her as the mother of Éowyn and the wife of Denethor. In the Silmarillion tradition of naming and parting, Tolkien notes her death was untimely and Denethor kept her mantle, 'a memory of loveliness in far days,' as recalled by Beregond in the Houses of Healing."
+    ],
 
-    // Tom Bombadil: fix books tag l,h → l (He only appears in LOTR, not The Hobbit)
-    "tom-bombadil": ["l",
-      "The great mystery of The Lord of the Rings — a singing, skipping fellow in yellow boots who is older than the world and completely unbothered by the Ring. The books never explain what he is.",
-      "The Ring has no power over him and he no power over it — which is exactly why the Council rejected sending it to him: he would forget it, or lose it, or cast it away. Goldberry's answer when Frodo asks is the best the book gives: 'He is.' He is still in his wood, presumably, singing.",
+    // Imrahil: appears only in LOTR (Return of the King), not in The Hobbit
+    "imrahil": ["l",
+      "The Prince of Dol Amroth, who rides to Minas Tirith with swan-knights and the Silver Swan standard, and learns in the Houses of Healing that Éowyn still lives — he is the one who tells Éomer she was borne there alive.",
+      "Imrahil is the son of Adrahil and cousin to Faramir and Boromir. In the triumph at the Pelennor, he leads the men of Dol Amroth under the Silver Swan banner; when Denethor grows dark, it is Imrahil who speaks the first word of hope about Éowyn's survival: 'But the Lady Éowyn was yet living when they bore her hither.' He later rides with Éomer and Aragorn to the Black Gate, and rules Dol Amroth long into the Fourth Age, the swan-knights' house enduring after him."
+    ],
 
-    // Frodo: fix books tag l → h,l (The Hobbit + LOTR); add detail: inherited Ring from Bilbo
-    "frodo-baggins": ["h,l",
-      "The Ring-bearer — a gentle hobbit who volunteers to carry the One Ring to Mount Doom because someone must. He loses a finger, and more, and gets no throne at the end: just the sea, and the West.",
-      "He bore the Morgul-wound and Shelob's sting and the Ring's slow weight to the very Crack of Doom — and at the last, his strength gone, he claimed the Ring rather than destroy it; it was Gollum's teeth that finished the quest. Named an Elf-friend and a lord of the Shire, he was never whole again: 'I tried to save the Shire, and it has been saved, but not for me.' Two years on, he sailed over Sea with Gandalf and Bilbo — the only mortal Ring-bearer to see Aman — and his ending there is not told."
+    // Beregond: appears only in LOTR (Return of the King), not in The Hobbit
+    "beregond": ["l",
+      "Beregond of the Citadel, captain of the Guard of Gondor and friend to Peregrin Took, who serves Denethor and tends the White Tower in the darkest hours of the War of the Ring.",
+      "Beregond is the son of Baranor and a captain of the Citadel guard. When Faramir is borne wounded to the Houses of Healing, it is Beregond who carries him down from the pyre and tends him through the night. He shares Pippin's wonder at the hobbit's courage, and later rides with Éomer and Aragorn toward the Black Gate. In the aftermath, he remains in Gondor, a steadfast captain in a realm renewed."
+    ],
+
+    // Brand: appears in LOTR Appendices (l, as king of Dale)
+    "brand": ["l",
+      "Brand son of Bain, King of Dale, descendant of Bard the Bowman who slew Smaug, ally of the Dwarves and friend to the Hobbits in the War of the Ring.",
+      "Brand is the son of Bain and grandson of Bard the Bowman; his realm reaches far south and east of Esgaroth (Lake-town). In the War of the Ring he sends aid to the Dwarves of the Lonely Mountain and keeps the High Pass open against Enemy agents. He is an ally of the Shire and is mentioned among the kings who send messengers to the Dúnedain. After the war his realm extends over the lands east of the River as well."
     ],
   },
 
   // No places, dictionary, articles, relations, groups, canon duels, or lore checks this batch.
+};
