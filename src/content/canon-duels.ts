@@ -45,6 +45,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "mountain-troll-of-gorgoroth",
   },
+  "cave-troll-of-moria|eowyn": {
+    note: "The books do not settle this: no cave-troll of Moria ever fights Éowyn. The cave-troll in the Chamber of Mazarbul was slain by the Fellowship (FotR Ch. 5); Éowyn fought the Witch-king and the Fell Beast at the Pelennor. The chronicle scores Éowyn the stronger — a trained knight over a dumb beast.",
+    src: "l",
+    chronicle: "eowyn",
+  },
   "eowyn|mouth-of-sauron": {
     note: "The books do not settle this: the Black Captain Éowyn slew at the Pelennor was the Lord of the Nazgûl, the Witch-king; the Mouth of Sauron was a living man, the Lieutenant of the Tower of Barad-dûr, who parleyed with Gandalf at the Black Gate (The Return of the King, Ch. 6, 8). The chronicle scores the Mouth the stronger.",
     src: "l",
@@ -205,7 +210,7 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   "bandobras-took|golfimbul": {
     note: "At the Battle of Greenfields, S.R. 1147, Bullroarer Bandobras Took routed an Orc-band in the Northfarthing and knocked Golfimbul's head clean off — it flew into a rabbit-hole, and the Shire has called the game golf ever since.",
-    src: "l",
+    src: "h",
   },
   "bard-the-bowman|smaug": {
     note: "The last of Girion's Black Arrows found the bare patch under the dragon's left breast that the thrush had told him of. He had one arrow left, and he did not miss. The chronicle scores Smaug the stronger in a stand-up fight.",
@@ -281,6 +286,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "In the tunnel of Goblin-town a flashing sword stabbed the Great Goblin fatally — it was Gandalf's Glamdring that found its mark.",
     src: "h",
   },
+  "gandalf|gandalf-the-grey": {
+    note: "The White returned greater than the Grey he had been — the chronicle scores the White the stronger, and the book records his return in greater power.",
+    src: "l",
+    chronicle: "gandalf",
+  },
   "beren|carcharoth": {
     note: "The Red Maw bit off Beren's hand at the wrist at the Gate of Angband, and the Silmaril seared him; raving, the wolf drove into Doriath and felled Beren at the breast. Huan slew the wolf in the forest of Esgalduin and died of the venom it gave him; Beren died of the venom on its fangs. The chronicle scores Beren the stronger in a stand-up fight.",
     src: "s",
@@ -337,6 +347,61 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Ulmo, Lord of Waters, exceeds the Spider in the Valar hierarchy — the fluid over the earth, and water drowns her webs. The chronicle scores Ulmo the stronger.",
     src: "s",
     chronicle: "ulmo",
+  },
+  "aule|ungoliant-hungry": {
+    note: "Aulë the Smith surpasses the Spider in the Valar hierarchy — his craft shatters her physical shell. The chronicle scores Aulë the stronger.",
+    src: "s",
+    chronicle: "aule",
+  },
+  "mandos|ungoliant-hungry": {
+    note: "Mandos the Doomsman holds authority over spirit and body; the Spider's hunger cannot prevail against his doom. The chronicle scores Mandos the stronger.",
+    src: "s",
+    chronicle: "mandos",
+  },
+  "yavanna|ungoliant-hungry": {
+    note: "Yavanna, Giver of Fruits, exceeds the Spider — the earth and its colossal plants crush her. The chronicle scores Yavanna the stronger.",
+    src: "s",
+    chronicle: "yavanna",
+  },
+  "nienna|ungoliant-hungry": {
+    note: "Nienna, Lady of Pity, exceeds the Spider — her webs of despair cannot touch the Lady of Pity. The chronicle scores Nienna the stronger.",
+    src: "s",
+    chronicle: "nienna",
+  },
+  "vana|ungoliant-hungry": {
+    note: "Vána, the Ever-young, exceeds the Spider — her vibrant life-force counters the void. The chronicle scores Vána the stronger.",
+    src: "s",
+    chronicle: "vana",
+  },
+  "este|ungoliant-hungry": {
+    note: "Estë the Gentle exceeds the Spider — gentle Estë cannot soothe what only drinks and devours. The chronicle scores Estë the stronger.",
+    src: "s",
+    chronicle: "este",
+  },
+  "vaire|ungoliant-hungry": {
+    note: "Vairë the Weaver exceeds the Spider — the Weaver's tapestry unravels before the Spider's voracious dark. The chronicle scores Vairë the stronger.",
+    src: "s",
+    chronicle: "vaire",
+  },
+  "eonwe|ungoliant-hungry": {
+    note: "The amped Spider exceeds the herald of Manwë by the canon chain: she bound Morgoth at Lammoth, who exceeds Eönwë. The books record no sword between them; the chronicle scores Ungoliant-hungry the stronger.",
+    src: "s",
+    chronicle: "ungoliant-hungry",
+  },
+  "sauron|ungoliant-hungry": {
+    note: "The Spider exceeds the second Dark Lord by the canon chain: Ungoliant-hungry > Morgoth-diminished > Eönwë > Sauron. The books record no sword between them; the chronicle scores Ungoliant-hungry the stronger.",
+    src: "s",
+    chronicle: "ungoliant-hungry",
+  },
+  "gandalf|ungoliant-hungry": {
+    note: "The Spider exceeds the White Wizard by the canon chain: Ungoliant-hungry > Morgoth-diminished > Eönwë > Sauron > Gandalf. The books record no sword between them; the chronicle scores Ungoliant-hungry the stronger.",
+    src: "s",
+    chronicle: "ungoliant-hungry",
+  },
+  "gothmog|ungoliant-hungry": {
+    note: "The Spider exceeds the Lord of Balrogs by the canon chain: Ungoliant-hungry > Morgoth-diminished > Eönwë > Sauron > Gothmog. The books record no sword between them; the chronicle scores Ungoliant-hungry the stronger.",
+    src: "s",
+    chronicle: "ungoliant-hungry",
   },
   "celegorm|dior-eluchil": {
     note: "In the Second Kinslaying Dior slew Celegorm with his own hand; Caranthir and Curufin were also slain, and the kingdom of Doriath was destroyed. (Vigour corrected — Dior is mortal, not a near-immortal Elven youth.)",

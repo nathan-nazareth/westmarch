@@ -79,15 +79,6 @@ export const pack: Pack = {
       "The valley east of Moria, called Azanulbizar by Dwarves, where the Battle of Azanulbizar was fought and Durin's Stone stands."],
   ],
 
-  // ─── Canon duels ───────────────────────────────────────────────────────────
-  // Fix src for bandobras-took|golfimbul: duel attested in The Hobbit, not LotR.
-  canonDuels: {
-    "bandobras-took|golfimbul": {
-      note: "Bandobras Took routed an invasion of Orcs at the Battle of Greenfields (SR 1147). Golfimbul's head went down a rabbit-hole, inventing the game of golf (*The Hobbit*, Prologue).",
-      src: "h",
-    },
-  },
-
   // ─── Characters ────────────────────────────────────────────────────────────
   // finarfin: appears in LOTR Appendices (Appendix A); tag 's' → 's,l'.
   characters: {
@@ -107,6 +98,6 @@ export const pack: Pack = {
   aliases: {},
   females: [],
   relations: [],
-  groups: {},
+  groups: [],
   loreChecks: [],
 };
