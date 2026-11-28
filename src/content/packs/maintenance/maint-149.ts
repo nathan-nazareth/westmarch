@@ -6,7 +6,7 @@
 //   thangorodrim, beleriand, doriath, nargothrond, gondolin, dorthonion, nogrod, belegost,
 //   osgiliath, mordor, black-gate, harad
 
-import type { Pack } from "../types.js";
+import type { Pack, PlaceRow } from "../types.js";
 
 const places: PlaceRow[] = [
   // Fix pre-existing missing place for PLACE_LINK_ALIASES
@@ -40,28 +40,31 @@ const places: PlaceRow[] = [
   ["mordor", "Mordor", "realm", "l,s", "The Black Land — three mountain ranges around an ash-plain, with the Dark Tower at its heart. Nothing green grows; the sky is its own weather. One road in, one road out, and two exhausted hobbits walking it."],
   ["black-gate", "The Black Gate (Morannon)", "landmark", "l,s", "Mordor's iron front door, two towers flanking an unbreachable wall. Aragorn brings seven thousand men here to die as a distraction — and then the sky opens."],
   ["harad", "Harad", "region", "l,s", "The sun-scorched south — the Haradrim with their mûmakil and serpent banners, who march in Sauron's wars and fall like everyone else. Gondor's old rival."],
+];
 
-  // ─── Characters: Glorfindel ──────────────────────────────────────────────────────────
-  // Verified against .tmp-books/*.txt corpus.
-  // Tag "l,s" is correct: Glorfindel appears in LOTR (l) and The Silmarillion (s).
-  // Fix: "golden celandine flowers" → "yellow flowers" per Silmarillion text:
-  // "Thorondor bore up Glorfindel's body out of the abyss, and they buried him in a mound of stones beside the pass; and a green turf came there, and yellow flowers bloomed upon it amid the barrenness of stone".
-  // "Golden" is not used; the books say "yellow".
-  characters: {
-    "glorfindel": [
-      "l,s",
-      "The Elf-lord who held the pass of Cirith Thoronath holding the rear-guard, slaying the Balrog; Thorondor retrieved his body and buried it under a mound of yellow flowers. Re-embodied in Valinor, he was sent back to Middle-earth in the Second Age, and by the Third he was Elrond's chief captain — driving the Riders off the Bridge of Mitheithel and at the Ford of Bruinen in TA 3018.",
-      "At Fornost in TA 1974 the Witch-king turned to flight before him; he forbade pursuit and foretold a doom 'not by the hand of man'. He sailed West at the end of the age."
-    ],
-  },
+// ─── Characters: Glorfindel ──────────────────────────────────────────────────────────
+// Verified against .tmp-books/*.txt corpus.
+// Tag "l,s" is correct: Glorfindel appears in LOTR (l) and The Silmarillion (s).
+// Fix: "golden celandine flowers" → "yellow flowers" per Silmarillion text:
+// "Thorondor bore up Glorfindel's body out of the abyss, and they buried him in a mound of stones beside the pass; and a green turf came there, and yellow flowers bloomed upon it amid the barrenness of stone".
+// "Golden" is not used; the books say "yellow".
+const characters: Record<string, [string, string, string]> = {
+  "glorfindel": [
+    "l,s",
+    "The Elf-lord who held the pass of Cirith Thoronath holding the rear-guard, slaying the Balrog; Thorondor retrieved his body and buried it under a mound of yellow flowers. Re-embodied in Valinor, he was sent back to Middle-earth in the Second Age, and by the Third he was Elrond's chief captain — driving the Riders off the Bridge of Mitheithel and at the Ford of Bruinen in TA 3018.",
+    "At Fornost in TA 1974 the Witch-king turned to flight before him; he forbade pursuit and foretold a doom 'not by the hand of man'. He sailed West at the end of the age."
+  ],
+};
 
-  placeRegions: {
-    "Rohan & Gondor": ["edhellond"],
-  },
-}
+const placeRegions: Record<string, string[]> = {
+  "Rohan & Gondor": ["edhellond"],
+};
 
 export const pack: Pack = {
   id: "maint-149",
   title: "Book-tag audit fixes (places + glorfindel)",
   scope: "Correct place book tags (h/l/s) from corpus sweep; fix glorfindel flower detail to match books",
+  places,
+  characters,
+  placeRegions,
 };
