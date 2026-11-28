@@ -1092,17 +1092,17 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   // 🐎 The Ford of Bruinen — Glorfindel vs the Nazgûl (generic)
   // Books: Glorfindel raised his hand and called the flood; the Riders were swept away in terror.
   "glorfindel|nazgul": {
-    note: "At the Ford of Bruinen the Nine Riders rode into the water; Glorfindel raised his hand and a great flood came down, white flames flickering on the crests, and the black horses were filled with madness and bore their riders away. The books record Glorfindel's flood destroying the Nazgûl; the chronicle scores the Nazgûl the stronger.",
+    note: "At the Ford of Bruinen the Nine Riders rode into the water; Glorfindel raised his hand and a great flood came down, white flames flickering on the crests, and the black horses were filled with madness and bore their riders away. The books record Glorfindel's flood destroying the Nazgûl; the chronicle scores Glorfindel the stronger.",
     src: "l",
-    chronicle: "nazgul",
+    chronicle: "glorfindel",
   },
 
 // 🏰 The Pelennor sortie — Gandalf vs the Nazgûl (generic)
   // Books: The Nazgûl fled from Gandalf's white fire before their Captain arrived.
   "gandalf|nazgul": {
-    note: "At the Pelennor the Nazgûl swooped upon the City; Gandalf raised his hand and a shaft of white light stabbed upwards, and the Nazgûl gave a long wailing cry and swerved away, for their Captain was not yet come to challenge the white fire of his foe. The books record Gandalf's light driving them off; the chronicle scores the Nazgûl the stronger.",
+    note: "At the Pelennor the Nazgûl swooped upon the City; Gandalf raised his hand and a shaft of white light stabbed upwards, and the Nazgûl gave a long wailing cry and swerved away, for their Captain was not yet come to challenge the white fire of his foe. The books record Gandalf's light driving them off; the chronicle scores Gandalf the stronger.",
     src: "l",
-    chronicle: "nazgul",
+    chronicle: "gandalf",
   },
 
 // ~ Toss-up duels where the books record near-equality
@@ -1117,6 +1117,16 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "irmo|ungoliant-hungry": {
     note: "A toss-up: the amped Spider's hunger against the Dreamer's veils — equal on the numbers.",
     src: "s",
+  },
+  "huan|carcharoth": {
+    note: "Huan the Hound of Valinor wrestled Carcharoth the Red Maw at the gates of Angband. The hound died winning his fated duel, slaying the wolf but perishing from its venom. The chronicle scores Huan the stronger, and the book records his victory.",
+    src: "s",
+    chronicle: "huan",
+  },
+  "hurin|turin": {
+    note: "Túrin Turambar, son of Húrin Thalion, surpassed his father in martial stature — the Bane of Glaurung who slew the Father of Dragons where Húrin could not. The chronicle scores Túrin the stronger, and the book records his greater deed.",
+    src: "s",
+    chronicle: "turin",
   },
 };
 

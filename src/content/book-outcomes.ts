@@ -61,8 +61,8 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   },
   "glorfindel|nazgul": {
     winner: "glorfindel",
-    how: "At the Ford of Bruinen the Nine Riders rode into the water; Glorfindel raised his hand and a great flood came down, white flames flickering on the crests, and the black horses were filled with madness and bore their riders away. The books record Glorfindel's flood destroying the Nazgûl; the chronicle scores the Nazgûl the stronger.",
-    src: "l", kind: "override",
+    how: "At the Ford of Bruinen the Nine Riders rode into the water; Glorfindel raised his hand and a great flood came down, white flames flickering on the crests, and the black horses were filled with madness and bore their riders away. The books record Glorfindel's flood destroying the Nazgûl; the chronicle scores Glorfindel the stronger.",
+    src: "l", kind: "winner",
   },
   // 🔥 The Balrogs of Morgoth 🔥
   "feanor|gothmog": {
