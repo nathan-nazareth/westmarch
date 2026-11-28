@@ -1,16 +1,20 @@
 // ── Generate data/images.json: character slug → portrait filename ──────────
-// Runs locally (Node 22+) against the seeded database; the Cloudflare Worker
-// uses the manifest to redirect portrait requests to static /images files.
+// Runs locally (Node 22+ / Bun) against the seeded database; the Cloudflare
+// Worker uses the manifest to redirect portrait requests to static /images files.
 //
 // The matching rule itself lives in src/portrait.js — the same module the
 // servers use — so the manifest and the live lookup can never disagree.
-import { Database } from "bun:sqlite";
 import { readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { portraitKeys, matchPortraitFile } from "../src/portrait.js";
 
-const db = new Database("db/duels.db", { readonly: true });
+const isBun = typeof Bun !== "undefined";
+const sqliteModuleName = isBun ? "bun:sqlite" : "node:sqlite";
+const m = await import(sqliteModuleName);
+const DatabaseSync = m.DatabaseSync;
+const db = new DatabaseSync("db/duels.db", { readonly: true });
+
 const chars = db.prepare("SELECT slug, name, aliases_norm FROM characters").all();
-db.close();
+db.close?.();
 const files = readdirSync("images");
 
 const map = {};
