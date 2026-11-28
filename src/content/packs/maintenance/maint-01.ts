@@ -74,29 +74,34 @@ export const pack: Pack = {
     // Nori: books tag "h" \u2192 "h,l"
     "nori": ["h,l",
       "A Dwarf of the company with a scattered past and a flute. Of the House of Durin, a more remote kinsman of Thorin.",
-      "A Dwarf of the company with a scattered past and a flute. The books never quite explain what he did ..."],  // Hobbits with corrected book tags — appear in both The Hobbit and LOTR, not just LOTR
-  "frodo-baggins": ["h,l",
-    "The Ring-bearer — a gentle hobbit who volunteers to carry the One Ring to Mount Doom because someone must. He loses a finger, and more, and gets no throne at the end: just the sea, and the West.",
-    "He bore the Morgul-wound and Shelob's sting and the Ring's slow weight to the very Crack of Doom — and at the last, his strength gone, he claimed the Ring rather than destroy it; it was Gollum's teeth that finished the quest. Named an Elf-friend and a lord of the Shire, he was never whole again: 'I tried to save the Shire, and it has been saved, but not for me.' Two years on, he sailed over Sea with Gandalf and Bilbo — the only mortal Ring-bearer to see Aman — and his ending there is not told.",
-    "He sailed over Sea with Gandalf and Bilbo, the only mortal Ring-bearers to reach the Undying Lands, and his fate there is not told."
-  },
-  "samwise-gamgee": ["h,l",
-    "The gardener of Bag End, who loved his master and would not leave him. He went out of the Shire with Frodo and the others, and he was the last of the Company over the Bridge of Khazad-døm, leading Bill out onto the dry ground. He fought the great spider Shelob with his own sword, and he bore the Ring for a little while. He came home to his garden and to Rose, and the Shire was a happier place for his coming.",
-    "He bore the Ring himself for a little while: he took it from Frodo at the Tower of Cirith Ungol, and gave it back when Frodo asked him for it. He fought Shelob with the little sword named Sting, which Frodo had carried before him, and on the road to the Cracks of Doom he carried Frodo on his back with the Ring in his hand, and said: 'I can't carry it for you, but I can carry you and it as well.' On the Caradhras pass Boromir carried him up through the snow, and Gandalf led Bill behind them. He was Master of the Shire, and Mayor of Michel Delving seven times, and the father of Elanor the Fair, of Goldilocks, of Frodo-lad, of Rosie-lass, of Merry and of Pippin, and of more children after them. Rose died on Mid-year's Day of the year 1482 by Shire reckoning, the sixty-first year of the Fourth Age; and on the twenty-second of September he rode out from Bag End, and gave the Red Book to Elanor at the Tower Hills. The tradition of the Fairbairns is that he passed the Towers, and went to the Grey Havens, and passed over Sea, last of the Ring-bearers: for Frodo had said to him, 'Though you too were a Ring-bearer, if only for a little while. Your time may come.'",
-    "He bore the Ring himself for a little while: he took it from Frodo at the Tower of Cirith Ungol, and gave it back when Frodo asked him for it. He fought Shelob with the little sword named Sting, which Frodo had carried before him, and on the road to the Cracks of Doom he carried Frodo on his back with the Ring in his hand, and said: 'I can't carry it for you, but I can carry you and it as well.' On the Caradhras pass Boromir carried him up through the snow, and Gandalf led Bill behind them. He was Master of the Shire, and Mayor of Michel Delving seven times, and the father of Elanor the Fair, of Goldilocks, of Frodo-lad, of Rosie-lass, of Merry and of Pippin, and of more children after them. Rose died on Mid-year's Day of the year 1482 by Shire reckoning, the sixty-first year of the Fourth Age; and on the twenty-second of September he rode out from Bag End, and gave the Red Book to Elanor at the Tower Hills. The tradition of the Fairbairns is that he passed the Towers, and went to the Grey Havens, and passed over Sea, last of the Ring-bearers: for Frodo had said to him, 'Though you too were a Ring-bearer, if only for a little while. Your time may come.'"]
-  "meriadoc-brandybuck": ["h,l",
-    "Merry — the clever one of the hobbit quartet, who studies maps, rides with the Rohirrim as a knight's squire, and kneels the Witch-king low so Éowyn can finish him.",
-    "He took the Black Breath from that stroke and was healed by Aragorn's own hands, then served King Éomer to the war's end as a knight of the Mark. Master of Buckland for a long life and the Shire's greatest scholar, he and Pippin rode south together in old age to Rohan and Gondor, died there within a year of each other, and were laid in Rath Öden among the great of Gondor — until the day they were set in honour beside King Elessar herself."],
-  "peregrin-took": ["h,l",
-    "Pippin — the young fool of the company who drops stones down wells, swears service to the Steward of Gondor, and saves his captain Faramir from a burning pyre. Grows up fast.",
-    "He looked into the palantir and drew Sauron's whole eye away from Frodo — arguably the quest's most useful mistake — and as a Guard of the Citadel he and Beregond hauled Faramir off his father's pyre. Thain of the Shire after his father and the greatest of the Tooks, he rode south with Merry at the end; their bones lie in Gondor, beside the King they rode to find."],  // Celeborn: add book-attested detail + tighten vague "refuges of the coast"
-  "celeborn": ["h,l,s",
-    "Galadriel's husband and co-ruler of Lothlórien — the calm silver lord beside the blazing star. Lord of the Galadhrim, who gave the phial of Galadriel to Frodo.",
-    "Celeborn of Doriath, kinsman of Thingol, outlasted the First Age and rose with Galadriel to rule Lothlórien. When she sailed he could not go with her: he stayed behind, lord of an emptying wood, and only after years followed her down to the Havens and over sea. Even among the Wise, some partings are slower than others."],
-  // Imrahil: correct the army-command claim, add Silver Swan standard to safe summary
-  "imrahil": ["h,l",
-    "The Prince of Dol Amroth, who rides to Minas Tirith with swan-knights and the Silver Swan standard, and learns in the Houses of Healing that Éowyn still lives — he is the one who tells Éomer she was borne there alive.",
-    "Elven-blooded, wise in war and in council, he led the sortie that saved Faramir from the field and was a captain at the Black Gate with the men of Dol Amroth. He sat among the captains who resolved to march on the Morannon, and ruled Dol Amroth long into the Fourth Age; the swan-knights' house endured after him. When Éomer asked for his sister, Imrahil said: 'But the Lady Éowyn was yet living when they bore her hither. Did you not know?' — giving Éomer the first hope she had survived."],
+      "A Dwarf of the company with a scattered past and a flute. The books never quite explain what he did ..."],
+
+    // Hobbits with corrected book tags \u2014 appear in both The Hobbit and LOTR, not just LOTR
+    "frodo-baggins": ["h,l",
+      "The Ring-bearer \u2014 a gentle hobbit who volunteers to carry the One Ring to Mount Doom because someone must. He loses a finger, and more, and gets no throne at the end: just the sea, and the West.",
+      "He bore the Morgul-wound and Shelob's sting and the Ring's slow weight to the very Crack of Doom \u2014 and at the last, his strength gone, he claimed the Ring rather than destroy it; it was Gollum's teeth that finished the quest. Named an Elf-friend and a lord of the Shire, he was never whole again: 'I tried to save the Shire, and it has been saved, but not for me.' Two years on, he sailed over Sea with Gandalf and Bilbo \u2014 the only mortal Ring-bearer to see Aman \u2014 and his ending there is not told."
+    ],
+    "samwise-gamgee": ["h,l",
+      "The gardener of Bag End, who loved his master and would not leave him. He went out of the Shire with Frodo and the others, and he was the last of the Company over the Bridge of Khazad-d\u00fbm, leading Bill out onto the dry ground. He fought the great spider Shelob with his own sword, and he bore the Ring for a little while. He came home to his garden and to Rose, and the Shire was a happier place for his coming.",
+      "He bore the Ring himself for a little while: he took it from Frodo at the Tower of Cirith Ungol, and gave it back when Frodo asked him for it. He fought Shelob with the little sword named Sting, which Frodo had carried before him, and on the road to the Cracks of Doom he carried Frodo on his back with the Ring in his hand, and said: 'I can't carry it for you, but I can carry you and it as well.' On the Caradhras pass Boromir carried him up through the snow, and Gandalf led Bill behind them. He was Master of the Shire, and Mayor of Michel Delving seven times, and the father of Elanor the Fair, of Goldilocks, of Frodo-lad, of Rosie-lass, of Merry and of Pippin, and of more children after them. Rose died on Mid-year's Day of the year 1482 by Shire reckoning, the sixty-first year of the Fourth Age; and on the twenty-second of September he rode out from Bag End, and gave the Red Book to Elanor at the Tower Hills. The tradition of the Fairbairns is that he passed the Towers, and went to the Grey Havens, and passed over Sea, last of the Ring-bearers: for Frodo had said to him, 'Though you too were a Ring-bearer, if only for a little while. Your time may come.'"
+    ],
+    "meriadoc-brandybuck": ["h,l",
+      "Merry \u2014 the clever one of the hobbit quartet, who studies maps, rides with the Rohirrim as a knight's squire, and kneels the Witch-king low so \u00c9owyn can finish him.",
+      "He took the Black Breath from that stroke and was healed by Aragorn's own hands, then served King \u00c9omer to the war's end as a knight of the Mark. Master of Buckland for a long life and the Shire's greatest scholar, he and Pippin rode south together in old age to Rohan and Gondor, died there within a year of each other, and were laid in Rath \u00d6den among the great of Gondor \u2014 until the day they were set in honour beside King Elessar himself."
+    ],
+    "peregrin-took": ["h,l",
+      "Pippin \u2014 the young fool of the company who drops stones down wells, swears service to the Steward of Gondor, and saves his captain Faramir from a burning pyre. Grows up fast.",
+      "He looked into the palantir and drew Sauron's whole eye away from Frodo \u2014 arguably the quest's most useful mistake \u2014 and as a Guard of the Citadel he and Beregond hauled Faramir off his father's pyre. Thain of the Shire after his father and the greatest of the Tooks, he rode south with Merry at the end; their bones lie in Gondor, beside the King they rode to find."
+    ],
+
+    // Celeborn: add book-attested detail + tighten vague "refuges of the coast"
+    "celeborn": ["h,l,s",
+      "Galadriel's husband and co-ruler of Lothl\u00f3rien \u2014 the calm silver lord beside the blazing star. Lord of the Galadhrim, who gave the phial of Galadriel to Frodo.",
+      "Celeborn of Doriath, kinsman of Thingol, outlasted the First Age and rose with Galadriel to rule Lothl\u00f3rien. When she sailed he could not go with her: he stayed behind, lord of an emptying wood, and only after years followed her down to the Havens and over sea. Even among the Wise, some partings are slower than others."],
+    // Imrahil: correct the army-command claim, add Silver Swan standard to safe summary
+    "imrahil": ["h,l",
+      "The Prince of Dol Amroth, who rides to Minas Tirith with swan-knights and the Silver Swan standard, and learns in the Houses of Healing that \u00c9owyn still lives \u2014 he is the one who tells \u00c9omer she was borne there alive.",
+      "Elven-blooded, wise in war and in council, he led the sortie that saved Faramir from the field and was a captain at the Black Gate with the men of Dol Amroth. He sat among the captains who resolved to march on the Morannon, and ruled Dol Amroth long into the Fourth Age; the swan-knights' house endured after him. When \u00c9omer asked for his sister, Imrahil said: 'But the Lady \u00c9owyn was yet living when they bore her hither. Did you not know?' \u2014 giving \u00c9omer the first hope she had survived."],
   },
 
   // Places: full PlaceRow [slug, name, type, books, description].
@@ -131,7 +136,7 @@ export const pack: Pack = {
       "The icy waste of the far north, remnant of Morgoth's old cold \u2014 the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice. Here Arvedui Last-king perished in the Bay of Forochel in 1974, and the palant\u00edri of Annuminas and Amon S\u00fbl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion, hardly more than a hundred leagues north of the Shire."],
 
     // From session-01.ts (Ilmarin)
-    ["ilmarin", "Ilmarin", "hall", "h,l",
+    ["ilmarin", "Ilmarin", "realm", "h,l",
       "The dwelling of Manw\u00eb and Varda on the summit of Taniquetil, from whose windows they look out over all Arda."],
 
     // New place: Towers of the Teeth (Carchost & Narchost)
