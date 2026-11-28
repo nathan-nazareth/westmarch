@@ -1118,8 +1118,6 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "A toss-up: the amped Spider's hunger against the Dreamer's veils — equal on the numbers.",
     src: "s",
   },
-    chronicle: "turin",
-  },
 };
 
 /** The canon-duel map: the hand-written notes plus the night-shift packs'. */
