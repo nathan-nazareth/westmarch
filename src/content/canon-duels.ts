@@ -74,6 +74,20 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
     chronicle: "tulkas",
   },
+
+  // ⚔️ Melkor Prime above Tulkas — the cosmic apex (Silmarillion)
+  "melkor-prime|tulkas": {
+    note: "At the height of his power Melkor would have crushed Tulkas; the Silmarillion ranks Melkor Prime above all Valar. The chronicle scores Melkor Prime the stronger.",
+    src: "s",
+    chronicle: "melkor-prime",
+  },
+
+  // ⚔️ Ungoliant (Hungry) vs. Varda (Silmarillion)
+  "ungoliant-hungry|varda": {
+    note: "Varda Elbereth, Queen of Stars, kindled the stars to combat the dark; her blinding cosmic light burns away the Spider's shadow-form. The chronicle scores Varda the stronger.",
+    src: "s",
+    chronicle: "varda",
+  },
   "beren|morgoth-diminished": {
     note: "The books do not give this to Beren. He drew the knife Angrist and cut a Silmaril from the Iron Crown, but the knife snapped, and only a shard flying smote Morgoth's cheek; Morgoth lived, and Beren fled Angband and was slain (The Silmarillion, 'Of Beren and Lúthien'). The chronicle scores Morgoth the stronger.",
     src: "s",
