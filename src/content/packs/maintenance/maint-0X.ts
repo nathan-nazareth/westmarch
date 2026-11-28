@@ -37,6 +37,27 @@ export const pack: Pack = {
       "Brand son of Bain, King of Dale, descendant of Bard the Bowman who slew Smaug, ally of the Dwarves and friend to the Hobbits in the War of the Ring.",
       "Brand is the son of Bain and grandson of Bard the Bowman; his realm reaches far south and east of Esgaroth (Lake-town). In the War of the Ring he sends aid to the Dwarves of the Lonely Mountain and keeps the High Pass open against Enemy agents. He is an ally of the Shire and is mentioned among the kings who send messengers to the Dúnedain. After the war his realm extends over the lands east of the River as well."
     ],
+
+    // Saruman: appears in LOTR and Silmarillion, but NOT in The Hobbit.
+    // Tag was l,h,s (over-claiming The Hobbit); fix to l,s.
+    "saruman": ["l,s",
+      "The head of the wizards — the one who was supposed to be the best of them. He studied the enemy too closely, wanted the Ring for himself, and turned Isengard into a war factory before the end.",
+      "Curunír, 'man of skill', came first of the Five, arrayed in white, and took the headship of the White Council though Galadriel had wanted Gandalf. His army broke at Helm's Deep and his machines at Isengard; the Ents caged him in his tower until he talked his way out and crawled to the Shire, where he ruled a petty tyranny of ruffians as 'Sharkey'. Frodo spared him; his own slave Wormtongue did not, cutting his throat at Bag End — and his spirit rose from the body, naked and shrinking, and was blown away, denied return by the West."],
+
+    // Radagast: tagged l,h,s but The Hobbit does not mention Radagast.
+    // The Silmarillion (Istari section) and LOTR both mention him.
+    // Fix: l,h,s → l,s
+    "radagast": ["l,s",
+      "The brown wizard, friend of every bird and beast. He neglects the great war for the sake of hedgehogs — but his birds end up gathering intelligence for the good side anyway.",
+      "Yavanna chose him, which explains everything. He was tricked by Saruman into luring Gandalf to Orthanc, but sent Gwaihir with the warning that saved him. No tale tells what became of him; the eagles' messages may still come."],
+
+    // Aragorn: tagged l,h but appears in Silmarillion Appendix (The Heir of Isildur).
+    // Fix: add s to make l,h,s
+    "aragorn": ["l,h,s",
+      "The Ranger called Strider, who sits in the corner of an inn smoking a pipe — and is secretly the heir of Isildur and the throne of Gondor. Eighty-seven years old at the War of the Ring, in love with Arwen, and the best swordsman of his age. 'All that is gold does not glitter.'",
+      "He was fostered as Estel in Rivendell, served in disguise under the names Thorongil in both Gondor and Rohan, and hunted the Enemy for sixty years before Frodo was born. Crowned King Elessar after the War, he wed Arwen, ruled for one hundred and twenty years, rebuilt the North and South Kingdoms, and at the last, aged two hundred and ten, laid himself down in the House of the Kings and gave back the gift willingly — the last king to die in peace for many an age."
+    ],
+
   },
 
   // No places, dictionary, articles, relations, groups, canon duels, or lore checks this batch.
