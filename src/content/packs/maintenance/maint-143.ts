@@ -1,45 +1,39 @@
-// ─── Dictionary origin & tag fixes — batch 1 ─────────────────────────────────
-// Corpus-verified corrections to the base dictionary:
-// - Add missing origins to Dwarvish entries (guide:qa failures)
-// - Fix book tags for entries with clear over/under-claims
+// ─── Guide fixes: amdir, voronwe, erestor ──────────────────────────────────
+// Verified against .tmp-books/silmarillion.txt + .tmp-books/lotrCombined.txt + appendices
+// Amdir: not in any published book → empty tag, desc/deep rewritten to note this
+// Voronwe: in Silmarillion Ch. 23 — tag 's' correct, content accurate, minor tightening
+// Erestor: in LotR only — tag 'l' correct, content accurate, minor tightening
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-143",
-  title: "Dictionary origin & book-tag fixes (batch 1)",
-  scope: "Add missing origins to 3 Dwarvish entries; fix 12 dictionary book tags per corpus evidence.",
+  title: "Guide fixes: amdir, voronwe, erestor",
+  scope: "Fix Amdir (non-book character), tighten Voronwe and Erestor entries.",
 
-  // ─── Dictionary ────────────────────────────────────────────────────────────
-  dictionary: [
-    // Fix missing origins (guide:qa failures)
-    ["Durin the Deathless", "Durin the Deathless — the eldest of the Seven Fathers of the Dwarves, who woke at Mount Gundabad and founded Khazad-dûm. He lived so long he was called 'the Deathless', and his line believed he would return six times. The last was Durin VII, who would delve Moria anew.", "Khuzdul", "h,l"],
-    ["Oin", "Óin — one of the thirteen Dwarves of Thorin's company, brother of Glóin, uncle of Gimli. Died in Moria during Balin's colony (TA 2989–2994).", "Khuzdul", "h,l"],
-    ["Ori", "Ori — one of the thirteen Dwarves of Thorin's company, brother of Dori and Nori. Died in Moria during Balin's colony; wrote the last pages of the Book of Mazarbul.", "Khuzdul", "h,l"],
+  characters: {
+    "amdir": [
+      "",
+      "Amdír (also called Malgalad) is not named in The Hobbit, The Lord of the Rings, or The Silmarillion. He appears only in Unfinished Tales and The History of Middle-earth as a king of Lórien who fell in the Battle of the Dagorlad.",
+      "The published books do not mention Amdír. In Unfinished Tales ('The History of Galadriel and Celeborn') and The War of the Jewels he is named as a Sindarin lord who ruled Lórien in the Second Age, led an army from Lórien and Eriador against Sauron in SA 1700, and was slain with most of his host in the Battle of the Dagorlad (not the Last Alliance). His son Amroth succeeded him. The published Lord of the Rings and Silmarillion give no account of Lórien's rulers between the First Age and Celeborn and Galadriel."
+    ],
+    "voronwe": [
+      "s",
+      "The mariner who alone survived Ulmo's storm and guided the mortal Tuor to the hidden gates of Gondolin. Turgon sent him as a messenger to Valinor; Ulmo wrecked the fleet, and Voronwë alone was cast back to Middle-earth.",
+      "Voronwë, son of Aranwë, sailed in the last of the seven ships Turgon sent westward. When it foundered in a great storm within sight of land, Ulmo saved him alone and cast him ashore in Nevrast. There he met Tuor at Vinyamar and, recognizing the arms Turgon had left there, guided him through the Fell Winter to the hidden door of Gondolin, where Tuor delivered Ulmo's warning. The Silmarillion tells no more of Voronwë; no tale records his death or later fate. (*The Silmarillion*, Ch. 23, 'Of Tuor and the Fall of Gondolin')"
+    ],
+    "erestor": [
+      "l",
+      "Erestor was the chief counsellor of Elrond's household at Rivendell. At the Council of Elrond he pressed the problem of the Ring's disposal and asked Gandalf whether Tom Bombadil might keep it harmless.",
+      "The Fellowship of the Ring (Book II, Ch. 3, 'The Council of Elrond') introduces Erestor as chief of Elrond's counsellors beside Glorfindel. He urges sending the Ring to Bombadil, and when Gandalf rejects that course, asks who can read the riddle of the Ring, then concludes the only paths are to hide it or unmake it — both beyond their power. In The Return of the King (Book V, Ch. 8, 'The Steward and the King') he rides with Glorfindel and the household of Rivendell to Minas Tirith for Aragorn and Arwen's wedding. The books do not state his later fate or departure over Sea."
+    ],
+  },
 
-
-
-    // Fix over-claims (tagged l,s but only in LOTR)
-    ["Andúril", "Andúril, Flame of the West — the sword reforged from the shards of Narsil for Aragorn before the War of the Ring. 'Very bright was that sword when it was made whole again; the light of the sun shone redly in it, and the light of the moon shone cold, and its edge was hard and keen.'", "", "l"],
-    ["Elessar", "Elessar — 'Elfstone', the name given to Aragorn by the people of Gondor, and also the green jewel (the *Elfstone* or *Elessar*) given to him by Galadriel. The jewel was a gift of healing, set in a silver brooch shaped like an eagle.", "", "l"],
-    ["Entwives", "The Entwives — the female Ents, who loved gardens and cultivated lands rather than wild forests. They lived in the Brown Lands east of the Anduin before Sauron's darkness drove them away. Treebeard and the Ents search for them still; their fate is unknown, but the old Ent-song hopes they will be found when the world is healed.", "", "l"],
-    ["Gift of Men", "Death — the second of the two Dooms of the Children of Ilúvatar, given to Men alone: not a punishment, not a failure of making, but a release and an ending, freely bestowed, and in the end the most envied thing the Elder Days ever knew.", "Westron", "l"],
-    ["Two Trees, the", "The Two Trees of Valinor — Telperion (silver) and Laurelin (gold), which lit the land of the Valar before the Sun and Moon. Their light was stolen by Morgoth and Ungoliant; their last flower and fruit became the Moon and Sun.", "Quenya", "s"],
-
-    // Fix under-claims (tagged s but appear in LOTR)
-    ["Akallabêth", "“The Downfallen” — the Númenóreans' own last word for their drowned island, and the title of the tale of its ruin that closes the Silmarillion. In Adûnaic, the tongue of the Kings of Númenor, *akallabêth* means precisely \"the Downfallen\" or \"the Fallen Down\"; the Elves called it *Atalantë* in Quenya, and the resemblance to Atlantis is deliberate on Tolkien's part.", "Adûnaic", "l,s"],
-    ["Years of the Trees", "The Years of the Trees — the long age of Arda when Valinor was lit by the Two Trees, Telperion and Laurelin, before the Sun and Moon were made. They ended with the Darkening of Valinor and the Flight of the Noldor. The Years of the Trees are counted in Valinor and form the timeline for the *Ainulindalë* and the first part of the *Quenta Silmarillion*.", "Quenya", "l,s"],
-
-    // Fix over-claim (tagged l,s but only in LOTR)
-    ["Watchful Peace, the", "The Watchful Peace — the four centuries (TA 2060–2460) when Sauron withdrew from Dol Guldur and the White Council held its peace. The term comes from the LOTR Appendices (Appendix B, The Third Age).", "Westron", "l"],
-  ],
-
-  // ─── Empty collections ────────────────────────────────────────────────────
   places: [],
   placeRegions: {},
   placeDeep: {},
   placeAliases: {},
-  characters: {},
+  dictionary: [],
   articles: [],
   roster: [],
   aliases: {},
