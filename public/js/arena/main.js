@@ -156,7 +156,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "c" || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if (!$("verdict").hidden && state.a && state.b) {
+  if (state.a && state.b) {
     e.preventDefault();
     copyPermalink($("copy-btn"));
   }

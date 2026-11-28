@@ -342,6 +342,7 @@ h5,
 h6 {
   text-wrap: balance;
   overflow-wrap: break-word;
+  line-height: 1.25;
   scroll-margin-top: var(--space-6);
 }
 /* Native buttons inherit the surrounding ink so controls never introduce a mismatched color. */
