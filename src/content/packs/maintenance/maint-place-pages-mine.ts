@@ -21,7 +21,7 @@ export const pack: Pack = {
     // fix: haudh-en-nirnaeth (Hill of Tears) stands on Anfauglith in Beleriand.
     // fix: helcaraxe (Helcaraxë) is the Grinding Ice between Valinor and Middle-earth,
     // not part of drowned Beleriand. *The Silmarillion*, \"Of the Flight of the Noldor\".
-    "Beleriand — the Drowned West": ["haudh-en-nirnaeth", "tumhalad"],
+    "Beleriand — the Drowned West": ["haudh-en-nirnaeth", "tumhalad", "haudh-en-arwen"],
     "Valinor & the Blessed Realm": ["helcaraxe"],
     "The Far East": ["cuivienen", "helcar"],
     // fix: Cirith Ungol, Torech Ungol and Durthang all lie in Mordor, on the
@@ -380,6 +380,7 @@ export const pack: Pack = {
     "mount-gram": ["Gram"],
     // Tumhalad aliases
     "tumhalad": ["the Field of Tumhalad", "Tumhalad plain"],
+    \"haudh-en-arwen\": ["the Ladybarrow", "T\x{fbr}", "Haudh-en-Arwen", "Hill of Haleth"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
