@@ -64,6 +64,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
     chronicle: "glaurung",
   },
+  "turin|carcharoth": {
+    note: "At the Gate of Angband Turin fought the wolf Carcharoth and wounded him deeply, but the Silmaril within him gave him power beyond mortal men. The chronicle scores Carcharoth the stronger, and the book gives Morgoth the Silmarils in the end.",
+    src: "s",
+    chronicle: "carcharoth",
+  },
   "fingolfin|morgoth-diminished": {
     note: "At the gate of Angband Fingolfin hewed Morgoth's foot with Ringil, and the blood gashed forth black and smoking and filled the pits of Grond; but the Hammer came down at the last, and the King of the Noldor was crushed to his knees and fell. Morgoth went ever halt of one foot after that day, and the pain of his wounds could not be healed (The Silmarillion, 'Of the Ruin of Beleriand'). The chronicle scores the Dark Lord the stronger, and the book records his victory.",
     src: "s",
