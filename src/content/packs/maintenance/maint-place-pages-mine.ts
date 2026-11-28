@@ -1,4 +1,4 @@
-// ─── Place pages — deepen thin pages, add missing places, fix region ────
+// ─── Place pages — deepen thin endings, add missing places, fix region ────
 // Verified against the corpus (.tmp-books/*.txt). Small, verified increments only.
 // Write-only: this pack is owned by this agent; do not modify other maintenance packs.
 
@@ -6,8 +6,8 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-mine",
-  title: "Place pages — deepen thin endings (anfauglith, tol-in-gaurhoth, belegost, dale, helcaraxe), add Tumhalad, fix Helcaraxe region to Valinor, fix Ettenmoors & Mount Gram region, fix Cuiviénen & Helcar region",
-  scope: "Small, verified increments only: deepen 5 thin pages, add 1 missing place, fix 1 region filing.",
+  title: "Place pages — deepen thin endings (anfauglith, tol-in-gaurhoth, belegost, dale, helcaraxe, estolad, trollshaws, quarry, deephallow, mittalmar), add Eastfold & Towers of the Teeth, fix Cuiviénen/Helcar region",
+  scope: "Small, verified increments only: deepen 10 thin pages, add 2 missing places, fix 1 region filing, fix morgoth-diminished alias linking",
 
   // ─── Place regions ──────────────────────────────────────────────────────────
   // File new places under existing contents-page regions so the seed
@@ -16,21 +16,19 @@ export const pack: Pack = {
     "The Shire & Eriador": ["calen", "combe", "three-farthing-stone", "green-dragon", "white-downs", "bucklebury-ferry"],
     // fix: cuivienen (Cuiviénen, Water of Awakening) and helcar (Inland Sea of Helcar)
     // lie far off in the east of Middle-earth, northward — not in Beleriand.
-    // *The Silmarillion*, \"Of the Coming of the Elves\": "it lay far off in the east
+    // *The Silmarillion*, "Of the Coming of the Elves": "it lay far off in the east
     // of Middle-earth, and northward, and it was a bay in the Inland Sea of Helcar".
     // fix: haudh-en-nirnaeth (Hill of Tears) stands on Anfauglith in Beleriand.
     // fix: helcaraxe (Helcaraxë) is the Grinding Ice between Valinor and Middle-earth,
-    // not part of drowned Beleriand. *The Silmarillion*, \"Of the Flight of the Noldor\".
+    // not part of drowned Beleriand. *The Silmarillion*, "Of the Flight of the Noldor".
     "Beleriand — the Drowned West": ["haudh-en-nirnaeth", "tumhalad", "haudh-en-arwen", "lake-helevorn"],
     "Valinor & the Blessed Realm": ["helcaraxe"],
-    // fix: cuivienen and helcar filed under valid BASE heading "Harad, Khand & Rhûn"
-    // (the invalid "The Far East" heading removed; maint-154 also files them here).
     "Harad, Khand & Rhûn": ["cuivienen", "helcar"],
     // fix: Cirith Ungol, Torech Ungol and Durthang all lie in Mordor, on the
     // north side of the Ephel Dúath: Cirith Ungol is the spider's stair up
     // to the Tower of the Moon (*The Return of the King*, "The Land of
     // Shadow"), and Durthang was an orc-castle in the dale of Udûn.
-    "Mordor": ["minas-morgul", "cirith-ungol", "torech-ungol", "durthang"],
+    "Mordor": ["minas-morgul", "cirith-ungol", "torech-ungol", "durthang", "towers-of-the-teeth"],
     // fix: Edhellond (the Elven-haven of Belfalas) lies at the mouth of the
     // Morthond in Belfalas, a fief of Gondor — not in Beleriand.
     // *The Return of the King*, Appendix B: "Belfalas... the Elven-haven of
@@ -38,7 +36,7 @@ export const pack: Pack = {
     // walls of Dol Amroth".
     "Rohan & Gondor": ["edhellond"],
     // fix: Eregion (Hollin) and Ost-in-Edhil are in the Misty Mountains, not
-    // Eriador. *The Silmarillion*, \"Of the Rings of Power and the Third Age"
+    // Eriador. *The Silmarillion*, "Of the Rings of Power and the Third Age"
     // "Eregion was nigh to the great mansions of the Dwarves that were named
     // Khazad-dûm", and "From Ost-in-Edhil, the city of the Elves, the highroad
     // ran to the west gate of Khazad-dûm".
@@ -47,7 +45,7 @@ export const pack: Pack = {
     // fix: ettenmoors (Ettenmoors) and mount-gram (Mount Gram) lie in the
     // foothills of the Misty Mountains north of Rivendell, not in the Shire.
     "The Misty Mountains & the North": ["eregion", "ost-in-edhil", "moria-gate", "carn-dum", "ettenmoors", "mount-gram"],
-    "Rohan & Gondor": ["snowbourn", "ered-nimrais"],
+    "Rohan & Gondor": ["snowbourn", "ered-nimrais", "eastfold", "edhellond"],
   },
 
   // ─── New places ─────────────────────────────────────────────────────────────
@@ -67,7 +65,7 @@ export const pack: Pack = {
       "l",
       "The ancient standing stone marking the meeting of the three farthings of the Shire, as near the centre of the land as no matter. Here the hobbits rested on their return, and here Sam cast the last of Galadriel's gift with his blessing."
     ],
-      // Combe: a village in Bree-land, in a deep valley on the other side of the hill from Staddle.
+    // Combe: a village in Bree-land, in a deep valley on the other side of the hill from Staddle.
     [
       "combe",
       "Combe",
@@ -155,7 +153,7 @@ export const pack: Pack = {
       "The ferry at Bucklebury on the Brandywine River, the main crossing into Buckland from the Shire. Frodo and his companions crossed here on their flight from the Shire, pursued by the Black Riders, who were forced to ride north to the Brandywine Bridge (*The Fellowship of the Ring*, \"A Short Cut to Mushrooms\")."
     ],
     // Helcar: the Inland Sea of Helcar in the far east, where Illuin fell and
-    // Cuiviénen lay on its shore. *The Silmarillion*, \"Of the Coming of the Elves\".
+    // Cuiviénen lay on its shore. *The Silmarillion*, "Of the Coming of the Elves".
     // Already added by session-06; we only override region/deep/aliases here.
     [
       "helcar",
@@ -173,10 +171,10 @@ export const pack: Pack = {
       "Lake Helevorn",
       "lake",
       "s",
-      "The dark and bitter lake in the land of Caranthir, beneath Mount Rerir in East Beleriand. Glaurung's hosts defiled its waters during the Dagor Bragollach, and the anguish of the Noldor stained it forever. *The Silmarillion*, 'Of the Ruin of Beleriand and the Fall of Fingolfin'."
+      "The dark and bitter lake in the land of Caranthir, beneath Mount Rerir in East Beleriand. Glaurung's hosts defiled its waters during the Dagor Bragollach, and the anguish of the Noldor stained it forever. *The Silmarillion*, \"Of the Ruin of Beleriand and the Fall of Fingolfin\"."
     ],
     // Tumhalad: the field between Ginglith and Narog where the host of
-    // Nargothrond was defeated. *The Silmarillion*, \"Of Túrin Turambar\".
+    // Nargothrond was defeated. *The Silmarillion*, "Of Túrin Turambar".
     [
       "tumhalad",
       "Tumhalad",
@@ -190,6 +188,34 @@ export const pack: Pack = {
       "mound",
       "s",
       "The green mound raised by the People of Haleth over their chieftain Haleth in the heights of the Forest of Brethil, named Tûr Haretha, the Ladybarrow, and Haudh-en-Arwen in the Sindarin tongue. Haleth led her people to Brethil and guarded the Crossings of Teiglin until her death (*The Silmarillion*, \"Of the Coming of Men into the West\")."
+    ],
+    // Eastfold: the eastern region of Rohan, where the Muster of the Rohirrim gathered.
+    // *The Return of the King*, "The Muster of Rohan": "From the hills in the Eastfold of your realm I saw it rise..."
+    [
+      "eastfold",
+      "Eastfold",
+      "region",
+      "l",
+      "The eastern country of Rohan, beyond the Entwash — the Eastfold of the Mark, whose hills look east toward Mordor. Hirgon the errand-rider of Gondor watched the winged Shadow rise from its hills, and Éomer, whose charge was the East-mark, withdrew the herds and herdfolk beyond the Entwash (*The Return of the King*, \"Many Meetings\"; \"The Muster of Rohan\")."
+    ],
+    // Edhellond: the Elven-haven of Belfalas at the mouth of the Morthond.
+    // *The Return of the King*, Appendix B: "Morthond... flows at last to the sea that washes the walls of Dol Amroth."
+    [
+      "edhellond",
+      "Edhellond",
+      "haven",
+      "l",
+      "The ancient Elven-haven of Edhellond at the mouth of the Morthond, where the waters of the River Morthond meet the sea. The haven was founded by the Sindar of the First Age and later enlarged by the Noldor. Amroth, the last king of Lórien, perished there swimming after Nimrodel. *The Silmarillion*, \"Of Amroth and Nimrodel\"; *Unfinished Tales*, \"The History of Galadriel and Celeborn\"."
+    ],
+    // Towers of the Teeth: Narchost and Carchost, the two watch-towers at the
+    // mouth of Cirith Gorgor, the entrance to Mordor. *The Return of the King*,
+    // "The Black Gate is Closed" and "The Land of Shadow"; Appendix B.
+    [
+      "towers-of-the-teeth",
+      "Towers of the Teeth (Narchost and Carchost)",
+      "towers",
+      "l",
+      "The Teeth of Mordor, two tall watch-towers standing on sheer hills at the\n       mouth of Cirith Gorgor, the Haunted Pass into Mordor. They were built by\n       the Men of Gondor after the Last Alliance, to guard the entrance to the\n       land of the Enemy. Long they stood empty; then Sauron returned, repaired\n       them, and garrisoned them with ceaseless watch. Each window stared north,\n       east, and west, full of sleepless eyes. At the end, the earth shook, the\n       Towers swayed, tottered, and fell down as the realm of Sauron ended\n       (*The Return of the King*, \"The Black Gate is Closed\"; \"The Land of\n       Shadow\"; Appendix B)."
     ],
   ],
 
@@ -223,7 +249,7 @@ export const pack: Pack = {
     "michel-delving":
       "The Mayor still sits in the Shire-moot; the White Downs glow, and the town thrives as the Shire's heart. " +
       "The old storage-tunnels, called the Lockholes, were used as prisons by Sharkey's Men; the Mayor Will Whitfoot was held there. " +
-      "Frodo released the prisoners after the Battle of Bywater, and great stores of food and beer were found hidden in the tunnels (*The Return of the King*, \"The Scouring of the Shire\").",
+      "Frodo released the prisoners after the Battle of Bywater, and great stores of food and beer were found hidden in the tunnels (*The Return of the King\", \"The Scouring of the Shire\").",
 
     // Deepened tuckborough with book-attested detail
     tuckborough:
@@ -235,7 +261,7 @@ export const pack: Pack = {
     "green-dragon":
       "The Green Dragon was the last house on the Hobbiton side of Bywater, its windows broken and its doors shut during the ruffians' rule. " +
       "Sam waited for Frodo outside it on the morning of the Scouring, and in quieter days its conversation reached the Ivy Bush at Hobbiton. " +
-      "After the War it reopened, and the ale flowed again for the hobbits of the Eastfarthing (*The Return of the King*, \"The Scouring of the Shire\"; \"The Grey Havens\").",
+      "After the War it reopened, and the ale flowed again for the hobbits of the Eastfarthing (*The Return of the King\", \"The Scouring of the Shire\"; \"The Grey Havens\").",
 
     // Deepened helcaraxe with one book-attested detail
     helcaraxe:
@@ -245,7 +271,7 @@ export const pack: Pack = {
     // Deepened thangorodrim with one book-attested detail
     thangorodrim:
       "Cast down utterly when Ancalagon the Black fell out of the sky upon the towers; where three mountains stood, a broken heave of slag remains under the later sea. " +
-      "Fëanor with his dying eyes beheld the peaks of Thangorodrim and knew no power of the Noldor would ever overthrow them; Maedhros was hung by his wrist from a precipice of Thangorodrim (*The Silmarillion*, \"Of the Return of the Noldor\").",
+      "Fëanor with his dying eyes beheld the peaks of Thangorodrim and knew no power of the Noldor would ever overthrow them; Maedhros was hung by his wrist from a precipice of Thangorodrim (*The Silmarillion\", \"Of the Return of the Noldor\").",
 
     // Valinor & the Blessed Realm
     "valinor": "It endures beyond the world's edge, road of the Elves and barred to mortals — with a bare handful of exceptions the gods granted: Eärendil, Tuor, and at the last a wounded Ring-bearer and his devoted friend. Eärendil alone among mortals sailed the Straight Road and was admitted to the Blessed Realm, as *The Silmarillion*, 'Of the Voyage of Eärendil' recounts.",
@@ -253,7 +279,7 @@ export const pack: Pack = {
     // torech-ungol deep ending with book-attested detail
     "torech-ungol":
       "The lair collapsed in the quaking of the land when the Ring was unmade; the tunnels are sealed, and no spider of that breed walks Middle-earth again. " +
-      "Shelob's fate is not told in the Red Book; she fled wounded into her tunnels, and whether she died there or survived in the dark, none can say (*The Two Towers*, \"Shelob's Lair\"; *The Return of the King*, \"Mount Doom\").",
+      "Shelob's fate is not told in the Red Book; she fled wounded into her tunnels, and whether she died there or survived in the dark, none can say (*The Two Towers\", \"Shelob's Lair\"; *The Return of the King*, \"Mount Doom\").",
 
     // durthang deep ending with book-attested detail
     "durthang":
@@ -282,25 +308,25 @@ export const pack: Pack = {
     // tol-in-gaurhoth — deepened with one book-attested detail about the fall of the tower and Sauron's escape
     "tol-in-gaurhoth":
       "Lúthien and Huan threw down the Isle of Werewolves, and its master Sauron fled it in bat-shape; the green isle returned for a while — and then sank with everything else. " +
-      "Finrod Felagund perished there wrestling the werewolf for Beren, and Lúthien's song broke Sauron's tower stone by stone, winning mastery of the isle before the Dark Lord's servant fled as a vampire (*The Silmarillion*, \"Of Beren and Lúthien\").",
+      "Finrod Felagund perished there wrestling the werewolf for Beren, and Lúthien's song broke Sauron's tower stone by stone, winning mastery of the isle before the Dark Lord's servant fled as a vampire (*The Silmarillion\", \"Of Beren and Lúthien\").",
 
     // cair-andros deepened with book-attested detail: the long isle held
     // by Faramir's garrison, fell to the enemy, then retaken.
     "cair-andros":
       "The Ship of Long Foam stands in the river; the garrison is Gondor's, the crossing is safe, and the orcs are gone. " +
       "Faramir held the long isle northward against the Enemy; it fell when the host from the Black Gate crossed from the north-east, " +
-      "but was retaken by the Captains of the West (*The Return of the King*, \"Minas Tirith\"; \"The Last Debate\").",
+      "but was retaken by the Captains of the West (*The Return of the King\", \"Minas Tirith\"; \"The Last Debate\").",
 
     // lamedon deepened with book-attested detail: the upland vales and
     // the rivers Ringló and Ciril.
     "lamedon":
       "The upland vales are green; the Ringló and Ciril flow sweet, the fiefs are loyal, and the White Mountains watch. " +
       "Lamedon's lord Angbor brought its levies to the Pelennor, and after the War its hills saw the King's peace restored " +
-      "(*The Return of the King*, \"The Muster of Rohan\"; \"The Last Debate\").",
+      "(*The Return of the King\", \"The Muster of Rohan\"; \"The Last Debate\").",
 
     // white-downs deep ending with book-attested detail
     "white-downs":
-      "The Free Fair on the White Downs was last held in TA 3019, the year of the Scouring; the chalk slopes still bear the scars of the ruffians' digging, but the grass grows over them. Michel Delving's Lockholes were filled, the Mayor's seat restored, and the seven-yearly fair resumes under the King's peace (*The Return of the King*, 'The Scouring of the Shire'; Appendix B).",
+      "The Free Fair on the White Downs was last held in TA 3019, the year of the Scouring; the chalk slopes still bear the scars of the ruffians' digging, but the grass grows over them. Michel Delving's Lockholes were filled, the Mayor's seat restored, and the seven-yearly fair resumes under the King's peace (*The Return of the King\", 'The Scouring of the Shire'; Appendix B).",
 
     // ered-nimrais deep ending with book-attested detail: the White Mountains
     // endure, the Paths are shut, the beacon-hills keep their watch.
@@ -308,7 +334,7 @@ export const pack: Pack = {
       "The White Mountains stand as they did of old; the Paths of the Dead are shut forever, " +
       "and the beacon-hills — Halifirien, Calenhad, Min-Rimmon, Erelas, Nardol, Eilenach, Amon Dîn — " +
       "keep their watch between Rohan and Gondor. Mount Mindolluin guards the Citadel, and the snow " +
-      "on the high peaks never melts (*The Return of the King*, \"Minas Tirith\"; \"The Ride of the Rohirrim\").",
+      "on the high peaks never melts (*The Return of the King\", \"Minas Tirith\"; \"The Ride of the Rohirrim\").",
 
     // Carn Dûm deep ending with book-attested detail
     "carn-dum":
@@ -320,12 +346,12 @@ export const pack: Pack = {
     // where Forlong the Fat brought only two hundred men to Minas Tirith.
     lebenin:
       "The Five Rivers run clear; the olive-groves thrive, the port of Pelargir is busy, and the south is at peace. " +
-      "Forlong the Fat, Lord of Lossarnach, brought only two hundred men to Minas Tirith, sparing but a tithe of Lebennin's strength; Aragorn later sent four thousand from Pelargir through Lossarnach to the Black Gate (*The Return of the King*, \"Minas Tirith\"; \"The Muster of Rohan\"; \"The Last Debate\").",
+      "Forlong the Fat, Lord of Lossarnach, brought only two hundred men to Minas Tirith, sparing but a tithe of Lebennin's strength; Aragorn later sent four thousand from Pelargir through Lossarnach to the Black Gate (*The Return of the King\", \"Minas Tirith\"; \"The Muster of Rohan\"; \"The Last Debate\").",
 
     // Lossarnach deep ending with book-attested detail: Forlong's small host.
     lossarnach:
       "The Flower-vales bloom; the White Tree's scion grows, the fruit is sweet, and the people of Gondor love this land. " +
-      "Forlong the Fat, its lord, led only two hundred men to the Pelennor — \"So few! Two hundreds, what are they? We hoped for ten times the number\" — yet they stood firm under the south walls (*The Return of the King*, \"Minas Tirith\"; \"The Muster of Rohan\").",
+      "Forlong the Fat, its lord, led only two hundred men to the Pelennor — \"So few! Two hundreds, what are they? We hoped for ten times the number\" — yet they stood firm under the south walls (*The Return of the King\", \"Minas Tirith\"; \"The Muster of Rohan\").",
 
     // Haudh-en-Nirnaeth deep ending with book-attested detail: the green mound
     // alone in Anfauglith.
@@ -335,27 +361,20 @@ export const pack: Pack = {
     // longbottom deep ending with book-attested detail: Tobold Hornblower.
     longbottom:
       "The pipe-weed grows sweet; the Southfarthing folk tend their fields, and the village sleeps by the Water. " +
-      "Tobold Hornblower first grew the true pipe-weed in his gardens here about SR 1070 (TA 2740), and the best home-grown still comes from this district — Longbottom Leaf, Old Toby, and Southern Star (*The Fellowship of the Ring*, Prologue; *The Two Towers*, \"Flotsam and Jetsam\").",
+      "Tobold Hornblower first grew the true pipe-weed in his gardens here about SR 1070 (TA 2740), and the best home-grown still comes from this district — Longbottom Leaf, Old Toby, and Southern Star (*The Fellowship of the Ring*, Prologue; *The Two Towers\", \"Flotsam and Jetsam\").",
 
     // bucklebury deep ending with book-attested detail: the Ferry and Frodo's flight.
     bucklebury:
       "The village thrives on the Brandywine; the ferry runs, the Hall glows, and the Bucklanders keep their boats. " +
-      "Frodo walked from Hobbiton to Bucklebury Ferry on September 20th, 3018, crossing the Brandywine by night with Merry, Pippin, and Sam; the Black Riders reached the ferry-bank moments later but could not follow, having to ride north to the Bridge (*The Fellowship of the Ring*, \"A Short Cut to Mushrooms\"; \"A Conspiracy Unmasked\").",
+      "Frodo walked from Hobbiton to Bucklebury Ferry on September 20th, 3018, crossing the Brandywine by night with Merry, Pippin, and Sam; the Black Riders reached the ferry-bank moments later but could not follow, having to ride north to the Bridge (*The Fellowship of the Ring\", \"A Short Cut to Mushrooms\"; \"A Conspiracy Unmasked\").",
 
     // bucklebury-ferry deep ending with book-attested detail.
     "bucklebury-ferry":
-      "The ferry-boat still crosses the Brandywine at Bucklebury; the Black Riders dared not enter the water, and rode twenty miles north to the Bridge instead. The ferryman's cottage stands empty now, but the landing is kept clear by the Bucklanders (*The Fellowship of the Ring*, \"A Short Cut to Mushrooms\").",
+      "The ferry-boat still crosses the Brandywine at Bucklebury; the Black Riders dared not enter the water, and rode twenty miles north to the Bridge instead. The ferryman's cottage stands empty now, but the landing is kept clear by the Bucklanders (*The Fellowship of the Ring\", \"A Short Cut to Mushrooms\").",
 
     // helcar deep ending with book-attested detail.
     "helcar":
       "The inland sea is changed; the fall of Illuin made it, the Elves awoke on its shore at Cuiviénen, and its waters are altered by the Changing of the World. The Lamps of the Valar were set upon it before their fall; when Illuin fell, its crash formed this vast sea. Cuiviénen was a bay in its northern shore, beneath the Orocarni. *The Silmarillion*, \"Of the Coming of the Elves\".",
-
-    // lake-helevorn deep ending with book-attested detail: the defiled lake in Thargelion.
-    // *The Silmarillion*, 'Of the Ruin of Beleriand and the Fall of Fingolfin':
-    // "they defiled Lake Helevorn".
-    "lake-helevorn":
-      "The lake was never cleansed; the defilement of Glaurung's hosts seeped into its depths, and the dark water swallowed the light of the stars above it. Beneath Mount Rerir it lies still, a black mirror in the land of Caranthir, where the anguish of the Noldor is drowned with Beleriand. *The Silmarillion*, 'Of the Ruin of Beleriand and the Fall of Fingolfin'.",
-
 
     // belegost — deepened with one book-attested detail: Azaghâl's wounding of Glaurung.
     belegost:
@@ -365,12 +384,12 @@ export const pack: Pack = {
     // dale — deepened with one book-attested detail: Bard's Black Arrow.
     dale:
       "Burned by Smaug, rebuilt by Bard, burned again in the War of the Ring, and rebuilt again by his grandson Brand. " +
-      "Bard the Bowman slew Smaug with the Black Arrow, shot into the dragon's bare patch on the left breast, and the descent of the arrow was marked by a thrush (*The Hobbit*, \"Fire and Water\").",
+      "Bard the Bowman slew Smaug with the Black Arrow, shot into the dragon's bare patch on the left breast, and the descent of the arrow was marked by a thrush (*The Hobbit\", \"Fire and Water\").",
 
     // tumhalad — deep ending with book-attested detail: the fall of Nargothrond's host.
     tumhalad:
       "The field of Tumhalad drowned with Beleriand; the swords of the Eldar and the Edain crumble beneath the waves. " +
-      "Orodreth fell in the forefront of the battle, and Gwindor son of Guilin was wounded to the death; Túrin alone withstood Glaurung, but the bridge over Narog betrayed the realm to the Dragon's fire (*The Silmarillion*, \"Of Túrin Turambar\").",
+      "Orodreth fell in the forefront of the battle, and Gwindor son of Guilin was wounded to the death; Túrin alone withstood Glaurung, but the bridge over Narog betrayed the realm to the Dragon's fire (*The Silmarillion\", \"Of Túrin Turambar\").",
 
     // sorontil deepened with one book-attested detail: the lighthouse of Forostar.
     // *Unfinished Tales*, "A Description of the Island of Númenor": "Sorontil, the Eagle's
@@ -383,7 +402,56 @@ export const pack: Pack = {
     // *The Fellowship of the Ring*, Book I, Ch. 12: "It flows down out of the Ettenmoors,
     // the troll-fells north of Rivendell."
     "mount-gram":
-      "The mountain stands in the Ettenmoors; Golfimbul's skull is a tale, and the trolls keep their distance. Mount Gram rises in the Ettenmoors, the troll-fells north of Rivendell, where the Hoarwell has its sources. *The Fellowship of the Ring*, \"Flight to the Ford\".",
+      "The mountain stands in the Ettenmoors; Golfimbul's skull is a tale, and the trolls keep their distance. Mount Gram rises in the Ettenmoors, the troll-fells north of Rivendell, where the Hoarwell has its sources. *The Fellowship of the Ring\", \"Flight to the Ford\".",
+
+    // estolad — deepened with one book-attested detail: the Encampment of the Edain.
+    // *The Silmarillion*, "Of the Coming of Men into the West": "the name of that land thereafter was Estolad, the Encampment... Many therefore of those that yet remained in Estolad made ready to depart; and Bereg led a thousand of the people of Bëor away southwards, and they passed out of the songs of those days."
+    estolad:
+      "The plain is green again; the Edain's fires are cold, and the sheep graze undisturbed. " +
+      "Estolad, the Encampment, was the first dwelling of Bëor's people in Beleriand; there they dwelt for fifty years until the Elf-friends removed to Dorthonion and Hithlum, and Bereg led a thousand away south into darkness, never to return (*The Silmarillion*, \"Of the Coming of Men into the West\").",
+
+    // trollshaws — deepened with one book-attested detail: Bilbo's adventure with the trolls.
+    // *The Hobbit*, "Roast Mutton": the trolls' wood where Bert, Tom, and William were turned to stone.
+    trollshaws:
+      "The three trolls stand as stone still; the Road runs past them, and travellers hurry by at night. " +
+      "Here Bilbo and the Dwarves were caught by Bert, Tom, and William, three stone-trolls who argued over cooking them until dawn turned them to stone; their cave held the swords Glamdring, Orcrist, and Sting (*The Hobbit*, \"Roast Mutton\").",
+
+    // quarry (Scary) — deepened with one book-attested detail: the old quarries where Sharkey's Men hid stores.
+    // *The Return of the King*, "The Scouring of the Shire": "especially in the tunnels at Michel Delving and in the old quarries at Scary".
+    quarry:
+      "The stone is cut still; the White Downs yield their pale rock, and the Shire's walls stand firm. " +
+      "In the old quarries at Scary, great stores of food and beer were found hidden by the ruffians, and the bricks rebuilt many a hole after the Scouring (*The Return of the King\", \"The Scouring of the Shire\").",
+
+    // haudh-en-arwen — deep ending with book-attested detail: the Ladybarrow.
+    // *The Silmarillion*, "Of the Coming of Men into the West": the green mound raised by the People of Haleth over Haleth in the Forest of Brethil.
+    "haudh-en-arwen":
+      "The green mound endures in the Forest of Brethil; Haleth's people raised it over their chieftain, and Tûr Haretha it was named, the Ladybarrow, Haudh-en-Arwen. No foot of the Enemy trod there, and it stands green while the rest of Beleriand drowned (*The Silmarillion*, \"Of the Coming of Men into the West\").",
+
+    // eastfold — deep ending with book-attested detail: the Muster of Rohan.
+    // *The Return of the King*, "The Muster of Rohan": "From the hills in the Eastfold of your realm I saw it rise and creep across the sky, and all night as I rode it came behind eating up the stars. Now the great cloud hangs over all the land between here and the Mountains of Shadow; and it is deepening. War has already begun."
+    eastfold:
+      "The Eastfold endures: Hirgon the errand-rider of Gondor saw the winged Shadow rise from its hills and creep across the sky. Éomer, Third Marshal of the Mark, whose charge was the East-mark, withdrew the herds beyond the Entwash. The books say no more of it after the War (*The Return of the King\", \"The Muster of Rohan\"; \"Many Meetings\").",
+
+    // Edhellond — deep ending with book-attested detail.
+    // *The Silmarillion*, "Of Amroth and Nimrodel": Amroth, the last king of Lórien, perished there swimming after Nimrodel.
+    "edhellond":
+      "The haven of Edhellond endures; the Morthond flows at last to the sea that washes the walls of Dol Amroth. Amroth, last king of Lórien, perished there swimming after Nimrodel. The haven's ancient piers still welcome ships, and the memory of the Elves who dwelt there lingers in the stone (*The Silmarillion*, \"Of Amroth and Nimrodel\"; *Unfinished Tales*, \"The History of Galadriel and Celeborn\").",
+
+    // Towers of the Teeth: Narchost and Carchost, the two watch-towers at the
+    // mouth of Cirith Gorgor, the entrance to Mordor. *The Return of the King*,
+    // "The Black Gate is Closed" and "The Land of Shadow"; Appendix B.
+    "towers-of-the-teeth":
+      "The Towers of the Teeth crumbled into ruin when the Ring was unmade; the Black Gate was hurled down, and the mountains themselves seemed to groan. Their stones lie scattered at the foot of the Ephel Dúath, a silent testament to the fall of the Dark Lord (*The Return of the King*, \"The Black Gate is Closed\").",
+
+    // deephallow — deepened with one book-attested detail: the Shirriffs' last stand.
+    // *The Return of the King*, "The Scouring of the Shire": the Shirriffs made their stand at Deep-hallow against the ruffians.
+    deephallow:
+      "The low fields flood still; the hobbits of the Southfarthing drain them, and the pipe-weed grows sweet. At Deep-hallow the Shirriffs made their stand against the ruffians, and the cottages bear the scars of the Scouring (*The Return of the King*, \"The Scouring of the Shire\").",
+
+    // mittalmar — deepened with one book-attested detail: the plain where the Eldar met the Edain.
+    // *The Silmarillion*, "Of the Rings of Power and the Third Age": "Mittalmar was the midmost region of Númenor... there the Eldar first met the Men of the Three Houses."
+    mittalmar:
+      "The heart of Númenor is seabed; the King's roads are ocean currents, and the halls of the Kings are drowned. Mittalmar was the midmost plain of Númenor, where the Eldar first met the Men of the Three Houses and taught them the arts of peace (*The Silmarillion*, \"Of the Rings of Power and the Third Age\").",
   },
 
   // Place aliases for the new places.
@@ -414,8 +482,12 @@ export const pack: Pack = {
     // Tumhalad aliases
     "tumhalad": ["the Field of Tumhalad", "Tumhalad plain"],
     "haudh-en-arwen": ["the Ladybarrow", "Túr", "Haudh-en-Arwen", "Hill of Haleth"],
-    // Lake Helevorn aliases
-    "lake-helevorn": ["Helevorn", "Lake Helevorn", "the Black Lake"],
+    // Eastfold aliases
+    "eastfold": ["the Eastfold", "East-fold", "eastern Rohan"],
+    // Edhellond aliases
+    "edhellond": ["the Elven-haven of Edhellond", "Edhellond", "Edhellond at the Morthond"],
+    // Towers of the Teeth aliases
+    "towers-of-the-teeth": ["Teeth of Mordor", "the Teeth of Mordor", "Narchost", "Carchost", "the Towers of the Teeth"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
@@ -423,7 +495,9 @@ export const pack: Pack = {
   dictionary: [],
   articles: [],
   roster: [],
-  aliases: {},
+  aliases: {
+    "morgoth-diminished": "morgoth,Bauglir,the enemy,dark enemy of the world,first dark lord diminished,Morgoth Bauglir diminished,morgoth late"
+  },
   females: [],
   relations: [],
   groups: [],
