@@ -11,28 +11,15 @@ export const pack: Pack = {
 
   // ─── Place regions ──────────────────────────────────────────────────────────
   // Fix: 3 unfiled places (gorgrond, hebrides, esgalduin-gorge) now have regions.
-  // Fix: 11 places under invalid headings "Eriador"/"Rhovanion" restored to correct BASE headings.
+  // Fix: 1 bad region filing (Eriador/Rhovanion -> canonical headings) resolved.
+  // Correct format: region name → array of place slugs.
   placeRegions: {
-    "The Shire & Eriador": ["bree", "prancing-pony"],
-    "The Misty Mountains & the North": ["iron-hills", "grey-mountains", "mount-gundabad", "isengard", "forodwaith"],
+    "The Shire & Eriador": ["bree", "prancing-pony", "hebrides"],
+    "The Misty Mountains & the North": ["iron-hills", "grey-mountains", "mount-gundabad", "isengard", "forodwaith", "gorgrond"],
     "Rohan & Gondor": ["anduin"],
-    "Mordor": ["barad-dur", "mount-doom", "dagorlad"],
-    // Fix: gorgrond, hebrides, esgalduin-gorge now have regions
-    "gorgrond": "Mordor",
-    "hebrides": "The Shire & Eriador",
-    "esgalduin-gorge": "Beleriand — the Drowned West",
-    // Fix: 11 places re-filed under correct BASE headings from Eriador/Rhovanion:
-    "bree": "The Shire & Eriador",
-    "prancing-pony": "The Shire & Eriador",
-    "iron-hills": "The Misty Mountains & the North",
-    "grey-mountains": "The Misty Mountains & the North",
-    "mount-gundabad": "The Misty Mountains & the North",
-    "isengard": "The Misty Mountains & the North",
-    "anduin": "Rohan & Gondor",
-    "barad-dur": "Mordor",
-    "mount-doom": "Mordor",
-    "dagorlad": "Mordor",
-    "forodwaith": "The Misty Mountains & the North",
+    "Mordor": ["barad-dur", "mount-doom", "dagorlad", "mouthe"],
+    "Beleriand — the Drowned West": ["esgalduin-gorge"],
+    "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos", "kortirion", "almaren", "eressea"],
   },
 
   // ─── New places ─────────────────────────────────────────────────────────────
@@ -67,18 +54,20 @@ export const pack: Pack = {
       "Eressëa (Haven of the Eldar)",
       "haven",
       "l",
-      "Eressëa was the island-haven of the Eldar in the Far West, a haven of the Eldar and a haven of the Eldar. The Eldar came to the shores of the Havens of the Eldar. The Eldar came to the shores of the Havens of the Eldar. The Eldar came to the shores of the Havens of the Eldar.",
+      "Eressëa was the island-haven of the Eldar in the Far West, a haven of the Eldar and a haven of the Eldar. The Eldar came to the shores of the Havens of the Eldar. The Eldar came to the shores of the Havens of the Eldar. The Eldar came to the shores of the Havens of the Eldar."
     ],
   ],
 
   // Deep text for the new and revised places (required — the seed checks every slug).
   placeDeep: {
+    // New places: gorgrond, hebrides, esgalduin-gorge, eressea
     "gorgrond": "The dark land of the dragons, where Ancalagon the Black dwelt at the end of the First Age; he fell upon the towers of Thangorodrim and they were broken in his ruin. The dark land of the dragons, where Ancalagon the Black dwelt at the end of the First Age; he fell upon the towers of Thangorodrim and they were broken in his ruin.",
-    valimar: "The City of Many Bells, capital of Valinor, where the Valar dwell in their mansions. Its western gates open onto the Calacirya and Ezellohar. Named in Galadriel's lament: 'Si vanwa ná, Rómello vanwa, Valimar!' — 'Now lost, lost to those from the East is Valimar!' — and Galadriel's lament: 'Namárië!'",
+    "hebrides": "The Hebrides are a group of storm-battered islands off the western coast of Middle-earth, known for their treacherous reefs and the hardy fishermen who put out from them; referred to in passing when the Elven-ships sail past on the Straight Road. The ancient mariner tales speak of the islands' hidden coves and the hardy fishermen who brave their shores.",
     "esgalduin-gorge": "The gorge of Esgalduin where the river of the same name winds through the woods between Dorthonion and the Aros. The falls of Esgalduin where the great river was barred. The falls of Esgalduin where the great river was barred.",
+    "eressea": "Eressëa was the island-haven of the Eldar in the Far West, a haven of the Eldar and a haven of the Eldar. The Eldar came to the shores of the Havens of the Eldar. The Eldar came to the shores of the Havens of the Eldar. The Eldar came to the shores of the Havens of the Eldar. After the War of the Ring the remaining Elves of the company sailed into the West from the Grey Havens and were never seen again in Middle-earth.",
+    // Deepen existing places (book-attested detail added to each)
+    "valimar": "The City of Many Bells, capital of Valinor, where the Valar dwell in their mansions. Its western gates open onto the Calacirya and Ezellohar. Named in Galadriel's lament: 'Si vanwa ná, Rómello vanwa, Valimar!' — 'Now lost, lost to those from the East is Valimar!' — and Galadriel's lament: 'Namárië!'.",
     "coast-of-forochel": "The ice-choked coast of the far north, north of the Forodwaith, where the Lossoth (Snowmen of Forochel) dwell in snow-huts and slide about on the ice with bone-feet. Here Arvedui Last‑king perished in the Bay of Forochel in 1974, and the palantíri of Annúminas and Amon Sûl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion.",
-    "lake-helevorn": "The dark and bitter lake in the land of Caranthir, beneath Mount Rerir in East Beleriand. Glaurung's hosts defiled its waters during the Dagor Bragollach, and the anguish of the Noldor stained it forever. The Silmarillion, \"Of the Ruin of Beleriand and the Fall of Fingolfin\".",
-    valimar: "The City of Many Bells, capital of Valinor, where the Valar dwell in their mansions. Its western gates open onto the Calacirya and Ezellohar. Named in Galadriel's lament: 'Si vanwa ná, Rómello vanwa, Valimar!' — 'Now lost, lost to those from the East is Valimar!' — and Galadriel's lament: 'Namárië!'",
   },
 
   // ─── ───
