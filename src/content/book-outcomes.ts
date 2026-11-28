@@ -908,12 +908,19 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At the Black Gate Gandalf rejected the Messenger's terms, cast aside his cloak, and a white light shone forth; the Mouth recoiled before his upraised hand and Gandalf seized the tokens from him.",
     src: "l", kind: "winner",
   },
+  // 🏰 The Black Gate — Gandalf and the Nazgûl 🏰
+  "gandalf|nazgul": {
+    winner: "gandalf",
+    how: "At the Ford of Bruinen the Nine Riders rode into the water; Gandalf raised his hand and a great flood came down, white flames flickering on the crests, and the black horses were filled with madness and bore their riders away. The books record Gandalf's flood destroying the Nazgûl; the chronicle scores Gandalf the stronger.",
+    src: "l", kind: "winner",
+  },
+
 
   // 👑 The Dead Men of Dunharrow — Aragorn commands the Oathbreakers (LOTR)
   "aragorn|king-of-the-dead": {
     winner: "aragorn",
     how: "The King of the Dead stood out before the host and broke his spear and cast it down, then bowed low and turned away; the Dead host withdrew at the word of the Heir of Isildur (The Return of the King, 'The Battle of the Pelennor Fields').",
-    src: "l", kind: "override",
+    src: "l", kind: "winner",
   },
 
   // 🧝 Galadriel vs Celeborn & Melian 🧝

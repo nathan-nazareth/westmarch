@@ -32,7 +32,7 @@ export const pack: Pack = {
 
     // Bregalad (Quickbeam): Ent of Fangorn, appears in LOTR only (The Two Towers).
     // Verified against corpus: 0 hits in silmarillion.txt or Hobbit.
-    "bregalad": ["l",
+    "quickbeam": ["l",
       "An Ent of Fangorn forest, younger son of Skinbark, known in the Westron tongue as Quickbeam because he said yes before an elder Ent finished his question. He drank quickly and kept rowan-trees in his ent-house, singing their song.",
       "His home rowan-trees were cut down by Orcs with axes, filling him with sorrow and haste against Isengard. He walked with Merry and Pippin, showed them his ent-house beneath a green bank, and marched with Treebeard to the overthrow of Isengard."],
 
