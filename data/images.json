@@ -61,7 +61,7 @@
   "glorfindel": "Glorfindel.png",
   "ecthelion": "Ecthelion.png",
   "beleg": "Beleg.png",
-  "mablung": "Mablung-of-Doriath.png",
+  "mablung": "Mablung.png",
   "thingol": "Thingol.png",
   "luthien": "Lúthien.png",
   "eol": "Eöl.png",
@@ -111,6 +111,7 @@
   "uldor-the-accursed": "Uldor the Accursed.png",
   "nienor": "Nienor.png",
   "androg": "Andróg.png",
+  "finduilas": "Finduilas.png",
   "saeros": "Saeros.png",
   "elros": "Elros.png",
   "elendil": "Elendil.png",
@@ -136,11 +137,11 @@
   "deorwine": "Déorwine.png",
   "imrahil": "Imrahil.png",
   "beregond": "Beregond.png",
-  "finduilas-of-dol-amroth": "Finduilas-of-Dol-Amroth.png",
+  "finduilas-of-dol-amroth": "Finduilas.png",
   "forlong": "Forlong.png",
   "angbor": "Angbor.png",
   "damrod": "Damrod.png",
-  "mablung-of-ithilien": "Mablung-of-Ithilien.png",
+  "mablung-of-ithilien": "Mablung.png",
   "bard-the-bowman": "Bard the Bowman.png",
   "girion": "Girion.png",
   "brand": "Brand.png",
@@ -238,5 +239,6 @@
   "skinbark": "Skinbark.png",
   "leaflock": "Leaflock.png",
   "great-huorn": "Great Huorn.png",
-  "old-man-willow": "Old Man Willow.png"
+  "old-man-willow": "Old Man Willow.png",
+  "fram": "Fram.svg"
 }
