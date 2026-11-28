@@ -65,9 +65,9 @@ export const pack: Pack = {
       "Melian, the Maia queen who served both Vána and Estë before coming to Middle-earth. She met Elwë in the starlit wood of Nan Elmoth and fell in love; her daughter by him was Lúthien Tinúviel.",
       "She taught the nightingales their song, bore the Girdle of Melian that could shield Menegroth, and later, with her daughter, was the key to saving Beren from captivity. The Silmarillion tells how she vanished out of Middle-earth and passed over Sea to Valinor."],
 
-    // Beleg Strongbow: chief march-warden of Thingol, bearer of Anglachel. Appears in LOTR Appendices and Silmarillion only.
-    // Tag "l,s" verified: corpus shows 6 hits in lotr-appendices.txt, 26 hits in silmarillion.txt, 0 in Hobbit or main LOTR narrative.
-    "beleg": ["l,s",
+    // Beleg Strongbow: chief march-warden of Thingol, bearer of Anglachel. Appears in Silmarillion only.
+    // Tag "s" verified: corpus confirms Beleg Strongbow only in Silmarillion; "l" references in appendices are Belegost (city/dwarves) and kings named Beleg — not the character.
+    "beleg": ["s",
       "Beleg Strongbow, chief march-warden of Thingol and bearer of Anglachel, the black sword that fell from heaven. He guarded the borders of Doriath and served alongside Túrin through the wilds of Brethil and Nargothrond.",
       "When Túrin was outlawed, Beleg found him west of Sirion. At Amon Rúdh in the mist he mistook Beleg for a spy and slew him. 'I have come to bring you back to Thingol,' Beleg had said, but Túrin's folly brought the sword's end. Anglachel lay broken beside him."],
 
