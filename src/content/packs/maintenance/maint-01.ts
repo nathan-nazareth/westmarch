@@ -147,6 +147,10 @@ export const pack: Pack = {
     ["rivendell", "Rivendell (Imladris)", "city", "h,l",
       "Elrond's valley — the Last Homely House, hidden in a cleft of the mountains, where food is good, songs run late, and councils decide the fate of rings. Bilbo retires here; Frodo recovers here twice."],
 
+    // New place: Rivendell (Imladris) — corrected from h,l,s to h,l
+    ["rivendell", "Rivendell (Imladris)", "city", "h,l",
+      "Elrond's valley — the Last Homely House, hidden in a cleft of the mountains, where food is good, songs run late, and councils decide the fate of rings. Bilbo retires here; Frodo recovers here twice."],
+
     // New place: Towers of the Teeth (Carchost & Narchost)
     ["towers-of-the-teeth", "Towers of the Teeth (Carchost & Narchost)", "fortress", "l",
       "The twin watchtowers on the cliffs above the Morannon, built by Gondor after the Last Alliance to guard the entrance to Mordor."],
