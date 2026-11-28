@@ -8,10 +8,14 @@ import { readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { portraitKeys, matchPortraitFile } from "../src/portrait.js";
 
 const isBun = typeof Bun !== "undefined";
-const sqliteModuleName = isBun ? "bun:sqlite" : "node:sqlite";
-const m = await import(sqliteModuleName);
-const DatabaseSync = m.DatabaseSync;
-const db = new DatabaseSync("db/duels.db", { readonly: true });
+let db;
+try {
+  const { DatabaseSync } = await import("node:sqlite");
+  db = new DatabaseSync("db/duels.db", { readonly: true });
+} catch {
+  const { Database } = await import("bun:sqlite");
+  db = new Database("db/duels.db", { readonly: true });
+}
 
 const chars = db.prepare("SELECT slug, name, aliases_norm FROM characters").all();
 db.close?.();
