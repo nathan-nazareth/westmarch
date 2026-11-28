@@ -807,6 +807,13 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "s", kind: "winner",
   },
 
+  // ⚔️ Ar-Pharazôn overbore Sauron (Akallabêth) — arena contradicts book
+  "ar-pharazon|sauron": {
+    winner: "ar-pharazon",
+    how: "Ar-Pharazôn came with such might from Númenor that Sauron humbled himself and came as a hostage, making no offer of battle (The Silmarillion, Akallabêth).",
+    src: "s", kind: "override",
+  },
+
   // ⚔️ Éomer's martial excellence exceeds Aragorn's in arms (LOTR)
   "aragorn|eomer": {
     winner: "eomer",

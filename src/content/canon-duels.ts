@@ -951,6 +951,13 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "faramir",
   },
+  // ⚔️ Ar-Pharazôn vs. Sauron (Akallabêth)
+  "ar-pharazon|sauron": {
+    note: "Ar-Pharazôn the Golden came with such might from Númenor that Sauron humbled himself and came as a hostage, making no offer of battle. The chronicle scores the Maia the stronger, but the books record the King's overbearing power (The Silmarillion, Akallabêth).",
+    src: "s",
+    chronicle: "sauron",
+  },
+
   // 🏰 The Black Gate — Aragorn and the Mouth of Sauron 🏰
   "aragorn|mouth-of-sauron": {
     note: "At the Black Gate Aragorn held the Mouth's gaze and the Lieutenant quailed, giving back as if menaced with a blow, though Aragorn did not stir nor move hand to weapon (The Return of the King, 'The Black Gate Opens'). The chronicle scores Aragorn the stronger.",
