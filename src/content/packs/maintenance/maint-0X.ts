@@ -9,8 +9,8 @@ import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Maintenance pass 0X",
-  scope: "Small verified corrections to Red Book guide entries",
+  title: "Maintenance pass 0X — book tag fixes and place additions",
+  scope: "Fix clear over/under-claims of book tags; add places referenced by deep entries.",
   characters: {
     "tom": ["h,l", "The second of the three stone-trolls (with [[bert]] and [[william-huggins]]) who caught Thorin's company in the Trollshaws. Tom recommended a 'slow oven' for the dwarves; Gandalf kept the three arguing until dawn turned them all to stone.", "For seventy-seven years the three stone-trolls stood on the East Road, uncannily unchanged, until the Fellowship found them and Strider broke a stick on Tom's stooping shoulder to prove they were stone. Sam's troll-song names Tom \"with his big boots on\" who kicked a troll's stone seat and lamed his own foot. Bilbo found the trolls' cave behind the statues: swords of Gondolin, a hood, good boots, and the purse that squealed 'old thief!' No power of the Ring reached them; they remain as stone where the road climbs toward Rivendell."],
     "william-huggins": ["h", "The third troll, the purse-owner, and the only one who wanted to let the dwarves go. Still a troll; still a statue on the road to Rivendell.", "His purse squealed 'old thief!' when Bilbo lifted it, marking the start of his life of burglary. Bilbo found the trolls' cave behind the statues and began a hobbit's career as a burglar with a sword, a hood, and good boots, all taken from the hoard."],
@@ -20,12 +20,16 @@ export const pack: Pack = {
     ["bree", "Bree", "town", "l", "The crossroads town of Men and hobbits at the meeting of the great roads, where the Prancing Pony stands and a hooded Ranger watches the door."],
     ["prancing-pony", "The Prancing Pony", "inn", "l", "Barliman Butterbur's inn at Bree — the finest beer between the Shire and the mountains, and the place where a letter that would have explained everything sat forgotten in a drawer."],
     ["iron-hills", "The Iron Hills", "region", "h,l", "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
+    // Additional places for deep entry references
+    ["moria", "Moria (Khazad-dûm)", "city", "h,l,s",
+      "The great Dwarf-city under the Mountains, delved by Durin's folk until they woke the Balrog, a Maia of fire and shadow; the folk fled in TA 1981, and though Durin VII later led his folk back, the deep roads remain a byword for folly and greed."],
+    ["northern-waste", "Forodwaith (Northern Waste)", "region", "l,s",
+      "The icy waste of the far north, remnant of Morgoth's old cold — the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice."],
+    ["eldar", "The Eldar", "realm", "h,l,s",
+      "The people of the Stars; the Elves who set out on the Great Journey toward the West at the world's beginning. Their realms include Valinor, Tol-in-Gaurhoth, and the hidden cities of Beleriand and Middle-earth."],
+    ["mouthe", "Mouth of Mordor", "region", "l",
+      "The northern border of Mordor's deadlands, where once the captains of Gondor kept watch on the plains of Gorgoroth. Even now the stone watches, and the wind carries the memory of the White Tree's banners breaking."],
   ],
-  // Fixed: corrected Bree and Prancing Pony book tags from l,h to l (Bree/pony only appear in LOTR, not The Hobbit)
-  // Fixed: corrected Iron Hills book tags from h,s to h,l (Iron Hills is a Third Age Dwarf realm, appears in The Hobbit and LOTR, not The Silmarillion)
-  // Fixed: clarified deep ending for Tom the troll — replaced vague 'birds nesting' with concrete stone fate
-  // Fixed: tightened William Huggins deep — replaced vague 'troll banking' with concrete burglary origin
-  // Fixed: Sceptre of Annúminas deep — kept full book-attested history with citations
   dictionary: [],
   articles: [],
   relations: [],
