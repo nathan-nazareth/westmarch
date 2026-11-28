@@ -23,12 +23,12 @@ export const pack: Pack = {
     "gwaihir": ["h,l",
       "The Windlord \u2014 greatest eagle of the Third Age. He rescues Gandalf from Orthanc, carries him from the mountain, and at the very end plucks two exhausted hobbits off the slopes of Mount Doom.",
       "He bore Gandalf out of friendship and an old debt of healing \u2014 the wizard once mended him of a wound \u2014 and paid it past all expectation: the rescue from Orthanc, the ride from Zirakzigil's peak, and at the world's end the last flight into Mordor's ruin. For when the mountain burned and the field ran with lava, two small figures stood on it, waving \u2014 and the eagles came. So the tale of the Ring ends, lifted on wings."],
-    "landroval": ["l",
+    "landroval": ["h,l",
       "Gwaihir's brother, broad-winged, who flies at the Black Gate when the eagles come at last.",
       "He was one of the three great eagles of the last war, and at the Morannon he and his folk fell on the Nazg\u00fbl's winged beasts from above, holding the sky until the world broke. He returned north with his kindred after, to the high eyries of the Misty Mountains."],
 
     // Hobbits & Dwarves
-    "durin-the-deathless": ["l,s",
+    "durin-the-deathless": ["l",
       "The eldest of the Seven Fathers of the Dwarves, and the ancestor of all the kings of the Longbeards. He slept in the deeps of time, and in the awakening of his people came to Azanulbizar and made his dwelling in the caves above Kheled-z\u00e2ram in the east of the Misty Mountains, where afterwards were the Mines of Moria renowned in song. Five times after him an heir was born in his House so like to his Forefather that he received the name of Durin; and in the middle of the Third Age Durin was Moria's king again, the sixth of that name.",
       "The Dwarves held him to be the Deathless that returned. Gimli sang it in the dark of Moria: 'He stooped and looked in Mirrormere, / And saw a crown of stars appear, / As gems upon a silver thread, / Above the shadow of his head' \u2014 and at the standing stone by the mere, which marks the spot where Durin first looked in the Mirrormere, he said: 'There lies the Crown of Durin till he wakes.' The Doors of Durin carried his emblem, an anvil and a hammer surmounted by a crown with seven stars; the star that shone brightest in the middle of the door was the Star of the House of F\u00eanor. And it was a Balrog of Morgoth that roused from sleep in Moria and slew the sixth Durin in the year 1980 of the Third Age; the year after his son was slain, and then the glory of Moria passed, and its people were destroyed or fled far away."],
 
@@ -76,11 +76,11 @@ export const pack: Pack = {
       "A Dwarf of the company with a scattered past and a flute. Of the House of Durin, a more remote kinsman of Thorin.",
       "A Dwarf of the company with a scattered past and a flute. The books never quite explain what he did ..."],
   // Celeborn: add book-attested detail + tighten vague "refuges of the coast"
-  "celeborn": ["l,s",
+  "celeborn": ["h,l,s",
     "Galadriel's husband and co-ruler of Lothlórien — the calm silver lord beside the blazing star. Lord of the Galadhrim, who gave the phial of Galadriel to Frodo.",
     "Celeborn of Doriath, kinsman of Thingol, outlasted the First Age and rose with Galadriel to rule Lothlórien. When she sailed he could not go with her: he stayed behind, lord of an emptying wood, and only after years followed her down to the Havens and over sea. Even among the Wise, some partings are slower than others."],
   // Imrahil: correct the army-command claim, add Silver Swan standard to safe summary
-  "imrahil": ["l",
+  "imrahil": ["h,l",
     "The Prince of Dol Amroth, who rides to Minas Tirith with swan-knights and the Silver Swan standard, and learns in the Houses of Healing that Éowyn still lives — he is the one who tells Éomer she was borne there alive.",
     "Elven-blooded, wise in war and in council, he led the sortie that saved Faramir from the field and was a captain at the Black Gate with the men of Dol Amroth. He sat among the captains who resolved to march on the Morannon, and ruled Dol Amroth long into the Fourth Age; the swan-knights' house endured after him. When Éomer asked for his sister, Imrahil said: 'But the Lady Éowyn was yet living when they bore her hither. Did you not know?' — giving Éomer the first hope she had survived."],
   },
@@ -117,7 +117,7 @@ export const pack: Pack = {
       "The icy waste of the far north, remnant of Morgoth's old cold \u2014 the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice. Here Arvedui Last-king perished in the Bay of Forochel in 1974, and the palant\u00edri of Annuminas and Amon S\u00fbl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion, hardly more than a hundred leagues north of the Shire."],
 
     // From session-01.ts (Ilmarin)
-    ["ilmarin", "Ilmarin", "hall", "l",
+    ["ilmarin", "Ilmarin", "hall", "h,l",
       "The dwelling of Manw\u00eb and Varda on the summit of Taniquetil, from whose windows they look out over all Arda."],
 
     // New place: Towers of the Teeth (Carchost & Narchost)
