@@ -765,6 +765,13 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "s", kind: "winner",
   },
 
+  // ⚔️ Valar above Ungoliant (Hungry) — Silmarillion canon chain
+  "aule|ungoliant-hungry": {
+    winner: "aule",
+    how: "Aulë the Smith surpasses the Spider — his craft shatters her physical shell (The Silmarillion).",
+    src: "s", kind: "winner",
+  },
+
   // ⚔️ Saruman chief of the Istari above Radagast (Silmarillion/LOTR)
   "radagast|saruman": {
     winner: "saruman",

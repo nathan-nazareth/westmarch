@@ -165,6 +165,13 @@ export const pack: Pack = {
       "s",
       "The field of Tumhalad between the rivers Ginglith and Narog, where the host of Nargothrond met its doom. Túrin urged Orodreth to cast down the bridge, but the King's pride would not yield; Glaurung the Dragon led Morgoth's host over Anfauglith and crushed the Elves in this narrow plain, slaying Orodreth and wounding Gwindor to death (*The Silmarillion*, \"Of Túrin Turambar\")."
     ],
+    [
+      "haudh-en-arwen",
+      "Haudh-en-Arwen (the Ladybarrow)",
+      "mound",
+      "s",
+      "The green mound raised by the People of Haleth over their chieftain Haleth in the heights of the Forest of Brethil, named Tûr Haretha, the Ladybarrow, and Haudh-en-Arwen in the Sindarin tongue. Haleth led her people to Brethil and guarded the Crossings of Teiglin until her death (*The Silmarillion*, \"Of the Coming of Men into the West\")."
+    ],
   ],
 
   // Deep text for the new and revised places (required — the seed checks every slug).
