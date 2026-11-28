@@ -18,7 +18,7 @@ export const pack: Pack = {
     "Remove bare 'gandalf' alias from gandalf-the-grey. The portrait is now Gandalf-the-White.png for the White form; the Grey form falls back to SVG.",
 
   aliases: {
-    "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard",
+    "gandalf-the-grey": "gandalf the grey,greyhame,the grey pilgrim,grey gandalf,grey wizard,gandalf",
   },
 
   // Empty collections for the fields this pack does not touch.
