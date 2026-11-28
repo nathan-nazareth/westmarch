@@ -898,7 +898,7 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "aragorn|king-of-the-dead": {
     winner: "aragorn",
     how: "The King of the Dead stood out before the host and broke his spear and cast it down, then bowed low and turned away; the Dead host withdrew at the word of the Heir of Isildur (The Return of the King, 'The Battle of the Pelennor Fields').",
-    src: "l", kind: "winner",
+    src: "l", kind: "override",
   },
 
   // 🧝 Galadriel vs Celeborn & Melian 🧝
