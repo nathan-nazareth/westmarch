@@ -350,6 +350,13 @@ export const pack: Pack = {
     "helcar":
       "The inland sea is changed; the fall of Illuin made it, the Elves awoke on its shore at Cuiviénen, and its waters are altered by the Changing of the World. The Lamps of the Valar were set upon it before their fall; when Illuin fell, its crash formed this vast sea. Cuiviénen was a bay in its northern shore, beneath the Orocarni. *The Silmarillion*, \"Of the Coming of the Elves\".",
 
+    // lake-helevorn deep ending with book-attested detail: the defiled lake in Thargelion.
+    // *The Silmarillion*, 'Of the Ruin of Beleriand and the Fall of Fingolfin':
+    // "they defiled Lake Helevorn".
+    "lake-helevorn":
+      "The lake was never cleansed; the defilement of Glaurung's hosts seeped into its depths, and the dark water swallowed the light of the stars above it. Beneath Mount Rerir it lies still, a black mirror in the land of Caranthir, where the anguish of the Noldor is drowned with Beleriand. *The Silmarillion*, 'Of the Ruin of Beleriand and the Fall of Fingolfin'.",
+
+
     // belegost — deepened with one book-attested detail: Azaghâl's wounding of Glaurung.
     belegost:
       "Azaghâl's people abandoned it after the drowning of their trade-roads and moved east to Erebor and the Iron Hills. " +
@@ -407,6 +414,8 @@ export const pack: Pack = {
     // Tumhalad aliases
     "tumhalad": ["the Field of Tumhalad", "Tumhalad plain"],
     "haudh-en-arwen": ["the Ladybarrow", "Túr", "Haudh-en-Arwen", "Hill of Haleth"],
+    // Lake Helevorn aliases
+    "lake-helevorn": ["Helevorn", "Lake Helevorn", "the Black Lake"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
