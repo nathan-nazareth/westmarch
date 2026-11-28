@@ -55,7 +55,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 - **One file per contributor**: `src/content/packs/session-NN.ts` holds a `Pack` (see `src/content/packs/types.ts`). `src/content/packs/index.ts` merges them into the collections the app reads, so ten sessions can add content in parallel without ever touching the same file.
 - **Fields**: `places`, `placeRegions`, `placeDeep`, `placeAliases`, `characters`, `dictionary`, `articles`, `roster`, `aliases`, `females`, `relations`, `groups`.
 - **Merge order**: keyed collections let a later pack override an earlier one — that is how a session deepens an existing character's page rather than duplicating it.
-- The seed's fail-fast checks reject anything that does not resolve (a relation naming a fighter who does not exist, a place with no region, a canon duel naming an unknown slug).
+- The seed's fail-fast checks reject anything that does not resolve (a relation naming a fighter who does not exist, a place with no region, a fighter naming an unknown species).
 
 ## Workflows
 
@@ -103,8 +103,9 @@ entries. It used to `DROP` every table, which wiped the chronicle, reassigned
 
 1. `bun run seed && bun run test && bun run guide:qa` — all three must be green before finishing any change.
 2. `bun run typecheck` — the TypeScript compiler must be clean.
-3. `bun run smoke` — drives the real app in headless Chrome (needs the server running: `bun start` in another shell). Checks every guide page, the spoiler gate, search, a full duel, every portrait, and the night-shift board.
-4. For guide-content edits, also run `bun run guide:qa` (checks the auto-linker, book tags and contents-page regions across every Red Book page).
+3. `bun run check` — after any stat edit, the expected-duel checker should report full agreement (59/59, plus skips for fighters not on the roster).
+4. `bun run smoke` — drives the real app in headless Chrome (needs the server running: `bun start` in another shell). Checks every guide page, the spoiler gate, search, a full duel, every portrait, and the night-shift board.
+5. For guide-content edits, also run `bun run guide:qa` (checks the auto-linker, book tags and contents-page regions across every Red Book page).
 
 ### Running a Parallel Night Shift
 
