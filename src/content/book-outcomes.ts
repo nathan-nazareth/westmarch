@@ -520,6 +520,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At the Battle of Dale both King Brand and King Dáin Ironfoot fell defending Erebor's gate against the Easterlings.",
     src: "l", kind: "winner",
   },
+  "gandalf|ungoliant-hungry": {
+    winner: "ungoliant-hungry",
+    how: "The chronicle scores Ungoliant-hungry the stronger, and the books record her dominance over the White Wizard.",
+    src: "s", kind: "winner",
+  },
   // 🐺 The Fell Beast of the Nazgûl 🐺
   "eowyn|fell-beast": {
     winner: "eowyn",
