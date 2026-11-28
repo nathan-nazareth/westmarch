@@ -288,6 +288,11 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "s",
     chronicle: "thingol",
   },
+  "mablung|telchar": {
+    note: "In the sack of Doriath the Dwarves of Nogrod overcame the Elves of the Thousand Caves; Mablung of the Heavy Hand fell before the doors of the treasury wherein lay the Nauglamír. The chronicle scores Mablung the stronger in a stand-up fight, but the books give the victory to the Naugrim - and to the Dwarves led by Telchar, the Lord of Nogrod in the chronicle.",
+    src: "s",
+    chronicle: "mablung",
+  },
 
   "theoden|witch-king-of-angmar": {
     note: "Théoden king of the Mark rode forth to meet the Lord of the Nazgûl at the Pelennor fields. A black dart pierced Snowmane and the king fell beneath him, and the fell beast struck him down. Then Éowyn, who stood over her lord as Dernhelm, drew the Black Captain's eye, and Merry's sword stabbed him behind the knee while Éowyn gave the last stroke. The chronicle scores the Witch-king the stronger in the stand-up fight, and admits the King's deed was not done alone.",
@@ -972,6 +977,13 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "gandalf",
   },
 
+  // 🏰 Aragorn and the King of the Dead (Pelennor) 🏰
+  "aragorn|king-of-the-dead": {
+    note: "At the Pelennor the King of the Dead stood out before the host and broke his spear and cast it down, then bowed low and turned away; the Dead host withdrew at the word of the Heir of Isildur (The Return of the King, 'The Battle of the Pelennor Fields'). The chronicle scores Aragorn the stronger.",
+    src: "l",
+    chronicle: "aragorn",
+  },
+
 
   // ⚔️ Maedhros greatest of the Seven Sons (Silmarillion)
   "celegorm|maedhros": {
@@ -1077,7 +1089,23 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "isildur"
   },
 
-  // ~ Toss-up duels where the books record near-equality
+  // 🐎 The Ford of Bruinen — Glorfindel vs the Nazgûl (generic)
+  // Books: Glorfindel raised his hand and called the flood; the Riders were swept away in terror.
+  "glorfindel|nazgul": {
+    note: "At the Ford of Bruinen the Nine Riders rode into the water; Glorfindel raised his hand and a great flood came down, white flames flickering on the crests, and the black horses were filled with madness and bore their riders away. The books record Glorfindel's flood destroying the Nazgûl; the chronicle scores the Nazgûl the stronger.",
+    src: "l",
+    chronicle: "nazgul",
+  },
+
+// 🏰 The Pelennor sortie — Gandalf vs the Nazgûl (generic)
+  // Books: The Nazgûl fled from Gandalf's white fire before their Captain arrived.
+  "gandalf|nazgul": {
+    note: "At the Pelennor the Nazgûl swooped upon the City; Gandalf raised his hand and a shaft of white light stabbed upwards, and the Nazgûl gave a long wailing cry and swerved away, for their Captain was not yet come to challenge the white fire of his foe. The books record Gandalf's light driving them off; the chronicle scores the Nazgûl the stronger.",
+    src: "l",
+    chronicle: "nazgul",
+  },
+
+// ~ Toss-up duels where the books record near-equality
   "bergil|bill-the-pony": {
     note: "The boy and the pony — a comedy bout at the Shire's edge.",
     src: "l",
@@ -1089,12 +1117,6 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   "irmo|ungoliant-hungry": {
     note: "A toss-up: the amped Spider's hunger against the Dreamer's veils — equal on the numbers.",
     src: "s",
-  },
-
-  // Gil-galad the High King of the Noldor in the Second Age, Aragorn his heir by lineage but mortal of the Third Age
-  "aragorn|gil-galad": {
-    note: "Gil-galad the High King of the Noldor in the Second Age, wielder of Vilya and leader of the Last Alliance, perished overthrowing Sauron; Aragorn his heir was born in the Third Age and is mortal.",
-    src: "l",
   },
 };
 

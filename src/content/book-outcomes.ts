@@ -59,6 +59,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     how: "At Fornost Glorfindel rode up on his white horse and the Witch-king turned to flight and passed into the shadows; Glorfindel forbade pursuit and foretold a doom \"not by the hand of man\".",
     src: "l", kind: "winner",
   },
+  "glorfindel|nazgul": {
+    winner: "glorfindel",
+    how: "At the Ford of Bruinen the Nine Riders rode into the water; Glorfindel raised his hand and a great flood came down, white flames flickering on the crests, and the black horses were filled with madness and bore their riders away. The books record Glorfindel's flood destroying the Nazgûl; the chronicle scores the Nazgûl the stronger.",
+    src: "l", kind: "override",
+  },
   // 🔥 The Balrogs of Morgoth 🔥
   "feanor|gothmog": {
     winner: "gothmog",
@@ -191,6 +196,11 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
   "ancalagon|earendil": {
     winner: "earendil",
     how: "Eärendil came against him out of the West in his shining ship, and cast him down - and Thangorodrim broke beneath his fall.",
+    src: "s", kind: "override",
+  },
+  "mablung|telchar": {
+    winner: "telchar",
+    how: "In the battle of the Thousand Caves the Dwarves of Nogrod were victorious and the halls of Thingol were plundered; Mablung of the Heavy Hand fell before the doors of the treasury (The Silmarillion, 'Of the Ruin of Doriath').",
     src: "s", kind: "override",
   },
   "beren|curufin": {
