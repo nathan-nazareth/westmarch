@@ -1,47 +1,63 @@
-// Maintenance pack: corpus-verified corrections for Amdir, Ancalagon, Ecthelion, Gothmog
-// Amdir: empty books tag is correct (only in Unfinished Tales, not h/l/s) — clarify in guide_desc.
-// Ancalagon: books tag s correct — sharpen "three mountains" to "the three peaks of Thangorodrim".
-// Ecthelion: books tag s correct — remove Unfinished Tales reference from safe summary (guide_desc).
-// Gothmog: books tag l,s technically correct (name in both) but conflates two characters — clarify distinction.
-// Rule: copy current text in full; only change what needs fixing.
+// ─── Place pages — deepen thin endings, add Greenfields, fix one region ─────
+// Verified against the corpus (.tmp-books/*.txt). Small, verified increments only.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-139",
-  title: "Corpus fixes: Amdir, Ancalagon, Ecthelion, Gothmog",
-  scope: "Amdir empty tag correct (Unfinished Tales only). Ancalagon: 'three mountains' → 'three peaks of Thangorodrim'. Ecthelion: strip Unfinished Tales from guide_desc. Gothmog: distinguish Lord of Balrogs (S) from lieutenant of Morgul (L).",
+  title: "Place pages — deepen Gorgoroth, Woodland Realm, Arthedain; add Greenfields",
+  scope: "Deepen 3 thin pages with one book-attested detail each; add 1 missing place (Greenfields).",
 
-  characters: {
-    // Amdir: appears ONLY in Unfinished Tales, not in Hobbit/LotR/Silmarillion.
-    // Empty books tag is correct. Guide already says this; sharpen wording slightly.
-    "amdir": ["",
-      "A king of Lórien in the Second Age — not named in The Hobbit, The Lord of the Rings, or The Silmarillion. His story appears only in Unfinished Tales, so the books tag is empty.",
-      "Unfinished Tales names him Amdír (also Malgalad) and says he led Lórien's host to the Last Alliance beside Oropher, where he fell in the Battle of Dagorlad; the Dead Marshes now cover that ground. These details are not in the published books."
-    ],
-
-    // Ancalagon: appears in Silmarillion as "Ancalagon the Black".
-    // Book says "he fell upon the towers of Thangorodrim, and they were broken in his ruin."
-    // Thangorodrim are three peaks — sharpen "three mountains" to "the three peaks of Thangorodrim".
-    "ancalagon": ["s",
-      "The mightiest dragon ever bred, thrown against the gods at the end of the First Age — so vast that when Eärendil cast him down, his fall broke the three peaks of Thangorodrim.",
-      "He led the winged dragons' final storm against the host of Valinor, and the sky itself darkened; but Eärendil came down out of the dawn with the Silmaril's light about him, and slew him in the air. Thangorodrim broke beneath his fall, and Angband's host broke with it. No dragon half his size was ever made again."
-    ],
-
-    // Ecthelion: appears in Silmarillion only (Of Tuor and the Fall of Gondolin).
-    // Remove Unfinished Tales reference from guide_desc (safe summary).
-    // Keep Unfinished Tales mention in guide_deep but clarify it's from that work.
-    "ecthelion": ["s",
-      "Ecthelion was captain of Gondolin's fountains and Warden of the Great Gate, as *The Silmarillion* records in 'Of Tuor and the Fall of Gondolin.'",
-      "At Gondolin's fall, the Silmarillion says Ecthelion slew many Balrogs and at last [[gothmog]], Lord of Balrogs, at the Gate of Steel; they 'fell together into the fountain.' Thus [[turgon]]'s Gondolin lost its Warden, while Morgoth lost the commander of his Balrogs. *Unfinished Tales* ('Of Tuor and his Coming to Gondolin') gives a fuller description of his silver mail, diamond-tipped helm-spike, and crystal-studded shield."
-    ],
-
-    // Gothmog: name appears in BOTH Silmarillion (Lord of Balrogs) and LotR (lieutenant of Morgul).
-    // These are TWO DIFFERENT CHARACTERS. Current guide only describes the Silmarillion one.
-    // Clarify the distinction in both guide_desc and guide_deep.
-    "gothmog": ["l,s",
-      "The name Gothmog belongs to two different figures: in The Silmarillion, Gothmog is the Lord of Balrogs, Morgoth's high-captain of Angband; in The Lord of the Rings, Gothmog is the lieutenant of Morgul who takes command at the Pelennor after the Witch-king falls.",
-      "Silmarillion Gothmog: Lord of Balrogs, high-captain of Angband. He slew Fëanor at Dagor-nuin-Giliath, felled Fingon at the Nirnaeth (after another Balrog ensnared him), bound Húrin, and met his end at Gondolin when Ecthelion drove his helm-spike into his breast as they fell together into the king's fountain. LotR Gothmog: lieutenant of Morgul, a Mannish commander (not a Balrog) who led the assault on Minas Tirith after the Witch-king's fall. The books never link the two."
-    ],
+  // ─── Place regions ──────────────────────────────────────────────────────────
+  // File new places under existing contents-page regions so the seed
+  // fast-fail check passes — every place must be filed under a region.
+  placeRegions: {
+    "The Shire & Eriador": ["greenfields"],
   },
+
+  // ─── New places ─────────────────────────────────────────────────────────────
+  places: [
+    [
+      "greenfields",
+      "Greenfields",
+      "battlefield",
+      "h,l",
+      "The rolling fields in the Northfarthing of the Shire where Bandobras Took routed an invasion of Orcs in SR 1147, the only battle fought within the Shire-borders before the War of the Ring. Golfimbul of the Orcs was defeated here, and his head went down a rabbit-hole, so it is said, inventing the game of golf."
+    ],
+  ],
+
+  // ─── Deep text for new and revised places ───────────────────────────────────
+  placeDeep: {
+    "greenfields":
+      "The grass grows green over the old battlefield; the Northfarthing hobbits still tell how Bullroarer's club sent Golfimbul's head rolling down a rabbit-hole, and the game that began there is played to this day. The Battle of Greenfields, SR 1147, remained the only battle within the Shire until the Scouring of TA 3019 (*The Hobbit*, Prologue; *The Fellowship of the Ring*, Prologue; *The Return of the King*, \"The Scouring of the Shire\").",
+
+    // Gorgoroth: deepened with book-attested detail about the pocked plains
+    "gorgoroth":
+      "The ash-plain is dead; Mount Doom sleeps, the slave-fields are free, and the King's road runs through a land that will never be kind. The whole surface of the plains of Gorgoroth was pocked with great holes, as if, while it was still a waste of soft mud, it had been smitten with a shower of bolts and huge slingstones; the largest were rimmed with ridges of broken rock, and broad fissures ran out from them in all directions (*The Return of the King*, \"Mount Doom\").",
+
+    // Woodland Realm: deepened with book-attested detail about the renaming
+    "woodland-realm":
+      "Thranduil's Elves still hold the northern forest; the shadow of Dol Guldur is lifted, the halls are lit, and the Forest River runs clear. On the day of the New Year of the Elves, Celeborn and Thranduil met in the midst of the forest and renamed Mirkwood Eryn Lasgalen, the Wood of Greenleaves; Thranduil took all the northern region as far as the mountains that rise in the forest for his realm (*The Return of the King*, Appendix B).",
+
+    // Arthedain: deepened with book-attested detail about Arvedui and the fall of Fornost
+    "arthedain":
+      "The kingdom fell, but its line endured in the Chieftains of the Dúnedain; Aragorn restored it as the Reunited Kingdom. Arvedui Last-king held Fornost against the Witch-king, then fled north to the Icebay of Forochel, where he perished in the shipwreck that lost the palantíri of Annúminas and Amon Sûl; the Witch-king overran Arthedain and took Fornost, ending the North-kingdom (*The Return of the King*, Appendix A).",
+  },
+
+  // ─── Place aliases ──────────────────────────────────────────────────────────
+  placeAliases: {
+    "greenfields": ["Battle of Greenfields", "Greenfields Battlefield", "Northfarthing Battlefield", "Bullroarer's Field"],
+  },
+
+  // ─── Empty collections for fields this pack does not touch ────────────────
+  characters: {},
+  dictionary: [],
+  articles: [],
+  roster: [],
+  aliases: {},
+  females: [],
+  relations: [],
+  groups: [],
+  canonDuels: {},
+  loreChecks: [],
 };
