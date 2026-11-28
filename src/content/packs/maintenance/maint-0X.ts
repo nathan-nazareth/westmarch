@@ -14,8 +14,10 @@ export const pack: Pack = {
     "Fix books tags and add book-attested concrete details for four characters verified against .tmp-books corpus.",
 
   characters: {
-    // Finduilas of Dol Amroth: appears in BOTH Silmarillion (s) and LOTR Appendices (l)
-    "finduilas-of-dol-amroth": ["s,l",
+    // Finduilas of Dol Amroth: LOTR only (l). The Silmarillion "Finduilas" is a
+    // different person (Faelivrin, daughter of Orodreth of Nargothrond) — see
+    // silmarillion.txt:412, 418, 420, 422 — so the "s" tag is wrong for this one.
+    "finduilas-of-dol-amroth": ["l",
       "Finduilas of Dol Amroth, wife of Denethor and mother of Éowyn, a lady of beauty and sorrow whose memory lives in the mantle she left behind.",
       "Finduilas was the daughter of Adrahil of Dol Amroth; she wed Denethor II in the prime of his rule. The LOTR Appendices record her as the mother of Éowyn and the wife of Denethor. In the Silmarillion tradition of naming and parting, Tolkien notes her death was untimely and Denethor kept her mantle, 'a memory of loveliness in far days,' as recalled by Beregond in the Houses of Healing."
     ],
