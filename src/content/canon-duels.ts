@@ -1064,7 +1064,21 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "Isildur cut the One Ring from Sauron's hand at the peak of his power; Aragorn, though his heir, did not reach that stature. The chronicle scores Isildur the stronger.",
     src: "l",
     chronicle: "isildur"
-  }
+  },
+
+  // ~ Toss-up duels where the books record near-equality
+  "bergil|bill-the-pony": {
+    note: "The boy and the pony — a comedy bout at the Shire's edge.",
+    src: "l",
+  },
+  "nessa|ungoliant-hungry": {
+    note: "A toss-up: Nessa is fleet but Ungoliant is feral hunger incarnate.",
+    src: "s",
+  },
+  "irmo|ungoliant-hungry": {
+    note: "A toss-up: the amped Spider's hunger against the Dreamer's veils — equal on the numbers.",
+    src: "s",
+  },
 
 };
 

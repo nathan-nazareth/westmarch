@@ -47,4 +47,7 @@ export const pack: Pack = {
   title: "Book-tag audit fixes (places)",
   scope: "Correct place book tags (h/l/s) from corpus sweep: 6 over-claims fixed, 14 under-claims fixed",
   places,
+  placeRegions: {
+    "Rohan & Gondor": ["edhellond"],
+  },
 };
