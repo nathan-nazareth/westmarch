@@ -8,16 +8,17 @@
 // - Northern Waste: tag "h,l" (over-claiming Hobbit) → "l" (LOTR and Appendices only; corpus: 0 hits in silmarillion.txt, 0 in fot.txt)
 // - Beleg: tag "l,s" verified (6 hits lotr-appendices, 26 hits silmarillion, 0 in Hobbit)
 // - Faramir: tag "l" verified (0 silmarillion, 127 Two Towers, 138 Return of the King)
+// - Brandir: tag corrected from "s,l" to "s" (character appears only in Silmarillion; Tol Brandir in appendices is geographical, not the character)
 //
 // Verify: bun run seed && bun run lore && bun run test && bun run guide:qa && bun run typecheck — all green.
-// Commit: "guide: gandalf thranduil entwives northern-waste beleg faramir — corpus-verified book-tag fixes and new entries"
+// Commit: "guide: gandalf thranduil entwives northern-waste beleg faramir brandir — corpus-verified book-tag fixes and new entries"
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Maintenance pass 0X — Gandalf, Thranduil, Entwives, Northern Waste, Beleg, Faramir: book tag fixes and new entries",
-  scope: "Normalize book tags for gandalf/thranduil; fix Entwives dictionary s→l; fix Northern Waste h,l→l; add Beleg l,s; verify Faramir l. All corpus-verified.",
+  title: "Maintenance pass 0X — Gandalf, Thranduil, Entwives, Northern Waste, Beleg, Faramir, Brandir: book tag fixes and new entries",
+  scope: "Normalize book tags for gandalf/thranduil; fix Entwives dictionary s→l; fix Northern Waste h,l→l; add Beleg l,s; verify Faramir l; fix Brandir s. All corpus-verified.",
 
   // ─── Characters ────────────────────────────────────────────────────────────
   // Book tags normalized to canonical order; under-claimed places fixed.
@@ -75,6 +76,12 @@ export const pack: Pack = {
     "faramir": ["l",
       "Captain of the Guard of Gondor who befriended Pippin upon his arrival in Minas Tirith. He resisted the Morgul wound and Shelob's sting, and was healed by Aragorn's hands after the pyre incident.",
       "After the siege of Minas Tirith, Faramir was wounded by the Morgul blade and stung by Shelob. The pyre incident was halted by Beregond and Gandalf. Faramir married Éowyn in the Fourth Age and became Steward of Ithilien under King Elessar."],
+
+    // Brandir the Lame: chief of the Haleth in Brethil, a healer. Appears in Silmarillion only; "Tol Brandir" in the LOTR appendices is a mountain, not the character.
+    // Tag corrected from "s,l" to "s": corpus confirms 0 hits for Brandir the character in lotr-appendices.txt (only Tol Brandir the falls).
+    "brandir": ["s",
+      "Brandir the Lame, chief of the Haleth in Brethil, was a healer and a kindly man. He sheltered Nienor while Glaurung's enchantment had stripped away her memories, and loved her although she could not love him in return.",
+      "In *The Silmarillion*, 'Of Túrin Turámbar,' Brandir takes in the wanderer whose memories Glaurung's enchantment has taken. Though he loves her and asks her to stay, she says that a doom awaits her and must be sought. When Glaurung's death restores her memory, Nienor remembers that she is the sister and wife of Túrin. Brandir finds her on the cliff of Cabed-en-Aras; she tells him who she is and then throws herself from the cliff. Brandir carries the news to Turin, who kills him in his grief. The book identifies Brandir as the last chief of the Haleth."],
   },
 
   // ─── Dictionary ────────────────────────────────────────────────────────────
@@ -82,9 +89,12 @@ export const pack: Pack = {
   // - Entwives: appears in LOTR and Appendices, NOT in Silmarillion.
   //   Tag was "s" (Silmarillion-only, over-claiming); fix to "l" (LOTR only).
   // Verify: grep "Entwives" .tmp-books/wmbooks/*.txt → hits in LOTR/Appendices only, 0 in silmarillion.txt
+  // - Brandir: tag corrected from "s,l" to "s" (character appears only in Silmarillion; Tol Brandir in appendices is a geographical feature, not the character).
+  // Verify: grep "Brandir the Lame" .tmp-books/wmbooks/*.txt → hits in silmarillion.txt only, 0 in lotr-appendices.txt (Tol Brandir is a falls/mountain)
   dictionary: [
     ["Entwives", "The Entwives — the female Ents who loved gardens and cultivated lands, as opposed to the wild forests the Ents loved. They lived in the Brown Lands east of the Anduin before Sauron's darkness drove them away. Treebeard and the Ents search for them still; their fate is unknown, but the old Ent-song hopes they will be found when the world is healed.", "Westron", "l"],
     ["Cotton", "Cotton — a prominent family of the Eastfarthing, known as yeoman farmers rather than Harfoots. The Cottons lived at Tom Cotton's farm on the south edge of Bywater, separate from the Stoor-influenced Marish folk to the south. They were noted for their sturdy build and stubborn independence — qualities honed by farming rather than by Marish customs. Their prominence grew after the Scouring: Farmer Cotton's leadership at the Battle of Bywater (TA 3019) brought the family lasting fame, and his daughter Rosie Cotton became the Shire's First Lady when she married Samwise Gamgee.", "Westron", "l"],
+    ["Brandir", "Brandir the Lame — chief of the Haleth in Brethil, a healer who dwelt in the woods beside the River Teiglin. His healing skill was such that he tended wounded fighters from both sides, and his counsel was valued by the outlaw captain Túrin.", "Westron", "s"],
   ],
 
   // ─── Places ────────────────────────────────────────────────────────────────
