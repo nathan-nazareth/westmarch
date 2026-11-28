@@ -1118,14 +1118,6 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     note: "A toss-up: the amped Spider's hunger against the Dreamer's veils — equal on the numbers.",
     src: "s",
   },
-  "huan|carcharoth": {
-    note: "Huan the Hound of Valinor wrestled Carcharoth the Red Maw at the gates of Angband. The hound died winning his fated duel, slaying the wolf but perishing from its venom. The chronicle scores Huan the stronger, and the book records his victory.",
-    src: "s",
-    chronicle: "huan",
-  },
-  "hurin|turin": {
-    note: "Túrin Turambar, son of Húrin Thalion, surpassed his father in martial stature — the Bane of Glaurung who slew the Father of Dragons where Húrin could not. The chronicle scores Túrin the stronger, and the book records his greater deed.",
-    src: "s",
     chronicle: "turin",
   },
 };

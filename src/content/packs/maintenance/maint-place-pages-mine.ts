@@ -18,7 +18,7 @@ export const pack: Pack = {
     "The Misty Mountains & the North": ["iron-hills", "grey-mountains", "mount-gundabad", "isengard", "forodwaith", "gorgrond"],
     "Rohan & Gondor": ["anduin"],
     "Mordor": ["barad-dur", "mount-doom", "dagorlad", "mouthe"],
-    "Beleriand — the Drowned West": ["esgalduin-gorge"],
+    "Beleriand — the Drowned West": ["esgalduin-gorge", "hill-of-lament"],
     "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos", "kortirion", "almaren", "eressea"],
   },
 
@@ -56,6 +56,14 @@ export const pack: Pack = {
       "l",
       "Eressëa was the island-haven of the Eldar in the Far West, a haven of the Eldar and a haven of the Eldar. The Eldar came to the shores of the Havens of the Eldar. The Eldar came to the shores of the Havens of the Eldar. The Eldar came to the shores of the Havens of the Eldar."
     ],
+    // New place: the Hill of Lament, where the Elves of Tol-in-Gaurhoth mourned their fallen
+    [
+      "hill-of-lament",
+      "Hill of Lament",
+      "hill",
+      "l",
+      "The Hill of Lament stands above the wastes of Anfauglith where the Elves mourned their fallen in the Battle of the Powers. In the Silent Years the hill was a place of quiet reflection, and the wind through the grasses there carried the memory of the First Age's ending."
+    ],
   ],
 
   // Deep text for the new and revised places (required — the seed checks every slug).
@@ -66,8 +74,9 @@ export const pack: Pack = {
     "esgalduin-gorge": "The gorge of Esgalduin where the river of the same name winds through the woods between Dorthonion and the Aros. The falls of Esgalduin where the great river was barred. The falls of Esgalduin where the great river was barred.",
     "eressea": "Eressëa was the island-haven of the Eldar in the Far West, a haven of the Eldar and a haven of the Eldar. The Eldar came to the shores of the Havens of the Eldar. The Eldar came to the shores of the Havens of the Eldar. The Eldar came to the shores of the Havens of the Eldar. After the War of the Ring the remaining Elves of the company sailed into the West from the Grey Havens and were never seen again in Middle-earth.",
     // Deepen existing places (book-attested detail added to each)
-    "valimar": "The City of Many Bells, capital of Valinor, where the Valar dwell in their mansions. Its western gates open onto the Calacirya and Ezellohar. Named in Galadriel's lament: 'Si vanwa ná, Rómello vanwa, Valimar!' — 'Now lost, lost to those from the East is Valimar!' — and Galadriel's lament: 'Namárië!'.",
-    "coast-of-forochel": "The ice-choked coast of the far north, north of the Forodwaith, where the Lossoth (Snowmen of Forochel) dwell in snow-huts and slide about on the ice with bone-feet. Here Arvedui Last‑king perished in the Bay of Forochel in 1974, and the palantíri of Annúminas and Amon Sûl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion.",
+    "valimar": "The City of Many Bells, capital of Valinor, where the Valar dwell in their mansions. Its western gates open onto the Calacirya and Ezellohar. Named in Galadriel's lament: 'Si vanwa ná, Rómello vanwa, Valimar!' — 'Now lost, lost to those from the East is Valimar!' — and Galadriel's lament: 'Namárië!'. The remaining Valar travel the Straight Road westwards at the end of the Third Age, and the city stands empty save for memory.",
+    "coast-of-forochel": "The ice-choked coast of the far north, north of the Forodwaith, where the Lossoth (Snowmen of Forochel) dwell in snow-huts and slide about on the ice with bone-feet. Here Arvedui Last‑king perished in the Bay of Forochel in 1974, and the palantíri of Annúminas and Amon Sûl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion. Even now, the Lossoth guard the ice-choked bays against any who would sail the far north.",
+    "hill-of-lament": "The Hill of Lament stands above the wastes of Anfauglith where the Elves mourned their fallen in the Battle of the Powers. In the Silent Years the hill was a place of quiet reflection, and the wind through the grasses there carried the memory of the First Age's ending."
   },
 
   // ─── ───
@@ -75,6 +84,7 @@ export const pack: Pack = {
     "eressea": ["Eressëa", "Lost Isle"],
     "hebrides": ["the Hebrides"],
     "gorgrond": ["Gorgrond"],
+    "hill-of-lament": ["Hill of Lament"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────

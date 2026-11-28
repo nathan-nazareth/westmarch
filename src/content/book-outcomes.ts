@@ -335,6 +335,16 @@ export const BOOK_OUTCOMES: Record<string, BookOutcome> = {
     src: "l", kind: "winner",
   },
 
+  "gandalf|great-goblin": {
+    winner: "gandalf",
+    how: "In the tunnel of Goblin-town a flashing sword stabbed the Great Goblin fatally — it was Gandalf's Glamdring that found its mark.",
+    src: "h", kind: "winner",
+  },
+  "great-warg|legolas": {
+    winner: "legolas",
+    how: "The last arrow of Legolas kindled in the air as it flew, and plunged burning into the heart of a great wolf-chieftain.",
+    src: "l", kind: "winner",
+  },
   // 🧝 The Great Goblin 🧝
   "gandalf|great-goblin": {
     winner: "gandalf",
