@@ -17,8 +17,10 @@ export const pack: Pack = {
     "The Shire & Eriador": ["bree", "prancing-pony", "hebrides"],
     "The Misty Mountains & the North": ["iron-hills", "grey-mountains", "mount-gundabad", "isengard", "forodwaith", "gorgrond"],
     "Rohan & Gondor": ["anduin"],
-    "Mordor": ["barad-dur", "mount-doom", "dagorlad", "mouthe"],
+    "Mordor": ["barad-dur", "mount-doom", "dagorlad", "mouthe", "isenmouthe", "ethir-anduin"],
+    "Númenor (Westernesse)": ["numenor", "oromet"],
     "Beleriand — the Drowned West": ["esgalduin-gorge", "hill-of-lament"],
+    "Harad, Khand & Rhûn": ["cuivienen", "helcar"],
     "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos", "kortirion", "almaren", "eressea"],
   },
 
