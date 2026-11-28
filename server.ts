@@ -121,6 +121,13 @@ type StaticAsset = {
 const staticFiles = new Map<string, StaticAsset>();
 const COMPRESSIBLE_ASSET = /\.(?:css|html|js|json|map|svg|txt|wasm|webmanifest)$/i;
 
+/** Compress only when a client asks for gzip, then retain the representation. */
+function gzipAsset(asset: StaticAsset, path: string): Uint8Array<ArrayBuffer> | undefined {
+  if (asset.size < 1024 || !COMPRESSIBLE_ASSET.test(path)) return undefined;
+  if (!asset.gzip) asset.gzip = Bun.gzipSync(readFileSync(join(PUBLIC, path)));
+  return asset.gzip;
+}
+
 function staticAsset(path: string): StaticAsset | null {
   const cached = staticFiles.get(path);
   if (cached) return cached;
@@ -131,18 +138,11 @@ function staticAsset(path: string): StaticAsset | null {
   const stat = statSync(file);
   const etag = `"static-${stat.size.toString(16)}-${Math.trunc(stat.mtimeMs).toString(16)}"`;
   const assetFile = Bun.file(file);
-  // Cache one compressed representation alongside the original. Compression
-  // happens only once per build asset, while repeated navigations avoid both
-  // the compression CPU and a full-size transfer on the Bun server.
-  const gzip = stat.size >= 1024 && COMPRESSIBLE_ASSET.test(path)
-    ? Bun.gzipSync(readFileSync(file))
-    : undefined;
   const asset = {
     file: assetFile,
     etag,
     mime: assetFile.type || "application/octet-stream",
     size: stat.size,
-    ...(gzip ? { gzip } : {}),
   };
   staticFiles.set(path, asset);
   return asset;
@@ -154,7 +154,7 @@ function staticResponse(req: Request, path: string): Response | null {
   if (!asset) return null;
 
   const acceptsGzip = /(?:^|,|\s)gzip(?:,|\s|$)/i.test(req.headers.get("accept-encoding") ?? "");
-  const gzip = acceptsGzip ? asset.gzip : undefined;
+  const gzip = acceptsGzip ? gzipAsset(asset, path) : undefined;
   const etag = gzip ? `${asset.etag}-gzip` : asset.etag;
   const headers: Record<string, string> = {
     "cache-control": STATIC_ASSET_CACHE,
