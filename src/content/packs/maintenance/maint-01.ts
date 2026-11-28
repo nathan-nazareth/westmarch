@@ -139,6 +139,14 @@ export const pack: Pack = {
     ["ilmarin", "Ilmarin", "realm", "h,l",
       "The dwelling of Manw\u00eb and Varda on the summit of Taniquetil, from whose windows they look out over all Arda."],
 
+    // New place: Grey Havens (Mithlond) — corrected from h,l,s to l
+    ["grey-havens", "The Grey Havens (Mithlond)", "city", "l",
+      "Círdan's harbours at the edge of the world, where the ships leave for Valinor. The last scene of the whole story happens on its quay, and if you don't cry, read it again."],
+
+    // New place: Rivendell (Imladris) — corrected from h,l,s to h,l
+    ["rivendell", "Rivendell (Imladris)", "city", "h,l",
+      "Elrond's valley — the Last Homely House, hidden in a cleft of the mountains, where food is good, songs run late, and councils decide the fate of rings. Bilbo retires here; Frodo recovers here twice."],
+
     // New place: Towers of the Teeth (Carchost & Narchost)
     ["towers-of-the-teeth", "Towers of the Teeth (Carchost & Narchost)", "fortress", "l",
       "The twin watchtowers on the cliffs above the Morannon, built by Gondor after the Last Alliance to guard the entrance to Mordor."],
