@@ -30,7 +30,7 @@ export const pack: Pack = {
     // Shadow"), and Durthang was an orc-castle in the dale of Udûn.
     "Mordor": ["minas-morgul", "cirith-ungol", "torech-ungol", "durthang"],
     // fix: Eregion (Hollin) and Ost-in-Edhil are in the Misty Mountains, not
-    // Eriador. *The Silmarillion*, \"Of the Rings of Power and the Third Age\":
+    // Eriador. *The Silmarillion*, \"Of the Rings of Power and the Third Age"
     // "Eregion was nigh to the great mansions of the Dwarves that were named
     // Khazad-dûm", and "From Ost-in-Edhil, the city of the Elves, the highroad
     // ran to the west gate of Khazad-dûm".
