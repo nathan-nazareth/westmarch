@@ -617,8 +617,10 @@ ${placeholders}`,
       }
       // Repeated polls while the pending overlay is too small hit SQLite once
       // and read the cached rows on every subsequent poll; the cache clears
-      // when a flush or trim writes to the table.
-      if (!cachedDbFights) {
+      // when a flush or trim writes to the table. A poll the ring buffer fully
+      // covers skips the read entirely, so the deferred fetch only happens on
+      // the first poll that genuinely needs history the overlay does not hold.
+      if (needFromDb > 0 && !cachedDbFights) {
         const names = characterNames ?? (() => {
           const m = new Map<number, string>();
           for (const c of q("SELECT id, name FROM characters").all()) m.set(c.id, c.name);
