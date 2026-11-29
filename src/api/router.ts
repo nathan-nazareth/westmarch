@@ -560,11 +560,16 @@ ${placeholders}`,
           winnerIsA ? b.id : a.id,
           result.winner.power, result.loser.power,
         );
-        pendingFights[pendingSeq & PENDING_HISTORY_MASK] = {
-          winner: winnerIsA ? a.name : b.name,
-          loser: winnerIsA ? b.name : a.name,
-          foughtAt: pendingStamp,
-        };
+        // Pool the pending-history slots: after the first eight duels every
+        // slot exists, so the hot write path overwrites fields in place and
+        // leaves no per-bout allocation for the GC. The /api/fights poll
+        // copies the fields before responding, so a shared slot never
+        // aliases the response.
+        const slot = pendingFights[pendingSeq & PENDING_HISTORY_MASK] ??
+          (pendingFights[pendingSeq & PENDING_HISTORY_MASK] = { winner: "", loser: "", foughtAt: "" });
+        slot.winner = winnerIsA ? a.name : b.name;
+        slot.loser = winnerIsA ? b.name : a.name;
+        slot.foughtAt = pendingStamp;
         pendingSeq++;
         fightsSinceTrim++;
         // The chronicle is bounded: db/duels.db is committed and bundled into
