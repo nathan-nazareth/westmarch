@@ -94,7 +94,15 @@ ${placeholders}`,
   const PENDING_HISTORY_LIMIT = 8;
   // The foughtAt value is pre-formatted at push time, so the frequently
   // polled /api/fights endpoint maps pending bouts without Date work per poll.
-  const pendingFights: { winner: string; loser: string; foughtAt: string }[] = [];
+  // A ring buffer keeps the duel hot path off array.shift() - the cap is a
+  // constant, so an index walk replaces O(n) memmove per overflow - and the
+  // timestamp is recomputed at most once per second instead of per duel, so
+  // a burst of bouts shares one string.
+  let pendingSeq = 0;
+  const pendingFights: Array<{ winner: string; loser: string; foughtAt: string } | null> =
+    new Array(PENDING_HISTORY_LIMIT).fill(null);
+  let pendingStampSecond = 0;
+  let pendingStamp = "";
   /** Total duels ever judged: the sqlite_sequence value at startup plus
    *  every row flushed since. /api/stats adds only the still-pending rows
    *  on top, so the frequently-pollled stats endpoint no longer re-reads
@@ -127,7 +135,7 @@ ${placeholders}`,
     try {
       flushFightsInTx();
 commitFightWrite.run();
-      pendingFights.length = 0;
+      pendingSeq = 0;
     } catch (error) {
       rollbackFightWrite.run();
       throw error;
@@ -487,20 +495,22 @@ commitFightWrite.run();
       if (platform.writable) {
         // The duel is queued rather than written immediately; history reads
         // overlay the pending rows until a full batch can be flushed.
+        if (pendingStampSecond === 0 || Date.now() / 1000 !== pendingStampSecond) {
+          pendingStampSecond = Math.floor(Date.now() / 1000);
+          pendingStamp = new Date(pendingStampSecond * 1000).toISOString().slice(0, 19).replace("T", " ");
+        }
         const winnerIsA = result.winner.slug === a.slug;
         fightQueue.push(
           winnerIsA ? a.id : b.id,
           winnerIsA ? b.id : a.id,
           result.winner.power, result.loser.power,
         );
-        pendingFights.push({
+        pendingFights[pendingSeq % PENDING_HISTORY_LIMIT] = {
           winner: winnerIsA ? a.name : b.name,
           loser: winnerIsA ? b.name : a.name,
-          foughtAt: new Date().toISOString().slice(0, 19).replace("T", " "),
-        });
-        if (pendingFights.length > PENDING_HISTORY_LIMIT) {
-          pendingFights.shift();
-        }
+          foughtAt: pendingStamp,
+        };
+        pendingSeq++;
         fightsSinceTrim++;
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
@@ -512,7 +522,7 @@ commitFightWrite.run();
             flushFightsInTx();
             trimFights(db);
       commitFightWrite.run();
-      pendingFights.length = 0;
+      pendingSeq = 0;
           } catch (error) {
             rollbackFightWrite.run();
             throw error;
@@ -529,12 +539,15 @@ commitFightWrite.run();
       // A full page of pending history needs no database read at all; a
       // partial page only fills the missing slots, so the hot polling
       // endpoint does no more work than the response demands.
-      const needFromDb = 8 - Math.min(pendingFights.length, 8);
-      const recentPending = pendingFights.slice(-8).reverse().map(({ winner, loser, foughtAt }) => ({
-        winner,
-        loser,
-        fought_at: foughtAt,
-      }));
+      const pendingCount = Math.min(pendingSeq, PENDING_HISTORY_LIMIT);
+      const needFromDb = 8 - pendingCount;
+      // Walk the ring newest-first: slot pendingSeq-1 is the newest, and the
+      // ring wraps around the oldest. No array copies on the poll path.
+      const recentPending: { winner: string; loser: string; fought_at: string }[] = [];
+      for (let i = 0; i < pendingCount; i++) {
+        const entry = pendingFights[(pendingSeq - 1 - i + PENDING_HISTORY_LIMIT) % PENDING_HISTORY_LIMIT];
+        if (entry) recentPending.push({ winner: entry.winner, loser: entry.loser, fought_at: entry.foughtAt });
+      }
       const rows = needFromDb
         ? [...recentPending, ...q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
                                   FROM fights f
