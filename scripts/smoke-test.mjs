@@ -187,7 +187,14 @@ cleanPage("guide search");
 await go("/arena?a=gandalf&b=durins-bane");
 check(await ev("document.getElementById('name-a')?.textContent") === "Gandalf", "arena prefills side A");
 check(await ev("document.getElementById('name-b')?.textContent") === "Durin's Bane", "arena prefills side B");
-check((await ev("document.getElementById('power-a')?.textContent")) === "⚡ 89", "power shown on card");
+// Compare the card against the roster the server serves instead of freezing
+// a number: every retune of Gandalf's stats moves it, and a stale constant
+// would fail the build for a change nobody made.
+const gandalfPower = await ev(`fetch('/api/roster').then(r => r.json()).then(j => {
+  const g = j.characters.find(c => c.slug === 'gandalf');
+  return g ? g.power : null;
+})`);
+check((await ev("document.getElementById('power-a')?.textContent")) === `⚡ ${gandalfPower}`, "power shown on card", `roster says ${gandalfPower}`);
 check((await ev("document.querySelectorAll('#tape .tape-row').length")) >= 7, "tale of the tape rendered");
 cleanPage("arena prefill");
 

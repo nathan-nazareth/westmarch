@@ -8,7 +8,7 @@ Alqualondë was the site of the first Kinslaying among the [[Elves]]. In the ear
 
 ### {{guide_deep}}
 
-Alqualondë was the most celebrated haven of the [[Elves]], known for the swan-shaped prows of its ships, whose gilded prows and white sails were the pride of the Teleri. The Teleri earned the name "Sea-folk" for their skill: they were the first of the Eldar to build vessels, and their shipwork was unmatched by any later house. Their great wealth came from the pearls they harrowed from the ocean floor; a single pearl of Alqualondë was counted worth more than a Dwarf's whole treasure-hoard. In the early history, the city also appears under the name Alqualonde (Englished form), "Haven of Swans," after the swan-ship tradition.
+Alqualondë was the most celebrated haven of the [[Elves]], known for the swan-shaped prows of its ships, whose gilded prows and white sails were the pride of the Teleri. The Teleri were the Eldar of the Sea: alone among the Eldar they had mastered shipbuilding, and no later house matched their shipwork. Their great wealth came from the pearls they harrowed from the ocean floor; a single pearl of Alqualondë was counted worth more than a Dwarf's whole treasure-hoard. In the early history, the city also appears under the name Alqualonde (Englished form), "Haven of Swans," after the swan-ship tradition.
 
 The Kinslaying itself: after [[Fëanor]]'s oath, the Noldor gathered on the west coast of Aman, where the Teleri had their haven, and asked for ships. Olwë, bound to his people and his city, refused. At night Fëanor's men set fire to the vessels and slew some of the Teleri — the first of the three Kinslayings that would shadow the Noldor's fate (the others came later in Doriath and in the Fields of Dorin). Overcome, Olwë surrendered the remaining ships and his people, and Fëanor's followers departed for Middle-earth, carrying the curse of the Teleri with them. The quarrel between Noldor and Teleri was never healed.
 
@@ -16,4 +16,4 @@ The Kinslaying itself: after [[Fëanor]]'s oath, the Noldor gathered on the west
 
 **Book sources.** *The Silmarillion*, "Of the Eldar" (the Teleri as first shipwrights; their settling in the undying lands); "Of the Noldor" (the Kinslaying of Alqualondë and Olwë's surrender); "Of the Sindar" (the Nandor as a distinct house, not Teleri of Aman); *Unfinished Tales*, "The History of Galadriel and Celeborn" (the wealth of Alqualondë's pearls).
 
-Cross-references: [[teleri]], [[olwe]], [[feanor]], [[noldor]].
+Cross-references: [[Teleri]], [[Olwë]], [[Fëanor]], [[Noldor]], [[Morgoth]].
