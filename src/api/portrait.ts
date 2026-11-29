@@ -24,8 +24,14 @@ export const SVG_PALETTES: Record<string, [string, string]> = {
  * a name carrying "&" or "<" would otherwise make the whole SVG invalid XML —
  * which the browser refuses to draw, so the reader gets no portrait at all.
  */
+// One pass instead of three: the old chain rescanned the string per
+// special character, and portraits are generated on the hot serving path
+// for every imageless fighter. One character-class scan with a table
+// lookup is byte-identical in output (the map is disjoint from the
+// input characters, so no re-escaping of inserted entities is needed).
+const XML_ESCAPE: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;" };
 const xmlEscape = (s: string): string =>
-  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  String(s).replace(/[&<>]/g, (ch) => XML_ESCAPE[ch]);
 
 /**
  * The advance widths of the characters the roster uses, in units of 1/1000 em.
