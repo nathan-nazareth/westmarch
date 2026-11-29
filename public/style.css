@@ -152,6 +152,7 @@ h1 {
   text-align: center;
   transition: border-color var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease), filter var(--duration-slow) var(--ease), transform var(--duration-slow) var(--ease);
   animation: cardIn .35s ease-out;
+  cursor: pointer;
 }
 @keyframes cardIn { from { transform: scale(.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
