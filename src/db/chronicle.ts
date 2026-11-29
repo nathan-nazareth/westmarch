@@ -45,8 +45,12 @@ function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
 export const FIGHT_CAP = 4096;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
- *  the hot duel path free of a DELETE on every request). */
-export const FIGHT_SLACK = FIGHT_CAP * 8;
+ *  the hot duel path free of a DELETE on every request).
+ *  A 2× cap keeps the per-trim DELETE to ≤ 8 192 rows, cutting peak
+ *  write-amplification on the hot path by 4× versus the old 8× slack, at
+ *  the cost of trimming a little more often — the table stays small, so
+ *  each trim is cheap. */
+export const FIGHT_SLACK = FIGHT_CAP * 2;
 
 /** Total duels ever judged — AUTOINCREMENT's persistent sequence counter. */
 export function fightTotal(db: ChronicleDb): number {
