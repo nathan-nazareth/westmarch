@@ -39,8 +39,8 @@ const VALAR: Row[] = [
 const MAIAR: Row[] = [
   ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 88, 84, 98, 90, 99, 40000, "Herald of Manwë; mightiest in arms in all of Arda."],
   ["Sauron", "Necromancer,Annatar,Lord of Gifts,Dark Lord", "Maia", "Mordor", 83, 100, 92, 80, 100, 40000, "The second Dark Lord; forger of the One Ring."],
-  ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White", "Maia", "the Fellowship", 70, 98, 93, 86, 98, 40000, "Wizard with a secret fire; fell fighting the Balrog â€” and returned.", [40000, "I"]],
-  ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey", "Maia", "the Fellowship", 69, 97, 93, 83, 97, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide.", [40000, "I"]],  ["Saruman", "Curunír,Sharkey,Man of Skill", "Maia", "Isengard", 76, 95, 91, 79, 96, 40000, "Chief of the Five Wizards; undone by envy of the Ring."],
+  ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White,gandalfthegrey", "Maia", "the Fellowship", 70, 98, 93, 86, 98, 40000, "Wizard with a secret fire; fell fighting the Balrog â€” and returned.", [40000, "I"]],
+  ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey,gandalf", "Maia", "the Fellowship", 69, 97, 93, 83, 97, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide.", [40000, "I"]],  ["Saruman", "Curunír,Sharkey,Man of Skill", "Maia", "Isengard", 76, 95, 91, 79, 96, 40000, "Chief of the Five Wizards; undone by envy of the Ring."],
   ["Radagast", "Radagast the Brown", "Maia", "the Istari", 76, 86, 81, 79, 90, 40000, "Friend of birds and beasts; servant of Yavanna."],
   ["Alatar", "Morinehtar", "Maia", "the Istari", 72, 86, 86, 80, 88, 40000, "One of the Blue Wizards; went into the East."],
   ["Pallando", "Rómestámo", "Maia", "the Istari", 70, 88, 85, 82, 88, 40000, "One of the Blue Wizards; he never returned West."],
