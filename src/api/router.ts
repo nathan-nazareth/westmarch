@@ -123,7 +123,16 @@ ${placeholders}`,
     const params = fightQueue;
     fightQueue = [];
     let offset = 0;
-    for (const { rows, statement } of fightInsertStatements) {
+    // The prepared INSERT sizes run 2048 → 1 in powers of two, so floor(log2)
+    // picks the largest chunk that fits at least one row; a small flush — the
+    // common batch size — skips the ten empty iterations a walk from the top
+    // pays on every flush of the bounded chronicle.
+    const rowCount = params.length >> 2;
+    const startIdx = rowCount >= FIGHT_CHUNK_ROWS
+      ? 0
+      : fightInsertStatements.length - 1 - Math.floor(Math.log2(rowCount));
+    for (let s = startIdx; s < fightInsertStatements.length; s++) {
+      const { rows, statement } = fightInsertStatements[s];
       const rowParams = rows * 4;
       while (params.length - offset >= rowParams) {
         // Refill the shared buffer rather than slicing a fresh array, so a
