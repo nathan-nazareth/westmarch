@@ -18,7 +18,7 @@
   --paper-soft: #f8f0df;
   --rubric-wash: rgba(138, 47, 31, .07);
 }
-html { background: var(--paper); }
+html { background: var(--paper); scroll-behavior: smooth; }
 body {
   font-family: var(--font-serif);
   background:
@@ -993,6 +993,7 @@ body {
 
 /* ---- Reduced motion: already handled, but ensure deep-body works ---- */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .deep-body { transition: none; }
   .deep-gate { transition: none; }
 }
