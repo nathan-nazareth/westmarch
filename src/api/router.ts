@@ -60,6 +60,9 @@ export function createRouter(platform: Platform) {
   // Pending bouts are overlaid on history reads, so reads do not force a
   // write while the duel counter still accounts for every queued fight.
   const FIGHT_BATCH = FIGHT_SLACK;
+  // Precomputed upper bound on the un-flushed queue, folded once at
+  // construction so the per-duel hot path never pays a multiply to test it.
+  const FIGHT_QUEUE_MAX = FIGHT_BATCH * 4;
   // A history read can flush a different number of rows each time. One
   // prepared statement per size meant every distinct flush size paid the
   // SQL parse cost again - and a 4096-row INSERT is 16384 placeholders of
@@ -637,7 +640,7 @@ ${placeholders}`,
             rollbackFightWrite.run();
             throw error;
           }
-        } else if (fightQueue.length >= FIGHT_BATCH * 4) {
+        } else if (fightQueue.length >= FIGHT_QUEUE_MAX) {
           flushFights();
         }
       }
