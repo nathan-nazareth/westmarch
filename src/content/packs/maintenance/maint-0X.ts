@@ -36,13 +36,15 @@ export const pack: Pack = {
       "Lord of Dale and an ancestor of Bard the Bowman, remembered through the magnificent necklace of five hundred emeralds that passed into Smaug's hoard.",
       "Girion died when Smaug ruined Dale; his wife and child escaped down the Running River, and Bard later appears as \"a descendant in long line of Girion.\" The necklace contained five hundred emeralds and had been given by Girion for the arming of his eldest son. After Smaug fell, Dain Ironfoot restored the emeralds to Bard, who gave them to the Elvenking; Thorin Oakenshield heard Bard claim both his inheritance and a share of the hoard as Girion's heir. (*The Hobbit*, \"The Dragon and the Mountain\" and \"The Battle of the Five Armies\".)"]
     ,
-    "oropher": ["s",
+    "oropher": ["l",
       "King of the Woodland Realm and grandfather to Legolas.",
       "Oropher led his people to the Last Alliance of Elves and Men; more than half his host perished in the reckless charge on Amon Lanc. Thranduil his son survived to rule the realm in the Third Age."
     ],
   },
 
-  places: [],
+  places: [
+    ["numenor", "Númenor", "island", "s,l", "The great island given to Men who fought against Morgoth — the height of mortal power, with ships that out-ran the wind. Its kings grew proud, took Sauron's counsel, sailed against the gods, and the sea folded over it. Only Elendil's family escaped."],
+  ],
   placeRegions: {
     // Missing place region assignments from other maintenance packs
     "Beleriand — the Drowned West": ["gorgrond", "hebrides", "esgalduin-gorge", "aros"],
