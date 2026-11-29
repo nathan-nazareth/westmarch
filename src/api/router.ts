@@ -246,12 +246,20 @@ ${placeholders}`,
   // Name and alias → slug, so a duel may be asked for by the name on the card
   // and not only by the slug in the URL.
   const fighterByName = new Map<string, string>();
+  // The arena keeps re-POSTing the same fighter names, so resolve each name
+  // string once: a repeat skips the NFD/regex work inside resolveName
+  // entirely. The memo clears with the fighter maps, so a reseeded roster
+  // can never answer with a stale fighter. Once the bound holds, new
+  // unknown probes stop memoizing and the table stays at its cap.
+  const FIGHTER_NAME_MEMO_LIMIT = 256;
+  const fighterNameMemo = new Map<string, any>();
   const loadFighters = () => {
     const rows = q("SELECT id, slug, name, aliases, power, strength, mental, weapon, agility, experience, age, max_age AS maxAge, vigor FROM characters").all();
     fighterBySlug.clear();
     for (const c of rows) fighterBySlug.set(c.slug, c);
     fighterByName.clear();
     for (const [key, slug] of buildNameIndex(rows)) fighterByName.set(key, slug);
+    fighterNameMemo.clear();
   };
   loadFighters();
 
@@ -286,10 +294,16 @@ ${placeholders}`,
 
     const cache = fightCharacterCache!;
     // A slug names one fighter, and so does a name or an alias. The slug wins
-    // when both could answer, so the URL form stays exact.
+    // when both could answer, so the URL form stays exact. Repeat names
+    // resolve through the memo so the NFD/regex normalisation inside
+    // resolveName runs once per name string, not once per duel request.
     const lookup = (name: string) => {
+      let fighter = fighterNameMemo.get(name);
+      if (fighter !== undefined) return fighter;
       const slug = fighterBySlug.has(name) ? name : resolveName(fighterByName, name);
-      return slug ? fighterBySlug.get(slug) ?? null : null;
+      fighter = slug ? fighterBySlug.get(slug) ?? null : null;
+      if (fighterNameMemo.size < FIGHTER_NAME_MEMO_LIMIT) fighterNameMemo.set(name, fighter);
+      return fighter;
     };
     let a = lookup(aName);
     let b = lookup(bName);

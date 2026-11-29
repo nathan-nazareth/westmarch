@@ -1,11 +1,12 @@
 // ── The three page kinds: a person, a place, an article ───────────────────
-import { content, esc, setTitle, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
+import { content, esc, setTitle, setDescription, getJson, failed, notFound, errorPanel, paragraphs, deepBlock, REL_GROUPS, relLabel, hubBackLink, saveHub } from "./core.js";
 
 export async function renderCharacter(slug) {
   const d = await getJson(`/api/guide/character/${slug}`);
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.name) { content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents.</a></p>`; return; }
   setTitle(d.name);
+  setDescription(d.desc_html);
   const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
   const disp = (a) => /\p{Lu}/u.test(a);
   // Every name he answers to, up to the eight the books give Aragorn; anyone
@@ -49,6 +50,7 @@ export async function renderPlace(slug) {
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.name) { content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents.</a></p>`; return; }
   setTitle(d.name);
+  setDescription(d.desc_html);
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
     ${hubBackLink()}
@@ -71,6 +73,7 @@ export async function renderArticle(slug) {
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.title) { content().innerHTML = `<p class="quiet">No such article. <a href="/guide">Contents.</a></p>`; return; }
   setTitle(d.title);
+  setDescription(d.html);
   saveHub(`/guide/article/${slug}`, d.title);
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>

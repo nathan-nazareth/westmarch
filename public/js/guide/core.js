@@ -9,6 +9,24 @@ export const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", 
 
 export const setTitle = (t) => { document.title = t ? `${t} — The Red Book` : "Westmarch · The Red Book"; };
 
+// The description a search engine reads for the page. Each page sets its
+// own — and only ever the safe half of its summary, because the deep half
+// stays behind the spoiler gate. Empty text puts the book's own words back.
+const DEFAULT_DESC = "The Red Book of Westmarch — a plain, correct guide to the people and places of Middle-earth, from The Silmarillion to The Lord of the Rings.";
+
+export const setDescription = (t) => {
+  const tag = document.querySelector('meta[name="description"]');
+  if (!tag) return;
+  const text = String(t || "")
+    .replace(/<\/(p|div|li|h[1-6]|tr)\s*>|<br\s*\/?>/gi, " ")  // block ends keep their space
+    .replace(/<[^>]*>/g, "")                                       // inline tags go
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  tag.content = text ? (text.length > 180 ? `${text.slice(0, 177).trimEnd()}…` : text) : DEFAULT_DESC;
+};
+
 // Fetch that never lies: network failure, an HTML error page from the edge,
 // or a bad status all land here — with a distinguishable "failed" state so
 // the reader gets a retry instead of a false "no such page".

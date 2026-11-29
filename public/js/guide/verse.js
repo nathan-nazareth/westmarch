@@ -2,7 +2,7 @@
 // The book's growing pages: riddles with their answers hidden, the arena's
 // chronicled duels, place portraits, the anthology and the almanac. One fetch
 // of /api/guide/verse; the tabs are drawn from the files themselves.
-import { $, content, esc, setTitle, getJson, errorPanel, saveHub } from "./core.js";
+import { $, content, esc, setTitle, setDescription, getJson, errorPanel, saveHub } from "./core.js";
 
 let verseCache = null;
 
@@ -174,6 +174,7 @@ function verseDocHtml(doc) {
 
 export async function renderVerse() {
   setTitle("Riddles & Chronicles");
+  setDescription("Riddles and chronicles of Middle-earth — the verses, the guesses and the answers.");
   content().innerHTML = `<p class="center quiet">Opening the chronicles…</p>`;
   const docs = await getVerseIndex();
   if (!docs) return errorPanel("The chronicles");

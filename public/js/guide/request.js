@@ -9,10 +9,11 @@
 //   place    - Place suggestion or correction
 //   word     - Word, phrase, or concept correction
 //   other    - Stats, outcomes, images, or other feedback
-import { $, esc, content, setTitle } from "./core.js";
+import { $, esc, content, setTitle, setDescription } from "./core.js";
 
 export function renderRequest(presetQuery = "", presetType = "other") {
   setTitle("Give Feedback");
+  setDescription("Tell the keeper what the Red Book got wrong or left out — a suggestion, a correction, or a note on the stats.");
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
     <div class="article request-page">

@@ -7,10 +7,11 @@
 // The words live on the server and the search runs there too: the glosses run
 // to three quarters of a megabyte, so the list carries an excerpt per word
 // and the whole entry comes when the reader opens one.
-import { $, content, esc, setTitle, getJson, errorPanel, saveHub, DICT_LS_KEY, dictNorm, dictLocal } from "./core.js";
+import { $, content, esc, setTitle, setDescription, getJson, errorPanel, saveHub, DICT_LS_KEY, dictNorm, dictLocal } from "./core.js";
 
 export async function renderDictionary(presetQuery = "") {
   setTitle("Dictionary of Middle-earth");
+  setDescription("The reader's dictionary — words the books gave a name to, with their meanings, as the readers add them.");
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>

@@ -1,7 +1,7 @@
 // ── The contents page ──────────────────────────────────────────────────────
 // One fetch of /api/guide/index builds the whole book's table of contents:
 // every person grouped by kind, every place grouped by region.
-import { $, content, esc, setTitle, getJson, failed, errorPanel, saveHub } from "./core.js";
+import { $, content, esc, setTitle, setDescription, getJson, failed, errorPanel, saveHub } from "./core.js";
 
 const SPECIES_CATS = [
   ["Powers, Maiar & spirits", ["Vala", "Maia", "Spirit"]],
@@ -38,6 +38,7 @@ const tocRow = (href, name, sub) =>
 
 export async function renderHome(navigate) {
   setTitle(null);
+  setDescription("");
   content().innerHTML = `<p class="center quiet">Opening the book…</p>`;
   const idx = await getIndex();
   if (!idx) return errorPanel("The contents");
