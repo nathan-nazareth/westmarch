@@ -12,9 +12,9 @@ export const setTitle = (t) => { document.title = t ? `${t} — The Red Book` : 
 // Fetch that never lies: network failure, an HTML error page from the edge,
 // or a bad status all land here — with a distinguishable "failed" state so
 // the reader gets a retry instead of a false "no such page".
-export async function getJson(url) {
+export async function getJson(url, opts) {
   try {
-    const r = await fetch(url);
+    const r = await fetch(url, opts);
     if (r.status === 404) return { __notFound: true };
     if (!r.ok) return { __failed: true, status: r.status };
     const ct = r.headers.get("content-type") || "";

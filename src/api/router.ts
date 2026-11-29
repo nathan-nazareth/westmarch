@@ -155,6 +155,11 @@ commitFightWrite.run();
   // The roster is immutable for the lifetime of the router, so its count does
   // not need to rescan the characters table on every stats request.
   const characterTotal = q("SELECT COUNT(*) AS n FROM characters").get().n;
+  // Lazy id → name table for the polled /api/fights endpoint. The roster is
+  // immutable for the router's lifetime, so one table scan replaces two
+  // index joins on every poll; it is built only on the first poll that
+  // reaches the database.
+  let characterNames: Map<number, string> | null = null;
 
   const json = (data: unknown, status = 200, headers?: Record<string, string>): ApiResult =>
     ({ type: "json", status, data, headers });
@@ -573,11 +578,21 @@ commitFightWrite.run();
         if (entry) recentPending.push({ winner: entry.winner, loser: entry.loser, fought_at: entry.foughtAt });
       }
       const rows = needFromDb
-        ? [...recentPending, ...q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
-                                  FROM fights f
-                                  JOIN characters w ON w.id = f.winner_id
-                                  JOIN characters l ON l.id = f.loser_id
-                                  ORDER BY f.id DESC LIMIT ?`).all(needFromDb)]
+        ? [...recentPending, ...q(`SELECT winner_id, loser_id, fought_at
+                                  FROM fights
+                                  ORDER BY id DESC LIMIT ?`).all(needFromDb)
+            .map((r: any) => {
+              const names = characterNames ?? (() => {
+                const m = new Map<number, string>();
+                for (const c of q("SELECT id, name FROM characters").all()) m.set(c.id, c.name);
+                return (characterNames = m);
+              })();
+              return {
+                winner: names.get(r.winner_id) ?? "?",
+                loser: names.get(r.loser_id) ?? "?",
+                fought_at: r.fought_at,
+              };
+            })]
         : recentPending;
       return json(rows);
     }

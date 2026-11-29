@@ -44,11 +44,11 @@ export async function renderDictionary(presetQuery = "") {
   function syncClear() { clearBtn.hidden = !filterInput.value.trim(); }
 
   // The book's words, from the server. With a query it sends the words that
-  // match and their whole definitions; without one, every word with an
-  // excerpt of its definition.
-  async function fetchWords(q) {
+  // match, each with the stretch of its definition that carries the match;
+  // without one, every word with an excerpt of its definition.
+  async function fetchWords(q, opts) {
     const url = q ? `/api/guide/dictionary?q=${encodeURIComponent(q)}` : "/api/guide/dictionary";
-    const d = await getJson(url);
+    const d = await getJson(url, opts);
     return Array.isArray(d) ? d : null;
   }
 
@@ -156,7 +156,9 @@ export async function renderDictionary(presetQuery = "") {
       note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
       f.reset();
     }
-    browse = (await fetchWords("")) || browse;
+    // The list may sit in the browser's cache for a couple of minutes; the
+    // word just written must show up now, not after the cache turns over.
+    browse = (await fetchWords("", { cache: "no-store" })) || browse;
     await load();
     syncClear();
   });
