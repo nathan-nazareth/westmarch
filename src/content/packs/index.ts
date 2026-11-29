@@ -192,6 +192,7 @@ import { pack as m169 } from "./maintenance/maint-169.js";
 import { pack as m170 } from "./maintenance/maint-170.js";
 import { pack as m171 } from "./maintenance/maint-171.js";
 import { pack as m172 } from "./maintenance/maint-172.js";
+import { pack as m174 } from "./maintenance/maint-174.ts";
 import { pack as m178 } from "./maintenance/maint-178.ts";
 import { pack as m0X } from "./maintenance/maint-0X.ts";
 import { pack as m146 } from "./maintenance/maint-146.js";
@@ -433,6 +434,7 @@ export const PACKS: Pack[] = [
   m170,
   m171,
   m172,
+  m174,
   m0X,
   m146,
   m147,
