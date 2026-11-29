@@ -495,9 +495,14 @@ commitFightWrite.run();
       if (platform.writable) {
         // The duel is queued rather than written immediately; history reads
         // overlay the pending rows until a full batch can be flushed.
-        if (pendingStampSecond === 0 || Date.now() / 1000 !== pendingStampSecond) {
-          pendingStampSecond = Math.floor(Date.now() / 1000);
-          pendingStamp = new Date(pendingStampSecond * 1000).toISOString().slice(0, 19).replace("T", " ");
+        // The un-floored comparison below would reformat the timestamp on
+        // every duel whose millisecond is nonzero, defeating the once-per-
+        // second stamp. Floor before comparing so a burst of bouts in one
+        // second shares one string and one Date.now() call.
+        const nowSecond = Math.floor(Date.now() / 1000);
+        if (pendingStampSecond !== nowSecond) {
+          pendingStampSecond = nowSecond;
+          pendingStamp = new Date(nowSecond * 1000).toISOString().slice(0, 19).replace("T", " ");
         }
         const winnerIsA = result.winner.slug === a.slug;
         fightQueue.push(
