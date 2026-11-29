@@ -12,9 +12,9 @@ export const pack: Pack = {
   // Fix: ethir-anduin re-filed from incorrect Mordor heading to correct Rohan & Gondor.
   // Correct format: region name → array of place slugs.
   placeRegions: {
-    "The Shire & Eriador": ["bree", "prancing-pony", "hebrides"],
+    "The Shire & Eriador": ["bree", "prancing-pony", "hebrides", "eregion", "deephallow"],
     "The Misty Mountains & the North": ["iron-hills", "grey-mountains", "mount-gundabad", "isengard", "forodwaith", "gorgrond"],
-    "Rohan & Gondor": ["anduin", "ethir-anduin"],
+    "Rohan & Gondor": ["anduin", "ethir-anduin", "galtrev", "sorontil"],
     "Mordor": ["barad-dur", "mount-doom", "dagorlad", "mouthe", "isenmouthe"],
     "Númenor (Westernesse)": ["numenor", "oromet"],
     "Beleriand — the Drowned West": ["esgalduin-gorge", "hill-of-lament"],
@@ -79,6 +79,14 @@ export const pack: Pack = {
       "l",
       "Belfalas is a bay on the coast of Gondor, south of the mouths of the Anduin. It was the southern approach to Gondor and the corsairs of Umbar drew near to its shores in the War of the Ring."
     ],
+    // New place: Galtrev, the hill-fortress at the edge of the Misty Mountains
+    [
+      "galtrev",
+      "Galtrev (Hill-fort)",
+      "fortress",
+      "l",
+      "Galtrev is a hill-fort at the western edge of the Misty Mountains above the River Loudwater, where the Dunedain kept watch over the passes into Eriador. In the days of the North-kingdom it was an outpost of the realm, and after the War of the Ring it remained a guard-tower under the King's protection, watching the Gap of Rohan."
+    ],
   ],
 
   // Deep text for the new and revised places (required — the seed checks every slug).
@@ -96,7 +104,10 @@ export const pack: Pack = {
     "coast-of-forochel": "The ice-choked coast of the far north, north of the Forodwaith, where the Lossoth (Snowmen of Forochel) dwell in snow-huts and slide about on the ice with bone-feet. Here Arvedui Last‑king perished in the Bay of Forochel in 1974, and the palantíri of Annúminas and Amon Sûl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion. Even now, the Lossoth guard the ice-choked bays against any who would sail the far north.",
     "hill-of-lament": "The Hill of Lament stands above the wastes of Anfauglith where the Elves mourned their fallen in the Battle of the Powers. In the Silent Years the hill was a place of quiet reflection, and the wind through the grasses there carried the memory of the First Age's ending. Though its exact location was lost when the sea drowned the north, the hill's name endured in later tales as a landmark of the war's final extent.",
     "ethir-anduin": "The many mouths of the Anduin where it fans into the Great Sea as a delta of marsh and sand, where fisher-folk dwelt and the corsairs of Umbar raided. Boromir's boat passed them on its final voyage to the sea. In the War of the Ring a great fleet of corsairs drew near the mouths, but Aragorn captured the fleet at Pelargir and the Men of the Ethir marched to Minas Tirith's aid.",
-    "belfalas": "Belfalas is a bay on the coast of Gondor, south of the mouths of the Anduin. It was the southern approach to Gondor and the corsairs of Umbar drew near to its shores in the War of the Ring. The bay is mentioned in the published letters of Tolkien as a place of melancholy beauty."
+    "belfalas": "Belfalas is a bay on the coast of Gondor, south of the mouths of the Anduin. It was the southern approach to Gondor and the corsairs of Umbar drew near to its shores in the War of the Ring. The bay is mentioned in the published letters of Tolkien as a place of melancholy beauty.",
+    "galtrev": "Galtrev is a hill-fort at the western edge of the Misty Mountains above the River Loudwater, where the Dunedain kept watch over the passes into Eriador. In the days of the North-kingdom it was an outpost of the realm, and after the War of the Ring it remained a guard-tower under the King's protection, watching the Gap of Rohan.",
+    "sorontil": "Sorontil, the Hill of the Eye upon which Minas Anor was built: the chief citadel of Gondor, where the palantír of Annúminas kept watch and from which the Kings gazed across the Pelennor. It was from this hill that Boromir set out on his fateful journey, and where the steward's gaze long searched the Anduin's mouth.",
+    "deephallow": "Deephallow, a village of the Shire's Southfarthing set in low lands by the Brandywine. Its name records the deep hollows that hold winter rain; the hobbits of the Southfarthing have always drained and tended these fields, and the pipe-weed grown there is said to be especially sweet.",
   },
 
   // ─── ───
@@ -107,6 +118,9 @@ export const pack: Pack = {
     "hill-of-lament": ["Hill of Lament"],
     "ethir-anduin": ["Mouths of Anduin", "Ethir Anduin", "the Delta of Anduin", "Mouths of the Anduin"],
     "belfalas": ["Bay of Belfalas", "Belfalas Bay"],
+    "galtrev": ["Galtrev", "Hill-fort of Galtrev"],
+    "sorontil": ["Sorontil", "Hill of the Eye"],
+    "deephallow": ["Deephallow"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
