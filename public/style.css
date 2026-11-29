@@ -40,7 +40,7 @@ h1 {
 }
 .tagline { margin: var(--space-2) auto 0; max-width: 62ch; color: var(--quiet); font-style: italic; }
 .guide-cta { margin: 10px 0 0; }
-&transition: color var(--duration-fast) var(--ease);
+.guide-cta a { transition: color var(--duration-fast) var(--ease); }
 .guide-cta a:hover { color: var(--gold-bright); }
 
 /* ── Arena ── */
