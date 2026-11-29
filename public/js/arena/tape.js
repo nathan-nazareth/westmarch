@@ -37,12 +37,16 @@ function renderTape() {
     // The Eldest is not measurable: his side of every line reads "?" and the
     // bar refuses to settle, because the arena has nothing to weigh.
     const unknownA = isEldest(state.a), unknownB = isEldest(state.b);
+    const vaTxt = unknownA ? "unknown" : fmt(va);
+    const vbTxt = unknownB ? "unknown" : fmt(vb);
+    div.setAttribute("role", "group");
+    div.setAttribute("aria-label", `${row.label}: ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}`);
     div.innerHTML =
-      `<span class="tv left${unknownA ? " unknown" : ""}">${unknownA ? "?" : fmt(va)}</span>` +
+      `<span class="tv left${unknownA ? " unknown" : ""}">${unknownA ? "?" : vaTxt}</span>` +
       `<span class="tbar left"><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="tfill${unknownA ? " unknown" : ""}" x="0" y="0" width="0" height="6" rx="3" /></svg></span>` +
       `<span class="tlabel">${row.label}${wt}</span>` +
       `<span class="tbar right"><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="tfill${unknownB ? " unknown" : ""}" x="0" y="0" width="0" height="6" rx="3" /></svg></span>` +
-      `<span class="tv right${unknownB ? " unknown" : ""}">${unknownB ? "?" : fmt(vb)}</span>`;
+      `<span class="tv right${unknownB ? " unknown" : ""}">${unknownB ? "?" : vbTxt}</span>`;
     tape.appendChild(div);
     const wl = div.querySelector(".tbar.left .tfill");
     const wr = div.querySelector(".tbar.right .tfill");
