@@ -22,7 +22,7 @@ bun start      # serve the app at http://localhost:3000
 ### Checks
 
 ```bash
-bun run verify      # seed + lore + unit tests + guide QA
+bun run verify      # seed + unit tests + guide QA + css lint
 bun run typecheck   # tsc --noEmit
 bun run smoke       # drives the real app in headless Chrome (start the server first)
 ```
@@ -210,8 +210,8 @@ countdown and each session's progress. The runbook with the ten prompts is in
 - Ages are best canon estimates where the books give them and reasonable
   approximations elsewhere.
 - Run `bun run test` for the unit suite (matcher, combat, linker, place join,
-  canon-duel integrity) - `bun run lore` remains the canon contract (the run
-  prints how many canonical outcomes it holds),
+  canon-duel integrity - the canon contract, which prints how many canonical
+  outcomes it holds),
   and `bun run guide:qa` scans the guide content itself.
 - When the books record an actual duel between the two picks, the verdict
   quotes it - tagged with the book it comes from.

@@ -49,37 +49,34 @@ function fixCssFile(filePath: string): Array<SpacingViolation> {
     // Skip lines that already use var(--space-
     if (line.includes("var(--space-")) continue;
 
-    // Match margin/padding/gap with hardcoded px values
-    // We look for values that match our scale
-    let newLine = line;
-    let changed = false;
+    // One declaration at a time: the property, then its whole value list.
+    // Replacing value by value keeps `padding: 8px 16px` from losing its
+    // first replacement to the second.
+    const newLine = line.replace(
+      /\b(margin|padding|gap|row-gap|column-gap)(\s*:\s*)([^;]+)/g,
+      (whole, prop, sep, value) => {
+        // The lint flags a declaration when its first value sits on the
+        // scale; the fixer then moves every value of that declaration that
+        // sits on the scale with it.
+        const first = value.trim().match(/^(\d+(?:\.\d+)?)px/);
+        if (!first || !PX_TO_SPACE[Number(first[1])]) return whole;
+        const newValue = value.replace(/(\d+(?:\.\d+)?)px/g, (px: string, amount: string) => {
+          const varName = PX_TO_SPACE[Number(amount)];
+          return varName ? `var(${varName})` : px;
+        });
+        if (newValue === value) return whole;
+        violations.push({
+          file: filePath,
+          line: i + 1,
+          property: prop,
+          oldValue: value.trim(),
+          newValue: newValue.trim(),
+        });
+        return `${prop}${sep}${newValue}`;
+      },
+    );
 
-    for (const [px, varName] of Object.entries(PX_TO_SPACE)) {
-      const pxValue = Number(px);
-      // Match property: value (e.g., "margin: 8px;")
-      // Also match property: value value (e.g., "margin: 8px 16px")
-      const regex = new RegExp(`\\b(margin|padding|gap|row-gap|column-gap)\\s*:\\s*(${pxValue}px)`, "g");
-      if (regex.test(line)) {
-        // Replace the specific px value with var(--space-N)
-        const newValue = line.replace(
-          new RegExp(`(${pxValue})px`, "g"),
-          `var(${varName})`
-        );
-        if (newValue !== line) {
-          newLine = newValue;
-          changed = true;
-          violations.push({
-            file: filePath,
-            line: i + 1,
-            property: line.match(/\b(margin|padding|gap|row-gap|column-gap)\b/)?.[0] || "unknown",
-            oldValue: line,
-            newValue: newLine
-          });
-        }
-      }
-    }
-
-    if (changed) {
+    if (newLine !== line) {
       lines[i] = newLine;
     }
   }
@@ -117,8 +114,7 @@ function main() {
     for (const [file, violations] of byFile) {
       const relPath = relative(PUBLIC_DIR, file);
       for (const v of violations) {
-        const propMatch = v.oldValue.match(/\b(margin|padding|gap|row-gap|column-gap)\s*:\s*/);
-        console.log(`  ${relPath}:${v.line} ${propMatch?.[0].trim()}: ${v.oldValue.split(":")[1]?.trim().replace(/[\s{].*/, " ") || ""}`);
+        console.log(`  ${relPath}:${v.line}  ${v.property}: ${v.oldValue} → ${v.newValue}`);
       }
     }
     console.log("\n✓ Spacing values updated to use --space-N design tokens");
