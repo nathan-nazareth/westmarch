@@ -25,10 +25,15 @@ import { updateCenter } from "./tape.js";
 
 /* ── Tools ── */
 
-// Focus the first search box (input-a) on page load for faster access
+// On arrival, put the keyboard where the next action is: the Resolve button
+// when both sides are already filled (prefill or ?a=&b= link), otherwise the
+// first search box so the user can start typing a name right away.
 document.addEventListener("DOMContentLoaded", () => {
   const inputA = document.getElementById("input-a");
-  if (inputA) {
+  const fightBtn = document.getElementById("fight-btn");
+  if (state.a && state.b && fightBtn) {
+    fightBtn.focus();
+  } else if (inputA) {
     inputA.focus();
   }
 });
