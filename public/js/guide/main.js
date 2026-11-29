@@ -80,7 +80,7 @@ function route() {
     return renderDictionary(new URLSearchParams(location.search).get("q") || "");
   if (p === "/guide/request" || p === "/guide/request/")
     return renderRequest(new URLSearchParams(location.search).get("q") || "");
-  const m = p.match(/^\/guide\/(character|place|article)\/[a-z0-9-]+\/?$/);
+  const m = p.match(/^\/guide\/(character|place|article)\/([a-z0-9-]+)\/?$/);
   if (!m) return renderHome(navigate);
   if (m[1] === "character") {
     const moved = LEGACY_CHARACTER_SLUGS[m[2]];
