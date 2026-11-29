@@ -194,71 +194,48 @@ commitFightWrite.run();
   // Duel counter since the last trim — the chronicle is trimmed in batches.
   let fightsSinceTrim = 0;
 
-  // PRAGMA data_version changes only when another connection commits. Polling
-  // it on every duel adds a database round trip to the hottest route, so
-  // coalesce checks into a short window; roster reseeds remain visible almost
-  // immediately without penalising every request.
-  let dataVersionCache = { version: -1, checkedAt: -Infinity };
-  function currentDataVersion(): number {
-    const now = Date.now();
-    if (now - dataVersionCache.checkedAt < 250) return dataVersionCache.version;
-    let version = -1;
-    try {
-      version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
-    } catch { version = -1; }
-    dataVersionCache = { version, checkedAt: now };
-    return version;
+  // Pre-build a persistent by-slug map so the duel hot path never re-fetches
+  // character rows or polls PRAGMA data_version. On read-only deployments the
+  // roster never changes; on writable ones the cache is rebuilt only when the
+  // separate process commits a new data version (checked sparingly below).
+  const fighterBySlug = new Map<string, any>();
+  for (const c of q("SELECT id, slug, name, strength, mental, weapon, agility, experience, age, max_age AS maxAge, vigor FROM characters").all()) {
+    fighterBySlug.set(c.slug, c);
   }
-
-  // Combat profiles are stable, but the writable server can be reseeded by a
-  // separate process. Cache them until that connection reports a new SQLite
-  // data version so the duel hot path avoids two character lookups per fight.
-  // PRAGMA data_version is cheap but still adds a query to every duel. A
-  // reseed performed by another process remains visible within one second.
-  const DATA_VERSION_CHECK_MS = 1000;
-  let dataVersionCheckedAt = 0;
 
   let fightCharacterCache: {
     version: number;
-    bySlug: Map<string, any | null>;
     results: Map<string, ReturnType<typeof resolveFight>>;
   } | null = null;
 
   function fightCharacters(aSlug: string, bSlug: string): [any | null, any | null] {
-    const now = Date.now();
-    let version = fightCharacterCache?.version ?? 0;
-    if (platform.writable && now - dataVersionCheckedAt >= DATA_VERSION_CHECK_MS) {
-      dataVersionCheckedAt = now;
-      version = currentDataVersion();
-    }
-
-    let cache = fightCharacterCache;
-    if (!cache || cache.version !== version) {
-      cache = { version, bySlug: new Map(), results: new Map() };
-      fightCharacterCache = cache;
-    }
-
-    // Resolve both participants with one prepared query. The fixed two-slug
-    // statement avoids allocating a new SQL shape for every fighter pairing.
-    // Cached fighters are fetched directly first, so the steady-state duel
-    // path allocates no missing-slug array or temporary lookup map.
-    let a = cache.bySlug.get(aSlug);
-    let b = cache.bySlug.get(bSlug);
-    if (a === undefined || b === undefined) {
-      const fighters = q(`SELECT id, slug, name, strength, mental, weapon, agility, experience, age,
-                                 max_age AS maxAge, vigor
-                           FROM characters WHERE slug IN (?, ?)`).all(aSlug, bSlug);
-      for (const fighter of fighters) {
-        if (!cache.bySlug.has(fighter.slug)) cache.bySlug.set(fighter.slug, fighter);
+    // Rebuild only when another process has committed a new data version;
+    // coalesce checks to avoid a DB round-trip on every duel.
+    if (platform.writable) {
+      const now = Date.now();
+      if (now - dataVersionCheckedAt >= DATA_VERSION_CHECK_MS) {
+        dataVersionCheckedAt = now;
+        try {
+          const v = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
+          if (v !== fightCharacterCache?.version) {
+            fighterBySlug.clear();
+            for (const c of q("SELECT id, slug, name, strength, mental, weapon, agility, experience, age, max_age AS maxAge, vigor FROM characters").all()) {
+              fighterBySlug.set(c.slug, c);
+            }
+            fightCharacterCache = { version: v, results: new Map() };
+          }
+        } catch {}
       }
-      if (!cache.bySlug.has(aSlug)) cache.bySlug.set(aSlug, null);
-      if (!cache.bySlug.has(bSlug)) cache.bySlug.set(bSlug, null);
-      a = cache.bySlug.get(aSlug) ?? null;
-      b = cache.bySlug.get(bSlug) ?? null;
+    } else if (!fightCharacterCache) {
+      fightCharacterCache = { version: 0, results: new Map() };
     }
+
+    const cache = fightCharacterCache!;
+    let a = fighterBySlug.get(aSlug) ?? null;
+    let b = fighterBySlug.get(bSlug) ?? null;
 
     return [a, b];
-  };
+  }
 
   // Search is called repeatedly while the visitor types. Keep its small,
   // read-only roster snapshot in memory and refresh it only when another
