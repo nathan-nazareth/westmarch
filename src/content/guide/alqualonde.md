@@ -4,7 +4,7 @@ Alqualondë (often rendered in English as "Haven of Swans") was the great seapor
 
 ### {{guide_desc}}
 
-Alqualondë was the site of the first Kinslaying among the [[Elves]]. In the early years of the First Age, [[Fëanor]] and the exiled [[Noldor]], who possessed no ships of their own, demanded that Olwë surrender his vessels so the exiles could cross to Middle-earth in pursuit of [[Morgoth]]. Olwë refused, and Fëanor himself set fire to the ships by night, and there was slaying of the Teleri — the first Kinslaying, the first bloodshed between kindred of the Eldar. Olwë, in grief and despair, then yielded the remaining ships to them, and the Noldor departed, carrying with them a lasting curse from the Teleri (Silmarillion, "Of the Noldor").
+Alqualondë was the site of the first Kinslaying among the [[Elves]]. In the early years of the First Age, [[Fëanor]] and the exiled [[Noldor]], who possessed no ships of their own, demanded that Olwë surrender his vessels so the exiles could cross to Middle-earth in pursuit of [[Morgoth]]. Olwë refused, and Fëanor himself set fire to the ships by night, and there was slaying of the Teleri — the first Kinslaying, the first bloodshed between kindred of the Eldar. Olwë, bound to his people and his city, refused to part with the ships, and in the night Fëanor's men burned the vessels and there was a slaying of the Teleri — the first of the Kinslayings of the Eldar. Grief-stricken, Olwë then yielded the remaining ships, and the Noldor departed, carrying with them a curse from the Teleri, 'that the ships should not bear them' (*Silmarillion*, "Of the Noldor").
 
 ### {{guide_deep}}
 
