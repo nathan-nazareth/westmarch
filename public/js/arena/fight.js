@@ -116,7 +116,11 @@ export function showVerdict(result) {
 
 /* ── Copy the duel's permalink to the clipboard, with a toast ── */
 export function copyPermalink(btn) {
-  const url = `${location.origin}/arena?${new URLSearchParams({ a: state.a?.slug, b: state.b?.slug }).toString()}`;
+  const p = new URLSearchParams();
+  if (state.a?.slug) p.set("a", state.a.slug);
+  if (state.b?.slug) p.set("b", state.b.slug);
+  const qs = p.toString();
+  const url = qs ? `${location.origin}/arena?${qs}` : `${location.origin}/arena`;
   const toast = document.getElementById("copy-toast");
   const show = () => {
     // The button itself says "Copied!" as well as the toast, so a reader
