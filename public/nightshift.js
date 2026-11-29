@@ -109,14 +109,19 @@ function render() {
     }
     const { sessions, totals, startedAt, endsAt } = data;
 
-    // Summary row
+    // Summary row — the totals are the board's fastest filter: each chip is a
+    // button that jumps to that view through the same delegated [data-filter]
+    // listener the filter bar uses, so a click on "3 working" narrows the
+    // board without hunting for the row of small buttons.
+    const chip = (key, num, label, cls = "") =>
+      `<button type="button" class="summary-item${cls ? ` ${cls}` : ""}" data-filter="${key}" title="${cls ? `Filter the board to ${label} sessions` : "Show all sessions"}"><span class="num">${num}</span><span class="label">${label}</span></button>`;
     const summary = `
-      <div class="summary-item working"><span class="num">${totals.working}</span><span class="label">working</span></div>
-      <div class="summary-item done"><span class="num">${totals.done}</span><span class="label">done</span></div>
-      <div class="summary-item blocked"><span class="num">${totals.blocked}</span><span class="label">blocked</span></div>
-      <div class="summary-item idle"><span class="num">${totals.idle}</span><span class="label">idle</span></div>
-      ${totals.stale ? `<div class="summary-item stale"><span class="num">${totals.stale}</span><span class="label">stale</span></div>` : ""}
-      <div class="summary-item"><span class="num">${totals.sessions}</span><span class="label">total</span></div>
+      ${chip("working", totals.working, "working", "working")}
+      ${chip("done", totals.done, "done", "done")}
+      ${chip("blocked", totals.blocked, "blocked", "blocked")}
+      ${chip("idle", totals.idle, "idle", "idle")}
+      ${totals.stale ? chip("stale", totals.stale, "stale", "stale") : ""}
+      ${chip("all", totals.sessions, "total")}
     `;
 
     // Sessions - narrowed to the chosen filter. The filter buttons carry the
