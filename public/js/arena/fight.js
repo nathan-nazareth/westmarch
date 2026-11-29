@@ -67,6 +67,9 @@ export function showVerdict(result) {
     "No contest";
 
   $("verdict-title").textContent = `${result.winner.name} prevails`;
+  // The open tab should say what just happened on the board — and reset()
+  // restores "Westmarch · The Arena" when the duel is cleared.
+  document.title = `${result.winner.name} defeats ${result.loser.name} · Westmarch · The Arena`;
   $("verdict-scores").innerHTML =
     `<span class="sw">${esc(result.winner.name)} ⚡${wp}</span><span class="sl">⚡${lp} ${esc(result.loser.name)}</span>`;
   $("verdict-margin").textContent = `${margin} — margin ${(Math.round(gap * 10) / 10).toFixed(1)}.`;
