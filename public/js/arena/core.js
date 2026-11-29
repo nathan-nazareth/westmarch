@@ -12,12 +12,55 @@ export const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", 
 export const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 export const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
 
+// The rule the arena, the API and the canon checker share: a fighter may be
+// named by slug, by name or by any alias, compared without case, accents or
+// punctuation.
+export const normName = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/**
+ * Index every name and alias to a slug. A fighter's own name beats another
+ * fighter's alias; where two fighters claim the same alias the stronger one
+ * wins, then the alphabetically first slug — so the answer never depends on
+ * the order the roster came in.
+ */
+export function buildNameIndex(characters) {
+  const index = new Map();
+  const kind = new Map();
+  const power = new Map(characters.map((c) => [c.slug, c.power ?? 0]));
+  const better = (a, b) => {
+    const pa = power.get(a) ?? 0;
+    const pb = power.get(b) ?? 0;
+    return pa !== pb ? pa > pb : a < b;
+  };
+  const put = (key, slug, isAlias) => {
+    if (!key) return;
+    const held = index.get(key);
+    if (held === undefined) {
+      index.set(key, slug);
+      kind.set(key, isAlias ? "alias" : "name");
+      return;
+    }
+    if (kind.get(key) === "name" && isAlias) return;
+    if (kind.get(key) === "alias" && !isAlias) {
+      index.set(key, slug);
+      kind.set(key, "name");
+      return;
+    }
+    if (better(slug, held)) index.set(key, slug);
+  };
+  for (const c of characters) put(normName(c.name), c.slug, false);
+  for (const c of characters) {
+    for (const alias of String(c.aliases || "").split(",")) put(normName(alias.trim()), c.slug, true);
+  }
+  return index;
+}
+
 /** Everything the arena mutates after boot. */
 export const store = {
   roster: null,        // the /api/roster payload { v, weights, characters, … }
   weights: { weapon: 0.24, strength: 0.21, experience: 0.2, mental: 0.19, agility: 0.16 },
   bySlug: new Map(),   // slug → full roster record
-  nameToSlug: new Map(), // normalized name → slug (history rows reload matchups)
+  nameToSlug: new Map(), // normalized name or alias → slug (history rows reload matchups)
   searchIndex: [],     // [{ slug, name, species, faction, power, tokens }]
   booted: false,
 };
