@@ -27,8 +27,14 @@ function relTime(foughtAt) {
 function wireHistoryList(ul) {
   if (historyClickWired) return;
   historyClickWired = true;
-  ul.addEventListener("click", (e) => {
-    const button = e.target instanceof Element ? e.target.closest("button[data-winner-slug]") : null;
+  (ul.closest("section") ?? ul).addEventListener("click", (e) => {
+    const target = e.target instanceof Element ? e.target : null;
+    if (target?.closest("[data-history-clear]")) {
+      localStorage.removeItem("matchups");
+      loadHistory();
+      return;
+    }
+    const button = target ? target.closest("button[data-winner-slug]") : null;
     if (!button) return;
     const winner = button.dataset.winnerSlug;
     const loser = button.dataset.loserSlug;
@@ -53,6 +59,7 @@ export async function loadHistory() {
   wireHistoryList(ul);
   if (!list.length) {
     ul.innerHTML = '<li class="quiet">No matchups yet. Choose two warriors to begin the chronicle.</li>';
+    document.querySelector("[data-history-clear]")?.setAttribute("hidden","");
     return;
   }
   let html = "";
@@ -66,6 +73,7 @@ export async function loadHistory() {
     }
   }
   ul.innerHTML = html; // one write instead of per-row appendChild + innerHTML reflows
+  document.querySelector("[data-history-clear]")?.removeAttribute("hidden");
 }
 
 export function setFooter() {
