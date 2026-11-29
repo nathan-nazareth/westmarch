@@ -121,16 +121,19 @@ ${placeholders}`,
     // total an exact integer on the hot write path instead of a float divide.
     totalFights += fightQueue.length >> 2;
     const params = fightQueue;
-    fightQueue = [];
-    let offset = 0;
-    // The prepared INSERT sizes run 2048 → 1 in powers of two, so floor(log2)
-    // picks the largest chunk that fits at least one row; a small flush — the
-    // common batch size — skips the ten empty iterations a walk from the top
-    // pays on every flush of the bounded chronicle.
+    // Reset the queue in place instead of reassigning a fresh array: a flush
+    // keeps the same buffer alive, so the bounded chronicle write path leaves
+    // no per-flush array allocation for the GC. rowCount is captured before
+    // the reset.
     const rowCount = params.length >> 2;
-    const startIdx = rowCount >= FIGHT_CHUNK_ROWS
-      ? 0
-      : fightInsertStatements.length - 1 - Math.floor(Math.log2(rowCount));
+    params.length = 0;
+    let offset = 0;
+    // The prepared INSERT sizes run 2048 → 1 in powers of two, so the index
+    // of the largest statement that still fits is derived from rowCount's
+    // leading-zero count — no log2 float round-trip; a small flush (the
+    // common batch size) still skips the empty iterations a walk from the
+    // top pays, and a full-size flush lands on index 0 (clz32(2048) = 20).
+    const startIdx = Math.max(0, Math.clz32(rowCount) - 20);
     for (let s = startIdx; s < fightInsertStatements.length; s++) {
       const { rows, statement } = fightInsertStatements[s];
       const rowParams = rows * 4;
