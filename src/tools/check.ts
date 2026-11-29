@@ -8,6 +8,7 @@
 import { Database } from "bun:sqlite";
 import { join } from "node:path";
 import { resolveFight } from "../domain/combat.js";
+import { buildNameIndex, resolveName } from "../domain/names.js";
 
 const file = process.argv[2] ?? join(import.meta.dir, "..", "..", "data", "expected-duels.json");
 const expected: [string, string, string][] = JSON.parse(await Bun.file(file).text());
@@ -15,27 +16,24 @@ const expected: [string, string, string][] = JSON.parse(await Bun.file(file).tex
 const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"));
 db.exec("PRAGMA busy_timeout = 30000;");
 const roster = db.query(
-  "SELECT slug, name, aliases, species, strength, mental, weapon, agility, experience, age, max_age, vigor FROM characters",
+  "SELECT slug, name, aliases, species, power, strength, mental, weapon, agility, experience, age, max_age, vigor FROM characters",
 ).all() as any[];
 
-const norm = (s: string) =>
-  s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-
-const byName = new Map<string, any>();
+const fighters = new Map<string, any>();
 for (const c of roster) {
-  const fighter = {
+  fighters.set(c.slug, {
     slug: c.slug, name: c.name, species: c.species,
     strength: c.strength, mental: c.mental, weapon: c.weapon,
     agility: c.agility, experience: c.experience,
     age: c.age, maxAge: c.max_age, vigor: c.vigor,
-  };
-  byName.set(norm(c.name), fighter);
-  for (const a of String(c.aliases || "").split(",")) {
-    const t = a.trim();
-    if (t) byName.set(norm(t), fighter);
-  }
+  });
 }
-const resolve = (name: string) => byName.get(norm(name));
+// The same name rule the arena uses: a fighter's own name, or any alias.
+const nameIndex = buildNameIndex(roster);
+const resolve = (name: string) => {
+  const slug = resolveName(nameIndex, name);
+  return slug ? fighters.get(slug) ?? null : null;
+};
 
 let agree = 0, judged = 0;
 const wrong: string[] = [];
@@ -59,8 +57,8 @@ for (const [aName, bName, winnerName] of expected) {
 // Ungoliant (valar_rankings.md). Advisory like the rest.
 const isVala = (f: any) => f.species === "Vala";
 const isUngoliant = (f: any) => /ungoliant/i.test(f.name);
-const valar = roster.map((c) => byName.get(norm(c.name))).filter((f) => f && isVala(f));
-const creatures = roster.map((c) => byName.get(norm(c.name))).filter((f) => f && !isVala(f) && !isUngoliant(f));
+const valar = roster.map((c) => resolve(c.name)).filter((f) => f && isVala(f));
+const creatures = roster.map((c) => resolve(c.name)).filter((f) => f && !isVala(f) && !isUngoliant(f));
 const valarWrong: string[] = [];
 for (const v of valar) {
   for (const c of creatures) {

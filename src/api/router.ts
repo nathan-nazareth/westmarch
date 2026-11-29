@@ -11,6 +11,7 @@
 import { resolveFight, WEIGHTS } from "../domain/combat.js";
 import { normalize } from "../domain/species.js";
 import { scoreMatch } from "../domain/matcher.js";
+import { buildNameIndex, resolveName } from "../domain/names.js";
 import { placeJoin, topNotables } from "../domain/places.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
 import { makeLinker, BOOK_NAMES } from "../domain/linker.js";
@@ -242,9 +243,17 @@ ${placeholders}`,
   // roster never changes; on writable ones the cache is rebuilt only when the
   // separate process commits a new data version (checked sparingly below).
   const fighterBySlug = new Map<string, any>();
-  for (const c of q("SELECT id, slug, name, strength, mental, weapon, agility, experience, age, max_age AS maxAge, vigor FROM characters").all()) {
-    fighterBySlug.set(c.slug, c);
-  }
+  // Name and alias → slug, so a duel may be asked for by the name on the card
+  // and not only by the slug in the URL.
+  const fighterByName = new Map<string, string>();
+  const loadFighters = () => {
+    const rows = q("SELECT id, slug, name, aliases, power, strength, mental, weapon, agility, experience, age, max_age AS maxAge, vigor FROM characters").all();
+    fighterBySlug.clear();
+    for (const c of rows) fighterBySlug.set(c.slug, c);
+    fighterByName.clear();
+    for (const [key, slug] of buildNameIndex(rows)) fighterByName.set(key, slug);
+  };
+  loadFighters();
 
   let fightCharacterCache: {
     version: number;
@@ -256,7 +265,7 @@ ${placeholders}`,
   const DATA_VERSION_CHECK_MS = 1000;
   let dataVersionCheckedAt = 0;
 
-  function fightCharacters(aSlug: string, bSlug: string): [any | null, any | null] {
+  function fightCharacters(aName: string, bName: string): [any | null, any | null] {
     // Rebuild only when another process has committed a new data version;
     // coalesce checks to avoid a DB round-trip on every duel.
     if (platform.writable) {
@@ -266,10 +275,7 @@ ${placeholders}`,
         try {
           const v = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
           if (v !== fightCharacterCache?.version) {
-            fighterBySlug.clear();
-            for (const c of q("SELECT id, slug, name, strength, mental, weapon, agility, experience, age, max_age AS maxAge, vigor FROM characters").all()) {
-              fighterBySlug.set(c.slug, c);
-            }
+            loadFighters();
             fightCharacterCache = { version: v, results: new Map() };
           }
         } catch {}
@@ -279,8 +285,14 @@ ${placeholders}`,
     }
 
     const cache = fightCharacterCache!;
-    let a = fighterBySlug.get(aSlug) ?? null;
-    let b = fighterBySlug.get(bSlug) ?? null;
+    // A slug names one fighter, and so does a name or an alias. The slug wins
+    // when both could answer, so the URL form stays exact.
+    const lookup = (name: string) => {
+      const slug = fighterBySlug.has(name) ? name : resolveName(fighterByName, name);
+      return slug ? fighterBySlug.get(slug) ?? null : null;
+    };
+    let a = lookup(aName);
+    let b = lookup(bName);
 
     return [a, b];
   }
