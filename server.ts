@@ -116,6 +116,7 @@ type StaticAsset = {
   etag: string;
   mime: string;
   size: number;
+  mtimeMs: number;
   gzip?: Uint8Array<ArrayBuffer>;
   headers: Record<string, string>;
   gzipHeaders?: Record<string, string>;
@@ -131,13 +132,16 @@ function gzipAsset(asset: StaticAsset, path: string): Uint8Array<ArrayBuffer> | 
 }
 
 function staticAsset(path: string): StaticAsset | null {
-  const cached = staticFiles.get(path);
-  if (cached) return cached;
-
   const file = join(PUBLIC, path);
   if (!file.startsWith(PUBLIC) || !existsSync(file)) return null;
 
+  // Re-stat on every request: one syscall, no read. A cached handle that no
+  // longer matches the file on disk (an edited module, a rebuilt bundle) is
+  // dropped and rebuilt, so the dev server never hands out stale bytes.
   const stat = statSync(file);
+  const cached = staticFiles.get(path);
+  if (cached && cached.size === stat.size && cached.mtimeMs === stat.mtimeMs) return cached;
+
   const etag = `"static-${stat.size.toString(16)}-${Math.trunc(stat.mtimeMs).toString(16)}"`;
   const assetFile = Bun.file(file);
   const mime = assetFile.type || "application/octet-stream";
@@ -146,6 +150,7 @@ function staticAsset(path: string): StaticAsset | null {
     etag,
     mime,
     size: stat.size,
+    mtimeMs: stat.mtimeMs,
     // Reuse immutable header records across requests. Response constructors
     // copy them, so callers never mutate the cached representation.
     headers: {
