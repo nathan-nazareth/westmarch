@@ -498,7 +498,8 @@ commitFightWrite.run();
       const [a, b] = fightCharacters(body.a, body.b);
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
 
-      const pairKey = a.slug < b.slug ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
+      const aFirst = a.slug < b.slug;
+      const pairKey = aFirst ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
       const cache = fightCharacterCache;
       let result = cache?.results.get(pairKey);
       if (result) {
@@ -528,7 +529,10 @@ commitFightWrite.run();
           pendingStampSecond = nowSecond;
           pendingStamp = new Date(nowSecond * 1000).toISOString().slice(0, 19).replace("T", " ");
         }
-        const winnerIsA = result.winner.slug === a.slug;
+        // winnerIsFirst is canonical (smaller slug first), so it is valid no
+        // matter which order the request named the fighters; a boolean compare
+        // reuses the order test already computed for the cache key.
+        const winnerIsA = result.winnerIsFirst === aFirst;
         fightQueue.push(
           winnerIsA ? a.id : b.id,
           winnerIsA ? b.id : a.id,

@@ -123,6 +123,10 @@ export interface FightResult {
   winner: FightSide;
   loser: FightSide;
   why: string;
+  /** Whether the winner is the canonically-first participant (a.slug < b.slug order).
+   *  Callers that may invoke resolveFight in either argument order can decide
+   *  which side won without re-comparing slug strings per request. */
+  winnerIsFirst: boolean;
 }
 
 /**
@@ -324,6 +328,7 @@ function resolveFightUncached(a: Stats & { slug: string; name: string },
   return {
     winner: aWins ? sideA : sideB,
     loser: aWins ? sideB : sideA,
+    winnerIsFirst: aWins,
     why: explainFight(
       aWins ? a : b, aWins ? b : a, aWins ? pa : pb, aWins ? pb : pa,
       aWins ? aEffect : bEffect, aWins ? bEffect : aEffect
@@ -353,6 +358,10 @@ export function resolveFight(a: Stats & { slug: string; name: string },
   if (cached) return cached;
 
   const result = resolveFightUncached(a, b);
+  // The flag is computed relative to argument order; re-express it relative
+  // to the canonical first so the cached entry is order-independent — any
+  // later call in either order reads the same flag.
+  if (first !== a) result.winnerIsFirst = !result.winnerIsFirst;
   if (fightResultCacheSize >= FIGHT_RESULT_CACHE_LIMIT) {
     fightResultCache = new WeakMap<Stats, WeakMap<Stats, FightResult>>();
     fightResultCacheSize = 0;

@@ -16,7 +16,8 @@ import { readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 
-const IMAGES = join(import.meta.dir, "..", "images");
+// Run from the project root, like the other image scripts.
+const IMAGES = "images";
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
   const i = args.indexOf("--" + name);
