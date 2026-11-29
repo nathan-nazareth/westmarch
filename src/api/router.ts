@@ -171,6 +171,23 @@ commitFightWrite.run();
     return linkifyFn(text, selfSlug);
   }
 
+  // PRAGMA data_version is the change detector several caches below share:
+  // asking it on every request adds a database round trip to the hottest
+  // routes, so coalesce checks into a short window; a roster reseed from
+  // another process remains visible almost immediately without penalising
+  // every request.
+  let dataVersionCache = { version: -1, checkedAt: -Infinity };
+  function currentDataVersion(): number {
+    const now = Date.now();
+    if (now - dataVersionCache.checkedAt < 250) return dataVersionCache.version;
+    let version = -1;
+    try {
+      version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
+    } catch { version = -1; }
+    dataVersionCache = { version, checkedAt: now };
+    return version;
+  }
+
   // The relations table and the names it points at are read together on every
   // guide page. Cache both together and refresh them only when the SQLite
   // data version moves (a re-seed from another process), so a character page
@@ -207,6 +224,11 @@ commitFightWrite.run();
     version: number;
     results: Map<string, ReturnType<typeof resolveFight>>;
   } | null = null;
+
+  // Coalesce the data-version check that invalidates the fighter map: at most
+  // one PRAGMA per second, not one per duel request.
+  const DATA_VERSION_CHECK_MS = 1000;
+  let dataVersionCheckedAt = 0;
 
   function fightCharacters(aSlug: string, bSlug: string): [any | null, any | null] {
     // Rebuild only when another process has committed a new data version;
