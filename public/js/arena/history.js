@@ -8,6 +8,9 @@ const localMatches = () => {
 };
 
 let historyClickWired = false;
+// Arming the destructive "Clear" button: the first click asks, the second
+// confirms — a stray tap can no longer wipe the whole chronicle.
+let clearConfirmTimer;
 // A long-open page keeps reading its history: remember whether the one-minute
 // clock that re-stamps the "… ago" labels is already running.
 let historyClockStarted = false;
@@ -32,9 +35,28 @@ function wireHistoryList(ul) {
   historyClickWired = true;
   (ul.closest("section") ?? ul).addEventListener("click", (e) => {
     const target = e.target instanceof Element ? e.target : null;
-    if (target?.closest("[data-history-clear]")) {
-      localStorage.removeItem("matchups");
-      loadHistory();
+    const clearBtn = target?.closest("[data-history-clear]");
+    if (clearBtn) {
+      // Two-step guard: the first tap asks, the second confirms; the
+      // button disarms itself after four quiet seconds.
+      if (clearBtn.dataset.armed) {
+        clearTimeout(clearConfirmTimer);
+        delete clearBtn.dataset.armed;
+        clearBtn.textContent = "Clear";
+        clearBtn.removeAttribute("aria-label");
+        localStorage.removeItem("matchups");
+        loadHistory();
+      } else {
+        clearBtn.dataset.armed = "";
+        clearBtn.textContent = "Clear all?";
+        clearBtn.setAttribute("aria-label", "Confirm clearing all history");
+        clearTimeout(clearConfirmTimer);
+        clearConfirmTimer = setTimeout(() => {
+          delete clearBtn.dataset.armed;
+          clearBtn.textContent = "Clear";
+          clearBtn.removeAttribute("aria-label");
+        }, 4000);
+      }
       return;
     }
     const button = target ? target.closest("button[data-winner-slug]") : null;
