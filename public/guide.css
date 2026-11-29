@@ -91,7 +91,8 @@ body {
   border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); outline: none;
   transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
-.guide-search input:focus { border-color: var(--rubric-soft); background: #fffcf2; box-shadow: 0 0 0 3px var(--rubric-wash); }
+.guide-search input:focus { border-color: var(--rubric-soft); background: var(--paper-raised); box-shadow: 0 0 0 3px var(--rubric-wash); }
+.guide-search input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px var(--paper-raised) inset; -webkit-text-fill-color: var(--ink); }
 .guide-search input:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
   outline-offset: 2px;
