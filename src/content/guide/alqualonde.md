@@ -4,13 +4,15 @@ Alqualondë (often rendered in English as "Haven of Swans") was the great seapor
 
 ### {{guide_desc}}
 
-Alqualondë was the site of the first Kinslaying among the [[Elves]]. In the early years of the First Age, [[Fëanor]] and the exiled [[Noldor]], who possessed no ships of their own, demanded that Olwë surrender his vessels so the exiles could cross to Middle-earth in pursuit of [[Morgoth]]. Olwë refused, and Fëanor's followers set fire to the ships by night and killed several Teleri — the first bloodshed between kindred of the Eldar. Olwë, in grief and despair, then yielded the remaining ships to them, and the Noldor departed, carrying with them a lasting curse from the Teleri (Silmarillion, "Of the Noldor").
+Alqualondë was the site of the first Kinslaying among the [[Elves]]. In the early years of the First Age, [[Fëanor]] and the exiled [[Noldor]], who possessed no ships of their own, demanded that Olwë surrender his vessels so the exiles could cross to Middle-earth in pursuit of [[Morgoth]]. Olwë refused, and Fëanor himself set fire to the ships by night, and there was slaying of the Teleri — the first Kinslaying, the first bloodshed between kindred of the Eldar. Olwë, in grief and despair, then yielded the remaining ships to them, and the Noldor departed, carrying with them a lasting curse from the Teleri (Silmarillion, "Of the Noldor").
 
 ### {{guide_deep}}
 
 Alqualondë was the most celebrated haven of the [[Elves]], known for the swan-shaped prows of its ships, whose gilded prows and white sails were the pride of the Teleri. The Teleri were the Eldar of the Sea: alone among the Eldar they had mastered shipbuilding, and no later house matched their shipwork. Their great wealth came from the pearls they harrowed from the ocean floor; a single pearl of Alqualondë was counted worth more than a Dwarf's whole treasure-hoard. In the early history, the city also appears under the name Alqualonde (Englished form), "Haven of Swans," after the swan-ship tradition.
 
 The Kinslaying itself: after [[Fëanor]]'s oath, the Noldor gathered on the west coast of Aman, where the Teleri had their haven, and asked for ships. Olwë, bound to his people and his city, refused. At night Fëanor's men set fire to the vessels and slew some of the Teleri — the first of the three Kinslayings that would shadow the Noldor's fate (the others came later in Doriath and in the Fields of Dorin). Overcome, Olwë surrendered the remaining ships and his people, and Fëanor's followers departed for Middle-earth, carrying the curse of the Teleri with them. The quarrel between Noldor and Teleri was never healed.
+
+**Galadriel's departure.** It was at Alqualondë that [[Galadriel]] was last seen in the undying lands before the exiles: the first of the exiled Noldor to sail to Middle-earth were those that [[Fëanor]] led in the ships of Alqualondë, and Galadriel among the Noldor followed that western crossing (*Unfinished Tales*, "The History of Galadriel and Celeborn").
 
 **Note on later Teleri.** The Teleri who stayed behind in Middle-earth during the Great March — the Nandor, or "the Remanants" — are a separate house from the Teleri of Alqualondë; many of the Nandor later became the [[Sindar]] of the forest-lands, not the Teleri of Aman. (Silmarillion, "Of the Sindar").
 
