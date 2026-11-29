@@ -524,18 +524,22 @@ commitFightWrite.run();
 
     if (path === "/api/fights") {
       if (!platform.writable) return json([]); // history is client-side on serverless
+      // A full page of pending history needs no database read at all; a
+      // partial page only fills the missing slots, so the hot polling
+      // endpoint does no more work than the response demands.
+      const needFromDb = 8 - Math.min(pendingFights.length, 8);
       const recentPending = pendingFights.slice(-8).reverse().map(({ winner, loser, foughtAt }) => ({
         winner,
         loser,
         fought_at: new Date(foughtAt).toISOString().slice(0, 19).replace("T", " "),
       }));
-      const rows = pendingFights.length >= 8
-        ? recentPending
-        : [...recentPending, ...q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
+      const rows = needFromDb
+        ? [...recentPending, ...q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
                                   FROM fights f
                                   JOIN characters w ON w.id = f.winner_id
                                   JOIN characters l ON l.id = f.loser_id
-                                  ORDER BY f.id DESC LIMIT 8`).all()].slice(0, 8);
+                                  ORDER BY f.id DESC LIMIT ?`).all(needFromDb)]
+        : recentPending;
       return json(rows);
     }
 
