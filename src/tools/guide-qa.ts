@@ -43,6 +43,22 @@ let fails = 0;
 const fail = (msg: string) => { fails++; console.log(`✗ FAIL ${msg}`); };
 const slugsOf = (rows: { slug: string }[]) => new Set(rows.map((r) => r.slug));
 
+// A wiki target must name a page that exists — its slug, or a name/alias the
+// linker already knows. The linker renders an unknown target as plain words,
+// so a typo'd slug loses the link silently; this check makes it loud.
+const slugsKnown = new Set(entities.map((e) => e.slug.toLowerCase()));
+const phrasesKnown = new Set(entities.map((e) => normalizePhrase(e.phrase)));
+const WIKI_TARGET = /\[\[([^\]]+)\]\]/g;
+const checkWikiTargets = (kind: string, slug: string, field: string, text: string | null) => {
+  if (!text) return;
+  for (const m of text.matchAll(WIKI_TARGET)) {
+    const target = m[1].trim();
+    if (!target) { fail(`${kind} ${slug} (${field}): empty wiki link`); continue; }
+    const ok = slugsKnown.has(target.toLowerCase()) || phrasesKnown.has(normalizePhrase(target));
+    if (!ok) fail(`${kind} ${slug} (${field}): wiki target "[[${target}]]" names no page`);
+  }
+};
+
 const scan = (kind: string, slug: string, field: string, text: string) => {
   if (!text) { fail(`${kind}/${slug}: empty ${field}`); return; }
   const html = linkify(text, kind === "articles" ? undefined : slug);
@@ -63,12 +79,16 @@ if (chars.length !== ROSTER.length) fail(`characters in DB (${chars.length}) != 
 for (const c of chars) {
   scan("character", c.slug, "desc", c.guide_desc || c.blurb);
   if (c.guide_desc) scan("character", c.slug, "deep", c.guide_deep);
+  checkWikiTargets("character", c.slug, "desc", c.guide_desc || c.blurb);
+  checkWikiTargets("character", c.slug, "deep", c.guide_deep);
   if (c.books && /[^hls,]/.test(c.books)) fail(`${c.slug}: bad books tag "${c.books}"`);
 }
 const places = db.query("SELECT slug, name, description, deep, region, books FROM places").all() as any[];
 for (const p of places) {
   scan("place", p.slug, "desc", p.description);
   scan("place", p.slug, "deep", p.deep);
+  checkWikiTargets("place", p.slug, "desc", p.description);
+  checkWikiTargets("place", p.slug, "deep", p.deep);
   if (!p.region || ![...Object.values(PLACE_REGIONS)].some((slugs) => slugs.includes(p.slug))) {
     fail(`${p.slug}: missing contents-page region`);
   }
