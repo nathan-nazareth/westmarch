@@ -293,6 +293,17 @@ export function wireSearchBoxes() {
       targetInput.select();
     });
   }
+    // "F" starts the duel when both warriors are chosen — the search status
+    // already promises "press Ctrl+Enter, Cmd+Enter, or F"; wire it up.
+    document.addEventListener("keydown", (e) => {
+      if ((e.key !== "f" && e.key !== "F") || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target;
+      if (target instanceof HTMLElement &&
+          (target.matches("input, textarea, select") || target.isContentEditable)) return;
+      if (!state.a || !state.b) return;
+      e.preventDefault();
+      $("fight-btn").click();
+    });
 
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
