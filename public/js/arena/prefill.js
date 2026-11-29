@@ -1,5 +1,5 @@
 // ── Featured matchup when arriving without ?a=&b= — the classic on the bridge.
-import { state, store } from "./core.js";
+import { resolveFighter, state, store } from "./core.js";
 import { pick } from "./picker.js";
 
 export function prefill() {
@@ -7,8 +7,10 @@ export function prefill() {
   const pa = params.get("a"), pb = params.get("b");
   const featA = store.bySlug.get("gandalf") ?? store.roster.characters[0];
   const featB = store.bySlug.get("durins-bane") ?? store.roster.characters[1];
-  const a = pa && store.bySlug.get(pa);
-  const b = pb && store.bySlug.get(pb);
+  // A shared link may carry a slug, a name or an alias — all three name a
+  // fighter, the way the search box and the API do.
+  const a = pa && resolveFighter(pa);
+  const b = pb && resolveFighter(pb);
   if (a || b) {
     if (a) pick("a", a, { setInput: true });
     if (b) pick("b", b, { setInput: true });

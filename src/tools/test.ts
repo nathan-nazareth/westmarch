@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { readdirSync, readFileSync } from "node:fs";
 import { WEIGHTS, ageEffect, powerScore, rawScore, resolveFight } from "../domain/combat.js";
 import { scoreMatch } from "../domain/matcher.js";
+import { buildNameIndex, normName, resolveName } from "../domain/names.js";
 import { makeLinker, isPoisonedPhrase, normalizePhrase } from "../domain/linker.js";
 import { placeJoin, topNotables, factionKey } from "../domain/places.js";
 import { buildGlossary, searchGlossary, firstLine } from "../domain/glossary.js";
@@ -775,6 +776,48 @@ ok(drifted.length === 0, `portraits: the manifest agrees with the live lookup ($
       `portraits: the width table is never shorter than the text (${underEstimated.length} short)`
       + (underEstimated.length ? ` — ${underEstimated.slice(0, 3).join(", ")}` : ""));
   }
+}
+
+// 13. One name rule — slug, name or alias, compared the same way everywhere
+{
+  const rows = [
+    { slug: "gandalf", name: "Gandalf", aliases: "mithrandir,olorin", power: 86 },
+    { slug: "gandalf-the-white", name: "Gandalf the White", aliases: "gandalf", power: 86 },
+    { slug: "gandalf-the-grey", name: "Gandalf the Grey", aliases: "the grey", power: 80 },
+    { slug: "melkor-prime", name: "Melkor (Prime)", aliases: "melkor,morgoth", power: 97 },
+    { slug: "morgoth-diminished", name: "Morgoth (Diminished)", aliases: "melkor,morgoth", power: 70 },
+  ];
+  const index = buildNameIndex(rows);
+  const at = (name: string) => resolveName(index, name);
+
+  ok(at("Gandalf") === "gandalf", "names: a fighter's own name beats another fighter's alias");
+  ok(at("mithrandir") === "gandalf", "names: an alias names its fighter");
+  ok(at("The Grey") === "gandalf-the-grey", "names: an alias answers in any case");
+  ok(at("MELKOR (PRIME)") === "melkor-prime", "names: case and brackets do not matter");
+  ok(at("morgoth-diminished") === "morgoth-diminished", "names: a hyphen and a space are the same");
+  ok(at("melkor") === "melkor-prime", "names: an alias two fighters claim goes to the stronger");
+  ok(at("nobody at all") === null, "names: an unknown name names nobody");
+  ok(at("") === null, "names: an empty name names nobody");
+  ok(normName("Eärendil") === "earendil", "names: accents do not matter");
+  ok(normName("Bag End") === "bag end", "names: words keep their space");
+
+  // The browser keeps its own copy of the rule so the arena can search
+  // offline; the two must never drift apart.
+  (globalThis as any).matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+  (globalThis as any).document ??= { getElementById: () => null };
+  const client = await import("../../public/js/arena/core.js");
+  const clientIndex = client.buildNameIndex(rows);
+  const drift: string[] = [];
+  for (const row of rows) {
+    const names = [row.name, row.slug, ...String(row.aliases || "").split(",").map((a) => a.trim())];
+    for (const name of names) {
+      const mine = resolveName(index, name);
+      const theirs = clientIndex.get(client.normName(name)) ?? null;
+      if (mine !== theirs) drift.push(`${name}: ${mine} vs ${theirs}`);
+    }
+  }
+  ok(drift.length === 0,
+    "names: the browser and the API resolve every name alike" + (drift.length ? ` — ${drift.slice(0, 3).join(", ")}` : ""));
 }
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);

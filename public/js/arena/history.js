@@ -1,7 +1,7 @@
 // ── History, footer and the leaderboard ───────────────────────────────────
 // On serverless (the Worker, readonly roster) matchups live in this browser's
 // localStorage; on the Bun server the chronicle is authoritative.
-import { $, esc, hooks, normalize, store } from "./core.js";
+import { $, esc, hooks, normName, store } from "./core.js";
 
 const localMatches = () => {
   try { return JSON.parse(localStorage.getItem("matchups") || "[]"); } catch { return []; }
@@ -57,8 +57,8 @@ export async function loadHistory() {
   }
   ul.innerHTML = "";
   for (const f of list) {
-    const wa = store.nameToSlug.get(normalize(f.winner));
-    const lb = store.nameToSlug.get(normalize(f.loser));
+    const wa = store.nameToSlug.get(normName(f.winner));
+    const lb = store.nameToSlug.get(normName(f.loser));
     const li = document.createElement("li");
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
       li.innerHTML = `<button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(relTime(f.fought_at))}</span></button>`;

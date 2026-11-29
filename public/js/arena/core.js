@@ -68,6 +68,15 @@ export const store = {
 /** The two duelists and whether a resolution is in flight. */
 export const state = { a: null, b: null, resolving: false };
 
+/** The fighter a slug, name or alias points at. */
+export function resolveFighter(name) {
+  if (!name) return null;
+  const direct = store.bySlug.get(name);
+  if (direct) return direct;
+  const slug = store.nameToSlug.get(normName(name));
+  return (slug && store.bySlug.get(slug)) || null;
+}
+
 /**
  * Cross-module callbacks, wired up in main.js. The arena's modules form a
  * loop (picker → fight → history → picker), so the one edge that would need
