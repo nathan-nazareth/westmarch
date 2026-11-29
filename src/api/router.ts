@@ -592,8 +592,12 @@ ${placeholders}`,
         // leaves no per-bout allocation for the GC. The /api/fights poll
         // copies the fields before responding, so a shared slot never
         // aliases the response.
-        const slot = pendingFights[pendingSeq & PENDING_HISTORY_MASK] ??
-          (pendingFights[pendingSeq & PENDING_HISTORY_MASK] = { winner: "", loser: "", foughtAt: "" });
+        // Mask once: the slot lookup and the pooled in-place assignment
+        // share a single ring index instead of recomputing the mask and
+        // re-reading the array for the write branch on every duel.
+        const slotIndex = pendingSeq & PENDING_HISTORY_MASK;
+        const slot = pendingFights[slotIndex] ??
+          (pendingFights[slotIndex] = { winner: "", loser: "", foughtAt: "" });
         slot.winner = winnerIsA ? a.name : b.name;
         slot.loser = winnerIsA ? b.name : a.name;
         slot.foughtAt = pendingStamp;
