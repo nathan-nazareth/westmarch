@@ -67,7 +67,7 @@ document.addEventListener("keydown", (e) => {
 // "f" puts keyboard users one keystroke away from resolving a ready duel.
 const fightBtn = $("fight-btn");
 fightBtn.setAttribute("aria-keyshortcuts", "f");
-fightBtn.title = "Press F to focus the duel button";
+fightBtn.title = "Press F to focus, then Enter to resolve the duel";
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "f" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
@@ -75,6 +75,18 @@ document.addEventListener("keydown", (e) => {
   if (!state.a || !state.b) return;
   e.preventDefault();
   fightBtn.focus();
+});
+// "Enter" fires a ready duel from anywhere outside the search boxes — the
+// natural follow-up once both warriors are on the board. A focused button
+// already activates on Enter natively, so it is left alone.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable || t.tagName === "BUTTON")) return;
+  const btn = $("fight-btn");
+  if (!btn || btn.disabled) return;
+  e.preventDefault();
+  btn.click();
 });
 
 function randomMatchup() {
