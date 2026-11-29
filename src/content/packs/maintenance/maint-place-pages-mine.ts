@@ -12,7 +12,7 @@ export const pack: Pack = {
   // Fix: ethir-anduin re-filed from incorrect Mordor heading to correct Rohan & Gondor.
   // Correct format: region name → array of place slugs.
   placeRegions: {
-    "The Shire & Eriador": ["bree", "prancing-pony", "hebrides", "eregion", "deephallow"],
+    "The Shire & Eriador": ["bree", "prancing-pony", "hebrides", "deephallow"],
     "The Misty Mountains & the North": ["iron-hills", "grey-mountains", "mount-gundabad", "isengard", "forodwaith", "gorgrond"],
     "Rohan & Gondor": ["anduin", "ethir-anduin", "galtrev", "sorontil"],
     "Mordor": ["barad-dur", "mount-doom", "dagorlad", "mouthe", "isenmouthe"],
@@ -104,7 +104,7 @@ export const pack: Pack = {
     // Deepen existing places (book-attested detail added to each)
     "valimar": "The City of Many Bells, capital of Valinor, where the Valar dwell in their mansions. Its western gates open onto the Calacirya and Ezellohar. Named in Galadriel's lament: 'Si vanwa ná, Rómello vanwa, Valimar!' — 'Now lost, lost to those from the East is Valimar!' — and Galadriel's lament: 'Namárië!'. The remaining Valar travel the Straight Road westwards at the end of the Third Age, and the city stands empty save for memory.",
     "coast-of-forochel": "The ice-choked coast of the far north, north of the Forodwaith, where the Lossoth (Snowmen of Forochel) dwell in snow-huts and slide about on the ice with bone-feet. Here Arvedui Last‑king perished in the Bay of Forochel in 1974, and the palantíri of Annúminas and Amon Sûl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion. Even now, the Lossoth guard the ice-choked bays against any who would sail the far north.",
-    "isenmouthe": "Carach Angren, the Isenmouthe — the iron jaws of Carach Angren, a narrow gap between the mountains of Mordor beyond which lies the deep dale of Udûn, where Sauron's servants gathered great forces to defend the Black Gate of their land."
+    "isenmouthe": "Carach Angren, the Isenmouthe — the iron jaws of Carach Angren, a narrow gap between the mountains of Mordor beyond which lies the deep dale of Udûn, where Sauron's servants gathered great forces to defend the Black Gate of their land.",
     "hill-of-lament": "The Hill of Lament stands above the wastes of Anfauglith where the Elves mourned their fallen in the Battle of the Powers. In the Silent Years the hill was a place of quiet reflection, and the wind through the grasses there carried the memory of the First Age's ending. Though its exact location was lost when the sea drowned the north, the hill's name endured in later tales as a landmark of the war's final extent.",
     "ethir-anduin": "The many mouths of the Anduin where it fans into the Great Sea as a delta of marsh and sand, where fisher-folk dwelt and the corsairs of Umbar raided. Boromir's boat passed them on its final voyage to the sea. In the War of the Ring a great fleet of corsairs drew near the mouths, but Aragorn captured the fleet at Pelargir and the Men of the Ethir marched to Minas Tirith's aid.",
     "belfalas": "Belfalas is a bay on the coast of Gondor, south of the mouths of the Anduin. It was the southern approach to Gondor and the corsairs of Umbar drew near to its shores in the War of the Ring. The bay is mentioned in the published letters of Tolkien as a place of melancholy beauty.",
