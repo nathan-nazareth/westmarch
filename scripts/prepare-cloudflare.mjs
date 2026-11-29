@@ -30,6 +30,11 @@ const OUT_DIR = join(root, "public", "data");
 const OUT = join(OUT_DIR, "index.json");
 const IMG_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"]);
 
+// ── 0. The share cards ──────────────────────────────────────────────────────
+// public/og/ holds the cards as SVG; the platforms that read them want a
+// raster image, so the PNGs are rendered before the assets are bundled.
+execFileSync(process.execPath, [join(root, "scripts", "gen-og.mjs")], { stdio: "inherit" });
+
 // ── 1. The database must be seeded ─────────────────────────────────────────
 if (!existsSync(DB)) {
   console.error("db/duels.db not found — run `bun run seed` first");
