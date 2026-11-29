@@ -1,6 +1,6 @@
 # The Balrog of Moria
 
-The **Balrog of Moria**, also called **Durin's Bane**, was a fell creature of shadow and flame — an ancient **Balrog**, one of the **Valaraukar** who served the first Dark Lord. It dwelled in the deep mines of **Khazad-dûm** until its long slumber was broken by the Dwarves' greed for **mithril** (*The Hobbit*, Ch. 1, 13).
+The **Balrog of Moria**, also called **Durin's Bane**, was a fell creature of shadow and flame — an ancient **Balrog**, one of the **Valaraukar** ('Demons of Fire') who served the first Dark Lord. It dwelled in the deep mines of **Khazad-dûm** until its long slumber was broken by the Dwarves' delving for **mithril** (*The Hobbit*, Ch. 13). In *The Hobbit* it is described as "a Balrog, a servant of the fire" who "slept in the mines"; When the Dwarves of Durin's folk came to delve for **mithril** in the early Second Age, they found the creature there and drove it back into the deep; it slept for over a thousand years. In the year **1980 of the Third Age**, **Balin** led a company to re-found the halls, and the Balrog woke again, slew Balin and many of his kin, and drove the Dwarves from Khazad-dûm — which was thereafter called **Moria** (*The Hobbit*, Ch. 13; *The Fellowship of the Ring*, Book II, Ch. IV). The Dwarves' own chronicles record that the creature took the name **Durin's Bane** from this final assault.
 
 ### {{guide_desc}}
 
