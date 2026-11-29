@@ -18,8 +18,6 @@ export function prefill() {
     if (!b && featB && featB.slug !== a?.slug) pick("b", featB, { setInput: true, quiet: true });
     return;
   }
-  const featA = store.bySlug.get("gandalf") ?? store.roster.characters[0];
-  const featB = store.bySlug.get("durins-bane") ?? store.roster.characters[1];
   if (featA) pick("a", featA, { setInput: true, quiet: true });
   if (featB && featB.slug !== featA?.slug) pick("b", featB, { setInput: true, quiet: true });
 }
