@@ -182,7 +182,9 @@ export function closeDrop(side) {
   opts[side] = [];
   activeIdx[side] = -1;
   const status = document.getElementById(`search-status-${side}`);
-  if (status) status.textContent = "";
+  // Keep a "selected" confirmation visible when the chosen warrior is still
+  // on this side; only wipe stale search-result lines.
+  if (status && !String(status.textContent).includes("selected")) status.textContent = "";
   $(`input-${side}`).removeAttribute("aria-activedescendant");
   $(`input-${side}`).setAttribute("aria-expanded", "false");
 }

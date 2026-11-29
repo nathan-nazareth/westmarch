@@ -168,6 +168,13 @@ for (const [path, title] of guidePages) {
   cleanPage(`guide ${path}`);
 }
 
+// The verse page fetches the tab list first and one document after it, so
+// the shell renders before the text does — wait for the document itself.
+await go("/guide/verse");
+const verseDoc = await waitFor(`document.querySelector(".riddle-cave-banner") ? "cave" : ""`);
+check(verseDoc === "cave", "the verse page opens a document", `got ${verseDoc}`);
+cleanPage("guide verse document");
+
 // ── 2. Spoiler gate ────────────────────────────────────────────────────────
 await go("/guide/character/turin");
 check((await ev("document.querySelectorAll('.deep-body.open').length")) === 0, "endings hidden by default");
