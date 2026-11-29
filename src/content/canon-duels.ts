@@ -594,8 +594,9 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   // 🏰 Gondolin & Nargothrond 🏰
   "turin|brandir": {
-    note: "Brandir named Níniel Nienor daughter of Húrin and cried out upon Turambar with the last words of Glaurung; Turambar fell into a fury, charged Brandir with leading Níniel to her death, cursed him, and slew him.",
+    note: "Brandir named Níniel Nienor daughter of Húrin and cried out upon Turambar with the last words of Glaurung; Turambar fell into a fury, charged Brandir with leading Níniel to her death, cursed him, and slew him. The chronicle scores Turambar the stronger.",
     src: "s",
+    chronicle: "turin",
   },
   "hurin|mim": {
     note: "Mîm besought Húrin to spare his life at the doors of Nargothrond; but Húrin gave no heed to his prayer, and slew him there.",
