@@ -132,4 +132,17 @@ export const MEN_THIRD_AGE: Record<string, [string, string, string]> = {
   "ghan-buri-ghan": ["l",
     "The chief of the Wild Men of Drúadan Forest, who guides Théoden's army through forgotten paths so Rohan can arrive at the Pelennor in time. 'Wild men are wise.'",
     "His people had hidden in their forest since the elder days \u2014 feared, hunted, forgotten by the kings they had once aided. He led the Rohirrim by the lost road of the Stonewain Valley and asked only that the Wild Men be left in peace to their woods. After the war, King Elessar confirmed the Dr\u00faadan Forest as their own for ever."],
+
+  "aldor-the-old": ["l",
+    "Third King of Rohan, called the Old; Brego's son, who drove the Dunlendings over the Isen and lived past his hundredth year.",
+    "Aldor took the throne young in years and old in wisdom, pushed the Dunlendings beyond the Isen for good, and peopled the vacant vales of Rohan; he reigned seventy-five years, longer than any king of the mark after Eorl, and his people's proverb of long life was his name. (*The Lord of the Rings*, Appendix A)"],
+  "brego": ["l",
+    "Second King of Rohan, Eorl's son, builder of Meduseld; he found the Paths of the Dead and turned back, and his son Baldor did not.",
+    "Brego completed the golden hall at Edoras and settled the horse-lords' kingdom; he also found the Dark Door in the Haunted Pass of Dwimor and drew back from it — his eldest son Baldor walked in and was never seen alive again. (*The Lord of the Rings*, Appendix A)"],
+  "bain": ["l",
+    "Son of Bard the Bowman, who held Dale as its king after the dragon fell.",
+    "Bain inherited the kingship his father won with the black arrow, kept the friendship of the Dwarves under the Mountain, and ruled the rebuilt Dale; his line held it until the war of the North came again at the Third Age's end. (*The Hobbit* and its appendices)"],
+  "hardang": ["h",
+    "Chieftain of the Haladin in the last days of the First Age, whose judgment brought Húrin's doom on him.",
+    "Hardang led the Men of Brethil in the bitter years after the fall of Taur-nu-Fuin, and sat in judgment against Húrin when the old captain came among them; the meeting ended in blood, and with him the last authority of the Haladin's old house went down. (*The War of the Jewels*, 'The Wanderings of Húrin')"],
 };

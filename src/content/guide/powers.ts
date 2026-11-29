@@ -136,4 +136,11 @@ export const POWERS: Record<string, [string, string, string]> = {
   "barrow-wight": ["l",
     "A cold spirit in the Barrow-downs that traps the hobbits in an ancient grave and starts chanting. Tom Bombadil breaks the spell — the first real hint that this world is very old.",
     "The wights were sent by the Witch-king of Angmar to haunt the downs of old Arnor — evil spirits animating the dead in the barrows. Tom broke this one's spell with a song, dispersed it, and scattered the barrow's treasure on the grass so the spell could not be remade."],
+
+  "lungorthin": ["h",
+    "A lesser Balrog of Angband named in the old lays, a whip of flame in Morgoth's train beneath [[gothmog]], lord of Balrogs.",
+    "Lungorthin appears in the earliest Lay of Leithian as a named Balrog of Angband — one of the fire-shadows in Morgoth's train, less than [[gothmog]] the Lord of Balrogs but a terror in his own right. Like all his kind he was a Maia of Morgoth's original host, cloaked in shadow and flame, and like them he burned until the world broke him. (*The Lays of Beleriand*, *The History of Middle-earth*)"],
+  "boldog": ["h",
+    "A Maia of Angband who rode to war in orc-shape, leading great raids against the Elves of the First Age.",
+    "In Tolkien's early essays Boldog was not a mere orc but a Maia sent out in orc-form, a captain of Morgoth's raids upon Beleriand — the seed of the later question of what orcs really were. Whether the Boldog who fell at the hands of the Elves of Doriath was one being or a title passed among such spirits, the name stood for the dread of Angband's sorties in the age before the great battles. (*The History of Middle-earth*, *The Lost Tales* and *The Etymologies*)"],
 };
