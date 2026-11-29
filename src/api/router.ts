@@ -92,6 +92,10 @@ ${placeholders}`,
   // Only the eight newest pending bouts can appear in the history response,
   // so retaining the entire batch needlessly grows the Bun server's heap.
   const PENDING_HISTORY_LIMIT = 8;
+  // The cap is a power of two, so ring-buffer indexing is a mask rather than a
+  // modulo — the duel queue push and the history poll walk each index the
+  // buffer once per event, and the mask stays cheaper than % at the JIT.
+  const PENDING_HISTORY_MASK = PENDING_HISTORY_LIMIT - 1;
   // The foughtAt value is pre-formatted at push time, so the frequently
   // polled /api/fights endpoint maps pending bouts without Date work per poll.
   // A ring buffer keeps the duel hot path off array.shift() - the cap is a
