@@ -31,7 +31,13 @@ export function prefill() {
     }
   } else {
     if (featA) pick("a", featA, { setInput: true, quiet: true });
-    if (featB && featB.slug !== featA?.slug) pick("b", featB, { setInput: true, quiet: true });
+    // Ensure side B is always filled on a bare arrival: use featB if it is
+    // distinct from A, otherwise fall back to the first roster entry that
+    // isn't A so the duel is never left half-empty.
+    const bPick = (featB && featB.slug !== featA?.slug)
+      ? featB
+      : store.roster.characters?.find(c => c.slug !== featA?.slug);
+    if (bPick) pick("b", bPick, { setInput: true, quiet: true });
   }
   // Reflect the resolved pair in the URL so a refresh or shared link keeps the same matchup.
   if (state.a?.slug || state.b?.slug) {
