@@ -2,8 +2,8 @@ import { Pack } from "../types";
 
 export const pack: Pack = {
   id: "maint-0X",
-  title: "Lore maintenance: Aegnor, Aerin, Brandir, Finduilas, Morwen, and Underhill",
-  scope: "Fix attribution and deepen lore entries for Aegnor, Aerin, Brandir, Finduilas, Morwen, and Underhill. Underhill tag fixed to h-only per corpus verification.",
+  title: "Lore maintenance: Aegnor, Aerin, Brandir, Finduilas, and Morwen",
+  scope: "Fix attribution and deepen lore entries for Aegnor, Aerin, Brandir, Finduilas, and Morwen.",
 
   characters: {
     "aegnor": [
