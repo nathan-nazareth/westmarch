@@ -13,7 +13,7 @@ import { normalize } from "../domain/species.js";
 import { scoreMatch } from "../domain/matcher.js";
 import { buildNameIndex, resolveName } from "../domain/names.js";
 import { placeJoin, topNotables } from "../domain/places.js";
-import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
+import { FIGHT_CAP, FIGHT_SLACK, fightTotal } from "../db/chronicle.js";
 import { makeLinker, BOOK_NAMES } from "../domain/linker.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../domain/relations.js";
 import { buildGlossary, searchGlossary, glossNorm, firstLine, snippetAround, type GlossaryEntry } from "../domain/glossary.js";
@@ -47,6 +47,10 @@ export function createRouter(platform: Platform) {
   const beginFightWrite = db.prepare("BEGIN IMMEDIATE");
   const commitFightWrite = db.prepare("COMMIT");
   const rollbackFightWrite = db.prepare("ROLLBACK");
+  // The bounded-trim DELETE runs at most once per FIGHT_SLACK duels. Prepare
+  // it once at construction so the rare trim path issues one bound parameter
+  // instead of a chronicle-statement-cache lookup plus a bound SQL run.
+  const trimFightsWrite = db.prepare("DELETE FROM fights WHERE id <= ?");
   // The duel hot path writes one chronicle row per bout. Left to itself
   // SQLite runs every INSERT in its own transaction: a rollback journal, a
   // page write and a commit for each single fight. The rows are queued in
@@ -625,7 +629,7 @@ ${placeholders}`,
           beginFightWrite.run();
           try {
             flushFightsInTx();
-            trimFights(db, totalFights);
+            trimFightsWrite.run(totalFights - FIGHT_CAP);
             cachedDbFights = null;
             commitFightWrite.run();
       pendingSeq = 0;
