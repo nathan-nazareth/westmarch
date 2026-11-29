@@ -7,7 +7,7 @@ export const pack: Pack = {
 
   characters: {
     "beren": ["s,l",
-      "A mortal Man who fell in love with an immortal princess, and was told by her father to bring back a Silmaril from Morgoth's Iron Crown as a bride-price. With Lúthien and the dwarf-knife Angrist, he cut a Silmaril from the Iron Crown.",
+      "A mortal Man, son of Barahir of the First House of the Edain, who fell in love with an immortal princess, and was told by her father to bring back a Silmaril from Morgoth's Iron Crown as a bride-price. With Lúthien and the dwarf-knife Angrist, he cut a Silmaril from the Iron Crown.",
       "In Angband Lúthien sang Morgoth's court to sleep, and Beren cut a Silmaril from the Iron Crown with the dwarf-knife Angrist; fleeing, Carcharoth bit off his hand with the jewel still in it. He lived to see the wolf hunt recover the Silmaril, and died of his wounds — and after Lúthien's grief moved Mandos himself, they were granted a second, mortal life together on Tol Galen. He is called Erchamion, the One-handed, and Camlost, the Empty-handed, and from his line every king of Middle-earth descends."
     ],
     "aegnor": [
@@ -17,7 +17,7 @@ export const pack: Pack = {
     ],
     "aerin": [
         "s",
-        "Húrin's kinswoman in occupied Dor-lómin, taken as wife by the Easterling Brodda. Aerin — not Brodda — secretly succoured Morwen when she was poor and without aid.",
+        "Húrin's kinswoman in occupied Dor-lómin, taken as wife by the Easterling Brodda. Aerin — not Brodda — secretly succoured Morwen when she was poor and without aid, passing bread hidden under her cloak as the Silmarillion records.",
         "She it was who told Túrin, in Brodda's hall, that Morwen had gone north to Doriath to seek her son; the truth of it loosed the last threads of Glaurung's spell, and Túrin slew Brodda that night with the Easterlings who feasted with him. The Silmarillion records no more of Aerin's own end."
     ],
     "brandir": ["s",
@@ -32,7 +32,7 @@ export const pack: Pack = {
       "Túrin's proud, beautiful mother, called Elfsheen. She sent her son away to safety and spent her life refusing to bow to the invaders of Dor-lómin.",
       "She ruled her household unbowed under the Easterling Brodda until her daughter was grown; then, seeking word of Túrin, she and Nienor came to Nargothrond's ruin and Glaurung's gaze. Enspelled and stripped of memory, Nienor fled; Morwen wandered the wastes for years until she found her way at last to her son's grave — and died there before the Stone of the Hapless, buried beside Túrin, with Nienor's name cut upon it too."
     ],
-    "girion": ["l",
+    "girion": ["h",
       "Lord of Dale and an ancestor of Bard the Bowman, remembered through the magnificent necklace of five hundred emeralds that passed into Smaug's hoard.",
       "Girion died when Smaug ruined Dale; his wife and child escaped down the Running River, and Bard later appears as \"a descendant in long line of Girion.\" The necklace contained five hundred emeralds and had been given by Girion for the arming of his eldest son. After Smaug fell, Dain Ironfoot restored the emeralds to Bard, who gave them to the Elvenking; Thorin Oakenshield heard Bard claim both his inheritance and a share of the hoard as Girion's heir. (*The Hobbit*, \"The Dragon and the Mountain\" and \"The Battle of the Five Armies\".)"]
     ,
