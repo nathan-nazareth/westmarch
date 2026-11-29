@@ -46,7 +46,7 @@ export const FIGHT_CAP = 4096;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request). */
-export const FIGHT_SLACK = FIGHT_CAP * 4;
+export const FIGHT_SLACK = FIGHT_CAP * 8;
 
 /** Total duels ever judged - AUTOINCREMENT's persistent sequence counter. */
 export function fightTotal(db: ChronicleDb): number {
