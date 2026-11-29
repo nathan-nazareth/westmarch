@@ -174,7 +174,7 @@ export function explainFight(
   winner: Stats & { name: string },
   loser: Stats & { name: string },
   wp: number, lp: number,
-  winnerEffect?: number, loserEffect?: number
+  winnerEffect: number, loserEffect: number
 ): string {
   const wWeapon = winner.weapon;
   const lWeapon = loser.weapon;
@@ -267,8 +267,8 @@ export function explainFight(
   if (agilityDiff > 0) led++;
   else if (agilityDiff < 0) trailed++;
 
-  const wEff = winnerEffect ?? ageEffect(winner.age, winner.maxAge, winner.vigor);
-  const lEff = loserEffect ?? ageEffect(loser.age, loser.maxAge, loser.vigor);
+  const wEff = winnerEffect;
+  const lEff = loserEffect;
   const ageGap = wEff - lEff;
   const powerGap = wp - lp;
 
