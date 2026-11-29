@@ -164,4 +164,8 @@ export function clearResult() {
   document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
   document.querySelectorAll(".badge").forEach((el) => (el.hidden = true));
   $("tape").querySelectorAll(".tape-row").forEach((el) => el.classList.remove("lead-a", "lead-b"));
+  // Restore the tab title to reflect the current matchup, not the last verdict.
+  document.title = state.a && state.b
+    ? `${state.a.name} vs ${state.b.name} — Westmarch`
+    : "Westmarch · The Arena";
 }

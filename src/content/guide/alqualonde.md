@@ -12,10 +12,12 @@ Alqualondë was the most celebrated haven of the [[Elves]], known for the swan-s
 
 The Kinslaying itself: after [[Fëanor]]'s oath, the Noldor gathered on the west coast of Aman, where the Teleri had their haven, and asked for ships. Olwë, bound to his people and his city, refused. At night Fëanor's men set fire to the vessels and slew some of the Teleri — the first of the three Kinslayings that would shadow the Noldor's fate (the others came later in Doriath and in the Fields of Dorin). Overcome, Olwë surrendered the remaining ships and his people, and Fëanor's followers departed for Middle-earth, carrying the curse of the Teleri with them. The quarrel between Noldor and Teleri was never healed.
 
+**Of the house of Olwë.** [[Eärendil]] the Shipwright was of the Teleri, of the house of Olwë; he kept his dwelling at the Haven of Mithrim in the undying lands, and it was there, with the help of Vairë, that he built his ship *Vingiloth*, by which he crossed the Sea of Belegaer — the last crossing of any Eldar in those days (*Silmarillion*, "Of Eärendil the Shipwright").
+
 **Galadriel's departure.** It was at Alqualondë that [[Galadriel]] was last seen in the undying lands before the exiles: the first of the exiled Noldor to sail to Middle-earth were those that [[Fëanor]] led in the ships of Alqualondë, and Galadriel among the Noldor followed that western crossing (*Unfinished Tales*, "The History of Galadriel and Celeborn").
 
 **Note on later Teleri.** The Teleri who stayed behind in Middle-earth during the Great March — the Nandor, or "the Remanants" — are a separate house from the Teleri of Alqualondë; many of the Nandor later became the [[Sindar]] of the forest-lands, not the Teleri of Aman. (Silmarillion, "Of the Sindar").
 
-**Book sources.** *The Silmarillion*, "Of the Eldar" (the Teleri as first shipwrights; their settling in the undying lands); "Of the Noldor" (the Kinslaying of Alqualondë and Olwë's surrender); "Of the Sindar" (the Nandor as a distinct house, not Teleri of Aman); *Unfinished Tales*, "The History of Galadriel and Celeborn" (the wealth of Alqualondë's pearls).
+**Book sources.** *The Silmarillion*, "Of the Eldar" (the Teleri as first shipwrights; their settling in the undying lands); "Of the Noldor" (the Kinslaying of Alqualondë and Olwë's surrender); "Of the Sindar" (the Nandor as a distinct house, not Teleri of Aman); "Of Eärendil the Shipwright" (the house of Olwë keeping dwelling at the Haven of Mithrim; *Vingiloth* built with Vairë's aid); *Unfinished Tales*, "The History of Galadriel and Celeborn" (the wealth of Alqualondë's pearls).
 
-Cross-references: [[Teleri]], [[Olwë]], [[Fëanor]], [[Noldor]], [[Morgoth]].
+Cross-references: [[Teleri]], [[Olwë]], [[Fëanor]], [[Noldor]], [[Morgoth]], [[Eärendil]], [[Galadriel]].
