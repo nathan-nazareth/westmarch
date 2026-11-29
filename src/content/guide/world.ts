@@ -385,17 +385,17 @@ And **Smaug** rhymes with house (SMOWG), never SMOG. Say it right and the dragon
     slug: "the-rings-of-power",
     title: "The Rings of Power, Briefly",
     kicker: "the one subject everyone thinks they know",
-    body: `Long before the story you know, Elven-smiths in Eregion made rings of power — Sauron teaching them the craft in a fair shape, calling himself Annatar, Lord of Gifts.
+    body: `Long before the story you know, Elven-smiths in Eregion made rings of power, learning the craft from Sauron himself, who came to them in a fair shape and called himself Annatar, Lord of Gifts (*The Silmarillion*, "Of the Rings of Power and the Rule of Morgoth").
 
-**Three** were made last, and in secret, by Celebrimbor alone: Narya, Nenya and Vilya — fire, water and air. Untouched by Sauron, they could heal and preserve, never rule or ruin. **Seven** went to the Dwarf-lords in their halls of stone. **Nine** went to kings and lords of mortal Men.
+**Three** were made last, and in secret, by Celebrimbor alone: Narya, Nenya and Vilya — fire, water and air. They were made in no consultation with Sauron, and "they came into being when the others were made, but no later" (*The Silmarillion*). What they had never learned from him, they could not do; so they could heal and preserve, never rule or ruin. **Seven** went to the Dwarf-lords in their halls of stone. **Nine** went to kings and lords of mortal Men.
 
-Then Sauron went back to Mordor and forged the **One Ring** in the fires of Orodruin, pouring a great part of his own former power into it. While he wore it he could see and govern the thoughts of the other ring-bearers. The Elves heard him the moment it was on his finger, and hid the Three; war followed, and Eregion was destroyed.
+Then Sauron went back to Mordor and forged the **One Ring** in the fires of Orodruin, "in that place which Morgoth once made the first and mightiest of his houses of power" (*The Silmarillion*), pouring a great part of his own former strength into it. While he wore it he could see and govern the thoughts of the other ring-bearers. The Elves heard him the moment it was on his finger, and hid the Three; war followed, and Eregion was destroyed.
 
-The Nine bound their bearers. The great Men of old faded into wraiths — the Nazgûl, shadows whose lives ran out a thousand years before their shapes did.
+The Nine bound their bearers. The great Men of old faded into wraiths — the Nazgûl, shadows whose lives ran out a thousand years before their shapes did (*The Lord of the Rings*, Appendix 16; *Unfinished Tales*, "Of the Nine Kings of Men").
 
-The Seven fared otherwise. Dwarves prove hard to master or to unmake: the rings multiplied their gold and their greed, but made no ghosts of them. Dragon-fire consumed some of the Seven in the long wars, and Sauron gathered the rest — the last he took from Thráin in the pits of Dol Guldur.
+The Seven fared otherwise. Dwarves prove hard to master or to unmake: the rings multiplied their gold and their greed, but made no ghosts of them. Dragon-fire consumed some of the Seven in the long wars, and Sauron gathered the rest — the last he took from Thráin in the pits of Dol Guldur (*Unfinished Tales*, "The Fall of Númenor").
 
-Through the Third Age the Three were worn in hiding: Nenya by Galadriel, Vilya by Elrond, Narya given by Círdan to Gandalf. When the One fell, they lost their power too, and what they had long preserved began to fade.
+Through the Third Age the Three were worn in hiding: Nenya by Galadriel in Lothlórien, Vilya by Elrond in Rivendell, Narya given by Círdan to Gandalf at the end of the Second Age (*The Lord of the Rings*, Appendix 16). When the One fell at the Mount of Doom, they lost their power too — Galadriel said it plainly: "The Three will fade and be forgotten" (*The Lord of the Rings*, "The Breaking of the Fellowship") — and what they had long preserved began to fade.
 
 Two things worth keeping straight. The One was not evil magic in itself — it was Sauron's own strength, set outside him, which is why undoing it undid him. And the Three, though made by Elves, were never his: that is why they could preserve Lothlórien and Rivendell, and why their passing is a grief rather than a relief.`,
   },
