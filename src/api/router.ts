@@ -637,7 +637,15 @@ ${placeholders}`,
               }
             }
           }
-          if (hotFightResults.size < HOT_FIGHT_RESULTS_LIMIT) hotFightResults.set(namePairKey, result);
+          // The hot map is LRU-bounded: on overflow evict the least-recently-
+          // used entry (the first key, since hits refresh insertion order)
+          // instead of pinning the first 64 pairs forever and dropping every
+          // newer pair - rotating popular duels keep a cache slot.
+          if (hotFightResults.size >= HOT_FIGHT_RESULTS_LIMIT) {
+            const oldestHot = hotFightResults.keys().next();
+            if (!oldestHot.done) hotFightResults.delete(oldestHot.value);
+          }
+          hotFightResults.set(namePairKey, result);
         }
       }
       if (platform.writable) {
