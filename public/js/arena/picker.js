@@ -153,9 +153,15 @@ export function clearSide(side, { focus = true } = {}) {
     searchStatus.textContent = `${side === "a" ? "First" : "Second"} fighter cleared. Search for another warrior.`;
   }
   const input = $(`input-${side}`);
-  if (input && focus) {
-    input.focus();
-    input.select();
+  if (input) {
+    input.value = '';
+    clearBtn.hidden = true;
+    const searchbox = input.closest('.searchbox');
+    if (searchbox) searchbox.classList.remove('has-text');
+    if (focus) {
+      input.focus();
+      input.select();
+    }
   }
 }
 
