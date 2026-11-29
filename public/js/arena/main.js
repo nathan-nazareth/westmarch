@@ -202,6 +202,9 @@ document.addEventListener("click", (e) => {
       reset();
       break;
     case "random-btn":
+      // Mirror the "r" shortcut's guard: the button must not roll dice while a
+      // resolve is in flight or a fresh verdict is on the board.
+      if (state.resolving || !$("verdict").hidden) return;
       randomMatchup();
       break;
     case "copy-btn":
