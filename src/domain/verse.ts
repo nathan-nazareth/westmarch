@@ -43,3 +43,33 @@ export function readVerseDocs(dataFs: DataFs): (VerseDoc & { body: string })[] {
     body: (dataFs.readText(d.file) ?? "").replace(/\r\n/g, "\n"),
   }));
 }
+
+/** The tab list for the verse page: every document with its entry count and
+ *  no bodies. The bodies together weigh three quarters of a megabyte, and the
+ *  page only ever shows one document at a time. */
+export interface VerseIndexEntry extends VerseDoc {
+  entries: number;
+}
+
+/** How many entries a document holds. The riddle file numbers its riddles
+ *  with "### ", every other file with "## " — the same rule the guide's own
+ *  parser follows, so the tab counts and the page agree. */
+export function countVerseEntries(slug: string, body: string): number {
+  return (body.match(slug === "riddles" ? /^### /gm : /^## /gm) || []).length;
+}
+
+/** The documents without their bodies: enough to draw the tabs and count
+ *  what is in them. */
+export function readVerseIndex(dataFs: DataFs): VerseIndexEntry[] {
+  return VERSE_DOCS.map((d) => {
+    const body = (dataFs.readText(d.file) ?? "").replace(/\r\n/g, "\n");
+    return { ...d, entries: countVerseEntries(d.slug, body) };
+  });
+}
+
+/** One document, body and all — the page fetches the one it is showing. */
+export function readVerseDoc(dataFs: DataFs, slug: string): (VerseDoc & { body: string }) | null {
+  const doc = VERSE_DOCS.find((d) => d.slug === slug);
+  if (!doc) return null;
+  return { ...doc, body: (dataFs.readText(doc.file) ?? "").replace(/\r\n/g, "\n") };
+}

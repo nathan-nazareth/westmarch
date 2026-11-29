@@ -17,7 +17,7 @@ import { makeLinker, BOOK_NAMES } from "../domain/linker.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../domain/relations.js";
 import { buildGlossary, searchGlossary, type GlossaryEntry } from "../domain/glossary.js";
 import { kindOf } from "../domain/gender.js";
-import { readVerseDocs } from "../domain/verse.js";
+import { readVerseDoc, readVerseIndex } from "../domain/verse.js";
 import { shiftWindow, readNightShift } from "../domain/nightshift.js";
 import { deliverRequest, mailtoLink, type RequestPayload } from "../domain/request-mail.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
@@ -712,8 +712,18 @@ commitFightWrite.run();
 
       if (rest === "verse") {
         // The book's growing pages: riddles, chronicles, anthology, almanac.
+        // The tab list only — the bodies together weigh three quarters of a
+        // megabyte, and the page shows one document at a time.
         // Read fresh each time, so a new entry shows without a restart.
-        return json(readVerseDocs(platform.dataFs), 200, cache);
+        return json(readVerseIndex(platform.dataFs), 200, cache);
+      }
+
+      if (rest.startsWith("verse/")) {
+        // One document, body and all.
+        const slug = decodeURIComponent(rest.slice("verse/".length));
+        const doc = readVerseDoc(platform.dataFs, slug);
+        if (!doc) return json({ error: "no such page" }, 404, cache);
+        return json(doc, 200, cache);
       }
 
       if (rest.startsWith("search")) {
