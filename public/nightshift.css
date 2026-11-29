@@ -119,6 +119,6 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 /* ---- Touch targets ----
    A thumb needs more room than a cursor. On a phone the board's controls
    grow to 44px so they can be hit without aiming. */
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .backlink, .filter-btn, .refresh-btn { min-height: 44px; }
 }

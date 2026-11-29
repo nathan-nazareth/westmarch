@@ -691,5 +691,12 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
    keeps its looks but reaches further. */
 @media (max-width: 600px) {
   #fight-btn, #swap-btn, #random-btn, #copy-btn, #new-btn { min-height: 44px; }
+  .history button.hist-row { min-height: 44px; }
   .search-clear::after { content: ""; position: absolute; inset: -9px; }
+}
+
+/* A text field on a tablet still answers to a thumb, so the inputs grow
+   earlier than the buttons do. */
+@media (max-width: 900px) {
+  .searchbox input { min-height: 44px; }
 }

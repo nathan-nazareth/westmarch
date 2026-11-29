@@ -55,18 +55,17 @@ export async function loadHistory() {
     ul.innerHTML = '<li class="quiet">No matchups yet. Choose two warriors to begin the chronicle.</li>';
     return;
   }
-  ul.innerHTML = "";
+  let html = "";
   for (const f of list) {
     const wa = store.nameToSlug.get(normName(f.winner));
     const lb = store.nameToSlug.get(normName(f.loser));
-    const li = document.createElement("li");
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
-      li.innerHTML = `<button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(relTime(f.fought_at))}</span></button>`;
+      html += `<li><button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(relTime(f.fought_at))}</span></button></li>`;
     } else {
-      li.innerHTML = `<span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(relTime(f.fought_at))}</span>`;
+      html += `<li><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(relTime(f.fought_at))}</span></li>`;
     }
-    ul.appendChild(li);
   }
+  ul.innerHTML = html; // one write instead of per-row appendChild + innerHTML reflows
 }
 
 export function setFooter() {

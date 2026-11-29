@@ -391,7 +391,7 @@ body {
 .notables .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
 .notables .chips a { display: inline-block; padding: 3px 12px; background: rgba(44, 74, 110, .07); border: 1px solid var(--paper-edge); border-radius: var(--radius-pill); color: var(--blue-ink); text-decoration: none; font-size: .92rem; }
 .notables .chips a:hover { border-color: var(--blue-ink); background: rgba(44, 74, 110, .12); }
-.notables .chips .pw { color: var(--ink-faint); font-size: .78em; font-variant-numeric: oldstyle-nums; }
+.notables .chips .pw { color: var(--ink-faint); font-size: .82rem; font-variant-numeric: oldstyle-nums; }
 
 /* ── Dictionary page ── */
 .dict-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 20px; }
@@ -1038,5 +1038,13 @@ body {
    the search box keeps its looks but reaches further. */
 @media (max-width: 600px) {
   .backlink, .dict-more, .gloss-kind, .verse-tab { min-height: 44px; }
+  .spoiler-toggle, .retry-btn, .riddle-next, .riddle-check-btn, .arena-cta, .arena-link { min-height: 44px; }
   .clear-search::after { content: ""; position: absolute; inset: -9px; }
+}
+
+/* A text field on a tablet still answers to a thumb, so the inputs grow
+   earlier than the buttons do. */
+@media (max-width: 900px) {
+  .guide-search input, #gloss-filter, #dict-filter, .dict-add input,
+  .riddle-input, .request-page input, .request-page select { min-height: 44px; }
 }
