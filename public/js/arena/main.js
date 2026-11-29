@@ -82,7 +82,9 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Enter" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable || t.tagName === "BUTTON")) return;
+  // A focused link (leaderboard row, a famous-duel link) must keep its native
+  // Enter-to-navigate: the fight button must not swallow it.
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable || t.tagName === "BUTTON" || t.tagName === "A")) return;
   const btn = $("fight-btn");
   if (!btn || btn.disabled) return;
   e.preventDefault();
