@@ -40,6 +40,19 @@ scripts/tmp/
 # commits (git add -A), so they are ignored everywhere, not just in scripts/.
 tmp-*
 
+# Root-level scratch drops. The tree root stays navigable: a one-off probe
+# or report belongs in scripts/, not beside the README.
+/_*.mjs
+/_*.js
+/_*.ts
+/_*.cjs
+/_*.sh
+/_*.py
+/_*.txt
+/_*.json
+/*.db
+/stem=*
+
 # Copyrighted book corpus and the scratch trees that hold it.
 # These must never be committed: the full text of the novels lives here.
 .tmp-books/
