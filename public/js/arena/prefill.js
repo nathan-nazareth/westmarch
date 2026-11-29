@@ -19,11 +19,17 @@ export function prefill() {
     // never left half-dead even when the filled side is itself a featured
     // warrior (e.g. arriving with ?a=durins-bane).
     if (!state.b && state.a) {
-      const cand = (featB && featB.slug !== state.a.slug) ? featB : (featA && featA.slug !== state.a.slug ? featA : null);
+      // Backfill the empty side with a featured warrior; if neither is
+      // available or both mirror the filled side, fall back to the first
+      // roster entry that isn't the filled side so the duel is never
+      // left half-dead.
+      let cand = (featB && featB.slug !== state.a.slug) ? featB : (featA && featA.slug !== state.a.slug ? featA : null);
+      if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.a.slug);
       if (cand) pick("b", cand, { setInput: true, quiet: true });
     }
     if (!state.a && state.b) {
-      const cand = (featA && featA.slug !== state.b.slug) ? featA : (featB && featB.slug !== state.b.slug ? featB : null);
+      let cand = (featA && featA.slug !== state.b.slug) ? featA : (featB && featB.slug !== state.b.slug ? featB : null);
+      if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.b.slug);
       if (cand) pick("a", cand, { setInput: true, quiet: true });
     }
     // A shared link can carry the same slug on both sides — quietly swap
