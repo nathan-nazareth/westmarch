@@ -9,6 +9,21 @@ const localMatches = () => {
 
 let historyClickWired = false;
 
+/* "3 days ago" beats "MM-DD HH:MM"; fall back to the date for far-past fights */
+function relTime(foughtAt) {
+  const s = String(foughtAt).slice(0, 16).replace(" ", "T");
+  const t = new Date(s);
+  if (isNaN(t)) return String(foughtAt).slice(5, 16).replace("T", " ");
+  const mins = Math.round((Date.now() - t.getTime()) / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins} min ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
+  const days = Math.round(hrs / 24);
+  if (days < 30) return `${days} day${days === 1 ? "" : "s"} ago`;
+  return s.slice(5, 16);
+}
+
 function wireHistoryList(ul) {
   if (historyClickWired) return;
   historyClickWired = true;
@@ -46,9 +61,9 @@ export async function loadHistory() {
     const lb = store.nameToSlug.get(normalize(f.loser));
     const li = document.createElement("li");
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
-      li.innerHTML = `<button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
+      li.innerHTML = `<button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(relTime(f.fought_at))}</span></button>`;
     } else {
-      li.innerHTML = `<span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span>`;
+      li.innerHTML = `<span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(relTime(f.fought_at))}</span>`;
     }
     ul.appendChild(li);
   }
