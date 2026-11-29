@@ -979,4 +979,6 @@ body {
 @media (max-width: 900px) {
   .guide-search input, #gloss-filter, #dict-filter, .dict-add input,
   .riddle-input, .request-page input, .request-page select { min-height: 44px; }
+  /* 16px text stops iOS Safari zooming the viewport when a field gains focus */
+  .guide-search input { font-size: 1rem; }
 }
