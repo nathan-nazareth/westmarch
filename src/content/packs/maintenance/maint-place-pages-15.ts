@@ -65,7 +65,6 @@ export const pack: Pack = {
       "cape",
       "l",
       "The great cape that shuts off the immense Bay of Forochel to the north-west, where the Lossoth, remnant of the ancient Forodwaith, dwell in snow-huts and run on the ice with bones on their feet. " +
-      "Here Arvedui Last-king perished in 1974 when the ice crushed Círdan's ship, and the palantíri of Annúminas and Amon Sûl were lost. " +
       "The cold endures, a lingering echo of Morgoth's dominion, hardly more than a hundred leagues north of the Shire.",
     ],
   ],

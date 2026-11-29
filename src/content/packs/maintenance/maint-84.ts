@@ -28,7 +28,7 @@ export const pack: Pack = {
       "Parth Galen",
       "hill",
       "l",
-      "The fair lawn on the western shore of Nen Hithoel above the Falls of Rauros, where the Fellowship camped its last night and Aragorn said: 'Here we will rest tonight.' It was here that the Fellowship was broken and Boromir was slain.",
+      "The fair lawn on the western shore of Nen Hithoel above the Falls of Rauros, where the Fellowship camped its last night and Aragorn said: 'Here we will rest tonight.' It was here that the Fellowship was broken.",
     ],
   ],
 

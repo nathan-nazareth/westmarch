@@ -150,6 +150,9 @@ document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "r" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  // A resolve in flight (or a fresh verdict on the board) is not a good
+  // moment to roll dice: mirror the "f"/"s" guards so "r" never clobbers it.
+  if (state.resolving || !$("verdict").hidden) return;
   e.preventDefault();
   randomMatchup();
 });

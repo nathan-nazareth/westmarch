@@ -31,7 +31,7 @@ export const pack: Pack = {
     ["green-hill-country", "Green Hill Country", "region", "l", "The rolling hills of the Shire's Westfarthing, where the Bagginses and Tooks had their lands."],
     ["hardbottle", "Hardbottle", "village", "l", "A village in the Northfarthing of the Shire, on the road to the North Moors."],
     ["harlond-lindon", "Harlond (Lindon)", "haven", "l", "The southern haven of the Grey Havens, on the Gulf of Lhûn, where the Elven-ships lay."],
-    ["icebay-of-forochel", "Icebay of Forochel", "bay", "l", "The great ice-bay in the far north, where the Lossoth dwelt on the ice, and Arvedui perished."],
+    ["icebay-of-forochel", "Icebay of Forochel", "bay", "l", "The great ice-bay in the far north, where the Lossoth dwelt on the ice, and where the last king of Arnor came to ruin."],
     ["lindon", "Lindon", "realm", "s", "The land of the Elves west of the Blue Mountains, realm of Gil-galad and later Círdan, the last green shore of Beleriand."],
     ["lond-daer", "Lond Daer (Vinyalondë)", "haven", "s", "The great haven on the Gwathló, founded by Aldarion in the Second Age, ruin by the Third."],
     ["longbottom", "Longbottom", "village", "l", "A village in the Southfarthing of the Shire, known for its pipe-weed and its low-lying fields."],
