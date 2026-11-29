@@ -219,5 +219,7 @@ document.addEventListener("click", (e) => {
     pick("b", store.bySlug.get(pb), { setInput: true, quiet: true });
   }
   updateCenter();
-  $("input-a").focus();
+  // Both slots are now filled — put the keyboard caret on the action that
+  // resolves the duel, not back on the search box.
+  $("fight-btn").focus();
 });
