@@ -391,6 +391,12 @@ ${placeholders}`,
   // when a reseed changes the metadata shown on the card.
   const portraitSvgCache = new Map<string, { fingerprint: string; svg: string; etag: string }>();
 
+  // /api/character/:slug serves the raw roster row. The row only changes when
+  // a reseed commits a new data version, so hold the serialised JSON with a
+  // bounded negative cache for unknown slugs and answer ETag matches with 304
+  // instead of a query plus a fresh JSON.stringify on every page load.
+  let characterPageCache: { version: number; rows: Map<string, string | null> } | null = null;
+
   let placesData: { home: Map<string, string>; notables: Map<string, any[]>; names: Map<string, string> } | null = null;
   function placeData() {
     if (!placesData) {
@@ -518,8 +524,25 @@ ${placeholders}`,
 
     if (path.startsWith("/api/character/")) {
       const slug = decodeURIComponent(path.slice("/api/character/".length));
-      const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
-      return c ? json(c) : json({ error: "No such warrior." }, 404);
+      const version = platform.writable ? currentDataVersion() : -1;
+      let cache = characterPageCache;
+      if (!cache || cache.version !== version) {
+        characterPageCache = cache = { version, rows: new Map() };
+      }
+      let body = cache.rows.get(slug);
+      if (body === undefined) {
+        const c = q("SELECT * FROM characters WHERE slug = ?").get(slug);
+        // Cache misses too: repeated probes of an unknown slug must not
+        // re-query SQLite every time, but a map of open-ended probes would
+        // grow without bound, so only pin negatives while it stays small.
+        body = c ? JSON.stringify(c) : null;
+        if (body || cache.rows.size < 1024) cache.rows.set(slug, body);
+      }
+      if (!body) return json({ error: "No such warrior." }, 404);
+      const etag = `"${rosterHash(body)}"`;
+      const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600", etag };
+      if (req.headers["if-none-match"] === etag) return { type: "body", status: 304, body: "", mime: "text/plain", headers };
+      return { type: "body", status: 200, body, mime: "application/json; charset=utf-8", headers };
     }
 
     if (path.startsWith("/api/portrait/")) {
