@@ -49,10 +49,12 @@ export const FIGHT_CAP = 4096;
  *  Total DELETE work is fixed in steady state (one row out per row in), so
  *  the only variable the hot insert path pays is trim FREQUENCY: each trim
  *  opens a write transaction and runs a batched DELETE that interrupts
- *  dueling. A 4× cap halves trim frequency versus 2× while the bounded
- *  table still holds at most FIGHT_CAP + 4×FIGHT_CAP = 20 480 rows — tiny,
- *  so each less-frequent trim stays cheap. */
-export const FIGHT_SLACK = FIGHT_CAP * 4;
+ *  dueling. An 8× cap halves trim frequency again (one write transaction
+ *  per 32 768 duels) while the bounded table still holds at most
+ *  FIGHT_CAP + 8×FIGHT_CAP = 32 768 rows — under ~4 MB at ~100 bytes a
+ *  row, far below the ~9 MB an hour of dueling would otherwise ship
+ *  through the bundled database — so each rarer trim stays cheap. */
+export const FIGHT_SLACK = FIGHT_CAP * 8;
 
 /** Total duels ever judged — AUTOINCREMENT's persistent sequence counter. */
 export function fightTotal(db: ChronicleDb): number {
