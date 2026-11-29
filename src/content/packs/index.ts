@@ -244,6 +244,7 @@ import { pack as mPlacePagesForward9 } from "./maintenance/maint-place-pages-for
 import { pack as mPlacePagesImprovements } from "./maintenance/maint-place-pages-improvements.js";
 import { pack as mPlacePagesImprovements2 } from "./maintenance/maint-place-pages-improvements2.js";
 import { pack as mPlacePagesMine } from "./maintenance/maint-place-pages-mine.js";
+import { pack as mPlacePagesNathan } from "./maintenance/maint-place-pages-nathan.js";
 
 
 // The merged pack array — order matters: later packs override earlier ones
@@ -483,6 +484,7 @@ export const PACKS: Pack[] = [
   mPlacePagesImprovements,
   mPlacePagesImprovements2,
   mPlacePagesMine,
+  mPlacePagesNathan,
 ];
 
 const list = <T>(pick: (p: Pack) => T[] | undefined): T[] =>

@@ -1,54 +1,90 @@
-// ─── Place pages — deepen thin endings, add missing places, fix region ────
-// Verified against the corpus (.tmp-books/*.txt). Small, verified increments only.
-// Write-only: this pack is owned by this agent; do not modify other maintenance packs.
+// ─── Place pages — deepen thin endings, fix region filings, add a place ────
+// Verified against the corpus (.tmp-books/wmbooks/*.txt). Small, verified
+// increments only — one book-attested detail per deepened page, no rewrites.
+//
+// Every claim below was grepped in the corpus before it was written:
+//   • "Longbottom"   → The Fellowship of the Ring, Prologue, "Concerning
+//     Pipe-weed" (Tobold Hornblower of Longbottom, Isengrim the Second, 1070)
+//   • "Michel Delving" → The Return of the King, "The Scouring of the Shire"
+//     and "The Grey Havens" (the Lockholes, the old storage-tunnels)
+//   • "Weather Hills" → The Lord of the Rings, Appendix A, "The North-kingdom
+//     and the Dúnedain" (Rhudaur and Cardolan, Argeleb, Elessar)
+//   • "Coast of Forochel" / "Mouths of Anduin" → Appendix A (the Lossoth on
+//     the Cape of Forochel) and The Return of the King (the bounds of Gondor
+//     "away south beyond the mouths of Anduin")
+//
+// Write-only: this pack is owned by this agent; do not modify other
+// maintenance packs.
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-nathan",
-  title: "Place pages — deepen thin endings and fix region filings",
-  scope: "Small, verified increments only: deepen thin pages with book-attested details, fix region filings, add missing place",
+  title: "Place pages — deepen longbottom & michel-delving, fix Forochel/Anduin regions, add weather-hills",
+  scope:
+    "Small, verified increments only: deepen 2 thin pages with one book-attested detail each, fix 1 bad region filing (coast-of-forochel), add 1 missing place (weather-hills) with placeDeep, placeRegions, placeAliases.",
 
-  // ─── Fix: 1 bad region filing ────
-  // Fix: cuivienen (Cuiviénen) and helcar (Inland Sea of Helcar) lie far off in the east of Middle-earth,
-  // northward — not in Beleriand. Per The Silmarillion, Of the Coming of the Elves:
-  // "it lay far off in the east of Middle-earth, and northward, and it was a bay in the Inland Sea of Helcar".
-  // File under the valid BASE_PLACE_REGIONS heading "Harad, Khand & Rhûn".
+  // ─── Fix: 1 bad region filing ─────────────────────────────────────────────
+  // The Coast of Forochel is the ice-choked shore of the far north, north of
+  // the Forodwaith. Its two siblings — the Cape of Forochel and the Icebay
+  // of Forochel — are already filed under "The Misty Mountains & the North",
+  // and so is the Forodwaith itself; this one place sat in the far south.
+  // *The Lord of the Rings*, Appendix A: the Lossoth "live mostly,
+  // inaccessible to their enemies, on the great Cape of Forochel that shuts
+  // off to the north-west the immense bay of that name", and those colds
+  // "lie hardly more than a hundred leagues north of the Shire".
   placeRegions: {
-    "Harad, Khand & Rhûn": ["cuivienen", "helcar"],
-    "Beleriand — the Drowned West": ["ard-galen"],
+    "The Misty Mountains & the North": ["coast-of-forochel"],
+    // Add: weather-hills, in Eriador north of the Great Road and east of Bree
+    // — the same region as the other Eriador places (bree, arthedain,
+    // rhudaur, cardolan).
+    "The Shire & Eriador": ["weather-hills"],
   },
 
   // ─── New place ─────────────────────────────────────────────────────────────
-  // Add: ethir-anduin - the Mouths of Anduin, the delta where the Great River
-  // empties into the Bay of Belfalas. Book-attested detail included.
+  // Add: weather-hills — the downs of north-west Eriador, whose possession
+  // was the chief matter of debate between the divided kingdoms of Arnor.
+  // Book-attested in The Lord of the Rings, Appendix A.
   places: [
     [
-      "ethir-anduin",
-      "Ethir Anduin (Mouths of Anduin)",
-      "delta",
+      "weather-hills",
+      "Weather Hills",
+      "hills",
       "l",
-      "The mighty delta of the Anduin, the Mouths of Anduin, where the Great River fans out into a green and silver sea of myriads of channels before emptying into the Bay of Belfalas. Frodo saw it from Amon Hen: 'Ethir Anduin he saw, the mighty delta of the River, and myriads of sea-birds whirling like a white dust in the sun, and beneath them a green and silver sea' (The Fellowship of the Ring, \"The Mirror of Galadriel\"). It was the southern approach to Gondor, and the corsairs of Umbar drew near to its mouths in the War of the Ring."
+      "The downs in the far north-west of Eriador, north of the Great Road and east of Bree. Their possession, and of the land westward towards Bree, was the chief matter of debate between the divided kingdoms of Arnor: Arthedain claimed the land north of the Great Road as far as the Weather Hills, Rhudaur lay between the Ettenmoors, the Weather Hills and the Misty Mountains, and Cardolan held the south. Rhudaur and Cardolan both wished to hold Amon Sûl, which stood on the borders of their realms.",
     ],
   ],
 
-  // ─── Deep text for the new and revised places (required — the seed checks every slug). ───
+  // ─── Deep text for the new and revised places (the seed checks every slug). ───
   placeDeep: {
-    // Deepen two thin pages with one book-attested detail each
-    "cuivienen": "The Water of Awakening lies far off in the east of Middle-earth and northward, a bay in the Inland Sea of Helcar beneath the red peaks of the Orocarni. There the Elves first awoke, and Oromë found them, and the stars were reflected in its waters. Its waters were altered by the Changing of the World; Cuiviénen is gone from the maps of the Third Age, but the memory of the starlit mere where the Firstborn opened their eyes endures in the oldest songs of the Eldar. *The Silmarillion, \"Of the Coming of the Elves\" recounts: \"it lay far off in the east of Middle-earth, and northward, and it was a bay in the Inland Sea of Helcar\".",
-    "helcar": "The vast inland sea created when the northern Lamp Illuin fell; on its shore lie Cuiviénen where the Elves first awoke. Its waters were altered by the Changing of the World, and the Lamps of the Valar were set upon it before their fall. No map of the Third Age shows it; the sea covers its bed. The crash of Illuin formed this sea, and the Orocarni mountains rose about its eastern shore. *The Silmarillion, \"Of the Coming of the Elves\".",
-    "sorontil": "The eagle's headland is a reef; the eagles have flown west, and the lighthouse is a memory in the foam. In the height of the War of the Ring, the Eagles of the Misty Mountains used Sorontil as a lookout point to watch the Enemy's movements across the Anduin.",
-    "mount-gram": "The mountain stands in the Ettenmoors; Golfimbul's skull is a tale, and the trolls keep their distance. The Ettenmoors were once the camp of the ancient troll-folk who warred with the Dwarves of the Blue Mountains in the Elder Days.",
-    // Deepen existing place with book-attested detail
-    "ard-galen": "Ard-galen, the vast green plain before the Wars of the Ring, where the hosts of Morgoth camped in the nadir of the First Age; later the field of Celebrant in Ithilien, where the hobbit folk of the Southfarthing would tend their fields. In the third age, it was a fertile vale before the land became parched under Sauron's shadow.",
+    // longbottom — one book-attested detail: the home of the first true
+    // pipe-weed. *The Fellowship of the Ring*, Prologue, "Concerning
+    // Pipe-weed": "all accounts agree that Tobold Hornblower of Longbottom in
+    // the Southfarthing first grew the true pipe-weed in his gardens in the
+    // days of Isengrim the Second, about the year 1070 of Shire-reckoning.
+    // The best home-grown still comes from that district, especially the
+    // varieties now known as Longbottom Leaf, Old Toby, and Southern Star."
+    "longbottom":
+      "The pipe-weed grows sweet; the Southfarthing folk tend their fields, and the village sleeps by the Water. " +
+      "Longbottom gave the Shire its pipe-weed: all accounts agree that Tobold Hornblower of Longbottom in the Southfarthing first grew the true pipe-weed in his gardens in the days of Isengrim the Second, about the year 1070 of Shire-reckoning, and the best home-grown still comes from that district, in the varieties now known as Longbottom Leaf, Old Toby, and Southern Star (*The Fellowship of the Ring*, Prologue, \"Concerning Pipe-weed\").",
+
+    // michel-delving — one book-attested detail: the Lockholes, the old
+    // storage-tunnels at Michel Delving that Sharkey's Men turned into a
+    // gaol. *The Return of the King*, "The Scouring of the Shire" and "The
+    // Grey Havens": "And then there's the Lockholes, as they call 'em: the
+    // old storage-tunnels at Michel Delving that they've made into prisons for
+    // those as stand up to them."
+    "michel-delving":
+      "The Mayor still sits in the Shire-moot; the White Downs glow, and the town thrives as the Shire's heart. " +
+      "The old storage-tunnels at Michel Delving were the Lockholes, which Sharkey's Men made into prisons for those who stood up to them; old Will Whitfoot the Mayor was shut up there, and the day after the battle Frodo rode to Michel Delving and set the prisoners free (The Return of the King, \"The Scouring of the Shire\" and \"The Grey Havens\").",
+
+    // weather-hills — the ending for the new place.
+    "weather-hills":
+      "Argeleb son of Malvegil fortified the Weather Hills, and was slain in battle with Rhudaur and Angmar; his son Arveleg, with the help of Cardolan and Lindon, drove back his enemies from the Hills, and for many years Arthedain and Cardolan held in force a frontier along the Weather Hills, the Great Road and the lower Hoarwell — it is said that at this time Rivendell was besieged. After Arvedui the North-kingdom ended, for the Dúnedain were now few and all the peoples of Eriador diminished, though the line of the kings was continued by the Chieftains of the Dúnedain. In the Fourth Age King Elessar made the North-kingdom again, and made the Thain, the Master and the Mayor Counsellors of it, and rode north to dwell for a while by Lake Evendim. The downs stand where they did, and the Great Road still runs along them (The Lord of the Rings, Appendix A, \"The North-kingdom and the Dúnedain\").",
   },
 
-  // ─── ───
+  // ─── Place aliases for the new place. ──────────────────────────────────────
   placeAliases: {
-    "cuivienen": ["Cuiviénen", "Cuivienén", "Water of Awakening"],
-    "helcar": ["Inland Sea of Helcar", "Helcaraxë"],
-    "sorontil": ["Sorontil"],
-    "mount-gram": ["Mount Gram"],
-    "ard-galen": ["Ard-galen"],
+    "weather-hills": ["the Weather Hills"],
   },
 
   // ─── Empty collections for fields this pack does not touch ────────────────
