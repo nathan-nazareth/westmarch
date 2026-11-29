@@ -684,3 +684,12 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .portrait, .badge { transition: none; }
   .tape-row .tv, .tape-row .tfill { transition: none; }
 }
+
+/* ---- Touch targets ----
+   A thumb needs more room than a cursor. On a phone the arena's buttons grow
+   to 44px so they can be hit without aiming; the little × in the search box
+   keeps its looks but reaches further. */
+@media (max-width: 600px) {
+  #fight-btn, #swap-btn, #random-btn, #copy-btn, #new-btn { min-height: 44px; }
+  .search-clear::after { content: ""; position: absolute; inset: -9px; }
+}

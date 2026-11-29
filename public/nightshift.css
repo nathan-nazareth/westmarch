@@ -28,7 +28,7 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 .board-header h1 { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 var(--space-2); color: var(--gold-bright); }
 .board-header .subtitle { font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--ink-soft); margin: 0; }
 #timer { color: var(--gold-bright); font-weight: 600; }
-.backlink { display: inline-block; margin-top: var(--space-3); color: var(--ink-faint); text-decoration: none; font-size: .9rem; }
+.backlink { display: inline-block; margin-top: var(--space-3); color: var(--ink-faint); text-decoration: none; font-size: .9rem; min-height: 24px; }
 .backlink:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
@@ -115,3 +115,10 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 .refresh-btn:disabled { opacity: .6; cursor: progress; }
 .refresh-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .updated-at { font-size: .8rem; color: var(--ink-faint); }
+
+/* ---- Touch targets ----
+   A thumb needs more room than a cursor. On a phone the board's controls
+   grow to 44px so they can be hit without aiming. */
+@media (max-width: 600px) {
+  .backlink, .filter-btn, .refresh-btn { min-height: 44px; }
+}

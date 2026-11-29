@@ -151,6 +151,7 @@ body {
 .backlink {
   display: inline-block; margin-bottom: 20px;
   color: var(--ink-faint); text-decoration: none; font-size: .85rem; font-style: italic;
+  min-height: 24px; /* a link you can hit with a thumb */
 }
 .backlink:hover { color: var(--rubric); }
 
@@ -449,6 +450,7 @@ body {
 .dict-more {
   background: none; border: 0; padding: 0; margin-left: .2em; cursor: pointer;
   font: inherit; font-size: .88rem; color: var(--rubric); text-decoration: underline dotted;
+  min-height: 24px; /* a button you can hit with a thumb */
 }
 .dict-more:hover { color: var(--rubric-soft); }
 .dict-more:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
@@ -1028,4 +1030,13 @@ body {
   .book-page { padding-top: 12px; padding-bottom: 12px; }
   .guide-header { padding-bottom: 10px; margin-bottom: 16px; }
   .desc, .article .body { font-size: 1rem; line-height: 1.6; }
+}
+
+/* ---- Touch targets ----
+   A thumb needs more room than a cursor. On a phone the guide's small
+   controls grow to 44px so they can be hit without aiming; the little × in
+   the search box keeps its looks but reaches further. */
+@media (max-width: 600px) {
+  .backlink, .dict-more, .gloss-kind, .verse-tab { min-height: 44px; }
+  .clear-search::after { content: ""; position: absolute; inset: -9px; }
 }
