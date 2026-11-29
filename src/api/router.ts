@@ -92,7 +92,9 @@ ${placeholders}`,
   // Only the eight newest pending bouts can appear in the history response,
   // so retaining the entire batch needlessly grows the Bun server's heap.
   const PENDING_HISTORY_LIMIT = 8;
-  const pendingFights: { winner: string; loser: string; foughtAt: number }[] = [];
+  // The foughtAt value is pre-formatted at push time, so the frequently
+  // polled /api/fights endpoint maps pending bouts without Date work per poll.
+  const pendingFights: { winner: string; loser: string; foughtAt: string }[] = [];
   /** Total duels ever judged: the sqlite_sequence value at startup plus
    *  every row flushed since. /api/stats adds only the still-pending rows
    *  on top, so the frequently-pollled stats endpoint no longer re-reads
@@ -494,7 +496,7 @@ commitFightWrite.run();
         pendingFights.push({
           winner: winnerIsA ? a.name : b.name,
           loser: winnerIsA ? b.name : a.name,
-          foughtAt: Date.now(),
+          foughtAt: new Date().toISOString().slice(0, 19).replace("T", " "),
         });
         if (pendingFights.length > PENDING_HISTORY_LIMIT) {
           pendingFights.shift();
@@ -531,7 +533,7 @@ commitFightWrite.run();
       const recentPending = pendingFights.slice(-8).reverse().map(({ winner, loser, foughtAt }) => ({
         winner,
         loser,
-        fought_at: new Date(foughtAt).toISOString().slice(0, 19).replace("T", " "),
+        fought_at: foughtAt,
       }));
       const rows = needFromDb
         ? [...recentPending, ...q(`SELECT w.name AS winner, l.name AS loser, f.fought_at
