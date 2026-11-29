@@ -139,8 +139,14 @@ document.getElementById("search-form")?.addEventListener("submit", (e) => e.prev
 
 // ── Header search ─────────────────────────────────────────────────────────
 const input = $("search-input"), drop = $("search-drop");
-// Hint for keyboard users: reveal the shortcut once the page has loaded.
-setTimeout(() => { if (input) input.placeholder += "  ⌘K"; }, 500);
+// Hint for keyboard users: reveal the shortcut once the page has loaded,
+// naming the keys the reader's own keyboard carries (⌘K on a Mac,
+// Ctrl K everywhere else) instead of a mac-only glyph on every desk.
+setTimeout(() => {
+  if (!input) return;
+  const mac = /Mac/i.test(navigator.userAgent);
+  input.placeholder += mac ? "  ⌘K" : "  Ctrl K";
+}, 500);
 input.setAttribute("role", "combobox");
 input.setAttribute("aria-haspopup", "listbox");
 input.setAttribute("aria-autocomplete", "list");
