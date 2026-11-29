@@ -135,7 +135,7 @@ export function syncUrl() {
   history.replaceState(null, "", q ? `/arena?${q}` : "/arena");
   document.title = state.a && state.b
     ? `${state.a.name} vs ${state.b.name} — Westmarch`
-    : "Westmarch · The Arena";
+    : state.a ? `${state.a.name} · Westmarch Arena` : state.b ? `${state.b.name} · Westmarch Arena` : "Westmarch · The Arena";
 }
 
 export function fmtAge(age) {
