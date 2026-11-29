@@ -89,10 +89,16 @@ ${placeholders}`,
   // so retaining the entire batch needlessly grows the Bun server's heap.
   const PENDING_HISTORY_LIMIT = 8;
   const pendingFights: { winner: string; loser: string; foughtAt: number }[] = [];
+  /** Total duels ever judged: the sqlite_sequence value at startup plus
+   *  every row flushed since. /api/stats adds only the still-pending rows
+   *  on top, so the frequently-pollled stats endpoint no longer re-reads
+   *  sqlite_sequence from the database. */
+  let totalFights = fightTotal(db);
   /** Write the queued duels in chunked INSERTs. The caller owns the
    *  transaction - use flushFights() unless a transaction is already open. */
   const flushFightsInTx = () => {
     if (!fightQueue.length) return;
+    totalFights += fightQueue.length / 4;
     const params = fightQueue;
     fightQueue = [];
     let offset = 0;
@@ -542,7 +548,7 @@ commitFightWrite.run();
         // Pending rows have not reached SQLite yet, but their ids will extend
         // MAX(id) by exactly one each; count them without flushing. This
         // keeps frequent stats reads off the chronicle write path.
-        const f = fightTotal(db) + fightQueue.length / 4;
+        const f = totalFights + fightQueue.length / 4;
         return json({ characters: n, fights: f, weights: WEIGHTS });
       }
       // Deterministic read-only payloads cache safely at the edge.
