@@ -209,25 +209,30 @@ export function makeLinker(entities: Entity[]): (text: string, selfSlug?: string
     while (i < len) {
       const c = escaped[i];
 
-      // A wiki link: [[Varda]] or [[melkor-prime]]. The author named the
-      // page directly, so it becomes a link to that page — no brackets left
-      // on the page, and the name to show is the one the page carries.
+      // A wiki link: [[Varda]], [[melkor-prime]], or [[melkor-prime|Melkor
+      // the Enemy]]. The author named the page directly, so it becomes a
+      // link to that page — no brackets left on the page, and the name to
+      // show is the one the page carries unless the author wrote one after
+      // a pipe.
       if (c === "[" && escaped[i + 1] === "[") {
         const close = escaped.indexOf("]]", i + 2);
         if (close > i + 2) {
-          const target = escaped.slice(i + 2, close);
+          const raw = escaped.slice(i + 2, close);
+          const pipe = raw.indexOf("|");
+          const target = pipe >= 0 ? raw.slice(0, pipe) : raw;
+          const written = pipe >= 0 ? raw.slice(pipe + 1) : "";
           const slugKey = target.toLowerCase();
-          const byName = trie.longestMatch(target);
+          const byName = target ? trie.longestMatch(target) : null;
           const bySlugHit = bySlug.get(slugKey);
           const entity = bySlugHit ?? byName;
           if (i > lastMatchEnd) result.push(escaped.slice(lastMatchEnd, i));
           if (entity && entity.slug !== selfSlug) {
-            const label = bySlugHit ? entity.phrase : target;
+            const label = written || (bySlugHit ? entity.phrase : target);
             result.push(`<a href="/guide/${entity.kind}/${entity.slug}">${label}</a>`);
             seen.add(entity.slug);
           } else {
             // Unknown, or the page itself: plain words, but no stray brackets.
-            result.push(target);
+            result.push(written || target);
           }
           lastMatchEnd = close + 2;
           i = close + 2;

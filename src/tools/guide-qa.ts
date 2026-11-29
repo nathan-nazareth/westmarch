@@ -52,7 +52,11 @@ const WIKI_TARGET = /\[\[([^\]]+)\]\]/g;
 const checkWikiTargets = (kind: string, slug: string, field: string, text: string | null) => {
   if (!text) return;
   for (const m of text.matchAll(WIKI_TARGET)) {
-    const target = m[1].trim();
+    // [[target]] or [[target|words to show]] — the page is what sits before
+    // the pipe.
+    const raw = m[1].trim();
+    const pipe = raw.indexOf("|");
+    const target = (pipe >= 0 ? raw.slice(0, pipe) : raw).trim();
     if (!target) { fail(`${kind} ${slug} (${field}): empty wiki link`); continue; }
     const ok = slugsKnown.has(target.toLowerCase()) || phrasesKnown.has(normalizePhrase(target));
     if (!ok) fail(`${kind} ${slug} (${field}): wiki target "[[${target}]]" names no page`);

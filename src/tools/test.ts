@@ -81,6 +81,14 @@ ok(
 ok(wiki("[[Gandalf the Grey]] of the Noldor").includes(">Gandalf the Grey</a>"), "linker keeps a wiki name as written");
 ok(wiki("the [[rohan]] musters").includes('href="/guide/place/rohan"'), "a wiki link reaches places too");
 ok(!wiki("a [[no-such-page]] here").includes("[["), "an unknown wiki target leaves plain words, no brackets");
+ok(
+  wiki("[[rohan|Rohirrim]] ride").includes('>Rohirrim</a>') && wiki("[[rohan|Rohirrim]] ride").includes('href="/guide/place/rohan"'),
+  "a wiki link with a pipe shows the words the author wrote"
+);
+ok(
+  wiki("[[no-such-page|the wide world]] here").includes("the wide world") && !wiki("[[no-such-page|the wide world]]").includes("[["),
+  "an unknown piped target keeps the words, drops the brackets"
+);
 ok(!wiki("the [[gandalf]] page", "gandalf").includes("<a"), "a wiki link never links a page to itself");
 ok(wiki("plain Varda stays").includes("<a"), "plain names still link without the brackets");
 
