@@ -518,7 +518,7 @@ body {
   border-bottom: 1px solid var(--paper-edge); padding-bottom: 8px;
 }
 .gloss-letters a {
-  font-size: .8rem; color: var(--blue-ink); text-decoration: none; padding: 2px 7px;
+  font-size: .8rem; color: var(--blue-ink); text-decoration: none; padding: 4px 8px;
   border-radius: var(--radius-hair); font-variant-numeric: oldstyle-nums;
 }
 .gloss-letters a:hover { color: var(--rubric); background: var(--paper-deep); }
