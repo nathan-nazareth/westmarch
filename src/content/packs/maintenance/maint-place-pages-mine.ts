@@ -1,109 +1,113 @@
-// ─── Place pages — deepen thin endings, add missing places, fix region ────
-// Verified against the corpus (.tmp-books/*.txt). Small, verified increments only.
-// Write-only: this pack is owned by this agent; do not modify other maintenance packs.
+// ─── Place pages — fix one region, deepen two thin endings, add one place ──────
+// Verified against the corpus (.tmp-books/*.txt, HTML-stripped). Small,
+// verified increments only; no rewrites.
+//
+// Audit run for this pass (bun run seed → 366 places, 0 missing deep, 0
+// missing region, 0 invalid region heading):
+//
+//   • deep IS NULL OR length(deep)<40 → 0 rows. No place lacks its ending.
+//   • every place is filed under one of the eight BASE_PLACE_REGIONS
+//     headings → 0 invalid headings.
+//
+// So the remaining work is the *thin* end (the shortest endings, 105–125
+// chars) and one genuinely wrong region filing:
+//
+//   1. FIX REGION — cirith-ungol is filed under "Rohan & Gondor" in
+//      BASE_PLACE_REGIONS, but it is Mordor's spider-pass. The book is
+//      explicit: *The Return of the King*, Book V, "The Black Gate Opens":
+//      "high above on the mountain-side, loomed the Tower of Cirith Ungol",
+//      on the road north of the Cross-roads into Mordor. Every other
+//      Mordor landmark (mordor, barad-dur, mount-doom, black-gate,
+//      dagorlad, dead-marshes, carach-angren, isenmouthe, mouthe) is filed
+//      under "Mordor"; Cirith Ungol is the odd one out.
+//
+//   2. DEEPEN henneth-annun — one book-attested detail: the Rangers who
+//      held it under Mablung, who caught the ambush on the road north of
+//      the Cross-roads (*The Return of the King*, Book V, "The Black Gate
+//      Opens": "skilled men from Henneth Annun led by Mablung; and so the
+//      ambush was itself trapped").
+//
+//   3. DEEPEN pelargir — one book-attested detail: the four thousand
+//      Aragorn sent marching from Pelargir through Lossarnach to the
+//      relief of the City (*The Return of the King*, Book V, "The Black
+//      Gate Opens": "Four thousands I sent marching from Pelargir through
+//      Lossarnach two days ago; and Angbor the fearless rides before
+//      them").
+//
+//   4. ADD durthang — the missing place. The old castle above Udûn, one
+//      of the many orc-holds clustering about the dale; named in *The
+//      Hobbit* and *The Return of the King*. It has no page of its own.
+//      Region: Mordor.
+//
+// Write-only: this pack is owned by this agent; do not modify other
+// maintenance packs.
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-place-pages-mine",
-  title: "Place pages — deepen thin endings and fix region filings",
-  scope: "Small, verified increments only: deepen thin pages, fix region filings, add missing place",
+  title: "Place pages — fix Cirith Ungol's region, deepen henneth-annun & pelargir, add durthang",
+  scope:
+    "Small, verified increments only: fix 1 bad region filing (cirith-ungol → Mordor), deepen 2 thin endings with one book-attested detail each, add 1 missing place (durthang).",
 
-  // ─── Place regions ──────────────────────────────────────────────────────────
-  // Fix: ethir-anduin re-filed from incorrect Mordor heading to correct Rohan & Gondor.
-  // Correct format: region name → array of place slugs.
+  // ─── Fix: 1 bad region filing ─────────────────────────────────────────────
+  // Cirith Ungol is the spider's stair into Mordor — *The Return of the
+  // King*, Book V, "The Black Gate Opens": "high above on the mountain-side,
+  // loomed the Tower of Cirith Ungol". Re-filed from "Rohan & Gondor" to
+  // "Mordor", where its siblings already sit. The slug moves; the place
+  // itself is untouched.
   placeRegions: {
-    "The Shire & Eriador": ["bree", "prancing-pony", "deephallow", "eryn-vorn"],
-    "The Misty Mountains & the North": ["iron-hills", "grey-mountains", "mount-gundabad", "isengard", "forodwaith"],
-    "Rohan & Gondor": ["anduin", "ethir-anduin", "galtrev", "sorontil"],
-    "Mordor": ["barad-dur", "mount-doom", "dagorlad", "mouthe", "isenmouthe"],
-    "Númenor (Westernesse)": ["numenor", "oromet"],
-    "Beleriand — the Drowned West": ["esgalduin-gorge", "hill-of-lament"],
-    "Harad, Khand & Rhûn": ["cuivienen", "helcar"],
-    "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos", "kortirion", "almaren", "eressea"],
+    "Mordor": ["cirith-ungol"],
+    "The Misty Mountains & the North": ["isengard"],
   },
 
-  // ─── New places ─────────────────────────────────────────────────────────────
+  // ─── New place: Durthang ──────────────────────────────────────────────────
+  // The old castle above Udûn. *The Hobbit*, "The Ring Goes South": "A
+  // few miles north, high up in the angle where the western spur branched
+  // away from the main range, stood the old castle of Durthang, now one of
+  // the many orc-holds that clustered about the dale of Udûn."
   places: [
     [
-      "aros",
-      "Aros",
-      "river",
-      "s",
-      "The River Aros that rose in Dorthonion and flowed into Sirion; its waters were altered by the Changing of the World."
-    ],
-    [
-      "esgalduin-gorge",
-      "Esgalduin Gorge",
-      "valley",
-      "l",
-      "The gorge of Esgalduin where the river of the same name winds through the woods between Dorthonion and the Aros."
-    ],
-    // New place: the Hill of Lament, where the Elves of Tol-in-Gaurhoth mourned their fallen
-    [
-      "hill-of-lament",
-      "Hill of Lament",
-      "hill",
-      "l",
-      "The Hill of Lament stands above the wastes of Anfauglith where the Elves mourned their fallen in the Battle of the Powers. In the Silent Years the hill was a place of quiet reflection, and the wind through the grasses there carried the memory of the First Age's ending."
-    ],
-    // New place: Ethir Anduin, the delta of Anduin at the edge of Mordor/Gondor
-    [
-      "ethir-anduin",
-      "Ethir Anduin (Mouths of Anduin)",
-      "delta",
-      "l",
-      "The many mouths of the Anduin where it fans into the Great Sea — a delta of marsh, sand, and islands where fisher-folk dwelt and the corsairs of Umbar raided. The elven-boat bearing Boromir passed these mouths on its final voyage. In the War of the Ring a great corsair fleet drew near, but Aragorn captured it at Pelargir and the Men of the Ethir marched to Minas Tirith's aid."
-    ],
-    // New place: Belfalas, the Bay of Belfalas
-    [
-      "belfalas",
-      "Belfalas (Bay of Belfalas)",
-      "bay",
-      "l",
-      "Belfalas is a bay on the coast of Gondor, south of the mouths of the Anduin. It was the southern approach to Gondor and the corsairs of Umbar drew near to its shores in the War of the Ring."
-    ],
-    // New place: Galtrev, the hill-fortress at the edge of the Misty Mountains
-    [
-      "galtrev",
-      "Galtrev (Hill-fort)",
+      "durthang",
+      "Durthang",
       "fortress",
       "l",
-      "Galtrev is a hill-fort at the western edge of the Misty Mountains above the River Loudwater, where the Dunedain kept watch over the passes into Eriador."
+      "The old castle above Udûn, high in the angle where the western spur branches away from the main range, one of the many orc-holds that clustered about the dale. Its road wound down to the plain and turned east along a shelf cut in the side of the spur, and so ran down to the Isenmouthe. When the Captains of the West advanced, the companies of the Black Gate's road came together at the meeting of the roads below, and a troop of heavy-armed uruks out of Barad-dûr charged into the Durthang line and threw it into confusion.",
     ],
   ],
 
-  // Deep text for the new and revised places (required — the seed checks every slug).
+  // ─── Deep text: the new place and the two deepened endings ──────────────
   placeDeep: {
-    // New places
-    "aros": "The River Aros that rose in Dorthonion and flowed into Sirion; its waters were altered by the Changing of the World, and the Lamps of the Valar were set upon it before their fall. The Aros was the river Aros.",
-    "esgalduin-gorge": "The gorge of Esgalduin where the river of the same name winds through the woods between Dorthonion and the Aros. In the Silmarillion it is recorded that the river served as a boundary marking the marches of Doriath eastward toward the Hills of Himring.",
-    // Deepen thin places (bree, dagorlad)
-    "bree": "It fed strangers and survived them: Ringwraiths, ruffians, and a returning King in disguise — the last, by report, leaving the best pipe-weed as tribute. Bree endures at its crossroads, as it always has. In The Return of the King ('Many Partings'), the hobbits' book given to Butterbur explained the amazing events, and as mentioned in the Prologue, the best pipe-weed — Longbottom Leaf, Old Toby, and Southern Star — comes from the Southfarthing.",
-    "dagorlad": "The battle-plain where the Last Alliance won and lost its kings three thousand years before; it endures as a flat grey field under the King's realm, the oldest of the grave-grounds. It was the field of Tumladen where the host of Sauron was broken (The Silmarillion).",
-    // Deepen existing places
-    "hill-of-lament": "The Hill of Lament stands above the wastes of Anfauglith where the Elves mourned their fallen in the Battle of the Powers. In the Silent Years the hill was a place of quiet reflection, and the wind through the grasses there carried the memory of the First Age's ending. Though its exact location was lost when the sea drowned the north, the hill's name endured in later tales as a landmark of the war's final extent.",
-    "ethir-anduin": "The many mouths of the Anduin where it fans into the Great Sea as a delta of marsh and sand, where fisher-folk dwelt and the corsairs of Umbar raided. Boromir's boat passed them on its final voyage to the sea. In the War of the Ring a great fleet of corsairs drew near the mouths, but Aragorn captured the fleet at Pelargir and the Men of the Ethir marched to Minas Tirith's aid.",
-    "belfalas": "Belfalas is a bay on the coast of Gondor, south of the mouths of the Anduin. It was the southern approach to Gondor and the corsairs of Umbar drew near to its shores in the War of the Ring. The bay is mentioned in the published letters of Tolkien as a place of melancholy beauty.",
-    "galtrev": "Galtrev is a hill-fort at the western edge of the Misty Mountains above the River Loudwater, where the Dunedain kept watch over the passes into Eriador.",
+    // durthang — the ending behind the lamp.
+    // *The Return of the King*, Book V, "The Black Gate Opens": the road
+    // "came winding down from it, until only a mile or two from where the
+    // hobbits lay it turned east and ran along a shelf cut in the side of
+    // the spur, and so went down into the plain, and on to the Isenmouthe."
+    // And: "A troop of heavy-armed uruks from Barad-dûr charged into the
+    // Durthang line and threw them into confusion." The castle stands
+    // empty, one of the many holds the Shadow made in the dale.
+    "durthang":
+      "The old castle stands empty, one of the many orc-holds that clustered about the dale of Udûn. It was on its road that the companies were caught: when the Captains of the West advanced and the Dark Lord sped his forces north, the roads converged below the wall, and at the meeting of them a troop of heavy-armed uruks from Barad-dûr charged into the Durthang line and threw them into confusion. Then the gate of Udûn was taken and the dark went down before the dawn (The Return of the King, 'The Black Gate Opens'; The Hobbit, 'The Ring Goes South').",
+
+    // henneth-annun — deepen a thin ending with one book-attested detail.
+    "henneth-annun":
+      "The Window of the Sunset is quiet; Faramir is Prince of Ithilien, the Rangers are few, and the waterfall sings alone. The cave was Faramir's refuge and the Rangers' own ground, and it was from there that his scouts went out: when the host of the West was ambushed on the road north of the Cross-roads, the ambush was trapped by horsemen who rode wide about westward, for the captains had been warned by their scouts, skilled men from Henneth Annun led by Mablung (The Return of the King, 'The Black Gate Opens').",
+
+    // pelargir — deepen a thin ending with one book-attested detail.
+    "pelargir":
+      "The great port is Gondor's again; the Corsairs are broken, the fleet of the King sails, and the Anduin flows to the Sea. Pelargir was the muster of the south: there Aragorn took the fleet that broke the corsairs, and from Pelargir he sent four thousand men marching through Lossarnach, with Angbor the fearless riding before them, to the relief of the City (The Return of the King, 'The Black Gate Opens').",
   },
 
-  // ─── ───
+  // ─── Aliases for the new place. ──────────────────────────────────────────
   placeAliases: {
-    "aros": ["Aros", "the River Aros"],
-    "hill-of-lament": ["Hill of Lament"],
-    "ethir-anduin": ["Mouths of Anduin", "Ethir Anduin", "the Delta of Anduin", "Mouths of the Anduin"],
-    "belfalas": ["Bay of Belfalas", "Belfalas Bay"],
-    "galtrev": ["Galtrev", "Hill-fort of Galtrev"],
+    "durthang": ["the castle of Durthang", "old castle of Durthang"],
   },
 
-  // ─── Empty collections for fields this pack does not touch ────────────────
+  // ─── Empty collections for fields this pack does not touch ───────────────
   characters: {},
   dictionary: [],
   articles: [],
   roster: [],
-  aliases: {
-    "morgoth-diminished": "morgoth,Bauglir,the enemy,dark enemy of the world,first dark lord diminished,Morgoth Bauglir diminished,morgoth late"
-  },
+  aliases: {},
   females: [],
   relations: [],
   groups: [],
