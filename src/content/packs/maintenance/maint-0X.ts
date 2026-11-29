@@ -13,7 +13,7 @@ export const pack: Pack = {
     ],
     "aerin": [
         "s",
-        "Húrin's kinswoman in occupied Dor-lómin, taken as wife by the Easterling Brodda. Aerin — not Brodda — secretly succoured Morwen when she was poor and without aid, sharing her portion of food so Morwen might endure.",
+        "Húrin's kinswoman in occupied Dor-lómin, taken as wife by the Easterling Brodda. Aerin — not Brodda — secretly succoured Morwen when she was poor and without aid, passing bread hidden under her cloak as the Silmarillion records.",
         "She it was who told Túrin, in Brodda's hall, that Morwen had gone north to Doriath to seek her son; the truth of it loosed the last threads of Glaurung's spell, and Túrin slew Brodda that night with the Easterlings who feasted with him. The Silmarillion records no more of Aerin's own end."
     ],
     "brandir": ["s",
