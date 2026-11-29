@@ -40,7 +40,7 @@ h1 {
 }
 .tagline { margin: var(--space-2) auto 0; max-width: 62ch; color: var(--quiet); font-style: italic; }
 .guide-cta { margin: 10px 0 0; }
-.guide-cta a { color: var(--gold); text-decoration: none; font-size: .9rem; }
+&transition: color var(--duration-fast) var(--ease);
 .guide-cta a:hover { color: var(--gold-bright); }
 
 /* ── Arena ── */
@@ -112,7 +112,8 @@ h1 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease),
+              opacity var(--duration-fast) var(--ease);
   opacity: 0;
   pointer-events: none;
 }
