@@ -1,4 +1,4 @@
-﻿﻿// â”€â”€â”€ The roster (200 warriors) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+﻿// â”€â”€â”€ The roster (200 warriors) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Each entry:
 // [ name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb,
 //   [maxAgeOverride, vigorOverride] ]
@@ -110,7 +110,7 @@ const ELF_FIRST: Row[] = [
   ["Elemmakil", "", "Elf", "Gondolin", 64, 60, 68, 72, 62, 2000, "Captain of Gondolin's First Gate; Tuor's swift escort."],
   ["Ingwë", "King of the Vanyar,High King of the Elves", "Elf", "Valinor", 62, 84, 60, 62, 84, 4400, "Eldest of the three Elf-kings; the Vanyar's beloved lord on Taniquetil."],
   ["Edrahil", "", "Elf", "Nargothrond", 62, 64, 66, 62, 60, 2000, "Captain of Nargothrond who gave his lordship to Finrod for the quest of the Silmaril."],
-  ["Rog", "Lord of the Hammer of Wrath", "Elf", "Gondolin", 78, 58, 84, 70, 66, 2000, "Lord of the Hammer of Wrath; his house held the pass at Gondolin's fall."],
+  ["Rog", "Lord of the Hammer of Wrath", "Elf", "Gondolin", 78, 58, 84, 70, 62, 2000, "Lord of the Hammer of Wrath; his house held the pass at Gondolin's fall."],
   ["Nerdanel", "the Wise", "Elf", "Valinor", 42, 82, 40, 48, 76, 4400, "Fëanor's wife; the one mind that could temper his fire."],
   ["Elenwë", "", "Elf", "Valinor", 40, 62, 38, 50, 58, 3000, "Turgon's Vanyarin wife; died on the Helcaraxë's ice."],
   ["Arminas", "", "Elf", "Nargothrond", 58, 62, 60, 62, 60, 2000, "Elf of Nargothrond; bore Ulmo's warning to Turgon with Gelmir."],
