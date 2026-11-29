@@ -1,5 +1,5 @@
 // ── Featured matchup when arriving without ?a=&b= — the classic on the bridge.
-import { store } from "./core.js";
+import { state, store } from "./core.js";
 import { pick } from "./picker.js";
 
 export function prefill() {
@@ -16,8 +16,15 @@ export function prefill() {
     // it with a featured warrior instead of leaving the duel dead.
     if (!a && featA) pick("a", featA, { setInput: true, quiet: true });
     if (!b && featB && featB.slug !== a?.slug) pick("b", featB, { setInput: true, quiet: true });
-    return;
+  } else {
+    if (featA) pick("a", featA, { setInput: true, quiet: true });
+    if (featB && featB.slug !== featA?.slug) pick("b", featB, { setInput: true, quiet: true });
   }
-  if (featA) pick("a", featA, { setInput: true, quiet: true });
-  if (featB && featB.slug !== featA?.slug) pick("b", featB, { setInput: true, quiet: true });
+  // Reflect the resolved pair in the URL so a refresh or shared link keeps the same matchup.
+  if (state.a?.slug || state.b?.slug) {
+    const sp = new URLSearchParams();
+    if (state.a?.slug) sp.set("a", state.a.slug);
+    if (state.b?.slug) sp.set("b", state.b.slug);
+    history.replaceState(null, "", `${location.pathname}?${sp}`);
+  }
 }
