@@ -28,6 +28,10 @@ db.exec("PRAGMA secure_delete = OFF;");
 // Wait for a held write lock (concurrent arena runs, watchdog sweeps) instead
 // of failing mid-seed with SQLITE_BUSY.
 db.exec("PRAGMA busy_timeout = 30000;");
+// Grow the page cache 2MB -> 8MB: characters/places/articles/dictionary are
+// the hot read sets for guide and arena requests, so keeping the most recent
+// DB pages in memory cuts repeated VFS reads on the hottest query paths.
+db.exec("PRAGMA cache_size = -8192;")
 // Memory-map the read pages (characters, places, articles, dictionary are the
 // hot read sets) so frequent guide/arena reads resolve from the mapped region
 // instead of per-page VFS reads. Inert for write paths and safe in
