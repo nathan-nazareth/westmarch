@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T16:38:43.866Z",
+  "generated": "2026-11-29T01:34:53.792Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -375,18 +375,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 98,
-        "mental": 92,
-        "weapon": 93,
-        "agility": 78,
+        "strength": 100,
+        "mental": 94,
+        "weapon": 95,
+        "agility": 80,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 92.9,
+      "rawScore": 94.5,
       "ageMultiplier": 1,
-      "power": 92.9
+      "power": 94.5
     },
     "azaghal": {
       "name": "Azaghâl",
@@ -1667,18 +1667,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 82,
-        "mental": 99,
-        "weapon": 88,
-        "agility": 74,
+        "strength": 87,
+        "mental": 100,
+        "weapon": 93,
+        "agility": 79,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 89,
+      "rawScore": 92.2,
       "ageMultiplier": 1,
-      "power": 89
+      "power": 92.2
     },
     "faramir": {
       "name": "Faramir",
@@ -2883,18 +2883,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 86,
+        "strength": 90,
         "mental": 100,
-        "weapon": 80,
-        "agility": 82,
+        "weapon": 84,
+        "agility": 86,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 89.4,
+      "rawScore": 91.8,
       "ageMultiplier": 1,
-      "power": 89.4
+      "power": 91.8
     },
     "isildur": {
       "name": "Isildur",
@@ -3187,18 +3187,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 92,
+        "strength": 98,
         "mental": 100,
-        "weapon": 77,
-        "agility": 81,
+        "weapon": 83,
+        "agility": 87,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 89.8,
+      "rawScore": 93.4,
       "ageMultiplier": 1,
-      "power": 89.8
+      "power": 93.4
     },
     "manwe": {
       "name": "Manwë",
@@ -3206,18 +3206,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 95,
-        "mental": 99,
-        "weapon": 88,
-        "agility": 90,
+        "strength": 97,
+        "mental": 100,
+        "weapon": 90,
+        "agility": 92,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 94.3,
+      "rawScore": 95.7,
       "ageMultiplier": 1,
-      "power": 94.3
+      "power": 95.7
     },
     "marach": {
       "name": "Marach",
@@ -3377,18 +3377,18 @@
       "species": "Vala",
       "faction": "Angband",
       "stats": {
-        "strength": 90,
-        "mental": 90,
-        "weapon": 86,
-        "agility": 73,
+        "strength": 94,
+        "mental": 94,
+        "weapon": 90,
+        "agility": 77,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 88.3,
+      "rawScore": 91.5,
       "ageMultiplier": 1,
-      "power": 88.3
+      "power": 91.5
     },
     "morwen": {
       "name": "Morwen",
@@ -3491,18 +3491,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 90,
-        "mental": 87,
-        "weapon": 82,
-        "agility": 99,
-        "experience": 96
+        "strength": 95,
+        "mental": 92,
+        "weapon": 87,
+        "agility": 100,
+        "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 90.2,
+      "rawScore": 94.3,
       "ageMultiplier": 1,
-      "power": 90.2
+      "power": 94.3
     },
     "nienna": {
       "name": "Nienna",
@@ -3510,18 +3510,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 92,
+        "strength": 97,
         "mental": 100,
-        "weapon": 84,
-        "agility": 80,
+        "weapon": 89,
+        "agility": 85,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 91.3,
+      "rawScore": 94.3,
       "ageMultiplier": 1,
-      "power": 91.3
+      "power": 94.3
     },
     "nienor": {
       "name": "Nienor",
@@ -3719,18 +3719,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 95,
-        "mental": 84,
-        "weapon": 91,
-        "agility": 90,
+        "strength": 97,
+        "mental": 86,
+        "weapon": 93,
+        "agility": 92,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 92.2,
+      "rawScore": 93.8,
       "ageMultiplier": 1,
-      "power": 92.2
+      "power": 93.8
     },
     "oropher": {
       "name": "Oropher",
@@ -4518,7 +4518,7 @@
       "faction": "Valinor",
       "stats": {
         "strength": 100,
-        "mental": 78,
+        "mental": 82,
         "weapon": 100,
         "agility": 100,
         "experience": 100
@@ -4526,9 +4526,9 @@
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 95.8,
+      "rawScore": 96.6,
       "ageMultiplier": 1,
-      "power": 95.8
+      "power": 96.6
     },
     "tuor": {
       "name": "Tuor",
@@ -4669,18 +4669,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 95,
-        "mental": 97,
-        "weapon": 90,
-        "agility": 85,
+        "strength": 97,
+        "mental": 99,
+        "weapon": 92,
+        "agility": 87,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 93.6,
+      "rawScore": 95.2,
       "ageMultiplier": 1,
-      "power": 93.6
+      "power": 95.2
     },
     "ungoliant-hungry": {
       "name": "Ungoliant (Hungry)",
@@ -4688,18 +4688,18 @@
       "species": "Spirit",
       "faction": "Angband",
       "stats": {
-        "strength": 96,
-        "mental": 88,
-        "weapon": 92,
-        "agility": 83,
-        "experience": 99
+        "strength": 100,
+        "mental": 92,
+        "weapon": 96,
+        "agility": 87,
+        "experience": 100
       },
       "age": 35000,
       "maxAge": 40000,
       "vigor": "I",
-      "rawScore": 92,
+      "rawScore": 95.4,
       "ageMultiplier": 0.97,
-      "power": 89.4
+      "power": 92.7
     },
     "ungoliant-unlight": {
       "name": "Ungoliant (Unlight)",
@@ -4726,18 +4726,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 85,
-        "mental": 99,
-        "weapon": 82,
-        "agility": 77,
+        "strength": 90,
+        "mental": 100,
+        "weapon": 87,
+        "agility": 82,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 88.7,
+      "rawScore": 91.9,
       "ageMultiplier": 1,
-      "power": 88.7
+      "power": 91.9
     },
     "vana": {
       "name": "Vána",
@@ -4745,18 +4745,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 90,
-        "mental": 97,
-        "weapon": 82,
-        "agility": 89,
-        "experience": 98
+        "strength": 94,
+        "mental": 100,
+        "weapon": 86,
+        "agility": 93,
+        "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 90.9,
+      "rawScore": 94.3,
       "ageMultiplier": 1,
-      "power": 90.9
+      "power": 94.3
     },
     "varda": {
       "name": "Varda",
@@ -4764,18 +4764,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 96,
+        "strength": 98,
         "mental": 100,
-        "weapon": 84,
-        "agility": 98,
+        "weapon": 86,
+        "agility": 100,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 95,
+      "rawScore": 96.2,
       "ageMultiplier": 1,
-      "power": 95
+      "power": 96.2
     },
     "voronwe": {
       "name": "Voronwë",
@@ -4897,18 +4897,18 @@
       "species": "Vala",
       "faction": "Valinor",
       "stats": {
-        "strength": 93,
+        "strength": 97,
         "mental": 100,
-        "weapon": 83,
-        "agility": 83,
+        "weapon": 87,
+        "agility": 87,
         "experience": 100
       },
       "age": 60000,
       "maxAge": 60000,
       "vigor": "I",
-      "rawScore": 91.7,
+      "rawScore": 94.2,
       "ageMultiplier": 1,
-      "power": 91.7
+      "power": 94.2
     }
   }
 }

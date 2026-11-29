@@ -69,7 +69,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 1. Update the stats in `src/content/roster.ts`.
 2. Run `bun run seed` to update the database.
-3. Run `bun run check` — it lists which expected duels the new numbers get wrong, with both powers. Iterate 1–2 until it reports full agreement.
+3. Run `bun run check` — it lists which expected duels the new numbers get wrong, with both powers, and it enforces the Valar standing rule (every Vala outranks every creature except Ungoliant, per `valar_rankings.md`). Iterate 1–2 until it reports full agreement and the standing rule holds.
 4. Run `bun run drift` to refresh `data/roster-power-snapshot.json`.
 
 `data/expected-duels.json` holds the canon the numbers must reproduce: one
