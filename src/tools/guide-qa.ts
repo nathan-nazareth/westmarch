@@ -147,6 +147,20 @@ for (const c of db.query("SELECT slug, name, blurb, guide_desc FROM characters W
   }
 }
 
+// The spoiler split: a page's safe summary must not give away how the story
+// ends — that is what the gated deep section is for. A summary that says the
+// subject died, was slain or drowned tells the ending before the gate. Some
+// phrases only carry the word (the Paths of the Dead), so they are allowed.
+const SPOILER_WORDS = /\b(died|slain|killed|murdered|beheaded|burned|burnt|drowned|perished|hanged|tortured|devoured)\b/i;
+const SPOILER_ALLOW = /(paths of the dead|king of the dead|hall of the dead|dead marshes|dead men of dunharrow|company of the dead|land of the dead|door of the dead|sword that was dead|deathless|undead|live dead)/i;
+for (const c of db.query("SELECT slug, name, guide_desc FROM characters").all() as any[]) {
+  const desc = c.guide_desc || "";
+  const hit = desc.match(SPOILER_WORDS);
+  if (hit && !SPOILER_ALLOW.test(desc)) {
+    warns.push(`spoiler: review ${c.name} — the safe summary says "${hit[0]}"; endings belong in the gated deep text`);
+  }
+}
+
 // The glossary must index every page the book has — no dead links, no gaps.
 const glossChars = db.query("SELECT slug, name, aliases, species, faction, guide_desc, blurb, books FROM characters").all() as any[];
 const glossPlaces = db.query("SELECT slug, name, type, region, description, deep, books FROM places").all() as any[];

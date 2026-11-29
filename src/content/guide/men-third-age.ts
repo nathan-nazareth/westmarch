@@ -137,7 +137,7 @@ export const MEN_THIRD_AGE: Record<string, [string, string, string]> = {
     "Third King of Rohan, called the Old; Brego's son, who drove the Dunlendings over the Isen and lived past his hundredth year.",
     "Aldor took the throne young in years and old in wisdom, pushed the Dunlendings beyond the Isen for good, and peopled the vacant vales of Rohan; he reigned seventy-five years, longer than any king of the mark after Eorl, and his people's proverb of long life was his name. (*The Lord of the Rings*, Appendix A)"],
   "brego": ["l",
-    "Second King of Rohan, Eorl's son, builder of Meduseld; he found the Paths of the Dead and turned back, and his son Baldor did not.",
+    "Second King of Rohan, Eorl's son, builder of Meduseld; he found the Dark Door in the Haunted Pass of Dwimor and turned back from it.",
     "Brego completed the golden hall at Edoras and settled the horse-lords' kingdom; he also found the Dark Door in the Haunted Pass of Dwimor and drew back from it — his eldest son Baldor walked in and was never seen alive again. (*The Lord of the Rings*, Appendix A)"],
   "bain": ["l",
     "Son of Bard the Bowman, who held Dale as its king after the dragon fell.",

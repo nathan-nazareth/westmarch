@@ -180,7 +180,7 @@ export const ELVES: Record<string, [string, string, string]> = {
     "Fëanor's wife, called the Wise; the one mind that could temper his fire, and the mother of his seven sons.",
     "Nerdanel daughter of Mahtan learned craft from her husband's father and married the greatest of all the Ñoldor; she restrained him where none else could, and when he swore the terrible oath she refused to follow, staying in Aman while her sons burned. Of all the house of Fëanor hers was the grief that never made another wound. (*The Silmarillion*, 'Of Fëanor and the unchaining of Melkor'; *Morgoth's Ring*)"],
   "elenwe": ["h",
-    "Turgon's wife, a Vanyarin lady who followed him across the Helcaraxë and died on its ice.",
+    "Turgon's wife, a Vanyarin lady who followed him across the Helcaraxë, where the north claimed her.",
     "Elenwë, of the Vanyar, went with Turgon when the Ñoldor crossed the grinding ice rather than be left behind; she perished in the straits while their daughter Idril lived to bear Eärendil. Her grave is the ice of the north. (*The Book of Lost Tales*, *The History of Middle-earth*)"],
   "arminas": ["s",
     "An Elf of Nargothrond who, with Gelmir, carried Ulmo's warning to Turgon and walked the hidden ways of Gondolin.",
