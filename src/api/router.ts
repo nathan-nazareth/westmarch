@@ -135,7 +135,8 @@ ${placeholders}`,
     beginFightWrite.run();
     try {
       flushFightsInTx();
-commitFightWrite.run();
+      cachedDbFights = null;
+      commitFightWrite.run();
       pendingSeq = 0;
     } catch (error) {
       rollbackFightWrite.run();
@@ -160,6 +161,11 @@ commitFightWrite.run();
   // index joins on every poll; it is built only on the first poll that
   // reaches the database.
   let characterNames: Map<number, string> | null = null;
+  // The polled /api/fights endpoint fills its page from the database only when
+  // the memory overlay of the newest bouts is too small to cover it. Cache the
+  // DB-fetched rows so repeated polls within the window read SQLite once; the
+  // cache is invalidated whenever a batch is flushed or trimmed.
+  let cachedDbFights: { winner: string; loser: string; fought_at: string }[] | null = null;
 
   const json = (data: unknown, status = 200, headers?: Record<string, string>): ApiResult =>
     ({ type: "json", status, data, headers });
@@ -554,7 +560,8 @@ commitFightWrite.run();
           try {
             flushFightsInTx();
             trimFights(db);
-      commitFightWrite.run();
+            cachedDbFights = null;
+            commitFightWrite.run();
       pendingSeq = 0;
           } catch (error) {
             rollbackFightWrite.run();
@@ -581,23 +588,26 @@ commitFightWrite.run();
         const entry = pendingFights[(pendingSeq - 1 - i + PENDING_HISTORY_LIMIT) % PENDING_HISTORY_LIMIT];
         if (entry) recentPending.push({ winner: entry.winner, loser: entry.loser, fought_at: entry.foughtAt });
       }
-      const rows = needFromDb
-        ? [...recentPending, ...q(`SELECT winner_id, loser_id, fought_at
-                                  FROM fights
-                                  ORDER BY id DESC LIMIT ?`).all(needFromDb)
-            .map((r: any) => {
-              const names = characterNames ?? (() => {
-                const m = new Map<number, string>();
-                for (const c of q("SELECT id, name FROM characters").all()) m.set(c.id, c.name);
-                return (characterNames = m);
-              })();
-              return {
-                winner: names.get(r.winner_id) ?? "?",
-                loser: names.get(r.loser_id) ?? "?",
-                fought_at: r.fought_at,
-              };
-            })]
-        : recentPending;
+      // Repeated polls while the pending overlay is too small hit SQLite once
+      // and read the cached rows on every subsequent poll; the cache clears
+      // when a flush or trim writes to the table.
+      if (!cachedDbFights) {
+        const names = characterNames ?? (() => {
+          const m = new Map<number, string>();
+          for (const c of q("SELECT id, name FROM characters").all()) m.set(c.id, c.name);
+          return (characterNames = m);
+        })();
+        cachedDbFights = q(`SELECT winner_id, loser_id, fought_at
+                            FROM fights
+                            ORDER BY id DESC LIMIT 8`).all()
+          .map((r: any) => ({
+            winner: names.get(r.winner_id) ?? "?",
+            loser: names.get(r.loser_id) ?? "?",
+            fought_at: r.fought_at,
+          }));
+      }
+      const dbRows = needFromDb ? cachedDbFights.slice(0, needFromDb) : [];
+      const rows = needFromDb ? [...recentPending, ...dbRows] : recentPending;
       return json(rows);
     }
 
