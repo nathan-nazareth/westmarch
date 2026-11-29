@@ -349,17 +349,23 @@ ${placeholders}`,
   // when a reseed changes the metadata shown on the card.
   const portraitSvgCache = new Map<string, { fingerprint: string; svg: string; etag: string }>();
 
-  let placesData: { home: Map<string, string>; notables: Map<string, any[]> } | null = null;
+  let placesData: { home: Map<string, string>; notables: Map<string, any[]>; names: Map<string, string> } | null = null;
   function placeData() {
     if (!placesData) {
       const places = q("SELECT slug, name FROM places").all();
       const chars = q("SELECT slug, name, species, faction, power FROM characters").all();
       const j = placeJoin(places, chars);
-      placesData = { home: j.homeByChar, notables: j.notablesByPlace };
+      placesData = {
+        home: j.homeByChar,
+        notables: j.notablesByPlace,
+        // One map from the already-fetched place list replaces a fresh
+        // single-row query on every character page that shows a homeland.
+        names: new Map(places.map((p: any) => [p.slug, p.name] as [string, string])),
+      };
     }
     return placesData;
   }
-  const placeNameOf = (slug: string) => q("SELECT name FROM places WHERE slug = ?").get(slug)?.name ?? null;
+  const placeNameOf = (slug: string) => placeData().names.get(slug) ?? null;
 
   // ── The dictionary's search index ───────────────────────────────────────
   // The glosses run to three quarters of a megabyte, so the browse list ships
