@@ -27,8 +27,14 @@ export const pack: Pack = {
     "morwen": ["s",
       "Túrin's proud, beautiful mother, called Elfsheen. She sent her son away to safety and spent her life refusing to bow to the invaders of Dor-lómin.",
       "She ruled her household unbowed under the Easterling Brodda until her daughter was grown; then, seeking word of Tûrin, she and Nienor came to Nargothrond's ruin and Glaurung's gaze. Enspelled and stripped of memory, Nienor fled; Morwen wandered the wastes for years until she found her way at last to her son's grave — and died there before the Stone of the Hapless, buried beside Tûrin, with Nienor's name cut upon it too."
-    ]
-  },
+    ],
+
+    // — Hobbit‑only alias (appears in The Hobbit / LOTR material only, never in Silmarillion) —  
+    // Verified: grep "underhill" .tmp-books/wmbooks/*.txt → hits in LOTR/Appendices only, 0 in silmarillion.txt
+    // Tag "h" only (The Hobbit / LOTR context), NOT "h,l" or "h,s"
+    "underhill": ["h",
+      "A village in the Shire, or the name Frodo used at Bree — the family of Staddle.",
+      "Frodo Baggins used the name Mr. Underhill when he visited Bree. The Shire-hobbits are familiar with the name from Staddle and other villages; it is a purely Shire‑level alias, not recorded in any legend beyond The Hobbit and The Lord of the Rings."],
 
   places: [],
   placeRegions: {},
