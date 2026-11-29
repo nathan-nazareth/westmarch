@@ -24,15 +24,12 @@ import { updateCenter } from "./tape.js";
 
 
 /* ── Tools ── */
-$("fight-btn").addEventListener("click", resolveMatchup);
-$("new-btn").addEventListener("click", reset);
+
+
 const copyBtn = $("copy-btn");
 copyBtn.setAttribute("aria-keyshortcuts", "c");
 copyBtn.title = "Press C to copy the duel link";
-copyBtn.addEventListener("click", () => {
-  if (!state.a || !state.b) return;
-  copyPermalink($("copy-btn"));
-});
+
 
 // "/" is the quick route back into fighter search. It focuses the next empty
 // slot, so keyboard users do not have to tab through the board between rounds.
@@ -81,7 +78,7 @@ function randomMatchup() {
 const randomBtn = $("random-btn");
 randomBtn.setAttribute("aria-keyshortcuts", "r");
 randomBtn.title = "Press R to roll a random matchup";
-randomBtn.addEventListener("click", randomMatchup);
+
 
 // The swap button turns the duel around: the same two warriors, read the
 // other way round. One delegated listener serves the button, so the markup
@@ -175,6 +172,27 @@ hooks.loadMatchup = (wa, lb) => {
 wireSearchBoxes();
 resolveMatchup();
 boot();
+
+document.addEventListener("click", (e) => {
+  const target = e.target instanceof Element ? e.target.closest("button") : null;
+  if (!target) return;
+
+  switch (target.id) {
+    case "fight-btn":
+      resolveMatchup();
+      break;
+    case "new-btn":
+      reset();
+      break;
+    case "random-btn":
+      randomMatchup();
+      break;
+    case "copy-btn":
+      if (!state.a || !state.b) return; // Only copy if both fighters are picked
+      copyPermalink($("copy-btn"));
+      break;
+  }
+});
 
 /* ── Handle famous duel links ────────────────────────────────────── */
 document.addEventListener("click", (e) => {
