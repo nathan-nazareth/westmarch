@@ -43,6 +43,10 @@ function scoreTokens(tokens, qn, query = qn) {
     if (scores.every((score) => score > 0)) {
       const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
       best = Math.max(best, Math.round(average));
+    } else {
+      // Fall back to the strongest word so a partial multi-word query
+      // (e.g. "sauron m") still shows candidates instead of nothing.
+      best = Math.max(best, ...scores);
     }
   }
   return best;
