@@ -52,7 +52,7 @@ export async function loadHistory() {
   const ul = $("history-list");
   wireHistoryList(ul);
   if (!list.length) {
-    ul.innerHTML = '<li class="quiet">No matchups yet. <a href="/arena">Choose two warriors</a> to begin the chronicle.</li>';
+    ul.innerHTML = '<li class="quiet">No matchups yet. Choose two warriors to begin the chronicle.</li>';
     return;
   }
   ul.innerHTML = "";
