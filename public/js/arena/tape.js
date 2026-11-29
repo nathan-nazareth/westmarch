@@ -37,8 +37,8 @@ function renderTape() {
     // The Eldest is not measurable: his side of every line reads "?" and the
     // bar refuses to settle, because the arena has nothing to weigh.
     const unknownA = isEldest(state.a), unknownB = isEldest(state.b);
-    const vaTxt = unknownA ? "unknown" : fmt(va);
-    const vbTxt = unknownB ? "unknown" : fmt(vb);
+    const vaTxt = unknownA ? "cannot be measured" : fmt(va);
+    const vbTxt = unknownB ? "cannot be measured" : fmt(vb);
     div.setAttribute("role", "group");
     div.setAttribute("aria-label", `${row.label}: ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}`);
     div.innerHTML =
