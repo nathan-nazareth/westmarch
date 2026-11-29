@@ -1,19 +1,12 @@
 import { spawn } from "node:child_process";
-import { accessSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { WebSocket } from "ws";
+import { requireChrome } from "./chrome.mjs";
 
 const BASE = process.argv[2] || "http://localhost:3000";
-const CHROME = [
-  process.env.CHROME_PATH,
-  "/usr/bin/google-chrome",
-  "/usr/bin/chromium",
-  "/snap/bin/chromium",
-].filter(Boolean).find((p) => {
-  try { accessSync(p); return true; } catch { return false; }
-});
-if (!CHROME) { console.error("Chrome not found"); process.exit(1); }
+const CHROME = requireChrome();
 
 const axeSource = readFileSync("./node_modules/axe-core/axe.min.js", "utf8");
 
