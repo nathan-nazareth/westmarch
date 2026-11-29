@@ -185,6 +185,15 @@ const dictOpen = await waitFor(`document.querySelector(".dict-gloss")?.textConte
 check(dictOpen === "open", "a dictionary word opens its whole definition", `got ${dictOpen}`);
 cleanPage("guide dictionary");
 
+// The pages carry the authors' [[wiki links]] — they must reach the reader
+// as links to the page named, never as raw brackets.
+await go("/guide/character/manwe");
+const wikiLinks = await waitFor(`document.querySelectorAll('.main a[href*="/guide/"]').length`);
+check(Number(wikiLinks) > 2, "a guide page renders its links", `got ${wikiLinks}`);
+const rawBrackets = await ev(`document.querySelector("main")?.textContent.includes("[[") ? "raw" : "clean"`);
+check(rawBrackets === "clean", "no raw wiki brackets reach the page", `got ${rawBrackets}`);
+cleanPage("guide wiki links");
+
 // ── 2. Spoiler gate ────────────────────────────────────────────────────────
 await go("/guide/character/turin");
 check((await ev("document.querySelectorAll('.deep-body.open').length")) === 0, "endings hidden by default");

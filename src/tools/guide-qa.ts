@@ -160,6 +160,13 @@ for (const c of db.query("SELECT slug, name, guide_desc FROM characters").all() 
     warns.push(`spoiler: review ${c.name} — the safe summary says "${hit[0]}"; endings belong in the gated deep text`);
   }
 }
+for (const p of db.query("SELECT slug, name, description FROM places").all() as any[]) {
+  const desc = p.description || "";
+  const hit = desc.match(SPOILER_WORDS);
+  if (hit && !SPOILER_ALLOW.test(desc)) {
+    warns.push(`spoiler: review the place ${p.name} — the safe summary says "${hit[0]}"; what became of it belongs in the gated deep text`);
+  }
+}
 
 // The glossary must index every page the book has — no dead links, no gaps.
 const glossChars = db.query("SELECT slug, name, aliases, species, faction, guide_desc, blurb, books FROM characters").all() as any[];
