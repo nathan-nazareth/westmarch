@@ -340,7 +340,14 @@ ${placeholders}`,
     const cached = portraitCharacterCache.bySlug.get(slug);
     if (cached !== undefined) return cached;
     const character = q("SELECT slug, name, species, faction, aliases_norm FROM characters WHERE slug = ?").get(slug);
-    if (character) portraitCharacterCache.bySlug.set(slug, character);
+    // Cache misses as well, bounded: repeated probes of an unknown slug must
+    // not re-query SQLite every time, but an open scanner may name unbounded
+    // slugs, so only pin negatives while the map stays small. The map is
+    // rebuilt on every data-version move, so a negative entry outlives at
+    // most one seed.
+    if (character || portraitCharacterCache.bySlug.size < 1024) {
+      portraitCharacterCache.bySlug.set(slug, character ?? null);
+    }
     return character ?? null;
   }
 
