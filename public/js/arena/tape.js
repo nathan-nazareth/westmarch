@@ -51,9 +51,13 @@ function renderTape() {
     const wl = div.querySelector(".tbar.left .tfill");
     const wr = div.querySelector(".tbar.right .tfill");
     if (unknownA || unknownB) continue; // an unknowable bar is left to the CSS
+    // Both bars are drawn on a shared scale: when either value exceeds 100
+    // (the power line, often), cap at the larger value so the bars still
+    // show the relative gap instead of both reading as a full bar.
     requestAnimationFrame(() => setTimeout(() => {
-      wl.setAttribute("width", String(Math.min(100, va)));
-      wr.setAttribute("width", String(Math.min(100, vb)));
+      const scale = Math.max(100, va, vb);
+      wl.setAttribute("width", ((va / scale) * 100).toFixed(1));
+      wr.setAttribute("width", ((vb / scale) * 100).toFixed(1));
     }, 8));
   }
 }
