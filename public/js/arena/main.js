@@ -25,6 +25,14 @@ import { updateCenter } from "./tape.js";
 
 /* ── Tools ── */
 
+// Focus the first search box (input-a) on page load for faster access
+document.addEventListener("DOMContentLoaded", () => {
+  const inputA = document.getElementById("input-a");
+  if (inputA) {
+    inputA.focus();
+  }
+});
+
 
 const copyBtn = $("copy-btn");
 copyBtn.setAttribute("aria-keyshortcuts", "c");
