@@ -80,7 +80,7 @@ function route() {
     return renderDictionary(new URLSearchParams(location.search).get("q") || "");
   if (p === "/guide/request" || p === "/guide/request/")
     return renderRequest(new URLSearchParams(location.search).get("q") || "");
-  const m = p.match(/^\/guide\/(character|place|article)\/([a-z0-9-]+)\/?$/);
+  const m = p.match(/^\/guide\/(character|place|article)\/[a-z0-9-]+\/?$/);
   if (!m) return renderHome(navigate);
   if (m[1] === "character") {
     const moved = LEGACY_CHARACTER_SLUGS[m[2]];
@@ -139,6 +139,8 @@ document.getElementById("search-form")?.addEventListener("submit", (e) => e.prev
 
 // ── Header search ─────────────────────────────────────────────────────────
 const input = $("search-input"), drop = $("search-drop");
+// Hint for keyboard users: reveal the shortcut once the page has loaded.
+setTimeout(() => { if (input) input.placeholder += "  ⌘K"; }, 500);
 input.setAttribute("role", "combobox");
 input.setAttribute("aria-haspopup", "listbox");
 input.setAttribute("aria-autocomplete", "list");
@@ -273,7 +275,9 @@ input.addEventListener("blur", () => setTimeout(() => closeDrop(), 80));
 
 // "/" focuses the search from anywhere.
 document.addEventListener("keydown", (e) => {
-  const slash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;   const searchKey = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";   if ((!slash && !searchKey) || e.defaultPrevented) return;
+  const slash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+  const searchKey = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
+  if ((!slash && !searchKey) || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable) && !searchKey) return;
   e.preventDefault();

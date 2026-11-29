@@ -95,6 +95,9 @@ body {
   outline: var(--focus-width) solid var(--rubric);
   outline-offset: 2px;
 }
+/* Subtle keyboard shortcut hint fades in after page load */
+.guide-search input::placeholder { color: var(--ink-faint); transition: opacity var(--duration) var(--ease); }
+.guide-search:hover input::placeholder, .guide-search input:focus::placeholder { opacity: 0.5; }
 #search-drop {
   position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40;
   background: #fbf5e4; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
