@@ -288,6 +288,13 @@ ${placeholders}`,
     results: Map<string, ReturnType<typeof resolveFight>>;
   } | null = null;
 
+  // Exact name-pair results of the most recent duels: the arena re-POSTs
+  // the same cards, so a repeat answer costs two Map probes and no string
+  // building. Bounded so a long session cannot pin the cache table; the
+  // map is cleared when the fighter cache is rebuilt after a reseed.
+  const HOT_FIGHT_RESULTS_LIMIT = 64;
+  const hotFightResults = new Map<string, ReturnType<typeof resolveFight>>();
+
   // Coalesce the data-version check that invalidates the fighter map: at most
   // one PRAGMA per second, not one per duel request.
   const DATA_VERSION_CHECK_MS = 1000;
@@ -305,6 +312,8 @@ ${placeholders}`,
           if (v !== fightCharacterCache?.version) {
             loadFighters();
             fightCharacterCache = { version: v, results: new Map() };
+            // Stale results must not survive a roster reseed.
+            hotFightResults.clear();
           }
         } catch {}
       }
@@ -591,22 +600,44 @@ ${placeholders}`,
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
 
       const aFirst = a.slug < b.slug;
-      const pairKey = aFirst ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
+      // The arena re-POSTs the same fighter names, so the most recent pairs
+      // answer straight from a small exact-name map — one equality probe per
+      // name, no canonical-key string built on the hit path. A request naming
+      // the pair in reverse order answers from the mirror entry, since the
+      // verdict is the same bout.
+      const namePairKey = body.a + "\0" + body.b;
+      let result = hotFightResults.get(namePairKey);
       const cache = fightCharacterCache;
-      let result = cache?.results.get(pairKey);
       if (result) {
-        // Refresh insertion order on a hit so the bounded cache evicts the
-        // least-recently-used pair instead of a popular older duel.
-        cache?.results.delete(pairKey);
-        cache?.results.set(pairKey, result);
+        // Refresh insertion order on a hit so the bounded hot map evicts the
+        // least-recently-used name pair instead of a popular older duel.
+        hotFightResults.delete(namePairKey);
+        hotFightResults.set(namePairKey, result);
       } else {
-        result = resolveFight(a, b);
-        if (cache) {
-          cache.results.set(pairKey, result);
-          if (cache.results.size > FIGHT_CACHE_LIMIT) {
-            const oldest = cache.results.keys().next();
-            if (!oldest.done) cache.results.delete(oldest.value);
+        const reverseKey = body.b + "\0" + body.a;
+        result = hotFightResults.get(reverseKey);
+        if (result) {
+          // Move the entry to the mirror key this request used, so the next
+          // repeat of the same names lands on the first probe.
+          hotFightResults.delete(reverseKey);
+          hotFightResults.set(namePairKey, result);
+        } else {
+          const key = aFirst ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
+          result = cache?.results.get(key);
+          if (result) {
+            cache?.results.delete(key);
+            cache?.results.set(key, result);
+          } else {
+            result = resolveFight(a, b);
+            if (cache) {
+              cache.results.set(key, result);
+              if (cache.results.size > FIGHT_CACHE_LIMIT) {
+                const oldest = cache.results.keys().next();
+                if (!oldest.done) cache.results.delete(oldest.value);
+              }
+            }
           }
+          if (hotFightResults.size < HOT_FIGHT_RESULTS_LIMIT) hotFightResults.set(namePairKey, result);
         }
       }
       if (platform.writable) {
