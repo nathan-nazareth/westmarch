@@ -650,6 +650,10 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .card.victorious .portrait { transform: none; transition: none; }
   .portrait, .badge { transition: none; }
   .tape-row .tv, .tape-row .tfill { transition: none; }
+  .verdict { animation: none; }
+  .verdict-bar .vfill { transition: none; }
+  .copy-toast { transition: none; }
+  .fight-btn.is-resolving { animation: none; }
 }
 
 /* ---- Touch targets ----
