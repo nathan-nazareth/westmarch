@@ -47,6 +47,24 @@ if ! git rev-parse --git-dir >/dev/null 2>&1; then
   exit 1
 fi
 
+# Never land a broken tree. These are the checks the maintainers ask for
+# before any change (see AGENTS.md): the seed, the unit tests, the guide QA
+# and the type check. A failure stops the commit with the tree untouched -
+# the work stays put, nothing is thrown away, and the message says which
+# check broke.
+#
+# CRON_COMMIT_SKIP_CHECKS=1 skips the gate for a routine that has already
+# run them by hand.
+if [ "${CRON_COMMIT_SKIP_CHECKS:-0}" != "1" ]; then
+  for check in seed test guide:qa typecheck; do
+    echo "--- bun run $check"
+    if ! bun run "$check"; then
+      echo "ERROR: 'bun run $check' failed - nothing committed, the work stays in the tree" >&2
+      exit 1
+    fi
+  done
+fi
+
 # Stage ONLY tracked-file modifications plus the content paths a routine is
 # allowed to create. `git add -A` used to sweep every untracked scratch file
 # in the shared worktree into the routine's commit, which is how tmp-*.ts
