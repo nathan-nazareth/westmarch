@@ -8,6 +8,9 @@ const localMatches = () => {
 };
 
 let historyClickWired = false;
+// A long-open page keeps reading its history: remember whether the one-minute
+// clock that re-stamps the "… ago" labels is already running.
+let historyClockStarted = false;
 
 /* "3 days ago" beats "MM-DD HH:MM"; fall back to the date for far-past fights */
 function relTime(foughtAt) {
@@ -66,14 +69,27 @@ export async function loadHistory() {
   for (const f of list) {
     const wa = store.nameToSlug.get(normName(f.winner));
     const lb = store.nameToSlug.get(normName(f.loser));
+    // Stamp the row with its fought_at so a light one-minute clock can refresh
+    // the "… ago" labels without rebuilding the list.
+    const when = `<span class="when" data-when="${esc(f.fought_at)}">${esc(relTime(f.fought_at))}</span>`;
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
-      html += `<li><button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(relTime(f.fought_at))}</span></button></li>`;
+      html += `<li><button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</button></li>`;
     } else {
-      html += `<li><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(relTime(f.fought_at))}</span></li>`;
+      html += `<li><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</li>`;
     }
   }
   ul.innerHTML = html; // one write instead of per-row appendChild + innerHTML reflows
   document.querySelector("[data-history-clear]")?.removeAttribute("hidden");
+  // Keep the "… ago" labels honest on a long-open page: re-stamp every minute,
+  // no re-render, and never more than one clock.
+  if (!historyClockStarted) {
+    historyClockStarted = true;
+    setInterval(() => {
+      document.querySelectorAll("#history-list .when[data-when]").forEach((el) => {
+        el.textContent = relTime(el.dataset.when);
+      });
+    }, 60000);
+  }
 }
 
 export function setFooter() {
