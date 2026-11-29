@@ -82,7 +82,7 @@ h1 {
   background: var(--panel-raised);
   box-shadow: 0 0 0 3px var(--gold-wash);
 }
-.searchbox input::placeholder { color: #5d5344; }
+.searchbox input::placeholder { color: #7a6c58; }
 
 /* The clear-search affordance: a small × tucked inside the right end of the
    filter. It is a real button (not a CSS pseudo) so it is reachable from
