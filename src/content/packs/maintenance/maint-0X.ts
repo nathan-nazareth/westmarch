@@ -16,8 +16,8 @@ export const pack: Pack = {
         "Húrin's kinswoman in occupied Dor-lómin, taken as wife by the Easterling Brodda. Aerin — not Brodda — secretly succoured Morwen when she was poor and without aid, sharing her portion of food so Morwen might endure.",
         "She it was who told Túrin, in Brodda's hall, that Morwen had gone north to Doriath to seek her son; the truth of it loosed the last threads of Glaurung's spell, and Túrin slew Brodda that night with the Easterlings who feasted with him. The Silmarillion records no more of Aerin's own end."
     ],
-    "brandir": ["l,s",
-      "Brandir the Lame, chief of the Haleth in Brethil, was a healer and a kindly man. He sheltered Nienor while Glaurung's enchantment had stripped away her memories.",
+    "brandir": ["s",
+      "Brandir the Lame, chief of the Haleth in Brethil, was a healer and a kindly man. He sheltered Nienor while Glaurung's enchantment had stripped away her memories, and by spring he healed her of her sickness so she could speak again.",
       "In *The Silmarillion*, \"Of Túrin Turámbar,\" Brandir takes in the wanderer whose memories Glaurung's enchantment has taken. Though he loves her and asks her to stay, she says that a doom awaits her and must be sought. When Glaurung's death restores her memory, Nienor remembers that she is the sister and wife of Turin. Brandir finds her on the cliff of Cabed-en-Aras; she tells him who she is and then throws herself from the cliff. Brandir carries the news to Turin, who kills him in his grief. The book identifies Brandir as the last chief of the Haleth, lame from childhood."]
     ,
     "finduilas": ["l,s",
