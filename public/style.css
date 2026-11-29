@@ -311,7 +311,7 @@ h1 {
 
 .arena-error {
   margin: 0; text-align: center; font-size: .85rem; color: #d9a08d;
-  background: #2a1512; border: 1px solid #5a2a22; border-radius: var(--radius-md);
+  background: #2a1512; border: 1px solid #5a2a22; border-radius: var(--radius-lg);
   padding: 9px 12px;
 }
 
@@ -320,8 +320,9 @@ h1 {
 @keyframes verdictIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .verdict h2 { margin: 0 0 10px; font-size: 1.18rem; color: var(--gold-bright); line-height: 1.35; }
 
+/* The 10px-tall bar reads as a capsule: pill ends, not the panel corner. */
 .verdict-bar {
-  display: flex; height: 10px; border-radius: var(--radius-md); overflow: hidden;
+  display: flex; height: 10px; border-radius: var(--radius-pill); overflow: hidden;
   background: var(--bar-track); border: 1px solid var(--panel-edge);
 }
 .verdict-bar .vfill { display: block; height: 100%; width: 50%; transition: width var(--duration-slow) var(--ease-emphasized); }
