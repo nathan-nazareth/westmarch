@@ -146,8 +146,23 @@ function render() {
         ? `<p class="empty">No sessions are ${(FILTERS.find((f) => f.key === activeFilter)?.label || activeFilter).toLowerCase()} right now.</p>`
         : `<p class="empty">No session reports yet. Create <code>data/nightshift/session-01.json</code> to start.</p>`;
 
+    // The bar tells the reader where the shift stands: a countdown while it
+    // runs, and plain words once the window has passed or was never set —
+    // a dash in place of a time tells nobody anything.
+    const endMs = endsAt ? Date.parse(endsAt) : 0;
+    const ended = !!endMs && endMs <= Date.now();
+    const endedNote = `The shift ended ${new Date(endMs).toLocaleString()} — the board shows the last reports.`;
+    const timerBar = !endsAt
+      ? `<div class="timer-bar idle">No shift window is set — the board shows the last reports.</div>`
+      : ended
+        ? `<div class="timer-bar idle">${endedNote}</div>`
+        : `<div class="timer-bar" id="timer-bar">Shift ends in <span id="timer">-</span></div>`;
+    const subtitle = document.querySelector(".subtitle");
+    if (subtitle && !endsAt) subtitle.textContent = "Ten sessions · one shift · no window set";
+    else if (subtitle && ended) subtitle.textContent = "Ten sessions · one shift · the shift has ended";
+
     document.getElementById("content").innerHTML = `
-      <div class="timer-bar" id="timer-bar">Shift ends in <span id="timer">-</span></div>
+      ${timerBar}
       <div class="board-summary">${summary}</div>
       ${filterBar}
       <div class="board-main">${sessionsHTML}</div>
@@ -178,7 +193,15 @@ function render() {
         if (el1) el1.textContent = timerText;
         if (el2) el2.textContent = timerText;
         if (left > 0) rafId = requestAnimationFrame(tick);
-        else rafId = null;
+        else {
+          // The window closed while the board was open: the bar says so.
+          const bar = document.getElementById("timer-bar");
+          if (bar) {
+            bar.classList.add("idle");
+            bar.textContent = endedNote;
+          }
+          rafId = null;
+        }
       };
       if (rafId) cancelAnimationFrame(rafId);
       tick();
