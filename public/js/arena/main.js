@@ -187,6 +187,16 @@ document.addEventListener("keydown", (e) => {
   if (state.a && state.b) {
     e.preventDefault();
     copyPermalink($("copy-btn"));
+  } else {
+    // A half-picked duel cannot be linked yet: instead of silently doing
+    // nothing, send the keyboard to the slot that still needs a warrior so
+    // the user can finish the duel with one more keystroke.
+    const side = !state.a ? "a" : "b";
+    const input = $(`input-${side}`);
+    if (input) {
+      e.preventDefault();
+      input.focus();
+    }
   }
 });
 
