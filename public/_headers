@@ -30,3 +30,13 @@
   # rewriting the arena's URL to the old shape after a deploy. Revalidating
   # with the ETag is a cheap 304 and keeps every visitor on the current code.
   Cache-Control: public, max-age=0, must-revalidate
+
+/*.css
+  # The stylesheets carry the same trade-off as the JS: no content hash in
+  # the filename, so a long max-age would pin yesterday's theme.css on a
+  # fresh deploy. Without this, a browser holding a Last-Modified may apply
+  # heuristic caching and serve stale CSS without asking the edge at all.
+  # An explicit revalidation policy makes every visit a cheap conditional
+  # request - a 304 at the edge, no full re-download of the 40 KB sheet -
+  # and every visitor always lands on the current CSS.
+  Cache-Control: public, max-age=0, must-revalidate
