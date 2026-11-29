@@ -135,6 +135,7 @@ export async function renderDictionary(presetQuery = "") {
       return;
     }
     note.textContent = "Writing…";
+    let inked = false, locked = false, message = "";
     try {
       const r = await fetch("/api/guide/dictionary", {
         method: "POST",
@@ -142,19 +143,27 @@ export async function renderDictionary(presetQuery = "") {
         body: JSON.stringify({ word, gloss, origin }),
       });
       const body = await r.json().catch(() => null);
-      if (r.ok && body && body.word) {
-        note.textContent = `“${word}” is inked into the book's dictionary.`;
-        f.reset();
-      } else {
-        throw new Error(body?.error || "could not write");
-      }
+      if (r.ok && body && body.word) inked = true;
+      else if (r.status === 405) locked = true; // the library is read-only
+      else message = body?.error || "The ink would not take.";
     } catch {
+      locked = true; // the server could not be reached at all
+    }
+    if (inked) {
+      note.textContent = `“${word}” is inked into the book's dictionary.`;
+      f.reset();
+    } else if (locked) {
       // The library is read-only (serverless build) — keep it in this browser.
       const local = dictLocal();
       local.push({ word, gloss, origin, books: [], source: "reader" });
       localStorage.setItem(DICT_LS_KEY, JSON.stringify(local));
       note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
       f.reset();
+    } else {
+      // The server refused: say what it said. A duplicate word is not a
+      // locked library.
+      note.textContent = message;
+      return;
     }
     // The list may sit in the browser's cache for a couple of minutes; the
     // word just written must show up now, not after the cache turns over.
