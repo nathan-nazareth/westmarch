@@ -149,11 +149,18 @@ function combatProfile(s: Stats): CombatProfile {
   if (!profile) {
     const raw = rawScore(s);
     const effect = ageEffect(s.age, s.maxAge, s.vigor);
+    // Build the profile from one shared product: the old code computed
+    // `raw * effect` for `effective` and re-multiplied it for `power`, so a
+    // single profile build paid for the same product twice. Deriving the
+    // displayed ⚡ from the stored `effective` value is bit-identical (the
+    // old `raw * effect * 10` already associates left-to-right as
+    // `(raw * effect) * 10`) and removes the redundant multiply.
+    const effective = raw * effect;
     profile = {
       raw,
-      effective: raw * effect,
+      effective,
       effect,
-      power: Math.round(raw * effect * 10) / 10,
+      power: Math.round(effective * 10) / 10,
     };
     COMBAT_PROFILE_CACHE.set(s, profile);
   }
