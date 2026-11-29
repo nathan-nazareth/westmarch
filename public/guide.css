@@ -114,7 +114,7 @@ body {
 #search-drop .opt.none { cursor: default; color: var(--ink-faint); font-style: italic; }
 #search-drop .opt.none:hover { background: none; }
 #search-drop .opt .sub { color: var(--ink-faint); font-size: .8rem; font-style: italic; }
-#search-drop .kind { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rubric-soft); padding-top: 4px; }
+#search-drop .kind { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rubric-soft); padding-top: 4px; }
 
 /* spoiler toggle — a lantern */
 .spoiler-toggle {
@@ -539,7 +539,7 @@ body {
 .gloss-name { font-weight: 700; font-size: 1.02rem; color: var(--blue-ink); border-bottom: none !important; }
 .gloss-name:hover { color: var(--rubric); }
 .gloss-kind-tag {
-  font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+  font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
   color: var(--rubric-soft); border: 1px solid rgba(138,47,31,.3); border-radius: var(--radius-pill);
   padding: 1px 8px; white-space: nowrap;
 }
@@ -701,7 +701,7 @@ body {
 .living-body { flex: 1; }
 .living-badge-row { display: flex; gap: var(--space-2); margin-bottom: 4px; }
 .living-tag {
-  font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700;
+  font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700;
   color: var(--rubric); background: rgba(138,47,31,.08);
   border: 1px solid rgba(138,47,31,.25); border-radius: var(--radius-pill); padding: 1px 8px;
 }
@@ -737,7 +737,7 @@ body {
   border-radius: var(--radius-md); padding: 6px 14px; min-width: 80px;
 }
 .score-num { font-size: 1.25rem; font-weight: 700; color: #d9c46b; }
-.score-lbl { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: #9e8e76; }
+.score-lbl { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: #9e8e76; }
 .riddle-disclaimer {
   font-size: .84rem; line-height: 1.5; color: #a39580;
   border-top: 1px solid #2e2418; padding-top: 10px; margin-top: 4px;
@@ -874,7 +874,7 @@ body {
   .profile .caption { font-size: .75rem; }
   .profile .meta { font-size: .85rem; margin-top: 2px; }
   .badges { gap: var(--space-1); }
-  .badge { font-size: .65rem; padding: 2px 8px; }
+  .badge { font-size: .7rem; padding: 2px 8px; }
 
   /* Deep block button */
   .deep-gate { 

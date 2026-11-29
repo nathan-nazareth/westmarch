@@ -234,7 +234,7 @@ h1 {
 }
 .tape-row .tbar.left .tfill { background: linear-gradient(270deg, #8a6d1f, var(--gold-bright)); }
 .tape-row .tlabel { text-align: center; color: var(--quiet); font-size: .78rem; line-height: 1.25; }
-.tape-row .tlabel .wt { display: block; color: #5d5344; font-size: .68rem; }
+.tape-row .tlabel .wt { display: block; color: #5d5344; font-size: .7rem; }
 .tape-row.lead-a .tv.left, .tape-row.lead-b .tv.right { color: var(--gold-bright); }
 .tape-row.lead-a .tfill, .tape-row.lead-b .tfill { background: linear-gradient(90deg, #a5811a, var(--gold-bright)); }
 .tape-row.lead-a .tbar.left .tfill, .tape-row.lead-b .tbar.right .tfill { background: linear-gradient(270deg, #a5811a, var(--gold-bright)); }
@@ -592,7 +592,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .meta { font-size: .8rem; }
   .badge { font-size: .7rem; padding: 3px 8px; }
   .stat-bar { height: 6px; }
-  .stat-label { font-size: .65rem; }
+  .stat-label { font-size: .7rem; }
   .stat-value { font-size: .7rem; }
 
   .vs { 
@@ -636,7 +636,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .tape-score { font-size: .7rem; }
 
   .famous { font-size: .7rem; }
-  .disclaimer { font-size: .65rem; padding: 0 8px; }
+  .disclaimer { font-size: .7rem; padding: 0 8px; }
 }
 
 /* Tablet */
