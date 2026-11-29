@@ -46,7 +46,7 @@ export async function loadHistory() {
     const lb = store.nameToSlug.get(normalize(f.loser));
     const li = document.createElement("li");
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
-      li.innerHTML = `<button class="hist-row" type="button" title="Replay this matchup" aria-label="Replay matchup: ${esc(f.winner)} defeated ${esc(f.loser)}" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
+      li.innerHTML = `<button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span></button>`;
     } else {
       li.innerHTML = `<span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span><span class="when">${esc(String(f.fought_at).slice(5, 16).replace("T", " "))}</span>`;
     }

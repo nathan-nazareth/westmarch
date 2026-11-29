@@ -117,7 +117,7 @@ export async function renderGlossary(presetQuery = "") {
       const L = (glossNorm(e.name).replace(/[^a-z0-9]/g, "")[0] || "#").toUpperCase();
       if (L !== letter) {
         letter = L;
-        html += `<h3 class="gloss-letter" id="gloss-${esc(L)}">${esc(L)}</h3>`;
+        html += `<h2 class="gloss-letter" id="gloss-${esc(L)}">${esc(L)}</h2>`;
       }
       const aliases = (e.aliases || []).filter((a) => a.length > 1).slice(0, 5);
       const akas = aliases.length ? `<span class="gloss-aka">also ${aliases.map(esc).join(" · ")}</span>` : "";

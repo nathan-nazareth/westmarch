@@ -276,7 +276,7 @@ body {
   border-left: 3px solid var(--rubric-soft);
   padding: 14px 0 2px 22px; margin-top: 16px;
 }
-.deep-inner h4 {
+.deep-inner h2 {
   margin: 0 0 10px; color: var(--rubric); font-size: .85rem;
   letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
 }
@@ -299,7 +299,7 @@ body {
 
 /* ── Book-settled duels ── */
 .book-duels { margin-top: 22px; max-width: var(--measure); }
-.book-duels h3 {
+.book-duels h2 {
   color: var(--rubric); font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
   margin: 0 0 10px; font-weight: 700;
   border-bottom: 1px solid var(--paper-edge); padding-bottom: 5px;
@@ -353,7 +353,7 @@ body {
 
 /* relations */
 .rels { margin-top: 36px; max-width: var(--measure); }
-.rels h3 {
+.rels h2 {
   color: var(--rubric); font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
   margin: 26px 0 6px; font-weight: 700;
   border-bottom: 1px solid var(--paper-edge); padding-bottom: 5px;
@@ -386,7 +386,7 @@ body {
 
 /* ── Place notables (appended) ── */
 .notables { margin: 26px 0 6px; }
-.notables h3 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--rubric); margin: 0 0 8px; }
+.notables h2 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--rubric); margin: 0 0 8px; }
 .notables .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .notables .chips a { display: inline-block; padding: 3px 12px; background: rgba(44, 74, 110, .07); border: 1px solid var(--paper-edge); border-radius: var(--radius-pill); color: var(--blue-ink); text-decoration: none; font-size: .92rem; }
 .notables .chips a:hover { border-color: var(--blue-ink); background: rgba(44, 74, 110, .12); }
@@ -594,7 +594,7 @@ body {
 .riddle-card .verse-h { margin: 0; }
 .riddle-badge {
   font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700;
-  padding: 2px 9px; border-radius: var(--radius-pill); color: var(--ink-faint);
+  padding: 2px 9px; border-radius: var(--radius-pill); color: var(--ink-soft);
   background: var(--paper-deep); border: 1px solid var(--paper-edge);
 }
 .riddle-card.solved .riddle-badge {

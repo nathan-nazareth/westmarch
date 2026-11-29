@@ -57,7 +57,7 @@ export function deepBlock(deepHtml) {
   return `
     <button class="deep-gate" aria-expanded="false">🕯️ The ending is hidden — tap to read it now</button>
     <div class="deep-body ${spoilersOn ? "open" : ""}">
-      <div class="deep-inner"><h4>What came after</h4>${deepHtml}</div>
+      <div class="deep-inner"><h2>What came after</h2>${deepHtml}</div>
     </div>`;
 }
 

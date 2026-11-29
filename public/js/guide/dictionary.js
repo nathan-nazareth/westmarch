@@ -60,7 +60,7 @@ export async function renderDictionary(presetQuery = "") {
       let letter = null, html = "";
       for (const d of entries) {
         const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
-        if (L !== letter) { letter = L; html += `<h3 class="dict-letter">${L}</h3>`; }
+        if (L !== letter) { letter = L; html += `<h2 class="dict-letter">${L}</h2>`; }
         const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
         const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
         const mine = d.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";

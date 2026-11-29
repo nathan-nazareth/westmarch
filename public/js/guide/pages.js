@@ -15,7 +15,7 @@ export async function renderCharacter(slug) {
   const grouped = REL_GROUPS.map(([title, kinds]) => {
     const rows = (d.relations || []).filter((r) => kinds.includes(r.relation));
     if (!rows.length) return "";
-    return `<h3>${title}</h3>` + rows.map((r) =>
+    return `<h2>${title}</h2>` + rows.map((r) =>
       `<div class="rel-row"><span class="rel">${relLabel(r.relation)}</span>` +
       `<span><a href="/guide/character/${r.other}">${esc(r.name)}</a>${r.note ? ` <span class="note">— ${esc(r.note)}</span>` : ""}</span></div>`
     ).join("");
@@ -53,7 +53,7 @@ export async function renderCharacter(slug) {
         <div class="badges">${badges}</div>
         <div class="desc">${paragraphs(d.desc_html || "")}</div>
         ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
-        ${d.bookDuels && d.bookDuels.length ? `<div class="book-duels"><h3>In the books</h3><div class="book-duel-chips">${bookDuelsHtml}</div></div>` : ""}
+        ${d.bookDuels && d.bookDuels.length ? `<div class="book-duels"><h2>In the books</h2><div class="book-duel-chips">${bookDuelsHtml}</div></div>` : ""}
         <a class="arena-cta" href="/arena?a=${d.slug}">⚔️ settle who would win, in the arena</a>
         ${akasLine}
         ${grouped ? `<div class="rels">${grouped}</div>` : ""}
@@ -77,7 +77,7 @@ export async function renderPlace(slug) {
       <div class="desc">${paragraphs(d.desc_html || "")}</div>
       ${deepBlock(d.deep_html ? `<div class="desc">${paragraphs(d.deep_html)}</div>` : "")}
       ${(d.notables && d.notables.length)
-        ? `<div class="notables"><h3>In the arena</h3><p class="chips">${d.notables.map((n) => `<a href="/guide/character/${n.slug}">${esc(n.name)} <span class="pw">⚡${n.power}</span></a>`).join("")}</p></div>`
+        ? `<div class="notables"><h2>In the arena</h2><p class="chips">${d.notables.map((n) => `<a href="/guide/character/${n.slug}">${esc(n.name)} <span class="pw">⚡${n.power}</span></a>`).join("")}</p></div>`
         : ""}
       <a class="arena-cta" href="/arena">⚔️ settle a duel in the arena</a>
     </div>`;

@@ -102,7 +102,7 @@ function parseRiddles(body) {
 function riddleHtml(riddle, idx) {
   return `<div class="riddle-card" data-answer="${esc(riddle.answer)}" data-idx="${idx}">
     <div class="riddle-card-head">
-      <h4 class="verse-h">${mdInline(riddle.head)}</h4>
+      <h3 class="verse-h">${mdInline(riddle.head)}</h3>
       <span class="riddle-badge">Unsolved</span>
     </div>
     <p class="riddle-verse">${riddle.stanzas}</p>
