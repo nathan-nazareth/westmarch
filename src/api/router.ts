@@ -15,7 +15,7 @@ import { placeJoin, topNotables } from "../domain/places.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
 import { makeLinker, BOOK_NAMES } from "../domain/linker.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../domain/relations.js";
-import { buildGlossary, searchGlossary, type GlossaryEntry } from "../domain/glossary.js";
+import { buildGlossary, searchGlossary, glossNorm, firstLine, type GlossaryEntry } from "../domain/glossary.js";
 import { kindOf } from "../domain/gender.js";
 import { readVerseDoc, readVerseIndex } from "../domain/verse.js";
 import { shiftWindow, readNightShift } from "../domain/nightshift.js";
@@ -333,6 +333,24 @@ commitFightWrite.run();
     return placesData;
   }
   const placeNameOf = (slug: string) => q("SELECT name FROM places WHERE slug = ?").get(slug)?.name ?? null;
+
+  // ── The dictionary's search index ───────────────────────────────────────
+  // The glosses run to three quarters of a megabyte, so the browse list ships
+  // an excerpt per word and the full entry comes when the reader asks for it.
+  // The search still has to see every word of every gloss, so the haystacks
+  // are built once here and kept — the same normalisation the guide's own
+  // search uses, accents and all.
+  interface DictRow { word: string; gloss: string; origin: string; books: string; source: string }
+  let dictIndex: { hay: string; row: DictRow }[] | null = null;
+  function dictionaryIndex(): { hay: string; row: DictRow }[] {
+    if (!dictIndex) {
+      dictIndex = (q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all() as DictRow[])
+        .map((row) => ({ hay: glossNorm(`${row.word} ${row.origin} ${row.gloss}`), row }));
+    }
+    return dictIndex;
+  }
+  /** The word's own key, the way the seed files it. */
+  const wordKey = (w: string) => normalize(w).replace(/[^a-z0-9]/g, "");
 
   let glossaryCache: GlossaryEntry[] | null = null;
   function glossary(): GlossaryEntry[] {
@@ -685,13 +703,39 @@ commitFightWrite.run();
           q("INSERT INTO dictionary (word, word_norm, gloss, origin, books, source) VALUES (?,?,?,?,?,'reader')")
             .run(word, norm, gloss, origin, "");
           glossaryCache = null; // a new word is searchable at once
+          dictIndex = null;      // and in the dictionary's own search
           return json({ word, gloss, origin, books: [], source: "reader" }, 201);
         }
-        return json(
-          q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all()
-            .map((d: any) => ({ ...d, books: (d.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean) })),
-          200, cache,
-        );
+        // GET: the words. With a query, the words that match and their whole
+        // definitions; without one, every word with an excerpt — the glosses
+        // are too long to ship whole when the reader only wants the list.
+        const term = (req.query.get("q") ?? "").trim();
+        const rows: DictRow[] = term
+          ? dictionaryIndex().filter(({ hay }) => hay.includes(glossNorm(term))).map(({ row }) => row)
+          : (q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all() as DictRow[]);
+        return json(rows.map((d) => ({
+          word: d.word,
+          origin: d.origin,
+          books: (d.books || "").split(",").filter(Boolean).map((b) => BOOK_NAMES[b]).filter(Boolean),
+          source: d.source,
+          excerpt: firstLine(d.gloss, 240),
+          ...(term ? { gloss: d.gloss } : {}),
+        })), 200, cache);
+      }
+
+      if (rest.startsWith("dictionary/")) {
+        // One word, whole — the reader opened it.
+        const word = decodeURIComponent(rest.slice("dictionary/".length));
+        const row = q("SELECT word, gloss, origin, books, source FROM dictionary WHERE word_norm = ?")
+          .get(wordKey(word)) as DictRow | undefined;
+        if (!row) return json({ error: "no such word" }, 404, cache);
+        return json({
+          word: row.word,
+          gloss: row.gloss,
+          origin: row.origin,
+          books: (row.books || "").split(",").filter(Boolean).map((b) => BOOK_NAMES[b]).filter(Boolean),
+          source: row.source,
+        }, 200, cache);
       }
 
       if (rest === "index") {
