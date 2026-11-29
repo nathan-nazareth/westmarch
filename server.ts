@@ -118,10 +118,19 @@ type StaticAsset = {
   mime: string;
   size: number;
   mtimeMs: number;
+  // Wall-clock at which the on-disk state was last validated. While this is
+  // within the TTL, repeat requests serve the cached handle without any stat
+  // syscall; a rebuild or edit beyond the TTL forces a fresh probe.
+  statAt: number;
   gzip?: Uint8Array<ArrayBuffer>;
   headers: Record<string, string>;
   gzipHeaders?: Record<string, string>;
 };
+// How long a validated on-disk stat stays trusted before the next request
+// re-probes. A dev server tolerates sub-second staleness (the browser keeps a
+// fresh copy ready via stale-while-revalidate), so repeat static requests
+// avoid the existsSync + statSync syscalls entirely.
+const STATIC_STAT_TTL_MS = 1000;
 const staticFiles = new Map<string, StaticAsset>();
 const COMPRESSIBLE_ASSET = /\.(?:css|html|js|json|map|svg|txt|wasm|webmanifest)$/i;
 
@@ -134,14 +143,21 @@ function gzipAsset(asset: StaticAsset, path: string): Uint8Array<ArrayBuffer> | 
 
 function staticAsset(path: string): StaticAsset | null {
   const file = join(PUBLIC, path);
-  if (!file.startsWith(PUBLIC) || !existsSync(file)) return null;
+  if (!file.startsWith(PUBLIC)) return null;
 
-  // Re-stat on every request: one syscall, no read. A cached handle that no
-  // longer matches the file on disk (an edited module, a rebuilt bundle) is
-  // dropped and rebuilt, so the dev server never hands out stale bytes.
-  const stat = statSync(file);
+  // Within the stat TTL, trust the cached handle with no filesystem syscall;
+  // a rebuild or edit beyond the TTL forces a fresh probe, and a handle that
+  // no longer matches the file on disk (an edited module, a rebuilt bundle)
+  // is dropped and rebuilt, so the dev server never hands out stale bytes.
   const cached = staticFiles.get(path);
-  if (cached && cached.size === stat.size && cached.mtimeMs === stat.mtimeMs) return cached;
+  if (cached && Date.now() - cached.statAt < STATIC_STAT_TTL_MS) return cached;
+  if (!existsSync(file)) return null;
+
+  const stat = statSync(file);
+  if (cached && cached.size === stat.size && cached.mtimeMs === stat.mtimeMs) {
+    cached.statAt = Date.now();
+    return cached;
+  }
 
   const etag = `"static-${stat.size.toString(16)}-${Math.trunc(stat.mtimeMs).toString(16)}"`;
   const assetFile = Bun.file(file);
@@ -152,6 +168,7 @@ function staticAsset(path: string): StaticAsset | null {
     mime,
     size: stat.size,
     mtimeMs: stat.mtimeMs,
+    statAt: Date.now(),
     // Reuse immutable header records across requests. Response constructors
     // copy them, so callers never mutate the cached representation.
     headers: {
