@@ -34,7 +34,7 @@ export const pack: Pack = {
     ]
   },
 
-  places: {},
+  places: [],
   placeRegions: {},
   placeDeep: {},
   placeAliases: {},
