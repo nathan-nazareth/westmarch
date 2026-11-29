@@ -9,6 +9,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { db, ensureSeeded } from "./src/db/index.js";
 import { createRouter } from "./src/api/router.js";
 import { dbFromQuery, stmtFrom, type ApiRequest, type ApiResult, type DataFs } from "./src/api/platform.js";
+import { acceptsGzip, worthCompressing } from "./src/api/compress.js";
 
 await ensureSeeded();
 
@@ -191,10 +192,24 @@ function staticResponse(req: Request, path: string): Response | null {
 /** Translate a platform-neutral ApiResult into a Bun Response. */
 function toResponse(result: ApiResult, acceptEncoding?: string | null): Response {
   const headers = result.headers ?? {};
-  
+
   switch (result.type) {
     case "json": {
       const body = JSON.stringify(result.data);
+      // The arena's roster is the heaviest answer the app gives; gzip it
+      // when the visitor takes it.
+      if (acceptsGzip(acceptEncoding) && worthCompressing(body.length)) {
+        const gzipped = Bun.gzipSync(Buffer.from(body));
+        return new Response(gzipped, {
+          status: result.status,
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "content-encoding": "gzip",
+            "content-length": String(gzipped.byteLength),
+            ...headers,
+          },
+        });
+      }
       return new Response(body, {
         status: result.status,
         headers: { "content-type": "application/json; charset=utf-8", ...headers },

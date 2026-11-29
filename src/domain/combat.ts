@@ -362,16 +362,17 @@ export function resolveFight(a: Stats & { slug: string; name: string },
   // to the canonical first so the cached entry is order-independent — any
   // later call in either order reads the same flag.
   if (first !== a) result.winnerIsFirst = !result.winnerIsFirst;
-  if (fightResultCacheSize >= FIGHT_RESULT_CACHE_LIMIT) {
-    fightResultCache = new WeakMap<Stats, WeakMap<Stats, FightResult>>();
-    fightResultCacheSize = 0;
-    byOpponent = undefined;
+  // Arena duels repeatedly hit the same pairs, so when the bound is
+  // reached keep the warm entries instead of flushing the whole table:
+  // discarding 512 hot entries to store one new pair only hurts the hit
+  // rate. New pairs simply stop caching once the limit holds.
+  if (fightResultCacheSize < FIGHT_RESULT_CACHE_LIMIT) {
+    if (!byOpponent) {
+      byOpponent = new WeakMap<Stats, FightResult>();
+      fightResultCache.set(first, byOpponent);
+    }
+    byOpponent.set(second, result);
+    fightResultCacheSize++;
   }
-  if (!byOpponent) {
-    byOpponent = new WeakMap<Stats, FightResult>();
-    fightResultCache.set(first, byOpponent);
-  }
-  byOpponent.set(second, result);
-  fightResultCacheSize++;
   return result;
 }
