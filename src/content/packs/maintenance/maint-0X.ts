@@ -44,5 +44,15 @@ export const pack: Pack = {
     "denethor-ii": ["l",
       "Denethor II, Steward of Gondor who looked into the palantír and despaired. Father of Boromir and Faramir.",
       "Steward of Gondor in the final years of the Third Age, Denethor's pride and despair led to his downfall. After the war his son Faramir became Steward of Ithilien under King Elessar."],
+
+    // Oropher: First king of the Woodland Realm of Mirkwood, grandfather to Legolas. Appears in LOTR Council of Elrond (FotR). Not in Silmarillion.
+    "oropher": ["l",
+      "Oropher was the first king of the Woodland Realm of Mirkwood, grandfather to Legolas. He marched to the Last Alliance of Elves and Men; more than half his host perished in the reckless charge on Amon Lanc.",
+      "He led his people to the Last Alliance of Elves and Men; more than half his host perished in the reckless charge on Amon Lanc. Thranduil his son survived to rule the realm in the Third Age."],
+
+    // Alatar: One of the five Istari (Blue Wizards). Sent to Middle-earth to counter Sauron. Appears in LOTR Appendices (l) and Silmarillion references (s).
+    "alatar": ["l,s",
+      "Alatar was a Maia whom Oromë chose for the errand of the Five Wizards. Alatar brought his friend Pallando with him.",
+      "In the earlier account, Alatar and Pallando journeyed east with Curunír (Saruman) but did not return."],
   },
 };
