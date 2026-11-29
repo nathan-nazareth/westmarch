@@ -724,6 +724,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     src: "l",
     chronicle: "eldacar",
   },
+  "aragorn|gil-galad": {
+    note: "Gil-galad the High King of the Noldor in the Second Age, wielder of Vilya and leader of the Last Alliance, perished overthrowing Sauron; Aragorn his heir was born in the Third Age and is mortal. The books record Gil-galad's victory over the Third Age heir.",
+    src: "l",
+  },
   // 🐉 Fram and Scatha 🐉
   // Fram slew Scatha the Worm, but the Dwarves later slew him for the hoard.
   "fram|scatha": {

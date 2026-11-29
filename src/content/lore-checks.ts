@@ -61,6 +61,7 @@ const BASE_LORE_CHECKS: LoreCheck[] = [
   ["eomer", "eowyn", ">", "The Third Marshal over the shieldmaiden"],
   ["glorfindel", "aragorn", ">", "The Balrog-slayer exceeds the King"],
   ["turin", "aragorn", ">", "The Bane of Glaurung over Elessar — the First Age's peak of mortal arms"],
+  ["aragorn", "king-of-the-dead", ">", "The King of the Dead broke his oath to Isildur; Aragorn compelled him to fulfill it at the Pelennor, and the Dead host withdrew at the word of the Heir of Isildur"],
   ["galadriel", "elrond", ">", "Mightiest and fairest of the Eldar remaining"],
   ["galadriel", "celeborn", ">", "The Lady of Light"],
   ["galadriel", "melian", ">", "The Lady of Light exceeds the Maia queen"],
