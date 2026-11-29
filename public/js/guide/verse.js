@@ -10,12 +10,25 @@ let verseCache = null;
 // outside the page so switching tabs does not lose the run.
 const riddleRun = { chunks: [], idx: 0, solved: new Set(), guesses: new Map() };
 
-async function getVerse() {
+// The tab list: every page with its entry count, and no bodies. The bodies
+// together weigh three quarters of a megabyte, and the page shows one
+// document at a time — so the list comes first and the body follows.
+async function getVerseIndex() {
   if (verseCache) return verseCache;
   const d = await getJson("/api/guide/verse");
   if (!Array.isArray(d)) return null;
   verseCache = d;
   return verseCache;
+}
+
+// One document, body and all — fetched once, then kept for the tab.
+const docCache = new Map();
+async function loadDoc(slug) {
+  if (docCache.has(slug)) return docCache.get(slug);
+  const d = await getJson(`/api/guide/verse/${encodeURIComponent(slug)}`);
+  if (!d || typeof d.body !== "string") return null;
+  docCache.set(slug, d);
+  return d;
 }
 
 // Inline markdown: bold, then italic. Everything else is escaped first.
@@ -162,19 +175,14 @@ function verseDocHtml(doc) {
 export async function renderVerse() {
   setTitle("Riddles & Chronicles");
   content().innerHTML = `<p class="center quiet">Opening the chronicles…</p>`;
-  const docs = await getVerse();
+  const docs = await getVerseIndex();
   if (!docs) return errorPanel("The chronicles");
   saveHub("/guide/verse", "Riddles & Chronicles");
 
-  const riddlesDoc = docs.find((d) => d.slug === "riddles");
-  if (riddlesDoc) riddleRun.chunks = parseRiddles(riddlesDoc.body);
-
+  // The tab counts come with the list: the server counts the entries the
+  // same way this page's own parser does.
   const counts = {};
-  for (const d of docs) {
-    counts[d.slug] = d.slug === "riddles"
-      ? d.body.split(/^### /m).length - 1
-      : d.body.split(/^## /m).length - 1;
-  }
+  for (const d of docs) counts[d.slug] = d.entries;
 
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
@@ -192,9 +200,18 @@ export async function renderVerse() {
   const bodyEl = $("verse-body");
   const kickerEl = $("verse-kicker");
 
-  function show(slug) {
-    const doc = docs.find((d) => d.slug === slug) || docs[0];
-    kickerEl.textContent = doc.kicker;
+  async function show(slug) {
+    const meta = docs.find((d) => d.slug === slug) || docs[0];
+    kickerEl.textContent = meta.kicker;
+    bodyEl.innerHTML = `<p class="center quiet">Opening ${esc(meta.title)}…</p>`;
+    const doc = await loadDoc(meta.slug);
+    if (!doc) {
+      bodyEl.innerHTML = `<p class="center quiet">${esc(meta.title)} is empty for now.</p>`;
+      return;
+    }
+    if (doc.slug === "riddles" && !riddleRun.chunks.length) {
+      riddleRun.chunks = parseRiddles(doc.body);
+    }
     bodyEl.innerHTML = verseDocHtml(doc);
     if (doc.slug === "riddles") renderStage();
     bodyEl.scrollIntoView({ block: "nearest" });
