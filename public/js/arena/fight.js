@@ -139,7 +139,11 @@ export function copyPermalink(btn) {
     }
     if (!toast) return;
     toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 1800);
+    toast.removeAttribute("hidden");
+    setTimeout(() => {
+      toast.classList.remove("show");
+      toast.setAttribute("hidden", "");
+    }, 1800);
   };
   // The clipboard API needs a gesture; fall back to a hidden textarea.
   if (navigator.clipboard && navigator.clipboard.writeText) {
