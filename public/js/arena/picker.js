@@ -33,7 +33,13 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     if (searchbox) searchbox.classList.add("has-text");
   }
   closeDrop(side);
-  if (state[side] && state[side].slug === c.slug) return;
+  if (state[side] && state[side].slug === c.slug) {
+    // Re-picking the same warrior is a no-op — say so instead of leaving
+    // the search status blank.
+    const status = document.getElementById(`search-status-${side}`);
+    if (status) status.textContent = `${c.name} is already on this side.`;
+    return;
+  }
   if (!quiet) clearResult();
   state[side] = c;
   const clearBtn = $(`clear-${side}`);
