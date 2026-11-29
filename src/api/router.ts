@@ -124,16 +124,15 @@ ${placeholders}`,
    *  transaction - use flushFights() unless a transaction is already open. */
   const flushFightsInTx = () => {
     if (!fightQueue.length) return;
-    // The queue holds complete 4-value rows, so a shift keeps the running
-    // total an exact integer on the hot write path instead of a float divide.
-    totalFights += fightQueue.length >> 2;
     const params = fightQueue;
     // Reset the queue in place instead of reassigning a fresh array: a flush
     // keeps the same buffer alive, so the bounded chronicle write path leaves
-    // no per-flush array allocation for the GC. rowCount is captured before
-    // the reset.
+    // no per-flush array allocation for the GC. The queue holds complete
+    // 4-value rows, so a single shift yields the duel count both as the
+    // running total and as the chunk-walk bound — one read, one shift.
     const rowCount = params.length >> 2;
     params.length = 0;
+    totalFights += rowCount;
     let offset = 0;
     // The prepared INSERT sizes run 2048 → 1 in powers of two, so the index
     // of the largest statement that still fits is derived from rowCount's
