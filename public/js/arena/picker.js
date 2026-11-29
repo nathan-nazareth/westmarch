@@ -27,6 +27,9 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   if (setInput) {
     const input = $(`input-${side}`);
     input.value = c.name;
+    // After a pick, park the caret at the end of the box so typing to search
+    // appends without clobbering the selected name.
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch { /* readonly inputs refuse a caret */ }
     const clearBtn = $(`clear-${side}`);
     const searchbox = input.closest(".searchbox");
     if (clearBtn) clearBtn.hidden = false;
