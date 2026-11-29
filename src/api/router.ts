@@ -635,7 +635,7 @@ ${placeholders}`,
             fought_at: r.fought_at,
           }));
       }
-      const dbRows = needFromDb ? cachedDbFights.slice(0, needFromDb) : [];
+      const dbRows = needFromDb && cachedDbFights ? cachedDbFights.slice(0, needFromDb) : [];
       const rows = needFromDb ? [...recentPending, ...dbRows] : recentPending;
       return json(rows);
     }
