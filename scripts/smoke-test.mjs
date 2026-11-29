@@ -131,6 +131,18 @@ const go = async (path, expectTitle) => {
 };
 
 let fails = 0;
+// Poll an expression until it is truthy, or the deadline passes. A fixed sleep
+// races the app: on a busy machine the typeahead's fetch can land after the
+// wait, and the check then fails on a page that is merely slow.
+const waitFor = async (expr, timeoutMs = 8000) => {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const v = await ev(expr);
+    if (v) return v;
+    await sleep(150);
+  }
+  return await ev(expr);
+};
 const check = (ok, label, detail) => {
   if (!ok) fails++;
   console.log(`${ok ? "✓" : "✗ FAIL"} ${label}${detail && !ok ? ` — ${detail}` : ""}`);
@@ -178,8 +190,7 @@ cleanPage("ending gate");
 // ── 3. Guide search ────────────────────────────────────────────────────────
 await go("/guide");
 await ev(`const i=document.getElementById("search-input"); i.value="gandalf"; i.dispatchEvent(new Event("input")); 1`);
-await new Promise((r) => setTimeout(r, 900));
-const searchHits = await ev(`document.querySelectorAll("#search-drop .opt").length`);
+const searchHits = await waitFor(`document.querySelectorAll("#search-drop .opt").length`);
 check(Number(searchHits) > 0, "header search suggests", `got ${searchHits}`);
 cleanPage("guide search");
 
