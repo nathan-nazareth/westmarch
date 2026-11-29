@@ -305,6 +305,16 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
     chronicle: "witch-king-of-angmar",
   },
 
+  // ⚔️ Lord of Balrogs vs King of Doriath ⚔️
+// Gothmog was the Lord of Balrogs, captain of Angband; Thingol was King of Doriath.
+// The chronicle scores Gothmog the stronger in the Valar hierarchy.
+// The books record their separate roles in the First Age but do not set them in direct combat.
+"gothmog|thingol": {
+    note: "Gothmog was the Lord of Balrogs, captain of Angband, who came through the fire at the Nirnaeth. Thingol was King of Doriath. The chronicle scores Gothmog the stronger in the Valar hierarchy. The books do not record a direct duel between them.",
+    src: "s",
+    chronicle: "gothmog",
+  },
+
   // 🆕 New verified duels this hour (different from prior runs) 🆕
   "gandalf|great-goblin": {
     note: "In the tunnel of Goblin-town a flashing sword stabbed the Great Goblin fatally — it was Gandalf's Glamdring that found its mark.",
@@ -442,6 +452,10 @@ export const BASE_CANON_DUELS: Record<string, CanonDuel> = {
   },
   "curufin|dior-eluchil": {
     note: "In the Second Kinslaying Curufin fell in the Thousand Caves with his brother Celegorm, slain by Dior's own hand — and Dior fell too, struck down by the servants of Celegorm.",
+    src: "s",
+  },
+  "dior-eluchil|curufin": {
+    note: "In the Second Kinslaying Dior slew Curufin with his own hand in the Thousand Caves.",
     src: "s",
   },
   "celebrimbor|sauron": {

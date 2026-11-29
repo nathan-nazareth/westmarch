@@ -46,5 +46,5 @@ export const pack: Pack = {
   relations: [],
   groups: [],
   canonDuels: {},
-  loreChecks: {},
+  loreChecks: [],
 };
