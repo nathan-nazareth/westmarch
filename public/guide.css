@@ -445,6 +445,14 @@ body {
   border: 1px dashed rgba(169,86,63,.4); border-radius: var(--radius-pill); padding: 1px 9px;
 }
 .dict-gloss { margin-top: 4px; font-size: .98rem; line-height: 1.65; color: var(--ink-soft); max-width: var(--measure); }
+/* The list carries the head of a definition; this opens the rest of it. */
+.dict-more {
+  background: none; border: 0; padding: 0; margin-left: .2em; cursor: pointer;
+  font: inherit; font-size: .88rem; color: var(--rubric); text-decoration: underline dotted;
+}
+.dict-more:hover { color: var(--rubric-soft); }
+.dict-more:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
+.dict-more[disabled] { color: var(--ink-faint); cursor: progress; text-decoration: none; }
 .dict-add { margin-top: 34px; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); background: rgba(255,252,242,.5); padding: 14px 18px; max-width: var(--measure); }
 .dict-add summary { cursor: pointer; color: var(--rubric); font-style: italic; font-size: .95rem; }
 .dict-add summary:hover { color: var(--rubric-soft); }

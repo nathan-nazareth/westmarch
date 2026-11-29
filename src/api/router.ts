@@ -15,7 +15,7 @@ import { placeJoin, topNotables } from "../domain/places.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
 import { makeLinker, BOOK_NAMES } from "../domain/linker.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../domain/relations.js";
-import { buildGlossary, searchGlossary, glossNorm, firstLine, type GlossaryEntry } from "../domain/glossary.js";
+import { buildGlossary, searchGlossary, glossNorm, firstLine, snippetAround, type GlossaryEntry } from "../domain/glossary.js";
 import { kindOf } from "../domain/gender.js";
 import { readVerseDoc, readVerseIndex } from "../domain/verse.js";
 import { shiftWindow, readNightShift } from "../domain/nightshift.js";
@@ -706,20 +706,35 @@ commitFightWrite.run();
           dictIndex = null;      // and in the dictionary's own search
           return json({ word, gloss, origin, books: [], source: "reader" }, 201);
         }
-        // GET: the words. With a query, the words that match and their whole
-        // definitions; without one, every word with an excerpt — the glosses
-        // are too long to ship whole when the reader only wants the list.
+        // GET: the words. With a query, the words that match — each with the
+        // stretch of its definition that carries the match; without one, every
+        // word with the head of its definition. The glosses are too long to
+        // ship whole when the reader only wants the list.
         const term = (req.query.get("q") ?? "").trim();
-        const rows: DictRow[] = term
-          ? dictionaryIndex().filter(({ hay }) => hay.includes(glossNorm(term))).map(({ row }) => row)
-          : (q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all() as DictRow[]);
+        let rows: DictRow[];
+        if (term) {
+          const needle = glossNorm(term);
+          const hits = dictionaryIndex().filter(({ hay }) => hay.includes(needle)).map(({ row }) => row);
+          // The word the reader asked for comes first, then the words that
+          // start with it, then the rest of the matches.
+          const rank = (r: DictRow) => {
+            const w = glossNorm(r.word);
+            return w === needle ? 0 : w.startsWith(needle) ? 1 : 2;
+          };
+          rows = hits.map((r, i) => ({ r, i })).sort((a, b) => rank(a.r) - rank(b.r) || a.i - b.i).map(({ r }) => r);
+        } else {
+          rows = q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all() as DictRow[];
+        }
         return json(rows.map((d) => ({
           word: d.word,
           origin: d.origin,
           books: (d.books || "").split(",").filter(Boolean).map((b) => BOOK_NAMES[b]).filter(Boolean),
           source: d.source,
-          excerpt: firstLine(d.gloss, 240),
-          ...(term ? { gloss: d.gloss } : {}),
+          // A word that matches by name shows its head; one that matches
+          // inside its definition shows the match itself.
+          excerpt: term && !glossNorm(d.word).includes(glossNorm(term))
+            ? snippetAround(d.gloss, term)
+            : firstLine(d.gloss, 240),
         })), 200, cache);
       }
 

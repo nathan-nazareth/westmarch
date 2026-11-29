@@ -3,18 +3,13 @@
 // their own words, which go to the server's database where it is writable
 // (local) and into this browser's storage where it is not (the read-only
 // serverless build).
+//
+// The words live on the server and the search runs there too: the glosses run
+// to three quarters of a megabyte, so the list carries an excerpt per word
+// and the whole entry comes when the reader opens one.
 import { $, content, esc, setTitle, getJson, errorPanel, saveHub, DICT_LS_KEY, dictNorm, dictLocal } from "./core.js";
 
 export async function renderDictionary(presetQuery = "") {
-  setTitle("Dictionary of Middle-earth");
-  content().innerHTML = `<p class="center quiet">Opening the dictionary…</p>`;
-  const data = await getJson("/api/guide/dictionary");
-  if (!Array.isArray(data)) return errorPanel("The dictionary");
-  const bookWords = data;
-  const cachedAll = [...bookWords, ...dictLocal()]
-    .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
-  const all = () => cachedAll;
-
   setTitle("Dictionary of Middle-earth");
   saveHub("/guide/dictionary", "Dictionary of Middle-earth");
   content().innerHTML = `
@@ -48,26 +43,66 @@ export async function renderDictionary(presetQuery = "") {
 
   function syncClear() { clearBtn.hidden = !filterInput.value.trim(); }
 
-  let debounceTimer;
+  // The book's words, from the server. With a query it sends the words that
+  // match and their whole definitions; without one, every word with an
+  // excerpt of its definition.
+  async function fetchWords(q) {
+    const url = q ? `/api/guide/dictionary?q=${encodeURIComponent(q)}` : "/api/guide/dictionary";
+    const d = await getJson(url);
+    return Array.isArray(d) ? d : null;
+  }
+
+  // The reader's own words live in this browser — the server never sees them.
+  const localMatches = (q) => dictLocal().filter((d) => !q
+    || dictNorm(d.word).includes(q)
+    || dictNorm(d.gloss || "").includes(q)
+    || dictNorm(d.origin || "").includes(q));
+
+  // Every word the book holds, for the "is it already there?" question.
+  let browse = [];
+
+  function render(entries, q) {
+    countEl.textContent = q
+      ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
+      : `${entries.length} words in the book`;
+    let letter = null, html = "";
+    for (const d of entries) {
+      const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
+      if (L !== letter) { letter = L; html += `<h2 class="dict-letter">${L}</h2>`; }
+      const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
+      const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
+      const mine = d.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";
+      // A word in the list carries only the head of its definition; the rest
+      // is one click away, so the page does not carry three quarters of a
+      // megabyte of text it may never show.
+      const text = d.gloss ?? d.excerpt ?? "";
+      const more = d.gloss ? "" : ` <button class="dict-more" type="button" data-word="${esc(d.word)}">read the rest</button>`;
+      html += `<div class="dict-entry"><div class="dict-word">${esc(d.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(text)}${more}</div></div>`;
+    }
+    listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
+  }
+
+  async function load() {
+    const raw = filterInput.value.trim();
+    const q = dictNorm(raw);
+    const book = await fetchWords(raw);
+    if (!book) return errorPanel("The dictionary");
+    // The server puts the word that matched by name first; the reader's own
+    // words follow, in alphabetical order among themselves.
+    const mine = localMatches(q)
+      .sort((a, b) => dictNorm(a.word).localeCompare(dictNorm(b.word), "en", { sensitivity: "base" }));
+    const entries = [...book, ...mine];
+    render(entries, q);
+    // Keep the address shareable: the search a reader made is a link.
+    const url = new URL(location.href);
+    if (raw) url.searchParams.set("q", raw); else url.searchParams.delete("q");
+    history.replaceState(null, "", url.pathname + url.search);
+  }
+
+  let timer = null;
   function paint() {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => {
-      const q = dictNorm(filterInput.value.trim());
-      const entries = all().filter((d) => !q || dictNorm(d.word).includes(q) || dictNorm(d.gloss).includes(q) || dictNorm(d.origin).includes(q));
-      countEl.textContent = q
-        ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
-        : `${entries.length} words in the book`;
-      let letter = null, html = "";
-      for (const d of entries) {
-        const L = dictNorm(d.word).replace(/[^a-z]/g, "")[0]?.toUpperCase() || "?";
-        if (L !== letter) { letter = L; html += `<h2 class="dict-letter">${L}</h2>`; }
-        const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
-        const origin = d.origin ? `<span class="dict-origin">${esc(d.origin)}</span>` : "";
-        const mine = d.source === "reader" ? `<span class="dict-mine">reader's addition</span>` : "";
-        html += `<div class="dict-entry"><div class="dict-word">${esc(d.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(d.gloss)}</div></div>`;
-      }
-      listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
-    }, 150);
+    clearTimeout(timer);
+    timer = setTimeout(() => { load(); }, 150);
   }
   filterInput.addEventListener("input", () => { paint(); syncClear(); });
   clearBtn.addEventListener("click", () => {
@@ -77,13 +112,25 @@ export async function renderDictionary(presetQuery = "") {
     filterInput.focus();
   });
 
+  // Open a word: the server hands over the whole definition.
+  listEl.addEventListener("click", async (e) => {
+    const btn = e.target instanceof Element ? e.target.closest(".dict-more") : null;
+    if (!btn) return;
+    const word = btn.getAttribute("data-word") || "";
+    btn.disabled = true;
+    const d = await getJson(`/api/guide/dictionary/${encodeURIComponent(word)}`);
+    const box = btn.closest(".dict-gloss");
+    if (d && d.gloss && box) box.innerHTML = esc(d.gloss);
+    else btn.remove();
+  });
+
   $("dict-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
     const note = $("dict-add-note");
     const word = f.word.value.trim(), gloss = f.gloss.value.trim(), origin = f.origin.value.trim();
     if (!word || !gloss) return;
-    if (all().some((d) => dictNorm(d.word) === dictNorm(word))) {
+    if ([...browse, ...dictLocal()].some((d) => dictNorm(d.word) === dictNorm(word))) {
       note.textContent = `“${word}” is already in the dictionary.`;
       return;
     }
@@ -96,7 +143,6 @@ export async function renderDictionary(presetQuery = "") {
       });
       const body = await r.json().catch(() => null);
       if (r.ok && body && body.word) {
-        bookWords.push(body);
         note.textContent = `“${word}” is inked into the book's dictionary.`;
         f.reset();
       } else {
@@ -110,11 +156,14 @@ export async function renderDictionary(presetQuery = "") {
       note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
       f.reset();
     }
-    paint();
-    toggleClear();
+    browse = (await fetchWords("")) || browse;
+    await load();
+    syncClear();
   });
 
-  paint();
+  browse = (await fetchWords("")) || [];
+  if (!browse.length) return errorPanel("The dictionary");
+  await load();
   syncClear();
   if (presetQuery) filterInput.focus();
 }

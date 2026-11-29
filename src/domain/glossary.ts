@@ -49,6 +49,18 @@ export function firstLine(text: string, max = 190): string {
   return one.length > max ? one.slice(0, max).replace(/\s+\S*$/, "") + "…" : one;
 }
 
+/** The words around a match: the stretch of text that carries it, so a
+ *  search result shows why it matched rather than the head of the entry. */
+export function snippetAround(text: string, term: string, span = 260): string {
+  const flat = (text || "").replace(/\s+/g, " ").trim();
+  if (!flat || !term) return firstLine(text, span);
+  const i = flat.toLowerCase().indexOf(term.toLowerCase());
+  if (i < 0) return firstLine(text, span);
+  const start = Math.max(0, i - Math.floor(span / 3));
+  const end = Math.min(flat.length, i + term.length + Math.floor(span / 2));
+  return (start > 0 ? "…" : "") + flat.slice(start, end).trim() + (end < flat.length ? "…" : "");
+}
+
 // ── Row shapes (loose on purpose: the two servers query slightly differently)
 export interface CharacterRow {
   slug: string; name: string; aliases?: string; species: string; faction?: string;
