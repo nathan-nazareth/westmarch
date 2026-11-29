@@ -60,6 +60,10 @@ export function createRouter(platform: Platform) {
   // Pending bouts are overlaid on history reads, so reads do not force a
   // write while the duel counter still accounts for every queued fight.
   const FIGHT_BATCH = FIGHT_SLACK;
+  // Warm floor on the retained args buffer: duels regrow the queue to the
+  // batch size between flushes, so keeping this many slots avoids the
+  // reallocation churn a fresh flush would otherwise pay.
+  const FIGHT_QUEUE_WARM_FLOOR = 4 * 64;
   // Precomputed upper bound on the un-flushed queue, folded once at
   // construction so the per-duel hot path never pays a multiply to test it.
   const FIGHT_QUEUE_MAX = FIGHT_BATCH * 4;
@@ -131,7 +135,14 @@ ${placeholders}`,
     // 4-value rows, so a single shift yields the duel count both as the
     // running total and as the chunk-walk bound — one read, one shift.
     const rowCount = params.length >> 2;
-    params.length = 0;
+    // Floor the retained queue instead of emptying it to zero: the queue
+    // regrows to the batch size on the next run of duels, so a fresh flush
+    // pays no reallocation up to the warm floor, while the oversized capacity
+    // a large trim-flush pushed the buffer to can finally be released by the
+    // GC rather than pinned in heap for the server's whole lifetime.
+    const next = params.length % 4;
+    if (next < FIGHT_QUEUE_WARM_FLOOR) params.length = FIGHT_QUEUE_WARM_FLOOR;
+    else params.length = next;
     totalFights += rowCount;
     let offset = 0;
     // The prepared INSERT sizes run 2048 → 1 in powers of two, so the index
