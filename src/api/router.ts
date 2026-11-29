@@ -548,7 +548,7 @@ ${placeholders}`,
           winnerIsA ? b.id : a.id,
           result.winner.power, result.loser.power,
         );
-        pendingFights[pendingSeq % PENDING_HISTORY_LIMIT] = {
+        pendingFights[pendingSeq & PENDING_HISTORY_MASK] = {
           winner: winnerIsA ? a.name : b.name,
           loser: winnerIsA ? b.name : a.name,
           foughtAt: pendingStamp,
@@ -563,7 +563,7 @@ ${placeholders}`,
           beginFightWrite.run();
           try {
             flushFightsInTx();
-            trimFights(db);
+            trimFights(db, totalFights);
             cachedDbFights = null;
             commitFightWrite.run();
       pendingSeq = 0;
@@ -589,7 +589,7 @@ ${placeholders}`,
       // ring wraps around the oldest. No array copies on the poll path.
       const recentPending: { winner: string; loser: string; fought_at: string }[] = [];
       for (let i = 0; i < pendingCount; i++) {
-        const entry = pendingFights[(pendingSeq - 1 - i + PENDING_HISTORY_LIMIT) % PENDING_HISTORY_LIMIT];
+        const entry = pendingFights[(pendingSeq - 1 - i) & PENDING_HISTORY_MASK];
         if (entry) recentPending.push({ winner: entry.winner, loser: entry.loser, fought_at: entry.foughtAt });
       }
       // Repeated polls while the pending overlay is too small hit SQLite once

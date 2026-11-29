@@ -54,11 +54,15 @@ export function fightTotal(db: ChronicleDb): number {
   return row?.n ?? 0;
 }
 
-/** Drop every fight row older than the newest FIGHT_CAP. Idempotent. */
-export function trimFights(db: ChronicleDb): number {
-  // Compute the cutoff in the DELETE itself: one SQLite statement instead of
-  // a separate MAX(id) query followed by a write, with no gap between reads.
-  const res = chronicleStatement(db, `DELETE FROM fights
+/** Drop every fight row older than the newest FIGHT_CAP. Idempotent.
+ *  Passing knownTotal (the MAX(id) the caller already holds) lets the
+ *  cutoff bind as a plain parameter instead of a subquery. */
+export function trimFights(db: ChronicleDb, knownTotal?: number): number {
+  // With knownTotal the caller already knows MAX(id), so bind the cutoff
+  // directly and skip the MAX(id) subquery on the hot duel-write path.
+  const res = knownTotal !== undefined
+    ? chronicleStatement(db, "DELETE FROM fights WHERE id <= ?").run(knownTotal - FIGHT_CAP)
+    : chronicleStatement(db, `DELETE FROM fights
                                        WHERE id <= (SELECT MAX(id) - ? FROM fights)`).run(FIGHT_CAP);
   return res?.changes ?? 0;
 }
