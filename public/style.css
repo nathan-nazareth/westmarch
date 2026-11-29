@@ -83,6 +83,12 @@ h1 {
   box-shadow: 0 0 0 3px var(--gold-wash);
 }
 .searchbox input::placeholder { color: #7a6c58; }
+/* Keep autofilled values readable on the dark arena panel */
+.searchbox input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 40px var(--panel) inset;
+  -webkit-text-fill-color: var(--parchment);
+  caret-color: var(--parchment);
+}
 
 /* The clear-search affordance: a small × tucked inside the right end of the
    filter. It is a real button (not a CSS pseudo) so it is reachable from
