@@ -16,6 +16,11 @@ export function prefill() {
     // it with a featured warrior instead of leaving the duel dead.
     if (!a && featA) pick("a", featA, { setInput: true, quiet: true });
     if (!b && featB && featB.slug !== a?.slug) pick("b", featB, { setInput: true, quiet: true });
+    // A shared link can carry the same slug on both sides — quietly swap
+    // side B for a featured warrior so no one ends up in a mirror duel.
+    if (state.b?.slug && state.b.slug === state.a?.slug && featB && featB.slug !== state.a?.slug) {
+      pick("b", featB, { setInput: true, quiet: true });
+    }
   } else {
     if (featA) pick("a", featA, { setInput: true, quiet: true });
     if (featB && featB.slug !== featA?.slug) pick("b", featB, { setInput: true, quiet: true });
