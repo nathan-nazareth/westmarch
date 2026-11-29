@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { WEIGHTS, ageEffect, powerScore, rawScore, resolveFight } from "../domain/combat.js";
 import { scoreMatch } from "../domain/matcher.js";
 import { buildNameIndex, normName, resolveName } from "../domain/names.js";
+import { acceptsGzip, worthCompressing } from "../api/compress.js";
 import { makeLinker, isPoisonedPhrase, normalizePhrase } from "../domain/linker.js";
 import { placeJoin, topNotables, factionKey } from "../domain/places.js";
 import { buildGlossary, searchGlossary, firstLine } from "../domain/glossary.js";
@@ -819,6 +820,17 @@ ok(drifted.length === 0, `portraits: the manifest agrees with the live lookup ($
   ok(drift.length === 0,
     "names: the browser and the API resolve every name alike" + (drift.length ? ` — ${drift.slice(0, 3).join(", ")}` : ""));
 }
+
+// 14. Compression policy — gzip only when the visitor takes it
+ok(acceptsGzip("gzip"), "compress: gzip is accepted");
+ok(acceptsGzip("br, gzip"), "compress: gzip among several encodings is accepted");
+ok(acceptsGzip("gzip;q=0.5"), "compress: a weighted gzip is accepted");
+ok(!acceptsGzip("gzip;q=0"), "compress: gzip;q=0 is a refusal");
+ok(!acceptsGzip("br"), "compress: brotli alone leaves nothing to give it");
+ok(!acceptsGzip("identity"), "compress: identity is not gzip");
+ok(!acceptsGzip(""), "compress: an empty header is not an offer");
+ok(!acceptsGzip(null), "compress: no header is not an offer");
+ok(worthCompressing(2000) && !worthCompressing(10), "compress: only bodies worth it are compressed");
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
 if (fails > 0) process.exit(1);

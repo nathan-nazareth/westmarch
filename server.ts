@@ -193,33 +193,35 @@ function staticResponse(req: Request, path: string): Response | null {
 function toResponse(result: ApiResult, acceptEncoding?: string | null): Response {
   const headers = result.headers ?? {};
 
-  switch (result.type) {
-    case "json": {
-      const body = JSON.stringify(result.data);
-      // The arena's roster is the heaviest answer the app gives; gzip it
-      // when the visitor takes it.
-      if (acceptsGzip(acceptEncoding) && worthCompressing(body.length)) {
-        const gzipped = Bun.gzipSync(Buffer.from(body));
-        return new Response(gzipped, {
-          status: result.status,
-          headers: {
-            "content-type": "application/json; charset=utf-8",
-            "content-encoding": "gzip",
-            "content-length": String(gzipped.byteLength),
-            ...headers,
-          },
-        });
-      }
-      return new Response(body, {
-        status: result.status,
-        headers: { "content-type": "application/json; charset=utf-8", ...headers },
+  // The heavy answers — the arena's roster, a character page, a portrait —
+  // travel as text, and gzip takes them to a quarter of their size.
+  const send = (body: string, mime: string, status: number): Response => {
+    if (acceptsGzip(acceptEncoding) && worthCompressing(body.length)) {
+      const gzipped = Bun.gzipSync(Buffer.from(body));
+      return new Response(gzipped, {
+        status,
+        headers: {
+          "content-type": mime,
+          "content-encoding": "gzip",
+          "content-length": String(gzipped.byteLength),
+          ...headers,
+        },
       });
     }
-    case "body":
-      return new Response(result.body as BodyInit, {
+    return new Response(body, { status, headers: { "content-type": mime, ...headers } });
+  };
+
+  switch (result.type) {
+    case "json":
+      return send(JSON.stringify(result.data), "application/json; charset=utf-8", result.status);
+    case "body": {
+      const body = result.body as BodyInit;
+      if (typeof body === "string") return send(body, result.mime, result.status);
+      return new Response(body, {
         status: result.status,
         headers: { "content-type": result.mime, ...headers },
       });
+    }
     case "portrait":
       return new Response(portraitAsset(result.file), {
         status: result.status,
