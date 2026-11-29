@@ -126,6 +126,7 @@ ${placeholders}`,
         statement.run(...flushArgs);
         offset += rowParams;
       }
+      if (offset >= params.length) break;
     }
   };
   /** Write the queued duels to the chronicle in one transaction. */
