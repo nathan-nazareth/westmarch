@@ -117,7 +117,9 @@ ${placeholders}`,
    *  transaction - use flushFights() unless a transaction is already open. */
   const flushFightsInTx = () => {
     if (!fightQueue.length) return;
-    totalFights += fightQueue.length / 4;
+    // The queue holds complete 4-value rows, so a shift keeps the running
+    // total an exact integer on the hot write path instead of a float divide.
+    totalFights += fightQueue.length >> 2;
     const params = fightQueue;
     fightQueue = [];
     let offset = 0;
@@ -681,7 +683,7 @@ ${placeholders}`,
         // Pending rows have not reached SQLite yet, but their ids will extend
         // MAX(id) by exactly one each; count them without flushing. This
         // keeps frequent stats reads off the chronicle write path.
-        const f = totalFights + fightQueue.length / 4;
+        const f = totalFights + (fightQueue.length >> 2);
         return json({ characters: n, fights: f, weights: WEIGHTS });
       }
       // Deterministic read-only payloads cache safely at the edge.
