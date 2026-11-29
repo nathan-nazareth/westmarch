@@ -40,8 +40,8 @@ export const pack: Pack = {
       "Arwen Evenstar, daughter of Elrond and wife of Aragorn. Chose mortality for love of Aragorn and became the Evenstar of the Fourth Age.",
       "After the War of the Ring Arwen came to live in Lothlórien and later the Undying Lands. Her choice of mortality for love of Aragorn gave the King the strength to face his final battles."],
 
-    // Denethor: Steward of Gondor, appears in LOTR and Appendices only. Tag was "l,s" but corpus shows 6 silmarillion hits that are not about the character (Third Age steward). Fix to "l".
-    "denethor": ["l",
+    // Denethor-II: Steward of Gondor, appears in LOTR and Appendices only. Tag was "l,s" but corpus shows 6 silmarillion hits that are not about the character (Third Age steward). Fix to "l".
+    "denethor-ii": ["l",
       "Denethor II, Steward of Gondor who looked into the palantír and despaired. Father of Boromir and Faramir.",
       "Steward of Gondor in the final years of the Third Age, Denethor's pride and despair led to his downfall. After the war his son Faramir became Steward of Ithilien under King Elessar."],
   },
