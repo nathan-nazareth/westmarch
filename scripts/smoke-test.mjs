@@ -175,6 +175,16 @@ const verseDoc = await waitFor(`document.querySelector(".riddle-cave-banner") ? 
 check(verseDoc === "cave", "the verse page opens a document", `got ${verseDoc}`);
 cleanPage("guide verse document");
 
+// The dictionary lists every word with the head of its definition, and opens
+// the rest of it when the reader asks.
+await go("/guide/dictionary");
+const dictWords = await waitFor(`document.querySelectorAll(".dict-entry").length`);
+check(Number(dictWords) > 50, "the dictionary lists its words", `got ${dictWords}`);
+await ev(`document.querySelector(".dict-more")?.click(); 1`);
+const dictOpen = await waitFor(`document.querySelector(".dict-gloss")?.textContent.length > 600 ? "open" : ""`);
+check(dictOpen === "open", "a dictionary word opens its whole definition", `got ${dictOpen}`);
+cleanPage("guide dictionary");
+
 // ── 2. Spoiler gate ────────────────────────────────────────────────────────
 await go("/guide/character/turin");
 check((await ev("document.querySelectorAll('.deep-body.open').length")) === 0, "endings hidden by default");
