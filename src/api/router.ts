@@ -83,6 +83,10 @@ ${placeholders}`,
   // Keep bind parameters flat so a flush can spread them directly into the
   // prepared INSERT without allocating a second flattened array.
   let fightQueue: number[] = [];
+  // One reusable args buffer for the chunked INSERTs. The flush copies each
+  // chunk into it instead of slicing a fresh array, so a batched chronicle
+  // write keeps its heap steady and leaves per-chunk allocation off the GC.
+  const flushArgs: number[] = [];
   // Serve pending bouts from memory so history reads do not force a tiny
   // SQLite transaction; the database flush can wait for a full batch.
   // Only the eight newest pending bouts can appear in the history response,
@@ -105,7 +109,11 @@ ${placeholders}`,
     for (const { rows, statement } of fightInsertStatements) {
       const rowParams = rows * 4;
       while (params.length - offset >= rowParams) {
-        statement.run(...params.slice(offset, offset + rowParams));
+        // Refill the shared buffer rather than slicing a fresh array, so a
+        // batched chronicle write leaves no per-chunk allocations for the GC.
+        flushArgs.length = rowParams;
+        for (let i = 0; i < rowParams; i++) flushArgs[i] = params[offset + i];
+        statement.run(...flushArgs);
         offset += rowParams;
       }
     }
