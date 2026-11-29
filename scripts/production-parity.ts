@@ -13,13 +13,13 @@ import { EXTRA_ALIASES } from "../src/content/aliases.ts";
 import { PLACES, ARTICLES } from "../src/content/guide/world.ts";
 import { SPECIES, slugify, type Vigor } from "../src/domain/species.ts";
 import { powerScore } from "../src/domain/combat.ts";
-import { DatabaseSync } from "node:sqlite";
+import { Database } from "bun:sqlite";
 import { readFileSync } from "node:fs";
 import { makeLinker } from "../src/domain/linker.ts";
 import { PLACE_LINK_ALIASES } from "../src/content/guide/world.ts";
 
 // Mirror the server's linker exactly: same entity set, same alias rule.
-const _linkDb = new DatabaseSync("db/duels.db", { readOnly: true });
+const _linkDb = new Database("db/duels.db", { readonly: true });
 const _entities: { slug: string; kind: "character" | "place"; phrase: string }[] = [];
 for (const c of _linkDb.prepare("SELECT slug, name, aliases FROM characters").all() as any[]) {
   _entities.push({ slug: c.slug, kind: "character", phrase: c.name });
@@ -140,7 +140,7 @@ if (rosterRes.status !== 200) {
   log(`  prod payload version tag: ${rosterRes.body.v}`);
 
   // 1b. prod roster vs the local characters table (the deploy's real source).
-  const db1 = new DatabaseSync("db/duels.db", { readOnly: true });
+  const db1 = new Database("db/duels.db", { readonly: true });
   const dbChars: any[] = db1.prepare("SELECT slug, name, aliases, species, faction, strength, mental, weapon, agility, experience, age, max_age, vigor, power, blurb FROM characters").all();
   const prodBy2 = new Map(prod.map((c) => [c.slug, c]));
   const dbDrift: string[] = [];
@@ -193,7 +193,7 @@ if (indexRes.status !== 200) {
 
   // ─── 3. Articles parity (local db articles table → prod) ──────────────────
   log("\n═══ 3. ARTICLES ═══");
-  const db = new DatabaseSync("db/duels.db", { readOnly: true });
+  const db = new Database("db/duels.db", { readonly: true });
   const localArticles: any[] = db.prepare("SELECT slug, title, kicker, body FROM articles ORDER BY id").all();
   log(`local articles (db/duels.db): ${localArticles.length}   prod articles: ${prodArticles.length}`);
   const prodArtSlugs = new Set(prodArticles.map((a) => a.slug));
