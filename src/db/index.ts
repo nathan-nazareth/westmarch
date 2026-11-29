@@ -28,6 +28,11 @@ db.exec("PRAGMA secure_delete = OFF;");
 // Wait for a held write lock (concurrent arena runs, watchdog sweeps) instead
 // of failing mid-seed with SQLITE_BUSY.
 db.exec("PRAGMA busy_timeout = 30000;");
+// Memory-map the read pages (characters, places, articles, dictionary are the
+// hot read sets) so frequent guide/arena reads resolve from the mapped region
+// instead of per-page VFS reads. Inert for write paths and safe in
+// rollback-journal mode; the OS reclaims the mapping under memory pressure.
+db.exec("PRAGMA mmap_size = 268435456;");
 
 export function createSchema() {
   db.exec(`
