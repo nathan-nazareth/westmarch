@@ -229,7 +229,9 @@ console.log(`Removed fighters:        ${removedCount}`);
 
 // Write new snapshot
 // Write fighters slug-sorted (matching the committed snapshot format) so a
-// no-drift run only changes the `generated` timestamp, not key order.
+// no-drift run leaves the file byte for byte as it was: a snapshot that only
+// changes its timestamp is noise in the diff, and it hides the one change
+// that matters — a fighter's power moving.
 const sortedCurrent = Object.fromEntries(
   Object.entries(current).sort(([a], [b]) => a.localeCompare(b))
 );
@@ -238,8 +240,17 @@ const newSnapshot: Snapshot = {
   weights: { weapon: 0.24, strength: 0.21, experience: 0.20, mental: 0.19, agility: 0.16 },
   fighters: sortedCurrent,
 };
-writeFileSync(SNAPSHOT_PATH, JSON.stringify(newSnapshot, null, 2) + "\n");
-console.log(`\n✅ New snapshot written to data/roster-power-snapshot.json`);
+const savedSnapshot = existsSync(SNAPSHOT_PATH) ? JSON.parse(readFileSync(SNAPSHOT_PATH, "utf8")) : null;
+const sameFighters =
+  savedSnapshot &&
+  JSON.stringify(savedSnapshot.fighters) === JSON.stringify(sortedCurrent) &&
+  JSON.stringify(savedSnapshot.weights) === JSON.stringify(newSnapshot.weights);
+if (sameFighters) {
+  console.log("\n✅ No drift — the snapshot is unchanged, so it was left alone.");
+} else {
+  writeFileSync(SNAPSHOT_PATH, JSON.stringify(newSnapshot, null, 2) + "\n");
+  console.log("\n✅ New snapshot written to data/roster-power-snapshot.json");
+}
 
 // Exit with code 1 if any drift found (for CI)
 if (driftCount > 0 || newCount > 0 || removedCount > 0) {

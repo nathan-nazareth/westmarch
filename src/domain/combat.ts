@@ -57,10 +57,22 @@ export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
       : 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3);
   }
 
+  // Evict only this vigor's tree, not the whole cache: a full clear used
+  // to force the other two vigours' fighters to recompute their age effects
+  // when any single tree outgrew its share of the global limit. The global
+  // counter still bounds total retained leaves; if the remaining trees alone
+  // already reach the limit, fall back to a full clear.
   if (ageEffectCacheSize >= AGE_EFFECT_CACHE_LIMIT) {
-    AGE_EFFECT_CACHE.clear();
-    ageEffectCacheSize = 0;
+    const evicted = AGE_EFFECT_CACHE.get(vigor);
+    if (evicted) {
+      for (const ageMap of evicted.values()) ageEffectCacheSize -= ageMap.size;
+      AGE_EFFECT_CACHE.delete(vigor);
+    }
     ageCache = undefined;
+    if (ageEffectCacheSize >= AGE_EFFECT_CACHE_LIMIT) {
+      AGE_EFFECT_CACHE.clear();
+      ageEffectCacheSize = 0;
+    }
   }
 
   let vigorCache = AGE_EFFECT_CACHE.get(vigor);
