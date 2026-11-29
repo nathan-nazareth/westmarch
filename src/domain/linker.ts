@@ -149,6 +149,22 @@ class EntityTrie {
   isStartChar(c: string): boolean {
     return this.startChars.has(c);
   }
+
+  /**
+   * The longest phrase in this text that the linker knows, ignoring word
+   * boundaries — used to resolve a wiki target like [[King of Rohan]].
+   */
+  longestMatch(text: string): Entity | null {
+    let node = this.root;
+    let found: Entity | null = null;
+    for (const ch of text) {
+      const next = node.children.get(ch);
+      if (!next) break;
+      node = next;
+      if (node.isEnd && node.entity) found = node.entity;
+    }
+    return found;
+  }
 }
 
 /**
@@ -170,6 +186,15 @@ export function makeLinker(entities: Entity[]): (text: string, selfSlug?: string
   // Build the trie once
   const trie = new EntityTrie(entities);
 
+  // A wiki link may name a page by its slug ([[melkor-prime]]) as well as by
+  // its name ([[Varda]]). The first entity for a slug carries the name to
+  // show, because the callers list the name before the aliases.
+  const bySlug = new Map<string, Entity>();
+  for (const e of entities) {
+    const key = e.slug.toLowerCase();
+    if (!bySlug.has(key)) bySlug.set(key, e);
+  }
+
   return (text: string, selfSlug?: string): string => {
     if (!trie.startChars.size) return escapeHtml(text);
 
@@ -183,6 +208,33 @@ export function makeLinker(entities: Entity[]): (text: string, selfSlug?: string
     let i = 0;
     while (i < len) {
       const c = escaped[i];
+
+      // A wiki link: [[Varda]] or [[melkor-prime]]. The author named the
+      // page directly, so it becomes a link to that page — no brackets left
+      // on the page, and the name to show is the one the page carries.
+      if (c === "[" && escaped[i + 1] === "[") {
+        const close = escaped.indexOf("]]", i + 2);
+        if (close > i + 2) {
+          const target = escaped.slice(i + 2, close);
+          const slugKey = target.toLowerCase();
+          const byName = trie.longestMatch(target);
+          const bySlugHit = bySlug.get(slugKey);
+          const entity = bySlugHit ?? byName;
+          if (i > lastMatchEnd) result.push(escaped.slice(lastMatchEnd, i));
+          if (entity && entity.slug !== selfSlug) {
+            const label = bySlugHit ? entity.phrase : target;
+            result.push(`<a href="/guide/${entity.kind}/${entity.slug}">${label}</a>`);
+            seen.add(entity.slug);
+          } else {
+            // Unknown, or the page itself: plain words, but no stray brackets.
+            result.push(target);
+          }
+          lastMatchEnd = close + 2;
+          i = close + 2;
+          continue;
+        }
+      }
+
       if (!trie.isStartChar(c)) {
         i++;
         continue;

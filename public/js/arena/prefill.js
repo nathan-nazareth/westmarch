@@ -12,10 +12,18 @@ export function prefill() {
   if (a || b) {
     if (a) pick("a", a, { setInput: true });
     if (b) pick("b", b, { setInput: true });
-    // One side arrived with an unknown or missing slug: quietly backfill
-    // it with a featured warrior instead of leaving the duel dead.
-    if (!a && featA) pick("a", featA, { setInput: true, quiet: true });
-    if (!b && featB && featB.slug !== a?.slug) pick("b", featB, { setInput: true, quiet: true });
+    // One side arrived with an unknown or missing slug: quietly backfill it
+    // with a featured warrior that isn't the filled side, so the duel is
+    // never left half-dead even when the filled side is itself a featured
+    // warrior (e.g. arriving with ?a=durins-bane).
+    if (!state.b && state.a) {
+      const cand = (featB && featB.slug !== state.a.slug) ? featB : (featA && featA.slug !== state.a.slug ? featA : null);
+      if (cand) pick("b", cand, { setInput: true, quiet: true });
+    }
+    if (!state.a && state.b) {
+      const cand = (featA && featA.slug !== state.b.slug) ? featA : (featB && featB.slug !== state.b.slug ? featB : null);
+      if (cand) pick("a", cand, { setInput: true, quiet: true });
+    }
     // A shared link can carry the same slug on both sides — quietly swap
     // side B for a featured warrior so no one ends up in a mirror duel.
     if (state.b?.slug && state.b.slug === state.a?.slug && featB && featB.slug !== state.a?.slug) {

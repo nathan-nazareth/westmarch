@@ -69,6 +69,20 @@ ok(!linker("Elrond Half-elven", "elrond-half").includes("<a"), "linker never lin
 ok(linker("Elrond Half-elven").includes("elrond-half"), "linker prefers the longest phrase");
 ok(linker("Durin's Bane rose").includes("durins-bane"), "linker matches apostrophe names");
 ok(linker("<b>&").includes("&lt;b&gt;&amp;"), "linker escapes html");
+const wiki = makeLinker([
+  { slug: "varda", kind: "character", phrase: "Varda" },
+  { slug: "rohan", kind: "place", phrase: "Rohan" },
+  { slug: "gandalf", kind: "character", phrase: "Gandalf" },
+]);
+ok(
+  wiki("With [[varda]]").includes('href="/guide/character/varda">Varda</a>'),
+  "linker turns a wiki slug into a link with the page's name"
+);
+ok(wiki("[[Gandalf the Grey]] of the Noldor").includes(">Gandalf the Grey</a>"), "linker keeps a wiki name as written");
+ok(wiki("the [[rohan]] musters").includes('href="/guide/place/rohan"'), "a wiki link reaches places too");
+ok(!wiki("a [[no-such-page]] here").includes("[["), "an unknown wiki target leaves plain words, no brackets");
+ok(!wiki("the [[gandalf]] page", "gandalf").includes("<a"), "a wiki link never links a page to itself");
+ok(wiki("plain Varda stays").includes("<a"), "plain names still link without the brackets");
 
 // 6. Canon-duel integrity against the live DB
 const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"));
