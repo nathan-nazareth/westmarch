@@ -269,16 +269,30 @@ ${placeholders}`,
 
   /** True when a POST claims a cross-site origin. A browser always names
    *  the page that sent it (Origin), so a form planted on another site is
-   *  visible; tools that post directly name nothing and pass untouched. */
+   *  visible; tools that post directly name nothing and pass untouched.
+   *
+   *  The verdict is a pure function of the (origin, host) pair, and the
+   *  arena's duel POSTs name the same pair on every request, so memoize it
+   *  in a small table: a burst of duels then pays one URL parse instead of
+   *  one per request. An open scanner naming unbounded origins only pins
+   *  the bounded table, which keeps filling at the limit. */
+  const CROSS_SITE_MEMO_LIMIT = 128;
+  const crossSiteMemo = new Map<string, boolean>();
   function crossSitePost(headers: Record<string, string | undefined>): boolean {
     const origin = headers["origin"];
     if (!origin) return false;
     const host = (headers["x-forwarded-host"] || headers["host"] || "").split(",")[0].trim().toLowerCase();
+    const key = origin + "\0" + host;
+    const memoized = crossSiteMemo.get(key);
+    if (memoized !== undefined) return memoized;
+    let verdict: boolean;
     try {
-      return new URL(origin).host.toLowerCase() !== host;
+      verdict = new URL(origin).host.toLowerCase() !== host;
     } catch {
-      return true;
+      verdict = true;
     }
+    if (crossSiteMemo.size < CROSS_SITE_MEMO_LIMIT) crossSiteMemo.set(key, verdict);
+    return verdict;
   }
 
   // ── Lazily-built caches: linker, glossary, place join, roster payload ──
