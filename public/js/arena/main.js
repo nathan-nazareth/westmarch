@@ -311,7 +311,11 @@ document.addEventListener("click", (e) => {
   // updateFightButton hides the error line whenever the two sides are not an
   // identical pair, so the missing-warrior note must land after it.
   if (missing) showError(`${missing} is no longer in the chronicle — pick that side of the duel to continue.`);
-  // Both slots are now filled — put the keyboard caret on the action that
-  // resolves the duel, not back on the search box.
-  $("fight-btn").focus();
+  // Put the keyboard where the next action lives: when a side is missing,
+  // that side's search box, so a keyboard user can name a replacement
+  // warrior instead of being stranded on a Resolve button that won't open;
+  // only when both slots stand does the caret go to the resolve button.
+  const side = !state.a ? "a" : !state.b ? "b" : null;
+  if (side) $(`input-${side}`).focus();
+  else $("fight-btn").focus();
 });
