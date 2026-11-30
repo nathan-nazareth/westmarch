@@ -430,6 +430,12 @@ ${placeholders}`,
   // instead of a query plus a fresh JSON.stringify on every page load.
   let characterPageCache: { version: number; rows: Map<string, string | null> } | null = null;
 
+  // The guide character page is the most-visited guide route: its payload
+  // (relations, linkified prose, alias/book splits) was recomputed on every
+  // request. It changes only when the roster or relations table commits a new
+  // data version, so hold one built payload per slug, rebuilt only on a move.
+  let guideCharacterCache: { version: number; rows: Map<string, any> } | null = null;
+
   let placesData: { home: Map<string, string>; notables: Map<string, any[]>; names: Map<string, string> } | null = null;
   function placeData() {
     if (!placesData) {
@@ -856,20 +862,35 @@ ${placeholders}`,
         // two rather than 404.
         const moved = LEGACY_CHARACTER_SLUGS[slug];
         if (moved) return { type: "redirect", status: 308, location: `/api/guide/character/${moved}`, headers: cache };
-        const c = q(`SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, books
-                     FROM characters WHERE slug = ?`).get(slug);
-        if (!c) return json({ error: "Unknown character." }, 404);
-        const home = (() => { const s = placeData().home.get(c.slug); return s ? { slug: s, name: placeNameOf(s) } : null; })();
-        return json({
-          slug: c.slug, name: c.name, species: c.species, faction: c.faction,
-          kind: kindOf(c.slug, c.species),
-          aliases: (c.aliases || "").split(",").map((a: string) => a.trim()).filter(Boolean),
-          books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
-          desc_html: linkify(c.guide_desc || c.blurb, c.slug),
-          deep_html: c.guide_deep ? linkify(c.guide_deep, c.slug) : "",
-          relations: relationsForRows(c.slug, relationsData().rows, nameOf),
-          home,
-        }, 200, cache);
+        // Serve the built payload straight from the version-keyed cache; the
+        // DB query, linkify pass and alias/book work happen only on a miss.
+        const version = platform.writable ? currentDataVersion() : -1;
+        if (!guideCharacterCache || guideCharacterCache.version !== version) {
+          guideCharacterCache = { version, rows: new Map() };
+        }
+        let page = guideCharacterCache.rows.get(slug);
+        if (page === undefined) {
+          const c = q(`SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, books
+                       FROM characters WHERE slug = ?`).get(slug);
+          page = c
+            ? {
+                slug: c.slug, name: c.name, species: c.species, faction: c.faction,
+                kind: kindOf(c.slug, c.species),
+                aliases: (c.aliases || "").split(",").map((a: string) => a.trim()).filter(Boolean),
+                books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
+                desc_html: linkify(c.guide_desc || c.blurb, c.slug),
+                deep_html: c.guide_deep ? linkify(c.guide_deep, c.slug) : "",
+                relations: relationsForRows(c.slug, relationsData().rows, nameOf),
+                home: (() => { const s = placeData().home.get(c.slug); return s ? { slug: s, name: placeNameOf(s) } : null; })(),
+              }
+            : null;
+          // Pin known pages; a 404 probe of an unknown slug must not re-query
+          // forever, but an open scanner may name unbounded slugs, so only pin
+          // negatives while the map stays small (mirrors characterPageCache).
+          if (page || guideCharacterCache.rows.size < 1024) guideCharacterCache.rows.set(slug, page);
+        }
+        if (!page) return json({ error: "Unknown character." }, 404);
+        return json(page, 200, cache);
       }
 
       if (rest.startsWith("place/")) {
