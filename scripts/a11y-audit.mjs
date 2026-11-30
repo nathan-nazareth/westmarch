@@ -61,7 +61,7 @@ const ev = async (expr) => {
   return result?.result?.value ?? result?.result?.description ?? null;
 };
 
-const pages = ["/arena", "/guide", "/guide/character/gandalf", "/nightshift"];
+const pages = ["/arena", "/guide", "/guide/character/gandalf", "/nightshift", "/no-such-page"];
 
 for (const path of pages) {
   console.log(`\n=== Testing ${path} ===`);

@@ -685,11 +685,16 @@ ${placeholders}`,
         // matter which order the request named the fighters; a boolean compare
         // reuses the order test already computed for the cache key.
         const winnerIsA = result.winnerIsFirst === aFirst;
-        fightQueue.push(
-          winnerIsA ? a.id : b.id,
-          winnerIsA ? b.id : a.id,
-          result.winner.power, result.loser.power,
-        );
+        // Write the row into the pre-sized queue instead of push(): push
+        // spreads four values into a temporary array argument on every duel
+        // - one allocation the bounded flush path already pays for nothing,
+        // since flushFightsInTx only reads the queue by index and length.
+        const qLen = fightQueue.length;
+        fightQueue[qLen]     = winnerIsA ? a.id : b.id;
+        fightQueue[qLen + 1] = winnerIsA ? b.id : a.id;
+        fightQueue[qLen + 2] = result.winner.power;
+        fightQueue[qLen + 3] = result.loser.power;
+        fightQueue.length = qLen + 4;
         // Pool the pending-history slots: after the first eight duels every
         // slot exists, so the hot write path overwrites fields in place and
         // leaves no per-bout allocation for the GC. The /api/fights poll

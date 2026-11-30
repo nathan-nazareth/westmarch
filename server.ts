@@ -293,6 +293,16 @@ Bun.serve({
       const asset = staticResponse(req, path);
       if (asset) return secure(asset);
 
+      // A path the book does not hold gets the book's own lost page, with
+      // the status a lost page should carry.
+      const lost = staticAsset("404.html");
+      if (lost) {
+        return secure(new Response(lost.file, {
+          status: 404,
+          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+        }));
+      }
+
       return new Response("Not found", { status: 404 });
     } catch (err) {
       console.error(err);

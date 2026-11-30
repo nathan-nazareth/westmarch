@@ -295,7 +295,11 @@ const roster = await fetch(`${BASE}/api/roster`).then((r) => r.json()).catch(() 
 check(!!roster && Array.isArray(roster.characters) && roster.characters.length > 200, "roster payload has the full cast");
 check(typeof roster?.readonly === "boolean", "roster flags readonly for the client");
 
-// ── 7. The night-shift board ───────────────────────────────────────────────
+// ── 8. A path the book does not hold ───────────────────────────────────────
+const lost = await fetch(`${BASE}/no-such-page`).then((r) => r.text()).catch(() => "");
+check(lost.includes("not in the book"), "an unknown path gives the lost page", `${lost.length}b`);
+
+// ── 9. The night-shift board ───────────────────────────────────────────────
 await go("/nightshift");
 check((await ev("document.querySelectorAll('.session').length")) >= 0, "night-shift board renders");
 const shift = await fetch(`${BASE}/api/nightshift`).then((r) => r.json()).catch(() => null);

@@ -35,7 +35,8 @@
     // canonicalising of "/guide.html" to "/guide" (which would fight the
     // rewrites below).
     "html_handling": "none",
-    "not_found_handling": "none",
+    // A path the book does not hold gets the book's own lost page.
+    "not_found_handling": "404-page",
     // Everything except the API is a static file, served by the edge.
     "run_worker_first": ["/api/*"]
   },
