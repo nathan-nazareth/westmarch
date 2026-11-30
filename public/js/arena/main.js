@@ -86,7 +86,23 @@ document.addEventListener("keydown", (e) => {
   // Enter-to-navigate: the fight button must not swallow it.
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable || t.tagName === "BUTTON" || t.tagName === "A")) return;
   const btn = $("fight-btn");
-  if (!btn || btn.disabled) return;
+  if (!btn) return;
+  if (btn.disabled) {
+    // One side is still empty (and no resolve is in flight): instead of
+    // Enter doing nothing on a bare board, hand the caret to the slot that
+    // still needs a warrior — the same handoff the "c" shortcut makes.
+    if (!state.resolving && !(state.a && state.b)) {
+      const side = !state.a ? "a" : "b";
+      const input = $(`input-${side}`);
+      if (input) {
+        e.preventDefault();
+        input.focus();
+        input.select();
+        return;
+      }
+    }
+    return;
+  }
   e.preventDefault();
   btn.click();
 });
