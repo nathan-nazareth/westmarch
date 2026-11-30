@@ -143,6 +143,23 @@ document.addEventListener("keydown", (e) => {
   newBtn.click();
 });
 
+// "m" refights the last verdict: the same two warriors, a fresh resolve.
+// It only makes sense once the verdict is on the board, so the guard mirrors
+// the "n" shortcut and the resolve button's own in-flight protection.
+const rematchBtn = $("rematch-btn");
+if (rematchBtn) {
+  rematchBtn.setAttribute("aria-keyshortcuts", "m");
+  rematchBtn.title = "Press M to fight the same two warriors again";
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "m" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if ($("verdict").hidden || state.resolving) return;
+  e.preventDefault();
+  $("rematch-btn").click();
+});
+
 function reset() {
   clearResult();
   for (const side of ["a", "b"]) {
@@ -234,6 +251,11 @@ document.addEventListener("click", (e) => {
     case "copy-btn":
       if (!state.a || !state.b) return; // Only copy if both fighters are picked
       copyPermalink($("copy-btn"));
+      break;
+    case "rematch-btn":
+      // A verdict is on the board only when both warriors stand, so the
+      // re-resolve's own guard is enough: it fights the same pair again.
+      resolveMatchup();
       break;
   }
 });
