@@ -108,16 +108,24 @@ const PROBES = [
   { label: "a megabyte as a meaning", path: "/api/request", method: "POST", body: JSON.stringify({ name: "x", meaning: "y".repeat(1_000_000) }), expect: "refuse" },
   { label: "a nonsense reply address", path: "/api/request", method: "POST", body: JSON.stringify({ name: "x", meaning: "y", email: "not-an-address" }), expect: "refuse" },
   { label: "a megabyte as a word", path: "/api/guide/dictionary", method: "POST", body: JSON.stringify({ word: "w".repeat(1_000_000), gloss: "g" }), expect: "refuse" },
+
+  // Where the request claims to come from: a browser always names the
+  // page that sent a POST, so a cross-site origin must be refused.
+  { label: "a cross-site origin on a duel", path: "/api/fight", method: "POST", body: JSON.stringify({ a: "gandalf", b: "balrog" }), headers: { origin: "https://evil.example" }, expect: "refuse" },
+  { label: "a cross-site origin on a letter", path: "/api/request", method: "POST", body: JSON.stringify({ name: "x", meaning: "y" }), headers: { origin: "https://evil.example" }, expect: "refuse" },
 ];
 
 const MARKUP_BODY = /(<script|onerror\s*=|javascript:)/i;
 
-async function probe({ label, path, expect, method = "GET", body }) {
+async function probe({ label, path, expect, method = "GET", body, headers: extra }) {
   let res;
   try {
     res = await fetch(`${BASE}${path}`, {
       method,
-      headers: body !== undefined ? { "content-type": "application/json" } : undefined,
+      headers: {
+        ...(body !== undefined ? { "content-type": "application/json" } : {}),
+        ...(extra ?? {}),
+      },
       body: body !== undefined ? body : undefined,
       redirect: "manual",
       signal: AbortSignal.timeout(15_000),
