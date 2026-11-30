@@ -59,14 +59,24 @@ function renderTape() {
     tape.appendChild(div);
     const wl = div.querySelector(".tbar.left .tfill");
     const wr = div.querySelector(".tbar.right .tfill");
-    if (unknownA || unknownB) continue; // an unknowable bar is left to the CSS
-    // Both bars are drawn on a shared scale: when either value exceeds 100
-    // (the power line, often), cap at the larger value so the bars still
-    // show the relative gap instead of both reading as a full bar.
+    // When the Eldest sits on one side, only that side is unknowable: leave its
+    // bar to the CSS, but still weigh the known side against the 0–100 scale so
+    // its printed number and its bar tell the same story instead of the bar
+    // falsely reading empty next to a real figure.
+    if (unknownA && unknownB) continue;
     requestAnimationFrame(() => setTimeout(() => {
-      const scale = Math.max(100, va, vb);
-      wl.setAttribute("width", ((va / scale) * 100).toFixed(1));
-      wr.setAttribute("width", ((vb / scale) * 100).toFixed(1));
+      if (!unknownA && !unknownB) {
+        // Both bars are drawn on a shared scale: when either value exceeds 100
+        // (the power line, often), cap at the larger value so the bars still
+        // show the relative gap instead of both reading as a full bar.
+        const scale = Math.max(100, va, vb);
+        wl.setAttribute("width", ((va / scale) * 100).toFixed(1));
+        wr.setAttribute("width", ((vb / scale) * 100).toFixed(1));
+      } else {
+        // One side is the Eldest: weigh only the known side on the 0–100 scale.
+        if (!unknownA) wl.setAttribute("width", (Math.min(1, va / Math.max(100, va)) * 100).toFixed(1));
+        if (!unknownB) wr.setAttribute("width", (Math.min(1, vb / Math.max(100, vb)) * 100).toFixed(1));
+      }
     }, 8));
   }
 }
