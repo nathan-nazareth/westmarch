@@ -3,6 +3,7 @@
 #   bun run seed      reseeds db/duels.db from src/content (roster + packs)
 #   bun run test      unit tests
 #   bun run guide:qa  guide-page QA (auto-linker, book tags, contents regions)
+#   bun run css:lint  dead classes, off-scale spacing, undefined variables
 #   bun run typecheck tsc --noEmit
 #   prepare:cf        mirrors the portraits and bundles data/ for the Worker
 #   wrangler --dry-run  proves the Worker still builds
@@ -81,6 +82,11 @@ jobs:
 
       - name: Guide QA
         run: bun run guide:qa
+
+      # Dead classes, off-scale spacing and custom properties the stylesheets
+      # use but never define — the last of which silently kills a rule.
+      - name: CSS lint
+        run: bun run css:lint
 
       - name: Typecheck
         run: bun run typecheck
