@@ -1012,6 +1012,34 @@ ok(unparsable.length === 0,
   }
 }
 
+// 17b. The dictionary is reader-written as well, and every insert busts
+// the glossary caches, so a spam run would slow the whole book down. The
+// limiter counts every attempt; the words sent here are empty, so nothing
+// is written to the book.
+{
+  const writable = {
+    db,
+    writable: true,
+    imageFiles: () => [],
+    dataFs: { readText: () => null, listDir: () => [] },
+  } as any;
+  const dictHandle = createRouter(writable);
+  const dictPost = async () => {
+    const res = await dictHandle({
+      method: "POST",
+      path: "/api/guide/dictionary",
+      query: new URLSearchParams(),
+      headers: { "cf-connecting-ip": "198.51.100.5" },
+      body: { word: "", gloss: "nothing" },
+    } as any);
+    return (res as { status: number }).status;
+  };
+  const dictStatuses: number[] = [];
+  for (let i = 0; i < 13; i++) dictStatuses.push(await dictPost());
+  ok(dictStatuses.slice(0, 12).every((s) => s === 400), "limits: a reader may try a few words an hour");
+  ok(dictStatuses[12] === 429, "limits: a reader past the window is told to wait at the dictionary too");
+}
+
 // 18. The night-shift board and the verse page — both read files that
 // something else writes, so both must survive a file that is missing,
 // late, or not what it should be.
