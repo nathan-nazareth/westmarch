@@ -8,7 +8,7 @@ import { scoreMatch } from "../domain/matcher.js";
 import { buildNameIndex, normName, resolveName } from "../domain/names.js";
 import { acceptsGzip, worthCompressing } from "../api/compress.js";
 import { makeLinker, isPoisonedPhrase, normalizePhrase } from "../domain/linker.js";
-import { placeJoin, topNotables, factionKey } from "../domain/places.js";
+import { placeJoin, topNotables } from "../domain/places.js";
 import { buildGlossary, searchGlossary, firstLine } from "../domain/glossary.js";
 import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
@@ -104,7 +104,6 @@ const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"));
 // The arena server writes fight rows continuously; a read-write handle
 // recovers a hot journal and waits for write locks via busy_timeout.
 db.exec("PRAGMA busy_timeout = 30000;");
-const slugs = new Set((db.query("SELECT slug FROM characters").all() as { slug: string }[]).map((r) => r.slug));
 
 //
 // The lookups above normalise "a|b" to sorted order, so a pairing resolves
@@ -115,7 +114,6 @@ const slugs = new Set((db.query("SELECT slug FROM characters").all() as { slug: 
 // These checks are the guard against both.
 {
   const roster = db.query("SELECT slug, name, aliases, aliases_norm, strength, mental, weapon, agility, experience, age, max_age, vigor FROM characters").all() as any[];
-  const bySlug = new Map(roster.map((c) => [c.slug, c]));
 
   // Exceptions: same person in different forms
   const SAME_PERSON = new Set([
@@ -578,7 +576,6 @@ for (const s of exempt) {
   };
   const tip = revParse("HEAD");        // HEAD
   const parent = revParse("HEAD~1");   // HEAD~1
-  const ancestor = revParse("HEAD~2"); // HEAD~2
 
   // The hook is a POSIX shell script. Windows cannot exec a shebang file
   // directly, so go through sh there; when sh is not on PATH the guard
