@@ -919,6 +919,26 @@ ok(unparsable.length === 0,
     if (saved.request !== undefined) process.env.REQUEST_EMAIL = saved.request;
   }
 
+  // A name is a string. Anything else used to throw deep in the matcher and
+  // answer 500 — an unhandled throw on the route that every duel goes through.
+  const duel = async (a: unknown, b: unknown) => {
+    const res = await handle({
+      method: "POST",
+      path: "/api/fight",
+      query: new URLSearchParams(),
+      headers: {},
+      body: { a, b },
+    } as any);
+    return res as { status: number };
+  };
+  ok((await duel({}, {})).status === 400, "duels: an object is not a fighter's name");
+  ok((await duel([1, 2], [3])).status === 400, "duels: an array is not a fighter's name");
+  ok((await duel(1, 2)).status === 400, "duels: a number is not a fighter's name");
+  ok((await duel(true, false)).status === 400, "duels: a boolean is not a fighter's name");
+  ok((await duel("", "Gollum")).status === 400, "duels: an empty name names nobody");
+  ok((await duel(null, null)).status === 400, "duels: no name at all names nobody");
+  ok((await duel("Aragorn", "Gollum")).status === 200, "duels: two real names still fight");
+
   // The letter the reader falls back to must carry the whole request.
   const payload = {
     kind: "place",

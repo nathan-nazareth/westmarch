@@ -44,9 +44,19 @@ export const HUMAN_SPECIES = new Set([
 // The kind of being as a reader should see it. "Man" is the one race-name that
 // is a male noun in English, so the women of Men read "Woman". The other human
 // people-names are unmarked and stand as written.
+// The portrait and guide routes ask for the same fighters' kinds over and
+// over, and the answer depends only on the slug + species pair, so memoize
+// it: a repeat ask pays one map lookup instead of the record probe. The
+// roster is finite, so the cache is bounded by it and nothing is retained
+// past the kinds ever printed.
+const KIND_CACHE: Map<string, string> = new Map();
 export function kindOf(slug: string, species: string): string {
-  if (species === "Man" && FEMALE_HUMANS[slug]) return "Woman";
-  return species;
+  const key = slug + "\0" + species;
+  const cached = KIND_CACHE.get(key);
+  if (cached !== undefined) return cached;
+  const kind = species === "Man" && FEMALE_HUMANS[slug] ? "Woman" : species;
+  KIND_CACHE.set(key, kind);
+  return kind;
 }
 
 /** Every woman of Men, so her page reads "Woman" and not "Man". */

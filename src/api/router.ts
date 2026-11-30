@@ -668,7 +668,10 @@ ${placeholders}`,
 
     if (path === "/api/fight" && req.method === "POST") {
       const body = req.body as { a?: string; b?: string } | null;
-      if (!body?.a || !body?.b) return json({ error: "Provide two fighters." }, 400);
+      // A name is a string: anything else — an object, a number, an array —
+      // would throw deep in the matcher, so it is refused at the door.
+      if (typeof body?.a !== "string" || typeof body?.b !== "string" || !body.a || !body.b)
+        return json({ error: "Provide two fighters." }, 400);
       if (body.a === body.b) return json({ error: "A warrior cannot duel himself." }, 400);
       const [a, b] = fightCharacters(body.a, body.b);
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);

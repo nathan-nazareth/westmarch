@@ -33,7 +33,8 @@
     "riddle": "bun src/tools/riddle.ts",
     "books:import": "bun scripts/import-book.ts",
     "books:check": "bun scripts/quote-check.ts",
-    "check": "bun src/tools/check.ts"
+    "check": "bun src/tools/check.ts",
+    "security:audit": "node scripts/security-audit.mjs"
   },
   "engines": {
     "node": "24.x"
