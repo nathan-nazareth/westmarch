@@ -124,7 +124,9 @@ ${placeholders}`,
   // the ring walk and the per-poll response allocation entirely.
   let lastFightsPollSeq = -1;
   let lastFightsPollVersion = -1;
-  let memoizedFightsRows: { winner: string; loser: string; fought_at: string }[] | null = null;
+  // The serialized bytes of the last-built page: the adapter would otherwise
+  // JSON.stringify the row array on every unchanged poll of the endpoint.
+  let memoizedFightsBody = "";
   const pendingFights: Array<{ winner: string; loser: string; foughtAt: string } | null> =
     new Array(PENDING_HISTORY_LIMIT).fill(null);
   let pendingStampSecond = 0;
@@ -802,8 +804,8 @@ ${placeholders}`,
       // bumps the version - so an unchanged poll skips the ring walk, the
       // pending-page allocation and the db-need work entirely. This keeps
       // the arena's most-polled endpoint allocation-free between duels.
-      if (pendingSeq === lastFightsPollSeq && pendingResponseVersion === lastFightsPollVersion && memoizedFightsRows)
-        return json(memoizedFightsRows);
+      if (pendingSeq === lastFightsPollSeq && pendingResponseVersion === lastFightsPollVersion && memoizedFightsBody)
+        return { type: "body", status: 200, body: memoizedFightsBody, mime: "application/json; charset=utf-8" };
       // A full page of pending history needs no database read at all; a
       // partial page only fills the missing slots, so the hot polling
       // endpoint does no more work than the response demands.
@@ -844,8 +846,11 @@ ${placeholders}`,
         : recentPending;
       lastFightsPollSeq = pendingSeq;
       lastFightsPollVersion = pendingResponseVersion;
-      memoizedFightsRows = rows;
-      return json(rows);
+      // Serialize once when the page changes; the unchanged-poll path ships
+      // the remembered bytes, so the arena's most-polled endpoint leaves
+      // per-poll JSON encoding and per-poll allocation entirely behind.
+      memoizedFightsBody = JSON.stringify(rows);
+      return { type: "body", status: 200, body: memoizedFightsBody, mime: "application/json; charset=utf-8" };
     }
 
     if (path === "/api/nightshift") {
