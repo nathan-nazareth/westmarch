@@ -47,14 +47,16 @@ export const FIGHT_CAP = 4096;
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request).
  *  Total DELETE work is fixed in steady state (one row out per row in), so
- *  the only variable the hot insert path pays is trim FREQUENCY: each trim
- *  opens a write transaction and runs a batched DELETE that interrupts
- *  dueling. A 16× cap halves trim frequency again (one write transaction
- *  per 65 536 duels) while the bounded table still holds at most
- *  FIGHT_CAP + 16×FIGHT_CAP = 69 632 rows — ~5.5 MB at ~100 bytes a
- *  row, still below the ~9 MB an hour of dueling would otherwise ship
- *  through the bundled database — so each rarer trim stays cheap. */
-export const FIGHT_SLACK = FIGHT_CAP * 16;
+ *  the variable the flush path pays is the BATCH SIZE: every flush writes
+ *  the whole queued batch through the rollback journal in one go, so the
+ *  journal copy is proportional to the slack. An 8× cap keeps the bounded
+ *  table at at most FIGHT_CAP + 8×FIGHT_CAP = 36 864 rows — ~2.9 MB at
+ *  ~100 bytes a row, well below the ~9 MB an hour of dueling would
+ *  otherwise ship through the bundled database — so each flush and each
+ *  trim touches half the pages of the 16× cap while trim frequency stays
+ *  once per an hour of dueling (110 000 bouts >> 32 768), and the router's
+ *  fight queue holds half as many rows between flushes. */
+export const FIGHT_SLACK = FIGHT_CAP * 8;
 
 /** Total duels ever judged — AUTOINCREMENT's persistent sequence counter. */
 export function fightTotal(db: ChronicleDb): number {
