@@ -56,6 +56,9 @@ export function createRouter(platform: Platform) {
   // deployment, so a spray from many addresses cannot fill the inbox.
   const requestLimiter = createRateLimiter(6, 60 * 60 * 1000);
   const requestGlobalLimiter = createRateLimiter(240, 60 * 60 * 1000);
+  // The dictionary is reader-written too, and every insert busts the
+  // glossary caches, so a spam run would slow the whole book down.
+  const dictionaryLimiter = createRateLimiter(12, 60 * 60 * 1000);
   // The duel hot path writes one chronicle row per bout. Left to itself
   // SQLite runs every INSERT in its own transaction: a rollback journal, a
   // page write and a commit for each single fight. The rows are queued in
@@ -1022,6 +1025,9 @@ ${placeholders}`,
           // keeps the entry in its localStorage instead.
           if (!platform.writable)
             return json({ error: "The library is locked — additions are kept in your browser." }, 405);
+          const dictAddress = clientAddress(req.headers);
+          if (dictAddress !== "" && !dictionaryLimiter.allow(dictAddress))
+            return json({ error: "That is a lot of words for one hour. Come back a little later." }, 429, { "retry-after": "3600" });
           const raw = req.body as { word?: string; gloss?: string; origin?: string } | null;
           const word = String(raw?.word ?? "").trim().replace(/\s+/g, " ");
           const gloss = String(raw?.gloss ?? "").trim();
