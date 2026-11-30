@@ -1,6 +1,6 @@
 # Alqualondë
 
-Alqualondë (rendered in English as "Haven of Swans") was the great seaport of the [[Teleri]], the Third Kindred of the [[Elves]], who kept their dwelling in the undying lands of [[Aman]] after the Great March, for they alone of the Eldar had mastered the shipwright's craft and would not leave the Sea (*The Silmarillion*, "Of the Eldar"). The city lay on the western shore of Aman, in the bay of Mithrim, where the river of the same name ran down to the Sea, and it was the home-haven of [[Olwë]], lord of the Teleri, who in those days was chief of all the Eldar in their dwelling-land (*The Silmarillion*, "Of the Eldar").
+Alqualondë (also **Alvalonde**; glossed in English "Swan Haven") was the great seaport of the [[Teleri]], the Third Kindred of the [[Elves]], who kept their dwelling in the undying lands of [[Aman]] after the Great March, for they alone of the Eldar had mastered the shipwright's craft and would not leave the Sea (*The Silmarillion*, "Of the Eldar"). The city lay on the western shore of Aman, in the bay of Mithrim, where the river of the same name ran down to the Sea, and it was the home-haven of [[Olwë]], lord of the Teleri, who in those days was chief of all the Eldar in their dwelling-land (*The Silmarillion*, "Of the Eldar").
 
 ### {{guide_desc}}
 
