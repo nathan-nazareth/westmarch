@@ -62,6 +62,18 @@ function wireHistoryList(ul) {
       }
       return;
     }
+    const stale = target ? target.closest("button[data-stale-winner]") : null;
+    if (stale) {
+      // A stale row's warriors have left the roster; drop just this entry
+      // from the local chronicle and re-render.
+      const list = localMatches().filter(
+        (m) => !(m.winner === stale.dataset.staleWinner && m.loser === stale.dataset.staleLoser)
+      );
+      localStorage.setItem("matchups", JSON.stringify(list));
+      loadHistory();
+      setFooter();
+      return;
+    }
     const button = target ? target.closest("button[data-winner-slug]") : null;
     if (!button) return;
     const winner = button.dataset.winnerSlug;
@@ -82,10 +94,14 @@ export const recordMatchup = (winner, loser) => {
 
 export async function loadHistory() {
   let list = [];
+  let fromLocal = !!store.roster?.readonly;
   if (store.roster && !store.roster.readonly) {
-    try { list = await (await fetch("/api/fights")).json(); } catch {}
+    try { list = await (await fetch("/api/fights")).json(); } catch { fromLocal = true; }
   }
-  if (!Array.isArray(list) || !list.length) list = localMatches();
+  if (!Array.isArray(list) || !list.length) { list = localMatches(); fromLocal = true; }
+  // Stale rows can only be dismissed when they live in this browser's
+  // localStorage; the server chronicle is the authoritative record.
+  const canDismiss = fromLocal && store.roster?.readonly;
   const ul = $("history-list");
   wireHistoryList(ul);
   if (!list.length) {
