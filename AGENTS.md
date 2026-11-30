@@ -129,7 +129,7 @@ when it says so and its checks pass — the board never assumes.
 ### Deploying to Cloudflare
 
 1. Run `bun run seed` to update the database (it is committed, and the Worker bundles it). The seed is non-destructive — it keeps the fight chronicle and every fighter's row id.
-2. Run `npm run prepare:cf` to mirror the portraits and bundle the `data/` directory.
+2. Run `npm run prepare:cf` to mirror the portraits, bundle the `data/` directory, and write `public/sitemap.xml` (a build artifact, generated from the database — never committed by hand).
 3. Run `npm run deploy` (prepare + `npx wrangler deploy`) to deploy the Worker.
 4. Run `node scripts/smoke-test.mjs https://<your-worker-host>` against the live site.
 

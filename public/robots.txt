@@ -1,0 +1,10 @@
+# The Red Book is for reading. The night-shift board is the crew's own
+# instrument — it shows what each session is doing, and has no business in
+# an index. Everything else, portraits included, is fair game.
+User-agent: *
+Allow: /
+Disallow: /nightshift
+
+# The map is served by the app itself, so the host it names is the one a
+# crawler should be reading.
+Sitemap: https://westmarch.n8-nazareth.workers.dev/sitemap.xml
