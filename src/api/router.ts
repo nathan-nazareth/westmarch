@@ -441,6 +441,15 @@ ${placeholders}`,
   // data version, so hold one built payload per slug, rebuilt only on a move.
   let guideCharacterCache: { version: number; rows: Map<string, any> } | null = null;
 
+  // The guide place page is the one guide route still rebuilt on every request:
+  // its DB row plus the linkified prose and notables list were re-queried and
+  // recomputed per hit. Like the character pages, it changes only when the
+  // roster or places data commits a new version, so hold one built payload per
+  // slug; a cached miss is pinned as a sentinel so unknown slugs are not
+  // re-queried forever.
+  let guidePlaceCache: { version: number; rows: Map<string, any> } | null = null;
+  const PLACE_MISS = { error: "Unknown place." };
+
   let placesData: { home: Map<string, string>; notables: Map<string, any[]>; names: Map<string, string> } | null = null;
   function placeData() {
     if (!placesData) {
@@ -908,17 +917,33 @@ ${placeholders}`,
 
       if (rest.startsWith("place/")) {
         const slug = decodeURIComponent(rest.slice("place/".length));
-        const p = q(`SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?`).get(slug);
-        if (!p) return json({ error: "Unknown place." }, 404);
-        return json({
-          ...p,
-          desc_html: linkify(p.description, p.slug),
-          deep_html: p.deep ? linkify(p.deep, p.slug) : "",
-          books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
-          notables: topNotables(placeData().notables.get(slug) ?? []).map((c: any) => ({
-            slug: c.slug, name: c.name, species: c.species, power: c.power,
-          })),
-        }, 200, cache);
+        // Serve the built payload straight from the version-keyed cache; the
+        // DB query, linkify pass and notables work happen only on a miss.
+        const pVersion = platform.writable ? currentDataVersion() : -1;
+        if (!guidePlaceCache || guidePlaceCache.version !== pVersion) {
+          guidePlaceCache = { version: pVersion, rows: new Map() };
+        }
+        let page = guidePlaceCache.rows.get(slug);
+        if (page === undefined) {
+          const p = q(`SELECT slug, name, type, region, books, description, deep FROM places WHERE slug = ?`).get(slug);
+          page = p
+            ? {
+                ...p,
+                desc_html: linkify(p.description, p.slug),
+                deep_html: p.deep ? linkify(p.deep, p.slug) : "",
+                books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
+                notables: topNotables(placeData().notables.get(slug) ?? []).map((c: any) => ({
+                  slug: c.slug, name: c.name, species: c.species, power: c.power,
+                })),
+              }
+            : PLACE_MISS;
+          // Pin known pages; a 404 probe of an unknown slug must not re-query
+          // forever, but an open scanner may name unbounded slugs, so only pin
+          // negatives while the map stays small (mirrors the character pages).
+          if (page !== PLACE_MISS || guidePlaceCache.rows.size < 1024) guidePlaceCache.rows.set(slug, page);
+        }
+        if (page === PLACE_MISS) return json(page, 404);
+        return json(page, 200, cache);
       }
 
       if (rest.startsWith("article/")) {
