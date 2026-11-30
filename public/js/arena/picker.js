@@ -514,8 +514,10 @@ export function wireSearchBoxes() {
         } else {
           const searchStatus = document.getElementById(`search-status-${side}`);
           if (searchStatus) {
-            searchStatus.textContent = input.value.trim()
-              ? "No warriors found — try a shorter name or a different spelling."
+            const q = input.value.trim();
+            const close = q ? searchRoster(q, opponentOf(side)?.slug)[0] : null;
+            searchStatus.textContent = q
+              ? `No warriors found${close ? ` — did you mean ${close.name}?` : ""} — try a shorter name or a different spelling.`
               : "Enter a warrior's name to search.";
           }
         }
