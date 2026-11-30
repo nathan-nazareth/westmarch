@@ -277,8 +277,8 @@ function setActive(side, i) {
 /* ── Search box wiring (instant, keyboard-navigable) ── */
 export function wireSearchBoxes() {
   const firstInput = $("input-a");
-  firstInput.setAttribute("aria-keyshortcuts", "/ Control+Enter Meta+Enter");
-  firstInput.title = "Press / to jump to a fighter search box; Ctrl+Enter (or Cmd+Enter) starts the duel when both warriors are chosen";
+  firstInput.setAttribute("aria-keyshortcuts", "/ Control+Enter Meta+Enter F");
+  firstInput.title = "Press / to jump to a fighter search box; Ctrl+Enter, Cmd+Enter, or F starts the duel when both warriors are chosen";
   if (!searchShortcutWired) {
     searchShortcutWired = true;
     document.addEventListener("keydown", (e) => {
@@ -308,8 +308,8 @@ export function wireSearchBoxes() {
 
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
-    input.setAttribute("aria-keyshortcuts", "/ Control+Enter Meta+Enter");
-    input.title = "Press / to jump to a fighter search box; Ctrl+Enter (or Cmd+Enter) starts the duel when both warriors are chosen";
+    input.setAttribute("aria-keyshortcuts", "/ Control+Enter Meta+Enter F");
+    input.title = "Press / to jump to a fighter search box; Ctrl+Enter, Cmd+Enter, or F starts the duel when both warriors are chosen";
     const drop = $(`drop-${side}`);
     const clearBtn = $(`clear-${side}`);
 
