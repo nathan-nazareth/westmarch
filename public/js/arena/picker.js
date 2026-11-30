@@ -210,37 +210,53 @@ function matchedAlias(c, query) {
   }
   return "";
 }
-/* When a live query misses on an exact name, name the closest fuzzy match
-   the way the blur handler already does — a typo is then one keystroke away
-   instead of a dead-end "no warrior by that name". */
-function closestHint(query) {
-  const q = String(query || "").trim();
-  if (!q) return "";
-  const closest = searchRoster(q)[0];
-  if (!closest) return "";
-  return ` — closest match: ${esc(closest.name)}`;
-}
 function renderOptions(side, list, opponent, query = "") {
   const drop = $(`drop-${side}`);
   opts[side] = list;
   activeIdx[side] = -1;
   drop.innerHTML = "";
+  // A miss is not a dead end: surface the closest fuzzy match as a one-tap
+  // pick, so a typo is a single click (or Enter) away instead of a re-typed
+  // search. The suggestion joins the option list so arrows and Enter reach it.
+  const closest = (!list.length && !opponent && query) ? searchRoster(query, null)[0] ?? null : null;
   const status = document.getElementById(`search-status-${side}`);
   if (status) {
     status.textContent = list.length
       ? `Showing ${list.length} best ${list.length === 1 ? "match" : "matches"}. Use arrow keys and Enter to choose.`
       : opponent
         ? `${opponent.name} is already in this duel. Choose another warrior.`
-        : "No warriors found — try a shorter name or a different spelling.";
+        : closest
+          ? `No exact warrior for that name — did you mean ${closest.name}?`
+          : "No warriors found — try a shorter name or a different spelling.";
   }
   if (!list.length) {
     const none = document.createElement("div");
-    none.className = "opt none";
-    none.innerHTML = opponent
-      ? `<span class="what">${esc(opponent.name)} is already in this duel — choose another warrior</span>`
-      : `<span class="what">no warrior exactly by that name${closestHint(query)} — <a href="/guide">try the Red Book</a></span>`;
-    drop.appendChild(none);
-    $(`input-${side}`).setAttribute("aria-expanded", "false");
+    if (closest) {
+      none.className = "opt";
+      none.id = `opt-${side}-closest`;
+      none.setAttribute("role", "option");
+      none.setAttribute("tabindex", "-1");
+      none.setAttribute("aria-selected", "false");
+      none.dataset.slug = closest.slug;
+      none.dataset.closest = "true";
+      const faction = closest.faction ? ` · ${esc(closest.faction)}` : "";
+      none.innerHTML =
+        `<span class="what">did you mean</span>` +
+        `<span class="who">${esc(closest.name)}</span>` +
+        `<span class="what">${esc(closest.kind ?? closest.species)}${faction} · ⚡${isEldest(closest) ? UNKNOWN : closest.power}</span>`;
+      drop.appendChild(none);
+      // Join the keyboard list so Enter and arrow keys can take the suggestion
+      // the same way they take a normal match.
+      opts[side] = [closest];
+      setActive(side, 0);
+    } else {
+      none.className = "opt none";
+      none.innerHTML = opponent
+        ? `<span class="what">${esc(opponent.name)} is already in this duel — choose another warrior</span>`
+        : `<span class="what">no warrior exactly by that name — <a href="/guide">try the Red Book</a></span>`;
+      drop.appendChild(none);
+    }
+    $(`input-${side}`).setAttribute("aria-expanded", String(Boolean(closest)));
     $(`input-${side}`).removeAttribute("aria-activedescendant");
     return;
   }
@@ -358,7 +374,10 @@ export function wireSearchBoxes() {
     drop.addEventListener("click", (e) => {
       const option = e.target instanceof Element ? e.target.closest(".opt") : null;
       if (!option || !option.dataset.slug) return;
-      const choice = opts[side].find((c) => c.slug === option.dataset.slug);
+      // A miss can show a "did you mean" suggestion that isn't in the match
+      // list: resolve it from the roster store instead.
+      let choice = opts[side].find((c) => c.slug === option.dataset.slug);
+      if (!choice && option.dataset.closest) choice = store.bySlug.get(option.dataset.slug);
       if (!choice) return;
       pick(side, choice, { setInput: true });
       if (state[side] && state[side].slug === choice.slug) advanceFocus(side);
