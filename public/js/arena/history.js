@@ -41,7 +41,9 @@ function relTime(foughtAt) {
   if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
   const days = Math.round(hrs / 24);
   if (days < 30) return `${days} day${days === 1 ? "" : "s"} ago`;
-  return s.slice(5, 16);
+  // "YYYY-MM-DDTHH:MM" → "MM-DD HH:MM": the hour was stitched on with a T,
+  // so the far-past label would otherwise read "12-01T01:23".
+  return s.slice(5, 16).replace("T", " ");
 }
 
 function wireHistoryList(ul) {
