@@ -79,7 +79,7 @@ export function createRouter(platform: Platform) {
   // keep the retained SQL tiny. Every chunk of one flush shares ONE
   // explicit transaction, so the journal write count per flush is the same.
     // Halved: a chunk copies its INSERT page set through the capped rollback journal once per chunk, so smaller chunks halve the journal copy per flush while chunk boundaries still keep every flush inside one explicit transaction - the same journal write count per flush at a lower copy cost.
-  const FIGHT_CHUNK_ROWS = 1024;
+  const FIGHT_CHUNK_ROWS = 512;
   // Bound both statement preparation and retained SQL to eight fixed sizes.
   // Decomposing a flush from largest to smallest preserves row order while
   // avoiding a separate cached INSERT statement for every possible remainder.
