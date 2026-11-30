@@ -78,7 +78,8 @@ export function createRouter(platform: Platform) {
   // size chunks parse at most FIGHT_CHUNK_ROWS + 1 statements, once, and
   // keep the retained SQL tiny. Every chunk of one flush shares ONE
   // explicit transaction, so the journal write count per flush is the same.
-  const FIGHT_CHUNK_ROWS = 2048;
+    // Halved: a chunk copies its INSERT page set through the capped rollback journal once per chunk, so smaller chunks halve the journal copy per flush while chunk boundaries still keep every flush inside one explicit transaction - the same journal write count per flush at a lower copy cost.
+  const FIGHT_CHUNK_ROWS = 1024;
   // Bound both statement preparation and retained SQL to eight fixed sizes.
   // Decomposing a flush from largest to smallest preserves row order while
   // avoiding a separate cached INSERT statement for every possible remainder.
@@ -176,12 +177,12 @@ ${placeholders}`,
     // sat beyond rowCount*4 from the previous batch.
     const pLen = rowCount * 4;
     let offset = 0;
-    // The prepared INSERT sizes run 2048 → 1 in powers of two, so the index
+    // The prepared INSERT sizes run 1024 → 1 in powers of two, so the index
     // of the largest statement that still fits is derived from rowCount's
     // leading-zero count — no log2 float round-trip; a small flush (the
     // common batch size) still skips the empty iterations a walk from the
-    // top pays, and a full-size flush lands on index 0 (clz32(2048) = 20).
-    const startIdx = Math.max(0, Math.clz32(rowCount) - 20);
+    // top pays, and a full-size flush lands on index 0 (clz32(1024) = 21).
+    const startIdx = Math.max(0, Math.clz32(rowCount) - 21);
     for (let s = startIdx; s < fightInsertStatements.length; s++) {
       const { rows, statement } = fightInsertStatements[s];
       const rowParams = rows * 4;
