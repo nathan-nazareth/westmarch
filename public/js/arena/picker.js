@@ -231,7 +231,7 @@ function renderOptions(side, list, opponent, query = "") {
       ? `Showing ${list.length} best ${list.length === 1 ? "match" : "matches"}. Use arrow keys and Enter to choose.`
       : opponent
         ? `${opponent.name} is already in this duel. Choose another warrior.`
-        : "No warriors found.";
+        : "No warriors found — try a shorter name or a different spelling.";
   }
   if (!list.length) {
     const none = document.createElement("div");
@@ -484,7 +484,7 @@ export function wireSearchBoxes() {
           const searchStatus = document.getElementById(`search-status-${side}`);
           if (searchStatus) {
             searchStatus.textContent = input.value.trim()
-              ? "No warriors found."
+              ? "No warriors found — try a shorter name or a different spelling."
               : "Enter a warrior's name to search.";
           }
         }
