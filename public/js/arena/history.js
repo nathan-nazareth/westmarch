@@ -128,7 +128,17 @@ export async function loadHistory() {
   wireHistoryList(ul);
   if (!list.length) {
     ul.innerHTML = '<li class="quiet">No matchups yet. Choose two warriors to begin the chronicle.</li>';
-    document.querySelector("[data-history-clear]")?.setAttribute("hidden","");
+    const clearBtn = document.querySelector("[data-history-clear]");
+    if (clearBtn) {
+      // A chronicle that empties disarms the two-step clear: the button must
+      // not linger as "Clear all?" armed for a confirming second tap that
+      // would now have nothing left to clear.
+      clearTimeout(clearConfirmTimer);
+      delete clearBtn.dataset.armed;
+      clearBtn.textContent = "Clear";
+      clearBtn.removeAttribute("aria-label");
+      clearBtn.setAttribute("hidden", "");
+    }
     return;
   }
   let html = "";
