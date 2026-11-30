@@ -627,7 +627,16 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .dropdown { 
   max-height: 50vh; 
   overflow: auto; 
+  scrollbar-width: thin;
+  scrollbar-color: var(--panel-edge) transparent;
 }
+.dropdown::-webkit-scrollbar { width: 6px; }
+.dropdown::-webkit-scrollbar-track { background: transparent; }
+.dropdown::-webkit-scrollbar-thumb {
+  background: var(--panel-edge);
+  border-radius: var(--radius-pill);
+}
+.dropdown::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 @media (max-width: 480px) {
   .dropdown { left: -4px; right: -4px; }
 }
