@@ -66,7 +66,11 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 
 /* Summary row at top */
 .board-summary { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; align-items: center; padding: var(--space-4); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-lg); margin-bottom: var(--space-5); }
-.summary-item { display: flex; align-items: center; gap: .5rem; font-size: 1.1rem; }
+/* The counts are buttons — they filter the board — so they need a button's
+   own look, not the browser's grey one. */
+.summary-item { display: flex; align-items: center; gap: .5rem; font-size: 1.1rem; background: none; border: 0; border-radius: var(--radius-sm); color: inherit; font-family: inherit; padding: .25rem .5rem; cursor: pointer; }
+.summary-item:hover { background: rgba(255, 255, 255, .06); }
+.summary-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .summary-item .num { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; }
 .summary-item.working .num { color: var(--gold-bright); }
 .summary-item.done .num { color: var(--moss); }
