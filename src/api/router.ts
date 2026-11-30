@@ -129,6 +129,15 @@ ${placeholders}`,
   let memoizedFightsBody = "";
   const pendingFights: Array<{ winner: string; loser: string; foughtAt: string } | null> =
     new Array(PENDING_HISTORY_LIMIT).fill(null);
+  // The pending page's rows are copied out of the ring through a fixed object
+  // pool and one reused row array: a poll the ring fully covers allocates no
+  // row objects or arrays, and the DB-backfill path pays only its own spread.
+  const pendingRowPool = Array.from({ length: PENDING_HISTORY_LIMIT }, () => ({
+    winner: "",
+    loser: "",
+    fought_at: "",
+  }));
+  const pendingRows: { winner: string; loser: string; fought_at: string }[] = [];
   let pendingStampSecond = 0;
   let pendingStamp = "";
   /** Total duels ever judged: the sqlite_sequence value at startup plus
@@ -812,11 +821,19 @@ ${placeholders}`,
       const pendingCount = Math.min(pendingSeq, PENDING_HISTORY_LIMIT);
       const needFromDb = 8 - pendingCount;
       // Walk the ring newest-first: slot pendingSeq-1 is the newest, and the
-      // ring wraps around the oldest. No array copies on the poll path.
-      const recentPending: { winner: string; loser: string; fought_at: string }[] = [];
+      // ring wraps around the oldest. Pooled row objects keep the poll the
+      // ring fully covers free of per-poll row-object allocation.
+      pendingRows.length = 0;
+      let pooled = 0;
       for (let i = 0; i < pendingCount; i++) {
         const entry = pendingFights[(pendingSeq - 1 - i) & PENDING_HISTORY_MASK];
-        if (entry) recentPending.push({ winner: entry.winner, loser: entry.loser, fought_at: entry.foughtAt });
+        if (entry) {
+          const row = pendingRowPool[pooled++];
+          row.winner = entry.winner;
+          row.loser = entry.loser;
+          row.fought_at = entry.foughtAt;
+          pendingRows.push(row);
+        }
       }
       // Repeated polls while the pending overlay is too small hit SQLite once
       // and read the cached rows on every subsequent poll; the cache clears
@@ -842,8 +859,8 @@ ${placeholders}`,
       // plus a second spread array per poll: the polled endpoint allocates
       // only the response it actually ships.
       const rows = needFromDb > 0 && cachedDbFights
-        ? [...recentPending, ...cachedDbFights.slice(0, needFromDb)]
-        : recentPending;
+        ? [...pendingRows, ...cachedDbFights.slice(0, needFromDb)]
+        : pendingRows;
       lastFightsPollSeq = pendingSeq;
       lastFightsPollVersion = pendingResponseVersion;
       // Serialize once when the page changes; the unchanged-poll path ships
