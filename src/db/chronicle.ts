@@ -75,6 +75,11 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // trim — the sequence counter equals the total ever judged, so the cutoff
   // is identical while the trim path pays no table scan.
   const total = knownTotal ?? fightTotal(db);
+  // Steady state: the table never holds more than cap + slack rows, so most
+  // trims have nothing to drop. When the total ever judged is still within
+  // the cap the DELETE would match zero rows — skip the statement (and its
+  // write overhead) instead of paying for it on every periodic trim.
+  if (total <= FIGHT_CAP) return 0;
   const res = chronicleStatement(db, "DELETE FROM fights WHERE id <= ?").run(total - FIGHT_CAP);
   return res?.changes ?? 0;
 }
