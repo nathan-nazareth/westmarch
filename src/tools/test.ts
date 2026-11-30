@@ -16,6 +16,8 @@ import { portraitKeys, matchPortraitFile } from "../portrait.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
 import { createRouter } from "../api/router.js";
 import { createRateLimiter, clientAddress } from "../api/rate-limit.js";
+import { readNightShift, shiftWindow } from "../domain/nightshift.js";
+import { countVerseEntries, readVerseIndex, readVerseDoc } from "../domain/verse.js";
 import { mailtoLink } from "../domain/request-mail.js";
 
 let fails = 0;
@@ -991,6 +993,78 @@ ok(unparsable.length === 0,
     if (saved.resend !== undefined) process.env.RESEND_API_KEY = saved.resend;
     if (saved.request !== undefined) process.env.REQUEST_EMAIL = saved.request;
   }
+}
+
+// 18. The night-shift board and the verse page — both read files that
+// something else writes, so both must survive a file that is missing,
+// late, or not what it should be.
+{
+  const fsWith = (files: Record<string, string>) => ({
+    readText: (p: string) => files[p] ?? null,
+    listDir: (dir: string) =>
+      Object.keys(files)
+        .filter((f) => f.startsWith(`${dir}/`))
+        .map((f) => f.slice(dir.length + 1)),
+  });
+
+  const empty = readNightShift(fsWith({}) as any, { startedAt: "", endsAt: "" });
+  ok(empty.totals.sessions === 0, "shift: a shift that never started has no sessions");
+  ok(empty.sessions.length === 0, "shift: a shift that never started has an empty board");
+
+  const now = Date.now();
+  const board = readNightShift(fsWith({
+    "nightshift/session-01.json": JSON.stringify({
+      id: "session-01", title: "One", state: "working",
+      updatedAt: new Date(now).toISOString(),
+      notes: ["a"], checks: { test: "pass" }, commits: 3,
+    }),
+    "nightshift/session-02.json": JSON.stringify({
+      id: "session-02", title: "Two", state: "done",
+      updatedAt: new Date(now - 10 * 60 * 60 * 1000).toISOString(),
+    }),
+    "nightshift/session-03.json": "{ not json",
+    "nightshift/session-04.json": JSON.stringify({ id: "session-04", state: "nonsense" }),
+  }) as any, { startedAt: "2026-01-01T00:00:00Z", endsAt: "2026-01-01T08:00:00Z" });
+
+  ok(board.sessions.length === 4, "shift: every session file is on the board");
+  ok(board.sessions.map((s) => s.id).join(",") === "session-01,session-02,session-03,session-04",
+    "shift: the sessions come back in order");
+  ok(board.totals.working === 1, "shift: one session is working");
+  ok(board.totals.done === 1, "shift: one session is done");
+  ok(board.totals.idle === 2, "shift: an unreadable file and an unknown state are idle");
+  ok(board.totals.stale === 0, "shift: a session that just wrote is not stale");
+  ok(board.sessions[0].notes[0] === "a" && board.sessions[0].checks.test === "pass" && board.sessions[0].commits === 3,
+    "shift: a session report keeps its notes, checks and commits");
+  ok(board.sessions[2].summary === "unreadable status file", "shift: a file that will not parse is reported, not thrown");
+  ok(board.sessions[3].state === "idle", "shift: a state nobody knows is idle");
+  ok(board.startedAt === "2026-01-01T00:00:00Z" && board.endsAt === "2026-01-01T08:00:00Z",
+    "shift: the board carries the window it was given");
+
+  const quiet = readNightShift(fsWith({
+    "nightshift/session-01.json": JSON.stringify({
+      id: "session-01", state: "working",
+      updatedAt: new Date(now - 60 * 60 * 1000).toISOString(),
+    }),
+    "nightshift/session-02.json": JSON.stringify({ id: "session-02", state: "working" }),
+  }) as any, { startedAt: "", endsAt: "" });
+  ok(quiet.totals.stale === 2, "shift: a session that has gone quiet is stale");
+
+  ok(shiftWindow(fsWith({}) as any).startedAt === "", "shift: no window file means no window");
+  const window = shiftWindow(fsWith({ "nightshift.json": JSON.stringify({ startedAt: "s", endsAt: "e" }) }) as any);
+  ok(window.startedAt === "s" && window.endsAt === "e", "shift: the window file names the hours");
+
+  // ── The verse page ──
+  ok(countVerseEntries("riddles", "### one\n### two\n") === 2, "verse: the riddles are numbered with three hashes");
+  ok(countVerseEntries("other", "## one\n### two\n") === 1, "verse: every other document is numbered with two");
+  ok(countVerseEntries("riddles", "") === 0, "verse: an empty document holds no entries");
+  ok(countVerseEntries("other", "no headings here") === 0, "verse: a document with no headings holds no entries");
+  const index = readVerseIndex(fsWith({}) as any);
+  ok(index.length > 0, "verse: the tabs are listed even with no files");
+  ok(index.every((d) => d.entries === 0), "verse: a missing document counts nothing");
+  ok(readVerseDoc(fsWith({}) as any, "no-such-document") === null, "verse: an unknown document is nothing");
+  const doc = readVerseDoc(fsWith({ "riddles.md": "### one\r\n### two\r\n" }) as any, "riddles");
+  ok(doc?.body === "### one\n### two\n", "verse: a document is read with its line endings normalised");
+  ok(doc?.entries === undefined, "verse: the document itself carries no count");
 }
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
