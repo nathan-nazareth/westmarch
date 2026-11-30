@@ -140,6 +140,10 @@ interface CombatProfile {
   effective: number;
   effect: number;
   power: number;
+  /** The effect rounded to a percentage — the form the duel payload shows.
+   *  Storing it on the profile keeps the cache-miss duel path off the
+   *  two per-side round products it used to recompute every time. */
+  effectDisplay: number;
 }
 
 const COMBAT_PROFILE_CACHE = new WeakMap<Stats, CombatProfile>();
@@ -161,6 +165,7 @@ function combatProfile(s: Stats): CombatProfile {
       effective,
       effect,
       power: Math.round(effective * 10) / 10,
+      effectDisplay: Math.round(effect * 100) / 100,
     };
     COMBAT_PROFILE_CACHE.set(s, profile);
   }
@@ -323,8 +328,8 @@ function resolveFightUncached(a: Stats & { slug: string; name: string },
   const tb = bProfile.effective;
   const pa = aProfile.power;
   const pb = bProfile.power;
-  const sideA: FightSide = { slug: a.slug, name: a.name, power: pa, effect: Math.round(aEffect * 100) / 100 };
-  const sideB: FightSide = { slug: b.slug, name: b.name, power: pb, effect: Math.round(bEffect * 100) / 100 };
+  const sideA: FightSide = { slug: a.slug, name: a.name, power: pa, effect: aProfile.effectDisplay };
+  const sideB: FightSide = { slug: b.slug, name: b.name, power: pb, effect: bProfile.effectDisplay };
 
   // Higher effective power wins. The displayed power is rounded to a tenth,
   // so two fighters can show the same ⚡ and still differ: the model's own
