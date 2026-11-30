@@ -72,12 +72,19 @@ export function searchRoster(q, excludeSlug) {
     .slice(0, 20)
     .map((x) => x.c);
   if (hits.length) return hits;
-  // No match: offer the closest names instead of a blank box, so a stray
-  // typo ("sauron" vs "sauron") still shows somebody to pick from.
-  return store.searchIndex
+  // No match: surface near-miss candidates (stray typos) so the box never
+  // reads blank. A query with no plausible near miss (e.g. pure gibberish)
+  // falls back to the closest few names rather than showing far-off ones.
+  const candidates = store.searchIndex
     .filter((c) => c.slug !== excludeSlug)
-    .map((c) => { const ts = c.ctokens.filter(Boolean); return { c, d: ts.length ? Math.min(...ts.map((t) => lev(t, qn))) : qn.length }; })
+    .map((c) => { const ts = c.ctokens.filter(Boolean); return { c, d: ts.length ? Math.min(...ts.map((t) => lev(t, qn))) : qn.length }; });
+  const cap = qn.length >= 5 ? Math.max(3, Math.round(qn.length * 0.5)) : 2;
+  const near = candidates
+    .filter((x) => x.d <= cap)
     .sort((a, b) => a.d - b.d || b.c.power - a.c.power)
-    .slice(0, 8)
-    .map((x) => x.c);
+    .slice(0, 8);
+  const picked = near.length
+    ? near
+    : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power).slice(0, 8);
+  return picked.map((x) => x.c);
 }
