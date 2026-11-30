@@ -792,6 +792,15 @@ ${placeholders}`,
 
     if (path === "/api/fights") {
       if (!platform.writable) return json([]); // history is client-side on serverless
+      // A poll that finds the ring and the deferred db-history cache both
+      // unchanged since the last-built response reuses it: the two state
+      // values that built the memoized rows (pendingSeq + response version)
+      // cover every source of change - duels bump both, and a flush or trim
+      // bumps the version - so an unchanged poll skips the ring walk, the
+      // pending-page allocation and the db-need work entirely. This keeps
+      // the arena's most-polled endpoint allocation-free between duels.
+      if (pendingSeq === lastFightsPollSeq && pendingResponseVersion === lastFightsPollVersion && memoizedFightsRows)
+        return json(memoizedFightsRows);
       // A full page of pending history needs no database read at all; a
       // partial page only fills the missing slots, so the hot polling
       // endpoint does no more work than the response demands.
@@ -827,8 +836,6 @@ ${placeholders}`,
       // One pre-copied slice and one final array, instead of a slice array
       // plus a second spread array per poll: the polled endpoint allocates
       // only the response it actually ships.
-      if (pendingSeq === lastFightsPollSeq && pendingResponseVersion === lastFightsPollVersion && memoizedFightsRows)
-        return json(memoizedFightsRows);
       const rows = needFromDb > 0 && cachedDbFights
         ? [...recentPending, ...cachedDbFights.slice(0, needFromDb)]
         : recentPending;
