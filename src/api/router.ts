@@ -779,7 +779,10 @@ ${placeholders}`,
           beginFightWrite.run();
           try {
             flushFightsInTx();
-            trimFightsWrite.run(totalFights - FIGHT_CAP);
+            // Mirror trimFights' steady-state guard: until the total judged
+            // crosses the cap the DELETE would match zero rows - skip the
+            // statement instead of paying its no-op write work in every batch.
+            if (totalFights > FIGHT_CAP) trimFightsWrite.run(totalFights - FIGHT_CAP);
             cachedDbFights = null;
             pendingResponseVersion++;
             commitFightWrite.run();
