@@ -101,6 +101,10 @@ ${placeholders}`,
       ),
     };
   });
+  // Hoist the statement-table length to a construction-time constant so the
+  // chunk-walk bound is a plain number, not a per-iteration property read
+  // on the hottest DB-write path. The table is fixed for the router's life.
+  const INSERT_STMT_COUNT = fightInsertStatements.length;
   // Keep bind parameters flat so a flush can spread them directly into the
   // prepared INSERT without allocating a second flattened array.
   let fightQueue: number[] = [];
@@ -211,7 +215,10 @@ ${placeholders}`,
       0,
       Math.clz32(rowCount) - CHUNK_START_BASE,
     );
-    for (let s = startIdx; s < fightInsertStatements.length; s++) {
+    // Walk the prepared statements up to the fixed count hoisted at
+    // construction: the bound is a constant, so the hot chunk walk never
+    // re-reads the table's length property on every iteration.
+    for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
       const { rows, statement } = fightInsertStatements[s];
       const rowParams = rows * 4;
       while (pLen - offset >= rowParams) {
