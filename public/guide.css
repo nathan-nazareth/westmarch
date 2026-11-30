@@ -215,7 +215,7 @@ body {
 
 /* the reading text */
 .desc { font-size: 1.08rem; line-height: 1.78; max-width: var(--measure); }
-.desc p { margin: 0 0 1.1em; }
+.desc p { margin: 0 0 1.1em; text-wrap: pretty; }
 .desc > p:first-of-type::first-letter {  /* the drop cap */
   float: left; font-size: 3.4em; line-height: .82;
   padding: .06em .12em 0 0; margin: .04em .06em 0 0;

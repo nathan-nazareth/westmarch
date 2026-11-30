@@ -1084,5 +1084,19 @@ ok(unparsable.length === 0,
   ok(countVerseEntries("riddles", doc?.body ?? "") === 2, "verse: the entries are counted from the document's own body");
 }
 
+// ── Route-safe slugs ──────────────────────────────────────────────────
+// The guide's own router only answers for /guide/(character|place|article)/
+// followed by [a-z0-9-]+ — anything outside that shape silently renders
+// the home page instead of the content. Character slugs are built by
+// slugify(), but place and article slugs are hand-written in the packs,
+// so the database itself is checked, on every run.
+const routeSafe = /^[a-z0-9-]+$/;
+for (const table of ["characters", "places", "articles"]) {
+  const bad = db.query(`SELECT slug FROM ${table}`).all()
+    .map((r: any) => r.slug as string)
+    .filter((s: string) => !routeSafe.test(s));
+  ok(bad.length === 0, `slugs: every ${table} slug matches the guide's route shape${bad.length ? ` — off: ${bad.slice(0, 5).join(", ")}` : ""}`);
+}
+
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
 if (fails > 0) process.exit(1);

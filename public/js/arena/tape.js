@@ -41,6 +41,12 @@ function renderTape() {
     const vbTxt = unknownB ? "cannot be measured" : fmt(vb);
     div.setAttribute("role", "group");
     div.setAttribute("aria-label", `${row.label}: ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}`);
+    // The bars and the two end labels print rounded values; a hover title keeps
+    // the exact numbers to hand on — most useful on the power line, where the
+    // decimal is what actually decides a close duel.
+    if (!unknownA || !unknownB) {
+      div.title = `${row.label} — ${state.a.name}: ${fmt(va)} · ${state.b.name}: ${fmt(vb)}`;
+    }
     div.innerHTML =
       `<span class="tv left${unknownA ? " unknown" : ""}">${unknownA ? "?" : vaTxt}</span>` +
       `<span class="tbar left"><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="tfill${unknownA ? " unknown" : ""}" x="0" y="0" width="0" height="6" rx="3" /></svg></span>` +
