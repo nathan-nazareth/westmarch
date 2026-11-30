@@ -17,9 +17,12 @@ let historyClockStarted = false;
 
 /* "3 days ago" beats "MM-DD HH:MM"; fall back to the date for far-past fights */
 function relTime(foughtAt) {
+  // A row without a usable stamp should read as absent, not as a garbled
+  // slice of "undefined": fall back to the raw value (or nothing at all).
+  if (!foughtAt) return "";
   const s = String(foughtAt).slice(0, 16).replace(" ", "T");
   const t = new Date(s);
-  if (isNaN(t)) return String(foughtAt).slice(5, 16).replace("T", " ");
+  if (isNaN(t)) return String(foughtAt);
   const mins = Math.round((Date.now() - t.getTime()) / 60000);
   if (mins < 1) return "just now";
   if (mins < 60) return `${mins} min ago`;
