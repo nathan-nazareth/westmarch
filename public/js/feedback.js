@@ -75,7 +75,7 @@ export function bindFeedback(form) {
         status.textContent = "Sent — thank you. Your feedback is on its way to the book's keeper.";
         form.reset();
       } else if (r.ok && body && body.ok && body.mailto) {
-        const addressed = !/^mailto:/.test(body.mailto);
+        const addressed = /^mailto:[^?]/.test(body.mailto);
         status.innerHTML = `The raven is resting tonight, so the letter must go by hand: <a href="${body.mailto}">open it, ready written, in your own mail</a>${addressed ? " and send it along." : " — it will open addressed and filled in; send it to the book's keeper."}`;
       } else {
         throw new Error((body && body.error) || "could not send");

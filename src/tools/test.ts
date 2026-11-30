@@ -14,6 +14,8 @@ import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.js";
 import { portraitKeys, matchPortraitFile } from "../portrait.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
+import { createRouter } from "../api/router.js";
+import { mailtoLink } from "../domain/request-mail.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -859,6 +861,83 @@ for (const file of browserModules) {
 }
 ok(unparsable.length === 0,
   "frontend: every browser module parses" + (unparsable.length ? ` — ${unparsable.join("; ")}` : ""));
+
+// 16. Reader requests — the one route that writes to a stranger's mailbox.
+// The payload crosses a trust boundary, so every field is bounded before it
+// reaches the database or the mail provider.
+{
+  const platform = {
+    db,
+    writable: false,
+    imageFiles: () => [],
+    dataFs: { readText: () => null, listDir: () => [] },
+    requestEmail: "keeper@example.com",
+  } as any;
+  const handle = createRouter(platform);
+  const post = async (body: unknown) => {
+    const res = await handle({
+      method: "POST",
+      path: "/api/request",
+      query: new URLSearchParams(),
+      headers: {},
+      body,
+    } as any);
+    return res as { status: number; data?: any };
+  };
+
+  // No provider may answer while the tests run.
+  const saved = {
+    formspree: process.env.FORMSPREE_ENDPOINT,
+    resend: process.env.RESEND_API_KEY,
+    request: process.env.REQUEST_EMAIL,
+  };
+  delete process.env.FORMSPREE_ENDPOINT;
+  delete process.env.RESEND_API_KEY;
+  delete process.env.REQUEST_EMAIL;
+  try {
+    const good = await post({
+      kind: "place",
+      name: "Goblin-town",
+      meaning: "A hole in the Misty Mountains.",
+      book: "The Hobbit",
+      email: "reader@example.com",
+    });
+    ok(good.status === 201, "requests: a well-formed letter is accepted");
+    ok(good.data?.ok === true, "requests: the answer says the letter was taken");
+    ok(good.data?.delivered === false, "requests: with no provider configured nothing is delivered");
+
+    ok((await post({ kind: "place", name: "", meaning: "x" })).status === 400, "requests: a nameless letter is refused");
+    ok((await post({ kind: "place", name: "X", meaning: "" })).status === 400, "requests: a letter with no meaning is refused");
+    ok((await post({ kind: "place", name: "X", meaning: "y".repeat(1201) })).status === 400, "requests: an overlong meaning is refused");
+    ok((await post({ kind: "place", name: "X", meaning: "y", book: "b".repeat(121) })).status === 400, "requests: an overlong book title is refused");
+    ok((await post({ kind: "place", name: "X", meaning: "y", email: `${"a".repeat(250)}@b.co` })).status === 400, "requests: an overlong reply address is refused");
+    ok((await post({ kind: "place", name: "X", meaning: "y", email: "not-an-address" })).status === 400, "requests: a reply address that is not one is refused");
+    ok((await post({ kind: "place", name: "X", meaning: "y", email: "a@b.co" })).status === 201, "requests: a well-formed reply address is accepted");
+  } finally {
+    if (saved.formspree !== undefined) process.env.FORMSPREE_ENDPOINT = saved.formspree;
+    if (saved.resend !== undefined) process.env.RESEND_API_KEY = saved.resend;
+    if (saved.request !== undefined) process.env.REQUEST_EMAIL = saved.request;
+  }
+
+  // The letter the reader falls back to must carry the whole request.
+  const payload = {
+    kind: "place",
+    name: "Goblin-town",
+    meaning: "A hole in the Misty Mountains.",
+    book: "The Hobbit",
+    email: "reader@example.com",
+  };
+  const link = mailtoLink(payload, "keeper@example.com");
+  ok(link.startsWith("mailto:keeper@example.com?"), "requests: the fallback letter is addressed to the keeper");
+  const letter = decodeURIComponent(link.split("&body=")[1] ?? "");
+  ok(letter.includes("Goblin-town"), "requests: the fallback letter names the entry");
+  ok(letter.includes("A hole in the Misty Mountains."), "requests: the fallback letter carries the meaning");
+  ok(letter.includes("Reply to: reader@example.com"), "requests: the fallback letter carries the reply address");
+  ok(decodeURIComponent(link).includes("Goblin-town"), "requests: the fallback letter names the entry in its subject too");
+  ok(mailtoLink({ ...payload, email: "" }, "").startsWith("mailto:?"), "requests: with no keeper the letter is left unaddressed");
+  ok(!decodeURIComponent(mailtoLink({ ...payload, email: "" }, "keeper@example.com")).includes("Reply to"),
+    "requests: a letter with no reply address says so");
+}
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
 if (fails > 0) process.exit(1);

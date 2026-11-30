@@ -30,11 +30,11 @@ export function mailtoLink(p: RequestPayload, to: string): string {
     `What: ${p.name}`,
     `Kind: ${p.kind}`,
     `From the books: ${p.book || "(not said)"}`,
+    ``,
     `What it is:`,
     p.meaning,
-    p.email ? `` : ``,
     p.email ? `Reply to: ${p.email}` : ``,
-  ].filter((l) => l !== `` || true).join("\n").replace(/\n{3,}/g, "\n\n");
+  ].join("\n");
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
@@ -44,6 +44,12 @@ const textOf = (p: RequestPayload) =>
   `What it is:\n${p.meaning}\n` +
   (p.email ? `\nReply to: ${p.email}\n` : "");
 
+/** How long a provider gets to answer before the request is given up on.
+ *  Without it a hanging endpoint holds the reader's request open for as
+ *  long as the provider feels like. */
+const FORMSPREE_TIMEOUT_MS = 10_000;
+const RESEND_TIMEOUT_MS = 10_000;
+
 /** Try to deliver; resolves to how (or null when no provider is configured). */
 export async function deliverRequest(p: RequestPayload): Promise<"formspree" | "resend" | null> {
   const fsEndpoint = process.env.FORMSPREE_ENDPOINT;
@@ -52,6 +58,7 @@ export async function deliverRequest(p: RequestPayload): Promise<"formspree" | "
       const r = await fetch(fsEndpoint, {
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json" },
+        signal: AbortSignal.timeout(FORMSPREE_TIMEOUT_MS),
         body: JSON.stringify({
           _subject: `Red Book addition: ${p.name} (${p.kind})`,
           name: p.name,
@@ -75,6 +82,7 @@ export async function deliverRequest(p: RequestPayload): Promise<"formspree" | "
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { authorization: `Bearer ${resendKey}`, "content-type": "application/json" },
+        signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
         body: JSON.stringify({
           from: process.env.REQUEST_FROM || "Westmarch <onboarding@resend.dev>",
           to: [to],
