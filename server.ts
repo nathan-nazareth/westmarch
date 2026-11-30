@@ -224,14 +224,31 @@ function staticResponse(req: Request, path: string): Response | null {
   return new Response(asset.file, { headers });
 }
 
+// Browsers send one of a few well-known Accept-Encoding values on every API
+// request. Remember the shared compression verdict per value so the fight and
+// guide hot paths pay acceptsGzip's split-and-loop once per value instead of
+// once per request.
+const apiGzipAcceptance = new Map<string, boolean>();
+function apiAcceptsGzip(value: string | null | undefined): boolean {
+  if (value == null) return false;
+  let hit = apiGzipAcceptance.get(value);
+  if (hit === undefined) {
+    hit = acceptsGzip(value);
+    apiGzipAcceptance.set(value, hit);
+  }
+  return hit;
+}
+
 /** Translate a platform-neutral ApiResult into a Bun Response. */
 function toResponse(result: ApiResult, acceptEncoding?: string | null): Response {
   const headers = result.headers ?? {};
 
-  // The heavy answers — the arena's roster, a character page, a portrait —
-  // travel as text, and gzip takes them to a quarter of their size.
+  // The arena re-sends the same few Accept-Encoding values on every fight,
+  // stats and guide response, so memoize the shared compression check per
+  // distinct value: the API hot path pays the split-and-loop once instead of
+  // once per request. The verdict (including the q=0 refusal) is unchanged.
   const send = (body: string, mime: string, status: number): Response => {
-    if (acceptsGzip(acceptEncoding) && worthCompressing(body.length)) {
+    if (apiAcceptsGzip(acceptEncoding) && worthCompressing(body.length)) {
       const gzipped = Bun.gzipSync(Buffer.from(body));
       return new Response(gzipped, {
         status,
