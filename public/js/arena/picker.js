@@ -450,6 +450,13 @@ export function wireSearchBoxes() {
 
     input.addEventListener("keydown", (e) => {
       const list = opts[side];
+      if ((e.key === "f" || e.key === "F") && state.a && state.b) {
+        e.preventDefault();
+        // The search boxes advertise F as the duel-start shortcut; make it
+        // work where the hands already are, not only on page keydown.
+        $("fight-btn").click();
+        return;
+      }
       if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
         if (state.a && state.b) {
