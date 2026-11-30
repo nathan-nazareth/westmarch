@@ -761,8 +761,12 @@ ${placeholders}`,
             fought_at: r.fought_at,
           }));
       }
-      const dbRows = needFromDb && cachedDbFights ? cachedDbFights.slice(0, needFromDb) : [];
-      const rows = needFromDb ? [...recentPending, ...dbRows] : recentPending;
+      // One pre-copied slice and one final array, instead of a slice array
+      // plus a second spread array per poll: the polled endpoint allocates
+      // only the response it actually ships.
+      const rows = needFromDb > 0 && cachedDbFights
+        ? [...recentPending, ...cachedDbFights.slice(0, needFromDb)]
+        : recentPending;
       return json(rows);
     }
 
