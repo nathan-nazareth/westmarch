@@ -31,7 +31,7 @@ body {
 
 .page { max-width: var(--page-width); margin: 0 auto; padding: var(--space-5) 16px 48px; }
 
-header { text-align: center; margin: var(--space-3) 0 28px; }
+header { text-align: center; margin: var(--space-3) 0 var(--space-5); }
 h1 {
   margin: 0;
   font-size: clamp(1.6rem, 5vw, 2.8rem);
