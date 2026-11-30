@@ -80,11 +80,25 @@ export const CARD_WIDTH = 400;
 export const CARD_NAME_MAX = 360;
 export const CARD_FACTION_MAX = 340;
 
+// Portraits are generated on the hot serving path for every imageless
+// fighter, and the same name is re-scored on every request. Cache the
+// per-name character-unit total — the roster is finite, so the map is
+// bounded by it: a repeat card request pays one lookup instead of a
+// per-character scan.
+const UNIT_CACHE = new Map<string, number>();
+function textUnits(text: string): number {
+  let units = UNIT_CACHE.get(text);
+  if (units === undefined) {
+    units = 0;
+    for (let i = 0; i < text.length; i++) units += CHAR_WIDTHS[text[i]] ?? DEFAULT_CHAR_WIDTH;
+    UNIT_CACHE.set(text, units);
+  }
+  return units;
+}
+
 /** The width of `text` drawn at `size`, in pixels. */
 export function textWidth(text: string, size: number): number {
-  let units = 0;
-  for (const ch of text) units += CHAR_WIDTHS[ch] ?? DEFAULT_CHAR_WIDTH;
-  return (units * size * WIDTH_MARGIN) / 1000;
+  return (textUnits(text) * size * WIDTH_MARGIN) / 1000;
 }
 
 /** The largest size at which `text` still fits within `maxWidth`. */
