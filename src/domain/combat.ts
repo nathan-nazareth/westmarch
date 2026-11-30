@@ -374,12 +374,20 @@ const FIGHT_RESULT_CACHE_LIMIT = 512;
 
 export function resolveFight(a: Stats & { slug: string; name: string },
                              b: Stats & { slug: string; name: string }): FightResult {
-  // Canonicalise by slug so either participant order finds the same entry.
+  // The cache is keyed by object identity, so a repeated pairing is found
+  // by trying both stored orders - no slug string compare on the hot path.
+  // Only a genuine miss pays the compare, to store the entry in canonical
+  // (slug) order so either later argument order reads the same entry.
+  const cachedA = fightResultCache.get(a)?.get(b);
+  if (cachedA) return cachedA;
+  const cachedB = fightResultCache.get(b)?.get(a);
+  if (cachedB) return cachedB;
+
+  // Canonicalise by slug so the entry is stored in one order and either
+  // participant order finds it later.
   const first = a.slug < b.slug ? a : b;
   const second = first === a ? b : a;
   let byOpponent = fightResultCache.get(first);
-  const cached = byOpponent?.get(second);
-  if (cached) return cached;
 
   const result = resolveFightUncached(a, b);
   // The flag is computed relative to argument order; re-express it relative
