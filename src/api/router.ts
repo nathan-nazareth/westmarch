@@ -115,6 +115,9 @@ ${placeholders}`,
   // timestamp is recomputed at most once per second instead of per duel, so
   // a burst of bouts shares one string.
   let pendingSeq = 0;
+  // Bump whenever the pending ring or the deferred db-history cache changes, so
+  // a poll that finds the same state can reuse the last-built response.
+  let pendingResponseVersion = 0;
   const pendingFights: Array<{ winner: string; loser: string; foughtAt: string } | null> =
     new Array(PENDING_HISTORY_LIMIT).fill(null);
   let pendingStampSecond = 0;
