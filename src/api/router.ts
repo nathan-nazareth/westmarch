@@ -694,8 +694,13 @@ ${placeholders}`,
         const slotIndex = pendingSeq & PENDING_HISTORY_MASK;
         const slot = pendingFights[slotIndex] ??
           (pendingFights[slotIndex] = { winner: "", loser: "", foughtAt: "" });
-        slot.winner = winnerIsA ? a.name : b.name;
-        slot.loser = winnerIsA ? b.name : a.name;
+        // The cached result already carries the winner/loser names on its
+        // FightSide objects, so read them straight off the result instead of
+        // re-deriving them through the winnerIsA ternary: two fewer branchy
+        // name reads on the hottest writable path, and the pending history
+        // shows the very bout object the arena returned.
+        slot.winner = result.winner.name;
+        slot.loser = result.loser.name;
         slot.foughtAt = pendingStamp;
         pendingSeq++;
         fightsSinceTrim++;
