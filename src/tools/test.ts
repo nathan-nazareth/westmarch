@@ -15,6 +15,7 @@ import { FIGHT_CAP, FIGHT_SLACK, fightTotal, trimFights } from "../db/chronicle.
 import { portraitKeys, matchPortraitFile } from "../portrait.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
 import { createRouter } from "../api/router.js";
+import { createRateLimiter, clientAddress } from "../api/rate-limit.js";
 import { mailtoLink } from "../domain/request-mail.js";
 
 let fails = 0;
@@ -937,6 +938,59 @@ ok(unparsable.length === 0,
   ok(mailtoLink({ ...payload, email: "" }, "").startsWith("mailto:?"), "requests: with no keeper the letter is left unaddressed");
   ok(!decodeURIComponent(mailtoLink({ ...payload, email: "" }, "keeper@example.com")).includes("Reply to"),
     "requests: a letter with no reply address says so");
+}
+
+// 17. The reader-request limiter — a letter cannot be taken back, so the
+// route counts what each reader sends and what the deployment sends.
+{
+  const limiter = createRateLimiter(2, 1000);
+  ok(limiter.allow("a", 0) === true, "limits: the first hit is let through");
+  ok(limiter.allow("a", 10) === true, "limits: a hit under the cap is let through");
+  ok(limiter.allow("a", 20) === false, "limits: the hit past the cap is refused");
+  ok(limiter.allow("b", 20) === true, "limits: another reader has a window of their own");
+  ok(limiter.allow("a", 1020) === true, "limits: the window closes and the reader may write again");
+
+  ok(clientAddress({}) === "", "limits: an address nobody vouches for is unknown");
+  ok(clientAddress({ "cf-connecting-ip": "1.2.3.4" }) === "1.2.3.4", "limits: Cloudflare names the reader");
+  ok(clientAddress({ "x-forwarded-for": "5.6.7.8, 9.10.11.12" }) === "5.6.7.8", "limits: a proxy names the first reader");
+  ok(clientAddress({ "x-real-ip": "13.14.15.16" }) === "13.14.15.16", "limits: a plain proxy names the reader");
+
+  const platform = {
+    db,
+    writable: false,
+    imageFiles: () => [],
+    dataFs: { readText: () => null, listDir: () => [] },
+    requestEmail: "keeper@example.com",
+  } as any;
+  const handle = createRouter(platform);
+  const post = async () => {
+    const res = await handle({
+      method: "POST",
+      path: "/api/request",
+      query: new URLSearchParams(),
+      headers: { "cf-connecting-ip": "203.0.113.7" },
+      body: { kind: "place", name: "Goblin-town", meaning: "A hole in the mountains." },
+    } as any);
+    return res as { status: number };
+  };
+  const saved = {
+    formspree: process.env.FORMSPREE_ENDPOINT,
+    resend: process.env.RESEND_API_KEY,
+    request: process.env.REQUEST_EMAIL,
+  };
+  delete process.env.FORMSPREE_ENDPOINT;
+  delete process.env.RESEND_API_KEY;
+  delete process.env.REQUEST_EMAIL;
+  try {
+    const statuses: number[] = [];
+    for (let i = 0; i < 8; i++) statuses.push((await post()).status);
+    ok(statuses.slice(0, 6).every((s) => s === 201), "limits: a reader may write a few letters");
+    ok(statuses.slice(6).every((s) => s === 429), "limits: a reader past the window is told to wait");
+  } finally {
+    if (saved.formspree !== undefined) process.env.FORMSPREE_ENDPOINT = saved.formspree;
+    if (saved.resend !== undefined) process.env.RESEND_API_KEY = saved.resend;
+    if (saved.request !== undefined) process.env.REQUEST_EMAIL = saved.request;
+  }
 }
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);

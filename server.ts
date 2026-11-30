@@ -286,6 +286,10 @@ function toResponse(result: ApiResult, acceptEncoding?: string | null): Response
 
 Bun.serve({
   port: PORT,
+  // Every POST the site accepts is a small JSON object — a duel, a word, a
+  // reader's request. A megabyte is far more than any of them needs, and
+  // the cap keeps a large body from being read into memory.
+  maxRequestBodySize: 1_048_576,
   async fetch(req) {
     const url = new URL(req.url);
     const path = url.pathname;

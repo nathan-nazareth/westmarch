@@ -24,6 +24,7 @@ import { deliverRequest, mailtoLink, type RequestPayload } from "../domain/reque
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
 import { portraitKeys, matchPortraitFile, IMG_MIME } from "../portrait.js";
 import { portraitSVG } from "./portrait.js";
+import { createRateLimiter, clientAddress } from "./rate-limit.js";
 import type { Platform, ApiRequest, ApiResult, Db } from "./platform.js";
 import type { Vigor } from "../domain/species.js";
 
@@ -51,6 +52,11 @@ export function createRouter(platform: Platform) {
   // it once at construction so the rare trim path issues one bound parameter
   // instead of a chronicle-statement-cache lookup plus a bound SQL run.
   const trimFightsWrite = db.prepare("DELETE FROM fights WHERE id <= ?");
+  // A reader request sends a mail, and a mail cannot be taken back. Two
+  // windows guard the route: one for each reader, and one for the whole
+  // deployment, so a spray from many addresses cannot fill the inbox.
+  const requestLimiter = createRateLimiter(6, 60 * 60 * 1000);
+  const requestGlobalLimiter = createRateLimiter(240, 60 * 60 * 1000);
   // The duel hot path writes one chronicle row per bout. Left to itself
   // SQLite runs every INSERT in its own transaction: a rollback journal, a
   // page write and a commit for each single fight. The rows are queued in
@@ -898,6 +904,11 @@ ${placeholders}`,
 
     // ── Reader addition requests ──
     if (path === "/api/request" && req.method === "POST") {
+      const address = clientAddress(req.headers);
+      if (!requestGlobalLimiter.allow("deployment") ||
+          (address !== "" && !requestLimiter.allow(address))) {
+        return json({ error: "The raven is tired. Come back in a little while." }, 429, { "retry-after": "3600" });
+      }
       const raw = req.body as Partial<RequestPayload> | null;
       const p: RequestPayload = {
         kind: String(raw?.kind ?? "other").trim().slice(0, 20) || "other",
