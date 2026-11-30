@@ -258,12 +258,12 @@ ${placeholders}`,
   // PRAGMA data_version is the change detector several caches below share:
   // asking it on every request adds a database round trip to the hottest
   // routes, so coalesce checks into a short window; a roster reseed from
-  // another process remains visible almost immediately without penalising
+  // another process remains visible within a second without penalising
   // every request.
   let dataVersionCache = { version: -1, checkedAt: -Infinity };
   function currentDataVersion(): number {
     const now = Date.now();
-    if (now - dataVersionCache.checkedAt < 250) return dataVersionCache.version;
+    if (now - dataVersionCache.checkedAt < 1000) return dataVersionCache.version;
     let version = -1;
     try {
       version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
