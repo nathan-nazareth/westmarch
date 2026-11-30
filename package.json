@@ -31,6 +31,8 @@
     "parity": "bun scripts/production-parity.ts",
     "deploy:prod": "bun scripts/production-deploy.ts",
     "riddle": "bun src/tools/riddle.ts",
+    "books:import": "bun scripts/import-book.ts",
+    "books:check": "bun scripts/quote-check.ts",
     "check": "bun src/tools/check.ts"
   },
   "engines": {

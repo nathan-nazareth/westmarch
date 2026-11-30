@@ -309,4 +309,6 @@ export function makeLinker(entities: Entity[]): (text: string, selfSlug?: string
 
 export const BOOK_NAMES: Record<string, string> = {
   h: "The Hobbit", l: "The Lord of the Rings", s: "The Silmarillion",
+  u: "Unfinished Tales", c: "Children of Húrin", b: "Beren and Lúthien",
+  g: "The Fall of Gondolin", t: "The Tolkien Letters",
 };

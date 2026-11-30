@@ -15,17 +15,30 @@ for (const file of corpusFiles) {
 }
 
 // Book file classification
-function classifyFile(file: string): ("h" | "l" | "s")[] {
-  const tags: ("h" | "l" | "s")[] = [];
-  if (file === "silmarillion.txt") tags.push("s");
-  else if (file === "fot.txt" || file.includes("Two Towers") || file.includes("Return") || file.includes("lotr") || file === "lotr-appendices.txt") tags.push("l");
-  // Note: No Hobbit file in corpus
-  return tags;
+// Every book the Red Book may cite, and the corpus file that carries it.
+// The file need not be in the corpus yet: drop it in and the tag lights up.
+type BookTag = "h" | "l" | "s" | "u" | "c" | "b" | "g" | "t";
+
+const FILE_TAGS: Record<string, BookTag[]> = {
+  "hobbit.txt": ["h"],
+  "silmarillion.txt": ["s"],
+  "unfinished-tales.txt": ["u"],
+  "children-of-hurin.txt": ["c"],
+  "beren-and-luthien.txt": ["b"],
+  "fall-of-gondolin.txt": ["g"],
+  "tolkien-letters.txt": ["t"],
+};
+
+function classifyFile(file: string): BookTag[] {
+  const named = FILE_TAGS[file.toLowerCase()];
+  if (named) return named;
+  if (file === "fot.txt" || file.includes("Two Towers") || file.includes("Return") || file.includes("lotr")) return ["l"];
+  return [];
 }
 
-function searchCorpus(term: string): { h: boolean; l: boolean; s: boolean } {
+function searchCorpus(term: string): Record<BookTag, boolean> {
   const lowerTerm = term.toLowerCase();
-  const results = { h: false, l: false, s: false };
+  const results: Record<BookTag, boolean> = { h: false, l: false, s: false, u: false, c: false, b: false, g: false, t: false };
   
   for (const [file, content] of corpusMap) {
     if (content.includes(lowerTerm)) {
@@ -64,16 +77,14 @@ function getSearchVariants(name: string): string[] {
   return Array.from(variants);
 }
 
-function checkNameInCorpus(name: string): { h: boolean; l: boolean; s: boolean } {
+function checkNameInCorpus(name: string): Record<BookTag, boolean> {
   const variants = getSearchVariants(name);
-  const combined = { h: false, l: false, s: false };
+  const combined: Record<BookTag, boolean> = { h: false, l: false, s: false, u: false, c: false, b: false, g: false, t: false };
   
   for (const variant of variants) {
     if (variant.length < 3) continue; // Skip very short terms
     const result = searchCorpus(variant);
-    combined.h = combined.h || result.h;
-    combined.l = combined.l || result.l;
-    combined.s = combined.s || result.s;
+    for (const tag of Object.keys(combined) as BookTag[]) combined[tag] = combined[tag] || result[tag];
   }
   
   return combined;

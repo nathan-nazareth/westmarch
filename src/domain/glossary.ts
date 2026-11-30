@@ -28,7 +28,7 @@ export interface GlossaryEntry {
   aliases: string[]; // other names this thing answers to
   gloss: string;     // one safe line about it
   text: string;      // normalised haystack for full-text search
-  books: string;     // "h,l,s" — raw tags
+  books: string;     // "h,l,s,u,c,b,g,t" — raw tags
 }
 
 // ── Normalisation ──────────────────────────────────────────────────────────
