@@ -190,7 +190,16 @@ ${placeholders}`,
     // where clz32 - 21 goes negative and the statement lookup would hit a
     // non-existent index - clamp to 0 so large flushes still start at the
     // largest chunk and walk down.
-    const startIdx = Math.max(0, Math.clz32(rowCount) - 21);
+    // Largest prepared statement that still fits rowCount rows: the
+    // statement sizes halve per index, so the offset is the clz32
+    // difference between rowCount and FIGHT_CHUNK_ROWS - derived from the
+    // chunk size so a retuned chunk keeps landing on the fitting chunk
+    // (a stale literal here silently skipped 512-row chunks for 256-512
+    // row flushes, paying an extra chunk INSERT and journal copy).
+    const startIdx = Math.max(
+      0,
+      Math.clz32(rowCount) - (32 - Math.log2(FIGHT_CHUNK_ROWS)),
+    );
     for (let s = startIdx; s < fightInsertStatements.length; s++) {
       const { rows, statement } = fightInsertStatements[s];
       const rowParams = rows * 4;
