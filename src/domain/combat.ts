@@ -278,10 +278,16 @@ export function explainFight(
   const lEff = loserEffect;
   const ageGap = wEff - lEff;
   const powerGap = wp - lp;
+  // Hoist the vigour percentages the template branches share: the branch
+  // strings used to re-derive the same two Math.round products up to three
+  // times each, so compute them once and let every branch splice the
+  // cached numbers.
+  const wPct = Math.round(wEff * 100);
+  const lPct = Math.round(lEff * 100);
 
   let s: string;
   if (bestDiff <= 0) {
-    s = `${winner.name} never led on a single stat, yet fought at ${Math.round(wEff * 100)}% of full vigour against ${loser.name}'s ${Math.round(lEff * 100)}% — the long years carried the day (⚡${wp} to ⚡${lp})`;
+    s = `${winner.name} never led on a single stat, yet fought at ${wPct}% of full vigour against ${loser.name}'s ${lPct}% — the long years carried the day (⚡${wp} to ⚡${lp})`;
   } else if (worstDiff <= -6) {
     s = `Even though ${loser.name}'s ${worstLabel} was the better (${worstLv} to ${worstWv}), ${winner.name}'s ${bestLabel} (${bestWv} to ${bestLv}) and overall power (⚡${wp} to ⚡${lp}) was too much for it to make a difference`;
   } else if (powerGap < 3) {
@@ -294,8 +300,8 @@ export function explainFight(
     s = `${winner.name}'s edge on ${bestLabel} (${bestWv} to ${bestLv}) and overall power (⚡${wp} to ⚡${lp}) were enough despite trailing on ${trailed} stats`;
   }
 
-  if (ageGap >= 0.15) s += `, and age stood with ${winner.name} (${Math.round(wEff * 100)}% vigour to ${Math.round(lEff * 100)}%)`;
-  else if (ageGap <= -0.15) s += `, even though the years actually favoured ${loser.name} (${Math.round(lEff * 100)}% vigour to ${Math.round(wEff * 100)}%)`;
+  if (ageGap >= 0.15) s += `, and age stood with ${winner.name} (${wPct}% vigour to ${lPct}%)`;
+  else if (ageGap <= -0.15) s += `, even though the years actually favoured ${loser.name} (${lPct}% vigour to ${wPct}%)`;
 
   return s + ".";
 }
