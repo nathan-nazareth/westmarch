@@ -70,6 +70,9 @@ function wireHistoryList(ul) {
 export const recordMatchup = (winner, loser) => {
   if (!store.roster?.readonly) return; // the Bun server records it in the fights table
   const list = localMatches();
+    // a refight refreshes its row instead of piling up duplicate entries
+  const dup = list.findIndex((m) => m.winner === winner && m.loser === loser);
+  if (dup !== -1) list.splice(dup, 1);
   list.unshift({ winner, loser, fought_at: new Date().toISOString().slice(0, 19).replace("T", " ") });
   localStorage.setItem("matchups", JSON.stringify(list.slice(0, 12)));
 };
