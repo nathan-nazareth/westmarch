@@ -106,6 +106,20 @@ export async function renderDictionary(presetQuery = "") {
     timer = setTimeout(() => { load(); }, 150);
   }
   filterInput.addEventListener("input", () => { paint(); syncClear(); });
+  // Keyboard: Enter flushes the pending debounced search at once; Escape
+  // clears the box, the same as the ✕ button, for readers who keep their
+  // hands on the keys.
+  filterInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      clearTimeout(timer);
+      load();
+    } else if (e.key === "Escape" && filterInput.value) {
+      filterInput.value = "";
+      syncClear();
+      paint();
+    }
+  });
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
     paint();

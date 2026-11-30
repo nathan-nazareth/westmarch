@@ -58,7 +58,9 @@ export async function deliverRequest(p: RequestPayload): Promise<"formspree" | "
           kind: p.kind,
           book: p.book || "(not said)",
           meaning: p.meaning,
-          requester: p.email || "",
+          // Formspree takes the field named "email" as the reply-to address,
+          // so the keeper can answer the reader straight from the notice.
+          ...(p.email ? { email: p.email } : {}),
         }),
       });
       if (r.ok) return "formspree";
