@@ -181,6 +181,10 @@ export function clearSide(side, { focus = true } = {}) {
     if (focus) {
       input.focus();
       input.select();
+      // Clearing the slot hands the keys back to this box; bring it into
+      // view so the user sees exactly where the next name goes — the same
+      // handoff philosophy as advanceFocus after a mouse pick.
+      input.scrollIntoView({ block: "nearest" });
     }
   }
 }
