@@ -60,7 +60,7 @@ function wireHistoryList(ul) {
         clearBtn.removeAttribute("aria-label");
         forget();
         loadHistory();
-      } else {
+        setFooter();      } else {
         clearBtn.dataset.armed = "";
         clearBtn.textContent = "Clear all?";
         clearBtn.setAttribute("aria-label", "Confirm clearing all history");

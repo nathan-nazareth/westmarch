@@ -930,7 +930,7 @@ body {
 }
 
 /* ---- High contrast / print friendliness ---- */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   :root {
     --ink: #000;
     --ink-soft: #333;
