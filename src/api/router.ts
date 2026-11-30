@@ -147,6 +147,10 @@ ${placeholders}`,
     if (next < FIGHT_QUEUE_WARM_FLOOR) params.length = FIGHT_QUEUE_WARM_FLOOR;
     else params.length = next;
     totalFights += rowCount;
+    // The buffer length is fixed at the reset above, so the chunk walk reads
+    // one hoisted local instead of reloading the array length on every
+    // iteration of the inner loops.
+    const pLen = params.length;
     let offset = 0;
     // The prepared INSERT sizes run 2048 → 1 in powers of two, so the index
     // of the largest statement that still fits is derived from rowCount's
@@ -157,7 +161,7 @@ ${placeholders}`,
     for (let s = startIdx; s < fightInsertStatements.length; s++) {
       const { rows, statement } = fightInsertStatements[s];
       const rowParams = rows * 4;
-      while (params.length - offset >= rowParams) {
+      while (pLen - offset >= rowParams) {
         // Refill the shared buffer rather than slicing a fresh array, so a
         // batched chronicle write leaves no per-chunk allocations for the GC.
         flushArgs.length = rowParams;
@@ -165,7 +169,7 @@ ${placeholders}`,
         statement.run(...flushArgs);
         offset += rowParams;
       }
-      if (offset >= params.length) break;
+      if (offset >= pLen) break;
     }
   };
   /** Write the queued duels to the chronicle in one transaction. */
