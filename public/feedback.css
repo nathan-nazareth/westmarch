@@ -1,0 +1,153 @@
+/* ── The feedback box — one form, every page ───────────────────────────────
+   A reader who spots a wrong stat, a portrait that does not fit, or a name
+   the book leaves out should not have to hunt for a form. This stylesheet
+   dresses the launcher that hangs on every page and the dialog it opens.
+   The launcher and the panel wear the site's own colours (dark panel, gold,
+   parchment); the form's fields take the ink of the page they sit on, so
+   the box sits at home on the parchment of the Red Book and on the dark of
+   the arena. */
+
+/* Room at the foot of the page so the launcher never sits on the text. */
+body { padding-bottom: calc(var(--space-6) + 44px); }
+
+.fb-launcher {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-serif);
+  font-size: .92rem;
+  color: #f0e6d2;
+  background: #171310;
+  border: 1px solid #c9a227;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .28);
+}
+.fb-launcher:hover {
+  background: #211b16;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .34);
+  transform: translateY(-1px);
+}
+.fb-launcher-mark { font-size: 1rem; line-height: 1; }
+
+.fb-dialog {
+  position: fixed;
+  inset: auto var(--space-4) var(--space-4) auto;
+  margin: 0;
+  width: min(440px, calc(100vw - var(--space-6)));
+  max-height: min(82vh, 640px);
+  overflow: auto;
+  padding: var(--space-5);
+  color: #f0e6d2;
+  background: #171310;
+  border: 1px solid #2e2620;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+.fb-dialog::backdrop { background: rgba(13, 11, 8, .55); }
+
+.fb-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.fb-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: #e6c75a;
+}
+.fb-close {
+  padding: 0 var(--space-2);
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: inherit;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+}
+.fb-close:hover { border-color: rgba(240, 230, 210, .35); }
+
+.fb-intro {
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: .92rem;
+  line-height: 1.6;
+  color: rgba(240, 230, 210, .78);
+}
+
+.fb-form { display: flex; flex-direction: column; gap: var(--space-3); }
+.fb-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.fb-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1 1 220px;
+  font-size: .82rem;
+  font-style: italic;
+}
+.fb-input, .fb-text, .fb-select {
+  font-family: inherit;
+  font-size: .95rem;
+  padding: 9px 12px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+  border-radius: var(--radius-hair);
+  resize: vertical;
+}
+.fb-input:focus, .fb-text:focus, .fb-select:focus {
+  border-color: color-mix(in srgb, currentColor 70%, transparent);
+  outline: var(--focus-width) solid currentColor;
+  outline-offset: 2px;
+}
+.fb-privacy {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.5;
+  opacity: .68;
+}
+.fb-submit {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
+  font-size: .9rem;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+  border-radius: var(--radius-sm);
+}
+.fb-submit:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  transform: translateY(-1px);
+}
+.fb-status {
+  margin: 0;
+  min-height: 1.3em;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.fb-status a { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  /* A phone zooms any field under 16px, so the form grows a size. */
+  .fb-input, .fb-text, .fb-select { font-size: 16px; padding: var(--space-3); }
+  .fb-row { flex-direction: column; }
+  .fb-submit { align-self: stretch; text-align: center; }
+  /* Tap targets stay finger-sized on a phone. */
+  .fb-input, .fb-select { min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .fb-dialog {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 90vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+  .fb-launcher { right: var(--space-3); bottom: var(--space-3); }
+}

@@ -114,8 +114,9 @@ function mount() {
   bindFeedback(dialog.querySelector(".fb-form"));
 
   launcher.addEventListener("click", () => {
-    // A guide page names its subject; a report about that page should too.
-    const heading = document.querySelector(".book-page #content h1");
+    // A page about a subject names it; a report about that page should too.
+    const about = /^\/guide\/(character|place|article)\//.test(location.pathname);
+    const heading = about ? document.querySelector(".book-page #content h1") : null;
     const name = dialog.querySelector('[name="name"]');
     if (heading && name && !name.value.trim()) name.value = heading.textContent.trim();
     if (typeof dialog.showModal === "function") dialog.showModal();
@@ -126,6 +127,9 @@ function mount() {
   dialog.querySelector(".fb-close").addEventListener("click", () => dialog.close());
   // A click on the backdrop lands on the dialog itself.
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  // Keys typed in the box belong to the box: the arena's duel shortcuts must
+  // not fire while a reader is writing a report.
+  dialog.addEventListener("keydown", (e) => e.stopPropagation());
 }
 
 mount();
