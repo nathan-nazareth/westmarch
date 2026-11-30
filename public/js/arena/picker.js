@@ -515,10 +515,17 @@ export function wireSearchBoxes() {
           const searchStatus = document.getElementById(`search-status-${side}`);
           if (searchStatus) {
             const q = input.value.trim();
-            const close = q ? searchRoster(q, opponentOf(side)?.slug)[0] : null;
-            searchStatus.textContent = q
-              ? `No warriors found${close ? ` — did you mean ${close.name}?` : ""} — try a shorter name or a different spelling.`
-              : "Enter a warrior's name to search.";
+            const opponent = opponentOf(side);
+            // Typing the opponent's own name hits this door, not a miss: say
+            // plainly who is already standing where instead of a dead-end
+            // "no warriors found".
+            const isOpponent = !!(q && opponent && normalize(q) === normalize(opponent.name));
+            const close = !isOpponent && q ? searchRoster(q, opponent?.slug)[0] : null;
+            searchStatus.textContent = isOpponent
+              ? `${opponent.name} already stands on the other side — pick a different warrior.`
+              : q
+                ? `No warriors found${close ? ` — did you mean ${close.name}?` : ""} — try a shorter name or a different spelling.`
+                : "Enter a warrior's name to search.";
           }
         }
       } else if (e.key === "Escape") {
