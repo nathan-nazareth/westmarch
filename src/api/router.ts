@@ -670,10 +670,10 @@ ${placeholders}`,
       let result = hotFightResults.get(namePairKey);
       const cache = fightCharacterCache;
       if (result) {
-        // Refresh insertion order on a hit so the bounded hot map evicts the
-        // least-recently-used name pair instead of a popular older duel.
-        hotFightResults.delete(namePairKey);
-        hotFightResults.set(namePairKey, result);
+        // A hit keeps its insertion-order slot: re-inserting the 64-entry
+        // hot map on every repeat duel pays a delete plus a set for no
+        // benefit — with only 64 slots the oldest-pair eviction already
+        // rotates popular duels, so the hot path skips both Map ops.
       } else {
         const reverseKey = body.b + "\0" + body.a;
         result = hotFightResults.get(reverseKey);
