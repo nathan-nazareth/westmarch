@@ -252,9 +252,15 @@ function apiAcceptsGzip(value: string | null | undefined): boolean {
   return hit;
 }
 
+// Most ApiResults carry no extra headers, so result.headers is undefined:
+// fall back to one shared empty record instead of allocating a fresh {} on
+// every API response on the hot path. The record is only ever spread into a
+// Response header copy (never mutated), so sharing it is safe.
+const EMPTY_API_HEADERS: Record<string, string> = {};
+
 /** Translate a platform-neutral ApiResult into a Bun Response. */
 function toResponse(result: ApiResult, acceptEncoding?: string | null): Response {
-  const headers = result.headers ?? {};
+  const headers = result.headers ?? EMPTY_API_HEADERS;
 
   // The arena re-sends the same few Accept-Encoding values on every fight,
   // stats and guide response, so memoize the shared compression check per
