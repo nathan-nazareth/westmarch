@@ -64,11 +64,20 @@ export function searchRoster(q, excludeSlug) {
       .sort((a, b) => b.power - a.power)
       .slice(0, 20);
   }
-  return store.searchIndex
+  const hits = store.searchIndex
     .filter((c) => c.slug !== excludeSlug)
     .map((c) => ({ c, score: scoreTokens(c.tokens, c.ctokens, qn) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
     .slice(0, 20)
+    .map((x) => x.c);
+  if (hits.length) return hits;
+  // No match: offer the closest names instead of a blank box, so a stray
+  // typo ("sauron" vs "sauron") still shows somebody to pick from.
+  return store.searchIndex
+    .filter((c) => c.slug !== excludeSlug)
+    .map((c) => { const ts = c.ctokens.filter(Boolean); return { c, d: ts.length ? Math.min(...ts.map((t) => lev(t, qn))) : qn.length }; })
+    .sort((a, b) => a.d - b.d || b.c.power - a.c.power)
+    .slice(0, 5)
     .map((x) => x.c);
 }
