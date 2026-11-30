@@ -153,6 +153,10 @@ body {
   min-height: 24px; /* a link you can hit with a thumb */
 }
 .backlink:hover { color: var(--rubric); }
+.backlink:focus-visible {
+  outline: var(--focus-width) solid var(--rubric);
+  outline-offset: var(--space-1);
+}
 
 /* home = contents page */
 .toc h1, .article h1 {

@@ -832,5 +832,27 @@ ok(!acceptsGzip(""), "compress: an empty header is not an offer");
 ok(!acceptsGzip(null), "compress: no header is not an offer");
 ok(worthCompressing(2000) && !worthCompressing(10), "compress: only bodies worth it are compressed");
 
+// 15. The browser's own modules must parse — one stray brace takes the whole
+// page down, and nothing else in this suite would notice.
+const browserModules: string[] = [];
+(function walk(dir: string): void {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (entry.name.endsWith(".js")) browserModules.push(full);
+  }
+})(join(import.meta.dir, "..", "..", "public", "js"));
+
+const unparsable: string[] = [];
+for (const file of browserModules) {
+  try {
+    new Bun.Transpiler({ loader: "js" }).transformSync(readFileSync(file, "utf8"));
+  } catch (err) {
+    unparsable.push(`${file.split(/[\\/]/).slice(-2).join("/")}: ${(err as Error).message.split("\n")[0]}`);
+  }
+}
+ok(unparsable.length === 0,
+  "frontend: every browser module parses" + (unparsable.length ? ` — ${unparsable.join("; ")}` : ""));
+
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
 if (fails > 0) process.exit(1);

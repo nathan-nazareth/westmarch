@@ -27,9 +27,6 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   if (setInput) {
     const input = $(`input-${side}`);
     input.value = c.name;
-    // After a pick, park the caret at the end of the box so typing to search
-    // appends without clobbering the selected name.
-    try { input.setSelectionRange(input.value.length, input.value.length); } catch { /* readonly inputs refuse a caret */ }
     const clearBtn = $(`clear-${side}`);
     const searchbox = input.closest(".searchbox");
     if (clearBtn) clearBtn.hidden = false;
@@ -51,7 +48,7 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   if (searchStatus) {
     const bothReady = Boolean(state.a && state.b);
     searchStatus.textContent = bothReady
-      ? `${c.name} selected. Both warriors are ready — press Enter (in a search box) or F anywhere to start the duel.`
+      ? `${c.name} selected. Both warriors are ready — press Ctrl+Enter, Cmd+Enter, or F to start the duel.`
       : `${c.name} selected. Choose the other warrior to continue.`;
   }
   renderCard(side, c);
@@ -187,10 +184,7 @@ export function closeDrop(side) {
   const status = document.getElementById(`search-status-${side}`);
   // Keep a "selected" confirmation visible when the chosen warrior is still
   // on this side; only wipe stale search-result lines.
-  // Keep the swap and re-pick confirmations visible through a blur; only
-  // wipe stale search-result lines.
-  const keepMsg = /selected|now stands on this side|already on this side/.test(String(status.textContent || ""));
-  if (status && !keepMsg) status.textContent = "";
+  if (status && !String(status.textContent).includes("selected")) status.textContent = "";
   $(`input-${side}`).removeAttribute("aria-activedescendant");
   $(`input-${side}`).setAttribute("aria-expanded", "false");
 }
@@ -446,21 +440,11 @@ export function wireSearchBoxes() {
         // Cancel any pending debounced search so choosing a quick matchup does not reopen the results.
         clearTimeout(searchTimer);
         let choice = list.length ? list[Math.max(activeIdx[side], 0)] : null;
-        let onlyTheOpponent = false;
         if (!choice) {
           // The 60 ms search debounce may not have populated the dropdown yet.
           // Search immediately so a quick type-and-Enter still selects a match.
           const q = input.value.trim();
-          if (q) {
-            const opp = opponentOf(side);
-            // A bare "No warriors found." can hide the warrior who is already
-            // in the other slot: say so instead of claiming no one matches.
-            const allMatches = searchRoster(q);
-            onlyTheOpponent = Boolean(opp)
-              && !allMatches.some((c) => c.slug !== opp.slug)
-              && allMatches.some((c) => c.slug === opp.slug);
-            if (!onlyTheOpponent) choice = allMatches[0] ?? null;
-          }
+          if (q) choice = searchRoster(q, opponentOf(side)?.slug)[0] ?? null;
         }
         if (choice) {
           pick(side, choice, { setInput: true });
@@ -468,9 +452,7 @@ export function wireSearchBoxes() {
         } else {
           const searchStatus = document.getElementById(`search-status-${side}`);
           if (searchStatus) {
-            searchStatus.textContent = onlyTheOpponent
-              ? `${opponentOf(side).name} is already in the other slot. Choose a different warrior.`
-              : input.value.trim()
+            searchStatus.textContent = input.value.trim()
               ? "No warriors found."
               : "Enter a warrior's name to search.";
           }
@@ -505,11 +487,10 @@ export function wireSearchBoxes() {
             if (status) status.textContent = msg;
           };
           if (hit) pick(side, store.bySlug.get(hit.slug), { setInput: true });
-          else {
-            const typed = input.value.trim();
-            const near = typed && !state[side] ? searchRoster(typed, opponent?.slug)[0] : null;
-            if (state[side]) {
-              const keep = state[side].name;
-              input.value = keep;
-              setStatus(`No warrior exactly named “${typed}” — keeping ${keep}.`);
-            } else if (typed) {
+          else if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${typed}” — keeping ${keep}.`); }
+          else if (input.value.trim()) setStatus(`No warrior exactly named “${input.value.trim()}” — try another name or clear this slot.`);
+        }
+      }, 80);
+    });
+  }
+}
