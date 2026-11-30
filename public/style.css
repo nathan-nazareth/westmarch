@@ -163,6 +163,10 @@ h1 {
   animation: cardIn var(--duration-slow) var(--ease-emphasized); /* matches the tape-fill settle so the card lands in the same curve the stat bars do */
   cursor: pointer;
 }
+.card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 4px 24px rgba(201,162,39,.18);
+}
 @keyframes cardIn { from { transform: scale(.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 .portrait-wrap { position: relative; display: block; }
