@@ -100,6 +100,10 @@ function wireHistoryList(ul) {
       // page top that may be a header far above the duel area.
       const board = document.getElementById("fight-btn");
       board?.scrollIntoView({ block: "center", behavior: "smooth" });
+      // A replay re-arms both sides, so the Resolve button is now enabled: focus
+      // it (not just scroll it) so keyboard users land exactly on the next
+      // action instead of having to hunt for the button at the top.
+      if (board && !board.disabled) board.focus({ preventScroll: true });
     }
   });
 }
