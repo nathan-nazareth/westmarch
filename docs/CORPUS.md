@@ -13,13 +13,13 @@ checking the Red Book against the books; it is not a library.
 ## Adding a book
 
 ```bash
-bun scripts/import-book.ts ~/books/the-hobbit.epub      # epub, html, or txt
+bun scripts/import-book.ts ~/books/some-book.epub           # epub, html, or txt
 bun scripts/import-book.ts                               # list what is loaded
 ```
 
 The importer reads the epub spine in order, strips the markup, and writes
 `.tmp-books/<name>.txt`. It renames the books the canon tools look up by
-name, so `The Hobbit (1937).epub` lands as `hobbit.txt`.
+name, so `The Silmarillion (1977).epub` lands as `silmarillion.txt`.
 
 ## Corpus file names and book tags
 
@@ -28,17 +28,14 @@ badge on the page shows.
 
 | Tag | Book | Corpus file |
 |---|---|---|
-| `h` | The Hobbit | `hobbit.txt` |
 | `l` | The Lord of the Rings | `fot.txt`, `02 - The Two Towers.txt`, `03 - The Return Of The King.txt`, `lotr-appendices.txt` |
 | `s` | The Silmarillion | `silmarillion.txt` |
-| `u` | Unfinished Tales | `unfinished-tales.txt` |
-| `c` | Children of Húrin | `children-of-hurin.txt` |
-| `b` | Beren and Lúthien | `beren-and-luthien.txt` |
-| `g` | The Fall of Gondolin | `fall-of-gondolin.txt` |
-| `t` | The Tolkien Letters | `tolkien-letters.txt` |
 
-A tag may be used only when the book is actually in the corpus, so the
-corpus and the tags have to grow together.
+Only the books whose text is in the corpus are listed. A tag may be used
+only when the book is actually in the corpus, so the corpus and the tags
+have to grow together: when a book's text arrives, it joins the table in
+three places — a row here, a name in `scripts/import-book.ts`, and a tag
+in `scripts/audit-book-tags.ts`.
 
 ## Checking the result
 

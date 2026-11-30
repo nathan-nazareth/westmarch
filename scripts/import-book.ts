@@ -17,14 +17,8 @@ import { basename, join } from "node:path";
 const BOOKS_DIR = ".tmp-books";
 
 // Canonical corpus names. The canon tools look the books up by these names,
-// so a file called "The Hobbit (1937).epub" still lands as hobbit.txt.
+// so a file called "The Silmarillion (1977).epub" still lands as silmarillion.txt.
 const CANONICAL: { match: RegExp; slug: string }[] = [
-  { match: /hobbit/i, slug: "hobbit" },
-  { match: /unfinished\s+tales/i, slug: "unfinished-tales" },
-  { match: /children\s+of\s+h.rin/i, slug: "children-of-hurin" },
-  { match: /beren\s+and\s+l.thien/i, slug: "beren-and-luthien" },
-  { match: /fall\s+of\s+gondolin/i, slug: "fall-of-gondolin" },
-  { match: /tolkien\s+letters|letters\s+of\s+father\s+christmas|father\s+christmas/i, slug: "tolkien-letters" },
   { match: /silmarillion/i, slug: "silmarillion" },
 ];
 

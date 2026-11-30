@@ -17,16 +17,10 @@ for (const file of corpusFiles) {
 // Book file classification
 // Every book the Red Book may cite, and the corpus file that carries it.
 // The file need not be in the corpus yet: drop it in and the tag lights up.
-type BookTag = "h" | "l" | "s" | "u" | "c" | "b" | "g" | "t";
+type BookTag = "l" | "s";
 
 const FILE_TAGS: Record<string, BookTag[]> = {
-  "hobbit.txt": ["h"],
   "silmarillion.txt": ["s"],
-  "unfinished-tales.txt": ["u"],
-  "children-of-hurin.txt": ["c"],
-  "beren-and-luthien.txt": ["b"],
-  "fall-of-gondolin.txt": ["g"],
-  "tolkien-letters.txt": ["t"],
 };
 
 function classifyFile(file: string): BookTag[] {
@@ -38,7 +32,7 @@ function classifyFile(file: string): BookTag[] {
 
 function searchCorpus(term: string): Record<BookTag, boolean> {
   const lowerTerm = term.toLowerCase();
-  const results: Record<BookTag, boolean> = { h: false, l: false, s: false, u: false, c: false, b: false, g: false, t: false };
+  const results: Record<BookTag, boolean> = { l: false, s: false };
   
   for (const [file, content] of corpusMap) {
     if (content.includes(lowerTerm)) {
@@ -79,7 +73,7 @@ function getSearchVariants(name: string): string[] {
 
 function checkNameInCorpus(name: string): Record<BookTag, boolean> {
   const variants = getSearchVariants(name);
-  const combined: Record<BookTag, boolean> = { h: false, l: false, s: false, u: false, c: false, b: false, g: false, t: false };
+  const combined: Record<BookTag, boolean> = { l: false, s: false };
   
   for (const variant of variants) {
     if (variant.length < 3) continue; // Skip very short terms
