@@ -631,9 +631,10 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .dropdown { left: -4px; right: -4px; }
 }
 
-/* Focus visible for accessibility */
+/* Focus visible for accessibility — the ring width comes from the shared
+   foundation so the arena and the guide stay in step. */
 *:focus-visible { 
-  outline: 2px solid var(--gold-bright); 
+  outline: var(--focus-width) solid var(--gold-bright); 
   outline-offset: 2px; 
 }
 
