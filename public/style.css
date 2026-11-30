@@ -678,4 +678,6 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
    earlier than the buttons do. */
 @media (max-width: 900px) {
   .searchbox input { min-height: 44px; }
+  /* 16px text stops iOS Safari zooming the viewport when a field gains focus */
+  .searchbox input { font-size: 1rem; }
 }
