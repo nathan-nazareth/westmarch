@@ -97,7 +97,7 @@ export async function loadHistory() {
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
       html += `<li><button class="hist-row" type="button" title="Replay this matchup" aria-label="Replay this matchup: ${esc(f.winner)} versus ${esc(f.loser)}" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>↻ Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</button></li>`;
     } else {
-      html += `<li><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</li>`;
+      html += `<li><span title="This warrior is no longer in the roster, so this old matchup cannot be replayed"><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</li>`;
     }
   }
   ul.innerHTML = html; // one write instead of per-row appendChild + innerHTML reflows
