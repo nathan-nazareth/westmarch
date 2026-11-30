@@ -37,6 +37,14 @@ db.exec("PRAGMA cache_size = -8192;")
 // instead of per-page VFS reads. Inert for write paths and safe in
 // rollback-journal mode; the OS reclaims the mapping under memory pressure.
 db.exec("PRAGMA mmap_size = 268435456;");
+// Cap the rollback journal at 4MB and keep temp tables in memory: a chronicle
+// trim deletes thousands of bounded fights rows in one write transaction, so
+// without a cap SQLite truncates and re-extends the journal around every such
+// batch, paying the extra copy each time. Bounded trims then reuse one sized
+// journal (write amplification down to ~1x), and temp_store=MEMORY keeps the
+// delete's sort work off on-disk temp files. Both are inert for read paths.
+db.exec("PRAGMA journal_size_limit = 4194304;");
+db.exec("PRAGMA temp_store = MEMORY;");
 
 export function createSchema() {
   db.exec(`
