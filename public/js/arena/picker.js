@@ -480,6 +480,13 @@ export function wireSearchBoxes() {
       }
       else if (e.key === "Home" && list.length) { e.preventDefault(); setActive(side, 0); }
       else if (e.key === "End" && list.length) { e.preventDefault(); setActive(side, list.length - 1); }
+      else if (e.key === "Delete" && input.selectionStart === 0 && input.selectionEnd === input.value.length && input.value) {
+        // The name was just selected by the tab/pick handoff: one Delete resets
+        // the whole slot — state, card and URL — not just the box.
+        e.preventDefault();
+        clearTimeout(searchTimer);
+        clearSide(side);
+      }
       else if (e.key === "Enter" && state.a && state.b && !list.length) {
         e.preventDefault();
         clearTimeout(searchTimer);
