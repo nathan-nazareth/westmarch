@@ -1,0 +1,34 @@
+/* ── The page that is not in the book ──────────────────────────────────── */
+/* The Red Book's parchment for the paths that lead nowhere. A lost reader
+   should still find the door back in. */
+
+:root {
+  color-scheme: light;
+  --paper: #f2e8d3;
+  --paper-deep: #e9dcc0;
+  --ink: #241d12;
+  --ink-soft: #574a35;
+  --rubric: #8a2f1f;
+  --blue-ink: #2c4a6e;
+}
+
+body {
+  font-family: var(--font-serif);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  margin: 0;
+  padding: var(--space-5) var(--space-4);
+  display: grid;
+  place-items: center;
+}
+
+.lost-card { max-width: 40rem; text-align: center; }
+.lost-mark { font-size: 2.4rem; margin: 0 0 var(--space-2); }
+.lost-card h1 { font-size: 1.6rem; color: var(--rubric); margin: 0 0 var(--space-3); }
+.lost-note { color: var(--ink-soft); margin: 0 0 var(--space-4); }
+.lost-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.lost-links a { color: var(--blue-ink); font-weight: 600; }
+.lost-links a:hover { text-decoration: underline; }
+.lost-links span { color: var(--ink-soft); display: block; font-size: .9rem; }
