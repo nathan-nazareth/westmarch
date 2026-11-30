@@ -31,6 +31,11 @@ export async function resolveMatchup() {
     showVerdict(result);
   } catch (e) {
     showError(e.message || "Could not resolve the matchup.");
+    // A failed re-resolution should not leave the tab still claiming a
+    // winner — restore the matchup (or arena) title, as clearResult does.
+    document.title = state.a && state.b
+      ? `${state.a.name} vs ${state.b.name} — Westmarch`
+      : "Westmarch · The Arena";
   } finally {
     state.resolving = false;
     btn.textContent = "Resolve the duel";
