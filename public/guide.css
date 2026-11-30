@@ -162,7 +162,7 @@ body {
   color: var(--ink-faint); text-decoration: none; font-size: .85rem; font-style: italic;
   min-height: 24px; /* a link you can hit with a thumb */
 }
-.backlink:hover { color: var(--rubric); }
+.backlink:hover { color: var(--rubric); text-decoration: underline; text-underline-offset: 2px; }
 .backlink:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
   outline-offset: var(--space-1);
