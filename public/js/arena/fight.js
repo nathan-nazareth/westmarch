@@ -155,8 +155,7 @@ function fallbackCopy(text, show) {
   const ta = document.createElement("textarea");
   ta.value = text;
   ta.setAttribute("aria-hidden", "true");
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
+  ta.className = "copy-ghost"; // off-screen, invisible — see .copy-ghost in style.css
   document.body.appendChild(ta);
   ta.select();
   try { document.execCommand("copy"); } catch {}

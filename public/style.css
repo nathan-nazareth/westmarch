@@ -662,6 +662,15 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   border: 0;
 }
 
+/* The off-screen textarea the clipboard fallback writes into: invisible and
+   unreachable, but still a real element — no inline style attributes. */
+.copy-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
 
 /* Honour prefers-reduced-motion: skip the card entrance and slow transitions. */
 @media (prefers-reduced-motion: reduce) {
