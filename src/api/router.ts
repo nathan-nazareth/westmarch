@@ -235,6 +235,20 @@ ${placeholders}`,
   const json = (data: unknown, status = 200, headers?: Record<string, string>): ApiResult =>
     ({ type: "json", status, data, headers });
 
+  /** True when a POST claims a cross-site origin. A browser always names
+   *  the page that sent it (Origin), so a form planted on another site is
+   *  visible; tools that post directly name nothing and pass untouched. */
+  function crossSitePost(headers: Record<string, string | undefined>): boolean {
+    const origin = headers["origin"];
+    if (!origin) return false;
+    const host = (headers["x-forwarded-host"] || headers["host"] || "").split(",")[0].trim().toLowerCase();
+    try {
+      return new URL(origin).host.toLowerCase() !== host;
+    } catch {
+      return true;
+    }
+  }
+
   // ── Lazily-built caches: linker, glossary, place join, roster payload ──
   let linkifyFn: ((t: string, selfSlug?: string) => string) | null = null;
   function linkify(text: string, selfSlug?: string): string {
@@ -578,6 +592,12 @@ ${placeholders}`,
 
   return async function handle(req: ApiRequest): Promise<ApiResult> {
     const { path } = req;
+
+    // A cross-site form post is refused before any route sees it: the
+    // letter route sends mail, and the dictionary and the chronicle take
+    // writes. Direct tools send no Origin and are unaffected.
+    if (req.method === "POST" && crossSitePost(req.headers))
+      return json({ error: "Only the book's own pages may write here." }, 403);
 
     // ── Arena ──
     if (path === "/api/roster") {

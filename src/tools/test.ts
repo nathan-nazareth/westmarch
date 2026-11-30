@@ -1040,6 +1040,26 @@ ok(unparsable.length === 0,
   ok(dictStatuses[12] === 429, "limits: a reader past the window is told to wait at the dictionary too");
 }
 
+// 17c. A cross-site form post is refused before any route runs. Browsers
+// always name the page that sent a POST; direct tools name nothing.
+{
+  const guard = createRouter({ db, writable: true, imageFiles: () => [], dataFs: { readText: () => null, listDir: () => [] } } as any);
+  const post = async (origin?: string) => {
+    const res = await guard({
+      method: "POST",
+      path: "/api/fight",
+      query: new URLSearchParams(),
+      headers: origin ? { host: "westmarch.test", origin } : { host: "westmarch.test" },
+      body: { a: "gandalf", b: "balrog" },
+    } as any);
+    return (res as { status: number }).status;
+  };
+  ok((await post("https://evil.example")) === 403, "origin: a cross-site post is refused");
+  ok((await post("http://westmarch.test")) === 200, "origin: the book's own page passes");
+  ok((await post()) === 200, "origin: a direct tool naming no origin passes");
+  ok((await post("not-a-url")) === 403, "origin: an origin that parses to nothing is refused");
+}
+
 // 18. The night-shift board and the verse page — both read files that
 // something else writes, so both must survive a file that is missing,
 // late, or not what it should be.

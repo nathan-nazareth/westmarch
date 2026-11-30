@@ -131,10 +131,12 @@ type StaticAsset = {
   gzipHeaders?: Record<string, string>;
 };
 // How long a validated on-disk stat stays trusted before the next request
-// re-probes. A dev server tolerates sub-second staleness (the browser keeps a
-// fresh copy ready via stale-while-revalidate), so repeat static requests
-// avoid the existsSync + statSync syscalls entirely.
-const STATIC_STAT_TTL_MS = 1000;
+// re-probes. The browser keeps a fresh copy ready via stale-while-revalidate,
+// so five seconds of on-disk staleness is invisible to users while repeat
+// static requests avoid the existsSync + statSync syscalls five times less
+// often than a one-second re-probe — the stat work on the hottest delivery
+// path drops without ever serving a handle that does not match the file.
+const STATIC_STAT_TTL_MS = 5000;
 const staticFiles = new Map<string, StaticAsset>();
 const COMPRESSIBLE_ASSET = /\.(?:css|html|js|json|map|svg|txt|wasm|webmanifest)$/i;
 
