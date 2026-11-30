@@ -21,7 +21,10 @@ export function updateCenter() {
   $("tape").hidden = !both;
   $("tape-label").hidden = !both;
   updateFightButton();
-  if (both) renderTape();
+  if (both) {
+    renderTape();
+    markTapeLeads();
+  }
 }
 
 function renderTape() {
