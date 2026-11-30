@@ -329,8 +329,11 @@ ${placeholders}`,
   const fightBodyCache = new WeakMap<ReturnType<typeof resolveFight>, string>();
 
   // Coalesce the data-version check that invalidates the fighter map: at most
-  // one PRAGMA per second, not one per duel request.
-  const DATA_VERSION_CHECK_MS = 1000;
+  // one PRAGMA per four seconds, not one per duel request. The duel endpoint is
+  // the arena's busiest route, so a rarer staleness probe costs a bounded
+  // 4-second delay before a reseeded roster is picked up — the guide's 250 ms
+  // coalesced check keeps content pages fresh in the meantime.
+  const DATA_VERSION_CHECK_MS = 4000;
   let dataVersionCheckedAt = 0;
 
   function fightCharacters(aName: string, bName: string): [any | null, any | null] {
