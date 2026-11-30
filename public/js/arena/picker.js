@@ -124,6 +124,10 @@ export function swapSides() {
   }
   updateCenter();
   syncUrl();
+  // Both warriors stand ready after the swap, so hand the keys to the action
+  // that resolves the duel — the same philosophy as advanceFocus: for keyboard
+  // users a second Enter now starts the fight instead of hunting for it.
+  $("fight-btn").focus({ preventScroll: true });
   return true;
 }
 
