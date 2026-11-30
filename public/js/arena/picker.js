@@ -124,7 +124,7 @@ export function swapSides() {
       clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter`);
     }
     const searchStatus = document.getElementById(`search-status-${side}`);
-    if (searchStatus) searchStatus.textContent = `${c.name} now stands on this side.`;
+    if (searchStatus) searchStatus.textContent = `${c.name} now stands on this side. Both warriors are ready — the Resolve button is in focus; press Space or Enter to start the duel.`;
     renderCard(side, c);
   }
   updateCenter();
