@@ -130,7 +130,9 @@ h1 {
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-lg);
   z-index: 40;
-  overflow: hidden;
+  max-height: 60vh;
+  overflow: auto;
+  overscroll-behavior: contain; /* scrolling a long match list shouldn't chain to the page */
   box-shadow: 0 10px 30px rgba(0,0,0,.5);
 }
 .dropdown:empty { display: none; }
