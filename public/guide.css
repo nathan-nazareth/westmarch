@@ -130,6 +130,7 @@ body {
 .spoiler-toggle:hover { border-color: var(--rubric-soft); background: var(--paper-raised); }
 .spoiler-toggle.on { color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.06); }
 .spoiler-toggle.on .lamp { filter: none; }
+.spoiler-toggle:active { transform: translateY(1px); }
 .spoiler-toggle:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
   outline-offset: var(--space-1);
