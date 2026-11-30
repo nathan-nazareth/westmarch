@@ -183,12 +183,26 @@ function staticAsset(path: string): StaticAsset | null {
   return asset;
 }
 
+// Browsers send one of a few well-known Accept-Encoding values. Remember the
+// gzip test per distinct header value so the static-asset hot path pays the
+// regex once per value instead of once per request.
+const gzipAcceptance = new Map<string, boolean>();
+function headerAcceptsGzip(value: string | null): boolean {
+  if (!value) return false;
+  let hit = gzipAcceptance.get(value);
+  if (hit === undefined) {
+    hit = /(?:^|,|\s)gzip(?:,|\s|$)/i.test(value);
+    gzipAcceptance.set(value, hit);
+  }
+  return hit;
+}
+
 /** Serve a cached public asset, including a cheap 304 for repeat requests. */
 function staticResponse(req: Request, path: string): Response | null {
   const asset = staticAsset(path);
   if (!asset) return null;
 
-  const acceptsGzip = /(?:^|,|\s)gzip(?:,|\s|$)/i.test(req.headers.get("accept-encoding") ?? "");
+  const acceptsGzip = headerAcceptsGzip(req.headers.get("accept-encoding"));
   const gzip = acceptsGzip ? gzipAsset(asset, path) : undefined;
   const etag = gzip ? `${asset.etag}-gzip` : asset.etag;
   const headers = gzip

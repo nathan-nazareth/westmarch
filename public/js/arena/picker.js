@@ -210,6 +210,16 @@ function matchedAlias(c, query) {
   }
   return "";
 }
+/* When a live query misses on an exact name, name the closest fuzzy match
+   the way the blur handler already does — a typo is then one keystroke away
+   instead of a dead-end "no warrior by that name". */
+function closestHint(query) {
+  const q = String(query || "").trim();
+  if (!q) return "";
+  const closest = searchRoster(q)[0];
+  if (!closest) return "";
+  return ` — closest match: ${esc(closest.name)}`;
+}
 function renderOptions(side, list, opponent, query = "") {
   const drop = $(`drop-${side}`);
   opts[side] = list;
@@ -228,7 +238,7 @@ function renderOptions(side, list, opponent, query = "") {
     none.className = "opt none";
     none.innerHTML = opponent
       ? `<span class="what">${esc(opponent.name)} is already in this duel — choose another warrior</span>`
-      : `<span class="what">no warrior by that name — <a href="/guide">try the Red Book</a></span>`;
+      : `<span class="what">no warrior exactly by that name${closestHint(query)} — <a href="/guide">try the Red Book</a></span>`;
     drop.appendChild(none);
     $(`input-${side}`).setAttribute("aria-expanded", "false");
     $(`input-${side}`).removeAttribute("aria-activedescendant");
