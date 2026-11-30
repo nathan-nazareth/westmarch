@@ -197,6 +197,25 @@ const riddleWrong = await waitFor(`document.querySelector(".riddle-feedback.inco
 check(riddleWrong === "incorrect", "the riddle turns away a wrong answer", `got ${riddleWrong}`);
 cleanPage("guide riddle");
 
+// A name in the text is a link, and the link must open that name's page.
+await go("/guide/character/gandalf");
+const linkHref = await waitFor(`(() => {
+  const a = document.querySelector(".profile .desc a[href^='/guide/character/']");
+  return a ? a.getAttribute("href") : "";
+})()`);
+await ev(`(() => {
+  const a = document.querySelector(".profile .desc a[href^='/guide/character/']");
+  if (a) a.click();
+  return 1;
+})()`);
+const linkedName = await waitFor(`(() => {
+  const h = document.querySelector("h1");
+  return h ? h.textContent.trim() : "";
+})()`);
+check(linkedName.length > 0, "a name in the text opens that page", `${linkHref} → ${linkedName}`);
+check((await ev("location.pathname")) === linkHref, "the address bar follows the link", await ev("location.pathname"));
+cleanPage("guide link");
+
 // The dictionary lists every word with the head of its definition, and opens
 // the rest of it when the reader asks.
 await go("/guide/dictionary");
