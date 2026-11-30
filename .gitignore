@@ -20,6 +20,13 @@ data/watchdog-run.*
 data/arena-duels*.jsonl
 data/arena-duels.*
 data/arena-server.*
+# The arena's own run output — tapes, coverage dumps and server logs. The
+# scripts write them and nothing reads them back, so they stay untracked.
+data/arena-*.out
+data/arena-*.err
+data/arena-*.jsonl
+data/test-tape*.jsonl
+data/data_arena_duels_run.jsonl
 
 # Local Cloudflare state (wrangler dev, caches, logs)
 .wrangler/

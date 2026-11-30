@@ -57,7 +57,13 @@ function scoreTokens(tokens, ctokens, qn, query = qn) {
 // duel — a fighter cannot be matched against themselves.
 export function searchRoster(q, excludeSlug) {
   const qn = normalize(q);
-  if (!qn) return [];
+  if (!qn) {
+    // Empty query: browse the full roster (strongest first) instead of a blank list.
+    return store.searchIndex
+      .filter((c) => c.slug !== excludeSlug)
+      .sort((a, b) => b.power - a.power)
+      .slice(0, 20);
+  }
   return store.searchIndex
     .filter((c) => c.slug !== excludeSlug)
     .map((c) => ({ c, score: scoreTokens(c.tokens, c.ctokens, qn) }))
