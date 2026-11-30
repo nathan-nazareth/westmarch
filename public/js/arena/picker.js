@@ -6,9 +6,6 @@ import { updateCenter } from "./tape.js";
 
 const opts = { a: [], b: [] };
 const activeIdx = { a: -1, b: -1 };
-// The "did you mean" pick offered after a miss: pressing Enter again accepts
-// it instead of forcing the user to retype the suggested name.
-const lastSuggestion = { a: null, b: null };
 let searchShortcutWired = false;
 
 export function pick(side, c, { setInput = false, quiet = false } = {}) {
@@ -237,7 +234,7 @@ function renderOptions(side, list, opponent, query = "") {
       : opponent
         ? `${opponent.name} is already in this duel. Choose another warrior.`
         : closest
-          ? `No exact warrior for that name — did you mean ${closest.name}?`
+          ? `No exact warrior for that name — did you mean ${closest.name}? Press Enter to pick ${closest.name}.`
           : "No warriors found — try a shorter name or a different spelling.";
   }
   if (!list.length) {
