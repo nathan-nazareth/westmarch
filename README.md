@@ -19,6 +19,11 @@ bun start      # serve the app at http://localhost:3000
 
 (`bun start` also auto-seeds an empty database, so the seed step is optional.)
 
+The reader-request form needs somewhere to send its letters. Copy
+`.env.example` to `.env` and fill in one of the two providers; without it
+the site still works, and the reader gets a ready-written letter to send by
+hand instead.
+
 ### Checks
 
 ```bash
