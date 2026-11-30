@@ -67,10 +67,15 @@ function advanceFocus(side) {
     if (!otherInput) return;
     otherInput.focus();
     otherInput.select();
+    // A mouse pick on a long page can leave the next open slot off-screen;
+    // bring it into view so the user sees exactly where the hands went.
+    otherInput.scrollIntoView({ block: "nearest" });
     return;
   }
   // Both sides are ready: put the user at the action that resolves the duel.
-  $("fight-btn").focus();
+  const fightBtn = $("fight-btn");
+  fightBtn.focus();
+  fightBtn.scrollIntoView({ block: "nearest" });
 }
 
 export function renderCard(side, c) {
