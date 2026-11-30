@@ -699,6 +699,18 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .fight-btn.is-resolving { animation: none; }
 }
 
+/* Honour prefers-contrast: more. The arena's quiet borders and soft glows
+   can wash out under a high-contrast setting, so strengthen the panel edges
+   and focus rings the way the shared foundation and the guide do. */
+@media (prefers-contrast: more) {
+  :root { --panel-edge: #5a4a3a; --quiet: #b0a48c; }
+  .card, .arena, .searchbox input { border-color: var(--panel-edge); }
+  .tape-row .tbar { background: var(--panel-edge); }
+  .guide-cta a, .famous-link { border-bottom-color: currentColor; }
+  *:focus-visible { outline-width: 3px; }
+  .card.victorious { box-shadow: none; border-width: 2px; }
+}
+
 /* ---- Touch targets ----
    A thumb needs more room than a cursor. On a phone the arena's buttons grow
    to 44px so they can be hit without aiming; the little × in the search box
