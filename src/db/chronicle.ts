@@ -49,14 +49,15 @@ export const FIGHT_CAP = 4096;
  *  Total DELETE work is fixed in steady state (one row out per row in), so
  *  the variable the flush path pays is the BATCH SIZE: every flush writes
  *  the whole queued batch through the rollback journal in one go, so the
- *  journal copy is proportional to the slack. A 1× cap keeps the bounded
- *  table at at most FIGHT_CAP + FIGHT_CAP = 8 192 rows — ~0.8 MB at
- *  ~100 bytes a row, and half again the journal copy the 2× cap paid per
- *  flush. Trims fire more often, but at ~110 000 bouts an hour they still
- *  stay rare versus duel traffic, and the smaller batch means less
- *  write amplification per flush and a smaller table shipped through the
- *  bundled Worker database. */
-export const FIGHT_SLACK = FIGHT_CAP;
+ *  journal copy is proportional to the slack. A 0.5× cap keeps the bounded
+ *  table at at most FIGHT_CAP + FIGHT_SLACK = 6 144 rows (~0.6 MB at
+ *  ~100 bytes a row), another quarter below the 1× cap: the per-duel share
+ *  of each flush's fixed commit cost falls with the batch, and the
+ *  smaller batch means less journal copy per flush, less write
+ *  amplification, and a smaller table shipped through the bundled Worker
+ *  database. Trims fire every ~2 048 duels — still rare versus duel
+ *  traffic (~11 minutes at ~110 000 bouts an hour). */
+export const FIGHT_SLACK = FIGHT_CAP / 2;
 
 /** Total duels ever judged — the highest fight id.
  *
