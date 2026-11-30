@@ -492,8 +492,14 @@ export function wireSearchBoxes() {
             if (status) status.textContent = msg;
           };
           if (hit) pick(side, store.bySlug.get(hit.slug), { setInput: true });
-          else if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${typed}” — keeping ${keep}.`); }
-          else if (input.value.trim()) setStatus(`No warrior exactly named “${input.value.trim()}” — try another name or clear this slot.`);
+          else {
+            // A typed name that misses on exact match can still be salvaged:
+            // name the closest fuzzy match so a typo is one keystroke away.
+            const closest = searchRoster(input.value.trim(), opponent?.slug)[0];
+            const hint = closest ? `, closest match: ${closest.name}` : "";
+            if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${typed}”${hint} — keeping ${keep}.`); }
+            else if (input.value.trim()) setStatus(`No warrior exactly named “${input.value.trim()}”${hint} — try another name or clear this slot.`);
+          }
         }
       }, 80);
     });
