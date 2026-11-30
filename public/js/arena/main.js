@@ -312,7 +312,9 @@ document.addEventListener("click", (e) => {
   if (!link) return;
   
   e.preventDefault();
-  const params = new URLSearchParams(link.href.split("?")[1]);
+  // Parse the href as a real URL: a link without a query string used to feed
+  // `undefined` into the search params, so its slugs were silently dropped.
+  const params = new URL(link.href, location.origin).searchParams;
   const pa = params.get("a");
   const pb = params.get("b");
   
