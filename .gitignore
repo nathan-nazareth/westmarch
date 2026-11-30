@@ -24,6 +24,9 @@ data/arena-server.*
 # Local Cloudflare state (wrangler dev, caches, logs)
 .wrangler/
 
+# Check output — the audit runs write their reports here, not in the repo.
+logs/
+
 .env*.local
 .env*
 data/duel-watchdog.status.json
