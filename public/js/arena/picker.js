@@ -157,7 +157,11 @@ export function clearSide(side, { focus = true } = {}) {
   syncUrl();
   const searchStatus = document.getElementById(`search-status-${side}`);
   if (searchStatus) {
-    searchStatus.textContent = `${side === "a" ? "First" : "Second"} fighter cleared. Search for another warrior.`;
+    const otherSide = side === "a" ? "b" : "a";
+    const otherName = state[otherSide] ? state[otherSide].name : null;
+    searchStatus.textContent = otherName
+      ? `${side === "a" ? "First" : "Second"} fighter cleared. ${otherName} still holds the other slot — search for a new opponent, or clear that side too.`
+      : `${side === "a" ? "First" : "Second"} fighter cleared. Search for a warrior to open the chronicle.`;
   }
   const input = $(`input-${side}`);
   if (input) {
