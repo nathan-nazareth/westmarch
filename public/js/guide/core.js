@@ -60,7 +60,7 @@ export let spoilersOn = localStorage.getItem("redbook-endings") === "on";
 const spoilerToggle = () => $("spoiler-toggle");
 export function paintToggle() {
   spoilerToggle().classList.toggle("on", spoilersOn);
-  spoilerToggle().querySelector(".spoiler-label").textContent = `Endings: ${spoilersOn ? "on" : "off"}`;
+  spoilerToggle().querySelector(".spoiler-label").textContent = `Spoilers: ${spoilersOn ? "on" : "off"}`;
   document.querySelectorAll(".deep-body").forEach((el) => el.classList.toggle("open", spoilersOn));
 }
 spoilerToggle().addEventListener("click", () => {
