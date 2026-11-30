@@ -43,7 +43,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 ### Frontend
 
-- **Guide SPA**: ES modules under `public/js/guide/` (`core`, `home`, `pages`, `glossary`, `verse`, `dictionary`, `request`, `main`). Entry point `main.js`.
+- **Guide SPA**: ES modules under `public/js/guide/` (`boot`, `core`, `home`, `pages`, `glossary`, `verse`, `dictionary`, `request`, `main`). Entry point `main.js`; `boot.js` is the parser-blocking script that hands a duel link to the arena before the book paints.
 - **Arena SPA**: ES modules under `public/js/arena/` (`core`, `search`, `roster`, `prefill`, `picker`, `tape`, `fight`, `history`, `main`). Entry point `main.js`.
 - **Night-shift board**: `public/nightshift.html` + `public/nightshift.js` — the live board for a parallel shift, at `/nightshift`.
 - **Styling**: `public/theme.css` holds the shared foundations (reset, type stacks, radius scale); `guide.css` and `style.css` hold each page's own palette.
@@ -86,7 +86,8 @@ of arena dueling writes ~110,000 rows. The chronicle is therefore bounded, and
 keeps two numbers apart (`src/domain/chronicle.ts`):
 
 - **the rows kept** — the newest `FIGHT_CAP` (4,096) fights, trimmed in
-  batches of `FIGHT_SLACK` (4,096) so the duel path stays cheap;
+  batches of `FIGHT_SLACK` (eight times the cap, 32,768) so the duel path
+  stays cheap;
 - **the duels judged** — `MAX(id)`, because ids come from `AUTOINCREMENT` and
   are never reused, so the highest id counts every duel ever fought even after
   the old rows are gone. This is what `/api/stats` reports.
@@ -103,7 +104,7 @@ entries. It used to `DROP` every table, which wiped the chronicle, reassigned
 
 1. `bun run seed && bun run test && bun run guide:qa` — all three must be green before finishing any change.
 2. `bun run typecheck` — the TypeScript compiler must be clean.
-3. `bun run check` — after any stat edit, the expected-duel checker should report full agreement (59/59, plus skips for fighters not on the roster).
+3. `bun run check` — after any stat edit, the expected-duel checker should report full agreement (188/188, plus skips for fighters not on the roster).
 4. `bun run smoke` — drives the real app in headless Chrome (needs the server running: `bun start` in another shell). Checks every guide page, the spoiler gate, search, a full duel, every portrait, and the night-shift board.
 5. For guide-content edits, also run `bun run guide:qa` (checks the auto-linker, book tags and contents-page regions across every Red Book page).
 

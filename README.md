@@ -110,7 +110,7 @@ places of the books, for newcomers and Tolkien experts alike.
 src/content/   the canon — roster, aliases, guide text, canon duels
 src/domain/    pure logic — combat, matcher, linker, glossary, places
 src/db/        database handle and seeding
-src/tools/     command-line checks — lore, test, guide-qa, balance
+src/tools/     command-line checks — test, guide-qa, check, css-lint, css-fix
 src/api/       the HTTP layer: one router, three adapters (Bun, Cloudflare, tests)
 public/js/     the two front ends, as ES modules (guide/ and arena/)
 public/theme.css  shared foundations: reset, type stacks, radius scale
@@ -127,7 +127,7 @@ the Workers asset pipeline, and `/api/*` runs in a Worker.
 ```bash
 bun run seed       # the database is committed, but reseed after roster changes
 npm run prepare:cf # mirror images/ → public/images/, refresh the portrait
-                   # manifest, bundle data/ for the Worker
+                   # manifest, render the share cards, bundle data/ for the Worker
 npm run deploy     # prepare, then wrangler deploy
 npm run dev:cf     # run the Worker locally against workerd
 bun run parity     # compare the deployed site against the repo
