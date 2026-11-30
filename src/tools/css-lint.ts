@@ -9,6 +9,9 @@ import { join } from "node:path";
  *      next person who reads the rule and wonders who it is for.
  *   2. A spacing value the house scale already names (4, 8, 12, 16, 24, 32,
  *      48) should say `var(--space-N)` rather than repeat the number.
+ *   3. A custom property the stylesheets use but never define. The
+ *      declaration it appears in is invalid at computed-value time, so the
+ *      rule quietly does nothing — a page that looks styled and is not.
  *
  * The usage test is deliberately generous: a class counts as used when its
  * name turns up anywhere in the app's markup, scripts or content. A false
@@ -86,6 +89,25 @@ function findNonCompliantSpacing(
   return violations;
 }
 
+function findUndefinedVars(
+  cssContent: string,
+  filePath: string,
+  defined: Set<string>,
+): Array<{ file: string; line: number; name: string }> {
+  const found: Array<{ file: string; line: number; name: string }> = [];
+  const lines = cssContent.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    for (const match of lines[i].matchAll(/var\(\s*(--[a-z0-9-]+)\s*([,)])/g)) {
+      const name = match[1];
+      if (defined.has(name)) continue;
+      // A fallback covers the missing property, so the rule still works.
+      if (match[2] === ",") continue;
+      found.push({ file: filePath, line: i + 1, name });
+    }
+  }
+  return found;
+}
+
 function main(): void {
   const styleFiles = walk(STYLE_DIR, [".css"]);
   const appFiles = APP_DIRS.flatMap((dir) => walk(dir, SCAN_EXT));
@@ -99,6 +121,17 @@ function main(): void {
   const defined = new Map<string, Set<string>>();
   const violations: Array<{ file: string; line: number; property: string; value: string; suggestion: string }> = [];
 
+  // Every custom property the stylesheets define, wherever they define it.
+  const properties = new Set<string>();
+  for (const file of styleFiles) {
+    const css = readFileSync(file, "utf8");
+    for (const match of css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(--[a-z0-9-]+)\s*:/g)) {
+      properties.add(match[1]);
+    }
+  }
+
+  const undefinedVars: Array<{ file: string; line: number; name: string }> = [];
+
   for (const file of styleFiles) {
     const css = readFileSync(file, "utf8");
     for (const cls of definedClasses(css)) {
@@ -108,6 +141,7 @@ function main(): void {
     for (const violation of findNonCompliantSpacing(css, file)) {
       violations.push({ file, ...violation });
     }
+    undefinedVars.push(...findUndefinedVars(css, file, properties));
   }
 
   const unused = [...defined.entries()]
@@ -132,8 +166,16 @@ function main(): void {
     console.log("");
   }
 
-  if (unused.length === 0 && violations.length === 0) {
-    console.log("✓ No dead classes, no off-scale spacing.\n");
+  if (undefinedVars.length > 0) {
+    console.log(`✗ ${undefinedVars.length} undefined custom propert(ies):\n`);
+    for (const entry of undefinedVars) {
+      console.log(`  ${entry.file}:${entry.line}  var(${entry.name})`);
+    }
+    console.log("");
+  }
+
+  if (unused.length === 0 && violations.length === 0 && undefinedVars.length === 0) {
+    console.log("✓ No dead classes, no off-scale spacing, no undefined variables.\n");
     return;
   }
 

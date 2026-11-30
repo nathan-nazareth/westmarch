@@ -309,6 +309,13 @@ ${placeholders}`,
   const HOT_FIGHT_RESULTS_LIMIT = 64;
   const hotFightResults = new Map<string, ReturnType<typeof resolveFight>>();
 
+  // The arena re-POSTs the same cards, so the response bytes of a known
+  // pair are built once and reused: the FightResult (winner, loser, and its
+  // generated explanation string) is otherwise JSON.stringified on every
+  // repeat request by the adapter. A WeakMap keyed on the cached result
+  // object keeps this at one string per pair and dies with the cache.
+  const fightBodyCache = new WeakMap<ReturnType<typeof resolveFight>, string>();
+
   // Coalesce the data-version check that invalidates the fighter map: at most
   // one PRAGMA per second, not one per duel request.
   const DATA_VERSION_CHECK_MS = 1000;
@@ -724,7 +731,16 @@ ${placeholders}`,
           flushFights();
         }
       }
-      return json(result);
+      // The adapter serializes json ApiResults with JSON.stringify per
+      // request. A judged pair's body is fixed, so the string is memoized on
+      // the result object itself — one encoding per pair, no re-serialize on
+      // repeat duels; the WeakMap entries die with the bounded pair caches.
+      let fightBody = fightBodyCache.get(result);
+      if (!fightBody) {
+        fightBody = JSON.stringify(result);
+        fightBodyCache.set(result, fightBody);
+      }
+      return { type: "body", status: 200, body: fightBody, mime: "application/json; charset=utf-8" };
     }
 
     if (path === "/api/fights") {
