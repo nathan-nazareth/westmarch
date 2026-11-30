@@ -140,10 +140,10 @@ ${placeholders}`,
   const pendingRows: { winner: string; loser: string; fought_at: string }[] = [];
   let pendingStampSecond = 0;
   let pendingStamp = "";
-  /** Total duels ever judged: the sqlite_sequence value at startup plus
+  /** Total duels ever judged: the highest fight id at startup plus
    *  every row flushed since. /api/stats adds only the still-pending rows
    *  on top, so the frequently-pollled stats endpoint no longer re-reads
-   *  sqlite_sequence from the database. */
+   *  the count from the database. */
   let totalFights = fightTotal(db);
   /** Write the queued duels in chunked INSERTs. The caller owns the
    *  transaction - use flushFights() unless a transaction is already open. */

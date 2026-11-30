@@ -58,9 +58,16 @@ export const FIGHT_CAP = 4096;
  *  bundled Worker database. */
 export const FIGHT_SLACK = FIGHT_CAP;
 
-/** Total duels ever judged — AUTOINCREMENT's persistent sequence counter. */
+/** Total duels ever judged — the highest fight id.
+ *
+ *  The `fights` table declares `id INTEGER PRIMARY KEY` without the
+ *  AUTOINCREMENT keyword, so SQLite never creates a `sqlite_sequence` row for
+ *  it and the sequence counter reads back 0. The highest id is the durable
+ *  count instead: the bounded table always keeps the newest rows, so the
+ *  implicit rowid stays above every historical id. MAX() on a rowid column
+ *  is a single b-tree seek, not a scan. */
 export function fightTotal(db: ChronicleDb): number {
-  const row = chronicleStatement(db, "SELECT seq AS n FROM sqlite_sequence WHERE name = 'fights'").get() as { n: number | null } | undefined;
+  const row = chronicleStatement(db, "SELECT MAX(id) AS n FROM fights").get() as { n: number | null } | undefined;
   return row?.n ?? 0;
 }
 
@@ -70,10 +77,8 @@ export function fightTotal(db: ChronicleDb): number {
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // Resolve the highest id ever judged, then bind the cutoff to a single
   // cached DELETE. With knownTotal the caller already holds it; otherwise
-  // read the persistent AUTOINCREMENT sequence counter (one indexed row)
-  // instead of issuing a MAX(id) subquery over the fights table on every
-  // trim — the sequence counter equals the total ever judged, so the cutoff
-  // is identical while the trim path pays no table scan.
+  // read MAX(id) — one b-tree seek on the rowid, so the trim path pays no
+  // table scan either way.
   const total = knownTotal ?? fightTotal(db);
   // Steady state: the table never holds more than cap + slack rows, so most
   // trims have nothing to drop. When the total ever judged is still within

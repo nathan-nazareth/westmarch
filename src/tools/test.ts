@@ -430,9 +430,15 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
 
   // The trim keeps the newest rows and never touches the counter.
   const mem = new Database(":memory:");
-  mem.exec(`CREATE TABLE fights (id INTEGER PRIMARY KEY AUTOINCREMENT,
+  // The production schema in src/db/index.ts declares the id without the
+  // AUTOINCREMENT keyword, so SQLite keeps no sqlite_sequence row for the
+  // table. The counter must not depend on one.
+  mem.exec(`CREATE TABLE fights (id INTEGER PRIMARY KEY,
              winner_id INTEGER, loser_id INTEGER, winner_power REAL, loser_power REAL)`);
+  ok(!mem.query("SELECT name FROM sqlite_master WHERE type='table' AND name='sqlite_sequence'").get(),
+    "chronicle: the production fights table keeps no AUTOINCREMENT sequence");
   const memDb = { prepare: (sql: string) => mem.query(sql) as any };
+  ok(fightTotal(memDb) === 0, "chronicle: an empty table judges no duels");
   for (let i = 0; i < FIGHT_CAP + 500; i++) {
     mem.query("INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES (1,2,50,40)").run();
   }
