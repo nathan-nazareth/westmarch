@@ -1064,7 +1064,7 @@ ok(unparsable.length === 0,
   ok(readVerseDoc(fsWith({}) as any, "no-such-document") === null, "verse: an unknown document is nothing");
   const doc = readVerseDoc(fsWith({ "riddles.md": "### one\r\n### two\r\n" }) as any, "riddles");
   ok(doc?.body === "### one\n### two\n", "verse: a document is read with its line endings normalised");
-  ok(doc?.entries === undefined, "verse: the document itself carries no count");
+  ok(countVerseEntries("riddles", doc?.body ?? "") === 2, "verse: the entries are counted from the document's own body");
 }
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
