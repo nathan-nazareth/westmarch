@@ -93,7 +93,7 @@ for (const p of places) {
   scan("place", p.slug, "deep", p.deep);
   checkWikiTargets("place", p.slug, "desc", p.description);
   checkWikiTargets("place", p.slug, "deep", p.deep);
-  if (!p.region || ![...Object.values(PLACE_REGIONS)].some((slugs) => slugs.includes(p.slug))) {
+  if (!p.region || !Object.values(PLACE_REGIONS).some((slugs) => slugs.includes(p.slug))) {
     fail(`${p.slug}: missing contents-page region`);
   }
   if (p.books && /[^hls,]/.test(p.books)) fail(`${p.slug}: bad books tag "${p.books}"`);

@@ -6,7 +6,7 @@
 // Usage: bun run tools/dictionary-audit.ts
 //
 import { DICTIONARY } from "../content/guide/dictionary.js";
-import { writeFileSync, readFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // DICTIONARY is the merged list: the hand-written words plus the packs'.
