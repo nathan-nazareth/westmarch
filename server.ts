@@ -33,10 +33,22 @@ function imageFiles(): string[] {
 }
 
 /** The data/ directory, read live off disk. */
+// Guide content files change only on a repo update, not between requests, so
+// a short-lived read cache skips the existsSync + readFileSync syscall pair on
+// every repeat guide-page load — the hottest content path on the dev server.
+// A size cap keeps the cache from retaining an unbounded number of files.
+const CONTENT_TTL_MS = 60_000;
+const contentCache = new Map<string, { at: number; text: string | null }>();
 const dataFs: DataFs = {
   readText: (name) => {
+    const hit = contentCache.get(name);
+    if (hit && Date.now() - hit.at < CONTENT_TTL_MS) return hit.text;
     const p = join(DATA, name);
-    try { return existsSync(p) ? readFileSync(p, "utf-8") : null; } catch { return null; }
+    let text: string | null;
+    try { text = existsSync(p) ? readFileSync(p, "utf-8") : null; } catch { text = null; }
+    contentCache.set(name, { at: Date.now(), text });
+    if (contentCache.size > 1024) contentCache.clear();
+    return text;
   },
   listDir: (dir) => {
     try { return readdirSync(join(DATA, dir)); } catch { return []; }
