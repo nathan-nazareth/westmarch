@@ -139,6 +139,13 @@ ${placeholders}`,
   // The serialized bytes of the last-built page: the adapter would otherwise
   // JSON.stringify the row array on every unchanged poll of the endpoint.
   let memoizedFightsBody = "";
+  // The /api/stats payload is a pure function of the duel count (the
+  // character total and the weight table are constants for the router's
+  // lifetime), so memoize its encoded bytes the way the fights poll does:
+  // a stats poll that sees no new duel reuses the string instead of paying
+  // the adapter's JSON.stringify on every poll.
+  let lastStatsFights = -1;
+  let statsBodyCache = "";
   const pendingFights: Array<{ winner: string; loser: string; foughtAt: string } | null> =
     new Array(PENDING_HISTORY_LIMIT).fill(null);
   // The pending page's rows are copied out of the ring through a fixed object
@@ -946,7 +953,14 @@ ${placeholders}`,
         // MAX(id) by exactly one each; count them without flushing. This
         // keeps frequent stats reads off the chronicle write path.
         const f = totalFights + (fightQueue.length >> 2);
-        return json({ characters: n, fights: f, weights: WEIGHTS });
+        // The body is a pure function of f — n and WEIGHTS never change — so
+        // encode it only when the count moves and reuse the bytes on every
+        // unchanged poll, keeping the arena's stats loop off JSON.stringify.
+        if (f !== lastStatsFights) {
+          lastStatsFights = f;
+          statsBodyCache = JSON.stringify({ characters: n, fights: f, weights: WEIGHTS });
+        }
+        return { type: "body", status: 200, body: statsBodyCache, mime: "application/json; charset=utf-8" };
       }
       // Deterministic read-only payloads cache safely at the edge.
       return json({ characters: n, fights: 0, weights: WEIGHTS, readonly: true },
