@@ -182,7 +182,11 @@ ${placeholders}`,
     // leading-zero count — no log2 float round-trip; a small flush (the
     // common batch size) still skips the empty iterations a walk from the
     // top pays, and a full-size flush lands on index 0 (clz32(1024) = 21).
-    const startIdx = Math.max(0, Math.clz32(rowCount) - 21);
+    // rowCount is always 1..FIGHT_BATCH on the way here, so clz32(rowCount)
+    // lands in 21..30 and the subtraction is already non-negative: the
+    // Math.max(0, …) clamp paid a call per chunk for a floor that never
+    // fired.
+    const startIdx = Math.clz32(rowCount) - 21;
     for (let s = startIdx; s < fightInsertStatements.length; s++) {
       const { rows, statement } = fightInsertStatements[s];
       const rowParams = rows * 4;
