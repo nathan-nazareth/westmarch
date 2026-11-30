@@ -97,14 +97,18 @@ const SECURITY_HEADERS: Record<string, string> = {
   "cross-origin-opener-policy": "same-origin",
   "vary": "Accept-Encoding", // Enable compression negotiation
 };
+// Every response the server returns is secured, so flatten the policy to one
+// module-level entries array: per-response Object.keys() used to allocate a
+// fresh array on the hottest delivery path for the same fixed eight headers.
+const SECURITY_HEADER_ENTRIES = Object.entries(SECURITY_HEADERS);
 
 /** Attach the security headers to a response. */
 function secure(res: Response): Response {
   // Headers on a Response created with `new Response` are mutable. Apply the
   // policy in place to avoid another Headers/Response allocation on every
   // request, while leaving file and body streams intact.
-  for (const key of Object.keys(SECURITY_HEADERS)) {
-    res.headers.set(key, SECURITY_HEADERS[key]);
+  for (const [key, value] of SECURITY_HEADER_ENTRIES) {
+    res.headers.set(key, value);
   }
   return res;
 }
