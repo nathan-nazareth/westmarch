@@ -224,7 +224,12 @@ hooks.loadMatchup = (wa, lb) => {
   clearResult();
   pick("a", store.bySlug.get(wa), { setInput: true, quiet: true });
   pick("b", store.bySlug.get(lb), { setInput: true, quiet: true });
-  $("fight-btn").focus();
+  // A replayed duel is re-staged in the arena section above the chronicle:
+  // bring the fight button back into view before focusing it, so the eye
+  // follows the pointer instead of staying on the history list.
+  const btn = $("fight-btn");
+  btn.focus({ preventScroll: true });
+  btn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 };
 
 wireSearchBoxes();
