@@ -208,7 +208,10 @@ export function renderRanks() {
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";
+  // Slice instead of copy-then-reverse: the same five weakest entries in
+  // ascending order, no O(n) full-roster copy and no O(n) reverse pass on
+  // every leaderboard refresh.
   sorted.slice(0, 5).forEach((c, i) => top.appendChild(row(c, i + 1, humblest)));
-  [...sorted].reverse().slice(0, 5).forEach((c, i) => bottom.appendChild(row(c, sorted.length - i, strongest)));
+  sorted.slice(-5).forEach((c, i) => bottom.appendChild(row(c, sorted.length - i, strongest)));
 
 }
