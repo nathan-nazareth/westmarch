@@ -636,6 +636,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .dropdown::-webkit-scrollbar-thumb {
   background: var(--panel-edge);
   border-radius: var(--radius-pill);
+  transition: background var(--duration-fast) var(--ease);
 }
 .dropdown::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 @media (max-width: 480px) {
