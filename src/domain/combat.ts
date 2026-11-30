@@ -336,7 +336,10 @@ function resolveFightUncached(a: Stats & { slug: string; name: string },
   // unrounded number decides such a tie, or the age effect would drop out of
   // the verdict altogether.
   let cmp = tb - ta;                       // higher power wins
-  if (cmp === 0) cmp = pb - pa;            // rounded power (equal above)
+  // When the unrounded effective powers are exactly equal, the rounded
+  // displayed powers (a pure function of the value) are equal too, so the
+  // old "rounded power" re-compare could only ever re-yield 0: the first
+  // real tiebreak is raw talent. The redundant branch is gone.
   if (cmp === 0) cmp = bRaw - aRaw;  // tiebreak: raw talent
   if (cmp === 0) cmp = b.strength - a.strength;    // tiebreak: muscle
   // One boolean: alphabetical only matters on a true tie. This collapses the
