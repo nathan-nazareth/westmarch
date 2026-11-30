@@ -1,1 +1,0 @@
-$ bun scripts/arena-duels.ts "14" "data/arena-duels-run-2026-11-07T1650.jsonl"
