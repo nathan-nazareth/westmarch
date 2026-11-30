@@ -176,6 +176,11 @@ export function clearResult() {
     $("card-a").scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
+  // Reset the power bar to a neutral split so the next duel's animation
+  // starts clean instead of flashing the previous winner's settled share.
+  const wFill = $("vfill-w"), lFill = $("vfill-l");
+  if (wFill) wFill.setAttribute("width", "50");
+  if (lFill) { lFill.setAttribute("x", "50"); lFill.setAttribute("width", "50"); }
   hideError();
   document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
   document.querySelectorAll(".badge").forEach((el) => (el.hidden = true));
