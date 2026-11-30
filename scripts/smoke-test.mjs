@@ -175,6 +175,28 @@ const verseDoc = await waitFor(`document.querySelector(".riddle-cave-banner") ? 
 check(verseDoc === "cave", "the verse page opens a document", `got ${verseDoc}`);
 cleanPage("guide verse document");
 
+// The riddle's guessing box: a right answer is taken, a wrong one is not.
+await go("/guide/verse");
+await waitFor(`document.querySelector(".riddle-card") ? "card" : ""`);
+const rightGuess = await ev(`(() => {
+  const card = document.querySelector(".riddle-card");
+  if (!card) return "no riddle";
+  card.querySelector(".riddle-input").value = card.dataset.answer || "";
+  card.querySelector(".riddle-check-btn").click();
+  return "guessed";
+})()`);
+const riddleRight = await waitFor(`document.querySelector(".riddle-feedback.correct") ? "correct" : ""`);
+check(riddleRight === "correct", "the riddle takes a right answer", `${rightGuess} / ${riddleRight}`);
+await ev(`(() => {
+  const card = document.querySelector(".riddle-card");
+  card.querySelector(".riddle-input").value = "something else entirely";
+  card.querySelector(".riddle-check-btn").click();
+  return 1;
+})()`);
+const riddleWrong = await waitFor(`document.querySelector(".riddle-feedback.incorrect") ? "incorrect" : ""`);
+check(riddleWrong === "incorrect", "the riddle turns away a wrong answer", `got ${riddleWrong}`);
+cleanPage("guide riddle");
+
 // The dictionary lists every word with the head of its definition, and opens
 // the rest of it when the reader asks.
 await go("/guide/dictionary");
