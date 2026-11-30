@@ -226,7 +226,11 @@ ${placeholders}`,
         // batched chronicle write leaves no per-chunk allocations for the GC.
         flushArgs.length = rowParams;
         for (let i = 0; i < rowParams; i++) flushArgs[i] = params[offset + i];
-        statement.run(...flushArgs);
+        // bun:sqlite accepts the bind array as a single argument: passing
+        // flushArgs directly (its length was just set to rowParams) avoids
+        // the spread's per-chunk arguments-array allocation on the hot
+        // chronicle write path.
+        statement.run(flushArgs);
         offset += rowParams;
       }
       if (offset >= pLen) break;
