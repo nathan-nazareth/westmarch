@@ -61,14 +61,14 @@ export function searchRoster(q, excludeSlug) {
     // Empty query: browse the full roster (strongest first) instead of a blank list.
     return store.searchIndex
       .filter((c) => c.slug !== excludeSlug)
-      .sort((a, b) => b.power - a.power)
+      .sort((a, b) => b.power - a.power || a.name.localeCompare(b.name))
       .slice(0, 20);
   }
   const hits = store.searchIndex
     .filter((c) => c.slug !== excludeSlug)
     .map((c) => ({ c, score: scoreTokens(c.tokens, c.ctokens, qn) }))
     .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
+    .sort((a, b) => b.score - a.score || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
     .slice(0, 20)
     .map((x) => x.c);
   if (hits.length) return hits;
