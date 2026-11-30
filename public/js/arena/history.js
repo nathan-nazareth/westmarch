@@ -95,7 +95,7 @@ export async function loadHistory() {
     // the "… ago" labels without rebuilding the list.
     const when = `<span class="when" data-when="${esc(f.fought_at)}">${esc(relTime(f.fought_at))}</span>`;
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
-      html += `<li><button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</button></li>`;
+      html += `<li><button class="hist-row" type="button" title="Replay this matchup" aria-label="Replay this matchup: ${esc(f.winner)} versus ${esc(f.loser)}" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>↻ Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</button></li>`;
     } else {
       html += `<li><span><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</li>`;
     }
