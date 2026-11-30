@@ -144,6 +144,21 @@ export async function renderGlossary(presetQuery = "") {
     });
   }
 
+  // The letter rail jumps inside the book's own page: intercept the click and
+  // scroll to the heading instead of letting the browser take the hash — a
+  // hash entry would leave the Back button walking through the book's states,
+  // and the address bar keeps saying what the reader actually is on.
+  lettersEl.addEventListener("click", (e) => {
+    const a = e.target instanceof Element ? e.target.closest("a[href^='#gloss-']") : null;
+    if (!a) return;
+    const heading = document.getElementById(a.getAttribute("href").slice(1));
+    if (!heading) return; // a letter with no visible entries stays a dead link
+    e.preventDefault();
+    heading.setAttribute("tabindex", "-1");
+    heading.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    heading.focus({ preventScroll: true }); // keyboard and screen-reader readers land on the letter itself
+  });
+
   paint();
   syncClear();
   if (presetQuery) filterInput.focus();
