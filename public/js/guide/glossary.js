@@ -130,7 +130,10 @@ export async function renderGlossary(presetQuery = "") {
         (e.gloss ? `<span class="gloss-def">${esc(e.gloss)}</span>` : "") +
         `</div>`;
     }
-    listEl.innerHTML = html || `<p class="quiet">Nothing under that name. <a href="/guide/request">Ask the book-keepers for it.</a></p>`;
+    // The ask link carries the word the reader actually searched for, so the
+    // feedback form opens pre-filled instead of making them retype it.
+    const askHref = q ? `/guide/request?q=${encodeURIComponent(q)}` : "/guide/request";
+    listEl.innerHTML = html || `<p class="quiet">Nothing under that name. <a href="${askHref}">Ask the book-keepers for it.</a></p>`;
   }
 
   for (const btn of document.querySelectorAll(".gloss-kind")) {
