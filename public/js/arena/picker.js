@@ -189,6 +189,44 @@ export function clearSide(side, { focus = true } = {}) {
   }
 }
 
+// ── Swap sides: the same duel, read the other way round ──
+export function swapSides() {
+  const a = state.a;
+  const b = state.b;
+  if (!a || !b) return false;
+  clearResult();
+  const aInput = $("input-a");
+  const bInput = $("input-b");
+  if (aInput) {
+    aInput.value = b.name;
+    aInput.closest(".searchbox")?.classList.add("has-text");
+  }
+  if (bInput) {
+    bInput.value = a.name;
+    bInput.closest(".searchbox")?.classList.add("has-text");
+  }
+  const clearA = $("clear-a");
+  const clearB = $("clear-b");
+  if (clearA) { clearA.hidden = false; clearA.setAttribute("aria-label", "Clear first fighter"); }
+  if (clearB) { clearB.hidden = false; clearB.setAttribute("aria-label", "Clear second fighter"); }
+  state.a = b;
+  state.b = a;
+  renderCard("a", b);
+  renderCard("b", a);
+  const statusMsg = `Warriors swapped — ${b.name} now faces ${a.name}. Both are ready; press Space or Enter on Resolve to start the duel.`;
+  const statusA = document.getElementById("search-status-a");
+  const statusB = document.getElementById("search-status-b");
+  if (statusA) statusA.textContent = statusMsg;
+  if (statusB) statusB.textContent = statusMsg;
+  updateCenter();
+  syncUrl();
+  const fightBtn = $("fight-btn");
+  fightBtn.focus({ preventScroll: true });
+  fightBtn.scrollIntoView({ block: "nearest" });
+  return true;
+}
+
+
 export function closeDrop(side) {
   const drop = $(`drop-${side}`);
   const optsEl = drop.querySelectorAll(".opt");
@@ -251,6 +289,16 @@ function renderOptions(side, list, opponent, query = "") {
       none.setAttribute("aria-selected", "false");
       none.dataset.slug = closest.slug;
       none.dataset.closest = "true";
+      // Mirror the keydown listener regular options get (see the list.forEach
+      // branch below) so a keyboard user who lands directly on the
+      // "did you mean" suggestion can Enter/Space it like any other pick.
+      none.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          pick(side, closest, { setInput: true });
+          advanceFocus(side);
+        }
+      });
       const faction = closest.faction ? ` · ${esc(closest.faction)}` : "";
       none.innerHTML =
         `<span class="what">did you mean</span>` +
