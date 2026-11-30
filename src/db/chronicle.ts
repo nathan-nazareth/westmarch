@@ -74,6 +74,14 @@ export function fightTotal(db: ChronicleDb): number {
 /** Drop every fight row older than the newest FIGHT_CAP. Idempotent.
  *  Passing knownTotal (the MAX(id) the caller already holds) lets the
  *  cutoff bind as a plain parameter instead of a subquery. */
+// Trims are monotonic: MAX(id) never decreases, and a trim run at total T
+// leaves the table holding the newest FIGHT_CAP rows. A later trim at the
+// same total is a guaranteed zero-match DELETE, so remember the highest
+// total trimmed per database and skip its write transaction (in steady state
+// periodic trims between duels would otherwise open a rollback-journal
+// write that changes nothing).
+const lastTrimmedTotal = new WeakMap<ChronicleDb, number>();
+
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // Resolve the highest id ever judged, then bind the cutoff to a single
   // cached DELETE. With knownTotal the caller already holds it; otherwise
@@ -85,6 +93,10 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // the cap the DELETE would match zero rows — skip the statement (and its
   // write overhead) instead of paying for it on every periodic trim.
   if (total <= FIGHT_CAP) return 0;
+  // Already trimmed at (or beyond) this total: a repeat DELETE would match
+  // zero rows and only pay the journal write — skip it entirely.
+  if (total <= (lastTrimmedTotal.get(db) ?? -1)) return 0;
   const res = chronicleStatement(db, "DELETE FROM fights WHERE id <= ?").run(total - FIGHT_CAP);
+  lastTrimmedTotal.set(db, total);
   return res?.changes ?? 0;
 }
