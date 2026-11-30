@@ -73,6 +73,15 @@ document.addEventListener("keydown", (e) => {
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (!state.a || !state.b) return;
+  // A ready button that is disabled is a mirror duel: instead of focusing a
+  // dead control, hand the caret to side B so one side can be replaced.
+  if (fightBtn.disabled && !state.resolving) {
+    e.preventDefault();
+    const inputB = $("input-b");
+    inputB.focus();
+    inputB.select();
+    return;
+  }
   e.preventDefault();
   fightBtn.focus();
 });
@@ -96,6 +105,17 @@ document.addEventListener("keydown", (e) => {
       const input = $(`input-${side}`);
       if (input) {
         e.preventDefault();
+        input.focus();
+        input.select();
+        return;
+      }
+    }
+    // Both sides stand but are the same warrior: Enter cannot resolve, so
+    // hand the caret to side B to break the mirror duel with one keystroke.
+    if (state.a && state.b) {
+      e.preventDefault();
+      const input = $("input-b");
+      if (input) {
         input.focus();
         input.select();
         return;
