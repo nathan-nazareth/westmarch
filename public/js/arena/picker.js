@@ -309,9 +309,21 @@ export function wireSearchBoxes() {
       const target = e.target;
       if (target instanceof HTMLElement &&
           (target.matches("input, textarea, select") || target.isContentEditable)) return;
-      if (!state.a || !state.b) return;
-      e.preventDefault();
-      $("fight-btn").click();
+      if (state.a && state.b) {
+        e.preventDefault();
+        $("fight-btn").click();
+        return;
+      }
+      // One warrior chosen: F takes the user to the open slot instead of
+      // doing nothing silently — the same handoff Ctrl+Enter gives.
+      if (state.a || state.b) {
+        e.preventDefault();
+        const missingSide = state.a ? "b" : "a";
+        const missingInput = $(`input-${missingSide}`);
+        if (missingInput) { missingInput.focus(); missingInput.select(); }
+        const missingStatus = document.getElementById(`search-status-${missingSide}`);
+        if (missingStatus) missingStatus.textContent = "Choose the other warrior, then F starts the duel.";
+      }
     });
 
   for (const side of ["a", "b"]) {
