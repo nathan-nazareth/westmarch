@@ -139,6 +139,18 @@ document.addEventListener("keydown", (e) => {
   $("fight-btn").click();
 });
 
+// "Space" fires a ready duel the same way Enter does. The search-status lines
+// already promise "press Space or Enter", but only Enter was wired.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== " " || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable || t.tagName === "BUTTON" || t.tagName === "A")) return;
+  const btn = $("fight-btn");
+  if (!btn || btn.disabled) return;
+  e.preventDefault();
+  btn.click();
+});
+
 function randomMatchup() {
   if (!store.roster || store.roster.characters.length < 2) return;
   clearResult();
