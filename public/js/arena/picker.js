@@ -223,7 +223,10 @@ function renderOptions(side, list, opponent, query = "") {
   // A miss is not a dead end: surface the closest fuzzy match as a one-tap
   // pick, so a typo is a single click (or Enter) away instead of a re-typed
   // search. The suggestion joins the option list so arrows and Enter reach it.
-  const closest = (!list.length && !opponent && query) ? searchRoster(query, null)[0] ?? null : null;
+  // Excluding the opponent keeps the suggestion a legal pick even when the
+  // other slot is already filled — previously a typo with an opponent set
+  // showed no "did you mean" at all.
+  const closest = (!list.length && query) ? searchRoster(query, opponent?.slug)[0] ?? null : null;
   const status = document.getElementById(`search-status-${side}`);
   if (status) {
     status.textContent = list.length
