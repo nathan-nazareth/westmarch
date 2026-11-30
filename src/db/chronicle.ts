@@ -68,11 +68,13 @@ export function fightTotal(db: ChronicleDb): number {
  *  Passing knownTotal (the MAX(id) the caller already holds) lets the
  *  cutoff bind as a plain parameter instead of a subquery. */
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
-  // With knownTotal the caller already knows MAX(id), so bind the cutoff
-  // directly and skip the MAX(id) subquery on the hot duel-write path.
-  const res = knownTotal !== undefined
-    ? chronicleStatement(db, "DELETE FROM fights WHERE id <= ?").run(knownTotal - FIGHT_CAP)
-    : chronicleStatement(db, `DELETE FROM fights
-                                       WHERE id <= (SELECT MAX(id) - ? FROM fights)`).run(FIGHT_CAP);
+  // Resolve the highest id ever judged, then bind the cutoff to a single
+  // cached DELETE. With knownTotal the caller already holds it; otherwise
+  // read the persistent AUTOINCREMENT sequence counter (one indexed row)
+  // instead of issuing a MAX(id) subquery over the fights table on every
+  // trim — the sequence counter equals the total ever judged, so the cutoff
+  // is identical while the trim path pays no table scan.
+  const total = knownTotal ?? fightTotal(db);
+  const res = chronicleStatement(db, "DELETE FROM fights WHERE id <= ?").run(total - FIGHT_CAP);
   return res?.changes ?? 0;
 }
