@@ -529,6 +529,20 @@ ${placeholders}`,
   let rosterCache: { etag: string; body: string } | null = null;
   // The data_version the cached roster was built from (writable server only).
   let rosterVersion: number | null = null;
+  /** The slugs behind the book's own pages, fetched once and kept.
+   *  Characters, places and articles all have a guide page with a
+   *  crawlable address. */
+  const sitemapCache: { slugs: string[] } | null = null;
+  function sitemapSlugs(): string[] {
+    if (sitemapCache) return sitemapCache.slugs;
+    const slugs = [
+      ...(q("SELECT slug FROM characters ORDER BY slug").all() as { slug: string }[]).map((r) => `/guide/character/${r.slug}`),
+      ...(q("SELECT slug FROM places ORDER BY slug").all() as { slug: string }[]).map((r) => `/guide/place/${r.slug}`),
+      ...(q("SELECT slug FROM articles ORDER BY slug").all() as { slug: string }[]).map((r) => `/guide/article/${r.slug}`),
+    ];
+    return slugs;
+  }
+
   function rosterPayload(): { etag: string; body: string } {
     // The read-only deployment's payload is stable per build, so a warm cache
     // is always right — serve it without rebuilding the JSON at all.
@@ -574,6 +588,22 @@ ${placeholders}`,
 
   return async function handle(req: ApiRequest): Promise<ApiResult> {
     const { path } = req;
+
+    // ── The sitemap: every page of the book, for the crawlers ──
+    if (path === "/sitemap.xml") {
+      const origin = sitemapOrigin(req.headers);
+      if (!origin) return json({ error: "No host to name." }, 404);
+      const urls = [
+        "/", "/arena", "/guide", "/guide/glossary", "/guide/verse", "/guide/dictionary", "/guide/request",
+        ...sitemapSlugs(),
+      ];
+      const body =
+        `<?xml version="1.0" encoding="UTF-8"?>\n` +
+        `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+        urls.map((u) => `  <url><loc>${origin}${u}</loc></url>`).join("\n") +
+        `\n</urlset>\n`;
+      return { type: "body", status: 200, body, mime: "application/xml; charset=utf-8", headers: { "cache-control": "public, max-age=3600" } };
+    }
 
     // ── Arena ──
     if (path === "/api/roster") {

@@ -49,7 +49,7 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   if (searchStatus) {
     const bothReady = Boolean(state.a && state.b);
     searchStatus.textContent = bothReady
-      ? `${c.name} selected. Both warriors are ready — press Ctrl+Enter, Cmd+Enter, or F to start the duel.`
+      ? `${c.name} selected. Both warriors are ready — the Resolve button is in focus — press Space or Enter to start the duel.`
       : `${c.name} selected. Choose the other warrior to continue.`;
   }
   renderCard(side, c);
