@@ -80,12 +80,19 @@ function wireHistoryList(ul) {
     if (stale) {
       // A stale row's warriors have left the roster; drop just this entry
       // from the local chronicle and re-render.
+      const li = stale.closest("li");
+      const slot = li ? Array.from(li.parentElement.children).indexOf(li) : -1;
       const list = localMatches().filter(
         (m) => !(m.winner === stale.dataset.staleWinner && m.loser === stale.dataset.staleLoser)
       );
       remember(list);
       loadHistory();
       setFooter();
+      // Dismissing a row rebuilds the list, so keyboard focus would be
+      // stranded on a removed element: hand it to whatever now sits in
+      // that slot instead.
+      const after = $("history-list")?.children[slot];
+      (after ? after.querySelector("button") ?? after : null)?.focus?.();
       return;
     }
     const button = target ? target.closest("button[data-winner-slug]") : null;
