@@ -90,7 +90,12 @@ function wireHistoryList(ul) {
     if (!button) return;
     const winner = button.dataset.winnerSlug;
     const loser = button.dataset.loserSlug;
-    if (winner && loser) hooks.loadMatchup?.(winner, loser);
+    if (winner && loser) {
+      hooks.loadMatchup?.(winner, loser);
+      // A replay begins up at the fight board: when the tap came from the
+      // chronicle down at the page's foot, bring the board back into view.
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   });
 }
 
