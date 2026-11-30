@@ -93,7 +93,9 @@ export async function loadHistory() {
     const lb = store.nameToSlug.get(normName(f.loser));
     // Stamp the row with its fought_at so a light one-minute clock can refresh
     // the "… ago" labels without rebuilding the list.
-    const when = `<span class="when" data-when="${esc(f.fought_at)}">${esc(relTime(f.fought_at))}</span>`;
+    // The relative label re-stamps every minute; the title keeps the exact
+    // timestamp hoverable so a user can pin down when a fight actually happened.
+    const when = `<span class="when" data-when="${esc(f.fought_at)}" title="${esc(f.fought_at)}">${esc(relTime(f.fought_at))}</span>`;
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
       html += `<li><button class="hist-row" type="button" title="Replay this matchup" aria-label="Replay this matchup: ${esc(f.winner)} versus ${esc(f.loser)}" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>↻ Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</button></li>`;
     } else {
