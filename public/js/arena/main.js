@@ -251,10 +251,13 @@ document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "r" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  // A resolve in flight (or a fresh verdict on the board) is not a good
-  // moment to roll dice: mirror the "f"/"s" guards so "r" never clobbers it.
-  if (state.resolving || !$("verdict").hidden) return;
+  // A resolve in flight is not a good moment to roll dice: mirror the
+  // "f"/"s" guards so "r" never clobbers it.
+  if (state.resolving) return;
   e.preventDefault();
+  // A fresh verdict on the board is no obstacle: clear it first so "r" is
+  // always one keystroke from fresh dice, even between rounds.
+  if (!$("verdict").hidden) reset();
   randomMatchup();
 });
 
@@ -313,9 +316,11 @@ document.addEventListener("click", (e) => {
       reset();
       break;
     case "random-btn":
-      // Mirror the "r" shortcut's guard: the button must not roll dice while a
-      // resolve is in flight or a fresh verdict is on the board.
-      if (state.resolving || !$("verdict").hidden) return;
+      // A resolve in flight must not be clobbered; a fresh verdict on the
+      // board is no obstacle — clear it so the button always leads to fresh
+      // dice, mirroring the "r" shortcut.
+      if (state.resolving) return;
+      if (!$("verdict").hidden) reset();
       randomMatchup();
       break;
     case "copy-btn":
