@@ -147,6 +147,12 @@ body {
 .guide-main a { color: var(--blue-ink); text-decoration: none; border-bottom: 1px solid rgba(44,74,110,.3); }
 .guide-main a:hover { color: var(--blue-ink-hover); border-bottom-color: var(--blue-ink-hover); }
 
+/* Anchor jumps land below the top of the page, not buried */
+.article h2, .article h3 { scroll-margin-top: var(--space-3); }
+
+/* Anchor jumps land below the top of the page, not buried */
+.article h2, .article h3 { scroll-margin-top: var(--space-3); }
+
 .backlink {
   display: inline-block; margin-bottom: 20px;
   color: var(--ink-faint); text-decoration: none; font-size: .85rem; font-style: italic;
