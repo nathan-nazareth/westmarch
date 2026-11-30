@@ -9,7 +9,7 @@ select{cursor:pointer;}textarea{resize:vertical;}input:disabled,textarea:disable
 /* touch ergonomics: larger tap targets on coarse-pointer devices */
 @media (pointer: coarse){:root{--control-height:44px;}}
 /* forced-colors (High Contrast): keep focus rings visible, drop shadows that high-contrast flattens */
-@media (forced-colors: active){:focus-visible{outline:2px solid;outline-offset:2px;}button:hover,button:active{box-shadow:none;}.skip-link{box-shadow:none;border:1px solid;}mark,::selection{background:Highlight;color:HighlightText;}}
+@media (forced-colors: active){:focus-visible{outline:2px solid;outline-offset:2px;}button:hover,button:active{box-shadow:none;}.skip-link{box-shadow:none;border:1px solid;}mark,::selection{background:Highlight;color:HighlightText;}input::placeholder,textarea::placeholder{opacity:1;color:GrayText;}}
 /* prefers-contrast: more: strengthen borders and focus visibility */
 @media (prefers-contrast: more){:root{--focus-width:3px;}input,textarea,select{border-color:color-mix(in srgb,currentColor 70%,transparent);}hr{border-top-color:color-mix(in srgb,currentColor 50%,transparent);}mark{background:color-mix(in srgb,currentColor 35%,transparent);}}
 /* prefers-contrast: less: soften emphasis while keeping focus rings legible */
