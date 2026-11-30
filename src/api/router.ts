@@ -156,19 +156,18 @@ ${placeholders}`,
     // 4-value rows, so a single shift yields the duel count both as the
     // running total and as the chunk-walk bound — one read, one shift.
     const rowCount = params.length >> 2;
-    // Floor the retained queue instead of emptying it to zero: the queue
-    // regrows to the batch size on the next run of duels, so a fresh flush
-    // pays no reallocation up to the warm floor, while the oversized capacity
-    // a large trim-flush pushed the buffer to can finally be released by the
-    // GC rather than pinned in heap for the server's whole lifetime.
-    const next = params.length % 4;
-    if (next < FIGHT_QUEUE_WARM_FLOOR) params.length = FIGHT_QUEUE_WARM_FLOOR;
-    else params.length = next;
+    // Reset the queue to empty: every queued duel has just been written to the
+    // chronicle, so there is nothing left to retain. The write path appends at
+    // fightQueue.length, so any stale slots kept in the buffer would both
+    // miscount the next flush's rowCount and re-insert garbage values; an empty
+    // queue keeps the bounded chronicle correct at zero steady-state cost, and
+    // the next run of duels regrows it as needed.
+    params.length = 0;
     totalFights += rowCount;
-    // The buffer length is fixed at the reset above, so the chunk walk reads
-    // one hoisted local instead of reloading the array length on every
-    // iteration of the inner loops.
-    const pLen = params.length;
+    // Bound the chunk walk to the rows actually flushed, not the buffer's warm
+    // capacity: walking a floored length would re-insert the stale values that
+    // sat beyond rowCount*4 from the previous batch.
+    const pLen = rowCount * 4;
     let offset = 0;
     // The prepared INSERT sizes run 2048 → 1 in powers of two, so the index
     // of the largest statement that still fits is derived from rowCount's
