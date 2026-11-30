@@ -409,9 +409,14 @@ ${placeholders}`,
   // The arena re-POSTs the same cards, so the response bytes of a known
   // pair are built once and reused: the FightResult (winner, loser, and its
   // generated explanation string) is otherwise JSON.stringified on every
-  // repeat request by the adapter. A WeakMap keyed on the cached result
-  // object keeps this at one string per pair and dies with the cache.
-  const fightBodyCache = new WeakMap<ReturnType<typeof resolveFight>, string>();
+  // repeat request by the adapter. The encoded body now rides on the
+  // cached result object under a symbol key instead of a WeakMap side
+  // table: JSON.stringify skips symbol properties, so the response
+  // payload is byte-identical, and a repeat duel reads one in-object
+  // property on the hottest path instead of hashing the key into a WeakMap
+  // that lives off the object's property map. The string dies with the
+  // result object exactly as the WeakMap entries did.
+  const FIGHT_BODY = Symbol("fight.body");
 
   // Coalesce the data-version check that invalidates the fighter map: at most
   // one PRAGMA per four seconds, not one per duel request. The duel endpoint is
@@ -882,13 +887,16 @@ ${placeholders}`,
         }
       }
       // The adapter serializes json ApiResults with JSON.stringify per
-      // request. A judged pair's body is fixed, so the string is memoized on
-      // the result object itself — one encoding per pair, no re-serialize on
-      // repeat duels; the WeakMap entries die with the bounded pair caches.
-      let fightBody = fightBodyCache.get(result);
-      if (!fightBody) {
+      // request. A judged pair's body is fixed, so the string is memoized
+      // on the result object under a symbol key - one encoding per pair,
+      // no re-serialize on repeat duels; the symbol property dies with
+      // the bounded pair caches and is invisible to JSON.stringify, so
+      // the response payload is unchanged.
+      const resultBody = result as unknown as Record<typeof FIGHT_BODY, string | undefined>;
+      let fightBody = resultBody[FIGHT_BODY];
+      if (fightBody === undefined) {
         fightBody = JSON.stringify(result);
-        fightBodyCache.set(result, fightBody);
+        resultBody[FIGHT_BODY] = fightBody;
       }
       return { type: "body", status: 200, body: fightBody, mime: "application/json; charset=utf-8" };
     }
