@@ -9,7 +9,12 @@
 //      manifest and a live lookup can never disagree;
 //   3. write public/data/index.json — the data/ directory (verse markdown,
 //      the night-shift board) as one static asset the Worker reads through
-//      its assets binding.
+//      its assets binding;
+//   4. write public/sitemap.xml — every page of the book, for the crawlers.
+//      The sitemap is a static asset, not a route: Cloudflare's asset
+//      pipeline serves public/ before the Worker runs (wrangler.jsonc
+//      carries run_worker_first for /api/* only), so a router route for it
+//      would never answer on the deployed site.
 //
 // The database needs no copying: wrangler bundles db/duels.db straight into
 // the script, where the Worker opens it through SQLite-in-WebAssembly.
@@ -28,6 +33,10 @@ const DATA_REL = "data";
 const MANIFEST = join(DATA, "images.json");
 const OUT_DIR = join(root, "public", "data");
 const OUT = join(OUT_DIR, "index.json");
+const SITEMAP = join(root, "public", "sitemap.xml");
+// The origin the sitemap names. It must be absolute, and the deploy knows
+// its own address; production-parity.ts records the same host.
+const ORIGIN = "https://westmarch.n8-nazareth.workers.dev";
 const IMG_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"]);
 
 // ── 0. The share cards ──────────────────────────────────────────────────────
@@ -142,4 +151,34 @@ console.log(
   `public/data/index.json: ${(readFileSync(OUT).length / 1024).toFixed(1)} kB — ` +
   `${Object.keys(content.files).length} data files bundled for the Worker`,
 );
+// ── 4. The sitemap ───────────────────────────────────────────────────────
+// Every character, place and article has a guide page with a crawlable
+// address, and the book's own pages sit beside them. The night-shift board
+// is the crew's instrument and stays out — robots.txt disallows it too.
+const STATIC_PATHS = ["/", "/arena", "/guide", "/guide/glossary", "/guide/verse", "/guide/dictionary", "/guide/request"];
+const slugRows = (db, table) =>
+  db.prepare(`SELECT slug FROM ${table} ORDER BY slug`).all().map((r) => r.slug);
+const db = new DatabaseSync(DB);
+const counts = {};
+const paths = [
+  ...STATIC_PATHS,
+  ...(counts.characters = slugRows(db, "characters")).map((s) => `/guide/character/${s}`),
+  ...(counts.places = slugRows(db, "places")).map((s) => `/guide/place/${s}`),
+  ...(counts.articles = slugRows(db, "articles")).map((s) => `/guide/article/${s}`),
+];
+db.close();
+for (const [what, slugs] of Object.entries(counts)) {
+  if (!slugs.length) throw new Error(`sitemap: the ${what} table is empty — has the seed run?`);
+}
+const xml =
+  `<?xml version="1.0" encoding="UTF-8"?>\n` +
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  paths.map((p) => `  <url><loc>${ORIGIN}${p}</loc></url>`).join("\n") +
+  `\n</urlset>\n`;
+writeFileSync(SITEMAP, xml);
+console.log(
+  `public/sitemap.xml: ${paths.length} pages — ` +
+  `${counts.characters.length} characters, ${counts.places.length} places, ${counts.articles.length} articles`,
+);
+
 console.log("Cloudflare preparation complete");

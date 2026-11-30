@@ -232,18 +232,6 @@ ${placeholders}`,
   const json = (data: unknown, status = 200, headers?: Record<string, string>): ApiResult =>
     ({ type: "json", status, data, headers });
 
-/** The origin a sitemap should name: the host the request came in on.
- *  A sitemap's addresses are absolute, and the only host this server can
- *  vouch for is the one the caller used. A proxy names the real one in
- *  x-forwarded-host; anything that is not a hostname and an optional port
- *  is refused, because a sitemap is a list of addresses the server is
- *  vouching for. */
-function sitemapOrigin(headers: Record<string, string | undefined>): string {
-  const host = (headers["x-forwarded-host"] || headers["host"] || "").split(",")[0].trim().toLowerCase();
-  if (!/^[a-z0-9.-]+(:\d{1,5})?$/.test(host)) return "";
-  const proto = headers["x-forwarded-proto"] === "https" ? "https" : "http";
-  return `${proto}://${host}`;
-}
   // ── Lazily-built caches: linker, glossary, place join, roster payload ──
   let linkifyFn: ((t: string, selfSlug?: string) => string) | null = null;
   function linkify(text: string, selfSlug?: string): string {
@@ -541,20 +529,6 @@ function sitemapOrigin(headers: Record<string, string | undefined>): string {
   let rosterCache: { etag: string; body: string } | null = null;
   // The data_version the cached roster was built from (writable server only).
   let rosterVersion: number | null = null;
-  /** The slugs behind the book's own pages, fetched once and kept.
-   *  Characters, places and articles all have a guide page with a
-   *  crawlable address. */
-  let sitemapSlugsCache: string[] | null = null;
-  function sitemapSlugs(): string[] {
-    if (!sitemapSlugsCache) {
-      sitemapSlugsCache = [
-        ...(q("SELECT slug FROM characters ORDER BY slug").all() as { slug: string }[]).map((r) => `/guide/character/${r.slug}`),
-        ...(q("SELECT slug FROM places ORDER BY slug").all() as { slug: string }[]).map((r) => `/guide/place/${r.slug}`),
-        ...(q("SELECT slug FROM articles ORDER BY slug").all() as { slug: string }[]).map((r) => `/guide/article/${r.slug}`),
-      ];
-    }
-    return sitemapSlugsCache;
-  }
 
   function rosterPayload(): { etag: string; body: string } {
     // The read-only deployment's payload is stable per build, so a warm cache
@@ -601,22 +575,6 @@ function sitemapOrigin(headers: Record<string, string | undefined>): string {
 
   return async function handle(req: ApiRequest): Promise<ApiResult> {
     const { path } = req;
-
-    // ── The sitemap: every page of the book, for the crawlers ──
-    if (path === "/sitemap.xml") {
-      const origin = sitemapOrigin(req.headers);
-      if (!origin) return json({ error: "No host to name." }, 404);
-      const urls = [
-        "/", "/arena", "/guide", "/guide/glossary", "/guide/verse", "/guide/dictionary", "/guide/request",
-        ...sitemapSlugs(),
-      ];
-      const body =
-        `<?xml version="1.0" encoding="UTF-8"?>\n` +
-        `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-        urls.map((u) => `  <url><loc>${origin}${u}</loc></url>`).join("\n") +
-        `\n</urlset>\n`;
-      return { type: "body", status: 200, body, mime: "application/xml; charset=utf-8", headers: { "cache-control": "public, max-age=3600" } };
-    }
 
     // ── Arena ──
     if (path === "/api/roster") {

@@ -248,7 +248,9 @@ function toResponse(result: ApiResult, acceptEncoding?: string | null): Response
   // once per request. The verdict (including the q=0 refusal) is unchanged.
   const send = (body: string, mime: string, status: number): Response => {
     if (apiAcceptsGzip(acceptEncoding) && worthCompressing(body.length)) {
-      const gzipped = Bun.gzipSync(Buffer.from(body));
+      // Bun.gzipSync accepts a string directly; skipping Buffer.from() drops
+      // one per-response UTF-8 buffer allocation from the API hot path.
+      const gzipped = Bun.gzipSync(body);
       return new Response(gzipped, {
         status,
         headers: {

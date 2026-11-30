@@ -8,6 +8,7 @@ db/*.db-wal
 # Build artifacts (prepare-cloudflare.mjs regenerates these from images/ and data/)
 public/images/
 public/data/
+public/sitemap.xml
 
 # The committed backup artifact — the arena chronicle snapshot, tracked on
 # purpose so the Worker's bundled db/duels.db has a recoverable prior state.
