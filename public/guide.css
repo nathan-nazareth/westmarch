@@ -697,22 +697,6 @@ body {
 #search-drop .opt.request .kind { font-size: .8rem; }
 
 .request-page .intro { font-size: .98rem; line-height: 1.7; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 22px; }
-.request-page form { display: flex; flex-direction: column; gap: 14px; max-width: var(--measure); }
-.request-page label { display: flex; flex-direction: column; gap: 5px; flex: 1 1 220px;
-  font-size: .82rem; color: var(--ink-soft); font-style: italic; }
-.request-page .req-row { display: flex; flex-wrap: wrap; gap: 14px; }
-.request-page input, .request-page textarea, .request-page select {
-  font-family: inherit; font-size: .95rem; color: var(--ink); padding: 9px 12px;
-  background: rgba(255,252,242,.85); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); resize: vertical;
-}
-.request-page input:focus, .request-page textarea:focus, .request-page select:focus {
-  border-color: var(--rubric-soft);
-}
-.request-page input:focus-visible, .request-page textarea:focus-visible, .request-page select:focus-visible {
-  outline: var(--focus-width) solid var(--rubric); outline-offset: 2px;
-}
-.request-page button { align-self: flex-start; cursor: pointer; }
-#request-note { margin: 0; font-size: .9rem; min-height: 1.3em; line-height: 1.6; }
 
 /* ── Hub back-link (contextual return) ── */
 .backlink.hub-back {
@@ -867,16 +851,6 @@ body {
   .riddle-verse { font-size: 1.04rem; line-height: 1.8; }
   .riddle-gate { font-size: .9rem; padding: var(--space-2) 15px; }
 
-  /* Request page */
-  .request-page form { gap: var(--space-3); }
-  .request-page .req-row { flex-direction: column; gap: var(--space-3); }
-  .request-page label { font-size: .8rem; }
-  .request-page input, .request-page textarea, .request-page select { 
-    font-size: 16px; 
-    padding: var(--space-3) var(--space-3); 
-  }
-  .request-page button { width: 100%; text-align: center; }
-
   /* TOC / index: single column, larger tap targets */
   .toc-links { columns: 1 !important; }
   .toc-links a { 
@@ -985,7 +959,7 @@ body {
    earlier than the buttons do. */
 @media (max-width: 900px) {
   .guide-search input, #gloss-filter, #dict-filter, .dict-add input,
-  .riddle-input, .request-page input, .request-page select { min-height: 44px; }
+  .riddle-input { min-height: 44px; }
   /* 16px text stops iOS Safari zooming the viewport when a field gains focus */
   .guide-search input { font-size: 1rem; }
 }

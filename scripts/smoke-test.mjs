@@ -323,6 +323,24 @@ check(
 );
 cleanPage("duel link hand-off");
 
+// ── 4c. The feedback box: one click away on every page ───────────────────
+// Every page carries the launcher, and the box it opens holds the form the
+// keeper needs. The Red Book's own request page shows the same form.
+await go("/guide");
+check(await waitFor(`!!document.querySelector(".fb-launcher")`), "the feedback launcher hangs on the Red Book", "no .fb-launcher");
+await ev(`document.querySelector(".fb-launcher").click(); 1`);
+check(await waitFor(`!!document.querySelector(".fb-dialog[open]")`), "the launcher opens the feedback box", "the dialog did not open");
+const fbFields = await ev(`["kind","name","meaning","book","email"].filter((n) => !!document.querySelector('.fb-dialog [name="' + n + '"]')).length`);
+check(fbFields === 5, "the feedback box holds every field the keeper needs", `${fbFields}/5`);
+const fbKinds = await ev(`Array.from(document.querySelectorAll('.fb-dialog [name="kind"] option')).map((o) => o.value).join(",")`);
+check(fbKinds === "person,place,word,other", "the feedback kinds are the ones the keeper reads", fbKinds);
+await ev(`document.querySelector(".fb-dialog .fb-close").click(); 1`);
+await go("/guide/request");
+check(await ev(`!!document.querySelector("#content .fb-form")`), "the Red Book's own request page shows the form", "no form in #content");
+await go("/arena");
+check(await ev(`!!document.querySelector(".fb-launcher")`), "the feedback launcher hangs on the arena", "no .fb-launcher");
+cleanPage("feedback box");
+
 // ── 5. Portraits: real image or generated SVG, never a 404 ────────────────
 const portraits = ["gandalf", "mablung", "mablung-of-ithilien", "aegnor", "no-such-fighter"];
 for (const slug of portraits) {

@@ -78,8 +78,10 @@ function route() {
   if (p === "/guide/verse" || p === "/guide/verse/") return renderVerse();
   if (p === "/guide/dictionary" || p === "/guide/dictionary/")
     return renderDictionary(new URLSearchParams(location.search).get("q") || "");
-  if (p === "/guide/request" || p === "/guide/request/")
-    return renderRequest(new URLSearchParams(location.search).get("q") || "");
+  if (p === "/guide/request" || p === "/guide/request/") {
+    const sp = new URLSearchParams(location.search);
+    return renderRequest(sp.get("q") || "", sp.get("type") || "other");
+  }
   const m = p.match(/^\/guide\/(character|place|article)\/([a-z0-9-]+)\/?$/);
   if (!m) return renderHome(navigate);
   if (m[1] === "character") {
