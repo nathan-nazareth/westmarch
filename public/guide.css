@@ -560,7 +560,7 @@ body {
 .riddle-gate {
   font-family: inherit; font-size: .84rem; cursor: pointer; color: var(--rubric);
   background: rgba(255,252,242,.6); border: 1px solid rgba(138,47,31,.3); border-radius: var(--radius-pill);
-  padding: var(--space-1) 1var(--space-1); transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
+  padding: var(--space-1) var(--space-3); transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
 }
 .riddle-gate:hover { background: rgba(138,47,31,.07); border-color: var(--rubric-soft); }
 .riddle-gate.on { background: rgba(138,47,31,.1); }
