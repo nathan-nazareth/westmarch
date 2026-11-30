@@ -126,7 +126,17 @@ function hashCode(s: string): number {
  * The placeholder card for a character without a picture.
  * Note the subtitle: a woman of Men reads "Woman" — kindOf does that.
  */
+// portraitSVG is pure in its input — the same slug re-renders a
+// byte-identical card on every repeat request. Memoize the finished SVG:
+// a repeat portrait for an imageless fighter pays one Map lookup instead
+// of re-escaping, re-scoring and re-templating the whole card on the hot
+// serving path.
+const SVG_CACHE = new Map<string, string>();
+
 export function portraitSVG(c: { slug: string; name: string; species: string; faction: string }): string {
+  const key = c.slug + "|" + c.name + "|" + c.species + "|" + c.faction;
+  const cached = SVG_CACHE.get(key);
+  if (cached !== undefined) return cached;
   const [dark, light] = SVG_PALETTES[c.species] ?? ["#222", "#999"];
   const hue = hashCode(c.slug) % 36 - 18; // slight per-character variation
   const initials = xmlEscape(c.name
@@ -137,7 +147,7 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   const kind = kindOf(c.slug, c.species);
   const faction = xmlEscape(c.faction);
   const sizes = cardFontSizes(c.name, `${kind} · ${c.faction}`);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="${dark}"/>
@@ -156,4 +166,6 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   <text x="200" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="${sizes.name}" fill="#f0e6d2">${name}</text>
   <text x="200" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="${sizes.faction}" font-style="italic" fill="${light}" fill-opacity="0.8">${kind} · ${faction}</text>
 </svg>`;
+  SVG_CACHE.set(key, svg);
+  return svg;
 }

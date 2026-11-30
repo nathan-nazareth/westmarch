@@ -11,4 +11,4 @@ select{cursor:pointer;}textarea{resize:vertical;}input::placeholder,textarea::pl
 /* forced-colors (High Contrast): keep focus rings visible, drop shadows that high-contrast flattens */
 @media (forced-colors: active){:focus-visible{outline:2px solid;outline-offset:2px;}button:hover,button:active{box-shadow:none;}.skip-link{box-shadow:none;border:1px solid;}}
 /* prefers-contrast: more: strengthen borders and focus visibility */
-@media (prefers-contrast: more){:root{--focus-width:3px;}input,textarea,select{border-color:color-mix(in srgb,currentColor 70%,transparent);}hr{border-top-color:color-mix(in srgb,currentColor 50%,transparent);}}
+@media (prefers-contrast: more){:root{--focus-width:3px;}input,textarea,select{border-color:color-mix(in srgb,currentColor 70%,transparent);}hr{border-top-color:color-mix(in srgb,currentColor 50%,transparent);}mark{background:color-mix(in srgb,currentColor 35%,transparent);}}
