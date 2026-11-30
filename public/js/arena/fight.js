@@ -165,6 +165,10 @@ function fallbackCopy(text, show) {
 export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
+  // On a phone the vanished verdict panel leaves the viewport stranded on
+  // empty space — bring the board back into view so the next pick is at hand.
+  if (matchMedia("(max-width: 900px)").matches)
+    $("card-a").scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
   hideError();
