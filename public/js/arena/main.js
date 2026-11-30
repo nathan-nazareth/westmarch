@@ -32,7 +32,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const inputA = document.getElementById("input-a");
   const fightBtn = document.getElementById("fight-btn");
   if (state.a && state.b && fightBtn) {
-    fightBtn.focus();
+    // A shared ?a=&b= link lands the reader at the top of the page with the
+    // Resolve button possibly off-screen; bring it into view first, the same
+    // way a replayed or rolled matchup does, so the next Enter actually lands
+    // on a visible control instead of an unseen one.
+    fightBtn.focus({ preventScroll: true });
+    fightBtn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   } else if (inputA) {
     inputA.focus();
   }
