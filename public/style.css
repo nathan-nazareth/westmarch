@@ -134,6 +134,11 @@ h1 {
   overflow: auto;
   overscroll-behavior: contain; /* scrolling a long match list shouldn't chain to the page */
   box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  animation: dropdownIn var(--duration-fast) var(--ease-emphasized);
+}
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 .dropdown:empty { display: none; }
 .dropdown .opt {
