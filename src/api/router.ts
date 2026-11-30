@@ -102,7 +102,10 @@ ${placeholders}`,
   // One reusable args buffer for the chunked INSERTs. The flush copies each
   // chunk into it instead of slicing a fresh array, so a batched chronicle
   // write keeps its heap steady and leaves per-chunk allocation off the GC.
-  const flushArgs: number[] = [];
+  // Pre-size the backing to the largest chunk, so every per-flush
+  // `length = rowParams` reset only shrinks a stable buffer: the flush
+  // path then pays no reallocation as chunk sizes vary between flushes.
+  const flushArgs: number[] = new Array(FIGHT_CHUNK_ROWS * 4);
   // Serve pending bouts from memory so history reads do not force a tiny
   // SQLite transaction; the database flush can wait for a full batch.
   // Only the eight newest pending bouts can appear in the history response,
