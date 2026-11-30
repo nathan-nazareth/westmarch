@@ -118,6 +118,13 @@ ${placeholders}`,
   // Bump whenever the pending ring or the deferred db-history cache changes, so
   // a poll that finds the same state can reuse the last-built response.
   let pendingResponseVersion = 0;
+  // The /api/fights poll returns the same page until either the pending ring
+  // advances or a flush/trim rewrites the deferred DB cache; remember the
+  // state that produced the last-built row array so an unchanged poll skips
+  // the ring walk and the per-poll response allocation entirely.
+  let lastFightsPollSeq = -1;
+  let lastFightsPollVersion = -1;
+  let memoizedFightsRows: { winner: string; loser: string; fought_at: string }[] | null = null;
   const pendingFights: Array<{ winner: string; loser: string; foughtAt: string } | null> =
     new Array(PENDING_HISTORY_LIMIT).fill(null);
   let pendingStampSecond = 0;
@@ -179,6 +186,7 @@ ${placeholders}`,
     try {
       flushFightsInTx();
       cachedDbFights = null;
+      pendingResponseVersion++;
       commitFightWrite.run();
       pendingSeq = 0;
     } catch (error) {
@@ -747,6 +755,7 @@ ${placeholders}`,
         slot.loser = result.loser.name;
         slot.foughtAt = pendingStamp;
         pendingSeq++;
+        pendingResponseVersion++; // the newest ring slot changed, so the pending page changes too
         fightsSinceTrim++;
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
@@ -758,6 +767,7 @@ ${placeholders}`,
             flushFightsInTx();
             trimFightsWrite.run(totalFights - FIGHT_CAP);
             cachedDbFights = null;
+            pendingResponseVersion++;
             commitFightWrite.run();
       pendingSeq = 0;
           } catch (error) {
@@ -817,9 +827,14 @@ ${placeholders}`,
       // One pre-copied slice and one final array, instead of a slice array
       // plus a second spread array per poll: the polled endpoint allocates
       // only the response it actually ships.
+      if (pendingSeq === lastFightsPollSeq && pendingResponseVersion === lastFightsPollVersion && memoizedFightsRows)
+        return json(memoizedFightsRows);
       const rows = needFromDb > 0 && cachedDbFights
         ? [...recentPending, ...cachedDbFights.slice(0, needFromDb)]
         : recentPending;
+      lastFightsPollSeq = pendingSeq;
+      lastFightsPollVersion = pendingResponseVersion;
+      memoizedFightsRows = rows;
       return json(rows);
     }
 
