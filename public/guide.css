@@ -113,6 +113,11 @@ body {
 }
 #search-drop .opt.none { cursor: default; color: var(--ink-faint); font-style: italic; }
 #search-drop .opt.none:hover { background: none; }
+#search-drop .opt:focus-visible {
+  outline: var(--focus-width) solid var(--rubric);
+  outline-offset: calc(-1 * var(--focus-width));
+  background: var(--paper-deep);
+}
 #search-drop .opt .sub { color: var(--ink-faint); font-size: .8rem; font-style: italic; }
 #search-drop .kind { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rubric-soft); padding-top: 4px; }
 
