@@ -79,6 +79,9 @@ export async function renderGlossary(presetQuery = "") {
 
   function syncClear() {
     box.classList.toggle("has-text", !!filterInput.value);
+    // The clear ✕ only earns its place once there is text to clear:
+    // hide it over an empty field so it never dangles where nothing to clear is.
+    clearBtn.toggleAttribute("hidden", !filterInput.value);
   }
   clearBtn.addEventListener("click", () => {
     filterInput.value = "";
