@@ -600,10 +600,14 @@ ${placeholders}`,
         let meta = portraitFileMeta.get(file);
         if (!meta) {
           const ext = "." + (file.split(".").pop() ?? "").toLowerCase();
+          // The etag is computed once and shared by the meta object and its
+          // headers, instead of hashing the file path (and building the
+          // template literal) twice on every cache miss.
+          const etag = `"portrait-file-${rosterHash(file)}"`;
           meta = {
             mime: IMG_MIME[ext] ?? "application/octet-stream",
-            etag: `"portrait-file-${rosterHash(file)}"`,
-            headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag: `"portrait-file-${rosterHash(file)}"` },
+            etag,
+            headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag },
           };
           portraitFileMeta.set(file, meta);
         }
