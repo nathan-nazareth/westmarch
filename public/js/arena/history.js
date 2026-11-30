@@ -7,6 +7,17 @@ const localMatches = () => {
   try { return JSON.parse(localStorage.getItem("matchups") || "[]"); } catch { return []; }
 };
 
+// localStorage can refuse: a reader in Safari's private mode has no room,
+// and a reader who blocks site data has none at all. The duel is the
+// point and the local chronicle is a convenience, so a refusal is
+// swallowed rather than thrown at the fight that was just fought.
+const remember = (list) => {
+  try { localStorage.setItem("matchups", JSON.stringify(list)); } catch { /* no room for it */ }
+};
+const forget = () => {
+  try { localStorage.removeItem("matchups"); } catch { /* nothing to remove */ }
+};
+
 let historyClickWired = false;
 // Arming the destructive "Clear" button: the first click asks, the second
 // confirms — a stray tap can no longer wipe the whole chronicle.
@@ -47,7 +58,7 @@ function wireHistoryList(ul) {
         delete clearBtn.dataset.armed;
         clearBtn.textContent = "Clear";
         clearBtn.removeAttribute("aria-label");
-        localStorage.removeItem("matchups");
+        forget();
         loadHistory();
       } else {
         clearBtn.dataset.armed = "";
@@ -69,7 +80,7 @@ function wireHistoryList(ul) {
       const list = localMatches().filter(
         (m) => !(m.winner === stale.dataset.staleWinner && m.loser === stale.dataset.staleLoser)
       );
-      localStorage.setItem("matchups", JSON.stringify(list));
+      remember(list);
       loadHistory();
       setFooter();
       return;
@@ -89,7 +100,7 @@ export const recordMatchup = (winner, loser) => {
   const dup = list.findIndex((m) => m.winner === winner && m.loser === loser);
   if (dup !== -1) list.splice(dup, 1);
   list.unshift({ winner, loser, fought_at: new Date().toISOString().slice(0, 19).replace("T", " ") });
-  localStorage.setItem("matchups", JSON.stringify(list.slice(0, 12)));
+  remember(list.slice(0, 12));
 };
 
 export async function loadHistory() {

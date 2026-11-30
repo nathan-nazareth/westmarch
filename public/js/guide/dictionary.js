@@ -171,7 +171,9 @@ export async function renderDictionary(presetQuery = "") {
       // The library is read-only (serverless build) — keep it in this browser.
       const local = dictLocal();
       local.push({ word, gloss, origin, books: [], source: "reader" });
-      localStorage.setItem(DICT_LS_KEY, JSON.stringify(local));
+      // The browser may refuse to keep it — private mode, or site data
+      // blocked. The word is still worth writing down for this visit.
+      try { localStorage.setItem(DICT_LS_KEY, JSON.stringify(local)); } catch { /* no room for it */ }
       note.textContent = `The library is locked tonight — “${word}” is kept in this browser's copy of the book.`;
       f.reset();
     } else {

@@ -56,7 +56,16 @@ export function errorPanel(what) {
 }
 
 // ── Spoiler state (off by default, persisted) ──
-export let spoilersOn = localStorage.getItem("redbook-endings") === "on";
+// localStorage can refuse — a reader who blocks site data, or Safari in
+// private mode with no room — and the guide must still open. The choice
+// then lasts only as long as the page.
+function readSpoilerChoice() {
+  try { return localStorage.getItem("redbook-endings") === "on"; } catch { return false; }
+}
+function rememberSpoilerChoice(on) {
+  try { localStorage.setItem("redbook-endings", on ? "on" : "off"); } catch { /* no room for it */ }
+}
+export let spoilersOn = readSpoilerChoice();
 const spoilerToggle = () => $("spoiler-toggle");
 export function paintToggle() {
   spoilerToggle().classList.toggle("on", spoilersOn);
@@ -65,7 +74,7 @@ export function paintToggle() {
 }
 spoilerToggle().addEventListener("click", () => {
   spoilersOn = !spoilersOn;
-  localStorage.setItem("redbook-endings", spoilersOn ? "on" : "off");
+  rememberSpoilerChoice(spoilersOn);
   paintToggle();
 });
 
