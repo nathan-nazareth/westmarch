@@ -76,7 +76,7 @@ body {
   transform: translateY(-1px);
   box-shadow: 0 4px 14px rgba(138, 47, 31, .4);
 }
-.arena-link:active { transform: translateY(0); }
+.arena-link:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(138, 47, 31, .25); }
 .arena-link:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
   outline-offset: var(--space-1);
