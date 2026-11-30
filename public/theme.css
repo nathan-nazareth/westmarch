@@ -15,3 +15,5 @@ select{cursor:pointer;}textarea{resize:vertical;}input[type="checkbox"],input[ty
 ::selection{background:color-mix(in srgb,currentColor 45%,transparent);}}
 /* prefers-contrast: less: soften emphasis while keeping focus rings legible */
 @media (prefers-contrast: less){input:hover,textarea:hover,select:hover{border-color:color-mix(in srgb,currentColor 40%,transparent);}hr{border-top-color:color-mix(in srgb,currentColor 18%,transparent);}mark{background:color-mix(in srgb,currentColor 12%,transparent);}}
+/*table foundations: same border-opacity language as hr and shared spacing units*/
+table{border-collapse:collapse;width:100%;margin-bottom:var(--spacing-unit);}th,td{padding:var(--space-2) var(--space-3);border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);text-align:start;vertical-align:top;line-height:var(--line-height-scale);}th{font-weight:600;}tr:hover td,tr:hover th{background:color-mix(in srgb,currentColor 6%,transparent);}
