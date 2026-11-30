@@ -99,7 +99,12 @@ function randomMatchup() {
   if (j >= i) j++;
   pick("a", store.roster.characters[i], { setInput: true, quiet: true });
   pick("b", store.roster.characters[j], { setInput: true, quiet: true });
-  $("fight-btn").focus();
+  // A reader can be standing on the chronicle or leaderboard when they roll:
+  // bring the fight button into view before focusing it, the same way a
+  // replayed matchup does, so the next Enter actually lands on a visible control.
+  const btn = $("fight-btn");
+  btn.focus({ preventScroll: true });
+  btn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 const randomBtn = $("random-btn");
