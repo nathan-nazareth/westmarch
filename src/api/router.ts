@@ -892,12 +892,17 @@ ${placeholders}`,
             fought_at: r.fought_at,
           }));
       }
-      // One pre-copied slice and one final array, instead of a slice array
-      // plus a second spread array per poll: the polled endpoint allocates
-      // only the response it actually ships.
-      const rows = needFromDb > 0 && cachedDbFights
-        ? [...pendingRows, ...cachedDbFights.slice(0, needFromDb)]
-        : pendingRows;
+      // Reuse the pending-page buffer as the response array: when a poll needs
+      // DB history, append the cached rows by reference instead of a slice array
+      // plus a second spread array - the polled endpoint ships one buffer it
+      // already owns (reset to length 0 each poll) and leaves no per-poll
+      // slice/spread allocation on the heap. Order is unchanged: newest pending
+      // rows first, then the older cached rows in their DESC order.
+      const rows = pendingRows;
+      if (needFromDb > 0 && cachedDbFights) {
+        const dbRows = cachedDbFights;
+        for (let i = 0; i < needFromDb && i < dbRows.length; i++) rows.push(dbRows[i]);
+      }
       lastFightsPollSeq = pendingSeq;
       lastFightsPollVersion = pendingResponseVersion;
       // Serialize once when the page changes; the unchanged-poll path ships
