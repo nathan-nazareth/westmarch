@@ -78,6 +78,6 @@ export function searchRoster(q, excludeSlug) {
     .filter((c) => c.slug !== excludeSlug)
     .map((c) => { const ts = c.ctokens.filter(Boolean); return { c, d: ts.length ? Math.min(...ts.map((t) => lev(t, qn))) : qn.length }; })
     .sort((a, b) => a.d - b.d || b.c.power - a.c.power)
-    .slice(0, 5)
+    .slice(0, 8)
     .map((x) => x.c);
 }
