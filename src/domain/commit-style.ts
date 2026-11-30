@@ -226,7 +226,6 @@ function checkEmptyAfterScope(subject: string): StyleFinding | null {
 function checkPlaceholder(subject: string): StyleFinding | null {
   const idx = subject.indexOf(":");
   if (idx === -1) return null; // caught by scope-missing
-  const scope = subject.slice(0, idx);
   const rest = subject.slice(idx + 1).trim().toLowerCase();
   if (PLACEHOLDERS.has(rest)) {
     return {

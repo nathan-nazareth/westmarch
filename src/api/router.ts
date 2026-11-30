@@ -26,7 +26,6 @@ import { portraitKeys, matchPortraitFile, IMG_MIME } from "../portrait.js";
 import { portraitSVG } from "./portrait.js";
 import { createRateLimiter, clientAddress } from "./rate-limit.js";
 import type { Platform, ApiRequest, ApiResult, Db } from "./platform.js";
-import type { Vigor } from "../domain/species.js";
 
 const GUIDE_CACHE = "public, max-age=120, s-maxage=600, stale-while-revalidate=86400";
 
@@ -66,10 +65,6 @@ export function createRouter(platform: Platform) {
   // Pending bouts are overlaid on history reads, so reads do not force a
   // write while the duel counter still accounts for every queued fight.
   const FIGHT_BATCH = FIGHT_SLACK;
-  // Warm floor on the retained args buffer: duels regrow the queue to the
-  // batch size between flushes, so keeping this many slots avoids the
-  // reallocation churn a fresh flush would otherwise pay.
-  const FIGHT_QUEUE_WARM_FLOOR = 4 * 64;
   // Precomputed upper bound on the un-flushed queue, folded once at
   // construction so the per-duel hot path never pays a multiply to test it.
   const FIGHT_QUEUE_MAX = FIGHT_BATCH * 4;
@@ -373,7 +368,6 @@ ${placeholders}`,
       fightCharacterCache = { version: 0, results: new Map() };
     }
 
-    const cache = fightCharacterCache!;
     // A slug names one fighter, and so does a name or an alias. The slug wins
     // when both could answer, so the URL form stays exact. Repeat names
     // resolve through the memo so the NFD/regex normalisation inside

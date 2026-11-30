@@ -9,18 +9,7 @@ import { join, relative } from "node:path";
 
 const PUBLIC_DIR = join(import.meta.dirname || process.cwd(), "..", "..", "public");
 
-// Space scale from theme.css
-const SPACE_MAP: Record<number, string> = {
-  1: "--space-1",
-  2: "--space-2",
-  3: "--space-3",
-  4: "--space-4",
-  5: "--space-5",
-  6: "--space-6",
-  7: "--space-7",
-};
-
-// Reverse map: px value -> variable name
+// Space scale from theme.css: a px value -> the variable that carries it.
 const PX_TO_SPACE: Record<number, string> = {
   4: "--space-1",
   8: "--space-2",

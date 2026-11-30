@@ -64,7 +64,6 @@ function definedClasses(css: string): Set<string> {
 
 function findNonCompliantSpacing(
   cssContent: string,
-  filePath: string,
 ): Array<{ line: number; property: string; value: string; suggestion: string }> {
   const violations: Array<{ line: number; property: string; value: string; suggestion: string }> = [];
   const lines = cssContent.split("\n");
@@ -138,7 +137,7 @@ function main(): void {
       if (!defined.has(cls)) defined.set(cls, new Set());
       defined.get(cls)!.add(file);
     }
-    for (const violation of findNonCompliantSpacing(css, file)) {
+    for (const violation of findNonCompliantSpacing(css)) {
       violations.push({ file, ...violation });
     }
     undefinedVars.push(...findUndefinedVars(css, file, properties));

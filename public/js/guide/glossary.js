@@ -2,7 +2,7 @@
 // The whole of Middle-earth in one index: every person (with their other
 // names), every place, every word the books invented, every article.
 // Filter by kind, or type to narrow it — the same search the header box uses.
-import { $, content, esc, setTitle, setDescription, getJson, failed, errorPanel, saveHub, dictLocal, dictNorm } from "./core.js";
+import { $, content, esc, setTitle, setDescription, getJson, failed, errorPanel, saveHub, dictLocal } from "./core.js";
 
 const GLOSS_KINDS = [
   { key: "all", label: "Everything", match: () => true },

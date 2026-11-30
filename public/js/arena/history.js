@@ -172,12 +172,22 @@ export function renderRanks() {
   const top = $("rank-top"), bottom = $("rank-bottom");
   if (!top || !bottom) return;
   const sorted = [...store.roster.characters].sort((a, b) => b.power - a.power);
-  const row = (c, rank) => {
+  // A rank row links to a full duel, not just the winner's side: the top of
+  // the ladder stands against its humblest rival and the bottom against its
+  // strongest, so a replay opens complete instead of backfilling the far
+  // slot with a stranger.
+  const strongest = sorted[0];
+  const humblest = sorted[sorted.length - 1];
+  const row = (c, rank, partner) => {
+    const q = new URLSearchParams();
+    if (c) q.set("a", c.slug);
+    if (partner) q.set("b", partner.slug);
     const li = document.createElement("li");
-    li.innerHTML = `<a href="/arena?a=${c.slug}" aria-label="${esc(c.name)}, ranked ${rank}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
+    li.innerHTML = `<a href="/arena?${q}" aria-label="${esc(c.name)}, ranked ${rank}${partner ? ` versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";
-  sorted.slice(0, 5).forEach((c, i) => top.appendChild(row(c, i + 1)));
-  [...sorted].reverse().slice(0, 5).forEach((c, i) => bottom.appendChild(row(c, sorted.length - i)));
+  sorted.slice(0, 5).forEach((c, i) => top.appendChild(row(c, i + 1, humblest)));
+  [...sorted].reverse().slice(0, 5).forEach((c, i) => bottom.appendChild(row(c, sorted.length - i, strongest)));
+
 }

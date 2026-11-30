@@ -4,7 +4,7 @@
 // bits Bun provides: a writable database, image bytes off disk, and the
 // static frontend. The Cloudflare Worker (worker/index.ts) is the other
 // adapter for the same routes.
-import { join, extname } from "node:path";
+import { join } from "node:path";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { db, ensureSeeded } from "./src/db/index.js";
 import { createRouter } from "./src/api/router.js";
@@ -208,7 +208,6 @@ function staticResponse(req: Request, path: string): Response | null {
 
   const acceptsGzip = headerAcceptsGzip(req.headers.get("accept-encoding"));
   const gzip = acceptsGzip ? gzipAsset(asset, path) : undefined;
-  const etag = gzip ? `${asset.etag}-gzip` : asset.etag;
   const headers = gzip
     ? (asset.gzipHeaders ??= {
         ...asset.headers,
