@@ -530,7 +530,14 @@ export function wireSearchBoxes() {
           const opponent = opponentOf(side);
           // The warrior already on the other side resolves to nothing — clear
           // the box, so an empty side never looks chosen.
-          if (opponent && normalize(opponent.name) === q) { input.value = ""; return; }
+          if (opponent && normalize(opponent.name) === q) {
+            input.value = "";
+            // A silently emptied box leaves the user wondering what happened;
+            // say plainly why the slot was cleared.
+            const status = document.getElementById(`search-status-${side}`);
+            if (status) status.textContent = `${opponent.name} already stands on the other side — pick a different warrior.`;
+            return;
+          }
           const hit = store.searchIndex.find((c) => c.slug !== opponent?.slug && c.tokens.some((t) => t === q));
           const setStatus = (msg) => {
             const status = document.getElementById(`search-status-${side}`);
