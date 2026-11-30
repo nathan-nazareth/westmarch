@@ -114,9 +114,9 @@ export function showVerdict(result) {
   loadHistory();
   refreshFooter();
 
-  // On a phone the verdict lands below the fold — bring it into view.
-  if (matchMedia("(max-width: 900px)").matches)
-    $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+  // The verdict can land below the fold — bring it into view wherever the
+  // reader sits; block:"nearest" is a no-op when it is already in view.
+  $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
 /* ── Copy the duel's permalink to the clipboard, with a toast ── */
