@@ -17,7 +17,7 @@ import { $, hooks, state, store } from "./core.js";
 import { clearResult, copyPermalink, resolveMatchup } from "./fight.js";
 import { closeDrop, pick, swapSides, wireSearchBoxes } from "./picker.js";
 import { boot } from "./roster.js";
-import { updateCenter } from "./tape.js";
+import { showError, updateCenter } from "./tape.js";
 
 // The "/" shortcut belongs to picker.js, which sends the caret to the slot
 // that still needs a warrior instead of always back to the first one.
@@ -281,7 +281,15 @@ document.addEventListener("click", (e) => {
   if (pb && store.bySlug.has(pb)) {
     pick("b", store.bySlug.get(pb), { setInput: true, quiet: true });
   }
+  // A famous-duel link that names a warrior no longer in the roster would
+  // otherwise stall on an empty side of the board: name the missing side so
+  // the user knows to pick a replacement instead of waiting on the Resolve
+  // button, which will not open until both sides stand.
+  const missing = ((pa && !store.bySlug.has(pa)) ? `“${pa}”` : null) || ((pb && !store.bySlug.has(pb)) ? `“${pb}”` : null);
   updateCenter();
+  // updateFightButton hides the error line whenever the two sides are not an
+  // identical pair, so the missing-warrior note must land after it.
+  if (missing) showError(`${missing} is no longer in the chronicle — pick that side of the duel to continue.`);
   // Both slots are now filled — put the keyboard caret on the action that
   // resolves the duel, not back on the search box.
   $("fight-btn").focus();

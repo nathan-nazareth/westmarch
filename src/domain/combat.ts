@@ -339,18 +339,21 @@ function resolveFightUncached(a: Stats & { slug: string; name: string },
   if (cmp === 0) cmp = pb - pa;            // rounded power (equal above)
   if (cmp === 0) cmp = bRaw - aRaw;  // tiebreak: raw talent
   if (cmp === 0) cmp = b.strength - a.strength;    // tiebreak: muscle
-  let aWins: boolean;
-  if (cmp === 0) aWins = a.name < b.name;          // final: alphabetical
-  else aWins = cmp < 0;
+  // One boolean: alphabetical only matters on a true tie. This collapses the
+  // old two-branch let/init pair on every cache miss.
+  const aWins = cmp < 0 || (cmp === 0 && a.name < b.name);
 
+  // Branch once on the verdict instead of re-testing `aWins` six times at
+  // the explainFight argument site — the string build dominates a miss, so
+  // keep the wrapper around it flat.
+  const why = aWins
+    ? explainFight(a, b, pa, pb, aEffect, bEffect)
+    : explainFight(b, a, pb, pa, bEffect, aEffect);
   return {
     winner: aWins ? sideA : sideB,
     loser: aWins ? sideB : sideA,
     winnerIsFirst: aWins,
-    why: explainFight(
-      aWins ? a : b, aWins ? b : a, aWins ? pa : pb, aWins ? pb : pa,
-      aWins ? aEffect : bEffect, aWins ? bEffect : aEffect
-    ),
+    why,
   };
 }
 
