@@ -127,6 +127,18 @@ document.addEventListener("keydown", (e) => {
   btn.click();
 });
 
+// Ctrl+Enter / Cmd+Enter starts the duel directly from anywhere on the page.
+// The "both ready" hint in picker.js already names this shortcut, so making it
+// actually work closes the gap between the message and the keyboard path.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey)) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (!state.a || !state.b || state.resolving) return;
+  e.preventDefault();
+  $("fight-btn").click();
+});
+
 function randomMatchup() {
   if (!store.roster || store.roster.characters.length < 2) return;
   clearResult();
