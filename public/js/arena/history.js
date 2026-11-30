@@ -95,8 +95,11 @@ function wireHistoryList(ul) {
     if (winner && loser) {
       hooks.loadMatchup?.(winner, loser);
       // A replay begins up at the fight board: when the tap came from the
-      // chronicle down at the page's foot, bring the board back into view.
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      // chronicle down at the page's foot, bring the Resolve button into view
+      // so the user lands exactly on the next action rather than a generic
+      // page top that may be a header far above the duel area.
+      const board = document.getElementById("fight-btn");
+      board?.scrollIntoView({ block: "center", behavior: "smooth" });
     }
   });
 }
