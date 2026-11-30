@@ -86,11 +86,13 @@ of arena dueling writes ~110,000 rows. The chronicle is therefore bounded, and
 keeps two numbers apart (`src/domain/chronicle.ts`):
 
 - **the rows kept** — the newest `FIGHT_CAP` (4,096) fights, trimmed in
-  batches of `FIGHT_SLACK` (eight times the cap, 32,768) so the duel path
-  stays cheap;
-- **the duels judged** — `MAX(id)`, because ids come from `AUTOINCREMENT` and
-  are never reused, so the highest id counts every duel ever fought even after
-  the old rows are gone. This is what `/api/stats` reports.
+  batches of `FIGHT_SLACK` (one cap, 4,096) so the duel path stays cheap;
+- **the duels judged** — `MAX(id)`, because the `fights` table declares
+  `id INTEGER PRIMARY KEY` **without** `AUTOINCREMENT` (so SQLite keeps no
+  `sqlite_sequence` row for it) but the trim always keeps the newest rows,
+  which leaves the highest id above every historical id. The highest id
+  counts every duel ever fought even after the old rows are gone. This is
+  what `/api/stats` reports.
 
 `bun run seed` is **non-destructive**: it upserts the roster keyed by slug, so
 every fighter keeps their row id and the chronicle stays attached to the right
