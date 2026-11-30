@@ -424,6 +424,11 @@ ${placeholders}`,
   // when a reseed changes the metadata shown on the card.
   const portraitSvgCache = new Map<string, { fingerprint: string; svg: string; etag: string }>();
 
+  // A picture file's extension, content type and etag are fixed for the
+  // lifetime of the file, so compute them once per file instead of
+  // re-splitting the name and re-hashing it on every portrait request.
+  const portraitFileMeta = new Map<string, { mime: string; etag: string; headers: Record<string, string> }>();
+
   // /api/character/:slug serves the raw roster row. The row only changes when
   // a reseed commits a new data version, so hold the serialised JSON with a
   // bounded negative cache for unknown slugs and answer ETag matches with 304
@@ -592,18 +597,22 @@ ${placeholders}`,
       // picture belongs to whom — the same rule the manifest is built with.
       const file = portraitFile(c);
       if (file) {
-        const ext = "." + (file.split(".").pop() ?? "").toLowerCase();
-        const etag = `"portrait-file-${rosterHash(file)}"`;
-        const headers = {
-          "cache-control": "public, max-age=86400, stale-while-revalidate=604800",
-          etag,
-        };
-        if (req.headers["if-none-match"] === etag) {
-          return { type: "body", status: 304, body: "", mime: "text/plain", headers };
+        let meta = portraitFileMeta.get(file);
+        if (!meta) {
+          const ext = "." + (file.split(".").pop() ?? "").toLowerCase();
+          meta = {
+            mime: IMG_MIME[ext] ?? "application/octet-stream",
+            etag: `"portrait-file-${rosterHash(file)}"`,
+            headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag: `"portrait-file-${rosterHash(file)}"` },
+          };
+          portraitFileMeta.set(file, meta);
+        }
+        if (req.headers["if-none-match"] === meta.etag) {
+          return { type: "body", status: 304, body: "", mime: "text/plain", headers: meta.headers };
         }
         return {
-          type: "portrait", status: 200, file, mime: IMG_MIME[ext] ?? "application/octet-stream",
-          headers,
+          type: "portrait", status: 200, file, mime: meta.mime,
+          headers: meta.headers,
         };
       }
       const fingerprint = `${c.name}\0${c.species}\0${c.faction}`;
