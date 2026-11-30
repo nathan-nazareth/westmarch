@@ -186,7 +186,11 @@ ${placeholders}`,
     // lands in 21..30 and the subtraction is already non-negative: the
     // Math.max(0, …) clamp paid a call per chunk for a floor that never
     // fired.
-    const startIdx = Math.clz32(rowCount) - 21;
+    // rowCount can exceed 1024 (a trim batch flushes a full FIGHT_SLACK),
+    // where clz32 - 21 goes negative and the statement lookup would hit a
+    // non-existent index - clamp to 0 so large flushes still start at the
+    // largest chunk and walk down.
+    const startIdx = Math.max(0, Math.clz32(rowCount) - 21);
     for (let s = startIdx; s < fightInsertStatements.length; s++) {
       const { rows, statement } = fightInsertStatements[s];
       const rowParams = rows * 4;
