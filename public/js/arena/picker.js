@@ -443,11 +443,21 @@ export function wireSearchBoxes() {
         // Cancel any pending debounced search so choosing a quick matchup does not reopen the results.
         clearTimeout(searchTimer);
         let choice = list.length ? list[Math.max(activeIdx[side], 0)] : null;
+        let onlyTheOpponent = false;
         if (!choice) {
           // The 60 ms search debounce may not have populated the dropdown yet.
           // Search immediately so a quick type-and-Enter still selects a match.
           const q = input.value.trim();
-          if (q) choice = searchRoster(q, opponentOf(side)?.slug)[0] ?? null;
+          if (q) {
+            const opp = opponentOf(side);
+            // A bare "No warriors found." can hide the warrior who is already
+            // in the other slot: say so instead of claiming no one matches.
+            const allMatches = searchRoster(q);
+            onlyTheOpponent = Boolean(opp)
+              && !allMatches.some((c) => c.slug !== opp.slug)
+              && allMatches.some((c) => c.slug === opp.slug);
+            if (!onlyTheOpponent) choice = allMatches[0] ?? null;
+          }
         }
         if (choice) {
           pick(side, choice, { setInput: true });
@@ -455,7 +465,9 @@ export function wireSearchBoxes() {
         } else {
           const searchStatus = document.getElementById(`search-status-${side}`);
           if (searchStatus) {
-            searchStatus.textContent = input.value.trim()
+            searchStatus.textContent = onlyTheOpponent
+              ? `${opponentOf(side).name} is already in the other slot. Choose a different warrior.`
+              : input.value.trim()
               ? "No warriors found."
               : "Enter a warrior's name to search.";
           }
