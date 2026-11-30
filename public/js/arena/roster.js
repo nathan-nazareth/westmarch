@@ -1,5 +1,5 @@
 // ── Roster bootstrap: one request, then everything is local ───────────────
-import { buildNameIndex, normalize, store } from "./core.js";
+import { buildNameIndex, clean, normalize, store } from "./core.js";
 import { setFooter, renderRanks, loadHistory, refreshFooter } from "./history.js";
 import { prefill } from "./prefill.js";
 
@@ -21,7 +21,9 @@ export function applyRoster(data) {
       const t = normalize(a);
       if (t) tokens.push(t);
     }
-    store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens });
+    // Precompute the cleaned (punctuation-stripped) form of every token once,
+    // so the search box's hot path never re-runs the clean() regex per token.
+    store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens, ctokens: tokens.map(clean) });
   }
   // A name and an alias both name a fighter, the same rule the API uses.
   for (const [key, slug] of buildNameIndex(data.characters)) store.nameToSlug.set(key, slug);

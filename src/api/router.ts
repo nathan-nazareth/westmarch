@@ -908,6 +908,8 @@ ${placeholders}`,
       };
       if (!p.name || p.name.length > 80) return json({ error: "A name of 1–80 letters, if you please." }, 400);
       if (!p.meaning || p.meaning.length > 1200) return json({ error: "Say a little about it — up to 1200 letters." }, 400);
+      if (p.book.length > 120) return json({ error: "The book title is too long — up to 120 letters." }, 400);
+      if (p.email.length > 254) return json({ error: "That reply address is too long." }, 400);
       if (p.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) return json({ error: "That reply address doesn't look right." }, 400);
       const how = await deliverRequest(p);
       // The local book keeps a log of every request, sent or not. A read-only

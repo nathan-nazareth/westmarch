@@ -16,12 +16,13 @@ function lev(a, b) {
   return prev[n];
 }
 
-function scoreTokens(tokens, qn, query = qn) {
+function scoreTokens(tokens, ctokens, qn, query = qn) {
   const qc = clean(qn);
   if (!qc) return 0;
   let best = 0;
-  for (const t of tokens) {
-    const tc = clean(t);
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    const tc = ctokens[i];
     if (!tc) continue;
     let s = 0;
     if (tc === qc) s = 100;
@@ -39,7 +40,7 @@ function scoreTokens(tokens, qn, query = qn) {
   // Score each word independently, then keep the strongest signal.
   const words = String(query).split(/\s+/).map(clean).filter(Boolean);
   if (words.length > 1) {
-    const scores = words.map((word) => scoreTokens(tokens, word));
+    const scores = words.map((word) => scoreTokens(tokens, ctokens, word));
     if (scores.every((score) => score > 0)) {
       const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
       best = Math.max(best, Math.round(average));
@@ -59,7 +60,7 @@ export function searchRoster(q, excludeSlug) {
   if (!qn) return [];
   return store.searchIndex
     .filter((c) => c.slug !== excludeSlug)
-    .map((c) => ({ c, score: scoreTokens(c.tokens, qn) }))
+    .map((c) => ({ c, score: scoreTokens(c.tokens, c.ctokens, qn) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.c.power - a.c.power)
     .slice(0, 20)
