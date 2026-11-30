@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T04:29:40.668Z",
+  "generated": "2026-11-30T03:30:20.507Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -1819,7 +1819,7 @@
       "species": "Maia",
       "faction": "Valinor",
       "stats": {
-        "strength": 88,
+        "strength": 90,
         "mental": 84,
         "weapon": 98,
         "agility": 90,
@@ -1828,9 +1828,9 @@
       "age": 40000,
       "maxAge": 50000,
       "vigor": "I",
-      "rawScore": 92.2,
+      "rawScore": 92.6,
       "ageMultiplier": 0.95,
-      "power": 87.8
+      "power": 88.2
     },
     "eorl": {
       "name": "Eorl",
@@ -4369,14 +4369,14 @@
         "mental": 58,
         "weapon": 84,
         "agility": 70,
-        "experience": 66
+        "experience": 62
       },
       "age": 2000,
       "maxAge": 4500,
       "vigor": "I",
-      "rawScore": 72,
+      "rawScore": 71.2,
       "ageMultiplier": 0.85,
-      "power": 61.2
+      "power": 60.5
     },
     "rosie-cotton": {
       "name": "Rosie Cotton",
@@ -5220,25 +5220,6 @@
       "species": "Spirit",
       "faction": "Angband",
       "stats": {
-        "strength": 100,
-        "mental": 92,
-        "weapon": 96,
-        "agility": 87,
-        "experience": 100
-      },
-      "age": 35000,
-      "maxAge": 40000,
-      "vigor": "I",
-      "rawScore": 95.4,
-      "ageMultiplier": 0.97,
-      "power": 92.7
-    },
-    "ungoliant-unlight": {
-      "name": "Ungoliant (Unlight)",
-      "slug": "ungoliant-unlight",
-      "species": "Spirit",
-      "faction": "Angband",
-      "stats": {
         "strength": 90,
         "mental": 84,
         "weapon": 93,
@@ -5251,6 +5232,25 @@
       "rawScore": 90.6,
       "ageMultiplier": 0.97,
       "power": 88
+    },
+    "ungoliant-unlight": {
+      "name": "Ungoliant (Unlight)",
+      "slug": "ungoliant-unlight",
+      "species": "Spirit",
+      "faction": "Angband",
+      "stats": {
+        "strength": 100,
+        "mental": 92,
+        "weapon": 96,
+        "agility": 87,
+        "experience": 100
+      },
+      "age": 35000,
+      "maxAge": 40000,
+      "vigor": "I",
+      "rawScore": 95.4,
+      "ageMultiplier": 0.97,
+      "power": 92.7
     },
     "vaire": {
       "name": "Vairë",
