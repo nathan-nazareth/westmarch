@@ -23,12 +23,11 @@ import { showError, updateCenter } from "./tape.js";
 function syncFloater() {
   const btn = $("floater");
   if (!btn) return;
-  if ($("verdict").hidden || state.resolving) {
-    // A fresh board needs both sides: the search shortcut is most useful.
-    btn.textContent = "/ Search";
+  if (state.a && state.b && !$("verdict").hidden) {
+    btn.textContent = "m Rematch";
     btn.disabled = false;
-    btn.title = "Press / to focus fighter search";
-  } else if ($("fight-btn") && !$("fight-btn").disabled) {
+    btn.title = "Press M to fight again";
+  } else if (state.a && state.b && !$("fight-btn").disabled) {
     // Two ready warriors make resolve the next natural step; also name swap so
     // a reader who wants the order flipped knows how, without hunting for the
     // small button below the Resolve control.
@@ -36,10 +35,10 @@ function syncFloater() {
     btn.disabled = false;
     btn.title = "Press F to resolve, S to swap sides";
   } else {
-    // Verdict on the board: rematch keeps the same pair rolling.
-    btn.textContent = "m Rematch";
+    // A fresh board needs both sides: the search shortcut is most useful.
+    btn.textContent = "/ Search";
     btn.disabled = false;
-    btn.title = "Press M to fight again";
+    btn.title = "Press / to focus fighter search";
   }
 }
 
