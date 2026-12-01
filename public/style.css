@@ -245,7 +245,7 @@ h1 {
   align-items: center; gap: var(--space-2);
   font-size: .82rem;
 }
-.tape-row .tv { color: var(--parchment); transition: color var(--duration-slow) var(--ease); }
+.tape-row .tv { color: var(--parchment); font-variant-numeric: tabular-nums; transition: color var(--duration-slow) var(--ease); }
 .tape-row .tv.left { text-align: left; }
 .tape-row .tv.right { text-align: right; }
 .tape-row .tbar { height: 6px; background: var(--bar-track); border-radius: var(--radius-sm); overflow: hidden; display: flex; }
