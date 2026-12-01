@@ -59,7 +59,9 @@ body {
 .brand {
   font-size: 1.05rem; color: var(--rubric); text-decoration: none;
   letter-spacing: .04em; font-weight: 700;
+  transition: color var(--duration-fast) var(--ease);
 }
+.brand:hover { color: var(--rubric-soft); }
 .arena-link {
   font-size: .82rem;
   font-weight: 700;

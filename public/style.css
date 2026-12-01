@@ -720,6 +720,20 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .kb-hint { text-align: center; margin: var(--space-4) 0; color: var(--quiet); font-size: 0.85rem; }
 .kb-hint kbd { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 3px; padding: 1px 6px; font-family: var(--font-sans-mono, monospace); color: var(--parchment); font-size: 0.8rem; }
 
+/* Floating next-action button — stays pinned so the user always sees which key advances them. */
+.floater {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: opacity 0.2s, transform 0.2s;
+}
+@media (max-width: 768px) {
+  .floater { bottom: 1rem; right: 1rem; padding: 0.6rem 1rem; }
+}
+
 /* ---- Touch targets ----
    A thumb needs more room than a cursor. On a phone the arena's buttons grow
    to 44px so they can be hit without aiming; the little × in the search box
