@@ -320,7 +320,7 @@ function renderOptions(side, list, opponent, query = "") {
       none.innerHTML =
         `<span class="what">did you mean</span>` +
         `<span class="who">${esc(closest.name)}</span>` +
-        `<span class="what">${esc(closest.kind ?? closest.species)}${faction} · ${powerLabel(closest)}</span>`;
+        `<span class="what">${esc(closest.kind ?? closest.species)}${closest.faction ? ` · <span class="faction-tag">${esc(closest.faction)}</span>` : ""} · ${powerLabel(closest)}</span>`;
       drop.appendChild(none);
       // Join the keyboard list so Enter and arrow keys can take the suggestion
       // the same way they take a normal match.
@@ -346,8 +346,8 @@ function renderOptions(side, list, opponent, query = "") {
     div.setAttribute("aria-selected", "false");
     div.dataset.slug = c.slug;
     const aka = matchedAlias(c, query);
-    const faction = c.faction ? ` · ${esc(c.faction)}` : "";
-    div.innerHTML = `<span class="who">${esc(c.name)}${aka ? " <span class=\"what\">aka " + esc(aka) + "</span>" : ""}</span><span class="what">${esc(c.kind ?? c.species)}${faction} · ${powerLabel(c)}</span>`;
+    const faction = c.faction ? ` · <span class="faction-tag">${esc(c.faction)}</span>` : "";
+    div.innerHTML = `<span class="who">${esc(c.name)}${aka ? " <span class=\"what\">aka " + esc(aka) + "</span>" : ""}</span><span class=\"what\">${esc(c.kind ?? c.species)}${faction} · ${powerLabel(c)}</span>`;
     div.addEventListener("mouseenter", () => setActive(side, i));
     div.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }

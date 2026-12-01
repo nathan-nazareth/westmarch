@@ -154,6 +154,7 @@ h1 {
 .dropdown .opt.active .who { color: var(--gold-bright); }
 .dropdown .opt .who { font-size: 1rem; }
 .dropdown .opt .what { font-size: .75rem; color: var(--quiet); white-space: nowrap; }
+.dropdown .faction-tag { background: var(--gold-soft); color: #5a3e1b; border-radius: 3px; padding: 0 4px; margin-left: 3px; font-size: .68rem; letter-spacing: .02em; }
 .dropdown .opt:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: -2px; }
 
 .empty-hint {
