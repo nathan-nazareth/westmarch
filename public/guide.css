@@ -46,9 +46,6 @@ body {
   position: relative;
   min-height: 100vh;
 }
-.book-page::before {  /* the binding shadow */
-  display: none;
-}
 
 /* ── header ── */
 .guide-header {
@@ -185,6 +182,7 @@ body {
   color: var(--ink-faint); text-decoration: none; font-size: .85rem; font-style: italic;
   min-height: 24px; /* a link you can hit with a thumb */
 }
+.backlink { transition: color var(--duration-fast) var(--ease), text-decoration-color var(--duration-fast) var(--ease); }
 .backlink:hover { color: var(--rubric); text-decoration: underline; text-underline-offset: 2px; }
 .backlink:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
