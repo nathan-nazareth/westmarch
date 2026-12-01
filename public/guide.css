@@ -991,7 +991,7 @@ body {
 .reading-book {
   display: flex; flex-direction: column; gap: 6px;
   padding: 18px 20px; border: 1px solid var(--paper-edge);
-  border-radius: var(--radius-hair); background: var(--paper, #fff);
+  border-radius: var(--radius-hair); background: var(--paper-raised, #fff); /* lift the shelf cards off the parchment page with the defined raised tone */
   text-decoration: none; color: var(--ink);
   transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease);
 }

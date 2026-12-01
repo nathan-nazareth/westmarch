@@ -53,13 +53,13 @@ export const FIGHT_CAP = 4096;
  *  table at at most FIGHT_CAP + FIGHT_SLACK = 4 104 rows (~0.41 MB at
  *  ~100 bytes a row), half the 1/256× batch: the smaller batch halves the
  *  per-flush journal copy — less write amplification and a smaller table
- *  shipped through the bundled Worker database. Trims fire every ~8 duels —
- *  still rare versus duel traffic at ~110 000 bouts an hour (~13 750 trims
+ *  shipped through the bundled Worker database. Trims fire every ~4 duels —
+ *  still rare versus duel traffic at ~110 000 bouts an hour (~27 500 trims
  *  per hour against ~1 800 duels a minute), and steady-state trims delete
  *  only the rows piled up since the last one, so the extra transactions stay
  *  cheap: each now copies at most FIGHT_SLACK rows through the journal
- *  instead of 16. */
-export const FIGHT_SLACK = FIGHT_CAP / 512;
+ *  instead of 8. */
+export const FIGHT_SLACK = FIGHT_CAP / 1024;
 
 /** Total duels ever judged — the highest fight id.
  *
