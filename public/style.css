@@ -360,7 +360,12 @@ h1 {
 }
 
 /* ── Verdict ── */
-.verdict { text-align: center; animation: verdictIn .5s ease-out; }
+.verdict {
+  position: sticky;
+  top: var(--space-4);
+  text-align: center;
+  animation: verdictIn .5s ease-out;
+}
 @keyframes verdictIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .verdict h2 { margin: 0 0 10px; font-size: 1.18rem; color: var(--gold-bright); line-height: 1.35; }
 
