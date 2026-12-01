@@ -521,7 +521,15 @@ export function wireSearchBoxes() {
       else if (e.key === "Enter" && state.a && state.b && !list.length) {
         e.preventDefault();
         clearTimeout(searchTimer);
-        $("fight-btn").click();
+        if (state.a.slug === state.b.slug) {
+          // Both sides hold the same warrior: the Resolve button is disabled
+          // and a bare .click() would silently do nothing. Say why, and point
+          // at the fix, instead of leaving the user stranded.
+          const status = document.getElementById(`search-status-${side}`);
+          if (status) status.textContent = `${state.a.name} stands on both sides — no warrior duels himself. Clear one side to choose a new opponent.`;
+        } else {
+          $("fight-btn").click();
+        }
       }
       else if (e.key === "Enter") {
         e.preventDefault();
