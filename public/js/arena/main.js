@@ -18,6 +18,34 @@ import { clearResult, copyPermalink, resolveMatchup } from "./fight.js";
 import { closeDrop, pick, swapSides, wireSearchBoxes } from "./picker.js";
 import { boot } from "./roster.js";
 import { showError, updateCenter } from "./tape.js";
+// The floating “next” action stays pinned at screen corner so the reader can
+// always see which key moves them forward — without scrolling up to a hint bar.
+function syncFloater() {
+  const btn = $("floater");
+  if (!btn) return;
+  if ($("verdict").hidden || state.resolving) {
+    // A fresh board needs both sides: the search shortcut is most useful.
+    btn.textContent = "/ Search";
+    btn.disabled = false;
+    btn.title = "Press / to focus fighter search";
+  } else if ($("fight-btn") && !$("fight-btn").disabled) {
+    // Two ready warriors make resolve the next natural step.
+    btn.textContent = "f Resolve";
+    btn.disabled = false;
+    btn.title = "Press F to resolve the duel";
+  } else {
+    // Verdict on the board: rematch keeps the same pair rolling.
+    btn.textContent = "m Rematch";
+    btn.disabled = false;
+    btn.title = "Press M to fight again";
+  }
+}
+
+export function toggleBoardVisibility(visible) {
+  const btn = $("floater");
+  if (btn) btn.hidden = !visible;
+  syncFloater();
+}
 
 // The "/" shortcut belongs to picker.js, which sends the caret to the slot
 // that still needs a warrior instead of always back to the first one.
@@ -41,8 +69,30 @@ document.addEventListener("DOMContentLoaded", () => {
   } else if (inputA) {
     inputA.focus();
   }
+  // Wire the floating “next action” button once it enters the DOM.
+  const floater = $("floater");
+  if (floater) {
+    // Defer sync until after boot/prefill complete and any async roster load settles.
+    setTimeout(syncFloater, 0);
+    document.addEventListener("visibilitychange", syncFloater);
+  }
 });
 
+
+// A delegated listener fires the floating action for both mouse and keyboard.
+document.addEventListener("click", (e) => {
+  const target = e.target instanceof Element ? e.target.closest("#floater") : null;
+  if (!target || target.disabled) return;
+  const btn = $("fight-btn");
+  if ($("verdict").hidden || !btn || btn.disabled) {
+    // No warriors picked yet — route to whichever slot still needs a name.
+    const side = !state.a ? "a" : !state.b ? "b" : "a";
+    const input = $(`input-${side}`);
+    if (input) { input.focus(); input.select(); }
+    return;
+  }
+  btn.click();
+});
 
 const copyBtn = $("copy-btn");
 copyBtn.setAttribute("aria-keyshortcuts", "c");
