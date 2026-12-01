@@ -488,7 +488,7 @@ ${placeholders}`,
   function searchRows(): any[] {
     const version = platform.writable ? currentDataVersion() : -1;
     if (searchRowsCache?.version === version) return searchRowsCache.rows;
-    const rows = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm FROM characters").all();
+    const rows = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm, duellable FROM characters").all();
     searchRowsCache = { version, rows };
     return rows;
   }
@@ -570,7 +570,7 @@ ${placeholders}`,
   function placeData() {
     if (!placesData) {
       const places = q("SELECT slug, name FROM places").all();
-      const chars = q("SELECT slug, name, species, faction, power FROM characters").all();
+      const chars = q("SELECT slug, name, species, faction, power FROM characters WHERE duellable <> 0 AND species <> 'Relic'").all();
       const j = placeJoin(places, chars);
       placesData = {
         home: j.homeByChar,
@@ -698,6 +698,7 @@ ${placeholders}`,
         .sort((a: any, b: any) => b.score - a.score || b.c.power - a.c.power);
       return json(scored.slice(0, 8).map(({ c }: any) => ({
         name: c.name, slug: c.slug, species: c.species, faction: c.faction, power: c.power,
+        duellable: c.duellable !== 0,
       })));
     }
 

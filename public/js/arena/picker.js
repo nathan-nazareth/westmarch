@@ -1,5 +1,9 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
 import { $, clean, disp, esc, isEldest, normalize, opponentOf, state, store, UNKNOWN } from "./core.js";
+
+// Folk of the Red Book are searchable but have no duel record: the books
+// never showed how strong they are, so there is nothing behind their ⚡.
+const powerLabel = (c) => (c.duellable === false ? `no record of strength` : `⚡${isEldest(c) ? " " + UNKNOWN : " " + c.power}`);
 import { searchRoster } from "./search.js";
 import { clearResult } from "./fight.js";
 import { updateCenter } from "./tape.js";
@@ -23,6 +27,15 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   // full roster record so stats, age and blurb are present.
   const full = store.bySlug.get(c.slug);
   if (full) c = full;
+  // Folk of the Red Book are searchable but not duellable — the books never
+  // showed their strength, so the arena refuses them here, with the reason.
+  if (c.duellable === false) {
+    closeDrop(side);
+    const searchStatus = document.getElementById(`search-status-${side}`);
+    if (searchStatus) searchStatus.textContent = `There is not enough info about ${c.name}'s strength to fight. Read their page in the Red Book instead.`;
+    if (setInput) $(`input-${side}`).value = "";
+    return;
+  }
   // A warrior cannot stand on both sides of the duel. The dropdown already
   // hides the opponent, so this guards the other doors in — Enter on a stale
   // list, and a hand-edited or shared ?a=&b= URL naming the same fighter twice.
@@ -135,7 +148,7 @@ export function renderCard(side, c) {
   $(`blurb-${side}`).textContent = c.blurb || "";
   const gl = $(`guide-${side}`);
   if (gl) gl.href = `/guide/character/${c.slug}`;
-  $(`power-${side}`).textContent = isEldest(c) ? `⚡ ${UNKNOWN}` : `⚡ ${c.power}`;
+  $(`power-${side}`).textContent = powerLabel(c);
 }
 
 /* ── Swap sides: the same duel, read the other way round ── */
@@ -295,7 +308,7 @@ function renderOptions(side, list, opponent, query = "") {
       none.innerHTML =
         `<span class="what">did you mean</span>` +
         `<span class="who">${esc(closest.name)}</span>` +
-        `<span class="what">${esc(closest.kind ?? closest.species)}${faction} · ⚡${isEldest(closest) ? UNKNOWN : closest.power}</span>`;
+        `<span class="what">${esc(closest.kind ?? closest.species)}${faction} · ${powerLabel(closest)}</span>`;
       drop.appendChild(none);
       // Join the keyboard list so Enter and arrow keys can take the suggestion
       // the same way they take a normal match.
@@ -322,7 +335,7 @@ function renderOptions(side, list, opponent, query = "") {
     div.dataset.slug = c.slug;
     const aka = matchedAlias(c, query);
     const faction = c.faction ? ` · ${esc(c.faction)}` : "";
-    div.innerHTML = `<span class="who">${esc(c.name)}${aka ? " <span class=\"what\">aka " + esc(aka) + "</span>" : ""}</span><span class="what">${esc(c.kind ?? c.species)}${faction} · ⚡${isEldest(c) ? UNKNOWN : c.power}</span>`;
+    div.innerHTML = `<span class="who">${esc(c.name)}${aka ? " <span class=\"what\">aka " + esc(aka) + "</span>" : ""}</span><span class="what">${esc(c.kind ?? c.species)}${faction} · ${powerLabel(c)}</span>`;
     div.addEventListener("mouseenter", () => setActive(side, i));
     div.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }

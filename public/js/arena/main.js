@@ -158,12 +158,15 @@ document.addEventListener("keydown", (e) => {
 
 function randomMatchup() {
   if (!store.roster || store.roster.characters.length < 2) return;
+  // Folk have a Red Book page but no duel record: only fighters roll.
+  const fighters = store.roster.characters.filter((c) => c.duellable !== false);
+  if (fighters.length < 2) return;
   clearResult();
-  let i = Math.floor(Math.random() * store.roster.characters.length);
-  let j = Math.floor(Math.random() * (store.roster.characters.length - 1));
+  let i = Math.floor(Math.random() * fighters.length);
+  let j = Math.floor(Math.random() * (fighters.length - 1));
   if (j >= i) j++;
-  pick("a", store.roster.characters[i], { setInput: true, quiet: true });
-  pick("b", store.roster.characters[j], { setInput: true, quiet: true });
+  pick("a", fighters[i], { setInput: true, quiet: true });
+  pick("b", fighters[j], { setInput: true, quiet: true });
   // A reader can be standing on the chronicle or leaderboard when they roll:
   // bring the fight button into view before focusing it, the same way a
   // replayed matchup does, so the next Enter actually lands on a visible control.
