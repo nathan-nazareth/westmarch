@@ -93,6 +93,12 @@ export async function seedDatabase() {
 
   // Folk rows: [name, slug, aliases, name_norm, aliases_norm, species, faction,
   //   blurb, guide_desc, guide_deep, books] — stats stay at zero, duellable=0.
+  type FolkCharacterRow = [
+    string, string, string, string, string, string, string,
+    number, number, number, number, number, number, number,
+    string, number, string, string, string, string, number,
+  ];
+
   const folkInsert = db.prepare(
     "INSERT INTO characters (name, slug, aliases, name_norm, aliases_norm, species, faction, strength, mental, weapon, agility, experience, age, max_age, vigor, power, blurb, guide_desc, guide_deep, books, duellable) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
   );
@@ -105,7 +111,7 @@ export async function seedDatabase() {
     return [
       name, slug, aliases, normalize(name), normalize(aliases), species, faction,
       0, 0, 0, 0, 0, 0, 100, "M", 0, blurb, desc, deep, books, 0,
-    ];
+    ] as FolkCharacterRow;
   });
   const folkSlugs = new Set(folkRows.map((r) => r[1]));
   const folkClash = [...folkSlugs].filter((s) => slugs.has(s));

@@ -213,7 +213,7 @@ export async function renderWatching() {
     <div class="article reading-page">
       <p class="kicker">the first film, taken a scene at a time</p>
       <h1>A watching guide to An Unexpected Journey</h1>
-      <p class="desc intro">The first film of the trilogy — The Hobbit: An Unexpected Journey (2012) — scene by scene against the book it comes from (chapters 1–6). This page covers the first film only: The Desolation of Smaug and The Battle of the Five Armies are not here. Each scene tells what happens on screen, and carries two notes: what Tolkien wrote, and what the film changed. Scenes follow the film’s running order, start to finish.</p>
+      <p class="desc intro">The first film of the trilogy — The Hobbit: An Unexpected Journey (2012) — scene by scene against the book it comes from (chapters 1–6). Film two is <a href="/guide/watching-2">here</a>; film three is <a href="/guide/watching-3">here</a>. Each scene tells what happens on screen, and carries two notes: what Tolkien wrote, and what the film changed. Scenes follow the film’s running order, start to finish.</p>
       <p class="center quiet"><button type="button" class="details-toggle" id="watching-toggle">open every scene</button></p>
       ${parts.reduce(([html, n], p) => { html += partHtml(p, n); return [html, n + p.scenes.length]; }, ["", 1])[0]}
     </div>`;

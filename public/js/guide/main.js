@@ -8,6 +8,8 @@ import { renderGlossary } from "./glossary.js";
 import { renderVerse } from "./verse.js";
 import { renderReading, renderReadingBook } from "./reading.js";
 import { renderWatching } from "./watching.js";
+import { renderWatching2 } from "./watching-2.js";
+import { renderWatching3 } from "./watching-3.js";
 import { renderDictionary } from "./dictionary.js";
 import { renderRequest } from "./request.js";
 
@@ -81,6 +83,8 @@ function route() {
   const rb = p.match(/^\/guide\/reading\/([a-z0-9-]+)\/?$/);
   if (rb) return renderReadingBook(rb[1]);
   if (p === "/guide/watching" || p === "/guide/watching/") return renderWatching();
+  if (p === "/guide/watching-2" || p === "/guide/watching-2/") return renderWatching2();
+  if (p === "/guide/watching-3" || p === "/guide/watching-3/") return renderWatching3();
   if (p === "/guide/verse" || p === "/guide/verse/") return renderVerse();
   if (p === "/guide/dictionary" || p === "/guide/dictionary/")
     return renderDictionary(new URLSearchParams(location.search).get("q") || "");
@@ -240,12 +244,17 @@ input.addEventListener("input", () => {
         : `/guide/${r.kind}/${r.slug}`;
       drop.appendChild(div);
     }
-    // …then the full index, for anything the short list missed.
-    const all = document.createElement("div");
-    all.className = "opt request";
-    all.innerHTML = `<span class="sub">See all ${res.length + 1}+ matches in the glossary</span><span class="kind">📖</span>`;
-    all.dataset.guideHref = `/guide/glossary?q=${encodeURIComponent(q)}`;
-    drop.appendChild(all);
+    // …then the full index, for anything the short list missed. Shown only
+    // when the short list actually found something: with zero hits the
+    // "no such name" line already says so, and a "See all 1+ matches" row
+    // beneath it would read as a lie.
+    if (res.length) {
+      const all = document.createElement("div");
+      all.className = "opt request";
+      all.innerHTML = `<span class="sub">See all ${res.length} matches in the glossary</span><span class="kind">📖</span>`;
+      all.dataset.guideHref = `/guide/glossary?q=${encodeURIComponent(q)}`;
+      drop.appendChild(all);
+    }
     // …and always, at the bottom of the list, the open door:
     const req = document.createElement("div");
     req.className = "opt request";

@@ -13,16 +13,16 @@ const FOLK: Pack["folk"] = [
   ["Hob Hayward", "Hob", "Hobbit", "Bree", "l", "A hobbit guard of Archet who fights in the Bree defence.", "Hob Hayward is a hobbit of Archet who helped defend the Bree-land when ruffians rose in the war of the Ring.", "Butterbur reports that the hobbits shot well, and the Bree-land kept its freedom."],
   ["Drogo Baggins", "Drogo", "Hobbit", "the Shire", "l", "Frodo Baggins' father; a well-to-do Baggins who loved boats and food.", "Drogo, Bilbo's second cousin, married Primula Brandybuck and settled with the Brandybucks. He was fond of wine and fish and boating on the Brandywine.", "He and Primula were drowned when their boat capsized on the river, leaving their son [[frodo-baggins]] an orphan of twelve."],
   ["Primula Baggins", "Primula Brandybuck", "Hobbit", "the Shire", "l", "Frodo's mother; a Brandybuck who married into the Baggins family.", "Primula was [[bilbo-baggins]]'s first cousin on the Brandybuck side. She wed Drogo Baggins, and their boy was raised at Brandy Hall after her death.", "She drowned with Drogo in the Brandywine; their son Frodo went to live among the Brandybucks."],
-  ["Bungo Baggins", "Bungo", "Hobbit", "the Shire", "h,l", "Bilbo Baggins' father; he built Bag End.", "Bungo, son of Mungo Baggins, married the remarkable Belladonna Took and built her Bag End with her money — the finest hobbit-hole under [[the Hill]]. He was respectable, solid and quiet.", "He died in his bed at Bag End, leaving it to his son Bilbo."],
+  ["Bungo Baggins", "Bungo", "Hobbit", "the Shire", "h,l", "Bilbo Baggins' father; he built Bag End.", "Bungo, son of Mungo Baggins, married the remarkable Belladonna Took and built her Bag End with her money — the finest hobbit-hole on the Hill. He was respectable, solid and quiet.", "He died in his bed at Bag End, leaving it to his son Bilbo."],
   ["Belladonna Took", "Belladonna", "Hobbit", "the Shire", "h,l", "Bilbo's mother; the Old Took's daughter who married a dull Baggins.", "Belladonna was the most remarkable of the Old Took's nine daughters, and the one who married the staid Bungo Baggins. People said she never admitted why she took that quiet road.", "She died young, before her son [[bilbo-baggins]] ever left the Shire — and left him a streak of the wild Took spirit that the wizard [[Gandalf]] never forgot."],
-  ["Old Took", "Gerontius,The Old Took", "Hobbit", "the Shire", "h,l", "Gerontius Took, the Shire's long-lived patriarch of hobbits.", "Gerontius, the Old Took, lived to the ripe age of one hundred and thirty and fathered nine daughters and many remarkable sons. Grand parties were held at his Smials, and [[Gandalf]] was a friend of the family.", "The many odd things in the Took line — including the adventure-prone Bilbo — trace back to him."],
+  // The Old Took and Rose Cotton are already on the roster (old-took, rose-cotton) — not repeated here.
   ["Mungo Baggins", "Mungo", "Hobbit", "the Shire", "l", "Bilbo's grandfather in the Baggins line.", "Mungo Baggins, grandson of the first Baggins, was respectable to the marrow. His son Bungo married a Took, to the family's lasting surprise.", "His line runs straight through Bungo to [[bilbo-baggins]] and, by adoption, to [[frodo-baggins]]."],
   ["Laura Grubb", "Laura", "Hobbit", "the Shire", "l", "Bilbo's grandmother; the matriarch who founded the Baggins respectability.", "Laura Grubb married into the Baggins family and set its tone for generations: comfortable, prosperous and never up to anything.", "Her great-grandson Bilbo broke the mold, and the Shire never quite recovered."],
   ["Largo Baggins", "Largo", "Hobbit", "the Shire", "l", "Bilbo's great-uncle of the Baggins line.", "Largo Baggins was of the older stock of the family, respectable and unremarkable, as the family wished all its members to be.", "His descendants kept the Baggins name respectable in the Shire long after Bilbo made it strange."],
   ["Dora Baggins", "Dora", "Hobbit", "the Shire", "l", "Bilbo's cousin; a prolific letter-writer of the Shire.", "Dora was Bilbo's cousin, remembered for giving endless useful presents and writing interminable letters of good advice.", "She outlived Bilbo's disappearance and wrote him dutiful notes about the Shire's goings-on."],
   ["Dudo Baggins", "Dudo", "Hobbit", "the Shire", "l", "A cousin of Bilbo's of the older Baggins line.", "Dudo Baggins belongs to the family's respectable branch; he appears in the genealogies that Bilbo recited at his Farewell Party.", "The books leave him to his comfort in the Shire."],
   ["Lily Baggins", "Lily Goodchild", "Hobbit", "the Shire", "l", "A Baggins cousin named at Bilbo's farewell speech.", "Lily, of the Goodchilds, was a relative of Bilbo who sat through his odd farewell speech with the rest of the family.", "The books leave her at the party, puzzled like everyone else."],
-  ["Daisy Baggins", "Daisy", "Hobbit", "the Shire", "l", "A Baggins relative of Bilbo's generation.", "Daisy was one of the many Baggins kin Bilbo addressed in his farewell speech — and one of the many who thought the whole affair ill-judged.", "The books leave her comfortably at home in the Shire."],
+  ["Daisy Baggins", "", "Hobbit", "the Shire", "l", "A Baggins relative of Bilbo's generation.", "Daisy was one of the many Baggins kin Bilbo addressed in his farewell speech — and one of the many who thought the whole affair ill-judged.", "The books leave her comfortably at home in the Shire."],
   ["Griffo Boffin", "Griffo", "Hobbit", "the Shire", "l", "A Boffin relative present at Bilbo's Farewell Party.", "Griffo Boffin is named among the kin and guests at Bilbo's farewell speech — the Boffins being one of the well-connected hobbit families.", "The books leave him among the stunned partygoers when Bilbo vanished."],
   ["Ponto Baggins", "Ponto", "Hobbit", "the Shire", "l", "A Baggins relative of Bilbo's.", "Ponto, a Baggins of the older line, is named in Bilbo's farewell speech among the cousins who hoped to inherit a spoon or a better chair.", "The books leave him to the family's chattering about the will."],
   ["Polo Baggins", "Polo", "Hobbit", "the Shire", "l", "A Baggins relative named at Bilbo's party.", "Polo is another of the Baggins kin Bilbo teased in his farewell speech; the family's memory of the day is mostly of indignation.", "The books leave him in the Shire, comfortably puzzled."],
@@ -50,10 +50,10 @@ const FOLK: Pack["folk"] = [
   ["Bell Gamgee", "Bell Goodchild", "Hobbit", "the Shire", "l", "The Gaffer's wife and Sam's mother.", "Bell Goodchild married Hamfast Gamgee and raised six children in Number 3 Bagshot Row, the best of them the gardener [[Sam]].", "She waited out the war in the Shire and lived to see her son famous from one end of it to the other."],
   ["Hamson Gamgee", "Hamson", "Hobbit", "the Shire", "l", "The Gaffer's eldest son; a rope-maker.", "Hamson went into the rope-trade at the undertaker's in Hobbiton — steady work, no adventures.", "The books leave him in the Shire, steady as rope."],
   ["Halfred Gamgee", "Halfred", "Hobbit", "the Shire", "l", "The Gaffer's son who went off to Buckland.", "Halfred took up with the clock-maker's trade and moved off to Buckland — town ways, the Gaffer sniffed.", "The books leave him a town hobbit among his country kin."],
-  ["Daisy Gamgee", "Daisy", "Hobbit", "the Shire", "l", "Sam's eldest sister.", "Daisy Gamgee was the eldest of the Gaffer's daughters; she married and kept house like a good Gamgee.", "The books leave her in the Shire with her family."],
+  ["Daisy Gamgee", "", "Hobbit", "the Shire", "l", "Sam's eldest sister.", "Daisy Gamgee was the eldest of the Gaffer's daughters; she married and kept house like a good Gamgee.", "The books leave her in the Shire with her family."],
   ["Marigold Gamgee", "Marigold", "Hobbit", "the Shire", "l", "Sam's younger sister.", "Marigold was the youngest of the Gaffer's children before Sam; she married into the Cotton family.", "The books leave her among the Cottons of Hobbiton."],
   ["Tolman Cotton", "Tom Cotton,Farmer Cotton", "Hobbit", "the Shire", "l", "Farmer Cotton of Hobbiton, whose daughter Rose married Sam Gamgee.", "Tolman Cotton farms the cotton-fields of Hobbiton and raised five children. His house stood by the water, and his daughters were the prettiest in the village.", "His daughter Rose married [[Sam]] the Mayor, and the Cottons became the first family of the rebuilt Shire."],
-  ["Rose Cotton", "Rosie,Rose", "Hobbit", "the Shire", "l", "The hobbit-lass Sam Gamgee came home to marry.", "Rose Cotton was the daughter of Farmer Cotton, and the reason Sam's heart stayed half in the Shire all the way to Mordor.", "She married Sam the Mayor and bore him thirteen children, among them Elanor the Fair; she kept house at Bag End until her death, after which Sam sailed west at last."],
+  // Rose Cotton is already on the roster (rose-cotton) — not repeated here.
   ["Wilcome Cotton", "Jolly", "Hobbit", "the Shire", "l", "Farmer Cotton's son, called Jolly.", "Wilcome, called Jolly, is one of Farmer Cotton's sons; the family fought the ruffians at the Bywater fight.", "The books leave him among the Cottons who held Hobbiton's water-gate in the rising."],
   ["Frodo Gardner", "", "Hobbit", "the Shire", "l", "Elanor's brother; second child of Sam and Rose.", "Frodo Gardner was named for his father's old master, and born after the Gardner line began at Bag End.", "The books record him in the Gamgee family tree; the Gardners kept Bag End for generations."],
   ["Elanor the Fair", "Elanor", "Hobbit", "the Shire", "l", "Sam's eldest daughter, more beautiful than any hobbit before her.", "Elanor, born to [[Sam]] and Rose in the spring after the war, was so fair that hobbits gave her an elvish-sounding name — a thing never done before.", "She became a maid of honour to Queen Arwen, kept the Red Book after her father, and her descendants held the Gardner's title at Bag End."],
@@ -126,9 +126,9 @@ const FOLK: Pack["folk"] = [
   ["Belegorn", "", "Man", "Gondor", "l", "Fourth Ruling Steward.", "Belegorn followed Herion.", "The books record him in the line of stewards."],
   ["Húrin the Steward", "Hurin I,Húrin I", "Man", "Gondor", "l", "Fifth Ruling Steward.", "Húrin I held the Stewardship in a quiet age.", "The books record him in the line of stewards — not to be confused with the great Húrin of the First Age."],
   ["Túrin the Steward", "Turin I,Túrin I", "Man", "Gondor", "l", "Sixth Ruling Steward.", "Túrin I held the Stewardship after his father Húrin.", "The books record him in the line of stewards."],
-  ["Hador the Steward", "Hador", "Man", "Gondor", "l", "Seventh Ruling Steward.", "Hador, a man of great strength in his day, held the Stewardship.", "The books record him in the line of stewards."],
-  ["Barahir the Steward", "Barahir", "Man", "Gondor", "l", "Eighth Ruling Steward.", "Barahir held the Stewardship — not to be confused with Beren's father of the First Age.", "The books record him in the line of stewards."],
-  ["Dior the Steward", "Dior", "Man", "Gondor", "l", "Ninth Ruling Steward.", "Dior held the Stewardship after Barahir.", "The books record him in the line of stewards."],
+  ["Hador the Steward", "", "Man", "Gondor", "l", "Seventh Ruling Steward.", "Hador, a man of great strength in his day, held the Stewardship.", "The books record him in the line of stewards."],
+  ["Barahir the Steward", "", "Man", "Gondor", "l", "Eighth Ruling Steward.", "Barahir held the Stewardship — not to be confused with Beren's father of the First Age.", "The books record him in the line of stewards."],
+  ["Dior the Steward", "", "Man", "Gondor", "l", "Ninth Ruling Steward.", "Dior held the Stewardship after Barahir.", "The books record him in the line of stewards."],
   ["Denethor I", "", "Man", "Gondor", "l", "Tenth Ruling Steward; his day saw the Uruk-hai first appear.", "Denethor I ruled when the Uruk-hai first crossed the Anduin, a new and terrible breed of orc out of Mordor.", "He died with the realm hard-pressed; his son Boromir carried the fight on."],
   ["Boromir the Steward", "Steward Boromir", "Man", "Gondor", "l", "Eleventh Steward; he drove the Uruk-hai back and healed Ithilien's war.", "Boromir, the Steward, was a great captain: he defeated the Uruk-hai and retook the west-bank of Anduin, though Ithilien stayed a battlefield.", "He died of a Morgul-wound that never fully healed — the first shadow of what that wound would come to mean."],
   ["Cirion's Hallas", "Hallas", "Man", "Gondor", "l", "Thirteenth Ruling Steward, son of Cirion.", "Hallas followed his father Cirion, the giver of the Mark.", "The books record him in the line of stewards."],
@@ -191,7 +191,7 @@ const FOLK: Pack["folk"] = [
   ["Bereg", "", "Man", "the First Age", "s", "The chieftain of the Bëorians who led a people away south rather than await the shadow.", "Bereg of the house of Bëor led the discontent of his people in the plains of Estolad, saying the Elves' wars were not theirs.", "He led many away south out of the tale; the books leave the wanderers to their nameless roads."],
   ["Baran", "", "Man", "the First Age", "s", "Bëor's son and the second chieftain of the First House.", "Baran took up the leadership of the Men of Bëor after the Old Man died, and led them in the green plains of Estolad.", "From his line came Beren, and Morwen, and all the First House's greatness."],
   ["Baldor", "", "Man", "Rohan", "l", "Brego's son and heir, who walked the Paths of the Dead and never returned.", "Baldor, son of Brego the second king, came to the Stone of Erech for the swearing of Eorl's oath, and in pride of the young Mark walked the Paths of the Dead alone.", "The Paths' dead king held him: his grey body sat in the dark before a door that would not open, as the Grey Company found when they passed."],
-  ["Morwen of Dor-lómin", "", "Man", "the First Age", "s", "Túrin's mother, Lady of Dor-lómin, the steel-hearted.", "Morwen daughter of Baragund stayed in the ruined land of her fathers when all else fled, proud and unbowed, sending her son Túrin away to Doriath to save him.", "She came at last to Doriath and lived to learn her daughter's fate — one loss too many; she died in the winter after, in Thingol's halls."],
+  // Morwen is already on the roster — not repeated here.
   ["Rían", "", "Man", "the First Age", "s", "Tuor's mother; she died of grief at the mound of the slain.", "Rían, daughter of Belegund, wedded Huor and bore Tuor. When word came that Huor had fallen, she went out alone into the wild.", "She laid herself down at Haudh-en-Ndengin, where Huor lay; the Grey-elves of the ford fostered her son Tuor, who would one day reach the hidden city."],
   ["Lalaith", "Urwen", "Man", "the First Age", "s", "Túrin's little sister, taken by the plague-wind.", "Urwen, called Lalaith — laughter — was Túrin's younger sister, the joy of the house of Húrin. The east-wind's plague took her before her fourth year.", "Her death shadowed Túrin's childhood; the laughter of the house ended there."],
   ["Sador", "", "Man", "the First Age", "s", "The old servant of Húrin's house, Túrin's first friend.", "Sador was Húrin's serving-man, lamed long before by an orc-arrow in the fell hunts. He carved the child Túrin a wooden plaything and told him the old tales by the fire.", "He was among those Aerin kept alive through the occupation; the books leave him with the servants when Túrin came home in his own shape of doom."],
@@ -228,11 +228,9 @@ const FOLK: Pack["folk"] = [
   ["Farin", "", "Dwarf", "Erebor", "l", "Son of Borin, of Durin's line.", "Farin, of the house of Durin, is recorded in the genealogies.", "The books leave him to the dwarf-trees of the appendices."],
 
   // ── Easterlings of the Nirnaeth, and other names of the old days ────────
-  ["Ulfang", "Ulfang the Black", "Man", "the First Age", "s", "The Easterling chieftain who served Morgoth with a false oath.", "Ulfang the Black came with his sons into Beleriand and swore service to Caranthir — and was Morgoth's man from the first.", "In the Nirnaeth his treachery unhinged the western host; the books count his line among the war's undoing."],
-  ["Uldor", "Uldor the Accursed", "Man", "the First Age", "s", "Ulfang's son, the chief traitor of the Nirnaeth Arnoediad.", "Uldor turned his host against the Eldar in the battle's very midst, and the western line broke where his standard stood.", "Maglor slew him on the field; the books name him the Accursed — the battle's turning-point, bought with a false banner."],
+  // Ulfang the Black, Uldor the Accursed and Bor the Faithful are already on the roster — not repeated here.
   ["Ulfast", "", "Man", "the First Age", "s", "Ulfang's son, a traitor in the Nirnaeth.", "Ulfast fought at his father's side and turned against the Eldar with his brother Uldor.", "The sons of Bór slew him in the battle's melee — the Easterling traitors were paid in kind by the Easterling true."],
   ["Ulwarth", "Ulwart", "Man", "the First Age", "s", "Ulfang's third son, traitor at the Nirnaeth.", "Ulwarth stood with his brothers in the treachery of the East-folk.", "He fell in the same melee that took his brothers — the books leave the traitors' end short."],
-  ["Bor", "", "Man", "the First Age", "s", "The Easterling chieftain who kept faith and died for it.", "Bor and his sons served the House of Fëanor truly when the other Eastern men betrayed.", "All his sons fell fighting the traitors; the books honour him as the faithful man of a false people."],
   ["Borthand", "", "Man", "the First Age", "s", "Bor's son, who died avenging his father's faith.", "Borthand stood by the House of Fëanor when the other Easterlings turned.", "He slew Ulfast and fell among the loyal — the books keep his name beside his father's, unstained."],
 
   // ── Orcs, ravens, beasts, and the rest of the named world ──────────────
@@ -261,25 +259,14 @@ const FOLK: Pack["folk"] = [
 
 const pack: Pack = {
   id: "session-29",
+  title: "Red Book folk: the named but unrecorded, from every book",
+  scope: "wide",
   // Two fighters the books show in action, tuned like their closest kin.
   roster: [
-    ["Grimbold", "Grimbold of the Westfold", "Man", "Rohan", 72, 66, 78, 72, 68, 52, "Marshal of the Westfold; held the Fords of Isen and fell at the Pelennor.", [80, "M"]],
+    ["Grimbold", "Grimbold of the Westfold", "Man", "Rohan", 72, 66, 78, 72, 68, 52, "Marshal of the Westfold; led the Westfold's men to the Muster of Rohan.", [80, "M"]],
     ["Eärnil II", "Earnil,Eärnil", "Man", "Gondor", 80, 74, 86, 72, 80, 58, "Victor of the Battle of the Camp; he saved Gondor from the Wainriders and took the crown.", [100, "M"]],
   ],
   folk: FOLK,
-  aliases: {
-    "denethor-ii": "Denethor",
-    "witch-king-of-angmar": "Witch-king",
-    aragorn: "Elfstone,Elessar,Strider",
-    gandalf: "Stormcrow",
-    thranduil: "Elvenking",
-    elros: "Tar-Minyatur",
-    cirdan: "Shipwright",
-    legolas: "Greenleaf",
-    gwaihir: "Windlord",
-    "frodo-baggins": "Underhill",
-    saruman: "Sharkey",
-  },
 };
 
 export { pack };

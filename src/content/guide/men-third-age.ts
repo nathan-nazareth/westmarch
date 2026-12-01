@@ -145,4 +145,10 @@ export const MEN_THIRD_AGE: Record<string, [string, string, string]> = {
   "hardang": ["h",
     "Chieftain of the Haladin in the last days of the First Age, whose judgment brought Húrin's doom on him.",
     "Hardang led the Men of Brethil in the bitter years after the fall of Taur-nu-Fuin, and sat in judgment against Húrin when the old captain came among them; the meeting ended in blood, and with him the last authority of the Haladin's old house went down. (*The War of the Jewels*, 'The Wanderings of Húrin')"],
+  "grimbold": ["l",
+    "Marshal of the Westfold, who led the Westfoldmen to the Muster of Rohan in the war's last year.",
+    "When Théoden called the Muster at Dunharrow, Grimbold brought the men of the Westfold, many of them on foot, and marched with the host of Rohirrim to the walls of Minas Tirith. (*The Lord of the Rings*, Book V, 'The Muster of Rohan') The books leave his end untold after the great battle."],
+  "earnil-ii": ["l",
+    "The captain of Gondor who crushed the Wainriders and took the crown when the royal house failed.",
+    "In the year 1944 of the Second Age Eärnil won the Battle of the Camp in the south, then struck north to break the Wainriders at Dagorlad — a double victory that saved Gondor. When King Ondoher and his sons fell, the council gave him the crown; his son Eärnur was Gondor's last king. (*The Lord of the Rings*, Appendix A)"],
 };

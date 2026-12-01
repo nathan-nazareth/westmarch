@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { makeLinker, normalizePhrase, isPoisonedPhrase } from "../domain/linker.js";
 import { PLACE_LINK_ALIASES, PLACE_REGIONS } from "../content/guide/world.js";
 import { ROSTER } from "../content/roster.js";
+import { PACK_FOLK } from "../content/packs/index.js";
 import { slugify } from "../domain/species.js";
 import { buildGlossary, searchGlossary } from "../domain/glossary.js";
 import { FEMALE_HUMANS, HUMAN_SPECIES, kindOf } from "../domain/gender.js";
@@ -79,7 +80,7 @@ console.log("── Guide QA ──");
 // alias link to its own fighter, and without the column that check had
 // nothing to look at — it never ran.
 const chars = db.query("SELECT slug, name, aliases, guide_desc, guide_deep, books FROM characters").all() as any[];
-if (chars.length !== ROSTER.length) fail(`characters in DB (${chars.length}) != roster (${ROSTER.length})`);
+if (chars.length !== ROSTER.length + PACK_FOLK.length) fail(`characters in DB (${chars.length}) != roster+folk (${ROSTER.length + PACK_FOLK.length})`);
 for (const c of chars) {
   scan("character", c.slug, "desc", c.guide_desc || c.blurb);
   if (c.guide_desc) scan("character", c.slug, "deep", c.guide_deep);

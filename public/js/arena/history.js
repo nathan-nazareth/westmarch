@@ -1,7 +1,7 @@
 // ── History, footer and the leaderboard ───────────────────────────────────
 // On serverless (the Worker, readonly roster) matchups live in this browser's
 // localStorage; on the Bun server the chronicle is authoritative.
-import { $, esc, hooks, normName, store } from "./core.js";
+import { $, esc, hooks, normName, state, store } from "./core.js";
 
 const localMatches = () => {
   try { return JSON.parse(localStorage.getItem("matchups") || "[]"); } catch { return []; }
@@ -110,6 +110,11 @@ function wireHistoryList(ul) {
     const loser = button.dataset.loserSlug;
     if (winner && loser) {
       hooks.loadMatchup?.(winner, loser);
+      // Reflect the replayed matchup in the URL so a refresh or share keeps it
+      const sp = new URLSearchParams();
+      if (state.a?.slug) sp.set("a", state.a.slug);
+      if (state.b?.slug) sp.set("b", state.b.slug);
+      history.replaceState(null, "", `${location.pathname}?${sp}`);
       // A replay begins up at the fight board: when the tap came from the
       // chronicle down at the page's foot, bring the Resolve button into view
       // so the user lands exactly on the next action rather than a generic
