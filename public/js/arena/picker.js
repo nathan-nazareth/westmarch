@@ -105,11 +105,8 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     // Landing the user on the next action — the same philosophy as the
     // history-replay flow — instead of a silent focus stranded in the box.
     if (bothReady) {
-      $("fight-btn").focus({ preventScroll: true });
-      // A pick made deep in the page (history, chronicle) can leave the
-      // Resolve button off-screen; bring it into view gently, the same
-      // handoff advanceFocus gives after a mouse pick.
-      $("fight-btn").scrollIntoView({ block: "nearest" });
+      const btn = $("fight-btn");
+      if (btn && !btn.disabled) { btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: "nearest" }); }
     }
   }
   renderCard(side, c);
