@@ -32,8 +32,22 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   if (c.duellable === false) {
     closeDrop(side);
     const searchStatus = document.getElementById(`search-status-${side}`);
-    if (searchStatus) searchStatus.textContent = `There is not enough info about ${c.name}'s strength to fight. Read their page in the Red Book instead.`;
-    if (setInput) $(`input-${side}`).value = "";
+    // The message names the remedy — make it a door, not just a hint: a link
+    // straight to the warrior's Red Book page, the same target the card's own
+    // guide link uses.
+    if (searchStatus)
+      searchStatus.innerHTML =
+        `There is not enough info about ${esc(c.name)}'s strength to fight — ` +
+        `<a href="/guide/character/${c.slug}">read their page in the Red Book</a> instead.`;
+    if (setInput) {
+      const input = $(`input-${side}`);
+      input.value = "";
+      // Like the mirror-duel door, the slot is left empty: hand the keys back
+      // to the search box, so a different name is one keystroke away instead
+      // of the user hunting for the input again.
+      input.focus();
+      input.select();
+    }
     return;
   }
   // A warrior cannot stand on both sides of the duel. The dropdown already
