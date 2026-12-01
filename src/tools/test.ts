@@ -18,6 +18,7 @@ import { createRouter } from "../api/router.js";
 import { createRateLimiter, clientAddress } from "../api/rate-limit.js";
 import { readNightShift, shiftWindow } from "../domain/nightshift.js";
 import { countVerseEntries, readVerseIndex, readVerseDoc } from "../domain/verse.js";
+import { readingBooks, readingBook, readingIndex } from "../content/reading/index.js";
 import { mailtoLink } from "../domain/request-mail.js";
 
 let fails = 0;
@@ -1145,6 +1146,39 @@ for (const table of ["characters", "places", "articles"]) {
     .filter((s: string) => !routeSafe.test(s));
   ok(bad.length === 0, `slugs: every ${table} slug matches the guide's route shape${bad.length ? ` — off: ${bad.slice(0, 5).join(", ")}` : ""}`);
 }
+
+// ── Reading guides ────────────────────────────────────────────────────
+// The reading-guide content is served straight from src/content/reading
+// by the router. The invariants: three books, every chapter of the two
+// finished books carries 3–4 summary paragraphs, the hard chapters the
+// reader was promised help on carry it, and the Hobbit stays marked
+// "summaries on the way" until its words are written.
+const HARD_CHAPTERS = new Set([
+  "Ainulindalë", "Valaquenta", "Of Beleriand and Its Realms", "Akallabêth",
+  "Of the Rings of Power and the Third Age",
+  "The Council of Elrond", "In the House of Tom Bombadil", "Fog on the Barrow-downs",
+  "The Passage of the Marshes", "The Stairs of Cirith Ungol", "Shelob's Lair",
+  "The Choices of Master Samwise", "The Tower of Cirith Ungol", "The Land of Shadow",
+  "Mount Doom", "The Scouring of the Shire",
+]);
+for (const book of readingBooks) {
+  const chapters = book.parts.flatMap((p) => p.chapters);
+  const badParas = chapters.filter((c) => book.ready && !(c.paras.length >= 3 && c.paras.length <= 4));
+  const emptyParas = chapters.filter((c) => c.paras.some((p) => p.trim().length < 40));
+  ok(chapters.length > 0, `reading: ${book.title} lists its chapters`);
+  ok(badParas.length === 0, `reading: every chapter of ${book.title} has 3–4 paragraphs${badParas.length ? ` — off: ${badParas.slice(0, 4).map((c) => c.title).join(", ")}` : ""}`);
+  ok(emptyParas.length === 0, `reading: no stub paragraphs in ${book.title}${emptyParas.length ? ` — off: ${emptyParas.slice(0, 4).map((c) => c.title).join(", ")}` : ""}`);
+  const missingHelp = chapters.filter((c) => HARD_CHAPTERS.has(c.title) && !c.help);
+  ok(missingHelp.length === 0, `reading: the hard chapters of ${book.title} carry help${missingHelp.length ? ` — off: ${missingHelp.map((c) => c.title).join(", ")}` : ""}`);
+  const helpText = chapters.filter((c) => c.help && c.help.length < 80);
+  ok(helpText.length === 0, `reading: help boxes in ${book.title} say something real`);
+}
+const hobbitBook = readingBooks.find((b) => b.slug === "the-hobbit");
+ok(hobbitBook?.ready === false, "reading: the Hobbit stays marked as summaries-on-the-way");
+ok(hobbitBook?.parts[0].chapters.length === 19, "reading: the Hobbit lists its 19 chapters");
+ok(readingBook("no-such-book") === null, "reading: an unknown slug serves nothing");
+ok(readingIndex().length === 3, "reading: the shelf holds three books");
+ok(readingIndex().every((b) => b.chapters > 0), "reading: every book card counts its chapters");
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
 if (fails > 0) process.exit(1);

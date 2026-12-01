@@ -51,7 +51,10 @@ function renderTape() {
     // the exact numbers to hand on — most useful on the power line, where the
     // decimal is what actually decides a close duel.
     if (!unknownA || !unknownB) {
-      div.title = `${row.label} — ${state.a.name}: ${fmt(va)} · ${state.b.name}: ${fmt(vb)}`;
+      // The Eldest side prints "cannot be measured" in the bar; the hover
+      // title must say the same thing instead of showing a bare 0 next to
+      // the other warrior's real figure.
+      div.title = `${row.label} — ${state.a.name}: ${vaTxt} · ${state.b.name}: ${vbTxt}`;
     }
     div.innerHTML =
       `<span class="tv left${unknownA ? " unknown" : ""}">${unknownA ? "?" : vaTxt}</span>` +
