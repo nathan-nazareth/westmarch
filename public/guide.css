@@ -47,6 +47,10 @@ body {
               inset -4px 0 10px -4px rgba(36, 29, 18, .05);
   position: relative;
   min-height: 100vh;
+  /* A gutter that holds its width even when the list is short — the spine
+     shadow on the left edge stays aligned to the same rhythm instead of
+     shifting when a long contents page spills over into a scrollbar. */
+  scrollbar-gutter: stable;
 }
 
 /* ── header ── */
