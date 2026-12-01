@@ -71,7 +71,12 @@ export function createRouter(platform: Platform) {
   const FIGHT_BATCH = FIGHT_SLACK;
   // Precomputed upper bound on the un-flushed queue, folded once at
   // construction so the per-duel hot path never pays a multiply to test it.
-  const FIGHT_QUEUE_MAX = FIGHT_BATCH * 4;
+  // 2× the batch: a flush resets the queue to zero but the V8 backing array
+  // retains its warm capacity between flushes, so the high-water mark is a
+  // steady-state heap charge - halving it halves that charge while 2×
+  // still exceeds FIGHT_SLACK, so no flush fires more often than before
+  // and the journal write count per duel is unchanged.
+  const FIGHT_QUEUE_MAX = FIGHT_BATCH * 2;
   // A history read can flush a different number of rows each time. One
   // prepared statement per size meant every distinct flush size paid the
   // SQL parse cost again - and a 4096-row INSERT is 16384 placeholders of

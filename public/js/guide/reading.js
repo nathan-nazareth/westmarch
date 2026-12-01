@@ -39,7 +39,9 @@ export async function renderReading() {
 
 function chapterHtml(ch, n) {
   const num = n != null ? `<span class="reading-ch-num">${n}</span>` : "";
-  const paras = ch.paras.map((p) => `<p>${esc(p)}</p>`).join("");
+  const paras = ch.paras.length
+    ? ch.paras.map((p) => `<p>${esc(p)}</p>`).join("")
+    : `<p class="quiet">Summary coming soon.</p>`;
   const help = ch.help ? `<div class="reading-help"><span class="reading-help-tag">if this chapter reads hard</span><p>${esc(ch.help)}</p></div>` : "";
   return `
     <details class="reading-chapter">
