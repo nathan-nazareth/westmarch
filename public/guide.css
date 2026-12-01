@@ -1009,6 +1009,7 @@ body {
 }
 .reading-book:hover, .reading-book:focus-visible {
   border-color: var(--rubric); transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(36, 29, 18, .1);
 }
 .reading-book-title { font-size: 1.25rem; font-weight: 700; color: var(--rubric); }
 .reading-book-tag { color: var(--ink-soft); }
