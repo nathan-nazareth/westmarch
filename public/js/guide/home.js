@@ -87,6 +87,19 @@ export async function renderHome(navigate) {
       </a>
     </div>`;
 
+const watchingBanner = `
+  <div class="living-banner">
+    <a class="living-card" href="/guide/watching">
+      <div class="living-icon">🎬</div>
+      <div class="living-body">
+        <span class="living-tag">🎬 Watching Guide</span>
+        <span class="living-title">The Hobbit on screen</span>
+        <p class="living-desc">An Unexpected Journey scene by scene against the book — what happens, and what the film changed.</p>
+      </div>
+      <span class="living-arrow">→</span>
+    </a>
+  </div>`;
+
 const readingBanner = `
     <div class="living-banner">
       <a class="living-card" href="/guide/reading">
@@ -131,6 +144,7 @@ const readingBanner = `
       ${livingBanner}
       ${arenaBanner}
       ${readingBanner}
+      ${watchingBanner}
       ${featured}
       <div class="home-try">
         <h2>…or search for anyone, from Gandalf to Golfimbul —</h2>
