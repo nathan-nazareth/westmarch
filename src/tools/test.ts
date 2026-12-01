@@ -1174,7 +1174,7 @@ for (const book of readingBooks) {
   ok(helpText.length === 0, `reading: help boxes in ${book.title} say something real`);
 }
 const hobbitBook = readingBooks.find((b) => b.slug === "the-hobbit");
-ok(hobbitBook?.ready === false, "reading: the Hobbit stays marked as summaries-on-the-way");
+ok(hobbitBook?.ready === true, "reading: the Hobbit chapter companions are ready");
 ok(hobbitBook?.parts[0].chapters.length === 19, "reading: the Hobbit lists its 19 chapters");
 ok(readingBook("no-such-book") === null, "reading: an unknown slug serves nothing");
 ok(readingIndex().length === 3, "reading: the shelf holds three books");
