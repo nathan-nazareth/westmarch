@@ -134,7 +134,12 @@ export const recordMatchup = (winner, loser) => {
     (m) => (m.winner === winner && m.loser === loser) || (m.winner === loser && m.loser === winner)
   );
   if (dup !== -1) list.splice(dup, 1);
-  list.unshift({ winner, loser, fought_at: new Date().toISOString().slice(0, 19).replace("T", " ") });
+  // Stamp the local clock, not UTC: relTime parses the string back as local
+  // time, so a UTC stamp skews the "… ago" label by the reader's offset and
+  // the hover title shows a time the user never saw.
+  const p2 = (n) => String(n).padStart(2, "0");
+  const now = new Date();
+  list.unshift({ winner, loser, fought_at: `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}` });
   remember(list.slice(0, 12));
 };
 
