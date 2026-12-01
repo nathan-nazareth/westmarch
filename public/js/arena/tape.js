@@ -38,8 +38,14 @@ function wireEnterResolve() {
 export function updateCenter() {
   wireEnterResolve();
   const both = !!(state.a && state.b);
-  $("tape").hidden = !both;
-  $("tape-label").hidden = !both;
+  const tape = $("tape");
+  const tapeLabel = $("tape-label");
+  const tapeToggle = $("tape-toggle");
+  // Auto-show the tape whenever both warriors stand — it's worth seeing while
+  // picking too, so readers can watch the gaps close.
+  if (both) tape.hidden = false;
+  if (tapeToggle) tapeToggle.hidden = !both;
+  if (tapeLabel) tapeLabel.hidden = !both;
   updateFightButton();
   if (both) {
     renderTape();
