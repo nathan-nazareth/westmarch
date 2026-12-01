@@ -51,6 +51,10 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     searchStatus.textContent = bothReady
       ? `${c.name} selected. Both warriors are ready — the Resolve button is in focus — press Space or Enter to start the duel.`
       : `${c.name} selected. Choose the other warrior to continue.`;
+    // The status line promises the Resolve button "is in focus": make it so.
+    // Landing the user on the next action — the same philosophy as the
+    // history-replay flow — instead of a silent focus stranded in the box.
+    if (bothReady) $("fight-btn").focus({ preventScroll: true });
   }
   renderCard(side, c);
   updateCenter();
