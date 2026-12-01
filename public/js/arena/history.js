@@ -1,7 +1,7 @@
 // ── History, footer and the leaderboard ───────────────────────────────────
 // On serverless (the Worker, readonly roster) matchups live in this browser's
 // localStorage; on the Bun server the chronicle is authoritative.
-import { $, esc, hooks, normName, state, store } from "./core.js";
+import { $, esc, hooks, normName, state, store, UNKNOWN } from "./core.js";
 
 const localMatches = () => {
   try { return JSON.parse(localStorage.getItem("matchups") || "[]"); } catch { return []; }
@@ -25,6 +25,10 @@ let clearConfirmTimer;
 // A long-open page keeps reading its history: remember whether the one-minute
 // clock that re-stamps the "… ago" labels is already running.
 let historyClockStarted = false;
+// Track how many rows the user has scrolled through via "Show more";
+// reset whenever the list refreshes after a clear or stale-row dismiss.
+let historyOffset = 0;
+const PAGE_SIZE = 8;
 
 /* "3 days ago" beats "MM-DD HH:MM"; fall back to the date for far-past fights */
 function relTime(foughtAt) {
@@ -160,6 +164,9 @@ export async function loadHistory() {
   const canDismiss = fromLocal && store.roster?.readonly;
   const ul = $("history-list");
   wireHistoryList(ul);
+  // Reset scroll offset whenever the list refreshes: a cleared or emptied
+  // chronicle has no scrolled-into-view rows to remember.
+  historyOffset = 0;
   if (!list.length) {
     ul.innerHTML = '<li class="quiet">No matchups yet. Choose two warriors to begin the chronicle.</li>';
     const clearBtn = document.querySelector("[data-history-clear]");
@@ -173,10 +180,14 @@ export async function loadHistory() {
       clearBtn.removeAttribute("aria-label");
       clearBtn.setAttribute("hidden", "");
     }
+    hideMoreButton();
     return;
   }
+  // Only show the newest N rows; older ones appear when the reader asks.
+  const totalRows = list.length;
+  const visibleCount = Math.min(PAGE_SIZE + historyOffset, totalRows);
   let html = "";
-  for (const f of list) {
+  for (const f of list.slice(0, visibleCount)) {
     const wa = store.nameToSlug.get(normName(f.winner));
     const lb = store.nameToSlug.get(normName(f.loser));
     // Stamp the row with its fought_at so a light one-minute clock can refresh
@@ -203,7 +214,33 @@ export async function loadHistory() {
       });
     }, 60000);
   }
+  if (totalRows > visibleCount) {
+    showMoreButton(totalRows - visibleCount);
+  } else {
+    hideMoreButton();
+  }
 }
+
+let moreWired = false;
+function showMoreButton(remaining) {
+  const btn = $("history-show-more");
+  if (!btn) return;
+  btn.hidden = false;
+  btn.textContent = `Show ${remaining} more from the chronicle`;
+}
+function hideMoreButton() {
+  const btn = $("history-show-more");
+  if (!btn) return;
+  btn.hidden = true;
+  btn.setAttribute("hidden", "");
+}
+// One delegated listener keeps the markup free of inline handlers.
+document.addEventListener("click", (e) => {
+  const target = e.target instanceof Element ? e.target.closest("#history-show-more") : null;
+  if (!target || target.disabled || target.hidden) return;
+  historyOffset += PAGE_SIZE;
+  loadHistory();
+});
 
 export function setFooter() {
   if (!store.roster) return;
