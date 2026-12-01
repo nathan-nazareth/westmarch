@@ -383,31 +383,31 @@ export function resolveFight(a: Stats & { slug: string; name: string },
   const cachedB = fightResultCache.get(b)?.get(a);
   if (cachedB) return cachedB;
 
+  const result = resolveFightUncached(a, b);
+
+  // Arena duels repeatedly hit the same pairs, so when the bound is
+  // reached keep the warm entries instead of flushing the whole table:
+  // discarding 512 hot entries to store one new pair only hurts the hit
+  // rate. The canonical-order work below exists only to serve a stored
+  // entry, so a warm cache (the steady state) returns the fresh result
+  // immediately — one integer test, no slug compare, no flag flip.
+  if (fightResultCacheSize >= FIGHT_RESULT_CACHE_LIMIT) return result;
+
   // Canonicalise by slug so the entry is stored in one order and either
   // participant order finds it later.
   const first = a.slug < b.slug ? a : b;
   const second = first === a ? b : a;
-
-  const result = resolveFightUncached(a, b);
   // The flag is computed relative to argument order; re-express it relative
   // to the canonical first so the cached entry is order-independent — any
   // later call in either order reads the same flag.
   if (first !== a) result.winnerIsFirst = !result.winnerIsFirst;
-  // Arena duels repeatedly hit the same pairs, so when the bound is
-  // reached keep the warm entries instead of flushing the whole table:
-  // discarding 512 hot entries to store one new pair only hurts the hit
-  // rate. New pairs simply stop caching once the limit holds. The
-  // per-opponent WeakMap read is only needed to store an entry, so it is
-  // paid inside this branch instead of on every bounded miss where storing
-  // is skipped — one fewer WeakMap lookup per such miss.
-  if (fightResultCacheSize < FIGHT_RESULT_CACHE_LIMIT) {
-    let byOpponent = fightResultCache.get(first);
-    if (!byOpponent) {
-      byOpponent = new WeakMap<Stats, FightResult>();
-      fightResultCache.set(first, byOpponent);
-    }
-    byOpponent.set(second, result);
-    fightResultCacheSize++;
+
+  let byOpponent = fightResultCache.get(first);
+  if (!byOpponent) {
+    byOpponent = new WeakMap<Stats, FightResult>();
+    fightResultCache.set(first, byOpponent);
   }
+  byOpponent.set(second, result);
+  fightResultCacheSize++;
   return result;
 }
