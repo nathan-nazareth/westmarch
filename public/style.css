@@ -309,7 +309,7 @@ h1 {
 /* A shimmer sweeps left→right on hover so the resolve button feels alive. */
 .fight-btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
   background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.22) 50%, transparent 60%);
-  background-size: 220% 100%; background-position: 110% 0; transition: background-position .7s ease; pointer-events: none; }
+  background-size: 220% 100%; background-position: 110% 0; transition: background-position var(--duration-slow) var(--ease-emphasized); pointer-events: none; }
 .fight-btn:hover::after { background-position: -10% 0; }
 .fight-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(201, 162, 39, .45); }
 .fight-btn:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; transition: opacity var(--duration) var(--ease), box-shadow var(--duration) var(--ease); }
