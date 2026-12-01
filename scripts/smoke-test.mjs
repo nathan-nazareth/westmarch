@@ -159,6 +159,8 @@ const guidePages = [
   ["/guide/place/rohan", "Rohan — The Red Book"],
   ["/guide/glossary?q=gandalf", "Glossary of Middle-earth — The Red Book"],
   ["/guide/verse", "Riddles & Chronicles — The Red Book"],
+  ["/guide/reading", "Reading guides — The Red Book"],
+  ["/guide/reading/the-silmarillion", "The Silmarillion — reading guide — The Red Book"],
   ["/guide/dictionary?q=mithril", "Dictionary of Middle-earth — The Red Book"],
 ];
 for (const [path, title] of guidePages) {
