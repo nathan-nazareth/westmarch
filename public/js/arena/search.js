@@ -61,6 +61,9 @@ function scoreTokens(tokens, ctokens, qn, query = qn) {
 // duel — a fighter cannot be matched against themselves.
 export function searchRoster(q, excludeSlug) {
   const qn = normalize(q);
+  // The search box is usable before the roster fetch lands: guard against a
+  // not-yet-loaded store so typing early never throws and blanks the page.
+  if (!store.searchIndex) return [];
   if (!qn) {
     // Empty query: browse the full roster (strongest first) instead of a blank list.
     return store.searchIndex
