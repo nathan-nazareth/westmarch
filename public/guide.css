@@ -183,9 +183,10 @@ body {
   display: inline-block; margin-bottom: 20px;
   color: var(--ink-faint); text-decoration: none; font-size: .85rem; font-style: italic;
   min-height: 24px; /* a link you can hit with a thumb */
+  border-bottom: 1px dashed transparent;
+  transition: color var(--duration-fast) var(--ease), border-bottom-color var(--duration-fast) var(--ease);
 }
-.backlink { transition: color var(--duration-fast) var(--ease), text-decoration-color var(--duration-fast) var(--ease); }
-.backlink:hover { color: var(--rubric); text-decoration: underline; text-underline-offset: 2px; }
+.backlink:hover { color: var(--rubric); border-bottom-color: var(--rubric-soft); }
 .backlink:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
   outline-offset: var(--space-1);
