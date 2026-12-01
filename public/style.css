@@ -709,6 +709,20 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .fight-btn.is-resolving { animation: none; }
 }
 
+/* Forced-colours (Windows High Contrast): keep panel edges and focus rings
+   visible without relying on colour alone — the arena's gold glow does not
+   survive a flattened palette. */
+@media (forced-colors: active) {
+  .card { border-width: 2px; box-shadow: none; }
+  .arena { border-width: 2px; box-shadow: none; }
+  .searchbox input { border-width: 2px; background: Canvas; }
+  .tape-row .tbar { background: ButtonBorder; }
+  .badge.win { color: HighlightText; background: Highlight; }
+  .badge.loss { color: LinkText; background: Canvas; border-color: LinkText; }
+  .card.victorious { border-color: Highlight; box-shadow: none; }
+  .card.defeated { opacity: .65; border-color: ButtonText; box-shadow: none; }
+}
+
 /* Honour prefers-contrast: more. The arena's quiet borders and soft glows
    can wash out under a high-contrast setting, so strengthen the panel edges
    and focus rings the way the shared foundation and the guide do. */
