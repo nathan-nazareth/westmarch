@@ -95,6 +95,8 @@ function route() {
     return import("./watching-lotr.js").then((m) => m.renderWatchingLotr());
   if (p === "/guide/watching-lotr-2" || p === "/guide/watching-lotr-2/")
     return import("./watching-lotr-2.js").then((m) => m.renderWatchingLotr2());
+  if (p === "/guide/watching-lotr-3" || p === "/guide/watching-lotr-3/")
+    return import("./watching-lotr-3.js").then((m) => m.renderWatchingLotr3());
   if (p === "/guide/verse" || p === "/guide/verse/") return renderVerse();
   if (p === "/guide/dictionary" || p === "/guide/dictionary/")
     return renderDictionary(new URLSearchParams(location.search).get("q") || "");

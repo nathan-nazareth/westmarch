@@ -212,7 +212,7 @@ export async function renderWatchingLotr2() {
     <div class="article reading-page">
       <p class="kicker">the second film of the larger tale, taken a scene at a time</p>
       <h1>A watching guide to The Two Towers</h1>
-      <p class="desc intro">The second film of The Lord of the Rings — The Two Towers (2002) — scene by scene against the book it comes from (Book III, chapters 1–11 and Book IV, chapters 1–8). Film one is <a href="/guide/watching-lotr">here</a>. This page covers the second film only; The Return of the King is not here yet. Each scene tells what happens on screen, and carries two notes: what Tolkien wrote, and what the film changed. Scenes follow the film’s running order, with the film’s two parallel stories — the chase, and Frodo’s road — grouped in turn.</p>
+      <p class="desc intro">The second film of The Lord of the Rings — The Two Towers (2002) — scene by scene against the book it comes from (Book III, chapters 1–11 and Book IV, chapters 1–8). Film one is <a href="/guide/watching-lotr">here</a>; film three is <a href="/guide/watching-lotr-3">here</a>. Each scene tells what happens on screen, and carries two notes: what Tolkien wrote, and what the film changed. Scenes follow the film’s running order, with the film’s two parallel stories — the chase, and Frodo’s road — grouped in turn.</p>
       <p class="center quiet"><button type="button" class="details-toggle" id="watching-toggle">open every scene</button></p>
       ${parts.reduce(([html, n], p) => { html += partHtml(p, n); return [html, n + p.scenes.length]; }, ["", 1])[0]}
     </div>`;
