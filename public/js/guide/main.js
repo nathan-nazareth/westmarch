@@ -11,6 +11,7 @@ import { renderWatching } from "./watching.js";
 import { renderWatching2 } from "./watching-2.js";
 import { renderWatching3 } from "./watching-3.js";
 import { renderWatchingLotr } from "./watching-lotr.js";
+import { renderWatchingLotr2 } from "./watching-lotr-2.js";
 import { renderDictionary } from "./dictionary.js";
 import { renderRequest } from "./request.js";
 
@@ -87,6 +88,7 @@ function route() {
   if (p === "/guide/watching-2" || p === "/guide/watching-2/") return renderWatching2();
   if (p === "/guide/watching-3" || p === "/guide/watching-3/") return renderWatching3();
   if (p === "/guide/watching-lotr" || p === "/guide/watching-lotr/") return renderWatchingLotr();
+  if (p === "/guide/watching-lotr-2" || p === "/guide/watching-lotr-2/") return renderWatchingLotr2();
   if (p === "/guide/verse" || p === "/guide/verse/") return renderVerse();
   if (p === "/guide/dictionary" || p === "/guide/dictionary/")
     return renderDictionary(new URLSearchParams(location.search).get("q") || "");
