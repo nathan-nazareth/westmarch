@@ -225,7 +225,7 @@ h1 {
 /* ── Card verdict states ── */
 .card.defeated { filter: saturate(.3) brightness(.62); transform: scale(.985); border-color: #5a2a22; }
 .card.defeated .fname { color: #b06a5a; }
-.card.victorious { border-color: var(--gold); box-shadow: 0 0 34px rgba(201, 162, 39, .3); }
+.card.victorious { border-color: var(--gold); box-shadow: 0 0 42px rgba(201, 162, 39, .35); }
 .card.victorious .portrait { transform: scale(1.03); }
 
 /* ── Center column: the tale of the tape ── */

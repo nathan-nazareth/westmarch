@@ -299,11 +299,11 @@ function renderOptions(side, list, opponent, query = "") {
   const status = document.getElementById(`search-status-${side}`);
   if (status) {
     status.textContent = list.length
-      ? `Showing ${list.length} best ${list.length === 1 ? "match" : "matches"}. Use arrow keys and Enter to choose.`
+      ? `${list.length === 1 ? "Match found" : "Matches found"} — click or press Enter to choose${list.length > 1 ? "; arrow keys to browse" : ""}.`
       : opponent
         ? `${opponent.name} is already in this duel. Choose another warrior.`
         : closest
-          ? `No exact warrior for that name — did you mean ${closest.name}? Press Enter or click to pick.`
+          ? `No exact match for that name — did you mean ${closest.name}? Click or press Enter to pick.`
           : "No warriors found — try a shorter name or a different spelling.";
   }
   if (!list.length) {
