@@ -43,7 +43,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 
 ### Frontend
 
-- **Guide SPA**: ES modules under `public/js/guide/` (`boot`, `core`, `home`, `pages`, `glossary`, `verse`, `dictionary`, `request`, `main`). Entry point `main.js`; `boot.js` is the parser-blocking script that hands a duel link to the arena before the book paints.
+- **Guide SPA**: ES modules under `public/js/guide/` (`boot`, `core`, `home`, `pages`, `glossary`, `verse`, `dictionary`, `request`, `reading`, `main`). Entry point `main.js`; `boot.js` is the parser-blocking script that hands a duel link to the arena before the book paints.
 - **Arena SPA**: ES modules under `public/js/arena/` (`core`, `search`, `roster`, `prefill`, `picker`, `tape`, `fight`, `history`, `main`). Entry point `main.js`.
 - **Night-shift board**: `public/nightshift.html` + `public/nightshift.js` — the live board for a parallel shift, at `/nightshift`.
 - **Styling**: `public/theme.css` holds the shared foundations (reset, type stacks, radius scale); `guide.css` and `style.css` hold each page's own palette.
