@@ -715,6 +715,10 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .card.victorious { box-shadow: none; border-width: 2px; }
 }
 
+/* Keyboard-shortcut hint bar at the bottom of the arena. */
+.kb-hint { text-align: center; margin: var(--space-4) 0; color: var(--quiet); font-size: 0.85rem; }
+.kb-hint kbd { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 3px; padding: 1px 6px; font-family: var(--font-sans-mono, monospace); color: var(--parchment); font-size: 0.8rem; }
+
 /* ---- Touch targets ----
    A thumb needs more room than a cursor. On a phone the arena's buttons grow
    to 44px so they can be hit without aiming; the little × in the search box
