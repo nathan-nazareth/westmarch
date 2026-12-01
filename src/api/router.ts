@@ -1083,12 +1083,13 @@ ${placeholders}`,
         }
         let page = guideCharacterCache.rows.get(slug);
         if (page === undefined) {
-          const c = q(`SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, books
+          const c = q(`SELECT slug, name, species, faction, aliases, guide_desc, guide_deep, blurb, books, duellable
                        FROM characters WHERE slug = ?`).get(slug);
           page = c
             ? {
                 slug: c.slug, name: c.name, species: c.species, faction: c.faction,
                 kind: kindOf(c.slug, c.species),
+                duellable: c.duellable !== 0,
                 aliases: (c.aliases || "").split(",").map((a: string) => a.trim()).filter(Boolean),
                 books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
                 desc_html: linkify(c.guide_desc || c.blurb, c.slug),

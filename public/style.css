@@ -295,7 +295,7 @@ h1 {
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-lg);
   padding: var(--space-2) 13px;
-  min-height: 38px;
+  min-height: var(--control-height);
   cursor: pointer;
   transition:
     border-color var(--duration) var(--ease),
