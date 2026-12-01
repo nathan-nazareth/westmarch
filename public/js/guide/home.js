@@ -93,8 +93,8 @@ const watchingBanner = `
       <div class="living-icon">🎬</div>
       <div class="living-body">
         <span class="living-tag">🎬 Watching Guide</span>
-        <span class="living-title">The Hobbit on screen</span>
-        <p class="living-desc">An Unexpected Journey scene by scene against the book — what happens, and what the film changed.</p>
+        <span class="living-title">An Unexpected Journey on screen</span>
+        <p class="living-desc">Film one of three, scene by scene against the book — what happens, and what the film changed.</p>
       </div>
       <span class="living-arrow">→</span>
     </a>
