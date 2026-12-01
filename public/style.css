@@ -175,6 +175,7 @@ h1 {
 .card:hover {
   border-color: var(--gold);
   box-shadow: 0 4px 24px rgba(201,162,39,.18);
+  transform: translateY(-2px);
 }
 @keyframes cardIn { from { transform: scale(.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
