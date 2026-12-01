@@ -50,6 +50,16 @@ export function prefill() {
       : store.roster.characters?.find(c => c.slug !== aPick?.slug);
     if (bPick) pick("b", bPick, { setInput: true, quiet: true });
   }
+  // A shared link may name a warrior the roster no longer knows: the silent
+  // backfill would otherwise read as the link just working. Say plainly on
+  // the side whose link was bad who stands in instead, keeping any ready
+  // hint the pick already left there.
+  for (const [side, slug] of [["a", pa], ["b", pb]]) {
+    if (!slug || resolveFighter(slug)) continue;
+    const msg = `“${slug}” isn’t in the roster — ${state[side]?.name ?? "a featured warrior"} stands in instead.`;
+    const status = document.getElementById(`search-status-${side}`);
+    if (status) status.textContent = status.textContent ? `${status.textContent} ${msg}` : msg;
+  }
   // Reflect the resolved pair in the URL so a refresh or shared link keeps the same matchup.
   if (state.a?.slug || state.b?.slug) {
     const sp = new URLSearchParams();

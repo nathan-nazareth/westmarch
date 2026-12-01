@@ -118,14 +118,14 @@ ${placeholders}`,
   // replaces the heap-grown number[]: every append and chunk copy is a
   // store into one pre-sized 32-bit array with no object slots, no growth
   // reallocations and no per-flush allocation on the duel hot path.
-  let fightQueue: Int32Array = new Int32Array(0);
+  let fightQueue: number[] = [];
   // One reusable args buffer for the chunked INSERTs. The flush copies each
   // chunk into it instead of slicing a fresh array, so a batched chronicle
   // write keeps its heap steady and leaves per-chunk allocation off the GC.
   // Pre-size the backing to the largest chunk, so every per-flush
   // `length = rowParams` reset only shrinks a stable buffer: the flush
   // path then pays no reallocation as chunk sizes vary between flushes.
-  const flushArgs = new Int32Array(FIGHT_CHUNK_ROWS * 4);
+  const flushArgs = new Array(FIGHT_CHUNK_ROWS * 4).fill(0);
   // Serve pending bouts from memory so history reads do not force a tiny
   // SQLite transaction; the database flush can wait for a full batch.
   // Only the eight newest pending bouts can appear in the history response,
