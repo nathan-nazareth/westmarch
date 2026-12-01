@@ -112,6 +112,7 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   renderCard(side, c);
   updateCenter();
   syncUrl();
+  advanceFocus(side);
 }
 
 /* After a warrior is chosen, put the hands where the work continues: the
