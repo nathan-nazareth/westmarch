@@ -58,6 +58,7 @@ export async function renderGlossary(presetQuery = "") {
           <button type="button" class="clear-search" id="gloss-clear" aria-label="Clear search" title="Clear search">✕</button>
         </div>
         <div class="gloss-kinds" role="group" aria-label="Filter by kind">
+          <span class="gloss-kinds-hint quiet-small">keys 1–4</span>
           ${GLOSS_KINDS.map((k, i) => `<button type="button" class="gloss-kind${i === 0 ? " on" : ""}" data-kind="${k.key}">${k.label} <span class="n">${counts[k.key]}</span></button>`).join("")}
         </div>
       </div>
@@ -154,6 +155,21 @@ export async function renderGlossary(presetQuery = "") {
       paint();
     });
   }
+
+  // Keyboard shortcuts: 1–4 select the first four kinds so readers who want
+  // quick access don't have to hunt for the buttons.
+  const glossKindKeys = new Map([ ["1", "character"], ["2", "place"], ["3", "word"], ["4", "article"] ]);
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    const mapped = glossKindKeys.get(e.key);
+    if (!mapped) return;
+    e.preventDefault();
+    kind = mapped;
+    for (const b of document.querySelectorAll(".gloss-kind")) b.classList.toggle("on", b.dataset.kind === mapped);
+    paint();
+  });
 
   // The letter rail jumps inside the book's own page: intercept the click and
   // scroll to the heading instead of letting the browser take the hash — a
