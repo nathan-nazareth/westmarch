@@ -91,7 +91,8 @@ function wireHistoryList(ul) {
       const li = stale.closest("li");
       const slot = li ? Array.from(li.parentElement.children).indexOf(li) : -1;
       const list = localMatches().filter(
-        (m) => !(m.winner === stale.dataset.staleWinner && m.loser === stale.dataset.staleLoser)
+        (m) => !((m.winner === stale.dataset.staleWinner && m.loser === stale.dataset.staleLoser) ||
+                 (m.winner === stale.dataset.staleLoser && m.loser === stale.dataset.staleWinner))
       );
       remember(list);
       loadHistory();
@@ -127,7 +128,11 @@ export const recordMatchup = (winner, loser) => {
   if (!store.roster?.readonly) return; // the Bun server records it in the fights table
   const list = localMatches();
     // a refight refreshes its row instead of piling up duplicate entries
-  const dup = list.findIndex((m) => m.winner === winner && m.loser === loser);
+  // The verdict is symmetric, so the same matchup recorded in the reverse
+  // direction is refreshed the same way rather than stacked beside it.
+  const dup = list.findIndex(
+    (m) => (m.winner === winner && m.loser === loser) || (m.winner === loser && m.loser === winner)
+  );
   if (dup !== -1) list.splice(dup, 1);
   list.unshift({ winner, loser, fought_at: new Date().toISOString().slice(0, 19).replace("T", " ") });
   remember(list.slice(0, 12));
