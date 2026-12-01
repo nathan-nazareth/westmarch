@@ -58,6 +58,13 @@ function partHtml(part, numbered) {
   return `<section class="reading-part"><h2>${esc(part.title)}</h2>${lede}${chapters}</section>`;
 }
 
+/** Open or close every chapter detail inside root, then restore the button text. */
+function toggleAll(root, open) {
+  for (const el of root.querySelectorAll(".reading-chapter")) {
+    if (open) el.setAttribute("open", ""); else el.removeAttribute("open");
+  }
+}
+
 export async function renderReadingBook(slug) {
   content().innerHTML = `<a class="backlink" href="/guide/reading">← reading guides</a>
     <p class="center quiet">Opening the book…</p>`;
@@ -73,6 +80,9 @@ export async function renderReadingBook(slug) {
   const soon = book.ready ? "" :
     `<p class="reading-soon">The summaries for ${esc(book.title)} are still being written — the chapter list is here, the words are coming.</p>`;
   const numbered = book.slug !== "the-silmarillion";
+  // Render the page, then insert the controls after the header section so the
+  // user gets here first while the chapters load below. A delegated click
+  // listener takes care of both buttons after every page switch.
   content().innerHTML = `
     <a class="backlink" href="/guide/reading">← reading guides</a>
     <div class="article reading-page">
@@ -80,6 +90,27 @@ export async function renderReadingBook(slug) {
       <h1>${esc(book.title)}</h1>
       <p class="desc intro">${esc(book.tagline)}</p>
       ${soon}
+      <nav class="reading-toggles" aria-label="chapter visibility">
+        <button class="details-toggle" data-action="open-all" type="button">Open all chapters</button>
+        <button class="details-toggle" data-action="close-all" type="button">Close all chapters</button>
+      </nav>
       ${book.parts.map((p) => partHtml(p, numbered)).join("")}
     </div>`;
 }
+
+// A single delegated listener handles the two toggle buttons on every reading
+// book page without re-wiring anything on navigation — Back lands back on the
+// same handlers automatically.
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  const root = btn.closest(".reading-page");
+  if (!root) return;
+  const open = btn.dataset.action === "open-all";
+  toggleAll(root, open);
+  // Move the button that performs the current action to the front so it
+  // visually announces the change by swapping next to its opposite — even
+  // a screen reader scanning left-to-right hears the fresh command first.
+  const sibling = root.querySelector(`button[data-action="${open ? "close-all" : "open-all"}"]`);
+  if (sibling) { btn.parentElement.insertBefore(btn, sibling.nextSibling); }
+});

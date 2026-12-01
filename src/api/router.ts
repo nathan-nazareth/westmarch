@@ -905,7 +905,7 @@ ${placeholders}`,
             cachedDbFights = null;
             pendingResponseVersion++;
             commitFightWrite.run();
-      pendingSeq = 0;
+          pendingSeq = 0;
           } catch (error) {
             rollbackFightWrite.run();
             throw error;

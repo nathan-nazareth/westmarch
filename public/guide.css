@@ -1057,6 +1057,12 @@ body {
   border: 1px solid var(--paper-edge); border-left-width: 3px;
 }
 .reading-help.screen .reading-help-tag { color: var(--ink-soft); }
+.details-toggle {
+  border: 1px solid var(--paper-edge); background: transparent;
+  color: var(--ink-soft); padding: 6px 14px; border-radius: var(--radius-hair);
+  cursor: pointer; font-size: 0.85rem;
+}
+.details-toggle:hover { background: var(--ink-soft); color: var(--bg); }
 @media (max-width: 600px) {
   .reading-ch-body { padding-left: 2px; }
 }
