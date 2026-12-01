@@ -285,7 +285,11 @@ document.addEventListener("keydown", (e) => {
     const input = $(`input-${side}`);
     if (input) {
       e.preventDefault();
+      // Land the caret exactly where the missing name goes, like the "/" and
+      // Enter handoffs: select any stale text and bring the box into view.
       input.focus();
+      input.select();
+      input.scrollIntoView({ block: "nearest" });
     }
   }
 });
