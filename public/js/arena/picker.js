@@ -77,8 +77,10 @@ function advanceFocus(side) {
     return;
   }
   // Both sides are ready: put the user at the action that resolves the duel.
+  // preventScroll keeps a long page from jumping; scrollIntoView brings it
+  // into view gently instead.
   const fightBtn = $("fight-btn");
-  fightBtn.focus();
+  fightBtn.focus({ preventScroll: true });
   fightBtn.scrollIntoView({ block: "nearest" });
 }
 
