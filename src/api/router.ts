@@ -172,7 +172,7 @@ ${placeholders}`,
     fought_at: "",
   }));
   const pendingRows: { winner: string; loser: string; fought_at: string }[] = [];
-  let pendingStampSecond = 0;
+  let pendingStampExpiry = 0; // ms at which the current second-stamp expires
   let pendingStamp = "";
   /** Total duels ever judged: the highest fight id at startup plus
    *  every row flushed since. /api/stats adds only the still-pending rows
@@ -826,13 +826,16 @@ ${placeholders}`,
       if (platform.writable) {
         // The duel is queued rather than written immediately; history reads
         // overlay the pending rows until a full batch can be flushed.
-        // The un-floored comparison below would reformat the timestamp on
-        // every duel whose millisecond is nonzero, defeating the once-per-
-        // second stamp. Floor before comparing so a burst of bouts in one
-        // second shares one string and one Date.now() call.
-        const nowSecond = Math.floor(Date.now() / 1000);
-        if (pendingStampSecond !== nowSecond) {
-          pendingStampSecond = nowSecond;
+        // The stamp only changes at second boundaries, so instead of calling
+        // Date.now() and Math.floor() on every duel to re-derive the current
+        // second, remember the millisecond at which the stamp expires and
+        // re-stamp only once it has been crossed: a same-second burst of
+        // bouts pays one Date.now() call and a single range compare, and the
+        // string build runs at most once per second instead of once per duel.
+        const nowMs = Date.now();
+        if (nowMs >= pendingStampExpiry) {
+          const nowSecond = Math.floor(nowMs / 1000);
+          pendingStampExpiry = (nowSecond + 1) * 1000;
           pendingStamp = new Date(nowSecond * 1000).toISOString().slice(0, 19).replace("T", " ");
         }
         // winnerIsFirst is canonical (smaller slug first), so it is valid no
