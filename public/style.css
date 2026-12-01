@@ -764,7 +764,12 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   right: 2rem;
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 6px 20px rgba(0,0,0,.4), inset 0 0 0 1px rgba(201,162,39,.12);
+  color: var(--parchment);
+  font-size: 0.9rem;
   transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
 }
 @media (max-width: 768px) {
