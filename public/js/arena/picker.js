@@ -48,7 +48,20 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     // Re-picking the same warrior is a no-op — say so instead of leaving
     // the search status blank.
     const status = document.getElementById(`search-status-${side}`);
-    if (status) status.textContent = `${c.name} is already on this side.`;
+    if (status) {
+      const bothReady = Boolean(state.a && state.b);
+      status.textContent = bothReady
+        ? `${c.name} is already on this side. Both warriors are ready — press Space or Enter to start the duel.`
+        : `${c.name} is already on this side.`;
+    }
+    // Same handoff as a fresh pick: when both slots are filled, bring the
+    // Resolve button into focus and view so Escape-cancelling a search (or
+    // re-confirming a pick) lands the user on the next action instead of
+    // leaving focus stranded in the input box.
+    if (state.a && state.b) {
+      const btn = $("fight-btn");
+      if (btn && !btn.disabled) { btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: "nearest" }); }
+    }
     return;
   }
   if (!quiet) clearResult();
