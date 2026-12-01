@@ -23,7 +23,10 @@ export function applyRoster(data) {
     }
     // Precompute the cleaned (punctuation-stripped) form of every token once,
     // so the search box's hot path never re-runs the clean() regex per token.
-    store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens, ctokens: tokens.map(clean) });
+    // Also cache the regex-split words up front: scoreTokens uses the split
+    // list for the whole-word check instead of compiling /[^a-z0-9]+/ per match.
+    const cwords = tokens.map((t: string) => t.split(/[^a-z0-9]+/));
+    store.searchIndex.push({ slug: c.slug, name: c.name, species: c.species, kind: c.kind, faction: c.faction, power: c.power, tokens, ctokens: tokens.map(clean), cwords });
   }
   // A name and an alias both name a fighter, the same rule the API uses.
   for (const [key, slug] of buildNameIndex(data.characters)) store.nameToSlug.set(key, slug);
