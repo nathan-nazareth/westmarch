@@ -291,8 +291,9 @@ input.addEventListener("keydown", (e) => {
     if (selected?.dataset.guideHref) {
       pickOpt(selected);
     } else {
-      const q = input.value.trim();
-      if (q) navigate(`/guide/glossary?q=${encodeURIComponent(q)}`);
+      // A non-selectable result was hit with Enter but there's no actual query
+      // (e.g. a "no such name" hint). Do nothing instead of navigating to an
+      // empty glossary page.
     }
   } else if (e.key === "Escape") {
     e.preventDefault();
