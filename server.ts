@@ -134,6 +134,10 @@ type StaticAsset = {
   mime: string;
   size: number;
   mtimeMs: number;
+  // Whether the gzip representation is worth building: the verdict depends
+  // only on the asset's URL shape and on-disk size, both fixed per asset, so
+  // it is paid once at creation instead of re-testing the regex per request.
+  compressible: boolean;
   // Wall-clock at which the on-disk state was last validated. While this is
   // within the TTL, repeat requests serve the cached handle without any stat
   // syscall; a rebuild or edit beyond the TTL forces a fresh probe.
@@ -154,7 +158,7 @@ const COMPRESSIBLE_ASSET = /\.(?:css|html|js|json|map|svg|txt|wasm|webmanifest)$
 
 /** Compress only when a client asks for gzip, then retain the representation. */
 function gzipAsset(asset: StaticAsset, path: string): Uint8Array<ArrayBuffer> | undefined {
-  if (asset.size < 1024 || !COMPRESSIBLE_ASSET.test(path)) return undefined;
+  if (!asset.compressible) return undefined;
   if (!asset.gzip) asset.gzip = Bun.gzipSync(readFileSync(join(PUBLIC, path)));
   return asset.gzip;
 }
@@ -187,6 +191,7 @@ function staticAsset(path: string): StaticAsset | null {
     size: stat.size,
     mtimeMs: stat.mtimeMs,
     statAt: Date.now(),
+    compressible: stat.size >= 1024 && COMPRESSIBLE_ASSET.test(path),
     // Reuse immutable header records across requests. Response constructors
     // copy them, so callers never mutate the cached representation.
     headers: {
