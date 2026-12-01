@@ -6,6 +6,7 @@ import { renderHome } from "./home.js";
 import { renderCharacter, renderPlace, renderArticle } from "./pages.js";
 import { renderGlossary } from "./glossary.js";
 import { renderVerse } from "./verse.js";
+import { renderReading, renderReadingBook } from "./reading.js";
 import { renderDictionary } from "./dictionary.js";
 import { renderRequest } from "./request.js";
 
@@ -75,6 +76,9 @@ function route() {
   if (p === "/guide" || p === "/guide/") return renderHome(navigate);
   if (p === "/guide/glossary" || p === "/guide/glossary/")
     return renderGlossary(new URLSearchParams(location.search).get("q") || "");
+  if (p === "/guide/reading" || p === "/guide/reading/") return renderReading();
+  const rb = p.match(/^\/guide\/reading\/([a-z0-9-]+)\/?$/);
+  if (rb) return renderReadingBook(rb[1]);
   if (p === "/guide/verse" || p === "/guide/verse/") return renderVerse();
   if (p === "/guide/dictionary" || p === "/guide/dictionary/")
     return renderDictionary(new URLSearchParams(location.search).get("q") || "");

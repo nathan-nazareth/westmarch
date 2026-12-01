@@ -970,3 +970,58 @@ body {
   /* 16px text stops iOS Safari zooming the viewport when a field gains focus */
   .guide-search input { font-size: 1rem; }
 }
+
+/* ── Reading guides (/guide/reading) ─────────────────────────────
+   Three books on a shelf; a book page folds each chapter open to a
+   short summary. Hard chapters carry a "reads hard" hand-box. */
+.reading-shelf { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+.reading-book {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 18px 20px; border: 1px solid var(--paper-edge);
+  border-radius: var(--radius-hair); background: var(--paper, #fff);
+  text-decoration: none; color: var(--ink);
+  transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+.reading-book:hover, .reading-book:focus-visible {
+  border-color: var(--rubric); transform: translateY(-2px);
+}
+.reading-book-title { font-size: 1.25rem; font-weight: 700; color: var(--rubric); }
+.reading-book-tag { color: var(--ink-soft); }
+.reading-book-state {
+  align-self: flex-start; margin-top: 4px; padding: 2px 10px;
+  border-radius: var(--radius-pill); font-size: 0.8rem;
+  border: 1px solid var(--paper-edge); color: var(--ink-faint);
+}
+.reading-book-soon .reading-book-title { color: var(--ink-soft); }
+.reading-part { margin-top: 26px; }
+.reading-part h2 { margin-bottom: 4px; }
+.reading-part-lede { color: var(--ink-soft); margin-top: 0; }
+.reading-chapter { border-bottom: 1px solid var(--paper-edge); }
+.reading-chapter summary {
+  display: flex; align-items: baseline; gap: 10px; cursor: pointer;
+  padding: 10px 2px; list-style: none; min-height: 44px;
+}
+.reading-chapter summary::-webkit-details-marker { display: none; }
+.reading-chapter summary:hover .reading-ch-title { color: var(--rubric); }
+.reading-ch-num {
+  flex: none; min-width: 1.8em; text-align: right;
+  font-size: 0.85rem; color: var(--ink-faint); font-variant-numeric: tabular-nums;
+}
+.reading-ch-title { font-weight: 600; }
+.reading-ch-body { padding: 2px 2px 16px calc(1.8em + 12px); }
+.reading-help {
+  margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--rubric);
+  background: var(--rubric-soft); border-radius: var(--radius-hair);
+}
+.reading-help p { margin: 6px 0 0; }
+.reading-help-tag {
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--rubric); font-weight: 700;
+}
+.reading-soon {
+  padding: 12px 16px; border: 1px dashed var(--paper-edge);
+  border-radius: var(--radius-hair); color: var(--ink-soft);
+}
+@media (max-width: 600px) {
+  .reading-ch-body { padding-left: 2px; }
+}

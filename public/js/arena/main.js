@@ -372,6 +372,13 @@ document.addEventListener("click", (e) => {
   // warrior instead of being stranded on a Resolve button that won't open;
   // only when both slots stand does the caret go to the resolve button.
   const side = !state.a ? "a" : !state.b ? "b" : null;
-  if (side) $(`input-${side}`).focus();
-  else $("fight-btn").focus();
+  if (side) {
+    const input = $(`input-${side}`);
+    // Land the caret where the next name goes: select any stale text and
+    // bring the box into view — the same handoff advanceFocus uses after a
+    // mouse pick — so the user sees exactly where to pick a replacement.
+    input.focus();
+    input.select();
+    input.scrollIntoView({ block: "nearest" });
+  } else $("fight-btn").focus();
 });

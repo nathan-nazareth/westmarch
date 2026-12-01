@@ -87,6 +87,19 @@ export async function renderHome(navigate) {
       </a>
     </div>`;
 
+const readingBanner = `
+    <div class="living-banner">
+      <a class="living-card" href="/guide/reading">
+        <div class="living-icon">📖</div>
+        <div class="living-body">
+          <span class="living-tag">📖 Reading guides</span>
+          <span class="living-title">The books, a chapter at a time</span>
+          <p class="living-desc">Short summaries of every chapter of The Hobbit, The Lord of the Rings and The Silmarillion — and a hand for the chapters that read hardest.</p>
+        </div>
+        <span class="living-arrow">→</span>
+      </a>
+    </div>`;
+
   const featured = [
     tocRow("/guide/article/start-here", "Where to begin reading", "two minutes"),
     tocRow("/guide/article/the-three-ages", "The Three Ages of the world", "one page"),
@@ -117,6 +130,7 @@ export async function renderHome(navigate) {
       <p class="subtitle">Being a guide to the persons, peoples and places of Middle-earth — written plainly, and correct.</p>
       ${livingBanner}
       ${arenaBanner}
+      ${readingBanner}
       ${featured}
       <div class="home-try">
         <h2>…or search for anyone, from Gandalf to Golfimbul —</h2>

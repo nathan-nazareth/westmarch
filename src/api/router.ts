@@ -22,6 +22,7 @@ import { readVerseDoc, readVerseIndex } from "../domain/verse.js";
 import { shiftWindow, readNightShift } from "../domain/nightshift.js";
 import { deliverRequest, mailtoLink, type RequestPayload } from "../domain/request-mail.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
+import { readingIndex, readingBook } from "../content/reading/index.js";
 import { portraitKeys, matchPortraitFile, IMG_MIME } from "../portrait.js";
 import { portraitSVG } from "./portrait.js";
 import { createRateLimiter, clientAddress } from "./rate-limit.js";
@@ -1205,6 +1206,18 @@ ${placeholders}`,
         // The search haystack stays on the server — the client filters on
         // name, aliases and gloss alone, so shipping it would double the payload.
         return json(glossary().map(({ text, ...e }) => e), 200, cache);
+      }
+
+      if (rest === "reading") {
+        // Reading guides: the three book cards, without the chapter bodies.
+        return json(readingIndex(), 200, cache);
+      }
+
+      if (rest.startsWith("reading/")) {
+        const slug = decodeURIComponent(rest.slice("reading/".length));
+        const book = readingBook(slug);
+        if (!book) return { type: "body", status: 404, body: "Not found", mime: "text/plain" };
+        return json(book, 200, cache);
       }
 
       if (rest === "verse") {

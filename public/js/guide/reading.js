@@ -1,0 +1,83 @@
+// Reading guides: chapter-by-chapter companions to the three great books.
+// Index page lists the books; a book page lists its parts and chapters,
+// each chapter folded open into a short, spoiler-gentle summary.
+
+import { content, esc, setTitle, setDescription, getJson, errorPanel, saveHub } from "./core.js";
+
+function bookCard(b) {
+  const state = b.ready ? `${b.chapters} chapters` : `summaries on the way`;
+  return `
+    <a class="reading-book${b.ready ? "" : " reading-book-soon"}" href="/guide/reading/${b.slug}">
+      <span class="reading-book-title">${esc(b.title)}</span>
+      <span class="reading-book-tag">${esc(b.tagline)}</span>
+      <span class="reading-book-state">${esc(state)}</span>
+    </a>`;
+}
+
+export async function renderReading() {
+  setTitle("Reading guides");
+  setDescription("Chapter-by-chapter companions to The Hobbit, The Lord of the Rings and The Silmarillion — short, plain summaries for the reader.");
+  saveHub("/guide/reading", "Reading guides");
+  content().innerHTML = `
+    <a class="backlink" href="/guide">← contents</a>
+    <div class="article reading-page">
+      <p class="kicker">the books, taken a chapter at a time</p>
+      <h1>Reading guides</h1>
+      <p class="desc intro">Three great books, each opened chapter by chapter: what happens, who is who, and a hand for the chapters that read hardest. Nothing here spoils beyond the chapter it describes.</p>
+      <p class="center quiet">Opening the shelf…</p>
+    </div>`;
+  let books;
+  try {
+    books = await getJson("/api/guide/reading");
+  } catch {
+    return errorPanel("Could not open the reading guides.");
+  }
+  content().querySelector(".center.quiet")?.remove();
+  content().querySelector(".reading-page").insertAdjacentHTML("beforeend",
+    `<div class="reading-shelf">${books.map(bookCard).join("")}</div>`);
+}
+
+function chapterHtml(ch, n) {
+  const num = n != null ? `<span class="reading-ch-num">${n}</span>` : "";
+  const paras = ch.paras.map((p) => `<p>${esc(p)}</p>`).join("");
+  const help = ch.help ? `<div class="reading-help"><span class="reading-help-tag">if this chapter reads hard</span><p>${esc(ch.help)}</p></div>` : "";
+  return `
+    <details class="reading-chapter">
+      <summary>${num}<span class="reading-ch-title">${esc(ch.title)}</span></summary>
+      <div class="reading-ch-body">${paras}${help}</div>
+    </details>`;
+}
+
+function partHtml(part, numbered) {
+  const lede = part.lede ? `<p class="reading-part-lede">${esc(part.lede)}</p>` : "";
+  const chapters = part.chapters
+    .map((ch, i) => chapterHtml(ch, part.chapters.length > 1 && numbered ? i + 1 : null))
+    .join("");
+  return `<section class="reading-part"><h2>${esc(part.title)}</h2>${lede}${chapters}</section>`;
+}
+
+export async function renderReadingBook(slug) {
+  content().innerHTML = `<a class="backlink" href="/guide/reading">← reading guides</a>
+    <p class="center quiet">Opening the book…</p>`;
+  let book;
+  try {
+    book = await getJson(`/api/guide/reading/${slug}`);
+  } catch {
+    return errorPanel("Could not open that book.");
+  }
+  setTitle(`${book.title} — reading guide`);
+  setDescription(`${book.tagline} Chapter-by-chapter reading guide.`);
+  saveHub(`/guide/reading/${slug}`, book.title);
+  const soon = book.ready ? "" :
+    `<p class="reading-soon">The summaries for ${esc(book.title)} are still being written — the chapter list is here, the words are coming.</p>`;
+  const numbered = book.slug !== "the-silmarillion";
+  content().innerHTML = `
+    <a class="backlink" href="/guide/reading">← reading guides</a>
+    <div class="article reading-page">
+      <p class="kicker">reading guide</p>
+      <h1>${esc(book.title)}</h1>
+      <p class="desc intro">${esc(book.tagline)}</p>
+      ${soon}
+      ${book.parts.map((p) => partHtml(p, numbered)).join("")}
+    </div>`;
+}
