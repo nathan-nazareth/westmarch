@@ -69,7 +69,8 @@ export function createSchema() {
       blurb       TEXT NOT NULL DEFAULT '',
       guide_desc  TEXT NOT NULL DEFAULT '',
       guide_deep  TEXT NOT NULL DEFAULT '',
-      books       TEXT NOT NULL DEFAULT ''
+      books       TEXT NOT NULL DEFAULT '',
+      duellable   INTEGER NOT NULL DEFAULT 1
     );
     CREATE INDEX IF NOT EXISTS idx_characters_name ON characters(name_norm);
   `);
@@ -98,6 +99,8 @@ export function createSchema() {
   // Older databases may predate the region column (contents-page grouping).
   const placeCols = (db.query("PRAGMA table_info(places)").all() as { name: string }[]).map((c) => c.name);
   if (!placeCols.includes("region")) db.exec("ALTER TABLE places ADD COLUMN region TEXT NOT NULL DEFAULT ''");
+  const charCols = db.prepare("PRAGMA table_info(characters)").all().map((c: any) => c.name);
+  if (!charCols.includes("duellable")) db.exec("ALTER TABLE characters ADD COLUMN duellable INTEGER NOT NULL DEFAULT 1");
   db.exec(`
     CREATE TABLE IF NOT EXISTS relations (
       id          INTEGER PRIMARY KEY AUTOINCREMENT,

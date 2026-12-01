@@ -401,7 +401,7 @@ ${placeholders}`,
   const FIGHTER_NAME_MEMO_LIMIT = 256;
   const fighterNameMemo = new Map<string, any>();
   const loadFighters = () => {
-    const rows = q("SELECT id, slug, name, aliases, power, strength, mental, weapon, agility, experience, age, max_age AS maxAge, vigor FROM characters").all();
+    const rows = q("SELECT id, slug, name, aliases, power, strength, mental, weapon, agility, experience, age, max_age AS maxAge, vigor, duellable FROM characters").all();
     fighterBySlug.clear();
     for (const c of rows) fighterBySlug.set(c.slug, c);
     fighterByName.clear();
@@ -639,7 +639,7 @@ ${placeholders}`,
       return rosterCache;
     }
     const characters = q(`SELECT slug, name, aliases, species, faction, strength, mental, weapon, agility,
-                          experience, age, max_age, vigor, power, blurb FROM characters ORDER BY name_norm`)
+                          experience, age, max_age, vigor, power, blurb, duellable FROM characters ORDER BY name_norm`)
       .all()
       // Relics are heirlooms with a page in the Red Book, not duellable
       // fighters. They stay in the roster so their pages and links resolve,
@@ -651,6 +651,9 @@ ${placeholders}`,
         strength: c.strength, mental: c.mental, weapon: c.weapon, agility: c.agility,
         experience: c.experience, age: c.age, maxAge: c.max_age, vigor: c.vigor,
         power: c.power, blurb: c.blurb,
+        // Folk of the Red Book have a page and a search hit but no duel
+        // record: the books never showed how strong they are.
+        duellable: c.duellable !== 0,
       }));
     const payload = {
       v: rosterHash(`${characters.length}:${characters.map((c: any) => c.power).join(",")}`),
@@ -780,6 +783,11 @@ ${placeholders}`,
       if (body.a === body.b) return json({ error: "A warrior cannot duel himself." }, 400);
       const [a, b] = fightCharacters(body.a, body.b);
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
+      // Folk and relics have a page in the Red Book but no duel record: the
+      // books never pitted them against a warrior, so the arena refuses.
+      const noRecord = (x: any) => (x.duellable === 0 || x.species === "Relic" ? x.name : null);
+      const missing = noRecord(a) ?? noRecord(b);
+      if (missing) return json({ error: `There is not enough info about ${missing}'s strength to fight.` }, 400);
 
       const aFirst = a.slug < b.slug;
       // The arena re-POSTs the same fighter names, so the most recent pairs

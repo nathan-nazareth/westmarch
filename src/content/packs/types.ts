@@ -18,6 +18,9 @@ export type DictionaryRow = [string, string, string, string];
 /** A character's guide entry: [books, safe description, ending behind the lamp] */
 export type GuideRow = [string, string, string];
 
+/** A Red-Book character who never duels: [name, aliases, species, faction, books, blurb, guide desc, ending] */
+export type FolkRow = [string, string, string, string, string, string, string, string];
+
 /** A long-form article. */
 export interface ArticleRow { slug: string; title: string; kicker?: string; body: string }
 
@@ -49,6 +52,8 @@ export interface Pack {
   /** slug → guide entry. Merged OVER the base entries, so this is also how
    *  a session deepens an existing character's page. */
   characters?: Record<string, GuideRow>;
+  /** Red-Book characters with no duel record — searchable, never duellable. */
+  folk?: FolkRow[];
 
   dictionary?: DictionaryRow[];
   articles?: ArticleRow[];

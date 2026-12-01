@@ -2,6 +2,7 @@
 import { db, createSchema } from "./index.js";
 import { ROSTER } from "../content/roster.js";
 import { EXTRA_ALIASES } from "../content/aliases.js";
+import { PACK_FOLK } from "../content/packs/index.js";
 import { GUIDE } from "../content/guide/characters.js";
 import { RELATIONS, GROUPS, PLACES, ARTICLES, PLACE_REGIONS, PLACE_LINK_ALIASES } from "../content/guide/world.js";
 import { DEEP_PLACES } from "../content/guide/places-deep.js";
@@ -90,6 +91,26 @@ export async function seedDatabase() {
   const unknown = Object.keys(EXTRA_ALIASES).filter((k) => !slugs.has(k));
   if (unknown.length) throw new Error(`EXTRA_ALIASES has unknown slugs: ${unknown.join(", ")}`);
 
+  // Folk rows: [name, slug, aliases, name_norm, aliases_norm, species, faction,
+  //   blurb, guide_desc, guide_deep, books] — stats stay at zero, duellable=0.
+  const folkInsert = db.prepare(
+    "INSERT INTO characters (name, slug, aliases, name_norm, aliases_norm, species, faction, strength, mental, weapon, agility, experience, age, max_age, vigor, power, blurb, guide_desc, guide_deep, books, duellable) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+  );
+  const folkUpdate = db.prepare(
+    "UPDATE characters SET name=?, aliases=?, name_norm=?, aliases_norm=?, species=?, faction=?, blurb=?, guide_desc=?, guide_deep=?, books=?, duellable=0 WHERE slug=?",
+  );
+  const folkRows = PACK_FOLK.map((f) => {
+    const [name, aliases, species, faction, books, blurb, desc, deep] = f;
+    const slug = slugify(name);
+    return [
+      name, slug, aliases, normalize(name), normalize(aliases), species, faction,
+      0, 0, 0, 0, 0, 0, 100, "M", 0, blurb, desc, deep, books, 0,
+    ];
+  });
+  const folkSlugs = new Set(folkRows.map((r) => r[1]));
+  const folkClash = [...folkSlugs].filter((s) => slugs.has(s));
+  if (folkClash.length) throw new Error(`folk slugs collide with roster: ${folkClash.join(", ")}`);
+
   // Fail fast if guide or place-deep text references an unknown slug —
   // otherwise a typo silently falls back to the blurb.
   const unknownGuide = Object.keys(GUIDE).filter((k) => !slugs.has(k));
@@ -112,7 +133,7 @@ export async function seedDatabase() {
     // Done FIRST, so a fighter that has taken over another's name does not
     // collide with the row it is replacing.
     for (const [slug, id] of existing) {
-      if (slugs.has(slug)) continue;
+      if (slugs.has(slug) || folkSlugs.has(slug)) continue;
       db.query("DELETE FROM fights WHERE winner_id = ? OR loser_id = ?").run(id, id);
       db.query("DELETE FROM characters WHERE id = ?").run(id);
     }
@@ -127,11 +148,17 @@ export async function seedDatabase() {
                    row[11], row[12], row[13], row[14], row[15], row[16], row[17], row[18], row[19], id);
       }
     }
+    // Folk of the Red Book: characters with no duel record. They share the
+    // characters table (search, pages, links) but are never duellable.
+    for (const row of folkRows) {
+      if (existing.has(row[1])) folkUpdate.run(row[0], row[2], row[3], row[4], row[5], row[6], row[16], row[17], row[18], row[19], row[1]);
+      else folkInsert.run(...row);
+    }
   });
   tx();
 
   const n = (db.query("SELECT COUNT(*) AS n FROM characters").get() as { n: number }).n;
-  if (n !== ROSTER.length) throw new Error(`Expected ${ROSTER.length} characters, got ${n}`);
+  if (n !== ROSTER.length + folkRows.length) throw new Error(`Expected ${ROSTER.length + folkRows.length} characters, got ${n}`);
   // Guide content: places, relations (+ group companions), articles
   // Every place must be filed under a contents-page region — fail fast if not.
   const regionOf: Record<string, string> = {};
