@@ -1,5 +1,5 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
-import { $, disp, esc, isEldest, normalize, opponentOf, state, store, UNKNOWN } from "./core.js";
+import { $, clean, disp, esc, isEldest, normalize, opponentOf, state, store, UNKNOWN } from "./core.js";
 import { searchRoster } from "./search.js";
 import { clearResult } from "./fight.js";
 import { updateCenter } from "./tape.js";
@@ -7,6 +7,16 @@ import { updateCenter } from "./tape.js";
 const opts = { a: [], b: [] };
 const activeIdx = { a: -1, b: -1 };
 let searchShortcutWired = false;
+
+/* When the closest match differs from the typed name only by alias, name the
+   alias the user actually typed — e.g. "Morgoth" → "Melkor — also known as
+   morgoth" — so a hit that reads as a miss is not one. */
+const aliasHint = (c, q) => {
+  const qc = clean(normalize(q));
+  if (!qc) return "";
+  const part = (c.aliases || "").split(",").map((t) => t.trim()).find((t) => disp(t) && clean(normalize(t)) === qc);
+  return part ? ` — also known as ${part}` : "";
+};
 
 export function pick(side, c, { setInput = false, quiet = false } = {}) {
   // Dropdown/Enter passes the lean search-index entry; always upgrade to the
@@ -563,7 +573,7 @@ export function wireSearchBoxes() {
             searchStatus.textContent = isOpponent
               ? `${opponent.name} already stands on the other side — pick a different warrior.`
               : q
-                ? `No warriors found${close ? ` — did you mean ${close.name}?` : ""} — try a shorter name or a different spelling.`
+                ? `No warriors found${close ? ` — did you mean ${close.name}${aliasHint(close, q)}?` : ""} — try a shorter name or a different spelling.`
                 : "Enter a warrior's name to search.";
           }
         }
@@ -608,7 +618,7 @@ export function wireSearchBoxes() {
             // A typed name that misses on exact match can still be salvaged:
             // name the closest fuzzy match so a typo is one keystroke away.
             const closest = searchRoster(input.value.trim(), opponent?.slug)[0];
-            const hint = closest ? `, closest match: ${closest.name}` : "";
+            const hint = closest ? `, closest match: ${closest.name}${aliasHint(closest, input.value.trim())}` : "";
             if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${typed}”${hint} — keeping ${keep}.`); }
             else if (input.value.trim()) setStatus(`No warrior exactly named “${input.value.trim()}”${hint} — try another name or clear this slot.`);
           }
