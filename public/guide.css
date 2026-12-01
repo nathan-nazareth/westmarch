@@ -25,7 +25,7 @@ body {
     linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
   color: var(--ink);
   font-variant-numeric: oldstyle-nums;
-  line-height: 1.65;
+  line-height: 1.72;
   min-height: 100vh;
   font-kerning: normal;
 }
