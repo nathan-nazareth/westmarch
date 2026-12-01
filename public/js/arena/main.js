@@ -379,9 +379,26 @@ document.addEventListener("keydown", (e) => {
 // A history row reloads its matchup onto the board. Wired here to keep the
 // module graph free of import cycles.
 hooks.loadMatchup = (wa, lb) => {
-  clearResult();
-  pick("a", store.bySlug.get(wa), { setInput: true, quiet: true });
-  pick("b", store.bySlug.get(lb), { setInput: true, quiet: true });
+  // A prior verdict sits between the search inputs and the rest of the page;
+  // remove it before staging the new lineup so the reader sees the empty slots
+  // and starts typing immediately instead of scrolling around the old result.
+  if (!$("verdict").hidden) clearResult();
+  const pa = store.bySlug.get(wa);
+  const pb = store.bySlug.get(lb);
+  if (!pa || !pb) return; // missing warrior: do not mutate a partial lineup
+  pick("a", pa, { setInput: true, quiet: true });
+  pick("b", pb, { setInput: true, quiet: true });
+  // Both warriors stand now — reset the board to a blank slate (search status,
+  // cards hidden) so the caret drops straight into the box the user can type
+  // at once, rather than landing on a Resolve button hidden below a stale hint.
+  for (const side of ["a", "b"]) {
+    const input = $(`input-${side}`);
+    if (input) { input.focus({ preventScroll: true }); input.select(); }
+    const searchStatus = document.getElementById(`search-status-${side}`);
+    if (searchStatus) searchStatus.textContent = `${state[side].name} selected. Choose the other warrior to continue.`;
+    $(`card-${side}`).hidden = true;
+    $(`hint-${side}`).hidden = false;
+  }
   // A replayed duel is re-staged in the arena section above the chronicle:
   // bring the fight button back into view before focusing it, so the eye
   // follows the pointer instead of staying on the history list.
