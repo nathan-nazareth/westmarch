@@ -49,6 +49,10 @@ export function showVerdict(result) {
   const winnerSide = state.a.slug === result.winner.slug ? "a" : "b";
   const loserSide = winnerSide === "a" ? "b" : "a";
 
+  // Focus the resolve button so a keyboard user's next Enter immediately
+  // triggers a rematch — no hunting for it needed.
+  $("fight-btn").focus({ preventScroll: true });
+
   const wCard = $(`card-${winnerSide}`), lCard = $(`card-${loserSide}`);
   wCard.classList.add("victorious");
   lCard.classList.add("defeated");
