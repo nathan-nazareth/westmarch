@@ -265,7 +265,7 @@ function renderOptions(side, list, opponent, query = "") {
       : opponent
         ? `${opponent.name} is already in this duel. Choose another warrior.`
         : closest
-          ? `No exact warrior for that name — did you mean ${closest.name}? Press Enter to pick ${closest.name}.`
+          ? `No exact warrior for that name — did you mean ${closest.name}? Press Enter or click to pick.`
           : "No warriors found — try a shorter name or a different spelling.";
   }
   if (!list.length) {
