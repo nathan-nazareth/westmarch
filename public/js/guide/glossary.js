@@ -91,7 +91,15 @@ export async function renderGlossary(presetQuery = "") {
   });
   filterInput.addEventListener("input", () => {
     clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => { paint(); syncClear(); }, 150);
+    debounceTimer = setTimeout(() => {
+      paint();
+      syncClear();
+      // Scrolling the list into view so filtered results are visible without
+      // the reader hunting for them — the filter bar itself stays where it is.
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) listEl.scrollIntoView({ block: "start" });
+      else listEl.scrollIntoView({ block: "start", behavior: "smooth" });
+    }, 150);
   });
 
   function current() {
