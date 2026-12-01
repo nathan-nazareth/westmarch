@@ -99,6 +99,7 @@ export function createRouter(platform: Platform) {
         `INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES
 ${placeholders}`,
       ),
+      rowParams: rows * 4,
     };
   });
   // Hoist the statement-table length to a construction-time constant so the
@@ -219,8 +220,7 @@ ${placeholders}`,
     // construction: the bound is a constant, so the hot chunk walk never
     // re-reads the table's length property on every iteration.
     for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
-      const { rows, statement } = fightInsertStatements[s];
-      const rowParams = rows * 4;
+      const { rowParams, statement } = fightInsertStatements[s];
       while (pLen - offset >= rowParams) {
         // Refill the shared buffer rather than slicing a fresh array, so a
         // batched chronicle write leaves no per-chunk allocations for the GC.
