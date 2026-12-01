@@ -29,10 +29,12 @@ function syncFloater() {
     btn.disabled = false;
     btn.title = "Press / to focus fighter search";
   } else if ($("fight-btn") && !$("fight-btn").disabled) {
-    // Two ready warriors make resolve the next natural step.
-    btn.textContent = "f Resolve";
+    // Two ready warriors make resolve the next natural step; also name swap so
+    // a reader who wants the order flipped knows how, without hunting for the
+    // small button below the Resolve control.
+    btn.textContent = "f Resolve · s Swap";
     btn.disabled = false;
-    btn.title = "Press F to resolve the duel";
+    btn.title = "Press F to resolve, S to swap sides";
   } else {
     // Verdict on the board: rematch keeps the same pair rolling.
     btn.textContent = "m Rematch";
@@ -46,6 +48,17 @@ export function toggleBoardVisibility(visible) {
   if (btn) btn.hidden = !visible;
   syncFloater();
 }
+
+/* "S" swaps the two warriors so a reader who picked them backwards gets them
+   right without tabbing all the way back to the Swap button. */
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (!state.a || !state.b || state.resolving) return;
+  e.preventDefault();
+  swapSides();
+});
 
 // The "/" shortcut belongs to picker.js, which sends the caret to the slot
 // that still needs a warrior instead of always back to the first one.

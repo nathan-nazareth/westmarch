@@ -1052,11 +1052,16 @@ body {
   border: 1px solid var(--paper-edge); background: transparent;
   color: var(--ink-soft); padding: 6px 14px; border-radius: var(--radius-hair);
 }
-.reading-help.screen {
+.guide-main .reading-help.screen {
   border-left-color: var(--ink-soft); background: transparent;
   border: 1px solid var(--paper-edge); border-left-width: 3px;
 }
-.reading-help.screen .reading-help-tag { color: var(--ink-soft); }
+.guide-main .reading-help.screen .reading-help-tag { color: var(--ink-soft); }
+
+/* Subtle typographic smoothing for long prose passages — improves legibility
+   without changing size or weight. */
+.book-page p, .book-page li, .article .body p,
+.reading-ch-body p, .desc p { text-wrap: pretty; hyphens: auto; }
 .details-toggle {
   border: 1px solid var(--paper-edge); background: transparent;
   color: var(--ink-soft); padding: 6px 14px; border-radius: var(--radius-hair);
