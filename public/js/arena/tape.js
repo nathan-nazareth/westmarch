@@ -15,6 +15,9 @@ const TAPE = [
   { key: "agility", label: "Agility", weight: "agility", get: (c) => c.agility },
   { key: "vigour", label: "Vigour", get: vigourOf, fmt: (v) => `${Math.round(v)}` },
 ];
+// Key the rows by key so markTapeLeads' per-iteration lookup is a map read
+// instead of a linear scan of the seven rows.
+const TAPE_BY_KEY = new Map(TAPE.map((r) => [r.key, r]));
 
 export function updateCenter() {
   const both = !!(state.a && state.b);
@@ -82,14 +85,18 @@ function renderTape() {
 }
 
 export function markTapeLeads() {
+  // The Eldest test is side-scoped, not row-scoped: pay it once per call
+  // instead of twice per row, and keep the row walk's per-iteration work to
+  // a map lookup and the two weight gets.
+  const aEldest = isEldest(state.a), bEldest = isEldest(state.b);
   for (const div of $("tape").querySelectorAll(".tape-row")) {
-    const row = TAPE.find((r) => r.key === div.dataset.key);
-    const va = row.get(state.a), vb = row.get(state.b);
     // Nothing leads when the Eldest is on the tape: "?" cannot be ahead.
-    if (isEldest(state.a) || isEldest(state.b)) {
+    if (aEldest || bEldest) {
       div.classList.remove("lead-a", "lead-b");
       continue;
     }
+    const row = TAPE_BY_KEY.get(div.dataset.key);
+    const va = row.get(state.a), vb = row.get(state.b);
     div.classList.toggle("lead-a", va > vb);
     div.classList.toggle("lead-b", vb > va);
   }
