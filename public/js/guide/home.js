@@ -98,6 +98,15 @@ const watchingBanner = `
       </div>
       <span class="living-arrow">→</span>
     </a>
+    <a class="living-card" href="/guide/watching-lotr">
+      <div class="living-icon">🎬</div>
+      <div class="living-body">
+        <span class="living-tag">🎬 Watching Guide</span>
+        <span class="living-title">The Lord of the Rings on screen</span>
+        <p class="living-desc">Film one of three, scene by scene against the book — what happens, and what the film changed.</p>
+      </div>
+      <span class="living-arrow">→</span>
+    </a>
   </div>`;
 
 const readingBanner = `

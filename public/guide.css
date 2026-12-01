@@ -658,6 +658,7 @@ body {
   transform: translateY(-1px); border-color: var(--rubric);
   box-shadow: 0 4px 12px rgba(138,47,31,.12);
 }
+.living-card + .living-card { margin-top: var(--space-2); }
 .living-icon { font-size: 2rem; line-height: 1; }
 .living-body { flex: 1; }
 .living-badge-row { display: flex; gap: var(--space-2); margin-bottom: 4px; }
