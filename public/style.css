@@ -256,7 +256,8 @@ h1 {
 .tape-row .tbar.left { justify-content: flex-end; }
 .tape-row .tfill { display: block; height: 100%; width: 0; border-radius: var(--radius-sm);
   background: linear-gradient(90deg, #8a6d1f, var(--gold-bright));
-  transition: width var(--duration-slow) var(--ease-emphasized), background var(--duration-slow) var(--ease);
+  box-shadow: inset 0 1px 4px rgba(230, 199, 90, .35);
+  transition: width var(--duration-slow) var(--ease-emphasized), background var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease);
 }
 .tape-row .tbar.left .tfill { background: linear-gradient(270deg, #8a6d1f, var(--gold-bright)); }
 .tape-row .tlabel { text-align: center; color: var(--quiet); font-size: .78rem; line-height: 1.25; }
