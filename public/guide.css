@@ -39,7 +39,10 @@ body {
   padding: clamp(24px, 5vw, 56px) clamp(20px, 6vw, 64px) 56px;
   background: transparent;
   border-radius: var(--radius-hair);
-  box-shadow: none;
+  /* Subtle spine shadow: the left edge of the leaf carries the faint weight
+     of the binding without competing with the parchment tone. */
+  box-shadow: inset 8px 0 18px -6px rgba(36, 29, 18, .12),
+              inset 2px 0 6px -2px rgba(36, 29, 18, .06);
   position: relative;
   min-height: 100vh;
 }
