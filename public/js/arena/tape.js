@@ -46,6 +46,7 @@ function renderTape() {
     const vaTxt = unknownA ? "cannot be measured" : fmt(va);
     const vbTxt = unknownB ? "cannot be measured" : fmt(vb);
     div.setAttribute("role", "group");
+    div.setAttribute("tabindex", "0");
     div.setAttribute("aria-label", `${row.label}: ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}`);
     // The bars and the two end labels print rounded values; a hover title keeps
     // the exact numbers to hand on — most useful on the power line, where the
