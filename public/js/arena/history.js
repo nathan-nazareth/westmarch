@@ -63,6 +63,14 @@ function wireHistoryList(ul) {
         forget();
         loadHistory();
         setFooter();
+        // The confirm emptied the chronicle, so loadHistory hid the Clear
+        // button: a keyboard user would be stranded on a removed control.
+        // Hand focus back to the section that owns the list instead.
+        const section = ul.closest("section");
+        if (section) {
+          section.setAttribute("tabindex", "-1");
+          section.focus({ preventScroll: true });
+        }
       } else {
         clearBtn.dataset.armed = "";
         clearBtn.textContent = "Clear all?";

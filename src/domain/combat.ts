@@ -387,7 +387,6 @@ export function resolveFight(a: Stats & { slug: string; name: string },
   // participant order finds it later.
   const first = a.slug < b.slug ? a : b;
   const second = first === a ? b : a;
-  let byOpponent = fightResultCache.get(first);
 
   const result = resolveFightUncached(a, b);
   // The flag is computed relative to argument order; re-express it relative
@@ -397,8 +396,12 @@ export function resolveFight(a: Stats & { slug: string; name: string },
   // Arena duels repeatedly hit the same pairs, so when the bound is
   // reached keep the warm entries instead of flushing the whole table:
   // discarding 512 hot entries to store one new pair only hurts the hit
-  // rate. New pairs simply stop caching once the limit holds.
+  // rate. New pairs simply stop caching once the limit holds. The
+  // per-opponent WeakMap read is only needed to store an entry, so it is
+  // paid inside this branch instead of on every bounded miss where storing
+  // is skipped — one fewer WeakMap lookup per such miss.
   if (fightResultCacheSize < FIGHT_RESULT_CACHE_LIMIT) {
+    let byOpponent = fightResultCache.get(first);
     if (!byOpponent) {
       byOpponent = new WeakMap<Stats, FightResult>();
       fightResultCache.set(first, byOpponent);
