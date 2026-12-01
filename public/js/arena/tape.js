@@ -55,6 +55,16 @@ function renderTape() {
     div.setAttribute("role", "group");
     div.setAttribute("tabindex", "0");
     div.setAttribute("aria-label", `${row.label}: ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}`);
+    // A tip panel appears on focus so keyboard users who tab through the
+    // tape see which side of the row leads — the same split the bars paint,
+    // but in text, not colour.
+    const tip = document.createElement("div");
+    tip.className = `tape-tip${(va > vb ? " lead-a" : va < vb ? " lead-b" : "")}`;
+    tip.hidden = true;
+    tip.innerHTML = `<span class="tw">${esc(state.a.name)} · <b>${vaTxt}</b></span><span class="tl">${esc(state.b.name)} · <b>${vbTxt}</b></span>`;
+    div.appendChild(tip);
+    div.addEventListener("focus", () => { tip.hidden = false; });
+    div.addEventListener("blur", () => { tip.hidden = true; });
     // The bars and the two end labels print rounded values; a hover title keeps
     // the exact numbers to hand on — most useful on the power line, where the
     // decimal is what actually decides a close duel.

@@ -268,6 +268,24 @@ h1 {
 .tape-row.lead-a .tbar.left .tfill, .tape-row.lead-b .tbar.right .tfill { background: linear-gradient(270deg, #a5811a, var(--gold-bright)); }
 .tape-row.is-power .tlabel { color: var(--gold); font-style: italic; }
 .tape-row.is-power .tv { font-size: .95rem; }
+/* A tip that appears when a tape row is focused, so keyboard users can read
+   which side of the row leads — complementing the colour-only visual cue. */
+.tape-tip {
+  display: none;
+  grid-column: 1 / -1;
+  padding: 6px 8px;
+  margin-top: 2px;
+  border-radius: var(--radius-md);
+  background: var(--panel-soft);
+  font-size: .78rem;
+  color: var(--quiet);
+}
+.tape-tip.lead-a { border-left: 3px solid var(--gold-bright); color: var(--parchment); }
+.tape-tip.lead-b { border-right: 3px solid var(--gold-bright); color: var(--parchment); }
+.tape-tip .tw, .tape-tip .tl { display: inline-block; width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tape-tip .tw { text-align: left; }
+.tape-tip .tl { text-align: right; }
+.tape-row:focus-within > .tape-tip, .tape-row:focus > .tape-tip { display: block; }
 
 /* ── Resolve button & tools ── */
 .fight-btn {
