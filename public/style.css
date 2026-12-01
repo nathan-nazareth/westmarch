@@ -260,7 +260,7 @@ h1 {
   transition: width var(--duration-slow) var(--ease-emphasized), background var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease);
 }
 .tape-row .tbar.left .tfill { background: linear-gradient(270deg, #8a6d1f, var(--gold-bright)); }
-.tape-row .tlabel { text-align: center; color: var(--quiet); font-size: .78rem; line-height: 1.25; }
+.tape-row .tlabel { text-align: center; color: var(--quiet); font-size: .78rem; line-height: 1.25; text-wrap: pretty; }
 .tape-row .tlabel .wt { display: block; color: #5d5344; font-size: .7rem; }
 .tape-row.lead-a .tv.left, .tape-row.lead-b .tv.right { color: var(--gold-bright); }
 .tape-row.lead-a .tfill, .tape-row.lead-b .tfill { background: linear-gradient(90deg, #a5811a, var(--gold-bright)); }
