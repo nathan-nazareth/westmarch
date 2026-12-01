@@ -49,9 +49,20 @@ export function showVerdict(result) {
   const winnerSide = state.a.slug === result.winner.slug ? "a" : "b";
   const loserSide = winnerSide === "a" ? "b" : "a";
 
-  // Focus the resolve button so a keyboard user's next Enter immediately
-  // triggers a rematch — no hunting for it needed.
-  $("fight-btn").focus({ preventScroll: true });
+  // Keep keyboard and screen-reader users oriented after the duel resolves.
+  // Focus the rematch button, not the resolve button far above or the static
+  // title — the rematch button sits inside the verdict panel that just scrolled
+  // into view, so focus and viewport stay together and the most likely next
+  // action (fight again) is one Enter key away.
+  const rematchBtn = $("rematch-btn");
+  if (rematchBtn) {
+    rematchBtn.setAttribute("tabindex", "-1");
+    rematchBtn.focus({ preventScroll: true });
+  } else {
+    const verdictTitle = $("verdict-title");
+    verdictTitle.setAttribute("tabindex", "-1");
+    verdictTitle.focus({ preventScroll: true });
+  }
 
   const wCard = $(`card-${winnerSide}`), lCard = $(`card-${loserSide}`);
   wCard.classList.add("victorious");
@@ -96,11 +107,6 @@ export function showVerdict(result) {
   }
   $("verdict").hidden = false;
   $("again-buttons").hidden = false;
-
-  // Keep keyboard and screen-reader users oriented after the duel resolves.
-  const verdictTitle = $("verdict-title");
-  verdictTitle.setAttribute("tabindex", "-1");
-  verdictTitle.focus({ preventScroll: true });
 
   // The power bar settles to the winner's share of total strength.
   const wFill = $("vfill-w"), lFill = $("vfill-l");
