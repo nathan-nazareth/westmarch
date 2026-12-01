@@ -216,6 +216,17 @@ document.addEventListener("keydown", (e) => {
   newBtn.click();
 });
 
+// "r" clears the verdict and returns to the ready board — same as clicking New
+// Duel but one keystroke away from anywhere on the page.
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "r" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if ($("verdict").hidden) return;
+  e.preventDefault();
+  clearResult();
+});
+
 // "m" refights the last verdict: the same two warriors, a fresh resolve.
 // It only makes sense once the verdict is on the board, so the guard mirrors
 // the "n" shortcut and the resolve button's own in-flight protection.
