@@ -218,6 +218,15 @@ function randomMatchup() {
 const randomBtn = $("random-btn");
 randomBtn.setAttribute("aria-keyshortcuts", "r");
 randomBtn.title = "Press R to roll a random matchup";
+// "R" rolls a fresh matchup from anywhere on the page — mirrors the guide's
+// / shortcut and keeps the keyboard path aligned with what the button declares.
+document.addEventListener("keydown", (e) => {
+  if ((e.key !== "r" && e.key !== "R") || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  e.preventDefault();
+  randomMatchup();
+});
 
 
 // The swap button turns the duel around: the same two warriors, read the
