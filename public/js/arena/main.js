@@ -358,6 +358,23 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// "Esc" dismisses the verdict and resets the board — consistent with the
+// keyboard hint that already advertises it, and mirroring the guide search.
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!$("verdict").hidden) {
+    e.preventDefault();
+    reset();
+    return;
+  }
+  // If a dropdown is open, close it instead.
+  for (const side of ["a", "b"]) {
+    const drop = $(`drop-${side}`);
+    if (drop && !drop.hidden) { closeDrop(side); return; }
+  }
+});
+
 /* ── Start ── */
 // A history row reloads its matchup onto the board. Wired here to keep the
 // module graph free of import cycles.
