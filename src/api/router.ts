@@ -118,7 +118,14 @@ ${placeholders}`,
   // replaces the heap-grown number[]: every append and chunk copy is a
   // store into one pre-sized 32-bit array with no object slots, no growth
   // reallocations and no per-flush allocation on the duel hot path.
-  let fightQueue: number[] = [];
+  // Pre-size the queue to FIGHT_QUEUE_MAX so the hot duel-path appends only
+  // extend a retained backing store instead of reallocating the array as it
+  // regrows between flushes: the buffer keeps its warm capacity from
+  // construction, and flushFightsInTx reads only slots within the logical
+  // length (which starts at 0), so the zero fill never leaks into a flush
+  // and no per-batch reallocation remains on the hot write path.
+  let fightQueue: number[] = new Array(FIGHT_QUEUE_MAX).fill(0);
+  fightQueue.length = 0;
   // One reusable args buffer for the chunked INSERTs. The flush copies each
   // chunk into it instead of slicing a fresh array, so a batched chronicle
   // write keeps its heap steady and leaves per-chunk allocation off the GC.
