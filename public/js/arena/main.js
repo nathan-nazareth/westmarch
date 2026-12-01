@@ -99,26 +99,6 @@ copyBtn.setAttribute("aria-keyshortcuts", "c");
 copyBtn.title = "Press C to copy the duel link";
 
 
-// "/" is the quick route back into fighter search. It focuses the next empty
-// slot, so keyboard users do not have to tab through the board between rounds.
-for (const side of ["a", "b"]) {
-  const input = $(`input-${side}`);
-  if (input) {
-    input.setAttribute("aria-keyshortcuts", "/");
-    input.title = "Press / to focus fighter search";
-  }
-}
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  e.preventDefault();
-  const side = !state.a ? "a" : !state.b ? "b" : "a";
-  const input = $(`input-${side}`);
-  if (!input) return;
-  input.focus();
-  input.select();
-});
 // "f" puts keyboard users one keystroke away from resolving a ready duel.
 const fightBtn = $("fight-btn");
 fightBtn.setAttribute("aria-keyshortcuts", "f");
