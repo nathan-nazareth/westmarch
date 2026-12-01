@@ -757,7 +757,7 @@ body {
   }
   .guide-search input { 
     font-size: 16px; /* prevents iOS zoom on focus */ 
-    padding: var(--space-3) 14px; 
+    padding: var(--space-3) var(--space-2); 
   }
   #search-drop { 
     left: 0; right: 0; 
