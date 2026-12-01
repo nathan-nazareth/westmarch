@@ -357,7 +357,7 @@ h1 {
 .verdict-scores .sw { color: var(--gold-bright); }
 .verdict-scores .sl { color: #b06a5a; }
 
-.verdict-margin { margin: 10px 0 0; font-size: .82rem; font-style: italic; color: var(--quiet); }
+.verdict-margin { margin: var(--space-3) 0 0; font-size: .82rem; font-style: italic; color: var(--quiet); }
 .verdict-why { margin: var(--space-2) 0 0; font-size: .92rem; color: #e0d5bd; font-style: italic; line-height: 1.5; }
 
 .buttons { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
