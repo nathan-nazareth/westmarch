@@ -20,23 +20,7 @@ const TAPE = [
 const TAPE_BY_KEY = new Map(TAPE.map((r) => [r.key, r]));
 
 let enterWired = false;
-function wireEnterResolve() {
-  if (enterWired) return;
-  enterWired = true;
-  // A keyboard user mid-duel expects Enter to resolve. Arm it on the whole
-  // page but stand down inside the search boxes and the picker, where Enter is
-  // the input's own affordance — not the duel's.
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" || e.isComposing) return;
-    const t = e.target;
-    if (t instanceof Element && (t.closest("input, textarea, [contenteditable]") || t.closest("[role='listbox'], [role='combobox']"))) return;
-    const btn = $("fight-btn");
-    if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
-  });
-}
-
 export function updateCenter() {
-  wireEnterResolve();
   const both = !!(state.a && state.b);
   const tape = $("tape");
   const tapeLabel = $("tape-label");

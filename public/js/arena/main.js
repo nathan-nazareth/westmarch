@@ -49,7 +49,17 @@ export function toggleBoardVisibility(visible) {
 
 // The "/" shortcut belongs to picker.js, which sends the caret to the slot
 // that still needs a warrior instead of always back to the first one.
-
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  const target = e.target;
+  if (target instanceof HTMLElement && (target.matches("input, textarea, select") || target.isContentEditable)) return;
+  e.preventDefault();
+  // Continue the matchup where the user left off: once one fighter is chosen,
+  // the slash shortcut takes them straight to the other slot.
+  const targetInput = state.a && !state.b ? $("input-b") : $("input-a");
+  targetInput.focus();
+  targetInput.select();
+});
 
 /* ── Tools ── */
 
