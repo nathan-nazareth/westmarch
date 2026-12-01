@@ -7,11 +7,12 @@ import { renderCharacter, renderPlace, renderArticle } from "./pages.js";
 import { renderGlossary } from "./glossary.js";
 import { renderVerse } from "./verse.js";
 import { renderReading, renderReadingBook } from "./reading.js";
-import { renderWatching } from "./watching.js";
-import { renderWatching2 } from "./watching-2.js";
-import { renderWatching3 } from "./watching-3.js";
-import { renderWatchingLotr } from "./watching-lotr.js";
-import { renderWatchingLotr2 } from "./watching-lotr-2.js";
+// The five scene-by-scene watching pages run to ~145 KB of module source
+// and only five routes in the whole book open them, so they load lazily
+// instead of shipping on every guide page load: a static import would force
+// every reader — even one opening a character page — to download and parse
+// all of it. A dynamic import fetches the one page actually being shown,
+// and nothing else pays for the rest.
 import { renderDictionary } from "./dictionary.js";
 import { renderRequest } from "./request.js";
 
@@ -84,11 +85,16 @@ function route() {
   if (p === "/guide/reading" || p === "/guide/reading/") return renderReading();
   const rb = p.match(/^\/guide\/reading\/([a-z0-9-]+)\/?$/);
   if (rb) return renderReadingBook(rb[1]);
-  if (p === "/guide/watching" || p === "/guide/watching/") return renderWatching();
-  if (p === "/guide/watching-2" || p === "/guide/watching-2/") return renderWatching2();
-  if (p === "/guide/watching-3" || p === "/guide/watching-3/") return renderWatching3();
-  if (p === "/guide/watching-lotr" || p === "/guide/watching-lotr/") return renderWatchingLotr();
-  if (p === "/guide/watching-lotr-2" || p === "/guide/watching-lotr-2/") return renderWatchingLotr2();
+  if (p === "/guide/watching" || p === "/guide/watching/")
+    return import("./watching.js").then((m) => m.renderWatching());
+  if (p === "/guide/watching-2" || p === "/guide/watching-2/")
+    return import("./watching-2.js").then((m) => m.renderWatching2());
+  if (p === "/guide/watching-3" || p === "/guide/watching-3/")
+    return import("./watching-3.js").then((m) => m.renderWatching3());
+  if (p === "/guide/watching-lotr" || p === "/guide/watching-lotr/")
+    return import("./watching-lotr.js").then((m) => m.renderWatchingLotr());
+  if (p === "/guide/watching-lotr-2" || p === "/guide/watching-lotr-2/")
+    return import("./watching-lotr-2.js").then((m) => m.renderWatchingLotr2());
   if (p === "/guide/verse" || p === "/guide/verse/") return renderVerse();
   if (p === "/guide/dictionary" || p === "/guide/dictionary/")
     return renderDictionary(new URLSearchParams(location.search).get("q") || "");
