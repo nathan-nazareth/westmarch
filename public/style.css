@@ -252,9 +252,9 @@ h1 {
 .tape-row .tv { color: var(--parchment); font-variant-numeric: tabular-nums; transition: color var(--duration-slow) var(--ease); }
 .tape-row .tv.left { text-align: left; }
 .tape-row .tv.right { text-align: right; }
-.tape-row .tbar { height: 6px; background: var(--bar-track); border-radius: var(--radius-sm); overflow: hidden; display: flex; }
+.tape-row .tbar { height: 6px; background: var(--bar-track); border-radius: var(--radius-md); overflow: hidden; display: flex; }
 .tape-row .tbar.left { justify-content: flex-end; }
-.tape-row .tfill { display: block; height: 100%; width: 0; border-radius: var(--radius-sm);
+.tape-row .tfill { display: block; height: 100%; width: 0; border-radius: var(--radius-md);
   background: linear-gradient(90deg, #8a6d1f, var(--gold-bright));
   box-shadow: inset 0 1px 4px rgba(230, 199, 90, .35);
   transition: width var(--duration-slow) var(--ease-emphasized), background var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease);
