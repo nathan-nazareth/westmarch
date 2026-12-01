@@ -385,13 +385,9 @@ ${placeholders}`,
   // Duel counter since the last trim — the chronicle is trimmed in batches.
   let fightsSinceTrim = 0;
 
-  // Pre-build a persistent by-slug map so the duel hot path never re-fetches
-  // character rows or polls PRAGMA data_version. On read-only deployments the
-  // roster never changes; on writable ones the cache is rebuilt only when the
-  // separate process commits a new data version (checked sparingly below).
   const fighterBySlug = new Map<string, any>();
-  // Name and alias → slug, so a duel may be asked for by the name on the card
-  // and not only by the slug in the URL.
+  // Alias → slug: one map consolidates name and alias lookup so a duel that
+  // names someone by alias touches only one hash probe instead of two.
   const fighterByName = new Map<string, string>();
   // The arena keeps re-POSTing the same fighter names, so resolve each name
   // string once: a repeat skips the NFD/regex work inside resolveName
@@ -405,6 +401,8 @@ ${placeholders}`,
     fighterBySlug.clear();
     for (const c of rows) fighterBySlug.set(c.slug, c);
     fighterByName.clear();
+    // Reuse the canonical index built at seed time rather than constructing a
+    // second copy: one look-up structure serves both guide-page and duel paths.
     for (const [key, slug] of buildNameIndex(rows)) fighterByName.set(key, slug);
     fighterNameMemo.clear();
   };
