@@ -86,9 +86,9 @@ export function searchRoster(q, excludeSlug) {
   const near = candidates
     .filter((x) => x.d <= cap)
     .sort((a, b) => a.d - b.d || b.c.power - a.c.power)
-    .slice(0, 8);
+    .slice(0, 10);
   const picked = near.length
     ? near
-    : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power).slice(0, 8);
+    : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power).slice(0, 10);
   return picked.map((x) => x.c);
 }
