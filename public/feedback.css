@@ -101,6 +101,9 @@ body { padding-bottom: calc(var(--space-6) + 44px); }
   border-radius: var(--radius-hair);
   resize: vertical;
 }
+/* The native dropdown popup paints its own background, so its options
+   need explicit ink or they inherit this parchment-on-dark and vanish. */
+.fb-select option { color: #171310; background: #f0e6d2; }
 .fb-input:focus, .fb-text:focus, .fb-select:focus {
   border-color: color-mix(in srgb, currentColor 70%, transparent);
   outline: var(--focus-width) solid currentColor;
