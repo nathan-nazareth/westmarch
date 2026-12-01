@@ -586,6 +586,21 @@ export function wireSearchBoxes() {
           $("fight-btn").click();
         }
       }
+      else if (e.key === " " && state.a && state.b && !list.length) {
+        // The status line promises "press Space or Enter to start the duel":
+        // when both slots are filled and no dropdown is open, Space is a safe
+        // alias for Enter — the box still holds the chosen name, not a new
+        // search being typed — so let it resolve the duel instead of typing a
+        // stray space into the field.
+        e.preventDefault();
+        clearTimeout(searchTimer);
+        if (state.a.slug === state.b.slug) {
+          const status = document.getElementById(`search-status-${side}`);
+          if (status) status.textContent = `${state.a.name} stands on both sides — no warrior duels himself. Clear one side to choose a new opponent.`;
+        } else {
+          $("fight-btn").click();
+        }
+      }
       else if (e.key === "Enter") {
         e.preventDefault();
         // Cancel any pending debounced search so choosing a quick matchup does not reopen the results.
