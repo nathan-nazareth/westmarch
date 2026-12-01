@@ -728,7 +728,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   z-index: 100;
   padding: 0.75rem 1.25rem;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  transition: opacity 0.2s, transform 0.2s;
+  transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
 }
 @media (max-width: 768px) {
   .floater { bottom: 1rem; right: 1rem; padding: 0.6rem 1rem; }
