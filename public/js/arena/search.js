@@ -28,7 +28,11 @@ function scoreTokens(tokens, ctokens, qn, query = qn) {
     if (tc === qc) s = 100;
     else if (tc.startsWith(qc)) s = 85;
     else if (t.split(/[^a-z0-9]+/).includes(qn)) s = 80;
-    else if (tc.includes(qc)) s = 70;
+    else if (qc.length >= 2 && tc.includes(qc)) s = 70;
+    // A lone letter is too loose for substring tier: "g" would otherwise
+    // match half the roster at 70 and drown out the exact/prefix hits.
+    // Single-letter queries still rank by exact/prefix/whole-word, and the
+    // near-miss fallback below keeps the box from ever reading blank.
     else if (qc.length >= 3) {
       const sim = 1 - lev(qc, tc) / Math.max(qc.length, tc.length);
       if (sim >= 0.55) s = Math.round(sim * 60);
