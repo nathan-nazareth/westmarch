@@ -148,6 +148,24 @@ interface CombatProfile {
 
 const COMBAT_PROFILE_CACHE = new WeakMap<Stats, CombatProfile>();
 
+// A fighter's slug and name are immutable roster data, but the old duel
+// path allocated two fresh side objects (each copying both strings) on
+// every result-cache miss. Derive the stable base once, per fighter, on
+// first use: a miss then copies no strings at all.
+interface FightSideBase {
+  slug: string;
+  name: string;
+}
+const SIDE_BASE_CACHE = new WeakMap<Stats, FightSideBase>();
+function sideBase(s: Stats & { slug: string; name: string }): FightSideBase {
+  let base = SIDE_BASE_CACHE.get(s);
+  if (!base) {
+    base = { slug: s.slug, name: s.name };
+    SIDE_BASE_CACHE.set(s, base);
+  }
+  return base;
+}
+
 function combatProfile(s: Stats): CombatProfile {
   let profile = COMBAT_PROFILE_CACHE.get(s);
   if (!profile) {
@@ -328,8 +346,12 @@ function resolveFightUncached(a: Stats & { slug: string; name: string },
   const tb = bProfile.effective;
   const pa = aProfile.power;
   const pb = bProfile.power;
-  const sideA: FightSide = { slug: a.slug, name: a.name, power: pa, effect: aProfile.effectDisplay };
-  const sideB: FightSide = { slug: b.slug, name: b.name, power: pb, effect: bProfile.effectDisplay };
+  // Copy no strings on the miss path: the side objects spread a fighter's
+  // immutable base, allocated once and shared across every duel it fights.
+  const baseA = sideBase(a);
+  const baseB = sideBase(b);
+  const sideA: FightSide = { ...baseA, power: pa, effect: aProfile.effectDisplay };
+  const sideB: FightSide = { ...baseB, power: pb, effect: bProfile.effectDisplay };
 
   // Higher effective power wins. The displayed power is rounded to a tenth,
   // so two fighters can show the same ⚡ and still differ: the model's own
