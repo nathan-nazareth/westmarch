@@ -54,7 +54,13 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     // The status line promises the Resolve button "is in focus": make it so.
     // Landing the user on the next action — the same philosophy as the
     // history-replay flow — instead of a silent focus stranded in the box.
-    if (bothReady) $("fight-btn").focus({ preventScroll: true });
+    if (bothReady) {
+      $("fight-btn").focus({ preventScroll: true });
+      // A pick made deep in the page (history, chronicle) can leave the
+      // Resolve button off-screen; bring it into view gently, the same
+      // handoff advanceFocus gives after a mouse pick.
+      $("fight-btn").scrollIntoView({ block: "nearest" });
+    }
   }
   renderCard(side, c);
   updateCenter();
