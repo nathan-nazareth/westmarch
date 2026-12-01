@@ -33,9 +33,12 @@ export function prefill() {
       if (cand) pick("a", cand, { setInput: true, quiet: true });
     }
     // A shared link can carry the same slug on both sides — quietly swap
-    // side B for a featured warrior so no one ends up in a mirror duel.
-    if (state.b?.slug && state.b.slug === state.a?.slug && featB && featB.slug !== state.a?.slug) {
-      pick("b", featB, { setInput: true, quiet: true });
+    // side B for a featured warrior (or, when the featured one is missing or
+    // mirrors side A, the first roster entry that isn't) so no one ends up
+    // in a mirror duel.
+    if (state.b?.slug && state.b.slug === state.a?.slug) {
+      const cand = (featB && featB.slug !== state.a.slug) ? featB : store.roster.characters?.find((c) => c.slug !== state.a.slug);
+      if (cand) pick("b", cand, { setInput: true, quiet: true });
     }
   } else {
     // A bare arrival never leaves side A empty: use the featured warrior, or
