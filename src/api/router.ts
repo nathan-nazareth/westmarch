@@ -112,16 +112,20 @@ ${placeholders}`,
   // chunk-walk bound is a plain number, not a per-iteration property read
   // on the hottest DB-write path. The table is fixed for the router's life.
   const INSERT_STMT_COUNT = fightInsertStatements.length;
-  // Keep bind parameters flat so a flush can spread them directly into the
-  // prepared INSERT without allocating a second flattened array.
-  let fightQueue: number[] = [];
+  // Keep bind parameters flat so a flush can copy them directly into the
+  // prepared INSERT without allocating a second array. The queue holds only
+  // integer values (ids and integer powers), so a flat int32 backing buffer
+  // replaces the heap-grown number[]: every append and chunk copy is a
+  // store into one pre-sized 32-bit array with no object slots, no growth
+  // reallocations and no per-flush allocation on the duel hot path.
+  let fightQueue: Int32Array = new Int32Array(0);
   // One reusable args buffer for the chunked INSERTs. The flush copies each
   // chunk into it instead of slicing a fresh array, so a batched chronicle
   // write keeps its heap steady and leaves per-chunk allocation off the GC.
   // Pre-size the backing to the largest chunk, so every per-flush
   // `length = rowParams` reset only shrinks a stable buffer: the flush
   // path then pays no reallocation as chunk sizes vary between flushes.
-  const flushArgs: number[] = new Array(FIGHT_CHUNK_ROWS * 4);
+  const flushArgs = new Int32Array(FIGHT_CHUNK_ROWS * 4);
   // Serve pending bouts from memory so history reads do not force a tiny
   // SQLite transaction; the database flush can wait for a full batch.
   // Only the eight newest pending bouts can appear in the history response,
@@ -180,7 +184,7 @@ ${placeholders}`,
   const flushFightsInTx = () => {
     if (!fightQueue.length) return;
     const params = fightQueue;
-    // Reset the queue in place instead of reassigning a fresh array: a flush
+    // Reset the queue in place (the buffer keeps its pre-sized capacity): a flush
     // keeps the same buffer alive, so the bounded chronicle write path leaves
     // no per-flush array allocation for the GC. The queue holds complete
     // 4-value rows, so a single shift yields the duel count both as the
@@ -233,9 +237,8 @@ ${placeholders}`,
         flushArgs.length = rowParams;
         for (let i = 0; i < rowParams; i++) flushArgs[i] = params[offset + i];
         // bun:sqlite accepts the bind array as a single argument: passing
-        // flushArgs directly (its length was just set to rowParams) avoids
-        // the spread's per-chunk arguments-array allocation on the hot
-        // chronicle write path.
+        // flushArgs directly (its length was just set to rowParams) keeps the
+        // hot chronicle write path free of any per-chunk allocation.
         statement.run(flushArgs);
         offset += rowParams;
       }
@@ -837,9 +840,9 @@ ${placeholders}`,
         // reuses the order test already computed for the cache key.
         const winnerIsA = result.winnerIsFirst === aFirst;
         // Write the row into the pre-sized queue instead of push(): push
-        // spreads four values into a temporary array argument on every duel
-        // - one allocation the bounded flush path already pays for nothing,
-        // since flushFightsInTx only reads the queue by index and length.
+        // writes four values into the pre-sized int32 queue on every duel
+        // - no allocation, since flushFightsInTx only reads the queue by
+        // index and length.
         const qLen = fightQueue.length;
         fightQueue[qLen]     = winnerIsA ? a.id : b.id;
         fightQueue[qLen + 1] = winnerIsA ? b.id : a.id;
