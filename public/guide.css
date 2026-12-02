@@ -181,7 +181,7 @@ body {
 .guide-main a:hover { color: var(--blue-ink-hover); border-bottom-color: var(--blue-ink-hover); }
 
 /* Anchor jumps land below the top of the page, not buried */
-.article h2, .article h3 { scroll-margin-top: var(--space-3); }
+.guide-main .article h2, .guide-main .article h3 { scroll-margin-top: var(--space-3); }
 
 .backlink {
   display: inline-block; margin-bottom: 20px;
