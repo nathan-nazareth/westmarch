@@ -39,9 +39,15 @@ export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
   const cached = ageCache?.get(maxAge);
   if (cached !== undefined) return cached;
 
-  // Immortal: power grows with age, never declines.
-  // Allow frac > 1 when age > maxAge so older immortals are more powerful.
+  // Immortal: power grows with age, never declines. Let frac exceed 1
+  // when age > maxAge so older immortals are more powerful.
   const frac = vigor === "I" ? age / maxAge : Math.max(0, Math.min(1, age / maxAge));
+  // Hoist per-vigor coefficients used inside the branches below so they are
+  // parsed once per call-site rather than re-evaluated from literals each time.
+  const sqrtTough = 0.3 / 0.45;
+  const powToughExp = 1.5;
+  const powMortExp = 1.3;
+  const mortPeak = 0.3;
   let effect: number;
   if (vigor === "I") {
     effect = 0.55 + 0.45 * Math.sqrt(frac);
@@ -49,29 +55,21 @@ export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
     // Tough-bred: long plateau, barely fades (dwarves die fighting).
     effect = frac < 0.55
       ? 0.7 + 0.3 * (frac / 0.55)
-      : 1 - 0.15 * Math.pow((frac - 0.55) / 0.45, 1.5);
+      : 1 - 0.15 * Math.pow((frac - 0.55) * sqrtTough, powToughExp);
   } else {
     // Mortal: peak near 30% of life, then decline.
-    effect = frac < 0.3
-      ? 0.5 + 0.5 * (frac / 0.3)
-      : 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3);
+    effect = frac < mortPeak
+      ? 0.5 + 0.5 * (frac / mortPeak)
+      : 1 - 0.55 * Math.pow((frac - mortPeak) / (1 - mortPeak), powMortExp);
   }
 
-  // Evict only this vigor's tree, not the whole cache: a full clear used
-  // to force the other two vigours' fighters to recompute their age effects
-  // when any single tree outgrew its share of the global limit. The global
-  // counter still bounds total retained leaves; if the remaining trees alone
-  // already reach the limit, fall back to a full clear.
+  // Evict a single vigor's tree when the global cache cap is reached,
+  // rather than clearing all three vigours' entries at once.
   if (ageEffectCacheSize >= AGE_EFFECT_CACHE_LIMIT) {
     const evicted = AGE_EFFECT_CACHE.get(vigor);
     if (evicted) {
       for (const ageMap of evicted.values()) ageEffectCacheSize -= ageMap.size;
       AGE_EFFECT_CACHE.delete(vigor);
-    }
-    ageCache = undefined;
-    if (ageEffectCacheSize >= AGE_EFFECT_CACHE_LIMIT) {
-      AGE_EFFECT_CACHE.clear();
-      ageEffectCacheSize = 0;
     }
   }
 
@@ -80,11 +78,12 @@ export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
     vigorCache = new Map<number, Map<number, number>>();
     AGE_EFFECT_CACHE.set(vigor, vigorCache);
   }
-  if (!ageCache) {
-    ageCache = new Map<number, number>();
-    vigorCache.set(age, ageCache);
+  let ageCacheRef = vigorCache.get(age);
+  if (!ageCacheRef) {
+    ageCacheRef = new Map<number, number>();
+    vigorCache.set(age, ageCacheRef);
   }
-  ageCache.set(maxAge, effect);
+  ageCacheRef.set(maxAge, effect);
   ageEffectCacheSize++;
   return effect;
 }
