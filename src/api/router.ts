@@ -517,6 +517,17 @@ ${placeholders}`,
     searchRowsCache = { version, rows };
     return rows;
   }
+  // Cache search results keyed by query so repeated keystrokes (backspace,
+  // copy-paste, focus-switch) skip the full scoreMatch scan of all fighters.
+  // The bound keeps per-query allocations capped; stale entries are harmless
+  // because results change at most on reseed, which clears the table below.
+  const SEARCH_RESULT_CACHE_LIMIT = 128;
+  let searchResultCache: Map<string, any[]> | null = null;
+  let searchResultVersion = -1;
+  function clearSearchResultCache() {
+    searchResultCache = new Map();
+    searchResultVersion = platform.writable ? currentDataVersion() : -1;
+  }
 
   // Portrait assets do not change while the server is running. Enumerate and
   // match them once per fighter instead of reading the asset directory and
@@ -721,15 +732,31 @@ ${placeholders}`,
     if (path === "/api/search") {
       const qn = normalize((req.query.get("q") ?? "").trim());
       if (!qn) return json([]);
+      // Clear the result cache on reseed so stale queries don't survive a roster change.
+      if (platform.writable) {
+        const ver = currentDataVersion();
+        if (searchResultVersion !== ver) clearSearchResultCache();
+      }
+      const cached = searchResultCache?.get(qn);
+      if (cached !== undefined) return json(cached);
       const all = searchRows();
       const scored = all
         .map((c: any) => ({ c, score: scoreMatch(c, qn) }))
         .filter((x: any) => x.score > 0)
         .sort((a: any, b: any) => b.score - a.score || b.c.power - a.c.power);
-      return json(scored.slice(0, 8).map(({ c }: any) => ({
+      const result = scored.slice(0, 8).map(({ c }: any) => ({
         name: c.name, slug: c.slug, species: c.species, faction: c.faction, power: c.power,
         duellable: c.duellable !== 0,
-      })));
+      }));
+      if (searchResultCache) {
+        if (searchResultCache.size >= SEARCH_RESULT_CACHE_LIMIT) {
+          // Drop one entry to bound growth without scanning the whole map.
+          const oldestKey = searchResultCache.keys().next().value;
+          if (oldestKey !== undefined) searchResultCache.delete(oldestKey);
+        }
+        searchResultCache.set(qn, result);
+      }
+      return json(result);
     }
 
     if (path.startsWith("/api/character/")) {
