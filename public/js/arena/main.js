@@ -17,7 +17,7 @@ import { $, hooks, state, store } from "./core.js";
 import { clearResult, copyPermalink, resolveMatchup } from "./fight.js";
 import { closeDrop, pick, swapSides, wireSearchBoxes } from "./picker.js";
 import { boot } from "./roster.js";
-import { showError, updateCenter } from "./tape.js";
+import { showError, updateCenter, toggleTape } from "./tape.js";
 // The floating “next” action stays pinned at screen corner so the reader can
 // always see which key moves them forward — without scrolling up to a hint bar.
 function syncFloater() {
@@ -477,6 +477,9 @@ document.addEventListener("click", (e) => {
       // A verdict is on the board only when both warriors stand, so the
       // re-resolve's own guard is enough: it fights the same pair again.
       resolveMatchup();
+      break;
+    case "tape-toggle":
+      toggleTape();
       break;
   }
 });

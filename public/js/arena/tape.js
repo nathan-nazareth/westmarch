@@ -133,6 +133,24 @@ export function markTapeLeads() {
   }
 }
 
+/** Toggle the full comparison collapsed/visible. */
+export function toggleTape() {
+  const tape = $("tape");
+  const tapeToggle = $("tape-toggle");
+  const tapeLabel = $("tape-label");
+  if (!tape) return;
+  const collapsed = tape.classList.toggle("collapsed");
+  tape.setAttribute("aria-collapsed", String(collapsed));
+  if (tapeToggle) {
+    tapeToggle.textContent = collapsed ? "Show full comparison" : "Hide full comparison";
+    tapeToggle.title = collapsed
+      ? "The tale of the tape is hidden — click to expand"
+      : "Hide the tale of the tape";
+    tapeToggle.setAttribute("aria-expanded", String(!collapsed));
+  }
+  if (tapeLabel) tapeLabel.hidden = collapsed;
+}
+
 /** The Resolve button: enabled only for two different warriors. */
 export function updateFightButton() {
   const btn = $("fight-btn");

@@ -257,7 +257,8 @@ h1 {
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
-.tape { display: grid; gap: var(--space-2); }
+.tape { display: grid; gap: var(--space-2); transition: max-height var(--duration-slow) var(--ease), opacity var(--duration-slow) var(--ease); overflow: hidden; }
+.tape.collapsed { max-height: 0 !important; opacity: 0; pointer-events: none; }
 .tape-row {
   display: grid;
   grid-template-columns: 42px 1fr 92px 1fr 42px;
@@ -402,9 +403,10 @@ h1 {
 
 .verdict-scores {
   display: flex; justify-content: space-between; gap: var(--space-2);
-  margin-top: 6px; font-size: .8rem; color: var(--quiet);
+  margin-top: 6px; font-size: .85rem; font-variant-numeric: tabular-nums;
+  color: var(--quiet);
 }
-.verdict-scores .sw { color: var(--gold-bright); }
+.verdict-scores .sw { color: var(--gold-bright); font-weight: 600; }
 .verdict-scores .sl { color: #b06a5a; }
 
 .verdict-margin { margin: var(--space-3) 0 0; font-size: .82rem; font-style: italic; color: var(--quiet); }
