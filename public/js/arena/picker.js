@@ -491,10 +491,27 @@ export function wireSearchBoxes() {
         clearSide(side, { focus: false });
       }
       clearTimeout(searchTimer);
+      const q = input.value.trim();
+      if (!q) { closeDrop(side); clearSide(side); return; }
+      const opponent = opponentOf(side);
+      // A single unambiguous match picks itself immediately — mouse users get
+      // instant feedback and keyboard users skip a keystroke without losing
+      // the dropdown: arrow keys still work once it appears, and a second
+      // query overwrites whatever was chosen.
+      const instant = searchRoster(q, opponent?.slug);
+      if (instant.length === 1 && !opponent || (instant.length === 1 && instant[0].slug !== opponent?.slug)) {
+        const match = instant[0];
+        pick(side, match, { setInput: true });
+        const status = document.getElementById(`search-status-${side}`);
+        if (status && !state.b && side === "a") {
+          status.textContent = `${match.name} selected — choose the other warrior.`;
+        } else if (status && !state.a && side === "b") {
+          status.textContent = `${match.name} selected — choose the other warrior.`;
+        }
+        return;
+      }
       searchTimer = setTimeout(() => {
-        const q = input.value.trim();
         if (!q) { closeDrop(side); clearSide(side); return; }
-        const opponent = opponentOf(side);
         const list = searchRoster(q, opponent?.slug); // local & instant — debounced
         // If the only match is the warrior already in this duel, say so plainly
         // rather than the usual "no warrior by that name".
