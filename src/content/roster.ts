@@ -92,7 +92,7 @@ const ELF_FIRST: Row[] = [
   ["Mablung", "of the Heavy Hand,mablung-of-doriath", "Elf", "Doriath", 82, 80, 88, 82, 86, 3400, "Chief huntsman of Thingol; hunted the wolf Carcharoth."],
   ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 79, 91, 82, 75, 81, 4400, "King of Doriath; saw the Light of the Trees before the Sun; slain by the Dwarves of Nogrod in Menegroth's treasury.", [4500, "I"]],
   ["Lúthien", "Tinúviel,Nightingale of Doriath", "Half-Maia", "Doriath", 84, 93, 88, 93, 93, 9000, "Her song put Morgoth's whole court to sleep in his own hall."],
-  ["Eöl", "the Dark Elf", "Elf", "Nan Elmoth", 78, 80, 86, 76, 80, 3200, "Forged the black sword Anglachel in a starlit forge."],
+  ["Eöl", "the Dark Elf", "Elf", "Nan Elmoth", 78, 84, 86, 76, 80, 3200, "Forged the black sword Anglachel in a starlit forge."],
   ["Maeglin", "Lómion", "Elf", "Gondolin", 80, 90, 80, 85, 80, 190, "Sold Gondolin's gates for Idril; thrown from the walls."],
   ["Celebrimbor", "Lord of Eregion", "Elf", "Eregion", 63, 75, 77, 63, 71, 3600, "Forger of the Three Rings; shot full of arrows by Sauron."],
   ["Gil-galad", "Ereinion", "Elf", "Lindon", 78, 83, 88, 79, 83, 3500, "Last High King; fell against Sauron beside Elendil."],
@@ -145,7 +145,7 @@ const ELF_LATE: Row[] = [
 const MEN_FIRST: Row[] = [
   ["Beren", "Erchamion", "Man", "House of Bëor", 84, 88, 90, 84, 80, 38, "A mortal who wed an Elf and cut a Silmaril from Morgoth's crown."],
   ["Húrin", "Thalion", "Man", "House of Hador", 84, 85, 94, 80, 85, 31, "Mightiest mortal warrior; hewed a path of trolls before capture."],
-  ["Túrin", "Turambar,Mormegil,Neithan,the Black Sword", "Man", "House of Hador", 92, 78, 96, 84, 83, 33, "Slayer of Glaurung; doom followed him like a shadow."],
+  ["Túrin", "Turambar,Mormegil,Neithan,the Black Sword", "Man", "House of Hador", 92, 78, 99, 86, 86, 33, "Slayer of Glaurung; doom followed him like a shadow."],
   ["Tuor", "", "Man", "House of Hador", 86, 82, 87, 81, 80, 35, "Warned Gondolin, wed Idril; alone of Men sailed West."],
   ["Huor", "", "Man", "House of Hador", 82, 74, 84, 80, 72, 26, "Fell covering the retreat at the Nirnaeth Arnoediad."],
   ["Barahir", "", "Man", "House of Bëor", 80, 80, 84, 78, 80, 50, "Saved Finrod's life and received a king's ring for it."],
