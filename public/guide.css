@@ -994,11 +994,12 @@ body {
 /* ---- Touch targets ----
    A thumb needs more room than a cursor. On a phone the guide's small
    controls grow to 44px so they can be hit without aiming; the little × in
-   the search box keeps its looks but reaches further. */
+   the search box keeps its looks but reaches further — a snug expanded hit area
+   without overflowing the input box. */
 @media (max-width: 600px) {
   .backlink, .dict-more, .gloss-kind, .verse-tab { min-height: 44px; }
   .spoiler-toggle, .retry-btn, .riddle-next, .riddle-check-btn, .arena-cta, .arena-link { min-height: 44px; }
-  .clear-search::after { content: ""; position: absolute; inset: -9px; }
+  .clear-search::after { content: ""; position: absolute; inset: -6px; }
 }
 
 /* A text field on a tablet still answers to a thumb, so the inputs grow
