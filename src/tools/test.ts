@@ -102,7 +102,15 @@ ok(!wiki("the [[gandalf]] page", "gandalf").includes("<a"), "a wiki link never l
 ok(wiki("plain Varda stays").includes("<a"), "plain names still link without the brackets");
 
 // 6. Canon-duel integrity against the live DB
-const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"));
+// The suite reads a scratch copy: parallel processes (the dev server, a cron
+// reseed) write db/duels.db while the suite runs, and a reseed that lands
+// mid-run empties a content table long enough to fail a count. A copy also
+// keeps the fight-writing sections from appending bouts to the committed
+// chronicle on every run.
+const suiteDbPath = join(tmpdir(), `wm-suite-${process.pid}.db`);
+rmSync(suiteDbPath, { force: true });
+copyFileSync(join(import.meta.dir, "..", "..", "db", "duels.db"), suiteDbPath);
+const db = new Database(suiteDbPath);
 // The arena server writes fight rows continuously; a read-write handle
 // recovers a hot journal and waits for write locks via busy_timeout.
 db.exec("PRAGMA busy_timeout = 30000;");
@@ -1231,4 +1239,8 @@ ok(readingIndex().length === 3, "reading: the shelf holds three books");
 ok(readingIndex().every((b) => b.chapters > 0), "reading: every book card counts its chapters");
 
 console.log(`\n${fails === 0 ? "All unit tests pass" : fails + " FAILURES"}`);
+try {
+  db.close();
+  rmSync(suiteDbPath, { force: true, maxRetries: 20, retryDelay: 100 });
+} catch {}
 if (fails > 0) process.exit(1);

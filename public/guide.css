@@ -42,9 +42,9 @@ body {
   /* Subtle spine shadow: the left edge of the leaf carries the faint weight
      of the binding without competing with the parchment tone.
      A matching right-edge whisper keeps the page from feeling adrift on screen. */
-  box-shadow: inset 8px 0 18px -6px rgba(36, 29, 18, .12),
-              inset 2px 0 6px -2px rgba(36, 29, 18, .06),
-              inset -4px 0 10px -4px rgba(36, 29, 18, .05);
+  box-shadow: inset 8px 0 24px -8px rgba(36, 29, 18, .10),
+              inset 2px 0 8px -3px rgba(36, 29, 18, .05),
+              inset -4px 0 14px -5px rgba(36, 29, 18, .04);
   position: relative;
   min-height: 100vh;
   /* A gutter that holds its width even when the list is short — the spine
