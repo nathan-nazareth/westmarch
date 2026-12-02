@@ -15,7 +15,7 @@
 */
 import { $, hooks, state, store } from "./core.js";
 import { clearResult, copyPermalink, resolveMatchup } from "./fight.js";
-import { closeDrop, pick, swapSides, wireSearchBoxes } from "./picker.js";
+import { closeDrop, pick, swapSides, wireSearchBoxes, showHint } from "./picker.js";
 import { boot } from "./roster.js";
 import { showError, updateCenter, toggleTape } from "./tape.js";
 // The floating “next” action stays pinned at screen corner so the reader can

@@ -73,12 +73,20 @@ h1 {
   border-radius: var(--radius-lg);
   outline: none;
   min-height: var(--control-height); /* match the shared foundation so the focus ring wraps the control itself */
+  box-sizing: border-box; /* so padding does not break the 100% width constraint when the clear button appears */
   transition:
     border-color var(--duration) var(--ease),
     background-color var(--duration) var(--ease),
     box-shadow var(--duration) var(--ease);
 }
+.searchbox.has-text input {
+  padding-right: 44px; /* let the clear button have room without overlapping the typed text */
+}
 .searchbox input:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
+/* Ring both inputs simultaneously during tab navigation so the reader never
+   loses track of which slot is waiting for input — the other stays quietly
+   still. A single ring on one box is easy to miss at the edge of vision. */
+.searchbox.is-ambient input { box-shadow: 0 0 0 3px rgba(201, 162, 39, .22); border-color: var(--gold); }
 .searchbox input:focus {
   border-color: var(--gold);
   background: var(--panel-raised);

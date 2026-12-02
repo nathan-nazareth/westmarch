@@ -385,6 +385,29 @@ function setActive(side, i) {
   }
 }
 
+/* ── Ambient focus: ring both search boxes during tab so the reader never
+    loses which slot is still waiting for input. Only visible on keyboard
+    focus — mouse focus keeps the normal single-box treatment.            */
+export function showHint(side) {
+  const other = side === "a" ? "b" : "a";
+  const el = document.getElementById(`searchbox-${other}`);
+  if (el) el.classList.add("is-ambient");
+}
+export function clearHint(side) {
+  const el = document.getElementById(`searchbox-${side}`);
+  if (el) el.classList.remove("is-ambient");
+}
+
+export function showHint(side) {
+  const other = side === "a" ? "b" : "a";
+  const el = document.getElementById(`searchbox-${other}`);
+  if (el) el.classList.add("is-ambient");
+}
+export function clearHint(side) {
+  const el = document.getElementById(`searchbox-${side}`);
+  if (el) el.classList.remove("is-ambient");
+}
+
 /* ── Search box wiring (instant, keyboard-navigable) ── */
 export function wireSearchBoxes() {
   const firstInput = $("input-a");
@@ -551,6 +574,11 @@ export function wireSearchBoxes() {
       clearSide(side);
       input.focus();
     });
+
+    // Ambient focus ring: when one search box gains keyboard focus, ring the
+    // other so a tabbing user never loses track of which slot still needs input.
+    input.addEventListener("focus", () => showHint(side));
+    input.addEventListener("blur", () => clearHint(side));
 
     input.addEventListener("keydown", (e) => {
       const list = opts[side];
