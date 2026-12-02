@@ -388,8 +388,19 @@ function setActive(side, i) {
 /* ── Search box wiring (instant, keyboard-navigable) ── */
 export function wireSearchBoxes() {
   const firstInput = $("input-a");
-  firstInput.setAttribute("aria-keyshortcuts", "/ Control+Enter Meta+Enter F");
-  firstInput.title = "Press / to jump to a fighter search box; Ctrl+Enter, Cmd+Enter, or F starts the duel when both warriors are chosen";
+  // Every search box carries its own shortcut hint so a reader tabbing to the
+  // second slot never has to guess whether F and / work there too.
+  const shareKeyShortcuts = (input, side) => {
+    input.setAttribute("aria-keyshortcuts", "/ Control+Enter Meta+Enter F");
+    input.title = `Press / to jump here; Ctrl+Enter, Cmd+Enter, or F starts the duel when both warriors are chosen`;
+    // A single query-only hint lives on the side-label so screen readers announce
+    // the relevant guidance as the user tabs from label to input.
+    const label = document.querySelector(`label[for="input-${side}"]`);
+    if (label) label.setAttribute("aria-label", `${side === "a" ? "First" : "Second"} fighter — press / to jump here; Ctrl+Enter, Cmd+Enter, or F starts the duel when both warriors are chosen`);
+  };
+  shareKeyShortcuts(firstInput, "a");
+  const secondInput = $("input-b");
+  if (secondInput) shareKeyShortcuts(secondInput, "b");
   if (!searchShortcutWired) {
     searchShortcutWired = true;
     document.addEventListener("keydown", (e) => {
