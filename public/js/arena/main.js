@@ -429,14 +429,6 @@ hooks.loadMatchup = (wa, lb) => {
   if (!pa || !pb) return; // missing warrior: do not mutate a partial lineup
   pick("a", pa, { setInput: true, quiet: true });
   pick("b", pb, { setInput: true, quiet: true });
-  // Both warriors stand now — tell the reader what each slot holds so the
-  // box hints don't sit idle beneath a populated card.
-  for (const side of ["a", "b"]) {
-    const input = $(`input-${side}`);
-    if (input) { input.focus({ preventScroll: true }); input.select(); }
-    const searchStatus = document.getElementById(`search-status-${side}`);
-    if (searchStatus) searchStatus.textContent = `${state[side].name} selected. Choose the other warrior to continue.`;
-  }
   // A replayed duel is re-staged in the arena section above the chronicle:
   // bring the fight button back into view before focusing it, so the eye
   // follows the pointer instead of staying on the history list.
