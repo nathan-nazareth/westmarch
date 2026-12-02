@@ -320,6 +320,9 @@ document.addEventListener("keydown", (e) => {
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable) && !searchKey) return;
   e.preventDefault();
   input.focus();
+  // Selecting existing text lets the user start typing over it instead of
+  // appending to whatever was left in the box — matching what every other
+  // modern search field does.
   input.select();
 });
 
