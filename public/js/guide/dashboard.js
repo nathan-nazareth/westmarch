@@ -30,38 +30,22 @@ function buildDashboard() {
   header.innerHTML = `<span class="dash-title">Dashboard</span><button id="dash-close" type="button" aria-label="Close dashboard">×</button>`;
   overlay.appendChild(header);
 
-  // Rows
+  // Body content — empty by default; populated by reading page modules.
   const body = document.createElement("div");
   body.className = "dash-body";
-
-  // Row 1: fighter status (populated dynamically)
-  const rowA = makeDashRow("Fighter A", "—", "dash-fighter-a");
-  const rowB = makeDashRow("Fighter B", "—", "dash-fighter-b");
-  const rowResult = makeDashRow("Result", "—", "dash-result");
-  const rowVerdict = makeDashRow("Verdict", "—", "dash-verdict");
-  body.append(rowA, rowB, rowResult, rowVerdict);
-
+  body.id = "dash-body";
   overlay.appendChild(body);
 
-  // Footer shortcuts
+  // Footer shortcuts + arena quick-link
   const footer = document.createElement("div");
   footer.className = "dash-footer";
   footer.innerHTML = `
     <span class="dash-shortcut"><kbd>D</kbd> Toggle</span>
-    <span class="dash-shortcut"><kbd>C</kbd> Copy link</span>
-    <span class="dash-shortcut"><kbd>R</kbd> Roll random</span>
-    <span class="dash-shortcut"><kbd>T</kbd> Compare</span>
+    <a class="dash-arena-btn" href="/arena">⚔️ Open Arena</a>
   `;
   overlay.appendChild(footer);
 
   return { trigger, overlay };
-}
-
-function makeDashRow(label, value, id) {
-  const row = document.createElement("div");
-  row.className = "dash-row";
-  row.innerHTML = `<span class="dash-label">${label}</span><span class="dash-value" id="${id}">${value}</span>`;
-  return row;
 }
 
 export function initDashboard() {
@@ -97,13 +81,9 @@ function toggleDashboard() {
   }
 }
 
-export function updateDashboard({ fighterA, fighterB, winner, verdict } = {}) {
-  const setVal = (id, val) => {
-    const el = $(id);
-    if (el) el.textContent = val ?? "—";
-  };
-  setVal("dash-fighter-a", fighterA ?? null);
-  setVal("dash-fighter-b", fighterB ?? null);
-  setVal("dash-result", winner ?? null);
-  setVal("dash-verdict", verdict ?? null);
+/** Populate the dashboard body with arbitrary HTML — used by reading pages. */
+export function setDashboardBody(html) {
+  const body = $("dash-body");
+  if (!body) return;
+  body.innerHTML = html || "<p class=\"center quiet\">Nothing to display yet.</p>";
 }

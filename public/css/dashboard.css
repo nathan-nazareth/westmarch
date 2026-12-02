@@ -1,4 +1,4 @@
-/* ── Dashboard overlay ───────────────────────────────────── */
+/* ── Dashboard overlay ───────────────────────────── */
 /* Floating toggle */
 .dashboard-trigger {
   position: fixed;
@@ -89,4 +89,25 @@
   padding: .05em .35em;
   font-family: inherit;
   font-size: .8em;
+}
+/* Quick-action arena link in the dashboard footer — stands out as the primary
+   call-to-action so a reader can jump straight to dueling without hunting for
+   a nav link. */
+.dash-arena-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  background: var(--rubric);
+  color: var(--parchment);
+  border: none;
+  border-radius: .4rem;
+  padding: .35em .7em;
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.dash-arena-btn:hover {
+  background: var(--rubric-dark, #a0302a);
 }
