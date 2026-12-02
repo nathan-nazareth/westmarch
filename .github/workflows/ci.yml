@@ -83,6 +83,12 @@ jobs:
       - name: Guide QA
         run: bun run guide:qa
 
+      # Advisory: compares the arena's verdicts against data/expected-duels.json
+      # and never fails the build — a mismatch prints for the maintainer to
+      # retune, per AGENTS.md.
+      - name: Expected-duel check
+        run: bun run check
+
       # Dead classes, off-scale spacing and custom properties the stylesheets
       # use but never define — the last of which silently kills a rule.
       - name: CSS lint

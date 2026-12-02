@@ -1,5 +1,13 @@
 # Performance Optimization Plan
 
+> **Status: shipped.** Every item below landed: the arena builds its search
+> index once from the cached roster payload and scores purely client-side,
+> the server reuses the seed-time canonical name index for duel resolution,
+> `matcher.ts` runs on pre-allocated scratch rows with fast-path exits, and
+> the guide/roster/fight paths answer from the router's bounded caches
+> (version-keyed, invalidated on reseed). The numbers below are the
+> measurements that motivated the work; re-measure before quoting them.
+
 ## Current Bottlenecks (measured on localhost)
 
 | Endpoint | First Request | Subsequent Requests |
