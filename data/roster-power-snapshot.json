@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T03:30:20.507Z",
+  "generated": "2026-12-02T03:23:17.884Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -1528,6 +1528,25 @@
       "ageMultiplier": 0.89,
       "power": 84.7
     },
+    "earnil-ii": {
+      "name": "Eärnil II",
+      "slug": "earnil-ii",
+      "species": "Man",
+      "faction": "Gondor",
+      "stats": {
+        "strength": 80,
+        "mental": 74,
+        "weapon": 86,
+        "agility": 72,
+        "experience": 80
+      },
+      "age": 58,
+      "maxAge": 100,
+      "vigor": "M",
+      "rawScore": 79,
+      "ageMultiplier": 0.83,
+      "power": 65.8
+    },
     "earnur": {
       "name": "Eärnur",
       "slug": "earnur",
@@ -2125,16 +2144,16 @@
       "stats": {
         "strength": 88,
         "mental": 88,
-        "weapon": 93,
+        "weapon": 94,
         "agility": 84,
         "experience": 88
       },
       "age": 3500,
       "maxAge": 4500,
       "vigor": "I",
-      "rawScore": 88.6,
+      "rawScore": 88.8,
       "ageMultiplier": 0.95,
-      "power": 83.9
+      "power": 84.1
     },
     "fingon": {
       "name": "Fingon",
@@ -2762,6 +2781,25 @@
       "rawScore": 62.9,
       "ageMultiplier": 0.95,
       "power": 60
+    },
+    "grimbold": {
+      "name": "Grimbold",
+      "slug": "grimbold",
+      "species": "Man",
+      "faction": "Rohan",
+      "stats": {
+        "strength": 72,
+        "mental": 66,
+        "weapon": 78,
+        "agility": 72,
+        "experience": 68
+      },
+      "age": 52,
+      "maxAge": 80,
+      "vigor": "M",
+      "rawScore": 71.5,
+      "ageMultiplier": 0.78,
+      "power": 55.5
     },
     "grishnakh": {
       "name": "Grishnákh",
