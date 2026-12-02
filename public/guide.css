@@ -1070,6 +1070,9 @@ body {
    without changing size or weight. */
 .book-page p, .book-page li, .article .body p,
 .reading-ch-body p, .desc p { text-wrap: pretty; hyphens: auto; }
+.book-page h1, .book-page h2, .book-page h3, .article h2, .article h3 {
+  text-wrap: balance;
+}
 .details-toggle {
   border: 1px solid var(--paper-edge); background: transparent;
   color: var(--ink-soft); padding: 6px 14px; border-radius: var(--radius-hair);
