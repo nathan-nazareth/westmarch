@@ -678,6 +678,8 @@ export function wireSearchBoxes() {
         // Tabbing away from a fully-typed name loads it (exact match only).
         const q = normalize(input.value.trim());
         if (q && (!state[side] || normalize(state[side].name) !== q)) {
+          // Call opponentOf fresh so the check uses the real current lineup,
+          // not a stale closure variable captured earlier.
           const opponent = opponentOf(side);
           // The warrior already on the other side resolves to nothing — clear
           // the box, so an empty side never looks chosen.
@@ -702,6 +704,13 @@ export function wireSearchBoxes() {
             const hint = closest ? `, closest match: ${closest.name}${aliasHint(closest, input.value.trim())}` : "";
             if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${typed}”${hint} — keeping ${keep}.`); }
             else if (input.value.trim()) setStatus(`No warrior exactly named “${input.value.trim()}”${hint} — try another name or clear this slot.`);
+            // The status message only covers the local miss — it does not name
+            // who is already standing on the other side. When the other side is
+            // filled, add a one-line pointer so the reader knows whether they
+            // need a replacement or simply picked from the wrong slot.
+            else if (opponent) {
+              setStatus(`${opponent.name} already stands on the other side — pick a different warrior.`);
+            }
           }
         }
       }, 80);
