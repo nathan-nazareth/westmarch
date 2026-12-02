@@ -202,6 +202,7 @@ h1 {
   display: block;
   padding: 5px;
   transition: filter var(--duration-slow) var(--ease), transform var(--duration-slow) var(--ease);
+  pointer-events: none;
 }
 .badge {
   position: absolute; top: 8px; left: 50%;
