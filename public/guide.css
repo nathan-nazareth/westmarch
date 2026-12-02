@@ -272,10 +272,16 @@ body {
 @media (min-width: 560px) { .toc-links { columns: 2; } }
 @media (min-width: 980px) { .toc-links { columns: 3; } }
 .toc-links a {
-  display: block; font-size: .9rem; line-height: 1.9; color: var(--ink);
+  display: flex; align-items: center; gap: 8px; font-size: .9rem; line-height: 1.5; color: var(--ink);
   text-decoration: none; break-inside: avoid;
 }
 .toc-links a:hover { color: var(--rubric); }
+.toc-links .toc-thumb {
+  width: 32px; height: 32px; object-fit: cover; border-radius: var(--radius-hair);
+  border: 1px solid var(--paper-edge); flex-shrink: 0;
+  background: var(--paper-deep);
+}
+.toc-links a span { display: inline; }
 
 /* also-called line */
 .akas {

@@ -137,7 +137,7 @@ const readingBanner = `
   const peopleHtml = [...peopleGroups.entries()].map(([cat, list]) => `
     <section class="toc-group">
       <h3>${esc(cat)} <span class="count">${list.length}</span></h3>
-      <div class="toc-links">${list.map((c) => `<a href="/guide/character/${esc(c.slug)}">${esc(c.name)}</a>`).join("")}</div>
+      <div class="toc-links">${list.map((c) => `<a href="/guide/character/${esc(c.slug)}"><img class="toc-thumb" src="/api/portrait/${esc(c.slug)}" alt="" loading="lazy" /><span>${esc(c.name)}</span></a>`).join("")}</div>
     </section>`).join("");
 
   const placesHtml = [...placeGroups.entries()].map(([reg, list]) => `
