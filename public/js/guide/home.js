@@ -186,6 +186,9 @@ const readingBanner = `
       ...d.characters.map((c) => `/guide/character/${c.slug}`),
       ...d.places.map((p) => `/guide/place/${p.slug}`),
       ...d.articles.map((a) => `/guide/article/${a.slug}`),
+      "/guide/reading",
+      "/guide/watching",
+      "/guide/watching-lotr",
     ];
     const href = pool[Math.floor(Math.random() * pool.length)];
     navigate(href);
