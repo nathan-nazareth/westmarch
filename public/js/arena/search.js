@@ -6,10 +6,10 @@ const WORD_SPLIT_RE = /[^a-z0-9]+/;
 /** Shared scratch rows for Levenshtein distance; one pair avoids O(n²) per-row
  *  heap allocation during every keystroke so a burst of typing pays only the
  *  growth cost once and reuses the backing buffer after that. */
-let levPrev: Int32Array | null = null;
-let levCur: Int32Array | null = null;
+let levPrev = null;
+let levCur = null;
 
-function lev(a: string, b: string): number {
+function lev(a, b) {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
   // Grow the scratch rows only when they first become too small, never shrink.
@@ -36,24 +36,20 @@ function lev(a: string, b: string): number {
   return levPrev[n];
 }
 
-interface FighterTokens {
-  tokens: string[];
-  ctokens: string[];
-  cwords: readonly string[][];
-}
+// Per-fighter token shape: { tokens, ctokens, cwords } — see buildFighterTokens.
 
 /** Per-fighter tokens cached at boot so a keystroke only walks maps/arrays.
  * The arena scores every visible name on every typo; rebuilding split words and
  * running clean/replace per fighter per event would otherwise dominate the
  * time between paint frames. A WeakMap keeps the entries tied to roster object
  * identity and auto-collects when a reseed replaces the old snapshot. */
-const fighterTokenCache = new WeakMap<object, FighterTokens>();
+const fighterTokenCache = new WeakMap();
 
 /** Build and cache the token shape for one roster entry in one pass. */
-function buildFighterTokens(c: any): FighterTokens {
+function buildFighterTokens(c) {
   const raw = [c.name_norm, ...(c.aliases_norm || "").split(",")]
-    .map((t: string) => t.trim())
-    .filter(Boolean) as string[];
+    .map((t) => t.trim())
+    .filter(Boolean);
   // One pass each for clean and split: no double scan, no wasted allocation.
   const tokens = raw.map((t) => clean(t));
   const cwords = raw.map((t) => t.split(WORD_SPLIT_RE));
@@ -61,13 +57,7 @@ function buildFighterTokens(c: any): FighterTokens {
   return { tokens, ctokens, cwords };
 }
 
-function scoreTokens(
-  tokens: readonly string[],
-  ctokens: readonly string[],
-  cwords: readonly string[],
-  qn: string,
-  query = qn,
-): number {
+function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
   const qc = clean(qn);
   if (!qc) return 0;
   let best = 0;
@@ -102,7 +92,7 @@ function scoreTokens(
   // Multi-word queries score each word independently against the same token set
   // and keep the strongest signal: an average when every word matches, or the
   // peak score when only some do (so e.g. "sauron m" still returns Sauron).
-  const words = String(query).split(/\s+/).map(clean).filter(Boolean) as string[];
+  const words = String(query).split(/\s+/).map(clean).filter(Boolean);
   if (words.length > 1) {
     const scores = words.map((word) => scoreTokens(tokens, ctokens, cwords, word));
     if (scores.every((sc) => sc > 0)) {
@@ -120,40 +110,40 @@ function scoreTokens(
 
 // excludeSlug drops the warrior already standing on the other side of the
 // duel — a fighter cannot be matched against themselves.
-export function searchRoster(q: string, excludeSlug: string): any[] {
+export function searchRoster(q, excludeSlug) {
   const qn = normalize(q);
   if (!store.searchIndex) return [];
   if (!qn) {
     return store.searchIndex
-      .filter((c: any) => c.slug !== excludeSlug)
-      .sort((a: any, b: any) => b.power - a.power || a.name.localeCompare(b.name))
+      .filter((c) => c.slug !== excludeSlug)
+      .sort((a, b) => b.power - a.power || a.name.localeCompare(b.name))
       .slice(0, 20);
   }
   const hits = store.searchIndex
-    .filter((c: any) => c.slug !== excludeSlug)
-    .map((c: any) => ({ c, score: scoreTokens(c.tokens, c.ctokens, c.cwords, qn) }))
-    .filter((x: any) => x.score > 0)
-    .sort((a: any, b: any) => b.score - a.score || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
+    .filter((c) => c.slug !== excludeSlug)
+    .map((c) => ({ c, score: scoreTokens(c.tokens, c.ctokens, c.cwords, qn) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
     .slice(0, 20)
-    .map((x: any) => x.c);
+    .map((x) => x.c);
   if (hits.length) return hits;
   // No match: surface near-miss candidates (stray typos) so the box never
   // reads blank. A query with no plausible near miss (e.g. pure gibberish)
   // falls back to the closest few names rather than showing far-off ones.
   const candidates = store.searchIndex
-    .filter((c: any) => c.slug !== excludeSlug)
-    .map((c: any) => {
+    .filter((c) => c.slug !== excludeSlug)
+    .map((c) => {
       const ts = c.ctokens.filter(Boolean);
-      const d = ts.length ? Math.min(...ts.map((t: string) => lev(t, qn))) : qn.length;
+      const d = ts.length ? Math.min(...ts.map((t) => lev(t, qn))) : qn.length;
       return { c, d };
     });
   const cap = qn.length >= 5 ? Math.max(3, Math.round(qn.length * 0.5)) : 2;
   const near = candidates
-    .filter((x: any) => x.d <= cap)
-    .sort((a: any, b: any) => a.d - b.d || b.c.power - a.c.power)
+    .filter((x) => x.d <= cap)
+    .sort((a, b) => a.d - b.d || b.c.power - a.c.power)
     .slice(0, 10);
   const picked = near.length
     ? near
-    : candidates.sort((a: any, b: any) => a.d - b.d || b.c.power - a.c.power).slice(0, 10);
-  return picked.map((x: any) => x.c);
+    : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power).slice(0, 10);
+  return picked.map((x) => x.c);
 }
