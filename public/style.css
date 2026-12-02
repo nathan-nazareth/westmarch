@@ -35,7 +35,7 @@ header { text-align: center; margin: var(--space-5) 0 var(--space-6); }
 h1 {
   margin: 0;
   font-size: clamp(1.6rem, 5vw, 2.8rem);
-  letter-spacing: 0.06em;
+  letter-spacing: clamp(0.06em, 1.5vw, 0.12em);
   color: var(--gold-bright);
   text-shadow: 0 2px 16px rgba(201, 162, 39, 0.2);
 }
