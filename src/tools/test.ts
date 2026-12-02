@@ -48,6 +48,11 @@ ok(ageEffect(100, 100, "I") === 1, "immortal peaks at full life");
 ok(ageEffect(50, 100, "I") > ageEffect(40, 100, "I"), "immortal only grows");
 ok(ageEffect(30, 100, "M") === 1, "mortal peaks at 30% of life");
 ok(ageEffect(90, 100, "M") < ageEffect(30, 100, "M"), "mortal declines after peak");
+ok(ageEffect(55, 100, "T") === 1, "tough peaks at 55% of life");
+ok(ageEffect(90, 100, "T") > 0.85 && ageEffect(90, 100, "T") < 1, "tough barely fades past the plateau");
+ok(ageEffect(0, 100, "I") === ageEffect(0, 100, "M") && ageEffect(0, 100, "M") === 0.5, "every curve starts at the same floor");
+ok(ageEffect(200, 100, "M") === ageEffect(100, 100, "M"), "mortal clamps past max age");
+ok(ageEffect(200, 100, "I") > ageEffect(100, 100, "I"), "immortal keeps growing past max age");
 ok(ageEffect(55, 100, "T") === 1, "tough-bred plateau starts at 55%");
 ok(ageEffect(100, 100, "T") < 1, "tough-bred fades only at the very end");
 
