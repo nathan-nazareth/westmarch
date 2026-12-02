@@ -122,6 +122,8 @@ h1 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 9px; /* grow the tap target to 44px on coarse-pointer devices */
+  background-clip: content-box;
   transition: background var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease),
               opacity var(--duration-fast) var(--ease);
   opacity: 0;
