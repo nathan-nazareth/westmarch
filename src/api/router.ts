@@ -408,13 +408,7 @@ ${placeholders}`,
     // second copy: one look-up structure serves both guide-page and duel paths.
     for (const [key, slug] of buildNameIndex(rows)) fighterByName.set(key, slug);
     fighterNameMemo.clear();
-    // Evict WeakMap entries whose key was a row from the previous roster so
-    // a stale memo does not pin dead fighters between reseeds. A set of known
-    // rows lets WeakMap.delete fire the exact entries without scanning blindly.
-    const pruneFreshRows = (rows: any[]) => {
-      for (const r of rows) fighterObjectMemo.delete(r);
-    };
-    void pruneFreshRows;
+
   };
   loadFighters();
 
