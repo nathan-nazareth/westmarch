@@ -149,7 +149,7 @@ export const recordMatchup = (winner, loser) => {
   const p2 = (n) => String(n).padStart(2, "0");
   const now = new Date();
   list.unshift({ winner, loser, fought_at: `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}` });
-  remember(list.slice(0, 12));
+  remember(list.slice(0, 32));
 };
 
 export async function loadHistory() {
