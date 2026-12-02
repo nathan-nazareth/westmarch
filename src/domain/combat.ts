@@ -165,6 +165,15 @@ function sideBase(s: Stats & { slug: string; name: string }): FightSideBase {
   return base;
 }
 
+/** Cached per-fighter profile — exported so cron validators can read
+ *  raw + effect once instead of calling rawScore() and ageEffect() separately
+ *  and re-multiplying them. The underlying cache is the same WeakMap the
+ *  duel path already maintains, so a resolved fight reuses the exact same
+ *  numbers without an extra allocation. */
+export function getFighterProfile(s: Stats): CombatProfile {
+  return combatProfile(s);
+}
+
 function combatProfile(s: Stats): CombatProfile {
   let profile = COMBAT_PROFILE_CACHE.get(s);
   if (!profile) {
