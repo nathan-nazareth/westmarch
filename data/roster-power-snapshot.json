@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T03:23:17.884Z",
+  "generated": "2026-12-02T05:02:03.709Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -420,11 +420,11 @@
         "experience": 75
       },
       "age": 2900,
-      "maxAge": 12000,
-      "vigor": "I",
+      "maxAge": 4500,
+      "vigor": "M",
       "rawScore": 74.9,
-      "ageMultiplier": 0.77,
-      "power": 57.8
+      "ageMultiplier": 0.78,
+      "power": 58.5
     },
     "aule": {
       "name": "Aulë",
@@ -1560,11 +1560,11 @@
         "experience": 62
       },
       "age": 45,
-      "maxAge": 220,
+      "maxAge": 45,
       "vigor": "M",
       "rawScore": 62.4,
-      "ageMultiplier": 0.84,
-      "power": 52.4
+      "ageMultiplier": 0.45,
+      "power": 28.1
     },
     "ecthelion": {
       "name": "Ecthelion",
