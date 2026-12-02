@@ -503,11 +503,16 @@ ${placeholders}`,
   let portraitFiles: string[] | null = null;
   const portraitFileCache = new Map<string, string | null>();
   function portraitFile(c: any): string | null {
-    if (!portraitFileCache.has(c.slug)) {
+    // portraitKeys(c) covers slug plus every name/alias the fight payload may
+    // present under; keyed by that set the map reuses one computed result for
+    // all the aliases that resolve to the same file instead of probing SQLite
+    // repeatedly with each variant and never storing the match.
+    const matcherKey = c?.slug ? [...portraitKeys(c)].join("|") : c?.slug;
+    if (matcherKey && !portraitFileCache.has(matcherKey)) {
       portraitFiles ??= platform.imageFiles();
-      portraitFileCache.set(c.slug, matchPortraitFile(portraitFiles, portraitKeys(c)) ?? null);
+      portraitFileCache.set(matcherKey, matchPortraitFile(portraitFiles, portraitKeys(c)) ?? null);
     }
-    return portraitFileCache.get(c.slug) ?? null;
+    return portraitFileCache.get(matcherKey ?? c?.slug) ?? null;
   }
 
   // The same portrait is requested repeatedly by character cards and guide
