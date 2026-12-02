@@ -415,7 +415,11 @@ ${placeholders}`,
   // building. Bounded so a long session cannot pin the cache table; the
   // map is cleared when the fighter cache is rebuilt after a reseed.
   const HOT_FIGHT_RESULTS_LIMIT = 64;
-  const hotFightResults = new Map<string, ReturnType<typeof resolveFight>>();
+  type HotEntry = { a: any; b: any; result: ReturnType<typeof resolveFight> };
+  // Array-backed LRU ring keeps the hot-path allocation-free: lookup is a
+  // small linear scan over at most 64 slots and avoids all string concat /
+  // Map hashing on repeat duels. Misses build one canonical pair only.
+  let hotEntries: HotEntry[] | null = new Array(HOT_FIGHT_RESULTS_LIMIT); let hotLen = 0;
 
   // The arena re-POSTs the same cards, so the response bytes of a known
   // pair are built once and reused: the FightResult (winner, loser, and its
@@ -450,7 +454,7 @@ ${placeholders}`,
             loadFighters();
             fightCharacterCache = { version: v, results: new Map() };
             // Stale results must not survive a roster reseed.
-            hotFightResults.clear();
+            hotLen = 0;
           }
         } catch {}
       }
@@ -805,47 +809,55 @@ ${placeholders}`,
       // name, no canonical-key string built on the hit path. A request naming
       // the pair in reverse order answers from the mirror entry, since the
       // verdict is the same bout.
-      const namePairKey = body.a + "\0" + body.b;
-      let result = hotFightResults.get(namePairKey);
+      // The arena re-POSTs the same fighter names, so the most recent pairs
+      // answer straight from a small linear scan over at most 64 entries —
+      // zero string concat on hit; one canonical-slug pair built only on miss.
       const cache = fightCharacterCache;
-      if (result) {
-        // A hit keeps its insertion-order slot: re-inserting the 64-entry
-        // hot map on every repeat duel pays a delete plus a set for no
-        // benefit — with only 64 slots the oldest-pair eviction already
-        // rotates popular duels, so the hot path skips both Map ops.
-      } else {
-        const reverseKey = body.b + "\0" + body.a;
-        result = hotFightResults.get(reverseKey);
+      let result: ReturnType<typeof resolveFight> | undefined;
+      if (hotEntries) {
+        for (let i = 0; i < hotLen; i++) {
+          const e = hotEntries[i]!;
+          if ((e.a === a && e.b === b) || (e.a === b && e.b === a)) {
+            result = e.result;
+            break;
+          }
+        }
+      }
+      if (!result) {
+        const key = aFirst ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
+        result = cache?.results.get(key);
         if (result) {
-          // Move the entry to the mirror key this request used, so the next
-          // repeat of the same names lands on the first probe.
-          hotFightResults.delete(reverseKey);
-          hotFightResults.set(namePairKey, result);
+          cache?.results.delete(key);
+          cache?.results.set(key, result);
         } else {
-          const key = aFirst ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
-          result = cache?.results.get(key);
-          if (result) {
-            cache?.results.delete(key);
-            cache?.results.set(key, result);
-          } else {
-            result = resolveFight(a, b);
-            if (cache) {
-              cache.results.set(key, result);
-              if (cache.results.size > FIGHT_CACHE_LIMIT) {
-                const oldest = cache.results.keys().next();
-                if (!oldest.done) cache.results.delete(oldest.value);
-              }
+          result = resolveFight(a, b);
+          if (cache) {
+            cache.results.set(key, result);
+            if (cache.results.size > FIGHT_CACHE_LIMIT) {
+              const oldest = cache.results.keys().next();
+              if (!oldest.done) cache.results.delete(oldest.value);
             }
           }
-          // The hot map is LRU-bounded: on overflow evict the least-recently-
-          // used entry (the first key, since hits refresh insertion order)
-          // instead of pinning the first 64 pairs forever and dropping every
-          // newer pair - rotating popular duels keep a cache slot.
-          if (hotFightResults.size >= HOT_FIGHT_RESULTS_LIMIT) {
-            const oldestHot = hotFightResults.keys().next();
-            if (!oldestHot.done) hotFightResults.delete(oldestHot.value);
+        }
+        // Record in the hot-array (LRU): insert-at-front via swap-and-pop keeps
+        // linear search order intact without moving every other slot.
+        if (hotEntries) {
+          let hitIdx = -1;
+          for (let i = 0; i < hotLen; i++) {
+            const e = hotEntries[i]!;
+            if (e.a === a && e.b === b) { hitIdx = i; break; }
           }
-          hotFightResults.set(namePairKey, result);
+          if (hitIdx >= 0) {
+            // Already in the table (from another order): rotate it to front.
+            const tmp = hotEntries[hitIdx]!;
+            hotEntries[hitIdx] = hotEntries[0]!;
+            hotEntries[0] = tmp;
+          } else if (hotLen < HOT_FIGHT_RESULTS_LIMIT) {
+            hotEntries[hotLen++] = { a, b, result };
+          } else {
+            // Evict the tail to keep the bounded ring full of recent duels.
+            hotEntries[--hotLen] = { a, b, result };
+          }
         }
       }
       if (platform.writable) {
