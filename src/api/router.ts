@@ -197,13 +197,6 @@ ${placeholders}`,
     // 4-value rows, so a single shift yields the duel count both as the
     // running total and as the chunk-walk bound — one read, one shift.
     const rowCount = params.length >> 2;
-    // Reset the queue to empty: every queued duel has just been written to the
-    // chronicle, so there is nothing left to retain. The write path appends at
-    // fightQueue.length, so any stale slots kept in the buffer would both
-    // miscount the next flush's rowCount and re-insert garbage values; an empty
-    // queue keeps the bounded chronicle correct at zero steady-state cost, and
-    // the next run of duels regrows it as needed.
-    params.length = 0;
     totalFights += rowCount;
     // Bound the chunk walk to the rows actually flushed, not the buffer's warm
     // capacity: walking a floored length would re-insert the stale values that
@@ -251,6 +244,10 @@ ${placeholders}`,
       }
       if (offset >= pLen) break;
     }
+    // Truncate only after every value has been read. Resetting before the
+    // chunk walk turned each params[offset+i] into undefined and bound NULL
+    // into fights.winner_id on every chronicle write.
+    params.length = 0;
   };
   /** Write the queued duels to the chronicle in one transaction. */
   const flushFights = () => {
