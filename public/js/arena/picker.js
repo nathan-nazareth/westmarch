@@ -403,16 +403,6 @@ export function clearHint(side) {
   if (el) el.classList.remove("is-ambient");
 }
 
-export function showHint(side) {
-  const other = side === "a" ? "b" : "a";
-  const el = document.getElementById(`searchbox-${other}`);
-  if (el) el.classList.add("is-ambient");
-}
-export function clearHint(side) {
-  const el = document.getElementById(`searchbox-${side}`);
-  if (el) el.classList.remove("is-ambient");
-}
-
 /* ── Search box wiring (instant, keyboard-navigable) ── */
 export function wireSearchBoxes() {
   const firstInput = $("input-a");
