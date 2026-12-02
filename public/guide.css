@@ -18,7 +18,7 @@
   --paper-soft: #f8f0df;
   --rubric-wash: rgba(138, 47, 31, .07);
 }
-html { background: var(--paper); }
+html { background: var(--paper); overflow-x: hidden; }
 body {
   font-family: var(--font-serif);
   background:
