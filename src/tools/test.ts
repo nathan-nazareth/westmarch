@@ -500,8 +500,11 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
   const badJoin = (copy.query("SELECT COUNT(*) AS n FROM fights f LEFT JOIN characters c ON c.id = f.winner_id WHERE c.id IS NULL").get() as { n: number }).n;
   ok(badJoin === 0, "chronicle: every winner_id resolves to a character row");
   copy.close();
-  // Windows keeps a beat of lock after close; retries ride it out.
-  rmSync(scratch, { force: true, maxRetries: 10, retryDelay: 100 });
+  // Windows holds the file a beat after close; a short retry loop rides it
+  // out, and a leftover temp file is not worth failing the suite over.
+  try {
+    rmSync(scratch, { force: true, maxRetries: 20, retryDelay: 100 });
+  } catch {}
 }
 
 // 12. Commit-style validator
