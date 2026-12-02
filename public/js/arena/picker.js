@@ -11,6 +11,10 @@ import { updateCenter } from "./tape.js";
 const opts = { a: [], b: [] };
 const activeIdx = { a: -1, b: -1 };
 let searchShortcutWired = false;
+// A shared debounce so typing "Gala" doesn't instantly snap into "Galadriel"
+// while the user is still forming the name — wait for the next keystroke gap
+// before picking on a lone result.
+let pickTimer = null;
 
 /* When the closest match differs from the typed name only by alias, name the
    alias the user actually typed — e.g. "Morgoth" → "Melkor — also known as
@@ -536,25 +540,32 @@ export function wireSearchBoxes() {
         clearSide(side, { focus: false });
       }
       clearTimeout(searchTimer);
+      // Drain any pending auto-pick so a fresh keystroke starts a new window
+      // rather than racing a stale timer against a changed query.
+      clearTimeout(pickTimer);
       const q = input.value.trim();
       if (!q) { closeDrop(side); clearSide(side); return; }
       const opponent = opponentOf(side);
-      // A single unambiguous match picks itself immediately — mouse users get
-      // instant feedback and keyboard users skip a keystroke without losing
-      // the dropdown: arrow keys still work once it appears, and a second
-      // query overwrites whatever was chosen.
-      const instant = searchRoster(q, opponent?.slug);
-      if (instant.length === 1 && !opponent || (instant.length === 1 && instant[0].slug !== opponent?.slug)) {
-        const match = instant[0];
-        pick(side, match, { setInput: true });
-        const status = document.getElementById(`search-status-${side}`);
-        if (status && !state.b && side === "a") {
-          status.textContent = `${match.name} selected — choose the other warrior.`;
-        } else if (status && !state.a && side === "b") {
-          status.textContent = `${match.name} selected — choose the other warrior.`;
+      // A single unambiguous match waits briefly before choosing — gives the
+      // reader room to keep typing if the hit was only partial ("Gala" →
+      // "Galadriel", but maybe they meant "Galahad"). Arrow keys and Enter
+      // still pick instantly regardless of whether the dropdown has appeared.
+      pickTimer = setTimeout(() => {
+        const instant = searchRoster(q, opponent?.slug);
+        if (
+          instant.length === 1 &&
+          (!opponent || instant[0].slug !== opponent.slug)
+        ) {
+          const match = instant[0];
+          pick(side, match, { setInput: true });
+          const status = document.getElementById(`search-status-${side}`);
+          if (status && !state.b && side === "a") {
+            status.textContent = `${match.name} selected — choose the other warrior.`;
+          } else if (status && !state.a && side === "b") {
+            status.textContent = `${match.name} selected — choose the other warrior.`;
+          }
         }
-        return;
-      }
+      }, 280);
       searchTimer = setTimeout(() => {
         if (!q) { closeDrop(side); clearSide(side); return; }
         const list = searchRoster(q, opponent?.slug); // local & instant — debounced

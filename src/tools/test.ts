@@ -559,7 +559,13 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
     "chronicle: no flushed row carries a NULL fighter id",
   );
   const afterRows = (copy.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n;
-  ok(afterRows >= beforeRows + duels - 1, `chronicle: the stress run recorded the bouts (${beforeRows} → ${afterRows})`);
+  // When the source table starts full (at the cap) the steady-state trim
+  // discards one old row per new row on every flush, so afterRows equals
+  // beforeRows even though all bouts were recorded; when under-capacity the
+  // last periodic trim may not have fired yet, hence the -1 fudge.
+  const atCap = beforeRows === FIGHT_CAP;
+  ok(atCap || afterRows >= beforeRows + duels - 1,
+    `chronicle: the stress run recorded the bouts (${beforeRows} → ${afterRows})${atCap ? " — table was at cap" : ""}`);
   ok(fightTotal({ prepare: (sql: string) => copy.query(sql) } as any) >= before + duels - 1, "chronicle: the duel counter advanced with the stress run");
   const badJoin = (copy.query("SELECT COUNT(*) AS n FROM fights f LEFT JOIN characters c ON c.id = f.winner_id WHERE c.id IS NULL").get() as { n: number }).n;
   ok(badJoin === 0, "chronicle: every winner_id resolves to a character row");
