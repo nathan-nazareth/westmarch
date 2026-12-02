@@ -314,6 +314,57 @@ const rohan = topNotables(notablesByPlace.get("rohan") ?? []);
 ok(rohan.length > 0 && rohan.length <= 12, "place-join: notables capped at 12");
 ok(homeByChar.get("eowyn") === "rohan", "place-join: Éowyn rides with Rohan");
 
+// 7b. The relations graph — forward and reverse edges, sibling derivation.
+import { relationsFor, type RelationRow } from "../domain/relations.js";
+{
+  const names: Record<string, string> = {
+    "earendil": "Eärendil", "elwing": "Elwing", "elros": "Elros", "elrond": "Elrond",
+    "elros-twin": "Elros", "glorfindel": "Glorfindel",
+  };
+  const nameOf = (slug: string) => names[slug] ?? null;
+  const rows: RelationRow[] = [
+    { owner: "earendil", other: "elrond", relation: "child", note: "half-elven" },
+    { owner: "elwing", other: "elrond", relation: "child", note: "" },
+    { owner: "elrond", other: "glorfindel", relation: "companion", note: "Gondolin" },
+    { owner: "glorfindel", other: "elrond", relation: "companion", note: "rivendell" },
+    { owner: "elrond", other: "stranger", relation: "ally", note: "unknown" },
+    { owner: "elrond", other: "glorfindel", relation: "enemy", note: "should never win" },
+    { owner: "earendil", other: "elwing", relation: "spouse", note: "" },
+  ];
+  const rel = relationsFor("elrond", rows, nameOf);
+  const byOther = new Map(rel.map((r) => [r.other, r]));
+  ok(rel.every((r) => r.name), "relations: every entry names a known character");
+  ok(!byOther.has("stranger"), "relations: unknown names are dropped, not rendered blank");
+  ok(byOther.get("earendil")?.relation === "parent", "relations: a declared child sees the parent (child→parent)");
+  ok(byOther.get("elwing")?.relation === "parent", "relations: mother rows reverse to parent too");
+  ok(byOther.get("elrond") === undefined, "relations: the viewer never lists themselves");
+  const saved = relationsFor("earendil", rows, nameOf);
+  const savedElrond = saved.find((r) => r.other === "elrond");
+  ok(savedElrond?.relation === "child" && savedElrond.note === "half-elven",
+    "relations: forward edges keep their own note (first wins)");
+  ok(saved.find((r) => r.other === "elwing")?.relation === "spouse", "relations: spouse is its own reverse");
+  // Shared parents derive a sibling edge.
+  const sib = relationsFor("elros", [
+    { owner: "elros", other: "earendil", relation: "father", note: "" },
+    { owner: "elrond", other: "earendil", relation: "father", note: "" },
+    { owner: "elrond", other: "elrond-twin-ghost", relation: "father", note: "" },
+  ], nameOf);
+  ok(sib.some((r) => r.other === "elrond" && r.relation === "sibling"), "relations: a shared father derives sibling");
+  // A sibling who is already listed keeps their first relation.
+  const both = relationsFor("elrond", [
+    { owner: "elrond", other: "elros-twin", relation: "ally", note: "" },
+    { owner: "elros-twin", other: "earendil", relation: "father", note: "" },
+    { owner: "elrond", other: "earendil", relation: "father", note: "" },
+  ], nameOf);
+  const elros = both.find((r) => r.other === "elros-twin");
+  ok(elros?.relation === "ally", "relations: the first relation wins over the derived sibling");
+  // An unknown relation falls through to itself in reverse.
+  const odd = relationsFor("glorfindel", [
+    { owner: "earendil", other: "glorfindel", relation: "rival", note: "" },
+  ], nameOf);
+  ok(odd[0]?.relation === "rival", "relations: unknown relations reverse to themselves");
+}
+
 // 8. Glossary of Middle-earth — one index of everything worth looking up
 const gChars = db.query("SELECT slug, name, aliases, species, faction, guide_desc, blurb, books FROM characters").all() as any[];
 const gPlaces = db.query("SELECT slug, name, type, region, description, deep, books FROM places").all() as any[];
