@@ -1,5 +1,5 @@
 // ── The tale of the tape: power, the five weighted stats, and vigour ─────
-import { $, isEldest, state, store } from "./core.js";
+import { $, esc, isEldest, state, store } from "./core.js";
 
 const rawOf = (c) =>
   c.strength * store.weights.strength + c.mental * store.weights.mental + c.weapon * store.weights.weapon +
