@@ -1051,7 +1051,7 @@ body {
 .reading-ch-body { padding: 2px 2px 16px calc(1.8em + 12px); }
 .reading-help {
   margin-top: var(--space-3); padding: var(--space-3) 14px; border-left: 3px solid var(--rubric);
-  background: var(--rubric-soft); border-radius: var(--radius-hair);
+  background: rgba(138, 47, 31, .08); border-radius: var(--radius-hair);
 }
 .reading-help p { margin: 6px 0 0; }
 .reading-help-tag {
