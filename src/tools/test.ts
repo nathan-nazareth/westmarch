@@ -20,7 +20,7 @@ import { createRateLimiter, clientAddress } from "../api/rate-limit.js";
 import { readNightShift, shiftWindow } from "../domain/nightshift.js";
 import { countVerseEntries, readVerseIndex, readVerseDoc } from "../domain/verse.js";
 import { readingBooks, readingBook, readingIndex } from "../content/reading/index.js";
-import { mailtoLink } from "../domain/request-mail.js";
+import { mailtoLink, deliverRequest } from "../domain/request-mail.js";
 
 let fails = 0;
 const ok = (cond: boolean, label: string) => {
@@ -1116,6 +1116,70 @@ ok(unparsable.length === 0,
     ok(statuses.slice(0, 6).every((s) => s === 201), "limits: a reader may write a few letters");
     ok(statuses.slice(6).every((s) => s === 429), "limits: a reader past the window is told to wait");
   } finally {
+    if (saved.formspree !== undefined) process.env.FORMSPREE_ENDPOINT = saved.formspree;
+    if (saved.resend !== undefined) process.env.RESEND_API_KEY = saved.resend;
+    if (saved.request !== undefined) process.env.REQUEST_EMAIL = saved.request;
+  }
+}
+
+// 16b. The mail providers — deliverRequest must tell Formspree from Resend,
+// survive a dead provider, and name no provider when none is configured.
+// Formspree, when configured, is final: a failing Formspree is not retried
+// through Resend. fetch is stubbed so the suite never talks to the network.
+{
+  const realFetch = globalThis.fetch;
+  const saved = {
+    formspree: process.env.FORMSPREE_ENDPOINT,
+    resend: process.env.RESEND_API_KEY,
+    request: process.env.REQUEST_EMAIL,
+  };
+  const letter = { kind: "place", name: "Nindalf", meaning: "The wet fen", email: "reader@example.com" };
+  try {
+    delete process.env.FORMSPREE_ENDPOINT;
+    delete process.env.RESEND_API_KEY;
+    delete process.env.REQUEST_EMAIL;
+    ok((await deliverRequest(letter)) === null, "mail: with no provider configured nobody is called");
+
+    let formSpreeCalls = 0;
+    (globalThis as any).fetch = async (url: string) => {
+      if (String(url).startsWith("https://formspree.io")) {
+        formSpreeCalls++;
+        return { ok: true, status: 200 };
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    };
+    process.env.FORMSPREE_ENDPOINT = "https://formspree.io/f/test";
+    ok((await deliverRequest(letter)) === "formspree", "mail: a live Formspree answers as formspree");
+    ok(formSpreeCalls === 1, "mail: Formspree receives exactly one call");
+
+    let resendAuth = "";
+    let resendCalls = 0;
+    (globalThis as any).fetch = async (url: string, init?: { headers?: Record<string, string> }) => {
+      if (String(url).startsWith("https://formspree.io")) return { ok: false, status: 500 };
+      if (String(url) === "https://api.resend.com/emails") {
+        resendCalls++;
+        resendAuth = init?.headers?.["Authorization"] ?? "";
+        return { ok: true, status: 200 };
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    };
+    process.env.RESEND_API_KEY = "re_test_key";
+    process.env.REQUEST_EMAIL = "keeper@example.com";
+    ok((await deliverRequest(letter)) === null, "mail: a failing Formspree is final — no Resend fallback");
+    ok(resendCalls === 0, "mail: Resend is not called while Formspree is configured");
+
+    delete process.env.FORMSPREE_ENDPOINT;
+    ok((await deliverRequest(letter)) === "resend", "mail: with Formspree unset, Resend answers");
+    ok(resendAuth === "Bearer re_test_key", "mail: Resend is called with the bearer key");
+
+    process.env.FORMSPREE_ENDPOINT = "https://formspree.io/f/test";
+    (globalThis as any).fetch = async (url: string) => {
+      if (String(url).startsWith("https://formspree.io")) return { ok: true, status: 200 };
+      throw new Error(`should not be called: ${url}`);
+    };
+    ok((await deliverRequest(letter)) === "formspree", "mail: Formspree wins when both providers are set");
+  } finally {
+    globalThis.fetch = realFetch;
     if (saved.formspree !== undefined) process.env.FORMSPREE_ENDPOINT = saved.formspree;
     if (saved.resend !== undefined) process.env.RESEND_API_KEY = saved.resend;
     if (saved.request !== undefined) process.env.REQUEST_EMAIL = saved.request;
