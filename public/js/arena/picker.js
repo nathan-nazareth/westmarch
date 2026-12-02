@@ -546,26 +546,40 @@ export function wireSearchBoxes() {
       const q = input.value.trim();
       if (!q) { closeDrop(side); clearSide(side); return; }
       const opponent = opponentOf(side);
-      // A single unambiguous match waits briefly before choosing — gives the
-      // reader room to keep typing if the hit was only partial ("Gala" →
-      // "Galadriel", but maybe they meant "Galahad"). Arrow keys and Enter
-      // still pick instantly regardless of whether the dropdown has appeared.
-      pickTimer = setTimeout(() => {
-        const instant = searchRoster(q, opponent?.slug);
-        if (
-          instant.length === 1 &&
-          (!opponent || instant[0].slug !== opponent.slug)
-        ) {
-          const match = instant[0];
-          pick(side, match, { setInput: true });
-          const status = document.getElementById(`search-status-${side}`);
-          if (status && !state.b && side === "a") {
-            status.textContent = `${match.name} selected — choose the other warrior.`;
-          } else if (status && !state.a && side === "b") {
-            status.textContent = `${match.name} selected — choose the other warrior.`;
+      // An exact name match is picked immediately so the reader does not have
+      // to press Enter to see the card — the blur handler only re-fills the
+      // box on a fuzzy miss, never on a confirmed exact hit. Partial matches
+      // ("Gala" → "Galadriel") wait until the reader stops typing.
+      const instant = searchRoster(q, opponent?.slug);
+      if (
+        instant.length === 1 &&
+        (!opponent || instant[0].slug !== opponent.slug) &&
+        clean(normalize(instant[0].name)) === clean(q)
+      ) {
+        pick(side, instant[0], { setInput: true });
+        clearTimeout(searchTimer); // cancel the debounce — the pick is settled
+        const status = document.getElementById(`search-status-${side}`);
+        if (status) status.textContent = `${instant[0].name} selected — ${!state.b ? "choose the other warrior." : "press F or Enter to start the duel."}`;
+      } else {
+        // A single unambiguous *partial* match waits briefly before choosing —
+        // gives the reader room to keep typing if the hit was only partial
+        // ("Gala" → "Galadriel", but maybe they meant "Galahad"). Arrow keys
+        // and Enter still pick instantly regardless of whether the dropdown has
+        // appeared.
+        clearTimeout(pickTimer);
+        pickTimer = setTimeout(() => {
+          const list = searchRoster(q, opponent?.slug);
+          if (
+            list.length === 1 &&
+            (!opponent || list[0].slug !== opponent.slug)
+          ) {
+            const match = list[0];
+            pick(side, match, { setInput: true });
+            const status = document.getElementById(`search-status-${side}`);
+            if (status) status.textContent = `${match.name} selected — ${!state.b ? "choose the other warrior." : "press F or Enter to start the duel."}`;
           }
-        }
-      }, 280);
+        }, 280);
+      }
       searchTimer = setTimeout(() => {
         if (!q) { closeDrop(side); clearSide(side); return; }
         const list = searchRoster(q, opponent?.slug); // local & instant — debounced
