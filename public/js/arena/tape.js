@@ -19,7 +19,6 @@ const TAPE = [
 // instead of a linear scan of the seven rows.
 const TAPE_BY_KEY = new Map(TAPE.map((r) => [r.key, r]));
 
-let enterWired = false;
 export function updateCenter() {
   const both = !!(state.a && state.b);
   const tape = $("tape");
@@ -31,7 +30,14 @@ export function updateCenter() {
   // while its rows stay focusable (axe aria-hidden-focus).
   tape.hidden = !both;
   tape.setAttribute("aria-hidden", both ? "false" : "true");
-  if (tapeToggle) tapeToggle.hidden = !both;
+  if (tapeToggle) {
+    tapeToggle.hidden = !both;
+    const winnerName = state.a && state.b ? `${state.a.name} ⚡${state.a.power} · ${state.b.name} ⚡${state.b.power}` : null;
+    tapeToggle.title = winnerName || "";
+    tapeToggle.textContent = winnerName
+      ? `the tale of the tape — ${winnerName}`
+      : `Show full comparison`;
+  }
   if (tapeLabel) tapeLabel.hidden = !both;
   updateFightButton();
   if (both) {
