@@ -157,10 +157,10 @@ body {
   transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease), background var(--duration) var(--ease), transform var(--duration-fast) var(--ease);
   user-select: none; white-space: nowrap;
 }
-.spoiler-toggle .lamp { font-size: .95rem; filter: grayscale(1) opacity(.55); transition: filter var(--duration-slow) var(--ease); }
+.spoiler-toggle .lamp { font-size: .95rem; filter: grayscale(1) opacity(.55); transition: filter var(--duration-slow) var(--ease), transform var(--duration-fast) var(--ease-emphasized); display: inline-block; }
 .spoiler-toggle:hover { border-color: var(--rubric-soft); background: var(--paper-raised); }
 .spoiler-toggle.on { color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.06); }
-.spoiler-toggle.on .lamp { filter: none; }
+.spoiler-toggle.on .lamp { filter: none; transform: scale(1.18); }
 .spoiler-toggle:active { transform: translateY(1px); }
 .spoiler-toggle:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
