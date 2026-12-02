@@ -44,40 +44,30 @@ export function splitAliases(aliases: string | null | undefined): string[] {
  */
 export function buildNameIndex(rows: readonly NamedFighter[]): Map<string, string> {
   const index = new Map<string, string>();
-  // A name outranks an alias; between equals the stronger fighter wins, and
-  // an exact tie falls to the alphabetically first slug.
-  const kind = new Map<string, "name" | "alias">();
-
+  // Sort descending by power so stronger fighters win ties; ties break by
+  // slug alphabetically via put(). Names must be inserted before aliases
+  // so that a fighter's own name always beats another fighter's alias.
+  const sorted = [...rows].sort((a, b) => (b.power ?? 0) - (a.power ?? 0) || (a.slug < b.slug ? -1 : 1));
   const power = new Map(rows.map((r) => [r.slug, r.power ?? 0] as const));
-
-  const better = (a: string, b: string) => {
-    const pa = power.get(a) ?? 0;
-    const pb = power.get(b) ?? 0;
-    if (pa !== pb) return pa > pb;
-    return a < b;
-  };
 
   const put = (key: string, slug: string, isAlias: boolean) => {
     if (!key) return;
     const held = index.get(key);
     if (held === undefined) {
       index.set(key, slug);
-      kind.set(key, isAlias ? "alias" : "name");
       return;
     }
-    const heldKind = kind.get(key);
-    if (heldKind === "name" && isAlias) return;
-    if (heldKind === "alias" && !isAlias) {
-      index.set(key, slug);
-      kind.set(key, "name");
-      return;
-    }
-    if (better(slug, held)) index.set(key, slug);
+    if (power.get(slug)! > power.get(held)!) index.set(key, slug);
   };
 
-  for (const row of rows) put(normName(row.name), row.slug, false);
-  for (const row of rows) {
-    for (const alias of splitAliases(row.aliases)) put(normName(alias), row.slug, true);
+  for (const row of sorted) {
+    const normNameKey = normName(row.name);
+    put(normNameKey, row.slug, false);
+    const aliases = String(row.aliases ?? "").split(",");
+    for (let ai = 0; ai < aliases.length; ai++) {
+      const a = aliases[ai].trim();
+      if (a) put(normName(a), row.slug, true);
+    }
   }
   return index;
 }
