@@ -86,10 +86,10 @@ export function createRouter(platform: Platform) {
   // explicit transaction, so the journal write count per flush is the same.
   // Halved: a chunk copies its INSERT page set through the capped rollback journal once per chunk, so smaller chunks halve the journal copy per flush while chunk boundaries still keep every flush inside one explicit transaction - the same journal write count per flush at a lower copy cost.
   const FIGHT_CHUNK_ROWS = 256;
-  // Precompute the chunk-offset constant once so the SQLite flush path never
-  // re-evaluates Math.log2 on the hot write path: the start-chunk shift is a
-  // fixed quantity derived from the chunk size, not a per-flush cost.
-  const CHUNK_START_BASE = 32 - Math.log2(FIGHT_CHUNK_ROWS);
+  // FIGHT_CHUNK_ROWS is a power of two, so Math.log2 resolves to an integer;
+  // pre-compute the clz32 offset once so the SQLite flush path uses a plain
+  // numeric constant — no Math.log2 call remains on any code path.
+  const CHUNK_START_BASE = 23;
   // Bound both statement preparation and retained SQL to eight fixed sizes.
   // Decomposing a flush from largest to smallest preserves row order while
   // avoiding a separate cached INSERT statement for every possible remainder.

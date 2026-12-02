@@ -33,6 +33,14 @@ const AGE_EFFECT_CACHE = new Map<Vigor, Map<number, Map<number, number>>>();
 const AGE_EFFECT_CACHE_LIMIT = 256;
 let ageEffectCacheSize = 0;
 
+// Hoist per-vigor coefficients used inside ageEffect() to module scope so
+// the four constant divisions are parsed once instead of re-evaluated from
+// literals on every cache miss.
+const SQRT_TOUGH = 0.3 / 0.45;
+const POW_TOUGH_EXP = 1.5;
+const POW_MORT_EXP = 1.3;
+const MORT_PEAK = 0.3;
+
 /** Effect of age on combat power, 0..1 - see species.ts for the lore. */
 export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
   let ageCache = AGE_EFFECT_CACHE.get(vigor)?.get(age);
@@ -42,12 +50,6 @@ export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
   // Immortal: power grows with age, never declines. Let frac exceed 1
   // when age > maxAge so older immortals are more powerful.
   const frac = vigor === "I" ? age / maxAge : Math.max(0, Math.min(1, age / maxAge));
-  // Hoist per-vigor coefficients used inside the branches below so they are
-  // parsed once per call-site rather than re-evaluated from literals each time.
-  const sqrtTough = 0.3 / 0.45;
-  const powToughExp = 1.5;
-  const powMortExp = 1.3;
-  const mortPeak = 0.3;
   let effect: number;
   if (vigor === "I") {
     effect = 0.55 + 0.45 * Math.sqrt(frac);
@@ -55,12 +57,12 @@ export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
     // Tough-bred: long plateau, barely fades (dwarves die fighting).
     effect = frac < 0.55
       ? 0.7 + 0.3 * (frac / 0.55)
-      : 1 - 0.15 * Math.pow((frac - 0.55) * sqrtTough, powToughExp);
+      : 1 - 0.15 * Math.pow((frac - 0.55) * SQRT_TOUGH, POW_TOUGH_EXP);
   } else {
     // Mortal: peak near 30% of life, then decline.
-    effect = frac < mortPeak
-      ? 0.5 + 0.5 * (frac / mortPeak)
-      : 1 - 0.55 * Math.pow((frac - mortPeak) / (1 - mortPeak), powMortExp);
+    effect = frac < MORT_PEAK
+      ? 0.5 + 0.5 * (frac / MORT_PEAK)
+      : 1 - 0.55 * Math.pow((frac - MORT_PEAK) / (1 - MORT_PEAK), POW_MORT_EXP);
   }
 
   // Evict a single vigor's tree when the global cache cap is reached,
