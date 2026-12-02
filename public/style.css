@@ -213,7 +213,16 @@ h1 {
 
 .fname { margin: var(--space-3) 0 2px; font-size: 1.3rem; color: var(--gold-bright); text-wrap: balance; }
 .fmeta { margin: 0 0 6px; color: var(--quiet); font-size: .85rem; font-style: italic; }
-.akas { margin: 0; font-size: .72rem; color: var(--quiet); }
+.akas {
+  margin: 0;
+  font-size: .75rem;
+  color: var(--quiet);
+  padding-top: 4px;
+  /* A hairline rule sets the aliases apart from the species/faction meta —
+     the same visual language as the powerline below, keeping the card
+     internally structured without needing an extra wrapper element. */
+  border-top: 1px solid var(--panel-edge);
+}
 .akas::first-letter { text-transform: uppercase; }
 .blurb { margin: 6px 0 12px; font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.5; min-height: 2.4em; }
 
