@@ -192,7 +192,7 @@ export function clearResult() {
   if (wFill) wFill.setAttribute("width", "50");
   if (lFill) { lFill.setAttribute("x", "50"); lFill.setAttribute("width", "50"); }
   hideError();
-  document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated"));
+  document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated", "selected"));
   document.querySelectorAll(".badge").forEach((el) => (el.hidden = true));
   $("tape").querySelectorAll(".tape-row").forEach((el) => el.classList.remove("lead-a", "lead-b"));
   // Restore the tab title to reflect the current matchup, not the last verdict.

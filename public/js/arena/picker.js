@@ -145,6 +145,7 @@ function advanceFocus(side) {
 export function renderCard(side, c) {
   const card = $(`card-${side}`);
   card.hidden = false;
+  card.classList.add("selected");
   card.classList.remove("victorious", "defeated");
   const badge = $(`badge-${side}`);
   if (badge) {
@@ -229,7 +230,7 @@ export function clearSide(side, { focus = true } = {}) {
   $(`card-${side}`).hidden = true;
   $(`hint-${side}`).hidden = false;
   $(`badge-${side}`).hidden = true;
-  $(`card-${side}`).classList.remove("victorious", "defeated");
+  $(`card-${side}`).classList.remove("victorious", "defeated", "selected");
   clearResult();
   updateCenter();
   syncUrl();
