@@ -435,12 +435,12 @@ ${placeholders}`,
   // 4-second delay before a reseeded roster is picked up — the guide's 250 ms
   // coalesced check keeps content pages fresh in the meantime.
   const DATA_VERSION_CHECK_MS = 4000;
-  let dataVersionCheckedAt = 0;
 
   function fightCharacters(aName: string, bName: string): [any | null, any | null] {
     // Rebuild only when another process has committed a new data version;
     // coalesce checks to avoid a DB round-trip on every duel.
     if (platform.writable) {
+      // Write-only path: check at most once per DATA_VERSION_CHECK_MS.
       const now = Date.now();
       if (now - dataVersionCheckedAt >= DATA_VERSION_CHECK_MS) {
         dataVersionCheckedAt = now;
@@ -454,8 +454,13 @@ ${placeholders}`,
           }
         } catch {}
       }
-    } else if (!fightCharacterCache) {
-      fightCharacterCache = { version: 0, results: new Map() };
+    } else {
+      // Read-only deployment: one warm cache for life — the roster never changes
+      // after deploy, so no stale-data risk and no PRAGMA probe. Use -1 to match
+      // the writable seed so first-request initialization is cheap.
+      if (!fightCharacterCache) {
+        fightCharacterCache = { version: -1, results: new Map() };
+      }
     }
 
     // A slug names one fighter, and so does a name or an alias. The slug wins
@@ -475,6 +480,10 @@ ${placeholders}`,
 
     return [a, b];
   }
+
+  /** Guard used by data-version probes across several routes. Initialized to zero
+   *  so the first call always proceeds; updated in place by each coalesced check. */
+  let dataVersionCheckedAt = 0;
 
   // Search is called repeatedly while the visitor types. Keep its small,
   // read-only roster snapshot in memory and refresh it only when another
