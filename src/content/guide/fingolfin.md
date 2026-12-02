@@ -1,6 +1,6 @@
 # Fingolfin
 
-**Fingolfin**, High King of the Noldor in Middle-earth, was the youngest son of Finwë by his second wife Indis (*The Silmarillion*, "Of the Return of the Noldor"). He was the elder half-brother of [[Fëanor]], though the two were divided by temperament and loyalty — where Fëanor blazed with pride and fire, Fingolfin ruled with patience and martial prowess. After the Kinslaying at Alqualondë, Fingolfin led the greatest of the three companies of exiled Noldor across the Ice-bound Helcaraxë into Middle-earth (*The Silmarillion*, "Of the Flight of the Noldor").
+**Fingolfin**, High King of the Noldor in Middle-earth, was the second son of Finwë by his second wife Indis (*The Silmarillion*, "Of the Return of the Noldor"). He was the younger half-brother of [[Fëanor]], though the two were divided by temperament and loyalty — where Fëanor blazed with pride and fire, Fingolfin ruled with patience and martial prowess. After the Kinslaying at Alqualondë, Fingolfin led the greatest of the three companies of exiled Noldor across the Ice-bound Helcaraxë into Middle-earth (*The Silmarillion*, "Of the Flight of the Noldor").
 
 ### {{guide_desc}}
 
