@@ -196,7 +196,7 @@ export async function loadHistory() {
     // timestamp hoverable so a user can pin down when a fight actually happened.
     const when = `<span class="when" data-when="${esc(f.fought_at)}" title="${esc(f.fought_at)}">${esc(relTime(f.fought_at))}</span>`;
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
-      html += `<li><button class="hist-row" type="button" title="Replay this matchup" aria-label="Replay this matchup: ${esc(f.winner)} versus ${esc(f.loser)}" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>↻ Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</button></li>`;
+      html += `<li><button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>↻ Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</button></li>`;
     } else {
       const dismiss = canDismiss ? `<button class="hist-dismiss" type="button" data-stale-winner="${esc(f.winner)}" data-stale-loser="${esc(f.loser)}" title="Dismiss this stale entry" aria-label="Dismiss stale entry: ${esc(f.winner)} bested ${esc(f.loser)}">✕</button>` : "";
       html += `<li class="quiet"><span class="stale" title="This warrior is no longer in the roster, so this old matchup cannot be replayed"><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}${dismiss}</li>`;

@@ -26,8 +26,11 @@ export function updateCenter() {
   const tapeLabel = $("tape-label");
   const tapeToggle = $("tape-toggle");
   // Auto-show the tape whenever both warriors stand — it's worth seeing while
-  // picking too, so readers can watch the gaps close.
-  if (both) tape.hidden = false;
+  // picking too, so readers can watch the gaps close. aria-hidden must follow:
+  // its static "true" from markup would hide a visible tape from readers
+  // while its rows stay focusable (axe aria-hidden-focus).
+  tape.hidden = !both;
+  tape.setAttribute("aria-hidden", both ? "false" : "true");
   if (tapeToggle) tapeToggle.hidden = !both;
   if (tapeLabel) tapeLabel.hidden = !both;
   updateFightButton();
