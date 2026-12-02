@@ -203,7 +203,17 @@ export async function loadHistory() {
     }
   }
   ul.innerHTML = html; // one write instead of per-row appendChild + innerHTML reflows
-  document.querySelector("[data-history-clear]")?.removeAttribute("hidden");
+  const clearBtn = document.querySelector("[data-history-clear]");
+  if (clearBtn) {
+    // A chronicle with rows arms the clear button for action; disarm it any-
+    // way — a remembered armed state would fire on a second tap after the list
+    // was rebuilt and no longer matched what the user asked to clear.
+    clearTimeout(clearConfirmTimer);
+    delete clearBtn.dataset.armed;
+    clearBtn.textContent = "Clear";
+    clearBtn.removeAttribute("aria-label");
+    clearBtn.removeAttribute("hidden");
+  }
   // Keep the "… ago" labels honest on a long-open page: re-stamp every minute,
   // no re-render, and never more than one clock.
   if (!historyClockStarted) {
