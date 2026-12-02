@@ -59,7 +59,20 @@ document.addEventListener("keydown", (e) => {
   swapSides();
 });
 
-// The "/" shortcut belongs to picker.js, which sends the caret to the slot
+// "F" puts keyboard users one keystroke away from resolving: after both warriors
+// are chosen the bar reads "f Resolve · s Swap", and pressing F now focuses the
+// Resolve button without any tabbing — Enter or Space completes the fight.
+// When only one side is filled the bar shows "/ Search" instead, so F is inactive.
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "f" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (!state.a || !state.b || state.resolving) return;
+  e.preventDefault();
+  fightBtn.focus();
+});
+
+// The "\" shortcut belongs to picker.js, which sends the caret to the slot
 // that still needs a warrior instead of always back to the first one.
 document.addEventListener("keydown", (e) => {
   if (e.key !== "/" || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -80,6 +93,7 @@ document.addEventListener("keydown", (e) => {
 // first search box so the user can start typing a name right away.
 document.addEventListener("DOMContentLoaded", () => {
   const inputA = document.getElementById("input-a");
+  const inputB = document.getElementById("input-b");
   const fightBtn = document.getElementById("fight-btn");
   if (state.a && state.b && fightBtn) {
     // A shared ?a=&b= link lands the reader at the top of the page with the
@@ -89,7 +103,15 @@ document.addEventListener("DOMContentLoaded", () => {
     fightBtn.focus({ preventScroll: true });
     fightBtn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   } else if (inputA) {
-    inputA.focus();
+    // On a fresh board, the most useful place for the hands is the first
+    // empty search box — if side B is already filled (e.g. from a Back-button
+    // journey), put the caret at side A so typing immediately starts a new
+    // warrior instead of needing to click or tab somewhere else.
+    const targetInput = state.b ? inputA : inputB;
+    if (targetInput) {
+      targetInput.focus();
+      targetInput.select();
+    }
   }
   // Wire the floating “next action” button once it enters the DOM.
   const floater = $("floater");
