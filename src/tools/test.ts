@@ -1158,7 +1158,7 @@ ok(unparsable.length === 0,
       if (String(url).startsWith("https://formspree.io")) return { ok: false, status: 500 };
       if (String(url) === "https://api.resend.com/emails") {
         resendCalls++;
-        resendAuth = init?.headers?.["Authorization"] ?? "";
+        resendAuth = init?.headers?.["authorization"] ?? init?.headers?.["Authorization"] ?? "";
         return { ok: true, status: 200 };
       }
       throw new Error(`unexpected fetch ${url}`);
