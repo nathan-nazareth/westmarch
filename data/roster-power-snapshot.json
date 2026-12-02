@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T05:02:03.709Z",
+  "generated": "2026-12-02T09:08:49.325Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -82,7 +82,7 @@
       "vigor": "T",
       "rawScore": 44.5,
       "ageMultiplier": 1,
-      "power": 44.4
+      "power": 44.5
     },
     "amdir": {
       "name": "Amdír",
@@ -462,7 +462,7 @@
       "vigor": "T",
       "rawScore": 80.6,
       "ageMultiplier": 1,
-      "power": 80.4
+      "power": 80.5
     },
     "azog": {
       "name": "Azog",
@@ -481,7 +481,7 @@
       "vigor": "T",
       "rawScore": 79.1,
       "ageMultiplier": 0.96,
-      "power": 76.2
+      "power": 78.6
     },
     "bain": {
       "name": "Bain",
@@ -785,7 +785,7 @@
       "vigor": "T",
       "rawScore": 56.6,
       "ageMultiplier": 0.96,
-      "power": 54.1
+      "power": 56.2
     },
     "beruthiel": {
       "name": "Berúthiel",
@@ -937,7 +937,7 @@
       "vigor": "T",
       "rawScore": 73.6,
       "ageMultiplier": 0.97,
-      "power": 71.5
+      "power": 73.3
     },
     "bombur": {
       "name": "Bombur",
@@ -1450,7 +1450,7 @@
       "vigor": "T",
       "rawScore": 78.2,
       "ageMultiplier": 0.93,
-      "power": 72.4
+      "power": 77.3
     },
     "durin-the-deathless": {
       "name": "Durin the Deathless",
@@ -1469,7 +1469,7 @@
       "vigor": "T",
       "rawScore": 88.3,
       "ageMultiplier": 0.87,
-      "power": 76.7
+      "power": 86.4
     },
     "durins-bane": {
       "name": "Durin's Bane",
@@ -1659,7 +1659,7 @@
       "vigor": "T",
       "rawScore": 81.7,
       "ageMultiplier": 0.99,
-      "power": 80.5
+      "power": 81.5
     },
     "elenwe": {
       "name": "Elenwë",
@@ -1773,7 +1773,7 @@
       "vigor": "T",
       "rawScore": 90.2,
       "ageMultiplier": 0.87,
-      "power": 78.5
+      "power": 88.3
     },
     "elwing": {
       "name": "Elwing",
@@ -1801,7 +1801,7 @@
       "faction": "Nan Elmoth",
       "stats": {
         "strength": 78,
-        "mental": 80,
+        "mental": 84,
         "weapon": 86,
         "agility": 76,
         "experience": 80
@@ -1809,9 +1809,9 @@
       "age": 3200,
       "maxAge": 4500,
       "vigor": "I",
-      "rawScore": 80.4,
+      "rawScore": 81.1,
       "ageMultiplier": 0.93,
-      "power": 74.7
+      "power": 75.4
     },
     "eomer": {
       "name": "Éomer",
@@ -1868,7 +1868,7 @@
       "vigor": "T",
       "rawScore": 70.7,
       "ageMultiplier": 0.99,
-      "power": 70.3
+      "power": 70.6
     },
     "eowyn": {
       "name": "Éowyn",
@@ -2457,7 +2457,7 @@
       "vigor": "T",
       "rawScore": 65.7,
       "ageMultiplier": 0.97,
-      "power": 64
+      "power": 65.4
     },
     "gil-galad": {
       "name": "Gil-galad",
@@ -2647,7 +2647,7 @@
       "vigor": "T",
       "rawScore": 61,
       "ageMultiplier": 0.88,
-      "power": 53.8
+      "power": 59.8
     },
     "gorbag": {
       "name": "Gorbag",
@@ -2666,7 +2666,7 @@
       "vigor": "T",
       "rawScore": 67.1,
       "ageMultiplier": 0.97,
-      "power": 65.1
+      "power": 66.8
     },
     "gothmog": {
       "name": "Gothmog",
@@ -2704,7 +2704,7 @@
       "vigor": "T",
       "rawScore": 68.7,
       "ageMultiplier": 0.99,
-      "power": 68.4
+      "power": 68.7
     },
     "great-huorn": {
       "name": "Great Huorn",
@@ -2818,7 +2818,7 @@
       "vigor": "T",
       "rawScore": 66.7,
       "ageMultiplier": 0.99,
-      "power": 66.3
+      "power": 66.6
     },
     "gror": {
       "name": "Grór",
@@ -2875,7 +2875,7 @@
       "vigor": "T",
       "rawScore": 72.1,
       "ageMultiplier": 0.96,
-      "power": 68.9
+      "power": 71.6
     },
     "gwindor": {
       "name": "Gwindor",
@@ -3103,7 +3103,7 @@
       "vigor": "T",
       "rawScore": 75.9,
       "ageMultiplier": 0.98,
-      "power": 74.1
+      "power": 75.6
     },
     "herumor": {
       "name": "Herumor",
@@ -3122,7 +3122,7 @@
       "vigor": "T",
       "rawScore": 75.4,
       "ageMultiplier": 0.97,
-      "power": 73.3
+      "power": 75.1
     },
     "horn-of-the-mark": {
       "name": "Horn of the Mark",
@@ -3426,7 +3426,7 @@
       "vigor": "T",
       "rawScore": 69.7,
       "ageMultiplier": 0.93,
-      "power": 65
+      "power": 68.9
     },
     "leaflock": {
       "name": "Leaflock",
@@ -3806,7 +3806,7 @@
       "vigor": "T",
       "rawScore": 68.1,
       "ageMultiplier": 0.97,
-      "power": 66.3
+      "power": 67.8
     },
     "meriadoc-brandybuck": {
       "name": "Meriadoc Brandybuck",
@@ -3844,7 +3844,7 @@
       "vigor": "T",
       "rawScore": 60.9,
       "ageMultiplier": 0.97,
-      "power": 58.8
+      "power": 60.6
     },
     "morgoth-diminished": {
       "name": "Morgoth (Diminished)",
@@ -3901,7 +3901,7 @@
       "vigor": "T",
       "rawScore": 68.1,
       "ageMultiplier": 0.99,
-      "power": 67.4
+      "power": 68
     },
     "mouth-of-sauron": {
       "name": "Mouth of Sauron",
@@ -3920,7 +3920,7 @@
       "vigor": "T",
       "rawScore": 79.6,
       "ageMultiplier": 0.88,
-      "power": 69.8
+      "power": 78
     },
     "nain": {
       "name": "Náin",
@@ -4395,7 +4395,7 @@
       "vigor": "T",
       "rawScore": 46,
       "ageMultiplier": 0.96,
-      "power": 44
+      "power": 45.7
     },
     "rog": {
       "name": "Rog",
@@ -4623,7 +4623,7 @@
       "vigor": "T",
       "rawScore": 69,
       "ageMultiplier": 0.98,
-      "power": 67.9
+      "power": 68.8
     },
     "shelob": {
       "name": "Shelob",
@@ -4642,7 +4642,7 @@
       "vigor": "T",
       "rawScore": 76.8,
       "ageMultiplier": 0.91,
-      "power": 69.7
+      "power": 75.7
     },
     "skinbark": {
       "name": "Skinbark",
@@ -4699,7 +4699,7 @@
       "vigor": "T",
       "rawScore": 79.5,
       "ageMultiplier": 0.99,
-      "power": 79.1
+      "power": 79.5
     },
     "tar-ancalime": {
       "name": "Tar-Ancalimë",
@@ -4718,7 +4718,7 @@
       "vigor": "T",
       "rawScore": 72,
       "ageMultiplier": 0.95,
-      "power": 68.5
+      "power": 71.4
     },
     "tar-atanamir": {
       "name": "Tar-Atanamir",
@@ -4737,7 +4737,7 @@
       "vigor": "T",
       "rawScore": 77.5,
       "ageMultiplier": 0.99,
-      "power": 77.1
+      "power": 77.4
     },
     "tar-minastir": {
       "name": "Tar-Minastir",
@@ -4756,7 +4756,7 @@
       "vigor": "T",
       "rawScore": 80.8,
       "ageMultiplier": 0.99,
-      "power": 80.4
+      "power": 80.7
     },
     "tar-miriel": {
       "name": "Tar-Míriel",
@@ -5041,7 +5041,7 @@
       "vigor": "T",
       "rawScore": 56.4,
       "ageMultiplier": 0.96,
-      "power": 53.9
+      "power": 56
     },
     "tom-bombadil": {
       "name": "Tom Bombadil",
@@ -5146,16 +5146,16 @@
       "stats": {
         "strength": 92,
         "mental": 78,
-        "weapon": 96,
-        "agility": 84,
-        "experience": 83
+        "weapon": 99,
+        "agility": 86,
+        "experience": 86
       },
       "age": 33,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 87.2,
+      "rawScore": 88.9,
       "ageMultiplier": 0.97,
-      "power": 85
+      "power": 86.6
     },
     "ugluk": {
       "name": "Uglúk",
@@ -5383,7 +5383,7 @@
       "vigor": "T",
       "rawScore": 83.1,
       "ageMultiplier": 0.96,
-      "power": 79.4
+      "power": 82.4
     },
     "will-whitfoot": {
       "name": "Will Whitfoot",
@@ -5421,7 +5421,7 @@
       "vigor": "T",
       "rawScore": 55.2,
       "ageMultiplier": 0.96,
-      "power": 52.7
+      "power": 54.8
     },
     "witch-king-of-angmar": {
       "name": "Witch-king of Angmar",
