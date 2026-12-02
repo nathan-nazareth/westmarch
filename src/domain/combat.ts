@@ -197,7 +197,7 @@ function combatProfile(s: Stats): CombatProfile {
   }
   return profile;
 }
-const STAT_LABELS = {
+const STAT_LABELS: Readonly<{ weapon: "weapon skill"; strength: "strength"; experience: "experience"; mental: "mental strength"; agility: "agility" }> = {
   weapon: "weapon skill",
   strength: "strength",
   experience: "experience",
