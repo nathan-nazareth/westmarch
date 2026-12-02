@@ -47,6 +47,9 @@
     "typescript": "^5.9.3",
     "wrangler": "^4.156.1"
   },
+  "overrides": {
+    "ws": "^8.23.1"
+  },
   "dependencies": {
     "sql.js": "^1.15.2"
   }
