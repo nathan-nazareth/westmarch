@@ -2,7 +2,8 @@
 // Plain assertions in the style of the lore suite. The DB is opened read-only.
 import { Database } from "bun:sqlite";
 import { join } from "node:path";
-import { readdirSync, readFileSync } from "node:fs";
+import { copyFileSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { WEIGHTS, ageEffect, powerScore, rawScore, resolveFight } from "../domain/combat.js";
 import { scoreMatch } from "../domain/matcher.js";
 import { buildNameIndex, normName, resolveName } from "../domain/names.js";
@@ -455,6 +456,52 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
   ok(fightTotal(memDb) === before, "chronicle: the counter survives the trim");
   ok(trimFights(memDb) === 0, "chronicle: the trim is idempotent");
   mem.close();
+}
+
+// 11b. The duel write path end to end: judge a run of bouts through the real
+// router against a scratch copy of the chronicle and require every one to
+// land as a complete row. This pins the flush machinery (truncate-after-read,
+// batch flushes, counter) that a hot-path refactor once corrupted silently —
+// every write bound NULL and the bout was lost.
+{
+  const scratch = join(tmpdir(), "wm-chronicle-stress.db");
+  rmSync(scratch, { force: true });
+  copyFileSync(join(import.meta.dir, "..", "..", "db", "duels.db"), scratch);
+  const copy = new Database(scratch);
+  const before = fightTotal({ prepare: (sql: string) => copy.query(sql) } as any);
+  const beforeRows = (copy.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n;
+  const handle = createRouter({ db: copy, writable: true, imageFiles: () => [], dataFs: { readText: () => null, listDir: () => [] } } as any);
+  const fighters = (copy.query("SELECT slug FROM characters WHERE duellable = 1 AND species <> 'Relic' ORDER BY slug LIMIT 24").all() as { slug: string }[]).map((r) => r.slug);
+  ok(fighters.length === 24, "chronicle: the stress run found 24 duellable fighters");
+  const duels = fighters.length / 2;
+  let allJudged = true;
+  let allWinsRecorded = true;
+  for (let i = 0; i < duels; i++) {
+    const res = (await handle({
+      method: "POST",
+      path: "/api/fight",
+      query: new URLSearchParams(),
+      headers: { host: "westmarch.test" },
+      body: { a: fighters[i], b: fighters[i + duels] },
+    } as any)) as { status: number; data?: { winner?: { slug?: string } }; body?: string };
+    if (res.status !== 200) { allJudged = false; break; }
+    const verdict = res.data ?? (res.body ? (JSON.parse(res.body) as { winner?: { slug?: string } }) : undefined);
+    if (!verdict?.winner?.slug) allWinsRecorded = false;
+  }
+  ok(allJudged, `chronicle: ${duels} bouts judged through the router all answer 200`);
+  ok(allWinsRecorded, "chronicle: every verdict names a winner");
+  ok(
+    (copy.query("SELECT COUNT(*) AS n FROM fights WHERE winner_id IS NULL OR loser_id IS NULL").get() as { n: number }).n === 0,
+    "chronicle: no flushed row carries a NULL fighter id",
+  );
+  const afterRows = (copy.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n;
+  ok(afterRows >= beforeRows + duels - 1, `chronicle: the stress run recorded the bouts (${beforeRows} → ${afterRows})`);
+  ok(fightTotal({ prepare: (sql: string) => copy.query(sql) } as any) >= before + duels - 1, "chronicle: the duel counter advanced with the stress run");
+  const badJoin = (copy.query("SELECT COUNT(*) AS n FROM fights f LEFT JOIN characters c ON c.id = f.winner_id WHERE c.id IS NULL").get() as { n: number }).n;
+  ok(badJoin === 0, "chronicle: every winner_id resolves to a character row");
+  copy.close();
+  // Windows keeps a beat of lock after close; retries ride it out.
+  rmSync(scratch, { force: true, maxRetries: 10, retryDelay: 100 });
 }
 
 // 12. Commit-style validator
