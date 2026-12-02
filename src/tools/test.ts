@@ -2,7 +2,7 @@
 // Plain assertions in the style of the lore suite. The DB is opened read-only.
 import { Database } from "bun:sqlite";
 import { join } from "node:path";
-import { copyFileSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { WEIGHTS, ageEffect, powerScore, rawScore, resolveFight } from "../domain/combat.js";
 import { scoreMatch } from "../domain/matcher.js";
@@ -971,6 +971,39 @@ for (const file of browserModules) {
 }
 ok(unparsable.length === 0,
   "frontend: every browser module parses" + (unparsable.length ? ` — ${unparsable.join("; ")}` : ""));
+
+// 15b. Every asset link and import must resolve to a file: a stylesheet that
+// moved once 404'd in production while every parse-and-render check stayed
+// green, because nothing walked the HTML's own references.
+{
+  const pub = join(import.meta.dir, "..", "..", "public");
+  const broken: string[] = [];
+  for (const html of readdirSync(pub).filter((f) => f.endsWith(".html"))) {
+    const src = readFileSync(join(pub, html), "utf8");
+    for (const m of src.matchAll(/(?:href|src)="([^"#?]+)"/g)) {
+      const rel = m[1].replace(/^\//, "");
+      if (/^(https?:|\/\/|mailto:|data:)/.test(m[1]) || rel === "" || rel.endsWith("/")) continue;
+      if (!existsSync(join(pub, rel))) broken.push(`${html}: ${m[1]}`);
+    }
+  }
+  ok(broken.length === 0,
+    "frontend: every html asset link resolves" + (broken.length ? ` — ${broken.slice(0, 4).join("; ")}` : ""));
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".js") ? [join(dir, e.name)] : []);
+  const importBroken: string[] = [];
+  for (const file of walk(join(pub, "js"))) {
+    const src = readFileSync(file, "utf8");
+    for (const m of src.matchAll(/from\s+"([^".][^"]*)"|from\s+"(\.[^"]+)"/g)) {
+      const ref = m[1] ?? m[2];
+      if (!ref.startsWith(".")) continue;
+      const target = join(file, "..", ref);
+      if (!existsSync(target)) importBroken.push(`${file.split(/[\\/]/).slice(-2).join("/")}: ${ref}`);
+    }
+  }
+  ok(importBroken.length === 0,
+    "frontend: every browser module import resolves" + (importBroken.length ? ` — ${importBroken.slice(0, 4).join("; ")}` : ""));
+}
 
 // 16. Reader requests — the one route that writes to a stranger's mailbox.
 // The payload crosses a trust boundary, so every field is bounded before it
