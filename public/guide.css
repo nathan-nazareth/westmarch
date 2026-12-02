@@ -1044,7 +1044,7 @@ body {
 .reading-ch-title { font-weight: 600; }
 .reading-ch-body { padding: 2px 2px 16px calc(1.8em + 12px); }
 .reading-help {
-  margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--rubric);
+  margin-top: var(--space-3); padding: var(--space-3) 14px; border-left: 3px solid var(--rubric);
   background: var(--rubric-soft); border-radius: var(--radius-hair);
 }
 .reading-help p { margin: 6px 0 0; }
@@ -1053,7 +1053,7 @@ body {
   color: var(--rubric); font-weight: 700;
 }
 .reading-soon {
-  padding: 12px 16px; border: 1px dashed var(--paper-edge);
+  padding: var(--space-3) var(--space-4); border: 1px dashed var(--paper-edge);
   border-radius: var(--radius-hair); color: var(--ink-soft);
 }
 .details-toggle {

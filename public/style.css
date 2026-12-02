@@ -13,7 +13,7 @@
   --bar-track: #241d16;
   --panel-raised: #1d1813;
   --panel-soft: #211b16;
-  --gold-wash: rgba(201, 162, 39, .12);
+  --gold-wash: rgba(201, 162, 39, .12); --gold-soft: #f2e2b0;
   --page-width: 1200px;
 }
 

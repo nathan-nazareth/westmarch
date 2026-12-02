@@ -16,7 +16,7 @@
   transition: transform .15s ease;
 }
 .dashboard-trigger:hover { transform: scale(1.1); }
-.dashboard-trigger[aria-pressed="true"] { background: var(--accent); }
+.dashboard-trigger[aria-pressed="true"] { background: var(--rubric); }
 
 /* Overlay panel */
 #dashboard-overlay {
@@ -37,18 +37,15 @@
   gap: 1rem;
   transition: opacity .18s ease, visibility .18s ease;
 }
-#dashboard-overlay.dash-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
+/* display:grid above would beat the UA [hidden] rule; spell it out */
+#dashboard-overlay[hidden] { display: none; }
 
 .dash-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-bottom: .75rem;
-  border-bottom: 1px solid var(--divider);
+  border-bottom: 1px solid var(--paper-edge);
 }
 .dash-title { font-weight: 700; font-size: 1.1rem; }
 #dash-close {
@@ -61,7 +58,7 @@
   border-radius: .3rem;
   color: var(--ink);
 }
-#dash-close:hover { background: var(--soft);
+#dash-close:hover { background: var(--paper-soft); }
 
 .dash-body { display: flex; flex-direction: column; gap: .5rem; }
 .dash-row {
@@ -69,10 +66,10 @@
   align-items: baseline;
   gap: .75rem;
   padding: .5rem .75rem;
-  background: var(--soft);
+  background: var(--paper-soft);
   border-radius: .5rem;
 }
-.dash-label { flex: 0 0 9rem; font-weight: 600; font-size: .9rem; color: var(--muted); }
+.dash-label { flex: 0 0 9rem; font-weight: 600; font-size: .9rem; color: var(--ink-soft); }
 .dash-value { font-size: .95rem; word-break: break-word; }
 
 .dash-footer {
@@ -80,9 +77,9 @@
   flex-wrap: wrap;
   gap: 1rem;
   padding-top: .75rem;
-  border-top: 1px solid var(--divider);
+  border-top: 1px solid var(--paper-edge);
   font-size: .82rem;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 .dash-shortcut kbd {
   display: inline-block;
