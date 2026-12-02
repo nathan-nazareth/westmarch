@@ -4,7 +4,7 @@
 // bits Bun provides: a writable database, image bytes off disk, and the
 // static frontend. The Cloudflare Worker (worker/index.ts) is the other
 // adapter for the same routes.
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { db, ensureSeeded } from "./src/db/index.js";
 import { createRouter } from "./src/api/router.js";
@@ -165,7 +165,9 @@ function gzipAsset(asset: StaticAsset, path: string): Uint8Array<ArrayBuffer> | 
 
 function staticAsset(path: string): StaticAsset | null {
   const file = join(PUBLIC, path);
-  if (!file.startsWith(PUBLIC)) return null;
+  // Separator-aware: a bare startsWith(PUBLIC) also admits sibling dirs
+  // whose name merely begins with "public".
+  if (file !== PUBLIC && !file.startsWith(PUBLIC + sep)) return null;
 
   // Within the stat TTL, trust the cached handle with no filesystem syscall;
   // a rebuild or edit beyond the TTL forces a fresh probe, and a handle that
