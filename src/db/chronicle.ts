@@ -42,23 +42,22 @@ function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
 }
 
 /** Rows of fight history the database keeps. */
-export const FIGHT_CAP = 4096;
+export const FIGHT_CAP = 2048;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request).
  *  Total DELETE work is fixed in steady state (one row out per row in), so
  *  the variable the flush path pays is the BATCH SIZE: every flush writes
  *  the whole queued batch through the rollback journal in one go, so the
- *  journal copy is proportional to the slack. A 1/512× cap keeps the bounded
- *  table at at most FIGHT_CAP + FIGHT_SLACK = 4 104 rows (~0.41 MB at
- *  ~100 bytes a row), half the 1/256× batch: the smaller batch halves the
- *  per-flush journal copy — less write amplification and a smaller table
- *  shipped through the bundled Worker database. Trims fire every ~4 duels —
- *  still rare versus duel traffic at ~110 000 bouts an hour (~27 500 trims
- *  per hour against ~1 800 duels a minute), and steady-state trims delete
- *  only the rows piled up since the last one, so the extra transactions stay
- *  cheap: each now copies at most FIGHT_SLACK rows through the journal
- *  instead of 8. */
+ *  journal copy is proportional to the slack. A 1/1024× cap keeps the bounded
+ *  table at at most FIGHT_CAP + FIGHT_SLACK = 2 050 rows (~0.21 MB at
+ *  ~100 bytes a row): the smaller batch halves the per-flush journal copy —
+ *  less write amplification and a smaller table shipped through the bundled
+ *  Worker database. Trims fire every ~2 duels — still rare versus duel traffic
+ *  at ~110 000 bouts an hour (~55 000 trims per hour against ~1 800 duels a
+ *  minute), and steady-state trims delete only the rows piled up since the
+ *  last one, so the extra transactions stay cheap: each now copies at most
+ *  FIGHT_SLACK rows through the journal instead of 4. */
 export const FIGHT_SLACK = FIGHT_CAP / 1024;
 
 /** Total duels ever judged — the highest fight id.

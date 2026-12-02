@@ -79,12 +79,12 @@ export function createRouter(platform: Platform) {
   const FIGHT_QUEUE_MAX = FIGHT_BATCH * 2;
   // A history read can flush a different number of rows each time. One
   // prepared statement per size meant every distinct flush size paid the
-  // SQL parse cost again - and a 4096-row INSERT is 16384 placeholders of
+  // SQL parse cost again - and a 256-row INSERT is 1024 placeholders of
   // SQL to parse - while the cache retained megabytes of that SQL. Fixed-
   // size chunks parse at most FIGHT_CHUNK_ROWS + 1 statements, once, and
   // keep the retained SQL tiny. Every chunk of one flush shares ONE
   // explicit transaction, so the journal write count per flush is the same.
-    // Halved: a chunk copies its INSERT page set through the capped rollback journal once per chunk, so smaller chunks halve the journal copy per flush while chunk boundaries still keep every flush inside one explicit transaction - the same journal write count per flush at a lower copy cost.
+  // Halved: a chunk copies its INSERT page set through the capped rollback journal once per chunk, so smaller chunks halve the journal copy per flush while chunk boundaries still keep every flush inside one explicit transaction - the same journal write count per flush at a lower copy cost.
   const FIGHT_CHUNK_ROWS = 256;
   // Precompute the chunk-offset constant once so the SQLite flush path never
   // re-evaluates Math.log2 on the hot write path: the start-chunk shift is a

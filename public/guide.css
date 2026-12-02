@@ -1059,6 +1059,7 @@ body {
 .details-toggle {
   border: 1px solid var(--paper-edge); background: transparent;
   color: var(--ink-soft); padding: 6px 14px; border-radius: var(--radius-hair);
+  cursor: pointer;
 }
 .guide-main .reading-help.screen {
   border-left-color: var(--ink-soft); background: transparent;
