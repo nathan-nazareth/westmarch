@@ -983,6 +983,8 @@ ok(unparsable.length === 0,
     for (const m of src.matchAll(/(?:href|src)="([^"#?]+)"/g)) {
       const rel = m[1].replace(/^\//, "");
       if (/^(https?:|\/\/|mailto:|data:)/.test(m[1]) || rel === "" || rel.endsWith("/")) continue;
+      // Extensionless targets are SPA routes (/guide, /arena), not files.
+      if (!/\.[a-z0-9]+$/i.test(rel)) continue;
       if (!existsSync(join(pub, rel))) broken.push(`${html}: ${m[1]}`);
     }
   }
