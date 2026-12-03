@@ -69,7 +69,7 @@ document.addEventListener("keydown", (e) => {
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (!state.a || !state.b || state.resolving) return;
   e.preventDefault();
-  fightBtn.focus();
+  $("fight-btn")?.focus();
 });
 
 // The "\" shortcut belongs to picker.js, which sends the caret to the slot
