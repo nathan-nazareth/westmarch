@@ -178,7 +178,7 @@ body {
 .guide-footer .quiet-link:hover { text-decoration: underline; }
 .guide-main .center { text-align: center; padding: 40px 0; }
 .guide-main { min-height: 40vh; }
-.guide-main a { color: var(--blue-ink); text-decoration: none; border-bottom: 1px solid rgba(44,74,110,.3); }
+.guide-main a { color: var(--blue-ink); text-decoration: none; border-bottom: 1px solid rgba(44,74,110,.18); }
 .guide-main a:hover { color: var(--blue-ink-hover); border-bottom-color: var(--blue-ink-hover); }
 
 /* Anchor jumps land below the top of the page, not buried — applies to both
