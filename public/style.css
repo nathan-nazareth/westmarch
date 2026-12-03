@@ -215,7 +215,7 @@ h1 {
    their position obvious even while mouse-hover still dominates on pointer devices. */
 .card:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
 
-.portrait-wrap { position: relative; display: block; }
+.portrait-wrap { position: relative; display: block; overflow: hidden; border-radius: var(--radius-xl); }
 .portrait {
   width: auto;
   max-width: min(100%, 400px);
@@ -494,10 +494,11 @@ footer code { color: var(--gold); background: #1d1813; padding: 1px 6px; border-
 @media (max-width: 900px) {
   .arena { grid-template-columns: 1fr; }
   .center { order: 3; padding-top: 0; }
+  .verdict { position: static; }
   .fighter:first-child { order: 1; }
   .fighter:last-of-type { order: 2; }
   .empty-hint { margin-top: 20px; }
-  .portrait { max-width: min(100%, 420px); }
+  .portrait { max-width: min(100%, 420px); max-height: min(44vh, 300px); }
   .tape-row { grid-template-columns: 38px 1fr 78px 1fr 38px; }
 }
 
@@ -657,33 +658,36 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
    ============================================================================ */
 
 @media (max-width: 560px) {
-  .page { 
-    padding: var(--space-4) 12px 32px; 
-    max-width: 100%; 
+  .page {
+    padding: var(--space-4) var(--space-3) var(--space-6);
+    max-width: 100%;
   }
-  header { 
-    text-align: center; 
-    padding-bottom: 16px; 
-    margin-bottom: 16px; 
-    border-bottom: 1px solid var(--panel-edge); 
+  header {
+    text-align: center;
+    padding-bottom: var(--space-4);
+    margin: var(--space-3) 0 var(--space-4);
+    border-bottom: 1px solid var(--panel-edge);
   }
-  h1 { font-size: 1.5rem; margin-bottom: 6px; }
-  .tagline { font-size: .9rem; max-width: none; }
-  .guide-cta { margin-top: 16px; }
-  .guide-cta a { 
-    display: inline-block; 
-    padding: 10px 16px; 
-    font-size: .9rem; 
-    background: var(--panel); 
-    border: 1px solid var(--panel-edge); 
-    border-radius: var(--radius-lg); 
-    color: var(--gold); 
+  h1 { font-size: 1.55rem; margin-bottom: 6px; }
+  .tagline { font-size: .92rem; max-width: none; }
+  .guide-cta { margin-top: var(--space-4); }
+  .guide-cta a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    font-size: .9rem;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: var(--radius-lg);
+    color: var(--gold);
   }
   .guide-cta a:hover { background: var(--panel-raised); color: var(--gold-bright); }
 
   .house-rules,
   .worked-example {
-    margin: var(--space-3) 8px 8px;
+    margin: var(--space-3) 0;
     padding: var(--space-3) var(--space-3) 10px;
     border-radius: var(--radius-lg);
   }
@@ -692,60 +696,77 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .house-rules .rules { grid-template-columns: 1fr; gap: var(--space-2); }
   .house-rules .rules li { padding: var(--space-2) 10px; }
   .house-rules .rule-n { flex: 0 0 24px; font-size: .7rem; }
-  .house-rules h3 { font-size: .8rem; }
-  .house-rules p { font-size: .75rem; }
+  .house-rules h3 { font-size: .82rem; }
+  .house-rules p { font-size: .78rem; }
   .example-grid { grid-template-columns: 1fr; gap: 10px; }
   .example-col { padding: 10px 12px; }
-  .example-col h3 { font-size: .8rem; }
-  .example-col p { font-size: .78rem; }
-  .example-note { font-size: .78rem; }
-  .example-cta .famous-link { font-size: .8rem; }
+  .example-col h3 { font-size: .82rem; }
+  .example-col p { font-size: .8rem; }
+  .example-note { font-size: .8rem; }
+  .example-cta .famous-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; }
 
-  .arena { gap: var(--space-4); }
-
-  .fighter { 
-    padding: var(--space-3); 
-    border-radius: var(--radius-lg); 
+  .arena {
+    padding: var(--space-3);
+    gap: var(--space-3);
+    border-radius: var(--radius-lg);
   }
-  .searchbox input { 
-    font-size: 16px; /* prevent iOS zoom */ 
-    padding: var(--space-3) 44px var(--space-3) var(--space-3); /* room for clear button */
+
+  .fighter { padding: 0; }
+  .searchbox input {
+    font-size: 16px; /* prevent iOS zoom */
+    padding: var(--space-3) 44px var(--space-3) var(--space-3);
   }
   .search-clear { width: 28px; height: 28px; right: 10px; }
-  .card { padding: var(--space-3); }
-  .portrait { max-width: 100%; }
-  .name { font-size: 1rem; }
-  .meta { font-size: .8rem; }
+  .card { padding: var(--space-3); margin-top: var(--space-3); }
+  .portrait { max-width: 100%; max-height: min(38vh, 250px); }
+  .fname { font-size: 1.15rem; }
+  .fmeta { font-size: .82rem; }
+  .blurb { min-height: 0; font-size: .86rem; }
   .badge { font-size: .7rem; padding: 3px 8px; }
-  .center { 
-    order: 4; 
-    padding-top: 0; 
+  .center {
+    order: 3;
+    padding-top: 0;
+    gap: var(--space-3);
   }
-  .history { margin-top: 16px; }
-  .history li { 
-    padding: var(--space-2) 10px; 
-    font-size: .85rem; 
+  .fight-btn { width: 100%; min-height: 48px; }
+  .tools, .buttons { flex-wrap: wrap; }
+  .tools .ghost-btn, .buttons .ghost-btn { flex: 1 1 120px; min-height: 44px; text-align: center; }
+
+  .history { margin-top: var(--space-4); }
+  .history li { font-size: .86rem; }
+  .history button.hist-row { flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: var(--space-2) 10px; }
+  .history .when { margin-left: auto; }
+  .history-controls { flex-wrap: wrap; justify-content: stretch; }
+  .history-controls .ghost-btn { flex: 1 1 auto; min-height: 44px; }
+  .history-clear { min-height: 44px; }
+
+  details.block { padding: var(--space-2) var(--space-3) var(--space-3); }
+  details.block summary { padding: var(--space-2) 0; min-height: 44px; }
+  .rank-list { grid-template-columns: 1fr; gap: 6px; }
+  .rank-list a { display: inline-block; padding: 4px 0; }
+
+  .tape-row {
+    grid-template-columns: 30px minmax(28px, 1fr) 74px minmax(28px, 1fr) 30px;
+    gap: var(--space-1);
+    font-size: .8rem;
   }
-  .history .winner { font-size: .9rem; }
-  .history .loser { font-size: .8rem; }
-  .tape-row { 
-    grid-template-columns: 32px 1fr 70px 1fr 32px; 
-    gap: var(--space-1); 
-  }
-  .famous { font-size: .7rem; }
-  .disclaimer { font-size: .7rem; padding: 0 8px; }
+  .tape-tip .tw, .tape-tip .tl { display: block; width: 100%; text-align: left; white-space: normal; }
+  .famous { font-size: .8rem; line-height: 2; }
+  .famous a { display: inline-block; padding: 2px 0; }
+  .copy-toast { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - var(--space-6)); text-align: center; }
+  .disclaimer { font-size: .72rem; padding: 0 var(--space-1); }
 }
 
 /* Tablet */
 @media (min-width: 561px) and (max-width: 900px) {
   .page { padding: 20px 16px 40px; }
-  .portrait { max-width: min(100%, 420px); }
+  .portrait { max-width: min(100%, 420px); max-height: min(44vh, 300px); }
 }
 
 /* Search dropdown in arena */
-.dropdown { 
-  max-height: 50vh; 
-  overflow: auto; 
+.dropdown {
+  max-height: 50vh;
+  overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--panel-edge) transparent;
 }
@@ -758,7 +779,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 }
 .dropdown::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 @media (max-width: 480px) {
-  .dropdown { left: -4px; right: -4px; }
+  .dropdown { left: 0; right: 0; max-height: 45vh; }
 }
 
 /* Focus visible for accessibility — the ring width comes from the shared
@@ -841,26 +862,40 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 }
 
 /* Keyboard-shortcut hint bar at the bottom of the arena. */
-.kb-hint { text-align: center; margin: var(--space-4) 0; color: var(--quiet); font-size: 0.85rem; }
+.kb-hint { text-align: center; margin: var(--space-4) 0; color: var(--quiet); font-size: 0.85rem; line-height: 1.8; }
 .kb-hint kbd { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 3px; padding: 1px 6px; font-family: var(--font-sans-mono, monospace); color: var(--parchment); font-size: 0.8rem; }
 
-/* Floating next-action button — stays pinned so the user always sees which key advances them. */
+/* Hide keyboard-only hints on touch devices so they don't clutter mobile screens */
+@media (hover: none) and (pointer: coarse), (max-width: 560px) {
+  .kb-hint, .empty-hint .shortcut-hint { display: none; }
+}
+
+/* Floating next-action button — pinned bottom-left so it never overlaps the bottom-right feedback launcher. */
 .floater {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  z-index: 100;
-  padding: 0.75rem 1.25rem;
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  left: var(--space-4);
+  right: auto;
+  z-index: 60;
+  padding: 0.65rem 1.15rem;
   background: var(--panel);
   border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-pill);
   box-shadow: 0 6px 20px rgba(0,0,0,.4), inset 0 0 0 1px rgba(201,162,39,.12);
   color: var(--parchment);
   font-size: 0.9rem;
   transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
 }
 @media (max-width: 768px) {
-  .floater { bottom: 1rem; right: 1rem; padding: 0.6rem 1rem; }
+  .floater {
+    bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+    left: var(--space-3);
+    max-width: calc(100vw - 165px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0.55rem 0.95rem;
+  }
 }
 
 /* ---- Touch targets ----
@@ -868,7 +903,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
    to 44px so they can be hit without aiming; the little × in the search box
    keeps its looks but reaches further. */
 @media (max-width: 600px) {
-  #fight-btn, #swap-btn, #random-btn, #copy-btn, #new-btn { min-height: 44px; }
+  #fight-btn, #swap-btn, #random-btn, #copy-btn, #new-btn, #rematch-btn, #tape-toggle { min-height: 44px; }
   .history button.hist-row { min-height: 44px; }
   .dropdown .opt { min-height: 44px; } /* search rows answer to a thumb too */
   .search-clear::after { content: ""; position: absolute; inset: -9px; }

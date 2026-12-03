@@ -18,6 +18,7 @@ body {
   color: var(--ink);
   line-height: 1.6;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   padding: var(--space-5) var(--space-4);
   display: grid;
@@ -26,9 +27,10 @@ body {
 
 .lost-card { max-width: 40rem; text-align: center; }
 .lost-mark { font-size: 2.4rem; margin: 0 0 var(--space-2); }
-.lost-card h1 { font-size: 1.6rem; color: var(--rubric); margin: 0 0 var(--space-3); }
+.lost-card h1 { font-size: clamp(1.35rem, 4vw, 1.6rem); color: var(--rubric); margin: 0 0 var(--space-3); }
 .lost-note { color: var(--ink-soft); margin: 0 0 var(--space-4); }
 .lost-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
-.lost-links a { color: var(--blue-ink); font-weight: 600; }
+.lost-links li { padding: var(--space-1) 0; }
+.lost-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 10px; color: var(--blue-ink); font-weight: 600; }
 .lost-links a:hover { text-decoration: underline; }
 .lost-links span { color: var(--ink-soft); display: block; font-size: .9rem; }

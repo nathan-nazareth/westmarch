@@ -8,12 +8,12 @@
    the arena. */
 
 /* Room at the foot of the page so the launcher never sits on the text. */
-body { padding-bottom: calc(var(--space-6) + 44px); }
+body { padding-bottom: calc(var(--space-6) + 52px + env(safe-area-inset-bottom, 0px)); }
 
 .fb-launcher {
   position: fixed;
   right: var(--space-4);
-  bottom: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
   z-index: 60;
   display: inline-flex;
   align-items: center;
@@ -37,7 +37,7 @@ body { padding-bottom: calc(var(--space-6) + 44px); }
 
 .fb-dialog {
   position: fixed;
-  inset: auto var(--space-4) var(--space-4) auto;
+  inset: auto var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom, 0px)) auto;
   margin: 0;
   width: min(440px, calc(100vw - var(--space-6)));
   max-height: min(82vh, 640px);
@@ -53,7 +53,7 @@ body { padding-bottom: calc(var(--space-6) + 44px); }
 
 .fb-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
 }
@@ -64,9 +64,14 @@ body { padding-bottom: calc(var(--space-6) + 44px); }
   color: #e6c75a;
 }
 .fb-close {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0 var(--space-2);
   font-size: 1.3rem;
-  line-height: 1.4;
+  line-height: 1;
   color: inherit;
   background: none;
   border: 1px solid transparent;
@@ -117,7 +122,7 @@ body { padding-bottom: calc(var(--space-6) + 44px); }
 }
 .fb-submit {
   align-self: flex-start;
-  min-height: 40px;
+  min-height: 44px;
   padding: var(--space-2) var(--space-4);
   font-size: .9rem;
   color: inherit;
@@ -141,6 +146,7 @@ body { padding-bottom: calc(var(--space-6) + 44px); }
   /* A phone zooms any field under 16px, so the form grows a size. */
   .fb-input, .fb-text, .fb-select { font-size: 16px; padding: var(--space-3); }
   .fb-row { flex-direction: column; }
+  .fb-label { flex: 1 1 auto; }
   .fb-submit { align-self: stretch; text-align: center; }
   /* Tap targets stay finger-sized on a phone. */
   .fb-input, .fb-select { min-height: 44px; }
@@ -149,8 +155,15 @@ body { padding-bottom: calc(var(--space-6) + 44px); }
   .fb-dialog {
     inset: auto 0 0 0;
     width: 100%;
-    max-height: 90vh;
+    max-width: 100%;
+    max-height: 88vh;
+    max-height: 88dvh;
+    padding: var(--space-4) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
     border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   }
-  .fb-launcher { right: var(--space-3); bottom: var(--space-3); }
+  .fb-launcher {
+    right: var(--space-3);
+    bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+    padding: var(--space-2) var(--space-3);
+  }
 }
