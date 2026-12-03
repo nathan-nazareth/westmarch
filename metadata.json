@@ -1,0 +1,9 @@
+{
+  "name": "Westmarch",
+  "description": "A Tolkien lore guide (the Red Book) and a deterministic who-would-win arena.",
+  "prompt": "Westmarch — a Tolkien lore guide (the Red Book) and a deterministic who-would-win arena, powered by SQLite.",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

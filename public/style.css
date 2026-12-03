@@ -167,13 +167,6 @@ h1 {
   background: var(--panel-raised);
   box-shadow: inset 3px 0 0 var(--gold);
 }
-.dropdown .opt::before {
-  content: ""; display: inline-block; width: 2px; height: 0;
-  background: var(--gold-bright); border-radius: 1px;
-  margin-right: 6px; flex-shrink: 0;
-  transition: height var(--duration) var(--ease-emphasized);
-}
-.dropdown .opt:hover::before, .dropdown .opt.active::before { height: 1em; }
 .dropdown .opt.active .who { color: var(--gold-bright); }
 .dropdown .opt .who { font-size: 1rem; }
 .dropdown .opt .what { font-size: .75rem; color: var(--quiet); white-space: nowrap; }
@@ -442,7 +435,7 @@ h1 {
   animation: verdictIn .5s ease-out;
 }
 @keyframes verdictIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.verdict h2 { margin: 0 0 10px; font-size: 1.18rem; color: var(--gold-bright); letter-spacing: .04em; line-height: 1.35; }
+.verdict h2 { margin: 0 0 10px; font-size: 1.18rem; color: var(--gold-bright); line-height: 1.35; }
 
 /* The 10px-tall bar reads as a capsule: pill ends, not the panel corner. */
 .verdict-bar {
@@ -875,7 +868,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
    to 44px so they can be hit without aiming; the little × in the search box
    keeps its looks but reaches further. */
 @media (max-width: 600px) {
-  #fight-btn, #random-btn, #copy-btn, #new-btn { min-height: 44px; }
+  #fight-btn, #swap-btn, #random-btn, #copy-btn, #new-btn { min-height: 44px; }
   .history button.hist-row { min-height: 44px; }
   .dropdown .opt { min-height: 44px; } /* search rows answer to a thumb too */
   .search-clear::after { content: ""; position: absolute; inset: -9px; }

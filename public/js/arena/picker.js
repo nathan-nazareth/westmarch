@@ -204,6 +204,44 @@ export function renderCard(side, c) {
   $(`power-${side}`).textContent = powerLabel(c);
 }
 
+/* ── Swap sides: the same duel, read the other way round ── */
+export function swapSides() {
+  const a = state.a;
+  const b = state.b;
+  if (!a || !b) return false;
+  clearResult();
+  state.a = b;
+  state.b = a;
+  for (const [side, c] of [["a", b], ["b", a]]) {
+    const input = $(`input-${side}`);
+    if (input) {
+      input.value = c.name;
+      const searchbox = input.closest(".searchbox");
+      if (searchbox) searchbox.classList.add("has-text");
+    }
+    const clearBtn = $(`clear-${side}`);
+    if (clearBtn) {
+      clearBtn.hidden = false;
+      clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter`);
+    }
+    const searchStatus = document.getElementById(`search-status-${side}`);
+    if (searchStatus) searchStatus.textContent = `${c.name} now stands on this side. Both warriors are ready — the Resolve button is in focus; press Space or Enter to start the duel.`;
+    renderCard(side, c);
+  }
+  updateCenter();
+  syncUrl();
+  // Both warriors stand ready after the swap, so hand the keys to the action
+  // that resolves the duel — the same philosophy as advanceFocus: for keyboard
+  // users a second Enter now starts the fight instead of hunting for it.
+  const fightBtn = $("fight-btn");
+  fightBtn.focus({ preventScroll: true });
+  // A swap triggered from the chronicle or leaderboard can leave the Resolve
+  // button off-screen; bring it into view the same way advanceFocus does, so
+  // the user lands exactly on the next action instead of a blank viewport.
+  fightBtn.scrollIntoView({ block: "nearest" });
+  return true;
+}
+
 /* ── URL & title stay in step with the matchup, so any duel is shareable ── */
 export function syncUrl() {
   const p = new URLSearchParams();

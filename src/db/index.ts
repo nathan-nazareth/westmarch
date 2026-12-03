@@ -1,13 +1,14 @@
 // ─── SQLite database handle & schema ────────────────────────────────────────
-import { Database } from "bun:sqlite";
+import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { seedDatabase } from "./seed.js";
 
-export const DB_PATH = join(import.meta.dir, "..", "..", "db", "duels.db");
-mkdirSync(join(import.meta.dir, "..", "..", "db"), { recursive: true });
+const ROOT = import.meta.dirname ?? process.cwd();
+export const DB_PATH = join(ROOT, "..", "..", "db", "duels.db");
+mkdirSync(join(ROOT, "..", "..", "db"), { recursive: true });
 
-export const db = new Database(DB_PATH);
+const rawDb = new DatabaseSync(DB_PATH);
 // The committed db/duels.db artifact must stay sealed in rollback-journal
 // (DELETE) mode: a WAL header flips on every open of the shared file, and a
 // WAL-mode blob without its -wal/-shm sidecars breaks read-only mounts and
@@ -15,36 +16,88 @@ export const db = new Database(DB_PATH);
 // WESTMARCH_DB_WAL=1; concurrent writers on the sealed file are serialized
 // by busy_timeout below.
 if (process.env.WESTMARCH_DB_WAL === "1") {
-  db.exec("PRAGMA journal_mode = WAL;");
+  rawDb.exec("PRAGMA journal_mode = WAL;");
 }
 // NORMAL removes the extra directory sync from each rollback-journal commit
 // (and the per-insert WAL sync in WAL mode), reducing chronicle write overhead
 // while SQLite still provides atomic, crash-consistent transactions.
-db.exec("PRAGMA synchronous = NORMAL;");
+rawDb.exec("PRAGMA synchronous = NORMAL;");
 // Chronicle entries are public match history, not private records. Avoid
 // overwriting every deleted row when the bounded table is trimmed; this keeps
 // trim writes proportional to the changed pages instead of the removed data.
-db.exec("PRAGMA secure_delete = OFF;");
+rawDb.exec("PRAGMA secure_delete = OFF;");
 // Wait for a held write lock (concurrent arena runs, watchdog sweeps) instead
 // of failing mid-seed with SQLITE_BUSY.
-db.exec("PRAGMA busy_timeout = 30000;");
+rawDb.exec("PRAGMA busy_timeout = 30000;");
 // Grow the page cache 2MB -> 8MB: characters/places/articles/dictionary are
 // the hot read sets for guide and arena requests, so keeping the most recent
 // DB pages in memory cuts repeated VFS reads on the hottest query paths.
-db.exec("PRAGMA cache_size = -8192;")
+rawDb.exec("PRAGMA cache_size = -8192;");
 // Memory-map the read pages (characters, places, articles, dictionary are the
 // hot read sets) so frequent guide/arena reads resolve from the mapped region
 // instead of per-page VFS reads. Inert for write paths and safe in
 // rollback-journal mode; the OS reclaims the mapping under memory pressure.
-db.exec("PRAGMA mmap_size = 268435456;");
+rawDb.exec("PRAGMA mmap_size = 268435456;");
 // Cap the rollback journal at 4MB and keep temp tables in memory: a chronicle
 // trim deletes thousands of bounded fights rows in one write transaction, so
 // without a cap SQLite truncates and re-extends the journal around every such
 // batch, paying the extra copy each time. Bounded trims then reuse one sized
 // journal (write amplification down to ~1x), and temp_store=MEMORY keeps the
 // delete's sort work off on-disk temp files. Both are inert for read paths.
-db.exec("PRAGMA journal_size_limit = 4194304;");
-db.exec("PRAGMA temp_store = MEMORY;");
+rawDb.exec("PRAGMA journal_size_limit = 4194304;");
+rawDb.exec("PRAGMA temp_store = MEMORY;");
+
+function wrapStmt(stmt: any) {
+  return {
+    all(...params: any[]) {
+      if (params.length === 1 && Array.isArray(params[0])) {
+        return stmt.all(...params[0]);
+      }
+      return stmt.all(...params);
+    },
+    get(...params: any[]) {
+      if (params.length === 1 && Array.isArray(params[0])) {
+        return stmt.get(...params[0]);
+      }
+      return stmt.get(...params);
+    },
+    run(...params: any[]) {
+      if (params.length === 1 && Array.isArray(params[0])) {
+        return stmt.run(...params[0]);
+      }
+      return stmt.run(...params);
+    },
+    raw: stmt,
+  };
+}
+
+export const db = {
+  close() {
+    return rawDb.close();
+  },
+  exec(sql: string) {
+    return rawDb.exec(sql);
+  },
+  prepare(sql: string) {
+    return wrapStmt(rawDb.prepare(sql));
+  },
+  query(sql: string) {
+    return wrapStmt(rawDb.prepare(sql));
+  },
+  transaction<T extends (...args: any[]) => any>(fn: T): T {
+    return ((...args: any[]) => {
+      rawDb.exec("BEGIN");
+      try {
+        const res = fn(...args);
+        rawDb.exec("COMMIT");
+        return res;
+      } catch (err) {
+        try { rawDb.exec("ROLLBACK"); } catch {}
+        throw err;
+      }
+    }) as T;
+  },
+};
 
 export function createSchema() {
   db.exec(`

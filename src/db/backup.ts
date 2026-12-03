@@ -3,7 +3,7 @@ import { mkdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { db } from "./index.js";
 
-const ROOT = join(import.meta.dir, "..", "..");
+const ROOT = join(import.meta.dirname ?? process.cwd(), "..", "..");
 const BACKUP_DIR = join(ROOT, "data", "backups");
 
 /** Snapshot the chronicle with `VACUUM INTO`: a consistent copy even while a

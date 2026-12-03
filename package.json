@@ -19,12 +19,14 @@
     "commit:style": "bun src/tools/commit-style.ts",
     "drift": "bun scripts/roster-drift.ts",
     "repower": "bun scripts/repower.ts",
-    "start": "bun server.ts",
-    "dev": "bun --watch server.ts",
+    "start": "node --import tsx server.ts",
+    "dev": "tsx server.ts",
+    "build": "node scripts/prepare-cloudflare.mjs",
     "smoke": "node scripts/smoke-test.mjs",
     "shift:start": "node scripts/shift-start.mjs",
     "typecheck": "tsc --noEmit",
-    "verify": "bun run seed && bun run test && bun run guide:qa && bun run css:lint",
+    "lint": "tsc --noEmit",
+    "verify": "npm run test && npm run guide:qa && npm run css:lint",
     "prepare:cf": "node scripts/prepare-cloudflare.mjs",
     "dev:cf": "node scripts/prepare-cloudflare.mjs && npx wrangler dev",
     "deploy": "node scripts/prepare-cloudflare.mjs && npx wrangler deploy",
@@ -37,7 +39,7 @@
     "security:audit": "node scripts/security-audit.mjs"
   },
   "engines": {
-    "node": "24.x"
+    "node": ">=20"
   },
   "devDependencies": {
     "@types/bun": "^1.4.4",
@@ -51,6 +53,9 @@
     "ws": "^8.23.1"
   },
   "dependencies": {
-    "sql.js": "^1.15.2"
+    "@types/express": "^5.0.6",
+    "express": "^5.3.0",
+    "sql.js": "^1.15.2",
+    "tsx": "^4.23.15"
   }
 }
