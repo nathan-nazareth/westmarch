@@ -843,13 +843,10 @@ ${placeholders}`,
 
       const aFirst = a.slug < b.slug;
       // The arena re-POSTs the same fighter names, so the most recent pairs
-      // answer straight from a small exact-name map — one equality probe per
-      // name, no canonical-key string built on the hit path. A request naming
-      // the pair in reverse order answers from the mirror entry, since the
-      // verdict is the same bout.
-      // The arena re-POSTs the same fighter names, so the most recent pairs
       // answer straight from a small linear scan over at most 64 entries —
       // zero string concat on hit; one canonical-slug pair built only on miss.
+      // A request naming the pair in reverse order answers from the mirror entry,
+      // since the verdict is the same bout.
       const cache = fightCharacterCache;
       let result: ReturnType<typeof resolveFight> | undefined;
       if (hotEntries) {

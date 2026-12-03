@@ -147,6 +147,7 @@ h1 {
   box-shadow: 0 10px 30px rgba(0,0,0,.5);
   scrollbar-gutter: stable; /* prevent layout shift when the scrollbar appears */
   animation: dropdownIn var(--duration-fast) var(--ease-emphasized);
+  scroll-behavior: smooth; /* long match lists scroll gracefully instead of snapping */
 }
 @keyframes dropdownIn {
   from { opacity: 0; transform: translateY(-4px); }
@@ -232,7 +233,7 @@ h1 {
 .badge.win { background: linear-gradient(180deg, var(--gold-bright), #a5811a); color: #1a1206; box-shadow: 0 2px 10px rgba(201,162,39,.5); }
 .badge.loss { background: #3a1512; color: #d9a08d; border: 1px solid #5a2a22; }
 
-.fname { margin: var(--space-3) 0 2px; font-size: 1.3rem; color: var(--gold-bright); text-wrap: balance; text-wrap: pretty; }
+.fname { margin: var(--space-3) 0 2px; font-size: 1.3rem; color: var(--gold-bright); letter-spacing: .06em; text-wrap: balance; }
 .fmeta { margin: 0 0 6px; color: var(--quiet); font-size: .85rem; font-style: italic; }
 .akas {
   margin: 0;
