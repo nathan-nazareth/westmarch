@@ -145,7 +145,7 @@ const ELF_LATE: Row[] = [
 const MEN_FIRST: Row[] = [
   ["Beren", "Erchamion", "Man", "House of Bëor", 84, 88, 90, 84, 80, 38, "A mortal who wed an Elf and cut a Silmaril from Morgoth's crown."],
   ["Húrin", "Thalion", "Man", "House of Hador", 84, 85, 94, 80, 85, 31, "Mightiest mortal warrior; hewed a path of trolls before capture."],
-  ["Túrin", "Turambar,Mormegil,Neithan,the Black Sword", "Man", "House of Hador", 92, 78, 100, 86, 87, 33, "Slayer of Glaurung; doom followed him like a shadow."],
+  ["Túrin", "Turambar,Mormegil,Neithan,the Black Sword", "Man", "House of Hador", 98, 80, 100, 86, 87, 33, "Slayer of Glaurung; doom followed him like a shadow."],
   ["Tuor", "", "Man", "House of Hador", 86, 82, 87, 81, 80, 35, "Warned Gondolin, wed Idril; alone of Men sailed West."],
   ["Huor", "", "Man", "House of Hador", 82, 74, 84, 80, 72, 26, "Fell covering the retreat at the Nirnaeth Arnoediad."],
   ["Barahir", "", "Man", "House of Bëor", 80, 80, 84, 78, 80, 50, "Saved Finrod's life and received a king's ring for it."],
