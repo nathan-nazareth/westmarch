@@ -377,46 +377,37 @@ function resolveFightUncached(a: Stats & { slug: string; name: string },
  * every duel. Weak entries disappear with the roster; the size counter keeps
  * the cache bounded between rebuilds.
  */
-let fightResultCache = new WeakMap<Stats, WeakMap<Stats, FightResult>>();
+/**
+ * Repeated matchups are common in the arena, so reuse the complete
+ * deterministic result (including its explanation). Key the cache by slug pair
+ * instead of fighter object identity so a roster reseed does not evict every
+ * stored entry — slug text is stable across rebuilds, so repeat duels land on
+ * a warm hit without rebuilding combat profiles again.
+ */
+let fightResultCache = new Map<string, FightResult>();
 let fightResultCacheSize = 0;
 const FIGHT_RESULT_CACHE_LIMIT = 512;
 
 export function resolveFight(a: Stats & { slug: string; name: string },
                              b: Stats & { slug: string; name: string }): FightResult {
-  // The cache is keyed by object identity, so a repeated pairing is found
-  // by trying both stored orders - no slug string compare on the hot path.
-  // Only a genuine miss pays the compare, to store the entry in canonical
-  // (slug) order so either later argument order reads the same entry.
-  const cachedA = fightResultCache.get(a)?.get(b);
-  if (cachedA) return cachedA;
-  const cachedB = fightResultCache.get(b)?.get(a);
-  if (cachedB) return cachedB;
+  // Slug keys survive roster reseeds, so a warm entry answers immediately on
+  // repeated matchups without scanning an LRU array or touching identities.
+  const aFirst = a.slug < b.slug;
+  const key = aFirst ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
+  const cached = fightResultCache.get(key);
+  if (cached) return cached;
 
   const result = resolveFightUncached(a, b);
 
-  // Arena duels repeatedly hit the same pairs, so when the bound is
-  // reached keep the warm entries instead of flushing the whole table:
-  // discarding 512 hot entries to store one new pair only hurts the hit
-  // rate. The canonical-order work below exists only to serve a stored
-  // entry, so a warm cache (the steady state) returns the fresh result
-  // immediately — one integer test, no slug compare, no flag flip.
-  if (fightResultCacheSize >= FIGHT_RESULT_CACHE_LIMIT) return result;
-
-  // Canonicalise by slug so the entry is stored in one order and either
-  // participant order finds it later.
-  const first = a.slug < b.slug ? a : b;
-  const second = first === a ? b : a;
-  // The flag is computed relative to argument order; re-express it relative
-  // to the canonical first so the cached entry is order-independent — any
-  // later call in either order reads the same flag.
-  if (first !== a) result.winnerIsFirst = !result.winnerIsFirst;
-
-  let byOpponent = fightResultCache.get(first);
-  if (!byOpponent) {
-    byOpponent = new WeakMap<Stats, FightResult>();
-    fightResultCache.set(first, byOpponent);
+  // Keep the bounded table small so stale entries from old seeds do not persist.
+  // LRU evicts the least-recently-missed entry when full; every miss pays one
+  // delete before insertion — far cheaper than rebuilding the entire cache.
+  if (fightResultCacheSize >= FIGHT_RESULT_CACHE_LIMIT) {
+    const oldest = fightResultCache.keys().next().value;
+    if (oldest !== undefined) fightResultCache.delete(oldest);
+  } else {
+    fightResultCacheSize++;
   }
-  byOpponent.set(second, result);
-  fightResultCacheSize++;
+  fightResultCache.set(key, result);
   return result;
 }
