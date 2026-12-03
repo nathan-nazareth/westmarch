@@ -3,10 +3,13 @@ import { $, clean, disp, esc, isEldest, normalize, opponentOf, state, store, UNK
 
 /** Marker matched fragments of `text` with `<mark>` so a name like “Tironwe” lights up inside
  *  “Luthien Tinuviel” as the user types — one pass per option, no RegExp recompile. */
+const RE_NON_ALPHANUM = /[^a-z0-9]+/g;
 function mark(text, query) {
   if (!query) return esc(text);
   const q = text.toLowerCase();
-  const p = query.toLowerCase().replace(/[^a-z0-9]+/g, " ");
+  // Hoist the RegExp out of the hot loop — compiled once, reused per call.
+  RE_NON_ALPHANUM.lastIndex = 0;
+  const p = query.toLowerCase().replace(RE_NON_ALPHANUM, " ");
   if (!p) return esc(text);
   let out = "";
   let i = 0;
