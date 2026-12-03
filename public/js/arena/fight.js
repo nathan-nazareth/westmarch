@@ -1,5 +1,5 @@
 // ── Resolving a matchup, and the verdict it produces ──────────────────────
-import { $, REDUCED, esc, state, wait } from "./core.js";
+import { $, REDUCED, esc, isEldest, state, wait } from "./core.js";
 import { markTapeLeads, hideError, showError, updateFightButton } from "./tape.js";
 import { loadHistory, recordMatchup, refreshFooter } from "./history.js";
 
@@ -28,7 +28,18 @@ export async function resolveMatchup() {
       }),
       wait(REDUCED ? 0 : 400),
     ]);
-    showVerdict(result);
+    // The Eldest cannot be weighed: the arena glitches for a breath, and his
+    // song takes the verdict's place. See showSong.
+    if (isEldest(state.a) || isEldest(state.b)) {
+      if (!REDUCED) {
+        document.documentElement.classList.add("is-glitching");
+        await wait(1200);
+        document.documentElement.classList.remove("is-glitching");
+      }
+      showSong();
+    } else {
+      showVerdict(result);
+    }
   } catch (e) {
     showError(e.message || "Could not resolve the matchup.");
     // A failed re-resolution should not leave the tab still claiming a
@@ -126,6 +137,60 @@ export function showVerdict(result) {
 
   // The verdict can land below the fold — bring it into view wherever the
   // reader sits; block:"nearest" is a no-op when it is already in view.
+  $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+}
+
+/* ── Tom's song: the verdict when the Eldest is drawn ─────────────────────
+   No victor is named, no badge, no share of power — the panel gives his
+   verse instead. Canon: Fellowship Book I, "In the House of Tom Bombadil". */
+const SONG = [
+  "Old Tom Bombadil is a merry fellow,",
+  "Bright blue his jacket is, and his boots are yellow.",
+  "None has ever caught him yet, for Tom, he is the master:",
+  "His songs are stronger songs, and his feet are faster.",
+  "Hey dol! merry dol! ring a dong dillo!",
+  "Ring a dong dillo! hop hop hop!",
+];
+
+function showSong() {
+  document.title = `Old Tom Bombadil is a merry fellow · Westmarch · The Arena`;
+  $("verdict-title").textContent = "Hey dol! merry dol! — the duel dissolves in song";
+  // Neither power prints: the reader gets two names and two question marks.
+  $("verdict-scores").innerHTML =
+    `<span class="sw">${esc(state.a.name)} ⚡?</span><span class="sl">⚡? ${esc(state.b.name)}</span>`;
+  $("verdict-margin").textContent = "No victor — none has ever caught him yet.";
+  $("verdict-why").innerHTML = SONG.map(esc).join("<br>");
+
+  const canonWrap = $("verdict-canon-wrap");
+  if (canonWrap) canonWrap.hidden = true;
+
+  $("verdict").hidden = false;
+  $("again-buttons").hidden = false;
+
+  // The bar cannot settle on a fighter nobody can weigh: it stays 50/50.
+  const wFill = $("vfill-w"), lFill = $("vfill-l");
+  if (wFill && lFill) {
+    wFill.setAttribute("width", "50");
+    lFill.setAttribute("width", "50");
+    lFill.setAttribute("x", "50");
+  }
+
+  // Keep keyboard and screen-reader users oriented after the duel resolves.
+  const rematchBtn = $("rematch-btn");
+  if (rematchBtn) {
+    rematchBtn.setAttribute("tabindex", "-1");
+    rematchBtn.focus({ preventScroll: true });
+  }
+
+  markTapeLeads();
+
+  // The chronicle never learns who fell: the song takes it, whatever the
+  // engine's numbers whispered.
+  const tomIsA = isEldest(state.a);
+  recordMatchup(tomIsA ? state.a.name : state.b.name, tomIsA ? state.b.name : state.a.name);
+  loadHistory();
+  refreshFooter();
+
   $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 

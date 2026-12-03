@@ -1,5 +1,5 @@
 // ── The tale of the tape: power, the five weighted stats, and vigour ─────
-import { $, esc, isEldest, state, store } from "./core.js";
+import { $, esc, isEldest, state, store, UNKNOWN } from "./core.js";
 
 const rawOf = (c) =>
   c.strength * store.weights.strength + c.mental * store.weights.mental + c.weapon * store.weights.weapon +
@@ -32,7 +32,9 @@ export function updateCenter() {
   tape.setAttribute("aria-hidden", both ? "false" : "true");
   if (tapeToggle) {
     tapeToggle.hidden = !both;
-    const winnerName = state.a && state.b ? `${state.a.name} ⚡${state.a.power} · ${state.b.name} ⚡${state.b.power}` : null;
+    // The Eldest has no power to print — see the tape rows.
+    const pw = (c) => `⚡${isEldest(c) ? UNKNOWN : c.power}`;
+    const winnerName = state.a && state.b ? `${state.a.name} ${pw(state.a)} · ${state.b.name} ${pw(state.b)}` : null;
     tapeToggle.title = winnerName || "";
     tapeToggle.textContent = winnerName
       ? `the tale of the tape — ${winnerName}`

@@ -194,7 +194,7 @@ export function renderCard(side, c) {
   img.alt = `Portrait of ${c.name}`;
   $(`name-${side}`).textContent = c.name;
   $(`meta-${side}`).textContent = isEldest(c)
-    ? `${c.kind ?? c.species} · ${c.faction} · age ${UNKNOWN}`
+    ? `${UNKNOWN} · ${c.faction} · age ${UNKNOWN}`
     : `${c.kind ?? c.species} · ${c.faction} · age ${fmtAge(c.age ?? "—")}`;
   const akas = (c.aliases || "").split(",").map((t) => t.trim()).filter(disp).slice(0, 4);
   $(`akas-${side}`).textContent = akas.length ? `aka ${akas.join(" · ")}` : "";

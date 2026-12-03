@@ -1,7 +1,7 @@
 // ── History, footer and the leaderboard ───────────────────────────────────
 // On serverless (the Worker, readonly roster) matchups live in this browser's
 // localStorage; on the Bun server the chronicle is authoritative.
-import { $, esc, hooks, normName, state, store, UNKNOWN } from "./core.js";
+import { $, esc, hooks, isEldest, normName, state, store, UNKNOWN } from "./core.js";
 
 const localMatches = () => {
   try { return JSON.parse(localStorage.getItem("matchups") || "[]"); } catch { return []; }
@@ -318,7 +318,9 @@ export function renderRanks() {
   if (!store.roster) return;
   const top = $("rank-top"), bottom = $("rank-bottom");
   if (!top || !bottom) return;
-  const sorted = [...store.roster.characters].sort((a, b) => b.power - a.power);
+  // The Eldest cannot be weighed, so he holds no rank — printing his real
+  // power here would answer the question the arena refuses.
+  const sorted = [...store.roster.characters].filter((c) => !isEldest(c)).sort((a, b) => b.power - a.power);
   // A rank row links to a full duel, not just the winner's side: the top of
   // the ladder stands against its humblest rival and the bottom against its
   // strongest, so a replay opens complete instead of backfilling the far
