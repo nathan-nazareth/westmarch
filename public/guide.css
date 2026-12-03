@@ -1082,3 +1082,37 @@ body {
 @media (max-width: 600px) {
   .reading-ch-body { padding-left: 2px; }
 }
+
+/* ── The timeline of the ages ───────────────────────────────────────────── */
+.timeline-intro { color: var(--ink-soft); font-size: .95rem; max-width: 62ch; }
+.tl-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-4) 0 var(--space-5); }
+.tl-chip {
+  min-height: 0; padding: 5px 12px; font-size: .76rem; font-weight: 700;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--rubric);
+  background: rgba(138,47,31,.07); border: 1px solid rgba(138,47,31,.25);
+  border-radius: var(--radius-pill);
+}
+.tl-chip:hover { background: rgba(138,47,31,.15); }
+.tl-chip.active { color: var(--paper); background: var(--rubric); border-color: var(--rubric); }
+.tl-chip:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
+.tl-era { margin: 0 0 var(--space-6); }
+.tl-era[hidden] { display: none; }
+.tl-era-head { border-bottom: 2px solid var(--paper-edge); padding-bottom: var(--space-2); margin-bottom: var(--space-3); }
+.tl-era-head h2 { margin: 0 0 2px; font-size: 1.35rem; color: var(--rubric); }
+.tl-span { margin: 0; font-size: .9rem; font-style: italic; color: var(--ink-faint); }
+.tl-kicker { margin: var(--space-1) 0 0; font-size: .95rem; color: var(--ink-soft); }
+.tl-events { list-style: none; margin: 0; padding: 0; }
+.tl-event {
+  display: grid; grid-template-columns: 132px 1fr; gap: var(--space-4);
+  padding: var(--space-3) 0; border-bottom: 1px dotted var(--paper-edge);
+}
+.tl-event:last-child { border-bottom: none; }
+.tl-year {
+  padding-top: 3px; font-size: .8rem; font-weight: 700;
+  letter-spacing: .05em; text-transform: uppercase; color: var(--rubric);
+}
+.tl-body h3 { margin: 0 0 4px; font-size: 1.02rem; color: var(--ink); }
+.tl-body p { margin: 0; max-width: 68ch; font-size: .95rem; line-height: 1.62; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .tl-event { grid-template-columns: 1fr; gap: var(--space-1); }
+}

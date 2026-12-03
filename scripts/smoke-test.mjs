@@ -162,6 +162,7 @@ const guidePages = [
   ["/guide/reading", "Reading guides — The Red Book"],
   ["/guide/reading/the-silmarillion", "The Silmarillion — reading guide — The Red Book"],
   ["/guide/dictionary?q=mithril", "Dictionary of Middle-earth — The Red Book"],
+  ["/guide/timeline", "The Ages of the World — The Red Book"],
 ];
 for (const [path, title] of guidePages) {
   const got = await go(path, title);
