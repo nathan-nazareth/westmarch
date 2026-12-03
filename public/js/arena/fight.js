@@ -137,7 +137,16 @@ export function showVerdict(result) {
 
   // The verdict can land below the fold — bring it into view wherever the
   // reader sits; block:"nearest" is a no-op when it is already in view.
-  $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+  const verdict = $("verdict");
+  const againButtons = $("again-buttons");
+  if (verdict) {
+    verdict.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+  }
+  // After scrolling to the verdict, also ensure the action row (copy/rematch/new)
+  // is within the viewport so the user never has to hunt for it:
+  if (againButtons && !(againButtons.getBoundingClientRect().bottom > 0 && againButtons.getBoundingClientRect().top < window.innerHeight)) {
+    againButtons.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+  }
 }
 
 /* ── Tom's song: the verdict when the Eldest is drawn ─────────────────────
