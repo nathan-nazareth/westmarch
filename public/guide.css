@@ -118,6 +118,7 @@ body {
   /* A long match list scrolls with a thin parchment ruler instead of the
      browser's default bar — the arena's dropdown gets the same treatment. */
   animation: dropIn var(--duration-fast) var(--ease-emphasized);
+  scroll-behavior: smooth; /* long match lists scroll gracefully instead of snapping */
 }
 @keyframes dropIn {
   from { opacity: 0; transform: translateY(-4px); }
