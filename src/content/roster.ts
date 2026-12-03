@@ -1,9 +1,9 @@
-﻿// â”€â”€â”€ The roster (200 warriors) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── The roster (200 warriors) ──────────────────────────────────────────────
 // Each entry:
 // [ name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb,
 //   [maxAgeOverride, vigorOverride] ]
 //
-// Stats 1â€“100. Ages are best canon estimates (approximate where unknown).
+// Stats 1–100. Ages are best canon estimates (approximate where unknown).
 
 import { PACK_ROSTER } from "./packs/index.js";
 
@@ -11,7 +11,7 @@ export type Row =
   | [string, string, string, string, number, number, number, number, number, number, string]
   | [string, string, string, string, number, number, number, number, number, number, string, [number, string]];
 
-// â”€â”€ Valar & great spirits â”€â”€
+// ── Valar & great spirits ──
 const VALAR: Row[] = [
   ["Melkor (Prime)", "Melkor,Prime,Bauglir,the Enemy", "Vala", "Angband", 100, 100, 96, 90, 100, 60000, "The first Dark Lord at his peak, before dispersing his power into Arda; mightiest being in existence."],
   ["Morgoth (Diminished)", "Morgoth,Bauglir,the Enemy,Melkor diminished,Melkor", "Vala", "Angband",94,94,90,77,100, 60000, "The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel."],
@@ -35,9 +35,9 @@ const VALAR: Row[] = [
   ["Goldberry", "", "Spirit", "the Old Forest",55,90,30,75,85, 30000, "River-daughter; Tom Bombadil's fair wife."],
 ];
 
-// â”€â”€ Maiar, wizards & balrogs â”€â”€
+// ── Maiar, wizards & balrogs ──
 const MAIAR: Row[] = [
-  ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 90, 84, 98, 90, 99, 40000, "Herald of Manwë; mightiest in arms in all of Arda - in the Siege of Angband he drove the Balrogs back at the gates of the city."],
+  ["Eönwë", "Herald of Manwë", "Maia", "Valinor", 90, 96, 99, 90, 99, 40000, "Herald of Manwë; mightiest in arms in all of Arda - in the Siege of Angband he drove the Balrogs back at the gates of the city."],
   ["Sauron", "Necromancer,Annatar,Lord of Gifts,Dark Lord", "Maia", "Mordor", 84, 100, 96, 79, 99, 40000, "The second Dark Lord; forger of the One Ring."],
   ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White", "Maia", "the Fellowship", 67, 95, 90, 83, 95, 40000, "Wizard with a secret fire; fell fighting the Balrog â€” and returned.", [40000, "I"]],
   ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey", "Maia", "the Fellowship", 49, 77, 73, 63, 77, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide.", [40000, "I"]],  ["Saruman", "Curunír,Sharkey,Man of Skill", "Maia", "Isengard", 76, 95, 91, 79, 96, 40000, "Chief of the Five Wizards; undone by envy of the Ring."],
@@ -49,7 +49,7 @@ const MAIAR: Row[] = [
   ["Melian", "the Maia Queen", "Maia", "Doriath", 74, 98, 76, 82, 98, 40000, "Queen of Doriath; her girdle of shadow and bewilderment guarded the realm."],
   ["Arien", "the Sun-maiden", "Maia", "Valinor", 70, 92, 88, 88, 92, 40000, "Sun-maiden; too bright for Morgoth to gaze upon."],
   ["Tilion", "the Moon's Steersman", "Maia", "Valinor", 75, 80, 87, 85, 85, 40000, "Steersman of the Moon; wayward hunter of the stars."],
-  ["Ossë", "the Storm-Maia", "Maia", "Valinor", 94, 84, 92, 88, 97, 40000, "Storm-Maia of the coastlands; loves the roar of waves."],
+  ["Ossë", "the Storm-Maia", "Maia", "Valinor", 94, 84, 97, 88, 97, 40000, "Storm-Maia of the coastlands; loves the roar of waves."],
   ["Uinen", "Lady of the Seas", "Maia", "Valinor", 62, 92, 55, 78, 90, 40000, "Lady of the Seas; her hair lies through all the waters."],
   ["Ilmarë", "Handmaid of Varda", "Maia", "Valinor", 61, 81, 67, 73, 81, 40000, "Handmaid of Varda; the Elven-titles call her the Brilliant."],
   ["Salmar", "Noldorin", "Maia", "Valinor", 60, 85, 62, 75, 85, 40000, "Ulmo's herald; forger of the great horns Ulumúri."],
@@ -58,7 +58,7 @@ const MAIAR: Row[] = [
   ["Boldog", "", "Maia", "Angband", 74, 52, 76, 70, 58, 40000, "A Maia of Angband who rode to war in orc-shape; terror of the First Age."],
 ];
 
-// â”€â”€ Nazgûl & undead â”€â”€
+// ── Nazgûl & undead ──
 const UNDEAD: Row[] = [
   ["Witch-king of Angmar", "Lord of the Nazgûl,Black Captain,Captain of Despair", "Nazgûl", "Mordor", 98, 98, 98, 98, 98, 4200, "Captain of the Nine; fell at last to a woman and a hobbit.", [12000, "I"]],
   ["Nazgûl", "Ringwraith,Ulairi,Black Rider,Nazgul", "Nazgûl", "Mordor", 94, 82, 100, 90, 100, 4100, "One of the Nine; faceless terror under a black cloak."],
@@ -68,10 +68,10 @@ const UNDEAD: Row[] = [
   ["Barrow-wight", "", "Undead", "the Barrow-downs", 60, 72, 65, 60, 78, 1600, "Cold hands and a cold song on the Barrow-downs."],
 ];
 
-// â”€â”€ Elves of the First Age â”€â”€
+// ── Elves of the First Age ──
 const ELF_FIRST: Row[] = [
   ["Fëanor", "the Spirit of Fire", "Elf", "Noldor", 85, 93, 94, 83, 92, 3200, "Made the Silmarils; the greatest and proudest of the Elves."],
-  ["Fingolfin", "", "Elf", "Noldor", 88, 88, 94, 84, 88, 3500, "Rode to Angband alone and wounded Morgoth seven times with his blade Ringil, the only weapon to gash the Dark Lord."],
+  ["Fingolfin", "", "Elf", "Noldor", 88, 89, 95, 84, 89, 3500, "Rode to Angband alone and wounded Morgoth seven times with his blade Ringil, the only weapon to gash the Dark Lord."],
   ["Finarfin", "", "Elf", "Noldor", 75, 94, 85, 78, 88, 4000, "The gentlest of Fëanor's kin; stayed in Valinor."],
   ["Finwë", "", "Elf", "Noldor", 68, 78, 76, 68, 76, 3000, "First High King of the Noldor; slain by Morgoth."],
   ["Finrod Felagund", "Felagund,King of Nargothrond", "Elf", "Nargothrond", 80, 94, 90, 84, 84, 3300, "Wrestled Sauron in songs of power; died for Beren in the dark."],
@@ -91,7 +91,7 @@ const ELF_FIRST: Row[] = [
   ["Beleg", "Strongbow", "Elf", "Doriath", 76, 82, 92, 90, 84, 3500, "Greatest archer of his age; slain by his dearest friend."],
   ["Mablung", "of the Heavy Hand,mablung-of-doriath", "Elf", "Doriath", 82, 80, 88, 82, 86, 3400, "Chief huntsman of Thingol; hunted the wolf Carcharoth."],
   ["Thingol", "Elwë,Greycloak", "Elf", "Doriath", 79, 91, 82, 75, 81, 4400, "King of Doriath; saw the Light of the Trees before the Sun; slain by the Dwarves of Nogrod in Menegroth's treasury.", [4500, "I"]],
-  ["Lúthien", "Tinúviel,Nightingale of Doriath", "Half-Maia", "Doriath", 84, 93, 88, 93, 93, 9000, "Her song put Morgoth's whole court to sleep in his own hall."],
+  ["Lúthien", "Tinúviel,Nightingale of Doriath", "Half-Maia", "Doriath", 84, 96, 88, 93, 93, 9000, "Her song put Morgoth's whole court to sleep in his own hall."],
   ["Eöl", "the Dark Elf", "Elf", "Nan Elmoth", 78, 84, 88, 76, 80, 3200, "Forged the black sword Anglachel in a starlit forge."],
   ["Maeglin", "Lómion", "Elf", "Gondolin", 80, 90, 80, 85, 80, 190, "Sold Gondolin's gates for Idril; thrown from the walls."],
   ["Celebrimbor", "Lord of Eregion", "Elf", "Eregion", 63, 75, 77, 63, 71, 3600, "Forger of the Three Rings; shot full of arrows by Sauron."],
@@ -118,7 +118,7 @@ const ELF_FIRST: Row[] = [
   ["Annael", "", "Elf", "Mithrim", 46, 52, 44, 50, 48, 1200, "The Grey-elf of Mithrim who fostered Túrin in his boyhood.", [3000, "I"]],
 ];
 
-// â”€â”€ Elves of the Second & Third Ages â”€â”€
+// ── Elves of the Second & Third Ages ──
 const ELF_LATE: Row[] = [
   ["Eärendil", "the Mariner,Blessed Mariner,Evening Star,Morning Star", "Half-elf", "the Heavens", 88, 96, 100, 89, 99, 7000, "Sailed to Valinor as a mortal; slew Ancalagon and sails the skies with a Silmaril on his brow."],
   ["Elwing", "Lady Elwing,Starspray,White Bird,Lady of the Havens of Sirion", "Half-elf", "the Heavens", 60, 90, 62, 88, 78, 7000, "Leapt into the sea with the Silmaril and flew to Eärendil as a white bird; mother of Elrond."],
@@ -141,11 +141,11 @@ const ELF_LATE: Row[] = [
   ["Orophin", "", "Elf", "Lothlórien", 44, 48, 46, 54, 42, 2000, "Rúmil's brother; ran the Nimrodel gorges to warn the marchwardens."],
 ];
 
-// â”€â”€ Men of the First Age â”€â”€
+// ── Men of the First Age ──
 const MEN_FIRST: Row[] = [
   ["Beren", "Erchamion", "Man", "House of Bëor", 84, 88, 90, 84, 80, 38, "A mortal who wed an Elf and cut a Silmaril from Morgoth's crown."],
   ["Húrin", "Thalion", "Man", "House of Hador", 84, 85, 94, 80, 85, 31, "Mightiest mortal warrior; hewed a path of trolls before capture."],
-  ["Túrin", "Turambar,Mormegil,Neithan,the Black Sword", "Man", "House of Hador", 98, 80, 100, 86, 87, 33, "Slayer of Glaurung; doom followed him like a shadow."],
+  ["Túrin", "Turambar,Mormegil,Neithan,the Black Sword", "Man", "House of Hador", 90, 80, 88, 82, 87, 33, "Slayer of Glaurung; doom followed him like a shadow."],
   ["Tuor", "", "Man", "House of Hador", 86, 82, 87, 81, 80, 35, "Warned Gondolin, wed Idril; alone of Men sailed West."],
   ["Huor", "", "Man", "House of Hador", 82, 74, 84, 80, 72, 26, "Fell covering the retreat at the Nirnaeth Arnoediad."],
   ["Barahir", "", "Man", "House of Bëor", 80, 80, 84, 78, 80, 50, "Saved Finrod's life and received a king's ring for it."],
@@ -174,9 +174,9 @@ const MEN_FIRST: Row[] = [
   ["Haldir of Brethil", "Haldir son of Halmir", "Man", "Brethil", 52, 50, 54, 52, 46, 55, "Halmir's son; the Haladin's captain in the Union of Maedhros, slain at the Bragollach.", [80, "M"]],
 ];
 
-// â”€â”€ Númenóreans & Second Age Men â”€â”€
+// ── Númenóreans & Second Age Men ──
 const MEN_NUMENOR: Row[] = [
-  ["Elros", "Tar-Minyatur", "Half-elf", "Númenor", 91, 89, 96, 86, 87, 480, "Twin of Elrond; chose mortality and a kingdom.", [500, "T"]],
+  ["Elros", "Tar-Minyatur", "Half-elf", "Númenor", 82, 89, 90, 78, 82, 480, "Twin of Elrond; chose mortality and a kingdom.", [500, "T"]],
   ["Elendil", "the Tall", "Númenórean", "Númenor", 73, 82, 84, 74, 94, 322, "The Tall; Narsil broke beneath him as he fell on Sauron.", [500, "T"]],
   ["Isildur", "", "Númenórean", "Númenor", 75, 84, 86, 76, 96, 232, "Cut the Ring from Sauron's hand; lost it, and his life, in the Anduin.", [500, "T"]],
   ["Anárion", "", "Númenórean", "Númenor", 86, 80, 92, 80, 86, 222, "Second son of Elendil; slain in the siege of Barad-dûr.", [500, "T"]],
@@ -191,7 +191,7 @@ const MEN_NUMENOR: Row[] = [
   ["Berúthiel", "Queen of Cats", "Númenórean", "Gondor", 45, 78, 50, 54, 66, 200, "Queen of Gondor; her ten cats were her spies.", [500, "T"]],
 ];
 
-// â”€â”€ Men of the Third Age â”€â”€
+// ── Men of the Third Age ──
 const MEN_THIRD: Row[] = [
   ["Aragorn", "Strider,Elessar,Estel,Thorongil,Wingfoot,Telcontar,Envinyatar,King Elessar", "Dúnedain", "the Fellowship", 74, 82, 82, 80, 94, 87, "Heir of Isildur; ranger for eighty years, king at last. (lineage verified)"],
   ["Boromir", "", "Man", "the Fellowship", 88, 72, 92, 78, 70, 41, "Captain of the White Tower; fell riddled with arrows at Amon Hen."],
@@ -240,7 +240,7 @@ const MEN_THIRD: Row[] = [
   ["Hardang", "", "Man", "Brethil", 40, 34, 40, 42, 30, 40, "Chieftain of the Haladin in Húrin's last days; his judgment cost him his life.", [80, "M"]],
 ];
 
-// â”€â”€ Hobbits â”€â”€
+// ── Hobbits ──
 const HOBBITS: Row[] = [
   ["Bilbo Baggins", "Bilbo,Burglar", "Hobbit", "the Shire", 48, 78, 62, 58, 55, 111, "Riddled a dragon; gave away the Arkenstone; vanished in a flash."],
   ["Frodo Baggins", "Frodo,Mr. Underhill", "Hobbit", "the Fellowship", 40, 88, 55, 62, 45, 51, "Bore the Ring to the Sammath Naur; lost a finger, gained a song."],
@@ -261,7 +261,7 @@ const HOBBITS: Row[] = [
   ["Ted Sandyman", "the miller's son", "Hobbit", "the Shire", 46, 38, 36, 44, 30, 38, "Laughed at Sam's dragons; later cleaned wheels for the Boss at his father's mill."],
 ];
 
-// â”€â”€ Dwarves â”€â”€
+// ── Dwarves ──
 const DWARVES: Row[] = [
   ["Durin the Deathless", "Durin I", "Dwarf", "Khazad-dûm", 90, 88, 92, 76, 92, 2400, "Eldest of the Seven Fathers of the Dwarves; founded Khazad-dûm.", [2500, "T"]],
   ["Thorin Oakenshield", "Thorin", "Dwarf", "Erebor", 88, 80, 92, 80, 82, 195, "Shielded himself with an oak branch; King under the Mountain at last."],
@@ -290,7 +290,7 @@ const DWARVES: Row[] = [
   ["Mîm", "", "Petty-dwarf", "Amon Rûdh", 55, 70, 62, 55, 62, 180, "The last petty-dwarf; sold Túrin's band to orcs for gold."],
 ];
 
-// â”€â”€ Orcs & goblins â”€â”€
+// ── Orcs & goblins ──
 const ORCS: Row[] = [
   ["Azog", "the iron-clad head,the great Orc of Moria", "Orc", "Moria", 92, 50, 90, 74, 84, 145, "Beheaded Thrór and paid for it with his head, to Dáin."],
   ["Bolg", "", "Orc", "Mount Gundabad", 87, 43, 85, 71, 77, 140, "Son of Azog; brought the whole North down at the Five Armies."],
@@ -303,7 +303,7 @@ const ORCS: Row[] = [
   ["Gorbag", "", "Orc", "Minas Morgul", 78, 42, 78, 70, 64, 140, "Fell out with Shagrat over the spoils; lost the argument."],
 ];
 
-// â”€â”€ Trolls â”€â”€
+// ── Trolls ──
 const TROLLS: Row[] = [
   ["Bert", "", "Troll", "the Wild Wood", 90, 25, 70, 32, 55, 300, "Wanted to roast the dwarves; argued till dawn caught him."],
   ["Tom", "tom-the-troll", "Troll", "the Wild Wood", 90, 20, 72, 34, 55, 300, "Recommended a slow oven; stayed for sunrise."],
@@ -313,16 +313,16 @@ const TROLLS: Row[] = [
   ["Mountain-troll of Gorgoroth", "Hammer-troll of the Black Gate", "Troll", "Gorgoroth", 95, 30, 82, 45, 78, 250, "Swung a great hammer at the Black Gate; felled by a halfling."],
 ];
 
-// â”€â”€ Dragons â”€â”€
+// ── Dragons ──
 const DRAGONS: Row[] = [
-  ["Glaurung", "Father of Dragons,the Great Worm", "Dragon", "Angband", 94, 91, 95, 56, 89, 2500, "First and father of dragons; cursed the children of Húrin with his eyes."],
+  ["Glaurung", "Father of Dragons,the Great Worm", "Dragon", "Angband", 94, 92, 95, 60, 89, 2500, "First and father of dragons; cursed the children of Húrin with his eyes."],
   ["Ancalagon", "the Black,Ancalagon the Black", "Dragon", "Angband", 100, 92, 100, 92, 100, 1770, "Mightiest of dragon-kind; broke the towers of Thangorodrim when he fell."],
   ["Smaug", "Smaug the Golden,the Dragon", "Dragon", "the Lonely Mountain", 95, 79, 91, 75, 84, 2500, "Vast, old, and clever; all but one bare patch beneath the left foreleg."],
-  ["Scatha", "Scatha the Worm", "Dragon", "Grey Mountains", 92, 62, 89, 67, 81, 3000, "Long-worm of the Grey Mountains; slain by Fram of the à‰othéod."],
+  ["Scatha", "Scatha the Worm", "Dragon", "Grey Mountains", 92, 62, 89, 67, 81, 3000, "Long-worm of the Grey Mountains; slain by Fram of the Éothéod."],
   ["Fire-drake of Gondolin", "", "Dragon", "Angband", 100, 72, 100, 82, 92, 2000, "Streamed over Gondolin's walls in a night of fire."],
 ];
 
-// â”€â”€ Beasts & birds â”€â”€
+// ── Beasts & birds ──
 const BEASTS: Row[] = [
   ["Shelob", "Her Ladyship,Last Child of Ungoliant", "Spider", "Cirith Ungol", 90, 40, 88, 70, 90, 7000, "Great spider above Mordor; unsheathed by the Phial and by Sting."],
   ["Watcher in the Water", "the Kraken of Moria", "Creature", "Moria",100,35,100,75,97, 6000, "Pale tentacles in a black lake; took Óin and shut the doors of Durin."],
@@ -340,7 +340,7 @@ const BEASTS: Row[] = [
   ["Bill the Pony", "Bill", "Pony", "Bree", 35, 10, 10, 60, 18, 5, "Bought at Bree for thrice his worth; turned adrift at Moria's gate, and found his way back."],
 ];
 
-// â”€â”€ Ents & trees â”€â”€
+// ── Ents & trees ──
 const ENTS: Row[] = [
   ["Treebeard", "Fangorn,Eldest", "Ent", "Fangorn", 95, 88, 90, 40, 95, 13000, "Eldest of the Ents; takes nobody's side, for nobody takes his."],
   ["Quickbeam", "Bregalad", "Ent", "Fangorn", 88, 76, 82, 55, 80, 9000, "The hasty Ent; sang the rowan-song and guarded the hobbits."],

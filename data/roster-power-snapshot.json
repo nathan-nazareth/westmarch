@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T09:08:49.325Z",
+  "generated": "2026-12-03T06:15:50.583Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -1762,18 +1762,18 @@
       "species": "Half-elf",
       "faction": "Númenor",
       "stats": {
-        "strength": 91,
+        "strength": 82,
         "mental": 89,
-        "weapon": 96,
-        "agility": 86,
-        "experience": 87
+        "weapon": 90,
+        "agility": 78,
+        "experience": 82
       },
       "age": 480,
       "maxAge": 500,
       "vigor": "T",
-      "rawScore": 90.2,
+      "rawScore": 84.6,
       "ageMultiplier": 0.87,
-      "power": 88.3
+      "power": 82.8
     },
     "elwing": {
       "name": "Elwing",
@@ -1802,16 +1802,16 @@
       "stats": {
         "strength": 78,
         "mental": 84,
-        "weapon": 86,
+        "weapon": 88,
         "agility": 76,
         "experience": 80
       },
       "age": 3200,
       "maxAge": 4500,
       "vigor": "I",
-      "rawScore": 81.1,
+      "rawScore": 81.6,
       "ageMultiplier": 0.93,
-      "power": 75.4
+      "power": 75.9
     },
     "eomer": {
       "name": "Éomer",
@@ -1839,17 +1839,17 @@
       "faction": "Valinor",
       "stats": {
         "strength": 90,
-        "mental": 84,
-        "weapon": 98,
+        "mental": 96,
+        "weapon": 99,
         "agility": 90,
         "experience": 99
       },
       "age": 40000,
       "maxAge": 50000,
       "vigor": "I",
-      "rawScore": 92.6,
+      "rawScore": 95.1,
       "ageMultiplier": 0.95,
-      "power": 88.2
+      "power": 90.6
     },
     "eorl": {
       "name": "Eorl",
@@ -2143,17 +2143,17 @@
       "faction": "Noldor",
       "stats": {
         "strength": 88,
-        "mental": 88,
-        "weapon": 94,
+        "mental": 89,
+        "weapon": 95,
         "agility": 84,
-        "experience": 88
+        "experience": 89
       },
       "age": 3500,
       "maxAge": 4500,
       "vigor": "I",
-      "rawScore": 88.8,
+      "rawScore": 89.4,
       "ageMultiplier": 0.95,
-      "power": 84.1
+      "power": 84.7
     },
     "fingon": {
       "name": "Fingon",
@@ -2542,17 +2542,17 @@
       "faction": "Angband",
       "stats": {
         "strength": 94,
-        "mental": 91,
+        "mental": 92,
         "weapon": 95,
-        "agility": 56,
+        "agility": 60,
         "experience": 89
       },
       "age": 2500,
       "maxAge": 3000,
       "vigor": "I",
-      "rawScore": 86.6,
+      "rawScore": 87.4,
       "ageMultiplier": 0.96,
-      "power": 83.2
+      "power": 84
     },
     "gloin": {
       "name": "Glóin",
@@ -3549,7 +3549,7 @@
       "faction": "Doriath",
       "stats": {
         "strength": 84,
-        "mental": 93,
+        "mental": 96,
         "weapon": 88,
         "agility": 93,
         "experience": 93
@@ -3557,9 +3557,9 @@
       "age": 9000,
       "maxAge": 12000,
       "vigor": "I",
-      "rawScore": 89.9,
+      "rawScore": 90.5,
       "ageMultiplier": 0.94,
-      "power": 84.5
+      "power": 85
     },
     "mablung": {
       "name": "Mablung",
@@ -4272,16 +4272,16 @@
       "stats": {
         "strength": 94,
         "mental": 84,
-        "weapon": 92,
+        "weapon": 97,
         "agility": 88,
         "experience": 97
       },
       "age": 40000,
       "maxAge": 50000,
       "vigor": "I",
-      "rawScore": 91.3,
+      "rawScore": 92.5,
       "ageMultiplier": 0.95,
-      "power": 86.9
+      "power": 88.1
     },
     "pallando": {
       "name": "Pallando",
@@ -4536,18 +4536,18 @@
       "species": "Maia",
       "faction": "Mordor",
       "stats": {
-        "strength": 82,
-        "mental": 99,
-        "weapon": 91,
+        "strength": 84,
+        "mental": 100,
+        "weapon": 96,
         "agility": 79,
         "experience": 99
       },
       "age": 40000,
       "maxAge": 50000,
       "vigor": "I",
-      "rawScore": 90.3,
+      "rawScore": 92.1,
       "ageMultiplier": 0.95,
-      "power": 86
+      "power": 87.7
     },
     "scatha": {
       "name": "Scatha",
@@ -5144,18 +5144,18 @@
       "species": "Man",
       "faction": "House of Hador",
       "stats": {
-        "strength": 92,
-        "mental": 78,
-        "weapon": 99,
-        "agility": 86,
-        "experience": 86
+        "strength": 90,
+        "mental": 80,
+        "weapon": 88,
+        "agility": 82,
+        "experience": 87
       },
       "age": 33,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 88.9,
+      "rawScore": 85.7,
       "ageMultiplier": 0.97,
-      "power": 86.6
+      "power": 83.5
     },
     "ugluk": {
       "name": "Uglúk",

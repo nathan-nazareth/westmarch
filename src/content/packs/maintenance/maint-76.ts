@@ -11,7 +11,7 @@
 //      Cirith Ungol are the spider's stair above Minas Morgul.
 //   2. FIX ONE BAD REGION FILING — ephel-duath was filed under "Rohan & Gondor",
 //      but the Appendices say explicitly "Upon the west of Mordor marched the
-//      gloomy range of Ephel Dùath, the Mountains of Shadow". It is the western
+//      gloomy range of Ephel Dûath, the Mountains of Shadow". It is the western
 //      wall of Mordor and belongs under "Mordor" alongside ered-lithui.
 //   3. ADD MISSING PLACE — sarn-ford: the ford of the Brandywine on the old
 //      South Road, where the Black Riders reached at evening and where Gandalf
