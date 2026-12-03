@@ -8,7 +8,7 @@
 // Response shapes here are a public contract — the clients in public/
 // depend on them, so change them deliberately.
 
-import { resolveFight, WEIGHTS } from "../domain/combat.js";
+import { resolveFight, UNWEIGHABLE, WEIGHTS } from "../domain/combat.js";
 import { normalize } from "../domain/species.js";
 import { scoreMatch } from "../domain/matcher.js";
 import { buildNameIndex, resolveName } from "../domain/names.js";
@@ -1159,8 +1159,12 @@ ${placeholders}`,
                        FROM characters WHERE slug = ?`).get(slug);
           page = c
             ? {
-                slug: c.slug, name: c.name, species: c.species, faction: c.faction,
-                kind: kindOf(c.slug, c.species),
+                slug: c.slug, name: c.name,
+                // The Eldest cannot be weighed: the guide shows "?" where his
+                // kind would be. See UNWEIGHABLE in combat.ts.
+                species: c.slug === UNWEIGHABLE ? "?" : c.species,
+                faction: c.faction,
+                kind: c.slug === UNWEIGHABLE ? "?" : kindOf(c.slug, c.species),
                 duellable: c.duellable !== 0,
                 aliases: (c.aliases || "").split(",").map((a: string) => a.trim()).filter(Boolean),
                 books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
@@ -1197,7 +1201,9 @@ ${placeholders}`,
                 deep_html: p.deep ? linkify(p.deep, p.slug) : "",
                 books: (p.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
                 notables: topNotables(placeData().notables.get(slug) ?? []).map((c: any) => ({
-                  slug: c.slug, name: c.name, species: c.species, power: c.power,
+                  slug: c.slug, name: c.name, species: c.species,
+                  // The Eldest cannot be weighed — see UNWEIGHABLE in combat.ts.
+                  power: c.slug === UNWEIGHABLE ? "?" : c.power,
                 })),
               }
             : PLACE_MISS;

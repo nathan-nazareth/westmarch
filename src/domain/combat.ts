@@ -1,6 +1,10 @@
 // ─── Combat model ───────────────────────────────────────────────────────────
 import type { Vigor } from "./species.js";
 
+/** The Eldest stands outside the arena's arithmetic — Tom Bombadil is weighed
+ *  nowhere, so the guide payloads show "?" where his kind or power would be. */
+export const UNWEIGHABLE = "tom-bombadil";
+
 export interface Stats {
   strength: number;     // physical strength
   mental: number;       // mental strength (will, lore, magic)
