@@ -70,9 +70,8 @@ export function buildNameIndex(rows: readonly NamedFighter[]): Map<string, strin
   for (const row of sorted) {
     const normNameKey = normName(row.name);
     put(normNameKey, row.slug, false);
-    const aliases = String(row.aliases ?? "").split(",");
-    for (let ai = 0; ai < aliases.length; ai++) {
-      const a = aliases[ai].trim();
+    // Reuse the alias-split cache instead of splitting the same strings anew.
+    for (const a of splitAliases(row.aliases)) {
       if (a) put(normName(a), row.slug, true);
     }
   }
