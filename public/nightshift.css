@@ -106,10 +106,39 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 
 /* Responsive */
 @media (max-width: 700px) {
+  .board-page { padding: var(--space-4) var(--space-3); }
+  .board-header { margin-bottom: var(--space-4); padding-bottom: var(--space-3); }
+  .session { padding: var(--space-3); }
   .session-head { flex-direction: column; align-items: flex-start; }
   .session-scope { max-width: none; }
-  .board-summary { flex-direction: column; }
-  .board-filter { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: .25rem; }
+  .session-notes { margin-left: 1.1rem; }
+  .board-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: var(--space-2);
+    padding: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .summary-item {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: var(--space-2);
+    min-height: 44px;
+    text-align: center;
+  }
+  .summary-item .num { font-size: 1.5rem; line-height: 1.1; }
+  .board-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: var(--space-1);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .board-filter::-webkit-scrollbar { display: none; }
+  .filter-btn { flex-shrink: 0; white-space: nowrap; }
+  .timer-bar { font-size: 1.05rem; padding: var(--space-2) var(--space-3); }
 }
 
 /* Refresh control - the board is read live, not frozen at first paint. */
@@ -124,5 +153,6 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
    A thumb needs more room than a cursor. On a phone the board's controls
    grow to 44px so they can be hit without aiming. */
 @media (max-width: 900px) {
-  .backlink, .filter-btn, .refresh-btn { min-height: 44px; }
+  .backlink, .filter-btn, .refresh-btn, .summary-item { min-height: 44px; }
+  .backlink { display: inline-flex; align-items: center; }
 }

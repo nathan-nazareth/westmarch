@@ -22,4 +22,5 @@ ol,ul{margin:0 0 var(--spacing-unit);padding-left:var(--space-4);}li{margin-bott
 figure{margin:0 0 var(--spacing-unit);border-radius:var(--radius-hair);overflow:hidden;transition:border-color var(--duration) var(--ease);}figcaption{margin-top:var(--space-1);font-size:calc(var(--base-font-size)*.875);color:color-mix(in srgb,currentColor 70%,transparent);}
 /*blockquote foundations: indented quote on the shared spacing rhythm, left rule in the same border-opacity language as hr*/
 blockquote{margin:0 0 var(--spacing-unit) var(--space-5);padding:var(--space-2) var(--space-4);border-left:2px solid color-mix(in srgb,currentColor 40%,transparent);color:color-mix(in srgb,currentColor 80%,transparent);}blockquote p:last-child{margin-bottom:0;}
-
+/* mobile layout & touch ergonomics: drop asymmetric scrollbar gutter on narrow screens, expand tap targets, and prevent wide tables/quotes from overflowing */
+@media (max-width: 768px){:root{--control-height:44px;}html,body{scrollbar-gutter:auto;overflow-x:clip;}blockquote{margin-left:var(--space-2);padding:var(--space-2) var(--space-3);}table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;}}
