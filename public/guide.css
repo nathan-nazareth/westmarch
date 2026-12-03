@@ -83,7 +83,6 @@ body {
   box-shadow: 0 2px 8px rgba(138, 47, 31, .25);
   transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), filter var(--duration-fast) var(--ease);
 }
-.arena-link:hover {
   color: var(--paper);
   transform: translateY(-1px);
   box-shadow: 0 4px 14px rgba(138, 47, 31, .4);
