@@ -81,7 +81,9 @@ Rules:
 
 Verify before finishing:
   bun scripts/check-chapter.mjs ${a.rel}
-It must print OK. Fix and re-run until it does.`;
+It must print OK. Fix and re-run until it does.${flag("calm", false) ? `
+
+Important, to keep you from stalling: do NOT try to recall the book's exact wording, and do not second-guess canon details. The file's current paras already state exactly what happens in this chapter — treat them as the authority for events and names, and build the summary and analysis from them plus broad, well-established knowledge of the book. Use only names that appear in the file or are universally agreed. Decide quickly, write the file, run the checker, finish. Budget your thinking: a few sentences of planning, then write.` : ""}`;
 
 function runOnce(a) {
   return new Promise((resolve) => {
@@ -123,9 +125,10 @@ async function runner(id) {
     const a = picked[cursor++];
     if (!a) return;
     if (state.done[a.rel]) { completed++; continue; }
+    delete state.failed[a.rel];
     const r = await work(a);
     completed++;
-    if (r.status === "done") state.done[a.rel] = { paras: "ok", analysis: "ok" };
+    if (r.status === "done") { state.done[a.rel] = { paras: "ok", analysis: "ok" }; delete state.failed[a.rel]; }
     else state.failed[a.rel] = r.detail;
     saveState();
     process.stdout.write(`== ${completed}/${picked.length} ${r.status === "done" ? "OK" : "FAIL"} ${a.rel} ${r.status === "done" ? r.detail : ""}\n`);
