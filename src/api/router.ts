@@ -22,6 +22,7 @@ import { readVerseDoc, readVerseIndex } from "../domain/verse.js";
 import { shiftWindow, readNightShift } from "../domain/nightshift.js";
 import { deliverRequest, mailtoLink, type RequestPayload } from "../domain/request-mail.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
+import { TIMELINE } from "../content/guide/timeline.js";
 import { readingIndex, readingBook } from "../content/reading/index.js";
 import { portraitKeys, matchPortraitFile, IMG_MIME } from "../portrait.js";
 import { portraitSVG } from "./portrait.js";
@@ -605,6 +606,16 @@ ${placeholders}`,
   // hold one built payload per slug; the DB query, linkify pass and bold/
   // paragraph markup happen only on a miss.
   let guideArticleCache: { version: number; rows: Map<string, any> } | null = null;
+
+  // The timeline of the ages is static content compiled into the router
+  // (src/content/guide/timeline.ts), so it changes never; hold one linkified
+  // payload keyed by the data version, like the guide pages above, so a
+  // reseed that renames a fighter relinks the timeline too.
+  interface TimelineEraHtml {
+    id: string; title: string; span: string; kicker: string;
+    events: { year: string; title: string; html: string }[];
+  }
+  let guideTimelineCache: { version: number; eras: TimelineEraHtml[] } | null = null;
 
   let placesData: { home: Map<string, string>; notables: Map<string, any[]>; names: Map<string, string> } | null = null;
   function placeData() {
@@ -1226,6 +1237,26 @@ ${placeholders}`,
         }
         if (!article) return json({ error: "Unknown article." }, 404);
         return json(article, 200, cache);
+      }
+
+      if (rest === "timeline") {
+        // The ages of the world, from the Years of the Lamps to the Age of
+        // Men. Static content, so the linkify pass is the only work done
+        // here — every name and land in an event becomes a link to its Red
+        // Book page, rebuilt only when the roster or places move.
+        const tVersion = platform.writable ? currentDataVersion() : -1;
+        if (!guideTimelineCache || guideTimelineCache.version !== tVersion) {
+          guideTimelineCache = {
+            version: tVersion,
+            eras: TIMELINE.map((era) => ({
+              id: era.id, title: era.title, span: era.span, kicker: era.kicker,
+              events: era.events.map((e) => ({
+                year: e.year, title: e.title, html: linkify(e.text),
+              })),
+            })),
+          };
+        }
+        return json({ eras: guideTimelineCache.eras }, 200, cache);
       }
 
       if (rest === "dictionary") {

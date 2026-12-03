@@ -7,6 +7,7 @@ import { renderCharacter, renderPlace, renderArticle } from "./pages.js";
 import { renderGlossary } from "./glossary.js";
 import { renderVerse } from "./verse.js";
 import { renderReading, renderReadingBook } from "./reading.js";
+import { renderTimeline } from "./timeline.js";
 // The five scene-by-scene watching pages run to ~145 KB of module source
 // and only five routes in the whole book open them, so they load lazily
 // instead of shipping on every guide page load: a static import would force
@@ -99,6 +100,7 @@ function route() {
   if (p === "/guide/watching-lotr-3" || p === "/guide/watching-lotr-3/")
     return import("./watching-lotr-3.js").then((m) => m.renderWatchingLotr3());
   if (p === "/guide/verse" || p === "/guide/verse/") return renderVerse();
+  if (p === "/guide/timeline" || p === "/guide/timeline/") return renderTimeline();
   if (p === "/guide/dictionary" || p === "/guide/dictionary/")
     return renderDictionary(new URLSearchParams(location.search).get("q") || "");
   if (p === "/guide/request" || p === "/guide/request/") {

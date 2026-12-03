@@ -109,6 +109,19 @@ const watchingBanner = `
     </a>
   </div>`;
 
+const timelineBanner = `
+    <div class="living-banner">
+      <a class="living-card" href="/guide/timeline">
+        <div class="living-icon">🕰️</div>
+        <div class="living-body">
+          <span class="living-tag">🕰️ The Timeline</span>
+          <span class="living-title">The Ages of the World</span>
+          <p class="living-desc">From the Years of the Lamps to the Age of Men — every age in order, and every name in it a page of the Red Book.</p>
+        </div>
+        <span class="living-arrow">→</span>
+      </a>
+    </div>`;
+
 const readingBanner = `
     <div class="living-banner">
       <a class="living-card" href="/guide/reading">
@@ -154,6 +167,7 @@ const readingBanner = `
       ${arenaBanner}
       ${readingBanner}
       ${watchingBanner}
+      ${timelineBanner}
       ${featured}
       <div class="home-try">
         <h2>…or search for anyone, from Gandalf to Golfimbul —</h2>
