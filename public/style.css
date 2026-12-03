@@ -868,7 +868,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
    to 44px so they can be hit without aiming; the little × in the search box
    keeps its looks but reaches further. */
 @media (max-width: 600px) {
-  #fight-btn, #swap-btn, #random-btn, #copy-btn, #new-btn { min-height: 44px; }
+  #fight-btn, #random-btn, #copy-btn, #new-btn { min-height: 44px; }
   .history button.hist-row { min-height: 44px; }
   .dropdown .opt { min-height: 44px; } /* search rows answer to a thumb too */
   .search-clear::after { content: ""; position: absolute; inset: -9px; }
