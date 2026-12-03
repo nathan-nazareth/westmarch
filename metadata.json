@@ -1,0 +1,6 @@
+{
+  "name": "Westmarch — The Red Book & Arena",
+  "description": "Westmarch — a Tolkien lore guide (the Red Book) and a deterministic who-would-win arena, powered by SQLite.",
+  "requestFramePermissions": [],
+  "capabilities": []
+}

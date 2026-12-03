@@ -1,69 +1,99 @@
-// ─── Verse & chronicles — the book's growing pages ───────────────────────────
-// Six Markdown files under data/ that grow as the keeper-of-the-book routines
-// run: riddles with hidden answers, the arena's chronicled duels, place
-// portraits, the anthology, poems and the almanac. Pure and runtime-agnostic (Bun &
-// Node): each server hands readVerseIndex() and readVerseDoc() the data/
-// directories it can see, and the guide renders whatever is there under
-// /guide/verse.
-//
-// A missing file is not an error — the page simply shows that it is empty and
-// waits for the first entry.
-//
-// The files are read through a DataFs (see src/api/platform.ts): the Bun
-// server reads them off disk, the Cloudflare Worker reads the copy bundled
-// into its script. Neither the route nor this module knows which.
 import type { DataFs } from "../api/platform.js";
 
-export interface VerseDoc {
-  slug: string;   // tab key
-  title: string;  // tab label
-  kicker: string; // one line under the tab
-  file: string;   // under data/
-}
-
-export const VERSE_DOCS: VerseDoc[] = [
-  { slug: "riddles", title: "🔮 Riddles", kicker: "a game of riddles in the dark — test your lore & guess", file: "riddles.md" },
-  { slug: "duels", title: "⚔️ Duels", kicker: "the arena's chronicled bouts — written as they occur", file: "duel-of-the-hour.md" },
-  { slug: "places", title: "🏰 Places", kicker: "one land, one portrait — book-verified lore", file: "place-chronicles.md" },
-  { slug: "anthology", title: "📜 Anthology", kicker: "the curator's chosen chapters", file: "anthology.md" },
-  { slug: "poems", title: "🎵 Poems", kicker: "songs and lays kept from the books", file: "poems.md" },
-  { slug: "almanac", title: "📅 Almanac", kicker: "deeds the loremasters remember", file: "almanac.md" },
-];
-
-/**
- * Read every doc's Markdown body from the data/ directory the platform sees.
- *
- * Line endings are normalised to LF. Git's `core.autocrlf=true` (the Windows
- * default) checks these markdown files out with CRLF endings, and the
- * parsers downstream split on "\n\n" — so without this, riddle answers come
- * out empty and paragraphs run together on a Windows checkout.
- */
-/** The tab list for the verse page: every document with its entry count and
- *  no bodies. The bodies together weigh three quarters of a megabyte, and the
- *  page only ever shows one document at a time. */
-export interface VerseIndexEntry extends VerseDoc {
+export interface VerseMeta {
+  slug: string;
+  file: string;
+  title: string;
+  kicker: string;
   entries: number;
 }
 
-/** How many entries a document holds. The riddle file numbers its riddles
- *  with "### ", every other file with "## " — the same rule the guide's own
- *  parser follows, so the tab counts and the page agree. */
-export function countVerseEntries(slug: string, body: string): number {
-  return (body.match(slug === "riddles" ? /^### /gm : /^## /gm) || []).length;
+export interface VerseDoc extends VerseMeta {
+  body: string;
 }
 
-/** The documents without their bodies: enough to draw the tabs and count
- *  what is in them. */
-export function readVerseIndex(dataFs: DataFs): VerseIndexEntry[] {
-  return VERSE_DOCS.map((d) => {
-    const body = (dataFs.readText(d.file) ?? "").replace(/\r\n/g, "\n");
-    return { ...d, entries: countVerseEntries(d.slug, body) };
+interface VerseSpec {
+  slug: string;
+  file: string;
+  title: string;
+  kicker: string;
+  splitOn: RegExp;
+}
+
+const VERSE_SPECS: VerseSpec[] = [
+  {
+    slug: "riddles",
+    file: "riddles.md",
+    title: "Riddles in the Dark",
+    kicker: "riddles written in the old manner — guess, or lift the lamp to see",
+    splitOn: /^### /gm,
+  },
+  {
+    slug: "duels",
+    file: "duel-of-the-hour.md",
+    title: "Chronicle of Duels",
+    kicker: "notable bouts witnessed by the arena, newest first",
+    splitOn: /^## /gm,
+  },
+  {
+    slug: "places",
+    file: "place-chronicles.md",
+    title: "Place Chronicles",
+    kicker: "portraits of the lands and strongholds, drawn from the books",
+    splitOn: /^## /gm,
+  },
+  {
+    slug: "anthology",
+    file: "anthology.md",
+    title: "The Anthology",
+    kicker: "the curator's chosen bouts, gathered into chapters",
+    splitOn: /^## /gm,
+  },
+  {
+    slug: "poems",
+    file: "poems.md",
+    title: "Poems & Lays",
+    kicker: "songs and verses kept from the books, with the place each holds in the tale",
+    splitOn: /^## /gm,
+  },
+  {
+    slug: "almanac",
+    file: "almanac.md",
+    title: "The Almanac",
+    kicker: "days of remembrance from the reckoning of the West",
+    splitOn: /^## /gm,
+  },
+];
+
+function countEntries(body: string, splitOn: RegExp): number {
+  const m = body.match(splitOn);
+  return m ? m.length : 0;
+}
+
+export function readVerseIndex(dataFs: DataFs): VerseMeta[] {
+  return VERSE_SPECS.map((spec) => {
+    const body = dataFs.readText(spec.file) ?? "";
+    return {
+      slug: spec.slug,
+      file: spec.file,
+      title: spec.title,
+      kicker: spec.kicker,
+      entries: countEntries(body, spec.splitOn),
+    };
   });
 }
 
-/** One document, body and all — the page fetches the one it is showing. */
-export function readVerseDoc(dataFs: DataFs, slug: string): (VerseDoc & { body: string }) | null {
-  const doc = VERSE_DOCS.find((d) => d.slug === slug);
-  if (!doc) return null;
-  return { ...doc, body: (dataFs.readText(doc.file) ?? "").replace(/\r\n/g, "\n") };
+export function readVerseDoc(dataFs: DataFs, slug: string): VerseDoc | null {
+  const spec = VERSE_SPECS.find((s) => s.slug === slug);
+  if (!spec) return null;
+  const body = dataFs.readText(spec.file);
+  if (body === null) return null;
+  return {
+    slug: spec.slug,
+    file: spec.file,
+    title: spec.title,
+    kicker: spec.kicker,
+    entries: countEntries(body, spec.splitOn),
+    body,
+  };
 }

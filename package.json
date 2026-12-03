@@ -20,7 +20,7 @@
     "drift": "bun scripts/roster-drift.ts",
     "repower": "bun scripts/repower.ts",
     "start": "node --import tsx server.ts",
-    "dev": "tsx server.ts",
+    "dev": "node --import tsx server.ts",
     "build": "node scripts/prepare-cloudflare.mjs",
     "smoke": "node scripts/smoke-test.mjs",
     "shift:start": "node scripts/shift-start.mjs",

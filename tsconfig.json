@@ -1,18 +1,23 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
     "allowJs": true,
-    "checkJs": false,
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "types": ["node", "bun"]
+    "resolveJsonModule": true,
+    "isolatedModules": true
   },
-  "include": ["server.ts", "src/**/*.ts", "src/**/*.js", "scripts/**/*.ts", "scripts/**/*.mjs", "worker/**/*.ts"],
-  "exclude": ["node_modules", ".wrangler", "public", "src/content/packs/maintenance/maint-0X.ts", "src/content/packs/maintenance/maint-123.ts", "scripts/tmp-audit"]
+  "include": [
+    "server.ts",
+    "src/api/**/*.ts",
+    "src/db/**/*.ts",
+    "src/domain/**/*.ts",
+    "src/content/**/*.ts",
+    "src/portrait.js"
+  ]
 }

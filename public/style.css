@@ -397,7 +397,7 @@ h1 {
 .ghost-btn:hover {
   color: var(--gold-bright);
   border-color: var(--gold);
-  background: linear-gradient(180deg, rgba(201,162,39,.08), rgba(201,162,39,.03));
+  background-color: var(--gold-wash);
 }
 
 /* The copy-link button: a chain drawn with two slanted bars, so it reads

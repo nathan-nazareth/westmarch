@@ -15,7 +15,7 @@ import { acceptsGzip, worthCompressing } from "./src/api/compress.js";
 
 await ensureSeeded();
 
-const PORT = Number(process.env.PORT ?? 3000);
+const PORT = Number(process.env.PORT || 3000);
 const ROOT = import.meta.dirname ?? process.cwd();
 const IMAGES = join(ROOT, "images");
 const PUBLIC = join(ROOT, "public");
@@ -196,7 +196,19 @@ app.use((_req, res) => {
   }
 });
 
-app.listen(PORT, "0.0.0.0", () => {
+const httpServer = app.listen(PORT, "0.0.0.0", () => {
   console.log(`⚔️📖 Westmarch — arena & Red Book — http://0.0.0.0:${PORT}`);
   console.log(`   Drop fighter pictures into images/ (e.g. images/gandalf.jpg)`);
 });
+
+const shutdown = () => {
+  httpServer.closeAllConnections?.();
+  httpServer.close(() => {
+    try { db.close(); } catch {}
+    process.exit(0);
+  });
+  setTimeout(() => process.exit(0), 500).unref();
+};
+
+process.on("SIGTERM", shutdown);
+process.on("SIGINT", shutdown);
