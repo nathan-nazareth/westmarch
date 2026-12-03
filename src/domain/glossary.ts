@@ -145,6 +145,8 @@ export function buildGlossary(input: GlossaryInput): GlossaryEntry[] {
   for (const a of input.articles) {
     const gloss = firstLine(a.body || "");
     const sub = a.kicker || "";
+    // Strip template markers so they don't leak into the searchable text.
+    const cleanBody = (a.body || "").replace(/\{\{guide_deep\}\}/g, "");
     out.push({
       kind: "article",
       name: a.title,
@@ -153,7 +155,7 @@ export function buildGlossary(input: GlossaryInput): GlossaryEntry[] {
       sub,
       aliases: [],
       gloss,
-      text: glossNorm([a.title, sub, a.body || ""].join(" ")),
+      text: glossNorm([a.title, sub, cleanBody].join(" ")),
       books: "",
     });
   }
