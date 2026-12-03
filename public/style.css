@@ -788,7 +788,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 /* Forced-colours (Windows High Contrast): keep panel edges and focus rings
    visible without relying on colour alone — the arena's gold glow does not
    survive a flattened palette. */
-@media (forced-colors: active) {
+@media (forced-colors: active) {n
   .card { border-width: 2px; box-shadow: none; }
   .arena { border-width: 2px; box-shadow: none; }
   .searchbox input { border-width: 2px; background: Canvas; }
@@ -797,6 +797,16 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .badge.loss { color: LinkText; background: Canvas; border-color: LinkText; }
   .card.victorious { border-color: Highlight; box-shadow: none; }
   .card.defeated { opacity: .65; border-color: ButtonText; box-shadow: none; }
+}
+
+/* Search-match highlighting: paint the typed fragment so the user sees
+   exactly which part of each dropdown name answered their query — names like
+   "Luthien Tinuviel" light up the matching segment as you type. */
+.dropdown mark {
+  background: rgba(201, 162, 39, .28);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
 }
 
 /* Honour prefers-contrast: more. The arena's quiet borders and soft glows
