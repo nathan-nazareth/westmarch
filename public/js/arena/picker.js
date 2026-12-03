@@ -104,7 +104,9 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     if (clearBtn) clearBtn.hidden = false;
     if (searchbox) searchbox.classList.add("has-text");
   }
+
   closeDrop(side);
+  // A warrior cannot be picked twice on the same side — treat it as a no-op.
   if (state[side] && state[side].slug === c.slug) {
     // Re-picking the same warrior is a no-op — say so instead of leaving
     // the search status blank.
