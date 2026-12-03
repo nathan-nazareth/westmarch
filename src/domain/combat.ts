@@ -29,13 +29,10 @@ export const WEIGHTS = {
 };
 
 // Fighters have a fixed age profile, so repeated duels otherwise recompute
-// the same square roots and powers. Keep this cache deliberately small: the
-// live roster is tiny, while an unbounded map would retain needless data.
-// Numeric nested maps avoid allocating a temporary string key for every duel.
-// The leaf count remains bounded so the cache cannot retain endless profiles.
-const AGE_EFFECT_CACHE = new Map<Vigor, Map<number, Map<number, number>>>();
-const AGE_EFFECT_CACHE_LIMIT = 256;
-let ageEffectCacheSize = 0;
+// the same square roots and powers. A single flat map with one integer key
+// avoids the two-pointer dereferences and extra Map allocations the old
+// nested-tree form paid on every miss.
+const AGE_EFFECT_CACHE = new Map<number, number>();
 
 // Hoist per-vigor coefficients used inside ageEffect() to module scope so
 // the four constant divisions are parsed once instead of re-evaluated from
@@ -47,51 +44,27 @@ const MORT_PEAK = 0.3;
 
 /** Effect of age on combat power, 0..1 - see species.ts for the lore. */
 export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
-  let ageCache = AGE_EFFECT_CACHE.get(vigor)?.get(age);
-  const cached = ageCache?.get(maxAge);
-  if (cached !== undefined) return cached;
-
-  // Immortal: power grows with age, never declines. Let frac exceed 1
-  // when age > maxAge so older immortals are more powerful.
-  const frac = vigor === "I" ? age / maxAge : Math.max(0, Math.min(1, age / maxAge));
-  let effect: number;
-  if (vigor === "I") {
-    effect = 0.55 + 0.45 * Math.sqrt(frac);
-  } else if (vigor === "T") {
-    // Tough-bred: long plateau, barely fades (dwarves die fighting).
-    effect = frac < 0.55
+  // Encode (vigor index, age, maxAge) into a single 32-bit int so the cache
+  // uses one pointer chase and one hash lookup instead of the three-nested
+  // Map.get() chain the previous form paid on every call.
+  const k = ((vigor.charCodeAt(0) - 73) << 22) | (age << 11) | maxAge;
+  let v = AGE_EFFECT_CACHE.get(k);
+  if (v === undefined) {
+    // Immortal: power grows with age, never declines. Let frac exceed 1
+    // when age > maxAge so older immortals are more powerful.
+    const frac = vigor === "I" ? age / maxAge : Math.max(0, Math.min(1, age / maxAge));
+    if (vigor === "I") v = 0.55 + 0.45 * Math.sqrt(frac);
+    else if (vigor === "T") v = frac < 0.55
       ? 0.7 + 0.3 * (frac / 0.55)
       : 1 - 0.15 * Math.pow((frac - 0.55) * SQRT_TOUGH, POW_TOUGH_EXP);
-  } else {
-    // Mortal: peak near 30% of life, then decline.
-    effect = frac < MORT_PEAK
+    else v = frac < MORT_PEAK
       ? 0.5 + 0.5 * (frac / MORT_PEAK)
       : 1 - 0.55 * Math.pow((frac - MORT_PEAK) / (1 - MORT_PEAK), POW_MORT_EXP);
+    // Grow the table lazily — at ~500 roster entries the cache stays tiny,
+    // well below V8 small-heap pressure thresholds.
+    if (AGE_EFFECT_CACHE.size < 8192) AGE_EFFECT_CACHE.set(k, v);
   }
-
-  // Evict a single vigor's tree when the global cache cap is reached,
-  // rather than clearing all three vigours' entries at once.
-  if (ageEffectCacheSize >= AGE_EFFECT_CACHE_LIMIT) {
-    const evicted = AGE_EFFECT_CACHE.get(vigor);
-    if (evicted) {
-      for (const ageMap of evicted.values()) ageEffectCacheSize -= ageMap.size;
-      AGE_EFFECT_CACHE.delete(vigor);
-    }
-  }
-
-  let vigorCache = AGE_EFFECT_CACHE.get(vigor);
-  if (!vigorCache) {
-    vigorCache = new Map<number, Map<number, number>>();
-    AGE_EFFECT_CACHE.set(vigor, vigorCache);
-  }
-  let ageCacheRef = vigorCache.get(age);
-  if (!ageCacheRef) {
-    ageCacheRef = new Map<number, number>();
-    vigorCache.set(age, ageCacheRef);
-  }
-  ageCacheRef.set(maxAge, effect);
-  ageEffectCacheSize++;
-  return effect;
+  return v;
 }
 const {
   weapon: WEAPON_WEIGHT,
