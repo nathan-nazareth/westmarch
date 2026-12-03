@@ -203,6 +203,12 @@ export const pack: Pack = {
     ["denethor-ii", "ecthelion-ii", "father", "the last Ruling Steward"],
     ["derufin", "hirluin", "father", "the Fair's sons, who fell at the Black Gate"],
     ["duilin", "hirluin", "father"],
+    ["finduilas-of-dol-amroth", "imrahil", "sibling", "the Prince's sister"],
+    ["finduilas-of-dol-amroth", "denethor-ii", "spouse", "wed Steward Denethor; died young in the shadowed city"],
+    ["boromir", "finduilas-of-dol-amroth", "mother"],
+    ["faramir", "finduilas-of-dol-amroth", "mother"],
+    ["lothiriel", "imrahil", "father"],
+    ["lothiriel", "eomer", "spouse", "the King of Rohan's bride from Dol Amroth"],
 
     // ── Kings of Arnor ──
     ["arantar", "valandil", "ancestor", "of Valandil's line"],
