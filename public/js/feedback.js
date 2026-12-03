@@ -1,9 +1,6 @@
-// ── The feedback box — one form, every page ──────────────────────────────
-// A reader who spots a wrong stat, a portrait that does not fit, or a name
-// the book leaves out should not have to hunt for a form. This module hangs
-// a launcher on every page and holds the form in a dialog. The guide's own
-// /guide/request page renders the same form, so there is one implementation,
-// one payload and one place to change the wording.
+// ── The feedback box — one form ─────────────────────────────────────────
+// The guide's own /guide/request page renders the request form, so there is
+// one implementation, one payload and one place to change the wording.
 //
 // The request goes to the keeper's inbox through POST /api/request, which
 // mails it via Formspree (or Resend, or hands back a prefilled letter).
@@ -87,49 +84,3 @@ export function bindFeedback(form) {
   });
 }
 
-/** The launcher and the dialog it opens. Mounted once, on every page. */
-function mount() {
-  if (!document.body || document.querySelector("[data-fb-launcher]")) return;
-
-  const launcher = document.createElement("button");
-  launcher.type = "button";
-  launcher.className = "fb-launcher";
-  launcher.dataset.fbLauncher = "";
-  launcher.setAttribute("aria-haspopup", "dialog");
-  launcher.innerHTML = `<span class="fb-launcher-mark" aria-hidden="true">✉</span><span class="fb-launcher-text">Feedback</span>`;
-
-  const dialog = document.createElement("dialog");
-  dialog.className = "fb-dialog";
-  dialog.dataset.fbDialog = "";
-  dialog.setAttribute("aria-labelledby", "fb-title");
-  dialog.innerHTML = `
-    <div class="fb-head">
-      <h2 class="fb-title" id="fb-title">Give Feedback</h2>
-      <button type="button" class="fb-close" aria-label="Close the feedback box">×</button>
-    </div>
-    <p class="fb-intro">A wrong stat, a portrait that does not fit, or something the book leaves out? Tell the keeper.</p>
-    ${feedbackForm()}`;
-
-  document.body.append(launcher, dialog);
-  bindFeedback(dialog.querySelector(".fb-form"));
-
-  launcher.addEventListener("click", () => {
-    // A page about a subject names it; a report about that page should too.
-    const about = /^\/guide\/(character|place|article)\//.test(location.pathname);
-    const heading = about ? document.querySelector(".book-page #content h1") : null;
-    const name = dialog.querySelector('[name="name"]');
-    if (heading && name && !name.value.trim()) name.value = heading.textContent.trim();
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
-    const first = dialog.querySelector(".fb-select");
-    if (first) first.focus();
-  });
-  dialog.querySelector(".fb-close").addEventListener("click", () => dialog.close());
-  // A click on the backdrop lands on the dialog itself.
-  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-  // Keys typed in the box belong to the box: the arena's duel shortcuts must
-  // not fire while a reader is writing a report.
-  dialog.addEventListener("keydown", (e) => e.stopPropagation());
-}
-
-mount();
