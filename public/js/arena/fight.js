@@ -202,6 +202,17 @@ export function copyPermalink(btn) {
   const qs = p.toString();
   const url = qs ? `${location.origin}/arena?${qs}` : `${location.origin}/arena`;
   const toast = document.getElementById("copy-toast");
+  // A "New duel" button resets the board so the reader can start again without
+  // scrolling past the verdict — keep it close at hand when the panel is open.
+  if ($("again-buttons")) {
+    const wrap = $("again-buttons");
+    const newBtn = document.createElement("button");
+    newBtn.type = "button";
+    newBtn.className = "btn btn-new-duel";
+    newBtn.textContent = "New duel";
+    newBtn.addEventListener("click", () => { reset(); });
+    if (!wrap.querySelector(".btn-new-duel")) wrap.prepend(newBtn);
+  }
   const show = () => {
     // The button itself says "Copied!" as well as the toast, so a reader
     // whose toast is missed still gets the confirmation (and the existing
