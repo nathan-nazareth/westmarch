@@ -15,7 +15,7 @@
 */
 import { $, hooks, state, store } from "./core.js";
 import { clearResult, copyPermalink, resolveMatchup } from "./fight.js";
-import { closeDrop, pick, swapSides, wireSearchBoxes, showHint } from "./picker.js";
+import { closeDrop, pick, wireSearchBoxes, showHint } from "./picker.js";
 import { boot } from "./roster.js";
 import { showError, updateCenter, toggleTape } from "./tape.js";
 // The floating “next” action stays pinned at screen corner so the reader can
@@ -28,12 +28,10 @@ function syncFloater() {
     btn.disabled = false;
     btn.title = "Press M to fight again";
   } else if (state.a && state.b && !$("fight-btn").disabled) {
-    // Two ready warriors make resolve the next natural step; also name swap so
-    // a reader who wants the order flipped knows how, without hunting for the
-    // small button below the Resolve control.
-    btn.textContent = "f Resolve · s Swap";
+    // Two ready warriors make resolve the next natural step.
+    btn.textContent = "f Resolve";
     btn.disabled = false;
-    btn.title = "Press F to resolve, S to swap sides";
+    btn.title = "Press F to resolve";
   } else {
     // A fresh board needs both sides: the search shortcut is most useful.
     btn.textContent = "/ Search";
@@ -47,30 +45,6 @@ export function toggleBoardVisibility(visible) {
   if (btn) btn.hidden = !visible;
   syncFloater();
 }
-
-/* "S" swaps the two warriors so a reader who picked them backwards gets them
-   right without tabbing all the way back to the Swap button. */
-document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if (!state.a || !state.b || state.resolving) return;
-  e.preventDefault();
-  swapSides();
-});
-
-// "F" puts keyboard users one keystroke away from resolving: after both warriors
-// are chosen the bar reads "f Resolve · s Swap", and pressing F now focuses the
-// Resolve button without any tabbing — Enter or Space completes the fight.
-// When only one side is filled the bar shows "/ Search" instead, so F is inactive.
-document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "f" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if (!state.a || !state.b || state.resolving) return;
-  e.preventDefault();
-  $("fight-btn")?.focus();
-});
 
 // The "\" shortcut belongs to picker.js, which sends the caret to the slot
 // that still needs a warrior instead of always back to the first one.
@@ -146,7 +120,7 @@ copyBtn.title = "Press C to copy the duel link";
 // "f" puts keyboard users one keystroke away from resolving a ready duel.
 const fightBtn = $("fight-btn");
 fightBtn.setAttribute("aria-keyshortcuts", "f");
-fightBtn.title = "Press F to focus, then Enter to resolve the duel";
+fightBtn.title = "Press F to resolve the duel";
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "f" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
@@ -162,7 +136,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   e.preventDefault();
-  fightBtn.focus();
+  fightBtn.click();
 });
 // "Enter" fires a ready duel from anywhere outside the search boxes — the
 // natural follow-up once both warriors are on the board. A focused button
@@ -293,29 +267,6 @@ document.addEventListener("keydown", (e) => {
 });
 
 
-// The swap button turns the duel around: the same two warriors, read the
-// other way round. One delegated listener serves the button, so the markup
-// carries no inline handler and the control keeps working wherever it sits.
-const swapBtn = $("swap-btn");
-if (swapBtn) {
-  swapBtn.setAttribute("aria-keyshortcuts", "s");
-  swapBtn.title = "Press S to swap the two sides";
-}
-document.addEventListener("click", (e) => {
-  const target = e.target instanceof Element ? e.target.closest("#swap-btn") : null;
-  if (!target) return;
-  swapSides();
-});
-
-// "s" swaps the two sides for keyboard users.
-document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if (!state.a || !state.b || state.resolving) return;
-  e.preventDefault();
-  swapSides();
-});
 // After a verdict, "n" starts the next duel without hunting for the button.
 const newBtn = $("new-btn");
 newBtn.setAttribute("aria-keyshortcuts", "n");
