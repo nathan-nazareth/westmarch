@@ -601,6 +601,11 @@ ${placeholders}`,
   let guidePlaceCache: { version: number; rows: Map<string, any> } | null = null;
   const PLACE_MISS = { error: "Unknown place." };
 
+  // Guide articles are static lore pages that only change on a reseed, so
+  // hold one built payload per slug; the DB query, linkify pass and bold/
+  // paragraph markup happen only on a miss.
+  let guideArticleCache: { version: number; rows: Map<string, any> } | null = null;
+
   let placesData: { home: Map<string, string>; notables: Map<string, any[]>; names: Map<string, string> } | null = null;
   function placeData() {
     if (!placesData) {
@@ -1196,11 +1201,31 @@ ${placeholders}`,
 
       if (rest.startsWith("article/")) {
         const slug = decodeURIComponent(rest.slice("article/".length));
-        const a = q("SELECT slug, title, kicker, body FROM articles WHERE slug = ?").get(slug);
-        if (!a) return json({ error: "Unknown article." }, 404);
-        const html = linkify(a.body)
-          .split(/\n\n+/).map((p: string) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");
-        return json({ slug: a.slug, title: a.title, kicker: a.kicker, html }, 200, cache);
+        // Serve the built payload straight from the version-keyed cache; the
+        // DB query, linkify pass and bold/paragraph markup happen only on a miss.
+        const aVersion = platform.writable ? currentDataVersion() : -1;
+        if (!guideArticleCache || guideArticleCache.version !== aVersion) {
+          guideArticleCache = { version: aVersion, rows: new Map() };
+        }
+        let article = guideArticleCache.rows.get(slug);
+        if (article === undefined) {
+          const a = q("SELECT slug, title, kicker, body FROM articles WHERE slug = ?").get(slug);
+          if (!a) {
+            article = null;
+            guideArticleCache.rows.set(slug, null);
+          } else {
+            article = {
+              slug: a.slug,
+              title: a.title,
+              kicker: a.kicker,
+              html: linkify(a.body)
+                .split(/\n\n+/).map((p: string) => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join(""),
+            };
+            guideArticleCache.rows.set(slug, article);
+          }
+        }
+        if (!article) return json({ error: "Unknown article." }, 404);
+        return json(article, 200, cache);
       }
 
       if (rest === "dictionary") {
