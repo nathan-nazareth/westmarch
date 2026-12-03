@@ -16,7 +16,6 @@ import { renderTimeline } from "./timeline.js";
 // and nothing else pays for the rest.
 import { renderDictionary } from "./dictionary.js";
 import { renderRequest } from "./request.js";
-import { initDashboard } from "./dashboard.js";
 
 // The book swaps its pages without a reload, so the browser's own scroll
 // restoration gets in the way: on Back it would drop the reader at the
@@ -330,4 +329,3 @@ document.addEventListener("keydown", (e) => {
 // ── Start ─────────────────────────────────────────────────────────────────
 route();
 paintToggle();
-initDashboard();
