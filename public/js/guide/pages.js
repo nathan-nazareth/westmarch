@@ -18,7 +18,7 @@ export async function renderCharacter(slug) {
     if (!rows.length) return "";
     return `<h2>${title}</h2>` + rows.map((r) =>
       `<div class="rel-row"><span class="rel">${relLabel(r.relation)}</span>` +
-      `<span><a href="/guide/character/${r.other}">${esc(r.name)}</a>${r.note ? ` <span class="note">— ${esc(r.note)}</span>` : ""}</span></div>`
+      `<span><a href="/guide/character/${r.other}">${esc(r.name)}</a>${r.note_html ? ` <span class="note">— ${r.note_html}</span>` : ""}</span></div>`
     ).join("");
   }).join("");
 

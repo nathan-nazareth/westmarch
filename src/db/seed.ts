@@ -199,7 +199,10 @@ export async function seedDatabase() {
   if (unknownAliasSlugs.length) throw new Error(`PLACE_LINK_ALIASES has unknown slugs: ${unknownAliasSlugs.join(", ")}`);
 
   const insRel = db.prepare("INSERT INTO relations (owner, other, relation, note) VALUES (?,?,?,?)");
-  const slugSet = new Set(rows.map((r) => r[1]));
+  // Relations may point at folk as well as roster — the Númenórean kings,
+  // the Stewards and the Shire families are folk rows, and their family
+  // ties are exactly what the relations table records for their pages.
+  const slugSet = new Set([...rows.map((r) => r[1]), ...folkRows.map((r) => r[1])]);
   for (const [owner, other, relation, note] of RELATIONS) {
     if (!slugSet.has(owner) || !slugSet.has(other)) throw new Error(`bad relation slugs: ${owner}/${other}`);
     insRel.run(owner, other, relation, note ?? "");

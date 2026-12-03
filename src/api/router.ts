@@ -1170,7 +1170,12 @@ ${placeholders}`,
                 books: (c.books || "").split(",").filter(Boolean).map((b: string) => BOOK_NAMES[b]).filter(Boolean),
                 desc_html: linkify(c.guide_desc || c.blurb, c.slug),
                 deep_html: c.guide_deep ? linkify(c.guide_deep, c.slug) : "",
-                relations: relationsForRows(c.slug, relationsData().rows, nameOf),
+                // Notes are linkified too, so a name in a note ("sons of his
+                // sister Dís") is a link to that person's page like every other.
+                relations: relationsForRows(c.slug, relationsData().rows, nameOf).map((r) => ({
+                  ...r,
+                  note_html: r.note ? linkify(r.note, c.slug) : "",
+                })),
                 home: (() => { const s = placeData().home.get(c.slug); return s ? { slug: s, name: placeNameOf(s) } : null; })(),
               }
             : null;
