@@ -435,7 +435,7 @@ h1 {
   animation: verdictIn .5s ease-out;
 }
 @keyframes verdictIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.verdict h2 { margin: 0 0 10px; font-size: 1.18rem; color: var(--gold-bright); line-height: 1.35; }
+.verdict h2 { margin: 0 0 10px; font-size: 1.18rem; color: var(--gold-bright); letter-spacing: .04em; line-height: 1.35; }
 
 /* The 10px-tall bar reads as a capsule: pill ends, not the panel corner. */
 .verdict-bar {
