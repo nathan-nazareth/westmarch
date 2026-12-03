@@ -1,7 +1,7 @@
 // ── The router, the header search, and the app entry point ────────────────
 // The guide is a single-page app: every /guide path renders into the same
 // shell, and links inside the book are intercepted rather than reloaded.
-import { $, esc, getJson, paintToggle } from "./core.js";
+import { $, esc, getJson, paintGate, paintToggle } from "./core.js";
 import { renderHome } from "./home.js";
 import { renderCharacter, renderPlace, renderArticle } from "./pages.js";
 import { renderGlossary } from "./glossary.js";
@@ -132,9 +132,8 @@ document.body.addEventListener("click", (e) => {
   if (gate) {
     const body = gate.nextElementSibling;
     if (body) {
-      const open = body.classList.toggle("open");
-      gate.setAttribute("aria-expanded", String(open));
-      gate.textContent = open ? "🕯️ Hide ending" : "🕯️ The ending is hidden — tap to read it now";
+      body.classList.toggle("open");
+      paintGate(gate);
     }
     return;
   }

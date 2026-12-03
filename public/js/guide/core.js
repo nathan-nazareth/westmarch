@@ -71,6 +71,13 @@ export function paintToggle() {
   spoilerToggle().classList.toggle("on", spoilersOn);
   spoilerToggle().querySelector(".spoiler-label").textContent = `Spoilers: ${spoilersOn ? "on" : "off"}`;
   document.querySelectorAll(".deep-body").forEach((el) => el.classList.toggle("open", spoilersOn));
+  document.querySelectorAll(".deep-gate").forEach(paintGate);
+}
+// One label for the gate, wherever the open state came from.
+export function paintGate(gate) {
+  const open = gate.nextElementSibling?.classList.contains("open") ?? false;
+  gate.setAttribute("aria-expanded", String(open));
+  gate.textContent = open ? "🕯️ Hide ending" : "🕯️ The ending is hidden — tap to read it now";
 }
 spoilerToggle().addEventListener("click", () => {
   spoilersOn = !spoilersOn;
@@ -82,7 +89,7 @@ spoilerToggle().addEventListener("click", () => {
 export function deepBlock(deepHtml) {
   if (!deepHtml) return "";
   return `
-    <button class="deep-gate" aria-expanded="false">🕯️ The ending is hidden — tap to read it now</button>
+    <button class="deep-gate" aria-expanded="${spoilersOn}">${spoilersOn ? "🕯️ Hide ending" : "🕯️ The ending is hidden — tap to read it now"}</button>
     <div class="deep-body ${spoilersOn ? "open" : ""}">
       <div class="deep-inner"><h2>What came after</h2>${deepHtml}</div>
     </div>`;
