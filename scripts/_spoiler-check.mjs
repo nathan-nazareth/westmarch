@@ -1,19 +1,27 @@
 // One-off: the gate label on the spoilers-on load path (the reported bug).
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { accessSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const CHROME = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const tmp = "tmp-spoiler-profile";
+const tmp = "tmp-spoiler-profile2";
 const chrome = spawn(CHROME, [
-  "--headless=new", "--disable-gpu", "--remote-debugging-port=9333",
-  `--user-data-dir=${tmp}`, "--no-first-run", "about:blank",
-], { stdio: "ignore" });
-await new Promise((r) => setTimeout(r, 1500));
+  "--headless", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+  "--remote-debugging-port=0", `--user-data-dir=${tmp}`, "--window-size=1280,1000",
+  "about:blank",
+], { stdio: ["ignore", "pipe", "pipe"] });
+const wsUrl = await new Promise((res, rej) => {
+  let buf = "";
+  const t = setTimeout(() => rej(new Error("chrome did not start: " + buf)), 30000);
+  const drain = (d) => { buf += d; const m = buf.match(/ws:\/\/[^\s]+/); if (m) { clearTimeout(t); res(m[0]); } };
+  chrome.stdout.on("data", drain);
+  chrome.stderr.on("data", drain);
+  chrome.stdout.on("data", () => {});
+  chrome.stderr.on("data", () => {});
+});
 
-const targets = await (await fetch("http://127.0.0.1:9333/json")).json();
-const ws = new WebSocket(targets[0].webSocketDebuggerUrl);
+const ws = new WebSocket(wsUrl);
 await new Promise((r) => { ws.onopen = r; });
 let mid = 0;
 const pending = new Map();
