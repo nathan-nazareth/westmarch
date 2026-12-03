@@ -1,0 +1,18 @@
+import type { ReadingChapter } from "../../types.js";
+
+// Chapter companion — written fresh, never lifted from the book itself.
+export const chapter: ReadingChapter = {
+  title: "Inside Information",
+  paras: [
+    "The dwarves' nerve fails at the open door, so Bilbo is lowered down the dark tunnel alone, ring on, and finds the whole dragon asleep on a hill of gold. He steals one great two-handled cup and runs, feeling every inch the burglar.",
+    "Smaug wakes, misses a cup from his counted hoard, and shakes the mountain with rage. Flame and broken rock fill the tunnels; the company cowers, then nearly gives up and turns for home. When the dragon storms off, Bilbo volunteers to go down again. Only Balin will come, and he stops at the mouth of the hall.",
+    "The second visit is a conversation. Invisible, Bilbo trades riddling talk with a dragon who flatters, threatens and speculates — about dwarves, about a Lake-town he knows better than strangers should, about what treasure does to the folk who hoard it. Bilbo never gives his name; he is Ringwinner, Luckwearer, Barrel-rider. Smaug boasts that no blade can bite his armor and rolls to prove it, showing for a moment one bare patch on his old left breast. An old thrush on the rock outside seems to be listening.",
+    "The talk ends badly. Bilbo's parting taunt brings fire up the tunnel, and the door is shut just in time. Smaug tears the whole cliff-face off around the hidden door, seals the company in the dark, and rises into the sky making for the Lake. What he means to do about barrels and lake-men is left hanging over everyone."
+  ],
+  analysis: [
+    "Bilbo's real fight is fought with words. As with Gollum, survival turns on nerve, riddling and above all refusing your name; his invented epithets are armor of a kind, telling Smaug what he has done but never giving the dragon a self to curse or hunt. Smaug fights the same way: flattery is a paw, and his sharpest stroke is the whisper that dwarves always cheat their companions — a blow aimed at the fellowship from inside its own treasure-hopes. The smallest combatant, armed only with talk, holds a dragon to a standstill and walks away with information no sword could have cut out of him.",
+    "Smaug is undone by his own vanity. He displays his armor to cow a thief, and the display shows the one bare patch: pride literally undresses him. The title cuts both ways, too. Bilbo wins inside information, but he leaks it as well — the barrel-rider flourish he tosses off is exactly the clue the dragon seizes, and it turns Smaug's mind toward the lake-men who helped the dwarves. In this book knowing beats hitting, yet knowledge cuts both hands, and cleverness always spends some of what it earns.",
+    "A dragon lying on a hill of gold notices one cup missing. That disproportion is the whole portrait: hoarding as an arithmetic of madness in which nothing may ever be absent. And the monster's venom carries a true thing inside it — treasure turns companions against each other — which the reader half-dismisses because a dragon says it, but which lands in the company's ears all the same. Tolkien sets the dwarves and Smaug side by side as keepers of one treasure and one sickness at different temperatures; the difference is that the dragon is honest about it.",
+    "The courage on show is a scout's courage. One small figure creeps alone down a tunnel toward something that kills from out of sight, while the warriors stay at the threshold — Tolkien served in the trenches, and the descents read like the reconnaissance of that war. This is the kind of nerve the book keeps valuing over mail and royal blood: count your steps, keep going, get out. Its hero is the burglar who goes down twice."
+  ],
+};

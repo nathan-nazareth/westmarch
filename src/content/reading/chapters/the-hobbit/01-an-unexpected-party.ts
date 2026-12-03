@@ -1,0 +1,17 @@
+import type { ReadingChapter } from "../../types.js";
+
+// Chapter companion — written fresh, never lifted from the book itself.
+export const chapter: ReadingChapter = {
+  title: "An Unexpected Party",
+  paras: [
+    "Bilbo Baggins is a comfortable, well-fed hobbit who regards adventures as the surest road to ruin. Gandalf, a wizard who knew his mother, decides otherwise: he chalks a secret mark on Bag End's green door, and the next morning dwarves begin arriving for tea on the strength of it.",
+    "Thirteen of them, in relays, led by the grim Thorin Oakenshield. While they demolish Bilbo's pantry they tell their story: the dragon Smaug drove their people from the kingdom under the Lonely Mountain and squats on the gold there still. Thorin means to take it back, armed with his father's map and the key Gandalf has carried out of the dungeons of a being called the Necromancer. Gandalf has volunteered Bilbo as the expedition's burglar — a post the hobbit did not apply for.",
+    "Bilbo protests, faints at the mention of the dragon, then — stung that the dwarves are quietly writing him off — demands a second hearing. Overnight he talks himself out of the whole business. By morning he is sprinting down the lane after the ponies anyway, with no hat, no money and no pocket-handkerchief, and the quest is under way without his ever quite having said yes."
+  ],
+  analysis: [
+    "The whole chapter happens at a door. Gandalf chalks his sign where Bilbo's privacy lives, and thirteen strangers read the green door as a job advertisement before its owner has read anything at all. The hobbit-hole is the book's emblem of safety, and the quiet joke of the opening is that safety is exactly where the adventure breaks in. Tolkien begins the story inside a round green door so that every mile after can be measured against the leaving of it.",
+    "Gandalf does not persuade so much as arrange; the real recruiting is done by the dwarves' music. Their grim song about the mountain and the dragon wakes something Tookish in Bilbo, while their rude washing-up song scandalizes the Baggins in him — two halves of his inheritance argued across two songs. And note what finally commits him: not courage but pride. He faints, the dwarves begin to write him off, and the part of him that cannot bear to be thought useless talks the rest of him onto the road.",
+    "The plan is absurd on its face — a respectable landowner hired as a housebreaker for an armed company. But the chapter smuggles in a moral point: the dwarves are not proposing theft. The mountain and its gold were taken from them, so a burglar here means someone who takes back what was taken, by stealth, because thirteen dwarves cannot manage it by force. The adventure sets out in a comic disguise, and with a shadow folded into it: the map and key come up from the Necromancer's cells, a dark thread the chapter drops and does not explain.",
+    "Baggins and Took are more than a joke label; they are the engine of the whole book. Bilbo walks out of Bag End as a quarrel between two halves of himself, and the journey exists so the argument can be worked out on the road. Meanwhile the chapter laughs at his comfort without ever sneering at it: the pantries, the handkerchief and the missed breakfast are drawn with affection, because the story knows that leaving home has a price. Readers of Tolkien's letters will hear an England left behind, and the tale begins by counting what going costs."
+  ],
+};

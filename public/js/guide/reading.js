@@ -42,11 +42,14 @@ function chapterHtml(ch, n) {
   const paras = ch.paras.length
     ? ch.paras.map((p) => `<p>${esc(p)}</p>`).join("")
     : `<p class="quiet">Summary coming soon.</p>`;
+  const analysis = ch.analysis?.length
+    ? `<div class="reading-analysis"><span class="reading-analysis-tag">what it means</span>${ch.analysis.map((p) => `<p>${esc(p)}</p>`).join("")}</div>`
+    : "";
   const help = ch.help ? `<div class="reading-help"><span class="reading-help-tag">if this chapter reads hard</span><p>${esc(ch.help)}</p></div>` : "";
   return `
     <details class="reading-chapter">
       <summary>${num}<span class="reading-ch-title">${esc(ch.title)}</span></summary>
-      <div class="reading-ch-body">${paras}${help}</div>
+      <div class="reading-ch-body">${paras}${analysis}${help}</div>
     </details>`;
 }
 
