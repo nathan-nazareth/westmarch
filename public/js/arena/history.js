@@ -28,6 +28,7 @@ let historyClockStarted = false;
 // Track how many rows the user has scrolled through via "Show more";
 // reset whenever the list refreshes after a clear or stale-row dismiss.
 let historyOffset = 0;
+let historyAsc = false; // true = oldest first, false = newest first (default)
 const PAGE_SIZE = 8;
 
 /* "3 days ago" beats "MM-DD HH:MM"; fall back to the date for far-past fights */
@@ -164,9 +165,11 @@ export async function loadHistory() {
   const canDismiss = fromLocal && store.roster?.readonly;
   const ul = $("history-list");
   wireHistoryList(ul);
-  // Reset scroll offset whenever the list refreshes: a cleared or emptied
-  // chronicle has no scrolled-into-view rows to remember.
+  // Reset navigation state whenever the list refreshes — a clear, a stale-row
+  // dismiss or a server-side reload all start the reader back at the top of
+  // whichever order they were using before.
   historyOffset = 0;
+  historyAsc = false;
   if (!list.length) {
     ul.innerHTML = '<li class="quiet">No matchups yet. Choose two warriors to begin the chronicle.</li>';
     const clearBtn = document.querySelector("[data-history-clear]");
@@ -180,14 +183,19 @@ export async function loadHistory() {
       clearBtn.removeAttribute("aria-label");
       clearBtn.setAttribute("hidden", "");
     }
+    hideSortToggle();
     hideMoreButton();
     return;
   }
-  // Only show the newest N rows; older ones appear when the reader asks.
+  // Page through the chronicle. Default is newest-first (oldest at the bottom,
+  // "Show more" walks backward); toggling to oldest-first reverses the slice
+  // so the earliest fights land at the top and "Show more" walks forward.
   const totalRows = list.length;
-  const visibleCount = Math.min(PAGE_SIZE + historyOffset, totalRows);
+  const startIdx = historyAsc ? historyOffset : Math.max(0, totalRows - PAGE_SIZE - historyOffset);
+  const count = Math.min(PAGE_SIZE, totalRows - historyOffset);
+  const page = historyAsc ? list.slice(startIdx, startIdx + count) : list.slice(startIdx, startIdx + count).reverse();
   let html = "";
-  for (const f of list.slice(0, visibleCount)) {
+  for (const f of page) {
     const wa = store.nameToSlug.get(normName(f.winner));
     const lb = store.nameToSlug.get(normName(f.loser));
     // Stamp the row with its fought_at so a light one-minute clock can refresh
@@ -224,10 +232,25 @@ export async function loadHistory() {
       });
     }, 60000);
   }
-  if (totalRows > visibleCount) {
-    showMoreButton(totalRows - visibleCount);
+  // The sort toggle only makes sense when there are multiple pages to traverse.
+  if (totalRows > PAGE_SIZE) {
+    showSortToggle();
   } else {
-    hideMoreButton();
+    hideSortToggle();
+  }
+  if (historyAsc) {
+    // Ascending mode pages from the front of the array — cap it at the list size.
+    if (totalRows > historyOffset + PAGE_SIZE) {
+      showMoreButton(totalRows - historyOffset - PAGE_SIZE);
+    } else {
+      hideMoreButton();
+    }
+  } else {
+    if (totalRows > PAGE_SIZE + historyOffset) {
+      showMoreButton(totalRows - PAGE_SIZE - historyOffset);
+    } else {
+      hideMoreButton();
+    }
   }
 }
 
@@ -244,12 +267,34 @@ function hideMoreButton() {
   btn.hidden = true;
   btn.setAttribute("hidden", "");
 }
-// One delegated listener keeps the markup free of inline handlers.
+function showSortToggle() {
+  const btn = $("history-sort-toggle");
+  if (!btn) return;
+  btn.hidden = false;
+  btn.textContent = historyAsc ? "Newest first" : "Oldest first";
+}
+function hideSortToggle() {
+  const btn = $("history-sort-toggle");
+  if (!btn) return;
+  btn.hidden = true;
+  btn.setAttribute("hidden", "");
+}
+// One delegated listener keeps the markup free of inline handlers — both the
+// "Show more" and the new sort toggle ride the same click path.
 document.addEventListener("click", (e) => {
-  const target = e.target instanceof Element ? e.target.closest("#history-show-more") : null;
-  if (!target || target.disabled || target.hidden) return;
-  historyOffset += PAGE_SIZE;
-  loadHistory();
+  const target = e.target instanceof Element ? e.target : null;
+  const moreBtn = target?.closest("#history-show-more");
+  if (moreBtn && !moreBtn.disabled && !moreBtn.hidden) {
+    historyOffset += PAGE_SIZE;
+    loadHistory();
+    return;
+  }
+  const sortBtn = target?.closest("#history-sort-toggle");
+  if (sortBtn && !sortBtn.disabled && !sortBtn.hidden) {
+    historyAsc = !historyAsc;
+    historyOffset = 0;
+    loadHistory();
+  }
 });
 
 export function setFooter() {

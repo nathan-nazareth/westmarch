@@ -450,6 +450,9 @@ h1 {
 /* ── History ── */
 .history { margin-top: 26px; }
 .history h3 { color: var(--quiet); font-size: 1rem; letter-spacing: .08em; border-bottom: 1px solid var(--panel-edge); padding-bottom: 8px; }
+/* The two chronicle controls sit side by side so the toggle never competes
+   with the infinite-scroll button for the same line of sight. */
+.history-controls { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
 .history ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .history li { font-size: .9rem; color: #cbbfa8; padding: var(--space-2) 12px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-lg); display: flex; justify-content: space-between; gap: 10px; }
 .history .w { color: var(--win); }

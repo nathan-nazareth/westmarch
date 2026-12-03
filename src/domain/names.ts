@@ -30,12 +30,19 @@ export interface NamedFighter {
   power?: number | null;
 }
 
-/** Split an alias list on commas, dropping the blanks. */
+/** Split an alias list on commas, dropping the blanks.
+ *  Memoised by input so repeat callers in hot paths (fight-candidate
+ *  building and name-index construction) do not pay allocations for the
+ *  same string more than once. */
+const aliasSplitCache = new Map<string, string[]>();
 export function splitAliases(aliases: string | null | undefined): string[] {
-  return String(aliases ?? "")
-    .split(",")
-    .map((a) => a.trim())
-    .filter(Boolean);
+  const src = String(aliases ?? "");
+  let out = aliasSplitCache.get(src);
+  if (!out) {
+    out = src.split(",").map((a) => a.trim()).filter(Boolean);
+    if (aliasSplitCache.size < 512) aliasSplitCache.set(src, out);
+  }
+  return out;
 }
 
 /**
