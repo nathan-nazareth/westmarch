@@ -213,7 +213,7 @@ h1 {
 @keyframes selectPulse { 0% { box-shadow: inset 0 0 0 2px rgba(201,162,39,.6), inset 0 0 18px 2px rgba(201,162,39,.25), 0 4px 14px rgba(201,162,39,.2); } 100% { box-shadow: inset 0 0 0 1px rgba(201,162,39,.25), inset 0 0 18px 2px rgba(201,162,39,.1), 0 4px 14px rgba(201,162,39,.12); } }
 /* Keyboard users land on a card before clicking — a warm gold ring makes
    their position obvious even while mouse-hover still dominates on pointer devices. */
-.card:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: 3px; }
+.card:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
 
 .portrait-wrap { position: relative; display: block; }
 .portrait {
