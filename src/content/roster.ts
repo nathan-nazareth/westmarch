@@ -71,7 +71,7 @@ const UNDEAD: Row[] = [
 // â”€â”€ Elves of the First Age â”€â”€
 const ELF_FIRST: Row[] = [
   ["Fëanor", "the Spirit of Fire", "Elf", "Noldor", 85, 93, 94, 83, 92, 3200, "Made the Silmarils; the greatest and proudest of the Elves."],
-  ["Fingolfin", "", "Elf", "Noldor", 88, 88, 94, 84, 88, 3500, "Rode to Angband alone and wounded Morgoth seven times with his blade Gompho, the only weapon to gash the Dark Lord."],
+  ["Fingolfin", "", "Elf", "Noldor", 88, 88, 94, 84, 88, 3500, "Rode to Angband alone and wounded Morgoth seven times with his blade Ringil, the only weapon to gash the Dark Lord."],
   ["Finarfin", "", "Elf", "Noldor", 75, 94, 85, 78, 88, 4000, "The gentlest of Fëanor's kin; stayed in Valinor."],
   ["Finwë", "", "Elf", "Noldor", 68, 78, 76, 68, 76, 3000, "First High King of the Noldor; slain by Morgoth."],
   ["Finrod Felagund", "Felagund,King of Nargothrond", "Elf", "Nargothrond", 80, 94, 90, 84, 84, 3300, "Wrestled Sauron in songs of power; died for Beren in the dark."],

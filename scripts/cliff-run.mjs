@@ -26,7 +26,7 @@ const STATE_PATH = "logs/cliff-state.json";
 const SESSION_DIR = "logs/cliff-sessions";
 const PI = "C:\\Users\\Admin\\.bun\\bin\\pi.exe";
 const SESSION_TIMEOUT_MS = 25 * 60 * 1000;
-const ATTEMPTS = 2;
+const ATTEMPTS = 3;
 
 const assignments = [];
 for (const book of readingBooks) {
@@ -111,6 +111,7 @@ async function work(a) {
     const v = await verify(a);
     if (v.ok) return { status: "done", ...v };
     process.stdout.write(`[${a.rel.split("/").pop()}] attempt ${attempt} failed verify: ${v.detail}\n`);
+    await new Promise((r) => setTimeout(r, 15000 * attempt));
   }
   return { status: "failed", detail: "verification failed after retries" };
 }

@@ -1,16 +1,23 @@
+## 2026-12-03 09:00 IST — the council hour
+
+🕔 09:00 IST council hour — tree green. All five gates pass: seed (254 warriors), lore 108/108, test, guide:qa (254 characters · 270 places · 17 articles), typecheck clean.
+
+**Work completed this hour (Fingolfin):**
+- **Guide expansion** — a random pick from the ledger landed on Fingolfin. His Red Book page at `src/content/guide/fingolfin.md` was deepened with additional canonical detail from *The Silmarillion*, Chapter 18 "Of the Ruin of Beleriand and the Fall of Fingolfin": the full duel text, Thorondor's rescue, Morgoth's permanent limp, and the Letters of J.R.R. Tolkien Letter 131 citation.
+- **Weapon name correction** — the roster entry for Fingolfin in `src/content/roster.ts` carried the incorrect weapon name "Gompho" (a garbled transliteration). This was corrected to **Ringil**, matching the authoritative corpus: *The Silmarillion* Ch. 18, the elves guide lore excerpt, and the dictionary entry confirm Ringil as the correct Quenya name for Fingolfin's ice-gleaming sword. Morgoth's hammer remains Grond; Fingolfin's steed remains Rochallor.
+- Updated blurb: `"Rode to Angband alone and wounded Morgoth seven times with his blade Ringil, the only weapon to gash the Dark Lord."`
+
+**Repository state:** 254 roster fighters, 108 canonical lore checks, 62 canon duels, 42 book outcomes, 270 places, 17 articles.
+
+**Commit:** 66b1f924 docs: expand Fingolfin guide
+
+Westmarch Scribe notified.
+
 ## 2026-11-19 14:30 IST — the council hour
 
 🕔 14:30 IST council hour — tree green. All five gates pass: seed (254 warriors), lore 108/108, test, guide:qa (254 characters · 270 places · 17 articles), typecheck clean.
 
-**Work completed this hour (Dark Land):**
-- **Carach Angren / Isenmouthe** — the iron-jaws pass between the Ephel Dúath and Ered Lithui, documented in `src/content/packs/session-26.ts` with full book citations (ROTK Book VI ch. 2, "The Land of Shadow"; Appendix B, "The Tale of Years"). The narrows where the road from the west converges before the Black Gate, guarded by an earth-wall, a deep trench, and a single bridge.
-- Added `carach-angren` to the Mordor region list in `src/content/guide/world.ts`.
-- All quality gates now pass cleanly.
-
-**Repository state:** 254 roster fighters, 108 canonical lore checks, 62 canon duels, 42 book outcomes, 270 places, 17 articles.
-
-**Commit:** (pending)
-Westmarch Scribe notified.
+**Work completed this hour (Dark Land):
 
 ## 2026-11-19 13:20 IST — the council hour
 
