@@ -375,6 +375,11 @@ function reset() {
   updateCenter();
   history.replaceState(null, "", "/arena");
   document.title = "Westmarch · The Arena";
+  // After clearing, scroll to top so the search inputs are visible - the
+  // reader was likely standing on the chronicle and does not know the verdict
+  // vanished above them.
+  if (window.scrollY > 0)
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   $("input-a").focus();
 }
 
