@@ -788,7 +788,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 /* Forced-colours (Windows High Contrast): keep panel edges and focus rings
    visible without relying on colour alone — the arena's gold glow does not
    survive a flattened palette. */
-@media (forced-colors: active) {n
+@media (forced-colors: active) {
   .card { border-width: 2px; box-shadow: none; }
   .arena { border-width: 2px; box-shadow: none; }
   .searchbox input { border-width: 2px; background: Canvas; }
