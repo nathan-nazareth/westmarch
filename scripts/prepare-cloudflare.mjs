@@ -155,7 +155,7 @@ console.log(
 // Every character, place and article has a guide page with a crawlable
 // address, and the book's own pages sit beside them. The night-shift board
 // is the crew's instrument and stays out — robots.txt disallows it too.
-const STATIC_PATHS = ["/", "/arena", "/guide", "/guide/glossary", "/guide/verse", "/guide/dictionary", "/guide/request"];
+const STATIC_PATHS = ["/", "/arena", "/guide", "/guide/glossary", "/guide/verse", "/guide/dictionary", "/guide/request", "/guide/timeline"];
 const slugRows = (db, table) =>
   db.prepare(`SELECT slug FROM ${table} ORDER BY slug`).all().map((r) => r.slug);
 const db = new DatabaseSync(DB);

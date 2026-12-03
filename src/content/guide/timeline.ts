@@ -90,7 +90,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "The Great Journey",
-        text: "The Valar summoned the Elves to the West, and three kindreds answered: the Vanyar, the [[Noldor]] and the Teleri. Some refused the call and remained, the Avari; some lingered on the road. But most came at last over Sea to the shores of [[eldamar|Eldamar]], and the isle of [[tol-eressea|Tol Eressëa]] was drawn across the water for the last of them.",
+        text: "The Valar summoned the Elves to the West, and three kindreds answered: the Vanyar, the Noldor and the Teleri. Some refused the call and remained, the Avari; some lingered on the road. But most came at last over Sea to the shores of [[eldamar|Eldamar]], and the isle of [[tol-eressea|Tol Eressëa]] was drawn across the water for the last of them.",
       },
       {
         year: "Years of the Trees",
@@ -100,7 +100,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "The Silmarils are made",
-        text: "[[feanor|Fëanor]], greatest craftsman of the [[Noldor]], wrought three crystals of adamant in which the light of the Two Trees lived: the Silmarils. No work of Arda has matched them, and into them Fëanor poured the fire of his own heart; the Valar knew that some doom hung upon them.",
+        text: "[[feanor|Fëanor]], greatest craftsman of the Noldor, wrought three crystals of adamant in which the light of the Two Trees lived: the Silmarils. No work of Arda has matched them, and into them Fëanor poured the fire of his own heart; the Valar knew that some doom hung upon them.",
       },
       {
         year: "Years of the Trees",
@@ -110,7 +110,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "Melkor released",
-        text: "After his three ages [[melkor-prime|Melkor]] was released, and went about Valinor speaking fair while kindling discord among the [[Noldor]]. At the last [[feanor|Fëanor]] drew sword against his half-brother [[fingolfin|Fingolfin]], and was summoned to the Ring of Doom; and Melkor, unmasked, fled north beyond the world's edge to [[angband|Angband]].",
+        text: "After his three ages [[melkor-prime|Melkor]] was released, and went about Valinor speaking fair while kindling discord among the Noldor. At the last [[feanor|Fëanor]] drew sword against his half-brother [[fingolfin|Fingolfin]], and was summoned to the Ring of Doom; and Melkor, unmasked, fled north beyond the world's edge to [[angband|Angband]].",
       },
       {
         year: "Years of the Trees",
@@ -120,7 +120,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "The Oath, and the flight of the Noldor",
-        text: "[[feanor|Fëanor]] swore his terrible Oath upon the Silmarils and led the [[Noldor]] out of the West in pursuit. At [[alqualonde|Alqualondë]] came the first Kinslaying, for the ships of the Teleri; Fëanor's host sailed and burned the ships at Losgar; and [[fingolfin|Fingolfin]]'s host, betrayed, crossed the grinding ice of the [[helcaraxe|Helcaraxë]]. Behind them [[mandos|Mandos]] spoke the Doom of the Noldor, and the Ear of the world heard it.",
+        text: "[[feanor|Fëanor]] swore his terrible Oath upon the Silmarils and led the Noldor out of the West in pursuit. At [[alqualonde|Alqualondë]] came the first Kinslaying, for the ships of the Teleri; Fëanor's host sailed and burned the ships at Losgar; and [[fingolfin|Fingolfin]]'s host, betrayed, crossed the grinding ice of the [[helcaraxe|Helcaraxë]]. Behind them [[mandos|Mandos]] spoke the Doom of the Noldor, and the Ear of the world heard it.",
       },
       {
         year: "Years of the Trees",
@@ -148,7 +148,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "F.A. c. 50",
         title: "Nargothrond is delved",
-        text: "[[finrod-felagund|Finrod]], guided in dream, was led by [[ulmo|Ulmo]]'s servants to the caves above the River Narog, and there, with the help of Dwarves of the Blue Mountains, delved the hidden fortress of [[nargothrond|Nargothrond]], the first great stronghold of the [[Noldor]] in the wide lands south of the ancient kingdoms. His sister [[galadriel|Galadriel]] remained among the princes of the North.",
+        text: "[[finrod-felagund|Finrod]], guided in dream, was led by [[ulmo|Ulmo]]'s servants to the caves above the River Narog, and there, with the help of Dwarves of the Blue Mountains, delved the hidden fortress of [[nargothrond|Nargothrond]], the first great stronghold of the Noldor in the wide lands south of the ancient kingdoms. His sister [[galadriel|Galadriel]] remained among the princes of the North.",
       },
       {
         year: "F.A. c. 64",
@@ -231,7 +231,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "S.A. 1",
         title: "Lindon, last shore of Beleriand",
-        text: "Of all the drowned West only [[lindon|Lindon]] remained, and [[gil-galad|Gil-galad]], last High King of the [[Noldor]] in Middle-earth, ruled there. [[cirdan|Círdan]] the Shipwright kept the harbours of [[mithlond|Mithlond]], from which for all the ages after the ships of the Elves would sail; [[galadriel|Galadriel]] and [[celeborn|Celeborn]] dwelt for a while in its southern woods.",
+        text: "Of all the drowned West only [[lindon|Lindon]] remained, and [[gil-galad|Gil-galad]], last High King of the Noldor in Middle-earth, ruled there. [[cirdan|Círdan]] the Shipwright kept the harbours of [[mithlond|Mithlond]], from which for all the ages after the ships of the Elves would sail; [[galadriel|Galadriel]] and [[celeborn|Celeborn]] dwelt for a while in its southern woods.",
       },
       {
         year: "S.A. 32",
@@ -369,7 +369,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "T.A. 1601",
         title: "The Shire is settled",
-        text: "The Hobbits Marcho and Blanco obtained from the King of Arthedain leave to settle the lands between the Baranduin and the Far Downs; from that grant the Shire dates its own calendar — Year 1 of the Shire Reckoning. There the [[hobbits|Hobbits]] grew into the most orderly and unwarlike corner of Middle-earth, and stayed so for more than fourteen hundred years.",
+        text: "The Hobbits Marcho and Blanco obtained from the King of Arthedain leave to settle the lands between the Baranduin and the Far Downs; from that grant the Shire dates its own calendar — Year 1 of the Shire Reckoning. There the Hobbits grew into the most orderly and unwarlike corner of Middle-earth, and stayed so for more than fourteen hundred years.",
       },
       {
         year: "T.A. 1974–1975",

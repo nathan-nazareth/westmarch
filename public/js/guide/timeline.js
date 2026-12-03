@@ -5,14 +5,11 @@
 // chips, and the filter. One fetch builds the whole page.
 import { content, esc, setTitle, setDescription, getJson, failed, errorPanel, saveHub } from "./core.js";
 
-interface TlEvent { year: string; title: string; html: string }
-interface TlEra { id: string; title: string; span: string; kicker: string; events: TlEvent[] }
-
 export async function renderTimeline() {
   content().innerHTML = `<p class="center quiet">Unrolling the years…</p>`;
   const d = await getJson("/api/guide/timeline");
   if (failed(d) || !d || !Array.isArray(d.eras)) return errorPanel("The timeline");
-  const eras = d.eras as TlEra[];
+  const eras = d.eras;
   setTitle("The Ages of the World");
   setDescription("A timeline of Middle-earth: the Years of the Lamps, the Years of the Trees, the First, Second and Third Ages, and the Age of Men after them — every name a page of the Red Book.");
   saveHub("/guide/timeline", "The Ages of the World");
@@ -55,9 +52,9 @@ export async function renderTimeline() {
   // The era chips: "All ages" shows every era; a single chip shows one.
   // The chosen chip is marked active, and the address bar carries the era
   // so Back and refresh keep the choice.
-  const chips = [...content().querySelectorAll<HTMLElement>(".tl-chip")];
-  const sections = [...content().querySelectorAll<HTMLElement>(".tl-era")];
-  const choose = (era: string, push = true) => {
+  const chips = [...content().querySelectorAll(".tl-chip")];
+  const sections = [...content().querySelectorAll(".tl-era")];
+  const choose = (era, push = true) => {
     for (const chip of chips) chip.classList.toggle("active", chip.dataset.era === era);
     for (const section of sections) {
       section.hidden = era !== "all" && section.id !== `tl-${era}`;

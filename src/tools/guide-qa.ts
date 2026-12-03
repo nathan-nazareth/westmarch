@@ -11,6 +11,7 @@ import { Database } from "bun:sqlite";
 import { join } from "node:path";
 import { makeLinker, normalizePhrase, isPoisonedPhrase } from "../domain/linker.js";
 import { PLACE_LINK_ALIASES, PLACE_REGIONS } from "../content/guide/world.js";
+import { TIMELINE } from "../content/guide/timeline.js";
 import { ROSTER } from "../content/roster.js";
 import { PACK_FOLK } from "../content/packs/index.js";
 import { slugify } from "../domain/species.js";
@@ -101,6 +102,17 @@ for (const p of places) {
 }
 const articles = db.query("SELECT slug, title, body FROM articles").all() as any[];
 for (const a of articles) scan("articles", a.slug, "body", a.body);
+
+// The timeline: static content served by the router, so it is checked here
+// instead of in the database. Its names must land on real pages, and its
+// links must not break a word in half.
+for (const era of TIMELINE) {
+  for (const ev of era.events) {
+    const where = `${era.id}/${ev.year}`;
+    scan("timeline", where, "text", ev.text);
+    checkWikiTargets("timeline", where, "text", ev.text);
+  }
+}
 
 // Dictionary frontmatter: every word of the books' own dictionary must carry a
 // gloss, the language it comes from and a books tag. An empty origin leaves the
