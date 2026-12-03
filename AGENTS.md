@@ -11,6 +11,7 @@ This file provides guidance for coding agents working on the Westmarch project. 
 | Folder | Holds |
 |---|---|
 | `src/content/` | The canon: roster, aliases and guide text. Pure data — no logic. |
+| `src/content/reading/` | The reading guides: one file per chapter companion, plus the book assemblers. |
 | `src/domain/` | Pure domain logic: combat, species, matcher, linker, glossary, places, relations. No I/O. |
 | `src/db/` | Database handle (`index.ts`), seeding (`seed.ts`) and the bounded fight chronicle (`chronicle.ts`). Bun-only (`bun:sqlite`). |
 | `src/tools/` | CLI tools run by `bun run …`: test, guide-qa. |
@@ -22,6 +23,13 @@ This file provides guidance for coding agents working on the Westmarch project. 
 - **Production**: Cloudflare Worker (`worker/index.ts`) — the other thin adapter over the same router; read-only DB, client-side duel history via localStorage. The pages, styles and portraits are served by the Workers asset pipeline (`public/`), not the Worker.
 - **One implementation, two adapters**: all route logic lives in `src/api/router.ts`. The two servers differ only in database driver, writability, portrait delivery and where `data/` lives — all expressed through the `Platform` interface in `src/api/platform.ts`. Never duplicate a route in an adapter.
 - **The Worker has no filesystem**: `db/duels.db` is bundled into the script and opened through SQLite compiled to WebAssembly (sql.js, compiled at build time — a Worker may not compile WebAssembly at runtime); the `data/` directory is bundled as `public/data/index.json` by `scripts/prepare-cloudflare.mjs` and read through the assets binding.
+
+### Reading Guides
+
+- **One file per chapter**: `src/content/reading/chapters/<book>/NN-<title>.ts` exports one `ReadingChapter`. The book files (`hobbit.ts`, `lotr-1..6.ts`, `silmarillion-a/b.ts`) are assemblers that import them in reading order.
+- **Chapter shape**: `title`, `paras` (the summary, 3–4 short paragraphs), `analysis` (what the chapter means, 2–4 paragraphs) and an optional `help` (the reading aid for hard chapters). `bun scripts/check-chapter.mjs <file>` enforces the shape.
+- **Summary versus analysis**: the summary says what happens; the analysis says what it means — motives, symbols, structure, themes — and every claim must be supportable from the chapter itself. Analysis never retells the summary. Neither spoils beyond the chapter it describes.
+- **Rewriting chapters**: one session per chapter, each owning its own file, so parallel sessions never collide.
 
 ### Database
 

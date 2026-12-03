@@ -1,6 +1,33 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
 import { $, clean, disp, esc, isEldest, normalize, opponentOf, state, store, UNKNOWN } from "./core.js";
 
+/** Marker matched fragments of `text` with `<mark>` so a name like “Tironwe” lights up inside
+ *  “Luthien Tinuviel” as the user types — one pass per option, no RegExp recompile. */
+function mark(text, query) {
+  if (!query) return esc(text);
+  const q = text.toLowerCase();
+  const p = query.toLowerCase().replace(/[^a-z0-9]+/g, " ");
+  if (!p) return esc(text);
+  let out = "";
+  let i = 0;
+  while (i < text.length) {
+    let hit = null;
+    for (const seg of p.split(/[\s]+/)) {
+      if (!seg) continue;
+      const j = q.indexOf(seg, i);
+      if (j !== -1 && (!hit || j < hit[0])) hit = [j, seg.length];
+    }
+    if (hit) {
+      out += esc(text.slice(i, hit[0]));
+      out += `<mark>${esc(text.slice(hit[0], hit[0] + hit[1]))}</mark>`;
+      i = hit[0] + hit[1];
+    } else {
+      out += esc(text[i++]);
+    }
+  }
+  return out;
+}
+
 // Folk of the Red Book are searchable but have no duel record: the books
 // never showed how strong they are, so there is nothing behind their ⚡.
 const powerLabel = (c) => (c.duellable === false ? `no record of strength` : `⚡${isEldest(c) ? " " + UNKNOWN : " " + c.power}`);
@@ -352,7 +379,7 @@ function renderOptions(side, list, opponent, query = "") {
     div.dataset.slug = c.slug;
     const aka = matchedAlias(c, query);
     const faction = c.faction ? ` · <span class="faction-tag">${esc(c.faction)}</span>` : "";
-    div.innerHTML = `<span class="who">${esc(c.name)}${aka ? " <span class=\"what\">aka " + esc(aka) + "</span>" : ""}</span><span class=\"what\">${esc(c.kind ?? c.species)}${faction} · ${powerLabel(c)}</span>`;
+    div.innerHTML = `<span class="who">${mark(c.name, query)}${aka ? " <span class=\"what\">aka " + esc(aka) + "</span>" : ""}</span><span class=\"what\">${esc(c.kind ?? c.species)}${faction} · ${powerLabel(c)}</span>`;
     div.addEventListener("mouseenter", () => setActive(side, i));
     div.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
