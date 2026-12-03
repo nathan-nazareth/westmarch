@@ -422,7 +422,7 @@ ${placeholders}`,
   // the same cards, so a repeat answer costs two Map probes and no string
   // building. Bounded so a long session cannot pin the cache table; the
   // map is cleared when the fighter cache is rebuilt after a reseed.
-  const HOT_FIGHT_RESULTS_LIMIT = 64;
+  const HOT_FIGHT_RESULTS_LIMIT = 256;
   type HotEntry = { a: any; b: any; result: ReturnType<typeof resolveFight> };
   // Array-backed LRU ring keeps the hot-path allocation-free: lookup is a
   // small linear scan over at most 64 slots and avoids all string concat /
