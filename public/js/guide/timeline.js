@@ -25,7 +25,7 @@ export async function renderTimeline() {
         The page tells the endings: read on only if you are ready.</p>
       <nav class="tl-chips" aria-label="Choose an age">
         <button class="tl-chip active" data-era="all">All ages</button>
-        ${eras.map((e) => `<button class="tl-chip" data-era="${esc(e.id)}">${esc(e.title.replace("After the ", ""))}</button>`).join("")}
+        ${eras.map((e) => `<button class="tl-chip" data-era="${esc(e.id)}">${esc(CHIP_LABELS[e.id] || e.title)}</button>`).join("")}
       </nav>
       <div class="tl-rail">
         ${eras.map((e) => `
