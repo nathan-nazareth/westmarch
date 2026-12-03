@@ -5,6 +5,17 @@
 // chips, and the filter. One fetch builds the whole page.
 import { content, esc, setTitle, setDescription, getJson, failed, errorPanel, saveHub } from "./core.js";
 
+// Short chip labels — "After the Third Age" would read as a second Third Age
+// chip, so each era carries its own word for the chip bar.
+const CHIP_LABELS = {
+  before: "Before the Ages",
+  trees: "Years of the Trees",
+  first: "First Age",
+  second: "Second Age",
+  third: "Third Age",
+  after: "Fourth Age",
+};
+
 export async function renderTimeline() {
   content().innerHTML = `<p class="center quiet">Unrolling the years…</p>`;
   const d = await getJson("/api/guide/timeline");
