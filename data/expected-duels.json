@@ -1,947 +1,2297 @@
 [
- [
-  "Túrin Turambar",
-  "Glaurung",
-  "Glaurung"
- ],
- [
-  "Fingolfin",
-  "Glaurung",
-  "Fingolfin"
- ],
- [
-  "Gwindor",
-  "Thuringwethil",
-  "Gwindor"
- ],
- [
-  "Ecthelion",
-  "Gothmog",
-  "Ecthelion"
- ],
- [
-  "Beleg",
-  "Khamul",
-  "Beleg"
- ],
- [
-  "Feanor",
-  "Gandalf the Grey",
-  "Feanor"
- ],
- [
-  "Orodreth",
-  "Draugluin",
-  "Draugluin"
- ],
- [
-  "Maedhros",
-  "Thorondor",
-  "Thorondor"
- ],
- [
-  "Finduilas",
-  "Smaug",
-  "Smaug"
- ],
- [
-  "Glorfindel",
-  "Durin's Bane",
-  "Glorfindel"
- ],
- [
-  "Tuor",
-  "Witch-king of Angmar",
-  "Tuor"
- ],
- [
-  "Turgon",
-  "Landroval",
-  "Turgon"
- ],
- [
-  "Idril",
-  "Goldberry",
-  "Goldberry"
- ],
- [
-  "Finrod",
-  "Carcharoth",
-  "Finrod"
- ],
- [
-  "Aegnor",
-  "Salmar",
-  "Aegnor"
- ],
- [
-  "Luthien",
-  "Huan",
-  "Luthien"
- ],
- [
-  "Celegorm",
-  "Meneldor",
-  "Celegorm"
- ],
- [
-  "Gil-galad",
-  "Gwaihir",
-  "Gil-galad"
- ],
- [
-  "Elrond",
-  "Radagast",
-  "Elrond"
- ],
- [
-  "Galadriel",
-  "Saruman",
-  "Saruman"
- ],
- [
-  "Celebrimbor",
-  "Pallando",
-  "Pallando"
- ],
- [
-  "Cirdan",
-  "Alatar",
-  "Alatar"
- ],
- [
-  "Thranduil",
-  "Old Man Willow",
-  "Thranduil"
- ],
- [
-  "Legolas",
-  "Barrow-wight",
-  "Legolas"
- ],
- [
-  "Celeborn",
-  "Tilion",
-  "Tilion"
- ],
- [
-  "Thingol",
-  "Uinen",
-  "Thingol"
- ],
- [
-  "Ingwe",
-  "Ilmare",
-  "Ingwe"
- ],
- [
-  "Olwe",
-  "Osse",
-  "Osse"
- ],
- [
-  "Caranthir",
-  "Watcher in the Water",
-  "Watcher in the Water"
- ],
- [
-  "Amrod",
-  "Gandalf the White",
-  "Gandalf the White"
- ],
- [
-  "Eol",
-  "Angrod",
-  "Angrod"
- ],
- [
-  "Mablung",
-  "Fell Beast",
-  "Mablung"
- ],
- [
-  "Fingolfin",
-  "Gwindor",
-  "Fingolfin"
- ],
- [
-  "Ecthelion",
-  "Beleg",
-  "Ecthelion"
- ],
- [
-  "Feanor",
-  "Draugluin",
-  "Feanor"
- ],
- [
-  "Thorondor",
-  "Smaug",
-  "Thorondor"
- ],
- [
-  "Glorfindel",
-  "Tuor",
-  "Glorfindel"
- ],
- [
-  "Turgon",
-  "Goldberry",
-  "Turgon"
- ],
- [
-  "Finrod",
-  "Aegnor",
-  "Finrod"
- ],
- [
-  "Luthien",
-  "Celegorm",
-  "Luthien"
- ],
- [
-  "Gil-galad",
-  "Elrond",
-  "Gil-galad"
- ],
- [
-  "Galadriel",
-  "Pallando",
-  "Galadriel"
- ],
- [
-  "Alatar",
-  "Thranduil",
-  "Alatar"
- ],
- [
-  "Legolas",
-  "Tilion",
-  "Tilion"
- ],
- [
-  "Thingol",
-  "Ingwe",
-  "Thingol"
- ],
- [
-  "Watcher in the Water",
-  "Gandalf the White",
-  "Gandalf the White"
- ],
- [
-  "Angrod",
-  "Mablung",
-  "Angrod"
- ],
- [
-  "Fingolfin",
-  "Beleg",
-  "Fingolfin"
- ],
- [
-  "Feanor",
-  "Thorondor",
-  "Feanor"
- ],
- [
-  "Glorfindel",
-  "Turgon",
-  "Glorfindel"
- ],
- [
-  "Finrod",
-  "Luthien",
-  "Luthien"
- ],
- [
-  "Gil-galad",
-  "Galadriel",
-  "Galadriel"
- ],
- [
-  "Alatar",
-  "Tilion",
-  "Tilion"
- ],
- [
-  "Thingol",
-  "Osse",
-  "Osse"
- ],
- [
-  "Gandalf the White",
-  "Angrod",
-  "Gandalf the White"
- ],
- [
-  "Fingolfin",
-  "Feanor",
-  "Fingolfin"
- ],
- [
-  "Glorfindel",
-  "Luthien",
-  "Luthien"
- ],
- [
-  "Galadriel",
-  "Tilion",
-  "Galadriel"
- ],
- [
-  "Osse",
-  "Gandalf the White",
-  "Osse"
- ],
- [
-  "Fingolfin",
-  "Luthien",
-  "Luthien"
- ],
- [
-  "Galadriel",
-  "Osse",
-  "Osse"
- ],
- [
-  "Luthien",
-  "Galadriel",
-  "Luthien"
- ],
- [
-  "Eonwë",
-  "Niënor Níniel",
-  "Eonwë"
- ],
- [
-  "Oropher",
-  "Thranduil",
-  "Oropher"
- ],
- [
-  "Finrod Felagund",
-  "Erestor",
-  "Finrod Felagund"
- ],
- [
-  "Tuor",
-  "Gildor Inglorion",
-  "Tuor"
- ],
- [
-  "Fëanor",
-  "Dorlas",
-  "Fëanor"
- ],
- [
-  "Beren Erchamion",
-  "Faramir",
-  "Beren Erchamion"
- ],
- [
-  "Ecthelion of the Fountain",
-  "Hunthor",
-  "Ecthelion of the Fountain"
- ],
- [
-  "Lúthien Tinúviel",
-  "Éomer",
-  "Lúthien Tinúviel"
- ],
- [
-  "Lungorthin",
-  "Idril Celebrindal",
-  "Lungorthin"
- ],
- [
-  "Orodreth",
-  "Prince Imrahil",
-  "Orodreth"
- ],
- [
-  "Galadriel",
-  "Haleth",
-  "Galadriel"
- ],
- [
-  "Celegorm",
-  "Fram",
-  "Celegorm"
- ],
- [
-  "Saruman",
-  "Arwen",
-  "Saruman"
- ],
- [
-  "Maeglin",
-  "King Eärnur",
-  "Maeglin"
- ],
- [
-  "Elendil",
-  "Haldad",
-  "Elendil"
- ],
- [
-  "Caranthir",
-  "Bard the Bowman",
-  "Caranthir"
- ],
- [
-  "Arien",
-  "Pengolodh",
-  "Arien"
- ],
- [
-  "Amras",
-  "Huor",
-  "Amras"
- ],
- [
-  "Fingon",
-  "Boromir of Bëor",
-  "Fingon"
- ],
- [
-  "Anárion",
-  "Gelmir",
-  "Anárion"
- ],
- [
-  "Uinen",
-  "Elemmakil",
-  "Uinen"
- ],
- [
-  "Ar-Pharazôn",
-  "Elladan",
-  "Ar-Pharazôn"
- ],
- [
-  "Alatar",
-  "Girion",
-  "Alatar"
- ],
- [
-  "Ingwë",
-  "Haldir of Lórien",
-  "Ingwë"
- ],
- [
-  "Gothmog",
-  "Nimrodel",
-  "Gothmog"
- ],
- [
-  "Amrod",
-  "Barahir",
-  "Amrod"
- ],
- [
-  "Maedhros",
-  "Bregolas",
-  "Maedhros"
- ],
- [
-  "Aragorn",
-  "Edrahil",
-  "Aragorn"
- ],
- [
-  "Ilmarë",
-  "Voronwë",
-  "Ilmarë"
- ],
- [
-  "Boldog",
-  "Legolas",
-  "Boldog"
- ],
- [
-  "Pallando",
-  "King Brand",
-  "Pallando"
- ],
- [
-  "Finwë",
-  "Rúmil",
-  "Finwë"
- ],
- [
-  "Sauron",
-  "Morwen",
-  "Sauron"
- ],
- [
-  "Celebrimbor",
-  "Beorn",
-  "Celebrimbor"
- ],
- [
-  "Túrin Turambar",
-  "Haldir of Brethil",
-  "Túrin Turambar"
- ],
- [
-  "Elros Tar-Minyatur",
-  "Guilin",
-  "Elros Tar-Minyatur"
- ],
- [
-  "Fingolfin",
-  "Hardang",
-  "Fingolfin"
- ],
- [
-  "Mablung",
-  "Gwindor",
-  "Mablung"
- ],
- [
-  "Glorfindel",
-  "Aldor the Old",
-  "Glorfindel"
- ],
- [
-  "Rog",
-  "Grimbeorn",
-  "Rog"
- ],
- [
-  "Durin's Bane",
-  "Nerdanel",
-  "Durin's Bane"
- ],
- [
-  "Angrod",
-  "Boromir of Gondor",
-  "Angrod"
- ],
- [
-  "Thingol",
-  "Belegund",
-  "Thingol"
- ],
- [
-  "Beleg Cúthalion",
-  "Théodred",
-  "Beleg Cúthalion"
- ],
- [
-  "Melian the Maia",
-  "Saeros",
-  "Melian the Maia"
- ],
- [
-  "Eöl",
-  "Helm Hammerhand",
-  "Eöl"
- ],
- [
-  "Gil-galad",
-  "Éowyn",
-  "Gil-galad"
- ],
- [
-  "Curufin",
-  "King Théoden",
-  "Curufin"
- ],
- [
-  "Ossë",
-  "Lindir",
-  "Ossë"
- ],
- [
-  "Círdan the Shipwright",
-  "Hador Lórindol",
-  "Círdan the Shipwright"
- ],
- [
-  "Húrin Thalion",
-  "Bëor the Old",
-  "Húrin Thalion"
- ],
- [
-  "Isildur",
-  "Arminas",
-  "Isildur"
- ],
- [
-  "Salmar",
-  "Brandir",
-  "Salmar"
- ],
- [
-  "Celeborn",
-  "Elrohir",
-  "Celeborn"
- ],
- [
-  "Gandalf the Grey",
-  "Brego",
-  "Gandalf the Grey"
- ],
- [
-  "Olwë",
-  "Amroth",
-  "Olwë"
- ],
- [
-  "Gandalf the White",
-  "Elenwë",
-  "Gandalf the White"
- ],
- [
-  "Aegnor",
-  "Galdor the Tall",
-  "Aegnor"
- ],
- [
-  "Turgon",
-  "Baragund",
-  "Turgon"
- ],
- [
-  "Elrond",
-  "Erkenbrand",
-  "Elrond"
- ],
- [
-  "Tilion",
-  "Annael",
-  "Tilion"
- ],
- [
-  "Thuringwethil",
-  "Eorl",
-  "Thuringwethil"
- ],
- [
-  "Radagast the Brown",
-  "Bain",
-  "Radagast the Brown"
- ],
- [
-  "Maglor",
-  "Orophin",
-  "Maglor"
- ],
- [
-  "Eonwë",
-  "Oropher",
-  "Eonwë"
- ],
- [
-  "Finrod Felagund",
-  "Tuor",
-  "Finrod Felagund"
- ],
- [
-  "Fëanor",
-  "Beren Erchamion",
-  "Fëanor"
- ],
- [
-  "Ecthelion of the Fountain",
-  "Lúthien Tinúviel",
-  "Ecthelion of the Fountain"
- ],
- [
-  "Lungorthin",
-  "Orodreth",
-  "Lungorthin"
- ],
- [
-  "Galadriel",
-  "Celegorm",
-  "Galadriel"
- ],
- [
-  "Saruman",
-  "Maeglin",
-  "Saruman"
- ],
- [
-  "Elendil",
-  "Caranthir",
-  "Elendil"
- ],
- [
-  "Arien",
-  "Amras",
-  "Arien"
- ],
- [
-  "Fingon",
-  "Anárion",
-  "Fingon"
- ],
- [
-  "Uinen",
-  "Ar-Pharazôn",
-  "Uinen"
- ],
- [
-  "Alatar",
-  "Ingwë",
-  "Alatar"
- ],
- [
-  "Gothmog",
-  "Amrod",
-  "Gothmog"
- ],
- [
-  "Maedhros",
-  "Aragorn",
-  "Maedhros"
- ],
- [
-  "Ilmarë",
-  "Boldog",
-  "Ilmarë"
- ],
- [
-  "Pallando",
-  "Finwë",
-  "Pallando"
- ],
- [
-  "Sauron",
-  "Celebrimbor",
-  "Sauron"
- ],
- [
-  "Túrin Turambar",
-  "Elros Tar-Minyatur",
-  "Túrin Turambar"
- ],
- [
-  "Fingolfin",
-  "Mablung",
-  "Fingolfin"
- ],
- [
-  "Glorfindel",
-  "Rog",
-  "Glorfindel"
- ],
- [
-  "Durin's Bane",
-  "Angrod",
-  "Durin's Bane"
- ],
- [
-  "Thingol",
-  "Beleg Cúthalion",
-  "Thingol"
- ],
- [
-  "Melian the Maia",
-  "Eöl",
-  "Melian the Maia"
- ],
- [
-  "Gil-galad",
-  "Curufin",
-  "Gil-galad"
- ],
- [
-  "Ossë",
-  "Círdan the Shipwright",
-  "Ossë"
- ],
- [
-  "Húrin Thalion",
-  "Isildur",
-  "Húrin Thalion"
- ],
- [
-  "Salmar",
-  "Celeborn",
-  "Salmar"
- ],
- [
-  "Gandalf the Grey",
-  "Olwë",
-  "Gandalf the Grey"
- ],
- [
-  "Gandalf the White",
-  "Aegnor",
-  "Gandalf the White"
- ],
- [
-  "Turgon",
-  "Elrond",
-  "Turgon"
- ],
- [
-  "Tilion",
-  "Thuringwethil",
-  "Tilion"
- ],
- [
-  "Radagast the Brown",
-  "Maglor",
-  "Radagast the Brown"
- ],
- [
-  "Eonwë",
-  "Finrod Felagund",
-  "Eonwë"
- ],
- [
-  "Ecthelion of the Fountain",
-  "Fëanor",
-  "Ecthelion of the Fountain"
- ],
- [
-  "Lungorthin",
-  "Galadriel",
-  "Lungorthin"
- ],
- [
-  "Saruman",
-  "Elendil",
-  "Saruman"
- ],
- [
-  "Arien",
-  "Fingon",
-  "Arien"
- ],
- [
-  "Uinen",
-  "Alatar",
-  "Uinen"
- ],
- [
-  "Gothmog",
-  "Maedhros",
-  "Gothmog"
- ],
- [
-  "Ilmarë",
-  "Pallando",
-  "Ilmarë"
- ],
- [
-  "Sauron",
-  "Túrin Turambar",
-  "Sauron"
- ],
- [
-  "Fingolfin",
-  "Glorfindel",
-  "Fingolfin"
- ],
- [
-  "Durin's Bane",
-  "Thingol",
-  "Durin's Bane"
- ],
- [
-  "Melian the Maia",
-  "Gil-galad",
-  "Melian the Maia"
- ],
- [
-  "Ossë",
-  "Húrin Thalion",
-  "Ossë"
- ],
- [
-  "Salmar",
-  "Gandalf the Grey",
-  "Salmar"
- ],
- [
-  "Gandalf the White",
-  "Turgon",
-  "Gandalf the White"
- ],
- [
-  "Tilion",
-  "Radagast the Brown",
-  "Tilion"
- ],
- [
-  "Eonwë",
-  "Ecthelion of the Fountain",
-  "Eonwë"
- ],
- [
-  "Saruman",
-  "Lungorthin",
-  "Saruman"
- ],
- [
-  "Arien",
-  "Uinen",
-  "Arien"
- ],
- [
-  "Gothmog",
-  "Ilmarë",
-  "Gothmog"
- ],
- [
-  "Sauron",
-  "Fingolfin",
-  "Sauron"
- ],
- [
-  "Durin's Bane",
-  "Melian the Maia",
-  "Durin's Bane"
- ],
- [
-  "Ossë",
-  "Salmar",
-  "Ossë"
- ],
- [
-  "Gandalf the White",
-  "Tilion",
-  "Gandalf the White"
- ],
- [
-  "Eonwë",
-  "Saruman",
-  "Eonwë"
- ],
- [
-  "Gothmog",
-  "Arien",
-  "Gothmog"
- ],
- [
-  "Sauron",
-  "Durin's Bane",
-  "Sauron"
- ],
- [
-  "Ossë",
-  "Gandalf the White",
-  "Ossë"
- ],
- [
-  "Eonwë",
-  "Gothmog",
-  "Eonwë"
- ],
- [
-  "Ossë",
-  "Sauron",
-  "Ossë"
- ],
- [
-  "Eonwë",
-  "Ossë",
-  "Eonwë"
- ]
+  [
+    "Túrin Turambar",
+    "Glaurung",
+    "Glaurung"
+  ],
+  [
+    "Fingolfin",
+    "Glaurung",
+    "Fingolfin"
+  ],
+  [
+    "Gwindor",
+    "Thuringwethil",
+    "Gwindor"
+  ],
+  [
+    "Ecthelion",
+    "Gothmog",
+    "Ecthelion"
+  ],
+  [
+    "Beleg",
+    "Khamul",
+    "Beleg"
+  ],
+  [
+    "Feanor",
+    "Gandalf the Grey",
+    "Feanor"
+  ],
+  [
+    "Orodreth",
+    "Draugluin",
+    "Draugluin"
+  ],
+  [
+    "Maedhros",
+    "Thorondor",
+    "Thorondor"
+  ],
+  [
+    "Finduilas",
+    "Smaug",
+    "Smaug"
+  ],
+  [
+    "Glorfindel",
+    "Durin's Bane",
+    "Glorfindel"
+  ],
+  [
+    "Tuor",
+    "Witch-king of Angmar",
+    "Tuor"
+  ],
+  [
+    "Turgon",
+    "Landroval",
+    "Turgon"
+  ],
+  [
+    "Idril",
+    "Goldberry",
+    "Goldberry"
+  ],
+  [
+    "Finrod",
+    "Carcharoth",
+    "Finrod"
+  ],
+  [
+    "Aegnor",
+    "Salmar",
+    "Aegnor"
+  ],
+  [
+    "Luthien",
+    "Huan",
+    "Luthien"
+  ],
+  [
+    "Celegorm",
+    "Meneldor",
+    "Celegorm"
+  ],
+  [
+    "Gil-galad",
+    "Gwaihir",
+    "Gil-galad"
+  ],
+  [
+    "Elrond",
+    "Radagast",
+    "Elrond"
+  ],
+  [
+    "Galadriel",
+    "Saruman",
+    "Saruman"
+  ],
+  [
+    "Celebrimbor",
+    "Pallando",
+    "Pallando"
+  ],
+  [
+    "Cirdan",
+    "Alatar",
+    "Alatar"
+  ],
+  [
+    "Thranduil",
+    "Old Man Willow",
+    "Thranduil"
+  ],
+  [
+    "Legolas",
+    "Barrow-wight",
+    "Legolas"
+  ],
+  [
+    "Celeborn",
+    "Tilion",
+    "Tilion"
+  ],
+  [
+    "Thingol",
+    "Uinen",
+    "Thingol"
+  ],
+  [
+    "Ingwe",
+    "Ilmare",
+    "Ilmarë"
+  ],
+  [
+    "Olwe",
+    "Osse",
+    "Osse"
+  ],
+  [
+    "Caranthir",
+    "Watcher in the Water",
+    "Watcher in the Water"
+  ],
+  [
+    "Amrod",
+    "Gandalf the White",
+    "Gandalf the White"
+  ],
+  [
+    "Eol",
+    "Angrod",
+    "Eöl"
+  ],
+  [
+    "Mablung",
+    "Fell Beast",
+    "Mablung"
+  ],
+  [
+    "Fingolfin",
+    "Gwindor",
+    "Fingolfin"
+  ],
+  [
+    "Ecthelion",
+    "Beleg",
+    "Ecthelion"
+  ],
+  [
+    "Feanor",
+    "Draugluin",
+    "Feanor"
+  ],
+  [
+    "Thorondor",
+    "Smaug",
+    "Thorondor"
+  ],
+  [
+    "Glorfindel",
+    "Tuor",
+    "Glorfindel"
+  ],
+  [
+    "Turgon",
+    "Goldberry",
+    "Turgon"
+  ],
+  [
+    "Finrod",
+    "Aegnor",
+    "Finrod"
+  ],
+  [
+    "Luthien",
+    "Celegorm",
+    "Luthien"
+  ],
+  [
+    "Gil-galad",
+    "Elrond",
+    "Gil-galad"
+  ],
+  [
+    "Galadriel",
+    "Pallando",
+    "Galadriel"
+  ],
+  [
+    "Alatar",
+    "Thranduil",
+    "Alatar"
+  ],
+  [
+    "Legolas",
+    "Tilion",
+    "Tilion"
+  ],
+  [
+    "Thingol",
+    "Ingwe",
+    "Thingol"
+  ],
+  [
+    "Watcher in the Water",
+    "Gandalf the White",
+    "Gandalf the White"
+  ],
+  [
+    "Angrod",
+    "Mablung",
+    "Angrod"
+  ],
+  [
+    "Fingolfin",
+    "Beleg",
+    "Fingolfin"
+  ],
+  [
+    "Feanor",
+    "Thorondor",
+    "Feanor"
+  ],
+  [
+    "Glorfindel",
+    "Turgon",
+    "Glorfindel"
+  ],
+  [
+    "Finrod",
+    "Luthien",
+    "Luthien"
+  ],
+  [
+    "Gil-galad",
+    "Galadriel",
+    "Galadriel"
+  ],
+  [
+    "Alatar",
+    "Tilion",
+    "Tilion"
+  ],
+  [
+    "Thingol",
+    "Osse",
+    "Osse"
+  ],
+  [
+    "Gandalf the White",
+    "Angrod",
+    "Gandalf the White"
+  ],
+  [
+    "Fingolfin",
+    "Feanor",
+    "Fëanor"
+  ],
+  [
+    "Glorfindel",
+    "Luthien",
+    "Luthien"
+  ],
+  [
+    "Galadriel",
+    "Tilion",
+    "Galadriel"
+  ],
+  [
+    "Osse",
+    "Gandalf the White",
+    "Osse"
+  ],
+  [
+    "Fingolfin",
+    "Luthien",
+    "Luthien"
+  ],
+  [
+    "Galadriel",
+    "Osse",
+    "Osse"
+  ],
+  [
+    "Luthien",
+    "Galadriel",
+    "Luthien"
+  ],
+  [
+    "Eonwë",
+    "Niënor Níniel",
+    "Eonwë"
+  ],
+  [
+    "Oropher",
+    "Thranduil",
+    "Oropher"
+  ],
+  [
+    "Finrod Felagund",
+    "Erestor",
+    "Finrod Felagund"
+  ],
+  [
+    "Tuor",
+    "Gildor Inglorion",
+    "Tuor"
+  ],
+  [
+    "Fëanor",
+    "Dorlas",
+    "Fëanor"
+  ],
+  [
+    "Beren Erchamion",
+    "Faramir",
+    "Beren Erchamion"
+  ],
+  [
+    "Ecthelion of the Fountain",
+    "Hunthor",
+    "Ecthelion of the Fountain"
+  ],
+  [
+    "Lúthien Tinúviel",
+    "Éomer",
+    "Lúthien Tinúviel"
+  ],
+  [
+    "Lungorthin",
+    "Idril Celebrindal",
+    "Lungorthin"
+  ],
+  [
+    "Orodreth",
+    "Prince Imrahil",
+    "Orodreth"
+  ],
+  [
+    "Galadriel",
+    "Haleth",
+    "Galadriel"
+  ],
+  [
+    "Celegorm",
+    "Fram",
+    "Celegorm"
+  ],
+  [
+    "Saruman",
+    "Arwen",
+    "Saruman"
+  ],
+  [
+    "Maeglin",
+    "King Eärnur",
+    "Maeglin"
+  ],
+  [
+    "Elendil",
+    "Haldad",
+    "Elendil"
+  ],
+  [
+    "Caranthir",
+    "Bard the Bowman",
+    "Caranthir"
+  ],
+  [
+    "Arien",
+    "Pengolodh",
+    "Arien"
+  ],
+  [
+    "Amras",
+    "Huor",
+    "Amras"
+  ],
+  [
+    "Fingon",
+    "Boromir of Bëor",
+    "Fingon"
+  ],
+  [
+    "Anárion",
+    "Gelmir",
+    "Anárion"
+  ],
+  [
+    "Uinen",
+    "Elemmakil",
+    "Uinen"
+  ],
+  [
+    "Ar-Pharazôn",
+    "Elladan",
+    "Ar-Pharazôn"
+  ],
+  [
+    "Alatar",
+    "Girion",
+    "Alatar"
+  ],
+  [
+    "Ingwë",
+    "Haldir of Lórien",
+    "Ingwë"
+  ],
+  [
+    "Gothmog",
+    "Nimrodel",
+    "Gothmog"
+  ],
+  [
+    "Amrod",
+    "Barahir",
+    "Amrod"
+  ],
+  [
+    "Maedhros",
+    "Bregolas",
+    "Maedhros"
+  ],
+  [
+    "Aragorn",
+    "Edrahil",
+    "Aragorn"
+  ],
+  [
+    "Ilmarë",
+    "Voronwë",
+    "Ilmarë"
+  ],
+  [
+    "Boldog",
+    "Legolas",
+    "Boldog"
+  ],
+  [
+    "Pallando",
+    "King Brand",
+    "Pallando"
+  ],
+  [
+    "Finwë",
+    "Rúmil",
+    "Finwë"
+  ],
+  [
+    "Sauron",
+    "Morwen",
+    "Sauron"
+  ],
+  [
+    "Celebrimbor",
+    "Beorn",
+    "Celebrimbor"
+  ],
+  [
+    "Túrin Turambar",
+    "Haldir of Brethil",
+    "Túrin Turambar"
+  ],
+  [
+    "Elros Tar-Minyatur",
+    "Guilin",
+    "Elros Tar-Minyatur"
+  ],
+  [
+    "Fingolfin",
+    "Hardang",
+    "Fingolfin"
+  ],
+  [
+    "Mablung",
+    "Gwindor",
+    "Mablung"
+  ],
+  [
+    "Glorfindel",
+    "Aldor the Old",
+    "Glorfindel"
+  ],
+  [
+    "Rog",
+    "Grimbeorn",
+    "Rog"
+  ],
+  [
+    "Durin's Bane",
+    "Nerdanel",
+    "Durin's Bane"
+  ],
+  [
+    "Angrod",
+    "Boromir of Gondor",
+    "Angrod"
+  ],
+  [
+    "Thingol",
+    "Belegund",
+    "Thingol"
+  ],
+  [
+    "Beleg Cúthalion",
+    "Théodred",
+    "Beleg Cúthalion"
+  ],
+  [
+    "Melian the Maia",
+    "Saeros",
+    "Melian the Maia"
+  ],
+  [
+    "Eöl",
+    "Helm Hammerhand",
+    "Eöl"
+  ],
+  [
+    "Gil-galad",
+    "Éowyn",
+    "Gil-galad"
+  ],
+  [
+    "Curufin",
+    "King Théoden",
+    "Curufin"
+  ],
+  [
+    "Ossë",
+    "Lindir",
+    "Ossë"
+  ],
+  [
+    "Círdan the Shipwright",
+    "Hador Lórindol",
+    "Círdan the Shipwright"
+  ],
+  [
+    "Húrin Thalion",
+    "Bëor the Old",
+    "Húrin Thalion"
+  ],
+  [
+    "Isildur",
+    "Arminas",
+    "Isildur"
+  ],
+  [
+    "Salmar",
+    "Brandir",
+    "Salmar"
+  ],
+  [
+    "Celeborn",
+    "Elrohir",
+    "Celeborn"
+  ],
+  [
+    "Gandalf the Grey",
+    "Brego",
+    "Gandalf the Grey"
+  ],
+  [
+    "Olwë",
+    "Amroth",
+    "Olwë"
+  ],
+  [
+    "Gandalf the White",
+    "Elenwë",
+    "Gandalf the White"
+  ],
+  [
+    "Aegnor",
+    "Galdor the Tall",
+    "Aegnor"
+  ],
+  [
+    "Turgon",
+    "Baragund",
+    "Turgon"
+  ],
+  [
+    "Elrond",
+    "Erkenbrand",
+    "Elrond"
+  ],
+  [
+    "Tilion",
+    "Annael",
+    "Tilion"
+  ],
+  [
+    "Thuringwethil",
+    "Eorl",
+    "Thuringwethil"
+  ],
+  [
+    "Radagast the Brown",
+    "Bain",
+    "Radagast the Brown"
+  ],
+  [
+    "Maglor",
+    "Orophin",
+    "Maglor"
+  ],
+  [
+    "Eonwë",
+    "Oropher",
+    "Eonwë"
+  ],
+  [
+    "Finrod Felagund",
+    "Tuor",
+    "Finrod Felagund"
+  ],
+  [
+    "Fëanor",
+    "Beren Erchamion",
+    "Fëanor"
+  ],
+  [
+    "Ecthelion of the Fountain",
+    "Lúthien Tinúviel",
+    "Lúthien"
+  ],
+  [
+    "Lungorthin",
+    "Orodreth",
+    "Lungorthin"
+  ],
+  [
+    "Galadriel",
+    "Celegorm",
+    "Galadriel"
+  ],
+  [
+    "Saruman",
+    "Maeglin",
+    "Saruman"
+  ],
+  [
+    "Elendil",
+    "Caranthir",
+    "Elendil"
+  ],
+  [
+    "Arien",
+    "Amras",
+    "Arien"
+  ],
+  [
+    "Fingon",
+    "Anárion",
+    "Fingon"
+  ],
+  [
+    "Uinen",
+    "Ar-Pharazôn",
+    "Uinen"
+  ],
+  [
+    "Alatar",
+    "Ingwë",
+    "Alatar"
+  ],
+  [
+    "Gothmog",
+    "Amrod",
+    "Gothmog"
+  ],
+  [
+    "Maedhros",
+    "Aragorn",
+    "Maedhros"
+  ],
+  [
+    "Ilmarë",
+    "Boldog",
+    "Ilmarë"
+  ],
+  [
+    "Pallando",
+    "Finwë",
+    "Pallando"
+  ],
+  [
+    "Sauron",
+    "Celebrimbor",
+    "Sauron"
+  ],
+  [
+    "Túrin Turambar",
+    "Elros Tar-Minyatur",
+    "Túrin Turambar"
+  ],
+  [
+    "Fingolfin",
+    "Mablung",
+    "Fingolfin"
+  ],
+  [
+    "Glorfindel",
+    "Rog",
+    "Glorfindel"
+  ],
+  [
+    "Durin's Bane",
+    "Angrod",
+    "Durin's Bane"
+  ],
+  [
+    "Thingol",
+    "Beleg Cúthalion",
+    "Thingol"
+  ],
+  [
+    "Melian the Maia",
+    "Eöl",
+    "Melian the Maia"
+  ],
+  [
+    "Gil-galad",
+    "Curufin",
+    "Gil-galad"
+  ],
+  [
+    "Ossë",
+    "Círdan the Shipwright",
+    "Ossë"
+  ],
+  [
+    "Húrin Thalion",
+    "Isildur",
+    "Húrin Thalion"
+  ],
+  [
+    "Salmar",
+    "Celeborn",
+    "Salmar"
+  ],
+  [
+    "Gandalf the Grey",
+    "Olwë",
+    "Gandalf the Grey"
+  ],
+  [
+    "Gandalf the White",
+    "Aegnor",
+    "Gandalf the White"
+  ],
+  [
+    "Turgon",
+    "Elrond",
+    "Elrond"
+  ],
+  [
+    "Tilion",
+    "Thuringwethil",
+    "Tilion"
+  ],
+  [
+    "Radagast the Brown",
+    "Maglor",
+    "Radagast the Brown"
+  ],
+  [
+    "Eonwë",
+    "Finrod Felagund",
+    "Eonwë"
+  ],
+  [
+    "Ecthelion of the Fountain",
+    "Fëanor",
+    "Fëanor"
+  ],
+  [
+    "Lungorthin",
+    "Galadriel",
+    "Lungorthin"
+  ],
+  [
+    "Saruman",
+    "Elendil",
+    "Saruman"
+  ],
+  [
+    "Arien",
+    "Fingon",
+    "Arien"
+  ],
+  [
+    "Uinen",
+    "Alatar",
+    "Uinen"
+  ],
+  [
+    "Gothmog",
+    "Maedhros",
+    "Gothmog"
+  ],
+  [
+    "Ilmarë",
+    "Pallando",
+    "Ilmarë"
+  ],
+  [
+    "Sauron",
+    "Túrin Turambar",
+    "Sauron"
+  ],
+  [
+    "Fingolfin",
+    "Glorfindel",
+    "Fingolfin"
+  ],
+  [
+    "Durin's Bane",
+    "Thingol",
+    "Durin's Bane"
+  ],
+  [
+    "Melian the Maia",
+    "Gil-galad",
+    "Melian the Maia"
+  ],
+  [
+    "Ossë",
+    "Húrin Thalion",
+    "Ossë"
+  ],
+  [
+    "Salmar",
+    "Gandalf the Grey",
+    "Salmar"
+  ],
+  [
+    "Gandalf the White",
+    "Turgon",
+    "Gandalf the White"
+  ],
+  [
+    "Tilion",
+    "Radagast the Brown",
+    "Tilion"
+  ],
+  [
+    "Eonwë",
+    "Ecthelion of the Fountain",
+    "Eonwë"
+  ],
+  [
+    "Saruman",
+    "Lungorthin",
+    "Saruman"
+  ],
+  [
+    "Arien",
+    "Uinen",
+    "Arien"
+  ],
+  [
+    "Gothmog",
+    "Ilmarë",
+    "Ilmarë"
+  ],
+  [
+    "Sauron",
+    "Fingolfin",
+    "Sauron"
+  ],
+  [
+    "Durin's Bane",
+    "Melian the Maia",
+    "Durin's Bane"
+  ],
+  [
+    "Ossë",
+    "Salmar",
+    "Ossë"
+  ],
+  [
+    "Gandalf the White",
+    "Tilion",
+    "Gandalf the White"
+  ],
+  [
+    "Eonwë",
+    "Saruman",
+    "Eonwë"
+  ],
+  [
+    "Gothmog",
+    "Arien",
+    "Arien"
+  ],
+  [
+    "Sauron",
+    "Durin's Bane",
+    "Sauron"
+  ],
+  [
+    "Ossë",
+    "Gandalf the White",
+    "Ossë"
+  ],
+  [
+    "Eonwë",
+    "Gothmog",
+    "Eonwë"
+  ],
+  [
+    "Ossë",
+    "Sauron",
+    "Ossë"
+  ],
+  [
+    "Eonwë",
+    "Ossë",
+    "Eonwë"
+  ],
+  [
+    "Finrod Felagund",
+    "Saeros",
+    "Finrod Felagund"
+  ],
+  [
+    "Durin's Bane",
+    "Celebrían",
+    "Durin's Bane"
+  ],
+  [
+    "Alatar",
+    "Gelmir",
+    "Alatar"
+  ],
+  [
+    "Fingon",
+    "Arminas",
+    "Fingon"
+  ],
+  [
+    "Ecthelion",
+    "Annael",
+    "Ecthelion"
+  ],
+  [
+    "Curufin",
+    "Erestor",
+    "Curufin"
+  ],
+  [
+    "Ossë",
+    "Finduilas",
+    "Ossë"
+  ],
+  [
+    "Maedhros",
+    "Voronwë",
+    "Maedhros"
+  ],
+  [
+    "Gothmog",
+    "Elladan",
+    "Gothmog"
+  ],
+  [
+    "Makar",
+    "Elmo",
+    "Makar"
+  ],
+  [
+    "Arien",
+    "Daeron",
+    "Arien"
+  ],
+  [
+    "Lúthien",
+    "Elrohir",
+    "Lúthien"
+  ],
+  [
+    "Celegorm",
+    "Salgant",
+    "Celegorm"
+  ],
+  [
+    "Telimektar",
+    "Rúmil",
+    "Telimektar"
+  ],
+  [
+    "Glorfindel",
+    "Legolas",
+    "Glorfindel"
+  ],
+  [
+    "Mairon",
+    "Arwen",
+    "Mairon"
+  ],
+  [
+    "Tilion",
+    "Haldir",
+    "Tilion"
+  ],
+  [
+    "Finarfin",
+    "Glirhuin",
+    "Finarfin"
+  ],
+  [
+    "Melian",
+    "Enerdhil",
+    "Melian"
+  ],
+  [
+    "Beleg",
+    "Denethor (son of Lenwë)",
+    "Beleg"
+  ],
+  [
+    "Eönwë",
+    "Amras",
+    "Eönwë"
+  ],
+  [
+    "Thingol",
+    "Penlod",
+    "Thingol"
+  ],
+  [
+    "Fëanor",
+    "Duilin",
+    "Fëanor"
+  ],
+  [
+    "Galadriel",
+    "Gwindor",
+    "Galadriel"
+  ],
+  [
+    "Olórin",
+    "Celebrimbor",
+    "Olórin"
+  ],
+  [
+    "Meássë",
+    "Egalmoth",
+    "Meássë"
+  ],
+  [
+    "Fingolfin",
+    "Celegorm",
+    "Fingolfin"
+  ],
+  [
+    "Curumo",
+    "Orodreth",
+    "Curumo"
+  ],
+  [
+    "Aiwendil",
+    "Caranthir",
+    "Aiwendil"
+  ],
+  [
+    "Pallando",
+    "Aegnor",
+    "Pallando"
+  ],
+  [
+    "Ilmarë",
+    "Angrod",
+    "Ilmarë"
+  ],
+  [
+    "Thuringwethil",
+    "Círdan",
+    "Thuringwethil"
+  ],
+  [
+    "Draugluin",
+    "Eöl",
+    "Draugluin"
+  ],
+  [
+    "Nielíqui",
+    "Mablung",
+    "Nielíqui"
+  ],
+  [
+    "Uinen",
+    "Rog",
+    "Uinen"
+  ],
+  [
+    "Turgon",
+    "Elemmakil",
+    "Turgon"
+  ],
+  [
+    "Elrond",
+    "Oropher",
+    "Elrond"
+  ],
+  [
+    "Gil-galad",
+    "Thranduil",
+    "Gil-galad"
+  ],
+  [
+    "Ingwë",
+    "Imin",
+    "Ingwë"
+  ],
+  [
+    "Olwë",
+    "Tata",
+    "Olwë"
+  ],
+  [
+    "Finrod Felagund",
+    "Enel",
+    "Finrod Felagund"
+  ],
+  [
+    "Durin's Bane",
+    "Curufin",
+    "Durin's Bane"
+  ],
+  [
+    "Alatar",
+    "Finarfin",
+    "Alatar"
+  ],
+  [
+    "Ecthelion",
+    "Fingon",
+    "Ecthelion"
+  ],
+  [
+    "Ossë",
+    "Beleg",
+    "Ossë"
+  ],
+  [
+    "Makar",
+    "Thingol",
+    "Makar"
+  ],
+  [
+    "Arien",
+    "Gil-galad",
+    "Arien"
+  ],
+  [
+    "Lúthien",
+    "Turgon",
+    "Lúthien"
+  ],
+  [
+    "Telimektar",
+    "Elrond",
+    "Telimektar"
+  ],
+  [
+    "Glorfindel",
+    "Orophin",
+    "Glorfindel"
+  ],
+  [
+    "Mairon",
+    "Amrod",
+    "Mairon"
+  ],
+  [
+    "Melian",
+    "Tilion",
+    "Melian"
+  ],
+  [
+    "Eönwë",
+    "Fëanor",
+    "Eönwë"
+  ],
+  [
+    "Galadriel",
+    "Maeglin",
+    "Galadriel"
+  ],
+  [
+    "Olórin",
+    "Meássë",
+    "Olórin"
+  ],
+  [
+    "Curumo",
+    "Fingolfin",
+    "Curumo"
+  ],
+  [
+    "Pallando",
+    "Aiwendil",
+    "Pallando"
+  ],
+  [
+    "Ilmarë",
+    "Salmar",
+    "Ilmarë"
+  ],
+  [
+    "Draugluin",
+    "Thuringwethil",
+    "Draugluin"
+  ],
+  [
+    "Uinen",
+    "Nielíqui",
+    "Uinen"
+  ],
+  [
+    "Elrond",
+    "Turgon",
+    "Elrond"
+  ],
+  [
+    "Ingwë",
+    "Gil-galad",
+    "Ingwë"
+  ],
+  [
+    "Finrod Felagund",
+    "Olwë",
+    "Finrod Felagund"
+  ],
+  [
+    "Durin's Bane",
+    "Alatar",
+    "Durin's Bane"
+  ],
+  [
+    "Ossë",
+    "Ecthelion",
+    "Ossë"
+  ],
+  [
+    "Makar",
+    "Gothmog",
+    "Makar"
+  ],
+  [
+    "Arien",
+    "Lúthien",
+    "Arien"
+  ],
+  [
+    "Telimektar",
+    "Glorfindel",
+    "Telimektar"
+  ],
+  [
+    "Mairon",
+    "Melian",
+    "Mairon"
+  ],
+  [
+    "Eönwë",
+    "Galadriel",
+    "Eönwë"
+  ],
+  [
+    "Olórin",
+    "Curumo",
+    "Olórin"
+  ],
+  [
+    "Uinen",
+    "Draugluin",
+    "Uinen"
+  ],
+  [
+    "Ingwë",
+    "Elrond",
+    "Ingwë"
+  ],
+  [
+    "Durin's Bane",
+    "Finrod Felagund",
+    "Durin's Bane"
+  ],
+  [
+    "Makar",
+    "Ossë",
+    "Makar"
+  ],
+  [
+    "Arien",
+    "Telimektar",
+    "Arien"
+  ],
+  [
+    "Eönwë",
+    "Mairon",
+    "Eönwë"
+  ],
+  [
+    "Ilmarë",
+    "Olórin",
+    "Ilmarë"
+  ],
+  [
+    "Uinen",
+    "Ingwë",
+    "Uinen"
+  ],
+  [
+    "Makar",
+    "Durin's Bane",
+    "Makar"
+  ],
+  [
+    "Eönwë",
+    "Arien",
+    "Eönwë"
+  ],
+  [
+    "Ilmarë",
+    "Uinen",
+    "Ilmarë"
+  ],
+  [
+    "Eönwë",
+    "Makar",
+    "Eönwë"
+  ],
+  [
+    "Eönwë",
+    "Ilmarë",
+    "Eönwë"
+  ],
+  [
+    "Fingolfin",
+    "Freca",
+    "Fingolfin"
+  ],
+  [
+    "Beregond",
+    "Gríma",
+    "Beregond"
+  ],
+  [
+    "Eärendil",
+    "Bill Ferny",
+    "Eärendil"
+  ],
+  [
+    "Húrin",
+    "Lotho Sackville-Baggins",
+    "Húrin"
+  ],
+  [
+    "Fëanor",
+    "Ted Sandyman",
+    "Fëanor"
+  ],
+  [
+    "Isildur",
+    "Uldor",
+    "Isildur"
+  ],
+  [
+    "Maedhros",
+    "Ulfang",
+    "Maedhros"
+  ],
+  [
+    "Beren",
+    "Brodda",
+    "Beren"
+  ],
+  [
+    "Gil-galad",
+    "Saeros",
+    "Gil-galad"
+  ],
+  [
+    "Glorfindel",
+    "Ghân-buri-Ghân",
+    "Glorfindel"
+  ],
+  [
+    "Ecthelion",
+    "Barliman Butterbur",
+    "Ecthelion"
+  ],
+  [
+    "Túrin",
+    "Beorn",
+    "Túrin"
+  ],
+  [
+    "Elendil",
+    "Bard",
+    "Elendil"
+  ],
+  [
+    "Aragorn",
+    "Faramir",
+    "Aragorn"
+  ],
+  [
+    "Boromir",
+    "Éomer",
+    "Boromir"
+  ],
+  [
+    "Lúthien",
+    "Ar-Pharazôn",
+    "Lúthien"
+  ],
+  [
+    "Finrod Felagund",
+    "Castamir",
+    "Finrod Felagund"
+  ],
+  [
+    "Galadriel",
+    "Mouth of Sauron",
+    "Galadriel"
+  ],
+  [
+    "Thingol",
+    "Witch-king of Angmar",
+    "Thingol"
+  ],
+  [
+    "Turgon",
+    "Khamûl",
+    "Turgon"
+  ],
+  [
+    "Fingon",
+    "Helm Hammerhand",
+    "Fingon"
+  ],
+  [
+    "Elrond",
+    "Denethor II",
+    "Elrond"
+  ],
+  [
+    "Tuor",
+    "Imrahil",
+    "Tuor"
+  ],
+  [
+    "Beleg",
+    "Halbarad",
+    "Beleg"
+  ],
+  [
+    "Huor",
+    "Húrin the Tall",
+    "Huor"
+  ],
+  [
+    "Barahir",
+    "Forlong",
+    "Barahir"
+  ],
+  [
+    "Hador Lórindol",
+    "Hirgon",
+    "Hador Lórindol"
+  ],
+  [
+    "Haldir of Brethil",
+    "Damrod",
+    "Haldir of Brethil"
+  ],
+  [
+    "Mablung of Ithilien",
+    "Brandir",
+    "Mablung of Ithilien"
+  ],
+  [
+    "Haleth",
+    "Ioreth",
+    "Haleth"
+  ],
+  [
+    "Bregolas",
+    "Bergil",
+    "Bregolas"
+  ],
+  [
+    "Celeborn",
+    "Théoden",
+    "Celeborn"
+  ],
+  [
+    "Círdan",
+    "Théodred",
+    "Círdan"
+  ],
+  [
+    "Thranduil",
+    "Gamling",
+    "Thranduil"
+  ],
+  [
+    "Legolas",
+    "Háma",
+    "Legolas"
+  ],
+  [
+    "Oropher",
+    "Erkenbrand",
+    "Oropher"
+  ],
+  [
+    "Amdír",
+    "Grimbold",
+    "Amdír"
+  ],
+  [
+    "Amroth",
+    "Elfhelm",
+    "Amroth"
+  ],
+  [
+    "Celebrimbor",
+    "Eorl",
+    "Celebrimbor"
+  ],
+  [
+    "Finarfin",
+    "Cirion",
+    "Finarfin"
+  ],
+  [
+    "Curufin",
+    "Eärnur",
+    "Curufin"
+  ],
+  [
+    "Celegorm",
+    "Anárion",
+    "Celegorm"
+  ],
+  [
+    "Caranthir",
+    "Valandil",
+    "Caranthir"
+  ],
+  [
+    "Amrod",
+    "Eldacar",
+    "Amrod"
+  ],
+  [
+    "Amras",
+    "Hyarmendacil I",
+    "Amras"
+  ],
+  [
+    "Orodreth",
+    "Tar-Ancalimon",
+    "Orodreth"
+  ],
+  [
+    "Aegnor",
+    "Tar-Telemmaitë",
+    "Aegnor"
+  ],
+  [
+    "Angrod",
+    "Tar-Palantir",
+    "Angrod"
+  ],
+  [
+    "Argon",
+    "Tar-Minastir",
+    "Argon"
+  ],
+  [
+    "Eöl",
+    "Tar-Aldarion",
+    "Eöl"
+  ],
+  [
+    "Maeglin",
+    "Tar-Meneldur",
+    "Maeglin"
+  ],
+  [
+    "Rog",
+    "Wulf",
+    "Rog"
+  ],
+  [
+    "Gwindor",
+    "Fréaláf",
+    "Gwindor"
+  ],
+  [
+    "Mablung",
+    "Brytta Léofa",
+    "Mablung"
+  ],
+  [
+    "Ingwë",
+    "Walda",
+    "Ingwë"
+  ],
+  [
+    "Olwë",
+    "Folca",
+    "Olwë"
+  ],
+  [
+    "Elmo",
+    "Folcwine",
+    "Elmo"
+  ],
+  [
+    "Elladan",
+    "Fengel",
+    "Elladan"
+  ],
+  [
+    "Elrohir",
+    "Thengel",
+    "Elrohir"
+  ],
+  [
+    "Haldir",
+    "Bain",
+    "Haldir"
+  ],
+  [
+    "Rúmil",
+    "Brand",
+    "Rúmil"
+  ],
+  [
+    "Orophin",
+    "Girion",
+    "Orophin"
+  ],
+  [
+    "Fram",
+    "Daeron",
+    "Fram"
+  ],
+  [
+    "Fingolfin",
+    "Beregond",
+    "Fingolfin"
+  ],
+  [
+    "Eärendil",
+    "Húrin",
+    "Eärendil"
+  ],
+  [
+    "Fëanor",
+    "Elros",
+    "Fëanor"
+  ],
+  [
+    "Maedhros",
+    "Isildur",
+    "Maedhros"
+  ],
+  [
+    "Gil-galad",
+    "Beren",
+    "Gil-galad"
+  ],
+  [
+    "Glorfindel",
+    "Ecthelion",
+    "Glorfindel"
+  ],
+  [
+    "Túrin",
+    "Elendil",
+    "Túrin"
+  ],
+  [
+    "Aragorn",
+    "Boromir",
+    "Aragorn"
+  ],
+  [
+    "Lúthien",
+    "Finrod Felagund",
+    "Lúthien"
+  ],
+  [
+    "Galadriel",
+    "Thingol",
+    "Galadriel"
+  ],
+  [
+    "Turgon",
+    "Fingon",
+    "Turgon"
+  ],
+  [
+    "Elrond",
+    "Tuor",
+    "Elrond"
+  ],
+  [
+    "Beleg",
+    "Huor",
+    "Beleg"
+  ],
+  [
+    "Hador Lórindol",
+    "Barahir",
+    "Hador Lórindol"
+  ],
+  [
+    "Mablung of Ithilien",
+    "Haldir of Brethil",
+    "Mablung of Ithilien"
+  ],
+  [
+    "Haleth",
+    "Bregolas",
+    "Haleth"
+  ],
+  [
+    "Círdan",
+    "Celeborn",
+    "Círdan"
+  ],
+  [
+    "Legolas",
+    "Thranduil",
+    "Legolas"
+  ],
+  [
+    "Oropher",
+    "Amdír",
+    "Oropher"
+  ],
+  [
+    "Celebrimbor",
+    "Amroth",
+    "Celebrimbor"
+  ],
+  [
+    "Finarfin",
+    "Curufin",
+    "Finarfin"
+  ],
+  [
+    "Celegorm",
+    "Caranthir",
+    "Celegorm"
+  ],
+  [
+    "Amrod",
+    "Amras",
+    "Amrod"
+  ],
+  [
+    "Aegnor",
+    "Orodreth",
+    "Aegnor"
+  ],
+  [
+    "Angrod",
+    "Argon",
+    "Angrod"
+  ],
+  [
+    "Eöl",
+    "Maeglin",
+    "Eöl"
+  ],
+  [
+    "Rog",
+    "Gwindor",
+    "Rog"
+  ],
+  [
+    "Ingwë",
+    "Mablung",
+    "Ingwë"
+  ],
+  [
+    "Olwë",
+    "Elmo",
+    "Olwë"
+  ],
+  [
+    "Elladan",
+    "Elrohir",
+    "Elladan"
+  ],
+  [
+    "Haldir",
+    "Rúmil",
+    "Haldir"
+  ],
+  [
+    "Fram",
+    "Orophin",
+    "Fram"
+  ],
+  [
+    "Fingolfin",
+    "Eärendil",
+    "Fingolfin"
+  ],
+  [
+    "Fëanor",
+    "Maedhros",
+    "Fëanor"
+  ],
+  [
+    "Glorfindel",
+    "Gil-galad",
+    "Glorfindel"
+  ],
+  [
+    "Túrin",
+    "Aragorn",
+    "Túrin"
+  ],
+  [
+    "Beleg",
+    "Hador Lórindol",
+    "Beleg"
+  ],
+  [
+    "Haleth",
+    "Mablung of Ithilien",
+    "Haleth"
+  ],
+  [
+    "Círdan",
+    "Legolas",
+    "Círdan"
+  ],
+  [
+    "Celebrimbor",
+    "Oropher",
+    "Celebrimbor"
+  ],
+  [
+    "Finarfin",
+    "Celegorm",
+    "Finarfin"
+  ],
+  [
+    "Aegnor",
+    "Amrod",
+    "Aegnor"
+  ],
+  [
+    "Ingwë",
+    "Rog",
+    "Ingwë"
+  ],
+  [
+    "Olwë",
+    "Elladan",
+    "Olwë"
+  ],
+  [
+    "Haldir",
+    "Fram",
+    "Haldir"
+  ],
+  [
+    "Fëanor",
+    "Fingolfin",
+    "Fëanor"
+  ],
+  [
+    "Glorfindel",
+    "Túrin",
+    "Glorfindel"
+  ],
+  [
+    "Lúthien",
+    "Elrond",
+    "Lúthien"
+  ],
+  [
+    "Beleg",
+    "Haleth",
+    "Beleg"
+  ],
+  [
+    "Celebrimbor",
+    "Círdan",
+    "Celebrimbor"
+  ],
+  [
+    "Finarfin",
+    "Aegnor",
+    "Finarfin"
+  ],
+  [
+    "Ingwë",
+    "Eöl",
+    "Ingwë"
+  ],
+  [
+    "Olwë",
+    "Haldir",
+    "Olwë"
+  ],
+  [
+    "Fëanor",
+    "Glorfindel",
+    "Fëanor"
+  ],
+  [
+    "Lúthien",
+    "Beleg",
+    "Lúthien"
+  ],
+  [
+    "Finarfin",
+    "Celebrimbor",
+    "Finarfin"
+  ],
+  [
+    "Ingwë",
+    "Olwë",
+    "Ingwë"
+  ],
+  [
+    "Lúthien",
+    "Fëanor",
+    "Lúthien"
+  ],
+  [
+    "Ingwë",
+    "Finarfin",
+    "Ingwë"
+  ],
+  [
+    "Lúthien",
+    "Ingwë",
+    "Lúthien"
+  ],
+  [
+    "Huan",
+    "Lotho Sackville-Baggins",
+    "Huan"
+  ],
+  [
+    "Lobelia Sackville-Baggins",
+    "Ted Sandyman",
+    "Lobelia Sackville-Baggins"
+  ],
+  [
+    "Samwise Gamgee",
+    "Gríma",
+    "Samwise Gamgee"
+  ],
+  [
+    "Meriadoc Brandybuck",
+    "Bill Ferny",
+    "Meriadoc Brandybuck"
+  ],
+  [
+    "Peregrin Took",
+    "Holman the Greenhanded",
+    "Peregrin Took"
+  ],
+  [
+    "Bilbo Baggins",
+    "Gollum",
+    "Bilbo Baggins"
+  ],
+  [
+    "Frodo Baggins",
+    "Barliman Butterbur",
+    "Frodo Baggins"
+  ],
+  [
+    "Bandobras Took",
+    "Fatty Bolger",
+    "Bandobras Took"
+  ],
+  [
+    "Farmer Maggot",
+    "Odo Proudfoot",
+    "Farmer Maggot"
+  ],
+  [
+    "Grip",
+    "Sancho Proudfoot",
+    "Grip"
+  ],
+  [
+    "Fang",
+    "Everard Took",
+    "Fang"
+  ],
+  [
+    "Wolf",
+    "Melilot Brandybuck",
+    "Wolf"
+  ],
+  [
+    "Shadowfax",
+    "Otho Sackville-Baggins",
+    "Shadowfax"
+  ],
+  [
+    "Asfaloth",
+    "Hamfast Gamgee",
+    "Asfaloth"
+  ],
+  [
+    "Bill the Pony",
+    "Daddy Twofoot",
+    "Bill the Pony"
+  ],
+  [
+    "Rochallor",
+    "Rory Brandybuck",
+    "Rochallor"
+  ],
+  [
+    "Nahar",
+    "Old Noakes",
+    "Nahar"
+  ],
+  [
+    "Felaróf",
+    "Hob Hayward",
+    "Felaróf"
+  ],
+  [
+    "Snowmane",
+    "Robin Smallburrow",
+    "Snowmane"
+  ],
+  [
+    "Hasufel",
+    "Nob",
+    "Hasufel"
+  ],
+  [
+    "Arod",
+    "Bob",
+    "Arod"
+  ],
+  [
+    "Brego",
+    "Harry Goatleaf",
+    "Brego"
+  ],
+  [
+    "Windfola",
+    "Mat Heathertoes",
+    "Windfola"
+  ],
+  [
+    "Stybba",
+    "Rowlie Appledore",
+    "Stybba"
+  ],
+  [
+    "Ioreth",
+    "Roäc",
+    "Ioreth"
+  ],
+  [
+    "Bergil",
+    "Carc",
+    "Bergil"
+  ],
+  [
+    "Thrush of Erebor",
+    "Faramir Took",
+    "Thrush of Erebor"
+  ],
+  [
+    "Rosie Cotton",
+    "Pearl Took",
+    "Rosie Cotton"
+  ],
+  [
+    "Goldberry",
+    "Belladonna Took",
+    "Goldberry"
+  ],
+  [
+    "Éowyn",
+    "Elanor Gamgee",
+    "Éowyn"
+  ],
+  [
+    "Arwen",
+    "Celebrían",
+    "Arwen"
+  ],
+  [
+    "Morwen",
+    "Nienor",
+    "Morwen"
+  ],
+  [
+    "Huan",
+    "Lobelia Sackville-Baggins",
+    "Huan"
+  ],
+  [
+    "Samwise Gamgee",
+    "Meriadoc Brandybuck",
+    "Samwise Gamgee"
+  ],
+  [
+    "Bilbo Baggins",
+    "Peregrin Took",
+    "Bilbo Baggins"
+  ],
+  [
+    "Bandobras Took",
+    "Frodo Baggins",
+    "Bandobras Took"
+  ],
+  [
+    "Farmer Maggot",
+    "Grip",
+    "Farmer Maggot"
+  ],
+  [
+    "Fang",
+    "Wolf",
+    "Fang"
+  ],
+  [
+    "Shadowfax",
+    "Asfaloth",
+    "Shadowfax"
+  ],
+  [
+    "Rochallor",
+    "Bill the Pony",
+    "Rochallor"
+  ],
+  [
+    "Nahar",
+    "Felaróf",
+    "Nahar"
+  ],
+  [
+    "Snowmane",
+    "Hasufel",
+    "Snowmane"
+  ],
+  [
+    "Brego",
+    "Arod",
+    "Brego"
+  ],
+  [
+    "Windfola",
+    "Stybba",
+    "Windfola"
+  ],
+  [
+    "Bergil",
+    "Ioreth",
+    "Bergil"
+  ],
+  [
+    "Rosie Cotton",
+    "Thrush of Erebor",
+    "Rosie Cotton"
+  ],
+  [
+    "Éowyn",
+    "Goldberry",
+    "Éowyn"
+  ],
+  [
+    "Arwen",
+    "Morwen",
+    "Arwen"
+  ],
+  [
+    "Huan",
+    "Samwise Gamgee",
+    "Huan"
+  ],
+  [
+    "Bandobras Took",
+    "Bilbo Baggins",
+    "Bandobras Took"
+  ],
+  [
+    "Farmer Maggot",
+    "Fang",
+    "Farmer Maggot"
+  ],
+  [
+    "Rochallor",
+    "Shadowfax",
+    "Rochallor"
+  ],
+  [
+    "Nahar",
+    "Snowmane",
+    "Nahar"
+  ],
+  [
+    "Brego",
+    "Windfola",
+    "Brego"
+  ],
+  [
+    "Rosie Cotton",
+    "Bergil",
+    "Rosie Cotton"
+  ],
+  [
+    "Éowyn",
+    "Arwen",
+    "Éowyn"
+  ],
+  [
+    "Huan",
+    "Bandobras Took",
+    "Huan"
+  ],
+  [
+    "Rochallor",
+    "Farmer Maggot",
+    "Rochallor"
+  ],
+  [
+    "Nahar",
+    "Brego",
+    "Nahar"
+  ],
+  [
+    "Éowyn",
+    "Rosie Cotton",
+    "Éowyn"
+  ],
+  [
+    "Huan",
+    "Rochallor",
+    "Huan"
+  ],
+  [
+    "Nahar",
+    "Éowyn",
+    "Nahar"
+  ],
+  [
+    "Huan",
+    "Nahar",
+    "Huan"
+  ]
 ]

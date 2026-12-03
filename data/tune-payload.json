@@ -1,0 +1,1802 @@
+{
+  "stats": {
+    "Gandalf": [
+      68,
+      96,
+      92,
+      83,
+      95
+    ],
+    "Saruman": [
+      80,
+      98,
+      96,
+      81,
+      98
+    ],
+    "Alatar": [
+      72,
+      89,
+      89,
+      82,
+      91
+    ],
+    "Pallando": [
+      77,
+      86,
+      85,
+      80,
+      92
+    ],
+    "Durin's Bane": [
+      94,
+      69,
+      93,
+      75,
+      98
+    ],
+    "Arien": [
+      87,
+      95,
+      94,
+      90,
+      93
+    ],
+    "Tilion": [
+      77,
+      82,
+      90,
+      88,
+      88
+    ],
+    "Uinen": [
+      74,
+      100,
+      66,
+      94,
+      100
+    ],
+    "Ilmarë": [
+      90,
+      95,
+      94,
+      86,
+      98
+    ],
+    "Thuringwethil": [
+      62,
+      70,
+      74,
+      92,
+      78
+    ],
+    "Lungorthin": [
+      92,
+      74,
+      97,
+      84,
+      88
+    ],
+    "Witch-king of Angmar": [
+      95,
+      95,
+      95,
+      95,
+      95
+    ],
+    "Fëanor": [
+      88,
+      96,
+      97,
+      85,
+      95
+    ],
+    "Fingolfin": [
+      89,
+      90,
+      97,
+      85,
+      90
+    ],
+    "Finarfin": [
+      73,
+      91,
+      82,
+      76,
+      85
+    ],
+    "Caranthir": [
+      83,
+      76,
+      86,
+      78,
+      85
+    ],
+    "Amrod": [
+      80,
+      78,
+      89,
+      85,
+      85
+    ],
+    "Amras": [
+      80,
+      78,
+      88,
+      84,
+      84
+    ],
+    "Fingon": [
+      79,
+      80,
+      88,
+      81,
+      81
+    ],
+    "Turgon": [
+      75,
+      90,
+      85,
+      77,
+      84
+    ],
+    "Glorfindel": [
+      80,
+      83,
+      83,
+      81,
+      74
+    ],
+    "Mablung": [
+      80,
+      78,
+      85,
+      80,
+      84
+    ],
+    "Thingol": [
+      79,
+      92,
+      83,
+      75,
+      81
+    ],
+    "Lúthien": [
+      85,
+      98,
+      89,
+      95,
+      95
+    ],
+    "Eöl": [
+      79,
+      86,
+      90,
+      77,
+      81
+    ],
+    "Maeglin": [
+      84,
+      94,
+      84,
+      89,
+      84
+    ],
+    "Celebrimbor": [
+      73,
+      87,
+      90,
+      73,
+      83
+    ],
+    "Círdan": [
+      58,
+      81,
+      70,
+      60,
+      85
+    ],
+    "Aegnor": [
+      85,
+      79,
+      90,
+      86,
+      84
+    ],
+    "Angrod": [
+      82,
+      80,
+      86,
+      83,
+      83
+    ],
+    "Ingwë": [
+      71,
+      96,
+      69,
+      71,
+      96
+    ],
+    "Rog": [
+      94,
+      70,
+      100,
+      84,
+      75
+    ],
+    "Eärendil": [
+      88,
+      96,
+      99,
+      89,
+      99
+    ],
+    "Galadriel": [
+      67,
+      94,
+      76,
+      72,
+      79
+    ],
+    "Celeborn": [
+      68,
+      72,
+      79,
+      66,
+      72
+    ],
+    "Thranduil": [
+      61,
+      61,
+      65,
+      59,
+      65
+    ],
+    "Elladan": [
+      78,
+      84,
+      87,
+      87,
+      80
+    ],
+    "Elrohir": [
+      77,
+      83,
+      85,
+      85,
+      79
+    ],
+    "Amdír": [
+      75,
+      74,
+      79,
+      74,
+      77
+    ],
+    "Rúmil": [
+      65,
+      71,
+      68,
+      80,
+      63
+    ],
+    "Orophin": [
+      68,
+      74,
+      71,
+      84,
+      65
+    ],
+    "Beren": [
+      81,
+      84,
+      86,
+      81,
+      77
+    ],
+    "Húrin": [
+      83,
+      84,
+      93,
+      80,
+      84
+    ],
+    "Tuor": [
+      83,
+      79,
+      84,
+      78,
+      78
+    ],
+    "Barahir": [
+      66,
+      66,
+      69,
+      64,
+      66
+    ],
+    "Brandir": [
+      55,
+      100,
+      62,
+      47,
+      78
+    ],
+    "Hador Lórindol": [
+      88,
+      72,
+      88,
+      77,
+      77
+    ],
+    "Haldir of Brethil": [
+      91,
+      88,
+      95,
+      91,
+      81
+    ],
+    "Anárion": [
+      82,
+      77,
+      88,
+      77,
+      82
+    ],
+    "Tar-Minastir": [
+      62,
+      62,
+      65,
+      58,
+      63
+    ],
+    "Tar-Aldarion": [
+      77,
+      75,
+      81,
+      73,
+      75
+    ],
+    "Éomer": [
+      79,
+      68,
+      82,
+      77,
+      64
+    ],
+    "Elfhelm": [
+      75,
+      67,
+      78,
+      75,
+      67
+    ],
+    "Háma": [
+      66,
+      63,
+      72,
+      68,
+      59
+    ],
+    "Damrod": [
+      37,
+      36,
+      39,
+      39,
+      31
+    ],
+    "Mablung of Ithilien": [
+      70,
+      68,
+      76,
+      76,
+      59
+    ],
+    "Girion": [
+      71,
+      68,
+      77,
+      71,
+      65
+    ],
+    "Fram": [
+      63,
+      67,
+      71,
+      63,
+      67
+    ],
+    "Fréaláf": [
+      80,
+      65,
+      80,
+      69,
+      70
+    ],
+    "Harry Goatleaf": [
+      40,
+      38,
+      41,
+      43,
+      35
+    ],
+    "Théodred": [
+      79,
+      68,
+      81,
+      76,
+      66
+    ],
+    "Bergil": [
+      25,
+      46,
+      28,
+      40,
+      8
+    ],
+    "Ioreth": [
+      21,
+      54,
+      9,
+      20,
+      34
+    ],
+    "Bilbo Baggins": [
+      93,
+      100,
+      100,
+      100,
+      100
+    ],
+    "Gollum": [
+      54,
+      58,
+      60,
+      68,
+      58
+    ],
+    "Bandobras Took": [
+      80,
+      66,
+      86,
+      75,
+      61
+    ],
+    "Ted Sandyman": [
+      38,
+      32,
+      30,
+      36,
+      25
+    ],
+    "Roäc": [
+      8,
+      24,
+      6,
+      33,
+      29
+    ],
+    "Makar": [
+      99,
+      80,
+      98,
+      90,
+      99
+    ],
+    "Meássë": [
+      93,
+      78,
+      93,
+      82,
+      99
+    ],
+    "Telimektar": [
+      89,
+      86,
+      93,
+      89,
+      95
+    ],
+    "Nielíqui": [
+      78,
+      84,
+      84,
+      84,
+      88
+    ],
+    "Elmo": [
+      59,
+      66,
+      55,
+      60,
+      73
+    ],
+    "Egalmoth": [
+      71,
+      66,
+      73,
+      67,
+      76
+    ],
+    "Salgant": [
+      46,
+      55,
+      40,
+      50,
+      57
+    ],
+    "Glirhuin": [
+      48,
+      55,
+      43,
+      50,
+      60
+    ],
+    "Enerdhil": [
+      58,
+      65,
+      52,
+      59,
+      68
+    ],
+    "Denethor (son of Lenwë)": [
+      66,
+      70,
+      61,
+      66,
+      76
+    ],
+    "Penlod": [
+      63,
+      61,
+      64,
+      59,
+      68
+    ],
+    "Duilin": [
+      67,
+      60,
+      72,
+      70,
+      68
+    ],
+    "Celebrían": [
+      55,
+      75,
+      52,
+      62,
+      71
+    ],
+    "Imin": [
+      62,
+      68,
+      59,
+      60,
+      73
+    ],
+    "Tata": [
+      58,
+      64,
+      55,
+      56,
+      69
+    ],
+    "Enel": [
+      56,
+      62,
+      53,
+      54,
+      67
+    ],
+    "Argon": [
+      79,
+      75,
+      79,
+      81,
+      85
+    ],
+    "Daeron": [
+      55,
+      68,
+      52,
+      57,
+      68
+    ],
+    "Freca": [
+      63,
+      47,
+      56,
+      50,
+      52
+    ],
+    "Lotho Sackville-Baggins": [
+      30,
+      33,
+      26,
+      30,
+      33
+    ],
+    "Brodda": [
+      53,
+      38,
+      49,
+      43,
+      39
+    ],
+    "Húrin the Tall": [
+      66,
+      68,
+      61,
+      63,
+      70
+    ],
+    "Hirgon": [
+      44,
+      48,
+      41,
+      46,
+      48
+    ],
+    "Cirion": [
+      55,
+      61,
+      52,
+      53,
+      62
+    ],
+    "Valandil": [
+      63,
+      68,
+      59,
+      61,
+      70
+    ],
+    "Hyarmendacil I": [
+      59,
+      63,
+      56,
+      56,
+      64
+    ],
+    "Tar-Ancalimon": [
+      58,
+      58,
+      53,
+      54,
+      64
+    ],
+    "Tar-Telemmaitë": [
+      57,
+      61,
+      53,
+      57,
+      66
+    ],
+    "Tar-Meneldur": [
+      54,
+      60,
+      51,
+      52,
+      63
+    ],
+    "Tar-Palantir": [
+      55,
+      63,
+      52,
+      53,
+      64
+    ],
+    "Walda": [
+      48,
+      46,
+      44,
+      42,
+      50
+    ],
+    "Folca": [
+      45,
+      43,
+      41,
+      40,
+      46
+    ],
+    "Folcwine": [
+      58,
+      57,
+      55,
+      53,
+      60
+    ],
+    "Fengel": [
+      55,
+      52,
+      50,
+      48,
+      57
+    ],
+    "Thengel": [
+      56,
+      54,
+      52,
+      50,
+      57
+    ],
+    "Daddy Twofoot": [
+      20,
+      32,
+      17,
+      24,
+      30
+    ],
+    "Carc": [
+      14,
+      27,
+      10,
+      18,
+      20
+    ],
+    "Thrush of Erebor": [
+      14,
+      28,
+      11,
+      20,
+      21
+    ],
+    "Faramir Took": [
+      21,
+      32,
+      17,
+      25,
+      30
+    ],
+    "Asfaloth": [
+      56,
+      45,
+      36,
+      70,
+      50
+    ],
+    "Rochallor": [
+      80,
+      57,
+      44,
+      94,
+      67
+    ],
+    "Nahar": [
+      91,
+      63,
+      46,
+      100,
+      68
+    ],
+    "Felaróf": [
+      70,
+      51,
+      40,
+      88,
+      61
+    ],
+    "Snowmane": [
+      73,
+      58,
+      45,
+      99,
+      65
+    ],
+    "Hasufel": [
+      81,
+      59,
+      51,
+      100,
+      67
+    ],
+    "Arod": [
+      53,
+      39,
+      34,
+      73,
+      45
+    ],
+    "Windfola": [
+      51,
+      40,
+      32,
+      71,
+      46
+    ],
+    "Stybba": [
+      49,
+      38,
+      30,
+      69,
+      44
+    ],
+    "Grip": [
+      100,
+      85,
+      68,
+      100,
+      88
+    ],
+    "Fang": [
+      100,
+      88,
+      74,
+      100,
+      95
+    ],
+    "Wolf": [
+      100,
+      85,
+      68,
+      100,
+      88
+    ]
+  },
+  "aliases": {
+    "Sauron": "Mairon",
+    "Saruman": "Curumo",
+    "Radagast": "Aiwendil",
+    "Finrod Felagund": "Finrod",
+    "Húrin": "Húrin Thalion",
+    "Alatar": "Morinehtar",
+    "Pallando": "Rómestámo",
+    "Haldir of Brethil": "Haldir of Haleth",
+    "Haldir": "Haldir of Lórien",
+    "Aragorn": "Aragorn II",
+    "Túrin": "Túrin Turambar",
+    "Elros": "Elros Tar-Minyatur",
+    "Fréaláf": "Fréaláf Hildeson",
+    "Bard the Bowman": "Bard the Bowman",
+    "Eorl": "Eorl the Young",
+    "Uldor the Accursed": "Uldor the Accursed",
+    "Ulfang the Black": "Ulfang the Black",
+    "Castamir": "Castamir the Usurper",
+    "Khamûl": "Khamûl the Easterling",
+    "Círdan": "Círdan the Shipwright",
+    "Mablung": "Mablung of Doriath",
+    "Morwen": "Morwen Eledhwen",
+    "Nienor": "Nienor Níniel"
+  },
+  "newRows": [
+    [
+      "Makar",
+      "Lord of the War-host",
+      "Maia",
+      "Valinor",
+      99,
+      80,
+      98,
+      90,
+      99,
+      40000,
+      "God of war in the old tales of Valinor; brother of Meássë, and his halls ring with the forging of weapons.",
+      null
+    ],
+    [
+      "Meássë",
+      "the Blood-stained Hand",
+      "Maia",
+      "Valinor",
+      93,
+      78,
+      93,
+      82,
+      99,
+      40000,
+      "Sister of Makar, delighting in battle and blood; a goddess of the old tales.",
+      null
+    ],
+    [
+      "Telimektar",
+      "Sword of the Sky",
+      "Maia",
+      "Valinor",
+      89,
+      86,
+      93,
+      89,
+      95,
+      40000,
+      "Son of Manwë, who stands in the sky bearing his sword, a star at its tip.",
+      null
+    ],
+    [
+      "Nielíqui",
+      "Nielikki",
+      "Maia",
+      "Valinor",
+      78,
+      84,
+      84,
+      84,
+      88,
+      40000,
+      "Daughter of Manwë and Varda, whose dancing weaves the dust of the sky.",
+      null
+    ],
+    [
+      "Elmo",
+      "",
+      "Elf",
+      "Doriath",
+      59,
+      66,
+      55,
+      60,
+      73,
+      4400,
+      "Younger brother of Elwë and Olwë; ancestor of Galadriel's line.",
+      null
+    ],
+    [
+      "Egalmoth",
+      "of the Heavenly Arch",
+      "Elf",
+      "Gondolin",
+      71,
+      66,
+      73,
+      67,
+      76,
+      3000,
+      "Lord of the House of the Heavenly Arch, richest of the lords of Gondolin.",
+      null
+    ],
+    [
+      "Salgant",
+      "Lord of the Harp",
+      "Elf",
+      "Gondolin",
+      46,
+      55,
+      40,
+      50,
+      57,
+      3000,
+      "Lord of the House of the Harp in Gondolin, whose music could stay men's fear.",
+      null
+    ],
+    [
+      "Glirhuin",
+      "the Mariner",
+      "Elf",
+      "Falas",
+      48,
+      55,
+      43,
+      50,
+      60,
+      2200,
+      "A mariner who sang that the Stone of the Hapless should never be drowned by the sea.",
+      null
+    ],
+    [
+      "Enerdhil",
+      "maker of the Elessar",
+      "Elf",
+      "Gondolin",
+      58,
+      65,
+      52,
+      59,
+      68,
+      3000,
+      "Jewel-smith of Gondolin, maker of the Elessar.",
+      null
+    ],
+    [
+      "Denethor (son of Lenwë)",
+      "Denethor son of Lenwë,leader of the Nandor",
+      "Elf",
+      "Ossiriand",
+      66,
+      70,
+      61,
+      66,
+      76,
+      3000,
+      "Leader of the Nandor who crossed the mountains into Ossiriand; slain in the first battle of Beleriand.",
+      null
+    ],
+    [
+      "Penlod",
+      "Lord of the Pillar",
+      "Elf",
+      "Gondolin",
+      63,
+      61,
+      64,
+      59,
+      68,
+      3000,
+      "Lord of the Pillar and of the Tower of Snow in Gondolin.",
+      null
+    ],
+    [
+      "Duilin",
+      "Lord of the Swallows",
+      "Elf",
+      "Gondolin",
+      67,
+      60,
+      72,
+      70,
+      68,
+      3000,
+      "Lord of the House of the Swallow, best of the archers of Gondolin.",
+      null
+    ],
+    [
+      "Celebrían",
+      "Lady of Rivendell",
+      "Elf",
+      "Rivendell",
+      55,
+      75,
+      52,
+      62,
+      71,
+      3200,
+      "Daughter of Galadriel and Celeborn, wife of Elrond, mother of Arwen.",
+      null
+    ],
+    [
+      "Imin",
+      "the First",
+      "Elf",
+      "Cuiviénen",
+      62,
+      68,
+      59,
+      60,
+      73,
+      4400,
+      "The first of the Elves to wake beside Cuiviénen, eldest of the three fathers.",
+      null
+    ],
+    [
+      "Tata",
+      "the Second",
+      "Elf",
+      "Cuiviénen",
+      58,
+      64,
+      55,
+      56,
+      69,
+      4400,
+      "The second Elf-father, who woke beside Cuiviénen with sixty kin.",
+      null
+    ],
+    [
+      "Enel",
+      "the Third",
+      "Elf",
+      "Cuiviénen",
+      56,
+      62,
+      53,
+      54,
+      67,
+      4400,
+      "The third Elf-father of Cuiviénen.",
+      null
+    ],
+    [
+      "Argon",
+      "Ireon",
+      "Elf",
+      "Noldor",
+      79,
+      75,
+      79,
+      81,
+      85,
+      2400,
+      "Third son of Fingolfin, who fell at the Firth of Drengist slaying orcs.",
+      null
+    ],
+    [
+      "Daeron",
+      "the Minstrel",
+      "Elf",
+      "Doriath",
+      55,
+      68,
+      52,
+      57,
+      68,
+      4000,
+      "Loremaster and minstrel of Thingol; his runic script outlived every song he sang.",
+      null
+    ],
+    [
+      "Freca",
+      "",
+      "Man",
+      "Rohan",
+      63,
+      47,
+      56,
+      50,
+      52,
+      52,
+      "A rich Rohirrim lord of mixed blood who insulted King Helm and paid for it.",
+      null
+    ],
+    [
+      "Lotho Sackville-Baggins",
+      "Lotho",
+      "Hobbit",
+      "the Shire",
+      30,
+      33,
+      26,
+      30,
+      33,
+      40,
+      "Pimple; sold the Shire to Saruman's ruffians and came to a bad end.",
+      null
+    ],
+    [
+      "Brodda",
+      "",
+      "Man",
+      "Dor-lómin",
+      53,
+      38,
+      49,
+      43,
+      39,
+      45,
+      "An Eastling lord who took Húrin's lands and was slain by Túrin's kin.",
+      null
+    ],
+    [
+      "Húrin the Tall",
+      "",
+      "Man",
+      "Dorthonion",
+      66,
+      68,
+      61,
+      63,
+      70,
+      60,
+      "Lord of the Men of Ladros, called the Tall; fell in the Union of Maedhros.",
+      null
+    ],
+    [
+      "Hirgon",
+      "",
+      "Man",
+      "Gondor",
+      44,
+      48,
+      41,
+      46,
+      48,
+      45,
+      "The errand-rider of Gondor who bore the red arrow to Théoden.",
+      null
+    ],
+    [
+      "Cirion",
+      "",
+      "Dúnedain",
+      "Gondor",
+      55,
+      61,
+      52,
+      53,
+      62,
+      80,
+      "Ruler of Gondor who gave Calenardhon to the Rohirrim at the oath of Cirion and Eorl.",
+      null
+    ],
+    [
+      "Valandil",
+      "",
+      "Dúnedain",
+      "Arnor",
+      63,
+      68,
+      59,
+      61,
+      70,
+      120,
+      "Isildur's youngest son, third King of Arnor.",
+      null
+    ],
+    [
+      "Hyarmendacil I",
+      "",
+      "Dúnedain",
+      "Gondor",
+      59,
+      63,
+      56,
+      56,
+      64,
+      100,
+      "Fifteenth King of Gondor; under him the realm reached the height of its power.",
+      null
+    ],
+    [
+      "Tar-Ancalimon",
+      "",
+      "Númenórean",
+      "Númenor",
+      58,
+      58,
+      53,
+      54,
+      64,
+      240,
+      "Fourteenth King of Númenor, in whose day the Men of the ships turned against the Valar.",
+      null
+    ],
+    [
+      "Tar-Telemmaitë",
+      "",
+      "Númenórean",
+      "Númenor",
+      57,
+      61,
+      53,
+      57,
+      66,
+      220,
+      "Fifteenth Ruler of Númenor, called the Silver-handed for his love of mithril.",
+      null
+    ],
+    [
+      "Tar-Meneldur",
+      "Elentirmo",
+      "Númenórean",
+      "Númenor",
+      54,
+      60,
+      51,
+      52,
+      63,
+      260,
+      "Fifth King of Númenor, the stargazer; father of Aldarion.",
+      null
+    ],
+    [
+      "Tar-Palantir",
+      "Inziladûn",
+      "Númenórean",
+      "Númenor",
+      55,
+      63,
+      52,
+      53,
+      64,
+      240,
+      "The Faithful king of Númenor who turned the ships back to the West and mourned by the White Tree.",
+      null
+    ],
+    [
+      "Walda",
+      "",
+      "Man",
+      "Rohan",
+      48,
+      46,
+      44,
+      42,
+      50,
+      48,
+      "Twelfth King of Rohan, slain by wild men at his hunting.",
+      null
+    ],
+    [
+      "Folca",
+      "",
+      "Man",
+      "Rohan",
+      45,
+      43,
+      41,
+      40,
+      46,
+      40,
+      "Thirteenth King of Rohan, the hunter; killed by the boar of Everholt.",
+      null
+    ],
+    [
+      "Folcwine",
+      "",
+      "Man",
+      "Rohan",
+      58,
+      57,
+      55,
+      53,
+      60,
+      66,
+      "Fourteenth King of Rohan, who retook the west-march and sent his twin sons to the fords.",
+      null
+    ],
+    [
+      "Fengel",
+      "",
+      "Man",
+      "Rohan",
+      55,
+      52,
+      50,
+      48,
+      57,
+      60,
+      "Fifteenth King of Rohan, greedy and old; the third child left home.",
+      null
+    ],
+    [
+      "Thengel",
+      "",
+      "Man",
+      "Rohan",
+      56,
+      54,
+      52,
+      50,
+      57,
+      62,
+      "Sixteenth King of Rohan; rode with Gondor in his youth and fathered Théoden.",
+      null
+    ],
+    [
+      "Holman the Greenhanded",
+      "",
+      "Hobbit",
+      "the Shire",
+      30,
+      44,
+      26,
+      34,
+      40,
+      82,
+      "Hamfast Gamgee's father, the gardener of Hobbiton, whose hands were famed for their greenness.",
+      null
+    ],
+    [
+      "Odo Proudfoot",
+      "",
+      "Hobbit",
+      "the Shire",
+      30,
+      42,
+      26,
+      34,
+      40,
+      62,
+      "A Proudfoot of the Shire, quick to stand on ceremony and to correct the Boffins.",
+      null
+    ],
+    [
+      "Sancho Proudfoot",
+      "",
+      "Hobbit",
+      "the Shire",
+      26,
+      40,
+      22,
+      32,
+      38,
+      32,
+      "A young Proudfoot who dug where he should not, seeking Bilbo's treasure under Hill Lane.",
+      null
+    ],
+    [
+      "Everard Took",
+      "",
+      "Hobbit",
+      "the Shire",
+      26,
+      40,
+      22,
+      32,
+      38,
+      28,
+      "A young Took of the Great Smials; danced the springle-ring at Bilbo's farewell feast.",
+      null
+    ],
+    [
+      "Melilot Brandybuck",
+      "",
+      "Hobbit",
+      "Buckland",
+      26,
+      40,
+      22,
+      32,
+      38,
+      26,
+      "A Brandybuck lass of Buckland; her springle-ring was the envy of the party.",
+      null
+    ],
+    [
+      "Otho Sackville-Baggins",
+      "",
+      "Hobbit",
+      "the Shire",
+      30,
+      44,
+      26,
+      34,
+      40,
+      78,
+      "Lobelia's husband, who never forgave Bilbo for coming back alive and keeping his spoils.",
+      null
+    ],
+    [
+      "Daddy Twofoot",
+      "",
+      "Hobbit",
+      "the Shire",
+      20,
+      32,
+      17,
+      24,
+      30,
+      96,
+      "The oldest gaffer in Hobbiton after the Gaffer himself; always ready with the news.",
+      null
+    ],
+    [
+      "Rory Brandybuck",
+      "Rorimac Brandybuck",
+      "Hobbit",
+      "Buckland",
+      32,
+      46,
+      28,
+      34,
+      42,
+      98,
+      "Rorimac Goldenbuck, Master of Buckland; Frodo's uncle who saw him off with dry eyes.",
+      null
+    ],
+    [
+      "Hob Hayward",
+      "",
+      "Man",
+      "Bree",
+      34,
+      40,
+      30,
+      36,
+      38,
+      46,
+      "A gatekeeper of Bree-land, quick with his staff and slow with his questions.",
+      null
+    ],
+    [
+      "Robin Smallburrow",
+      "",
+      "Hobbit",
+      "the Shire",
+      28,
+      44,
+      24,
+      34,
+      40,
+      36,
+      "A Shirriff of the Shire who knew every lane and every face between Hobbiton and the Far Downs.",
+      null
+    ],
+    [
+      "Nob",
+      "",
+      "Hobbit",
+      "Bree",
+      30,
+      42,
+      26,
+      34,
+      40,
+      30,
+      "The hobbit servant of the Prancing Pony, whose chatting with Bob kept Butterbur guessing.",
+      null
+    ],
+    [
+      "Bob",
+      "",
+      "Hobbit",
+      "Bree",
+      30,
+      42,
+      26,
+      34,
+      40,
+      32,
+      "The ostler of the Prancing Pony; his napping was famous, his stable-work less so.",
+      null
+    ],
+    [
+      "Mat Heathertoes",
+      "",
+      "Hobbit",
+      "Bree",
+      28,
+      42,
+      24,
+      32,
+      40,
+      44,
+      "A Bree-land hobbit of the heath, used to thin air and long walks.",
+      null
+    ],
+    [
+      "Rowlie Appledore",
+      "",
+      "Hobbit",
+      "Bree",
+      26,
+      40,
+      22,
+      32,
+      38,
+      38,
+      "A hobbit of the Bree-land orchards, sweet-tempered and hard to rouse.",
+      null
+    ],
+    [
+      "Carc",
+      "",
+      "Raven",
+      "Erebor",
+      14,
+      27,
+      10,
+      18,
+      20,
+      170,
+      "An old raven of Erebor, father of Roäc; a friend of Thrór's house.",
+      null
+    ],
+    [
+      "Thrush of Erebor",
+      "the old thrush",
+      "Raven",
+      "Erebor",
+      14,
+      28,
+      11,
+      20,
+      21,
+      180,
+      "The old thrush that knocked on the side-door stone and carried the news of Smaug's bare patch.",
+      null
+    ],
+    [
+      "Faramir Took",
+      "",
+      "Hobbit",
+      "the Shire",
+      21,
+      32,
+      17,
+      25,
+      30,
+      12,
+      "Peregrin Took's son, born after the War of the Ring and lord of Ithilien in his day.",
+      null
+    ],
+    [
+      "Pearl Took",
+      "",
+      "Hobbit",
+      "the Shire",
+      26,
+      40,
+      22,
+      32,
+      38,
+      22,
+      "Peregrin Took's elder daughter, a beauty of the Great Smials.",
+      null
+    ],
+    [
+      "Belladonna Took",
+      "",
+      "Hobbit",
+      "the Shire",
+      36,
+      52,
+      30,
+      38,
+      46,
+      84,
+      "The Old Took's daughter and Bilbo's mother; one of the three remarkable daughters of the Old Took.",
+      null
+    ],
+    [
+      "Elanor Gamgee",
+      "",
+      "Hobbit",
+      "the Shire",
+      26,
+      44,
+      22,
+      34,
+      40,
+      14,
+      "Sam's daughter, in whose hair the sun shone; born when the mallorn first flowered.",
+      null
+    ],
+    [
+      "Asfaloth",
+      "",
+      "Mearas",
+      "Rivendell",
+      56,
+      45,
+      36,
+      70,
+      50,
+      55,
+      "The great white horse of Rivendell that bore Frodo across the Ford against the Nine.",
+      null
+    ],
+    [
+      "Rochallor",
+      "",
+      "Mearas",
+      "Hithlum",
+      80,
+      57,
+      44,
+      94,
+      67,
+      88,
+      "The horse of Fingolfin, who bore him to the gates of Angband and outran the wolves of Morgoth.",
+      null
+    ],
+    [
+      "Nahar",
+      "",
+      "Mearas",
+      "Valinor",
+      91,
+      63,
+      46,
+      100,
+      68,
+      90,
+      "The steed of Oromë, whose hooves struck sparks on the plains of Valinor.",
+      null
+    ],
+    [
+      "Felaróf",
+      "",
+      "Mearas",
+      "Rohan",
+      70,
+      51,
+      40,
+      88,
+      61,
+      60,
+      "Chief of the Mearas, tamed by Eorl the Young; no man rode him but his master.",
+      null
+    ],
+    [
+      "Snowmane",
+      "",
+      "Mearas",
+      "Rohan",
+      73,
+      58,
+      45,
+      99,
+      65,
+      22,
+      "Théoden's horse at the Charge of the Rohirrim; faithful to the last, and fell at the same hour.",
+      null
+    ],
+    [
+      "Hasufel",
+      "",
+      "Mearas",
+      "Rohan",
+      81,
+      59,
+      51,
+      100,
+      67,
+      12,
+      "The horse of Éomer's household, lent to Aragorn, Legolas and Gimli on the Emyn Muil road.",
+      null
+    ],
+    [
+      "Arod",
+      "",
+      "Mearas",
+      "Rohan",
+      53,
+      39,
+      34,
+      73,
+      45,
+      10,
+      "The horse lent to Gimli and Legolas; would not carry a rider until Gimli's pride gave way.",
+      null
+    ],
+    [
+      "Windfola",
+      "",
+      "Mearas",
+      "Rohan",
+      51,
+      40,
+      32,
+      71,
+      46,
+      14,
+      "Éowyn's grey horse, who carried Dernhelm and Merry to Pelennor and never knew the dread he bore.",
+      null
+    ],
+    [
+      "Stybba",
+      "",
+      "Mearas",
+      "Rohan",
+      49,
+      38,
+      30,
+      69,
+      44,
+      16,
+      "A rough pony of Rohan's hills, sure-footed from Meduseld to Dunharrow.",
+      null
+    ],
+    [
+      "Grip",
+      "",
+      "Hound",
+      "the Shire",
+      100,
+      85,
+      68,
+      100,
+      88,
+      9,
+      "One of Farmer Maggot's three fierce dogs, first to sniff a stranger down the lane.",
+      null
+    ],
+    [
+      "Fang",
+      "",
+      "Hound",
+      "the Shire",
+      100,
+      88,
+      74,
+      100,
+      95,
+      9,
+      "One of Farmer Maggot's three dogs, fast as the wind across the Turnpike field.",
+      null
+    ],
+    [
+      "Wolf",
+      "",
+      "Hound",
+      "the Shire",
+      100,
+      85,
+      68,
+      100,
+      88,
+      8,
+      "One of Farmer Maggot's three dogs, named plain and true for the voice of him.",
+      null
+    ]
+  ]
+}
