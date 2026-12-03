@@ -81,13 +81,20 @@ export function dbFromQuery(query: (sql: string) => Stmt): Db {
   return { prepare: query };
 }
 
-/** bun's .get() returns null for a missing row; node's returns undefined. */
+/** bun's .get() returns null for a missing row; node's returns undefined.
+ * Also passes through prepare() so the router's statement cache receives
+ * already-compiled handles and does not re-compile the same SQL twice. */
 export function stmtFrom(raw: {
   all(...p: any[]): any[]; get(...p: any[]): any; run(...p: any[]): any;
-}): Stmt {
+  prepare?(sql: string): any;
+}): Stmt & { prepare?: (sql: string) => any } {
   return {
     all: (...p) => raw.all(...p),
     get: (...p) => raw.get(...p) ?? undefined,
     run: (...p) => raw.run(...p),
+    // bun:sqlite provides prepare on its Database instance; forward it so
+    // router.ts can cache compiled statements across requests instead of
+    // recompiling every fresh SQL string.
+    prepare: raw.prepare && ((sql: string) => raw.prepare!(sql)),
   };
 }
