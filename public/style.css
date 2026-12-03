@@ -167,6 +167,13 @@ h1 {
   background: var(--panel-raised);
   box-shadow: inset 3px 0 0 var(--gold);
 }
+.dropdown .opt::before {
+  content: ""; display: inline-block; width: 2px; height: 0;
+  background: var(--gold-bright); border-radius: 1px;
+  margin-right: 6px; flex-shrink: 0;
+  transition: height var(--duration) var(--ease-emphasized);
+}
+.dropdown .opt:hover::before, .dropdown .opt.active::before { height: 1em; }
 .dropdown .opt.active .who { color: var(--gold-bright); }
 .dropdown .opt .who { font-size: 1rem; }
 .dropdown .opt .what { font-size: .75rem; color: var(--quiet); white-space: nowrap; }
