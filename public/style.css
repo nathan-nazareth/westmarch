@@ -361,6 +361,19 @@ h1 {
   50% { box-shadow: 0 4px 30px rgba(201, 162, 39, .65); }
 }
 
+/* "Duel settled" confirmation banner — gives immediate visual feedback that the
+   resolve completed before the reader's eyes reach the detailed verdict below. */
+.verdict-settled {
+  margin: 0;
+  text-align: center;
+  font-size: .78rem;
+  letter-spacing: .1em;
+  color: var(--win);
+  text-transform: uppercase;
+  padding: 4px 0 6px;
+}
+.verdict-settled[hidden] { display: none; }
+
 .tools { display: flex; gap: 10px; justify-content: center; }
 .ghost-btn {
   font: inherit; font-size: .85rem;
