@@ -177,8 +177,12 @@ function advanceFocus(side) {
 export function renderCard(side, c) {
   const card = $(`card-${side}`);
   card.hidden = false;
-  card.classList.add("selected");
   card.classList.remove("victorious", "defeated");
+  // Reset animation state so each pick replays the pulse.
+  card.style.animationName = "none";
+  void card.offsetHeight; // force reflow
+  card.classList.add("selected");
+  card.style.animationName = "";
   const badge = $(`badge-${side}`);
   if (badge) {
     badge.hidden = true;
