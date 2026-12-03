@@ -27,7 +27,7 @@ const SCALE_TO = {
   "Mablung of Ithilien": 67.0, "Barahir": 56.5, "Hador Lórindol": 57.0, "Anárion": 77.0,
   "Amdír": 75.5, "Tar-Minastir": 62.0, "Tar-Aldarion": 76.5, "Beren": 77.3,
   "Tuor": 77.6, "Witch-king of Angmar": 77.2, "Eärendil": 84.38, "Húrin": 84.0,
-  "Rog": 72.6, "Uinen": 82.1, "Makar": 89.2, "Meássë": 85.3, "Nielíqui": 79.5,
+  "Rog": 72.6, "Thuringwethil": 76.9, "Uinen": 82.1, "Makar": 89.2, "Meássë": 85.3, "Nielíqui": 79.5,
   "Elmo": 62.0, "Egalmoth": 65.0, "Salgant": 45.0, "Glirhuin": 44.0,
   "Enerdhil": 55.0, "Denethor (son of Lenwë)": 62.0, "Penlod": 58.0,
   "Duilin": 62.0, "Celebrían": 58.0, "Imin": 64.0, "Tata": 60.0, "Enel": 58.0,
@@ -260,7 +260,7 @@ const finalRows = roster.map((row) => {
   if (target === undefined) return row;
   const scaled = scaleToPower(statsOf(row), target);
   applied.push(`  ["${row[0]}", ${scaled.strength}, ${scaled.mental}, ${scaled.weapon}, ${scaled.agility}, ${scaled.experience}],  // ${powerScore(scaled).toFixed(2)}`);
-  return [row[0], row[1], row[2], row[3], scaled.strength, scaled.mental, scaled.weapon, scaled.agility, scaled.experience, row[9], row[10]];
+  return [row[0], row[1], row[2], row[3], scaled.strength, scaled.mental, scaled.weapon, scaled.agility, scaled.experience, row[9], row[10], row[11]];
 });
 
 const idx = buildNameIndex(
