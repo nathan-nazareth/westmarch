@@ -124,8 +124,11 @@ h1 {
   justify-content: center;
   padding: 9px; /* grow the tap target to 44px on coarse-pointer devices */
   background-clip: content-box;
-  transition: background var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease),
-              opacity var(--duration-fast) var(--ease);
+  transition:
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    opacity var(--duration-fast) var(--ease);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -722,13 +725,6 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   overflow: auto; 
   scrollbar-width: thin;
   scrollbar-color: var(--panel-edge) transparent;
-}
-.dropdown::-webkit-scrollbar { width: 6px; }
-.dropdown::-webkit-scrollbar-track { background: transparent; }
-.dropdown::-webkit-scrollbar-thumb {
-  background: var(--panel-edge);
-  border-radius: var(--radius-pill);
-  transition: background var(--duration-fast) var(--ease);
 }
 .dropdown::-webkit-scrollbar { width: 6px; }
 .dropdown::-webkit-scrollbar-track { background: transparent; }
