@@ -51,6 +51,9 @@ body {
      shadow on the left edge stays aligned to the same rhythm instead of
      shifting when a long contents page spills over into a scrollbar. */
   scrollbar-gutter: stable;
+  /* Don't let the page bleed scroll momentum into the <body> when a
+     tall contents list overflows onto the screen edge. */
+  overscroll-behavior: contain;
 }
 
 /* ── header ── */
