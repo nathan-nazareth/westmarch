@@ -1005,8 +1005,12 @@ ${placeholders}`,
           // queued flush or an over-cap total still pays for the
           // transaction exactly as before.
           if (fightQueueLen === 0 && totalFights <= FIGHT_CAP) {
-            cachedDbFights = null;
-            pendingResponseVersion++;
+            // No write transaction opened: no flush or trim touched the table,
+            // so the deferred db-history cache is still valid, and the duel
+            // above already bumped pendingSeq and the response version, which
+            // invalidates the memoized poll. Touching neither here keeps the
+            // next /api/fights poll off SQLite instead of re-reading after
+            // every below-cap batch.
           } else {
             beginFightWrite.run();
             try {
