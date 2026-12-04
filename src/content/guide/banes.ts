@@ -16,7 +16,7 @@ export const BANES: Record<string, string> = {
   // sauron, ungoliant-hungry, ungoliant-unlight, radagast, alatar, pallando
 
   // ── The fallen of the First Age ──
-  miriel: "died of grief and weariness after bearing Fëanor — the first death among the Eldar",
+  "miriel-therinde": "died of grief and weariness after bearing Fëanor — the first death among the Eldar",
   finwe: "slain by Melkor at Formenos",
   feanor: "mortally wounded by the Balrogs at Dagor-nuin-Giliath; his body burned to ash",
   maedhros: "cast himself into a fiery chasm, the Silmaril burning his hand",
