@@ -545,6 +545,9 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .history button.hist-row:hover { background: #1d1813; }
 .history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold); }
 
+/* Wide character names inside stat bars: let them wrap instead of overflowing */
+.tbar .tval { overflow-wrap: anywhere; }
+
 /* ── House rules panel ────────────────────────────────────────────────────── */
 .house-rules {
   margin: var(--space-4) auto 8px;
