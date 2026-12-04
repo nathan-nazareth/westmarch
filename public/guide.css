@@ -1180,7 +1180,7 @@ body {
 }
 .tl-chip:hover { background: rgba(138,47,31,.15); }
 .tl-chip.active { color: var(--paper); background: var(--rubric); border-color: var(--rubric); }
-.tl-chip:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
+.tl-chip:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--space-1); }
 .tl-era { margin: 0 0 var(--space-6); }
 .tl-era[hidden] { display: none; }
 .tl-era-head { border-bottom: 2px solid var(--paper-edge); padding-bottom: var(--space-2); margin-bottom: var(--space-3); }
