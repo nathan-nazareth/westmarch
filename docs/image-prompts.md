@@ -4,7 +4,7 @@ Full-body, photorealistic, original face. Facts and minor details (hair, weapon,
 
 ## Aegnor
 
-Full-body portrait photograph of Aegnor, an Elf of Noldor. Fell with his brother in the Battle of Sudden Flame. Youngest son of Finarfin, brother of Finrod, Orodreth, and Angrod. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Aegnor, an Elf of Noldor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Fell with his brother in the Battle of Sudden Flame. Youngest son of Finarfin, brother of Finrod, Orodreth, and Angrod. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Aerin
 
@@ -20,19 +20,19 @@ Full-body portrait photograph of Aldor the Old, a Man of Rohan. Brego's son; dro
 
 ## Amdír
 
-Full-body portrait photograph of Amdír, an Elf of Lothlórien. King of Lórien before its fall; died leading his host at Dagorlad. A king of Lórien in the Second Age — not named in The Hobbit, The Lord of the Rings, or The Silmarillion. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Amdír, an Elf of Lothlórien. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. King of Lórien before its fall; died leading his host at Dagorlad. A king of Lórien in the Second Age — not named in The Hobbit, The Lord of the Rings, or The Silmarillion. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Amras
 
-Full-body portrait photograph of Amras, an Elf of Noldor. Twin of Amrod; the last of the seven to fall. The younger twin of Amrod, one of Fëanor's seven sons; great hunters in the woods of Middle-earth, who fell at the Mouths of Sirion. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Amras, an Elf of Noldor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Twin of Amrod; the last of the seven to fall. The younger twin of Amrod, one of Fëanor's seven sons; great hunters in the woods of Middle-earth, who fell at the Mouths of Sirion. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Amrod
 
-Full-body portrait photograph of Amrod, an Elf of Noldor. Elder twin of Amras; youngest of Fëanor's sons. One of the seven sons of Fëanor and the youngest of them, twin brother to Amras — the Silmarillion gives them equal billing: 'the youngest Amrod and Amras, who were twin brothers, alike in mood and face.' It makes them hunters: 'In later days they were great hunters in the woods of Middle-earth.' They swore their father's oath with the other six, and through the long Siege of Angband they held lands in the East of Beleriand — the country where the Men of Bëor settled, and which was thereafter called Estolad, the Encampment. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Amrod, an Elf of Noldor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Elder twin of Amras; youngest of Fëanor's sons. One of the seven sons of Fëanor and the youngest of them, twin brother to Amras — the Silmarillion gives them equal billing: 'the youngest Amrod and Amras, who were twin brothers, alike in mood and face.' It makes them hunters: 'In later days they were great hunters in the woods of Middle-earth.' They swore their father's oath with the other six, and through the long Siege of Angband they held lands in the East of Beleriand — the country where the Men of Bëor settled, and which was thereafter called Estolad, the Encampment. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Amroth
 
-Full-body portrait photograph of Amroth, an Elf of Lothlórien. King of Lórien; drowned swimming after Nimrodel's ship. The Elf-king of Lórien who leapt from a storm-driven ship into the bay at Belfalas to seek his lost Nimrodel. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Amroth, an Elf of Lothlórien. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. King of Lórien; drowned swimming after Nimrodel's ship. The Elf-king of Lórien who leapt from a storm-driven ship into the bay at Belfalas to seek his lost Nimrodel. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Ancalagon
 
@@ -52,11 +52,11 @@ Full-body portrait photograph of Angbor, a Man of Gondor. The only captain whose
 
 ## Angrod
 
-Full-body portrait photograph of Angrod, an Elf of Noldor. Elder brother of Aegnor; burned in the Dagor Bragollach. Finarfin's son, Finrod Felagund's brother. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Angrod, an Elf of Noldor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Elder brother of Aegnor; burned in the Dagor Bragollach. Finarfin's son, Finrod Felagund's brother. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Annael
 
-Full-body portrait photograph of Annael, an Elf of Mithrim. The Grey-elf of Mithrim who fostered Túrin in his boyhood. The Grey-elf of Mithrim who fostered Túrin in his boyhood, and foretold that the sorrow of the children of Húrin would not end. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Annael, an Elf of Mithrim. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. The Grey-elf of Mithrim who fostered Túrin in his boyhood. The Grey-elf of Mithrim who fostered Túrin in his boyhood, and foretold that the sorrow of the children of Húrin would not end. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Aragorn
 
@@ -64,7 +64,7 @@ Full-body portrait photograph of Aragorn, a Dúnedain of the Fellowship. Heir of
 
 ## Argon
 
-Full-body portrait photograph of Argon, an Elf of Noldor. Third son of Fingolfin, who fell at the Firth of Drengist slaying orcs. Third son of Fingolfin, the tallest and most eager of the house; slain at the Firth of Drengist. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Argon, an Elf of Noldor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Third son of Fingolfin, who fell at the Firth of Drengist slaying orcs. Third son of Fingolfin, the tallest and most eager of the house; slain at the Firth of Drengist. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Arien
 
@@ -76,7 +76,7 @@ Full-body portrait photograph of Arkenstone, a Relic of Erebor. The Arkenstone �
 
 ## Arminas
 
-Full-body portrait photograph of Arminas, an Elf of Nargothrond. Elf of Nargothrond; bore Ulmo's warning to Turgon with Gelmir. An Elf of Nargothrond who, with Gelmir, carried Ulmo's warning to Turgon and walked the hidden ways of Gondolin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Arminas, an Elf of Nargothrond. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Elf of Nargothrond; bore Ulmo's warning to Turgon with Gelmir. An Elf of Nargothrond who, with Gelmir, carried Ulmo's warning to Turgon and walked the hidden ways of Gondolin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Asfaloth
 
@@ -120,7 +120,7 @@ Full-body portrait photograph of Barrow-wight, an Undead of the Barrow-downs. Co
 
 ## Beleg
 
-Full-body portrait photograph of Beleg, an Elf of Doriath. Greatest archer of his age; slain by his dearest friend. Beleg Cuthalion, called Strongbow, was fostered by thingol and served him as captain. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Beleg, an Elf of Doriath. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Greatest archer of his age; slain by his dearest friend. Beleg Cuthalion, called Strongbow, was fostered by thingol and served him as captain. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Belegund
 
@@ -136,7 +136,7 @@ Full-body portrait photograph of Beregond, a Man of Gondor. Left his post at the
 
 ## Beren
 
-Full-body portrait photograph of Beren, a Man of House of Bëor. A mortal Man who fell in love with an immortal princess, and was told by her father to bring back a Silmaril from the crown of a god as a bride-price. Somehow — with Lúthien and the hound Huan — he did it. Attire and devices: A mortal who wed an Elf and cut a Silmaril from Morgoth's crown. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Beren, a Man of House of Bëor.  Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. A mortal Man who fell in love with an immortal princess, and was told by her father to bring back a Silmaril from the crown of a god as a bride-price. Somehow — with Lúthien and the hound Huan — he did it. Attire and devices: A mortal who wed an Elf and cut a Silmaril from Morgoth's crown. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Bergil
 
@@ -188,11 +188,11 @@ Full-body portrait photograph of Carcharoth, a Wolf of Angband. Greatest of wolv
 
 ## Celeborn
 
-Full-body portrait photograph of Celeborn, an Elf of Lothlórien. Lord of Lórien; prince of Doriath of old. Lord of the Galadhrim. Attire and devices: Galadriel's husband and co-ruler of Lothlórien — the calm silver lord beside the blazing star. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Celeborn, an Elf of Lothlórien. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Lord of Lórien; prince of Doriath of old. Lord of the Galadhrim. Attire and devices: Galadriel's husband and co-ruler of Lothlórien — the calm silver lord beside the blazing star. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Celebrían
 
-Full-body portrait photograph of Celebrían, an Elf of Rivendell. Daughter of Galadriel and Celeborn, wife of Elrond, mother of Arwen. Daughter of Galadriel and Celeborn, wife of Elrond, mother of Arwen. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Celebrían, an Elf of Rivendell. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Daughter of Galadriel and Celeborn, wife of Elrond, mother of Arwen. Daughter of Galadriel and Celeborn, wife of Elrond, mother of Arwen. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Daddy Twofoot
 
@@ -204,11 +204,11 @@ Full-body portrait photograph of Damrod, a Man of Gondor. Ranger of Ithilien; am
 
 ## Denethor (son of Lenwë)
 
-Full-body portrait photograph of Denethor (son of Lenwë), an Elf of Ossiriand. Leader of the Nandor who crossed the mountains into Ossiriand; slain in the first battle of Beleriand. Leader of the Nandor who led a host over the mountains into Ossiriand, and died in the first battle of Beleriand. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Denethor (son of Lenwë), an Elf of Ossiriand. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Leader of the Nandor who crossed the mountains into Ossiriand; slain in the first battle of Beleriand. Leader of the Nandor who led a host over the mountains into Ossiriand, and died in the first battle of Beleriand. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Dior Eluchíl
 
-Full-body portrait photograph of Dior Eluchíl, a Half-elf of Doriath. Thingol's heir; slew three sons of Fëanor before he fell at Menegroth. Beren and Lúthien's son, and Thingol's heir, set to rule Doriath in the Thousand Caves. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Dior Eluchíl, a Half-elf of Doriath. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Thingol's heir; slew three sons of Fëanor before he fell at Menegroth. Beren and Lúthien's son, and Thingol's heir, set to rule Doriath in the Thousand Caves. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Dori
 
@@ -236,7 +236,7 @@ Full-body portrait photograph of Dís, a Dwarf of Erebor. Sister of Thorin Oaken
 
 ## Edrahil
 
-Full-body portrait photograph of Edrahil, an Elf of Nargothrond. Captain of Nargothrond who gave his lordship to Finrod for the quest of the Silmaril. Captain of Nargothrond who gave up his own lordship to follow Finrod on the quest of the Silmaril. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Edrahil, an Elf of Nargothrond. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Captain of Nargothrond who gave his lordship to Finrod for the quest of the Silmaril. Captain of Nargothrond who gave up his own lordship to follow Finrod on the quest of the Silmaril. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Elanor Gamgee
 
@@ -248,7 +248,7 @@ Full-body portrait photograph of Eldacar, a Dúnedain of Gondor. Rightful King o
 
 ## Elemmakil
 
-Full-body portrait photograph of Elemmakil, an Elf of Gondolin. Captain of Gondolin's First Gate; Tuor's swift escort. First Captain of Gondolin's outer guard; his name is said to mean ‘Watchful’. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Elemmakil, an Elf of Gondolin. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Captain of Gondolin's First Gate; Tuor's swift escort. First Captain of Gondolin's outer guard; his name is said to mean ‘Watchful’. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Elendil
 
@@ -256,27 +256,27 @@ Full-body portrait photograph of Elendil, a Númenórean of Númenor. The Tall �
 
 ## Elenwë
 
-Full-body portrait photograph of Elenwë, an Elf of Valinor. Turgon's Vanyarin wife; died on the Helcaraxë's ice. Turgon's wife, a Vanyarin lady who followed him across the Helcaraxë, where the north claimed her. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Elenwë, an Elf of Valinor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Turgon's Vanyarin wife; died on the Helcaraxë's ice. Turgon's wife, a Vanyarin lady who followed him across the Helcaraxë, where the north claimed her. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Elmo
 
-Full-body portrait photograph of Elmo, an Elf of Doriath. Younger brother of Elwë and Olwë; ancestor of Galadriel's line. Attire and devices: Younger brother of Thingol and Olwë, who stayed behind under the stars; ancestor of Galadriel's line. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Elmo, an Elf of Doriath. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Younger brother of Elwë and Olwë; ancestor of Galadriel's line. Attire and devices: Younger brother of Thingol and Olwë, who stayed behind under the stars; ancestor of Galadriel's line. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Elrond
 
-Full-body portrait photograph of Elrond, a Half-elf of Rivendell. Herald of Gil-galad; keeper of Vilya and the Last Homely House. Lord of Rivendell, the Last Homely House — the wise host of the council that started Frodo's quest. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Elrond, a Half-elf of Rivendell. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Herald of Gil-galad; keeper of Vilya and the Last Homely House. Lord of Rivendell, the Last Homely House — the wise host of the council that started Frodo's quest. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Elros
 
-Full-body portrait photograph of Elros, a Half-elf of Númenor. Twin of Elrond; chose mortality and a kingdom. Elrond's brother, the Half-elven son of Eärendil and Elwing, who chose to be of Man-kind — Elros Tar-Minyatur, the first King of Númenor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Elros, a Half-elf of Númenor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Twin of Elrond; chose mortality and a kingdom. Elrond's brother, the Half-elven son of Eärendil and Elwing, who chose to be of Man-kind — Elros Tar-Minyatur, the first King of Númenor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Enel
 
-Full-body portrait photograph of Enel, an Elf of Cuiviénen. The third Elf-father of Cuiviénen. The third Elf-father of Cuiviénen. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Enel, an Elf of Cuiviénen. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. The third Elf-father of Cuiviénen. The third Elf-father of Cuiviénen. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Enerdhil
 
-Full-body portrait photograph of Enerdhil, an Elf of Gondolin. Jewel-smith of Gondolin, maker of the Elessar. Jewel-smith of Gondolin, maker of the Elessar, the Elfstone of healing. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Enerdhil, an Elf of Gondolin. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Jewel-smith of Gondolin, maker of the Elessar. Jewel-smith of Gondolin, maker of the Elessar, the Elfstone of healing. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Erendis
 
@@ -288,7 +288,7 @@ Full-body portrait photograph of Eärnil II, a Man of Gondor. The captain of Gon
 
 ## Eöl
 
-Full-body portrait photograph of Eöl, an Elf of Nan Elmoth. The Dark Elf — not evil by blood, just a moody smith who hated the Noldor. He forged the black sword Anglachel, married Aredhel unwillingly, and cursed his own son Maeglin. Weapon: Forged the black sword Anglachel in a starlit forge. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Eöl, an Elf of Nan Elmoth. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. The Dark Elf — not evil by blood, just a moody smith who hated the Noldor. He forged the black sword Anglachel, married Aredhel unwillingly, and cursed his own son Maeglin. Weapon: Forged the black sword Anglachel in a starlit forge. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Fang
 
@@ -312,7 +312,7 @@ Full-body portrait photograph of Felaróf, a Mearas of Rohan. Chief of the Meara
 
 ## Finarfin
 
-Full-body portrait photograph of Finarfin, an Elf of Noldor. The gentlest of Fëanor's kin; stayed in Valinor. The gentlest of the three sons of Finwë. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Finarfin, an Elf of Noldor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. The gentlest of Fëanor's kin; stayed in Valinor. The gentlest of the three sons of Finwë. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Finduilas of Dol Amroth
 
@@ -320,7 +320,7 @@ Full-body portrait photograph of Finduilas of Dol Amroth, a Man of Gondor. Denet
 
 ## Fingolfin
 
-Full-body portrait photograph of Fingolfin, an Elf of Noldor. The High King who did the unthinkable: rode alone to Morgoth's gate and challenged the Dark Lord to single combat. He wounded Morgoth seven times — his duel is the most famous in all the legends. Weapon: Rode to Angband alone and wounded Morgoth seven times with his blade Ringil, the only weapon to gash the Dark Lord. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Fingolfin, an Elf of Noldor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. The High King who did the unthinkable: rode alone to Morgoth's gate and challenged the Dark Lord to single combat. He wounded Morgoth seven times — his duel is the most famous in all the legends. Weapon: Rode to Angband alone and wounded Morgoth seven times with his blade Ringil, the only weapon to gash the Dark Lord. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Fram
 
@@ -348,11 +348,11 @@ Full-body portrait photograph of Gandalf the Grey, a Maia of the Fellowship. He 
 
 ## Gelmir
 
-Full-body portrait photograph of Gelmir, an Elf of Nargothrond. Elf of Angrod's following; tortured at the Bragollach, and his death broke Gwindor's charge. An Elf of Angrod's following captured in the Dagor Bragollach; his death at the hands of the enemy broke Gwindor's charge in the battle of unnumbered tears. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Gelmir, an Elf of Nargothrond. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Elf of Angrod's following; tortured at the Bragollach, and his death broke Gwindor's charge. An Elf of Angrod's following captured in the Dagor Bragollach; his death at the hands of the enemy broke Gwindor's charge in the battle of unnumbered tears. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Gildor Inglorion
 
-Full-body portrait photograph of Gildor Inglorion, an Elf of Eriador. Lord of a Wandering Company; kind to hobbits on the road. The first Elf Frodo ever meets properly — a wandering lord whose company lights the Road and sings away a Black Rider's evening. Attire and devices: 'A star rests on the bearer.' Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Gildor Inglorion, an Elf of Eriador. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Lord of a Wandering Company; kind to hobbits on the road. The first Elf Frodo ever meets properly — a wandering lord whose company lights the Road and sings away a Black Rider's evening. Attire and devices: 'A star rests on the bearer.' Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Gimli
 
@@ -360,11 +360,11 @@ Full-body portrait photograph of Gimli, a Dwarf of the Fellowship. Beat Legolas 
 
 ## Glirhuin
 
-Full-body portrait photograph of Glirhuin, an Elf of Falas. A mariner who sang that the Stone of the Hapless should never be drowned by the sea. A mariner of the Falas who sang that the Stone of the Hapless should never be drowned by the sea. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Glirhuin, an Elf of Falas. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. A mariner who sang that the Stone of the Hapless should never be drowned by the sea. A mariner of the Falas who sang that the Stone of the Hapless should never be drowned by the sea. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Glorfindel
 
-Full-body portrait photograph of Glorfindel, an Elf of Rivendell. Slew a Balrog in Gondolin's fall; sent back from death. The Elf-lord who held the pass of Cirith Thoronath holding the rear-guard, slaying the Balrog; Thorondor retrieved his body and buried it under a mound of golden celandine flowers. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Glorfindel, an Elf of Rivendell. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Slew a Balrog in Gondolin's fall; sent back from death. The Elf-lord who held the pass of Cirith Thoronath holding the rear-guard, slaying the Balrog; Thorondor retrieved his body and buried it under a mound of golden celandine flowers. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Grimbold
 
@@ -380,7 +380,7 @@ Full-body portrait photograph of Gríma, a Man of Rohan. His tongue was his weap
 
 ## Guilin
 
-Full-body portrait photograph of Guilin, an Elf of Nargothrond. Father of Gwindor and Gelmir; counted the fallen at Tumhalad. An Elf of Nargothrond, father of Gwindor and of Gelmir, who counted his sons' fate in the ruin of the Ñoldor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Guilin, an Elf of Nargothrond. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Father of Gwindor and Gelmir; counted the fallen at Tumhalad. An Elf of Nargothrond, father of Gwindor and of Gelmir, who counted his sons' fate in the ruin of the Ñoldor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Hador Lórindol
 
@@ -444,7 +444,7 @@ Full-body portrait photograph of Húrin the Tall, a Man of Dorthonion. Lord of t
 
 ## Imin
 
-Full-body portrait photograph of Imin, an Elf of Cuiviénen. The first of the Elves to wake beside Cuiviénen, eldest of the three fathers. The first of the Elves to wake beside Cuiviénen, eldest of the three Elf-fathers. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Imin, an Elf of Cuiviénen. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. The first of the Elves to wake beside Cuiviénen, eldest of the three fathers. The first of the Elves to wake beside Cuiviénen, eldest of the three Elf-fathers. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Imrahil
 
@@ -452,7 +452,7 @@ Full-body portrait photograph of Imrahil, a Dúnedain of Gondor. Prince of the S
 
 ## Ingwë
 
-Full-body portrait photograph of Ingwë, an Elf of Valinor. Eldest of the three Elf-kings; the Vanyar's beloved lord on Taniquetil. Eldest of the three Elf-kings, lord of the Vanyar, the fairest and most beloved of the High Elves; from him the Vanyar take their title. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Ingwë, an Elf of Valinor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Eldest of the three Elf-kings; the Vanyar's beloved lord on Taniquetil. Eldest of the three Elf-kings, lord of the Vanyar, the fairest and most beloved of the High Elves; from him the Vanyar take their title. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Ioreth
 
@@ -476,11 +476,11 @@ Full-body portrait photograph of Kíli, a Dwarf of Erebor. Youngest of the compa
 
 ## Legolas
 
-Full-body portrait photograph of Legolas, an Elf of the Fellowship. Prince of Mirkwood; never misses; walks on snow. The Elf of the Fellowship — prince of Mirkwood, never misses, never sleeps, never stops making polite jabs at Gimli the Dwarf. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Legolas, an Elf of the Fellowship. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Prince of Mirkwood; never misses; walks on snow. The Elf of the Fellowship — prince of Mirkwood, never misses, never sleeps, never stops making polite jabs at Gimli the Dwarf. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Lindir
 
-Full-body portrait photograph of Lindir, an Elf of Rivendell. Rivendell's singer; could not tell man from maid at Bilbo's table. An Elf of Rivendell famed for song, who could not tell man from maid at Bilbo's last table. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Lindir, an Elf of Rivendell. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Rivendell's singer; could not tell man from maid at Bilbo's table. An Elf of Rivendell famed for song, who could not tell man from maid at Bilbo's last table. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Lothíriel
 
@@ -496,11 +496,11 @@ Full-body portrait photograph of Mablung of Ithilien, a Man of Gondor. Ranger of
 
 ## Maeglin
 
-Full-body portrait photograph of Maeglin, an Elf of Gondolin. Sold Gondolin's gates for Idril; thrown from the walls. Aredhel and Eöl's son, who fled to Gondolin and grew rich and trusted there — while secretly desiring his cousin Idril. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Maeglin, an Elf of Gondolin. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Sold Gondolin's gates for Idril; thrown from the walls. Aredhel and Eöl's son, who fled to Gondolin and grew rich and trusted there — while secretly desiring his cousin Idril. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Maglor
 
-Full-body portrait photograph of Maglor, an Elf of Noldor. Mightiest singer of the Elves; sang regret by the sea forever. The second son of feanor and the greatest singer among the Noldor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Maglor, an Elf of Noldor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Mightiest singer of the Elves; sang regret by the sea forever. The second son of feanor and the greatest singer among the Noldor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Makar
 
@@ -544,7 +544,7 @@ Full-body portrait photograph of Nazgûl, a Nazgûl of Mordor. One of the nine R
 
 ## Nerdanel
 
-Full-body portrait photograph of Nerdanel, an Elf of Valinor. Fëanor's wife; the one mind that could temper his fire. Fëanor's wife, called the Wise; the one mind that could temper his fire, and the mother of his seven sons. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Nerdanel, an Elf of Valinor. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Fëanor's wife; the one mind that could temper his fire. Fëanor's wife, called the Wise; the one mind that could temper his fire, and the mother of his seven sons. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Nessa
 
@@ -568,7 +568,7 @@ Full-body portrait photograph of Olog-hai, an Olog of Black Gate. Sauron's new b
 
 ## Olwë
 
-Full-body portrait photograph of Olwë, an Elf of Alqualondë. King of Alqualondë, lord of the swan-ships; Thingol's brother. Thingol's brother, king of Alqualondë, the haven of the swan-ships. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Olwë, an Elf of Alqualondë. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. King of Alqualondë, lord of the swan-ships; Thingol's brother. Thingol's brother, king of Alqualondë, the haven of the swan-ships. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Ori
 
@@ -576,15 +576,15 @@ Full-body portrait photograph of Ori, a Dwarf of Erebor. Wrote the last words in
 
 ## Orodreth
 
-Full-body portrait photograph of Orodreth, an Elf of Nargothrond. Reluctant king of Nargothrond; fell at Tumhalad. The reluctant king of Nargothrond after Finrod, father of Finduilas. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Orodreth, an Elf of Nargothrond. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Reluctant king of Nargothrond; fell at Tumhalad. The reluctant king of Nargothrond after Finrod, father of Finduilas. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Oropher
 
-Full-body portrait photograph of Oropher, an Elf of Mirkwood. King of the Woodland Realm; fell in the Last Alliance. The first king of the Woodland Realm, grandfather to Legolas. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Oropher, an Elf of Mirkwood. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. King of the Woodland Realm; fell in the Last Alliance. The first king of the Woodland Realm, grandfather to Legolas. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Orophin
 
-Full-body portrait photograph of Orophin, an Elf of Lothlórien. Rúmil's brother; ran the Nimrodel gorges to warn the marchwardens. Rúmil's brother, one of the three marchwardens who walked the borders of Lórien in the watch against Moria. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Orophin, an Elf of Lothlórien. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Rúmil's brother; ran the Nimrodel gorges to warn the marchwardens. Rúmil's brother, one of the three marchwardens who walked the borders of Lórien in the watch against Moria. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Pallando
 
@@ -596,11 +596,11 @@ Full-body portrait photograph of Pearl Took, a Hobbit of the Shire. Peregrin Too
 
 ## Pengolodh
 
-Full-body portrait photograph of Pengolodh, an Elf of Gondolin. Sage of Gondolin; keeper of the Lammas and the lore of its fall. The sage of Gondolin, keeper of the Lammas and the greatest lore-master of the Ñoldor in Beleriand; he survived the city's fall and recorded its tongue and its ruin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Pengolodh, an Elf of Gondolin. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Sage of Gondolin; keeper of the Lammas and the lore of its fall. The sage of Gondolin, keeper of the Lammas and the greatest lore-master of the Ñoldor in Beleriand; he survived the city's fall and recorded its tongue and its ruin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Penlod
 
-Full-body portrait photograph of Penlod, an Elf of Gondolin. Lord of the Pillar and of the Tower of Snow in Gondolin. Lord of the Pillar and of the Tower of Snow in Gondolin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Penlod, an Elf of Gondolin. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Lord of the Pillar and of the Tower of Snow in Gondolin. Lord of the Pillar and of the Tower of Snow in Gondolin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Peregrin Took
 
@@ -616,7 +616,7 @@ Full-body portrait photograph of Rochallor, a Mearas of Hithlum. The horse of Fi
 
 ## Rog
 
-Full-body portrait photograph of Rog, an Elf of Gondolin. Lord of the House of the Hammer of Wrath in Gondolin, an unquiet lord of the old works who held the city's pass in its last battle. Weapon: Lord of the Hammer of Wrath; his house held the pass at Gondolin's fall. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Rog, an Elf of Gondolin. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Lord of the House of the Hammer of Wrath in Gondolin, an unquiet lord of the old works who held the city's pass in its last battle. Weapon: Lord of the Hammer of Wrath; his house held the pass at Gondolin's fall. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Rory Brandybuck
 
@@ -628,15 +628,15 @@ Full-body portrait photograph of Rowlie Appledore, a Hobbit of Bree. A hobbit of
 
 ## Rúmil
 
-Full-body portrait photograph of Rúmil, an Elf of Lothlórien. Watch-brother of Lórien; first to bind the Fellowship's eyes. A watch-brother of Lórien, the first Elf of the golden wood to bind the Fellowship's eyes in its sleep. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Rúmil, an Elf of Lothlórien. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Watch-brother of Lórien; first to bind the Fellowship's eyes. A watch-brother of Lórien, the first Elf of the golden wood to bind the Fellowship's eyes in its sleep. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Saeros
 
-Full-body portrait photograph of Saeros, an Elf of Doriath. Saeros was a proud and overbearing courtier of thingol in Doriath, hostile to morwen and turin. His taunts at the king's table and his attempt to waylay Túrin in the woods helped drive Túrin from his first home in Doriath. Weapon: Proud counselor of Thingol who mocked Morwen; fled bare before Túrin's sword-point and fell to his death in the ravine. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Saeros, an Elf of Doriath. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Saeros was a proud and overbearing courtier of thingol in Doriath, hostile to morwen and turin. His taunts at the king's table and his attempt to waylay Túrin in the woods helped drive Túrin from his first home in Doriath. Weapon: Proud counselor of Thingol who mocked Morwen; fled bare before Túrin's sword-point and fell to his death in the ravine. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Salgant
 
-Full-body portrait photograph of Salgant, an Elf of Gondolin. Lord of the House of the Harp in Gondolin, whose music could stay men's fear. Lord of the House of the Harp in Gondolin, whose music could stay men's fear. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Salgant, an Elf of Gondolin. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Lord of the House of the Harp in Gondolin, whose music could stay men's fear. Lord of the House of the Harp in Gondolin, whose music could stay men's fear. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Salmar
 
@@ -684,7 +684,7 @@ Full-body portrait photograph of Tar-Telemmaitë, a Númenórean of Númenor. Fi
 
 ## Tata
 
-Full-body portrait photograph of Tata, an Elf of Cuiviénen. The second Elf-father, who woke beside Cuiviénen with sixty kin. The second Elf-father, who woke beside Cuiviénen with sixty kin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Tata, an Elf of Cuiviénen. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. The second Elf-father, who woke beside Cuiviénen with sixty kin. The second Elf-father, who woke beside Cuiviénen with sixty kin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Ted Sandyman
 
@@ -700,7 +700,7 @@ Full-body portrait photograph of Telimektar, a Maia of Valinor. Son of Manwë, w
 
 ## Thingol
 
-Full-body portrait photograph of Thingol, an Elf of Doriath. King of Doriath; saw the Light of the Trees before the Sun; slain by the Dwarves of Nogrod in Menegroth's treasury. The king of Doriath, husband of the Maia Melian and father of Lúthien. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Thingol, an Elf of Doriath. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. King of Doriath; saw the Light of the Trees before the Sun; slain by the Dwarves of Nogrod in Menegroth's treasury. The king of Doriath, husband of the Maia Melian and father of Lúthien. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Thorin Oakenshield
 
@@ -720,7 +720,7 @@ Full-body portrait photograph of Thrain II, a Dwarf of Erebor. Wandered mad with
 
 ## Thranduil
 
-Full-body portrait photograph of Thranduil, an Elf of Mirkwood. King of the Wood-elves; the Hobbit's imprisoner and ally. The Elvenking of The Hobbit — Legolas's father, he rules a woodland realm in Mirkwood, imprisons thirteen Dwarves and one hobbit for trespassing, and shows up to wars exactly when it matters. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Thranduil, an Elf of Mirkwood. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. King of the Wood-elves; the Hobbit's imprisoner and ally. The Elvenking of The Hobbit — Legolas's father, he rules a woodland realm in Mirkwood, imprisons thirteen Dwarves and one hobbit for trespassing, and shows up to wars exactly when it matters. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Thrush of Erebor
 
@@ -756,7 +756,7 @@ Full-body portrait photograph of Tuor, a Man of House of Hador. Warned Gondolin,
 
 ## Turgon
 
-Full-body portrait photograph of Turgon, an Elf of Gondolin. King of the hidden city of Gondolin. The king of the hidden city of Gondolin — fit to compare even with Elven Tirion beyond the sea, city of seven names whose fame and glory is mightiest in song of all dwellings of the Elves in the Hither Lands, kept secret behind mountains until his sister's son Maeglin betrayed it. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Turgon, an Elf of Gondolin. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. King of the hidden city of Gondolin. The king of the hidden city of Gondolin — fit to compare even with Elven Tirion beyond the sea, city of seven names whose fame and glory is mightiest in song of all dwellings of the Elves in the Hither Lands, kept secret behind mountains until his sister's son Maeglin betrayed it. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Uglúk
 
@@ -784,7 +784,7 @@ Full-body portrait photograph of Ungoliant (Unlight), a Spirit of Angband. Spide
 
 ## Voronwë
 
-Full-body portrait photograph of Voronwë, an Elf of Gondolin. The steadfast mariner who guided Tuor to Gondolin. The mariner who alone survived Ulmo's storm and guided the mortal Tuor to the hidden gates of Gondolin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Voronwë, an Elf of Gondolin. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. The steadfast mariner who guided Tuor to Gondolin. The mariner who alone survived Ulmo's storm and guided the mortal Tuor to the hidden gates of Gondolin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Watcher in the Water
 
@@ -820,7 +820,7 @@ Full-body portrait photograph of Adelard Took, a Hobbit of the Shire — a backg
 
 ## Aerandir
 
-Full-body portrait photograph of Aerandir, an Elf of the First Age — a background figure rather than a duellist. One of Eärendil's three mariners on Vingilot. Aerandir, the third mariner of Vingilot, sailed to the judgement of the Valar and back. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Aerandir, an Elf of the First Age — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. One of Eärendil's three mariners on Vingilot. Aerandir, the third mariner of Vingilot, sailed to the judgement of the Valar and back. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Aldamir
 
@@ -864,7 +864,7 @@ Full-body portrait photograph of Arantar, a Man of Arnor — a background figure
 
 ## Aranwë
 
-Full-body portrait photograph of Aranwë, an Elf of Gondolin — a background figure rather than a duellist. Father of Voronwë, of Círdan's mariners. Aranwë was of the Grey-elves of the Falas, father of Voronwë who guided Tuor to Gondolin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Aranwë, an Elf of Gondolin — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Father of Voronwë, of Círdan's mariners. Aranwë was of the Grey-elves of the Falas, father of Voronwë who guided Tuor to Gondolin. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Araphant
 
@@ -1020,7 +1020,7 @@ Full-body portrait photograph of Ciryon, a Man of Arnor — a background figure 
 
 ## Daeron
 
-Full-body portrait photograph of Daeron, an Elf of Doriath — a background figure rather than a duellist. Loremaster and minstrel of Thingol; his runic script outlived every song he sang. Loremaster and minstrel of Thingol, inventor of the runes, who loved Lúthien in silence. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Daeron, an Elf of Doriath — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Loremaster and minstrel of Thingol; his runic script outlived every song he sang. Loremaster and minstrel of Thingol, inventor of the runes, who loved Lúthien in silence. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Dagnir
 
@@ -1072,7 +1072,7 @@ Full-body portrait photograph of Dudo Baggins, a Hobbit of the Shire — a backg
 
 ## Duilin
 
-Full-body portrait photograph of Duilin, an Elf of Gondolin — a background figure rather than a duellist. Lord of the House of the Swallow, best of the archers of Gondolin. Duilin of the Morthond led the archers and men of the Blackroot Vale to the city's defence. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Duilin, an Elf of Gondolin — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Lord of the House of the Swallow, best of the archers of Gondolin. Duilin of the Morthond led the archers and men of the Blackroot Vale to the city's defence. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Dunhere
 
@@ -1096,7 +1096,7 @@ Full-body portrait photograph of Ecthelion II, a Man of Gondor — a background 
 
 ## Egalmoth
 
-Full-body portrait photograph of Egalmoth, an Elf of Gondolin — a background figure rather than a duellist. Lord of the House of the Heavenly Arch, richest of the lords of Gondolin. Weapon: Egalmoth led the folk of the Heavenly Arch, the richest of Gondolin's houses, and fought in the city's fall with a curved sword. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Egalmoth, an Elf of Gondolin — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Lord of the House of the Heavenly Arch, richest of the lords of Gondolin. Weapon: Egalmoth led the folk of the Heavenly Arch, the richest of Gondolin's houses, and fought in the city's fall with a curved sword. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Eilinel
 
@@ -1116,11 +1116,11 @@ Full-body portrait photograph of Elfhild, a Man of Rohan — a background figure
 
 ## Eluréd
 
-Full-body portrait photograph of Eluréd, an Elf of Doriath — a background figure rather than a duellist. Dior's elder son, abandoned in the woods and lost. Eluréd and his twin Elurín were carried off by the Fëanorians in the sack of Doriath and left to starve in the forest. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Eluréd, an Elf of Doriath — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Dior's elder son, abandoned in the woods and lost. Eluréd and his twin Elurín were carried off by the Fëanorians in the sack of Doriath and left to starve in the forest. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Elurín
 
-Full-body portrait photograph of Elurín, an Elf of Doriath — a background figure rather than a duellist. Dior's younger twin, lost with his brother in the woods. Elurín died beside his twin Eluréd in the wild woods of Doriath after the sack. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Elurín, an Elf of Doriath — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Dior's younger twin, lost with his brother in the woods. Elurín died beside his twin Eluréd in the wild woods of Doriath after the sack. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Emeldir
 
@@ -1132,7 +1132,7 @@ Full-body portrait photograph of Eradan, a Man of Gondor — a background figure
 
 ## Erellont
 
-Full-body portrait photograph of Erellont, an Elf of the First Age — a background figure rather than a duellist. One of Eärendil's three mariners on Vingilot. Erellont stood at the oars of Vingilot on the voyage no ship had made. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Erellont, an Elf of the First Age — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. One of Eärendil's three mariners on Vingilot. Erellont stood at the oars of Vingilot on the voyage no ship had made. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Everard Took
 
@@ -1152,7 +1152,7 @@ Full-body portrait photograph of Eärnil I, a Man of Gondor — a background fig
 
 ## Falathar
 
-Full-body portrait photograph of Falathar, an Elf of the First Age — a background figure rather than a duellist. One of Eärendil's three mariners on Vingilot. Falathar sailed with Eärendil on Vingilot to the shores of Valinor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Falathar, an Elf of the First Age — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. One of Eärendil's three mariners on Vingilot. Falathar sailed with Eärendil on Vingilot to the shores of Valinor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Farin
 
@@ -1176,7 +1176,7 @@ Full-body portrait photograph of Fimbrethil, an Ent of the Entwives — a backgr
 
 ## Findis
 
-Full-body portrait photograph of Findis, an Elf of Valinor — a background figure rather than a duellist. Eldest child of Finwë and Indis. Findis, first daughter of Finwë's second marriage, stayed in Valinor while her brothers followed the ships north. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Findis, an Elf of Valinor — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Eldest child of Finwë and Indis. Findis, first daughter of Finwë's second marriage, stayed in Valinor while her brothers followed the ships north. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Folca
 
@@ -1324,7 +1324,7 @@ Full-body portrait photograph of Ibun, a Dwarf of the First Age — a background
 
 ## Indis
 
-Full-body portrait photograph of Indis, an Elf of Valinor — a background figure rather than a duellist. Finwë's second wife, of the Vanyar; grandmother of Galadriel. Indis of the Vanyar wed Finwë after Míriel's death and bore Fingolfin and Finarfin — the two houses that would lead the Noldor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Indis, an Elf of Valinor — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Finwë's second wife, of the Vanyar; grandmother of Galadriel. Indis of the Vanyar wed Finwë after Míriel's death and bore Fingolfin and Finarfin — the two houses that would lead the Noldor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Iorlas
 
@@ -1332,7 +1332,7 @@ Full-body portrait photograph of Iorlas, a Man of Gondor — a background figure
 
 ## Irim
 
-Full-body portrait photograph of Irim, an Elf of Valinor — a background figure rather than a duellist. Finwë's daughter, called Lalwen; she went with her brother Fingolfin into exile. Írimë Lalwen chose her brother Fingolfin's road over the comfort of Valinor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Irim, an Elf of Valinor — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Finwë's daughter, called Lalwen; she went with her brother Fingolfin into exile. Írimë Lalwen chose her brother Fingolfin's road over the comfort of Valinor. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Isengrim Took
 
@@ -1372,7 +1372,7 @@ Full-body portrait photograph of Lugdush, an Orc of Isengard — a background fi
 
 ## Mahtan
 
-Full-body portrait photograph of Mahtan, an Elf of Valinor — a background figure rather than a duellist. Nerdanel's father, a smith of Aulë's people. Mahtan, of the people of Aulë, taught Fëanor much of the smithcraft that fed his fire. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Mahtan, an Elf of Valinor — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Nerdanel's father, a smith of Aulë's people. Mahtan, of the people of Aulë, taught Fëanor much of the smithcraft that fed his fire. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Mallor
 
@@ -1436,7 +1436,7 @@ Full-body portrait photograph of Narvi, a Dwarf of Moria — a background figure
 
 ## Nimloth of Doriath
 
-Full-body portrait photograph of Nimloth of Doriath, an Elf of Doriath — a background figure rather than a duellist. Dior's wife and Elwing's mother; slain in the sack of Doriath. Nimloth the fair, kinswoman of Celeborn, wed Dior Eluchíl. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
+Full-body portrait photograph of Nimloth of Doriath, an Elf of Doriath — a background figure rather than a duellist. Important: elves of this story have no pointy ears — ordinary, fully human-shaped rounded ears. Dior's wife and Elwing's mother; slain in the sack of Doriath. Nimloth the fair, kinswoman of Celeborn, wed Dior Eluchíl. Hair: not recorded in the text — artist's choice of a natural color, nothing anachronistic. Photorealistic, like a real human actor photographed in a studio — but not any real, recognizable actor: an original face, no celebrity likeness, and no character from any film, TV series, video game, or other media adaptation. Plain white background, nothing else in the frame, full body visible head to toe.
 
 ## Nob
 
