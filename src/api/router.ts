@@ -110,6 +110,7 @@ export function createRouter(platform: Platform) {
 ${placeholders}`,
       ),
       rowParams: rows * 4,
+      args: new Array(rows * 4).fill(0),
     };
   });
   // Hoist the statement-table length to a construction-time constant so the
@@ -130,13 +131,6 @@ ${placeholders}`,
   // and no per-batch reallocation remains on the hot write path.
   let fightQueue: number[] = new Array(FIGHT_QUEUE_MAX).fill(0);
   fightQueue.length = 0;
-  // One reusable args buffer for the chunked INSERTs. The flush copies each
-  // chunk into it instead of slicing a fresh array, so a batched chronicle
-  // write keeps its heap steady and leaves per-chunk allocation off the GC.
-  // Pre-size the backing to the largest chunk, so every per-flush
-  // `length = rowParams` reset only shrinks a stable buffer: the flush
-  // path then pays no reallocation as chunk sizes vary between flushes.
-  const flushArgs = new Array(FIGHT_CHUNK_ROWS * 4).fill(0);
   // Serve pending bouts from memory so history reads do not force a tiny
   // SQLite transaction; the database flush can wait for a full batch.
   // Only the eight newest pending bouts can appear in the history response,
@@ -234,16 +228,16 @@ ${placeholders}`,
     // construction: the bound is a constant, so the hot chunk walk never
     // re-reads the table's length property on every iteration.
     for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
-      const { rowParams, statement } = fightInsertStatements[s];
+      const { rowParams, statement, args } = fightInsertStatements[s];
       while (pLen - offset >= rowParams) {
-        // Refill the shared buffer rather than slicing a fresh array, so a
-        // batched chronicle write leaves no per-chunk allocations for the GC.
-        flushArgs.length = rowParams;
-        for (let i = 0; i < rowParams; i++) flushArgs[i] = params[offset + i];
+        // Each chunk owns its pre-sized bind buffer: the flush copies into
+        // the retained array by index — no per-chunk allocation, and no
+        // shared buffer reset between chunks.
+        for (let i = 0; i < rowParams; i++) args[i] = params[offset + i];
         // bun:sqlite accepts the bind array as a single argument: passing
-        // flushArgs directly (its length was just set to rowParams) keeps the
-        // hot chronicle write path free of any per-chunk allocation.
-        statement.run(flushArgs);
+        // args directly (its length is fixed at construction to rowParams)
+        // keeps the hot chronicle write path free of any per-chunk allocation.
+        statement.run(args);
         offset += rowParams;
       }
       if (offset >= pLen) break;
