@@ -878,20 +878,28 @@ ${placeholders}`,
       }
       if (!result) {
         const key = aFirst ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
-        result = cache?.results.get(key);
+        // Hoist the Map reference once: a cache miss is the common miss
+        // path, and the refresh/eviction walks below used to re-read
+        // cache?.results twice each with an optional chain per access -
+        // one property load and one null check replace two on every
+        // duel that reaches this far.
+        const results = cache?.results;
+        result = results?.get(key);
         if (result) {
           // Refresh the LRU order: a Map keeps an existing key in place on
           // set, so only a delete round-trip re-inserts it at the tail and
           // the keys() eviction above takes the least-recently-seen pair.
-          cache?.results.delete(key);
-          cache?.results.set(key, result);
+          if (results) {
+            results.delete(key);
+            results.set(key, result);
+          }
         } else {
           result = resolveFight(a, b);
-          if (cache) {
-            cache.results.set(key, result);
-            if (cache.results.size > FIGHT_CACHE_LIMIT) {
-              const oldest = cache.results.keys().next();
-              if (!oldest.done) cache.results.delete(oldest.value);
+          if (results) {
+            results.set(key, result);
+            if (results.size > FIGHT_CACHE_LIMIT) {
+              const oldest = results.keys().next();
+              if (!oldest.done) results.delete(oldest.value);
             }
           }
         }
