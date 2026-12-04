@@ -29,8 +29,8 @@ summary{padding:calc(var(--spacing-unit)*.5) 0;cursor:pointer;-webkit-user-selec
 /*fieldset/legend foundations: group controls on the shared border-opacity language and spacing rhythm*/
 fieldset{border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin:0 0 var(--spacing-unit);min-width:0;}legend{font-weight:600;font-size:calc(var(--base-font-size)*.875);padding:0 var(--space-2);color:color-mix(in srgb,currentColor 80%,transparent);}
 /* dialog foundations: top-layer modal on the shared border-opacity language, soft backdrop veil; system colors keep it legible in both schemes */
-dialog{border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:var(--radius-lg);padding:var(--space-4);min-width:0;max-width:min(560px,calc(100% - var(--space-5)*2));margin:auto;background:var(--paper,#fff);color:var(--ink,#222);}dialog::backdrop{background:color-mix(in srgb,currentColor 40%,transparent);}
-@media (forced-colors: active){dialog{border:1px solid;}dialog::backdrop{background:Canvas;}}
+dialog{border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:var(--radius-lg);padding:var(--space-4);min-width:0;max-width:min(560px,calc(100% - var(--space-5)*2));margin:auto;background:var(--paper,#fff);color:var(--ink,#222);}dialog::backdrop{background:color-mix(in srgb,currentColor 40%,transparent);backdrop-filter:blur(2px);}
+@media (forced-colors: active){dialog{border:1px solid;}dialog::backdrop{background:Canvas;backdrop-filter:none;}}
 /* dialog entrance: subtle settle-in on open, shared motion tokens; backdrop fades with it */
 dialog[open]{animation:dialog-in var(--duration) var(--ease-emphasized);}dialog[open]::backdrop{animation:backdrop-in var(--duration) var(--ease);}@keyframes dialog-in{from{opacity:0;transform:translateY(4px) scale(.98);}}@keyframes backdrop-in{from{opacity:0;}}
 @media (prefers-contrast: more){dialog{border-color:color-mix(in srgb,currentColor 50%,transparent);}}
