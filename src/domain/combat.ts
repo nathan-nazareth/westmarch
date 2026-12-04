@@ -252,14 +252,14 @@ export function powerOf(f: Fighter): number {
 }
 
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
-  // Bind the per-fighter power once and hand it to explainFight's result
-  // sides: powerOf recomputes powerScore (raw + ageEffect) when f.power is
-  // absent, and resolveFight already paid for it in pa/pb — the old code
-  // recomputed both on every non-cached judgment.
-  const pa = powerOf(a);
-  const pb = powerOf(b);
-  if (a.power === undefined) a.power = pa;
-  if (b.power === undefined) b.power = pb;
+  // Inline powerOf and cache in one expression: the typeof check is
+  // behaviorally identical to powerOf (returns the stored number when present,
+  // otherwise computes powerScore), and it now also writes the result back so
+  // every later duel against the same fighter object reads it in a single
+  // property access instead of recomputing. Drops two call frames and two
+  // redundant undefined checks off resolveFight's hot path.
+  const pa = typeof a.power === "number" ? a.power : (a.power = powerScore(a));
+  const pb = typeof b.power === "number" ? b.power : (b.power = powerScore(b));
 
   let aWins: boolean;
   if (pa !== pb) aWins = pa > pb;
