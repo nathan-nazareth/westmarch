@@ -1330,9 +1330,10 @@ ${placeholders}`,
         // word with the head of its definition. The glosses are too long to
         // ship whole when the reader only wants the list.
         const term = (req.query.get("q") ?? "").trim();
+        let needle = ""; // the term's normalization, reused by the per-word excerpt path below
         let rows: DictRow[];
         if (term) {
-          const needle = glossNorm(term);
+          needle = glossNorm(term);
           const hits = dictionaryIndex().filter(({ hay }) => hay.includes(needle)).map(({ row }) => row);
           // The word the reader asked for comes first, then the words that
           // start with it, then the rest of the matches.
@@ -1350,8 +1351,10 @@ ${placeholders}`,
           books: (d.books || "").split(",").filter(Boolean).map((b) => BOOK_NAMES[b]).filter(Boolean),
           source: d.source,
           // A word that matches by name shows its head; one that matches
-          // inside its definition shows the match itself.
-          excerpt: term && !glossNorm(d.word).includes(glossNorm(term))
+          // inside its definition shows the match itself. The term's
+          // normalization is the needle computed above, so the per-word path
+          // pays no second glossNorm(term) call.
+          excerpt: term && !glossNorm(d.word).includes(needle)
             ? snippetAround(d.gloss, term)
             : firstLine(d.gloss, 240),
         })), 200, cache);
