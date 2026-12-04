@@ -156,6 +156,9 @@ body {
 #search-drop .opt .sub { color: var(--ink-faint); font-size: .8rem; font-style: italic; }
 #search-drop .kind { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rubric-soft); padding-top: 4px; }
 
+/* Anchor jumps land cleanly below the header — the same principle as theme.css's --space-4, but tuned to the guide's taller nav so contents entries and article sections never hide behind it. */
+.guide-main h2, .guide-main h3 { scroll-margin-top: clamp(88px, 16vh, 140px); }
+
 /* spoiler toggle — a lantern */
 .spoiler-toggle {
   display: inline-flex; align-items: center; gap: 7px;
