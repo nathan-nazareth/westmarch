@@ -94,12 +94,14 @@ export function readVerseDoc(dataFs: DataFs, slug: string): VerseDoc | null {
   if (!spec) return null;
   const body = dataFs.readText(spec.file);
   if (body === null) return null;
+  // Verse parsers split on \n\n, so a CRLF file would break them: normalise.
+  const normalised = body.replace(/\r\n/g, "\n");
   return {
     slug: spec.slug,
     file: spec.file,
     title: spec.title,
     kicker: spec.kicker,
-    entries: countEntries(body, spec.splitOn),
-    body,
+    entries: countEntries(normalised, spec.splitOn),
+    body: normalised,
   };
 }

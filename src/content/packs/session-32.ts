@@ -32,13 +32,7 @@ export const pack: Pack = {
       "She laid herself down in the halls of Mandos — the first death among the Eldar. Her body stayed unwithering in Tirion; later she gave Finwë leave to wed again, and refused the summons to return. When Melkor slew Finwë at Formenos, her house fell into grief without end.",
     ],
     [
-      "Indis", "", "Elf", "Tirion", "s",
-      "Second wife of Finwë, of the Vanyar, mother of Fingolfin and Finarfin.",
-      "After Míriel laid herself in Mandos, Finwë wed Indis of the Vanyar, and their children Fingolfin and Finarfin were bright with their mother's kindred.",
-      "She was a widow when Melkor slew Finwë at Formenos, and returned to the Vanyar in Valinor.",
-    ],
-    [
-      "Hallacar", "", "Man", "Númenor", "u",
+      "Hallacar", "", "Man", "Númenor", "l",
       "Husband of Tar-Ancalimë, son of Hallatan of Hyarastorni — the lord of sheep-country who would not bow to a Queen's pride.",
       "Hallacar wed Tar-Ancalimë against the temper of her court, for she resolved to owe no man anything.",
       "Their marriage was proud and unhappy on both sides, and their son Anárion was reared as neither's heir was meant to be. Yet he stood for the plain folk of Númenor, and his children kept the rule after her.",

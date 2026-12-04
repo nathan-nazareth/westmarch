@@ -108,18 +108,6 @@ function scoreTokens(ctokens: string[], cwords: string[][], qn: string, query = 
     if (best === 100) break;
   }
 
-  const words = String(query).split(/\s+/).map(clean).filter(Boolean);
-  if (words.length > 1) {
-    const scores = words.map((w) => scoreTokens(ctokens, cwords, w, w));
-    if (scores.every((sc) => sc > 0)) {
-      const avg = scores.reduce((sum, sc) => sum + sc, 0) / scores.length;
-      best = Math.max(best, Math.round(avg));
-    } else {
-      let mx = 0;
-      for (let k = 0; k < scores.length; k++) if (scores[k] > mx) mx = scores[k];
-      best = Math.max(best, mx);
-    }
-  }
   return best;
 }
 

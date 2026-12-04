@@ -297,11 +297,15 @@ randomBtn.setAttribute("aria-keyshortcuts", "r");
 randomBtn.title = "Press R to roll a random matchup";
 // "R" rolls a fresh matchup from anywhere on the page — mirrors the guide's
 // / shortcut and keeps the keyboard path aligned with what the button declares.
+// A verdict in flight is no obstacle: clear it first so "r" always starts
+// fresh dice instead of silently doing nothing when the board looks ready.
 document.addEventListener("keydown", (e) => {
   if ((e.key !== "r" && e.key !== "R") || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (state.resolving) return;
   e.preventDefault();
+  if (!$("verdict").hidden) reset();
   randomMatchup();
 });
 
@@ -340,17 +344,6 @@ document.addEventListener("keydown", (e) => {
   if ($("verdict").hidden) return;
   e.preventDefault();
   newBtn.click();
-});
-
-// "r" clears the verdict and returns to the ready board — same as clicking New
-// Duel but one keystroke away from anywhere on the page.
-document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "r" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if ($("verdict").hidden) return;
-  e.preventDefault();
-  clearResult();
 });
 
 // "m" refights the last verdict: the same two warriors, a fresh resolve.

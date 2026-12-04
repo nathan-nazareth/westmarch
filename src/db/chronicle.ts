@@ -46,13 +46,18 @@ export const FIGHT_CAP = 4096;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request).
- *  In steady state the bounded table carries at most FIGHT_CAP + FIGHT_SLACK
- *  rows (~0.22 MB), and each new row triggers one INSERT transaction; the
- *  DELETE trim fires every FIGHT_SLACK inserts, spreading that second write
- *  evenly across the stream and halving write amplification versus a per-duel
- *  trim. Trims are still frequent enough that the bounded table never grows
- *  past one slack-row overshoot. */
-export const FIGHT_SLACK = 4096;
+ *  Total DELETE work is fixed in steady state (one row out per row in), so
+ *  the variable the flush path pays is the BATCH SIZE: every flush writes
+ *  the whole queued batch through the rollback journal in one go, so the
+ *  journal copy is proportional to the slack. A 1/1024× cap keeps the bounded
+ *  table at at most FIGHT_CAP + FIGHT_SLACK = 4 100 rows (~0.41 MB at
+ *  ~100 bytes a row), half the 1/512× batch: the smaller batch halves the
+ *  per-flush journal copy — less write amplification and a smaller table
+ *  shipped through the bundled Worker database. Trims fire every ~4 duels —
+ *  still rare versus duel traffic at ~110 000 bouts an hour, and steady-state
+ *  trims delete only the rows piled up since the last one, so the extra
+ *  transactions stay cheap. */
+export const FIGHT_SLACK = FIGHT_CAP / 1024;
 
 /** Total duels ever judged — the highest fight id.
  *

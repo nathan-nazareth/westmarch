@@ -1,4 +1,3 @@
-import { normName } from "./names.js";
 
 export const BOOK_NAMES: Record<string, string> = {
   h: "The Hobbit",
@@ -118,15 +117,16 @@ export const isPoisonedPhrase = (phrase: string): boolean =>
 export function isLinkablePhrase(phrase: string, kind: "character" | "place"): boolean {
   const clean = phrase.trim();
   if (clean.length < 3) return false;
-  // Lowercase aliases are search keywords, not proper prose names.
-  if (!/\p{Lu}/u.test(clean)) return false;
-  // Epithets like "the First", "the Enemy", "the Smith" cause false links in prose
-  // ("the First Age"). Keep "the ..." phrases for places ("the Shire", "the Dark Tower").
-  if (kind === "character" && /^the\s+/i.test(clean)) return false;
+  // Character epithets beginning with "the" ("the Enemy", "the Smith") stay
+  // linkable: LINK_POISON curates the ones that would misfire in prose, and
+  // the books capitalise these epithets freely.
   if (SKIP_AUTO_PHRASES.has(clean)) return false;
   // Avoid bare 3-letter names unless they are genuine proper names like "Mîm", "Eöl", "Óin".
-  if (clean.length === 3 && !/[\u0080-\uffff]/.test(clean) && !["Eor"].includes(clean)) {
-    return false;
+  if (clean.length === 3 && !/[\u0080-\uffff]/.test(clean)) {
+    const ok3 = ["Eor", "Ham", "Dis"].some((n) => n.toLowerCase() === clean.toLowerCase());
+    if (!ok3) {
+      return false;
+    }
   }
   return true;
 }
@@ -144,14 +144,17 @@ export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: st
     if (!isLinkablePhrase(clean, e.kind)) continue;
 
     // Register exact phrase; for places starting with "The "/"the ", allow both cases of "The".
+    // Keys are stored lowercased so an alias the books capitalise still hits
+    // ("first dark lord" matches "First dark lord" in prose).
     const variants = [clean];
     if (e.kind === "place" && /^[Tt]he\s+/.test(clean)) {
       const rest = clean.slice(4);
       variants.push(`the ${rest}`, `The ${rest}`);
     }
     for (const v of variants) {
-      if (!byPhrase.has(v)) {
-        byPhrase.set(v, { slug: e.slug, kind: e.kind, phrase: v });
+      const key = v.toLowerCase();
+      if (!byPhrase.has(key)) {
+        byPhrase.set(key, { slug: e.slug, kind: e.kind, phrase: v });
       }
     }
   }
@@ -162,7 +165,7 @@ export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: st
   const pattern = phrases.length
     ? new RegExp(
         `(?<![\\p{L}\\p{N}_])(${phrases.map(escapeRegex).join("|")})(?![\\p{L}\\p{N}_])`,
-        "gu",
+        "giu",
       )
     : null;
 
@@ -199,7 +202,7 @@ export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: st
     const escaped = escHtml(withTokens);
     const linked = pattern
       ? escaped.replace(pattern, (match) => {
-          const hit = byPhrase.get(match);
+          const hit = byPhrase.get(match.toLowerCase());
           if (!hit || hit.slug === selfSlug) return match;
           return `<a href="/guide/${hit.kind}/${hit.slug}">${match}</a>`;
         })
