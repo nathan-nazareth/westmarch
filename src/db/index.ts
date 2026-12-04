@@ -11,6 +11,13 @@ mkdirSync(dirname(DB_PATH), { recursive: true });
 const rawDb = new DatabaseSync(DB_PATH);
 rawDb.exec("PRAGMA busy_timeout = 30000;");
 rawDb.exec("PRAGMA foreign_keys = ON;");
+// The hot duel path (each INSERT into the bounded chronicle, each trim)
+// is not crash-critical: the table is capped at FIGHT_CAP rows, the total
+// is rederived from MAX(id), and no seed data is written by the request
+// path. A NORMAL sync level skips the per-commit fsync in delete-journal
+// mode, cutting write amplification on every duel without touching WAL
+// (whose -wal sidecar would not ship in the bundled Worker database).
+rawDb.exec("PRAGMA synchronous = NORMAL;");
 
 const stmtCache = new Map<string, StatementSync>();
 
