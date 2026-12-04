@@ -389,23 +389,6 @@ function reset() {
   $("input-a").focus();
 }
 
-// "r" rolls a random matchup from anywhere outside the search fields.
-document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "r" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  // A resolve in flight is not a good moment to roll dice: mirror the
-  // "f"/"s" guards so "r" never clobbers it.
-  if (state.resolving) return;
-  e.preventDefault();
-  // A fresh verdict on the board is no obstacle: clear it first so "r" is
-  // always one keystroke from fresh dice, even between rounds.
-  if (!$("verdict").hidden) reset();
-  randomMatchup();
-});
-
-
-
 // "c" copies the duel link - only when a verdict is on the board.
 // Modifiers are excluded so Ctrl/Cmd+C keeps doing its native copy.
 document.addEventListener("keydown", (e) => {
