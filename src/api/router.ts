@@ -571,7 +571,7 @@ ${placeholders}`,
   // Generated portrait cards are deterministic but relatively expensive to
   // lay out. Cache one card per fighter; the fingerprint invalidates it
   // when a reseed changes the metadata shown on the card.
-  const portraitSvgCache = new Map<string, { fingerprint: string; svg: string; etag: string }>();
+  const portraitSvgCache = new Map<string, { fingerprint: string; svg: string; etag: string; headers: Record<string, string> }>();
 
   // A picture file's extension, content type and etag are fixed for the
   // lifetime of the file, so compute them once per file instead of
@@ -826,10 +826,15 @@ ${placeholders}`,
       let cachedPortrait = portraitSvgCache.get(c.slug);
       if (!cachedPortrait || cachedPortrait.fingerprint !== fingerprint) {
         const svg = portraitSVG(c);
-        cachedPortrait = { fingerprint, svg, etag: `"portrait-${rosterHash(svg)}"` };
+        const etag = `"portrait-${rosterHash(svg)}"`;
+        // The SVG and its etag are fixed for the fingerprint, so the header
+        // object is built once per cache entry: a portrait poll then reuses
+        // the same object on every request, like the file path's memoized
+        // headers - no per-request object allocation on the hot read path.
+        cachedPortrait = { fingerprint, svg, etag, headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag } };
         portraitSvgCache.set(c.slug, cachedPortrait);
       }
-      const headers = { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag: cachedPortrait.etag };
+      const headers = cachedPortrait.headers;
       if (req.headers["if-none-match"] === cachedPortrait.etag) {
         return { type: "body", status: 304, body: "", mime: "text/plain", headers };
       }
