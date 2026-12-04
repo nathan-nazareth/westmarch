@@ -51,13 +51,13 @@ export const FIGHT_CAP = 4096;
  *  the variable the flush path pays is the NUMBER OF TRIM TRANSACTIONS:
  *  each trim is a BEGIN/DELETE/COMMIT with its own journal fsync. With a
  *  slack of 1 every duel past the cap opens its own 1-row write transaction
- *  — ~110 000 tiny fsyncs an hour. Batching to 16 rows per trim (1/256× cap)
- *  cuts trim transactions by 16× while the table still holds at most
- *  FIGHT_CAP + 16 = 4 112 rows (~0.41 MB at ~100 bytes a row), a negligible
- *  increase over the previous 4 097. Per-flush journal copy stays one or two
+ *  — ~110 000 tiny fsyncs an hour. Batching to 32 rows per trim (1/128× cap)
+ *  cuts trim transactions by 32× while the table still holds at most
+ *  FIGHT_CAP + 32 = 4 128 rows (~0.41 MB at ~100 bytes a row), a negligible
+ *  increase over the previous 4 112. Per-flush journal copy stays one or two
  *  b-tree pages either way; the win is fewer transactions, not fewer pages.
  *  The bundled Worker database also stays within its memory budget. */
-export const FIGHT_SLACK = FIGHT_CAP / 256;
+export const FIGHT_SLACK = FIGHT_CAP / 128;
 
 /** Total duels ever judged — the highest fight id.
  *
