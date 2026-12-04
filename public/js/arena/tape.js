@@ -192,8 +192,15 @@ export function updateFightButton() {
   btn?.classList.toggle("is-ready", both && !same && !state.resolving);
   const swap = $("swap-btn");
   if (swap) swap.toggleAttribute("disabled", !both || same || state.resolving);
-  if (same) showError("Choose two different warriors — no warrior duels himself. Use Swap to reverse the sides, or pick a different second fighter.");
-  else hideError();
+  // updateFightButton runs on every center update; only touch the error element
+  // when its state actually changes, so a repeated same-warrior pick or a clean
+  // pick neither yanks focus (showError) nor writes a no-op hide every render.
+  const errShown = !$("arena-error").hidden;
+  if (same) {
+    if (!errShown) showError("Choose two different warriors — no warrior duels himself. Use Swap to reverse the sides, or pick a different second fighter.");
+  } else if (errShown) {
+    hideError();
+  }
 }
 
 export function showError(msg) {
