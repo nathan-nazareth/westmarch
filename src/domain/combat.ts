@@ -177,24 +177,31 @@ function explainFight(
 ): string {
   const gap = wp - lp;
 
+  // Unpack the five stat pairs into locals before comparing — rawScore hoists
+  // its weights for the same reason: a loop over STAT_LABELS pays ten
+  // index-signature property lookups on the Fighter per duel, while plain
+  // local reads cost nothing. The stat label that wins a comparison is still
+  // resolved from STAT_LABELS, so the copy order above mirrors it exactly.
+  const wWeapon = winner.weapon, lWeapon = loser.weapon;
+  const wStrength = winner.strength, lStrength = loser.strength;
+  const wExp = winner.experience, lExp = loser.experience;
+  const wMental = winner.mental, lMental = loser.mental;
+  const wAgility = winner.agility, lAgility = loser.agility;
+
   let bestWinStat = STAT_LABELS[0];
-  let bestWinEdge = -Infinity;
+  let bestWinEdge = wWeapon - lWeapon;
   let bestLossStat: (typeof STAT_LABELS)[number] | null = null;
   let bestLossEdge = 0;
 
-  for (const st of STAT_LABELS) {
-    const wv = winner[st.key];
-    const lv = loser[st.key];
-    const edge = wv - lv;
-    if (edge > bestWinEdge) {
-      bestWinEdge = edge;
-      bestWinStat = st;
-    }
-    if (lv - wv > bestLossEdge) {
-      bestLossEdge = lv - wv;
-      bestLossStat = st;
-    }
-  }
+  if (wStrength - lStrength > bestWinEdge) { bestWinEdge = wStrength - lStrength; bestWinStat = STAT_LABELS[1]; }
+  if (wExp - lExp > bestWinEdge) { bestWinEdge = wExp - lExp; bestWinStat = STAT_LABELS[2]; }
+  if (wMental - lMental > bestWinEdge) { bestWinEdge = wMental - lMental; bestWinStat = STAT_LABELS[3]; }
+  if (wAgility - lAgility > bestWinEdge) { bestWinEdge = wAgility - lAgility; bestWinStat = STAT_LABELS[4]; }
+  if (lWeapon - wWeapon > bestLossEdge) { bestLossEdge = lWeapon - wWeapon; bestLossStat = STAT_LABELS[0]; }
+  if (lStrength - wStrength > bestLossEdge) { bestLossEdge = lStrength - wStrength; bestLossStat = STAT_LABELS[1]; }
+  if (lExp - wExp > bestLossEdge) { bestLossEdge = lExp - wExp; bestLossStat = STAT_LABELS[2]; }
+  if (lMental - wMental > bestLossEdge) { bestLossEdge = lMental - wMental; bestLossStat = STAT_LABELS[3]; }
+  if (lAgility - wAgility > bestLossEdge) { bestLossEdge = lAgility - wAgility; bestLossStat = STAT_LABELS[4]; }
 
   if (gap < 2) {
     if (bestWinEdge > 0) {
