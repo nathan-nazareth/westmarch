@@ -536,11 +536,14 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
   const beforeRows = (copy.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n;
   const handle = createRouter({ db: copy, writable: true, imageFiles: () => [], dataFs: { readText: () => null, listDir: () => [] } } as any);
   // The stress run must cross a full FIGHT_SLACK batch so a flush (and its
-  // trim guard) fires and the bouts reach the database: 32 fighters yield
-  // 16 duels, exactly one batch at the current slack.
-  const fighters = (copy.query("SELECT slug FROM characters WHERE duellable = 1 AND species <> 'Relic' ORDER BY slug LIMIT 32").all() as { slug: string }[]).map((r) => r.slug);
-  ok(fighters.length === 32, "chronicle: the stress run found 32 duellable fighters");
-  const duels = fighters.length / 2;
+  // trim guard) fires and the bouts reach the database. With FIGHT_SLACK at a
+  // quarter of the cap, a 32-duel run (64 fighters) no longer fills the queue
+  // (FIGHT_QUEUE_MAX = 2×FIGHT_SLACK), so run exactly FIGHT_SLACK duels:
+  // that fills the queue to its 2× bound, triggering the flush on the last
+  // bout while keeping every batch at the current cadence.
+  const duels = FIGHT_SLACK;
+  const fighters = (copy.query("SELECT slug FROM characters WHERE duellable = 1 AND species <> 'Relic' ORDER BY slug LIMIT ?", [duels * 2]).all() as { slug: string }[]).map((r) => r.slug);
+  ok(fighters.length === duels * 2, "chronicle: the stress run found " + duels * 2 + " duellable fighters");
   let allJudged = true;
   let allWinsRecorded = true;
   for (let i = 0; i < duels; i++) {
