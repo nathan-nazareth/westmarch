@@ -206,10 +206,12 @@ function explainFight(
 }
 
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
-  const pa = typeof a.power === "number" ? a.power : powerScore(a);
-  const pb = typeof b.power === "number" ? b.power : powerScore(b);
-  const ra = rawScore(a);
-  const rb = rawScore(b);
+  const sa = typeof a.power === "number" ? { raw: rawScore(a), power: a.power } : scoreFighter(a);
+  const sb = typeof b.power === "number" ? { raw: rawScore(b), power: b.power } : scoreFighter(b);
+  const pa = sa.power;
+  const pb = sb.power;
+  const ra = sa.raw;
+  const rb = sb.raw;
 
   let aWins: boolean;
   if (pa !== pb) aWins = pa > pb;
