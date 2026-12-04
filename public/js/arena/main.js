@@ -280,9 +280,25 @@ document.addEventListener("keydown", (e) => {
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable || t.tagName === "BUTTON" || t.tagName === "A")) return;
   const btn = $("fight-btn");
-  if (!btn || btn.disabled) return;
-  e.preventDefault();
-  btn.click();
+  if (!btn) return;
+  if (!btn.disabled) {
+    e.preventDefault();
+    btn.click();
+    return;
+  }
+  // Resolve is dead (bare board or mirror duel): hand Space off exactly the way
+  // Enter does, so the key is never a no-op instead of moving the caret to the
+  // slot that still needs a warrior.
+  if (!state.resolving && !(state.a && state.b)) {
+    const input = $(`input-${!state.a ? "a" : "b"}`);
+    if (input) { e.preventDefault(); input.focus(); input.select(); }
+    return;
+  }
+  if (state.a && state.b) {
+    e.preventDefault();
+    const input = $("input-b");
+    if (input) { input.focus(); input.select(); }
+  }
 });
 
 function randomMatchup() {
