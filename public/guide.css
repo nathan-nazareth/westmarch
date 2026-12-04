@@ -1164,7 +1164,7 @@ body {
   color: var(--ink-soft); padding: 6px 14px; border-radius: var(--radius-hair);
   cursor: pointer; font-size: 0.85rem;
 }
-.details-toggle:hover { background: var(--ink-soft); color: var(--bg); }
+.details-toggle:hover { background: var(--ink-soft); color: var(--paper-raised); }
 @media (max-width: 600px) {
   .reading-ch-body { padding-left: 2px; }
 }
