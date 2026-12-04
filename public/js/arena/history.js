@@ -311,7 +311,8 @@ document.addEventListener("click", (e) => {
       // The freshly appended rows push the button below the fold on a long
       // page; bring it back into view so paging continues without hunting.
       // (A hidden button after the last page is a no-op scroll.)
-      if (b && !b.hidden) b.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      // Respect reduced motion like the replay scroll above: "auto" is an instant jump.
+      if (b && !b.hidden) b.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
     });
     return;
   }
@@ -326,7 +327,7 @@ document.addEventListener("click", (e) => {
       // chronicle row back into view so the reader sees the effect of the
       // toggle instead of landing on unchanged surrounding content. A
       // block:"nearest" scroll is a no-op when the row is already in view.
-      $("history-list")?.firstElementChild?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+      $("history-list")?.firstElementChild?.scrollIntoView?.({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
     });
   }
 });
