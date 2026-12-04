@@ -225,8 +225,7 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   const lp = aWins ? pb : pa;
 
   const firstSlug = a.slug < b.slug ? a.slug : b.slug;
-  const secondSlug = a.slug < b.slug ? b.slug : a.slug;
-  const canon = CANON_DUELS[`${firstSlug}|${secondSlug}`] ?? null;
+  const canon = CANON_DUELS[`${firstSlug}|${b.slug === firstSlug ? a.slug : b.slug}`] ?? null;
 
   return {
     winnerIsFirst: winnerRaw.slug === firstSlug,
