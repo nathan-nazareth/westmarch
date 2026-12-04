@@ -68,8 +68,17 @@ export function rawScore(
 export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
   // Mortals are measured against their lifespan and stop gaining past it;
   // the deathless keep growing for as long as the ages roll.
-  const frac =
-    vigor === "I" ? age / maxAge : Math.max(0, Math.min(1, maxAge > 0 ? age / maxAge : 0));
+  // The non-immortal [0, 1] clamp, inlined as two plain comparisons instead
+  // of a Math.min + Math.max pair: scoreFighter calls ageEffect per fighter
+  // on the hot path, so the clamps now cost at most two branches. The
+  // immortal branch keeps the original unclamped age / maxAge division.
+  let frac: number;
+  if (vigor === "I") {
+    frac = age / maxAge;
+  } else {
+    const f = maxAge > 0 ? age / maxAge : 0;
+    frac = f > 1 ? 1 : f < 0 ? 0 : f;
+  }
   if (vigor === "I") {
     return 0.55 + 0.45 * Math.sqrt(frac);
   }
