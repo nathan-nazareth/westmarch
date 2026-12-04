@@ -47,6 +47,11 @@ export async function resolveMatchup() {
     document.title = state.a && state.b
       ? `${state.a.name} vs ${state.b.name} — Westmarch`
       : "Westmarch · The Arena";
+    // A failed resolve leaves keyboard and screen-reader users stranded
+    // wherever focus last sat — bring it back to the resolve button, the
+    // one action that can undo the miss. preventScroll keeps the error
+    // message (just painted above the board) in view.
+    btn.focus({ preventScroll: true });
   } finally {
     state.resolving = false;
     btn.textContent = "Resolve the duel";
