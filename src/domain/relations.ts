@@ -5,6 +5,8 @@ export interface RelationRow {
   note: string;
 }
 
+import type { RelationRow } from "./relations.js";
+
 export interface ResolvedRelation {
   other: string;
   name: string;

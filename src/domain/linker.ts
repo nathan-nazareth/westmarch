@@ -75,15 +75,45 @@ const SKIP_AUTO_PHRASES = new Set([
   "Orcs",
 ]);
 
-// Compat view for the tools: phrases compared after accent/case/punctuation
-// folding, exactly how the arena folds fighter names.
-export function normalizePhrase(s: string): string {
-  return normName(s);
-}
+// The poison list: epithets and titles that must stay plain prose. An epithet
+// that fits many people ("the Wise", "eldest") names no one; a title two men
+// held ("Steward of Gondor") names neither — the search still finds both.
+const LINK_POISON = new Set([
+  "the old", "the young", "the youngest", "the tall", "the fat", "the dark",
+  "the fair", "the lame", "the star", "the black", "the wise", "the faithful",
+  "the mariner", "the spider", "the creature", "the master", "the eye",
+  "the brown", "the defiler", "the fell", "the traitor", "the accursed",
+  "the golden", "the wrestler", "the huntsman", "the maker", "the weeper",
+  "the gentle", "the dancer", "the fearless", "the usurper", "the steadfast",
+  "the magnificent", "the burglar", "the bullroarer", "the deathless",
+  "the nine", "the wight", "the balrog", "the eldest", "the ancient",
+  "the swift", "the enemy", "the crafty", "the elfstone", "the white lady",
+  "eldest", "of lórien", "black sword", "faithful", "the dragon",
+  "the great dragon", "the wolf", "one hand", "king of rohan",
+  // generic role phrases that would misfire outside their own tale:
+  "dark lord", "high king", "dead king", "king of dale", "lord of dale",
+  "king bard", "king dain", "king helm", "ship king", "bear man", "wild man",
+  "stone troll", "great eagle", "lorien", // "Lórien" the Vala vs the wood
+  "blue wizard", "guard of the citadel", "king of nargothrond",
+  "king of numenor", "king of lorien", "king under the mountain",
+  "lord of lothlorien", "lord of the iron hills", "ranger of the north",
+  "son of denethor", "son of elendil", "steward of gondor",  "wild wood troll",
+  // Thráin aliases shared between Thráin I and Thráin II
+  "thrain",
+  "thrain son of thror",
+  "thrain the wanderer",
+  "last king in exile",
+]);
 
-export function isPoisonedPhrase(s: string): boolean {
-  return SKIP_AUTO_PHRASES.has(normName(s));
-}
+export const normalizePhrase = (s: string): string =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+// The poison set, normalized once — members may be written with accents.
+const LINK_POISON_NORM = new Set([...LINK_POISON].map(normalizePhrase));
+
+/** True when a phrase is on the poison list — an epithet that must stay plain. */
+export const isPoisonedPhrase = (phrase: string): boolean =>
+  LINK_POISON_NORM.has(normalizePhrase(phrase));
 
 export function isLinkablePhrase(phrase: string, kind: "character" | "place"): boolean {
   const clean = phrase.trim();
