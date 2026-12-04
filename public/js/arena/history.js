@@ -287,6 +287,10 @@ document.addEventListener("click", (e) => {
   if (moreBtn && !moreBtn.disabled && !moreBtn.hidden) {
     historyOffset += PAGE_SIZE;
     loadHistory();
+    // The freshly appended rows push the button below the fold on a long
+    // page; bring it back into view so paging continues without hunting.
+    // (A hidden button after the last page is a no-op scroll.)
+    if (!moreBtn.hidden) moreBtn.scrollIntoView({ block: "nearest", behavior: "smooth" });
     return;
   }
   const sortBtn = target?.closest("#history-sort-toggle");
