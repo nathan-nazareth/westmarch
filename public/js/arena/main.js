@@ -62,18 +62,33 @@ document.addEventListener("keydown", (e) => {
 // "F" puts keyboard users one keystroke away from resolving: after both warriors
 // are chosen the bar reads "f Resolve · s Swap", and pressing F now focuses the
 // Resolve button without any tabbing — Enter or Space completes the fight.
-// When only one side is filled the bar shows "/ Search" instead, so F is inactive.
+// When only one side is filled the bar shows "/ Search" instead; F hands the
+// caret to the empty slot so the user can finish the duel with one more keystroke.
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "f" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if (!state.a || !state.b || state.resolving) return;
-  e.preventDefault();
-  $("fight-btn")?.focus();
+  if (state.resolving) return;
+  // Both warriors chosen: focus the Resolve button.
+  if (state.a && state.b) {
+    e.preventDefault();
+    $("fight-btn")?.focus();
+    return;
+  }
+  // One warrior chosen: hand the caret to the open slot so the duel can be completed.
+  if (state.a || state.b) {
+    e.preventDefault();
+    const missingSide = state.a ? "b" : "a";
+    const missingInput = $(`input-${missingSide}`);
+    if (missingInput) { missingInput.focus(); missingInput.select(); }
+    const missingStatus = document.getElementById(`search-status-${missingSide}`);
+    if (missingStatus) missingStatus.textContent = "Choose the other warrior, then F starts the duel.";
+  }
 });
 
-// The "\" shortcut belongs to picker.js, which sends the caret to the slot
-// that still needs a warrior instead of always back to the first one.
+// The "\" shortcut sends the caret to the slot that still needs a warrior
+// instead of always back to the first one. It also updates the status so the
+// UI reflects that resolving is the next step when both sides are filled.
 document.addEventListener("keydown", (e) => {
   if (e.key !== "/" || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
   const target = e.target;
@@ -82,8 +97,18 @@ document.addEventListener("keydown", (e) => {
   // Continue the matchup where the user left off: once one fighter is chosen,
   // the slash shortcut takes them straight to the other slot.
   const targetInput = state.a && !state.b ? $("input-b") : $("input-a");
-  targetInput.focus();
-  targetInput.select();
+  if (state.a && state.b) {
+    // Both sides filled — surface the shortcut rather than dropping focus into
+    // a box with no query; also update the status so the hint line stays honest.
+    targetInput.focus();
+    targetInput.select();
+    const status = document.getElementById("search-status-a");
+    if (status) status.textContent = "Both warriors chosen — press F or Enter to start the duel.";
+    targetInput.title = "Press F or Enter to resolve";
+  } else {
+    targetInput.focus();
+    targetInput.select();
+  }
 });
 
 /* ── Tools ── */

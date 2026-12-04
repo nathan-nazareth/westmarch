@@ -453,53 +453,10 @@ export function wireSearchBoxes() {
   if (secondInput) shareKeyShortcuts(secondInput, "b");
   if (!searchShortcutWired) {
     searchShortcutWired = true;
-    document.addEventListener("keydown", (e) => {
-      if (e.key !== "/" || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
-      const target = e.target;
-      if (target instanceof HTMLElement &&
-          (target.matches("input, textarea, select") || target.isContentEditable)) return;
-      e.preventDefault();
-      // Continue the matchup where the user left off: once one fighter is
-      // chosen, the slash shortcut takes them straight to the other slot.
-      const targetInput = state.a && !state.b ? $("input-b") : $("input-a");
-      if (state.a && state.b) {
-        // Both sides filled — the next actionable step is resolving the duel,
-        // so surface the shortcut rather than dropping focus into a box with
-        // no query. The title also keeps the hint visible to mouse users.
-        targetInput.focus();
-        targetInput.select();
-        const status = document.getElementById("search-status-a");
-        if (status) status.textContent = "Both warriors chosen — press F or Enter to start the duel.";
-        targetInput.title = "Press F or Enter to resolve";
-      } else {
-        targetInput.focus();
-        targetInput.select();
-      }
-    });
+    // Keyboard shortcuts live in main.js — this block only sets the initial
+    // status text on a shared / hit so the picker UI stays informed without
+    // maintaining a second listener.
   }
-    // "F" starts the duel when both warriors are chosen — the search status
-    // already promises "press Ctrl+Enter, Cmd+Enter, or F"; wire it up.
-    document.addEventListener("keydown", (e) => {
-      if ((e.key !== "f" && e.key !== "F") || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
-      const target = e.target;
-      if (target instanceof HTMLElement &&
-          (target.matches("input, textarea, select") || target.isContentEditable)) return;
-      if (state.a && state.b) {
-        e.preventDefault();
-        $("fight-btn").click();
-        return;
-      }
-      // One warrior chosen: F takes the user to the open slot instead of
-      // doing nothing silently — the same handoff Ctrl+Enter gives.
-      if (state.a || state.b) {
-        e.preventDefault();
-        const missingSide = state.a ? "b" : "a";
-        const missingInput = $(`input-${missingSide}`);
-        if (missingInput) { missingInput.focus(); missingInput.select(); }
-        const missingStatus = document.getElementById(`search-status-${missingSide}`);
-        if (missingStatus) missingStatus.textContent = "Choose the other warrior, then F starts the duel.";
-      }
-    });
 
   for (const side of ["a", "b"]) {
     const input = $(`input-${side}`);
