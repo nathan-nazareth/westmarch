@@ -402,6 +402,14 @@ ${placeholders}`,
 
   // Duel counter since the last trim — the chronicle is trimmed in batches.
   let fightsSinceTrim = 0;
+  // Monotonic trim guard for the router's inline DELETE: MAX(id) never
+  // decreases, so once a batch has trimmed at total T a repeat trim at the
+  // same T (a zero-row flush that still opened the write transaction because
+  // the total is over the cap) would execute a zero-match DELETE and scan the
+  // b-tree index for nothing. Remember the highest total trimmed here and
+  // skip the statement until the total grows past it — mirroring
+  // trimFights' steady-state guard without paying the no-op write work.
+  let lastInlineTrimTotal = 0;
 
   const fighterBySlug = new Map<string, any>();
   // Alias → slug: one map consolidates name and alias lookup so a duel that
@@ -1018,7 +1026,10 @@ ${placeholders}`,
               // Mirror trimFights' steady-state guard: until the total judged
               // crosses the cap the DELETE would match zero rows - skip the
               // statement instead of paying its no-op write work in every batch.
-              if (totalFights > FIGHT_CAP) trimFightsWrite.run(totalFights - FIGHT_CAP);
+              if (totalFights > FIGHT_CAP && totalFights > lastInlineTrimTotal) {
+                trimFightsWrite.run(totalFights - FIGHT_CAP);
+                lastInlineTrimTotal = totalFights;
+              }
               cachedDbFights = null;
               pendingResponseVersion++;
               commitFightWrite.run();
