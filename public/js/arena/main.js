@@ -136,8 +136,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // Resolve button possibly off-screen; bring it into view first, the same
     // way a replayed or rolled matchup does, so the next Enter actually lands
     // on a visible control instead of an unseen one.
-    fightBtn.focus({ preventScroll: true });
-    fightBtn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (fightBtn.disabled) {
+      // A mirror-duel link leaves Resolve disabled: hand the keys to side B,
+      // the same way the "f" shortcut does, so a shared link never lands on
+      // a dead control.
+      inputB.focus();
+      inputB.select();
+    } else {
+      fightBtn.focus({ preventScroll: true });
+      fightBtn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
   } else if (inputA) {
     // On a fresh board, the most useful place for the hands is the first
     // empty search box — if side B is already filled (e.g. from a Back-button
