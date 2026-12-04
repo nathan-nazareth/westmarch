@@ -300,23 +300,32 @@ document.addEventListener("click", (e) => {
   const moreBtn = target?.closest("#history-show-more");
   if (moreBtn && !moreBtn.disabled && !moreBtn.hidden) {
     historyOffset += PAGE_SIZE;
-    loadHistory();
-    // The freshly appended rows push the button below the fold on a long
-    // page; bring it back into view so paging continues without hunting.
-    // (A hidden button after the last page is a no-op scroll.)
-    if (!moreBtn.hidden) moreBtn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    // On the Bun server loadHistory awaits /api/fights before re-rendering, so
+    // a same-tick scroll would target the pre-repaint layout: hand the scroll
+    // to the settled state instead. (On the readonly Worker the await never
+    // fires, so this just defers by one microtask — still lands on the new rows.)
+    loadHistory().then(() => {
+      const b = $("history-show-more");
+      // The freshly appended rows push the button below the fold on a long
+      // page; bring it back into view so paging continues without hunting.
+      // (A hidden button after the last page is a no-op scroll.)
+      if (b && !b.hidden) b.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
     return;
   }
   const sortBtn = target?.closest("#history-sort-toggle");
   if (sortBtn && !sortBtn.disabled && !sortBtn.hidden) {
     historyAsc = !historyAsc;
     historyOffset = 0;
-    loadHistory();
-    // Flipping the order rewrites the whole visible page: bring the first
-    // chronicle row back into view so the reader sees the effect of the
-    // toggle instead of landing on unchanged surrounding content. A
-    // block:"nearest" scroll is a no-op when the row is already in view.
-    $("history-list")?.firstElementChild?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+    // Same settle-then-scroll as paging: a server-side chronicle re-render
+    // lands a tick later, so scrolling the old layout would miss the new top.
+    loadHistory().then(() => {
+      // Flipping the order rewrites the whole visible page: bring the first
+      // chronicle row back into view so the reader sees the effect of the
+      // toggle instead of landing on unchanged surrounding content. A
+      // block:"nearest" scroll is a no-op when the row is already in view.
+      $("history-list")?.firstElementChild?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+    });
   }
 });
 
