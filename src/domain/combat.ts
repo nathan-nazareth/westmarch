@@ -93,9 +93,11 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
   return { raw, power };
 }
 
-/** Computes power for callers that don't need the raw score. */
+/** Computes power for callers that don't need the raw score. Inlines the
+ *  rounding so the hot path pays no intermediate Scored allocation the way
+ *  scoreFighter's result object would. */
 export function powerScore(s: Stats): number {
-  return scoreFighter(s).power;
+  return Math.round(rawScore(s) * ageEffect(s.age, s.maxAge, s.vigor) * 10) / 10;
 }
 
 const STAT_LABELS: Array<{ key: keyof Pick<Stats, "weapon" | "strength" | "experience" | "mental" | "agility">; label: string }> = [
