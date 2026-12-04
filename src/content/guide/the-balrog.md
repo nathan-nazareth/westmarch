@@ -2,7 +2,6 @@
 
 The **Balrog of Moria**, also called **Durin's Bane**, was a fell creature of shadow and flame — an ancient **Balrog**, one of the **Valaraukar** ('Demons of Fire') who served the first Dark Lord, [[Melkor]], who was thereafter called [[Morgoth]]. It dwelled in the deep mines of [[Khazad-dûm]], the hidden kingdom of [[Durin]]'s folk, until its long slumber was broken by the Dwarves' delving for [[Mithril]]. In *The Hobbit* (Ch. 1) the creature is described as a Balrog who drove the Dwarves into exile; in Ch. 13 the stone inscription at the gate records its awakening. The name by which Durin's folk remembered it afterward was **Durin's Bane**. The famous declaration "You are a servant of the Secret Fire, wielder of the flame of Anor" belongs to the confrontation of 3019 of the Third Age, when [[Gandalf]] met the creature on the Bridge of Khazad-dûm: in *The Two Towers* (Book III, Ch. IX) he recounts the words to his companions at [[Amon Hen]], and in *The Fellowship of the Ring* (Book II, Ch. V) he challenges the Balrog on the bridge with them.
 
-### {{guide_desc}}
 
 In the far-off ages, the Dwarves of **Durin's folk** delved deep into the Misty Mountains and found there a **Balrog**, a servant of the Secret Fire, and drove it back into its lair; for long ages it slept (*The Hobbit*, Ch. 1). The Dwarves carved a great inscription upon the western door of Khazad-dûm recording this deed, and it read in both Quenya and the Common Speech: "the dwarves were here first, then came the elves, and the Valar gave the mountains to all" (*The Fellowship of the Ring*, Book II, Ch. I).
 
@@ -14,7 +13,6 @@ Balin's second company of Dwarves entered Moria in **2989** to re-found the anci
 
 When the Company emerged from Moria, the Eagles of [[Manwë]] carried them to safety (*The Fellowship of the Ring*, Book II, Ch. VI, "Lothlórien"). At the [[Council of Elrond]], [[Elrond]] recounted the tale of Durin's Bane and noted that Sauron's eye was fixed upon the One Ring, not upon the Balrog (*The Fellowship of the Ring*, Book II, Ch. II, "The Council of Elrond").
 
-### {{guide_deep}}
 
 The Balrog of Moria was not merely a monster; it was a **Maia** — one of the angelic spirits (Ainur) who shaped the world before its making — and among the mightiest of the servants of [[Melkor]] (later called [[Morgoth]]), who followed him out of **Valinor**. When **Manwë** drove Morgoth from the Blessed Realm, the Daemons of Morgoth lingered a while, but most went into the darkness with him, and it was those who took shape in the deep places of the world (*The Silmarillion*, "Of the Hiding of Valinor"). Some of these dark spirits remained in Beleriand during the wars of the First Age; after the Downfall of Beleriand they fled to the deep places of the earth (*The Silmarillion*, "Of the Rings of Power and the Third Age").
 

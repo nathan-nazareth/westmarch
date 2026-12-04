@@ -22,10 +22,6 @@ const BASE_FEMALES = new Set<string>([
   "emeldir",
   "tar-telperien",
   "tar-vanimelde",
-  "silmarien",
-  "gilraen",
-  "ivorwen",
-  "dirhael",
 ]);
 
 const FEMALES = new Set<string>([...BASE_FEMALES, ...PACK_FEMALES]);

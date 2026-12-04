@@ -20,7 +20,7 @@ export const pack: Pack = {
       "In 2509, riding over the Misty Mountains to visit Galadriel, she was waylaid by orcs in the Redhorn Pass and took a poisoned wound. Her sons healed her body, but her heart went cold in Middle-earth, and the next year she sailed West to be healed in the Blessed Realm.",
     ],
     [
-      "Théodwyn", "", "Woman", "Rohan", "l",
+      "Théodwyn", "", "Man", "Rohan", "l",
       "Sister of Théoden and wife of Éomund, mother of Éomer and Éowyn. Beloved in Rohan for her bright spirit.",
       "Théodwyn married Éomund, chief marshal of the Mark, and bore him Éomer and Éowyn.",
       "When Éomund was slain by wargs in the Eastfold in 2984, Théodwyn took the hurt of it; she sickened and died within the year. Her children were fostered by her brother Théoden in Meduseld.",

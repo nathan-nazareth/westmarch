@@ -16,7 +16,6 @@ const article: { slug: string; title: string; kicker?: string; body: string } = 
 
 The **Free Fair** was held on the **White Downs at the Lithe**, which Tolkien glossed as "at Midsummer". It was the occasion on which the Shire chose its one regularly elected officer, the **Mayor of Michel Delving**, or of the Shire. The Prologue states that the Mayor was "elected every seven years at the Free Fair on the White Downs at the Lithe, that is at Midsummer" (*The Fellowship of the Ring*, "Of the Ordering of the Shire").
 
-### {{guide_desc}}
 
 The **Lithe** is a season-name used in the Shire for the summer half-year (*The Fellowship of the Ring*, "Of the Shire-Records"); the **White Downs** are a sweep of grassland near the village of **[[michel-delving]]**, where the whole Hobbitry assembled once every seven years (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). The Prologue describes the Mayor's duties plainly: he "managed both the Messenger Service and the Watch" — these were the only Shire-services (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). His ceremonial duty was to preside at banquets on the Shire-holidays:
 
@@ -26,7 +25,6 @@ The **Lithe** is a season-name used in the Shire for the summer half-year (*The 
 
 So that the Mayor's visible work was almost entirely to preside, while actual governance remained with families themselves (*The Fellowship of the Ring*, "Of the Ordering of the Shire").
 
-### {{guide_deep}}
 
 The contrast between the elective office and the hereditary **Thainship** matters. The Thain had passed to the [[took-family]] family some centuries before and "had ceased to be more than a nominal dignity", though still captain of the Shire-muster and master of the Shire-moot (*The Fellowship of the Ring*, "Of the Shire-Records"). The head of the Took family was styled **The Took**, with a number added if required, "such as [[isengrim-took]] the Second, for instance." Unlike the Mayor, the Thain was not chosen at the Free Fair (*The Fellowship of the Ring*, "Of the Shire-Records").
 
