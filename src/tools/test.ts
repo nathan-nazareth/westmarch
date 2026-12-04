@@ -542,7 +542,7 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
   // that fills the queue to its 2× bound, triggering the flush on the last
   // bout while keeping every batch at the current cadence.
   const duels = FIGHT_SLACK;
-  const fighters = (copy.query("SELECT slug FROM characters WHERE duellable = 1 AND species <> 'Relic' ORDER BY slug LIMIT ?", [duels * 2]).all() as { slug: string }[]).map((r) => r.slug);
+  const fighters = (copy.query("SELECT slug FROM characters WHERE duellable = 1 AND species <> 'Relic' ORDER BY slug LIMIT ?").all(duels * 2) as { slug: string }[]).map((r) => r.slug);
   ok(fighters.length === duels * 2, "chronicle: the stress run found " + duels * 2 + " duellable fighters");
   let allJudged = true;
   let allWinsRecorded = true;

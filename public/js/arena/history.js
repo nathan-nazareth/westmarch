@@ -259,7 +259,11 @@ function showMoreButton(remaining) {
   const btn = $("history-show-more");
   if (!btn) return;
   btn.hidden = false;
-  btn.textContent = `Show ${remaining} more from the chronicle`;
+  // The click always appends one page, not everything left: a bare count
+  // misread as "show all remaining" when more rows sit beyond this page.
+  btn.textContent = remaining <= PAGE_SIZE
+    ? `Show ${remaining} more from the chronicle`
+    : `Show more from the chronicle (${remaining} remaining)`;
 }
 function hideMoreButton() {
   const btn = $("history-show-more");

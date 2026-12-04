@@ -976,20 +976,38 @@ ${placeholders}`,
         // batches so the duel path stays cheap. MAX(id) still counts them all.
         if (fightsSinceTrim >= FIGHT_SLACK) {
           fightsSinceTrim = 0;
-          beginFightWrite.run();
-          try {
-            flushFightsInTx();
-            // Mirror trimFights' steady-state guard: until the total judged
-            // crosses the cap the DELETE would match zero rows - skip the
-            // statement instead of paying its no-op write work in every batch.
-            if (totalFights > FIGHT_CAP) trimFightsWrite.run(totalFights - FIGHT_CAP);
+          // The queue is empty (a flush reset it) and the total judged is
+          // still within the cap, so the trim DELETE would match zero rows:
+          // skip the whole write transaction - no BEGIN, no journal copy,
+          // no COMMIT - and only clear the cached history page. Opening a
+          // write transaction for a no-op flush+trim costs one
+          // rollback-journal write per batch; skipping it removes that
+          // write-amplification on idle deployments below the cap while a
+          // queued flush or an over-cap total still pays for the
+          // transaction exactly as before.
+          if (fightQueue.length === 0 && totalFights <= FIGHT_CAP) {
             cachedDbFights = null;
             pendingResponseVersion++;
-            commitFightWrite.run();
-          pendingSeq = 0;
-          } catch (error) {
-            rollbackFightWrite.run();
-            throw error;
+          } else {
+            beginFightWrite.run();
+            try {
+              flushFightsInTx();
+              // Mirror trimFights' steady-state guard: until the total judged
+              // crosses the cap the DELETE would match zero rows - skip the
+              // statement instead of paying its no-op write work in every batch.
+              if (totalFights > FIGHT_CAP) trimFightsWrite.run(totalFights - FIGHT_CAP);
+              cachedDbFights = null;
+              pendingResponseVersion++;
+              commitFightWrite.run();
+              // The commit landed: the pending ring's rows are now in the
+              // database, so the ring and its deferred cache can be reset.
+              // Resetting only after the COMMIT keeps a failed commit's rows
+              // visible to the pending overlay instead of losing them.
+              pendingSeq = 0;
+            } catch (error) {
+              rollbackFightWrite.run();
+              throw error;
+            }
           }
         // The append above set the queue's new length to qLen + 4, so test
         // that value directly - the hot duel path keeps no fightQueue.length
