@@ -193,6 +193,18 @@ export function updateFightButton() {
   const same = both && state.a.slug === state.b.slug;
   btn?.toggleAttribute("disabled", !both || same || state.resolving);
   btn?.classList.toggle("is-ready", both && !same && !state.resolving);
+  // A disabled Resolve button otherwise offers no explanation; a hover title
+  // says what it's waiting for without stealing focus or scrolling like the
+  // error panel does.
+  if (btn) {
+    btn.title = state.resolving
+      ? "The duel is unfolding — hold on…"
+      : same
+        ? "Both sides hold the same warrior — pick a different second fighter."
+        : !both
+          ? "Pick two warriors to open the duel."
+          : "Resolve the duel";
+  }
   const swap = $("swap-btn");
   if (swap) swap.toggleAttribute("disabled", !both || same || state.resolving);
   // updateFightButton runs on every center update; only touch the error element
