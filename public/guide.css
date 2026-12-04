@@ -61,6 +61,9 @@ body {
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   padding-bottom: 18px; margin-bottom: 30px;
   border-bottom: 1px solid var(--paper-edge);
+  /* Evenly distribute remaining space so the brand + search + CTA don't
+     crowd into an awkward single line when the viewport shrinks. */
+  text-wrap: balance;
 }
 .brand {
   font-size: 1.05rem; color: var(--rubric); text-decoration: none;
