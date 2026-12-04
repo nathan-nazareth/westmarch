@@ -175,6 +175,11 @@ function advanceFocus(side) {
   // preventScroll keeps a long page from jumping; scrollIntoView brings it
   // into view gently instead.
   const fightBtn = $("fight-btn");
+  // A disabled Resolve button (a mirror duel staged programmatically) would
+  // swallow focus() as a silent no-op and strand the user; leave them where
+  // the keyboard shortcut already points instead — same guard pick() applies
+  // to its both-ready status handoff.
+  if (fightBtn.disabled) return;
   fightBtn.focus({ preventScroll: true });
   fightBtn.scrollIntoView({ block: "nearest" });
 }
