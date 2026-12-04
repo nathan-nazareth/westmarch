@@ -104,9 +104,15 @@ function wireHistoryList(ul) {
       setFooter();
       // Dismissing a row rebuilds the list, so keyboard focus would be
       // stranded on a removed element: hand it to whatever now sits in
-      // that slot instead.
+      // that slot; when the dismissed row was the last visible one, fall
+      // back to the owning section so focus is not lost.
       const after = $("history-list")?.children[slot];
-      (after ? after.querySelector("button") ?? after : null)?.focus?.();
+      if (after) {
+        (after.querySelector("button") ?? after).focus({ preventScroll: true });
+      } else {
+        const section = ul.closest("section");
+        if (section) { section.setAttribute("tabindex", "-1"); section.focus({ preventScroll: true }); }
+      }
       return;
     }
     const button = target ? target.closest("button[data-winner-slug]") : null;
