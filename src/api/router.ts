@@ -177,8 +177,11 @@ ${placeholders}`,
   // the adapter's JSON.stringify on every poll.
   let lastStatsFights = -1;
   let statsBodyCache = "";
-  const pendingFights: Array<{ winner: string; loser: string; foughtAt: string } | null> =
-    new Array(PENDING_HISTORY_LIMIT).fill(null);
+  // Pre-initialise every ring slot at construction: the hot duel write path
+  // then reads a plain array element instead of a nullable check with a
+  // lazy allocation branch, and the type carries no `null` union.
+  const pendingFights: Array<{ winner: string; loser: string; foughtAt: string }> =
+    Array.from({ length: PENDING_HISTORY_LIMIT }, () => ({ winner: "", loser: "", foughtAt: "" }));
   // The pending page's rows are copied out of the ring through a fixed object
   // pool and one reused row array: a poll the ring fully covers allocates no
   // row objects or arrays, and the DB-backfill path pays only its own spread.
@@ -967,10 +970,10 @@ ${placeholders}`,
         // aliases the response.
         // Mask once: the slot lookup and the pooled in-place assignment
         // share a single ring index instead of recomputing the mask and
-        // re-reading the array for the write branch on every duel.
-        const slotIndex = pendingSeq & PENDING_HISTORY_MASK;
-        const slot = pendingFights[slotIndex] ??
-          (pendingFights[slotIndex] = { winner: "", loser: "", foughtAt: "" });
+        // re-reading the array for the write branch on every duel. The
+        // slot exists from construction, so the read is a plain index —
+        // no nullable check, no lazy allocation branch.
+        const slot = pendingFights[pendingSeq & PENDING_HISTORY_MASK];
         // The cached result already carries the winner/loser names on its
         // FightSide objects, so read them straight off the result instead of
         // re-deriving them through the winnerIsA ternary: two fewer branchy
@@ -1064,14 +1067,14 @@ ${placeholders}`,
       pendingRows.length = 0;
       let pooled = 0;
       for (let i = 0; i < pendingCount; i++) {
+        // Every slot is pre-initialised at construction, so the poll path
+        // copies plain fields - no null guard on the ring read.
         const entry = pendingFights[(pendingSeq - 1 - i) & PENDING_HISTORY_MASK];
-        if (entry) {
-          const row = pendingRowPool[pooled++];
-          row.winner = entry.winner;
-          row.loser = entry.loser;
-          row.fought_at = entry.foughtAt;
-          pendingRows.push(row);
-        }
+        const row = pendingRowPool[pooled++];
+        row.winner = entry.winner;
+        row.loser = entry.loser;
+        row.fought_at = entry.foughtAt;
+        pendingRows.push(row);
       }
       // Repeated polls while the pending overlay is too small hit SQLite once
       // and read the cached rows on every subsequent poll; the cache clears
