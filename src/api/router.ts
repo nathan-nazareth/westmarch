@@ -93,7 +93,7 @@ export function createRouter(platform: Platform) {
   // FIGHT_CHUNK_ROWS is a power of two, so Math.log2 resolves to an integer;
   // pre-compute the clz32 offset once so the SQLite flush path uses a plain
   // numeric constant — no Math.log2 call remains on any code path.
-  const CHUNK_START_BASE = 23;
+  const CHUNK_START_BASE = 24;
   // Bound both statement preparation and retained SQL to eight fixed sizes.
   // Decomposing a flush from largest to smallest preserves row order while
   // avoiding a separate cached INSERT statement for every possible remainder.
