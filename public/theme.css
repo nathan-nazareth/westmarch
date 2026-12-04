@@ -31,6 +31,8 @@ fieldset{border:1px solid color-mix(in srgb,currentColor 25%,transparent);border
 /* dialog foundations: top-layer modal on the shared border-opacity language, soft backdrop veil; system colors keep it legible in both schemes */
 dialog{border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:var(--radius-lg);padding:var(--space-4);min-width:0;max-width:min(560px,calc(100% - var(--space-5)*2));margin:auto;background:var(--paper,#fff);color:var(--ink,#222);}dialog::backdrop{background:color-mix(in srgb,currentColor 40%,transparent);}
 @media (forced-colors: active){dialog{border:1px solid;}dialog::backdrop{background:Canvas;}}
+/* dialog entrance: subtle settle-in on open, shared motion tokens; backdrop fades with it */
+dialog[open]{animation:dialog-in var(--duration) var(--ease-emphasized);}dialog[open]::backdrop{animation:backdrop-in var(--duration) var(--ease);}@keyframes dialog-in{from{opacity:0;transform:translateY(4px) scale(.98);}}@keyframes backdrop-in{from{opacity:0;}}
 @media (prefers-contrast: more){dialog{border-color:color-mix(in srgb,currentColor 50%,transparent);}}
 /* motion refinements: honor reduced motion globally and smooth anchor scrolling */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}}
