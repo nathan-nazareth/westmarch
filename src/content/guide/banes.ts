@@ -53,7 +53,7 @@ export const BANES: Record<string, string> = {
   "haldir-of-brethil": "slain at the Nirnaeth Arnoediad",
   morwen: "died at the Stone of the Hapless, worn out by her wanderings",
   nienor: "leapt from the cliff at Cabed-en-Aras",
-  turin: "fell upon his own sword at Cabed-en-Aras",
+  turin: "fell upon his sword at Amon Rûdh, when Glaurung's words revealed the doom of him who had fled from Nargothrond; his body and Míriel's were laid at Cabed-en-Aras, and the stream parted round the stone — 'The Silmarillion', 'The Tragedy of Túrin Turambar'",
   finduilas: "slain by orcs, pinned to a tree in the Forest of Brethil",
   huor: "slain defending the rearguard at the Nirnaeth, pierced by a venomed arrow",
   "hador-lorindol": "slain at the Nirnaeth Arnoediad",
