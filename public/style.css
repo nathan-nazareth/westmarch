@@ -885,7 +885,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 
 /* Keyboard-shortcut hint bar at the bottom of the arena. */
 .kb-hint { text-align: center; margin: var(--space-4) 0; color: var(--quiet); font-size: 0.85rem; line-height: 1.8; }
-.kb-hint kbd { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 3px; padding: 1px 6px; font-family: var(--font-sans-mono, monospace); color: var(--parchment); font-size: 0.8rem; }
+.kb-hint kbd { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2); font-family: var(--font-mono); color: var(--parchment); font-size: 0.8rem; }
 
 /* Hide keyboard-only hints on touch devices so they don't clutter mobile screens */
 @media (hover: none) and (pointer: coarse), (max-width: 560px) {
