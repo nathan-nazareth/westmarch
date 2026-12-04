@@ -68,23 +68,22 @@ export function rawScore(
 export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
   // Mortals are measured against their lifespan and stop gaining past it;
   // the deathless keep growing for as long as the ages roll.
-  // The non-immortal [0, 1] clamp, inlined as two plain comparisons instead
-  // of a Math.min + Math.max pair: scoreFighter calls ageEffect per fighter
-  // on the hot path, so the clamps now cost at most two branches. The
-  // immortal branch keeps the original unclamped age / maxAge division.
-  let frac: number;
+  // Single dispatch: the immortal branch is checked once up front with its
+  // original unclamped age / maxAge division, and the two mortal curves share
+  // the [0, 1] clamp (two plain comparisons instead of a Math.min + Math.max
+  // pair), so the hot path pays one vigor test plus at most two branches.
   if (vigor === "I") {
-    frac = age / maxAge;
-  } else {
-    const f = maxAge > 0 ? age / maxAge : 0;
-    frac = f > 1 ? 1 : f < 0 ? 0 : f;
+    return 0.55 + 0.45 * Math.sqrt(age / maxAge);
   }
-  if (vigor === "I") {
-    return 0.55 + 0.45 * Math.sqrt(frac);
-  }
+  const f = maxAge > 0 ? age / maxAge : 0;
+  const frac = f > 1 ? 1 : f < 0 ? 0 : f;
   if (vigor === "T") {
     if (frac < 0.55) return 0.7 + 0.3 * (frac / 0.55);
-    return 1 - 0.15 * Math.pow((frac - 0.55) / 0.45, 1.5);
+    // Math.pow(t, 1.5) pays a generic fractional-power for a value this branch
+    // always holds non-negative: t * Math.sqrt(t) is the same curve as a
+    // multiply and a hardware sqrt.
+    const t = (frac - 0.55) / 0.45;
+    return 1 - 0.15 * t * Math.sqrt(t);
   }
   if (frac < 0.3) return 0.5 + 0.5 * (frac / 0.3);
   return 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3);
