@@ -214,6 +214,11 @@ export function swapSides() {
   clearResult();
   state.a = b;
   state.b = a;
+  // Any dropdown still open on either side lists options scored against the
+  // pre-swap lineup (the exclusion list is now stale); close both so arrows
+  // and Enter reach fresh matches, and reset their aria state to match.
+  closeDrop("a");
+  closeDrop("b");
   for (const [side, c] of [["a", b], ["b", a]]) {
     const input = $(`input-${side}`);
     if (input) {
