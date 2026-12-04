@@ -880,6 +880,9 @@ ${placeholders}`,
         const key = aFirst ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
         result = cache?.results.get(key);
         if (result) {
+          // Refresh the LRU order: a Map keeps an existing key in place on
+          // set, so only a delete round-trip re-inserts it at the tail and
+          // the keys() eviction above takes the least-recently-seen pair.
           cache?.results.delete(key);
           cache?.results.set(key, result);
         } else {
@@ -892,20 +895,12 @@ ${placeholders}`,
             }
           }
         }
-        // Record in the hot-array (LRU): insert-at-front via swap-and-pop keeps
-        // linear search order intact without moving every other slot.
+        // Record in the hot-array: a miss scanned every hot slot, so the
+        // pair is provably absent and records as a fresh tail entry — no
+        // second walk over the array, and the tail eviction keeps the array
+        // bounded at HOT_FIGHT_RESULTS_LIMIT.
         if (hotEntries) {
-          let hitIdx = -1;
-          for (let i = 0; i < hotLen; i++) {
-            const e = hotEntries[i]!;
-            if (e.a === a && e.b === b) { hitIdx = i; break; }
-          }
-          if (hitIdx >= 0) {
-            // Already in the table (from another order): rotate it to front.
-            const tmp = hotEntries[hitIdx]!;
-            hotEntries[hitIdx] = hotEntries[0]!;
-            hotEntries[0] = tmp;
-          } else if (hotLen < HOT_FIGHT_RESULTS_LIMIT) {
+          if (hotLen < HOT_FIGHT_RESULTS_LIMIT) {
             hotEntries[hotLen++] = { a, b, result };
           } else {
             // Evict the tail to keep the bounded ring full of recent duels.
