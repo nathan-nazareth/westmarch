@@ -14,6 +14,9 @@
      main.js     — wiring and start-up
 */
 import { $, hooks, state, store } from "./core.js";
+// Expose the floater re-sync to modules that change board state (fight verdicts,
+// clears) so the floating next-action button stays honest after every event.
+hooks.syncFloater = syncFloater;
 import { clearResult, copyPermalink, resolveMatchup } from "./fight.js";
 import { closeDrop, pick, swapSides, wireSearchBoxes, showHint } from "./picker.js";
 import { boot } from "./roster.js";

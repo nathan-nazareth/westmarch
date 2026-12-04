@@ -85,6 +85,8 @@ export function resolveFighter(name) {
 export const hooks = {
   /** Load a past matchup back onto the board: (slugA, slugB) => void */
   loadMatchup: null,
+  /** Re-sync the floating next-action button after the board state changes. */
+  syncFloater: null,
 };
 
 export const opponentOf = (side) => state[side === "a" ? "b" : "a"];

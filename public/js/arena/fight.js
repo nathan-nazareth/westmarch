@@ -1,5 +1,5 @@
 // ── Resolving a matchup, and the verdict it produces ──────────────────────
-import { $, REDUCED, esc, isEldest, state, wait } from "./core.js";
+import { $, REDUCED, esc, hooks, isEldest, state, wait } from "./core.js";
 import { markTapeLeads, hideError, showError, updateFightButton } from "./tape.js";
 import { loadHistory, recordMatchup, refreshFooter } from "./history.js";
 
@@ -138,6 +138,10 @@ export function showVerdict(result) {
   // The verdict can land below the fold — bring it into view wherever the
   // reader sits; block:"nearest" is a no-op when it is already in view.
   $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+  // The board just settled on a verdict: the floating next-action button may
+  // still be showing "f Resolve · s Swap" from before the fight, so re-sync
+  // it so a reader's eye lands on "m Rematch" — the action that now follows.
+  hooks.syncFloater?.();
 }
 
 /* ── Tom's song: the verdict when the Eldest is drawn ─────────────────────
@@ -264,4 +268,7 @@ export function clearResult() {
   document.title = state.a && state.b
     ? `${state.a.name} vs ${state.b.name} — Westmarch`
     : "Westmarch · The Arena";
+  // The verdict is gone: re-sync the floater so it points back at the next
+  // natural action (resolve or search) rather than the stale "m Rematch".
+  hooks.syncFloater?.();
 }

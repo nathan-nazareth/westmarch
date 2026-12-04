@@ -535,8 +535,11 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
   const before = fightTotal({ prepare: (sql: string) => copy.query(sql) } as any);
   const beforeRows = (copy.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n;
   const handle = createRouter({ db: copy, writable: true, imageFiles: () => [], dataFs: { readText: () => null, listDir: () => [] } } as any);
-  const fighters = (copy.query("SELECT slug FROM characters WHERE duellable = 1 AND species <> 'Relic' ORDER BY slug LIMIT 24").all() as { slug: string }[]).map((r) => r.slug);
-  ok(fighters.length === 24, "chronicle: the stress run found 24 duellable fighters");
+  // The stress run must cross a full FIGHT_SLACK batch so a flush (and its
+  // trim guard) fires and the bouts reach the database: 32 fighters yield
+  // 16 duels, exactly one batch at the current slack.
+  const fighters = (copy.query("SELECT slug FROM characters WHERE duellable = 1 AND species <> 'Relic' ORDER BY slug LIMIT 32").all() as { slug: string }[]).map((r) => r.slug);
+  ok(fighters.length === 32, "chronicle: the stress run found 32 duellable fighters");
   const duels = fighters.length / 2;
   let allJudged = true;
   let allWinsRecorded = true;
