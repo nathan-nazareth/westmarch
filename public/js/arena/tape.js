@@ -149,10 +149,27 @@ export function toggleTape() {
   const collapsed = tape.classList.toggle("collapsed");
   tape.setAttribute("aria-collapsed", String(collapsed));
   if (tapeToggle) {
-    tapeToggle.textContent = collapsed ? "Show full comparison" : "Hide full comparison";
-    tapeToggle.title = collapsed
-      ? "The tale of the tape is hidden — click to expand"
-      : "Hide the tale of the tape";
+    if (collapsed) {
+      // Collapsed: the button invites the reader back — plain wording is enough
+      // because the summary is hidden. The auto-shown (updateCenter) state does
+      // the same here, so collapsing then re-picking reads identically.
+      tapeToggle.textContent = "Show full comparison";
+      tapeToggle.title = "The tale of the tape is hidden — click to expand";
+    } else {
+      // Expanded: restore the winner summary that updateCenter prints for the
+      // auto-shown tape, so a manual expand reads as rich as a re-render
+      // instead of dropping to a bare "Hide full comparison".
+      const pw = (c) => `⚡${isEldest(c) ? UNKNOWN : c.power}`;
+      const both = state.a && state.b;
+      if (both) {
+        const summary = `${state.a.name} ${pw(state.a)} · ${state.b.name} ${pw(state.b)}`;
+        tapeToggle.textContent = `the tale of the tape — ${summary}`;
+        tapeToggle.title = `Hide the tale of the tape — ${summary}`;
+      } else {
+        tapeToggle.textContent = "Hide full comparison";
+        tapeToggle.title = "Hide the tale of the tape";
+      }
+    }
     tapeToggle.setAttribute("aria-expanded", String(!collapsed));
   }
   if (tapeLabel) tapeLabel.hidden = collapsed;
