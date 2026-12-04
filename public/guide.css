@@ -106,7 +106,10 @@ body {
   text-decoration: none;
   white-space: nowrap;
   box-shadow: 0 2px 8px rgba(138, 47, 31, .25);
-  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), filter var(--duration-fast) var(--ease);
+  /* The hover brightens the CTA's lettering - ease that color shift on the
+     shared fast curve so it settles with the .brand link in the same
+     header instead of snapping while the shadow and lift already ease. */
+  transition: color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), filter var(--duration-fast) var(--ease);
 }
 .arena-link:hover {
   color: #ffe9c8;
