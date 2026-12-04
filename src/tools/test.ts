@@ -537,7 +537,7 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
   const handle = createRouter({ db: copy, writable: true, imageFiles: () => [], dataFs: { readText: () => null, listDir: () => [] } } as any);
   // The stress run must cross a full FIGHT_SLACK batch so a flush (and its
   // trim guard) fires and the bouts reach the database. With FIGHT_SLACK at a
-  // quarter of the cap, a 32-duel run (64 fighters) no longer fills the queue
+  // sixty-fourth of the cap, a small run no longer fills the queue
   // (FIGHT_QUEUE_MAX = 2×FIGHT_SLACK), so run exactly FIGHT_SLACK duels:
   // that fills the queue to its 2× bound, triggering the flush on the last
   // bout while keeping every batch at the current cadence.
