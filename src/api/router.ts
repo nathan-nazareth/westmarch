@@ -133,7 +133,11 @@ ${placeholders}`,
   // length (which starts at 0), so the zero fill never leaks into a flush
   // and no per-batch reallocation remains on the hot write path.
   let fightQueue: number[] = new Array(FIGHT_QUEUE_MAX).fill(0);
-  fightQueue.length = 0;
+  // The queue's logical length lives in a plain counter: the duel hot path
+  // appends four slots and bumps the counter, never touching the array's
+  // .length property, which the JIT treats as a slow array operation.
+  // The pre-sized buffer keeps its warm capacity, so no reallocation remains.
+  let fightQueueLen = 0;
   // Serve pending bouts from memory so history reads do not force a tiny
   // SQLite transaction; the database flush can wait for a full batch.
   // Only the eight newest pending bouts can appear in the history response,
@@ -201,7 +205,7 @@ ${placeholders}`,
   /** Write the queued duels in chunked INSERTs. The caller owns the
    *  transaction - use flushFights() unless a transaction is already open. */
   const flushFightsInTx = () => {
-    if (!fightQueue.length) return;
+    if (!fightQueueLen) return;
     const params = fightQueue;
     // Hoist the prepared-INSERT statement table to a plain local so the chunk
     // walk below indexes a local instead of re-reading the closure-captured
@@ -212,7 +216,7 @@ ${placeholders}`,
     // no per-flush array allocation for the GC. The queue holds complete
     // 4-value rows, so a single shift yields the duel count both as the
     // running total and as the chunk-walk bound — one read, one shift.
-    const rowCount = params.length >> 2;
+    const rowCount = fightQueueLen >> 2;
     totalFights += rowCount;
     // Bound the chunk walk to the rows actually flushed, not the buffer's warm
     // capacity: walking a floored length would re-insert the stale values that
@@ -264,10 +268,11 @@ ${placeholders}`,
     // chunk walk turned each params[offset+i] into undefined and bound NULL
     // into fights.winner_id on every chronicle write.
     params.length = 0;
+    fightQueueLen = 0;
   };
   /** Write the queued duels to the chronicle in one transaction. */
   const flushFights = () => {
-    if (!fightQueue.length) return;
+    if (!fightQueueLen) return;
     beginFightWrite.run();
     try {
       flushFightsInTx();
@@ -957,12 +962,12 @@ ${placeholders}`,
         // writes four values into the pre-sized int32 queue on every duel
         // - no allocation, since flushFightsInTx only reads the queue by
         // index and length.
-        const qLen = fightQueue.length;
+        const qLen = fightQueueLen;
         fightQueue[qLen]     = winnerIsA ? a.id : b.id;
         fightQueue[qLen + 1] = winnerIsA ? b.id : a.id;
         fightQueue[qLen + 2] = result.winner.power;
         fightQueue[qLen + 3] = result.loser.power;
-        fightQueue.length = qLen + 4;
+        fightQueueLen = qLen + 4;
         // Pool the pending-history slots: after the first eight duels every
         // slot exists, so the hot write path overwrites fields in place and
         // leaves no per-bout allocation for the GC. The /api/fights poll
@@ -999,7 +1004,7 @@ ${placeholders}`,
           // write-amplification on idle deployments below the cap while a
           // queued flush or an over-cap total still pays for the
           // transaction exactly as before.
-          if (fightQueue.length === 0 && totalFights <= FIGHT_CAP) {
+          if (fightQueueLen === 0 && totalFights <= FIGHT_CAP) {
             cachedDbFights = null;
             pendingResponseVersion++;
           } else {
@@ -1132,7 +1137,7 @@ ${placeholders}`,
         // Pending rows have not reached SQLite yet, but their ids will extend
         // MAX(id) by exactly one each; count them without flushing. This
         // keeps frequent stats reads off the chronicle write path.
-        const f = totalFights + (fightQueue.length >> 2);
+        const f = totalFights + (fightQueueLen >> 2);
         // The body is a pure function of f — n and WEIGHTS never change — so
         // encode it only when the count moves and reuse the bytes on every
         // unchanged poll, keeping the arena's stats loop off JSON.stringify.
