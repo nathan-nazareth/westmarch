@@ -199,6 +199,9 @@ function explainFight(
   // index-signature property lookups on the Fighter per duel, while plain
   // local reads cost nothing. The stat label that wins a comparison is still
   // resolved from STAT_LABELS, so the copy order above mirrors it exactly.
+  // The Fighter names sit on the index signature and are read on every return
+  // branch; bind them once so the templates below take plain local reads.
+  const winnerName = winner.name, loserName = loser.name;
   const wWeapon = winner.weapon, lWeapon = loser.weapon;
   const wStrength = winner.strength, lStrength = loser.strength;
   const wExp = winner.experience, lExp = loser.experience;
@@ -222,16 +225,16 @@ function explainFight(
 
   if (gap < 2) {
     if (bestWinEdge > 0) {
-      return `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winner.name}'s ${bestWinStat.label} (${winner[bestWinStat.key]} to ${loser[bestWinStat.key]}) tipped the balance.`;
+      return `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winnerName}'s ${bestWinStat.label} (${winner[bestWinStat.key]} to ${loser[bestWinStat.key]}) tipped the balance.`;
     }
-    return `A razor-close duel on paper (⚡${wp} to ⚡${lp}) — ${winner.name}'s greater overall vigour carried the day.`;
+    return `A razor-close duel on paper (⚡${wp} to ⚡${lp}) — ${winnerName}'s greater overall vigour carried the day.`;
   }
 
   if (bestLossStat) {
-    return `Even though ${loser.name}'s ${bestLossStat.label} was the better (${loser[bestLossStat.key]} to ${winner[bestLossStat.key]}), ${winner.name}'s ${bestWinStat.label} (${winner[bestWinStat.key]} to ${loser[bestWinStat.key]}) and overall power (⚡${wp} to ⚡${lp}) was too much for it to make a difference.`;
+    return `Even though ${loserName}'s ${bestLossStat.label} was the better (${loser[bestLossStat.key]} to ${winner[bestLossStat.key]}), ${winnerName}'s ${bestWinStat.label} (${winner[bestWinStat.key]} to ${loser[bestWinStat.key]}) and overall power (⚡${wp} to ⚡${lp}) was too much for it to make a difference.`;
   }
 
-  return `${winner.name} held the upper hand across the board (⚡${wp} to ⚡${lp}), led by ${bestWinStat.label} (${winner[bestWinStat.key]} to ${loser[bestWinStat.key]}).`;
+  return `${winnerName} held the upper hand across the board (⚡${wp} to ⚡${lp}), led by ${bestWinStat.label} (${winner[bestWinStat.key]} to ${loser[bestWinStat.key]}).`;
 }
 
 /** Resolves a fighter's effective power, reusing a caller-supplied value when present. */
