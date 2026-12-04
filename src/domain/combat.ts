@@ -169,6 +169,21 @@ const CANON_DUELS: Record<string, CanonNote> = {
   },
 };
 
+// Canon notes live on only a handful of (min, max) slug pairs out of the whole
+// duel space. The old lookup built a `min|max` template string on every
+// non-cached judgment just to probe the flat map - a per-duel allocation on
+// the hottest domain path. Precompute a nested min → max table once so the
+// probe is two plain hash reads and the hot path stays allocation-free; a pair
+// with no canon note resolves to undefined exactly as before.
+const CANON_PAIRS: Record<string, Record<string, CanonNote> | undefined> = {};
+for (const key of Object.keys(CANON_DUELS)) {
+  const [x, y] = key.split("|");
+  const first = x < y ? x : y;
+  const second = x < y ? y : x;
+  const row = CANON_PAIRS[first] ?? (CANON_PAIRS[first] = {});
+  row[second] = CANON_DUELS[key];
+}
+
 function explainFight(
   winner: Fighter,
   wp: number,
@@ -243,7 +258,8 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   const lp = aWins ? pb : pa;
 
   const firstSlug = a.slug < b.slug ? a.slug : b.slug;
-  const canon = CANON_DUELS[`${firstSlug}|${b.slug === firstSlug ? a.slug : b.slug}`] ?? null;
+  const secondSlug = b.slug === firstSlug ? a.slug : b.slug;
+  const canon = CANON_PAIRS[firstSlug]?.[secondSlug] ?? null;
 
   return {
     winnerIsFirst: winnerRaw.slug === firstSlug,
