@@ -101,9 +101,10 @@ export function paragraphs(html) {
 
 // ── Relations, grouped for the foot of a page ──
 export const REL_GROUPS = [
-  ["Parents & children", ["father", "mother", "child"]],
-  ["Marriage", ["spouse"]],
-  ["Brothers & sisters", ["sibling"]],
+  ["Parents", ["father", "mother"]],
+  ["Spouse", ["spouse"]],
+  ["Children", ["child"]],
+  ["Siblings", ["sibling"]],
   ["Kin & ancestors", ["kin", "cousin", "uncle", "ancestor"]],
   ["Mentors & masters", ["mentor", "student", "master"]],
   ["Companions & allies", ["companion", "ally", "servant"]],

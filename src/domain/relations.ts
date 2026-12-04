@@ -76,5 +76,29 @@ export function relationsFor(
     });
   }
 
+  // Siblings from shared parents: anyone else named as a child of the same
+  // father or mother is a sibling (or half-sibling), even without explicit
+  // sibling rows. The books record most genealogies through the parents, so
+  // this fills the Brothers & sisters section without more data.
+  const parents = new Set<string>();
+  for (const r of rows) {
+    if (r.owner === slug && (r.relation === "father" || r.relation === "mother")) {
+      if (nameOf(r.other)) parents.add(r.other);
+    }
+  }
+  for (const r of rows) {
+    if (
+      r.owner !== slug &&
+      (r.relation === "father" || r.relation === "mother") &&
+      parents.has(r.other) &&
+      nameOf(r.owner)
+    ) {
+      const key = `${r.owner}\0sibling`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ other: r.owner, name: nameOf(r.owner)!, relation: "sibling", note: "" });
+    }
+  }
+
   return out;
 }
