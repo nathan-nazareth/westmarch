@@ -189,6 +189,10 @@ ${placeholders}`,
   const flushFightsInTx = () => {
     if (!fightQueue.length) return;
     const params = fightQueue;
+    // Hoist the prepared-INSERT statement table to a plain local so the chunk
+    // walk below indexes a local instead of re-reading the closure-captured
+    // array on every iteration of the hottest chronicle write path.
+    const insertStmts = fightInsertStatements;
     // Reset the queue in place (the buffer keeps its pre-sized capacity): a flush
     // keeps the same buffer alive, so the bounded chronicle write path leaves
     // no per-flush array allocation for the GC. The queue holds complete
@@ -228,7 +232,7 @@ ${placeholders}`,
     // construction: the bound is a constant, so the hot chunk walk never
     // re-reads the table's length property on every iteration.
     for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
-      const { rowParams, statement, args } = fightInsertStatements[s];
+      const { rowParams, statement, args } = insertStmts[s];
       while (pLen - offset >= rowParams) {
         // Each chunk owns its pre-sized bind buffer: the flush copies into
         // the retained array by index — no per-chunk allocation, and no
