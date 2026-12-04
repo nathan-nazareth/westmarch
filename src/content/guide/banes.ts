@@ -145,7 +145,7 @@ export const BANES: Record<string, string> = {
   golfimbul: "slain by Bandobras Took at the Battle of Greenfields",
 
   // ── Beasts, orcs and other fell folk ──
-  smaug: "slain by Bard's black arrow over Lake-town",
+  smaug: "slain by Bard's black arrow while he lay on his hoard in Erebor, having just landed after visiting Lake-town; his body fell upon Dale and burned the town — 'The Hobbit', ch. 14",
   scatha: "slain by Fram",
   "fell-beast": "slain by Éowyn at the Pelennor Fields",
   gorbag: "slain by Shagrat in the quarrel over the mithril-shirt",
