@@ -252,8 +252,14 @@ export function powerOf(f: Fighter): number {
 }
 
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
+  // Bind the per-fighter power once and hand it to explainFight's result
+  // sides: powerOf recomputes powerScore (raw + ageEffect) when f.power is
+  // absent, and resolveFight already paid for it in pa/pb — the old code
+  // recomputed both on every non-cached judgment.
   const pa = powerOf(a);
   const pb = powerOf(b);
+  if (a.power === undefined) a.power = pa;
+  if (b.power === undefined) b.power = pb;
 
   let aWins: boolean;
   if (pa !== pb) aWins = pa > pb;
