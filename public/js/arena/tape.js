@@ -190,10 +190,16 @@ export function updateFightButton() {
 
 export function showError(msg) {
   const el = $("arena-error");
+  // updateFightButton re-renders on every center update; when the same error is
+  // already on screen, keep it quietly instead of yanking focus (and scroll)
+  // away from wherever the reader is looking.
+  const alreadyShown = !el.hidden && el.textContent === msg;
   el.textContent = msg;
   el.hidden = false;
   el.setAttribute("tabindex", "-1");
-  el.focus({ preventScroll: true });
-  el.scrollIntoView({ block: "nearest" });
+  if (!alreadyShown) {
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "nearest" });
+  }
 }
 export function hideError() { $("arena-error").hidden = true; }
