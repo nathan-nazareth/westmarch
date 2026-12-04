@@ -341,7 +341,10 @@ export function renderRanks() {
     if (c) q.set("a", c.slug);
     if (partner) q.set("b", partner.slug);
     const li = document.createElement("li");
-    li.innerHTML = `<a href="/arena?${q}" aria-label="${esc(c.name)}, ranked ${rank}${partner ? ` versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
+    const linkLabel = partner
+      ? `replay ${esc(c.name)} vs ${esc(partner.name)} (ranked ${rank})`
+      : `replay ${esc(c.name)} (ranked ${rank})`;
+    li.innerHTML = `<a href="/arena?${q}" title="${linkLabel}" aria-label="${esc(c.name)}, ranked ${rank}${partner ? ` versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";
