@@ -1186,7 +1186,7 @@ body {
   color: var(--ink-soft); padding: 6px 14px; border-radius: var(--radius-hair);
   cursor: pointer; font-size: 0.85rem;
 }
-.details-toggle:hover { background: var(--ink-soft); color: var(--paper-raised); }
+.details-toggle:hover { background: var(--rubric-wash); border-color: var(--rubric-soft); color: var(--rubric); }
 .details-toggle:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
   outline-offset: var(--space-1);
