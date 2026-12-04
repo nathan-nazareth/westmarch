@@ -1,3 +1,5 @@
+import { normName } from "./names.js";
+
 export const BOOK_NAMES: Record<string, string> = {
   h: "The Hobbit",
   l: "The Lord of the Rings",
@@ -72,6 +74,16 @@ const SKIP_AUTO_PHRASES = new Set([
   "Goblins",
   "Orcs",
 ]);
+
+// Compat view for the tools: phrases compared after accent/case/punctuation
+// folding, exactly how the arena folds fighter names.
+export function normalizePhrase(s: string): string {
+  return normName(s);
+}
+
+export function isPoisonedPhrase(s: string): boolean {
+  return SKIP_AUTO_PHRASES.has(normName(s));
+}
 
 export function isLinkablePhrase(phrase: string, kind: "character" | "place"): boolean {
   const clean = phrase.trim();

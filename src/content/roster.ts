@@ -242,7 +242,7 @@ const MEN_THIRD: Row[] = [
 
 // ── Hobbits ──
 const HOBBITS: Row[] = [
-  ["Bilbo Baggins", "Bilbo,Burglar", "Hobbit", "the Shire", 48, 78, 62, 58, 55, 111, "Riddled a dragon; gave away the Arkenstone; vanished in a flash."],
+  ["Bilbo Baggins", "Bilbo,Burglar", "Hobbit", "the Shire", 48, 78, 62, 58, 55, 111, "Riddled a dragon; gave away the Arkenstone; vanished in a flash.", [135, "M"]],
   ["Frodo Baggins", "Frodo,Mr. Underhill", "Hobbit", "the Fellowship", 40, 88, 55, 62, 45, 51, "Bore the Ring to the Sammath Naur; lost a finger, gained a song."],
   ["Samwise Gamgee", "Sam", "Hobbit", "the Fellowship", 64, 80, 62, 58, 42, 38, "The gardener of Bag End, who bore the Ring for a little while and carried Frodo to the Cracks of Doom."],
   ["Meriadoc Brandybuck", "Merry", "Hobbit", "the Fellowship", 48, 78, 66, 64, 40, 37, "Knelt the Witch-king low with a dagger of Westernesse."],
@@ -250,7 +250,7 @@ const HOBBITS: Row[] = [
   ["Gollum", "Sméagol", "Hobbit", "the Anduin", 55, 60, 62, 70, 60, 560, "Kept the Ring five hundred years; danced into the Fire with it.", [600, "T"]],
   ["Déagol", "", "Hobbit", "the Anduin", 50, 50, 50, 60, 20, 30, "Found the Ring fishing; his best friend killed him for it, claiming it was his own birthday."],
   ["Bandobras Took", "Bullroarer Took,Bullroarer", "Hobbit", "the Shire", 72, 60, 78, 68, 55, 75, "Four foot five and rode a horse; knocked Golfimbul's head into a hole."],
-  ["Gerontius Took", "the Old Took", "Hobbit", "the Shire", 48, 68, 45, 40, 60, 130, "Thain for seventy-two years; had a thing for Gandalf's fireworks."],
+  ["Gerontius Took", "the Old Took", "Hobbit", "the Shire", 48, 68, 45, 40, 60, 130, "Thain for seventy-two years; had a thing for Gandalf's fireworks.", [135, "M"]],
   ["Lobelia Sackville-Baggins", "Lobelia", "Hobbit", "the Shire", 38, 45, 48, 42, 25, 78, "Umbrella-wielder; defied ruffians with spoons in the end."],
   ["Farmer Maggot", "Maggot", "Hobbit", "the Shire", 66, 62, 60, 52, 48, 55, "His dogs bite, his mushrooms are famous, and Frodo fears all three."],
   ["Hamfast Gamgee", "the Gaffer,Gaffer Gamgee", "Hobbit", "the Shire", 55, 58, 48, 42, 50, 72, "Gaffer of Bag End; gardener with firm opinions."],
@@ -285,7 +285,7 @@ const DWARVES: Row[] = [
   ["Náin", "", "Dwarf", "Erebor", 84, 72, 86, 76, 76, 134, "Felled by Azog at Azanulbizar moments before his son's charge."],
   ["Grór", "", "Dwarf", "Iron Hills", 72, 70, 74, 66, 74, 250, "Founded the realm of the Iron Hills; Dáin's grandfather."],
   ["Gimli", "Gimli son of Glóin", "Dwarf", "the Fellowship", 99, 95, 100, 95, 100, 139, "Beat Legolas by one orc at Helm's Deep; walked the Paths of the Dead."],
-  ["Azaghâl", "Lord of Belegost", "Dwarf", "Belegost", 84, 76, 86, 74, 80, 400, "Stabbed Glaurung in the belly with his last strength as he died."],
+  ["Azaghâl", "Lord of Belegost", "Dwarf", "Belegost", 84, 76, 86, 74, 80, 400, "Stabbed Glaurung in the belly with his last strength as he died.", [420, "T"]],
   ["Telchar", "", "Dwarf", "Nogrod", 58, 85, 70, 50, 72, 350, "Greatest of dwarf-smiths; forged Angrist and Narsil."],
   ["Mîm", "", "Petty-dwarf", "Amon Rûdh", 55, 70, 62, 55, 62, 180, "The last petty-dwarf; sold Túrin's band to orcs for gold."],
 ];

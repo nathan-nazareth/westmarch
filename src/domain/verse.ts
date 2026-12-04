@@ -70,6 +70,12 @@ function countEntries(body: string, splitOn: RegExp): number {
   return m ? m.length : 0;
 }
 
+// Compat view for the tools: the entry counter, keyed by the document slug.
+export function countVerseEntries(slug: string, body: string): number {
+  const spec = VERSE_SPECS.find((s) => s.slug === slug);
+  return countEntries(body, spec ? spec.splitOn : /^## /gm);
+}
+
 export function readVerseIndex(dataFs: DataFs): VerseMeta[] {
   return VERSE_SPECS.map((spec) => {
     const body = dataFs.readText(spec.file) ?? "";

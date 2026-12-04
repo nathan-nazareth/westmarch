@@ -50,9 +50,11 @@ export function createRouter(platform: Platform) {
   const beginFightWrite = db.prepare("BEGIN IMMEDIATE");
   const commitFightWrite = db.prepare("COMMIT");
   const rollbackFightWrite = db.prepare("ROLLBACK");
-  // The bounded-trim DELETE runs at most once per FIGHT_SLACK duels. Prepare
-  // it once at construction so the rare trim path issues one bound parameter
-  // instead of a chronicle-statement-cache lookup plus a bound SQL run.
+  // The bounded-trim DELETE runs at most once per FIGHT_SLACK duels.
+  // Pre-prepare it once at construction so the rare trim path issues one
+  // bound parameter instead of paying the chronicler-statement-cache lookup
+  // on every periodic trim — avoids re-parsing the SQL string that is only
+  // ever executed during batch flushes.
   const trimFightsWrite = db.prepare("DELETE FROM fights WHERE id <= ?");
   // A reader request sends a mail, and a mail cannot be taken back. Two
   // windows guard the route: one for each reader, and one for the whole

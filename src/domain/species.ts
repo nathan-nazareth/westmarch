@@ -7,7 +7,7 @@ export const SPECIES: Record<string, { maxAge: number; vigor: Vigor }> = {
   Maia: { maxAge: 40000, vigor: "I" },
   Spirit: { maxAge: 40000, vigor: "I" },
   Elf: { maxAge: 4500, vigor: "I" },
-  "Half-elf": { maxAge: 4500, vigor: "M" },
+  "Half-elf": { maxAge: 8000, vigor: "M" },
   "Half-Maia": { maxAge: 12000, vigor: "I" },
   Dwarf: { maxAge: 350, vigor: "T" },
   "Petty-dwarf": { maxAge: 250, vigor: "T" },

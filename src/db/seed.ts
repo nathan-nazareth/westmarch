@@ -6,6 +6,7 @@ import { PACK_FOLK } from "../content/packs/index.js";
 import { GUIDE } from "../content/guide/characters.js";
 import { RELATIONS, GROUPS, PLACES, ARTICLES, PLACE_REGIONS, PLACE_LINK_ALIASES } from "../content/guide/world.js";
 import { DEEP_PLACES } from "../content/guide/places-deep.js";
+import { BANES, UNNAMED_SPOUSES } from "../content/guide/banes.js";
 import { DICTIONARY } from "../content/guide/dictionary.js";
 import { SPECIES, normalize, slugify } from "../domain/species.js";
 import { powerScore } from "../domain/combat.js";
@@ -121,6 +122,14 @@ export async function seedDatabase() {
   // otherwise a typo silently falls back to the blurb.
   const unknownGuide = Object.keys(GUIDE).filter((k) => !slugs.has(k));
   if (unknownGuide.length) throw new Error(`GUIDE has unknown slugs: ${unknownGuide.join(", ")}`);
+  // Same guard for the bane lines and the unnamed-spouse flags: a typo would
+  // otherwise silently drop a person's Bane or Spouse section. Folk slugs
+  // count too — that is where pages like Celebrían live.
+  const pageSlugs = new Set([...slugs, ...folkSlugs]);
+  const unknownBanes = Object.keys(BANES).filter((k) => !pageSlugs.has(k));
+  if (unknownBanes.length) throw new Error(`BANES has unknown slugs: ${unknownBanes.join(", ")}`);
+  const unknownSpouses = UNNAMED_SPOUSES.filter((k) => !pageSlugs.has(k));
+  if (unknownSpouses.length) throw new Error(`UNNAMED_SPOUSES has unknown slugs: ${unknownSpouses.join(", ")}`);
   const placeSlugSet = new Set(PLACES.map((p) => p[0]));
   const unknownDeep = Object.keys(DEEP_PLACES).filter((k) => !placeSlugSet.has(k));
   if (unknownDeep.length) throw new Error(`DEEP_PLACES has unknown slugs: ${unknownDeep.join(", ")}`);
@@ -162,8 +171,12 @@ export async function seedDatabase() {
     }
   });
 
-  const n = (db.query("SELECT COUNT(*) AS n FROM characters").get() as { n: number }).n;
-  if (n !== ROSTER.length + folkRows.length) throw new Error(`Expected ${ROSTER.length + folkRows.length} characters, got ${n}`);
+  // Every roster and folk slug must sit in the table — count-based sums break
+  // once the db already carries folk rows from an earlier seed.
+  const missing = [...slugs, ...folkSlugs].filter(
+    (s) => !(db.query("SELECT 1 AS x FROM characters WHERE slug = ?").get(s) as { x: number } | undefined)?.x,
+  );
+  if (missing.length) throw new Error(`characters missing slugs: ${missing.join(", ")}`);
   // Guide content: places, relations (+ group companions), articles
   // Every place must be filed under a contents-page region — fail fast if not.
   const regionOf: Record<string, string> = {};
@@ -269,7 +282,7 @@ export async function seedDatabase() {
     }
   }
 
-  console.log(`⚔️  Seeded ${n} warriors into db/duels.db`);
+  console.log(`⚔️  Seeded ${slugs.size + folkSlugs.size} warriors into db/duels.db`);
   const top = db.query("SELECT name, power FROM characters ORDER BY power DESC LIMIT 12").all() as any[];
   console.log("\nTop 12 by effective power:");
   top.forEach((t, i) => console.log(`  ${String(i + 1).padStart(2)}. ${t.name.padEnd(28)} ${t.power}`));
