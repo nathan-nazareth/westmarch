@@ -18,27 +18,6 @@ export function cleanCached(s: string): string {
   return result;
 }
 
-/** Levenshtein distance for the typo-tolerant alias search. */
-export function lev(a: string, b: string): number {
-  const m = a.length, n = b.length;
-  if (!m) return n;
-  if (!n) return m;
-  let prev = new Array(n + 1);
-  let cur = new Array(n + 1);
-  for (let i = 0; i <= n; i++) prev[i] = i;
-  for (let i = 1; i <= m; i++) {
-    cur[0] = i;
-    for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(
-        prev[j] + 1,
-        cur[j - 1] + 1,
-        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
-      );
-    }
-    [prev, cur] = [cur, prev];
-  }
-  return prev[n];
-}
 // ─── Fuzzy search scoring — matches public/js/arena/search.js ──────────────
 
 const WORD_SPLIT_RE = /[^a-z0-9]+/;
@@ -47,7 +26,7 @@ const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
 let levPrev: Int32Array = new Int32Array(64);
 let levCur: Int32Array = new Int32Array(64);
 
-function lev(a: string, b: string): number {
+export function lev(a: string, b: string): number {
   const m = a.length;
   const n = b.length;
   if (!m) return n;
