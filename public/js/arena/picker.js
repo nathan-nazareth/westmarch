@@ -72,6 +72,12 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     if (setInput) {
       const input = $(`input-${side}`);
       input.value = "";
+      // Reset the box chrome to match the emptied input: the clear button only
+      // means anything with text in it, and the has-text border highlight
+      // would otherwise keep reading "filled" on an empty slot.
+      const clearBtn = $(`clear-${side}`);
+      if (clearBtn) clearBtn.hidden = true;
+      input.closest(".searchbox")?.classList.remove("has-text");
       // Like the mirror-duel door, the slot is left empty: hand the keys back
       // to the search box, so a different name is one keystroke away instead
       // of the user hunting for the input again.

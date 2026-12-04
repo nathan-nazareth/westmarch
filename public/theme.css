@@ -10,7 +10,7 @@ select{cursor:pointer;}textarea{resize:vertical;}input[type="checkbox"],input[ty
 /* forced-colors (High Contrast): keep focus rings visible, drop shadows that high-contrast flattens */
 @media (forced-colors: active){:focus-visible{outline:2px solid;outline-offset:2px;}button:hover,button:active{box-shadow:none;}button{border:1px solid;}.skip-link{box-shadow:none;border:1px solid;}mark,::selection{background:Highlight;color:HighlightText;}input::placeholder,textarea::placeholder{opacity:1;color:GrayText;}}
 /* prefers-contrast: more: strengthen borders and focus visibility */
-@media (prefers-contrast: more){:root{--focus-width:3px;}input,textarea,select{border-color:color-mix(in srgb,currentColor 70%,transparent);}button{border:1px solid color-mix(in srgb,currentColor 50%,transparent);}hr{border-top-color:color-mix(in srgb,currentColor 50%,transparent);}mark{background:color-mix(in srgb,currentColor 35%,transparent);}
+@media (prefers-contrast: more){:root{--focus-width:3px;}input,textarea,select{border-color:color-mix(in srgb,currentColor 70%,transparent);}button{border:1px solid color-mix(in srgb,currentColor 50%,transparent);}hr{border-top-color:color-mix(in srgb,currentColor 50%,transparent);}figure{border-color:color-mix(in srgb,currentColor 40%,transparent);}mark{background:color-mix(in srgb,currentColor 35%,transparent);}
 ::selection{background:color-mix(in srgb,currentColor 45%,transparent);}}
 /* prefers-contrast: less: soften emphasis while keeping focus rings legible */
 @media (prefers-contrast: less){input:hover,textarea:hover,select:hover{border-color:color-mix(in srgb,currentColor 40%,transparent);}hr{border-top-color:color-mix(in srgb,currentColor 18%,transparent);}mark{background:color-mix(in srgb,currentColor 12%,transparent);}}
