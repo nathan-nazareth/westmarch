@@ -718,11 +718,14 @@ export function wireSearchBoxes() {
             // plainly who is already standing where instead of a dead-end
             // "no warriors found".
             const isOpponent = !!(q && opponent && normalize(q) === normalize(opponent.name));
-            const close = !isOpponent && q ? searchRoster(q, opponent?.slug)[0] : null;
+            const near = !isOpponent && q ? searchRoster(q, opponent?.slug).slice(0, 2) : [];
+            const missHint = near.length
+              ? ` — did you mean ${near.map((c) => `${c.name}${aliasHint(c, q)}`).join(" or ")}?`
+              : "";
             searchStatus.textContent = isOpponent
               ? `${opponent.name} already stands on the other side — pick a different warrior.`
               : q
-                ? `No warriors found${close ? ` — did you mean ${close.name}${aliasHint(close, q)}?` : ""} — try a shorter name or a different spelling.`
+                ? `No warriors found${missHint} — try a shorter name or a different spelling.`
                 : "Enter a warrior's name to search.";
           }
         }
