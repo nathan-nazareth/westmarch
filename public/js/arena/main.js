@@ -72,10 +72,18 @@ document.addEventListener("keydown", (e) => {
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (state.resolving) return;
-  // Both warriors chosen: focus the Resolve button.
+  // Both warriors chosen: focus the Resolve button — but when the pair is a
+  // mirror duel (Resolve button disabled), hand the caret to side B so the
+  // reader can replace one warrior instead of focusing a dead control.
   if (state.a && state.b) {
     e.preventDefault();
-    $("fight-btn")?.focus();
+    const btn = $("fight-btn");
+    if (btn?.disabled) {
+      const inputB = $("input-b");
+      if (inputB) { inputB.focus(); inputB.select(); }
+    } else {
+      btn?.focus();
+    }
     return;
   }
   // One warrior chosen: hand the caret to the open slot so the duel can be completed.
@@ -175,23 +183,9 @@ copyBtn.title = "Press C to copy the duel link";
 const fightBtn = $("fight-btn");
 fightBtn.setAttribute("aria-keyshortcuts", "f");
 fightBtn.title = "Press F to focus, then Enter to resolve the duel";
-document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "f" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if (!state.a || !state.b) return;
-  // A ready button that is disabled is a mirror duel: instead of focusing a
-  // dead control, hand the caret to side B so one side can be replaced.
-  if (fightBtn.disabled && !state.resolving) {
-    e.preventDefault();
-    const inputB = $("input-b");
-    inputB.focus();
-    inputB.select();
-    return;
-  }
-  e.preventDefault();
-  fightBtn.focus();
-});
+// The "f" keydown listener lives in the first block above (near the top of
+// the module) so a mirror-duel board (Resolve button disabled) hands the
+// caret to side B instead of focusing a dead control.
 // "Enter" fires a ready duel from anywhere outside the search boxes — the
 // natural follow-up once both warriors are on the board. A focused button
 // already activates on Enter natively, so it is left alone.
