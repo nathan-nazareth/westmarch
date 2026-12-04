@@ -37,7 +37,7 @@ function mark(text, query) {
 // Folk of the Red Book are searchable but have no duel record: the books
 // never showed how strong they are, so there is nothing behind their ⚡.
 const powerLabel = (c) => (c.duellable === false ? `no record of strength` : `⚡${isEldest(c) ? " " + UNKNOWN : " " + c.power}`);
-import { searchRoster } from "./search.js";
+import { searchRoster, topScore } from "./search.js";
 import { clearResult } from "./fight.js";
 import { updateCenter } from "./tape.js";
 
@@ -584,9 +584,14 @@ export function wireSearchBoxes() {
         clearTimeout(pickTimer);
         pickTimer = setTimeout(() => {
           const list = searchRoster(q, opponent?.slug);
+          // searchRoster always surfaces "closest few" near-misses when
+          // nothing hits, so a lone result is not proof of a real match:
+          // gate the auto-pick on a genuine score so pausing after a stray
+          // typo never silently adopts a warrior the reader never meant.
           if (
             list.length === 1 &&
-            (!opponent || list[0].slug !== opponent.slug)
+            (!opponent || list[0].slug !== opponent.slug) &&
+            topScore(q, opponent?.slug) > 0
           ) {
             const match = list[0];
             pick(side, match, { setInput: true });

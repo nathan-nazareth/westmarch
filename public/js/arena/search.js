@@ -147,3 +147,18 @@ export function searchRoster(q, excludeSlug) {
     : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power).slice(0, 10);
   return picked.map((x) => x.c);
 }
+
+/** Highest real match score for a query (the no-hit near-miss surface does not
+ *  count). Callers use it to tell a genuine hit from searchRoster's
+ *  "closest few" fallback, so auto-picks never adopt a near-miss. */
+export function topScore(q, excludeSlug) {
+  const qn = normalize(q);
+  if (!qn || !store.searchIndex) return 0;
+  let best = 0;
+  for (const c of store.searchIndex) {
+    if (c.slug === excludeSlug) continue;
+    const s = scoreTokens(c.tokens, c.ctokens, c.cwords, qn);
+    if (s > best) { best = s; if (best === 100) break; }
+  }
+  return best;
+}
