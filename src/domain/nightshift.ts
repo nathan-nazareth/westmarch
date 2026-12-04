@@ -1,118 +1,121 @@
+// ─── Night-shift status — the board the ten sessions report to ─────────────
+// Each session writes its own small JSON file into data/nightshift/ and the
+// board reads them all. Nothing polls: the file mtimes are read once per
+// request and the browser ticks its own clock locally, so a running shift
+// costs nothing to watch.
+//
+// A session's file is the single source of truth for "is this one done?".
+// It is written by the session itself, never assumed by the board.
+//
+// The files are read through a DataFs (see src/api/platform.ts): the Bun
+// server reads them off disk, the Cloudflare Worker reads the copies bundled
+// into its script.
 import type { DataFs } from "../api/platform.js";
 
-export interface ShiftWindow {
-  startedAt: string;
-  endsAt: string;
-}
+export type SessionState = "working" | "done" | "blocked" | "idle";
 
 export interface SessionReport {
   id: string;
   title: string;
   scope: string;
-  state: "working" | "done" | "blocked" | "idle";
+  state: SessionState;
+  /** What the session has finished so far, in its own words. */
   summary: string;
-  startedAt: string;
+  /** ISO timestamp of the last heartbeat. */
   updatedAt: string;
+  /** ISO timestamp of when the session started. */
+  startedAt: string;
+  /** Free-form notes: what it did, what it found, what it could not do. */
   notes: string[];
+  /** Check results the session ran and passed, e.g. { lore: "59/59" }. */
   checks: Record<string, string>;
+  /** How many commits the session made. */
   commits: number;
 }
 
-export interface NightShiftBoard {
+export interface NightShift {
+  /** ISO timestamp when the shift started. */
   startedAt: string;
+  /** ISO timestamp the shift is scheduled to end. */
   endsAt: string;
+  sessions: SessionReport[];
+  /** Aggregate counts for the board's summary line. */
   totals: {
     sessions: number;
     working: number;
     done: number;
     blocked: number;
     idle: number;
+    /** Sessions whose last heartbeat is older than this — stale, not done. */
     stale: number;
   };
-  sessions: SessionReport[];
 }
 
-const STALE_AFTER_MS = 45 * 60 * 1000;
+/** A heartbeat older than this means the session has gone quiet. */
+export const STALE_AFTER_MS = 45 * 60 * 1000;
 
-export function shiftWindow(dataFs: DataFs): ShiftWindow {
-  const raw = dataFs.readText("nightshift.json");
-  if (!raw) return { startedAt: "", endsAt: "" };
-  try {
-    const parsed = JSON.parse(raw) as Partial<ShiftWindow>;
-    return {
-      startedAt: typeof parsed.startedAt === "string" ? parsed.startedAt : "",
-      endsAt: typeof parsed.endsAt === "string" ? parsed.endsAt : "",
-    };
-  } catch {
-    return { startedAt: "", endsAt: "" };
-  }
-}
-
-function isStale(s: SessionReport): boolean {
-  if (s.state === "done" || s.state === "idle" || !s.updatedAt) return false;
-  const t = Date.parse(s.updatedAt);
-  if (!Number.isFinite(t)) return false;
-  return Date.now() - t > STALE_AFTER_MS;
-}
-
-export function readNightShift(dataFs: DataFs, window: ShiftWindow): NightShiftBoard {
-  const files = dataFs
-    .listDir("nightshift")
-    .filter((f) => /^session-.*\.json$/i.test(f))
-    .sort();
-
+/**
+ * Read every session report in `data/nightshift/`. A missing or malformed file
+ * is reported as an idle session rather than an error — the board must never
+ * break because one session wrote its file badly.
+ */
+export function readNightShift(dataFs: DataFs, window: { startedAt: string; endsAt: string }): NightShift {
   const sessions: SessionReport[] = [];
+  let files: string[] = [];
+  try {
+    files = dataFs.listDir("nightshift").filter((f) => f.endsWith(".json")).sort();
+  } catch { /* no shift running yet */ }
+
   for (const f of files) {
-    const raw = dataFs.readText(`nightshift/${f}`);
-    if (!raw) continue;
     try {
-      const s = JSON.parse(raw) as Partial<SessionReport>;
-      const state =
-        s.state === "working" || s.state === "done" || s.state === "blocked" || s.state === "idle"
-          ? s.state
-          : "idle";
+      const raw = JSON.parse(dataFs.readText(`nightshift/${f}`) ?? "null") as Partial<SessionReport>;
       sessions.push({
-        id: String(s.id ?? f.replace(/\.json$/i, "")),
-        title: String(s.title ?? f),
-        scope: String(s.scope ?? ""),
-        state,
-        summary: String(s.summary ?? ""),
-        startedAt: String(s.startedAt ?? ""),
-        updatedAt: String(s.updatedAt ?? ""),
-        notes: Array.isArray(s.notes) ? s.notes.map(String) : [],
-        checks: s.checks && typeof s.checks === "object" ? (s.checks as Record<string, string>) : {},
-        commits: Number(s.commits ?? 0),
+        id: String(raw.id ?? f.replace(/\.json$/, "")),
+        title: String(raw.title ?? f.replace(/\.json$/, "")),
+        scope: String(raw.scope ?? ""),
+        state: (["working", "done", "blocked", "idle"] as const).includes(raw.state as SessionState)
+          ? (raw.state as SessionState) : "idle",
+        summary: String(raw.summary ?? ""),
+        updatedAt: String(raw.updatedAt ?? ""),
+        startedAt: String(raw.startedAt ?? ""),
+        notes: Array.isArray(raw.notes) ? raw.notes.map(String) : [],
+        checks: raw.checks && typeof raw.checks === "object" ? raw.checks as Record<string, string> : {},
+        commits: Number(raw.commits ?? 0),
       });
     } catch {
-      // Ignore malformed session status files.
+      sessions.push({
+        id: f.replace(/\.json$/, ""), title: f.replace(/\.json$/, ""), scope: "",
+        state: "idle", summary: "unreadable status file", updatedAt: "", startedAt: "",
+        notes: [], checks: {}, commits: 0,
+      });
     }
   }
 
-  let working = 0;
-  let done = 0;
-  let blocked = 0;
-  let idle = 0;
-  let stale = 0;
-
-  for (const s of sessions) {
-    if (s.state === "working") working++;
-    else if (s.state === "done") done++;
-    else if (s.state === "blocked") blocked++;
-    else idle++;
-    if (isStale(s)) stale++;
-  }
-
-  return {
-    startedAt: window.startedAt,
-    endsAt: window.endsAt,
-    totals: {
-      sessions: sessions.length,
-      working,
-      done,
-      blocked,
-      idle,
-      stale,
-    },
-    sessions,
+  const now = Date.now();
+  const totals = {
+    sessions: sessions.length,
+    working: sessions.filter((s) => s.state === "working").length,
+    done: sessions.filter((s) => s.state === "done").length,
+    blocked: sessions.filter((s) => s.state === "blocked").length,
+    idle: sessions.filter((s) => s.state === "idle").length,
+    // Stale means "was working and has gone quiet" — a session that never
+    // started is idle, not stale.
+    stale: sessions.filter((s) => {
+      if (s.state === "done" || s.state === "idle") return false;
+      const t = Date.parse(s.updatedAt);
+      return !t || now - t > STALE_AFTER_MS;
+    }).length,
   };
+
+  return { startedAt: window.startedAt, endsAt: window.endsAt, sessions, totals };
+}
+
+/** The shift window — when the night began and when it should end. */
+export function shiftWindow(dataFs: DataFs): { startedAt: string; endsAt: string } {
+  try {
+    const raw = JSON.parse(dataFs.readText("nightshift.json") ?? "null");
+    return { startedAt: String(raw?.startedAt ?? ""), endsAt: String(raw?.endsAt ?? "") };
+  } catch {
+    return { startedAt: "", endsAt: "" };
+  }
 }

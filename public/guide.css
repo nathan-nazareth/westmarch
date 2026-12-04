@@ -123,6 +123,7 @@ body {
   overscroll-behavior: contain; /* scrolling inside the list shouldn't chain back to the page */
   scrollbar-width: thin;
   scrollbar-color: var(--paper-edge) transparent;
+  scrollbar-gutter: stable; /* prevent layout shift when the scrollbar appears — mirrors the arena dropdown below */
   /* A long match list scrolls with a thin parchment ruler instead of the
      browser's default bar — the arena's dropdown gets the same treatment. */
   animation: dropIn var(--duration-fast) var(--ease-emphasized);
