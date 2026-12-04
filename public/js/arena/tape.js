@@ -79,8 +79,13 @@ function renderTape() {
     tip.hidden = true;
     tip.innerHTML = `<span class="tw">${esc(state.a.name)} · <b>${vaTxt}</b></span><span class="tl">${esc(state.b.name)} · <b>${vbTxt}</b></span>`;
     div.appendChild(tip);
+    // The tip panel shows on focus for keyboard users AND on hover for mouse
+    // users, so anyone resting a cursor on a row sees which side of it leads
+    // — the same split the bars paint, in text not colour.
     div.addEventListener("focus", () => { tip.hidden = false; });
     div.addEventListener("blur", () => { tip.hidden = true; });
+    div.addEventListener("pointerenter", () => { tip.hidden = false; });
+    div.addEventListener("pointerleave", () => { tip.hidden = true; });
     // The bars and the two end labels print rounded values; a hover title keeps
     // the exact numbers to hand on — most useful on the power line, where the
     // decimal is what actually decides a close duel.
