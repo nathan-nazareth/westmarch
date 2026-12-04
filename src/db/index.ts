@@ -123,6 +123,14 @@ export function createSchema(): void {
   `);
 }
 
+// Transaction control hoisted to prepared statements: exec() re-parses the
+// SQL text on every call, while a cached statement runs straight to the
+// Vdbe — the write path that opens and closes a fight-write transaction
+// stops paying a SQL parse at each BEGIN/COMMIT/ROLLBACK boundary.
+const beginStmt = rawDb.prepare("BEGIN");
+const commitStmt = rawDb.prepare("COMMIT");
+const rollbackStmt = rawDb.prepare("ROLLBACK");
+
 export const db: DbHandle = {
   query(sql: string) {
     const stmt = getStmt(sql);
@@ -137,12 +145,12 @@ export const db: DbHandle = {
   exec: (sql: string) => rawDb.exec(sql),
   close: () => rawDb.close(),
   transaction: (fn: () => void) => {
-    rawDb.exec("BEGIN");
+    beginStmt.run();
     try {
       fn();
-      rawDb.exec("COMMIT");
+      commitStmt.run();
     } catch (err) {
-      rawDb.exec("ROLLBACK");
+      rollbackStmt.run();
       throw err;
     }
   },
