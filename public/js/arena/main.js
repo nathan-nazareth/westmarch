@@ -441,6 +441,11 @@ document.addEventListener("keydown", (e) => {
 
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.ctrlKey || e.metaKey || e.altKey) return;
+  // The search boxes own their Escape (cancel the search, close their
+  // dropdown — see picker.js); without this guard the event would also
+  // bubble here and reset the whole board behind the reader's back.
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (!$("verdict").hidden) {
     e.preventDefault();
     reset();
