@@ -57,7 +57,7 @@ export const FIGHT_CAP = 4096;
  *  copy stays one or two b-tree pages either way; the win is fewer
  *  transactions, not fewer pages. The bundled Worker database also stays
  *  within its memory budget. */
-export const FIGHT_SLACK = FIGHT_CAP / 128;
+export const FIGHT_SLACK = FIGHT_CAP / 64;
 
 /** Total duels ever judged — the highest fight id.
  *
