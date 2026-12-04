@@ -131,10 +131,16 @@ function hashCode(s: string): number {
 // a repeat portrait for an imageless fighter pays one Map lookup instead
 // of re-escaping, re-scoring and re-templating the whole card on the hot
 // serving path.
+//
+// The cache keys on the slug alone: portraits are served per slug and
+// name/species/faction are roster properties of that slug, so one slug
+// always renders the same card. A composite key would pay four
+// string concatenations — a fresh allocation before the Map lookup on
+// every hit — for no extra discrimination power.
 const SVG_CACHE = new Map<string, string>();
 
 export function portraitSVG(c: { slug: string; name: string; species: string; faction: string }): string {
-  const key = c.slug + "|" + c.name + "|" + c.species + "|" + c.faction;
+  const key = c.slug;
   const cached = SVG_CACHE.get(key);
   if (cached !== undefined) return cached;
   const [dark, light] = SVG_PALETTES[c.species] ?? ["#222", "#999"];
