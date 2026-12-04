@@ -95,13 +95,16 @@ function renderTape() {
       // the other warrior's real figure.
       div.title = `${row.label} — ${state.a.name}: ${vaTxt} · ${state.b.name}: ${vbTxt}`;
     }
-    // Append bars after tip so focus/blur listeners survive
-    div.innerHTML +=
+    // Append bars after tip so focus/blur listeners survive. Must use
+    // insertAdjacentHTML: re-assigning innerHTML would re-parse the children
+    // and replace the live tip node, so the focus/blur handlers would then
+    // toggle a detached clone and the hover tip would never appear.
+    div.insertAdjacentHTML("beforeend",
       `<span class="tv left${unknownA ? " unknown" : ""}">${unknownA ? "?" : vaTxt}</span>` +
       `<span class="tbar left"><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="tfill${unknownA ? " unknown" : ""}" x="0" y="0" width="0" height="6" rx="3" /></svg></span>` +
       `<span class="tlabel">${row.label}${wt}</span>` +
       `<span class="tbar right"><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="tfill${unknownB ? " unknown" : ""}" x="0" y="0" width="0" height="6" rx="3" /></svg></span>` +
-      `<span class="tv right${unknownB ? " unknown" : ""}">${unknownB ? "?" : vbTxt}</span>`;
+      `<span class="tv right${unknownB ? " unknown" : ""}">${unknownB ? "?" : vbTxt}</span>`);
     tape.appendChild(div);
     const wl = div.querySelector(".tbar.left .tfill");
     const wr = div.querySelector(".tbar.right .tfill");
