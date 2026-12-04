@@ -38,7 +38,14 @@ export function prefill() {
     // in a mirror duel.
     if (state.b?.slug && state.b.slug === state.a?.slug) {
       const cand = (featB && featB.slug !== state.a.slug) ? featB : store.roster.characters?.find((c) => c.slug !== state.a.slug);
-      if (cand) pick("b", cand, { setInput: true, quiet: true });
+      if (cand) {
+        pick("b", cand, { setInput: true, quiet: true });
+        const st = document.getElementById("search-status-b");
+        if (st) {
+          const msg = `Both sides named ${pa || state.a.slug} — side B now shows ${cand.name}.`;
+          st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
+        }
+      }
     }
   } else {
     // A bare arrival never leaves side A empty: use the featured warrior, or
