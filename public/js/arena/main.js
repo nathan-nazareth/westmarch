@@ -213,18 +213,6 @@ document.addEventListener("keydown", (e) => {
 // double-fire; that way both buttons and shortcuts land on the same handler.
 document.addEventListener("keydown", (e) => {
   if ((e.key !== "Enter" && e.key !== " ") || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  // Verdict visible: let the rematch handler below own this keypress instead of
-  // trying to activate the already-hidden fight-btn (it is disabled during a
-  // resolve-in-flight anyway). Standalone links/buttons keep their native action.
-  if (!(e.target instanceof Element) || !e.target.closest("button") && !e.target.closest("a")) return;
-});
-
-// A verdict on the board invites a quick re-fight: Enter or Space from anywhere
-// fires the rematch button so keyboard users don't have to tab back to it.
-document.addEventListener("keydown", (e) => {
-  if ((e.key !== "Enter" && e.key !== " ") || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   if ($("verdict").hidden) return;
   const t = e.target;
   // Don't steal keys inside search boxes, text areas, or from focused buttons / links (they handle themselves).
