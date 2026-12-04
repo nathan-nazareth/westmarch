@@ -1,7 +1,7 @@
 // ── History, footer and the leaderboard ───────────────────────────────────
 // On serverless (the Worker, readonly roster) matchups live in this browser's
 // localStorage; on the Bun server the chronicle is authoritative.
-import { $, esc, hooks, isEldest, normName, state, store, UNKNOWN } from "./core.js";
+import { $, REDUCED, esc, hooks, isEldest, normName, state, store, UNKNOWN } from "./core.js";
 
 const localMatches = () => {
   try { return JSON.parse(localStorage.getItem("matchups") || "[]"); } catch { return []; }
@@ -131,7 +131,9 @@ function wireHistoryList(ul) {
       // so the user lands exactly on the next action rather than a generic
       // page top that may be a header far above the duel area.
       const board = document.getElementById("fight-btn");
-      board?.scrollIntoView({ block: "center", behavior: "smooth" });
+      // Reduced motion: a replay still lands the reader on the board, but without the
+      // smooth travel — "auto" is an instant jump, "smooth" animates it.
+      board?.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
       // A replay re-arms both sides, so the Resolve button is now enabled: focus
       // it (not just scroll it) so keyboard users land exactly on the next
       // action instead of having to hunt for the button at the top.
