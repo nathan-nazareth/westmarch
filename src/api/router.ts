@@ -165,6 +165,11 @@ ${placeholders}`,
   // object is rebuilt only when the page actually changes.
   const FIGHTS_MIME = "application/json; charset=utf-8";
   let memoizedFightsResult: { type: "body"; status: number; body: string; mime: string } | null = null;
+  // The read-only Worker answers every /api/fights poll with the same empty
+  // page (history is client-side), so the per-poll json() allocation and its
+  // JSON.stringify collapse into one memoized body.
+  const EMPTY_FIGHTS_RESULT: { type: "body"; status: number; body: string; mime: string } =
+    { type: "body", status: 200, body: "[]", mime: FIGHTS_MIME };
   // The /api/stats payload is a pure function of the duel count (the
   // character total and the weight table are constants for the router's
   // lifetime), so memoize its encoded bytes the way the fights poll does:
@@ -1038,7 +1043,7 @@ ${placeholders}`,
     }
 
     if (path === "/api/fights") {
-      if (!platform.writable) return json([]); // history is client-side on serverless
+      if (!platform.writable) return EMPTY_FIGHTS_RESULT; // history is client-side on serverless
       // A poll that finds the ring and the deferred db-history cache both
       // unchanged since the last-built response reuses it: the two state
       // values that built the memoized rows (pendingSeq + response version)
