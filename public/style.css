@@ -863,6 +863,13 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   .card.victorious { box-shadow: none; border-width: 2px; }
 }
 
+/* Empty-state shimmer — the arena waits in anticipation, not silence. */
+.empty-hint { animation: promptGlow 3s var(--ease) infinite; }
+@keyframes promptGlow {
+  0%, 100% { color: var(--quiet); text-shadow: none; }
+  50%      { color: #c49a3c; text-shadow: 0 0 18px rgba(201, 162, 39, .22); }
+}
+
 /* Keyboard-shortcut hint bar at the bottom of the arena. */
 .kb-hint { text-align: center; margin: var(--space-4) 0; color: var(--quiet); font-size: 0.85rem; line-height: 1.8; }
 .kb-hint kbd { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 3px; padding: 1px 6px; font-family: var(--font-sans-mono, monospace); color: var(--parchment); font-size: 0.8rem; }
