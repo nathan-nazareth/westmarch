@@ -1216,3 +1216,8 @@ body {
   pointer-events: none;
 }
 .hint-tip[hidden] { display: none; }
+
+/* Reduced-motion users see the search dropdown appear instantly: the theme's
+   global reduced-motion rule covers elements (a/button/inputs/tables) but not
+   the #search-drop div, which animates in via the dropIn keyframes above. */
+@media (prefers-reduced-motion: reduce) { #search-drop { animation: none; } }
