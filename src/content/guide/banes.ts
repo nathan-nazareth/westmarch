@@ -1,0 +1,168 @@
+// ─── Guide: per-character bane (how each person died) ──────────────────────
+//
+// BANES holds one line per person whose death the books record. Three rules
+// drive the data, mirroring the family sections:
+//   • no death recorded        → no entry, and the page shows no Bane line
+//   • died of old age          → "old age"
+//   • died, manner unrecorded  → "unknown"
+// People who sailed to the Blessed Realm while alive (Elrond, Frodo, Gimli…)
+// and the deathless Powers get no entry. One direction only — the router
+// linkifies the names.
+export const BANES: Record<string, string> = {
+  // ── The Powers (no bane — they do not die) ──
+  // manwe, varda, ulmo, aule, yavanna, mandos, nienna, irmo, este, vaire,
+  // tulkas, nessa, orome, vana, eonwe, arien, tilion, osse, uinen, ilmare,
+  // salmar, tom-bombadil, goldberry, melkor-prime, morgoth-diminished,
+  // sauron, ungoliant-hungry, ungoliant-unlight, radagast, alatar, pallando
+
+  // ── The fallen of the First Age ──
+  miriel: "died of grief and weariness after bearing Fëanor — the first death among the Eldar",
+  finwe: "slain by Melkor at Formenos",
+  feanor: "mortally wounded by the Balrogs at Dagor-nuin-Giliath; his body burned to ash",
+  maedhros: "cast himself into a fiery chasm, the Silmaril burning his hand",
+  celegorm: "slain by Dior in Menegroth",
+  caranthir: "slain in the sack of Menegroth",
+  curufin: "slain in the sack of Menegroth",
+  amrod: "slain in the assault on the Mouths of Sirion",
+  amras: "slain in the assault on the Mouths of Sirion",
+  fingolfin: "slain by Morgoth before the gates of Angband",
+  fingon: "slain by Gothmog, Lord of Balrogs",
+  turgon: "died in the fall of Gondolin",
+  aredhel: "slain by Eöl's poisoned dart in Gondolin",
+  elenwe: "died on the crossing of the Helcaraxë",
+  aegnor: "fell in the Dagor Bragollach",
+  angrod: "fell in the Dagor Bragollach",
+  glorfindel: "fell fighting the Balrog at Cirith Thoronath; returned, reborn, in the Third Age",
+  ecthelion: "slain in Gondolin, drowning Gothmog with him in the King's fountain",
+  rog: "slain in the fall of Gondolin",
+  elemmakil: "slain in the fall of Gondolin",
+  eol: "put to death from the walls of Gondolin by Turgon's judgment",
+  maeglin: "cast from the walls of Gondolin by Tuor",
+  edrahil: "slain in the dungeons of Tol-in-Gaurhoth",
+  gelmir: "tortured to death before the trenches of Dagor Bragollach",
+  finrod-felagund: "slain by Sauron's wolf in the dungeons of Tol Sirion",
+  orodreth: "slain at the fall of Minas Tirith on Tol Sirion",
+  gwindor: "died of wounds taken at the Nirnaeth Arnoediad",
+  thingol: "slain by the dwarves of Nogrod over the Nauglamír",
+  mablung: "slain defending the Nauglamír in the sack of Menegroth",
+  luthien: "died of grief in Doriath; mortal at last, laid down her life in Tol Galen",
+  beren: "died of wounds taken in the wolf-hunt",
+  dior: "slain by the sons of Fëanor in Menegroth",
+  beleg: "slain by Túrin's own sword at Amon Rûdh",
+  amdir: "slain at the Nirnaeth Arnoediad",
+  haldir-of-brethil: "slain at the Nirnaeth Arnoediad",
+  morwen: "died at the Stone of the Hapless, worn out by her wanderings",
+  nienor: "leapt from the cliff at Cabed-en-Aras",
+  turin: "fell upon his own sword at Cabed-en-Aras",
+  finduilas: "slain by orcs, pinned to a tree in the Forest of Brethil",
+  huor: "slain defending the rearguard at the Nirnaeth, pierced by a venomed arrow",
+  hador-lorindol: "slain at the Nirnaeth Arnoediad",
+  barahir: "slain with his outlaw band by Sauron's hunters, betrayed by Gorlim",
+  bregolas: "fell in the Dagor Bragollach",
+  baragund: "fell in the Dagor Bragollach",
+  belegund: "fell in the Dagor Bragollach",
+  mim: "slain by Húrin at Amon Rûdh",
+  aerin: "burned in Brodda's hall after Túrin's vengeance",
+  hunthor: "struck by a falling stone in the dragon-hunt",
+  haldad: "slain in an orc-raid",
+  bor-the-faithful: "slain at the Nirnaeth, fighting Ulfang's treachery",
+  ulfang-the-black: "slain at the Nirnaeth by the sons of Bór",
+  saeros: "fled in terror and fell from a high place",
+  carcharoth: "slain by Huan, dying of the wolf-hunt's wounds",
+  draugluin: "slain by Huan at Tol Sirion",
+  huan: "died of wounds from the wolf-hunt with Carcharoth",
+  glaurung: "slain by Túrin's sword in the ravine of Cabed-en-Aras",
+  ancalagon: "cast down by Eärendil upon Thangorodrim",
+  azaghal: "slain in battle with Glaurung, having wounded him",
+  celebrimbor: "slain by Sauron in the sack of Eregion",
+  gil-galad: "slain by Sauron's burning hand in the siege of Barad-dûr",
+
+  // ── Númenor, Arnor and Gondor ──
+  elros: "old age",
+  erendis: "unknown",
+  elendil: "slain by Sauron beside Gil-galad at the Dagorlad siege",
+  isildur: "slain by orc-arrows at the Gladden Fields",
+  anarion: "slain by a stone cast from Barad-dûr",
+  ar-pharazon: "drowned with his fleet in the ruin of Númenor",
+  "tar-miriel": "drowned in the ruin of Númenor",
+  eldacar: "old age",
+  castamir: "slain by Eldacar",
+  earnur: "rode to Minas Morgul against the Witch-king and was never seen again",
+  eorl: "slain in battle with the Easterlings in the Wold",
+  fram: "slain by the dwarves quarrelling over Scatha's hoard",
+  helm-hammerhand: "froze to death where he stood at Helm's Deep, in the Long Winter",
+  wulf: "slain by Fréaláf in Meduseld",
+  theodred: "slain at the Fords of Isen",
+  grimbold: "slain at the Fords of Isen",
+  hama: "slain defending the gate at Helm's Deep",
+  haldir: "slain at the battle of Helm's Deep",
+  halbarad: "slain at the Pelennor Fields",
+  theoden: "slain at the Battle of the Pelennor Fields",
+  forlong: "slain at the Pelennor Fields",
+  denethor-ii: "burned himself on a pyre in Rath Dínen",
+  boromir: "slain by the Uruk-hai at Amon Hen",
+  aragorn: "old age",
+  eomer: "old age",
+  finduilas-of-dol-amroth: "faded in the shadow of Minas Tirith",
+  girion: "slain by Smaug's fire when Dale burned",
+  brand: "slain defending Dale in the War of the Ring",
+
+  // ── The Wise and the fell ──
+  gandalf: "slain by the Balrog on Zirakzigil — and returned clothed in white",
+  "gandalf-the-grey": "slain by the Balrog on Zirakzigil — and returned clothed in white",
+  saruman: "slain by Gríma at Bag End; his spirit wasted away westward",
+  grima: "shot by the Hobbits' arrows at Bag End's gate",
+  witch-king-of-angmar: "slain by Éowyn and Merry at the Pelennor Fields",
+  nazgul: "perished when the One Ring was destroyed in Mount Doom",
+  khamul: "perished when the One Ring was destroyed in Mount Doom",
+  durins-bane: "slain by Gandalf on Zirakzigil",
+  gothmog: "slain by Ecthelion in the fountains of Gondolin",
+
+  // ── The Shire ──
+  bilbo-baggins: "old age, in the West",
+  gerontius-took: "old age",
+  hamfast-gamgee: "old age",
+  rosie-cotton: "old age",
+  meriadoc-brandybuck: "old age",
+  peregrin-took: "old age",
+  gollum: "fell with the Ring into the Fire of Mount Doom",
+  deagol: "murdered by Sméagol for the Ring",
+
+  // ── The Dwarves ──
+  thorin-oakenshield: "slain at the Battle of Five Armies",
+  fili: "slain defending Thorin at the Battle of Five Armies",
+  kili: "slain defending Thorin at the Battle of Five Armies",
+  balin: "slain by orcs in Moria",
+  oin: "taken by the Watcher in the Water at Moria's west-gate",
+  ori: "slain defending Balin's tomb in Moria",
+  thrain-ii: "died a captive in Dol Guldur, his Ring taken by the Necromancer",
+  thror: "slain by Azog in Moria",
+  nain: "slain by Azog at Nanduhirion",
+  dain-ironfoot: "fell before the Gate of Erebor in the War of the Ring",
+  azog: "slain by Dáin Ironfoot at Nanduhirion",
+  bolg: "slain by Beorn at the Battle of Five Armies",
+  great-goblin: "slain by Gandalf in Goblin-town",
+  golfimbul: "slain by Bandobras Took at the Battle of Greenfields",
+
+  // ── Beasts, orcs and other fell folk ──
+  smaug: "slain by Bard's black arrow over Lake-town",
+  scatha: "slain by Fram",
+  fell-beast: "slain by Éowyn at the Pelennor Fields",
+  gorbag: "slain by Shagrat in the quarrel over the mithril-shirt",
+  grishnakh: "slain in Fangorn, caught by the trees",
+  bert: "turned to stone with the dawn",
+  tom: "turned to stone with the dawn",
+  william: "turned to stone with the dawn",
+};
+
+// Spouses the books record by implication only — a named child (or children)
+// exists, but the books never name the wife or husband. The Spouse section on
+// these pages reads "unknown" instead of disappearing.
+export const UNNAMED_SPOUSES: string[] = [
+  "anarion", "azog", "baragund", "bard-the-bowman", "belegund", "beorn",
+  "beor", "beregond", "bor-the-faithful", "boromir-of-beor", "bregolas",
+  "dain-ironfoot", "dis", "eldacar", "elendil", "elros", "eorl", "gror",
+  "haldad", "helm-hammerhand", "imrahil", "isildur", "marach", "nain",
+  "tar-atanamir", "tar-minastir", "thrain-ii", "thror", "thranduil",
+  "ulfang-the-black",
+];
