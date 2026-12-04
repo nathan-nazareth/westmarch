@@ -165,11 +165,11 @@ export async function loadHistory() {
   const canDismiss = fromLocal && store.roster?.readonly;
   const ul = $("history-list");
   wireHistoryList(ul);
-  // Reset navigation state whenever the list refreshes — a clear, a stale-row
-  // dismiss or a server-side reload all start the reader back at the top of
-  // whichever order they were using before.
+  // Reset the scroll position whenever the list refreshes — a clear, a
+  // stale-row dismiss or a server-side reload all start the reader back at
+  // the top of whichever order they were using before. The chosen order
+  // (historyAsc) is preserved so a refresh never silently reverts it.
   historyOffset = 0;
-  historyAsc = false;
   if (!list.length) {
     ul.innerHTML = '<li class="quiet">No matchups yet. Choose two warriors to begin the chronicle.</li>';
     const clearBtn = document.querySelector("[data-history-clear]");

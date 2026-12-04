@@ -961,4 +961,5 @@ html.is-glitching body {
 @media (prefers-reduced-motion: reduce) {
   html.is-glitching body { animation: none; }
   .empty-hint { animation: none; } /* the waiting shimmer is decorative; reduced-motion users get a static hint */
+  .dropdown, .card { animation: none; } /* entrance settles are decorative too; reduced-motion users see them appear instantly */
 }
