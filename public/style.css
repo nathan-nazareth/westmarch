@@ -305,6 +305,11 @@ h1 {
   grid-template-columns: 42px 1fr 92px 1fr 42px;
   align-items: center; gap: var(--space-2);
   font-size: .82rem;
+  /* the hover/focus washes on stat rows already exist but snap in — giving the
+     background its own short fade makes them read as the rest of the arena,
+     which eases every state change on the shared fast curve. */
+  transition: background-color var(--duration-fast) var(--ease), border-radius var(--duration-fast) var(--ease);
+  border-radius: var(--radius-sm);
 }
 .tape-row .tv { color: var(--parchment); font-variant-numeric: tabular-nums; transition: color var(--duration-slow) var(--ease); }
 .tape-row .tv.left { text-align: left; }
@@ -346,8 +351,8 @@ h1 {
 /* Subtle hover lift on focusable tape rows signals interactivity — the row
    brightens slightly and gains a hairline highlight so keyboard users know
    each stat line is reachable by Tab before they reach for Enter. */
-.tape-row:not(.is-power):hover { background: rgba(201, 162, 39, .04); border-radius: var(--radius-sm); }
-.tape-row:focus-within { background: rgba(201, 162, 39, .07); border-radius: var(--radius-sm); }
+.tape-row:not(.is-power):hover { background: rgba(201, 162, 39, .04); }
+.tape-row:focus-within { background: rgba(201, 162, 39, .07); }
 
 /* ── Resolve button & tools ── */
 .fight-btn {
