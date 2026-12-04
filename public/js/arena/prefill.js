@@ -25,12 +25,28 @@ export function prefill() {
       // left half-dead.
       let cand = (featB && featB.slug !== state.a.slug) ? featB : (featA && featA.slug !== state.a.slug ? featA : null);
       if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.a.slug);
-      if (cand) pick("b", cand, { setInput: true, quiet: true });
+      if (cand) {
+        pick("b", cand, { setInput: true, quiet: true });
+        // A link naming only side A was backfilled quietly — say plainly on
+        // side B who stands in so the duel reads as a suggestion, not a pick.
+        if (!pb) {
+          const st = document.getElementById("search-status-b");
+          if (st) st.textContent = `No side B in the link — ${cand.name} stands in; pick anyone to begin the chronicle.`;
+        }
+      }
     }
     if (!state.a && state.b) {
       let cand = (featA && featA.slug !== state.b.slug) ? featA : (featB && featB.slug !== state.b.slug ? featB : null);
       if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.b.slug);
-      if (cand) pick("a", cand, { setInput: true, quiet: true });
+      if (cand) {
+        pick("a", cand, { setInput: true, quiet: true });
+        // A link naming only side B was backfilled quietly — say plainly on
+        // side A who stands in so the duel reads as a suggestion, not a pick.
+        if (!pa) {
+          const st = document.getElementById("search-status-a");
+          if (st) st.textContent = `No side A in the link — ${cand.name} stands in; pick anyone to begin the chronicle.`;
+        }
+      }
     }
     // A shared link can carry the same slug on both sides — quietly swap
     // side B for a featured warrior (or, when the featured one is missing or
