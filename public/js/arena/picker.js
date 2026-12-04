@@ -733,14 +733,27 @@ export function wireSearchBoxes() {
             // "no warriors found".
             const isOpponent = !!(q && opponent && normalize(q) === normalize(opponent.name));
             const near = !isOpponent && q ? searchRoster(q, opponent?.slug).slice(0, 2) : [];
+            // A clickable door like the blur-miss link: each suggestion prefills
+            // through the shared ?<side>=<slug> URL (the other side's slug rides
+            // along so the click never clobbers a picked opponent), so a typo
+            // is one click from the corrected pick instead of a retype.
             const missHint = near.length
-              ? ` — did you mean ${near.map((c) => `${c.name}${aliasHint(c, q)}`).join(" or ")}?`
+              ? ` — did you mean ${near.map((c) => {
+                  const otherSide = side === "a" ? "b" : "a";
+                  const other = state[otherSide]?.slug;
+                  const tail = other && other !== c.slug ? `&${otherSide}=${esc(other)}` : "";
+                  return `<a href="?${side}=${esc(c.slug)}${tail}">${esc(c.name)}</a>${aliasHint(c, q)}`;
+                }).join(" or ")}?`
               : "";
-            searchStatus.textContent = isOpponent
-              ? `${opponent.name} already stands on the other side — pick a different warrior.`
-              : q
-                ? `No warriors found${missHint} — try a shorter name or a different spelling.`
-                : "Enter a warrior's name to search.";
+            if (isOpponent) {
+              searchStatus.textContent = `${opponent.name} already stands on the other side — pick a different warrior.`;
+            } else if (q) {
+              // innerHTML: the near-miss names are clickable links; every
+              // dynamic value is esc()-ed before it reaches the markup.
+              searchStatus.innerHTML = `No warriors found${missHint} — try a shorter name or a different spelling.`;
+            } else {
+              searchStatus.textContent = "Enter a warrior's name to search.";
+            }
           }
         }
       } else if (e.key === "Escape") {
