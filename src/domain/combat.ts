@@ -48,15 +48,20 @@ export interface FightResult {
   canon: CanonNote | null;
 }
 
+// Destructure once at module scope: rawScore's hot loop then multiplies by
+// true local constants instead of doing a property lookup on WEIGHTS five
+// times per call (single source of truth stays WEIGHTS).
+const { weapon: W_WEAPON, strength: W_STRENGTH, experience: W_EXP, mental: W_MENTAL, agility: W_AGILITY } = WEIGHTS;
+
 export function rawScore(
   s: Pick<Stats, "strength" | "mental" | "weapon" | "agility" | "experience">,
 ): number {
   return (
-    s.weapon * WEIGHTS.weapon +
-    s.strength * WEIGHTS.strength +
-    s.experience * WEIGHTS.experience +
-    s.mental * WEIGHTS.mental +
-    s.agility * WEIGHTS.agility
+    s.weapon * W_WEAPON +
+    s.strength * W_STRENGTH +
+    s.experience * W_EXP +
+    s.mental * W_MENTAL +
+    s.agility * W_AGILITY
   );
 }
 
