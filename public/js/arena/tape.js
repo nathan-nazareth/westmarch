@@ -184,6 +184,9 @@ export function toggleTape() {
     tapeToggle.setAttribute("aria-expanded", String(!collapsed));
   }
   if (tapeLabel) tapeLabel.hidden = collapsed;
+  // An expand that leaves the rows off-screen is a trap: bring the tape back
+  // into view so the reader sees the comparison they just asked for.
+  if (!collapsed) tape.scrollIntoView({ block: "nearest" });
 }
 
 /** The Resolve button: enabled only for two different warriors. */
