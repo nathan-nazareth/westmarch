@@ -19,9 +19,10 @@ export async function deliverRequest(p: RequestPayload): Promise<string | null> 
         body: JSON.stringify(p),
       });
       if (res.ok) return "formspree";
-    } catch {
-      // Fall through to Resend / local storage fallback.
-    }
+    } catch { /* fall through to no-provider below */ }
+    // A failing Formspree is final: the keeper chose it, so the
+    // reader's note is not quietly resent elsewhere.
+    return null;
   }
 
   const resendKey = process.env.RESEND_API_KEY?.trim();
@@ -63,18 +64,18 @@ export async function deliverRequest(p: RequestPayload): Promise<string | null> 
   return null;
 }
 
-export function mailtoLink(p: RequestPayload, toEmail: string): string {
-  if (!toEmail) return "";
-  const subject = `[Westmarch ${p.kind}] ${p.name}`;
+export function mailtoLink(p: RequestPayload, to: string): string {
+  const subject = `Red Book addition: ${p.name} (${p.kind})`;
   const body = [
+    `Please add this to the Red Book:`,
+    ``,
+    `What: ${p.name}`,
     `Kind: ${p.kind}`,
-    `Subject: ${p.name}`,
-    p.book ? `Book: ${p.book}` : "",
-    p.email ? `From: ${p.email}` : "",
-    "",
+    `From the books: ${p.book || "(not said)"}`,
+    ``,
+    `What it is:`,
     p.meaning,
-  ]
-    .filter(Boolean)
-    .join("\n");
-  return `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    p.email ? `Reply to: ${p.email}` : ``,
+  ].join("\n");
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

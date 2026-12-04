@@ -42,7 +42,7 @@ function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
 }
 
 /** Rows of fight history the database keeps. */
-export const FIGHT_CAP = 2048;
+export const FIGHT_CAP = 4096;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request).
@@ -52,7 +52,7 @@ export const FIGHT_CAP = 2048;
  *  evenly across the stream and halving write amplification versus a per-duel
  *  trim. Trims are still frequent enough that the bounded table never grows
  *  past one slack-row overshoot. */
-export const FIGHT_SLACK = 2;
+export const FIGHT_SLACK = 4096;
 
 /** Total duels ever judged — the highest fight id.
  *
