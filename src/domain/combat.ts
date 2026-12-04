@@ -76,8 +76,21 @@ export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
   return 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3);
 }
 
+/** Pre-computed raw + power in one pass — saves a second ageEffect call on resolveFight's hot path. */
+export interface Scored {
+  raw: number;
+  power: number;
+}
+
+export function scoreFighter(s: Stats, overridePower?: number): Scored {
+  const raw = rawScore(s);
+  const power = overridePower ?? Math.round(raw * ageEffect(s.age, s.maxAge, s.vigor) * 10) / 10;
+  return { raw, power };
+}
+
+/** Computes power for callers that don't need the raw score. */
 export function powerScore(s: Stats): number {
-  return Math.round(rawScore(s) * ageEffect(s.age, s.maxAge, s.vigor) * 10) / 10;
+  return scoreFighter(s).power;
 }
 
 const STAT_LABELS: Array<{ key: keyof Pick<Stats, "weapon" | "strength" | "experience" | "mental" | "agility">; label: string }> = [
