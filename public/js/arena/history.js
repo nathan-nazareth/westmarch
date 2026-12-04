@@ -121,10 +121,13 @@ function wireHistoryList(ul) {
     const loser = button.dataset.loserSlug;
     if (winner && loser) {
       hooks.loadMatchup?.(winner, loser);
-      // Reflect the replayed matchup in the URL so a refresh or share keeps it
+      // Reflect the replayed matchup in the URL so a refresh or share keeps it.
+      // Use the row's own slugs, not state: loadMatchup may still be settling,
+      // and a refight can have the winner on either side — the URL must record
+      // exactly the two warriors this row just chose, in the slots it passed.
       const sp = new URLSearchParams();
-      if (state.a?.slug) sp.set("a", state.a.slug);
-      if (state.b?.slug) sp.set("b", state.b.slug);
+      sp.set("a", winner);
+      sp.set("b", loser);
       history.replaceState(null, "", `${location.pathname}?${sp}`);
       // A replay begins up at the fight board: when the tap came from the
       // chronicle down at the page's foot, bring the Resolve button into view
