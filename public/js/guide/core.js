@@ -101,7 +101,7 @@ export function paragraphs(html) {
 
 // ── Relations, grouped for the foot of a page ──
 export const REL_GROUPS = [
-  ["Parents", ["father", "mother"]],
+  ["Parents", ["father", "mother", "parent"]],
   ["Spouse", ["spouse"]],
   ["Children", ["child"]],
   ["Siblings", ["sibling"]],
@@ -111,7 +111,7 @@ export const REL_GROUPS = [
   ["Foes & fates", ["enemy", "slayer", "slain-by"]],
 ];
 export const relLabel = (r) => ({
-  father: "father", mother: "mother", child: "child", spouse: "married", sibling: "sibling",
+  father: "father", mother: "mother", parent: "parent", child: "child", spouse: "married", sibling: "sibling",
   cousin: "cousin", uncle: "uncle", ancestor: "descends from", kin: "kin", mentor: "taught by",
   student: "taught", master: "master of", servant: "served", companion: "companion", ally: "ally",
   enemy: "foe", slayer: "slew", "slain-by": "slain by",

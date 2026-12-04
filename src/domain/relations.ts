@@ -17,7 +17,7 @@ export interface ResolvedRelation {
 const REVERSE_RELATION: Record<string, string> = {
   father: "child",
   mother: "child",
-  child: "kin",
+  child: "parent",
   ancestor: "kin",
   grandfather: "kin",
   uncle: "kin",
