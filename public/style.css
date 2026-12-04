@@ -388,13 +388,6 @@ h1 {
   color: var(--win);
   text-transform: uppercase;
   padding: 4px 0 6px;
-  opacity: 0;
-  transform: translateY(2px);
-  transition: opacity var(--duration-slow) var(--ease), transform var(--duration-slow) var(--ease);
-}
-.verdict-settled.show {
-  opacity: 1;
-  transform: translateY(0);
 }
 .verdict-settled[hidden] { display: none; }
 
