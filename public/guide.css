@@ -1165,6 +1165,10 @@ body {
   cursor: pointer; font-size: 0.85rem;
 }
 .details-toggle:hover { background: var(--ink-soft); color: var(--paper-raised); }
+.details-toggle:focus-visible {
+  outline: var(--focus-width) solid var(--rubric);
+  outline-offset: var(--space-1);
+}
 @media (max-width: 600px) {
   .reading-ch-body { padding-left: 2px; }
 }
