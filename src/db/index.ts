@@ -30,13 +30,38 @@ function getStmt(sql: string): StatementSync {
   return stmt;
 }
 
+export interface QueryResult {
+  all(...params: any[]): any[];
+  get(...params: any[]): any;
+  run(...params: any[]): any;
+  prepare(sql: string): StatementSync;
+}
+
+// One result object per distinct SQL text. The hot duel path calls
+// db.query(...) on every arena request; a fresh call used to allocate a
+// new four-method closure object each time. The shape is keyed on the SQL
+// text, so a result object is built once per query and reused — the request
+// path now takes zero per-call allocations. The underlying statement was
+// already cached and captured, so nothing re-parses.
+const queryResultCache = new Map<string, QueryResult>();
+
+function getQuery(sql: string): QueryResult {
+  let q = queryResultCache.get(sql);
+  if (!q) {
+    const stmt = getStmt(sql);
+    q = {
+      all: (...params: any[]) => stmt.all(...params),
+      get: (...params: any[]) => stmt.get(...params) ?? null,
+      run: (...params: any[]) => stmt.run(...params),
+      prepare: (s: string) => getStmt(s),
+    };
+    queryResultCache.set(sql, q);
+  }
+  return q;
+}
+
 export interface DbHandle {
-  query(sql: string): {
-    all(...params: any[]): any[];
-    get(...params: any[]): any;
-    run(...params: any[]): any;
-    prepare(sql: string): StatementSync;
-  };
+  query(sql: string): QueryResult;
   prepare(sql: string): StatementSync;
   exec(sql: string): void;
   close(): void;
@@ -133,13 +158,7 @@ const rollbackStmt = rawDb.prepare("ROLLBACK");
 
 export const db: DbHandle = {
   query(sql: string) {
-    const stmt = getStmt(sql);
-    return {
-      all: (...params: any[]) => stmt.all(...params),
-      get: (...params: any[]) => stmt.get(...params) ?? null,
-      run: (...params: any[]) => stmt.run(...params),
-      prepare: (s: string) => getStmt(s),
-    };
+    return getQuery(sql);
   },
   prepare: (sql: string) => getStmt(sql),
   exec: (sql: string) => rawDb.exec(sql),
