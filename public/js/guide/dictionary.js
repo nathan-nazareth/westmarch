@@ -184,7 +184,11 @@ export async function renderDictionary(presetQuery = "") {
     }
     // The list may sit in the browser's cache for a couple of minutes; the
     // word just written must show up now, not after the cache turns over.
-    browse = (await fetchWords("", { cache: "no-store" })) || browse;
+    // The refresh can only fail when the server is unreachable — which is
+    // precisely the state that just routed the word into this browser — so
+    // a failure keeps the cached list rather than throwing an uncaught
+    // error out of the form's flow.
+    try { browse = (await fetchWords("", { cache: "no-store" })) || browse; } catch { /* the server is gone; the cached list will do */ }
     await load();
     syncClear();
   });
