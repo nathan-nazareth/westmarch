@@ -767,18 +767,32 @@ export function wireSearchBoxes() {
             return;
           }
           const hit = store.searchIndex.find((c) => c.slug !== opponent?.slug && c.tokens.some((t) => t === q));
+          // innerHTML, not textContent: the miss message now carries a clickable
+          // closest-match link. Every dynamic value in those messages is esc()
+          // -ed before it reaches here.
           const setStatus = (msg) => {
             const status = document.getElementById(`search-status-${side}`);
-            if (status) status.textContent = msg;
+            if (status) status.innerHTML = msg;
           };
           if (hit) pick(side, store.bySlug.get(hit.slug), { setInput: true });
           else {
             // A typed name that misses on exact match can still be salvaged:
             // name the closest fuzzy match so a typo is one keystroke away.
             const closest = searchRoster(input.value.trim(), opponent?.slug)[0];
-            const hint = closest ? `, closest match: ${closest.name}${aliasHint(closest, input.value.trim())}` : "";
-            if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${typed}”${hint} — keeping ${keep}.`); }
-            else if (input.value.trim()) setStatus(`No warrior exactly named “${input.value.trim()}”${hint} — try another name or clear this slot.`);
+            // A clickable door, not just a hint: clicking the suggested name picks
+            // it directly, so a typo is one click away instead of a retype.
+            // A clickable door, not just a hint: the suggestion links through the
+            // arena's own ?<side>=<slug> prefill, so a typo is one click away
+            // instead of a retype — no new listener needed, it reuses the
+            // shared-URL door. The other side's slug rides along so the reload
+            // never clobbers an already-picked opponent.
+            const otherSide = side === "a" ? "b" : "a";
+            const otherSlug = state[otherSide]?.slug;
+            const hintLink = closest
+              ? `, closest match: <a href="?${side}=${esc(closest.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(closest.name)}</a>${aliasHint(closest, input.value.trim())}`
+              : "";
+            if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${esc(typed)}”${hintLink} — keeping ${esc(keep)}.`); }
+            else if (input.value.trim()) setStatus(`No warrior exactly named “${esc(input.value.trim())}”${hintLink} — try another name or clear this slot.`);
             // The status message only covers the local miss — it does not name
             // who is already standing on the other side. When the other side is
             // filled, add a one-line pointer so the reader knows whether they
