@@ -205,19 +205,25 @@ function explainFight(
   return `${winner.name} held the upper hand across the board (⚡${wp} to ⚡${lp}), led by ${bestWinStat.label} (${winner[bestWinStat.key]} to ${loser[bestWinStat.key]}).`;
 }
 
+/** Resolves a fighter's effective power, reusing a caller-supplied value when present. */
+export function powerOf(f: Fighter): number {
+  return typeof f.power === "number" ? f.power : powerScore(f);
+}
+
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
-  const sa = typeof a.power === "number" ? { raw: rawScore(a), power: a.power } : scoreFighter(a);
-  const sb = typeof b.power === "number" ? { raw: rawScore(b), power: b.power } : scoreFighter(b);
-  const pa = sa.power;
-  const pb = sb.power;
-  const ra = sa.raw;
-  const rb = sb.raw;
+  const pa = powerOf(a);
+  const pb = powerOf(b);
 
   let aWins: boolean;
   if (pa !== pb) aWins = pa > pb;
-  else if (ra !== rb) aWins = ra > rb;
-  else if (a.strength !== b.strength) aWins = a.strength > b.strength;
-  else aWins = a.slug < b.slug;
+  else {
+    // Raw scores matter only as a power tiebreaker — defer their cost to the rare tie path.
+    const ra = rawScore(a);
+    const rb = rawScore(b);
+    if (ra !== rb) aWins = ra > rb;
+    else if (a.strength !== b.strength) aWins = a.strength > b.strength;
+    else aWins = a.slug < b.slug;
+  }
 
   const winnerRaw = aWins ? a : b;
   const loserRaw = aWins ? b : a;

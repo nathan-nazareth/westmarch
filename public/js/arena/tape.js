@@ -35,10 +35,15 @@ export function updateCenter() {
     // The Eldest has no power to print — see the tape rows.
     const pw = (c) => `⚡${isEldest(c) ? UNKNOWN : c.power}`;
     const winnerName = state.a && state.b ? `${state.a.name} ${pw(state.a)} · ${state.b.name} ${pw(state.b)}` : null;
-    tapeToggle.title = winnerName || "";
-    tapeToggle.textContent = winnerName
+    // Respect the collapsed state: re-rendering must not relabel a hidden tape
+    // as open ("the tale of the tape — …") — it would lie about the button's
+    // own effect. toggleTape is the only other writer of this label.
+    const collapsed = tape.classList.contains("collapsed");
+    tapeToggle.title = winnerName ? (collapsed ? "The tale of the tape is hidden — click to expand" : winnerName) : "";
+    tapeToggle.textContent = winnerName && !collapsed
       ? `the tale of the tape — ${winnerName}`
       : `Show full comparison`;
+    tapeToggle.setAttribute("aria-expanded", String(!collapsed));
   }
   if (tapeLabel) tapeLabel.hidden = !both;
   updateFightButton();
