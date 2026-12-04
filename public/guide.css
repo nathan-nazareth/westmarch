@@ -1194,3 +1194,17 @@ body {
 @media (max-width: 640px) {
   .tl-event { grid-template-columns: 1fr; gap: var(--space-1); }
 }
+
+/* ── Hover hints: every word of Tolkien lifts its meaning out of the dictionary ── */
+.hint-word { border-bottom: 1px dotted var(--rubric-soft); cursor: help; }
+.hint-tip {
+  position: absolute; z-index: 60; max-width: 24rem;
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper-raised); color: var(--ink);
+  border: 1px solid var(--paper-edge); border-left: 3px solid var(--rubric);
+  border-radius: var(--radius-hair);
+  box-shadow: 0 4px 14px rgba(36, 29, 18, .18);
+  font-size: .85rem; line-height: 1.5;
+  pointer-events: none;
+}
+.hint-tip[hidden] { display: none; }

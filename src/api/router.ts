@@ -14,7 +14,7 @@ import { scoreMatch } from "../domain/matcher.js";
 import { buildNameIndex, resolveName } from "../domain/names.js";
 import { placeJoin, topNotables } from "../domain/places.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal } from "../db/chronicle.js";
-import { makeLinker, BOOK_NAMES } from "../domain/linker.js";
+import { makeLinker, isLinkablePhrase, BOOK_NAMES } from "../domain/linker.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../domain/relations.js";
 import { buildGlossary, searchGlossary, glossNorm, firstLine, snippetAround, type GlossaryEntry } from "../domain/glossary.js";
 import { kindOf } from "../domain/gender.js";
@@ -1268,6 +1268,26 @@ ${placeholders}`,
           };
         }
         return json({ eras: guideTimelineCache.eras }, 200, cache);
+      }
+
+      if (rest === "hints") {
+        // Hover hints: every Tolkien-unique word mapped to its gloss, one flat
+        // map the client lights up under the reader's cursor. Names and places
+        // pass the auto-linker's prose test, so generic words never hint.
+        const hints: Record<string, string> = {};
+        for (const e of glossary()) {
+          if (e.kind === "article" || !e.gloss) continue;
+          if (e.kind === "word") {
+            hints[e.name] = e.gloss;
+            continue;
+          }
+          if (!isLinkablePhrase(e.name, e.kind)) continue;
+          hints[e.name] = e.gloss;
+          for (const a of e.aliases) {
+            if (isLinkablePhrase(a, e.kind) && hints[a] === undefined) hints[a] = e.gloss;
+          }
+        }
+        return json(hints, 200, cache);
       }
 
       if (rest === "dictionary") {

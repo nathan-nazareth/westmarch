@@ -73,7 +73,7 @@ const SKIP_AUTO_PHRASES = new Set([
   "Orcs",
 ]);
 
-function isLinkablePhrase(phrase: string, kind: "character" | "place"): boolean {
+export function isLinkablePhrase(phrase: string, kind: "character" | "place"): boolean {
   const clean = phrase.trim();
   if (clean.length < 3) return false;
   // Lowercase aliases are search keywords, not proper prose names.

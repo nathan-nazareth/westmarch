@@ -1,0 +1,142 @@
+// Hover hints: every word of Tolkien — a name, a place, a term — lights up
+// under the reader's cursor and lifts its meaning out of the dictionary.
+// One flat map from the server, one regex, one tooltip. Shows on hover only.
+import { content, getJson, dictLocal, dictNorm } from "./core.js";
+
+let map = null; // word -> gloss
+let re = null; // longest phrases first, word-bounded, case-insensitive
+
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const SKIP = "script, style, textarea, input, select, button, code, pre, .hint-word, .hint-tip";
+
+export function loadHints() {
+  if (map) return Promise.resolve(map);
+  const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn) : setTimeout(fn, 300));
+  return new Promise((resolve) => {
+    idle(() => {
+      getJson("/api/guide/hints")
+        .then((server) => {
+          map = server;
+          // The reader's own dictionary entries hint like the rest of the book.
+          for (const w of dictLocal()) {
+            if (w.word && w.gloss && map[w.word] === undefined) map[w.word] = w.gloss;
+          }
+          const keys = Object.keys(map).sort((a, b) => b.length - a.length);
+          if (keys.length) {
+            re = new RegExp(
+              `(?<![\\p{L}\\p{N}_])(${keys.map(escRe).join("|")})(?![\\p{L}\\p{N}_])`,
+              "giu",
+            );
+          }
+          resolve(map);
+        })
+        .catch(() => resolve(null)); // hints are a garnish; a dead route paints nothing
+    });
+  });
+}
+
+function decorate(root) {
+  if (!re || !map) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p = node.parentElement;
+      return p && p.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const text = node.nodeValue;
+    re.lastIndex = 0;
+    if (!re.test(text)) continue;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    let m;
+    re.lastIndex = 0;
+    while ((m = re.exec(text))) {
+      frag.append(text.slice(last, m.index));
+      const span = document.createElement("span");
+      span.className = "hint-word";
+      span.dataset.key = map[m[0]] !== undefined ? m[0] : findKey(m[0]);
+      span.textContent = m[0];
+      frag.append(span);
+      last = m.index + m[0].length;
+    }
+    frag.append(text.slice(last));
+    node.parentNode.replaceChild(frag, node);
+  }
+}
+
+// The match may differ in case from the canonical key ("númenor" vs "Númenor").
+function findKey(matched) {
+  for (const k of Object.keys(map)) {
+    if (dictNorm(k) === dictNorm(matched)) return k;
+  }
+  return matched;
+}
+
+// ── The one tooltip ──
+
+let tip = null;
+
+function showTip(word) {
+  const gloss = map[word.dataset.key];
+  if (!gloss) return;
+  tip ??= (() => {
+    const el = document.createElement("div");
+    el.className = "hint-tip";
+    el.setAttribute("role", "tooltip");
+    document.body.append(el);
+    return el;
+  })();
+  tip.textContent = gloss;
+  const r = word.getBoundingClientRect();
+  tip.hidden = false;
+  let x = r.left + r.width / 2 - tip.offsetWidth / 2;
+  x = Math.max(8, Math.min(x, window.innerWidth - tip.offsetWidth - 8));
+  let y = r.top - tip.offsetHeight - 8;
+  if (y < 8) y = r.bottom + 8;
+  tip.style.left = `${x + window.scrollX}px`;
+  tip.style.top = `${y + window.scrollY}px`;
+}
+
+function hideTip() {
+  if (tip) tip.hidden = true;
+}
+
+document.addEventListener("mouseover", (e) => {
+  const word = e.target.closest?.(".hint-word");
+  if (word) showTip(word);
+});
+document.addEventListener("mouseout", (e) => {
+  if (e.target.closest?.(".hint-word")) hideTip();
+});
+window.addEventListener("scroll", hideTip, { passive: true });
+window.addEventListener("blur", hideTip);
+
+// ── Page hookup ──
+
+// Every page paints #content — watch it once, decorate whatever lands there.
+let decorating = false;
+let queued = false;
+const mo = new MutationObserver(() => {
+  if (decorating || queued) return;
+  queued = true;
+  queueMicrotask(() => {
+    queued = false;
+    if (decorating) return;
+    decorate(content());
+  });
+});
+
+export function startHints() {
+  loadHints().then((m) => {
+    if (!m) return;
+    mo.observe(content(), { childList: true, subtree: true });
+    decorating = true;
+    decorate(content());
+    decorating = false;
+  });
+}
