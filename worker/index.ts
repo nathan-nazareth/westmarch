@@ -50,6 +50,11 @@ interface Content {
 }
 
 let content: Content | null = null;
+// The key array of the bundled content files, computed once per isolate. The
+// verse routes re-read their index on every request, so listing a directory
+// must not re-derive Object.keys (an O(n) pass plus a fresh fallback object)
+// on each call.
+let contentKeys: string[] | null = null;
 
 /**
  * Read the bundled content once per isolate.
@@ -69,6 +74,7 @@ async function loadContent(env: Env, origin: string): Promise<Content> {
     console.error("data/index.json could not be read:", err);
   }
   if (!content) content = empty;
+  contentKeys = Object.keys(content.files);
   return content;
 }
 
@@ -76,7 +82,7 @@ const dataFs = (): DataFs => ({
   readText: (name) => content?.files[name] ?? null,
   listDir: (dir) => {
     const prefix = `${dir}/`;
-    return Object.keys(content?.files ?? {})
+    return (contentKeys ?? [])
       .filter((k) => k.startsWith(prefix))
       .map((k) => k.slice(prefix.length));
   },
