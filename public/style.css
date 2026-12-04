@@ -194,7 +194,7 @@ h1 {
   /* A faint warm inner rim keeps the card from flattening into the arena,
      giving it a shallow inset presence even before it is hovered or selected. */
   box-shadow: inset 0 0 0 1px rgba(201,162,39,.18), 0 4px 16px rgba(0,0,0,.35);
-  transition: border-color var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease), filter var(--duration-slow) var(--ease), transform var(--duration) var(--ease);
+  transition: border-color var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease), filter var(--duration-slow) var(--ease), transform var(--duration) var(--ease), border-radius var(--duration) var(--ease);
   animation: cardIn var(--duration-slow) var(--ease-emphasized); /* matches the tape-fill settle so the card lands in the same curve the stat bars do */
   cursor: pointer;
 }
