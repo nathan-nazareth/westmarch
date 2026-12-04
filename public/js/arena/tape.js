@@ -189,7 +189,7 @@ export function updateFightButton() {
   btn?.classList.toggle("is-ready", both && !same && !state.resolving);
   const swap = $("swap-btn");
   if (swap) swap.toggleAttribute("disabled", !both || same || state.resolving);
-  if (same) showError("Choose two different warriors — no warrior duels himself.");
+  if (same) showError("Choose two different warriors — no warrior duels himself. Use Swap to reverse the sides, or pick a different second fighter.");
   else hideError();
 }
 
