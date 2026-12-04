@@ -144,7 +144,11 @@ export function toggleTape() {
   const collapsed = tape.classList.toggle("collapsed");
   tape.setAttribute("aria-collapsed", String(collapsed));
   if (tapeToggle) {
-    tapeToggle.textContent = collapsed ? "Show full comparison" : "Hide full comparison";
+    // Name the action against the panel that opens or closes — "Show tale of
+    // the tape" / "Hide tale of the tape" — instead of "Show full comparison",
+    // so keyboard and screen-reader users know exactly which region the click
+    // controls before opening it.
+    tapeToggle.textContent = collapsed ? "Show tale of the tape" : "Hide tale of the tape";
     tapeToggle.title = collapsed
       ? "The tale of the tape is hidden — click to expand"
       : "Hide the tale of the tape";
@@ -152,6 +156,7 @@ export function toggleTape() {
   }
   if (tapeLabel) tapeLabel.hidden = collapsed;
 }
+
 
 /** The Resolve button: enabled only for two different warriors. */
 export function updateFightButton() {
