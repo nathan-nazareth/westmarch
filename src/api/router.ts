@@ -15,6 +15,7 @@ import { buildNameIndex, resolveName } from "../domain/names.js";
 import { placeJoin, topNotables } from "../domain/places.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal } from "../db/chronicle.js";
 import { makeLinker, isLinkablePhrase, BOOK_NAMES } from "../domain/linker.js";
+import { BANES, UNNAMED_SPOUSES } from "../content/guide/banes.js";
 import { relationsFor as relationsForRows, type RelationRow } from "../domain/relations.js";
 import { buildGlossary, searchGlossary, glossNorm, firstLine, snippetAround, type GlossaryEntry } from "../domain/glossary.js";
 import { kindOf } from "../domain/gender.js";
@@ -1176,6 +1177,10 @@ ${placeholders}`,
                   ...r,
                   note_html: r.note ? linkify(r.note, c.slug) : "",
                 })),
+                // How this person died — absent when the books record no death
+                // (the deathless Powers, or someone who sailed West alive).
+                bane_html: BANES[c.slug] ? linkify(BANES[c.slug], c.slug) : "",
+                spouse_unknown: UNNAMED_SPOUSES.includes(c.slug) || null,
                 home: (() => { const s = placeData().home.get(c.slug); return s ? { slug: s, name: placeNameOf(s) } : null; })(),
               }
             : null;

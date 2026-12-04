@@ -14,13 +14,24 @@ export async function renderCharacter(slug) {
   const akas = (d.aliases || []).filter(disp).slice(0, 8);
   const akasLine = akas.length ? `<p class="akas">also called <span>${akas.map(esc).join(" · ")}</span></p>` : "";
   const grouped = REL_GROUPS.map(([title, kinds]) => {
-    const rows = (d.relations || []).filter((r) => kinds.includes(r.relation));
+    let rows = (d.relations || []).filter((r) => kinds.includes(r.relation));
+    // A spouse the books record only by implication — a named child, no named
+    // wife or husband — still gets its section, saying so.
+    if (!rows.length && title === "Spouse" && d.spouse_unknown) {
+      rows = [{ other: "", name: "unknown", relation: "spouse", note_html: "" }];
+    }
     if (!rows.length) return "";
     return `<h2>${title}</h2>` + rows.map((r) =>
-      `<div class="rel-row"><span class="rel">${relLabel(r.relation)}</span>` +
-      `<span><a href="/guide/character/${r.other}">${esc(r.name)}</a>${r.note_html ? ` <span class="note">— ${r.note_html}</span>` : ""}</span></div>`
+      r.other
+        ? `<div class="rel-row"><span class="rel">${relLabel(r.relation)}</span>` +
+          `<span><a href="/guide/character/${r.other}">${esc(r.name)}</a>${r.note_html ? ` <span class="note">— ${r.note_html}</span>` : ""}</span></div>`
+        : `<div class="rel-row"><span class="rel">${relLabel(r.relation)}</span><span>${esc(r.name)}</span></div>`
     ).join("");
   }).join("");
+  // The bane — how this person died — only when the books record a death.
+  const bane = d.bane_html
+    ? `<h2>Bane</h2><div class="rel-row"><span class="rel">died</span><span>${d.bane_html}</span></div>`
+    : "";
 
   content().innerHTML = `
     <a class="backlink" href="/guide">← contents</a>
@@ -42,7 +53,7 @@ export async function renderCharacter(slug) {
         ? `<p class="hint">No duel record — the books never showed their strength, so the arena offers no verdict.</p>`
         : `<a class="arena-cta" href="/arena?a=${d.slug}">⚔️ settle who would win, in the arena</a>`}
         ${akasLine}
-        ${grouped ? `<div class="rels">${grouped}</div>` : ""}
+        ${grouped || bane ? `<div class="rels">${grouped}${bane}</div>` : ""}
       </div>
     </div>`;
 }
