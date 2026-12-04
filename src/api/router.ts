@@ -991,7 +991,10 @@ ${placeholders}`,
             rollbackFightWrite.run();
             throw error;
           }
-        } else if (fightQueue.length >= FIGHT_QUEUE_MAX) {
+        // The append above set the queue's new length to qLen + 4, so test
+        // that value directly - the hot duel path keeps no fightQueue.length
+        // property read after the append.
+        } else if (qLen + 4 >= FIGHT_QUEUE_MAX) {
           flushFights();
         }
       }
