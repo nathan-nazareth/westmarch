@@ -133,7 +133,7 @@ export async function seedDatabase() {
     existing.set(row.slug, row.id);
   }
 
-  const tx = db.transaction(() => {
+  db.transaction(() => {
     // A fighter removed from the roster takes its rows with it — but its
     // fight history would then point at a missing fighter, so drop that too.
     // Done FIRST, so a fighter that has taken over another's name does not
@@ -161,7 +161,6 @@ export async function seedDatabase() {
       else folkInsert.run(...row);
     }
   });
-  tx();
 
   const n = (db.query("SELECT COUNT(*) AS n FROM characters").get() as { n: number }).n;
   if (n !== ROSTER.length + folkRows.length) throw new Error(`Expected ${ROSTER.length + folkRows.length} characters, got ${n}`);
@@ -184,12 +183,11 @@ export async function seedDatabase() {
 
   // The content tables are rebuilt from source on every seed (nothing
   // references them by id), so clear them first — they are no longer dropped.
-  const clearContent = db.transaction(() => {
+  db.transaction(() => {
     db.query("DELETE FROM places").run();
     db.query("DELETE FROM relations").run();
     db.query("DELETE FROM articles").run();
   });
-  clearContent();
 
   const insPlace = db.prepare("INSERT INTO places (slug, name, type, books, description, deep, region) VALUES (?,?,?,?,?,?,?)");
   for (const p of dedupedPlaces) insPlace.run(p[0], p[1], p[2], p[3], p[4], DEEP_PLACES[p[0]] ?? "", regionOf[p[0]] ?? "");

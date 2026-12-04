@@ -33,24 +33,10 @@ export interface DbHandle {
   prepare(sql: string): StatementSync;
   exec(sql: string): void;
   close(): void;
+  transaction(fn: () => void): void;
 }
 
-export const db: DbHandle = {
-  query(sql: string) {
-    const stmt = getStmt(sql);
-    return {
-      all: (...params: any[]) => stmt.all(...params),
-      get: (...params: any[]) => stmt.get(...params) ?? null,
-      run: (...params: any[]) => stmt.run(...params),
-      prepare: (s: string) => getStmt(s),
-    };
-  },
-  prepare: (sql: string) => getStmt(sql),
-  exec: (sql: string) => rawDb.exec(sql),
-  close: () => rawDb.close(),
-};
-
-export async function ensureSeeded(): Promise<void> {
+export function createSchema(): void {
   rawDb.exec(`
     CREATE TABLE IF NOT EXISTS characters (
       id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -128,4 +114,33 @@ export async function ensureSeeded(): Promise<void> {
       body   TEXT NOT NULL
     );
   `);
+}
+
+export const db: DbHandle = {
+  query(sql: string) {
+    const stmt = getStmt(sql);
+    return {
+      all: (...params: any[]) => stmt.all(...params),
+      get: (...params: any[]) => stmt.get(...params) ?? null,
+      run: (...params: any[]) => stmt.run(...params),
+      prepare: (s: string) => getStmt(s),
+    };
+  },
+  prepare: (sql: string) => getStmt(sql),
+  exec: (sql: string) => rawDb.exec(sql),
+  close: () => rawDb.close(),
+  transaction: (fn: () => void) => {
+    rawDb.exec("BEGIN");
+    try {
+      fn();
+      rawDb.exec("COMMIT");
+    } catch (err) {
+      rawDb.exec("ROLLBACK");
+      throw err;
+    }
+  },
+};
+
+export async function ensureSeeded(): Promise<void> {
+  createSchema();
 }
