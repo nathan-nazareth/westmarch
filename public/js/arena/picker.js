@@ -353,6 +353,17 @@ function renderOptions(side, list, opponent, query = "") {
       none.setAttribute("aria-selected", "false");
       none.dataset.slug = closest.slug;
       none.dataset.closest = "true";
+      // Give the suggestion the same hover & key handling as a regular option,
+      // so it highlights on mouseover and Enter/Space pressed on the option
+      // itself picks it — not just the input-level Enter.
+      none.addEventListener("mouseenter", () => setActive(side, 0));
+      none.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          pick(side, closest, { setInput: true });
+          if (state[side] && state[side].slug === closest.slug) advanceFocus(side);
+        }
+      });
       const faction = closest.faction ? ` · ${esc(closest.faction)}` : "";
       none.innerHTML =
         `<span class="what">did you mean</span>` +
