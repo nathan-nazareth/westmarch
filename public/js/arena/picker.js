@@ -110,7 +110,7 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     if (status) {
       const bothReady = Boolean(state.a && state.b);
       status.textContent = bothReady
-        ? `${c.name} is already on this side. Both warriors are ready — press Space or Enter to start the duel.`
+        ? `${c.name} is already on this side. Both warriors are ready — press Space or Enter to start the duel, or swap the sides to reverse the matchup.`
         : `${c.name} is already on this side.`;
     }
     // Same handoff as a fresh pick: when both slots are filled, bring the
