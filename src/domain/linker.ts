@@ -169,19 +169,31 @@ export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: st
   return function linkify(text: string, selfSlug?: string): string {
     if (!text) return "";
 
-    // Extract explicit [[slug]] or [[slug|label]] markers first.
+    // Extract explicit wiki markers first: [[slug]], [[slug|label]], or a
+    // name as written — [[Gandalf the Grey]] — which resolves by the longest
+    // known phrase it starts with, keeping the words exactly as written.
     const tokens: string[] = [];
-    const withTokens = text.replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/gi, (_full, rawSlug, rawLabel) => {
-      const slug = String(rawSlug).toLowerCase();
-      const target = bySlug.get(slug);
-      const label = escHtml(rawLabel ? String(rawLabel) : target?.name ?? rawSlug);
+    const withTokens = text.replace(/\[\[([^\]]+)\]\]/gi, (_full, rawTarget) => {
+      const written = String(rawTarget);
+      const bar = written.indexOf("|");
+      const targetPart = (bar >= 0 ? written.slice(0, bar) : written).trim();
+      const labelPart = bar >= 0 ? written.slice(bar + 1).trim() : "";
+      const slug = targetPart.toLowerCase();
+      const bySlugHit = bySlug.get(slug);
+      const hit =
+        bySlugHit ??
+        phrases
+          .filter((p) => slug.startsWith(p.toLowerCase()))
+          .map((p) => byPhrase.get(p)!)
+          .find(Boolean);
+      const label = escHtml(labelPart || (bySlugHit ? bySlugHit.name : written));
       const html =
-        target && slug !== selfSlug
-          ? `<a href="/guide/${target.kind}/${target.slug}">${label}</a>`
+        hit && hit.slug !== selfSlug
+          ? `<a href="/guide/${hit.kind}/${hit.slug}">${label}</a>`
           : label;
       const idx = tokens.length;
       tokens.push(html);
-      return `\u0000WL${idx}\u0000`;
+      return "\u0000WL" + idx + "\u0000";
     });
 
     const escaped = escHtml(withTokens);

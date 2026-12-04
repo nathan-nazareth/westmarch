@@ -61,7 +61,10 @@ export function rawScore(
 }
 
 export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
-  const frac = Math.max(0, Math.min(1, maxAge > 0 ? age / maxAge : 0));
+  // Mortals are measured against their lifespan and stop gaining past it;
+  // the deathless keep growing for as long as the ages roll.
+  const frac =
+    vigor === "I" ? age / maxAge : Math.max(0, Math.min(1, maxAge > 0 ? age / maxAge : 0));
   if (vigor === "I") {
     return 0.55 + 0.45 * Math.sqrt(frac);
   }
