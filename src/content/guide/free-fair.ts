@@ -17,13 +17,13 @@ const article: { slug: string; title: string; kicker?: string; body: string } = 
 The **Free Fair** was held on the **White Downs at the Lithe**, which Tolkien glossed as "at Midsummer". It was the occasion on which the Shire chose its one regularly elected officer, the **Mayor of Michel Delving**, or of the Shire. The Prologue states that the Mayor was "elected every seven years at the Free Fair on the White Downs at the Lithe, that is at Midsummer" (*The Fellowship of the Ring*, "Of the Ordering of the Shire").
 
 
-The **Lithe** is a season-name used in the Shire for the summer half-year (*The Fellowship of the Ring*, "Of the Shire-Records"); the **White Downs** are a sweep of grassland near the village of **[[michel-delving]]**, where the whole Hobbitry assembled once every seven years (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). The Prologue describes the Mayor's duties plainly: he "managed both the Messenger Service and the Watch" — these were the only Shire-services (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). His ceremonial duty was to preside at banquets on the Shire-holidays:
+The **Lithe** is a season-name used in the Shire for the summer half-year (*The Fellowship of the Ring*, Prologue, "Of the Shire-folk"); the **White Downs** are a sweep of grassland near the village of **[[michel-delving]]**, where the whole Hobbitry assembled once every seven years (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). The Prologue describes the Mayor's duties plainly: he "managed both the Messenger Service and the Watch" — these were the only Shire-services (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). His ceremonial duty was to preside at banquets on the Shire-holidays:
 
 - **[[yule]]** (the midwinter feast)
 - **Alfa-dûr** (the first of the new year and of each month)
 - **Lithess** (Midsummer, the day of the Fair itself)
 
-So that the Mayor's visible work was almost entirely to preside, while actual governance remained with families themselves (*The Fellowship of the Ring*, "Of the Ordering of the Shire").
+So that the Mayor's visible work was almost entirely to preside, while actual governance remained with the families themselves (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays").
 
 
 The contrast between the elective office and the hereditary **Thainship** matters. The Thain had passed to the [[took-family]] family some centuries before and "had ceased to be more than a nominal dignity", though still captain of the Shire-muster and master of the Shire-moot (*The Fellowship of the Ring*, "Of the Shire-Records"). The head of the Took family was styled **The Took**, with a number added if required, "such as [[isengrim-took]] the Second, for instance." Unlike the Mayor, the Thain was not chosen at the Free Fair (*The Fellowship of the Ring*, "Of the Shire-Records").
@@ -34,7 +34,7 @@ The distinction goes back to the Shire's first independent ruler. Appendix B, "T
 
 **Appendix B chronology** gives the cycle plainly: in **S.R. 1427** "Will Whitfoot resigns. [[samwise-gamgee]] is elected Mayor of the Shire", and again in **S.R. 1434** "Master Samwise is elected Mayor for the second time" (*The Return of the King*, Appendix B, "The Third Age"). The seven years between the two elections matches the cycle set out in the Prologue.
 
-Then, in the next entry of the Fourth Age, in **F.A. 2** ("44 years" after the first, as the *Tale of Years* states), [[elendil]] (Elessar) made "the Thain, the Master, and the Mayor" Counsellors of the North-kingdom (*The Return of the King*, Appendix B, "The Fourth Age"), placing the Shire's inherited office, its family headship, and its chosen Mayor within the restored kingdom's government.
+Then, in the next entry of the Fourth Age, in **F.A. 2** (the *Tale of Years* totals the Fourth Age at 44 years from the end of the Third Age), [[elendil]] (Elessar) made "the Thain, the Master, and the Mayor" Counsellors of the North-kingdom (*The Return of the King*, Appendix B, "The Fourth Age"), placing the Shire's inherited office, its family headship, and its chosen Mayor within the restored kingdom's government.
 
 **What the books omit.** They do not describe how the vote was taken, who stood for it, or what else was done on the Downs. The Prologue's phrase that Shire-holidays "occurred at frequent intervals" (*The Fellowship of the Ring*, "Of the Ordering of the Shire") suggests a public calendar of banquets; what is absent from every source is any description of the Downs on Fair-day beyond the election itself.
 
