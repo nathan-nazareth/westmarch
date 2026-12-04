@@ -230,11 +230,14 @@ export function swapSides() {
   // that resolves the duel — the same philosophy as advanceFocus: for keyboard
   // users a second Enter now starts the fight instead of hunting for it.
   const fightBtn = $("fight-btn");
-  fightBtn.focus({ preventScroll: true });
+  // Guard like advanceFocus does: a swap reached through a path where the
+  // Resolve button hasn't wired yet (or is disabled mid-clear) must not
+  // crash the swap — the duel is already swapped and visible by then.
+  if (fightBtn && !fightBtn.disabled) fightBtn.focus({ preventScroll: true });
   // A swap triggered from the chronicle or leaderboard can leave the Resolve
   // button off-screen; bring it into view the same way advanceFocus does, so
   // the user lands exactly on the next action instead of a blank viewport.
-  fightBtn.scrollIntoView({ block: "nearest" });
+  if (fightBtn) fightBtn.scrollIntoView({ block: "nearest" });
   return true;
 }
 
