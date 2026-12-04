@@ -81,7 +81,7 @@ export const BANES: Record<string, string> = {
   elros: "old age",
   erendis: "unknown",
   elendil: "slain by Sauron beside Gil-galad at the Dagorlad siege",
-  isildur: "slain by orc-arrows at the Gladden Fields",
+  isildur: "slain with his sons Pallando and Dephilus by Sauron's orcs at the Ford of the Anduin (Gladden Fields), in flight from the fall of Minas Tirith — Appendix B",
   anarion: "slain by a stone cast from Barad-dûr",
   "ar-pharazon": "drowned with his fleet in the ruin of Númenor",
   "tar-miriel": "drowned in the ruin of Númenor",
