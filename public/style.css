@@ -363,9 +363,19 @@ h1 {
 .fight-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(201, 162, 39, .45); }
 .fight-btn:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; transition: opacity var(--duration) var(--ease), box-shadow var(--duration) var(--ease); }
 .fight-btn.is-resolving { animation: resolvePulse 1.1s ease-in-out infinite; }
+/* When both warriors are picked and the button flips from disabled to ready,
+   a single golden pulse says "Resolve is waiting" — keyboard users who have
+   just completed their picks get a visual nudge toward the next action.
+   The pulse runs only once so it does not compete with the hover shimmer. */
+@keyframes readyPulse {
+  0%, 100% { box-shadow: 0 4px 18px rgba(201, 162, 39, .3); }
+  50% { box-shadow: 0 4px 32px rgba(201, 162, 39, .75), 0 0 0 4px rgba(201, 162, 39, .18); }
+}
+.fight-btn.is-ready { animation: readyPulse 1.6s var(--ease-emphasized) 1; }
+
 @keyframes resolvePulse {
   0%, 100% { box-shadow: 0 4px 18px rgba(201, 162, 39, .3); }
-  50% { box-shadow: 0 4px 30px rgba(201, 162, 39, .65); }
+  50% { box-shadow: 0 4px 32px rgba(201, 162, 39, .75); }
 }
 
 /* "Duel settled" confirmation banner — gives immediate visual feedback that the
