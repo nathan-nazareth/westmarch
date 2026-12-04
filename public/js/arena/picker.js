@@ -11,12 +11,15 @@ function mark(text, query) {
   RE_NON_ALPHANUM.lastIndex = 0;
   const p = query.toLowerCase().replace(RE_NON_ALPHANUM, " ");
   if (!p) return esc(text);
+  // Split the query into segments once, not once per character of the name,
+  // so multi-word searches over long display names don't re-allocate the
+  // segment array on every iteration of the scan loop.
+  const segs = p.split(/[\s]+/).filter(Boolean);
   let out = "";
   let i = 0;
   while (i < text.length) {
     let hit = null;
-    for (const seg of p.split(/[\s]+/)) {
-      if (!seg) continue;
+    for (const seg of segs) {
       const j = q.indexOf(seg, i);
       if (j !== -1 && (!hit || j < hit[0])) hit = [j, seg.length];
     }
