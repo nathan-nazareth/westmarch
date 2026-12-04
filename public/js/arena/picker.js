@@ -41,10 +41,6 @@ import { updateCenter } from "./tape.js";
 const opts = { a: [], b: [] };
 const activeIdx = { a: -1, b: -1 };
 let searchShortcutWired = false;
-// A shared debounce so typing "Gala" doesn't instantly snap into "Galadriel"
-// while the user is still forming the name — wait for the next keystroke gap
-// before picking on a lone result.
-let pickTimer = null;
 
 /* When the closest match differs from the typed name only by alias, name the
    alias the user actually typed — e.g. "Morgoth" → "Melkor — also known as
@@ -546,6 +542,8 @@ export function wireSearchBoxes() {
     drop.setAttribute("role", "listbox");
     const searchbox = input.closest(".searchbox");
     let searchTimer;
+    let pickTimer;
+    let blurTimer;
     let selectedBeforeSearch = null;
 
     // Toggle clear button visibility based on input content
@@ -617,20 +615,28 @@ export function wireSearchBoxes() {
       }, 60);
     });
 
-    // Clear button click handler
+    // Prevent mousedown from blurring the input before click fires, and clear
+    // all pending search/auto-pick/blur timers so stale matches never pop back.
+    clearBtn.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+    });
     clearBtn.addEventListener("click", () => {
+      clearTimeout(searchTimer);
+      clearTimeout(pickTimer);
+      clearTimeout(blurTimer);
       selectedBeforeSearch = null;
-      input.value = "";
-      toggleClearBtn();
       closeDrop(side);
       clearSide(side);
+      toggleClearBtn();
       input.focus();
     });
 
     // Ambient focus ring: when one search box gains keyboard focus, ring the
     // other so a tabbing user never loses track of which slot still needs input.
-    input.addEventListener("focus", () => showHint(side));
-    input.addEventListener("blur", () => clearHint(side));
+    input.addEventListener("focus", () => {
+      clearTimeout(blurTimer);
+      showHint(side);
+    });
 
     input.addEventListener("keydown", (e) => {
       const list = opts[side];
@@ -752,6 +758,7 @@ export function wireSearchBoxes() {
       } else if (e.key === "Escape") {
         e.preventDefault();
         clearTimeout(searchTimer);
+        clearTimeout(pickTimer);
         const selected = state[side] ?? selectedBeforeSearch;
         closeDrop(side);
         // Cancel the search: restore the chosen fighter, or leave an empty slot blank.
@@ -764,7 +771,9 @@ export function wireSearchBoxes() {
       }
     });
     input.addEventListener("blur", () => {
-      setTimeout(() => {
+      clearHint(side);
+      clearTimeout(blurTimer);
+      blurTimer = setTimeout(() => {
         closeDrop(side);
         // Tabbing away from a fully-typed name loads it (exact match only).
         const q = normalize(input.value.trim());
@@ -776,6 +785,7 @@ export function wireSearchBoxes() {
           // the box, so an empty side never looks chosen.
           if (opponent && normalize(opponent.name) === q) {
             input.value = "";
+            toggleClearBtn();
             // A silently emptied box leaves the user wondering what happened;
             // say plainly why the slot was cleared.
             const status = document.getElementById(`search-status-${side}`);

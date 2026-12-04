@@ -412,14 +412,16 @@ body {
 .dict-filter-wrap { position: relative; max-width: var(--measure); }
 .dict-clear {
   position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
-  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: var(--radius-pill);
   font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
   color: var(--ink-soft); cursor: pointer;
   background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
   display: inline-flex; align-items: center; justify-content: center;
   transition: background var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease);
 }
-.dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.dict-clear::after { content: ""; position: absolute; inset: -8px; }
+.dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); transform: translateY(-50%); box-shadow: none; outline: none; }
+.dict-clear:active { transform: translateY(-50%); box-shadow: none; }
 .dict-clear:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 1px; }
 .dict-clear[hidden] { display: none; }
 .dict-page #dict-count { margin: var(--space-2) 2px 14px; font-size: .85rem; }
@@ -479,7 +481,7 @@ body {
 .searchbox { position: relative; max-width: var(--measure); }
 .clear-search {
   position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
-  width: 26px; height: 26px; border-radius: var(--radius-pill);
+  width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: var(--radius-pill);
   font: inherit; font-size: .85rem; line-height: 1; font-weight: 700;
   color: var(--ink-soft); cursor: pointer;
   background: rgba(255,252,242,.6); border: 1px solid var(--paper-edge);
@@ -488,7 +490,8 @@ body {
   opacity: 0; pointer-events: none;
 }
 .searchbox.has-text .clear-search { opacity: 1; pointer-events: auto; }
-.clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); }
+.clear-search:hover { color: var(--rubric); border-color: var(--rubric-soft); transform: translateY(-50%); box-shadow: none; outline: none; }
+.clear-search:active { transform: translateY(-50%); box-shadow: none; }
 .clear-search:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 1px; }
 .clear-search[hidden] { display: none; }
 .gloss-kinds { display: flex; flex-wrap: wrap; gap: var(--space-2); }

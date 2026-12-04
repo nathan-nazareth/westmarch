@@ -108,11 +108,12 @@ h1 {
   top: 50%;
   right: 8px;
   transform: translateY(-50%);
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
+  min-height: 0;
   border-radius: var(--radius-pill);
   font: inherit;
-  font-size: .85rem;
+  font-size: .9rem;
   line-height: 1;
   font-weight: 700;
   color: var(--quiet);
@@ -122,8 +123,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px; /* grow the tap target to 44px on coarse-pointer devices */
-  background-clip: content-box;
+  padding: 0;
   transition:
     background var(--duration) var(--ease),
     color var(--duration) var(--ease),
@@ -133,8 +133,10 @@ h1 {
   visibility: hidden;
   pointer-events: none;
 }
+.search-clear::after { content: ""; position: absolute; inset: -8px; }
 .searchbox.has-text .search-clear { opacity: 1; visibility: visible; pointer-events: auto; }
-.search-clear:hover { color: var(--gold-bright); border-color: var(--gold); background: rgba(201,162,39,.15); }
+.search-clear:hover { color: var(--gold-bright); border-color: var(--gold); background: rgba(201,162,39,.18); transform: translateY(-50%); box-shadow: none; outline: none; }
+.search-clear:active { transform: translateY(-50%); background: rgba(201,162,39,.28); box-shadow: none; }
 .search-clear:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: 1px; }
 .search-clear[hidden] { display: none; }
 
@@ -716,7 +718,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     font-size: 16px; /* prevent iOS zoom */
     padding: var(--space-3) 44px var(--space-3) var(--space-3);
   }
-  .search-clear { width: 28px; height: 28px; right: 10px; }
+  .search-clear { right: 8px; }
   .card { padding: var(--space-3); margin-top: var(--space-3); }
   .portrait { max-width: 100%; max-height: min(38vh, 250px); }
   .fname { font-size: 1.15rem; }
