@@ -129,7 +129,7 @@ export const BANES: Record<string, string> = {
   deagol: "murdered by Sméagol for the Ring",
 
   // ── The Dwarves ──
-  "thorin-oakenshield": "died of grief after the Battle of Five Armies, 'The Hobbit' ch. 19; his sons Fili and Kili fell in the battle defending him",
+  "thorin-oakenshield": "died of the wound to his side and of weariness, at the tomb of Balin, after the Battle of Five Armies — 'The Hobbit', ch. 19; his sons Fili and Kili fell in that battle defending him",
   fili: "slain defending Thorin at the Battle of Five Armies",
   kili: "slain defending Thorin at the Battle of Five Armies",
   balin: "slain by orcs in Moria",

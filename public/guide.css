@@ -19,6 +19,28 @@
   --rubric-wash: rgba(138, 47, 31, .07);
 }
 html { background: var(--paper); overflow-x: clip; }
+
+/* ── dark reading room: lamplit parchment at night ──
+   The same page, under lamp-light: deep umber paper, bone ink,
+   rubric and blue-ink lifted to stay legible on the dark leaf. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #211d17;
+    --paper-deep: #1a1712;
+    --paper-edge: #3a3226;
+    --ink: #e7dcc4;
+    --ink-soft: #b7a889;
+    --ink-faint: #8a7d65;
+    --rubric: #d07853;
+    --rubric-soft: #e0946e;
+    --blue-ink: #7ba3cf;
+    --blue-ink-hover: #93b8e0;
+    --paper-raised: #2a251d;
+    --paper-soft: #282318;
+    --rubric-wash: rgba(208, 120, 83, .08);
+  }
+}
 body {
   font-family: var(--font-serif);
   background:
