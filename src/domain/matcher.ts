@@ -1,3 +1,44 @@
+// ─── Query helpers shared with the glossary search ─────────────────────────
+
+/** Cut a query to the length the scorer is willing to work on. */
+export function clampQuery(q: string): string {
+  const QUERY_MAX = 80;
+  return q.length > QUERY_MAX ? q.slice(0, QUERY_MAX) : q;
+}
+
+const cleanCache = new Map<string, string>();
+
+/** Clean a string for token comparison: lowercase, remove non-alphanumeric. */
+export function cleanCached(s: string): string {
+  const cached = cleanCache.get(s);
+  if (cached !== undefined) return cached;
+  const result = s.replace(/[^a-z0-9]+/g, "");
+  if (cleanCache.size >= 1000) cleanCache.clear();
+  cleanCache.set(s, result);
+  return result;
+}
+
+/** Levenshtein distance for the typo-tolerant alias search. */
+export function lev(a: string, b: string): number {
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  let prev = new Array(n + 1);
+  let cur = new Array(n + 1);
+  for (let i = 0; i <= n; i++) prev[i] = i;
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(
+        prev[j] + 1,
+        cur[j - 1] + 1,
+        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    }
+    [prev, cur] = [cur, prev];
+  }
+  return prev[n];
+}
 // ─── Fuzzy search scoring — matches public/js/arena/search.js ──────────────
 
 const WORD_SPLIT_RE = /[^a-z0-9]+/;
