@@ -39,7 +39,10 @@ export function updateCenter() {
     // as open ("the tale of the tape — …") — it would lie about the button's
     // own effect. toggleTape is the only other writer of this label.
     const collapsed = tape.classList.contains("collapsed");
-    tapeToggle.title = winnerName ? (collapsed ? "The tale of the tape is hidden — click to expand" : winnerName) : "";
+    // Keep the expanded tooltip consistent with toggleTape's wording — naming the
+    // action too, not just the summary, so a cursor parked on the button says
+    // what a click will do in both code paths.
+    tapeToggle.title = winnerName ? (collapsed ? "The tale of the tape is hidden — click to expand" : `Hide the tale of the tape — ${winnerName}`) : "";
     tapeToggle.textContent = winnerName && !collapsed
       ? `the tale of the tape — ${winnerName}`
       : `Show full comparison`;
