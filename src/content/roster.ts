@@ -273,7 +273,7 @@ const DWARVES: Row[] = [
   ["Óin", "", "Dwarf", "Erebor", 74, 72, 78, 66, 72, 167, "Fire-tender of the company; taken by the Watcher in Moria."],
   ["Glóin", "", "Dwarf", "Erebor", 76, 74, 80, 70, 74, 236, "Stood at the Council of Elrond; Gimli's father."],
   ["Dori", "", "Dwarf", "Erebor", 78, 70, 80, 72, 68, 210, "Always the one carrying Bilbo, and always grumbling about it."],
-  ["Nori", "", "Dwarf", "Erebor", 72, 70, 74, 76, 66, 205, "Flute-player of a scattered and disharmonious past."],
+  ["Nori", "", "Dwarf", "Erebor", 72, 70, 74, 76, 67, 205, "Flute-player of a scattered and disharmonious past; a survivor of Erebor's long fracturing, seasoned by war."],
   ["Ori", "", "Dwarf", "Erebor", 66, 72, 68, 66, 62, 190, "Wrote the last words in the Book of Mazarbul."],
   ["Bifur", "", "Dwarf", "Erebor", 76, 66, 78, 70, 68, 200, "Whittled toy trolls; tooted a clarinet."],
   ["Bofur", "", "Dwarf", "Erebor", 74, 68, 76, 72, 66, 195, "Flute, good humour, and an excellent yellow hood."],
