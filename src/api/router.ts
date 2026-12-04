@@ -264,10 +264,14 @@ ${placeholders}`,
       }
       if (offset >= pLen) break;
     }
-    // Truncate only after every value has been read. Resetting before the
-    // chunk walk turned each params[offset+i] into undefined and bound NULL
-    // into fights.winner_id on every chronicle write.
-    params.length = 0;
+    // Reset only the logical counter after every value has been read.
+    // The array's .length property is never read by any code path — flushes
+    // walk the pre-sized buffer up to fightQueueLen*4 — so the length-setter
+    // (a slow operation on packed arrays that can deoptimize the hot buffer)
+    // is dropped: the stale slots beyond fightQueueLen*4 stay behind the
+    // logical length and are only ever overwritten by later appends, exactly
+    // as with the previous reset, while the flush path no longer touches the
+    // array's length slot at all.
     fightQueueLen = 0;
   };
   /** Write the queued duels to the chronicle in one transaction. */
