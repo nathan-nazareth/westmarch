@@ -1169,7 +1169,7 @@ body {
 .reading-help p { margin: 6px 0 0; }
 .reading-analysis {
   margin-top: var(--space-3); padding: var(--space-3) 14px; border-left: 3px solid var(--ink-soft);
-  background: rgba(90, 90, 90, .07); border-radius: var(--radius-hair);
+  background: color-mix(in srgb, var(--ink-soft) 7%, transparent); border-radius: var(--radius-hair);
 }
 .reading-analysis p { margin: 6px 0 0; }
 .reading-analysis-tag {
