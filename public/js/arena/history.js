@@ -298,6 +298,11 @@ document.addEventListener("click", (e) => {
     historyAsc = !historyAsc;
     historyOffset = 0;
     loadHistory();
+    // Flipping the order rewrites the whole visible page: bring the first
+    // chronicle row back into view so the reader sees the effect of the
+    // toggle instead of landing on unchanged surrounding content. A
+    // block:"nearest" scroll is a no-op when the row is already in view.
+    $("history-list")?.firstElementChild?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
   }
 });
 
