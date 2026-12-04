@@ -1,12 +1,21 @@
 // ─── Canonical name & alias resolution ─────────────────────────────────────
 
+// Cache NFD normalization results to avoid expensive Unicode processing on
+// repeated fighter lookups in the arena hot path.
+const normCache = new Map<string, string>();
+
 export function normName(s: string): string {
-  return String(s ?? "")
+  const cached = normCache.get(s);
+  if (cached !== undefined) return cached;
+  const result = String(s ?? "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+  // Bound cache size to prevent memory leak from adversarial inputs.
+  if (normCache.size < 4096) normCache.set(s, result);
+  return result;
 }
 
 export function buildNameIndex(
