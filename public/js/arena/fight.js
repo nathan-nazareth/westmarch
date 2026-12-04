@@ -276,4 +276,10 @@ export function clearResult() {
   // The verdict is gone: re-sync the floater so it points back at the next
   // natural action (resolve or search) rather than the stale "m Rematch".
   hooks.syncFloater?.();
+  // The verdict's own buttons just vanished with the hidden panel: a keyboard
+  // user focused on "Rematch" would be stranded on a removed control. Hand
+  // focus to the Resolve button — the one action that still makes sense
+  // from the board (a disabled target makes the focus a harmless no-op).
+  const btn = $("fight-btn");
+  if (btn && !btn.disabled) btn.focus({ preventScroll: true });
 }
