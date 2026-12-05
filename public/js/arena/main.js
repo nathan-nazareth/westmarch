@@ -539,6 +539,8 @@ document.addEventListener("click", (e) => {
       toggleTape();
       break;
   }
+  const tapeToggleEl = target.closest("#tape-toggle");
+  if (tapeToggleEl) { toggleTape(); return; }
 });
 
 /* ── Handle famous duel links ────────────────────────────────────── */
