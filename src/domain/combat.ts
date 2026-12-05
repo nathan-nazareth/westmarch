@@ -119,8 +119,18 @@ export function powerScore(s: Stats): number {
   // property loads on s through the index signature, and ageEffect receives
   // plain values exactly as before, so every duel computes the identical
   // one-decimal power score.
-  const { age, maxAge, vigor } = s;
-  return Math.round(rawScore(s) * ageEffect(age, maxAge, vigor) * 10) / 10;
+  // One destructure covers the five combat stats and the three age inputs, so
+  // the raw score inlines here instead of paying a second rawScore() call
+  // frame and a second destructure on the hot path. The arithmetic is the
+  // same weighted sum rawScore computed, so the one-decimal power is identical.
+  const { strength, mental, weapon, agility, experience, age, maxAge, vigor } = s;
+  const raw =
+    weapon * W_WEAPON +
+    strength * W_STRENGTH +
+    experience * W_EXP +
+    mental * W_MENTAL +
+    agility * W_AGILITY;
+  return Math.round(raw * ageEffect(age, maxAge, vigor) * 10) / 10;
 }
 
 const STAT_LABELS: Array<{ key: keyof Pick<Stats, "weapon" | "strength" | "experience" | "mental" | "agility">; label: string }> = [
