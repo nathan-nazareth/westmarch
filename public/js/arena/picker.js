@@ -284,7 +284,7 @@ export function fmtAge(age) {
   return age >= 10000 ? `${(age / 1000).toFixed(0)},000+ yrs` : age >= 1000 ? `${(age / 1000).toFixed(1)}k yrs` : age;
 }
 
-export function clearSide(side, { focus = true } = {}) {
+export function clearSide(side, { focus = true, keepText = false } = {}) {
   state[side] = null;
   const clearBtn = $(`clear-${side}`);
   if (clearBtn) clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter search`);
@@ -305,10 +305,12 @@ export function clearSide(side, { focus = true } = {}) {
   }
   const input = $(`input-${side}`);
   if (input) {
-    input.value = '';
-    clearBtn.hidden = true;
-    const searchbox = input.closest('.searchbox');
-    if (searchbox) searchbox.classList.remove('has-text');
+    if (!keepText) {
+      input.value = '';
+      clearBtn.hidden = true;
+      const searchbox = input.closest('.searchbox');
+      if (searchbox) searchbox.classList.remove('has-text');
+    }
     if (focus) {
       input.focus();
       input.select();
@@ -559,7 +561,8 @@ export function wireSearchBoxes() {
       // fighter who no longer matches what the search box says.
       if (state[side] && normalize(input.value.trim()) !== normalize(state[side].name)) {
         selectedBeforeSearch = state[side];
-        clearSide(side, { focus: false });
+        // The reader is mid-word: uncommit the card but keep what they typed.
+        clearSide(side, { focus: false, keepText: true });
       }
       clearTimeout(searchTimer);
       // Drain any pending auto-pick so a fresh keystroke starts a new window
