@@ -195,6 +195,26 @@ export function toggleTape() {
   if (!collapsed) tape.scrollIntoView({ block: "nearest" });
 }
 
+// Delegated arrow-key navigation between tape rows: a keyboard user who tabs
+// onto a row can walk the whole comparison with ArrowDown/ArrowUp (and
+// Home/End to jump) instead of hunting for the mouse. Focus is plain — each
+// row already owns its focus/blur tip, so moving focus shows the next tip for
+// free. A single listener on the container survives renderTape's innerHTML
+// rewrite; the per-row focus handlers do the rest.
+const tapeEl = $("tape");
+if (tapeEl) {
+  tapeEl.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") return;
+    const row = e.target.closest(".tape-row");
+    if (!row) return;
+    e.preventDefault();
+    const rows = [...tapeEl.querySelectorAll(".tape-row")];
+    const i = rows.indexOf(row);
+    const next = e.key === "End" ? rows.length - 1 : e.key === "Home" ? 0 : e.key === "ArrowDown" ? Math.min(i + 1, rows.length - 1) : Math.max(i - 1, 0);
+    rows[next]?.focus();
+  });
+}
+
 /** The Resolve button: enabled only for two different warriors. */
 export function updateFightButton() {
   const btn = $("fight-btn");
