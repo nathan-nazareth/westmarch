@@ -1,5 +1,5 @@
 // ── The tale of the tape: power, the five weighted stats, and vigour ─────
-import { $, esc, isEldest, state, store, UNKNOWN } from "./core.js";
+import { $, REDUCED, esc, isEldest, state, store, UNKNOWN } from "./core.js";
 
 const rawOf = (c) =>
   c.strength * store.weights.strength + c.mental * store.weights.mental + c.weapon * store.weights.weapon +
@@ -199,7 +199,9 @@ export function toggleTape() {
   if (tapeLabel) tapeLabel.hidden = collapsed;
   // An expand that leaves the rows off-screen is a trap: bring the tape back
   // into view so the reader sees the comparison they just asked for.
-  if (!collapsed) tape.scrollIntoView({ block: "nearest" });
+  // Respect reduced motion like the other arena scrolls: an instant jump when
+  // the reader has opted out of animation, a gentle travel otherwise.
+  if (!collapsed) tape.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
 // Delegated arrow-key navigation between tape rows: a keyboard user who tabs
