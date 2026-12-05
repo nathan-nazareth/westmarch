@@ -251,6 +251,9 @@ export function swapSides() {
   // and Enter reach fresh matches, and reset their aria state to match.
   closeDrop("a");
   closeDrop("b");
+  // Hoisted above the loop so the per-side status lines can report honestly
+  // whether the Resolve button actually receives focus.
+  const fightBtn = $("fight-btn");
   for (const [side, c] of [["a", b], ["b", a]]) {
     const input = $(`input-${side}`);
     if (input) {
@@ -264,7 +267,14 @@ export function swapSides() {
       clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter`);
     }
     const searchStatus = document.getElementById(`search-status-${side}`);
-    if (searchStatus) searchStatus.textContent = `${c.name} now stands on this side. Both warriors are ready — the Resolve button is in focus; press Space or Enter to start the duel.`;
+    if (searchStatus) {
+      // A disabled Resolve button (mirror duel) never receives focus, so only
+      // promise "in focus" when it actually will — the same guard advanceFocus
+      // applies to its own handoff.
+      searchStatus.textContent = fightBtn?.disabled
+        ? `${c.name} now stands on this side. Press Space or Enter to start the duel.`
+        : `${c.name} now stands on this side. Both warriors are ready — the Resolve button is in focus; press Space or Enter to start the duel.`;
+    }
     renderCard(side, c);
   }
   updateCenter();
@@ -272,7 +282,6 @@ export function swapSides() {
   // Both warriors stand ready after the swap, so hand the keys to the action
   // that resolves the duel — the same philosophy as advanceFocus: for keyboard
   // users a second Enter now starts the fight instead of hunting for it.
-  const fightBtn = $("fight-btn");
   // Guard like advanceFocus does: a swap reached through a path where the
   // Resolve button hasn't wired yet (or is disabled mid-clear) must not
   // crash the swap — the duel is already swapped and visible by then.
