@@ -625,7 +625,7 @@ ${placeholders}`,
   // Generated portrait cards are deterministic but relatively expensive to
   // lay out. Cache one card per fighter; the fingerprint invalidates it
   // when a reseed changes the metadata shown on the card.
-  const portraitSvgCache = new Map<string, { fingerprint: string; svg: string; etag: string; headers: Record<string, string> }>();
+  const portraitSvgCache = new Map<string, { character: any; svg: string; etag: string; headers: Record<string, string> }>();
 
   // A picture file's extension, content type and etag are fixed for the
   // lifetime of the file, so compute them once per file instead of
@@ -876,16 +876,23 @@ ${placeholders}`,
           headers: meta.headers,
         };
       }
-      const fingerprint = `${c.name}\0${c.species}\0${c.faction}`;
+      // The character row's object identity is the invalidation signal:
+      // portraitCharacter's cache is version-keyed and re-queries on reseed,
+      // so a reseed hands out fresh row objects while a same-version request
+      // gets the very object the cached card rendered from. A repeat request
+      // then pays one pointer compare instead of building the old
+      // `name\0species\0faction` fingerprint template string on every hit —
+      // portraits for imageless fighters are requested from every character
+      // card and guide page, so that allocation sat on the hot read path.
       let cachedPortrait = portraitSvgCache.get(c.slug);
-      if (!cachedPortrait || cachedPortrait.fingerprint !== fingerprint) {
+      if (!cachedPortrait || cachedPortrait.character !== c) {
         const svg = portraitSVG(c);
         const etag = `"portrait-${rosterHash(svg)}"`;
-        // The SVG and its etag are fixed for the fingerprint, so the header
-        // object is built once per cache entry: a portrait poll then reuses
-        // the same object on every request, like the file path's memoized
+        // The SVG and its etag are fixed for the row, so the header object
+        // is built once per cache entry: a portrait poll then reuses the
+        // same object on every request, like the file path's memoized
         // headers - no per-request object allocation on the hot read path.
-        cachedPortrait = { fingerprint, svg, etag, headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag } };
+        cachedPortrait = { character: c, svg, etag, headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag } };
         portraitSvgCache.set(c.slug, cachedPortrait);
       }
       const headers = cachedPortrait.headers;
