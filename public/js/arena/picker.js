@@ -602,7 +602,17 @@ export function wireSearchBoxes() {
       // rather than racing a stale timer against a changed query.
       clearTimeout(pickTimer);
       const q = input.value.trim();
-      if (!q) { closeDrop(side); clearSide(side); return; }
+      if (!q) {
+        closeDrop(side);
+        clearSide(side);
+        // Backspacing the box down to empty leaves the status line blank; restore
+        // the idle prompt so it agrees with the blank box — the same restoration
+        // the Escape door applies. Only fill when blank so a "selected" confirmation
+        // or a clearSide message set just above is never clobbered.
+        const idleStatus = document.getElementById(`search-status-${side}`);
+        if (idleStatus && !idleStatus.textContent) idleStatus.textContent = "Enter a warrior's name to search.";
+        return;
+      }
       const opponent = opponentOf(side);
       // An exact name match is picked immediately so the reader does not have
       // to press Enter to see the card — the blur handler only re-fills the
