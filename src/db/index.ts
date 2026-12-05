@@ -18,6 +18,16 @@ rawDb.exec("PRAGMA foreign_keys = ON;");
 // mode, cutting write amplification on every duel without touching WAL
 // (whose -wal sidecar would not ship in the bundled Worker database).
 rawDb.exec("PRAGMA synchronous = NORMAL;");
+/* Page cache: SQLite's default is 2 MB, smaller than the seeded
+   duels.db. 8 MB keeps the whole database — the bounded chronicle
+   plus the read-only roster, place, glossary and relation tables —
+   resident in the writable server's memory, so the hot duel path and
+   every guide read never re-faults file pages into the cache, and
+   per-commit journal copies read from cached pages instead of disk.
+   The cost is one bounded 8 MB charge per server process; the
+   Worker ships its own bundled read-only copy on a separate engine
+   and is unaffected by this handle's pragmas. */
+rawDb.exec("PRAGMA cache_size = -8192;");
 
 const stmtCache = new Map<string, StatementSync>();
 
