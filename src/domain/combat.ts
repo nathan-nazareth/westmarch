@@ -319,8 +319,12 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // Raw scores matter only as a power tiebreaker — defer their cost to the rare tie path.
     const ra = rawScore(a);
     const rb = rawScore(b);
+    // Hoist the two strength reads into locals: the tie path paid four
+    // index-signature property loads for two compares; plain locals keep the
+    // arithmetic bit-for-bit identical with half the dispatch.
+    const as = a.strength, bs = b.strength;
     if (ra !== rb) aWins = ra > rb;
-    else if (a.strength !== b.strength) aWins = a.strength > b.strength;
+    else if (as !== bs) aWins = as > bs;
     else aWins = aSlug < bSlug;
   }
 
