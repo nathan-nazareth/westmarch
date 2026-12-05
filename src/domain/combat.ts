@@ -95,7 +95,13 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
     return 1 - 0.15 * t * Math.sqrt(t);
   }
   if (frac < 0.3) return 0.5 + 0.5 * (frac / 0.3);
-  return 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3);
+  // Hoist the clamped offset into a local, mirroring the tough branch above:
+  // the mortal power curve then pays one division and one pow on plain
+  // locals instead of re-reading frac through the argument slot. The
+  // arithmetic is bit-for-bit identical, so every duel keeps the same
+  // one-decimal power score.
+  const t = (frac - 0.3) / 0.7;
+  return 1 - 0.55 * Math.pow(t, 1.3);
 }
 
 /** Pre-computed raw + power in one pass — saves a second ageEffect call on resolveFight's hot path. */
