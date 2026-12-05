@@ -681,6 +681,14 @@ export function wireSearchBoxes() {
         e.preventDefault();
         // The search boxes advertise F as the duel-start shortcut; make it
         // work where the hands already are, not only on page keydown.
+        // Guard the disabled mirror-duel button like the Enter/Space doors
+        // below: a bare .click() on a disabled button swallows the keypress
+        // as a silent no-op and strands the user with no explanation.
+        if (state.a.slug === state.b.slug) {
+          const status = document.getElementById(`search-status-${side}`);
+          if (status) status.textContent = `${state.a.name} stands on both sides — no warrior duels himself. Clear one side to choose a new opponent.`;
+          return;
+        }
         $("fight-btn").click();
         return;
       }
