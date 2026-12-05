@@ -125,10 +125,20 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     // Same handoff as a fresh pick: when both slots are filled, bring the
     // Resolve button into focus and view so Escape-cancelling a search (or
     // re-confirming a pick) lands the user on the next action instead of
-    // leaving focus stranded in the input box.
+    // leaving focus stranded in the input box. When the other slot is still
+    // open, hand the keys there — re-confirming a warrior is a no-op, so the
+    // next real action is choosing the opponent, one keystroke away.
     if (state.a && state.b) {
       const btn = $("fight-btn");
       if (btn && !btn.disabled) { btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: "nearest" }); }
+    } else {
+      const other = side === "a" ? "b" : "a";
+      const otherInput = $(`input-${other}`);
+      if (otherInput) {
+        otherInput.focus();
+        otherInput.select();
+        otherInput.scrollIntoView({ block: "nearest" });
+      }
     }
     return;
   }
