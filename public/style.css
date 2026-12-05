@@ -37,7 +37,7 @@ h1 {
   font-size: clamp(1.6rem, 5vw, 2.8rem);
   letter-spacing: clamp(0.06em, 1.5vw, 0.12em);
   color: var(--gold-bright);
-  text-shadow: 0 2px 16px rgba(201, 162, 39, 0.2);
+  text-shadow: 0 2px 16px color-mix(in srgb, var(--gold-bright) 20%, transparent); /* halo tracks the gold-bright token instead of a baked-in rgba */
 }
 .tagline { margin: var(--space-2) auto 0; max-width: var(--measure); color: var(--quiet); font-style: italic; text-wrap: balance; }
 .guide-cta { margin: var(--space-3) 0 0; }
