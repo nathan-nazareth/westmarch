@@ -241,6 +241,8 @@ function explainFight(
   wp: number,
   loser: Fighter,
   lp: number,
+  winnerName: string,
+  loserName: string,
 ): string {
   const gap = wp - lp;
 
@@ -249,9 +251,8 @@ function explainFight(
   // index-signature property lookups on the Fighter per duel, while plain
   // local reads cost nothing. The stat label that wins a comparison is still
   // resolved from STAT_LABELS, so the copy order above mirrors it exactly.
-  // The Fighter names sit on the index signature and are read on every return
-  // branch; bind them once so the templates below take plain local reads.
-  const winnerName = winner.name, loserName = loser.name;
+  // The Fighter names arrive as locals hoisted by resolveFight, so the hot
+  // path pays no index-signature `.name` reads of its own.
   const wWeapon = winner.weapon, lWeapon = loser.weapon;
   const wStrength = winner.strength, lStrength = loser.strength;
   const wExp = winner.experience, lExp = loser.experience;
@@ -369,7 +370,7 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     winnerIsFirst,
     winner: { slug: winnerSlug, name: winnerName, power: wp },
     loser: { slug: loserSlug, name: loserName, power: lp },
-    why: explainFight(winnerF, wp, loserF, lp),
+    why: explainFight(winnerF, wp, loserF, lp, winnerName, loserName),
     canon,
   };
 }
