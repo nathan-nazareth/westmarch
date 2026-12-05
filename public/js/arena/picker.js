@@ -72,20 +72,21 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
       searchStatus.innerHTML =
         `There is not enough info about ${esc(c.name)}'s strength to fight — ` +
         `<a href="/guide/character/${c.slug}">read their page in the Red Book</a> instead.`;
-    if (setInput) {
+    // Reset the slot on both doors (typed pick and dropdown click): a name
+    // that cannot fight should never look filled in the search box, so the
+    // clear button and the has-text chrome agree with the empty slot either
+    // way, and the keys land back in the input, one keystroke from a valid
+    // name instead of stranded on a dead pick.
+    {
       const input = $(`input-${side}`);
-      input.value = "";
-      // Reset the box chrome to match the emptied input: the clear button only
-      // means anything with text in it, and the has-text border highlight
-      // would otherwise keep reading "filled" on an empty slot.
-      const clearBtn = $(`clear-${side}`);
-      if (clearBtn) clearBtn.hidden = true;
-      input.closest(".searchbox")?.classList.remove("has-text");
-      // Like the mirror-duel door, the slot is left empty: hand the keys back
-      // to the search box, so a different name is one keystroke away instead
-      // of the user hunting for the input again.
-      input.focus();
-      input.select();
+      if (input) {
+        input.value = "";
+        const clearBtn = $(`clear-${side}`);
+        if (clearBtn) clearBtn.hidden = true;
+        input.closest(".searchbox")?.classList.remove("has-text");
+        input.focus();
+        input.select();
+      }
     }
     return;
   }

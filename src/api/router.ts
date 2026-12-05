@@ -333,6 +333,12 @@ ${placeholders}`,
   // DB-fetched rows so repeated polls within the window read SQLite once; the
   // cache is invalidated whenever a batch is flushed or trimmed.
   let cachedDbFights: { winner: string; loser: string; fought_at: string }[] | null = null;
+  // The night-shift board re-reads data/nightshift/ off the platform's
+  // dataFs on every poll. Its cache-control already advertises a five-second
+  // freshness window, so memoize the last built shift for that same window:
+  // polls inside the TTL reuse the object and skip the file reads entirely,
+  // and a poll after the TTL pays exactly the one re-read the header promises.
+  let nightshiftCache: { shift: unknown; fetchedAt: number } | null = null;
 
   const json = (data: unknown, status = 200, headers?: Record<string, string>): ApiResult =>
     ({ type: "json", status, data, headers });
@@ -1188,9 +1194,16 @@ ${placeholders}`,
 
     if (path === "/api/nightshift") {
       // Read the shift window and all session reports from data/nightshift/.
-      // dataFs is the platform's view of the data/ directory.
+      // dataFs is the platform's view of the data/ directory. The built
+      // shift is memoized for the same five-second window the header
+      // advertises, so a poll inside the TTL reuses the object instead of
+      // re-reading the board's files off the platform on every request.
+      const nsNow = Date.now();
+      if (nightshiftCache && nsNow - nightshiftCache.fetchedAt < 5000)
+        return json(nightshiftCache.shift, 200, { "cache-control": "public, max-age=5" });
       const window = shiftWindow(platform.dataFs);
       const shift = readNightShift(platform.dataFs, window);
+      nightshiftCache = { shift, fetchedAt: nsNow };
       return json(shift, 200, { "cache-control": "public, max-age=5" });
     }
 
