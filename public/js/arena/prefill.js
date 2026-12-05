@@ -82,7 +82,7 @@ export function prefill() {
     // bad-slug and mirror-swap messages already use, and the URL rewrite
     // below means it never reappears on a refresh or shared link.
     if (state.a && state.b) {
-      const msg = `No matchup in the link — ${state.a.name} and ${state.b.name} stand in; pick anyone to begin the chronicle.`;
+      const msg = `No matchup in the link — ${state.a.name} and ${state.b.name} stand in; press Space to start the duel, or pick anyone to change the field.`;
       for (const side of ["a", "b"]) {
         const st = document.getElementById(`search-status-${side}`);
         if (st) st.textContent = msg;
