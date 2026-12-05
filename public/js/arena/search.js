@@ -113,7 +113,10 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
 export function searchRoster(q, excludeSlug) {
   const qn = normalize(q);
   if (!store.searchIndex) return [];
-  if (!qn) {
+  // A 1-char query is too ambiguous to yield meaningful near-misses; treat it
+  // the same as an empty query so the user sees the top-powers list rather than
+  // a near-miss filter that is no better than showing arbitrary fighters.
+  if (!qn || qn.length <= 1) {
     return store.searchIndex
       .filter((c) => c.slug !== excludeSlug)
       .sort((a, b) => b.power - a.power || a.name.localeCompare(b.name))
