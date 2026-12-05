@@ -69,7 +69,12 @@ export function rawScore(
   );
 }
 
-export function ageEffect(age: number, maxAge: number, vigor: Vigor): number {
+export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): number {
+  // Resolve the three arguments into locals up front: scoreFighter/powerScore
+  // forward three property reads of the Stats object on every duel, and the
+  // immortal branch below would otherwise pay two more reads of the same
+  // properties before the sqrt — plain locals keep that off the hot path.
+  const age = ageIn, maxAge = maxAgeIn, vigor = vigorIn;
   // Mortals are measured against their lifespan and stop gaining past it;
   // the deathless keep growing for as long as the ages roll.
   // Single dispatch: the immortal branch is checked once up front with its
