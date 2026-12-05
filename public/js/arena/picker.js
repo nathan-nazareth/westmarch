@@ -179,7 +179,14 @@ function advanceFocus(side) {
   // swallow focus() as a silent no-op and strand the user; leave them where
   // the keyboard shortcut already points instead — same guard pick() applies
   // to its both-ready status handoff.
-  if (fightBtn.disabled) return;
+  if (fightBtn.disabled) {
+    // A disabled Resolve button (a mirror duel staged programmatically) would
+    // swallow focus() as a silent no-op and strand the reader on the just-closed
+    // dropdown; hand the keys back to the slot they just filled instead, so the
+    // next action (editing or swapping that warrior) is one keystroke away.
+    $(`input-${side}`)?.focus({ preventScroll: true });
+    return;
+  }
   fightBtn.focus({ preventScroll: true });
   fightBtn.scrollIntoView({ block: "nearest" });
 }
