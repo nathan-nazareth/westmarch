@@ -566,8 +566,26 @@ document.addEventListener("click", (e) => {
   if (tapeToggleEl) { toggleTape(); return; }
 });
 
-/* ── Handle famous duel links ────────────────────────────────────── */
+/* ── Handle famous duel links & leaderboard rows ─────────────────── */
 document.addEventListener("click", (e) => {
+  const rankLink = e.target instanceof Element ? e.target.closest("a.rank-link") : null;
+  if (rankLink) {
+    // A leaderboard row replays in place: a full reload would drop the reader
+    // back to the top of the page and re-paint the whole arena just to open
+    // one duel, so stage the lineup like a history-row replay does, keep the
+    // share URL in the address bar, and let the reader stay where they stood.
+    const params = new URL(rankLink.href, location.origin).searchParams;
+    const ra = params.get("a");
+    const rb = params.get("b");
+    if (ra && rb && store.bySlug.has(ra) && store.bySlug.has(rb)) {
+      e.preventDefault();
+      hooks.loadMatchup(ra, rb);
+      history.replaceState(null, "", rankLink.pathname + rankLink.search);
+    }
+    // Both slugs come from the live roster, so the guard fails only while the
+    // board is still settling: let the native navigation cover that edge.
+    return;
+  }
   const link = e.target.closest("a.famous-link");
   if (!link) return;
   
