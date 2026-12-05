@@ -931,7 +931,13 @@ ${placeholders}`,
       const cache = fightCharacterCache;
       let result: ReturnType<typeof resolveFight> | undefined;
       if (hotEntries) {
-        for (let i = 0; i < hotLen; i++) {
+        // The ring records newest at the tail, and the arena re-POSTs the
+        // most recent duel far more often than any older pair, so walk
+        // newest-first: the common hit lands on the first iteration instead
+        // of paying the whole-ring scan the oldest-first walk did. A hit
+        // returns the same result object as before, so the verdict, the
+        // hot-entry recording and the bounded cache are all unchanged.
+        for (let i = hotLen - 1; i >= 0; i--) {
           const e = hotEntries[i]!;
           if ((e.a === a && e.b === b) || (e.a === b && e.b === a)) {
             result = e.result;
