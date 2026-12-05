@@ -369,7 +369,15 @@ document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "n" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if ($("verdict").hidden) return;
+  if ($("verdict").hidden) {
+    // No verdict on the board yet: "n" has nothing to clear, so instead of
+    // dying as a no-op, hand the caret to the next open search slot (side A
+    // when both stand) — the same never-a-no-op handoff the Space and Enter
+    // shortcuts make when the board cannot resolve.
+    const input = $(`input-${state.a && state.b ? "a" : state.a ? "b" : "a"}`);
+    if (input) { e.preventDefault(); input.focus(); input.select(); }
+    return;
+  }
   e.preventDefault();
   newBtn.click();
 });
