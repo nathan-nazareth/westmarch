@@ -68,6 +68,20 @@ function formatDuration(ms) {
   return h > 0 ? `${h}:${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}` : `${m}:${s.toString().padStart(2, "0")}`;
 }
 
+// "4 min ago" next to the last-updated stamp so a reader sees at a glance which
+// sessions have gone quiet - without hunting for the Stale filter. The wall-clock
+// stamp stays for precision; the relative label is the one you actually read.
+function relAgo(ms) {
+  if (ms == null) return "";
+  const mins = Math.round(ms / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins} min ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
+  const days = Math.round(hrs / 24);
+  return `${days} day${days === 1 ? "" : "s"} ago`;
+}
+
 function renderSession(s) {
   const ageMs = s.updatedAt ? Date.now() - Date.parse(s.updatedAt) : null;
   // Stale means "was working and went quiet" - a session that never started
@@ -79,7 +93,7 @@ function renderSession(s) {
     : "";
   const meta = [
     s.startedAt && `started: ${new Date(s.startedAt).toLocaleTimeString()}`,
-    s.updatedAt && `last: ${new Date(s.updatedAt).toLocaleTimeString()}`,
+    s.updatedAt && `last: ${new Date(s.updatedAt).toLocaleTimeString()} (${relAgo(ageMs)})`,
     s.commits > 0 && `commits: ${s.commits}`,
   ].filter(Boolean).join(" | ");
   const notes = s.notes && s.notes.length
