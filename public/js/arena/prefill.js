@@ -58,7 +58,7 @@ export function prefill() {
         pick("b", cand, { setInput: true, quiet: true });
         const st = document.getElementById("search-status-b");
         if (st) {
-          const msg = `Both sides named ${pa || state.a.slug} — side B now shows ${cand.name}.`;
+          const msg = `Both sides named ${pa || state.a.name} — side B now shows ${cand.name}.`;
           st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
         }
       }
