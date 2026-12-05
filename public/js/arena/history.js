@@ -66,6 +66,9 @@ function wireHistoryList(ul) {
         clearBtn.textContent = "Clear";
         clearBtn.removeAttribute("aria-label");
         forget();
+        // The chronicle just emptied: start the next read back at the top of
+        // the list, not wherever the reader had paged to before.
+        historyOffset = 0;
         loadHistory();
         setFooter();
         // The confirm emptied the chronicle, so loadHistory hid the Clear
@@ -176,11 +179,11 @@ export async function loadHistory() {
   const canDismiss = fromLocal && store.roster?.readonly;
   const ul = $("history-list");
   wireHistoryList(ul);
-  // Reset the scroll position whenever the list refreshes — a clear, a
-  // stale-row dismiss or a server-side reload all start the reader back at
-  // the top of whichever order they were using before. The chosen order
-  // (historyAsc) is preserved so a refresh never silently reverts it.
-  historyOffset = 0;
+  // Paging ("Show more") pre-advances historyOffset and expects loadHistory to
+  // preserve it; only the clear, stale-dismiss and server-reload paths reset it
+  // to zero before calling in, so a refresh after one of those starts back at
+  // the top of whichever order was in effect. The chosen order (historyAsc) is
+  // always preserved, so a refresh never silently reverts it.
   if (!list.length) {
     ul.innerHTML = '<li class="quiet">No matchups yet. Choose two warriors to begin the chronicle.</li>';
     const clearBtn = document.querySelector("[data-history-clear]");
