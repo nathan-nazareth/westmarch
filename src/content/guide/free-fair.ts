@@ -25,6 +25,8 @@ The **Lithe** is a season-name used in the Shire for the summer half-year (*The 
 
 So that the Mayor's visible work was almost entirely to preside, while actual governance remained with the families themselves (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays").
 
+Of the three Shire-holidays, **Lithess** (Midsummer) was the very day of the Free Fair: the election of the Mayor and the Midsummer banquet fell on one occasion, which is why the Prologue's list of Shire-holidays ends at the Fair itself (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays").
+
 
 The contrast between the elective office and the hereditary **Thainship** matters. The Thain had passed to the [[took-family]] family some centuries before and "had ceased to be more than a nominal dignity", though still captain of the Shire-muster and master of the Shire-moot (*The Fellowship of the Ring*, "Of the Shire-Records"). The head of the Took family was styled **The Took**, with a number added if required, "such as [[isengrim-took]] the Second, for instance." Unlike the Mayor, the Thain was not chosen at the Free Fair (*The Fellowship of the Ring*, "Of the Shire-Records").
 
