@@ -240,6 +240,7 @@ ${placeholders}`,
     // sat beyond rowCount*4 from the previous batch.
     const pLen = rowCount * 4;
     let offset = 0;
+    let remaining = pLen;
     // The prepared INSERT sizes run 1024 → 1 in powers of two, so the index
     // of the largest statement that still fits is derived from rowCount's
     // leading-zero count — no log2 float round-trip; a small flush (the
@@ -270,7 +271,7 @@ ${placeholders}`,
     // re-reads the table's length property on every iteration.
     for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
       const { rowParams, statement, args } = insertStmts[s];
-      while (pLen - offset >= rowParams) {
+      while (remaining >= rowParams) {
         // Each chunk owns its pre-sized bind buffer: the flush copies into
         // the retained array by index — no per-chunk allocation, and no
         // shared buffer reset between chunks.
@@ -280,8 +281,9 @@ ${placeholders}`,
         // keeps the hot chronicle write path free of any per-chunk allocation.
         statement.run(args);
         offset += rowParams;
+        remaining -= rowParams;
       }
-      if (offset >= pLen) break;
+      if (remaining === 0) break;
     }
     // Reset only the logical counter after every value has been read.
     // The array's .length property is never read by any code path — flushes
