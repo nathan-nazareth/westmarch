@@ -1209,6 +1209,11 @@ body {
   letter-spacing: .07em; text-transform: uppercase; color: var(--rubric);
   background: rgba(138,47,31,.07); border: 1px solid rgba(138,47,31,.25);
   border-radius: var(--radius-pill);
+  /* Ease the hover/active wash on the shared fast curve so the age filter
+     settles with the header CTA and spoiler lantern instead of snapping. */
+  transition: background-color var(--duration-fast) var(--ease),
+              color var(--duration-fast) var(--ease),
+              border-color var(--duration-fast) var(--ease);
 }
 .tl-chip:hover { background: rgba(138,47,31,.15); }
 .tl-chip.active { color: var(--paper); background: var(--rubric); border-color: var(--rubric); }
