@@ -788,6 +788,12 @@ export function wireSearchBoxes() {
         } else {
           input.value = "";
           toggleClearBtn();
+          // An escaped empty slot can leave a stale “No warriors found…”
+          // miss message describing a search that no longer exists; restore
+          // the box's idle prompt so the status line and the blank input
+          // agree.
+          const status = document.getElementById(`search-status-${side}`);
+          if (status) status.textContent = "Enter a warrior's name to search.";
         }
       }
     });
