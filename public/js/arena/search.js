@@ -140,11 +140,13 @@ export function searchRoster(q, excludeSlug) {
   const cap = qn.length >= 5 ? Math.max(3, Math.round(qn.length * 0.5)) : 2;
   const near = candidates
     .filter((x) => x.d <= cap)
-    .sort((a, b) => a.d - b.d || b.c.power - a.c.power)
+    .sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
     .slice(0, 10);
+  // No plausible near miss (pure gibberish): surface only the five closest names
+  // so the box reads "no match" instead of a wall of far-off suggestions.
   const picked = near.length
     ? near
-    : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power).slice(0, 10);
+    : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name)).slice(0, 5);
   return picked.map((x) => x.c);
 }
 
