@@ -557,7 +557,10 @@ export function wireSearchBoxes() {
     const dropId = drop.id || `drop-${side}`;
     drop.id = dropId;
     input.setAttribute("aria-controls", dropId);
-    input.setAttribute("aria-describedby", `search-status-${side}`);
+    // The live status and the result listbox are both described: an overwrite
+    // that dropped the listbox left screen-reader users with the status text
+    // but no link to the results they were being told about.
+    input.setAttribute("aria-describedby", `${dropId} search-status-${side}`);
     drop.setAttribute("role", "listbox");
     const searchbox = input.closest(".searchbox");
     let searchTimer;
