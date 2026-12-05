@@ -280,6 +280,11 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // redundant undefined checks off resolveFight's hot path.
   const pa = typeof a.power === "number" ? a.power : (a.power = powerScore(a));
   const pb = typeof b.power === "number" ? b.power : (b.power = powerScore(b));
+  // Read slug once per fighter: the old body re-dispatched .slug on the index
+  // signature four times (tie-breaker, firstSlug, secondSlug, winnerIsFirst)
+  // and .name four times more for the returned FightSide objects — plain
+  // locals cost one read each and every branch below uses them.
+  const aSlug = a.slug, bSlug = b.slug;
 
   let aWins: boolean;
   if (pa !== pb) aWins = pa > pb;
@@ -289,23 +294,25 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     const rb = rawScore(b);
     if (ra !== rb) aWins = ra > rb;
     else if (a.strength !== b.strength) aWins = a.strength > b.strength;
-    else aWins = a.slug < b.slug;
+    else aWins = aSlug < bSlug;
   }
 
-  const winnerRaw = aWins ? a : b;
-  const loserRaw = aWins ? b : a;
+  const winnerSlug = aWins ? aSlug : bSlug;
+  const loserSlug = aWins ? bSlug : aSlug;
   const wp = aWins ? pa : pb;
   const lp = aWins ? pb : pa;
 
-  const firstSlug = a.slug < b.slug ? a.slug : b.slug;
-  const secondSlug = b.slug === firstSlug ? a.slug : b.slug;
+  const firstSlug = aSlug < bSlug ? aSlug : bSlug;
+  const secondSlug = bSlug === firstSlug ? aSlug : bSlug;
   const canon = CANON_PAIRS[firstSlug]?.[secondSlug] ?? null;
 
+  const winnerF = aWins ? a : b;
+  const loserF = aWins ? b : a;
   return {
-    winnerIsFirst: winnerRaw.slug === firstSlug,
-    winner: { slug: winnerRaw.slug, name: winnerRaw.name, power: wp },
-    loser: { slug: loserRaw.slug, name: loserRaw.name, power: lp },
-    why: explainFight(winnerRaw, wp, loserRaw, lp),
+    winnerIsFirst: winnerSlug === firstSlug,
+    winner: { slug: winnerSlug, name: winnerF.name, power: wp },
+    loser: { slug: loserSlug, name: loserF.name, power: lp },
+    why: explainFight(winnerF, wp, loserF, lp),
     canon,
   };
 }
