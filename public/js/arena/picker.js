@@ -398,7 +398,10 @@ function renderOptions(side, list, opponent, query = "") {
       const faction = closest.faction ? ` · ${esc(closest.faction)}` : "";
       none.innerHTML =
         `<span class="what">did you mean</span>` +
-        `<span class="who">${esc(closest.name)}</span>` +
+        // Name the alias the user actually typed ("Morgoth" → "Melkor — also
+        // known as morgoth") the same way the blur-miss message does, so a hit
+        // that reads as a miss is not one.
+        `<span class="who">${esc(closest.name)}${aliasHint(closest, query)}</span>` +
         `<span class="what">${esc(closest.kind ?? closest.species)}${closest.faction ? ` · <span class="faction-tag">${esc(closest.faction)}</span>` : ""} · ${powerLabel(closest)}</span>`;
       drop.appendChild(none);
       // Join the keyboard list so Enter and arrow keys can take the suggestion
