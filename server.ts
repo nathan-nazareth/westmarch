@@ -69,6 +69,39 @@ const router = createRouter({
   requestEmail: process.env.REQUEST_EMAIL || "",
 });
 
+// ── Gzip cache for the JSON hot path ───────────────────────────────────────
+// The same deterministic payloads (roster listings, guide data) are re-
+// gzipped on every request that advertises Accept-Encoding: gzip. A small
+// LRU keyed by the exact JSON string skips the zlib work for recurring
+// payloads; bounded in entry count and retained bytes so a burst of
+// distinct (timestamped) responses can't grow it without bound.
+const GZIP_CACHE_MAX_ENTRIES = 64;
+const GZIP_CACHE_MAX_BYTES = 2 * 1024 * 1024;
+const gzipCache = new Map<string, Buffer>();
+let gzipCacheBytes = 0;
+function gzipCached(jsonStr: string): Buffer {
+  const hit = gzipCache.get(jsonStr);
+  if (hit) {
+    gzipCache.delete(jsonStr); // recency refresh: move to the back
+    gzipCache.set(jsonStr, hit);
+    return hit;
+  }
+  const gz = gzipSync(jsonStr, { level: 6 });
+  gzipCache.set(jsonStr, gz);
+  gzipCacheBytes += jsonStr.length + gz.length;
+  while (
+    gzipCache.size > GZIP_CACHE_MAX_ENTRIES ||
+    gzipCacheBytes > GZIP_CACHE_MAX_BYTES
+  ) {
+    const oldest = gzipCache.keys().next().value as string | undefined;
+    if (oldest === undefined) break;
+    const buf = gzipCache.get(oldest);
+    gzipCacheBytes -= oldest.length + (buf?.length ?? 0);
+    gzipCache.delete(oldest);
+  }
+  return gz;
+}
+
 // ── Security headers ───────────────────────────────────────────────────────
 const CSP = [
   "default-src 'self'",
@@ -130,7 +163,7 @@ app.use("/api", async (req, res) => {
         const jsonStr = JSON.stringify(result.data);
         const acceptsGz = acceptsGzip(req.headers["accept-encoding"] as string);
         if (acceptsGz && worthCompressing(jsonStr.length)) {
-          const gz = gzipSync(jsonStr);
+          const gz = gzipCached(jsonStr);
           res.setHeader("content-type", "application/json; charset=utf-8");
           res.setHeader("content-encoding", "gzip");
           res.status(result.status).send(gz);
