@@ -903,7 +903,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 /* Keyboard-shortcut hint bar at the bottom of the arena. The bottom padding
    answers to the same safe-area inset the floating next-action button already
    does, so on notched devices the hint never lands under the home indicator. */
-.kb-hint { text-align: center; margin: var(--space-4) 0; padding-bottom: calc(var(--space-1) + env(safe-area-inset-bottom, 0px)); color: var(--quiet); font-size: 0.85rem; line-height: 1.8; }
+.kb-hint { text-align: center; margin: var(--space-4) 0; padding-bottom: calc(var(--space-1) + env(safe-area-inset-bottom, 0px)); color: var(--quiet); font-size: calc(var(--base-font-size) * .875); line-height: 1.8; } /* on the shared secondary text scale theme.css uses for code and captions, instead of a hardcoded step off the scale */
 .kb-hint kbd { background: var(--panel); border: 1px solid var(--panel-edge); border-bottom-width: 2px; /* keep the shared kbd key-press look the border shorthand would otherwise flatten */ border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2); font-family: var(--font-mono); color: var(--parchment); font-size: 0.8rem; }
 
 /* Hide keyboard-only hints on touch devices so they don't clutter mobile screens */
