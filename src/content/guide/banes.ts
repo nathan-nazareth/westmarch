@@ -150,9 +150,9 @@ export const BANES: Record<string, string> = {
   "fell-beast": "slain by Éowyn at the Pelennor Fields",
   gorbag: "slain by Shagrat in the quarrel over the mithril-shirt",
   grishnakh: "slain in Fangorn, caught by the trees",
-  bert: "turned to stone with the dawn",
-  tom: "turned to stone with the dawn",
-  "william-huggins": "turned to stone with the dawn",
+  bert: "turned to stone at the first light of dawn, while he, his companion Tom and William Huggins still argued how to roast the company's hobbits — Gandalf had imitated the trolls' own voices and set the three to quarrelling far past the hour it would else have ended; the three have stood on the East Road ever after, birds nesting among them — 'The Hobbit', ch. 2, 'Roast Mutton'",
+  tom: "turned to stone at the first light of dawn, still protesting for the company's hobbits to be done in a 'slow oven' rather than fried; Gandalf's mimicry of the trolls' voices kept the three quarrelling until the sun rose — 'The Hobbit', ch. 2, 'Roast Mutton'",
+  "william-huggins": "turned to stone at the first light of dawn with his two companions; his squealing purse 'Old thief!' lay with the swords of Gondolin in the cave behind the statues, and [[bilbo]] found it there — 'The Hobbit', ch. 2, 'Roast Mutton'",
 };
 
 // Spouses the books record by implication only — a named child (or children)
