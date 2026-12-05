@@ -105,8 +105,19 @@ export interface Scored {
 }
 
 export function scoreFighter(s: Stats, overridePower?: number): Scored {
-  const raw = rawScore(s);
-  const power = overridePower ?? Math.round(raw * ageEffect(s.age, s.maxAge, s.vigor) * 10) / 10;
+  // One destructure covers the five combat stats and the three age inputs, so
+  // the raw score inlines the same weighted sum rawScore computes — no second
+  // call frame, no second destructure, no index-signature property loads —
+  // and the power arithmetic is bit-for-bit identical to powerScore's, so
+  // every caller sees the same raw and the same one-decimal power.
+  const { strength, mental, weapon, agility, experience, age, maxAge, vigor } = s;
+  const raw =
+    weapon * W_WEAPON +
+    strength * W_STRENGTH +
+    experience * W_EXP +
+    mental * W_MENTAL +
+    agility * W_AGILITY;
+  const power = overridePower ?? Math.round(raw * ageEffect(age, maxAge, vigor) * 10) / 10;
   return { raw, power };
 }
 
