@@ -476,11 +476,15 @@ ${placeholders}`,
   // building. Bounded so a long session cannot pin the cache table; the
   // map is cleared when the fighter cache is rebuilt after a reseed.
   const HOT_FIGHT_RESULTS_LIMIT = 256;
-  type HotEntry = { a: any; b: any; result: ReturnType<typeof resolveFight> };
-  // Array-backed LRU ring keeps the hot-path allocation-free: lookup is a
-  // small linear scan over at most 64 slots and avoids all string concat /
-  // Map hashing on repeat duels. Misses build one canonical pair only.
-  let hotEntries: HotEntry[] | null = new Array(HOT_FIGHT_RESULTS_LIMIT); let hotLen = 0;
+  const HOT_FIGHT_RESULTS_MASK = HOT_FIGHT_RESULTS_LIMIT - 1;
+  // Fixed ring slots: the hot path writes fields into the pre-sized slot in
+  // place — a record or evict allocates no entry object, and the linear
+  // scan below reads plain fields, so a steady-state repeat duel is
+  // allocation-free on the way out.
+  const hotA: any[] = new Array(HOT_FIGHT_RESULTS_LIMIT);
+  const hotB: any[] = new Array(HOT_FIGHT_RESULTS_LIMIT);
+  const hotResult: any[] = new Array(HOT_FIGHT_RESULTS_LIMIT);
+  let hotLen = 0;
 
   // The arena re-POSTs the same cards, so the response bytes of a known
   // pair are built once and reused: the FightResult (winner, loser, and its
@@ -930,17 +934,20 @@ ${placeholders}`,
       // since the verdict is the same bout.
       const cache = fightCharacterCache;
       let result: ReturnType<typeof resolveFight> | undefined;
-      if (hotEntries) {
+      {
         // The ring records newest at the tail, and the arena re-POSTs the
         // most recent duel far more often than any older pair, so walk
         // newest-first: the common hit lands on the first iteration instead
         // of paying the whole-ring scan the oldest-first walk did. A hit
         // returns the same result object as before, so the verdict, the
         // hot-entry recording and the bounded cache are all unchanged.
+        // The parallel arrays hold the slot fields directly — no entry
+        // object to read through on the scan.
         for (let i = hotLen - 1; i >= 0; i--) {
-          const e = hotEntries[i]!;
-          if ((e.a === a && e.b === b) || (e.a === b && e.b === a)) {
-            result = e.result;
+          const ha = hotA[i];
+          const hb = hotB[i];
+          if ((ha === a && hb === b) || (ha === b && hb === a)) {
+            result = hotResult[i];
             break;
           }
         }
@@ -972,18 +979,16 @@ ${placeholders}`,
             }
           }
         }
-        // Record in the hot-array: a miss scanned every hot slot, so the
-        // pair is provably absent and records as a fresh tail entry — no
-        // second walk over the array, and the tail eviction keeps the array
-        // bounded at HOT_FIGHT_RESULTS_LIMIT.
-        if (hotEntries) {
-          if (hotLen < HOT_FIGHT_RESULTS_LIMIT) {
-            hotEntries[hotLen++] = { a, b, result };
-          } else {
-            // Evict the tail to keep the bounded ring full of recent duels.
-            hotEntries[--hotLen] = { a, b, result };
-          }
-        }
+        // Record in the hot-ring: a miss scanned every hot slot, so the
+        // pair is provably absent and records as a fresh tail slot — no
+        // second walk over the ring, and the tail eviction keeps the ring
+        // bounded at HOT_FIGHT_RESULTS_LIMIT. The three parallel slot
+        // arrays write in place, so neither a record nor an eviction
+        // allocates an entry object.
+        const slotIdx = hotLen < HOT_FIGHT_RESULTS_LIMIT ? hotLen++ : (hotLen = HOT_FIGHT_RESULTS_LIMIT - 1, hotLen);
+        hotA[slotIdx] = a;
+        hotB[slotIdx] = b;
+        hotResult[slotIdx] = result;
       }
       if (platform.writable) {
         // The duel is queued rather than written immediately; history reads
