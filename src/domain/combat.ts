@@ -114,7 +114,13 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
  *  rounding so the hot path pays no intermediate Scored allocation the way
  *  scoreFighter's result object would. */
 export function powerScore(s: Stats): number {
-  return Math.round(rawScore(s) * ageEffect(s.age, s.maxAge, s.vigor) * 10) / 10;
+  // Hoist the three age-related reads into locals, mirroring rawScore's
+  // destructure of the five combat stats: the body then never re-dispatches
+  // property loads on s through the index signature, and ageEffect receives
+  // plain values exactly as before, so every duel computes the identical
+  // one-decimal power score.
+  const { age, maxAge, vigor } = s;
+  return Math.round(rawScore(s) * ageEffect(age, maxAge, vigor) * 10) / 10;
 }
 
 const STAT_LABELS: Array<{ key: keyof Pick<Stats, "weapon" | "strength" | "experience" | "mental" | "agility">; label: string }> = [
