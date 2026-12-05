@@ -195,6 +195,16 @@ ${placeholders}`,
     fought_at: "",
   }));
   const pendingRows: { winner: string; loser: string; fought_at: string }[] = [];
+  // Db-backfill rows share their own pool: a cache miss (at most one per
+  // flush batch, i.e. every FIGHT_SLACK duels) rewrites these slots in place
+  // instead of allocating fresh objects into the most-polled endpoint's read
+  // path. Slots stay distinct from pendingRowPool so a poll that pushes the
+  // cached rows by reference never clobbers the pending walk.
+  const dbRowPool = Array.from({ length: PENDING_HISTORY_LIMIT }, () => ({
+    winner: "",
+    loser: "",
+    fought_at: "",
+  }));
   let pendingStampExpiry = 0; // ms at which the current second-stamp expires
   let pendingStamp = "";
   /** Total duels ever judged: the highest fight id at startup plus
@@ -1113,14 +1123,19 @@ ${placeholders}`,
           for (const c of q("SELECT id, name FROM characters").all()) m.set(c.id, c.name);
           return (characterNames = m);
         })();
-        cachedDbFights = q(`SELECT winner_id, loser_id, fought_at
+        const rows = q(`SELECT winner_id, loser_id, fought_at
                             FROM fights
-                            ORDER BY id DESC LIMIT 8`).all()
-          .map((r: any) => ({
-            winner: names.get(r.winner_id) ?? "?",
-            loser: names.get(r.loser_id) ?? "?",
-            fought_at: r.fought_at,
-          }));
+                            ORDER BY id DESC LIMIT 8`).all();
+        // Rewrite the pooled slots in place: a cache miss happens at most
+        // once per flush batch, so the allocation it leaves behind should be
+        // the .map() array alone, not a fresh object per row.
+        cachedDbFights = rows.map((r: any, i: number) => {
+          const row = dbRowPool[i];
+          row.winner = names.get(r.winner_id) ?? "?";
+          row.loser = names.get(r.loser_id) ?? "?";
+          row.fought_at = r.fought_at;
+          return row;
+        });
       }
       // Reuse the pending-page buffer as the response array: when a poll needs
       // DB history, append the cached rows by reference instead of a slice array
