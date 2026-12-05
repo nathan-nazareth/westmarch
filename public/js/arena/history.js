@@ -294,6 +294,9 @@ function showSortToggle() {
   // Label the order currently in effect and mark the toggle state instead.
   btn.textContent = historyAsc ? "Oldest first" : "Newest first";
   btn.setAttribute("aria-pressed", historyAsc ? "true" : "false");
+  // A hover hint tells the reader what the click will do without having to
+  // discover the ordering on the list itself; keep it in sync with the label.
+  btn.title = historyAsc ? "Switch to newest first" : "Switch to oldest first";
 }
 function hideSortToggle() {
   const btn = $("history-sort-toggle");
