@@ -222,6 +222,19 @@ if (tapeEl) {
     const next = e.key === "End" ? rows.length - 1 : e.key === "Home" ? 0 : e.key === "ArrowDown" ? Math.min(i + 1, rows.length - 1) : Math.max(i - 1, 0);
     rows[next]?.focus();
   });
+  // Enter/Space on a focused row fires the duel when the Resolve button is ready,
+  // so a keyboard reader who has walked the tape can start the fight without
+  // tabbing all the way down to the button. Guarded on the button's own
+  // readiness so the shortcut is inert while a pick is incomplete or a duel
+  // is already unfolding.
+  tapeEl.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (!e.target.closest(".tape-row")) return;
+    const btn = $("fight-btn");
+    if (!btn || btn.disabled) return;
+    e.preventDefault();
+    btn.click();
+  });
 }
 
 /** The Resolve button: enabled only for two different warriors. */
