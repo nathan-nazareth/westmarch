@@ -45,19 +45,40 @@ const EXT_ORDER = new Map([
   [".svg", 5],
 ]);
 
+// The image directory is static for an app's lifetime, so the per-file
+// normalisation (NFD + casefold + the [^a-z0-9]+ strip) that clean() performs
+// is pure and would otherwise be redone on every matchPortraitFile call for
+// every filename. Memoise each file's parsed shape once: the extension rank
+// (its priority) and its cleaned stem (the key it claims). A later match then
+// pays a single Map read instead of re-normalising, and the cache stays
+// bounded by the number of distinct image filenames.
+const fileShape = new Map();
+function shapeOf(file) {
+  let shape = fileShape.get(file);
+  if (shape === undefined) {
+    const dot = file.lastIndexOf(".");
+    let rank = -1;
+    if (dot > 0) {
+      const ext = file.slice(dot).toLowerCase();
+      const extRank = EXT_ORDER.get(ext);
+      if (extRank !== undefined) rank = extRank;
+    }
+    shape = { rank, stem: rank < 0 ? "" : clean(file.slice(0, dot)) };
+    fileShape.set(file, shape);
+  }
+  return shape;
+}
+
 /** Pick the matching image filename from `files` for `keys`, or null. */
 export function matchPortraitFile(files, keys) {
   if (!files || !keys || keys.size === 0) return null;
   let best = null;
   let bestRank = Infinity;
   for (const f of files) {
-    const dot = f.lastIndexOf(".");
-    if (dot <= 0) continue;
-    const ext = f.slice(dot).toLowerCase();
-    const rank = EXT_ORDER.get(ext);
-    if (rank === undefined) continue;
-    const stem = clean(f.slice(0, dot));
-    if (!stem || !keys.has(stem)) continue;
+    const shape = shapeOf(f);
+    const rank = shape.rank;
+    if (rank < 0) continue;
+    if (!shape.stem || !keys.has(shape.stem)) continue;
     if (rank < bestRank || (rank === bestRank && f < best)) {
       best = f;
       bestRank = rank;
