@@ -18,6 +18,13 @@ rawDb.exec("PRAGMA foreign_keys = ON;");
 // mode, cutting write amplification on every duel without touching WAL
 // (whose -wal sidecar would not ship in the bundled Worker database).
 rawDb.exec("PRAGMA synchronous = NORMAL;");
+// TRUNCATE journal mode: in the delete journal a fresh rollback journal is
+// zero-filled to its worst-case size on every transaction start, so each
+// flush/trim batch pays a full journal write even when it touches one page.
+// TRUNCATE skips the zero-fill (the journal is truncated after the commit)
+// - a further write-amplification cut on the hot chronicle path with no
+// sidecar files, so the bundled Worker database is unaffected either.
+rawDb.exec("PRAGMA journal_mode = TRUNCATE;");
 /* Page cache: SQLite's default is 2 MB, smaller than the seeded
    duels.db. 8 MB keeps the whole database — the bounded chronicle
    plus the read-only roster, place, glossary and relation tables —
