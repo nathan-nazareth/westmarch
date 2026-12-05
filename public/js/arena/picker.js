@@ -131,6 +131,13 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     if (state.a && state.b) {
       const btn = $("fight-btn");
       if (btn && !btn.disabled) { btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: "nearest" }); }
+      else {
+        // A disabled Resolve button (a mirror duel staged programmatically)
+        // would swallow focus() as a silent no-op; hand the keys back to the
+        // slot that was just re-confirmed so the next real action is one
+        // keystroke away instead of leaving focus stranded.
+        $(`input-${side}`)?.focus({ preventScroll: true });
+      }
     } else {
       const other = side === "a" ? "b" : "a";
       const otherInput = $(`input-${other}`);
