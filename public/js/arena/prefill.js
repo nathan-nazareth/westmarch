@@ -75,14 +75,18 @@ export function prefill() {
       ? featB
       : store.roster.characters?.find(c => c.slug !== aPick?.slug);
     if (bPick) pick("b", bPick, { setInput: true, quiet: true });
-    // A bare arrival was quietly backfilled on both sides: say so on side A's
-    // status so the featured duel reads as a suggestion, not the reader's own
-    // choice. The hint rides the same status slot the bad-slug and mirror-swap
-    // messages already use, and the URL rewrite below means it never reappears
-    // on a refresh or shared link.
+    // A bare arrival was quietly backfilled on both sides: say so on each
+    // side's status so the featured duel reads as a suggestion, not the
+    // reader's own choice — a reader parked on side B gets the hint just as
+    // one parked on side A does. The hint rides the same status slot the
+    // bad-slug and mirror-swap messages already use, and the URL rewrite
+    // below means it never reappears on a refresh or shared link.
     if (state.a && state.b) {
-      const st = document.getElementById("search-status-a");
-      if (st) st.textContent = "No matchup in the link — a featured duel stands in; pick anyone to begin the chronicle.";
+      const msg = `No matchup in the link — ${state.a.name} and ${state.b.name} stand in; pick anyone to begin the chronicle.`;
+      for (const side of ["a", "b"]) {
+        const st = document.getElementById(`search-status-${side}`);
+        if (st) st.textContent = msg;
+      }
     }
   }
   // A shared link may name a warrior the roster no longer knows: the silent
