@@ -29,7 +29,7 @@ body {
 
 ::selection { color: #fff8e6; background: rgba(201, 162, 39, .3); }
 
-.page { max-width: var(--page-width); margin: 0 auto; padding: var(--space-5) 16px 48px; }
+.page { max-width: var(--page-width); margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-7); }
 
 header { text-align: center; margin: var(--space-5) 0 var(--space-6); }
 h1 {
