@@ -56,6 +56,13 @@ export function createRouter(platform: Platform) {
   // on every periodic trim — avoids re-parsing the SQL string that is only
   // ever executed during batch flushes.
   const trimFightsWrite = db.prepare("DELETE FROM fights WHERE id <= ?");
+  // Pre-prepare the /api/fights db-backfill read: a backfill cache miss
+  // happens at most once per flush batch, but the most-polled endpoint
+  // should not re-parse the SQL string on every miss — bind the statement
+  // once at construction, mirroring trimFightsWrite above.
+  const dbFightsBackfill = db.prepare(
+    "SELECT winner_id, loser_id, fought_at FROM fights ORDER BY id DESC LIMIT 8",
+  );
   // A reader request sends a mail, and a mail cannot be taken back. Two
   // windows guard the route: one for each reader, and one for the whole
   // deployment, so a spray from many addresses cannot fill the inbox.
@@ -1123,9 +1130,7 @@ ${placeholders}`,
           for (const c of q("SELECT id, name FROM characters").all()) m.set(c.id, c.name);
           return (characterNames = m);
         })();
-        const rows = q(`SELECT winner_id, loser_id, fought_at
-                            FROM fights
-                            ORDER BY id DESC LIMIT 8`).all();
+        const rows = dbFightsBackfill.all();
         // Rewrite the pooled slots in place: a cache miss happens at most
         // once per flush batch, so the allocation it leaves behind should be
         // the .map() array alone, not a fresh object per row.
