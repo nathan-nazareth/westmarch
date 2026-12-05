@@ -188,6 +188,11 @@ ${placeholders}`,
   // the adapter's JSON.stringify on every poll.
   let lastStatsFights = -1;
   let statsBodyCache = "";
+  // The whole encoded stats response of the last-computed count is memoized,
+  // not just its bytes: an unchanged poll returns the same object reference
+  // instead of building a fresh ApiResult per request — the fights poll's
+  // memoizedFightsResult pattern applied to the arena's stats loop.
+  let memoizedStatsResult: { type: "body"; status: number; body: string; mime: string } | null = null;
   // Pre-initialise every ring slot at construction: the hot duel write path
   // then reads a plain array element instead of a nullable check with a
   // lazy allocation branch, and the type carries no `null` union.
@@ -1222,8 +1227,15 @@ ${placeholders}`,
         if (f !== lastStatsFights) {
           lastStatsFights = f;
           statsBodyCache = JSON.stringify({ characters: n, fights: f, weights: WEIGHTS });
+          // Rebuild the memoized result together with its bytes: an unchanged
+          // poll of the arena's stats loop then returns the same ApiResult
+          // reference with zero per-poll allocation, and the only allocation
+          // left in the hot path is the count change itself.
+          memoizedStatsResult = { type: "body", status: 200, body: statsBodyCache, mime: FIGHTS_MIME };
         }
-        return { type: "body", status: 200, body: statsBodyCache, mime: "application/json; charset=utf-8" };
+        // The count is never -1, so the memo is always filled by the rebuild
+        // above on first use; the fallback keeps the type sound.
+        return memoizedStatsResult ?? { type: "body", status: 200, body: statsBodyCache, mime: FIGHTS_MIME };
       }
       // Deterministic read-only payloads cache safely at the edge.
       return json({ characters: n, fights: 0, weights: WEIGHTS, readonly: true },
