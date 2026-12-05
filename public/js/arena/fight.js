@@ -204,6 +204,9 @@ function showSong() {
 }
 
 /* ── Copy the duel's permalink to the clipboard, with a toast ── */
+// One shared label timer so a rapid re-copy extends the "Copied!" confirmation
+// instead of letting the first press's timer snap the label back early.
+let copyLabelTimer = null;
 export function copyPermalink(btn) {
   const p = new URLSearchParams();
   if (state.a?.slug) p.set("a", state.a.slug);
@@ -216,14 +219,21 @@ export function copyPermalink(btn) {
     // whose toast is missed still gets the confirmation (and the existing
     // [aria-label="Copied!"] rule paints it green).
     if (btn) {
-      const originalText = btn.textContent;
-      const originalLabel = btn.getAttribute("aria-label");
+      // The originals ride the dataset so a rapid re-copy still restores the
+      // label it started from instead of freezing "Copied!" in place.
+      if (btn.dataset.origText === undefined) {
+        btn.dataset.origText = btn.textContent;
+        btn.dataset.origLabel = btn.getAttribute("aria-label") ?? "";
+      }
       btn.textContent = "Copied!";
       btn.setAttribute("aria-label", "Copied!");
-      setTimeout(() => {
-        btn.textContent = originalText;
-        if (originalLabel) btn.setAttribute("aria-label", originalLabel);
+      clearTimeout(copyLabelTimer);
+      copyLabelTimer = setTimeout(() => {
+        btn.textContent = btn.dataset.origText;
+        if (btn.dataset.origLabel) btn.setAttribute("aria-label", btn.dataset.origLabel);
         else btn.removeAttribute("aria-label");
+        delete btn.dataset.origText;
+        delete btn.dataset.origLabel;
       }, 1800);
     }
     if (!toast) return;
