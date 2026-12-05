@@ -118,10 +118,14 @@ function mount() {
     const about = /^\/guide\/(character|place|article)\//.test(location.pathname);
     const heading = about ? document.querySelector(".book-page #content h1") : null;
     const name = dialog.querySelector('[name="name"]');
-    if (heading && name && !name.value.trim()) name.value = heading.textContent.trim();
+    const prefill = !!(heading && name && !name.value.trim());
+    if (prefill) name.value = heading.textContent.trim();
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
-    const first = dialog.querySelector(".fb-select");
+    // A page about a subject already named it: the reader's next act is to
+    // say what is wrong, so land them on the report box instead of the kind
+    // picker. No prefill means the subject is unknown — the picker leads.
+    const first = prefill ? dialog.querySelector('.fb-form [name="meaning"]') : dialog.querySelector(".fb-select");
     if (first) first.focus();
   });
   dialog.querySelector(".fb-close").addEventListener("click", () => dialog.close());
