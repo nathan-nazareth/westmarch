@@ -345,7 +345,13 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // path pays no extra locals, no `===` self-equality test, and no second
   // ternary per duel.
   const winnerIsFirst = winnerSlug < loserSlug;
-  const canon = CANON_PAIRS[winnerIsFirst ? winnerSlug : loserSlug]?.[winnerIsFirst ? loserSlug : winnerSlug] ?? null;
+  // Hoist the two probe slugs into locals, mirroring the winner/loser local
+  // reads above: the nested canon table then reads two plain values instead
+  // of the hot path re-evaluating the same two winnerIsFirst ternaries
+  // inline on every resolved duel.
+  const probeA = winnerIsFirst ? winnerSlug : loserSlug;
+  const probeB = winnerIsFirst ? loserSlug : winnerSlug;
+  const canon = CANON_PAIRS[probeA]?.[probeB] ?? null;
 
   const winnerF = aWins ? a : b;
   const loserF = aWins ? b : a;
