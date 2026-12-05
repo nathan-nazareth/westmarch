@@ -352,6 +352,10 @@ document.addEventListener("click", (e) => {
       // toggle instead of landing on unchanged surrounding content. A
       // block:"nearest" scroll is a no-op when the row is already in view.
       $("history-list")?.firstElementChild?.scrollIntoView?.({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+      // Refresh the button label and aria-pressed so they always reflect the
+      // order now in effect, even when loadHistory takes an early-return path
+      // that does not call showSortToggle itself.
+      showSortToggle();
     });
   }
 });
