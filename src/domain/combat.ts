@@ -351,7 +351,13 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // inline on every resolved duel.
   const probeA = winnerIsFirst ? winnerSlug : loserSlug;
   const probeB = winnerIsFirst ? loserSlug : winnerSlug;
-  const canon = CANON_PAIRS[probeA]?.[probeB] ?? null;
+  // Guarded plain reads beat the `?.` + `??` pair on the always-hot canon
+  // probe: a missing min row falls straight to null, and a present row
+  // keeps its own pair lookup, so the `CanonNote | null` result is
+  // identical to the old optional-chaining form without its undefined-
+  // handling detour.
+  const canonRow = CANON_PAIRS[probeA];
+  const canon = canonRow ? (canonRow[probeB] ?? null) : null;
 
   const winnerF = aWins ? a : b;
   const loserF = aWins ? b : a;
