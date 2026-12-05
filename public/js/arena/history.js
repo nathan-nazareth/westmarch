@@ -142,8 +142,13 @@ function wireHistoryList(ul) {
       board?.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
       // A replay re-arms both sides, so the Resolve button is now enabled: focus
       // it (not just scroll it) so keyboard users land exactly on the next
-      // action instead of having to hunt for the button at the top.
+      // action instead of having to hunt for the button at the top. When the
+      // button is not enabled yet (loadMatchup still settling, or a mirror
+      // lineup), focus would be swallowed as a no-op: hand the keys to side A's
+      // search box instead so the reader lands one keystroke from the next real
+      // action rather than stranded at the chronicle.
       if (board && !board.disabled) board.focus({ preventScroll: true });
+      else $("input-a")?.focus({ preventScroll: true });
     }
   });
 }
