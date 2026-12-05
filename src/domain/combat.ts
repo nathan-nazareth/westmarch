@@ -335,10 +335,14 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
 
   const winnerF = aWins ? a : b;
   const loserF = aWins ? b : a;
+  // Hoist the two winner/loser name reads into locals so the returned
+  // FightSide objects and explainFight both read plain values instead of
+  // re-dispatching .name through the Fighter index signature twice more.
+  const winnerName = winnerF.name, loserName = loserF.name;
   return {
     winnerIsFirst: winnerSlug === firstSlug,
-    winner: { slug: winnerSlug, name: winnerF.name, power: wp },
-    loser: { slug: loserSlug, name: loserF.name, power: lp },
+    winner: { slug: winnerSlug, name: winnerName, power: wp },
+    loser: { slug: loserSlug, name: loserName, power: lp },
     why: explainFight(winnerF, wp, loserF, lp),
     canon,
   };
