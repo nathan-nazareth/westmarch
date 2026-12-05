@@ -89,8 +89,12 @@ const UNIT_CACHE = new Map<string, number>();
 function textUnits(text: string): number {
   let units = UNIT_CACHE.get(text);
   if (units === undefined) {
+    // Hoist the module-scope width table to a local so the per-character
+    // scan indexes a plain local record instead of re-resolving the
+    // module binding on every iteration of the hottest portrait loop.
+    const widths = CHAR_WIDTHS;
     units = 0;
-    for (let i = 0; i < text.length; i++) units += CHAR_WIDTHS[text[i]] ?? DEFAULT_CHAR_WIDTH;
+    for (let i = 0; i < text.length; i++) units += widths[text[i]] ?? DEFAULT_CHAR_WIDTH;
     UNIT_CACHE.set(text, units);
   }
   return units;
