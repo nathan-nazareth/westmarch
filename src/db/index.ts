@@ -28,6 +28,11 @@ rawDb.exec("PRAGMA synchronous = NORMAL;");
    Worker ships its own bundled read-only copy on a separate engine
    and is unaffected by this handle's pragmas. */
 rawDb.exec("PRAGMA cache_size = -8192;");
+// Keep temp tables (sorts, hash joins, materialized subqueries) in RAM so
+// the hot read path never faults a scratch file into the OS page cache.
+// Safe: the largest working set a single query can build is bounded by the
+// roster (284 rows) and the capped chronicle (~4 224 rows).
+rawDb.exec("PRAGMA temp_store = MEMORY;");
 
 const stmtCache = new Map<string, StatementSync>();
 
