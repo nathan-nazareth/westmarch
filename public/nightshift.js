@@ -50,11 +50,17 @@ function isStale(s) {
   return Date.now() - Date.parse(s.updatedAt) > STALE_AFTER_MS;
 }
 
+let lastFetchOk = false;
+// A failed fetch (network blip, 500, …) must not masquerade as "no shift data
+// yet": the reader needs to know to retry, not to start the shift.
 async function fetchJSON(url) {
+  lastFetchOk = false;
   try {
     const r = await fetch(url);
     if (!r.ok) throw new Error(`${r.status}`);
-    return await r.json();
+    const data = await r.json();
+    lastFetchOk = true;
+    return data;
   } catch {
     return null;
   }
@@ -118,7 +124,13 @@ function renderSession(s) {
 function render() {
   return fetchJSON("/api/nightshift").then(data => {
     if (!data) {
-      document.getElementById("content").innerHTML = `<p class="empty">No shift data yet. Start the shift with <code>bun run shift:start</code>.</p>`;
+      // Distinguish "the shift was never started" from "the fetch itself
+      // failed": on a failure the reader's next move is to retry (the
+      // Refresh button or the "r" key already exist), not to start the shift.
+      const msg = lastFetchOk
+        ? `No shift data yet. Start the shift with <code>bun run shift:start</code>.`
+        : `The board could not be reached just now — press <strong>Refresh</strong> or hit <code>r</code> to retry.`;
+      document.getElementById("content").innerHTML = `<p class="empty">${msg}</p>`;
       return;
     }
     const { sessions, totals, startedAt, endsAt } = data;
