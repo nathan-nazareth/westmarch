@@ -47,8 +47,11 @@ function relTime(foughtAt) {
   const days = Math.round(hrs / 24);
   if (days < 30) return `${days} day${days === 1 ? "" : "s"} ago`;
   // "YYYY-MM-DDTHH:MM" → "MM-DD HH:MM": the hour was stitched on with a T,
-  // so the far-past label would otherwise read "12-01T01:23".
-  return s.slice(5, 16).replace("T", " ");
+  // so the far-past label would otherwise read "12-01T01:23". When the row
+  // is from another year, keep that year in front — a bare "03-14 09:12"
+  // would otherwise read as this year's fight.
+  const label = s.slice(5, 16).replace("T", " ");
+  return t.getFullYear() === new Date().getFullYear() ? label : `${s.slice(0, 4)}-${label}`;
 }
 
 function wireHistoryList(ul) {
