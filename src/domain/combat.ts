@@ -56,12 +56,16 @@ const { weapon: W_WEAPON, strength: W_STRENGTH, experience: W_EXP, mental: W_MEN
 export function rawScore(
   s: Pick<Stats, "strength" | "mental" | "weapon" | "agility" | "experience">,
 ): number {
+  // Destructure the five stats once per call: the body then multiplies true
+  // locals instead of re-dispatching five property loads on `s` (called
+  // twice per duel resolve, i.e. for every pairing the engine tests).
+  const { strength, mental, weapon, agility, experience } = s;
   return (
-    s.weapon * W_WEAPON +
-    s.strength * W_STRENGTH +
-    s.experience * W_EXP +
-    s.mental * W_MENTAL +
-    s.agility * W_AGILITY
+    weapon * W_WEAPON +
+    strength * W_STRENGTH +
+    experience * W_EXP +
+    mental * W_MENTAL +
+    agility * W_AGILITY
   );
 }
 
