@@ -339,9 +339,13 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   const wp = aWins ? pa : pb;
   const lp = aWins ? pb : pa;
 
-  const firstSlug = aSlug < bSlug ? aSlug : bSlug;
-  const secondSlug = bSlug === firstSlug ? aSlug : bSlug;
-  const canon = CANON_PAIRS[firstSlug]?.[secondSlug] ?? null;
+  // winnerIsFirst is simply whether the winner's slug sorts first — one
+  // comparison instead of the two-conditional secondSlug derivation, and the
+  // canon probe now reads the winner/loser slugs it already holds: the hot
+  // path pays no extra locals, no `===` self-equality test, and no second
+  // ternary per duel.
+  const winnerIsFirst = winnerSlug < loserSlug;
+  const canon = CANON_PAIRS[winnerIsFirst ? winnerSlug : loserSlug]?.[winnerIsFirst ? loserSlug : winnerSlug] ?? null;
 
   const winnerF = aWins ? a : b;
   const loserF = aWins ? b : a;
@@ -350,7 +354,7 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // re-dispatching .name through the Fighter index signature twice more.
   const winnerName = winnerF.name, loserName = loserF.name;
   return {
-    winnerIsFirst: winnerSlug === firstSlug,
+    winnerIsFirst,
     winner: { slug: winnerSlug, name: winnerName, power: wp },
     loser: { slug: loserSlug, name: loserName, power: lp },
     why: explainFight(winnerF, wp, loserF, lp),
