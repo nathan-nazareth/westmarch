@@ -40,12 +40,25 @@ export const SPECIES: Record<string, { maxAge: number; vigor: Vigor }> = {
   Relic: { maxAge: 8000, vigor: "T" },
 };
 
+// normalize is pure, and the same query strings recur constantly on the
+// arena's hot path (every /api/search request re-normalizes the query,
+// every duel re-normalizes fighter names). Memoize the result per input
+// with a bounded cache so repeated work is a single Map lookup; clearing
+// at 512 entries keeps memory flat under adversarial input while the
+// common case (few dozen distinct queries/names) never pays the clear.
+const normCache = new Map<string, string>();
 export function normalize(s: string): string {
-  return String(s ?? "")
+  const key = String(s ?? "");
+  const hit = normCache.get(key);
+  if (hit !== undefined) return hit;
+  const out = key
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+  if (normCache.size >= 512) normCache.clear();
+  normCache.set(key, out);
+  return out;
 }
 
 export function slugify(s: string): string {
