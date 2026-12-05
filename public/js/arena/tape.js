@@ -205,8 +205,8 @@ export function toggleTape() {
 }
 
 // Delegated arrow-key navigation between tape rows: a keyboard user who tabs
-// onto a row can walk the whole comparison with ArrowDown/ArrowUp (and
-// Home/End to jump) instead of hunting for the mouse. Focus is plain — each
+// onto a row can walk the whole comparison with ArrowDown/ArrowUp — wrapping
+// at the ends, so cycling needs no re-tab — plus Home/End to jump. Focus is plain — each
 // row already owns its focus/blur tip, so moving focus shows the next tip for
 // free. A single listener on the container survives renderTape's innerHTML
 // rewrite; the per-row focus handlers do the rest.
@@ -219,7 +219,12 @@ if (tapeEl) {
     e.preventDefault();
     const rows = [...tapeEl.querySelectorAll(".tape-row")];
     const i = rows.indexOf(row);
-    const next = e.key === "End" ? rows.length - 1 : e.key === "Home" ? 0 : e.key === "ArrowDown" ? Math.min(i + 1, rows.length - 1) : Math.max(i - 1, 0);
+    // Arrow keys wrap at the ends: a reader tabbed onto the middle of the tape
+    // can cycle through the whole comparison without re-tabbing from the top.
+    const next = e.key === "End" ? rows.length - 1
+      : e.key === "Home" ? 0
+      : e.key === "ArrowDown" ? (i + 1) % rows.length
+      : (i - 1 + rows.length) % rows.length;
     rows[next]?.focus();
   });
   // Enter/Space on a focused row fires the duel when the Resolve button is ready,
