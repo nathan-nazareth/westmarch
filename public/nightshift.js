@@ -262,11 +262,9 @@ document.addEventListener("click", (e) => {
 // Filter buttons are rendered fresh on every refresh, so they are handled by
 // one delegated listener on the document rather than by handlers attached to
 // each button as it appears.
-document.addEventListener("click", (e) => {
-  const btn = e.target instanceof Element ? e.target.closest("[data-filter]") : null;
-  if (!btn || btn.disabled) return;
-  e.preventDefault();
-  const key = btn.dataset.filter;
+// The click and the number-key paths share one application, so the URL sync
+// and focus restore live in exactly one place.
+function setFilter(key) {
   if (!FILTERS.some((f) => f.key === key) || key === activeFilter) return;
   activeFilter = key;
   syncFilterUrl();
@@ -274,6 +272,33 @@ document.addEventListener("click", (e) => {
   // hand the focus back to the filter once the new board is in place.
   restoreFilterFocus = true;
   render();
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target instanceof Element ? e.target.closest("[data-filter]") : null;
+  if (!btn || btn.disabled) return;
+  e.preventDefault();
+  setFilter(btn.dataset.filter);
+});
+
+// Number keys 1-6 pick a view directly (1 all, 2 working, 3 done, 4 blocked,
+// 5 idle, 6 stale) and 0 returns to all: a reader watching one state of the
+// board switches with a single keypress instead of hunting for the button
+// row. Same guard as the "r" refresh - typing in a field never triggers it.
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  const idx = "123456".indexOf(e.key);
+  if (idx !== -1) {
+    e.preventDefault();
+    setFilter(FILTERS[idx].key);
+    return;
+  }
+  if (e.key === "0") {
+    e.preventDefault();
+    setFilter("all");
+  }
 });
 
 document.addEventListener("keydown", (e) => {
