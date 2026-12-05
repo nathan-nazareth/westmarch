@@ -956,9 +956,11 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 /* A text field on a tablet still answers to a thumb, so the inputs grow
    earlier than the buttons do. */
 @media (max-width: 900px) {
-  .searchbox input { min-height: 44px; }
-  /* 16px text stops iOS Safari zooming the viewport when a field gains focus */
-  .searchbox input { font-size: 1rem; }
+  .searchbox input {
+    min-height: 44px;
+    /* 16px text stops iOS Safari zooming the viewport when a field gains focus */
+    font-size: 1rem;
+  }
 }
 
 /* The Eldest cannot be weighed — when Tom Bombadil is drawn, the screen
