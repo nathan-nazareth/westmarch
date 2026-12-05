@@ -209,7 +209,18 @@ export function updateFightButton() {
           : "Resolve the duel";
   }
   const swap = $("swap-btn");
-  if (swap) swap.toggleAttribute("disabled", !both || same || state.resolving);
+  if (swap) {
+    swap.toggleAttribute("disabled", !both || same || state.resolving);
+    // Mirror the Resolve button's hover wording: a locked Swap otherwise
+    // offers no explanation for why it is disabled.
+    swap.title = state.resolving
+      ? "The duel is unfolding — hold on…"
+      : same
+        ? "Both sides hold the same warrior — swapping changes nothing."
+        : !both
+          ? "Pick two warriors to open the duel."
+          : "Swap the two fighters";
+  }
   // updateFightButton runs on every center update; only touch the error element
   // when its state actually changes, so a repeated same-warrior pick or a clean
   // pick neither yanks focus (showError) nor writes a no-op hide every render.
