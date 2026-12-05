@@ -242,10 +242,12 @@ ${placeholders}`,
     // chunk size so a retuned chunk keeps landing on the fitting chunk
     // (a stale literal here silently skipped 512-row chunks for 256-512
     // row flushes, paying an extra chunk INSERT and journal copy).
-    const startIdx = Math.max(
-      0,
-      Math.clz32(rowCount) - CHUNK_START_BASE,
-    );
+    // The clz32 offset can only go negative for flushes larger than the
+    // top chunk, where the floor pins startIdx to the largest statement;
+    // a plain comparison preserves that floor without the per-flush
+    // Math.max() call on the hottest DB-write path.
+    const clzOffset = Math.clz32(rowCount) - CHUNK_START_BASE;
+    const startIdx = clzOffset > 0 ? clzOffset : 0;
     // Walk the prepared statements up to the fixed count hoisted at
     // construction: the bound is a constant, so the hot chunk walk never
     // re-reads the table's length property on every iteration.
