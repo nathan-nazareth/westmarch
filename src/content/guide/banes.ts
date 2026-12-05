@@ -26,7 +26,7 @@ export const BANES: Record<string, string> = {
   amrod: "slain in the assault on the Mouths of Sirion",
   amras: "slain in the assault on the Mouths of Sirion",
   fingolfin: "slain by Morgoth before the gates of Angband",
-  fingon: "slain by Gothmog, Lord of Balrogs",
+  fingon: "slain by Gothmog, Lord of Balrogs, who slew him at the River Gelion in the Nirnaeth Arnoediad — 'The Silmarillion', 'Of the Nirnaeth Arnoediad and the Fall of Gondolin'; his body was carried off to the halls of Morgoth before Fingolfin's lament",
   turgon: "died in the fall of Gondolin",
   aredhel: "slain by Eöl's poisoned dart in Gondolin",
   elenwe: "died on the crossing of the Helcaraxë",
