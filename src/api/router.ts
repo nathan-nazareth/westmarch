@@ -1035,7 +1035,11 @@ ${placeholders}`,
           // write-amplification on idle deployments below the cap while a
           // queued flush or an over-cap total still pays for the
           // transaction exactly as before.
-          if (fightQueueLen === 0 && totalFights <= FIGHT_CAP) {
+          // Over the cap, an empty-queue batch is still a no-op when the
+          // total has already been trimmed at this level: the flush inserts
+          // nothing and the DELETE would match zero rows, so skip the whole
+          // BEGIN/COMMIT journal write exactly as the below-cap branch does.
+          if (fightQueueLen === 0 && (totalFights <= FIGHT_CAP || totalFights <= lastInlineTrimTotal)) {
             // No write transaction opened: no flush or trim touched the table,
             // so the deferred db-history cache is still valid, and the duel
             // above already bumped pendingSeq and the response version, which
