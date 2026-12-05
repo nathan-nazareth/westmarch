@@ -289,6 +289,10 @@ function showMoreButton(remaining) {
   btn.textContent = remaining <= PAGE_SIZE
     ? `Show ${remaining} more from the chronicle`
     : `Show more from the chronicle (${remaining} remaining)`;
+  // A hover/assistive hint names the page rhythm the button already uses but
+  // never announces: each tap reveals exactly PAGE_SIZE rows, not everything
+  // left, so a reader paging down a long chronicle knows what to expect.
+  btn.title = `Reveals the next ${PAGE_SIZE} rows`;
 }
 function hideMoreButton() {
   const btn = $("history-show-more");
