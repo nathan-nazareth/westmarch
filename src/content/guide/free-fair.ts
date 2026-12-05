@@ -34,7 +34,7 @@ The distinction goes back to the Shire's first independent ruler. Appendix B, "T
 
 **Appendix B chronology** gives the cycle plainly: in **S.R. 1427** "Will Whitfoot resigns. [[samwise-gamgee]] is elected Mayor of the Shire", and again in **S.R. 1434** "Master Samwise is elected Mayor for the second time" (*The Return of the King*, Appendix B, "The Third Age"). The seven years between the two elections matches the cycle set out in the Prologue.
 
-Then, in the next entry of the Fourth Age, in **F.A. 2** (the *Tale of Years* totals the Fourth Age at 44 years from the end of the Third Age), [[elendil]] (Elessar) made "the Thain, the Master, and the Mayor" Counsellors of the North-kingdom (*The Return of the King*, Appendix B, "The Fourth Age"), placing the Shire's inherited office, its family headship, and its chosen Mayor within the restored kingdom's government.
+Then, in the Fourth Age (the *Tale of Years* totals it at 44 years from the end of the Third Age), [[aragorn]] — Elessar, King of the North — made "the Thain, the Master, and the Mayor" Counsellors of the North-kingdom (*The Return of the King*, Appendix B, "The Fourth Age"), placing the Shire's inherited office, its family headship, and its chosen Mayor within the restored kingdom's government.
 
 **What the books omit.** They do not describe how the vote was taken, who stood for it, or what else was done on the Downs. The Prologue's phrase that Shire-holidays "occurred at frequent intervals" (*The Fellowship of the Ring*, "Of the Ordering of the Shire") suggests a public calendar of banquets; what is absent from every source is any description of the Downs on Fair-day beyond the election itself.
 
