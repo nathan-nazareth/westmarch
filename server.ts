@@ -139,9 +139,17 @@ app.use("/api", async (req, res) => {
       }
       case "portrait": {
         const filePath = join(IMAGES, result.file);
-        if (existsSync(filePath)) {
+        // The warm imageFiles snapshot answers the common case without a stat
+        // syscall on every portrait request; only a file dropped within the
+        // snapshot window falls back to existsSync, and the sendFile callback
+        // turns that stale-snapshot race (file deleted after the last scan)
+        // into a clean 404 instead of a thrown 500.
+        if (imageFiles().includes(result.file) || existsSync(filePath)) {
           res.setHeader("content-type", result.mime);
-          res.status(result.status).sendFile(filePath);
+          res.status(result.status);
+          res.sendFile(filePath, (err) => {
+            if (err) res.status(404).send("Portrait not found");
+          });
         } else {
           res.status(404).send("Portrait not found");
         }
