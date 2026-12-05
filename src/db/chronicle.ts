@@ -90,14 +90,15 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // read MAX(id) — one b-tree seek on the rowid, so the trim path pays no
   // table scan either way.
   const total = knownTotal ?? fightTotal(db);
-  // Steady state: the table never holds more than cap + slack rows, so most
-  // trims have nothing to drop. When the total ever judged is still within
-  // the cap the DELETE would match zero rows — skip the statement (and its
-  // write overhead) instead of paying for it on every periodic trim.
+  // Two early-outs keep the periodic-trim hot path free of a write
+  // transaction.  In steady state the table holds ≤ cap + slack rows, so
+  // most trims find (a) the total still within cap or (b) the total already
+  // trimmed — either way the DELETE would be a zero-match journal write;
+  // skip it.  Hoisting the WeakMap read to a single local guarantees one
+  // lookup per call on the hot path.
   if (total <= FIGHT_CAP) return 0;
-  // Already trimmed at (or beyond) this total: a repeat DELETE would match
-  // zero rows and only pay the journal write — skip it entirely.
-  if (total <= (lastTrimmedTotal.get(db) ?? -1)) return 0;
+  const lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
+  if (total <= lastTrimmed) return 0;
   const res = chronicleStatement(db, "DELETE FROM fights WHERE id <= ?").run(total - FIGHT_CAP);
   lastTrimmedTotal.set(db, total);
   return res?.changes ?? 0;
