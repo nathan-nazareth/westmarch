@@ -193,7 +193,10 @@ export async function loadHistory() {
   // the top of whichever order was in effect. The chosen order (historyAsc) is
   // always preserved, so a refresh never silently reverts it.
   if (!list.length) {
-    ul.innerHTML = '<li class="quiet">No matchups yet. Choose two warriors to begin the chronicle.</li>';
+    // The empty state names the door out, not just the void: an anchor to the
+    // first search box so a first-time reader is one tap from typing a name,
+    // and the fragment jump natively focuses the input.
+    ul.innerHTML = '<li class="quiet">No matchups yet. <a href="#input-a">Choose two warriors</a> to begin the chronicle.</li>';
     const clearBtn = document.querySelector("[data-history-clear]");
     if (clearBtn) {
       // A chronicle that empties disarms the two-step clear: the button must
