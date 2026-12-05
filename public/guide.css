@@ -40,6 +40,7 @@ html { background: var(--paper); overflow-x: clip; }
     --paper-soft: #282318;
     --rubric-wash: rgba(208, 120, 83, .08);
   }
+  ::selection { background: rgba(208, 120, 83, .3); } /* lamplit wash keeps selections legible on the dark leaf */
 }
 body {
   font-family: var(--font-serif);
