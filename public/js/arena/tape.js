@@ -215,7 +215,7 @@ export function updateFightButton() {
   // pick neither yanks focus (showError) nor writes a no-op hide every render.
   const errShown = !$("arena-error").hidden;
   if (same) {
-    if (!errShown) showError("Choose two different warriors — no warrior duels himself. Use Swap to reverse the sides, or pick a different second fighter.");
+    if (!errShown) showError("Choose two different warriors — no warrior duels himself. Pick a different second fighter — the Swap button stays locked while both sides hold the same warrior.");
   } else if (errShown) {
     hideError();
   }
