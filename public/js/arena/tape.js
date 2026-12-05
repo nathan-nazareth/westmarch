@@ -64,6 +64,10 @@ export function updateCenter() {
 
 function renderTape() {
   const tape = $("tape");
+  // A keyboard reader parked on a row loses that focus when the tape re-renders
+  // after a new pick; hand it back to the same row so they keep their place and
+  // the tip panel re-opens for free.
+  const focusKey = document.activeElement instanceof Element ? document.activeElement.closest(".tape-row")?.dataset.key : null;
   tape.innerHTML = "";
   for (const row of TAPE) {
     const va = row.get(state.a), vb = row.get(state.b);
@@ -137,6 +141,9 @@ function renderTape() {
       }
     }, 8));
   }
+  // Restore the parked focus (aria-hidden rows are skipped — tape is hidden
+  // until both warriors stand, so there is nothing to return to there).
+  if (focusKey) tape.querySelector(`.tape-row[data-key="${focusKey}"]`)?.focus();
 }
 
 export function markTapeLeads() {
