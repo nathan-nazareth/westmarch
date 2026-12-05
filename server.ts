@@ -25,13 +25,21 @@ const DATA = join(ROOT, "data");
 // snapshot so repeated portrait requests do not rescan the directory on disk;
 // newly-dropped images still appear without requiring a server restart.
 const IMAGE_FILES_TTL_MS = 30_000;
-let imageFilesSnapshot: { at: number; files: string[] } | null = null;
+let imageFilesSnapshot: { at: number; files: string[]; names: Set<string> } | null = null;
 function imageFiles(): string[] {
   const now = Date.now();
   if (!imageFilesSnapshot || now - imageFilesSnapshot.at >= IMAGE_FILES_TTL_MS) {
-    imageFilesSnapshot = { at: now, files: readdirSync(IMAGES) };
+    const files = readdirSync(IMAGES);
+    imageFilesSnapshot = { at: now, files, names: new Set(files) };
   }
   return imageFilesSnapshot.files;
+}
+// O(1) membership for the portrait hot path: the warm snapshot's Set answers
+// "is this file present?" without an O(n) Array.includes() scan over the whole
+// image directory on every portrait request.
+function imageHas(file: string): boolean {
+  imageFiles(); // refresh the snapshot if its TTL has expired
+  return imageFilesSnapshot!.names.has(file);
 }
 
 /** The data/ directory, read live off disk. */
@@ -144,7 +152,7 @@ app.use("/api", async (req, res) => {
         // snapshot window falls back to existsSync, and the sendFile callback
         // turns that stale-snapshot race (file deleted after the last scan)
         // into a clean 404 instead of a thrown 500.
-        if (imageFiles().includes(result.file) || existsSync(filePath)) {
+        if (imageHas(result.file) || existsSync(filePath)) {
           res.setHeader("content-type", result.mime);
           res.status(result.status);
           res.sendFile(filePath, (err) => {
