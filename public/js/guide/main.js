@@ -294,9 +294,12 @@ input.addEventListener("keydown", (e) => {
     if (selected?.dataset.guideHref) {
       pickOpt(selected);
     } else {
-      // A non-selectable result was hit with Enter but there's no actual query
-      // (e.g. a "no such name" hint). Do nothing instead of navigating to an
-      // empty glossary page.
+      // A non-selectable result was hit with Enter (e.g. the "no such name"
+      // hint). Instead of swallowing the key, hand it to the first selectable
+      // door beneath — the prefilled feedback form — so Enter never reads as
+      // dead while a door is one row away.
+      const fallback = list.find((o) => o.dataset.guideHref);
+      if (fallback) pickOpt(fallback);
     }
   } else if (e.key === "Escape") {
     e.preventDefault();
