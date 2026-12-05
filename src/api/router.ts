@@ -132,7 +132,7 @@ ${placeholders}`,
   // construction, and flushFightsInTx reads only slots within the logical
   // length (which starts at 0), so the zero fill never leaks into a flush
   // and no per-batch reallocation remains on the hot write path.
-  let fightQueue: number[] = new Array(FIGHT_QUEUE_MAX).fill(0);
+  let fightQueue = new Int32Array(FIGHT_QUEUE_MAX);
   // The queue's logical length lives in a plain counter: the duel hot path
   // appends four slots and bumps the counter, never touching the array's
   // .length property, which the JIT treats as a slow array operation.
