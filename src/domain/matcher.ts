@@ -38,6 +38,12 @@ export function lev(a: string, b: string): number {
   }
   let prev = levPrev;
   let cur = levCur;
+  // Hoist b's code points into one flat array: the old inner loop re-ran
+  // b.charCodeAt(j - 1) m×n times, re-decoding the same byte on every row —
+  // a single n-length pre-pass turns the cell test into a plain Int32Array
+  // read. The distance is bit-for-bit identical, so fuzzy verdicts don't move.
+  const bChars = new Int32Array(n);
+  for (let j = 0; j < n; j++) bChars[j] = b.charCodeAt(j);
   for (let i = 0; i <= n; i++) prev[i] = i;
   for (let i = 1; i <= m; i++) {
     cur[0] = i;
@@ -46,7 +52,7 @@ export function lev(a: string, b: string): number {
       cur[j] = Math.min(
         prev[j] + 1,
         cur[j - 1] + 1,
-        prev[j - 1] + (ai === b.charCodeAt(j - 1) ? 0 : 1),
+        prev[j - 1] + (ai === bChars[j - 1] ? 0 : 1),
       );
     }
     const t = prev;
