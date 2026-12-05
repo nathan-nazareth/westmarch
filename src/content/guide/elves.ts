@@ -193,7 +193,7 @@ export const ELVES: Record<string, [string, string, string]> = {
     "Annael raised Túrin among the Elves of Mithrim while his father was in chains, and led his people's flight to the safe havens; it was he who named the doom that hunted Túrin and told him of his father's fate. (*Unfinished Tales*, 'Narn i Hîn Húrin')"],
   "lindir": ["l",
     "The singer of Rivendell, of Elrond's house in Imladris; his name means 'Singer'. He is one of the Elves named at the gathering in Imladris where [[galadriel]] and Arwen were present.",
-    "Lindir was a singer of Elrond's house at Rivendell. His name means 'Singer' in the Elvish tongue, and song was his craft. He is named among the Elves who gathered with the company in Imladris; [[galadriel]] and Arwen were there as well. Elrond's house kept the western border and did not march in the great wars, and Lindir's quiet songs belong to that keeping. (*The Lord of the Rings*, 'Many Meetings')"],
+    "Lindir was a singer of Elrond's house at Rivendell. His name means 'Singer' in the Elvish tongue, and song was his craft. He is named among the Elves who gathered with the company in Imladris; [[galadriel]] and Arwen were there as well. (*The Lord of the Rings*, 'Many Meetings')"],
   "rumil": ["l",
     "A watch-brother of Lórien, the first Elf of the golden wood to bind the Fellowship's eyes in its sleep.",
     "Rúmil guarded the Nimrodel gate when the Fellowship came north into Lórien, and his courtesy and his suspicion were the wood's first voice to them; his brothers Haldir and Orophin kept the trees with him. (*The Lord of the Rings*, 'Lothlórien')"],
