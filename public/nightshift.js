@@ -93,7 +93,11 @@ function renderSession(s) {
   // Stale means "was working and went quiet" - a session that never started
   // is idle, not stale.
   const stale = isStale(s);
-  const pill = `<span class="state ${s.state} ${stale ? "stale" : ""}">${s.state.toUpperCase()}</span>`;
+  // The pill's "stale" class recolors for sighted readers; a text marker carries
+  // the same signal to anyone scanning by name, via the accessibility tree, or
+  // on a high-contrast theme — "WORKING · STALE" says the session went quiet
+  // instead of reading as still alive.
+  const pill = `<span class="state ${s.state} ${stale ? "stale" : ""}">${s.state.toUpperCase()}${stale ? " · STALE" : ""}</span>`;
   const checks = s.checks && Object.keys(s.checks).length
     ? `<div class="session-checks">${Object.entries(s.checks).map(([k, v]) => `<span class="check"><span class="check-key">${esc(k)}</span> <span class="check-value">${esc(v)}</span></span>`).join("")}</div>`
     : "";
