@@ -201,6 +201,9 @@ function showSong() {
   refreshFooter();
 
   $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+  // The song verdict is a settled outcome too: re-sync the floater so it
+  // points at "Rematch" instead of the stale "Resolve · Swap" labels.
+  hooks.syncFloater?.();
 }
 
 /* ── Copy the duel's permalink to the clipboard, with a toast ── */
