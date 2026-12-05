@@ -21,6 +21,12 @@ const TAPE_BY_KEY = new Map(TAPE.map((r) => [r.key, r]));
 
 export function updateCenter() {
   const both = !!(state.a && state.b);
+  // Mirror the current lineup in the tab title: a live, shareable label when a
+  // reader backgrounds the tab mid-duel, with no handler wiring to maintain.
+  const baseTitle = "Westmarch Arena";
+  if (both) document.title = `${state.a.name} vs ${state.b.name} — ${baseTitle}`;
+  else if (state.a) document.title = `${state.a.name} — ${baseTitle}`;
+  else document.title = baseTitle;
   const tape = $("tape");
   const tapeLabel = $("tape-label");
   const tapeToggle = $("tape-toggle");
