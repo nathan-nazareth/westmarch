@@ -42,6 +42,9 @@
   --sp-4: 16px;
   --sp-5: 24px;
   --sp-6: 32px;
+  /* A final step for the page's bottom breathing room — the literal 4rem
+     the .wrap once carried now rides the same scale instead of a free value. */
+  --sp-7: 48px;
 
   /* Motion — one easing curve, one shared fast-timing token */
   --ease: ease;
@@ -237,7 +240,9 @@ hr {
 .wrap {
   max-width: 960px;
   margin: 0 auto;
-  padding: 0 var(--sp-4) 4rem;
+  /* Bottom breathing room rides the spacing scale via --sp-7 instead of a
+     literal value, so every page gap holds to one shared source. */
+  padding: 0 var(--sp-4) var(--sp-7);
 }
 
 /* Reduced motion */
