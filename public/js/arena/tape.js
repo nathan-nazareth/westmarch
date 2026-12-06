@@ -115,7 +115,10 @@ function renderTape() {
       // the other warrior's real figure.
       // A keyboard shortcut hint in the title makes the Enter/S row actions
       // discoverable for mouse users who don't know about the tape keydowns.
-      const keyHint = (!unknownA && !unknownB) ? " · (focus this row: Enter → duel, S → swap)" : "";
+      // The actions work even when one side is the Eldest — the row still
+      // starts the duel or swaps the lineup — so never withhold the hint just
+      // because a bar cannot be measured.
+      const keyHint = " · (focus this row: Enter → duel, S → swap)";
       div.title = `${row.label} — ${state.a.name}: ${vaTxt} · ${state.b.name}: ${vbTxt}${keyHint}`;
     }
     // Append bars after tip so focus/blur listeners survive. Must use
