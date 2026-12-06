@@ -1294,7 +1294,15 @@ const HOT_FIGHT_SCAN = 8;
       // Serialize once when the page changes; the unchanged-poll path returns
       // the remembered object, so the arena's most-polled endpoint leaves
       // per-poll JSON encoding and per-poll allocation entirely behind.
-      memoizedFightsResult = { type: "body", status: 200, body: JSON.stringify(rows), mime: FIGHTS_MIME };
+      // Rebuild in place: the wrapper's type/status/mime are fixed for the
+      // router's life, so a page change re-encodes only the body into the
+      // retained object — no per-change wrapper allocation on the most-polled
+      // endpoint's read path.
+      if (memoizedFightsResult) {
+        memoizedFightsResult.body = JSON.stringify(rows);
+      } else {
+        memoizedFightsResult = { type: "body", status: 200, body: JSON.stringify(rows), mime: FIGHTS_MIME };
+      }
       return memoizedFightsResult;
     }
 
