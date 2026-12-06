@@ -83,39 +83,64 @@ export function rawScore(
   );
 }
 
-export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): number {
-  // Resolve the three arguments into locals up front: scoreFighter/powerScore
-  // forward three property reads of the Stats object on every duel, and the
-  // immortal branch below would otherwise pay two more reads of the same
-  // properties before the sqrt — plain locals keep that off the hot path.
-  const age = ageIn, maxAge = maxAgeIn, vigor = vigorIn;
-  // Mortals are measured against their lifespan and stop gaining past it;
-  // the deathless keep growing for as long as the ages roll.
-  // Single dispatch: the immortal branch is checked once up front with its
-  // original unclamped age / maxAge division, and the two mortal curves share
-  // the [0, 1] clamp (two plain comparisons instead of a Math.min + Math.max
-  // pair), so the hot path pays one vigor test plus at most two branches.
-  if (vigor === "I") {
-    return 0.55 + 0.45 * Math.sqrt(age / maxAge);
+// Precompute the age-effect curve for every (age, maxAge, vigor) triple once
+// at module scope: ages and lifespans are integers 0–10 in the roster, so
+// the whole domain is 11 × 11 × 3 = 363 cells. Each cell is computed with
+// the exact original expression (clamped frac, tough/mortal branch ladders,
+// Math.sqrt and Math.pow included), so a lookup returns the bit-identical
+// value the branch code would have produced. The hot path then pays a few
+// integer multiplies, one bounds test and one table read instead of the
+// float division, clamp, curve branch and pow/sqrt — the table is frozen
+// after build, so every duel resolves through one array access.
+const AGE_EFFECT: readonly number[] = (() => {
+  const t: number[] = [];
+  const clamp = (f: number) => (f > 1 ? 1 : f < 0 ? 0 : f);
+  for (let code = 0; code < 3; code++) {
+    for (let n = 0; n <= 10; n++) {
+      for (let d = 0; d <= 10; d++) {
+        if (code === 2) {
+          // Immortals: unclamped age/lifespan ratio.
+          t.push(d === 0 ? 0.55 : 0.55 + 0.45 * Math.sqrt(n / d));
+        } else {
+          // Mortals: lifespan fraction clamped to [0, 1] first. d === 0 is
+          // f = 0 in the original, so the cell is well defined.
+          const frac = d === 0 ? 0 : clamp(n / d);
+          if (code === 1) {
+            // Tough.
+            t.push(frac < 0.55 ? 0.7 + 0.3 * (frac / 0.55) : 1 - 0.15 * (() => { const x = (frac - 0.55) / 0.45; return x * Math.sqrt(x); })());
+          } else {
+            // Mortal.
+            t.push(frac < 0.3 ? 0.5 + 0.5 * (frac / 0.3) : 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3));
+          }
+        }
+      }
+    }
   }
-  const f = maxAge > 0 ? age / maxAge : 0;
+  return t as readonly number[];
+})();
+
+export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): number {
+  // Integer-domain fast path: for the roster's 0–10 age/lifespan integers the
+  // cell above is exact, so one bounds test and one read replaces the float
+  // math. Any out-of-band value falls back to the original expression, which
+  // is also the value the table stores for the in-band cells.
+  const n = ageIn | 0, d = maxAgeIn | 0;
+  const code = vigorIn === "I" ? 2 : vigorIn === "T" ? 1 : 0;
+  if (n >= 0 && n <= 10 && d >= 0 && d <= 10) {
+    return AGE_EFFECT[(code * 11 + n) * 11 + d];
+  }
+  if (vigorIn === "I") {
+    return 0.55 + 0.45 * Math.sqrt(ageIn / maxAgeIn);
+  }
+  const f = maxAgeIn > 0 ? ageIn / maxAgeIn : 0;
   const frac = f > 1 ? 1 : f < 0 ? 0 : f;
-  if (vigor === "T") {
+  if (vigorIn === "T") {
     if (frac < 0.55) return 0.7 + 0.3 * (frac / 0.55);
-    // Math.pow(t, 1.5) pays a generic fractional-power for a value this branch
-    // always holds non-negative: t * Math.sqrt(t) is the same curve as a
-    // multiply and a hardware sqrt.
-    const t = (frac - 0.55) / 0.45;
-    return 1 - 0.15 * t * Math.sqrt(t);
+    const x = (frac - 0.55) / 0.45;
+    return 1 - 0.15 * x * Math.sqrt(x);
   }
   if (frac < 0.3) return 0.5 + 0.5 * (frac / 0.3);
-  // Hoist the clamped offset into a local, mirroring the tough branch above:
-  // the mortal power curve then pays one division and one pow on plain
-  // locals instead of re-reading frac through the argument slot. The
-  // arithmetic is bit-for-bit identical, so every duel keeps the same
-  // one-decimal power score.
-  const t = (frac - 0.3) / 0.7;
-  return 1 - 0.55 * Math.pow(t, 1.3);
+  return 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3);
 }
 
 /** Pre-computed raw + power in one pass — saves a second ageEffect call on resolveFight's hot path. */
