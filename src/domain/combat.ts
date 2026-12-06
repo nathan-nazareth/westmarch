@@ -67,11 +67,14 @@ export interface FightResult {
 // times per call (single source of truth stays WEIGHTS).
 const { weapon: W_WEAPON, strength: W_STRENGTH, experience: W_EXP, mental: W_MENTAL, agility: W_AGILITY } = WEIGHTS;
 
-// Hoist the rounding intrinsic to a module-scope local: the power path calls
-// it once per scored fighter (twice per duel) and every call previously
-// re-loaded Math.round as a global-object property. The local keeps the
-// hot path off the global scope; the value is bit-identical to Math.round.
+// Hoist the rounding and curve intrinsics to module-scope locals: the
+// power path calls Math.round once per scored fighter (twice per duel) and
+// the out-of-band ageEffect fallback re-loaded Math.sqrt / Math.pow as
+// global-object properties. The locals keep the hot path off the global
+// scope; every value is bit-identical to the Math.* originals.
 const round = Math.round;
+const sqrt = Math.sqrt;
+const pow = Math.pow;
 
 export function rawScore(
   s: Pick<Stats, "strength" | "mental" | "weapon" | "agility" | "experience">,
@@ -106,17 +109,17 @@ const AGE_EFFECT: readonly number[] = (() => {
       for (let d = 0; d <= 10; d++) {
         if (code === 2) {
           // Immortals: unclamped age/lifespan ratio.
-          t.push(d === 0 ? 0.55 : 0.55 + 0.45 * Math.sqrt(n / d));
+          t.push(d === 0 ? 0.55 : 0.55 + 0.45 * sqrt(n / d));
         } else {
           // Mortals: lifespan fraction clamped to [0, 1] first. d === 0 is
           // f = 0 in the original, so the cell is well defined.
           const frac = d === 0 ? 0 : clamp(n / d);
           if (code === 1) {
             // Tough.
-            t.push(frac < 0.55 ? 0.7 + 0.3 * (frac / 0.55) : 1 - 0.15 * (() => { const x = (frac - 0.55) / 0.45; return x * Math.sqrt(x); })());
+            t.push(frac < 0.55 ? 0.7 + 0.3 * (frac / 0.55) : 1 - 0.15 * (() => { const x = (frac - 0.55) / 0.45; return x * sqrt(x); })());
           } else {
             // Mortal.
-            t.push(frac < 0.3 ? 0.5 + 0.5 * (frac / 0.3) : 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3));
+            t.push(frac < 0.3 ? 0.5 + 0.5 * (frac / 0.3) : 1 - 0.55 * pow((frac - 0.3) / 0.7, 1.3));
           }
         }
       }
@@ -150,17 +153,17 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
     return AGE_EFFECT[AGE_BASE[code] + n * 11 + d];
   }
   if (vigorIn === "I") {
-    return 0.55 + 0.45 * Math.sqrt(ageIn / maxAgeIn);
+    return 0.55 + 0.45 * sqrt(ageIn / maxAgeIn);
   }
   const f = maxAgeIn > 0 ? ageIn / maxAgeIn : 0;
   const frac = f > 1 ? 1 : f < 0 ? 0 : f;
   if (vigorIn === "T") {
     if (frac < 0.55) return 0.7 + 0.3 * (frac / 0.55);
     const x = (frac - 0.55) / 0.45;
-    return 1 - 0.15 * x * Math.sqrt(x);
+    return 1 - 0.15 * x * sqrt(x);
   }
   if (frac < 0.3) return 0.5 + 0.5 * (frac / 0.3);
-  return 1 - 0.55 * Math.pow((frac - 0.3) / 0.7, 1.3);
+  return 1 - 0.55 * pow((frac - 0.3) / 0.7, 1.3);
 }
 
 /** Pre-computed raw + power in one pass — saves a second ageEffect call on resolveFight's hot path. */

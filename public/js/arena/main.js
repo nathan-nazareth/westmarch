@@ -110,11 +110,22 @@ document.addEventListener("keydown", (e) => {
   if (state.a && state.b) {
     // Both sides filled — surface the shortcut rather than dropping focus into
     // a box with no query; also update the status so the hint line stays honest.
+    // When Resolve is dead (mirror duel) the reader must replace a warrior,
+    // so route to side B the same way the "f" shortcut does and say so plainly.
+    if ($("fight-btn")?.disabled) targetInput = $("input-b") ?? targetInput;
     targetInput.focus();
     targetInput.select();
-    const status = document.getElementById("search-status-a");
-    if (status) status.textContent = "Both warriors chosen — press F or Enter to start the duel.";
-    targetInput.title = "Press F or Enter to resolve";
+    const side = targetInput.id.slice(-1);
+    const mirror = $("fight-btn")?.disabled;
+    const status = document.getElementById(`search-status-${side}`);
+    if (status) {
+      status.textContent = mirror
+        ? "Both warriors are the same — pick a different one, then F starts the duel."
+        : "Both warriors chosen — press F or Enter to start the duel.";
+    }
+    targetInput.title = mirror
+      ? "A mirror duel can't resolve — press F or pick a replacement"
+      : "Press F or Enter to resolve";
   } else {
     targetInput.focus();
     targetInput.select();

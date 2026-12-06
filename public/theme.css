@@ -252,10 +252,14 @@ a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
   background: var(--surface-2);
   border: 1px solid var(--border-soft);
   color: var(--text-dim);
-  /* Hover lift rides the same var(--t-fast) var(--ease) curve the cards already use */
-  transition: border-color var(--t-fast) var(--ease);
+  /* Hover lift rides the same var(--t-fast) var(--ease) curve the cards already
+     use, and lifts the wash one step up the charcoal stack exactly like the
+     kbd key-cap above, so every interactive chrome answers with the same
+     two-part signal. */
+  transition: border-color var(--t-fast) var(--ease),
+              background var(--t-fast) var(--ease);
 }
-.chip:hover { border-color: var(--border); }
+.chip:hover { border-color: var(--border); background: var(--surface-3); }
 
 /* Keyboard keys — the shared key-cap, used by the arena hint bar and
    anywhere a shortcut is named. Mono lettering on a raised charcoal tile,
