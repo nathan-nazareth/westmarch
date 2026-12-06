@@ -179,7 +179,11 @@ if (histUl) {
       const next = e.key === "ArrowDown" ? li?.nextElementSibling : li?.previousElementSibling;
       if (!next) return; // last/first row: no wrap for history rows
       e.preventDefault();
-      next.querySelector("button")?.focus();
+      const stepBtn = next.querySelector("button");
+      // The default focus() scrolls only minimally; center the stepped-to row so
+      // a keyboard reader cycling a paged chronicle always sees their new position.
+      stepBtn?.focus();
+      stepBtn?.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
       return;
     }
     // Focus is on a stale-row dismiss button or the list itself: no arrow nav.
