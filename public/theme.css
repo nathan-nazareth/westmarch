@@ -134,13 +134,15 @@ a:active { color: var(--gold-deep); }
   padding: var(--sp-4);
   transition: border-color var(--t-fast) var(--ease);
 }
-/* A card that swallows a keyboard focus announces it the same way the
-   global :focus-visible ring does — gold on the frame, not a new accent. */
-.card:focus-within { border-color: var(--gold-deep); }
 .card + .card { margin-top: var(--sp-3); }
 /* Hover lifts the frame one step up the charcoal stack — the border-color
    transition already declared on .card now has somewhere to go. */
 .card:hover { border-color: var(--border); }
+/* A card that swallows a keyboard focus announces it the same way the
+   global :focus-visible ring does — gold on the frame, not a new accent.
+   Declared after :hover so a card that is both hovered and holding focus
+   keeps its gold frame instead of the hover dim. */
+.card:focus-within { border-color: var(--gold-deep); }
 
 /* Chips */
 .chip {

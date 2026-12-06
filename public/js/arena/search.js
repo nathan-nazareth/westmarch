@@ -108,6 +108,22 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
   return best;
 }
 
+// Deduplicate a result list by display name: some fighters occupy more than
+// one roster row (or two near-miss candidates can share a spelling), and
+// showing the same name twice reads as a bug. Keep the first (highest-ranked)
+// occurrence of each name. No-op when every name is already unique.
+function dedupeByName(rows) {
+  const seen = new Set();
+  const out = [];
+  for (const c of rows) {
+    const key = c.name;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(c);
+  }
+  return out;
+}
+
 // excludeSlug drops the warrior already standing on the other side of the
 // duel — a fighter cannot be matched against themselves.
 export function searchRoster(q, excludeSlug) {
@@ -117,18 +133,22 @@ export function searchRoster(q, excludeSlug) {
   // the same as an empty query so the user sees the top-powers list rather than
   // a near-miss filter that is no better than showing arbitrary fighters.
   if (!qn || qn.length <= 1) {
-    return store.searchIndex
-      .filter((c) => c.slug !== excludeSlug)
-      .sort((a, b) => b.power - a.power || a.name.localeCompare(b.name))
-      .slice(0, 20);
+    return dedupeByName(
+      store.searchIndex
+        .filter((c) => c.slug !== excludeSlug)
+        .sort((a, b) => b.power - a.power || a.name.localeCompare(b.name))
+        .slice(0, 20),
+    );
   }
-  const hits = store.searchIndex
-    .filter((c) => c.slug !== excludeSlug)
-    .map((c) => ({ c, score: scoreTokens(c.tokens, c.ctokens, c.cwords, qn) }))
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
-    .slice(0, 20)
-    .map((x) => x.c);
+  const hits = dedupeByName(
+    store.searchIndex
+      .filter((c) => c.slug !== excludeSlug)
+      .map((c) => ({ c, score: scoreTokens(c.tokens, c.ctokens, c.cwords, qn) }))
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
+      .slice(0, 20)
+      .map((x) => x.c),
+  );
   if (hits.length) return hits;
   // No match: surface near-miss candidates (stray typos) so the box never
   // reads blank. A query with no plausible near miss (e.g. pure gibberish)
@@ -153,7 +173,7 @@ export function searchRoster(q, excludeSlug) {
   const picked = near.length
     ? near
     : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name)).slice(0, 5);
-  return picked.map((x) => x.c);
+  return dedupeByName(picked.map((x) => x.c));
 }
 
 /** Highest real match score for a query (the no-hit near-miss surface does not
