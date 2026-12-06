@@ -150,7 +150,7 @@ function renderTape() {
   }
   // Restore the parked focus (aria-hidden rows are skipped — tape is hidden
   // until both warriors stand, so there is nothing to return to there).
-  if (focusKey) tape.querySelector(`.tape-row[data-key="${focusKey}"]`)?.focus();
+  if (focusKey) tape.querySelector(`.tape-row[data-key="${focusKey}"]`)?.focus({ preventScroll: true });
 }
 
 export function markTapeLeads() {

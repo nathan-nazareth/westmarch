@@ -58,14 +58,6 @@
 
 html { scroll-behavior: smooth; }
 
-/* Respect the OS motion preference: smooth scrolling and the shared
-   fast/medium timings are the point of --t-fast/--t-med, but users who
-   ask for reduced motion get instant, calm UIs instead. */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-}
-
 body {
   margin: 0;
   background: var(--bg);
