@@ -96,7 +96,12 @@ h2 { font-size: 1.4rem; }
 h3 { font-size: 1.1rem; }
 h4 { font-size: 1rem; }
 
-p { margin: 0 0 var(--sp-3); }
+p {
+  margin: 0 0 var(--sp-3);
+  /* Optimize line breaks so the last line isn't a lone orphan — the same
+     typographic care the shared heading rules already give short titles. */
+  text-wrap: pretty;
+}
 strong { color: var(--text); }
 
 a {
