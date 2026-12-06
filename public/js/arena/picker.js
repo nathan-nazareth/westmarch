@@ -797,7 +797,14 @@ export function wireSearchBoxes() {
           // The 60 ms search debounce may not have populated the dropdown yet.
           // Search immediately so a quick type-and-Enter still selects a match.
           const q = input.value.trim();
-          if (q) choice = searchRoster(q, opponentOf(side)?.slug)[0] ?? null;
+          // Mirror the debounced auto-pick gate: only adopt the match when
+          // there is a *genuine* hit. searchRoster always surfaces near-miss
+          // "closest few" on a blank, so an un-gated pick would silently
+          // adopt a fuzzy guess on a quick type-and-Enter (or a 1-char
+          // browse) that the reader never confirmed. No real hit falls
+          // through to the "did you mean" miss message below instead.
+          if (q && topScore(q, opponentOf(side)?.slug) > 0)
+            choice = searchRoster(q, opponentOf(side)?.slug)[0] ?? null;
         }
         if (choice) {
           pick(side, choice, { setInput: true });
