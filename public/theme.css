@@ -150,6 +150,7 @@ a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 
 /* Cards — the one panel treatment */
 .card {
+  min-width: 0; /* let the card shrink inside a flex or grid track instead of blowing out its parent */
   background: var(--surface-1);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-md);
