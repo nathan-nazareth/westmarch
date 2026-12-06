@@ -210,7 +210,7 @@ hr {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.fade-in { animation: fade-in 0.25s ease-out both; }
+.fade-in { animation: fade-in 0.25s var(--ease) both; }
 
 /* Responsive container */
 .wrap {
