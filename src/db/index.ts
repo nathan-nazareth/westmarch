@@ -40,6 +40,18 @@ rawDb.exec("PRAGMA cache_size = -8192;");
 // Safe: the largest working set a single query can build is bounded by the
 // roster (284 rows) and the capped chronicle (~4 224 rows).
 rawDb.exec("PRAGMA temp_store = MEMORY;");
+// Memory-mapped I/O: SQLite reads this database through mmap instead of
+// read() syscalls, so the whole working set - the seeded roster, glossary,
+// place and relation tables plus the bounded chronicle, all far smaller than
+// the 32 MB window - faults in once and then every guide read and the hot
+// duel path's journal and page traffic resolves inside the process address
+// space with no kernel transition. The pragmas above still apply: mmap only
+// replaces the I/O driver for this connection, so the Worker's bundled
+// read-only copy on its separate engine is unaffected, and the write path
+// keeps the same NORMAL-sync, TRUNCATE-journal behaviour - no new file, no
+// new fsync, no behaviour change, one fewer syscall class on the read hot
+// path.
+rawDb.exec("PRAGMA mmap_size = 33554432;");
 
 const stmtCache = new Map<string, StatementSync>();
 
