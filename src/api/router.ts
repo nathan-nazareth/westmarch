@@ -1074,15 +1074,24 @@ const HOT_FIGHT_SCAN = 8;
         // matter which order the request named the fighters; a boolean compare
         // reuses the order test already computed for the cache key.
         const winnerIsA = result.winnerIsFirst === aFirst;
+        // Hoist the winner/loser references and the id ternaries into plain
+        // locals so the queue append and the pending-ring fill share them:
+        // the hot duel path pays each conditional and object-field read
+        // exactly once instead of re-evaluating the same expressions on
+        // every consumer of the result.
+        const winner = result.winner;
+        const loser = result.loser;
+        const winId = winnerIsA ? a.id : b.id;
+        const loseId = winnerIsA ? b.id : a.id;
         // Write the row into the pre-sized queue instead of push(): push
         // writes four values into the pre-sized int32 queue on every duel
         // - no allocation, since flushFightsInTx only reads the queue by
         // index and length.
         const qLen = fightQueueLen;
-        fightQueue[qLen]     = winnerIsA ? a.id : b.id;
-        fightQueue[qLen + 1] = winnerIsA ? b.id : a.id;
-        fightQueue[qLen + 2] = result.winner.power;
-        fightQueue[qLen + 3] = result.loser.power;
+        fightQueue[qLen]     = winId;
+        fightQueue[qLen + 1] = loseId;
+        fightQueue[qLen + 2] = winner.power;
+        fightQueue[qLen + 3] = loser.power;
         fightQueueLen = qLen + 4;
         // Pool the pending-history slots: after the first eight duels every
         // slot exists, so the hot write path overwrites fields in place and
