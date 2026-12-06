@@ -28,6 +28,9 @@ let historyClockStarted = false;
 // Track how many rows the user has scrolled through via "Show more";
 // reset whenever the list refreshes after a clear or stale-row dismiss.
 let historyOffset = 0;
+// A second "Show more" tap before the first append settles would page the
+// offset twice in one burst: hold a pending flag until the re-render lands.
+let pagingPending = false;
 let historyAsc = false; // true = oldest first, false = newest first (default)
 const PAGE_SIZE = 8;
 
@@ -361,13 +364,17 @@ function hideSortToggle() {
 document.addEventListener("click", (e) => {
   const target = e.target instanceof Element ? e.target : null;
   const moreBtn = target?.closest("#history-show-more");
-  if (moreBtn && !moreBtn.disabled && !moreBtn.hidden) {
+  if (moreBtn && !moreBtn.disabled && !moreBtn.hidden && !pagingPending) {
+    pagingPending = true;
     historyOffset += PAGE_SIZE;
     // On the Bun server loadHistory awaits /api/fights before re-rendering, so
     // a same-tick scroll would target the pre-repaint layout: hand the scroll
     // to the settled state instead. (On the readonly Worker the await never
     // fires, so this just defers by one microtask — still lands on the new rows.)
+    // A second "Show more" tap while the first re-render is still settling would
+    // page the offset twice; the pending flag holds repeats until it lands.
     loadHistory().then(() => {
+      pagingPending = false;
       const b = $("history-show-more");
       // The freshly appended rows push the button below the fold on a long
       // page; bring it back into view so paging continues without hunting.
