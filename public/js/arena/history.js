@@ -236,7 +236,10 @@ export async function loadHistory() {
     // The empty state names the door out, not just the void: an anchor to the
     // first search box so a first-time reader is one tap from typing a name,
     // and the fragment jump natively focuses the input.
-    ul.innerHTML = '<li class="quiet">No matchups yet. <a href="#input-a">Choose two warriors</a> to begin the chronicle.</li>';
+    // Two doors out of the void: type a name yourself (focus the search box)
+    // or one-click the featured duel, which prefills both sides and lands you
+    // ready to press Space.
+    ul.innerHTML = '<li class="quiet">No matchups yet. <a href="#input-a">Choose two warriors</a> to begin the chronicle, or <a href="/arena" aria-label="Replay the featured duel">start the featured duel</a>.</li>';
     const clearBtn = document.querySelector("[data-history-clear]");
     if (clearBtn) {
       // A chronicle that empties disarms the two-step clear: the button must
