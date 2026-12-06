@@ -679,12 +679,17 @@ const HOT_FIGHT_SCAN = 8;
     // A single get() replaces the has()+get() pair: a cached null (no match)
     // is a valid stored value, so `=== undefined` is the only miss signal and
     // the hot portrait path pays one map probe instead of two.
-    const matcherKey = c?.slug ? [...portraitKeys(c)].join("|") : c?.slug;
+    const keys = c?.slug ? portraitKeys(c) : null;
+    const matcherKey = keys ? [...keys].join("|") : c?.slug;
     if (!matcherKey) return null;
     let file = portraitFileCache.get(matcherKey);
     if (file === undefined) {
       portraitFiles ??= platform.imageFiles();
-      file = matchPortraitFile(portraitFiles, portraitKeys(c)) ?? null;
+      // The keys Set built for the matcher key is the same key set the
+      // canonical matcher probes, so the miss path reuses it instead of
+      // re-running portraitKeys' NFD/casefold normalisation over the
+      // character's slug, name and aliases a second time per miss.
+      file = matchPortraitFile(portraitFiles, keys ?? portraitKeys(c)) ?? null;
       portraitFileCache.set(matcherKey, file);
     }
     return file;
@@ -733,7 +738,7 @@ const HOT_FIGHT_SCAN = 8;
   // a reseed commits a new data version, so hold the serialised JSON with a
   // bounded negative cache for unknown slugs and answer ETag matches with 304
   // instead of a query plus a fresh JSON.stringify on every page load.
-  let characterPageCache: { version: number; rows: Map<string, { body: string; etag: string } | null> } | null = null;
+  let characterPageCache: { version: number; rows: Map<string, { etag: string; headers: Record<string, string>; r200: any; r304: any } | null> } | null = null;
 
   // The guide character page is the most-visited guide route: its payload
   // (relations, linkified prose, alias/book splits) was recomputed on every
