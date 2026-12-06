@@ -172,10 +172,13 @@ if (histUl) {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     const target = e.target instanceof Element ? e.target : null;
     if (!target) return;
-    // Focus is on a replay row button: step to the next or previous row.
-    const replayBtn = target.closest("button[data-winner-slug]");
-    if (replayBtn) {
-      const li = replayBtn.closest("li");
+    // Focus is on a row's button (replay or stale-dismiss): step to the next
+    // or previous row. A keyboard reader cycling the chronicle would otherwise
+    // be stranded on a stale row sitting between two replay rows, since the
+    // dismiss button previously ignored the arrows that its neighbours obey.
+    const rowBtn = target.closest("li button");
+    if (rowBtn) {
+      const li = rowBtn.closest("li");
       const next = e.key === "ArrowDown" ? li?.nextElementSibling : li?.previousElementSibling;
       if (!next) return; // last/first row: no wrap for history rows
       e.preventDefault();
@@ -186,7 +189,7 @@ if (histUl) {
       stepBtn?.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
       return;
     }
-    // Focus is on a stale-row dismiss button or the list itself: no arrow nav.
+    // Focus is on the list itself: no arrow nav.
   });
 }
 
