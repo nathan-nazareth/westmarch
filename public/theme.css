@@ -166,6 +166,21 @@ a:active { color: var(--gold-deep); }
 }
 .chip:hover { border-color: var(--border); }
 
+/* Keyboard keys — the shared key-cap, used by the arena hint bar and
+   anywhere a shortcut is named. Mono lettering on a raised charcoal tile,
+   a heavier bottom edge suggests the physical key-press. */
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-bottom-width: 2px;
+  border-radius: var(--r-xs);
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
 /* Focus — always visible, never lost */
 :focus-visible {
   outline: 2px solid var(--gold);

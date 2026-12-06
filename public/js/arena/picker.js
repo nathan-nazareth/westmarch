@@ -104,7 +104,13 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   const opponent = opponentOf(side);
   if (opponent && opponent.slug === c.slug) {
     closeDrop(side);
-    if (setInput) $(`input-${side}`).value = state[side] ? state[side].name : "";
+    if (setInput) {
+      const inp = $(`input-${side}`);
+      inp.value = state[side] ? state[side].name : "";
+      const clr = $(`clear-${side}`);
+      if (clr) clr.hidden = !state[side];
+      inp.closest(".searchbox")?.classList.toggle("has-text", Boolean(state[side]));
+    }
     const searchStatus = document.getElementById(`search-status-${side}`);
     if (searchStatus) searchStatus.textContent = `${opponent.name} is already in the other slot. Choose a different warrior.`;
     $(`input-${side}`).focus();
