@@ -156,6 +156,12 @@ input, select, textarea, button {
   accent-color: var(--gold);
 }
 
+/* Cursor intent on the base floor: free-form fields answer like text,
+   the select answers like a control, so no page has to re-declare the
+   affordance chrome every input already has. */
+input, textarea { cursor: text; }
+select { cursor: pointer; }
+
 /* A button answers like the other interactive chrome: a pointer cursor and
    the shared fast-timing hover lift the cards and chips already ride, so
    interactive elements all signal the same way on the floor of the base. */

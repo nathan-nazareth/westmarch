@@ -49,6 +49,26 @@ const opts = { a: [], b: [] };
 const activeIdx = { a: -1, b: -1 };
 let searchShortcutWired = false;
 
+// A clickable "closest match" suggestion picks in place instead of reloading
+// the whole page through the shared-URL door: one delegated listener on the
+// document handles every suggestion link (no per-link onclick, no inline
+// handlers, so the strict CSP still holds), and a stray typo is one click from
+// a clean, state-preserving pick. The link keeps its href as the no-JS door.
+function wireSuggestionLinks() {
+  document.addEventListener("click", (e) => {
+    const a = e.target && e.target.closest ? e.target.closest("a.sug") : null;
+    if (!a) return;
+    const slug = a.dataset.slug;
+    const side = a.dataset.side;
+    if (!slug || (side !== "a" && side !== "b")) return;
+    e.preventDefault();
+    const c = store.bySlug.get(slug);
+    if (c) pick(side, c, { setInput: true });
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireSuggestionLinks, { once: true });
+else wireSuggestionLinks();
+
 /* When the closest match differs from the typed name only by alias, name the
    alias the user actually typed — e.g. "Morgoth" → "Melkor — also known as
    morgoth" — so a hit that reads as a miss is not one. */
@@ -937,7 +957,7 @@ export function wireSearchBoxes() {
             const otherSide = side === "a" ? "b" : "a";
             const otherSlug = state[otherSide]?.slug;
             const hintLink = closest
-              ? `, closest match: <a href="?${side}=${esc(closest.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(closest.name)}</a>${aliasHint(closest, input.value.trim())}`
+              ? `, closest match: <a class="sug" data-slug="${esc(closest.slug)}" data-side="${side}" href="?${side}=${esc(closest.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(closest.name)}</a>${aliasHint(closest, input.value.trim())}`
               : "";
             if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${esc(typed)}”${hintLink} — keeping ${esc(keep)}.`); }
             else if (input.value.trim()) {
