@@ -174,7 +174,12 @@ app.use("/api", async (req, res) => {
     switch (result.type) {
       case "json": {
         const jsonStr = JSON.stringify(result.data);
-        const acceptsGz = acceptsGzip(req.headers["accept-encoding"] as string);
+        // Reuse the accept-encoding value the router already captured into
+        // apiReq: re-reading req.headers["accept-encoding"] through the live
+        // headers object re-dispatches a property load on every JSON request
+        // for a value held one scope up. The captured value is byte-for-byte
+        // identical, so the compress/skip decision is unchanged.
+        const acceptsGz = acceptsGzip(apiReq.acceptEncoding);
         if (acceptsGz && worthCompressing(jsonStr.length)) {
           const gz = gzipCached(jsonStr);
           res.setHeader("content-type", "application/json; charset=utf-8");
