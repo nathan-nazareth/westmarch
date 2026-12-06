@@ -267,20 +267,26 @@ function explainFight(
   // bit-for-bit identical to the array form.
   const L0 = STAT_LABELS[0], L1 = STAT_LABELS[1], L2 = STAT_LABELS[2], L3 = STAT_LABELS[3], L4 = STAT_LABELS[4];
 
+  // Precompute each stat edge once into locals: the old ladder paid every
+  // subtraction a second time inside its winning branch's assignment (up to
+  // twenty subtractions per duel). The edges are plain integer differences,
+  // so the loss edges are the same values as exact negations and the whole
+  // ladder reduces to comparisons — bit-for-bit identical outcomes.
+  const eW = wWeapon - lWeapon, eS = wStrength - lStrength, eX = wExp - lExp, eM = wMental - lMental, eA = wAgility - lAgility;
   let bestWinStat = L0;
-  let bestWinEdge = wWeapon - lWeapon;
+  let bestWinEdge = eW;
   let bestLossStat: (typeof STAT_LABELS)[number] | null = null;
   let bestLossEdge = 0;
 
-  if (wStrength - lStrength > bestWinEdge) { bestWinEdge = wStrength - lStrength; bestWinStat = L1; }
-  if (wExp - lExp > bestWinEdge) { bestWinEdge = wExp - lExp; bestWinStat = L2; }
-  if (wMental - lMental > bestWinEdge) { bestWinEdge = wMental - lMental; bestWinStat = L3; }
-  if (wAgility - lAgility > bestWinEdge) { bestWinEdge = wAgility - lAgility; bestWinStat = L4; }
-  if (lWeapon - wWeapon > bestLossEdge) { bestLossEdge = lWeapon - wWeapon; bestLossStat = L0; }
-  if (lStrength - wStrength > bestLossEdge) { bestLossEdge = lStrength - wStrength; bestLossStat = L1; }
-  if (lExp - wExp > bestLossEdge) { bestLossEdge = lExp - wExp; bestLossStat = L2; }
-  if (lMental - wMental > bestLossEdge) { bestLossEdge = lMental - wMental; bestLossStat = L3; }
-  if (lAgility - wAgility > bestLossEdge) { bestLossEdge = lAgility - wAgility; bestLossStat = L4; }
+  if (eS > bestWinEdge) { bestWinEdge = eS; bestWinStat = L1; }
+  if (eX > bestWinEdge) { bestWinEdge = eX; bestWinStat = L2; }
+  if (eM > bestWinEdge) { bestWinEdge = eM; bestWinStat = L3; }
+  if (eA > bestWinEdge) { bestWinEdge = eA; bestWinStat = L4; }
+  if (-eW > bestLossEdge) { bestLossEdge = -eW; bestLossStat = L0; }
+  if (-eS > bestLossEdge) { bestLossEdge = -eS; bestLossStat = L1; }
+  if (-eX > bestLossEdge) { bestLossEdge = -eX; bestLossStat = L2; }
+  if (-eM > bestLossEdge) { bestLossEdge = -eM; bestLossStat = L3; }
+  if (-eA > bestLossEdge) { bestLossEdge = -eA; bestLossStat = L4; }
 
   // The winning stat label and the two values it prints are read from the
   // STAT_LABELS array and the Fighter index signature inside every return
