@@ -350,12 +350,14 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // path pays no extra locals, no `===` self-equality test, and no second
   // ternary per duel.
   const winnerIsFirst = winnerSlug < loserSlug;
-  // Hoist the two probe slugs into locals, mirroring the winner/loser local
-  // reads above: the nested canon table then reads two plain values instead
-  // of the hot path re-evaluating the same two winnerIsFirst ternaries
-  // inline on every resolved duel.
-  const probeA = winnerIsFirst ? winnerSlug : loserSlug;
-  const probeB = winnerIsFirst ? loserSlug : winnerSlug;
+  // One comparison drives both the returned winnerIsFirst flag and the two
+  // canon-probe slugs: the probe pair is exactly the winner/loser slugs in
+  // sorted order, so the single branch below assigns both locals with one
+  // branch and zero re-reads of the already-hoisted slug locals — the
+  // previous form paid a second branch and two extra local loads per duel.
+  let probeA: string, probeB: string;
+  if (winnerIsFirst) { probeA = winnerSlug; probeB = loserSlug; }
+  else { probeA = loserSlug; probeB = winnerSlug; }
   // Guarded plain reads beat the `?.` + `??` pair on the always-hot canon
   // probe: a missing min row falls straight to null, and a present row
   // keeps its own pair lookup, so the `CanonNote | null` result is
