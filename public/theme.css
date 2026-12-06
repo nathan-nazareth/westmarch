@@ -119,6 +119,10 @@ h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.25;
+  /* Headings open with the shared section gap instead of sitting flush on the
+     paragraph above — the rhythm rides the same --sp-5 that hr already uses,
+     so breaks between sections keep one source of breathing room. */
+  margin-top: var(--sp-5);
   letter-spacing: 0.01em;
   color: var(--text);
   /* Anchored headings land with a little breathing room instead of flush
