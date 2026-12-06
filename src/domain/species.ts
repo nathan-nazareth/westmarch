@@ -56,7 +56,15 @@ export function normalize(s: string): string {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
-  if (normCache.size >= 512) normCache.clear();
+  // Evict a single oldest entry (FIFO via Map insertion order) instead of
+  // clear()-ing the whole table: the arena's few dozen recurring query and
+  // name inputs stay warm, so the common case keeps hitting the cache while
+  // memory still caps at 512. A cache miss never changes normalize's output,
+  // so this strictly improves the hot path with zero behavioral risk.
+  if (normCache.size >= 512) {
+    const oldest = normCache.keys().next().value;
+    if (oldest !== undefined) normCache.delete(oldest);
+  }
   normCache.set(key, out);
   return out;
 }
