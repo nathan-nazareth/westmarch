@@ -225,14 +225,25 @@ app.get(/^\/nightshift\/?$/, (_req, res) => {
 });
 
 // Static assets
+// Cache by type on the hot browser path: HTML SPA shells revalidate on every
+// load (a 24h max-age on the shells is what froze users on a stale entry file
+// after a deploy), while plain assets and images ride a long-lived cache with
+// the ETag from above still guarding against real content changes.
+const setCacheHeaders = (res: Parameters<typeof express.static>[0] extends never ? never : any, path: string) => {
+  const isHtml = path.endsWith(".html");
+  res.setHeader(
+    "cache-control",
+    isHtml ? "public, max-age=0, must-revalidate" : "public, max-age=86400",
+  );
+};
 app.use(express.static(PUBLIC, {
-  maxAge: 86400000,
   etag: true,
+  setHeaders: setCacheHeaders,
 }));
 
 app.use("/images", express.static(IMAGES, {
-  maxAge: 86400000,
   etag: true,
+  setHeaders: setCacheHeaders,
 }));
 
 // Fallback 404
