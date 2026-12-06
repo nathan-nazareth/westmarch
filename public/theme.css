@@ -147,9 +147,10 @@ a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 .card:hover { border-color: var(--border); }
 /* A card that swallows a keyboard focus announces it the same way the
    global :focus-visible ring does — gold on the frame, not a new accent.
-   Declared after :hover so a card that is both hovered and holding focus
-   keeps its gold frame instead of the hover dim. */
-.card:focus-within { border-color: var(--gold-deep); }
+   Same --gold as the ring itself, so one single focus signal across the
+   app. Declared after :hover so a card that is both hovered and holding
+   focus keeps its gold frame instead of the hover dim. */
+.card:focus-within { border-color: var(--gold); }
 
 /* Chips */
 .chip {
