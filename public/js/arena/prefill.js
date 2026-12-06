@@ -31,7 +31,7 @@ export function prefill() {
         // side B who stands in so the duel reads as a suggestion, not a pick.
         if (!pb) {
           const st = document.getElementById("search-status-b");
-          if (st) st.textContent = `No side B in the link — ${cand.name} stands in; pick anyone to begin the chronicle.`;
+          if (st) st.textContent = `No side B in the link — ${cand.name} stands in; press Space to start the duel, or pick anyone to change the field.`;
         }
       }
     }
@@ -44,7 +44,7 @@ export function prefill() {
         // side A who stands in so the duel reads as a suggestion, not a pick.
         if (!pa) {
           const st = document.getElementById("search-status-a");
-          if (st) st.textContent = `No side A in the link — ${cand.name} stands in; pick anyone to begin the chronicle.`;
+          if (st) st.textContent = `No side A in the link — ${cand.name} stands in; press Space to start the duel, or pick anyone to change the field.`;
         }
       }
     }
