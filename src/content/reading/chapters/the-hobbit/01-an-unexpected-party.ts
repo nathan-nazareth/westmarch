@@ -4,7 +4,7 @@ import type { ReadingChapter } from "../../types.js";
 export const chapter: ReadingChapter = {
   title: "An Unexpected Party",
   paras: [
-    "Bilbo Baggins is a comfortable, well-fed hobbit who calls adventures nasty, disturbing and uncomfortable things. Gandalf, a wizard who knew his mother and grandfather, decides otherwise: that evening he scratches a queer sign on Bag End's green door with the spike of his staff, and the next day dwarves begin arriving for tea on the strength of it.",
+    "Bilbo Baggins is a comfortable, well-fed hobbit who calls adventures nasty, disturbing and uncomfortable things. Gandalf, a wizard who knew his mother and grandfather, decides otherwise: that same morning he scratches a queer sign on Bag End's green door with the spike of his staff, and the next day dwarves begin arriving for tea on the strength of it.",
     "Thirteen of them, in relays, led by the grim Thorin Oakenshield. While they demolish Bilbo's pantry they tell their story: the dragon Smaug drove their people from the kingdom under the Lonely Mountain and squats on the gold there still. Thorin means to take it back, armed with his father's map and the key Gandalf has carried out of the dungeons of a being called the Necromancer. Gandalf has volunteered Bilbo as the expedition's burglar — a post the hobbit did not apply for.",
     "Bilbo protests, and at the mention of the dragon he shrieks and falls flat on the floor, struck by lightning — but then, stung that the dwarves are quietly writing him off, he puts his foot in it and offers to try the job himself. By morning the Tookishness is wearing off: he resolves not to get up early, and sleeps with Thorin humming about the long-forgotten gold in his ears, full of very uncomfortable dreams."
   ],
