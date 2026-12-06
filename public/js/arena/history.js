@@ -422,8 +422,12 @@ document.addEventListener("click", (e) => {
 
 export function setFooter() {
   if (!store.roster) return;
+  const el = $("roster-count");
+  if (!el) return;
+  // A status role lets screen readers announce count changes without stealing focus
+  el.setAttribute("role", "status");
   const fights = (store.roster.fights_total ?? 0) + (store.roster.readonly ? localMatches().length : 0);
-  $("roster-count").textContent = `${store.roster.characters.length} warriors in the chronicle · ${fights} matchups resolved`;
+  el.textContent = `${store.roster.characters.length} warriors in the chronicle · ${fights} matchups resolved`;
 }
 
 export async function refreshFooter() {
