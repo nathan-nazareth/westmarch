@@ -102,6 +102,20 @@ function renderTape() {
     div.addEventListener("blur", () => { tip.hidden = true; });
     div.addEventListener("pointerenter", () => { tip.hidden = false; });
     div.addEventListener("pointerleave", () => { tip.hidden = true; });
+    // Keyboard readers tab through seven row stops; arrow keys let them climb
+    // the tape in place instead of drifting through the rest of the page's
+    // focus order between rows. Home/End jump to the ends of the column.
+    div.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") return;
+      e.preventDefault();
+      const rows = tape.querySelectorAll(".tape-row");
+      const i = Array.from(rows).indexOf(div);
+      const next =
+        e.key === "ArrowDown" ? rows[i + 1] :
+        e.key === "ArrowUp" ? rows[i - 1] :
+        e.key === "Home" ? rows[0] : rows[rows.length - 1];
+      if (next) next.focus();
+    });
     // The bars and the two end labels print rounded values; a hover title keeps
     // the exact numbers to hand on — most useful on the power line, where the
     // decimal is what actually decides a close duel.
