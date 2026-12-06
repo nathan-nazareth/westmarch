@@ -114,15 +114,10 @@ mark {
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--border); }
 
-/* Reduced motion — honour the OS preference: no smooth scroll, and the
-   shared timing tokens collapse so nothing animates. */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    transition-duration: 0s !important;
-    animation-duration: 0s !important;
-  }
-}
+/* Reduced motion — the OS preference is honoured once, at the end of the
+   shared floor: html drops smooth scrolling and every transition and
+   animation is halted. The single authoritative rule lives with the
+   fade-in keyframes below; no page re-declares it. */
 
 /* Typography helpers */
 h1, h2, h3, h4 {
