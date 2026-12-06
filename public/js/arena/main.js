@@ -180,10 +180,13 @@ document.addEventListener("click", (e) => {
   if (!target || target.disabled) return;
   const btn = $("fight-btn");
   if ($("verdict").hidden || !btn || btn.disabled) {
-    // No warriors picked yet — route to whichever slot still needs a name.
+    // No warriors picked yet, or the pair is a mirror duel and Resolve is dead
+    // — route to whichever slot still needs a name (or side A when the mirror
+    // duel blocks the button) and bring it into view on a long page, so the
+    // tap never leaves the reader staring at the floater with no feedback.
     const side = !state.a ? "a" : !state.b ? "b" : "a";
     const input = $(`input-${side}`);
-    if (input) { input.focus(); input.select(); }
+    if (input) { input.focus(); input.select(); input.scrollIntoView({ block: "nearest" }); }
     return;
   }
   btn.click();
