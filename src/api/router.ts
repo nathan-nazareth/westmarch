@@ -1143,6 +1143,12 @@ const HOT_FIGHT_SCAN = 8;
         // batches so the duel path stays cheap. MAX(id) still counts them all.
         if (fightsSinceTrim >= FIGHT_SLACK) {
           fightsSinceTrim = 0;
+          // Hoist the two closure-captured counters into plain locals so the
+          // batch branch below reads each exactly once instead of re-entering
+          // the closure on every branch of this per-batch hot path - the total
+          // is still written back to totalFights, so the running stats count
+          // is unchanged.
+          const totalBeforeBatch = totalFights;
           // The queue is empty (a flush reset it) and the total judged is
           // still within the cap, so the trim DELETE would match zero rows:
           // skip the whole write transaction - no BEGIN, no journal copy,
@@ -1156,7 +1162,7 @@ const HOT_FIGHT_SCAN = 8;
           // total has already been trimmed at this level: the flush inserts
           // nothing and the DELETE would match zero rows, so skip the whole
           // BEGIN/COMMIT journal write exactly as the below-cap branch does.
-          if (fightQueueLen === 0 && (totalFights <= FIGHT_CAP || totalFights <= lastInlineTrimTotal)) {
+          if (fightQueueLen === 0 && (totalBeforeBatch <= FIGHT_CAP || totalBeforeBatch <= lastInlineTrimTotal)) {
             // No write transaction opened: no flush or trim touched the table,
             // so the deferred db-history cache is still valid, and the duel
             // above already bumped pendingSeq and the response version, which
