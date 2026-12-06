@@ -931,16 +931,19 @@ const HOT_FIGHT_SCAN = 8;
         // Cache misses too: repeated probes of an unknown slug must not
         // re-query SQLite every time, but a map of open-ended probes would
         // grow without bound, so only pin negatives while it stays small.
-        // The etag hashes the body once at pin time: a cached page is stable
-        // for the whole data version, so repeated loads must not re-hash the
-        // full JSON body per request to build the same header.
-        entry = body ? { body, etag: `"${rosterHash(body)}"` } : null;
+        // The etag, headers and both result objects are pure functions of
+        // the entry body, so they are built once at pin time: the hot path
+        // for an unchanged poll pays a single if-none-match compare and
+        // returns the pre-built result — zero per-request allocation.
+        if (body) {
+          const etag = `"${rosterHash(body)}"`;
+          const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600", etag };
+          entry = { etag, headers, r200: { type: "body", status: 200, body, mime: "application/json; charset=utf-8", headers }, r304: { type: "body", status: 304, body: "", mime: "text/plain", headers } };
+        } else entry = null;
         if (entry || cache.rows.size < 1024) cache.rows.set(slug, entry);
       }
       if (!entry) return json({ error: "No such warrior." }, 404);
-      const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600", etag: entry.etag };
-      if (req.headers["if-none-match"] === entry.etag) return { type: "body", status: 304, body: "", mime: "text/plain", headers };
-      return { type: "body", status: 200, body: entry.body, mime: "application/json; charset=utf-8", headers };
+      return req.headers["if-none-match"] === entry.etag ? entry.r304 : entry.r200;
     }
 
     if (path.startsWith("/api/portrait/")) {
