@@ -445,6 +445,37 @@ export function renderRanks() {
   if (!store.roster) return;
   const top = $("rank-top"), bottom = $("rank-bottom");
   if (!top || !bottom) return;
+  // Leaderboard rows share the chronicle rows' client-side replay flow: a
+  // full page load for a ranked duel would drop tape state and the reader's
+  // scroll position. The uls themselves survive the innerHTML re-renders,
+  // so each listener wires exactly once and then delegates.
+  for (const ul of [top, bottom]) {
+    if (ul.dataset.wired) continue;
+    ul.dataset.wired = "";
+    ul.addEventListener("click", (e) => {
+      const link = e.target instanceof Element ? e.target.closest(".rank-link") : null;
+      if (!link) return;
+      const qs = new URL(link.getAttribute("href"), location.origin).searchParams;
+      const a = qs.get("a"), b = qs.get("b");
+      if (!a || !b) return; // A lone ranked duel cannot be replayed in place; let the link navigate.
+      e.preventDefault();
+      hooks.loadMatchup?.(a, b);
+      // Reflect the replayed matchup in the URL so a refresh or share keeps it,
+      // exactly as the chronicle replays do.
+      history.replaceState(null, "", link.getAttribute("href"));
+      const board = $("fight-btn");
+      // Reduced motion: the replay still lands on the board, but instantly.
+      board?.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
+      // Focus the Resolve button when it is armed; when it is not yet
+      // (a replay the store is still settling), hand the keys to side A's
+      // search box, the same fallback the chronicle replays use.
+      if (board && !board.disabled) board.focus({ preventScroll: true });
+      else {
+        const fallback = $("input-a");
+        if (fallback) { fallback.focus({ preventScroll: true }); fallback.scrollIntoView({ block: "nearest" }); }
+      }
+    });
+  }
   // The Eldest cannot be weighed, so he holds no rank — printing his real
   // power here would answer the question the arena refuses.
   const sorted = [...store.roster.characters].filter((c) => !isEldest(c)).sort((a, b) => b.power - a.power);

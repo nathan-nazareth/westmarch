@@ -80,7 +80,7 @@ export const BANES: Record<string, string> = {
   // ── Númenor, Arnor and Gondor ──
   elros: "old age",
   erendis: "unknown",
-  elendil: "slain by Sauron beside Gil-galad at the Dagorlad siege",
+  elendil: "fell at the siege of Barad-dûr in TA 3441, in the last days of the Last Alliance, after his host met [[gil-galad]]'s and the two kings' armies first engaged the Enemy in the Dagorlad ('the Battle of the King and the Prince'); the books record no manner of his death — only that his son [[isildur]] survived to claim the Ring of Power at the Ford of the Anduin — Appendix A, 'The Eldar'; 'The Return of the King', 'The Black Phalanx'",
   isildur: "slain with his sons Pallando and Dephilus by Sauron's orcs at the Ford of the Anduin (Gladden Fields), in flight from the fall of Minas Tirith — Appendix B",
   anarion: "slain by a stone cast from Barad-dûr",
   "ar-pharazon": "drowned with his fleet in the ruin of Númenor",
