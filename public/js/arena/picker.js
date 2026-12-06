@@ -28,7 +28,11 @@ function mark(text, query) {
       out += `<mark>${esc(text.slice(hit[0], hit[0] + hit[1]))}</mark>`;
       i = hit[0] + hit[1];
     } else {
-      out += esc(text[i++]);
+      // hit null means no segment occurs at or after i — every later
+      // iteration would stay null too, so append the tail in one pass
+      // instead of one O(n²) string concat per character.
+      out += esc(text.slice(i));
+      break;
     }
   }
   return out;
