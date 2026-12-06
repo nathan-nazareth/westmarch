@@ -322,15 +322,35 @@ ${placeholders}`,
     // array's length slot at all.
     fightQueueLen = 0;
   };
-  /** Write the queued duels to the chronicle in one transaction. */
-  const flushFights = () => {
-    if (!fightQueueLen) return;
+  /** Shared write-transaction body of the chronicle flush path: flush the
+   *  queue, run the steady-state-guarded trim, invalidate the deferred
+   *  db-history cache, bump the poll version and reset the pending ring -
+   *  all inside ONE explicit BEGIN/COMMIT so the journal write count is the
+   *  same as before while the two former call sites no longer duplicate the
+   *  transaction plumbing (or its no-op-trim branch) on the hot duel path.
+   *  Trims only above the cap: below it the DELETE would match zero rows.
+   *  The commit must land before the pending ring resets, so a failed
+   *  commit's rows stay visible to the pending overlay instead of being
+   *  lost. */
+  const flushAndTrimInTx = () => {
     beginFightWrite.run();
     try {
       flushFightsInTx();
+      // Trim only once the total judged crosses the cap and the level has
+      // not been trimmed since: below the cap, or at an already-trimmed
+      // level, the DELETE would match zero rows, so skip the statement
+      // instead of paying its no-op write work in every batch.
+      if (totalFights > FIGHT_CAP && totalFights > lastInlineTrimTotal) {
+        trimFightsWrite.run(totalFights - FIGHT_CAP);
+        lastInlineTrimTotal = totalFights;
+      }
       cachedDbFights = null;
       pendingResponseVersion++;
       commitFightWrite.run();
+      // The commit landed: the pending ring's rows are now in the database,
+      // so the ring and its deferred cache can be reset. Resetting only
+      // after the COMMIT keeps a failed commit's rows visible to the pending
+      // overlay instead of losing them.
       pendingSeq = 0;
     } catch (error) {
       rollbackFightWrite.run();
@@ -1170,34 +1190,18 @@ const HOT_FIGHT_SCAN = 8;
             // next /api/fights poll off SQLite instead of re-reading after
             // every below-cap batch.
           } else {
-            beginFightWrite.run();
-            try {
-              flushFightsInTx();
-              // Mirror trimFights' steady-state guard: until the total judged
-              // crosses the cap the DELETE would match zero rows - skip the
-              // statement instead of paying its no-op write work in every batch.
-              if (totalFights > FIGHT_CAP && totalFights > lastInlineTrimTotal) {
-                trimFightsWrite.run(totalFights - FIGHT_CAP);
-                lastInlineTrimTotal = totalFights;
-              }
-              cachedDbFights = null;
-              pendingResponseVersion++;
-              commitFightWrite.run();
-              // The commit landed: the pending ring's rows are now in the
-              // database, so the ring and its deferred cache can be reset.
-              // Resetting only after the COMMIT keeps a failed commit's rows
-              // visible to the pending overlay instead of losing them.
-              pendingSeq = 0;
-            } catch (error) {
-              rollbackFightWrite.run();
-              throw error;
-            }
+            // The queue is non-empty or the total crossed the cap: open the
+            // write transaction and run the shared flush+trim body. Below the
+            // cap the guard inside skips the no-op DELETE; above it the trim
+            // runs exactly once per level (lastInlineTrimTotal), so the
+            // steady-state batch pays no zero-match journal write.
+            flushAndTrimInTx();
           }
         // The append above set the queue's new length to qLen + 4, so test
         // that value directly - the hot duel path keeps no fightQueue.length
         // property read after the append.
         } else if (qLen + 4 >= FIGHT_QUEUE_MAX) {
-          flushFights();
+          flushAndTrimInTx();
         }
       }
       // The adapter serializes json ApiResults with JSON.stringify per
