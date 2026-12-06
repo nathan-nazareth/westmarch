@@ -369,7 +369,15 @@ ${placeholders}`,
   function crossSitePost(headers: Record<string, string | undefined>): boolean {
     const origin = headers["origin"];
     if (!origin) return false;
-    const host = (headers["x-forwarded-host"] || headers["host"] || "").split(",")[0].trim().toLowerCase();
+    // Take the first comma-delimited host without split()'s per-request array
+    // allocation: find the first comma, slice it off, then trim + lowercase.
+    // Byte-identical to the old split(",")[0].trim().toLowerCase() — a
+    // missing comma, a surrounding-whitespace host, or an empty header all
+    // resolve to the same lower-cased host string — with one fewer
+    // allocation on the duel POST's cross-site check.
+    const hostHeader = headers["x-forwarded-host"] || headers["host"] || "";
+    const hostComma = hostHeader.indexOf(",");
+    const host = (hostComma < 0 ? hostHeader : hostHeader.slice(0, hostComma)).trim().toLowerCase();
     const key = origin + "\0" + host;
     const memoized = crossSiteMemo.get(key);
     if (memoized !== undefined) return memoized;
