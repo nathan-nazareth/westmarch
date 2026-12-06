@@ -122,7 +122,11 @@ a:active { color: var(--gold-deep); }
   border: 1px solid var(--border-soft);
   border-radius: var(--r-md);
   padding: var(--sp-4);
+  transition: border-color 0.15s ease;
 }
+/* A card that swallows a keyboard focus announces it the same way the
+   global :focus-visible ring does — gold on the frame, not a new accent. */
+.card:focus-within { border-color: var(--gold-deep); }
 .card + .card { margin-top: var(--sp-3); }
 
 /* Chips */
