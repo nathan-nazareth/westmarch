@@ -259,20 +259,28 @@ function explainFight(
   const wMental = winner.mental, lMental = loser.mental;
   const wAgility = winner.agility, lAgility = loser.agility;
 
-  let bestWinStat = STAT_LABELS[0];
+  // Hoist the five label rows into locals: this comparison ladder is the most
+  // executed code in the domain layer (every duel), and ten STAT_LABELS
+  // array-index dispatches on the module table were the last per-duel
+  // dispatches in the hot path. The rows stay single-sourced in STAT_LABELS;
+  // only the reads are localised, so the label and key each branch prints are
+  // bit-for-bit identical to the array form.
+  const L0 = STAT_LABELS[0], L1 = STAT_LABELS[1], L2 = STAT_LABELS[2], L3 = STAT_LABELS[3], L4 = STAT_LABELS[4];
+
+  let bestWinStat = L0;
   let bestWinEdge = wWeapon - lWeapon;
   let bestLossStat: (typeof STAT_LABELS)[number] | null = null;
   let bestLossEdge = 0;
 
-  if (wStrength - lStrength > bestWinEdge) { bestWinEdge = wStrength - lStrength; bestWinStat = STAT_LABELS[1]; }
-  if (wExp - lExp > bestWinEdge) { bestWinEdge = wExp - lExp; bestWinStat = STAT_LABELS[2]; }
-  if (wMental - lMental > bestWinEdge) { bestWinEdge = wMental - lMental; bestWinStat = STAT_LABELS[3]; }
-  if (wAgility - lAgility > bestWinEdge) { bestWinEdge = wAgility - lAgility; bestWinStat = STAT_LABELS[4]; }
-  if (lWeapon - wWeapon > bestLossEdge) { bestLossEdge = lWeapon - wWeapon; bestLossStat = STAT_LABELS[0]; }
-  if (lStrength - wStrength > bestLossEdge) { bestLossEdge = lStrength - wStrength; bestLossStat = STAT_LABELS[1]; }
-  if (lExp - wExp > bestLossEdge) { bestLossEdge = lExp - wExp; bestLossStat = STAT_LABELS[2]; }
-  if (lMental - wMental > bestLossEdge) { bestLossEdge = lMental - wMental; bestLossStat = STAT_LABELS[3]; }
-  if (lAgility - wAgility > bestLossEdge) { bestLossEdge = lAgility - wAgility; bestLossStat = STAT_LABELS[4]; }
+  if (wStrength - lStrength > bestWinEdge) { bestWinEdge = wStrength - lStrength; bestWinStat = L1; }
+  if (wExp - lExp > bestWinEdge) { bestWinEdge = wExp - lExp; bestWinStat = L2; }
+  if (wMental - lMental > bestWinEdge) { bestWinEdge = wMental - lMental; bestWinStat = L3; }
+  if (wAgility - lAgility > bestWinEdge) { bestWinEdge = wAgility - lAgility; bestWinStat = L4; }
+  if (lWeapon - wWeapon > bestLossEdge) { bestLossEdge = lWeapon - wWeapon; bestLossStat = L0; }
+  if (lStrength - wStrength > bestLossEdge) { bestLossEdge = lStrength - wStrength; bestLossStat = L1; }
+  if (lExp - wExp > bestLossEdge) { bestLossEdge = lExp - wExp; bestLossStat = L2; }
+  if (lMental - wMental > bestLossEdge) { bestLossEdge = lMental - wMental; bestLossStat = L3; }
+  if (lAgility - wAgility > bestLossEdge) { bestLossEdge = lAgility - wAgility; bestLossStat = L4; }
 
   // The winning stat label and the two values it prints are read from the
   // STAT_LABELS array and the Fighter index signature inside every return
