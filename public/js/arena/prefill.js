@@ -87,6 +87,11 @@ export function prefill() {
         const st = document.getElementById(`search-status-${side}`);
         if (st) st.textContent = msg;
       }
+      // The welcome line names the Resolve button as the next action: hand a
+      // keyboard or screen-reader reader to it the same way a settled pick
+      // does, so they start the suggested duel instead of hunting for it.
+      const btn = document.getElementById("fight-btn");
+      if (btn && !btn.disabled) btn.focus({ preventScroll: true });
     }
   }
   // A shared link may name a warrior the roster no longer knows: the silent

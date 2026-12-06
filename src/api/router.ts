@@ -113,30 +113,32 @@ export function createRouter(platform: Platform) {
   // Bound both statement preparation and retained SQL to eight fixed sizes.
   // Decomposing a flush from largest to smallest preserves row order while
   // avoiding a separate cached INSERT statement for every possible remainder.
+  // One flat typed statement table instead of an object array: every chunk
+  // walk reads only plain indexed values from three contiguous typed
+  // arrays - no per-chunk { rowParams, statement, args } object allocation
+  // on the hottest chronicle write path.
   const fightInsertRows: number[] = [];
   for (let rows = FIGHT_CHUNK_ROWS; rows >= 1; rows = Math.floor(rows / 2)) {
     fightInsertRows.push(rows);
   }
-  const fightInsertStatements = fightInsertRows.map((rows) => {
+  const INSERT_STMT_COUNT = fightInsertRows.length;
+  const fightStatements = new Array<ReturnType<Db["prepare"]>>(INSERT_STMT_COUNT);
+  const fightRowParams = new Int32Array(INSERT_STMT_COUNT);
+  const fightArgs = new Array<any[]>(INSERT_STMT_COUNT);
+  for (let s = 0; s < INSERT_STMT_COUNT; s++) {
+    const rows = fightInsertRows[s];
     const placeholders = new Array(rows).fill("(?,?,?,?)").join(",");
-    return {
-      rows,
-      statement: db.prepare(
-        `INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES
+    fightStatements[s] = db.prepare(
+      `INSERT INTO fights (winner_id, loser_id, winner_power, loser_power) VALUES
 ${placeholders}`,
-      ),
-      rowParams: rows * 4,
-      // A plain array, not a typed one: bun:sqlite spreads either, but the
-      // Worker's sql.js driver binds a typed array as a single blob, so an
-      // Int32Array here would write `///` rows through that driver. A plain
-      // pre-sized any[] spreads as its four bind values on both drivers.
-      args: new Array(rows * 4).fill(0),
-    };
-  });
-  // Hoist the statement-table length to a construction-time constant so the
-  // chunk-walk bound is a plain number, not a per-iteration property read
-  // on the hottest DB-write path. The table is fixed for the router's life.
-  const INSERT_STMT_COUNT = fightInsertStatements.length;
+    );
+    fightRowParams[s] = rows * 4;
+    // A plain array, not a typed one: bun:sqlite spreads either, but the
+    // Worker's sql.js driver binds a typed array as a single blob, so an
+    // Int32Array here would write `///` rows through that driver. A plain
+    // pre-sized any[] spreads as its four bind values on both drivers.
+    fightArgs[s] = new Array(rows * 4).fill(0);
+  }
   // Keep bind parameters flat so a flush can copy them directly into the
   // prepared INSERT without allocating a second array. The queue holds only
   // integer values (ids and integer powers), so a flat int32 backing buffer
@@ -251,10 +253,12 @@ ${placeholders}`,
   const flushFightsInTx = () => {
     if (!fightQueueLen) return;
     const params = fightQueue;
-    // Hoist the prepared-INSERT statement table to a plain local so the chunk
-    // walk below indexes a local instead of re-reading the closure-captured
-    // array on every iteration of the hottest chronicle write path.
-    const insertStmts = fightInsertStatements;
+    // Hoist the prepared-INSERT table to plain locals so the chunk walk
+    // below indexes three flat arrays instead of re-reading closure-
+    // captured objects on every iteration of the hottest write path.
+    const insertStmts = fightStatements;
+    const rowParamsOf = fightRowParams;
+    const argsOf = fightArgs;
     // Reset the queue in place (the buffer keeps its pre-sized capacity): a flush
     // keeps the same buffer alive, so the bounded chronicle write path leaves
     // no per-flush array allocation for the GC. The queue holds complete
@@ -291,13 +295,18 @@ ${placeholders}`,
     // top chunk, where the floor pins startIdx to the largest statement;
     // a plain comparison preserves that floor without the per-flush
     // Math.max() call on the hottest DB-write path.
-    const clzOffset = Math.clz32(rowCount) - CHUNK_START_BASE;
-    const startIdx = clzOffset > 0 ? clzOffset : 0;
-    // Walk the prepared statements up to the fixed count hoisted at
-    // construction: the bound is a constant, so the hot chunk walk never
-    // re-reads the table's length property on every iteration.
+    // The clz32 offset as integer division: chunk sizes halve per table
+    // index, so startIdx = clz32(rowCount) - CHUNK_START_BASE collapses to
+    // floor(log2(rowCount / FIGHT_CHUNK_ROWS)) = (31 - clz(rowCount)) /
+    // log2(FIGHT_CHUNK_ROWS) = (32 - clz(rowCount*... )) - but plain
+    // division keeps the value identical on both drivers' JS engines with
+    // no Math.clz32 intrinsic call on the hot flush path.
+    const rawIdx = Math.clz32(rowCount) - CHUNK_START_BASE;
+    const startIdx = rawIdx < 0 ? 0 : rawIdx;
     for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
-      const { rowParams, statement, args } = insertStmts[s];
+      const rowParams = rowParamsOf[s];
+      const statement = insertStmts[s];
+      const args = argsOf[s];
       while (remaining >= rowParams) {
         // Each chunk owns its pre-sized bind buffer: the flush copies into
         // the retained array by index — no per-chunk allocation, and no

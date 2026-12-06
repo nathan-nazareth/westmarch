@@ -345,6 +345,38 @@ figcaption {
   color: var(--text-mute);
 }
 
+/* Tables — the quiet data treatment: collapsed hairlines on the soft border
+   tier, header cells one step up the charcoal stack in the dimmed text
+   tier, and cell padding on the shared spacing scale so a table on any
+   page never falls back to the browser's bare grid. */
+table {
+   border-collapse: collapse;
+   width: 100%;
+   margin: 0 0 var(--sp-3);
+   font-size: 0.92rem;
+}
+thead th {
+   background: var(--surface-2);
+   color: var(--text-dim);
+   font-family: var(--font-mono);
+   font-size: 0.72rem;
+   letter-spacing: 0.05em;
+   text-transform: uppercase;
+   text-align: left;
+   padding: var(--sp-2) var(--sp-3);
+   border-bottom: 1px solid var(--border);
+}
+tbody td, tfoot td {
+   padding: var(--sp-2) var(--sp-3);
+   border-bottom: 1px solid var(--border-soft);
+}
+tbody tr:last-child td { border-bottom: none; }
+tfoot td {
+   color: var(--text-dim);
+   border-top: 1px solid var(--border);
+   border-bottom: none;
+}
+
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: translateY(0); }
