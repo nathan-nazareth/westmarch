@@ -156,6 +156,31 @@ function wireHistoryList(ul) {
   });
 }
 
+// A keyboard reader parked on a replay row otherwise has to Tab the whole way
+// back up the page for the next fight: let ArrowUp/ArrowDown walk the replay
+// rows the way the tape rows do, wrapping at the ends so cycling through the
+// chronicle needs no re-Tab. A single delegated listener on the list survives
+// loadHistory's innerHTML rewrites, exactly like the tape's keydown handlers.
+const histUl = $("history-list");
+if (histUl) {
+  histUl.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
+    // Focus is on a replay row button: step to the next or previous row.
+    const replayBtn = target.closest("button[data-winner-slug]");
+    if (replayBtn) {
+      const li = replayBtn.closest("li");
+      const next = e.key === "ArrowDown" ? li?.nextElementSibling : li?.previousElementSibling;
+      if (!next) return; // last/first row: no wrap for history rows
+      e.preventDefault();
+      next.querySelector("button")?.focus();
+      return;
+    }
+    // Focus is on a stale-row dismiss button or the list itself: no arrow nav.
+  });
+}
+
 export const recordMatchup = (winner, loser) => {
   if (!store.roster?.readonly) return; // the Bun server records it in the fights table
   const list = localMatches();
