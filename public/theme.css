@@ -137,6 +137,10 @@ strong { color: var(--text); }
 input, select, textarea, button {
   font: inherit;
   color: inherit;
+  /* Native form widgets (checkbox, radio, range, color picker) ride the
+     shared gold accent instead of the browser's default blue, so one focus
+     and selection signal holds across the app. */
+  accent-color: var(--gold);
 }
 
 /* A button answers like the other interactive chrome: a pointer cursor and
