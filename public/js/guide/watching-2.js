@@ -22,18 +22,18 @@ const parts = [
       {
         title: "Twelve months later, and a bear at the door",
         paras: [
-          "The company stumbles out of the wild to a lone house, and something huge runs them down across the open ground — a bear the size of the barn. They slam the door on it just in time, and the bear hammers the wood from the far side before giving up and going off into the dark. They wake to a great bearded man sitting the house — its owner, Beorn — who offers them breakfast and a cold warning about the orcs in the wood.",
+          "The company stumbles out of the wild to a lone house, and something huge runs them down across the open ground — a bear the size of the barn. They slam the door on it just in time, and it growls and prowls in the dark until it goes off. Gandalf names their host: Beorn, a skin-changer — the bear unpredictable, the man reasonable, and not overfond of dwarves. Come morning he takes only Bilbo out to the yard, and the dwarves come out of hiding in pairs as he introduces them — “Do you call two ‘several’?”, “What are you, a traveling circus?” — until Thorin steps out last.",
         ],
-        book: "Chapter 7, “Queer Lodgings”. Tolkien does it slowly: Gandalf feeds Beorn his story two dwarves at a time while the bear circles the house, and the animal is plainly Beorn himself — a skin-changer, man by day, black bear by night. The film compresses all of it into one night of terror.",
-        screen: "The chase in bear-form is new staging. In the book the company never sees the bear and the man at the same hour; Gandalf's trick of the interrupted story is dropped, which is a pity — it is one of the book's best jokes.",
+        book: "Chapter 7, “Queer Lodgings”. Tolkien does it slowly: Gandalf feeds Beorn his story two dwarves at a time while the bear circles the house, and the animal is plainly Beorn himself — a skin-changer, man by day, black bear by night. The film keeps the trick and the interruption — the tale starts, and each pair arrives in the middle of it.",
+        screen: "The chase in bear-form is new staging — in the book the company never sees the bear and the man at the same hour. The film plays Gandalf's trick for laughs: Bombur “counts as two”, and Beorn sniffs at “several”, “troop” and “service”. What it drops is the long tale itself; here his help is bought with orcs, not story.",
       },
       {
-        title: "Gandalf tells the tale of the mountain",
+        title: "Beorn asks after Azog",
         paras: [
-          "At Beorn's table Gandalf explains what drives Thorin: his grandfather's kingdom lost to a dragon, his father lost in the pits of Moria, and Azog the goblin — the Pale Orc of the battle of Moria, who took Thror's head on a chain. Beorn hears the name and goes pale. He will lend them ponies and escort them as far as the forest, for the woods ahead are worse than anything behind.",
+          "Out in the yard Beorn asks Thorin the question squarely: why does Azog the Defiler hunt you? The name is one he knows to his cost: his people were the mountain-folk before the orcs came south, and Azog took skin-changers for sport, caged and tortured them — he is the last of his kind now. He dislikes dwarves, but orcs he hates more, and the land crawls with them; so the company rides his ponies to the forest's edge, and he gives Gandalf darker news besides — the dead have been seen walking near the High Fells of Rhudaur.",
         ],
         book: "The fall of Erebor is chapter 1; Thrain's fate in Moria and the war with Azog come from Appendix A. But in the book Azog is long dead — beheaded by Dain Ironfoot at the battle of Azanulbizar, decades before this journey.",
-        screen: "The film's largest change of its first hour: Azog lives, and hunts the company across three films. The dragon-sickness, the map, the key and the Arkenstone are all assembled at this table to be fired later.",
+        screen: "The film's largest change of its first hour: Azog lives, and hunts the company across three films. His history with Beorn — the caged skin-changers, the last of his kind — is new; the book's Beorn is a temper and a name, and the High Fells rumour only loads the Dol Guldur thread to come.",
       },
       {
         title: "Dol Guldur, and the opened graves",
@@ -49,7 +49,7 @@ const parts = [
           "At the black line of Mirkwood the company parts from its wizard. Gandalf warns them to stay on the path, to touch nothing, to trust nothing in the forest — and above all not to stray, for the wood itself is under a spell of gloom. Then he rides south to his own errand, and the dwarves and the hobbit walk into the trees alone.",
         ],
         book: "Chapter 7's ending: Gandalf speaks much the same warning at Beorn's gate, then vanishes without goodbye — “goodbye” was a word he disliked. The book's farewell is gentler and funnier; the film moves it to the forest's edge to cut Gandalf loose dramatically.",
-        screen: "The parted farewells, the last look back, and the ambush Beorn fights off are new. Beorn's help in the book ends at the forest path; the film gives him one last bow.",
+        screen: "The parted farewells and the last look back are new staging, and there is no ambush for Beorn to fight. His help ends at the forest path in both versions: the ponies are sent back to him at the gate — “You will leave my ponies before you enter the forest” — and the company walks in.",
       },
     ],
   },

@@ -71,7 +71,8 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     if (searchStatus)
       searchStatus.innerHTML =
         `There is not enough info about ${esc(c.name)}'s strength to fight — ` +
-        `<a href="/guide/character/${c.slug}">read their page in the Red Book</a> instead.`;
+        `<a href="/guide/character/${c.slug}">read their page in the Red Book</a> instead, ` +
+        `or type a different warrior's name to keep searching.`;
     // Reset the slot on both doors (typed pick and dropdown click): a name
     // that cannot fight should never look filled in the search box, so the
     // clear button and the has-text chrome agree with the empty slot either
@@ -86,6 +87,9 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
         input.closest(".searchbox")?.classList.remove("has-text");
         input.focus();
         input.select();
+        // A mouse pick deep in the list can leave the box off-screen; bring
+        // it into view so the user sees exactly where the hands landed.
+        input.scrollIntoView({ block: "nearest" });
       }
     }
     return;
