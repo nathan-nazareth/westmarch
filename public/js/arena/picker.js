@@ -923,7 +923,12 @@ export function wireSearchBoxes() {
               ? `, closest match: <a href="?${side}=${esc(closest.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(closest.name)}</a>${aliasHint(closest, input.value.trim())}`
               : "";
             if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${esc(typed)}”${hintLink} — keeping ${esc(keep)}.`); }
-            else if (input.value.trim()) setStatus(`No warrior exactly named “${esc(input.value.trim())}”${hintLink} — try another name or clear this slot.`);
+            else if (input.value.trim()) {
+              const typed = input.value.trim();
+              input.value = "";
+              toggleClearBtn();
+              setStatus(`No warrior exactly named “${esc(typed)}”${hintLink} — try another name.`);
+            }
             // The status message only covers the local miss — it does not name
             // who is already standing on the other side. When the other side is
             // filled, add a one-line pointer so the reader knows whether they

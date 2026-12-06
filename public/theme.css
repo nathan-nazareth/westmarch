@@ -56,7 +56,12 @@
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Reserve the scrollbar gutter up front so the themed webkit bar appearing
+     or disappearing never shifts the content track — the page holds still. */
+  scrollbar-gutter: stable;
+}
 
 body {
   margin: 0;
