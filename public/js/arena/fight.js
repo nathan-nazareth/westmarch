@@ -215,7 +215,7 @@ export function copyPermalink(btn) {
   if (state.a?.slug) p.set("a", state.a.slug);
   if (state.b?.slug) p.set("b", state.b.slug);
   const qs = p.toString();
-  const url = qs ? `${location.origin}/arena?${qs}` : `${location.origin}/arena`;
+  const url = qs ? `${location.origin}${location.pathname}?${qs}` : `${location.origin}${location.pathname}`;
   const toast = document.getElementById("copy-toast");
   const show = () => {
     // The button itself says "Copied!" as well as the toast, so a reader
