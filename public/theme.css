@@ -114,14 +114,6 @@ mark {
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--border); }
 
-/* Focus ring — a gold outline rides the shared accent, so a keyboard user
-   sees the same Westmarch gold the page highlights already carry. Offset
-   keeps the ring clear of the element's own border. */
-:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-
 /* Reduced motion — honour the OS preference: no smooth scroll, and the
    shared timing tokens collapse so nothing animates. */
 @media (prefers-reduced-motion: reduce) {
