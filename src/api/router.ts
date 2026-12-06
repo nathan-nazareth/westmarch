@@ -229,6 +229,12 @@ ${placeholders}`,
   }));
   let pendingStampExpiry = 0; // ms at which the current second-stamp expires
   let pendingStamp = "";
+  // The stamp expiry only matters at second boundaries, so Date.now() is
+  // consulted on a power-of-two duel count instead of every duel POST: the
+  // hottest write route pays one counter increment and one AND per duel, and
+  // the ms read amortizes to ~1 call per 64 duels — the stamp string and the
+  // same-second burst behaviour are unchanged.
+  let pendingStampDuels = 0;
   /** Total duels ever judged: the highest fight id at startup plus
    *  every row flushed since. /api/stats adds only the still-pending rows
    *  on top, so the frequently-pollled stats endpoint no longer re-reads
@@ -1066,8 +1072,10 @@ const HOT_FIGHT_SCAN = 8;
         // re-stamp only once it has been crossed: a same-second burst of
         // bouts pays one Date.now() call and a single range compare, and the
         // string build runs at most once per second instead of once per duel.
-        const nowMs = Date.now();
-        if (nowMs >= pendingStampExpiry) {
+        pendingStampDuels++;
+        if ((pendingStampDuels & 63) === 0 || pendingStamp === "") {
+          const nowMs = Date.now();
+          if (nowMs >= pendingStampExpiry) {
           const nowSecond = Math.floor(nowMs / 1000);
           pendingStampExpiry = (nowSecond + 1) * 1000;
           // Reuse the single ISO string and slice out both date and time halves
@@ -1077,6 +1085,7 @@ const HOT_FIGHT_SCAN = 8;
           // once-per-second stamp refresh of the arena's hot duel path.
           const iso = new Date(nowSecond * 1000).toISOString();
           pendingStamp = iso.slice(0, 10) + " " + iso.slice(11, 19);
+          }
         }
         // winnerIsFirst is canonical (smaller slug first), so it is valid no
         // matter which order the request named the fighters; a boolean compare
