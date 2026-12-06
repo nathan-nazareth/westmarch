@@ -13,7 +13,8 @@
   --bar-track: #241d16;
   --panel-raised: #1d1813;
   --panel-soft: #211b16;
-  --gold-wash: color-mix(in srgb, var(--gold) 12%, transparent); /* derived from --gold instead of a frozen hex, so a palette refresh reaches the wash too */ --gold-soft: #f2e2b0;
+  --gold-wash: color-mix(in srgb, var(--gold) 12%, transparent); /* derived from --gold instead of a frozen hex, so a palette refresh reaches the wash too */
+  --gold-soft: #f2e2b0;
   --page-width: 1200px;
 }
 
