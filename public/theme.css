@@ -74,8 +74,9 @@ body {
   background: var(--surface-3);
   border-radius: var(--r-xs);
   border: 2px solid var(--bg);
+  /* Hover lift rides the same 0.15s ease curve the shared transitions use */
+  transition: background 0.15s ease;
 }
-::-webkit-scrollbar-thumb { transition: background 0.15s ease; }
 ::-webkit-scrollbar-thumb:hover { background: var(--border); }
 
 /* Typography helpers */
