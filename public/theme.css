@@ -105,6 +105,7 @@ a {
   transition: border-color 0.15s ease;
 }
 a:hover { border-bottom-color: var(--gold-deep); }
+a:active { color: var(--gold-deep); }
 
 /* Small-caps label — the Westmarch eyebrow */
 .eyebrow {
