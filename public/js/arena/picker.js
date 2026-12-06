@@ -479,6 +479,8 @@ function renderOptions(side, list, opponent, query = "") {
     div.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
       else if (e.key === "ArrowUp") { e.preventDefault(); setActive(side, activeIdx[side] <= 0 ? list.length - 1 : activeIdx[side] - 1); }
+      else if (e.key === "Home") { e.preventDefault(); setActive(side, 0); }
+      else if (e.key === "End") { e.preventDefault(); setActive(side, list.length - 1); }
       else if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         pick(side, c, { setInput: true });
