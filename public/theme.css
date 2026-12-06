@@ -186,8 +186,8 @@ a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-mute);
-  /* A disabled control also stops answering the pointer — no hover lift, no
-     click landing on it; the dimmed read is reinforced by an inert affordance. */
+  /* An eyebrow is a label, not a control — it never answers the pointer, so
+     no hover lift and no text selection can land on it; it reads as inert chrome. */
   pointer-events: none;
 }
 
