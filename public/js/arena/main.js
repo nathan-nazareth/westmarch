@@ -41,9 +41,9 @@ function syncFloater() {
     // Both slots are filled but the pair is a mirror duel, so Resolve is
     // disabled: the board is full, not empty. Point to the search shortcut so
     // the next move reads as replacing a warrior instead of an empty board.
-    btn.textContent = "/ Search · s Swap";
+    btn.textContent = "/ Replace · s Swap";
     btn.disabled = false;
-    btn.title = "A mirror duel can't resolve — press / to pick a different warrior, or S to swap sides";
+    btn.title = "A mirror duel can't resolve — press / to replace a warrior, or S to swap sides";
   } else {
     // A fresh board needs both sides: the search shortcut is most useful.
     btn.textContent = "/ Search";
