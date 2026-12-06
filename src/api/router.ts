@@ -419,7 +419,12 @@ ${placeholders}`,
     try {
       version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
     } catch { version = -1; }
-    dataVersionCache = { version, checkedAt: now };
+    // Update the cache object in place: a per-check object allocation
+    // (once per coalesced window) landed in the GC's young generation on the
+    // hottest guide/duel routes; the fields are plain slots, so in-place
+    // writes keep the single retained object and its warm shape.
+    dataVersionCache.version = version;
+    dataVersionCache.checkedAt = now;
     return version;
   }
 
