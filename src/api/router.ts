@@ -362,7 +362,11 @@ ${placeholders}`,
   // freshness window, so memoize the last built shift for that same window:
   // polls inside the TTL reuse the object and skip the file reads entirely,
   // and a poll after the TTL pays exactly the one re-read the header promises.
-  let nightshiftCache: { shift: unknown; fetchedAt: number } | null = null;
+  let nightshiftCache: {
+    shift: unknown;
+    fetchedAt: number;
+    result: ApiResult;
+  } | null = null;
 
   const json = (data: unknown, status = 200, headers?: Record<string, string>): ApiResult =>
     ({ type: "json", status, data, headers });
@@ -1277,11 +1281,25 @@ const HOT_FIGHT_SCAN = 8;
       // re-reading the board's files off the platform on every request.
       const nsNow = Date.now();
       if (nightshiftCache && nsNow - nightshiftCache.fetchedAt < 5000)
-        return json(nightshiftCache.shift, 200, { "cache-control": "public, max-age=5" });
+        return nightshiftCache.result;
       const window = shiftWindow(platform.dataFs);
       const shift = readNightShift(platform.dataFs, window);
-      nightshiftCache = { shift, fetchedAt: nsNow };
-      return json(shift, 200, { "cache-control": "public, max-age=5" });
+      // Encode the shift once per five-second window and return the finished
+      // body result: polls inside the TTL reuse the memoized ApiResult and pay
+      // no per-poll JSON.stringify, mirroring the fights/stats memo above.
+      const cached = {
+        shift,
+        fetchedAt: nsNow,
+        result: {
+          type: "body",
+          status: 200,
+          body: JSON.stringify(shift),
+          mime: "application/json; charset=utf-8",
+          headers: { "cache-control": "public, max-age=5" },
+        } as ApiResult,
+      };
+      nightshiftCache = cached;
+      return cached.result;
     }
 
     if (path === "/api/stats") {
