@@ -1003,7 +1003,9 @@ const HOT_FIGHT_SCAN = 8;
         // entry LRU cap outruns the 256-entry ring), so the cap changes
         // no verdict - it just stops a cold pair from paying up to
         // HOT_FIGHT_RESULTS_LIMIT reference compares before the Map answer.
-        const scanFrom = Math.max(hotLen - HOT_FIGHT_SCAN, 0);
+        // A branch instead of Math.max: the same clamp with no per-request
+        // built-in call on the POST hot path (identical for every hotLen ≥ 0).
+        const scanFrom = hotLen > HOT_FIGHT_SCAN ? hotLen - HOT_FIGHT_SCAN : 0;
         for (let i = hotLen - 1; i >= scanFrom; i--) {
           const ha = hotA[i];
           const hb = hotB[i];
