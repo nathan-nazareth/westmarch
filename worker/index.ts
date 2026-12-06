@@ -54,7 +54,11 @@ let content: Content | null = null;
 // verse routes re-read their index on every request, so listing a directory
 // must not re-derive Object.keys (an O(n) pass plus a fresh fallback object)
 // on each call.
-let contentKeys: string[] | null = null;
+// The content files' directory groups, computed once when the bundle is
+// loaded: dir → the file paths under it. The verse routes list a directory
+// on every request, so listDir must return a precomputed array instead of
+// re-filtering the whole key array per call.
+let contentDirs: Map<string, string[]> | null = null;
 
 /**
  * Read the bundled content once per isolate.
@@ -74,17 +78,29 @@ async function loadContent(env: Env, origin: string): Promise<Content> {
     console.error("data/index.json could not be read:", err);
   }
   if (!content) content = empty;
-  contentKeys = Object.keys(content.files);
+  const dirs = new Map<string, string[]>();
+  for (const key of Object.keys(content.files)) {
+    const slash = key.lastIndexOf("/");
+    const dir = slash === -1 ? "" : key.slice(0, slash);
+    const out = dirs.get(dir);
+    if (out) out.push(key.slice(slash + 1));
+    else dirs.set(dir, [key.slice(slash + 1)]);
+  }
+  contentDirs = dirs;
   return content;
 }
 
 const dataFs = (): DataFs => ({
   readText: (name) => content?.files[name] ?? null,
   listDir: (dir) => {
-    const prefix = `${dir}/`;
-    return (contentKeys ?? [])
-      .filter((k) => k.startsWith(prefix))
-      .map((k) => k.slice(prefix.length));
+    // A precomputed group (or an empty array the first time an unknown dir
+    // is asked for) — no per-request key scan or fallback allocation.
+    let out = contentDirs?.get(dir);
+    if (!out) {
+      out = [];
+      if (contentDirs) contentDirs.set(dir, out);
+    }
+    return out;
   },
 });
 
