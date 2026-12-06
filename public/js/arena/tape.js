@@ -260,8 +260,12 @@ if (tapeEl) {
       return;
     }
     const btn = $("fight-btn");
-    if (!btn || btn.disabled) return;
+    // Enter never scrolls by default, but Space does — and it still does even
+    // with a focusable tape row under the cursor. Keep the page put before
+    // checking the Resolve button's readiness so a keyboard reader's next
+    // Space isn't swallowed by an accidental scroll while a pick settles.
     e.preventDefault();
+    if (!btn || btn.disabled) return;
     btn.click();
   });
 }
