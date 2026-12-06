@@ -281,9 +281,12 @@ kbd:hover { border-color: var(--border); background: var(--surface-3); }
 /* The outline already rounds to whatever radius the element itself carries
    (card, chip, button), so the ring is left to follow the element — a
    global border-radius here would squash larger radii to the 4px xs tier
-   on every focused element. */
+   on every focused element. The ring's width rides the shared token below
+   instead of a free 2px, so the focus width is single-sourced on
+   --focus-width — the ring and every page that references it now read
+   one value. */
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: var(--focus-width) solid var(--gold);
   outline-offset: 2px;
 }
 /* Focus width — the 2px the ring above already draws, lifted to a token so
