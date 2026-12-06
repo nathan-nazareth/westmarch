@@ -124,6 +124,10 @@ export function createRouter(platform: Platform) {
 ${placeholders}`,
       ),
       rowParams: rows * 4,
+      // A plain array, not a typed one: bun:sqlite spreads either, but the
+      // Worker's sql.js driver binds a typed array as a single blob, so an
+      // Int32Array here would write `///` rows through that driver. A plain
+      // pre-sized any[] spreads as its four bind values on both drivers.
       args: new Array(rows * 4).fill(0),
     };
   });
