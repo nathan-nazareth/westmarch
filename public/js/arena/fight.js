@@ -305,4 +305,11 @@ export function clearResult() {
   // from the board (a disabled target makes the focus a harmless no-op).
   const btn = $("fight-btn");
   if (btn && !btn.disabled) btn.focus({ preventScroll: true });
+  else {
+    // The Resolve button is disabled while a slot is open: hand focus to the
+    // first empty search slot so a keyboard user lands where the next pick
+    // happens, instead of stranded on a disabled control.
+    const emptySide = !state.a ? "a" : "b";
+    $(`input-${emptySide}`)?.focus({ preventScroll: true });
+  }
 }
