@@ -137,7 +137,7 @@ h1 {
 .searchbox.has-text .search-clear { opacity: 1; visibility: visible; pointer-events: auto; }
 .search-clear:hover { color: var(--gold-bright); border-color: var(--gold); background: rgba(201,162,39,.18); transform: translateY(-50%); box-shadow: none; outline: none; }
 .search-clear:active { transform: translateY(-50%); background: rgba(201,162,39,.28); box-shadow: none; }
-.search-clear:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: 1px; }
+.search-clear:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
 .search-clear[hidden] { display: none; }
 
 .dropdown {
