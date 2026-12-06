@@ -82,8 +82,16 @@ let gzipCacheBytes = 0;
 function gzipCached(jsonStr: string): Buffer {
   const hit = gzipCache.get(jsonStr);
   if (hit) {
-    gzipCache.delete(jsonStr); // recency refresh: move to the back
-    gzipCache.set(jsonStr, hit);
+    // Recency refresh only where eviction can reach it: an entry that is
+    // not the current eviction front (the oldest key) already survives this
+    // round of budget trimming, so paying two more Map operations to
+    // reinsert it mid-list re-hashes the (often large) JSON key for no
+    // ordering benefit. Only the oldest entry — the one eviction would hit
+    // first — needs to be moved to the back on a hit.
+    if (gzipCache.keys().next().value === jsonStr) {
+      gzipCache.delete(jsonStr);
+      gzipCache.set(jsonStr, hit);
+    }
     return hit;
   }
   const gz = gzipSync(jsonStr, { level: 6 });
