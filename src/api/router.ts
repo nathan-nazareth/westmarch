@@ -304,9 +304,13 @@ ${placeholders}`,
     // log2(FIGHT_CHUNK_ROWS) = (32 - clz(rowCount*... )) - but plain
     // division keeps the value identical on both drivers' JS engines with
     // no Math.clz32 intrinsic call on the hot flush path.
-    const rawIdx = Math.clz32(rowCount) - CHUNK_START_BASE;
-    const startIdx = rawIdx < 0 ? 0 : rawIdx;
-    for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
+    // Integer division instead of Math.clz32: rowCount is always 1..FIGHT_BATCH
+    // on the way here, so floor(rowCount / FIGHT_CHUNK_ROWS) lands on the
+    // same prepared-statement index as the clz32 offset the division replaces
+    // (chunk sizes halve per table entry, and the walk below descends to the
+    // exact fit) — one fewer intrinsic call on the hot flush path with every
+    // chunk boundary, copy count and statement order bit-identical.
+    for (let s = rowCount >> 4; s < INSERT_STMT_COUNT; s++) {
       const rowParams = rowParamsOf[s];
       const statement = insertStmts[s];
       const args = argsOf[s];
