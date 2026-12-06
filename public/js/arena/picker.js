@@ -667,7 +667,12 @@ export function wireSearchBoxes() {
         // the Escape door applies. Only fill when blank so a "selected" confirmation
         // or a clearSide message set just above is never clobbered.
         const idleStatus = document.getElementById(`search-status-${side}`);
-        if (idleStatus && !idleStatus.textContent) idleStatus.textContent = "Enter a warrior's name to search.";
+        if (idleStatus && !idleStatus.textContent) {
+          const opp = state[side === "a" ? "b" : "a"];
+          idleStatus.textContent = opp
+            ? `Enter a warrior's name to face ${opp.name}.`
+            : "Enter a warrior's name to search.";
+        }
         return;
       }
       const opponent = opponentOf(side);
