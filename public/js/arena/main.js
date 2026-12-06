@@ -61,17 +61,6 @@ export function toggleBoardVisibility(visible) {
   syncFloater();
 }
 
-/* "S" swaps the two warriors so a reader who picked them backwards gets them
-   right without tabbing all the way back to the Swap button. */
-document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if (!state.a || !state.b || state.resolving) return;
-  e.preventDefault();
-  swapSides();
-});
-
 // "F" puts keyboard users one keystroke away from resolving: after both warriors
 // are chosen the bar reads "f Resolve · s Swap", and pressing F now focuses the
 // Resolve button without any tabbing — Enter or Space completes the fight.
