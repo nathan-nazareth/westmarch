@@ -140,7 +140,10 @@ export function searchRoster(q, excludeSlug) {
       const d = ts.length ? Math.min(...ts.map((t) => lev(t, qn))) : qn.length;
       return { c, d };
     });
-  const cap = qn.length >= 5 ? Math.max(3, Math.round(qn.length * 0.5)) : 2;
+  // Short queries (2–4 chars) only allow a single-edit near miss: two edits on
+  // such a short string reaches almost any name, so a loose cap floods the box
+  // with wrong fighters instead of a tight, plausible suggestion list.
+  const cap = qn.length >= 5 ? Math.max(3, Math.round(qn.length * 0.5)) : 1;
   const near = candidates
     .filter((x) => x.d <= cap)
     .sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
