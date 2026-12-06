@@ -656,12 +656,18 @@ const HOT_FIGHT_SCAN = 8;
     // present under; keyed by that set the map reuses one computed result for
     // all the aliases that resolve to the same file instead of probing SQLite
     // repeatedly with each variant and never storing the match.
+    // A single get() replaces the has()+get() pair: a cached null (no match)
+    // is a valid stored value, so `=== undefined` is the only miss signal and
+    // the hot portrait path pays one map probe instead of two.
     const matcherKey = c?.slug ? [...portraitKeys(c)].join("|") : c?.slug;
-    if (matcherKey && !portraitFileCache.has(matcherKey)) {
+    if (!matcherKey) return null;
+    let file = portraitFileCache.get(matcherKey);
+    if (file === undefined) {
       portraitFiles ??= platform.imageFiles();
-      portraitFileCache.set(matcherKey, matchPortraitFile(portraitFiles, portraitKeys(c)) ?? null);
+      file = matchPortraitFile(portraitFiles, portraitKeys(c)) ?? null;
+      portraitFileCache.set(matcherKey, file);
     }
-    return portraitFileCache.get(matcherKey ?? c?.slug) ?? null;
+    return file;
   }
 
   // The same portrait is requested repeatedly by character cards and guide
