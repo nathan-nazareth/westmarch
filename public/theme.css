@@ -113,6 +113,14 @@ p {
 }
 strong { color: var(--text); }
 
+ /* Form controls and buttons inherit the shared chrome: one type stack, one
+    text colour, so an input on any page never resets to the browser default.
+    Page css layers its own palette on top — this only floors the base. */
+input, select, textarea, button {
+  font: inherit;
+  color: inherit;
+}
+
 a {
   color: var(--gold);
   text-decoration: none;
