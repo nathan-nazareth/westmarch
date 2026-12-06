@@ -154,7 +154,15 @@ function wireHistoryList(ul) {
       // search box instead so the reader lands one keystroke from the next real
       // action rather than stranded at the chronicle.
       if (board && !board.disabled) board.focus({ preventScroll: true });
-      else $("input-a")?.focus({ preventScroll: true });
+      else {
+        // A disabled Resolve button (mirror lineup still settling, or a
+        // replay the store refuses) swallows focus: hand the keys to side
+        // A's box AND bring that box into view, so a reader tapping a replay
+        // from the chronicle at the page's foot still sees where the hands
+        // landed instead of a focus they cannot find on screen.
+        const fallback = $("input-a");
+        if (fallback) { fallback.focus({ preventScroll: true }); fallback.scrollIntoView({ block: "nearest" }); }
+      }
     }
   });
 }
