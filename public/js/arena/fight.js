@@ -131,6 +131,10 @@ export function showVerdict(result) {
   lFill.setAttribute("x", "50");
   const wShare = (wp / (wp + lp)) * 100;
   requestAnimationFrame(() => setTimeout(() => {
+    // The verdict may have been cleared (or replaced by a new resolve) before
+    // the bar settled; a stale animation would repaint the old winner's split
+    // over the neutral 50/50 that clearResult just restored.
+    if ($("verdict").hidden) return;
     wFill.setAttribute("width", String(wShare));
     lFill.setAttribute("x", String(wShare));
     lFill.setAttribute("width", String(100 - wShare));
