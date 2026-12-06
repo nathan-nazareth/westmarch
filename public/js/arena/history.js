@@ -129,6 +129,13 @@ function wireHistoryList(ul) {
     const winner = button.dataset.winnerSlug;
     const loser = button.dataset.loserSlug;
     if (winner && loser) {
+      // Immediate visual confirmation: the replayed row's button briefly
+      // reads "Replayed ✓" so a tap deep in a long chronicle is unmistakable.
+      // Swap innerHTML, not textContent, so the winner/loser spans and the
+      // hoverable timestamp survive the momentary label change.
+      const prevHtml = button.innerHTML;
+      button.innerHTML = "Replayed ✓";
+      setTimeout(() => { button.innerHTML = prevHtml; }, 1500);
       hooks.loadMatchup?.(winner, loser);
       // Reflect the replayed matchup in the URL so a refresh or share keeps it.
       // Use the row's own slugs, not state: loadMatchup may still be settling,
