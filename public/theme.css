@@ -68,7 +68,9 @@ body {
 
 ::selection {
   background: var(--gold-deep);
-  color: #0b0a09;
+  /* Selection text rides the same --bg surface as the rest of the app,
+     not a duplicated hex, so the single-source palette holds. */
+  color: var(--bg);
 }
 
 /* Scrollbar — quiet, themed */
