@@ -117,9 +117,10 @@ a {
   color: var(--gold);
   text-decoration: none;
   border-bottom: 1px solid transparent;
-  transition: border-color var(--t-fast) var(--ease);
+  transition: border-color var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease);
 }
-a:hover { border-bottom-color: var(--gold-deep); }
+a:hover { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 a:active { color: var(--gold-deep); }
 
 /* Small-caps label — the Westmarch eyebrow */

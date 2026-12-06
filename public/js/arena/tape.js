@@ -228,7 +228,14 @@ if (tapeEl) {
       : e.key === "Home" ? 0
       : e.key === "ArrowDown" ? (i + 1) % rows.length
       : (i - 1 + rows.length) % rows.length;
-    rows[next]?.focus();
+    // A bare focus() moves only the active element: on a wrap (ArrowDown on the
+    // last row, ArrowUp on the first) or a Home/End jump the stepped-to row can
+    // land outside the viewport while the bars stay put. Bring it into view the
+    // way the history rows do — "nearest" so an in-view row never scrolls —
+    // and respect reduced motion like every other arena scroll.
+    const target = rows[next];
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
   });
   // Enter/Space on a focused row fires the duel when the Resolve button is ready,
   // so a keyboard reader who has walked the tape can start the fight without
