@@ -346,11 +346,16 @@ function explainFight(
   let bestLossStat: (typeof STAT_LABELS)[number] | null = null;
   let bestLossEdge = 0;
   if (gap >= 2) {
-    if (-eW > bestLossEdge) { bestLossEdge = -eW; bestLossStat = L0; }
-    if (-eS > bestLossEdge) { bestLossEdge = -eS; bestLossStat = L1; }
-    if (-eX > bestLossEdge) { bestLossEdge = -eX; bestLossStat = L2; }
-    if (-eM > bestLossEdge) { bestLossEdge = -eM; bestLossStat = L3; }
-    if (-eA > bestLossEdge) { bestLossEdge = -eA; bestLossStat = L4; }
+    // Hoist the five loss-edge negations into locals: the ladder's compare
+    // and assignment both read the negated edge, so the branch as written
+    // re-negated every losing stat once more on the wide-gap hot path. The
+    // locals keep every comparison and assignment bit-identical.
+    const nW = -eW, nS = -eS, nX = -eX, nM = -eM, nA = -eA;
+    if (nW > bestLossEdge) { bestLossEdge = nW; bestLossStat = L0; }
+    if (nS > bestLossEdge) { bestLossEdge = nS; bestLossStat = L1; }
+    if (nX > bestLossEdge) { bestLossEdge = nX; bestLossStat = L2; }
+    if (nM > bestLossEdge) { bestLossEdge = nM; bestLossStat = L3; }
+    if (nA > bestLossEdge) { bestLossEdge = nA; bestLossStat = L4; }
   }
 
   // The winning stat label and the two values it prints are read from the
