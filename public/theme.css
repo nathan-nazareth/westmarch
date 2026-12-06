@@ -183,10 +183,13 @@ kbd {
 }
 
 /* Focus — always visible, never lost */
+/* The outline already rounds to whatever radius the element itself carries
+   (card, chip, button), so the ring is left to follow the element — a
+   global border-radius here would squash larger radii to the 4px xs tier
+   on every focused element. */
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
-  border-radius: var(--r-xs);
 }
 
 @keyframes fade-in {
