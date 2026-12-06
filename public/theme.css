@@ -162,6 +162,9 @@ button:disabled {
   /* A disabled control drops to the muted text tier — the same --text-mute
      the placeholders ride — so it reads as "not available" at a glance. */
   color: var(--text-mute);
+  /* A disabled control also stops answering the pointer — no hover lift, no
+     click landing on it; the dimmed read is reinforced by an inert affordance. */
+  pointer-events: none;
 }
 
 /* Placeholders ride the shared muted tone, so half-filled forms never
@@ -186,6 +189,9 @@ a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-mute);
+  /* A disabled control also stops answering the pointer — no hover lift, no
+     click landing on it; the dimmed read is reinforced by an inert affordance. */
+  pointer-events: none;
 }
 
 /* Cards — the one panel treatment */
