@@ -386,9 +386,13 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   let aWins: boolean;
   if (pa !== pb) aWins = pa > pb;
   else {
-    // Raw scores matter only as a power tiebreaker — defer their cost to the rare tie path.
-    const ra = rawScore(a);
-    const rb = rawScore(b);
+    // Raw scores matter only as a power tiebreaker — defer their cost to the
+    // rare tie path, and memoize the weighted sum on the fighter (the same
+    // write-back cache as powerOf): repeat duels against the same power-tied
+    // pair re-read one stored value instead of paying five multiplies each.
+    // Safe: rawScore is deterministic, exactly as the power cache above.
+    const ra = typeof a.raw === "number" ? a.raw : (a.raw = rawScore(a));
+    const rb = typeof b.raw === "number" ? b.raw : (b.raw = rawScore(b));
     // Hoist the two strength reads into locals: the tie path paid four
     // index-signature property loads for two compares; plain locals keep the
     // arithmetic bit-for-bit identical with half the dispatch.
