@@ -1493,8 +1493,17 @@ ${placeholders}`,
           const hits = dictionaryIndex().filter(({ hay }) => hay.includes(needle)).map(({ row }) => row);
           // The word the reader asked for comes first, then the words that
           // start with it, then the rest of the matches.
+          // The sort calls rank repeatedly per row and the excerpt check
+          // below normalizes the same word again, so memoize the normalized
+          // word once per matched row: each word's glossNorm cost is paid a
+          // single time instead of O(log n) comparisons plus the excerpt test.
+          const normMemo = new Map<DictRow, string>();
           const rank = (r: DictRow) => {
-            const w = glossNorm(r.word);
+            let w = normMemo.get(r);
+            if (w === undefined) {
+              w = glossNorm(r.word);
+              normMemo.set(r, w);
+            }
             return w === needle ? 0 : w.startsWith(needle) ? 1 : 2;
           };
           rows = hits.map((r, i) => ({ r, i })).sort((a, b) => rank(a.r) - rank(b.r) || a.i - b.i).map(({ r }) => r);
