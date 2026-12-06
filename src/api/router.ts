@@ -523,6 +523,11 @@ ${placeholders}`,
   // coalesced check keeps content pages fresh in the meantime.
   const DATA_VERSION_CHECK_MS = 4000;
 
+  // The duellable/species probe used to be rebuilt as a closure on every
+  // duel POST; hoist it to construction time so the hot route handler
+  // allocates nothing per request.
+  const noFightRecord = (x: any) => (x.duellable === 0 || x.species === "Relic" ? x.name : null);
+
   function fightCharacters(aName: string, bName: string): [any | null, any | null] {
     // Rebuild only when another process has committed a new data version;
     // coalesce checks to avoid a DB round-trip on every duel.
@@ -940,8 +945,7 @@ ${placeholders}`,
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
       // Folk and relics have a page in the Red Book but no duel record: the
       // books never pitted them against a warrior, so the arena refuses.
-      const noRecord = (x: any) => (x.duellable === 0 || x.species === "Relic" ? x.name : null);
-      const missing = noRecord(a) ?? noRecord(b);
+      const missing = noFightRecord(a) ?? noFightRecord(b);
       if (missing) return json({ error: `There is not enough info about ${missing}'s strength to fight.` }, 400);
 
       const aFirst = a.slug < b.slug;
