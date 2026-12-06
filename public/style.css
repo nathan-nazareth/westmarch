@@ -27,7 +27,9 @@ body {
   line-height: 1.6;
 }
 
-::selection { color: #fff8e6; background: rgba(201, 162, 39, .3); }
+/* Selection washes in the arena's own gold instead of frozen hexes — the
+   same single-source rule the rest of this sheet already follows. */
+::selection { color: var(--gold-soft); background: color-mix(in srgb, var(--gold) 30%, transparent); }
 
 .page { max-width: var(--page-width); margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-7); }
 
