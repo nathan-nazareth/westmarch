@@ -83,6 +83,17 @@ body {
   color: var(--bg);
 }
 
+/* Highlight — a quiet wash of Westmarch gold instead of the browser's flat
+   yellow mark, so highlighted terms stay legible on the charcoal stack and
+   hold to the single-source accent. The gold wash rides color-mix, the same
+   treatment the ::selection wash above already uses. */
+mark {
+  background: color-mix(in srgb, var(--gold) 28%, transparent);
+  color: var(--text);
+  padding: 0 2px;
+  border-radius: var(--r-xs);
+}
+
 /* Scrollbar — quiet, themed */
 /* Firefox's quiet equivalent of the webkit rules below — same thumb and
    track colours, so the themed scrollbar holds across engines. width rides
