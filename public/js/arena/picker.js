@@ -483,9 +483,13 @@ function renderOptions(side, list, opponent, query = "") {
       setActive(side, 0);
     } else {
       none.className = "opt none";
+      // A miss that no fuzzy near-miss can salvage: say what was actually typed
+      // (so the dead end confirms the user's intent, not just "no match") and
+      // name the one real remedy — retry with fewer characters — beside the
+      // Red Book door, instead of a single generic link.
       none.innerHTML = opponent
         ? `<span class="what">${esc(opponent.name)} is already in this duel — choose another warrior</span>`
-        : `<span class="what">no warrior exactly by that name — <a href="/guide">try the Red Book</a></span>`;
+        : `<span class="what">no warrior named ${query ? `“${esc(query)}”` : "that"} — <a href="/guide">try the Red Book</a>, or use a shorter name</span>`;
       drop.appendChild(none);
     }
     $(`input-${side}`).setAttribute("aria-expanded", String(Boolean(closest)));
