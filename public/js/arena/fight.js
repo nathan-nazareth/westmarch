@@ -1,6 +1,6 @@
 // ── Resolving a matchup, and the verdict it produces ──────────────────────
 import { $, REDUCED, esc, hooks, isEldest, state, wait } from "./core.js";
-import { markTapeLeads, hideError, showError, updateFightButton } from "./tape.js";
+import { markTapeLeads, hideError, showError, updateCenter, updateFightButton } from "./tape.js";
 import { loadHistory, recordMatchup, refreshFooter } from "./history.js";
 
 export async function resolveMatchup() {
@@ -43,10 +43,10 @@ export async function resolveMatchup() {
   } catch (e) {
     showError(e.message || "Could not resolve the matchup.");
     // A failed re-resolution should not leave the tab still claiming a
-    // winner — restore the matchup (or arena) title, as clearResult does.
-    document.title = state.a && state.b
-      ? `${state.a.name} vs ${state.b.name} — Westmarch`
-      : "Westmarch · The Arena";
+    // winner — let updateCenter restore the title from its single source of
+    // truth, the same path every pick and clear already takes, instead of
+    // a hand-built string that can drift from the rest of the arena.
+    updateCenter();
     // A failed resolve leaves keyboard and screen-reader users stranded
     // wherever focus last sat — bring it back to the resolve button, the
     // one action that can undo the miss. preventScroll keeps the error
@@ -292,10 +292,10 @@ export function clearResult() {
   document.querySelectorAll(".card").forEach((el) => el.classList.remove("victorious", "defeated", "selected"));
   document.querySelectorAll(".badge").forEach((el) => (el.hidden = true));
   $("tape").querySelectorAll(".tape-row").forEach((el) => el.classList.remove("lead-a", "lead-b"));
-  // Restore the tab title to reflect the current matchup, not the last verdict.
-  document.title = state.a && state.b
-    ? `${state.a.name} vs ${state.b.name} — Westmarch`
-    : "Westmarch · The Arena";
+  // Restore the tab title to reflect the current lineup, not the last verdict,
+  // from the same single source updateCenter uses on every pick, so the
+  // handoff, the error path and the live tab can never disagree.
+  updateCenter();
   // The verdict is gone: re-sync the floater so it points back at the next
   // natural action (resolve or search) rather than the stale "m Rematch".
   hooks.syncFloater?.();
