@@ -116,7 +116,11 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     $(`input-${side}`).focus();
     return;
   }
-  if (setInput) {
+  // A valid pick — from the dropdown, Enter, or a hand-entered exact match —
+  // reflects the chosen warrior in the box so the input, the clear button and
+  // the duel card all read the same name instead of the stale typed query that
+  // started the search. (No-op and opponent-conflict picks returned above.)
+  {
     const input = $(`input-${side}`);
     input.value = c.name;
     const clearBtn = $(`clear-${side}`);
