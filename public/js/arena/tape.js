@@ -247,8 +247,18 @@ if (tapeEl) {
   // readiness so the shortcut is inert while a pick is incomplete or a duel
   // is already unfolding.
   tapeEl.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.key !== "Enter" && e.key !== " " && e.key.toLowerCase() !== "s") return;
     if (!e.target.closest(".tape-row")) return;
+    // S on a focused tape row fires the same swap the Swap button performs: a
+    // keyboard reader tabbed through the comparison can reverse the lineup
+    // without tabbing away from the tape.
+    if (e.key.toLowerCase() === "s") {
+      const swap = $("swap-btn");
+      if (!swap || swap.disabled) return;
+      e.preventDefault();
+      swap.click();
+      return;
+    }
     const btn = $("fight-btn");
     if (!btn || btn.disabled) return;
     e.preventDefault();
@@ -286,7 +296,7 @@ export function updateFightButton() {
         ? "Both sides hold the same warrior — swapping changes nothing."
         : !both
           ? "Pick two warriors to open the duel."
-          : "Swap the two fighters";
+          : "Swap the two fighters — press S on a focused tape row";
   }
   // updateFightButton runs on every center update; only touch the error element
   // when its state actually changes, so a repeated same-warrior pick or a clean

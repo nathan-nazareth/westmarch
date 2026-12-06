@@ -1603,23 +1603,28 @@ const HOT_FIGHT_SCAN = 8;
         let rows: DictRow[];
         if (term) {
           needle = glossNorm(term);
-          const hits = dictionaryIndex().filter(({ hay }) => hay.includes(needle)).map(({ row }) => row);
           // The word the reader asked for comes first, then the words that
           // start with it, then the rest of the matches.
-          // The sort calls rank repeatedly per row and the excerpt check
-          // below normalizes the same word again, so memoize the normalized
-          // word once per matched row: each word's glossNorm cost is paid a
-          // single time instead of O(log n) comparisons plus the excerpt test.
+          // A single stable 3-bucket partition replaces the former ranked
+          // sort: bucket membership is monotone in the same order the
+          // dictionary index already carries, so a one-pass walk into
+          // retained buckets keeps every original relative order without
+          // allocating a wrapper object per hit or paying O(log n) rank
+          // comparisons. Each word's normalization is computed once, on the
+          // way into its bucket, and the excerpt check below reuses that
+          // same value.
           const normMemo = new Map<DictRow, string>();
-          const rank = (r: DictRow) => {
-            let w = normMemo.get(r);
+          const buckets: DictRow[][] = [[], [], []];
+          for (const { hay, row } of dictionaryIndex()) {
+            if (!hay.includes(needle)) continue;
+            let w = normMemo.get(row);
             if (w === undefined) {
-              w = glossNorm(r.word);
-              normMemo.set(r, w);
+              w = glossNorm(row.word);
+              normMemo.set(row, w);
             }
-            return w === needle ? 0 : w.startsWith(needle) ? 1 : 2;
-          };
-          rows = hits.map((r, i) => ({ r, i })).sort((a, b) => rank(a.r) - rank(b.r) || a.i - b.i).map(({ r }) => r);
+            buckets[w === needle ? 0 : w.startsWith(needle) ? 1 : 2].push(row);
+          }
+          rows = buckets[0].concat(buckets[1], buckets[2]);
         } else {
           rows = q("SELECT word, gloss, origin, books, source FROM dictionary ORDER BY word_norm").all() as DictRow[];
         }

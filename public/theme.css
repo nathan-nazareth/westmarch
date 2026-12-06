@@ -280,6 +280,11 @@ code {
    shared surface-2 floor, and horizontal scroll instead of a hard wrap, so
    a long line never breaks the layout track. */
 pre {
+  /* A pre block always carries the shared mono type, whether it wraps a
+     <code> child or holds raw text — the same font-size code already rides,
+     so one monospace source holds across all code surfaces. */
+  font-family: var(--font-mono);
+  font-size: 0.85em;
   background: var(--surface-2);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-sm);
