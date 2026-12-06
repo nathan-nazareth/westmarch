@@ -273,7 +273,7 @@ export function updateFightButton() {
         ? "Both sides hold the same warrior — pick a different second fighter."
         : !both
           ? "Pick two warriors to open the duel."
-          : "Resolve the duel — press Space to start";
+          : "Resolve the duel — press Enter or Space to start";
   }
   const swap = $("swap-btn");
   if (swap) {
