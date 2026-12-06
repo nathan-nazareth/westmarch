@@ -381,6 +381,14 @@ tbody td, tfoot td {
    border-bottom: 1px solid var(--border-soft);
 }
 tbody tr:last-child td { border-bottom: none; }
+/* A data row answers like the cards and chips above: a quiet one-step-up
+   charcoal wash on hover, riding the shared fast-timing curve, so a long
+   table carries the same hover signal the rest of the app already uses
+   instead of the browser's flat default. */
+tbody tr {
+  transition: background var(--t-fast) var(--ease);
+}
+tbody tr:hover { background: var(--surface-2); }
 tfoot td {
    color: var(--text-dim);
    border-top: 1px solid var(--border);
