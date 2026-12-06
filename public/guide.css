@@ -1211,7 +1211,10 @@ body {
 .tl-chip {
   min-height: 0; padding: 5px 12px; font-size: .76rem; font-weight: 700;
   letter-spacing: .07em; text-transform: uppercase; color: var(--rubric);
-  background: rgba(138,47,31,.07); border: 1px solid rgba(138,47,31,.25);
+  /* The wash and frame ride the shared rubric tokens instead of a frozen
+     light-leaf hex, so under the dark reading room's lamp the age chips
+     warm up to the same rubric the active chip and era headings already use. */
+  background: var(--rubric-wash); border: 1px solid color-mix(in srgb, var(--rubric) 25%, transparent);
   border-radius: var(--radius-pill);
   /* Ease the hover/active wash on the shared fast curve so the age filter
      settles with the header CTA and spoiler lantern instead of snapping. */
@@ -1219,7 +1222,7 @@ body {
               color var(--duration-fast) var(--ease),
               border-color var(--duration-fast) var(--ease);
 }
-.tl-chip:hover { background: rgba(138,47,31,.15); }
+.tl-chip:hover { background: color-mix(in srgb, var(--rubric) 15%, transparent); }
 .tl-chip.active { color: var(--paper); background: var(--rubric); border-color: var(--rubric); }
 .tl-chip:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--space-1); }
 .tl-era { margin: 0 0 var(--space-6); }
