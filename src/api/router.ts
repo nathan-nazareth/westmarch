@@ -232,6 +232,12 @@ ${placeholders}`,
    *  on top, so the frequently-pollled stats endpoint no longer re-reads
    *  the count from the database. */
   let totalFights = fightTotal(db);
+  // Read-only /api/stats memo: the body is a pure function of the
+  // invariants characterTotal and WEIGHTS, so it is encoded once at the
+  // first read-only poll and the same ApiResult is returned forever -
+  // the read-only stats loop pays no per-poll object build or
+  // JSON encoding, mirroring the writable branch's memoizedStatsResult.
+  let readonlyStatsMemo: any;
   /** Write the queued duels in chunked INSERTs. The caller owns the
    *  transaction - use flushFights() unless a transaction is already open. */
   const flushFightsInTx = () => {
@@ -1276,9 +1282,13 @@ ${placeholders}`,
         // above on first use; the fallback keeps the type sound.
         return memoizedStatsResult ?? { type: "body", status: 200, body: statsBodyCache, mime: FIGHTS_MIME };
       }
-      // Deterministic read-only payloads cache safely at the edge.
-      return json({ characters: n, fights: 0, weights: WEIGHTS, readonly: true },
-        200, { "cache-control": GUIDE_CACHE });
+      // Deterministic read-only payloads cache safely at the edge; encode
+      // once and reuse the ApiResult on every subsequent poll, keeping the
+      // read-only stats loop off JSON.stringify entirely.
+      if (readonlyStatsMemo === undefined)
+        readonlyStatsMemo = json({ characters: n, fights: 0, weights: WEIGHTS, readonly: true },
+          200, { "cache-control": GUIDE_CACHE });
+      return readonlyStatsMemo;
     }
 
     // ── Reader addition requests ──
