@@ -1107,12 +1107,12 @@ const HOT_FIGHT_SCAN = 8;
         // no nullable check, no lazy allocation branch.
         const slot = pendingFights[pendingSeq & PENDING_HISTORY_MASK];
         // The cached result already carries the winner/loser names on its
-        // FightSide objects, so read them straight off the result instead of
-        // re-deriving them through the winnerIsA ternary: two fewer branchy
-        // name reads on the hottest writable path, and the pending history
-        // shows the very bout object the arena returned.
-        slot.winner = result.winner.name;
-        slot.loser = result.loser.name;
+        // FightSide objects, so read them off the winner/loser locals the
+        // queue append above hoisted - the hot duel path pays zero
+        // re-reads of the result object through the index signature, and
+        // the pending history shows the very bout object the arena returned.
+        slot.winner = winner.name;
+        slot.loser = loser.name;
         slot.foughtAt = pendingStamp;
         pendingSeq++;
         pendingResponseVersion++; // the newest ring slot changed, so the pending page changes too
