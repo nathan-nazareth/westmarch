@@ -180,7 +180,11 @@ kbd {
   border-radius: var(--r-xs);
   padding: 2px 6px;
   white-space: nowrap;
+  /* A hoverable key-cap answers on the same curve as the chips and cards —
+     the frame lifts one step up the charcoal stack. */
+  transition: border-color var(--t-fast) var(--ease);
 }
+kbd:hover { border-color: var(--border); }
 
 /* Focus — always visible, never lost */
 /* The outline already rounds to whatever radius the element itself carries
