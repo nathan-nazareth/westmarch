@@ -163,6 +163,11 @@ function wireHistoryList(ul) {
 // loadHistory's innerHTML rewrites, exactly like the tape's keydown handlers.
 const histUl = $("history-list");
 if (histUl) {
+  // Screen-reader readers: the list is rewritten wholesale on paging, clearing
+  // and stale-row dismissal, so without a live region those re-renders go
+  // silent; marking it a polite log announces the new contents instead.
+  histUl.setAttribute("role", "log");
+  histUl.setAttribute("aria-live", "polite");
   histUl.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     const target = e.target instanceof Element ? e.target : null;
