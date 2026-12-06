@@ -78,8 +78,8 @@ body {
   background: var(--surface-3);
   border-radius: var(--r-xs);
   border: 2px solid var(--bg);
-  /* Hover lift rides the same 0.15s ease curve the shared transitions use */
-  transition: background 0.15s ease;
+  /* Hover lift rides the same var(--t-fast) var(--ease) curve the shared transitions use */
+  transition: background var(--t-fast) var(--ease);
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--border); }
 
@@ -112,7 +112,7 @@ a {
   color: var(--gold);
   text-decoration: none;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--t-fast) var(--ease);
 }
 a:hover { border-bottom-color: var(--gold-deep); }
 a:active { color: var(--gold-deep); }
@@ -132,7 +132,7 @@ a:active { color: var(--gold-deep); }
   border: 1px solid var(--border-soft);
   border-radius: var(--r-md);
   padding: var(--sp-4);
-  transition: border-color 0.15s ease;
+  transition: border-color var(--t-fast) var(--ease);
 }
 /* A card that swallows a keyboard focus announces it the same way the
    global :focus-visible ring does — gold on the frame, not a new accent. */
@@ -153,8 +153,8 @@ a:active { color: var(--gold-deep); }
   background: var(--surface-2);
   border: 1px solid var(--border-soft);
   color: var(--text-dim);
-  /* Hover lift rides the same 0.15s ease curve the cards already use */
-  transition: border-color 0.15s ease;
+  /* Hover lift rides the same var(--t-fast) var(--ease) curve the cards already use */
+  transition: border-color var(--t-fast) var(--ease);
 }
 .chip:hover { border-color: var(--border); }
 
