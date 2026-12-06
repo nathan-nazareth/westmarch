@@ -138,9 +138,10 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
   const n = ageIn | 0, d = maxAgeIn | 0;
   const code = VIGOR_CODE[vigorIn];
   if (n >= 0 && n <= 10 && d >= 0 && d <= 10) {
-    // (code*11+n)*11+d === code*121 + n*11 + d: one fewer multiply on the
-    // per-duel fast path, bit-identical table cell.
-    return AGE_EFFECT[code * 121 + n * 11 + d];
+    // AGE_BASE[code] is the frozen per-curve offset code*121: the fast path
+    // now pays one table read plus the in-curve n*11+d offset instead of a
+    // multiply per duel, landing on the same bit-identical cell.
+    return AGE_EFFECT[AGE_BASE[code] + n * 11 + d];
   }
   if (vigorIn === "I") {
     return 0.55 + 0.45 * Math.sqrt(ageIn / maxAgeIn);
