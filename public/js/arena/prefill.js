@@ -2,6 +2,15 @@
 import { resolveFighter, state, store } from "./core.js";
 import { pick } from "./picker.js";
 
+// A link that left one side unnamed — or named both sides the same — arrives
+// with a suggested stand-in: hand keyboard readers to the Resolve button the
+// way a bare arrival does, so they start the suggested duel instead of
+// hunting for it in the tab.
+function focusResolve() {
+  const btn = document.getElementById("fight-btn");
+  if (btn && !btn.disabled) btn.focus({ preventScroll: true });
+}
+
 export function prefill() {
   const params = new URLSearchParams(location.search);
   const pa = params.get("a"), pb = params.get("b");
@@ -33,6 +42,9 @@ export function prefill() {
           const st = document.getElementById("search-status-b");
           if (st) st.textContent = `No side B in the link — ${cand.name} stands in; click Resolve to start the duel, or pick anyone to change the field.`;
         }
+        // Side B stands in for a link that never validly named it: point a
+        // keyboard reader at Resolve so Enter starts the suggested duel.
+        focusResolve();
       }
     }
     if (!state.a && state.b) {
@@ -46,6 +58,9 @@ export function prefill() {
           const st = document.getElementById("search-status-a");
           if (st) st.textContent = `No side A in the link — ${cand.name} stands in; click Resolve to start the duel, or pick anyone to change the field.`;
         }
+        // Side A stands in for a link that never validly named it: point a
+        // keyboard reader at Resolve so Enter starts the suggested duel.
+        focusResolve();
       }
     }
     // A shared link can carry the same slug on both sides — quietly swap
@@ -61,6 +76,9 @@ export function prefill() {
           const msg = `Both sides named ${state.a.name} — side B now shows ${cand.name}.`;
           st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
         }
+        // The mirror swap just replaced side B: point the reader at Resolve so
+        // the corrected duel starts with one keypress.
+        focusResolve();
       }
     }
   } else {
