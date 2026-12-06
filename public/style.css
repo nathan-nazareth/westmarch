@@ -904,7 +904,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .empty-hint { animation: promptGlow 3s var(--ease) infinite; }
 @keyframes promptGlow {
   0%, 100% { color: var(--quiet); text-shadow: none; }
-  50%      { color: #c49a3c; text-shadow: 0 0 18px rgba(201, 162, 39, .22); }
+  50%      { color: var(--gold-bright); text-shadow: 0 0 18px color-mix(in srgb, var(--gold) 25%, transparent); } /* the waiting pulse now rides the arena's own gold tokens, so a palette refresh reaches the shimmer too */
 }
 
 /* Keyboard-shortcut hint bar at the bottom of the arena. The bottom padding
