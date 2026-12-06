@@ -210,6 +210,11 @@ function showSong() {
 // One shared label timer so a rapid re-copy extends the "Copied!" confirmation
 // instead of letting the first press's timer snap the label back early.
 let copyLabelTimer = null;
+// The toast's own hide timer: without a shared handle a rapid re-copy inside
+// the 1.8s window gets its "Copied!" confirmation cut short by the first
+// copy's pending hide — the same double-hiding the shared label timer already
+// prevents for the button face.
+let toastHideTimer = null;
 export function copyPermalink(btn) {
   const p = new URLSearchParams();
   if (state.a?.slug) p.set("a", state.a.slug);
@@ -242,7 +247,8 @@ export function copyPermalink(btn) {
     if (!toast) return;
     toast.classList.add("show");
     toast.removeAttribute("hidden");
-    setTimeout(() => {
+    clearTimeout(toastHideTimer);
+    toastHideTimer = setTimeout(() => {
       toast.classList.remove("show");
       toast.setAttribute("hidden", "");
     }, 1800);
