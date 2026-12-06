@@ -322,6 +322,22 @@ pre code {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
+/* Focus width — the 2px the ring above already draws, lifted to a token so
+   every page ring reads one width; the arena and guide both ride this instead
+   of a free 2px. */
+:root { --focus-width: 2px; }
+/* Spacing — the --sp-* scale under a --space-* alias the arena and guide
+   sheets reference; alias, not a new source, so the spacing scale stays
+   single-sourced on --sp-* above. */
+:root {
+  --space-1: var(--sp-1);
+  --space-2: var(--sp-2);
+  --space-3: var(--sp-3);
+  --space-4: var(--sp-4);
+  --space-5: var(--sp-5);
+  --space-6: var(--sp-6);
+  --space-7: var(--sp-7);
+}
 
 /* Dividers — a quiet hairline in the charcoal stack, replacing the
    browser's default heavy rule so breaks between sections stay subtle. */
