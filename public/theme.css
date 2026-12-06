@@ -157,7 +157,12 @@ button {
               border-color var(--t-fast) var(--ease),
               color var(--t-fast) var(--ease);
 }
-button:disabled { cursor: default; }
+button:disabled {
+  cursor: default;
+  /* A disabled control drops to the muted text tier — the same --text-mute
+     the placeholders ride — so it reads as "not available" at a glance. */
+  color: var(--text-mute);
+}
 
 /* Placeholders ride the shared muted tone, so half-filled forms never
    fall back to the browser's grey and the text stack holds on inputs too. */
