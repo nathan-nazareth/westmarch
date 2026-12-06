@@ -125,6 +125,6 @@ export const CREATURES: Record<string, [string, string, string]> = {
     "The Huorns — half tree, half Ent, and angry. They march on Isengard with the Ents and leave the entire orc-army of Helm's Deep as a dark mound by morning.",
     "At dusk after Helm's Deep, the fleeing thousands of orcs ran into a strange new wood at the valley's mouth \u2014 and no orc of that host was ever seen again. By morning the wood was gone, and a dark mound remained. The Huorns' nature is never explained; they are the forest's own grudge, awake and walking, and that is explanation enough."],
   "old-man-willow": ["l",
-    "The grey hungry spirit of the Old Forest, who traps hobbits in sleep and root. Saved by Tom Bombadil — the first sign the world is older and stranger than it looks.",
+    "The grey hungry spirit of the Old Forest, who traps hobbits in sleep and root. Rescued by [[tom-bombadil]] (*The Fellowship of the Ring*, Book I, ch. 3, 'A Long-expected Party') — the first sign the world is older and stranger than it looks.",
     "He is the Old Forest's heart and malice, and Tom Bombadil's power holds him in check \u2014 as long as Tom is minded to. The tale leaves him leaning over the Withywindle, singing his grey songs to the water, hungry as ever, waiting for travellers who no longer come down that road."],
 };
