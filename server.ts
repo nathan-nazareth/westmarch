@@ -226,7 +226,7 @@ app.get(/^\/nightshift\/?$/, (_req, res) => {
 
 // Static assets
 app.use(express.static(PUBLIC, {
-  maxAge: 300000,
+  maxAge: 86400000,
   etag: true,
 }));
 

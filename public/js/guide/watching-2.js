@@ -20,9 +20,9 @@ const parts = [
         screen: "The whole scene is expansion, but expansion Tolkien himself wrote. Thror's map and the Arkenstone are lifted forward from later book chapters to be spoken of here.",
       },
       {
-        title: "Twelve months later, and a bear on the roof",
+        title: "Twelve months later, and a bear at the door",
         paras: [
-          "The company stumbles out of the wild to a lone house, and something huge runs them down across the open ground — a bear the size of the barn. They slam the door on it as it claws the eaves. Come morning, the door opens on a great bearded man, and the house's owner, Beorn, offers them breakfast and a cold warning about goblins in the wood.",
+          "The company stumbles out of the wild to a lone house, and something huge runs them down across the open ground — a bear the size of the barn. They slam the door on it just in time, and the bear hammers the wood from the far side before giving up and going off into the dark. They wake to a great bearded man sitting the house — its owner, Beorn — who offers them breakfast and a cold warning about the orcs in the wood.",
         ],
         book: "Chapter 7, “Queer Lodgings”. Tolkien does it slowly: Gandalf feeds Beorn his story two dwarves at a time while the bear circles the house, and the animal is plainly Beorn himself — a skin-changer, man by day, black bear by night. The film compresses all of it into one night of terror.",
         screen: "The chase in bear-form is new staging. In the book the company never sees the bear and the man at the same hour; Gandalf's trick of the interrupted story is dropped, which is a pity — it is one of the book's best jokes.",
