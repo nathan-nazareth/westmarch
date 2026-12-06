@@ -139,6 +139,17 @@ input, select, textarea, button {
   color: inherit;
 }
 
+/* A button answers like the other interactive chrome: a pointer cursor and
+   the shared fast-timing hover lift the cards and chips already ride, so
+   interactive elements all signal the same way on the floor of the base. */
+button {
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease),
+              border-color var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease);
+}
+button:disabled { cursor: default; }
+
 /* Placeholders ride the shared muted tone, so half-filled forms never
    fall back to the browser's grey and the text stack holds on inputs too. */
 ::placeholder { color: var(--text-mute); }
