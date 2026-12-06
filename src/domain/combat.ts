@@ -124,6 +124,12 @@ const AGE_EFFECT: readonly number[] = (() => {
 // every table cell and fallback value is bit-identical to before.
 const VIGOR_CODE: Record<Vigor, number> = { I: 2, T: 1, M: 0 };
 
+// Per-curve base offset into AGE_EFFECT (code * 121): the hot-path index
+// read becomes a base-table lookup plus the one in-curve (n*11 + d)
+// offset, dropping a multiply per duel off ageEffect's fast path. The
+// cell address is bit-identical to `code * 121 + n * 11 + d`.
+const AGE_BASE: readonly number[] = [0, 121, 242];
+
 export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): number {
   // Integer-domain fast path: for the roster's 0–10 age/lifespan integers the
   // cell above is exact, so one bounds test and one read replaces the float
