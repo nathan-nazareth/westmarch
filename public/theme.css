@@ -149,7 +149,10 @@ a:active { color: var(--gold-deep); }
   background: var(--surface-2);
   border: 1px solid var(--border-soft);
   color: var(--text-dim);
+  /* Hover lift rides the same 0.15s ease curve the cards already use */
+  transition: border-color 0.15s ease;
 }
+.chip:hover { border-color: var(--border); }
 
 /* Focus — always visible, never lost */
 :focus-visible {
