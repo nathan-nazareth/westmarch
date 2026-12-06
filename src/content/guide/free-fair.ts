@@ -20,7 +20,7 @@ The **Free Fair** was held on the **White Downs at the Lithe**, which Tolkien gl
 The **Lithe** is a season-name used in the Shire for the summer half-year (*The Fellowship of the Ring*, Prologue, "Of the Shire-folk"); the **White Downs** are a sweep of grassland near the village of **[[michel-delving]]**, where the whole Hobbitry assembled once every seven years (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). The Prologue describes the Mayor's duties plainly: he "managed both the Messenger Service and the Watch" — these were the only Shire-services (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). His ceremonial duty was to preside at banquets on the Shire-holidays:
 
 - **[[yule]]** (the midwinter feast)
-- **Alfa-dûr** (the first of the new year and of each month)
+- **Alfa-dûr** (New Year's Day)
 - **Lithess** (Midsummer, the day of the Fair itself)
 
 So that the Mayor's visible work was almost entirely to preside, while actual governance remained with the families themselves (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays").
@@ -40,7 +40,9 @@ Then, in the Fourth Age (the *Tale of Years* totals it at 44 years from the end 
 
 **What the books omit.** They do not describe how the vote was taken, who stood for it, or what else was done on the Downs. The Prologue's phrase that Shire-holidays "occurred at frequent intervals" (*The Fellowship of the Ring*, "Of the Ordering of the Shire") suggests a public calendar of banquets; what is absent from every source is any description of the Downs on Fair-day beyond the election itself.
 
-**Sources.** *The Fellowship of the Ring*, Prologue ("Of the Ordering of the Shire", "Of the Shire-Records"); *The Return of the King*, "The Scouring of the Shire", "The Grey Havens", and Appendix B ("The Tale of Years"); J.R.R. Tolkien, *The Letters of J.R.R. Tolkien*, Letter 214.
+**Sources.** *The Fellowship of the Ring*, Prologue ("Of the Ordering of the Shire", "Of the Shire-Records"); *The Return of the King*, "The Scouring of the Shire", "The Grey Havens", and Appendix B ("The Tale of Years"); J.R.R. Tolkien, *The Letters of J.R.R. Tolkien*, Letter 214 (the Shire as a "free country" of Hobbits, whose self-government Tolkien defended against the notion that the Hobbits were ruled by external authority).
+
+Cross-references: [[will-whitfoot]], [[samwise-gamgee]], [[frodo-baggins]], [[michel-delving]], [[took-family]], [[meriadoc-brandybuck]], [[isengrim-took]], [[bucca]], [[aragorn]], [[yule]]
 `,
 };
 
