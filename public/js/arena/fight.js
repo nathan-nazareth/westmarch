@@ -278,9 +278,13 @@ export function clearResult() {
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
   // On a phone the vanished verdict panel leaves the viewport stranded on
-  // empty space — bring the board back into view so the next pick is at hand.
+  // empty space. Land on the first search box, not the cards: after a verdict
+  // is cleared the next action is picking a new warrior, and the search area
+  // sits above the cards — scrolling card-a to "start" pushes the search
+  // boxes off the top of a small screen, forcing the reader to scroll back
+  // up one more time before they can type a name.
   if (matchMedia("(max-width: 900px)").matches)
-    $("card-a").scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
+    $("input-a")?.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
   // Reset the power bar to a neutral split so the next duel's animation
