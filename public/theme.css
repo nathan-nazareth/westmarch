@@ -247,7 +247,9 @@ hr {
      animation, so the reduced-motion promise holds across page keyframes too. */
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
 }
