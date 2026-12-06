@@ -215,5 +215,11 @@ kbd:hover { border-color: var(--border); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade-in { animation: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  /* The kill-switch that already flattens transitions also halts every
+     animation, so the reduced-motion promise holds across page keyframes too. */
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
