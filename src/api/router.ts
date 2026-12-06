@@ -1025,7 +1025,13 @@ ${placeholders}`,
         if (nowMs >= pendingStampExpiry) {
           const nowSecond = Math.floor(nowMs / 1000);
           pendingStampExpiry = (nowSecond + 1) * 1000;
-          pendingStamp = new Date(nowSecond * 1000).toISOString().slice(0, 19).replace("T", " ");
+          // Reuse the single ISO string and slice out both date and time halves
+          // instead of slicing to 19 chars and running a .replace that would
+          // allocate a second full-length string: the "YYYY-MM-DDTHH:MM:SS" the
+          // reader sees is built byte-identically with one less allocation on the
+          // once-per-second stamp refresh of the arena's hot duel path.
+          const iso = new Date(nowSecond * 1000).toISOString();
+          pendingStamp = iso.slice(0, 10) + " " + iso.slice(11, 19);
         }
         // winnerIsFirst is canonical (smaller slug first), so it is valid no
         // matter which order the request named the fighters; a boolean compare
