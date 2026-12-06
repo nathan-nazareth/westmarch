@@ -157,7 +157,15 @@ export function searchRoster(q, excludeSlug) {
     .filter((c) => c.slug !== excludeSlug)
     .map((c) => {
       const ts = c.ctokens.filter(Boolean);
-      const d = ts.length ? Math.min(...ts.map((t) => lev(t, qn))) : qn.length;
+      // Walk the tokens in-place instead of map+spread: avoids an intermediate
+      // array allocation per fighter and the spread-argument call that would
+      // overflow the stack for a fighter carrying many aliases.
+      let d = qn.length;
+      if (ts.length) {
+        let min = Infinity;
+        for (const t of ts) { const v = lev(t, qn); if (v < min) min = v; }
+        d = min;
+      }
       return { c, d };
     });
   // Short queries (2–3 chars) only allow a single-edit near miss: two edits on
