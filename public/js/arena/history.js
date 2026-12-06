@@ -502,13 +502,19 @@ export function renderRanks() {
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";
-  // Slice instead of copy-then-reverse: the same five weakest entries in
+  // A ladder too short to fill two boards of five would list the same
+  // warriors on both: when the roster is under ten (a trimmed dev build or a
+  // fresh seed), split it in half so every warrior is ranked on exactly one
+  // board. The full roster keeps its two boards of five.
+  const bottomN = sorted.length < 10 ? Math.floor(sorted.length / 2) : 5;
+  const topN = sorted.length < 10 ? Math.ceil(sorted.length / 2) : 5;
+  // Slice instead of copy-then-reverse: the same weakest entries in
   // ascending order, no O(n) full-roster copy and no O(n) reverse pass on
   // every leaderboard refresh.
-  sorted.slice(0, 5).forEach((c, i) => top.appendChild(row(c, i + 1, humblest)));
-  // Each entry of slice(-5) sits at index L-5+i in the full sort, so its true
-  // rank is L-4+i: the top list's "1…5" convention carried onto the bottom
+  sorted.slice(0, topN).forEach((c, i) => top.appendChild(row(c, i + 1, humblest)));
+  // Each entry of slice(-k) sits at index L-k+i in the full sort, so its true
+  // rank is L-k+1+i: the top list's "1…n" convention carried onto the bottom
   // (ranks ascend toward the humblest warrior, matching the slice order).
-  sorted.slice(-5).forEach((c, i) => bottom.appendChild(row(c, sorted.length - 4 + i, strongest)));
+  if (bottomN > 0) sorted.slice(-bottomN).forEach((c, i) => bottom.appendChild(row(c, sorted.length - bottomN + 1 + i, strongest)));
 
 }
