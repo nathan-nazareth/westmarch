@@ -518,6 +518,13 @@ ${placeholders}`,
   // map is cleared when the fighter cache is rebuilt after a reseed.
   const HOT_FIGHT_RESULTS_LIMIT = 256;
   const HOT_FIGHT_RESULTS_MASK = HOT_FIGHT_RESULTS_LIMIT - 1;
+// The newest-first ring walk is bounded: the arena re-POSTs its most
+// recent duels, and every ring entry is also a Map entry — the Map's
+// 512-entry LRU cap outruns the 256-entry ring, so a slot can never be
+// Map-evicted while it still lives in the ring. Older hits therefore
+// fall through to the O(1) canonical-key lookup instead of paying up to
+// HOT_FIGHT_RESULTS_LIMIT reference compares on the POST hot path.
+const HOT_FIGHT_SCAN = 8;
   // Fixed ring slots: the hot path writes fields into the pre-sized slot in
   // place — a record or evict allocates no entry object, and the linear
   // scan below reads plain fields, so a steady-state repeat duel is
@@ -988,7 +995,14 @@ ${placeholders}`,
         // hot-entry recording and the bounded cache are all unchanged.
         // The parallel arrays hold the slot fields directly — no entry
         // object to read through on the scan.
-        for (let i = hotLen - 1; i >= 0; i--) {
+        // The walk is capped at HOT_FIGHT_SCAN newest slots: a miss older
+        // than the cap still resolves through the O(1) canonical-key Map
+        // below (every ring entry is a live Map entry - the Map's 512-
+        // entry LRU cap outruns the 256-entry ring), so the cap changes
+        // no verdict - it just stops a cold pair from paying up to
+        // HOT_FIGHT_RESULTS_LIMIT reference compares before the Map answer.
+        const scanFrom = Math.max(hotLen - HOT_FIGHT_SCAN, 0);
+        for (let i = hotLen - 1; i >= scanFrom; i--) {
           const ha = hotA[i];
           const hb = hotB[i];
           if ((ha === a && hb === b) || (ha === b && hb === a)) {
