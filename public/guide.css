@@ -200,6 +200,10 @@ body {
 }
 .spoiler-toggle .lamp { font-size: .95rem; filter: grayscale(1) opacity(.55); transition: filter var(--duration-slow) var(--ease), transform var(--duration-fast) var(--ease-emphasized); display: inline-block; }
 .spoiler-toggle:hover { border-color: var(--rubric-soft); background: var(--paper-raised); }
+/* Press-down answer: the CTA's translateY lift has a matching press the
+   lantern lantern-toggle already rides on the shared transform curve, so a
+   click settles the same way the header button does. */
+.spoiler-toggle:active { transform: translateY(1px); }
 .spoiler-toggle.on { color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.06); }
 .spoiler-toggle.on .lamp { filter: none; transform: scale(1.18); }
 .spoiler-toggle:active { transform: translateY(1px); }
