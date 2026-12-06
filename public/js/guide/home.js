@@ -34,7 +34,7 @@ async function getIndex() {
 }
 
 const tocRow = (href, name, sub) =>
-  `<a class="toc-row" href="${href}"><span class="toc-name">${esc(name)}</span><span class="leader"></span><span class="toc-sub">${esc(sub || "")}</span></a>`;
+  `<a class="toc-row" href="${href}" title="${esc(name)}${sub ? ` · ${esc(sub)}` : ""}" aria-label="Open ${esc(name)}"><span class="toc-name">${esc(name)}</span><span class="leader"></span><span class="toc-sub">${esc(sub || "")}</span></a>`;
 
 export async function renderHome(navigate) {
   setTitle(null);
