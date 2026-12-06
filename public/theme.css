@@ -203,9 +203,10 @@ kbd {
   white-space: nowrap;
   /* A hoverable key-cap answers on the same curve as the chips and cards —
      the frame lifts one step up the charcoal stack. */
-  transition: border-color var(--t-fast) var(--ease);
+  transition: border-color var(--t-fast) var(--ease),
+              background var(--t-fast) var(--ease);
 }
-kbd:hover { border-color: var(--border); }
+kbd:hover { border-color: var(--border); background: var(--surface-3); }
 
 /* Focus — always visible, never lost */
 /* The outline already rounds to whatever radius the element itself carries
