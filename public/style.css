@@ -95,7 +95,7 @@ h1 {
   background: var(--panel-raised);
   box-shadow: 0 0 0 3px var(--gold-wash);
 }
-.searchbox input::placeholder { color: #7a6c58; }
+.searchbox input::placeholder { color: var(--quiet); }
 /* Keep autofilled values readable on the dark arena panel */
 .searchbox input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 40px var(--panel) inset;

@@ -337,9 +337,14 @@ function showMoreButton(remaining) {
   btn.hidden = false;
   // The click always appends one page, not everything left: a bare count
   // misread as "show all remaining" when more rows sit beyond this page.
+  // Name the paging direction in the visible label, not just the hover title:
+  // in newest-first order (the default) "Show more" reveals the OLDER fights,
+  // in oldest-first order the NEWER ones, so a reader tapping through a long
+  // chronicle knows which way they are moving without hovering.
+  const dir = historyAsc ? "newer" : "older";
   btn.textContent = remaining <= PAGE_SIZE
-    ? `Show ${remaining} more from the chronicle`
-    : `Show more from the chronicle (${remaining} remaining)`;
+    ? `Show ${remaining} more ${dir} matchups`
+    : `Show more ${dir} matchups (${remaining} remaining)`;
   // A hover/assistive hint names the page rhythm the button already uses but
   // never announces: each tap reveals exactly PAGE_SIZE rows, not everything
   // left, so a reader paging down a long chronicle knows what to expect.
