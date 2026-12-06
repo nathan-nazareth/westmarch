@@ -67,6 +67,12 @@ export interface FightResult {
 // times per call (single source of truth stays WEIGHTS).
 const { weapon: W_WEAPON, strength: W_STRENGTH, experience: W_EXP, mental: W_MENTAL, agility: W_AGILITY } = WEIGHTS;
 
+// Hoist the rounding intrinsic to a module-scope local: the power path calls
+// it once per scored fighter (twice per duel) and every call previously
+// re-loaded Math.round as a global-object property. The local keeps the
+// hot path off the global scope; the value is bit-identical to Math.round.
+const round = Math.round;
+
 export function rawScore(
   s: Pick<Stats, "strength" | "mental" | "weapon" | "agility" | "experience">,
 ): number {
@@ -176,7 +182,7 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
     experience * W_EXP +
     mental * W_MENTAL +
     agility * W_AGILITY;
-  const power = overridePower ?? Math.round(raw * ageEffect(age, maxAge, vigor) * 10) / 10;
+  const power = overridePower ?? round(raw * ageEffect(age, maxAge, vigor) * 10) / 10;
   return { raw, power };
 }
 
@@ -200,7 +206,7 @@ export function powerScore(s: Stats): number {
     experience * W_EXP +
     mental * W_MENTAL +
     agility * W_AGILITY;
-  return Math.round(raw * ageEffect(age, maxAge, vigor) * 10) / 10;
+  return round(raw * ageEffect(age, maxAge, vigor) * 10) / 10;
 }
 
 const STAT_LABELS: Array<{ key: keyof Pick<Stats, "weapon" | "strength" | "experience" | "mental" | "agility">; label: string }> = [
