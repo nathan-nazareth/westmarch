@@ -158,7 +158,10 @@ export function searchRoster(q, excludeSlug) {
  *  "closest few" fallback, so auto-picks never adopt a near-miss. */
 export function topScore(q, excludeSlug) {
   const qn = normalize(q);
-  if (!qn || !store.searchIndex) return 0;
+  // A 1-char query is treated as a top-powers browse, not a name lookup, by
+  // searchRoster — keep the auto-pick gate aligned so a lone character's
+  // prefix score (85) can never trigger an auto-pick over the browse list.
+  if (!qn || qn.length <= 1 || !store.searchIndex) return 0;
   let best = 0;
   for (const c of store.searchIndex) {
     if (c.slug === excludeSlug) continue;
