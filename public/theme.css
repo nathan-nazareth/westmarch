@@ -415,6 +415,11 @@ tfoot td {
    border-bottom: none;
 }
 
+/* Code — quiet mono chrome: inline code rides the small mono type the chips
+    and table headers already use, on a one-step-up charcoal wash with the
+    soft border and xs radius; block code opens a panel in the card treatment
+    and scrolls horizontally instead of wrapping the rune. No new accents —
+    the mono stack, charcoal tiers and radii all come from the shared floor. */
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: translateY(0); }
