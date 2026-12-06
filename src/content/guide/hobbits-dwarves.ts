@@ -2,7 +2,7 @@
 export const HOBBITS_DWARVES: Record<string, [string, string, string]> = {
   // ── Hobbits ──
   "bilbo-baggins": ["h,l",
-    "The burglar of Erebor: Gandalf recruits the respectable hobbit of Bag End for Thorin Oakenshield and his thirteen Dwarf companions. Bilbo outwits [[gollum]] with riddles, survives Smaug, and gains the Ring, which Gandalf later gives to [[frodo-baggins]] (*The Hobbit*, 'An Unexpected Party', 'The Riddles in the Dark', 'The Ring', and 'The House of the Dragon'; *The Fellowship of the Ring*, Book I, chapter 1, 'A Long-expected Party').",
+    "The burglar of Erebor: Gandalf recruits the respectable hobbit of Bag End for Thorin Oakenshield and his thirteen Dwarf companions. Bilbo outwits [[gollum]] with riddles, survives Smaug, and gains the Ring, which he later leaves upon his shelf at Bag End; [[frodo-baggins]] claims it at the farewell party when the truth of it is told (*The Hobbit*, 'An Unexpected Party', 'The Riddles in the Dark', 'The Ring', and 'The House of the Dragon'; *The Fellowship of the Ring*, Book I, chapter 1, 'A Long-expected Party').",
     "With Frodo, Gandalf, and the other Ring-bearers, Bilbo sailed from the Grey Havens on 29 September 3019; at 131, he was the oldest of the Ring-bearers and the first Hobbit recorded to reach the Undying Lands (*The Return of the King*, Book VI, chapter 8, 'The Scouring of the Shire'; Appendix B). He had already helped [[samwise-gamgee]] find his place in the Fellowship, and the books do not report what became of him afterward."],
   "frodo-baggins": ["l",
     "The Ring-bearer — a gentle hobbit who volunteers to carry the One Ring to Mount Doom because someone must. He loses a finger, and more, and gets no throne at the end: just the sea, and the West.",
