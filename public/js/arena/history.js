@@ -335,7 +335,12 @@ function showMoreButton(remaining) {
   // A hover/assistive hint names the page rhythm the button already uses but
   // never announces: each tap reveals exactly PAGE_SIZE rows, not everything
   // left, so a reader paging down a long chronicle knows what to expect.
-  btn.title = `Reveals the next ${PAGE_SIZE} rows`;
+  // In newest-first order (the default) the revealed rows are the *older*
+  // ones, so the hint names the direction — a bare "next 8 rows" there would
+  // read as newer fights and mislead the reader about which way they paged.
+  btn.title = historyAsc
+    ? `Reveals the next ${PAGE_SIZE} rows`
+    : `Reveals the ${PAGE_SIZE} rows older than those shown`;
 }
 function hideMoreButton() {
   const btn = $("history-show-more");
