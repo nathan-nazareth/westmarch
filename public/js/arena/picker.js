@@ -104,7 +104,7 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   const opponent = opponentOf(side);
   if (opponent && opponent.slug === c.slug) {
     closeDrop(side);
-    if (setInput) {
+    {
       const inp = $(`input-${side}`);
       inp.value = state[side] ? state[side].name : "";
       const clr = $(`clear-${side}`);
