@@ -113,7 +113,10 @@ function renderTape() {
       // The Eldest side prints "cannot be measured" in the bar; the hover
       // title must say the same thing instead of showing a bare 0 next to
       // the other warrior's real figure.
-      div.title = `${row.label} — ${state.a.name}: ${vaTxt} · ${state.b.name}: ${vbTxt}`;
+      // A keyboard shortcut hint in the title makes the Enter/S row actions
+      // discoverable for mouse users who don't know about the tape keydowns.
+      const keyHint = (!unknownA && !unknownB) ? " · (focus this row: Enter → duel, S → swap)" : "";
+      div.title = `${row.label} — ${state.a.name}: ${vaTxt} · ${state.b.name}: ${vbTxt}${keyHint}`;
     }
     // Append bars after tip so focus/blur listeners survive. Must use
     // insertAdjacentHTML: re-assigning innerHTML would re-parse the children
