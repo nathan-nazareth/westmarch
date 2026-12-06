@@ -438,6 +438,14 @@ function renderOptions(side, list, opponent, query = "") {
           e.preventDefault();
           pick(side, closest, { setInput: true });
           if (state[side] && state[side].slug === closest.slug) advanceFocus(side);
+        } else if (e.key === "Escape") {
+          // An escaped suggestion returns the keys to the input box and hands
+          // the event to its Escape door, which closes the dropdown and either
+          // restores the chosen warrior or blanks the slot with the idle prompt.
+          e.preventDefault();
+          const inp = $(`input-${side}`);
+          inp.focus({ preventScroll: true });
+          inp.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
         }
       });
       const faction = closest.faction ? ` · ${esc(closest.faction)}` : "";
@@ -487,6 +495,15 @@ function renderOptions(side, list, opponent, query = "") {
         // Same handoff as the mouse pick: move the user to the next open slot,
         // so a keyboard choice leaves the page where a pointer choice does.
         if (state[side] && state[side].slug === c.slug) advanceFocus(side);
+      }
+      else if (e.key === "Escape") {
+        // An escaped result option hands the event to the input's Escape door,
+        // so cancelling closes the dropdown and restores the chosen warrior —
+        // the same outcome as pressing Escape at the box itself.
+        e.preventDefault();
+        const inp = $(`input-${side}`);
+        inp.focus({ preventScroll: true });
+        inp.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       }
     });
     drop.appendChild(div);
