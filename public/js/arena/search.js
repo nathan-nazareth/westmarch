@@ -160,10 +160,13 @@ export function searchRoster(q, excludeSlug) {
       const d = ts.length ? Math.min(...ts.map((t) => lev(t, qn))) : qn.length;
       return { c, d };
     });
-  // Short queries (2–4 chars) only allow a single-edit near miss: two edits on
+  // Short queries (2–3 chars) only allow a single-edit near miss: two edits on
   // such a short string reaches almost any name, so a loose cap floods the box
-  // with wrong fighters instead of a tight, plausible suggestion list.
-  const cap = qn.length >= 5 ? Math.max(3, Math.round(qn.length * 0.5)) : 1;
+  // with wrong fighters instead of a tight, plausible suggestion list. From 4
+  // chars on, a two-edit cap lets prefix truncations ("goll" → Gollum, "saur"
+  // → Sauron) surface as near misses instead of falling through to the generic
+  // "closest few" fallback.
+  const cap = qn.length >= 4 ? Math.max(3, Math.round(qn.length * 0.5)) : 1;
   const near = candidates
     .filter((x) => x.d <= cap)
     .sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
