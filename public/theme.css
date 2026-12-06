@@ -420,6 +420,30 @@ tfoot td {
     soft border and xs radius; block code opens a panel in the card treatment
     and scrolls horizontally instead of wrapping the rune. No new accents —
     the mono stack, charcoal tiers and radii all come from the shared floor. */
+code, pre {
+  font-family: var(--font-mono);
+}
+code {
+  font-size: 0.85em;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-xs);
+  padding: 1px 5px;
+}
+pre {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+  overflow-x: auto;
+  margin: 0 0 var(--sp-3);
+}
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: translateY(0); }
