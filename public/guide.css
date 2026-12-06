@@ -40,7 +40,7 @@ html { background: var(--paper); overflow-x: clip; }
     --paper-soft: #282318;
     --rubric-wash: rgba(208, 120, 83, .08);
   }
-  ::selection { background: rgba(208, 120, 83, .3); } /* lamplit wash keeps selections legible on the dark leaf */
+  ::selection { background: color-mix(in srgb, var(--rubric) 30%, transparent); } /* lamplit wash keeps selections legible on the dark leaf; rides the rubric token */
 }
 body {
   font-family: var(--font-serif);
@@ -53,7 +53,7 @@ body {
   font-kerning: normal;
 }
 
-::selection { color: var(--ink); background: rgba(138, 47, 31, .2); }
+::selection { color: var(--ink); background: color-mix(in srgb, var(--rubric) 20%, transparent); } /* selection wash rides the rubric token instead of a frozen hex */
 
 /* the page itself: a leaf of the Red Book */
 .book-page {
