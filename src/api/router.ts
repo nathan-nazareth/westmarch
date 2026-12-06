@@ -342,6 +342,9 @@ ${placeholders}`,
   // DB-fetched rows so repeated polls within the window read SQLite once; the
   // cache is invalidated whenever a batch is flushed or trimmed.
   let cachedDbFights: { winner: string; loser: string; fought_at: string }[] | null = null;
+  // The retained backfill array: the /api/fights db-read rewrites it in place
+  // on a cache miss instead of allocating a fresh .map() array each time.
+  const dbFightsBackfillRows: { winner: string; loser: string; fought_at: string }[] = [];
   // The night-shift board re-reads data/nightshift/ off the platform's
   // dataFs on every poll. Its cache-control already advertises a five-second
   // freshness window, so memoize the last built shift for that same window:
@@ -1171,15 +1174,20 @@ ${placeholders}`,
         })();
         const rows = dbFightsBackfill.all();
         // Rewrite the pooled slots in place: a cache miss happens at most
-        // once per flush batch, so the allocation it leaves behind should be
-        // the .map() array alone, not a fresh object per row.
-        cachedDbFights = rows.map((r: any, i: number) => {
+        // once per flush batch, so the work it leaves behind should be the
+        // pooled row fields alone, not a fresh .map() array per miss — the
+        // backfill is only read back by reference and by its truthiness, so
+        // one retained array, reset in place, carries the rows.
+        const dst = (cachedDbFights = dbFightsBackfillRows);
+        dst.length = 0;
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i] as any;
           const row = dbRowPool[i];
           row.winner = names.get(r.winner_id) ?? "?";
           row.loser = names.get(r.loser_id) ?? "?";
           row.fought_at = r.fought_at;
-          return row;
-        });
+          dst.push(row);
+        }
       }
       // Reuse the pending-page buffer as the response array: when a poll needs
       // DB history, append the cached rows by reference instead of a slice array
