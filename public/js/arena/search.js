@@ -171,11 +171,13 @@ export function searchRoster(q, excludeSlug) {
     .filter((x) => x.d <= cap)
     .sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
     .slice(0, 10);
-  // No plausible near miss (pure gibberish): surface only the five closest names
-  // so the box reads "no match" instead of a wall of far-off suggestions.
+  // No plausible near miss (pure gibberish): surface only the three closest names
+  // so the box reads "no match" instead of a wall of far-off suggestions. Three
+  // is enough to hint at what was meant without a sprawl of irrelevant warriors
+  // muddying the "no exact hit" signal for a longer, stranger query.
   const picked = near.length
     ? near
-    : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name)).slice(0, 5);
+    : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name)).slice(0, 3);
   return dedupeByName(picked.map((x) => x.c));
 }
 
