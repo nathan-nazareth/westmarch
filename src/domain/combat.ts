@@ -119,13 +119,18 @@ const AGE_EFFECT: readonly number[] = (() => {
   return t as readonly number[];
 })();
 
+// Vigour→curve-code in one indexed read instead of two string comparisons on
+// the hot path; the codes are exactly the ternary's ({I:2, T:1, M:0}), so
+// every table cell and fallback value is bit-identical to before.
+const VIGOR_CODE: Record<Vigor, number> = { I: 2, T: 1, M: 0 };
+
 export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): number {
   // Integer-domain fast path: for the roster's 0–10 age/lifespan integers the
   // cell above is exact, so one bounds test and one read replaces the float
   // math. Any out-of-band value falls back to the original expression, which
   // is also the value the table stores for the in-band cells.
   const n = ageIn | 0, d = maxAgeIn | 0;
-  const code = vigorIn === "I" ? 2 : vigorIn === "T" ? 1 : 0;
+  const code = VIGOR_CODE[vigorIn];
   if (n >= 0 && n <= 10 && d >= 0 && d <= 10) {
     return AGE_EFFECT[(code * 11 + n) * 11 + d];
   }
