@@ -132,12 +132,17 @@ const SECURITY_HEADERS: Record<string, string> = {
   "cross-origin-opener-policy": "same-origin",
   "vary": "Accept-Encoding",
 };
+// Pre-build the entries array once at module scope: the old middleware called
+// Object.entries(SECURITY_HEADERS) on every single request, allocating a fresh
+// array each time on the hottest per-request path. Iterating the retained
+// array keeps the security-headers loop allocation-free.
+const SECURITY_HEADER_ENTRIES: [string, string][] = Object.entries(SECURITY_HEADERS);
 
 const app = express();
 
 // Security headers middleware
 app.use((_req, res, next) => {
-  for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
+  for (const [key, value] of SECURITY_HEADER_ENTRIES) {
     res.setHeader(key, value);
   }
   next();
