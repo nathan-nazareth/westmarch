@@ -512,7 +512,17 @@ hooks.loadMatchup = (wa, lb) => {
   if (!$("verdict").hidden) clearResult();
   const pa = store.bySlug.get(wa);
   const pb = store.bySlug.get(lb);
-  if (!pa || !pb) return; // missing warrior: do not mutate a partial lineup
+  if (!pa || !pb) {
+    // A warrior has left the roster since this row was written: instead of
+    // silently dropping the tap, name the missing side and hand the keys to
+    // its slot so the reader can pick a replacement with one more keystroke.
+    const side = !pa ? "a" : "b";
+    const input = $(`input-${side}`);
+    if (input) { input.focus(); input.select(); }
+    const status = document.getElementById(`search-status-${side}`);
+    if (status) status.textContent = `“${!pa ? wa : lb}” is no longer in the chronicle — pick that side to continue.`;
+    return;
+  }
   pick("a", pa, { setInput: true, quiet: true });
   pick("b", pb, { setInput: true, quiet: true });
   // A replayed duel is re-staged in the arena section above the chronicle:
