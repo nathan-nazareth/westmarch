@@ -275,18 +275,24 @@ function explainFight(
   const eW = wWeapon - lWeapon, eS = wStrength - lStrength, eX = wExp - lExp, eM = wMental - lMental, eA = wAgility - lAgility;
   let bestWinStat = L0;
   let bestWinEdge = eW;
-  let bestLossStat: (typeof STAT_LABELS)[number] | null = null;
-  let bestLossEdge = 0;
-
   if (eS > bestWinEdge) { bestWinEdge = eS; bestWinStat = L1; }
   if (eX > bestWinEdge) { bestWinEdge = eX; bestWinStat = L2; }
   if (eM > bestWinEdge) { bestWinEdge = eM; bestWinStat = L3; }
   if (eA > bestWinEdge) { bestWinEdge = eA; bestWinStat = L4; }
-  if (-eW > bestLossEdge) { bestLossEdge = -eW; bestLossStat = L0; }
-  if (-eS > bestLossEdge) { bestLossEdge = -eS; bestLossStat = L1; }
-  if (-eX > bestLossEdge) { bestLossEdge = -eX; bestLossStat = L2; }
-  if (-eM > bestLossEdge) { bestLossEdge = -eM; bestLossStat = L3; }
-  if (-eA > bestLossEdge) { bestLossEdge = -eA; bestLossStat = L4; }
+  // The losing-side ladder is only read on the wide-gap path below, so on a
+  // near-even duel (gap < 2) it is pure dead work: defer its five negations
+  // and five comparisons to that branch, keeping the razor-close hot path to
+  // the winning ladder only. The loss values are the exact negations of the
+  // win edges, so the deferral is bit-for-bit identical when it does run.
+  let bestLossStat: (typeof STAT_LABELS)[number] | null = null;
+  let bestLossEdge = 0;
+  if (gap >= 2) {
+    if (-eW > bestLossEdge) { bestLossEdge = -eW; bestLossStat = L0; }
+    if (-eS > bestLossEdge) { bestLossEdge = -eS; bestLossStat = L1; }
+    if (-eX > bestLossEdge) { bestLossEdge = -eX; bestLossStat = L2; }
+    if (-eM > bestLossEdge) { bestLossEdge = -eM; bestLossStat = L3; }
+    if (-eA > bestLossEdge) { bestLossEdge = -eA; bestLossStat = L4; }
+  }
 
   // The winning stat label and the two values it prints are read from the
   // STAT_LABELS array and the Fighter index signature inside every return
