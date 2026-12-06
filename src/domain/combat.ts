@@ -300,9 +300,13 @@ function explainFight(
   return `${winnerName} held the upper hand across the board (⚡${wp} to ⚡${lp}), led by ${winLabel} (${wStat} to ${lStat}).`;
 }
 
-/** Resolves a fighter's effective power, reusing a caller-supplied value when present. */
+/** Resolves a fighter's effective power, reusing a caller-supplied value when present.
+ *  Writes the computed power back onto the fighter (the same cache resolveFight
+ *  keeps warm): standings and arena-cast builds score the whole roster, and
+ *  without the write-back every build re-ran powerScore's ageEffect math on
+ *  every fighter. The value is deterministic, so the cache is safe. */
 export function powerOf(f: Fighter): number {
-  return typeof f.power === "number" ? f.power : powerScore(f);
+  return typeof f.power === "number" ? f.power : (f.power = powerScore(f));
 }
 
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
