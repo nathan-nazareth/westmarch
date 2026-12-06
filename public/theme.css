@@ -127,6 +127,7 @@ a:active { color: var(--gold-deep); }
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.68rem;
+  line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-mute);
