@@ -461,6 +461,11 @@ thead th {
 tbody td, tfoot td {
    padding: var(--sp-2) var(--sp-3);
    border-bottom: 1px solid var(--border-soft);
+  /* Digits in a data column stay column-aligned: tabular figures give
+     every numeral one constant width, so stat and count columns keep a
+     vertical grid instead of drifting on proportional letter widths.
+     No-op on fonts without tabular figures. */
+  font-variant-numeric: tabular-nums;
 }
 tbody tr:last-child td { border-bottom: none; }
 /* A data row answers like the cards and chips above: a quiet one-step-up
@@ -543,3 +548,4 @@ pre code {
     animation-iteration-count: 1 !important;
   }
 }
+
