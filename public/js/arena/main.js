@@ -129,6 +129,11 @@ document.addEventListener("keydown", (e) => {
   } else {
     targetInput.focus();
     targetInput.select();
+    // The "f" shortcut names its next step on the status line; do the same
+    // here so a reader who lands on the open slot with / sees the finish line
+    // instead of a silent box.
+    const status = document.getElementById(`search-status-${targetInput.id.slice(-1)}`);
+    if (status) status.textContent = "Pick this warrior, then F starts the duel.";
   }
 });
 
