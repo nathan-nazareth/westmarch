@@ -568,12 +568,6 @@ ${placeholders}`,
   // unknown probes stop memoizing and the table stays at its cap.
   const FIGHTER_NAME_MEMO_LIMIT = 256;
   const fighterNameMemo = new Map<string, any>();
-  // Fighter object identity — avoid hashing each name string on the duel path.
-  // The row objects come from SQLite, keep their identity until a reseed
-  // rebuilds them, so a WeakMap maps the fighter itself rather than a string.
-  // Entries pointing at stale rows are pruned lazily so the common path pays
-  // nothing; only repeated duels with a stale roster walk an ever-growing list.
-  const fighterObjectMemo = new WeakMap<any, any>();
   const loadFighters = () => {
     const rows = q("SELECT id, slug, name, aliases, power, strength, mental, weapon, agility, experience, age, max_age AS maxAge, vigor, duellable FROM characters").all();
     fighterBySlug.clear();
@@ -596,10 +590,6 @@ ${placeholders}`,
     if (fighter !== undefined) return fighter;
     const slug = fighterBySlug.has(name) ? name : resolveName(fighterByName, name);
     fighter = slug ? fighterBySlug.get(slug) ?? null : null;
-    // Memo by object identity so a second call with the same row skips the
-    // string hash entirely — the WeakMap keeps the entry tied to the row's
-    // lifecycle and clears automatically on reseed.
-    if (fighter) fighterObjectMemo.set(fighter, fighter);
     if (fighterNameMemo.size < FIGHTER_NAME_MEMO_LIMIT) fighterNameMemo.set(name, fighter);
     return fighter;
   }
