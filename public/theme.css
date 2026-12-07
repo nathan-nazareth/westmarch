@@ -248,6 +248,10 @@ ul li, ol li, dl dt, dl dd { margin: 0 0 var(--sp-1); }
    text tier and one step of weight, riding the same muted treatment the
    table headers already give their label row. */
 dl dt { color: var(--text-dim); font-weight: 600; }
+/* A new definition term opens with the shared second step of the spacing
+   scale, so multiple dt/dd pairs read as distinct entries instead of one
+   tight block; the first term stays flush with the dl's own top edge. */
+dl dt:not(:first-child) { margin-top: var(--sp-2); }
 ul li:last-child, ol li:last-child, dl dd:last-child { margin-bottom: 0; }
 
 /* List markers pick up the dimmed gold accent tier instead of the body text
