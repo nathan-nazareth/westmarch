@@ -120,8 +120,11 @@ body {
   font-size: var(--base-font-size);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  /* Subtle paper grain so the dark background doesn't band */
-  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, #16140f 0%, transparent 70%);
+  /* Subtle paper grain so the dark background doesn't band — the wash rides
+     the charcoal stack through color-mix instead of a frozen hex, so a
+     palette refresh reaches the body glow the same way ::selection and
+     mark already re-ride their tokens. */
+  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--surface-2) 50%, var(--bg)) 0%, transparent 70%);
   background-attachment: fixed;
 }
 
