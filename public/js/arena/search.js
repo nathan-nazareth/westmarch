@@ -115,12 +115,15 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
 // Deduplicate a result list by display name: some fighters occupy more than
 // one roster row (or two near-miss candidates can share a spelling), and
 // showing the same name twice reads as a bug. Keep the first (highest-ranked)
-// occurrence of each name. No-op when every name is already unique.
+// occurrence of each name. No-op when every name is already unique. The key is
+// lowercased so case-variant rows of one name (e.g. a "Melkor" alias row vs.
+// the canonical one) collapse together instead of crowding out a distinct
+// warrior from the top-20.
 function dedupeByName(rows) {
   const seen = new Set();
   const out = [];
   for (const c of rows) {
-    const key = c.name;
+    const key = c.name.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(c);
