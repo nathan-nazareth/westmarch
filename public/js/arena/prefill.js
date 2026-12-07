@@ -151,6 +151,7 @@ export function prefill() {
     const sp = new URLSearchParams();
     if (state.a?.slug) sp.set("a", state.a.slug);
     if (state.b?.slug) sp.set("b", state.b.slug);
-    history.replaceState(null, "", `${location.pathname}?${sp}`);
+    // Preserve any in-page hash (e.g. #results) so a deep-link survives the rewrite.
+    history.replaceState(null, "", `${location.pathname}?${sp}${location.hash}`);
   }
 }
