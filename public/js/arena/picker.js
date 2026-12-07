@@ -614,6 +614,11 @@ export function wireSearchBoxes() {
     input.setAttribute("aria-describedby", searchStatus.id);
     input.closest(".searchbox").appendChild(searchStatus);
 
+    // Prevent mousedown on an option from blurring the input: the blur timer
+    // would tear the list down mid-click and the option's click never fires.
+    drop.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+    });
     // Handle pointer and touch activation through one delegated listener.
     drop.addEventListener("click", (e) => {
       const option = e.target instanceof Element ? e.target.closest(".opt") : null;

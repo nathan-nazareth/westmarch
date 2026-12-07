@@ -68,7 +68,7 @@ const info = await ev(`(() => {
   const opts = [...document.querySelectorAll("#drop-a .opt")].filter(o => o.dataset.slug);
   const pick = (o) => {
     const r = o.getBoundingClientRect();
-    return { x: r.x + r.width / 2, y: r.y + r.height / 2, slug: o.dataset.slug, name: o.querySelector(".who")?.textContent.trim() };
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2, slug: o.dataset.slug, name: o.querySelector(".who")?.textContent.split(" aka ")[0].trim() };
   };
   return { count: opts.length, second: opts[1] ? pick(opts[1]) : null, first: opts[0] ? pick(opts[0]) : null };
 })()`);
