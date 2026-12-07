@@ -276,6 +276,7 @@ if (tapeEl) {
   });
 }
 
+
 /** The Resolve button: enabled only for two different warriors. */
 export function updateFightButton() {
   const btn = $("fight-btn");
