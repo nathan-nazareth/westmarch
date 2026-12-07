@@ -145,7 +145,13 @@ export function searchRoster(q, excludeSlug) {
       .filter((c) => c.slug !== excludeSlug)
       .map((c) => ({ c, score: scoreTokens(c.tokens, c.ctokens, c.cwords, qn) }))
       .filter((x) => x.score > 0)
-      .sort((a, b) => b.score - a.score || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
+      .sort(
+        (a, b) =>
+          b.score - a.score ||
+          b.c.power - a.c.power ||
+          a.c.name.localeCompare(b.c.name) ||
+          a.c.slug.localeCompare(b.c.slug),
+      )
       .slice(0, 20)
       .map((x) => x.c),
   );
