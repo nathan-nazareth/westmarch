@@ -443,7 +443,7 @@ body {
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
-#dict-filter:focus { border-color: var(--rubric-soft); background: #fffcf2; }
+#dict-filter:focus { border-color: var(--rubric-soft); background: var(--paper-raised); } /* focus wash rides the paper-raised token so it holds on the lamplit leaf too */
 #dict-filter:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
 
 /* The clear-search affordance: a small × tucked inside the right end of the

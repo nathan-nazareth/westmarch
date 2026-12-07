@@ -61,9 +61,14 @@ function wireSuggestionLinks() {
     const slug = a.dataset.slug;
     const side = a.dataset.side;
     if (!slug || (side !== "a" && side !== "b")) return;
-    e.preventDefault();
     const c = store.bySlug.get(slug);
-    if (c) pick(side, c, { setInput: true });
+    // A slug that left the roster (a reseed or a trimmed build) cannot be
+    // picked in place: don't swallow the click, let the link's own
+    // ?<side>=<slug> door navigate so prefill can report the miss instead
+    // of a dead, do-nothing control.
+    if (!c) return;
+    e.preventDefault();
+    pick(side, c, { setInput: true });
   });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireSuggestionLinks, { once: true });
