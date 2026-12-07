@@ -176,7 +176,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // empty search box — if side B is already filled (e.g. from a Back-button
     // journey), put the caret at side A so typing immediately starts a new
     // warrior instead of needing to click or tab somewhere else.
-    const targetInput = state.b ? inputA : inputB;
+    // The first open slot, not the last: a fresh board (both empty) hands the
+    // keys to side A — the top box — so typing starts where the eye lands, and
+    // a Back-button journey with side B already filled still routes to side A.
+    const targetInput = state.a ? inputB : inputA;
     if (targetInput) {
       targetInput.focus();
       targetInput.select();

@@ -204,7 +204,7 @@ h1 {
   font-size: 1.1rem; font-style: italic;
 }
 .empty-hint .shortcut-hint {
-  display: block; font-size: 0.78rem; font-style: normal; color: var(--gold-soft); margin-top: 4px; letter-spacing: 0.02em;
+  display: block; font-size: 0.78rem; font-style: normal; color: var(--gold-soft); margin-top: var(--space-1); letter-spacing: 0.02em; /* the gap rides the shared spacing scale instead of a free 4px — identical value, single source */
 }
 
 /* ── Fighter card ── */
