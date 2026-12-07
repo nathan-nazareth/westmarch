@@ -94,7 +94,10 @@
   --ease-emphasized: var(--ease);
   --measure: 68ch;
   --control-height: 44px;
-  --base-font-size: 16px;
+  /* The body floor the whole app inherits — the single source for the base
+     text step; secondary text scales off it (code, captions) rather than
+     off a second literal. */
+  --base-font-size: 15px;
 }
 
 /* Base */
@@ -112,7 +115,9 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 15px;
+  /* The base text step rides the shared token instead of a duplicated
+     literal, so secondary scales and the body floor stay one source. */
+  font-size: var(--base-font-size);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   /* Subtle paper grain so the dark background doesn't band */
