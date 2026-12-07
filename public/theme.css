@@ -100,6 +100,10 @@ mark {
  img {
    max-width: 100%;
    height: auto;
+   /* The default inline flow leaves a baseline gap under an image that wraps
+      a line; block flow closes that gap so a portrait or figure sits flush
+      in its card track instead of floating a few pixels high. */
+   display: block;
  }
 
 /* Scrollbar — quiet, themed */
@@ -219,7 +223,10 @@ a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 /* Small-caps label — the Westmarch eyebrow */
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  /* The eyebrow rides the same small mono label type the chips and table
+     headers already use (0.72rem), instead of a free 0.68rem that sits
+     between the two shared label sizes and breaks the mono-label scale. */
+  font-size: 0.72rem;
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;

@@ -209,6 +209,15 @@ export function powerScore(s: Stats): number {
     experience * W_EXP +
     mental * W_MENTAL +
     agility * W_AGILITY;
+  // Write the deterministic weighted sum back onto the fighter object (the
+  // same cache write-back powerOf keeps warm for power): resolveFight's tie
+  // break memoizes raw on the fighter, so a fighter already scored here now
+  // has its weighted sum stored — a repeat power-tie between roster-scored
+  // fighters reads one value instead of re-running five multiplies. The
+  // Stats type has no raw field of its own; the cast writes through the
+  // same index signature Fighter already carries (resolveFight's tie path
+  // reads it back the identical way).
+  (s as Fighter).raw = raw;
   return round(raw * ageEffect(age, maxAge, vigor) * 10) / 10;
 }
 
