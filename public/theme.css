@@ -89,8 +89,8 @@
   --font-serif-plain: Georgia, 'Times New Roman', serif;
   --duration: var(--t-med);
   --duration-fast: var(--t-fast);
-  --duration-slow: 0.4s;
   --t-slow: 0.4s;
+  --duration-slow: var(--t-slow); /* alias, not a second literal — same rule as --duration and --duration-fast above */
   --ease-emphasized: var(--ease);
   --measure: 68ch;
   --control-height: 44px;
