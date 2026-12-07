@@ -36,6 +36,10 @@
   --r-lg: 14px;
 
   /* Spacing scale */
+  /* A half step below the first scale value: sub-scale padding (the inline
+     code's breathing room) rides this step instead of a free literal, so the
+     spacing scale stays single-sourced down to 2px. */
+  --sp-0: 2px;
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -60,6 +64,7 @@
   /* Spacing aliases — the --sp-* scale under the --space-* names the arena
      and guide sheets reference; alias, not a new source, so the spacing
      scale stays single-sourced on --sp-* above. */
+  --space-0: var(--sp-0);
   --space-1: var(--sp-1);
   --space-2: var(--sp-2);
   --space-3: var(--sp-3);
@@ -511,7 +516,8 @@ code {
   background: var(--surface-2);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-xs);
-  padding: 1px 5px;
+  /* The sub-scale step instead of free 1/5px literals — one source down to 2px */
+  padding: var(--sp-0) var(--sp-1);
   /* A long unbroken token (a slug, a path, a rune) is allowed to break
      instead of blowing out the card track it sits in — the same floor the
      img and .card rules already give their content. */
