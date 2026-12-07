@@ -962,19 +962,19 @@ export function wireSearchBoxes() {
           if (hit) pick(side, store.bySlug.get(hit.slug), { setInput: true });
           else {
             // A typed name that misses on exact match can still be salvaged:
-            // name the closest fuzzy match so a typo is one keystroke away.
-            const closest = searchRoster(input.value.trim(), opponent?.slug)[0];
-            // A clickable door, not just a hint: clicking the suggested name picks
-            // it directly, so a typo is one click away instead of a retype.
-            // A clickable door, not just a hint: the suggestion links through the
-            // arena's own ?<side>=<slug> prefill, so a typo is one click away
-            // instead of a retype — no new listener needed, it reuses the
-            // shared-URL door. The other side's slug rides along so the reload
-            // never clobbers an already-picked opponent.
+            // name the few closest fuzzy matches so a typo is one click away,
+            // and a wrong first guess is two. Up to three candidates ride a
+            // clickable, in-place suggestion — the ?<side>=<slug> prefill the
+            // shared-URL door already knows — so no new listener is needed. The
+            // other side's slug rides along so the reload never clobbers an
+            // already-picked opponent.
+            const near = searchRoster(input.value.trim(), opponent?.slug).slice(0, 3);
             const otherSide = side === "a" ? "b" : "a";
             const otherSlug = state[otherSide]?.slug;
-            const hintLink = closest
-              ? `, closest match: <a class="sug" data-slug="${esc(closest.slug)}" data-side="${side}" href="?${side}=${esc(closest.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(closest.name)}</a>${aliasHint(closest, input.value.trim())}`
+            const linkFor = (c) =>
+              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(c.name)}${aliasHint(c, input.value.trim())}</a>`;
+            const hintLink = near.length
+              ? `, closest match${near.length > 1 ? "es" : ""}: ${near.map(linkFor).join(" · ")}`
               : "";
             if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${esc(typed)}”${hintLink} — keeping ${esc(keep)}.`); }
             else if (input.value.trim()) {
