@@ -10,9 +10,15 @@ export async function renderCharacter(slug) {
   const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
   const disp = (a) => /\p{Lu}/u.test(a);
   // Every name he answers to, up to the eight the books give Aragorn; anyone
-  // with fewer simply shows fewer.
-  const akas = (d.aliases || []).filter(disp).slice(0, 8);
-  const akasLine = akas.length ? `<p class="akas">also called <span>${akas.map(esc).join(" · ")}</span></p>` : "";
+  // with fewer simply shows fewer. When a longer list is hidden, say so in
+  // words rather than trailing the line in a silent ellipsis: a reader who
+  // knows more names would otherwise assume the guide lost them.
+  const allAka = (d.aliases || []).filter(disp);
+  const akas = allAka.slice(0, 8);
+  const moreAka = allAka.length - akas.length;
+  const akasLine = akas.length
+    ? `<p class="akas">also called <span>${akas.map(esc).join(" · ")}</span>${moreAka ? ` <span class="quiet" title="${allAka.slice(8).map(esc).join(" · ")}">and ${moreAka} more</span>` : ""}</p>`
+    : "";
   const grouped = REL_GROUPS.map(([title, kinds]) => {
     let rows = (d.relations || []).filter((r) => kinds.includes(r.relation));
     // A spouse the books record only by implication — a named child, no named
