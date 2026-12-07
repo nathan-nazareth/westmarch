@@ -521,7 +521,10 @@ function renderOptions(side, list, opponent, query = "") {
     div.dataset.slug = c.slug;
     const aka = matchedAlias(c, query);
     const faction = c.faction ? ` · <span class="faction-tag">${esc(c.faction)}</span>` : "";
-    div.innerHTML = `<span class="who">${mark(c.name, query)}${aka ? " <span class=\"what\">aka " + esc(aka) + "</span>" : ""}</span><span class=\"what\">${esc(c.kind ?? c.species)}${faction} · ${powerLabel(c)}</span>`;
+    // Highlight the matched fragment inside the alias hint too ("tinuviel" →
+    // "aka Tinuviel"), so a name found through an alias reads as a hit, not
+    // a mystery. mark() escapes the non-matched text before splicing.
+    div.innerHTML = `<span class="who">${mark(c.name, query)}${aka ? " <span class=\"what\">aka " + mark(aka, query) + "</span>" : ""}</span><span class=\"what\">${esc(c.kind ?? c.species)}${faction} · ${powerLabel(c)}</span>`;
     div.addEventListener("mouseenter", () => setActive(side, i));
     div.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
