@@ -212,18 +212,25 @@ export function powerScore(s: Stats): number {
   // property loads on s through the index signature, and ageEffect receives
   // plain values exactly as before, so every duel computes the identical
   // one-decimal power score.
-  // One destructure covers the five combat stats and the three age inputs, so
-  // the raw score inlines here instead of paying a second rawScore() call
-  // frame and a second destructure on the hot path. The arithmetic is the
-  // same weighted sum rawScore computed, so the one-decimal power is identical.
-  const { strength, mental, weapon, agility, experience, age, maxAge, vigor } = s;
+  const { age, maxAge, vigor } = s;
   const v = vigor;
-  const raw =
-    weapon * W_WEAPON +
-    strength * W_STRENGTH +
-    experience * W_EXP +
-    mental * W_MENTAL +
-    agility * W_AGILITY;
+  // Reuse the raw sum memoized on the fighter by scoreFighter / resolveFight's
+  // tie-breaker path: repeat scoring of the same fighter object re-reads one
+  // stored value instead of paying the five multiplies again. The destructure
+  // only pulls the three age inputs now; the weighted sum is recomputed solely
+  // on a cache miss, exactly as scoreFighter's body does. raw is deterministic,
+  // so the one-decimal power stays bit-identical.
+  let raw = (s as Fighter).raw;
+  if (typeof raw !== "number") {
+    const { strength, mental, weapon, agility, experience } = s;
+    raw =
+      weapon * W_WEAPON +
+      strength * W_STRENGTH +
+      experience * W_EXP +
+      mental * W_MENTAL +
+      agility * W_AGILITY;
+    (s as Fighter).raw = raw;
+  }
   const n = age | 0, d = maxAge | 0;
   // Hoist the per-vigor cell table into one local: the in-band fast path reads
   // the age effect off a plain array instead of re-dispatching the AGE_TABLE
