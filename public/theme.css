@@ -262,6 +262,12 @@ input, textarea {
 }
 select { cursor: pointer; }
 
+/* A free-form field grows in height only: the horizontal resize handle
+   can stretch a textarea past the 960px container and break the card
+   track it sits in, while a vertical drag is the actual writing
+   affordance. */
+textarea { resize: vertical; }
+
 /* Text fields ride the shared chrome: the base surface wash, the soft border
    cards and chips already carry, and the shared sm radius; hover answers like
    the cards above. The zero-specificity :where keeps any page-sheet input
