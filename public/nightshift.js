@@ -88,6 +88,15 @@ function relAgo(ms) {
   return `${days} day${days === 1 ? "" : "s"} ago`;
 }
 
+// Overnight shifts cross midnight: a bare clock time for a stamp from another
+// day reads as today's time, so carry the date until the stamp is today again.
+function whenLabel(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const sameDay = d.toDateString() === new Date().toDateString();
+  return sameDay ? d.toLocaleTimeString() : d.toLocaleString();
+}
+
 function renderSession(s) {
   const ageMs = s.updatedAt ? Date.now() - Date.parse(s.updatedAt) : null;
   // Stale means "was working and went quiet" - a session that never started
@@ -102,8 +111,8 @@ function renderSession(s) {
     ? `<div class="session-checks">${Object.entries(s.checks).map(([k, v]) => `<span class="check"><span class="check-key">${esc(k)}</span> <span class="check-value">${esc(v)}</span></span>`).join("")}</div>`
     : "";
   const meta = [
-    s.startedAt && `started: ${new Date(s.startedAt).toLocaleTimeString()}`,
-    s.updatedAt && `last: ${new Date(s.updatedAt).toLocaleTimeString()} (${relAgo(ageMs)})`,
+    s.startedAt && `started: ${whenLabel(s.startedAt)}`,
+    s.updatedAt && `last: ${whenLabel(s.updatedAt)} (${relAgo(ageMs)})`,
     s.commits > 0 && `commits: ${s.commits}`,
   ].filter(Boolean).join(" | ");
   const notes = s.notes && s.notes.length
