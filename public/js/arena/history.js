@@ -414,6 +414,12 @@ function hideSortToggle() {
   if (!btn) return;
   btn.hidden = true;
   btn.setAttribute("hidden", "");
+  // A hidden toggle must not keep shouting its last state: a reader who
+  // armed "newest first" (aria-pressed true) and then cleared the chronicle
+  // would otherwise hear a still-pressed control that no longer exists. Rest
+  // the attribute the way the resting label reads.
+  btn.setAttribute("aria-pressed", "false");
+  btn.textContent = "Newest first";
 }
 // One delegated listener keeps the markup free of inline handlers — both the
 // "Show more" and the new sort toggle ride the same click path.
