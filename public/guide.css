@@ -1267,7 +1267,11 @@ body {
   background: var(--paper-raised); color: var(--ink);
   border: 1px solid var(--paper-edge); border-left: 3px solid var(--rubric);
   border-radius: var(--radius-hair);
-  box-shadow: 0 4px 14px rgba(36, 29, 18, .18);
+  /* The hover hint's lift shadow rides the --ink token through color-mix the
+     same way the selection wash, CTA glow and drop-down shadows above do,
+     so under the dark reading room's lamp the leaf's warmer ink re-tints the
+     hint's edge instead of a frozen light-leaf hex sitting out of tune. */
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 18%, transparent);
   font-size: .85rem; line-height: 1.5;
   pointer-events: none;
 }
