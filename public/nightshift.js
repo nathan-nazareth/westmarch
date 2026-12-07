@@ -307,8 +307,16 @@ document.addEventListener("keydown", (e) => {
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   const idx = "123456".indexOf(e.key);
   if (idx !== -1) {
+    const key = FILTERS[idx].key;
+    // A state with no sessions is disabled in the filter bar, so its number
+    // must not open a view a click cannot: the press is a no-op, exactly
+    // like pressing the disabled button. No filter bar on screen (a failed
+    // board render) has no disabled rule to honor, so the press still applies
+    // the view — and the render it triggers is the retry.
+    const btn = document.querySelector(`#content [data-filter="${key}"]`);
+    if (btn && btn.disabled) return;
     e.preventDefault();
-    setFilter(FILTERS[idx].key);
+    setFilter(key);
     return;
   }
   if (e.key === "0") {
