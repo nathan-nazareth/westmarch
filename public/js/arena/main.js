@@ -412,6 +412,7 @@ document.addEventListener("keydown", (e) => {
 const vswapBtn = $("vswap-btn");
 if (vswapBtn) {
   vswapBtn.setAttribute("aria-keyshortcuts", "w");
+  vswapBtn.title = "Press W to swap the two sides";
 }
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "w" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
