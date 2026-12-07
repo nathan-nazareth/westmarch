@@ -247,6 +247,22 @@ input, select, textarea, button {
 input, textarea { cursor: text; }
 select { cursor: pointer; }
 
+/* Text fields ride the shared chrome: the base surface wash, the soft border
+   cards and chips already carry, and the shared sm radius; hover answers like
+   the cards above. The zero-specificity :where keeps any page-sheet input
+   rule winning without a fight, and native widgets (checkbox, radio, range,
+   file) stay out of the box so the floor never squashes their affordance. */
+:where(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], select, textarea) {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2) var(--sp-3);
+  transition: border-color var(--t-fast) var(--ease);
+}
+:where(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], select, textarea):hover {
+  border-color: var(--border);
+}
+
 /* A button answers like the other interactive chrome: a pointer cursor and
    the shared fast-timing hover lift the cards and chips already ride, so
    interactive elements all signal the same way on the floor of the base. */
