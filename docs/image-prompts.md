@@ -40,195 +40,195 @@ Amroth, Elven king of Lórien: tall and slender, fair-skinned and ageless, with 
 
 ## Ancalagon
 
-Ancalagon the Black, the greatest of the dragons of Angband: a colossal four-legged winged dragon, so vast that a hillside could hardly hold him. Jet-black scaled hide, an enormous bat-winged silhouette, long serpentine neck and tail, a horned wedge of a head with furnace-bright eyes, and a fire-glow deep in the throat.
+Ancalagon, the black dragon of Angband: a colossal four-legged winged dragon, the largest of his kind, with scales of deep black, a vast wing-span of a thousand feet from tip to tip, a long whip-like tail and a low heavy neck. His head is broad and horned, with a burning eye and a jaw of long teeth.
 
 ## Andróg
 
-Andróg, an outlaw hunter of the Gaurwaith in Beleriand: a hard-featured man of about thirty-five, weathered and gaunt, with straggling dark hair, a patchy short beard and narrowed wary eyes. He wears rough hides and leather over a homespun shirt, wrapped boots, a knife at his belt and a short hunting bow slung on his back.
+Andróg, a hunter of the wild hills: a lean, sun-browned man of about thirty with a weathered, wind-scoured face and sun-creased skin. He wears rough hide over homespun cloth, bound with a leather belt, and carries a long hunter's bow and a quiver of arrows.
 
 ## Andúril
 
-Andúril, the sword Flame of the West, reforged from the shards of Narsil: a long straight single-handed sword with a very bright, white-gleaming polished blade. Down the middle of the blade runs engraved Elven work — a sun, a crescent moon and seven stars — with a line of Elven runes between them. Simple crossguard, wrapped grip, and a scabbard of dark leather with silver fittings.
+Andúril, the Flame of the West: a slender sword of white burnished steel with a straight, tapering blade and a hilt and pommel of bright gold, the gold fitted close and finely worked. The steel holds a pale, flame-like sheen along its length, and the fittings are old and slightly worn.
 
 ## Angbor
 
-Angbor the Fearless, lord of Lamedon in Gondor: a broad, weathered man in his mid-forties, dark-haired to the collar, with a short black beard, a scarred wind-burnt face and grey eyes. He wears a mail hauberk under a dark Gondorian cloak, boots of hard leather, and a longsword at his belt.
+Angbor, Lord of Lamedon: a hard-faced Gondorian lord of middle years, clean-shaven, broad-shouldered and lean, with a weathered, sun-darkened complexion. He wears a mail shirt under a plain black cloak, a steel helm with a low crest, and a long Gondorian sword at his belt.
 
 ## Angrod
 
-Angrod, a Noldor Elf prince of Dorthonion, elder brother of Aegnor: tall and sturdily built, fair-skinned, with a square jaw, pointed ears and a stern composed face. Long black hair worn bound back from his brow; clean-shaven. Grey eyes. He wears a hauberk of dark Elven mail under a grey travel cloak, black leather bracers, tall boots, and a long Elven sword at his hip, the cloak clasped with a silver pin.
+Angrod, a Noldor of the First Age: a tall, powerfully built Elf, long-limbed and broad through the chest and shoulders, with a high-browed, open face and steady eyes. He wears dark Elven mail beneath a plain cloak of deep blue, and bears a long sword.
 
 ## Annael
 
-Annael, a Grey-elf of Mithrim, the Sindar foster-father who raised Tuor: a middle-aged Sindar Elf, slender and fair-skinned, with a kind lined face and long grey-brown hair worn loose. Grey eyes, pointed ears. He wears a grey-green travelling cloak over a tunic of plain Elven cloth, soft boots, and leans on a plain walking staff; no armour, no weapon.
+Annael, an Elf of Mithrim: a lean, quiet-faced Elf of middle age with a long, narrow face, a high forehead and pointed ears, his hair unbound and his expression calm. He wears a plain grey robe of Elven weave belted at the waist, with a silver clasp at the throat, and soft shoes.
 
 ## Aragorn
 
-Aragorn son of Arathorn, the Dúadan ranger who became King Elessar: a tall, lean, weather-beaten man, dark-haired to his shoulders and clean-shaven, with piercing grey eyes under a lined wind-burnt brow; he looks about fifty and is hale and strong. He wears a worn dark travel cloak over plain ranger's garb and rough boots, the long sword Andúril at his hip, and at his breast the Elfstone — a green gem set in a silver eagle-shaped brooch.
+Aragorn, the heir of Isildur: a tall, weathered man of eighty-seven years with a lined, sun-darkened face, deep-set grey eyes and hair greying at the temples. As a ranger he wears a worn dark-green cloak over leather, a long-bow and a sword; as a king of Gondor, plain mail and a grey cloak, with an heirloom brooch of green stone at his throat.
 
 ## Argon
 
-Argon, son of Fingolfin: a young Noldor Elf warrior in his first prime — tall, lean and fair-skinned, with long black hair worn loose, grey eyes, pointed ears and a clean-shaven face. He wears dark Elven mail under a blue-grey cloak, tall soft boots, and a long Elven sword at his hip.
+Argon, a Noldor of the First Age: the tallest of his house, long-limbed and lean rather than heavy, with a long, angular face, a broad high forehead and keen, level eyes. He wears dark Elven mail and a plain grey-blue cloak, and carries a long Elven sword.
 
 ## Arien
 
-Arien, the maiden who guides the Sun: a spirit of fire in a woman's shape. Tall and ageless, her skin a glow of white-gold light, her long hair streaming like living flame, her eyes too bright for mortal sight. Her gown is flowing light rather than cloth, trailing small flames at hem and sleeves; she needs no other adornment.
+Arien, the Maia who steers the Sun: a slender, ageless spirit whose whole form is light — a face of white-gold radiance without shadow, hair streaming like pale flame, and robes of brightness rather than woven cloth. Her eyes shine like the sun she carries, and the air around her glows.
 
 ## Arkenstone
 
-The Arkenstone, the Heart of the Mountain: a great white gem, cut and polished into a rounded faceted globe, huge as a fist. Its pale white light shines from within the stone itself, like a captured star, casting a soft glow on whatever is near it.
+The Arkenstone: a great gem of white crystal, cut as a rounded globe and multifaceted, held in a band of fine gold set with small sparkling stones. Its fire changes with the light that falls on it — silver in firelight, gold in sunlight, white as snow under starlight — and it shines with a cold inner light of its own.
 
 ## Arminas
 
-Arminas, an Elf of Nargothrond who carried Ulmo's warning to Gondolin: a tall, slender Noldor messenger, fair-skinned, with long dark hair, grey eyes, pointed ears and a clean-shaven face. He wears a grey-green hooded travelling cloak over plain Elven cloth, soft tall boots, and carries a plain tall walking staff; no weapon.
+Arminas, an Elf of Nargothrond: a lean Elf of middle age with a long, quiet face, a high cheekbone and calm, watchful eyes. He wears a hooded grey cloak over Elven mail, and a sword hangs at his hip.
 
 ## Asfaloth
 
-Asfaloth, the white horse of the Elf-lord Glorfindel: a tall, graceful horse with a sleek gleaming white coat, a long flowing mane and tail, a slender fair head with dark bright eyes, and delicate strong legs. Light Elven harness of pale leather with small silver fittings.
+Asfaloth, the great white horse of Rivendell: a tall, strong horse with a long arched neck, deep chest, slender clean legs, and a fine flowing mane and tail. His coat is pure white and unmarked, his ears alert, and his bearing proud and unbroken.
 
 ## Azaghâl
 
-Azaghâl, Lord of Belegost, a Dwarf-king of the First Age: short but immensely broad and strong, with a heavy-browed weathered face, deep-set dark eyes, and a long dark beard worn braided. He wears a mail hauberk under a heavy dark cloak, a plain iron war-helm and a broad belt, and carries a broad-bearded Dwarf axe; a short broad stabbing knife hangs at his belt.
+Azaghâl, a Dwarf-lord of Belegost: a stout, broad Dwarf with a heavy brow, small deep-set eyes and a long beard falling in two masses over his chest. He wears banded iron mail over a dark leather waistcoat, a broad iron-brimmed helm, and carries a broad-bladed axe.
 
 ## Azog
 
-Azog, the great Orc-king of Moria: a monster of his kind, taller and heavier than other orcs, with sallow dark skin, a massive brutal head with jutting lower fangs, deep-set eyes and long arms thick with muscle. He wears heavy mail and black iron plates, a plain iron helm, and carries a great curved scimitar.
+Azog, the iron-clad head, the great Orc of Moria: a huge, heavy-shouldered Orc with a broad flat face, deep-set eyes under a heavy brow, a wide mouth with heavy lips and jagged teeth, and a thick scarred neck. He wears black iron mail and a heavy iron helm, and carries a broad cleaver.
 
 ## Bain
 
-Bain, son of Bard, the young King of Dale: a Northman in his early twenties, tall and strong, fair-skinned, with light-brown hair worn to his collar, blue eyes and a clean-shaven face. He wears a wool tunic under a fur-trimmed cloak, a leather jerkin, sturdy boots, and a straight sword at his hip.
+Bain, a King of Dale: a wiry, weather-beaten man of middle years with sharp eyes, wind-reddened cheeks and a lean, weathered face. He wears a plain coat of undyed wool over leather, a hood pushed back from his head, and a long yew bow slung at his shoulder.
 
 ## Bandobras Took
 
-Bandobras Took, the Bullroarer: a hobbit huge for his kind, four and a half feet tall, broad-chested and strong. Weather-beaten face, curly brown hair, brown eyes, and the broad leathery hairy feet of a hobbit, unshod. He wears old Shire clothes — a linen shirt under a woollen waistcoat, breeches to the knee — and carries a heavy wooden club.
+Bandobras Took, called Bullroarer: an enormous Hobbit, four foot five tall, broad and heavy for his kind, with a round ruddy face, brown hair and bright brown eyes. He wears a plain brown coat and waistcoat over breeches, and stout boots.
 
 ## Baragund
 
-Baragund, a man of the House of Bëor in Dorthonion: a weathered Edain man in his forties, broad-shouldered and wiry, with a lined face, deep-set grey eyes and dark hair greying at the temples. He wears a homespun wool tunic under a coarse green travelling cloak, a girdle of leather, wrapped boots, and a hunting knife at his belt.
+Baragund, a lord of the House of Bëor in Dorthonion: a lean, weathered Edain man of about fifty, sun-darkened and deeply lined, with a high-browed, hollow-cheeked face and greying hair. He wears a coarse woollen mantle over hide, fastened with a plain iron brooch, and carries a hunting spear.
 
 ## Barahir
 
-Barahir, lord of Dorthonion, of the House of Bëor: a tall, weathered Edain lord of some forty summers, dark-haired, heavy-browed, with a lined wind-bitten face and steady grey eyes. He wears a mail shirt under a dark green cloak clasped with a heavy gold ring, a sword at his belt, and soft riding boots.
+Barahir, lord of Dorthonion, of the House of Bëor: a broad-shouldered Edain man of about forty, weathered by northern winters, clean-shaven, with a heavy brow and steady eyes. He wears a fur-lined mantle over leather, a gold ring set with a green stone on his hand, and carries a hunting spear.
 
 ## Bard the Bowman
 
-Bard the Bowman of Esgaroth: a tall, lean Northman of Dale, dark-haired and weathered, with a deep voice and steady eyes; his beard is short and forked. He wears a fur-trimmed leather jerkin over a wool tunic, a plain belt, heavy boots, and carries a great yew longbow and a quiver of black arrows.
+Bard the Bowman, bow-maker of Esgaroth: a tall, lean Northman in the prime of his years, weathered and wind-sharpened, with a long, gaunt face and steady eyes. He wears a coat of undyed wool over leather, a hood pushed back from his head, and a long bow of yew with a quiver of black-headed arrows at his hip.
 
 ## Barliman Butterbur
 
-Barliman Butterbur, landlord of the Prancing Pony at Bree: a well-fed, round-faced man of about fifty, with thinning sandy hair, a ruddy complexion and small knowing eyes; clean-shaven. He wears a loose linen shirt with rolled sleeves, a brown waistcoat and apron, and a ring of keys at his belt.
+Barliman Butterbur, landlord of the Prancing Pony: a fat, kindly man of about fifty, clean-shaven and balding, with a broad round face and small friendly eyes. He wears a white apron over a brown coat and breeches, a leather belt and soft shoes, and a ring on his finger.
 
 ## Barrow-wight
 
-The Barrow-wight of the Barrow-downs: a gaunt, skeletal figure of dark drapery, its flesh grey and withered, with hollow black eye-sockets, thin blue lips and a long hooked nose; sparse lank hair hangs from a hood of tattered cloth. It carries a small lantern that casts a cold, thin light.
+The Barrow-wight of the Barrow-downs: a gaunt, skeletal shape draped in grey, its flesh withered and grey-white, with sunken hollows where the eyes should be, thin blue lips and long bony fingers. It stoops under a ragged cloak and carries a small lantern.
 
 ## Beleg
 
-Beleg Cuthalion, called Strongbow, the greatest archer of Doriath: a tall, lean Noldor Elf, fair-skinned and clean-shaven, with long black hair bound behind his shoulders, grey eyes and pointed ears. He wears a green-and-brown travelling cloak over a leather jerkin, soft boots, and carries a long yew bow and a quiver of black-fletched arrows, with a long Elven sword at his hip.
+Beleg Cuthalion, called Strongbow, an archer of Doriath: a tall, lean Noldor Elf, long-limbed, with a high-browed face, keen eyes and long dark hair bound behind the shoulder. He wears Doriath's grey-green cloak over leather, and carries a long yew bow and a long sword whose blade holds a faint light of its own.
 
 ## Belegund
 
-Belegund, a man of the House of Bëor in Dorthonion: a lean, weathered Edain man of about fifty, dark-haired and grey at the temples, with a lined face, close-set eyes and a heavy brow. He wears a coarse wool tunic, a brown travelling cloak, a leather girdle, and worn boots; a short sword hangs at his side.
+Belegund, a lord of the House of Bëor in Dorthonion: a lean, weathered Edain man of about fifty, his hair grey at the temples and his face cut deep with lines. He wears a coarse grey mantle over hide, bound with a plain belt, and carries a hunting spear and a short bow.
 
 ## Beorn
 
-Beorn the Skin-changer, chief of the Beornings: a huge broad-shouldered man of the wild, thick-limbed and heavy-handed, with a wide weathered brown face, deep-set dark eyes under a heavy brow, and thick dark brown hair worn loose. He wears a plain tunic of undyed wool, a girdle of leather, and soft hide boots.
+Beorn the Skin-changer, chief of the Beornings: a huge, broad-shouldered woodsman in his prime, thick-limbed, with a wide weathered face, a heavy brow and a great mane of hair. He wears hide and homespun, a bowstring of horsehair at his belt, and in his other shape he is a vast brown bear with a heavy head and shoulders.
 
 ## Beregond
 
-Beregond, a captain of Gondor: a solid, weathered man of Gondor in his fifties, dark-haired, with a short dark beard, deep-set grey eyes and a brow furrowed by long watchfulness. He wears the mail hauberk of the Citadel Guard under a black cloak, a plain steel helm, and a sword at his belt.
+Beregond, a captain of the Guard of Gondor: a solid, weathered man of about fifty, broad and steady on his feet, with a short beard and deep-set eyes under a heavy brow. He wears a black surcoat with the White Tree worked in silver over mail, a steel helm with a low crest, and a long sword.
 
 ## Beren
 
-Beren Erchamion, the hunter of the House of Bëor: a tall, lean, dark-haired man in the prime of his years, weathered by long wandering, with a fine-drawn face and grey eyes that hold steady; clean-shaven. He wears a green travelling cloak over plain hunter's clothes, a knife at his belt, a short sword, and a long hunting bow.
+Beren Erchamion, a hunter of the House of Bëor: a lean, hard-worn man in the prime of his years, sun-darkened and weather-beaten, with a fine-drawn, keen-featured face. He wears a brown woollen hunter's cloak over hide, a short sword at his hip, and a bow of horn and yew.
 
 ## Bergil
 
-Bergil, a boy of Minas Tirith: a slight dark-haired Gondorian boy of about ten, thin-armed and long-legged, with a sharp, curious face and grey eyes. He wears a short wool tunic belted with leather, a light cloak, and soft shoes worn down at the heel.
+Bergil, a boy of ten in the towers of Minas Tirith: a slight, quick-eyed Gondorian boy, long-armed and long-legged, with a thin sun-browned face and dark hair cropped short. He wears the black and silver of the Guard of Gondor — a short coat over a mail shirt and leather leggings — and a plain steel helm.
 
 ## Bert
 
-Bert, an ancient troll of the Wild Wood: thin and stooped, with leathery grey-green skin, a long crooked nose, small yellowish eyes, sparse grey bristles on the scalp and a ragged beard of matted hair. He wears a patched shirt of coarse hide, a rope girdle, and goes barefoot on broad splayed feet.
+Bert, a troll of the Wild Wood: a lean, stooped troll with leathery grey-green skin, a long crooked nose, small yellowish eyes and sparse grey bristles on a domed skull. His great arms reach nearly to the ground; he wears a rag of leather apron and a loincloth, and carries a great iron frying-pan.
 
 ## Bifur
 
-Bifur, a Dwarf of Erebor: a short, broad-shouldered Dwarf of middle years, with a weathered brown face under a heavy brow, a long brown beard braided at the chin, and a chip of wood still lodged in his forehead from an old wound. He wears a mail shirt under a coarse travelling cloak, a woollen cap, and hobnailed boots, with a mattock slung across his back.
+Bifur, a Dwarf of Erebor and toymaker: short and broad, with a long beard braided and pinned up, deep-set eyes and a quick, clever expression. He wears a leather apron over a dun tunic, a tool pouch at his belt, and small whittled shapes in his hands.
 
 ## Bilbo Baggins
 
-Bilbo Baggins of Bag End: a small, well-fed hobbit of about fifty, standing about three and a half feet tall, with a round cheerful face, brown curly hair and brown eyes. He wears a green waistcoat over a linen shirt, brass buttons, breeches to the knee, and the broad hairy bare feet of a hobbit; a short walking stick in one hand.
+Bilbo Baggins of Bag End: a small, well-fed hobbit of about fifty, standing about three and a half feet tall, with a round, good-humoured face, bright eyes and short brown hair brushed flat. He wears a dark green coat over a brown waistcoat and white shirt, with soft shoes, and carries a walking stick.
 
 ## Bofur
 
-Bofur, a Dwarf of Erebor: a short, sturdy Dwarf of middle years with a ruddy weathered face, a thick brown beard worn full and unbraided, and a ready grin that shows broken teeth. He wears a yellow woollen hood over a mail shirt, a brown travelling cloak, and hobnailed boots, with a flute pushed through his belt.
+Bofur, a Dwarf of Erebor and flautist: a sturdy, round-shouldered Dwarf of middle years with a ruddy weathered face, a lively wide-eyed look and a thick brown beard worn full and unbraided. He wears a yellow hood over a brown tunic and leather waistcoat, and a wooden flute hangs at his belt.
 
 ## Boldog
 
-Boldog, a Maia of Angband who wears the shape of a great orc: a huge orc-captain, taller than any orc, with swart grey-black skin, a heavy skull-like head, jutting lower fangs, red-rimmed yellow eyes and long muscled arms. He wears black iron plate over mail, a spiked iron helm with a snarling grille, and carries a two-handed scimitar.
+Boldog, a Maia of Angband in the shape of a great Orc: a towering orc-captain, taller and heavier than any other, with a skull-like head, small deep-set eyes, a wide grim mouth and massive knotted arms. He wears black iron mail and a heavy helm, and his shape is that of a war-leader at the head of a host.
 
 ## Bombur
 
-Bombur, the fattest of the Dwarves of Erebor: a vast, heavy Dwarf whose belly strains his tunic, with a ruddy double-chinned face, small merry eyes, a huge orange-red beard that reaches his belt, and a bald crown ringed by orange hair. He wears a mail shirt under a brown travelling cloak, a woollen cap, and broad boots.
+Bombur, a Dwarf of Erebor: an enormous, vastly fat Dwarf with a deep barrel belly and several chins, a small round face with tiny cheerful eyes, and a long beard. His tunic strains at the seams over his middle, and he wears a broad belt, leggings and stout boots.
 
 ## Boromir of Bëor
 
-Boromir of Bëor, an elder of the House of Bëor: a strong, grey-templed Edain man in his fifties, heavy-browed and weathered, with a broad chest, scarred hands and steady grey eyes. He wears a mail shirt under a coarse green cloak, leather bracers, boots, and a straight sword at his hip.
+Boromir of Bëor, eldest son of Bëor and lord of Dorthonion: a strong, square-shouldered Edain man in his fifties, heavy-browed and weathered, with a deep chest and long arms. He wears a mail shirt under a dark cloak, a horned helm, and carries a long sword and a round wooden shield.
 
 ## Brego
 
-Brego, second King of Rohan: a tall Rohirric man of middle years, fair-skinned and long-haired, with a golden-brown beard, pale blue eyes and a weathered face. He wears a mail shirt under a dark-green cloak with a gold ring brooch, riding boots, and a long sword at his belt.
+Brego, second King of Rohan: a tall Rohirric man of middle years, long-limbed and square-shouldered, with long fair hair worn loose, a full moustache and beard of the same colour, and pale blue eyes. He wears a mail hauberk under a plain cloak of undyed wool, a gold ring on his hand, and a long sword at his belt.
 
 ## Bregolas
 
-Bregolas, a man of the House of Bëor, brother of Barahir: a lean, hardy Edain man in his thirties, dark-haired, clean-shaven, with a narrow wind-burnt face and grey eyes. He wears a plain mail shirt, a green travelling cloak, a leather girdle, worn boots, and a hunting spear.
+Bregolas, an elder of the House of Bëor and brother of Barahir: a lean, hardy Edain man in his thirties, clean-shaven, with a narrow wind-burnt face and steady eyes. He wears a leather cloak over a mail shirt, and carries a spear and a long knife.
 
 ## Brodda
 
-Brodda, an Easterling lord who rules Dor-lómin: a broad, heavy man with swart olive-brown skin, a coarse black beard, shrewd narrow eyes and a hard heavy jaw; his hair is black, oiled and braided. He wears furs and patterned Eastern cloth over mail, gold rings at his wrists, and a curved sword at his belt.
+Brodda, an Easterling lord of Dor-lómin: a broad, heavy man of middle years with swart olive-brown skin, a coarse black beard, narrow shrewd eyes and a hard mouth. He wears furs over a quilted leather jerkin, a bronze arm-ring, and a curved sword at his belt.
 
 ## Carcharoth
 
-Carcharoth, the Red Maw, greatest of the wolves of Angband: a monstrous wolf the size of a hill pony, red-eyed and fire-marked, with coarse dark-red fur, a huge head, heavy shoulders, long fangs and claws like hooks. Fire-glow shows between his ribs, for a burning Silmaril is held in his belly.
+Carcharoth, the Red Maw, greatest of the wolves of Angband: a monstrous wolf the size of a hill pony, with coarse dark-red fur matted and singed, a long wedge-shaped head, burning red eyes and jaws of white teeth. Within his chest the stolen light of the Silmaril glows, and smoke rises from his shoulders.
 
 ## Celeborn
 
-Celeborn, Lord of Lórien, a prince of Doriath of old: a tall, stately Sindar Elf of great age, silver-haired and fair-skinned, with a noble composed face, clear grey eyes and pointed ears; clean-shaven. He wears a long silver-grey cloak over white Elven cloth, a leaf-shaped silver brooch at the collar, and soft grey boots; a long Elven sword hangs at his hip.
+Celeborn, Lord of Lórien: a tall, stately Sindar Elf of great age, silver-haired and fair-skinned, with a long composed face, steady eyes and quiet authority in his bearing. He wears a pale grey-green cloak over a robe of Elven make, and soft shoes.
 
 ## Celebrían
 
-Celebrían, daughter of Galadriel and Celeborn, Lady of Lórien: a tall, graceful Noldor Elf-maiden, fair-skinned and ageless, with long silver-gold hair worn loose, gentle grey eyes, pointed ears and a serene face. She wears a white Elven gown girt with a silver belt, a thin silver circlet, and soft grey slippers; no weapon.
+Celebrían, Lady of Rivendell: a tall Noldor Elf-maiden, fair-skinned and ageless, with long hair worn loose over her shoulders, an oval face with high cheekbones and clear steady eyes. She wears a gown of white and silver with a mantle of pale green, Elven-made and falling to the ground.
 
 ## Daddy Twofoot
 
-Daddy Twofoot, an old hobbit of the Shire, a neighbour of Bag End: a small hobbit of great age, round and settled, with a wrinkled weathered face, white hair under a battered cap, pale brown eyes, and broad hairy bare feet. He wears a shabby brown waistcoat over a linen shirt, breeches to the knee, and leans on a gnarled walking stick.
+Daddy Twofoot, an old hobbit of Hobbiton: a small, round, settled hobbit of great age, with a wrinkled weathered face, thin white hair and a cheerful, garrulous look. He wears a grey coat over a waistcoat and breeches, with woollen stockings and soft shoes, and leans on a walking stick.
 
 ## Damrod
 
-Damrod, a Ranger of Ithilien: a lean, weather-beaten Dúadan ranger of about thirty-five, dark-haired and clean-shaven, with keen grey eyes under a deep hood. He wears a green-grey travelling cloak of Elven weave over leather and plain clothes, soft boots, a longbow and quiver, and a sword at his belt.
+Damrod, a Ranger of Ithilien: a lean, weather-beaten Dúadan ranger of about thirty-five, clean-shaven, with keen eyes under a low brow and sun-darkened skin. He wears a mottled green woollen cloak over leather with a hood, and carries a long bow, a quiver and a short sword.
 
 ## Denethor (son of Lenwë)
 
-Denethor son of Lenwë, lord of the Green-elves of Ossiriand: a slender Nandorin Elf, fair-skinned and ageless, with long dark-brown hair worn loose, grey eyes, pointed ears and a clean-shaven face. He wears a long green cloak over plain hunting clothes of green and brown, soft boots, and carries an Elven longbow and a quiver at his hip.
+Denethor son of Lenwë, lord of the Green-elves of Ossiriand: a slender Nandorin Elf, ageless and fair-skinned, with long hair worn loose, a long narrow face and calm eyes. He wears a robe of pale green over leather, a bow at his shoulder, and soft shoes.
 
 ## Dior Eluchíl
 
-Dior Eluchíl, Thingol's heir and King of Doriath: a tall, beautiful half-Elf in his prime, dark-haired after Beren and grey-eyed after Lúthien, fair-skinned, clean-shaven, with pointed ears and a grave, lovely face. He wears a white-and-silver Elven robe, and at his throat the Nauglamír — the Dwarf-wrought golden necklace set with a white gem that casts its own light.
+Dior Eluchíl, Thingol's heir and King of Doriath: a tall, beautiful half-Elf in his prime, with dark hair falling to his shoulders, a high-browed face and slender, straight limbs. He wears a mail shirt beneath a cloak of deep blue worked with silver, and a golden collar set with gems at his throat.
 
 ## Dori
 
-Dori, a Dwarf of Thorin's company: a broad middle-aged Dwarf with a long brown beard braided at the tip, a heavy weathered face, strong hands and dark eyes. He wears a purple hood over a mail shirt, a coarse travelling cloak, and hobnailed boots, with a broad-bladed axe at his belt.
+Dori, a Dwarf of Thorin's company: a broad, middle-aged Dwarf with a heavy weathered face, small deep-set eyes and a long brown beard braided at the tip. He wears a brown tunic under a leather waistcoat with a broad belt, and his shoulders and arms are powerful and square.
 
 ## Dorlas
 
-Dorlas, a Woodman of Brethil: a wiry weather-beaten man of about forty, unkempt brown hair, a patchy beard, narrow wary eyes. He wears rough hide-and-leather over a homespun shirt, wrapped boots, and carries a hunting spear and a short bow.
+Dorlas, a Woodman of Brethil: a wiry, weather-beaten man of about forty, with unkempt brown hair, a patchy beard and narrow wary eyes. He wears a rough hide tunic over homespun, wrapped boots, and carries a spear and a short bow.
 
 ## Draugluin
 
-Draugluin, the sire of the werewolves of Angband: a monstrous wolf as tall as a pony at the shoulder — gaunt and long-legged, with a coarse grey-black pelt, heavy shoulders, a narrow wolf head with red eyes, and long yellow fangs. His hackles rise in a dark ridge along the spine; his claws are worn and cracked.
+Draugluin, the sire of the werewolves of Angband: a monstrous wolf as tall as a pony at the shoulder, gaunt and long-legged, with a coarse grey-black hide, a narrow wolfish head and burning red eyes. His claws are long and pale, and his jaws are heavy and slavering.
 
 ## Durin's Bane
 
-Durin's Bane, the Balrog of Moria: a towering demon of shadow and flame in a man-like shape, wrapped in streaming black shadow that spreads like wings from wall to wall, its mane and beard a flood of fire, its eyes burning coals. In one clawed hand it carries a great whip of many thongs of flame.
+Durin's Bane, the Balrog of Moria: a towering demon of shadow and flame in a man-like shape, wrapped in streaming black shadow that spreads like wings, with a grey, grim, humanlike face and dark eyes beneath a jagged crown of flame. Whips of fire lash from one hand, and its tread leaves scorched stone.
 
 ## Dáin Ironfoot
 
