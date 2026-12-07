@@ -42,7 +42,7 @@ Then, in the Fourth Age (the *Tale of Years* totals it at 44 years from the end 
 
 **Sources.** *The Fellowship of the Ring*, Prologue ("Of the Ordering of the Shire", "Of the Shire-Records"); *The Return of the King*, "The Scouring of the Shire", "The Grey Havens", and Appendix B ("The Tale of Years"); J.R.R. Tolkien, *The Letters of J.R.R. Tolkien*, Letter 214 (the Shire as a "free country" of Hobbits, whose self-government Tolkien defended against the notion that the Hobbits were ruled by external authority).
 
-Cross-references: [[will-whitfoot]], [[samwise-gamgee]], [[frodo-baggins]], [[michel-delving]], [[took-family]], [[meriadoc-brandybuck]], [[isengrim-took]], [[bucca]], [[aragorn]], [[yule]]
+Cross-references: [[will-whitfoot]], [[samwise-gamgee]], [[frodo-baggins]], [[michel-delving]], [[took-family]], [[meriadoc-brandybuck]], [[isengrim-took]], [[bucca]], [[aragorn]], [[arvedui]], [[yule]]
 `,
 };
 
