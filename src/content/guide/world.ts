@@ -215,15 +215,15 @@ const BASE_PLACES: [string, string, string, string, string][] =
     ["erebor", "Erebor (The Lonely Mountain)", "mountain", "h,l", "The Lonely Mountain — the Dwarf-kingdom under the Mountain, rich past counting, taken by Smaug, reclaimed by Thorin, defended again by Dáin in the War of the Ring."],
     ["dale", "Dale", "city", "h,l", "The city of Men beneath Erebor's gates, burned by Smaug, rebuilt by Bard the Bowman, and held by his grandson Brand at the very end of the age."],
     ["esgaroth", "Laketown (Esgaroth)", "city", "h", "The trading town on stilts in the Long Lake, last stop before the Mountain. Its people's Master cares mainly for the treasury, and the town burns when Smaug falls on it."],
-    ["iron-hills", "The Iron Hills", "region", "h,s", "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
+    ["iron-hills", "The Iron Hills", "region", "h,l", "Grór's Dwarf-realm in the east, whence Dáin Ironfoot marched to the Battle of Five Armies with mattocks and mail."],
     ["grey-mountains", "The Grey Mountains", "mountains", "s,l", "Ered Mithrin — the cold northern range where Scatha the Worm had her hoard, and Dwarves stopped mining because of dragons."],
     ["mount-gundabad", "Mount Gundabad", "mountain", "h,s", "The northern capital of the orcs, where Bolg rallied his host for the Battle of Five Armies. Durin's Folk gathered their strength here to hunt Azog from the mountain's halls, and the Dwarves pursued him across the grey wastes of the North. After the Battle of Five Armies, Gundabad remained under Orc rule until the War of the Ring, when its garrison fled north to join the Easterling hosts."],
     ["the-shire", "The Shire", "region", "h,l", "The hobbits' country — green, comfortable, oblivious, with its own police (they carry no swords) and its own politics (mostly about mushrooms and family trees). Gandalf knows it is worth all the towers in the world."],
     ["hobbiton", "Hobbiton", "town", "h,l", "The hobbit-village at the Shire's heart, with Bag End on the Hill above it. Every great and terrible story of the age starts at a door here."],
     ["bag-end", "Bag End", "dwelling", "h,l", "Bilbo's hole in the Hill — the most famous front door in literature. 'Not a nasty, dirty, wet hole... it means comfort.' It is inherited, lost to Lobelia, raided by Saruman, and swept out at the end."],
     ["bywater", "Bywater", "town", "l", "The Shire's second town, home of the Green Dragon inn and, at the very end, of the Battle of Bywater — the hobbits' own small and complete war."],
-    ["bree", "Bree", "town", "l,h", "The crossroads town of Men and hobbits at the meeting of the great roads, where the Prancing Pony stands and a hooded Ranger watches the door."],
-    ["prancing-pony", "The Prancing Pony", "inn", "l,h", "Barliman Butterbur's inn at Bree — the finest beer between the Shire and the mountains, and the place where a letter that would have explained everything sat forgotten in a drawer."],
+    ["bree", "Bree", "town", "l", "The crossroads town of Men and hobbits at the meeting of the great roads, where the Prancing Pony stands and a hooded Ranger watches the door."],
+    ["prancing-pony", "The Prancing Pony", "inn", "l", "Barliman Butterbur's inn at Bree — the finest beer between the Shire and the mountains, and the place where a letter that would have explained everything sat forgotten in a drawer."],
     ["old-forest", "The Old Forest", "forest", "l", "The hostile wood beyond the Shire's hedge, where the trees watch and Old Man Willow sings travelers to sleep. Tom Bombadil is its master, which is its problem and its blessing."],
     ["barrow-downs", "The Barrow-downs", "region", "l", "The grassy graves of old kings east of the Old Forest. A barrow-wight traps the hobbits here, and the swords they take from the mound matter much later — one kills the Witch-king."],
     ["weathertop", "Weathertop (Amon Sûl)", "hill", "l", "The watch-hill where a great tower once held the chief Palantír. Frodo is stabbed here by the Witch-king's Morgul-knife, and Aragorn's fire holds the Nine off until dawn."],
@@ -268,7 +268,7 @@ const BASE_PLACES: [string, string, string, string, string][] =
 
 // Editorial grouping for the contents page (region → place slugs).
 // Every place MUST appear here; seed throws if a slug is missing.
-const BASE_PLACE_REGIONS: Record<string, string[]> = {
+export const BASE_PLACE_REGIONS: Record<string, string[]> = {
   "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos", "kortirion", "almaren"],
   "Beleriand — the Drowned West": [
     "helcaraxe", "angband", "thangorodrim", "beleriand", "doriath", "menegroth",
@@ -302,6 +302,7 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
     "rohan", "edoras", "meduseld", "helms-deep", "dunharrow", "paths-of-the-dead",
     "gondor", "minas-tirith", "osgiliath", "ithilien",
     "cirith-ungol", "dol-amroth", "pelennor", "anduin", "argonath", "amon-hen", "tol-brandir", "rauros",
+    "ered-nimrais",
   ],
   "Mordor": ["mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes", "carach-angren", "minas-morgul"],
 };
@@ -328,6 +329,7 @@ const BASE_PLACE_LINK_ALIASES: Record<string, string[]> = {
   "khand": ["Variag Lands", "Land of the Variags", "Khand Plains"],
   "forodwaith": ["Northern Waste", "Land of the Forodwaith"],
   "nan-elmoth": ["Nan El-moth", "the starlit wood"],
+  "edhellond": ["Edhellond", "Haven of the Elves", "Elven-haven of Belfalas"],
 };
 
 // ─── Articles ──
@@ -468,19 +470,22 @@ export const PLACES: [string, string, string, string, string][] = (() => {
 /**
  * Contents-page regions: the hand-written set plus the packs'.
  *
- * A region is a heading with a list of places under it, so the sets are
- * UNIONED rather than replaced: a pack that files a place under a heading
- * the hand-written list also uses adds to that heading, and the places
- * already filed there keep their place on the contents page. The old
- * keyed merge let the later pack's list win outright, which silently
- * dropped every place the earlier list held — and it forced every pack to
- * restate the whole hand-written list by hand to keep its places visible.
+ * Each place belongs to exactly one region. BASE_PLACE_REGIONS and
+ * PACK_PLACE_REGIONS (slug -> region, last write wins) are merged into
+ * a slug->region map, then inverted back to region->slugs[] for the
+ * contents page. This avoids duplicate-region conflicts.
  */
 export const PLACE_REGIONS: Record<string, string[]> = (() => {
+  const slugToRegion: Record<string, string> = {};
+  for (const [region, slugs] of Object.entries(BASE_PLACE_REGIONS)) {
+    for (const slug of slugs) slugToRegion[slug] = region;
+  }
+  for (const [slug, region] of Object.entries(PACK_PLACE_REGIONS)) {
+    slugToRegion[slug] = region;
+  }
   const out: Record<string, string[]> = {};
-  for (const [region, slugs] of Object.entries(BASE_PLACE_REGIONS)) out[region] = [...slugs];
-  for (const [region, slugs] of Object.entries(PACK_PLACE_REGIONS)) {
-    out[region] = [...new Set([...(out[region] ?? []), ...slugs])];
+  for (const [slug, region] of Object.entries(slugToRegion)) {
+    out[region] = [...(out[region] ?? []), slug];
   }
   return out;
 })();

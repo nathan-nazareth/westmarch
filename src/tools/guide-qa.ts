@@ -226,6 +226,15 @@ for (const [input, self, want, label] of UNIT) {
 // ("Balrog", "Denethor", "Butterbur") — a case-sensitive linker left every
 // such name plain text, a cross-reference that never resolved. Epithets on the
 // poison list are meant to stay plain, so they are not asked to link.
+//
+// One case is not this check's business: an alias that is a bare lower-case
+// form of ANOTHER fighter's name. "gandalf" on Gandalf the Grey is such an
+// alias — it exists so a portrait file named Gandalf.png still resolves for
+// the second form, and the books' own capitalisation of it ("Gandalf") is the
+// White's name, so the linker rightly sends the reader there. The unit tests
+// already audit that collision strictly ("no alias is another fighter's name
+// or slug"), including the same-person-in-two-forms exemption; asking it
+// twice here only made this check contradict them.
 {
   const faults: string[] = [];
   // Exceptions: same person in different forms (the Grey links as Gandalf)

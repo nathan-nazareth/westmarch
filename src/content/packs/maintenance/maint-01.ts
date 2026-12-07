@@ -23,7 +23,7 @@ export const pack: Pack = {
     "gwaihir": ["h,l",
       "The Windlord \u2014 greatest eagle of the Third Age. He rescues Gandalf from Orthanc, carries him from the mountain, and at the very end plucks two exhausted hobbits off the slopes of Mount Doom.",
       "He bore Gandalf out of friendship and an old debt of healing \u2014 the wizard once mended him of a wound \u2014 and paid it past all expectation: the rescue from Orthanc, the ride from Zirakzigil's peak, and at the world's end the last flight into Mordor's ruin. For when the mountain burned and the field ran with lava, two small figures stood on it, waving \u2014 and the eagles came. So the tale of the Ring ends, lifted on wings."],
-    "landroval": ["l",
+    "landroval": ["h,l",
       "Gwaihir's brother, broad-winged, who flies at the Black Gate when the eagles come at last.",
       "He was one of the three great eagles of the last war, and at the Morannon he and his folk fell on the Nazg\u00fbl's winged beasts from above, holding the sky until the world broke. He returned north with his kindred after, to the high eyries of the Misty Mountains."],
 
@@ -117,8 +117,12 @@ export const pack: Pack = {
       "The icy waste of the far north, remnant of Morgoth's old cold \u2014 the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice. Here Arvedui Last-king perished in the Bay of Forochel in 1974, and the palant\u00edri of Annuminas and Amon S\u00fbl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion, hardly more than a hundred leagues north of the Shire."],
 
     // From session-01.ts (Ilmarin)
-    ["ilmarin", "Ilmarin", "hall", "l",
+    ["ilmarin", "Ilmarin", "realm", "h,l",
       "The dwelling of Manw\u00eb and Varda on the summit of Taniquetil, from whose windows they look out over all Arda."],
+
+    // New place: Rivendell (Imladris) — corrected from h,l,s to h,l
+    ["rivendell", "Rivendell (Imladris)", "city", "h,l",
+      "Elrond's valley — the Last Homely House, hidden in a cleft of the mountains, where food is good, songs run late, and councils decide the fate of rings. Bilbo retires here; Frodo recovers here twice."],
 
     // New place: Towers of the Teeth (Carchost & Narchost)
     ["towers-of-the-teeth", "Towers of the Teeth (Carchost & Narchost)", "fortress", "l",

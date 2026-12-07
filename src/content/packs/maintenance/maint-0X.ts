@@ -103,7 +103,6 @@ export const pack: Pack = {
 //   elwing: s → s,l (named in Silmarillion and LotR appendices).
 //   finrod-felagund: s → s,l (named in Silmarillion and LotR appendices).
 
-  // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
     // ── Batch 40: corpus-verified book-tag corrections ──
     // ar-pharazon: appears in Silmarillion (Akallabêth) AND LotR Appendices — tag s → s,l
