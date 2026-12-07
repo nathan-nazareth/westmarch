@@ -433,10 +433,10 @@ function renderOptions(side, list, opponent, query = "") {
   if (status) {
     status.textContent = list.length
       ? `${list.length === 1 ? "Match found" : "Matches found"} — click or press Enter to choose${list.length > 1 ? "; arrow keys to browse" : ""}.`
-      : opponent
-        ? `${opponent.name} is already in this duel. Choose another warrior.`
-        : closest
-          ? `No exact match for that name — did you mean ${closest.name}? Click or press Enter to pick.`
+      : closest
+        ? `No exact match for that name — did you mean ${closest.name}? Click or press Enter to pick.`
+        : opponent
+          ? `No warrior found for that name — and ${opponent.name} is already in this duel, so choose a different warrior.`
           : "No warriors found — try a shorter name or a different spelling.";
   }
   if (!list.length) {
