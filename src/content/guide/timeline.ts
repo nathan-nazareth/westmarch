@@ -110,7 +110,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "Melkor released",
-        text: "After his three ages [[melkor-prime|Melkor]] was released, and went about Valinor speaking fair while kindling discord among the Noldor. At the last [[feanor|Fëanor]] drew sword against his half-brother [[fingolfin|Fingolfin]], and was summoned to the Ring of Doom; and Melkor, unmasked, fled north beyond the world's edge to [[angband|Angband]].",
+        text: "After three ages of chains [[melkor-prime|Melkor]] was loosed, and in fair outward form — the Noldor named him Moe-goeth, 'Dark from Beyond the West' — he went about Valinor, kindling discord among the Eldar by his fair words and his dark malice, until the quarrel of [[feanor|Fëanor]] and his half-brother [[fingolfin|Fingolfin]] drew Fëanor to the Halls of [[mandos|Mandos]] for judgement. Melkor, with his mask at last rent off, slipped away and went north; and in the years that followed he built [[angband|Angband]] in the fastnesses of the north, and made it a mighty prison and a forge of ruin, against the day when the Elves would come into his power.",
       },
       {
         year: "Years of the Trees",
@@ -120,7 +120,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "The Oath, and the flight of the Noldor",
-        text: "[[feanor|Fëanor]] swore his terrible Oath upon the Silmarils and led the Noldor out of the West in pursuit. At [[alqualonde|Alqualondë]] came the first Kinslaying, for the ships of the Teleri; Fëanor's host sailed and burned the ships at Losgar; and [[fingolfin|Fingolfin]]'s host, betrayed, crossed the grinding ice of the [[helcaraxe|Helcaraxë]]. Behind them [[mandos|Mandos]] spoke the Doom of the Noldor, and the Ear of the world heard it.",
+        text: "[[feanor|Fëanor]] swore his terrible Oath upon the Silmarils and led the Noldor out of the West in pursuit. At [[alqualonde|Alqualondë]] came the first Kinslaying, for the ships of the Teleri; Fëanor's host sailed north and perished upon the ice of the [[helcaraxe|Helcaraxë]], and it was [[maedhros|Maedhros]]'s fleet that burned the ships at Losgar. [[fingolfin|Fingolfin]]'s host, left shipless, crossed the grinding ice — and Fingolfin himself was left half-dead upon its edge, whom [[mandos|Mandos]] sustained for fifty-one years in a cave beyond the ice's reach, before he rose again. In the Halls of [[mandos|Mandos]] the Doom of the Eldar was spoken upon them, and that doom followed the Noldor across the years of their long exile.",
       },
       {
         year: "Years of the Trees",
