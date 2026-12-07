@@ -451,16 +451,24 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     }
   }
 
-  const winnerSlug = aWins ? aSlug : bSlug;
-  const loserSlug = aWins ? bSlug : aSlug;
-  const wp = aWins ? pa : pb;
-  const lp = aWins ? pb : pa;
+  // One branch assigns the whole ordered pair instead of six separate
+  // `aWins ? x : y` ternaries that each re-test the same boolean. The
+  // values are identical to before; winner/loser slugs, powers, fighter
+  // objects and names all fall out of a single comparison.
+  let winnerSlug: string, loserSlug: string, wp: number, lp: number;
+  let winnerF: Fighter, loserF: Fighter, winnerName: string, loserName: string;
+  if (aWins) {
+    winnerSlug = aSlug; loserSlug = bSlug; wp = pa; lp = pb;
+    winnerF = a; loserF = b; winnerName = a.name; loserName = b.name;
+  } else {
+    winnerSlug = bSlug; loserSlug = aSlug; wp = pb; lp = pa;
+    winnerF = b; loserF = a; winnerName = b.name; loserName = a.name;
+  }
 
   // winnerIsFirst is simply whether the winner's slug sorts first — one
-  // comparison instead of the two-conditional secondSlug derivation, and the
-  // canon probe now reads the winner/loser slugs it already holds: the hot
-  // path pays no extra locals, no `===` self-equality test, and no second
-  // ternary per duel.
+  // comparison, and the canon probe reads the winner/loser slugs it already
+  // holds: the hot path pays no extra locals, no `===` self-equality test,
+  // and no second ternary per duel.
   const winnerIsFirst = winnerSlug < loserSlug;
   // One comparison drives both the returned winnerIsFirst flag and the two
   // canon-probe slugs: the probe pair is exactly the winner/loser slugs in
@@ -478,12 +486,6 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   const canonRow = CANON_PAIRS[probeA];
   const canon = canonRow ? (canonRow[probeB] ?? null) : null;
 
-  const winnerF = aWins ? a : b;
-  const loserF = aWins ? b : a;
-  // Hoist the two winner/loser name reads into locals so the returned
-  // FightSide objects and explainFight both read plain values instead of
-  // re-dispatching .name through the Fighter index signature twice more.
-  const winnerName = winnerF.name, loserName = loserF.name;
   return {
     winnerIsFirst,
     winner: { slug: winnerSlug, name: winnerName, power: wp },
