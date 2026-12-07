@@ -731,6 +731,13 @@ export function wireSearchBoxes() {
       }
       searchTimer = setTimeout(() => {
         if (!q) { closeDrop(side); clearSide(side); return; }
+        // The slot settled on a warrior and the box still reads that warrior's
+        // own name — the instant or auto-pick just completed. Re-rendering the
+        // options here would reopen a "matches found" dropdown on a pick that
+        // is already made; close it and let the hands stay where the pick put
+        // them instead of stranding the reader back in the option list.
+        const settled = state[side] && normalize(input.value.trim()) === normalize(state[side].name);
+        if (settled) { closeDrop(side); return; }
         const list = searchRoster(q, opponent?.slug); // local & instant — debounced
         // If the only match is the warrior already in this duel, say so plainly
         // rather than the usual "no warrior by that name".
