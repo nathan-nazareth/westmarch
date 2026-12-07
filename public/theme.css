@@ -131,6 +131,11 @@ body {
      mark already re-ride their tokens. */
   background-image: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--surface-2) 50%, var(--bg)) 0%, transparent 70%);
   background-attachment: fixed;
+  /* The mobile tap flash rides the same charcoal stack instead of the
+     browser's default blue highlight — on touch screens a tap lands as the
+     shared surface wash, so the press signal holds to the one palette the
+     ::selection and hover treatments already use. */
+  -webkit-tap-highlight-color: var(--surface-2);
 }
 
 ::selection {
