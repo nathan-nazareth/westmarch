@@ -266,6 +266,11 @@ ${placeholders}`,
   // the read-only stats loop pays no per-poll object build or
   // JSON encoding, mirroring the writable branch's memoizedStatsResult.
   let readonlyStatsMemo: any;
+  // Hoist the clz32 intrinsic to a per-router local: the chunk walk below reads
+  // it once per flush of the hottest DB-write path, and a plain local keeps the
+  // call off the global-object property read the hot flush paid on every batch.
+  // The value is bit-identical to Math.clz32.
+  const clz32 = Math.clz32;
   /** Write the queued duels in chunked INSERTs. The caller owns the
    *  transaction - use flushFights() unless a transaction is already open. */
   const flushFightsInTx = () => {
@@ -323,7 +328,7 @@ ${placeholders}`,
     // smaller than the smallest one, so every flush walks from the first
     // statement that actually fits instead of starting past the table and
     // writing zero rows while totalFights still advances.
-    const rawIdx = CHUNK_START_SHIFT - Math.clz32(rowCount);
+    const rawIdx = CHUNK_START_SHIFT - clz32(rowCount);
     const startIdx = rawIdx < 0 ? 0 : (rawIdx >= INSERT_STMT_COUNT ? INSERT_STMT_COUNT - 1 : rawIdx);
     for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
       const rowParams = rowParamsOf[s];
