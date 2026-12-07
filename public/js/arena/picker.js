@@ -1,5 +1,5 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
-import { $, clean, disp, esc, isEldest, normalize, opponentOf, state, store, UNKNOWN } from "./core.js";
+import { $, clean, disp, esc, hooks, isEldest, normalize, opponentOf, state, store, UNKNOWN } from "./core.js";
 
 /** Marker matched fragments of `text` with `<mark>` so a name like “Tironwe” lights up inside
  *  “Luthien Tinuviel” as the user types — one pass per option, no RegExp recompile. */
@@ -385,6 +385,12 @@ export function clearSide(side, { focus = true, keepText = false } = {}) {
   clearResult();
   updateCenter();
   syncUrl();
+  // The board just lost a slot: the floater may still advertise the
+  // ready-board shortcuts from before the clear ("m Rematch" or "f
+  // Resolve"), so re-sync it the same way fight.js does after a verdict -
+  // it now points at filling the open side instead of a fight that no
+  // longer stands.
+  hooks.syncFloater?.();
   const searchStatus = document.getElementById(`search-status-${side}`);
   if (searchStatus) {
     const otherSide = side === "a" ? "b" : "a";
