@@ -3,6 +3,28 @@ import { $, REDUCED, esc, hooks, isEldest, state, wait } from "./core.js";
 import { markTapeLeads, hideError, showError, updateCenter, updateFightButton } from "./tape.js";
 import { loadHistory, recordMatchup, refreshFooter } from "./history.js";
 
+/* One-key duel start from anywhere: when the Resolve button is armed and the
+   reader is not typing, Enter kicks off the verdict the way a click does, so
+   a settled pairing is one keystroke from its outcome instead of a hunt for
+   the button. Enter only — Space still scrolls the page, and a focused tape
+   row or the button itself keep their native Enter handling so nothing
+   double-fires. */
+function wireDuelKey() {
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    const btn = $("fight-btn");
+    if (!btn || btn.disabled || t === btn) return;
+    // A focused tape row owns Enter (it may also fire an S-swap) — don't race it.
+    if (t && t.closest && t.closest(".tape-row")) return;
+    e.preventDefault();
+    btn.click();
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireDuelKey, { once: true });
+else wireDuelKey();
+
 export async function resolveMatchup() {
   if (!state.a || !state.b || state.resolving) return;
   state.resolving = true;

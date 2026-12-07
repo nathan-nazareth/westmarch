@@ -417,6 +417,10 @@ code {
   border: 1px solid var(--border-soft);
   border-radius: var(--r-xs);
   padding: 1px 5px;
+  /* A long unbroken token (a slug, a path, a rune) is allowed to break
+     instead of blowing out the card track it sits in — the same floor the
+     img and .card rules already give their content. */
+  overflow-wrap: break-word;
 }
 pre {
   background: var(--surface-1);
