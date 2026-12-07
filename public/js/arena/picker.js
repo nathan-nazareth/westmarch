@@ -180,7 +180,12 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
         // would swallow focus() as a silent no-op; hand the keys back to the
         // slot that was just re-confirmed so the next real action is one
         // keystroke away instead of leaving focus stranded.
-        $(`input-${side}`)?.focus({ preventScroll: true });
+        const inp = $(`input-${side}`);
+        inp?.focus({ preventScroll: true });
+        // A mouse re-confirm deep in the dropdown can leave the box off-screen;
+        // bring it into view so the user sees where the hands landed, matching
+        // the enabled-Resolve path's scroll handoff.
+        inp?.scrollIntoView({ block: "nearest" });
       }
     } else {
       const other = side === "a" ? "b" : "a";
