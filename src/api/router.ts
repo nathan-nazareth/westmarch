@@ -99,19 +99,15 @@ export function createRouter(platform: Platform) {
   // size chunks parse at most FIGHT_CHUNK_ROWS + 1 statements, once, and
   // keep the retained SQL tiny. Every chunk of one flush shares ONE
   // explicit transaction, so the journal write count per flush is the same.
-  // Halved: a chunk copies its INSERT page set through the capped rollback journal once per chunk, so smaller chunks halve the journal copy per flush while chunk boundaries still keep every flush inside one explicit transaction - the same journal write count per flush at a lower copy cost.
-  // Halved again: 16 rows halves the worst-case journal copy once more -
-  // a 142-row flush now walks ten 16-row chunks plus one 12 instead of five
-  // 32-row chunks, so the capped rollback journal copies less per flush at
-  // the same single-transaction cost. Steady-state flushes are rarely more
-  // than two chunks, so the common path is unchanged.
-  // Halved once more: 8 rows halves the worst-case journal copy again -
-  // a 142-row flush now walks seventeen 8-row chunks plus one 6-row chunk,
-  // so the capped rollback journal copies at most half what the 16-row
-  // chunks did, still inside one explicit transaction per flush. The chunk
-  // table and the clamped start index are generated from this constant,
-  // so the fixed-size statement set adapts automatically.
-  const FIGHT_CHUNK_ROWS = 8;
+  // Restored to 16 rows: inside one explicit transaction the capped rollback
+  // journal is written once per CHANGED PAGE, not once per chunk, and the
+  // append-only fights table dirties the same trailing pages at any chunk
+  // size - so halving below 16 bought no journal savings, only more native
+  // statement.run() calls per flush (a steady-state 142-row flush: eleven
+  // 16-row INSERTs instead of seventeen 8-row plus one 6-row). The chunk
+  // table and the clz32 start index are generated from this constant, so
+  // the fixed-size statement set and the walk adapt automatically.
+  const FIGHT_CHUNK_ROWS = 16;
   // The statement table holds the eight fixed INSERT sizes in descending
   // powers of two, so the index of the largest prepared chunk that still
   // fits a flush of n rows is exactly 31 - clz32(n): the flush walk starts
