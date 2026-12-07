@@ -23,6 +23,10 @@ export function prefill() {
   if (a || b) {
     if (a) pick("a", a, { setInput: true });
     if (b) pick("b", b, { setInput: true });
+    // A link that named and resolved both sides: hand keyboard readers to
+    // Resolve the way the backfill and bare-arrival paths do, so a single
+    // Enter starts the named duel instead of hunting for the button.
+    if (a && b) focusResolve();
     // One side arrived with an unknown or missing slug: quietly backfill it
     // with a featured warrior that isn't the filled side, so the duel is
     // never left half-dead even when the filled side is itself a featured

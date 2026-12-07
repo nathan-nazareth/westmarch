@@ -94,6 +94,14 @@ mark {
   border-radius: var(--r-xs);
 }
 
+ /* Images — a shared floor so a portrait or figure can never blow out its
+    track: it grows to the container's width at most and keeps its aspect
+    ratio instead of squashing; pages layer their own framing on top. */
+ img {
+   max-width: 100%;
+   height: auto;
+ }
+
 /* Scrollbar — quiet, themed */
 /* Firefox's quiet equivalent of the webkit rules below — same thumb and
    track colours, so the themed scrollbar holds across engines. width rides
