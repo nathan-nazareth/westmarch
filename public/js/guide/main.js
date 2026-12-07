@@ -300,6 +300,11 @@ input.addEventListener("keydown", (e) => {
       // dead while a door is one row away.
       const fallback = list.find((o) => o.dataset.guideHref);
       if (fallback) pickOpt(fallback);
+      else if (input.value.trim())
+        // The box still holds a query but no row is clickable (the list was
+        // dismissed on blur, or the search is unavailable): Enter opens the
+        // glossary results for the whole query instead of reading as dead.
+        navigate(`/guide/glossary?q=${encodeURIComponent(input.value.trim())}`);
     }
   } else if (e.key === "Escape") {
     e.preventDefault();
