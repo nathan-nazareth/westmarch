@@ -105,7 +105,13 @@ export function createRouter(platform: Platform) {
   // 32-row chunks, so the capped rollback journal copies less per flush at
   // the same single-transaction cost. Steady-state flushes are rarely more
   // than two chunks, so the common path is unchanged.
-  const FIGHT_CHUNK_ROWS = 16;
+  // Halved once more: 8 rows halves the worst-case journal copy again -
+  // a 142-row flush now walks seventeen 8-row chunks plus one 6-row chunk,
+  // so the capped rollback journal copies at most half what the 16-row
+  // chunks did, still inside one explicit transaction per flush. The chunk
+  // table and the clamped start index are generated from this constant,
+  // so the fixed-size statement set adapts automatically.
+  const FIGHT_CHUNK_ROWS = 8;
   // The statement table holds the eight fixed INSERT sizes in descending
   // powers of two, so the index of the largest prepared chunk that still
   // fits a flush of n rows is exactly 31 - clz32(n): the flush walk starts
