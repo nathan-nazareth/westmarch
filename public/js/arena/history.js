@@ -212,8 +212,16 @@ if (histUl) {
     const rowBtn = target.closest("li button");
     if (rowBtn) {
       const li = rowBtn.closest("li");
-      const next = e.key === "ArrowDown" ? li?.nextElementSibling : li?.previousElementSibling;
-      if (!next) return; // last/first row: no wrap for history rows
+      // Wrap at the ends so cycling the visible page needs no re-Tab: the
+      // last row's ArrowDown returns to the first, the first row's ArrowUp
+      // returns to the last — the same cycling the tape rows get. A lone
+      // visible row would wrap onto itself: skip it and leave the keys be.
+      const sibs = Array.from(li.parentElement.children);
+      const idx = sibs.indexOf(li);
+      const next = e.key === "ArrowDown"
+        ? sibs[(idx + 1) % sibs.length]
+        : sibs[(idx - 1 + sibs.length) % sibs.length];
+      if (next === li) return;
       e.preventDefault();
       const stepBtn = next.querySelector("button");
       // The default focus() scrolls only minimally; center the stepped-to row so
