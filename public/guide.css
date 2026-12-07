@@ -107,7 +107,10 @@ body {
   min-height: var(--control-height);
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(138, 47, 31, .25);
+  /* The glow rides the rubric token through color-mix, the same treatment
+     the ::selection wash above uses - so the lamplit leaf re-rides its own
+     warmer --rubric instead of a frozen light-mode hex. */
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--rubric) 25%, transparent);
   /* The hover brightens the CTA's lettering - ease that color shift on the
      shared fast curve so it settles with the .brand link in the same
      header instead of snapping while the shadow and lift already ease. */
@@ -116,7 +119,9 @@ body {
 .arena-link:hover {
   color: #ffe9c8;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(138, 47, 31, .4);
+  /* The lifted glow runs one step deeper - the same rubric token at a
+     stronger wash, so the hover brightens with the token in both schemes. */
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--rubric) 40%, transparent);
 }
 .arena-link:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(138, 47, 31, .25); }
 .arena-link:focus-visible {
