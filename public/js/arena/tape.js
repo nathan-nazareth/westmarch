@@ -124,18 +124,18 @@ function renderTape() {
     // The bars and the two end labels print rounded values; a hover title keeps
     // the exact numbers to hand on — most useful on the power line, where the
     // decimal is what actually decides a close duel.
-    if (!unknownA || !unknownB) {
-      // The Eldest side prints "cannot be measured" in the bar; the hover
-      // title must say the same thing instead of showing a bare 0 next to
-      // the other warrior's real figure.
-      // A keyboard shortcut hint in the title makes the Enter/S row actions
-      // discoverable for mouse users who don't know about the tape keydowns.
-      // The actions work even when one side is the Eldest — the row still
-      // starts the duel or swaps the lineup — so never withhold the hint just
-      // because a bar cannot be measured.
-      const keyHint = " · (focus this row: Enter → duel, S → swap)";
-      div.title = `${row.label} — ${state.a.name}: ${vaTxt} · ${state.b.name}: ${vbTxt}${keyHint}`;
-    }
+    // The Eldest side prints "cannot be measured" in the bar; the hover
+    // title must say the same thing instead of showing a bare 0 next to
+    // the other warrior's real figure. When both sides are Eldest forms the
+    // title carries that wording too — never leave a row with a silent bar
+    // and no explanation for why it reads "?".
+    // A keyboard shortcut hint in the title makes the Enter/S row actions
+    // discoverable for mouse users who don't know about the tape keydowns.
+    // The actions work even when one side is the Eldest — the row still
+    // starts the duel or swaps the lineup — so never withhold the hint just
+    // because a bar cannot be measured.
+    const keyHint = " · (focus this row: Enter → duel, S → swap)";
+    div.title = `${row.label} — ${state.a.name}: ${vaTxt} · ${state.b.name}: ${vbTxt}${keyHint}`;
     // Append bars after tip so focus/blur listeners survive. Must use
     // insertAdjacentHTML: re-assigning innerHTML would re-parse the children
     // and replace the live tip node, so the focus/blur handlers would then
