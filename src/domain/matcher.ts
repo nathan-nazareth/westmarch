@@ -13,7 +13,12 @@ export function cleanCached(s: string): string {
   const cached = cleanCache.get(s);
   if (cached !== undefined) return cached;
   const result = s.replace(/[^a-z0-9]+/g, "");
-  if (cleanCache.size >= 1000) cleanCache.clear();
+  // Evict past a generous soft cap rather than on a low cliff: /api/search
+  // re-cleans the same query across every candidate, so a 1000-entry clamp
+  // wiped the hot memo far too often and forced a recompute pass on the next
+  // search. A larger bound keeps the hot queries resident; memory stays
+  // bounded by the number of distinct cleaned strings the search actually sees.
+  if (cleanCache.size >= 8192) cleanCache.clear();
   cleanCache.set(s, result);
   return result;
 }
