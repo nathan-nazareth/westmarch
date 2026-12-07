@@ -172,6 +172,21 @@ function wireHistoryList(ul) {
       }
     }
   });
+  // A keyboard reader who arms the two-step "Clear all?" guard can now cancel
+  // it with Escape instead of waiting out the four-second disarm timer: the
+  // first Escape hands the armed button straight back to its resting label.
+  (ul.closest("section") ?? ul).addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const section = ul.closest("section");
+    const clearBtn = section ? section.querySelector("[data-history-clear]") : null;
+    if (clearBtn && clearBtn.dataset.armed) {
+      e.preventDefault();
+      clearTimeout(clearConfirmTimer);
+      delete clearBtn.dataset.armed;
+      clearBtn.textContent = "Clear";
+      clearBtn.removeAttribute("aria-label");
+    }
+  });
 }
 
 // A keyboard reader parked on a replay row otherwise has to Tab the whole way
