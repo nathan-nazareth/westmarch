@@ -47,6 +47,13 @@ function syncFloater() {
     btn.textContent = "/ Replace · s Swap";
     btn.disabled = false;
     btn.title = "A mirror duel can't resolve — press / to replace a warrior, or S to swap sides";
+  } else if (state.a || state.b) {
+    // One side is already named: point at the open slot so the next move
+    // reads as filling a single box instead of restarting from a blank board.
+    const open = state.a ? "B" : "A";
+    btn.textContent = `/ Fill ${open}`;
+    btn.disabled = false;
+    btn.title = `Press / to name warrior ${open} and complete the duel`;
   } else {
     // A fresh board needs both sides: the search shortcut is most useful.
     btn.textContent = "/ Search";
