@@ -137,12 +137,13 @@ export function searchRoster(q, excludeSlug) {
   // the same as an empty query so the user sees the top-powers list rather than
   // a near-miss filter that is no better than showing arbitrary fighters.
   if (!qn || qn.length <= 1) {
+    // Dedupe first, cap after: slicing to 20 before dedupe lets two rows that
+    // share one display name crowd out a warrior the user would otherwise see.
     return dedupeByName(
       store.searchIndex
         .filter((c) => c.slug !== excludeSlug)
-        .sort((a, b) => b.power - a.power || a.name.localeCompare(b.name))
-        .slice(0, 20),
-    );
+        .sort((a, b) => b.power - a.power || a.name.localeCompare(b.name)),
+    ).slice(0, 20);
   }
   const hits = dedupeByName(
     store.searchIndex
@@ -156,9 +157,8 @@ export function searchRoster(q, excludeSlug) {
           a.c.name.localeCompare(b.c.name) ||
           a.c.slug.localeCompare(b.c.slug),
       )
-      .slice(0, 20)
       .map((x) => x.c),
-  );
+  ).slice(0, 20);
   if (hits.length) return hits;
   // No match: surface near-miss candidates (stray typos) so the box never
   // reads blank. A query with no plausible near miss (e.g. pure gibberish)
