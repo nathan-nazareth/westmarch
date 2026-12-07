@@ -479,6 +479,10 @@ pre {
   /* A shared tab stop instead of the browser's default 8-space tab, so
      code blocks keep consistent indentation across engines. */
   tab-size: 4;
+  /* Tighten the inherited body line-height (1.55) to 1.5 — the standard
+     step for monospace blocks, so multi-line code reads compact without
+     fighting the surrounding prose rhythm. */
+  line-height: 1.5;
 }
 pre code {
   background: none;
