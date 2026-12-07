@@ -5,7 +5,7 @@
 // static frontend. The Cloudflare Worker (worker/index.ts) is the other
 // adapter for the same routes.
 import { join } from "node:path";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import express from "express";
 import { db, ensureSeeded } from "./src/db/index.js";
@@ -232,21 +232,44 @@ app.use("/api", async (req, res) => {
 });
 
 // ── SPA entry points ───────────────────────────────────────────────────────
-app.get("/", (_req, res) => {
-  res.sendFile(join(PUBLIC, "guide.html"));
-});
+// The shell bodies are small and only change on deploys: read each into
+// memory once, re-stat for mtime, and let the ETag answer conditional
+// loads. Every page load then pays a single stat + a Buffer copy instead of
+// sendFile's open/read of the HTML file.
+const shellCache = new Map<string, { mtimeMs: number; size: number; etag: string; buf: Buffer }>();
+function serveShell(req: express.Request, res: express.Response, name: string) {
+  let entry: { mtimeMs: number; size: number; etag: string; buf: Buffer } | undefined;
+  try {
+    const st = statSync(join(PUBLIC, name));
+    entry = shellCache.get(name);
+    if (!entry || st.mtimeMs !== entry.mtimeMs || st.size !== entry.size) {
+      entry = {
+        mtimeMs: st.mtimeMs,
+        size: st.size,
+        etag: `"${st.size}-${Math.round(st.mtimeMs)}"`,
+        buf: readFileSync(join(PUBLIC, name)),
+      };
+      shellCache.set(name, entry);
+    }
+  } catch {
+    res.status(404).send("Not found");
+    return;
+  }
+  res.setHeader("content-type", "text/html; charset=utf-8");
+  res.setHeader("content-length", entry.buf.length);
+  res.setHeader("etag", entry.etag);
+  res.setHeader("cache-control", "public, max-age=0, must-revalidate");
+  if (req.headers["if-none-match"] === entry.etag) {
+    res.status(304).end();
+    return;
+  }
+  res.status(200).send(entry.buf);
+}
 
-app.get(/^\/guide(?:\/.*)?$/, (_req, res) => {
-  res.sendFile(join(PUBLIC, "guide.html"));
-});
-
-app.get(/^\/arena\/?$/, (_req, res) => {
-  res.sendFile(join(PUBLIC, "arena.html"));
-});
-
-app.get(/^\/nightshift\/?$/, (_req, res) => {
-  res.sendFile(join(PUBLIC, "nightshift.html"));
-});
+app.get("/", (req, res) => serveShell(req, res, "guide.html"));
+app.get(/^\/guide(?:\/.*)?$/, (req, res) => serveShell(req, res, "guide.html"));
+app.get(/^\/arena\/?$/, (req, res) => serveShell(req, res, "arena.html"));
+app.get(/^\/nightshift\/?$/, (req, res) => serveShell(req, res, "nightshift.html"));
 
 // Static assets
 // Cache by type on the hot browser path: HTML SPA shells revalidate on every
