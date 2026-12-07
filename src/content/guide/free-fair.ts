@@ -23,7 +23,7 @@ The **Lithe** is a season-name used in the Shire for the summer half-year (*The 
 - **Alfa-dûr** (New Year's Day)
 - **Lithess** (Midsummer, the day of the Fair itself)
 
-So that the Mayor's visible work was almost entirely to preside, while actual governance remained with the families themselves (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays").
+So that the Mayor's visible work was almost entirely to preside, while actual governance remained with the families themselves: the Shire had no standing army, no court of law beyond the Watch, no bureaucracy beyond the Messenger Service (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays"). The Prologue is plain that "the Shire-holidays" were the only formal civic occasions the families observed, and the Mayor's ceremonial role — presiding at the three Shire-holidays listed above — was the entire public face of Shire government.
 
 Of the three Shire-holidays, **Lithess** (Midsummer) was the very day of the Free Fair: the election of the Mayor and the Midsummer banquet fell on one occasion, which is why the Prologue's list of Shire-holidays ends at the Fair itself (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays").
 
@@ -42,7 +42,7 @@ Then, in the Fourth Age (the *Tale of Years* totals it at 44 years from the end 
 
 **Sources.** *The Fellowship of the Ring*, Prologue ("Of the Ordering of the Shire", "Of the Shire-Records"); *The Return of the King*, "The Scouring of the Shire", "The Grey Havens", and Appendix B ("The Tale of Years"); J.R.R. Tolkien, *The Letters of J.R.R. Tolkien*, Letter 214 (the Shire as a "free country" of Hobbits, whose self-government Tolkien defended against the notion that the Hobbits were ruled by external authority).
 
-Cross-references: [[will-whitfoot]], [[samwise-gamgee]], [[frodo-baggins]], [[michel-delving]], [[took-family]], [[meriadoc-brandybuck]], [[isengrim-took]], [[bucca]], [[aragorn]], [[arvedui]], [[yule]]
+Cross-references: [[will-whitfoot]], [[samwise-gamgee]], [[frodo-baggins]], [[michel-delving]], [[took-family]], [[meriadoc-brandybuck]], [[isengrim-took]], [[bucca]], [[aragorn]], [[arvedui]], [[yule]], [[lithess]], [[alfa-dûr]]
 `,
 };
 
