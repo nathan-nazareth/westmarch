@@ -109,5 +109,4 @@ export const pack: Pack = {
   placeDeep: {},
   placeRegions: {},
   placeAliases: {},
-  roster: [],
 };

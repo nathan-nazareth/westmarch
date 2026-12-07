@@ -73,6 +73,12 @@ export const pack: Pack = {
       "Gundor. From its walls Fingon High King watched the approaching host of Morgoth " +
       "before the Nirnaeth Arnoediad, and there the heralds of Morgoth were met at the " +
       "outworks of the Barad Eithel.",
+
+    "narchost":
+      "The tower stands empty; the vigilance has failed, and evil things hold the guard. " +
+      "After the Last Alliance the tower was manned by Men of Westernesse, but over long " +
+      "years it was taken by the servants of Sauron and now keeps watch on the borders " +
+      "of Mordor, a silent witness to the endless war.",
   },
 
   // ── Fix one bad region filing: cuivienen from invalid heading ──
@@ -101,14 +107,6 @@ export const pack: Pack = {
 
   placeAliases: {
     "narchost": ["Tower of the Teeth", "North Tower"],
-  },
-
-  placeDeep: {
-    "narchost":
-      "The tower stands empty; the vigilance has failed, and evil things hold the guard. " +
-      "After the Last Alliance the tower was manned by Men of Westernesse, but over long " +
-      "years it was taken by the servants of Sauron and now keeps watch on the borders " +
-      "of Mordor, a silent witness to the endless war.",
   },
 
   // Empty collections for the fields this pack does not touch.
