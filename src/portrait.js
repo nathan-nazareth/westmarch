@@ -78,6 +78,14 @@ export function matchPortraitFile(files, keys) {
     const shape = shapeOf(f);
     const rank = shape.rank;
     if (rank < 0) continue;
+    // A file ranked strictly worse than the current best can never satisfy
+    // the update test below (rank < bestRank is false, the rank === bestRank
+    // name-tie-break is also unreachable), so skip the keys.has() Set lookup
+    // for it: once a .png (rank 0) is on board, every aliased .webp/.svg/.gif
+    // that follows no longer pays a membership test on the hot path. Result
+    // is bit-identical - a worse-ranked file leaves `best` and `bestRank`
+    // exactly as the old code left them.
+    if (rank > bestRank) continue;
     if (!shape.stem || !keys.has(shape.stem)) continue;
     if (rank < bestRank || (rank === bestRank && f < best)) {
       best = f;

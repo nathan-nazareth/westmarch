@@ -429,6 +429,9 @@ pre {
   padding: var(--sp-4);
   overflow-x: auto;
   margin: 0 0 var(--sp-3);
+  /* A shared tab stop instead of the browser's default 8-space tab, so
+     code blocks keep consistent indentation across engines. */
+  tab-size: 4;
 }
 pre code {
   background: none;

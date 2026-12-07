@@ -943,7 +943,15 @@ export function wireSearchBoxes() {
             if (status) status.textContent = `${opponent.name} already stands on the other side — pick a different warrior.`;
             return;
           }
-          const hit = store.searchIndex.find((c) => c.slug !== opponent?.slug && c.tokens.some((t) => t === q));
+          let hit = store.searchIndex.find((c) => c.slug !== opponent?.slug && c.tokens.some((t) => t === q));
+          // A fully-typed name that only prefixes a warrior ("saur" → Sauron) should
+          // load on Tab too: a top fuzzy score of 85+ is prefix territory and the
+          // 3-char floor keeps two-letter prefixes too ambiguous to auto-pick — one
+          // Tab lands the ready pick instead of a "closest match" miss message that
+          // asks for a retype.
+          if (!hit && q.length >= 3 && topScore(input.value.trim(), opponent?.slug) >= 85) {
+            hit = searchRoster(input.value.trim(), opponent?.slug)[0];
+          }
           // innerHTML, not textContent: the miss message now carries a clickable
           // closest-match link. Every dynamic value in those messages is esc()
           // -ed before it reaches here.
