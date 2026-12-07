@@ -1,10 +1,10 @@
 # Image-generator prompts — one per subject in the roster
 
-Every entry below is a self-contained Gemini prompt for a single subject: one
-character, creature, animal, object or artefact. Each describes only what is
-visible — species and build, face, hair, eyes, skin, apparent age, clothing,
-footwear, jewellery, weapons and gear. No biography, no story, no scene, no
-pose, no direction beyond the subject's own appearance.
+Every entry below is a self-contained Gemini prompt for a single subject:
+one character, creature, animal, object or artefact. Each describes only what
+is visible — species and build, face, hair, eyes, skin, apparent age,
+clothing, footwear, jewellery, weapons and gear. No biography, no story, no
+scene, no pose, no direction beyond the subject's own appearance.
 
 ### Shared conventions (apply to every prompt)
 
@@ -14,30 +14,88 @@ pose, no direction beyond the subject's own appearance.
 - No text, captions, signatures or watermarks.
 - Follow every stated detail exactly and invent nothing further.
 
+### Source hierarchy
+
+The Hobbit, then The Lord of the Rings, then The Silmarillion, then
+Unfinished Tales, then The History of Middle-earth (incl. the Shibboleth of
+Fëanor and The Nature of Middle-earth), then the Letters. Where versions
+differ, the later published text wins; where a trait is stated nowhere, the
+prompt leaves it unspecified rather than inventing it.
+
 ### Canon conventions behind the entries
 
 Where Tolkien states a trait for a people, the entries use that trait and
 nothing more:
 
-- **Noldor** — "tall, fair of skin and grey-eyed, though their locks were
-  dark, save in the golden house of Finarfin" (Foreword to the Second Edition).
-- **The Edain and their Dúnedain descendants** — tall, grey-eyed,
-  long-haired ("Of the Edain").
+- **The Eldar (all kinds)** — "tall, fair of skin and grey-eyed, though
+  their locks were dark, save in the golden house of Finarfin" (Foreword to
+  the Second Edition). This baseline therefore covers Noldor, Sindar and
+  Teleri alike; they are not interchangeable, but no separate eye, skin or
+  hair colours are recorded for them.
+- **Golden-haired exceptions** — the House of Finarfin (Finarfin,
+  Finrod, Angrod, Aegnor, Galadriel, Orodreth, and through them Arwen and
+  her kin), Glorfindel and Idril golden (Shibboleth of Fëanor); Maedhros
+  copper-red and Amrod and Amras reddish-brown (Shibboleth); Nerdanel
+  red-brown, her father Mahtan having been the only Noldo so recorded.
+- **The Edain and their Dúnedain descendants** — "tall and fair of skin,
+  and grey-eyed, and long-haired" (The Silmarillion, "Of the Edain"); the
+  folk of Hador yellow-haired and blue-eyed, the folk of Bëor dark-haired
+  (Unfinished Tales, "Of Tuor"; Narn i Hîn Húram). Gondor's kings and
+  stewards carry dark hair and grey eyes after their people; the kings of
+  Arthedain and Arnor wear the Elendilmir, a white gem bound on the brow.
+- **The Rohirrim** — descend from Northmen of the Éothéod line: tall,
+  fair-skinned, long yellow-haired (Appendix F; "Of Tuor" on Northmen);
+  no eye colour is recorded for them.
 - **Hobbit breeds** — Harfoots smaller and browner of skin and beardless;
   Fallohides fairer of skin and hair, taller and slimmer; Stoors broad and
-  solid (Prologue, "Concerning Hobbits").
-- **Ents** — "tall strong Ents, clean-limbed and smooth-skinned like
-  forest-trees in their prime" (Fellowship of the Ring).
-- **Orcs** — the snaga is small, hunched and night-bound; the Uruk-hai are
-  taller and straight-limbed (The Hobbit; Return of the King).
-- **The Dragon-helm of Dor-lómin** — dwarf-wrought, of the House of Hador,
-  crowned with a golden dragon.
-- **The Arkenstone** — "like a globe with a thousand facets; it shone like
-  silver in the firelight, like water in the sun, like snow under the stars"
-  (The Hobbit, "A Warm Welcome").
+  solid, and the only breed that grows beards (Prologue, "Concerning
+  Hobbits"). Shire-folk wear bright colours — green and yellow — and go
+  barefoot or in soft shoes; their curly hair is brown.
+- **Dwarves** — short, stout, broad and bearded; long beards forked or
+  plaited. Recorded colours only: Fíli and Kíli yellow beards; Dwalin
+  blue beard; Balin white; Thórin's not stated (The Hobbit). Durin's folk
+  wear iron mail and broad helms.
+- **Elves of the wood and sea** — Legolas's hair is nowhere stated and is
+  left so; Celeborn is silver-haired; Thranduil wears a crown of berries
+  and red autumn leaves and carries a carven staff (The Hobbit); the
+  Galadhrim are grey-clad (Fellowship of the Ring).
+- **Ainur** — Valar and Maiar take forms of their choosing; the entries
+  show them ageless and radiant, and give them no invented humanoid
+  colouring. Arien is faceless flame; Sauron in fair form is a tall
+  lord; the Nazgûl are faceless under their hoods; the Balrog is shadow
+  and flame and is shown shapeless except in silhouette.
+- **Ents and Entwives** — "tall strong Ents, clean-limbed and
+  smooth-skinned like forest-trees in their prime" (Fellowship of the
+  Ring); tree-formed, bark-skinned, leaf-crowned. Entwives are like young
+  trees in spring.
+- **Orcs** — the snaga is small, hunched and crook-backed; the Uruk-hai
+  are taller, straight-limbed and broad; Olog-hai are troll-kind grown
+  cunning (Return of the King, Appendix F). Skin colour is nowhere
+  recorded and is left unspecified.
+- **Dragons** — winged, four-legged fire-drakes unless stated otherwise;
+  no measurements are invented. Smaug is red-gold, "Smaug the Golden"
+  (The Hobbit); Ancalagon is the mightiest of winged fire-drakes
+  (Silmarillion).
+- **Wolves and hounds** — Huan is a great hound, grey-coated
+  (Silmarillion); Carcharoth is red-eyed and monstrous; Draugluin is the
+  sire of werewolves, shown wolfish and gaunt.
+- **Beasts of the Rohirrim** — the mearas are white or grey, lordly and
+  swift (Return of the King, Appendix A); Shadowfax silver-grey.
+- **The Dragon-helm of Dor-lómin** — dwarf-wrought, of the House of
+  Hador, crowned with a golden dragon; it has a visor of steel.
+- **The Arkenstone** — "like a globe with a thousand facets; it shone
+  like silver in the firelight, like water in the sun, like snow under
+  the stars" (The Hobbit, "A Warm Welcome") — a bare white gem, shown
+  without any mounting.
+- **Rings of power** — the Three are unseen and unmounted in the tales;
+  they are shown as plain gold bands, the Ring of Barahir alone set with
+  two green gems (Silmarillion, "Of the Ruin of Beleriand").
 
 Where the texts record nothing — an unmentioned hair colour, an unrecorded
-build — the prompt leaves that trait unspecified rather than inventing it.
+build, a skin or eye shade, a precise age — the prompt leaves that trait
+unspecified or reduces it to a plain neutral choice, rather than inventing
+it. Restraints of dress and office (a king's crown, a steward's rod, a
+ranger's weathered cloak) are kept plain and neutral, never ornate.
 
 ## Aegnor
 
