@@ -24,8 +24,12 @@ export function updateCenter() {
   // Mirror the current lineup in the tab title: a live, shareable label when a
   // reader backgrounds the tab mid-duel, with no handler wiring to maintain.
   const baseTitle = "Westmarch Arena";
-  if (both) document.title = `${state.a.name} vs ${state.b.name} — ${baseTitle}`;
-  else if (state.a) document.title = `${state.a.name} vs ? — ${baseTitle}`;
+  // The power figures ride the title too: a reader who backgrounds the tab
+  // mid-pick sees not just who stands where but how the matchup leans —
+  // the same ⚡ reading the tape's toggle button prints.
+  const pwOf = (c) => `⚡${isEldest(c) ? UNKNOWN : c.power}`;
+  if (both) document.title = `${state.a.name} ${pwOf(state.a)} vs ${state.b.name} ${pwOf(state.b)} — ${baseTitle}`;
+  else if (state.a) document.title = `${state.a.name} ${pwOf(state.a)} vs ? — ${baseTitle}`;
   else document.title = baseTitle;
   const tape = $("tape");
   const tapeLabel = $("tape-label");
