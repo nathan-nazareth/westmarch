@@ -21,7 +21,7 @@ export async function renderDictionary(presetQuery = "") {
       <p class="desc intro">Every name here is Tolkien's own coinage — things, peoples, languages, plants and sayings that exist in no other book. Persons and places have their own pages (find them all in the <a href="/guide/glossary">Glossary</a>); this is for the rest of the vocabulary. And like any good dictionary, it can grow: add a word of the books below.</p>
       <div class="dict-filter-wrap">
         <input id="dict-filter" type="text" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
-        <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search" hidden>✕</button>
+        <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search" title="Clear search" hidden>✕</button>
       </div>
       <p id="dict-count" class="quiet"></p>
       <div id="dict-list"></div>

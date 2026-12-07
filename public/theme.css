@@ -492,6 +492,10 @@ code, pre {
 }
 code {
   font-size: 0.85em;
+  /* Digits in an inline token stay column-aligned: tabular figures give
+     every numeral one constant width, riding the same numeric treatment the
+     data cells above already carry — one numeric source across mono text. */
+  font-variant-numeric: tabular-nums;
   background: var(--surface-2);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-xs);
