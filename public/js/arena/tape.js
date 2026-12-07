@@ -97,7 +97,11 @@ function renderTape() {
     const tip = document.createElement("div");
     tip.className = `tape-tip${(va > vb ? " lead-a" : va < vb ? " lead-b" : "")}`;
     tip.hidden = true;
-    tip.innerHTML = `<span class="tw">${esc(state.a.name)} · <b>${vaTxt}</b></span><span class="tl">${esc(state.b.name)} · <b>${vbTxt}</b></span>`;
+    // A visual key-hint in the tip helps sighted keyboard users who focus a
+    // row without hovering: the aria-label already names the shortcuts for
+    // screen readers, but the tip is the only place a keyboard-only reader
+    // sees them without the mouse title.
+    tip.innerHTML = `<span class="tw">${esc(state.a.name)} · <b>${vaTxt}</b></span><span class="tl">${esc(state.b.name)} · <b>${vbTxt}</b></span><span class="thint">Enter → duel · S → swap</span>`;
     div.appendChild(tip);
     // The tip panel shows on focus for keyboard users AND on hover for mouse
     // users, so anyone resting a cursor on a row sees which side of it leads

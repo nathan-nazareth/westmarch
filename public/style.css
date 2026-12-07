@@ -362,6 +362,7 @@ h1 {
 .tape-tip .tw, .tape-tip .tl { display: inline-block; width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tape-tip .tw { text-align: left; }
 .tape-tip .tl { text-align: right; }
+.tape-tip .thint { display: block; margin-top: 4px; font-size: 0.72em; opacity: 0.65; letter-spacing: 0.02em; }
 .tape-row:focus-within > .tape-tip, .tape-row:focus > .tape-tip { display: block; }
 /* Subtle hover lift on focusable tape rows signals interactivity — the row
    brightens slightly and gains a hairline highlight so keyboard users know
