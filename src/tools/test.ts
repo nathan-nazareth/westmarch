@@ -193,9 +193,6 @@ db.exec("PRAGMA busy_timeout = 30000;");
 
   // 6c-6. A portrait file may belong to one fighter only. Two fighters who
   // share a name-key would send the same picture to whichever came first.
-  // Exception: two different characters with the same book name (Mablung,
-  // Finduilas) deliberately share a portrait.
-  const SHARED_PORTRAIT = new Set(["mablung|mablung-of-ithilien", "finduilas|finduilas-of-dol-amroth"]);
   let ambiguousImages: string[] = [];
   try {
     const { readdirSync } = await import("node:fs");
@@ -204,10 +201,7 @@ db.exec("PRAGMA busy_timeout = 30000;");
       const stem = file.replace(/\.[^.]+$/, "").normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
       const owners = keyOwners.get(stem);
-      if (owners && owners.size > 1) {
-        const pair = [...owners].sort().join("|");
-        if (!SHARED_PORTRAIT.has(pair)) ambiguousImages.push(`${file} -> ${[...owners].join(", ")}`);
-      }
+      if (owners && owners.size > 1) ambiguousImages.push(`${file} -> ${[...owners].join(", ")}`);
     }
   } catch { /* no images directory: nothing to check */ }
   // Exception: melkor-prime/morgoth-diminished and gandalf/gandalf-the-grey are the same person in different forms

@@ -36,7 +36,7 @@ export const pack: Pack = {
     ],
   ],
 
-  // ─── Deep text: the new places and the four deepened endings ──────────────
+  // Deep text for the new and revised places (required — the seed checks every slug).
   placeDeep: {
     "calen": "The hamlet was abandoned after the fell-drake sighting; the thatched cottages fell to ruin, and the lane overgrown. By the Fourth Age only a standing stone marks the spot, and the East Road bypasses it entirely.",
 
@@ -65,7 +65,7 @@ export const pack: Pack = {
     "dol-amroth": ["the Swan-knights' city"],
   },
 
-  // ─── Empty collections for fields this pack does not touch ───────────────
+  // ─── Empty collections for fields this pack does not touch ────────────────
   characters: {},
   dictionary: [],
   articles: [],

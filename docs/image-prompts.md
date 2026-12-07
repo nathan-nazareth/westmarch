@@ -1,25 +1,10 @@
-# Image-generator prompts — one per character
+# Image-generator prompts — one per character missing a new portrait
 
-One prompt per character, written for Google Gemini. Every prompt describes
-**appearance only**: species and anatomy, face, hair, facial hair, eyes, skin
-or other covering, build and apparent age, clothing, footwear, accessories,
-and any weapon or object that is part of that character's visual identity.
-No biography, no history, no story scene, no pose, no background, no invented
-detail dressed up as canon.
-
-**Shared conventions for every prompt below** — a single full-length portrait
-of the named character, photorealistic, even soft light, plain dark
-background, no text, no other figures, no watermark. Keep the expression calm
-and neutral unless the prompt says the face itself is distinctive. Follow
-every stated detail exactly and add nothing that is not stated.
-
-**Where the texts are silent.** Attributes come from Tolkien's books and
-letters. When the books record nothing about a character's face or clothes,
-the prompt stays close to what is recorded and to the plain description of
-that character's people, rather than inventing an individual appearance.
-Group habits (Noldor elves are dark-haired and grey-eyed, Sindar elves fair,
-Dwarves broad and bearded, Hobbits small and brown-eyed, Rohirrim tall and
-fair) stand in for details the texts never fix.
+Bespoke per-character prompts: one pi session per 5 characters, each session
+reading that character's own text and deriving every attribute from it —
+layered clothing, hair color/length/style, beard, eyes, skin, build, age,
+weapon (named or reasoned), footwear, jewelry, and story-specific poses.
+Nothing generic, nothing left to the generator.
 
 ## Aegnor
 

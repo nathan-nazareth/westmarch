@@ -76,7 +76,7 @@ export const pack: Pack = {
   },
 
   placeRegions: {
-    "Rohan & Gondor": ["amon-din"],
+    "Rohan & Gondor": ["lond-daer", "amon-din"],
   },
 
   placeAliases: {

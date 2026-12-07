@@ -31,6 +31,7 @@ export const pack: Pack = {
   },
 
   placeRegions: {
+    "The Misty Mountains & the North": ["cuivienen"],
     "Beleriand — the Drowned West": ["narog"]
   },
 

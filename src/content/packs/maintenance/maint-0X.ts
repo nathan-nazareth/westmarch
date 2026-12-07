@@ -40,45 +40,6 @@
 //   forodwaith: appears in LotR Appendices; NOT in Silmarillion — tag l,s → l
 //   rhun: appears in LotR Appendices; NOT in Silmarillion — tag l,s → l
 
-// Batch 11 (this sweep): place book tags re-checked against the corpus. Each row
-// is copied in full from the pack that owns it; only the books tag changes.
-//   caradhras, dimrill-dale: l,s → l. Named 50x and 20x in LotR (text and
-//     appendices), 0x in the Silmarillion — the tag over-claimed the Silmarillion.
-//   lindon, eregion, annuminas, cardolan, rhudaur, fornost: s → s,l. The
-//     Silmarillion's "Of the Rings of Power" names them (Lindon, Annúminas,
-//     Cardolan, Rhudaur, Fornost) and the appendices name them too, so "s" alone
-//     under-claimed the appendices.
-//   belfalas, pelargir: l → l,s. The Silmarillion names them ("the Bay of
-//     Belfalas"; "their haven was Pelargir above the mouths of Anduin the Great"),
-//     so "l" alone under-claimed the Silmarillion.
-//   eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie,
-//     meneltarma, arvernien, ered-gorgoroth: s → s,l. All are named in the
-//     appendices as well as the Silmarillion.
-
-// Batch 11 (this sweep): place book tags re-checked against the corpus. Each row
-// is copied in full from the pack that owns it; only the books tag changes.
-//   caradhras, dimrill-dale: l,s → l. Named 50x and 20x in LotR (text and
-//     appendices), 0x in the Silmarillion — the tag over-claimed the Silmarillion.
-//   lindon, eregion, annuminas, cardolan, rhudaur, fornost: s → s,l. The
-//     Silmarillion's "Of the Rings of Power" names them (Lindon, Annúminas,
-//     Cardolan, Rhudaur, Fornost) and the appendices name them too, so "s" alone
-//     under-claimed the appendices.
-//   belfalas, pelargir: l → l,s. The Silmarillion names them ("the Bay of
-//     Belfalas"; "their haven was Pelargir above the mouths of Anduin the Great"),
-//     so "l" alone under-claimed the Silmarillion.
-//   eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie,
-//     meneltarma, arvernien, ered-gorgoroth: s → s,l. All are named in the
-//     appendices as well as the Silmarillion.
-//
-// Batch 12 (this sweep): four Valar book-attribution corrections (orome, mandos,
-// yavanna, nienna) and four character content fixes (cirdan, galadriel, elros, turgon,
-// herumor) — all tags corrected to s,l where attested in LotR appendices.
-//
-// Batch 13 (this sweep): character book-attribution corrections — irmo, este, osse,
-// ilmare (s → s,l); bifur, bombur, dori, nori (h → h,l); bert, william-huggins
-// (h → h,l); golfimbul (h,l → h). Place corrections — iron-hills, mount-gundabad
-// (h,s → h,l). All verified against corpus (.tmp-books/*.txt) by grep sweep.
-
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
@@ -103,6 +64,7 @@ export const pack: Pack = {
 //   elwing: s → s,l (named in Silmarillion and LotR appendices).
 //   finrod-felagund: s → s,l (named in Silmarillion and LotR appendices).
 
+  // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
     // ── Batch 40: corpus-verified book-tag corrections ──
     // ar-pharazon: appears in Silmarillion (Akallabêth) AND LotR Appendices — tag s → s,l
@@ -211,12 +173,7 @@ export const pack: Pack = {
   ],
 
   placeRegions: {},
-  placeDeep: {
-    "narog": "The river of Nargothrond in Beleriand, flowing from the Ivrin springs through the caves of the Noldor. Finrod Felagund built Nargothrond in its gorge. Glaurung sacked it and defiled its waters; the river ran red with the blood of the Elves. In the Narn i Chîn Húrin it is the river Túrin crossed at the Ford of Brithiach. It is a river of the First Age, of the Silmarillion — not a Misty Mountains crossing for hobbits.",
-    "aldburg": "The old capital is a town still; the mound of Eorl stands, the Folde is green, and the Rohirrim remember the first King.",
-    "deephallow": "The low fields flood still; the hobbits of the Southfarthing drain them, and the pipe-weed grows sweet.",
-    "mount-gram": "The mountain stands in the Ettenmoors; Golfimbul's skull is a tale, and the trolls keep their distance."
-  },
+  placeDeep: {},
   placeAliases: {},
   dictionary: [],
   articles: [],

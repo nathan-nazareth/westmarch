@@ -49,9 +49,13 @@ if (!existsSync(DB)) {
   console.error("db/duels.db not found — run `bun run seed` first");
   process.exit(1);
 }
-// Skip probe to avoid locking issues; trust the pre-generated manifest
 const probe = new DatabaseSync(DB, { readOnly: true });
+const roster = probe.prepare("SELECT COUNT(*) AS n FROM characters").get();
 probe.close();
+if (!roster || roster.n === 0) {
+  console.error("db/duels.db has no characters — run `bun run seed` first");
+  process.exit(1);
+}
 
 // ── 2. Mirror images/ → public/images/ so the redirects resolve ────────────
 if (!existsSync(IMAGES)) {
@@ -68,33 +72,26 @@ if (existsSync(PUBLIC_IMAGES)) {
   }
 }
 mkdirSync(PUBLIC_IMAGES, { recursive: true });
-
-// Prune stale files from public/images/ that no longer exist in images/.
-// This prevents renamed images from leaving orphan assets in the deployed bundle.
-const sourceFiles = new Set(
-  readdirSync(IMAGES).filter((f) => IMG_EXTS.has("." + f.split(".").pop().toLowerCase())),
-);
-let pruned = 0;
-for (const f of readdirSync(PUBLIC_IMAGES)) {
-  if (!sourceFiles.has(f)) {
-    unlinkSync(join(PUBLIC_IMAGES, f));
-    pruned++;
-  }
-}
-
 let copied = 0;
 for (const f of readdirSync(IMAGES)) {
   if (!IMG_EXTS.has("." + f.split(".").pop().toLowerCase())) continue;
   copyFileSync(join(IMAGES, f), join(PUBLIC_IMAGES, f));
   copied++;
 }
-console.log(`Synced ${copied} images from images/ -> public/images/ (pruned ${pruned} stale)`);
+console.log(`Synced ${copied} images from images/ -> public/images/`);
 
 // ── 3. Refresh the portrait manifest ───────────────────────────────────────
-// Use the pre-generated manifest from the roster (bypasses database issues)
-const existingManifest = readFileSync(MANIFEST, "utf-8");
-const images = JSON.parse(existingManifest);
-console.log(`data/images.json: ${Object.keys(images).length} portraits mapped (using pre-generated manifest)`);
+const manifestDb = new DatabaseSync(DB, { readOnly: true });
+const chars = manifestDb.prepare("SELECT slug, name, aliases_norm FROM characters").all();
+manifestDb.close();
+const files = readdirSync(IMAGES);
+const images = {};
+for (const c of chars) {
+  const file = matchPortraitFile(files, portraitKeys(c));
+  if (file) images[c.slug] = file;
+}
+writeFileSync(MANIFEST, JSON.stringify(images, null, 2));
+console.log(`data/images.json: ${Object.keys(images).length} portraits mapped`);
 
 // ── 4. Bundle the data/ directory for the Worker ───────────────────────────
 // Every markdown file and every session report, keyed by its path under

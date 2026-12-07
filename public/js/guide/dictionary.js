@@ -133,15 +133,10 @@ export async function renderDictionary(presetQuery = "") {
     if (!btn) return;
     const word = btn.getAttribute("data-word") || "";
     btn.disabled = true;
-    try {
-      const d = await getJson(`/api/guide/dictionary/${encodeURIComponent(word)}`);
-      const box = btn.closest(".dict-gloss");
-      if (d && d.gloss && box) box.innerHTML = esc(d.gloss);
-      else btn.remove(); // no full gloss on the server — the excerpt is all there is
-    } catch {
-      // The fetch failed (network hiccup): keep the button so the reader can retry.
-      btn.disabled = false;
-    }
+    const d = await getJson(`/api/guide/dictionary/${encodeURIComponent(word)}`);
+    const box = btn.closest(".dict-gloss");
+    if (d && d.gloss && box) box.innerHTML = esc(d.gloss);
+    else btn.remove();
   });
 
   $("dict-form").addEventListener("submit", async (e) => {

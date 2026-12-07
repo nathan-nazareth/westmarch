@@ -23,7 +23,7 @@ export const pack: Pack = {
     "gwaihir": ["h,l",
       "The Windlord \u2014 greatest eagle of the Third Age. He rescues Gandalf from Orthanc, carries him from the mountain, and at the very end plucks two exhausted hobbits off the slopes of Mount Doom.",
       "He bore Gandalf out of friendship and an old debt of healing \u2014 the wizard once mended him of a wound \u2014 and paid it past all expectation: the rescue from Orthanc, the ride from Zirakzigil's peak, and at the world's end the last flight into Mordor's ruin. For when the mountain burned and the field ran with lava, two small figures stood on it, waving \u2014 and the eagles came. So the tale of the Ring ends, lifted on wings."],
-    "landroval": ["h,l",
+    "landroval": ["l",
       "Gwaihir's brother, broad-winged, who flies at the Black Gate when the eagles come at last.",
       "He was one of the three great eagles of the last war, and at the Morannon he and his folk fell on the Nazg\u00fbl's winged beasts from above, holding the sky until the world broke. He returned north with his kindred after, to the high eyries of the Misty Mountains."],
 
@@ -117,12 +117,8 @@ export const pack: Pack = {
       "The icy waste of the far north, remnant of Morgoth's old cold \u2014 the realm of the Forodwaith, Men of far-off days who awoke in the North and fell early under the Shadow. Their remnant, the Lossoth or Snowmen of Forochel, dwell on the great Cape of Forochel that shuts the immense bay, living in snow-huts and sliding carts on the ice. Here Arvedui Last-king perished in the Bay of Forochel in 1974, and the palant\u00edri of Annuminas and Amon S\u00fbl were lost in the shipwreck. The cold endures, a lingering echo of the First Dark Lord's dominion, hardly more than a hundred leagues north of the Shire."],
 
     // From session-01.ts (Ilmarin)
-    ["ilmarin", "Ilmarin", "realm", "h,l",
+    ["ilmarin", "Ilmarin", "hall", "l",
       "The dwelling of Manw\u00eb and Varda on the summit of Taniquetil, from whose windows they look out over all Arda."],
-
-    // New place: Rivendell (Imladris) — corrected from h,l,s to h,l
-    ["rivendell", "Rivendell (Imladris)", "city", "h,l",
-      "Elrond's valley — the Last Homely House, hidden in a cleft of the mountains, where food is good, songs run late, and councils decide the fate of rings. Bilbo retires here; Frodo recovers here twice."],
 
     // New place: Towers of the Teeth (Carchost & Narchost)
     ["towers-of-the-teeth", "Towers of the Teeth (Carchost & Narchost)", "fortress", "l",
@@ -130,9 +126,6 @@ export const pack: Pack = {
     // New place: Glittering Caves of Aglarond (behind Helm's Deep)
     ["glittering-caves", "Glittering Caves (Aglarond)", "caves", "l",
       "The caverns behind Helm's Deep, where Gimli went with Legolas after the war and which he made his lordship as Lord of the Glittering Caves."],
-    // New place: Arnor — the North-kingdom of the Dúnedain
-    ["arnor", "Arnor", "realm", "l", // Verified: LOTR Appendices ("The North-kingdom and the Dúnedain")
-      "The North-kingdom of the Dúnedain, founded by Elendil in SA 3320, with its capital first at Annúminas and later at Fornost Erain; it split into Arthedain, Cardolan and Rhudaur in TA 861, and Arthedain fell to the Witch-king in TA 1974."],
   ],
 
   // Deepened place endings (spoiler-gated)
@@ -153,20 +146,16 @@ export const pack: Pack = {
     "trollshaws": "The three trolls stand as stone still; the Road runs past them, and travellers hurry by at night. Pippin knew the story well \u2014 Bilbo and Frodo had told it often \u2014 and he looked at the stone trolls with suspicion, wondering if some magic might suddenly bring them to life again.",
     // glittering-caves: book-attested detail \u2014 Gimli became Lord of the Glittering Caves.
     "glittering-caves": "After the fall of Sauron, Gimli brought south Dwarf-folk of Erebor and became Lord of the Glittering Caves; Legolas went with him and they stood together among the crystals, and Gimli said never before had a Dwarf claimed a victory over an Elf in a contest of words.",
-    // arnor: book-attested detail from LOTR Appendices — the kingdom's line ended but the chieftains of the Dúnedain kept the kingly heirlooms
-    "arnor": "The kingdom is gone; its capital Fornost stands green and empty, and the grass grows over the streets. The line of Elendil endured in the chieftains of the Dúnedain, who kept the Ring of Barahir, the shards of Narsil, the Star of Elendil, and the Sceptre of Annúminas through the long years until the King returned.",
   },
 
   placeRegions: {
     "Mordor": ["towers-of-the-teeth"],
-    "Rohan & Gondor": ["glittering-caves"],
-    "The Shire & Eriador": ["arnor"]
+    "Rohan & Gondor": ["glittering-caves"]
   },
 
   placeAliases: {
     "towers-of-the-teeth": ["Carchost", "Narchost", "Towers of the Teeth", "Teeth of Mordor"],
-    "glittering-caves": ["Aglarond", "the Glittering Caves", "caves of Aglarond"],
-    "arnor": ["North-kingdom", "Kingdom of Arnor", "Northern Kingdom"]
+    "glittering-caves": ["Aglarond", "the Glittering Caves", "caves of Aglarond"]
   },
 
   // No dictionary changes this batch (word-form matching requires more care).

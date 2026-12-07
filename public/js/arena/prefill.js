@@ -1,5 +1,5 @@
 // ── Featured matchup when arriving without ?a=&b= — the classic on the bridge.
-import { REDUCED, resolveFighter, state, store } from "./core.js";
+import { resolveFighter, state, store } from "./core.js";
 import { pick } from "./picker.js";
 
 // A link that left one side unnamed — or named both sides the same — arrives
@@ -14,7 +14,7 @@ function focusResolve() {
     // button can sit below the fold, and a focus with preventScroll alone is
     // invisible to mouse users. "nearest" brings it into view only when it is
     // not already on screen, so a settled viewport never jumps.
-    btn.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+    btn.scrollIntoView({ block: "nearest" });
   }
 }
 

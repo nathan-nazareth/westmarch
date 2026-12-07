@@ -23,6 +23,7 @@ export const pack: Pack = {
     "The alias 'mablung' was shared by both mablung and mablung-of-ithilien, causing the linker test to fail when 'Mablung' (capitalized per the books) links to the main mablung page instead of mablung-of-ithilien. Removing the bare 'mablung' alias from mablung-of-ithilien resolves this — the distinctive aliases 'ranger mablung', 'mablung of gondor' remain.",
 
   aliases: {
+    "mablung-of-ithilien": "ranger mablung,mablung of gondor",
   },
 
   // Empty collections for the fields this pack does not touch.

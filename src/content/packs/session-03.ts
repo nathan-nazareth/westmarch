@@ -60,7 +60,7 @@ export const pack: Pack = {
       "the-shire", "hobbiton", "bag-end", "bywater", "bree", "prancing-pony",
       "old-forest", "barrow-downs", "weathertop", "rivendell", "grey-havens",
       "angmar", "annuminas", "archet", "arthedain", "brandy-hall",
-      "bucklebury", "cardolan", "chetwood", "combe", "crickhollow",
+      "bucklebury", "cardolan", "carn-dum", "chetwood", "combe", "crickhollow",
       "deephallow", "eregion", "ettenmoors", "forlond", "fornost", "frogmorton",
       "green-hill-country", "hardbottle", "harlond-lindon",
       "lindon", "longbottom", "michel-delving", "midgewater-marshes",

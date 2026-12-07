@@ -1,6 +1,6 @@
 // ── Generate data/images.json: character slug → portrait filename ──────────
-// Runs locally (Node 22+ / Bun) against the seeded database; the Cloudflare
-// Worker uses the manifest to redirect portrait requests to static /images files.
+// Runs locally (Node 22+) against the seeded database; the Cloudflare Worker
+// uses the manifest to redirect portrait requests to static /images files.
 //
 // The matching rule itself lives in src/portrait.js — the same module the
 // servers use — so the manifest and the live lookup can never disagree.
