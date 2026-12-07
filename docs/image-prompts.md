@@ -349,7 +349,7 @@ Felaróf, the horse of the kings of Rohan: a tall, powerful grey stallion with a
 
 ## Finarfin
 
-Finarfin, prince of the Noldor in Valinor: a tall, ageless Elf-lord of great beauty, his skin fair, his eyes grey, with long golden hair worn loose — the golden house of his line. He wears a robe of pale gold and blue, worked with silver, over Elven mail, and carries a long sword.
+Finarfin, prince of the Noldor in Valinor: a tall, ageless Elf-lord of great beauty, his skin fair, his eyes grey, with long golden hair worn loose, as befits the golden house of Finarfin. He wears a robe of pale gold and blue, worked with silver, over Elven mail, and carries a long sword.
 
 ## Finduilas of Dol Amroth
 
@@ -849,7 +849,7 @@ Wulf, the Dunlending lord of Edoras: a tall, broad man of about thirty-five, wit
 
 ## Adelard Took
 
-Adelard Took, a hobbit gentleman of the Shire: a tall, slender Fallohide hobbit of about sixty, a little over three and a half feet, fairer of skin and hair than most Shire-folk, with thin light-brown hair and a long, kindly, lined face. He wears a coat of dark green over a waistcoat and white shirt, with soft shoes.
+Adelard Took, a hobbit gentleman of the Shire: a tall, slender Fallohide hobbit of about sixty, a little over three and a half feet tall, fairer of skin and hair than most Shire-folk, with thin light-brown hair and a long, kindly, lined face. He wears a coat of dark green over a waistcoat and white shirt, with soft shoes.
 
 ## Aerandir
 
