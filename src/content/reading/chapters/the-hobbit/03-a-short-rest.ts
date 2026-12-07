@@ -4,10 +4,10 @@ import type { ReadingChapter } from "../../types.js";
 export const chapter: ReadingChapter = {
   title: "A Short Rest",
   paras: [
-    "The road west improves once the trolls are behind them. Elves sing nonsense rhymes in the trees, and the dwarves find it tiresome — but Bilbo is delighted, for he has always half-meant to see the elves. Gandalf leads them down a steep path into a hidden valley, to Rivendell, the Last Homely House east of the Sea.",
+    "The road east improves once the trolls are behind them. Elves sing nonsense rhymes in the trees, and the dwarves find it tiresome — but Bilbo is delighted, for he has always half-meant to see the elves. Gandalf leads them down a steep path into a hidden valley, to Rivendell, the Last Homely House east of the Sea.",
     "Elrond, the master of the house, gives the company food, music and beds. They stay a fortnight at least, mending gear and eating; the elves laugh at the dwarves' manners but help all the same. Bilbo loves the place and would gladly have stayed longer.",
     "Elrond reads Thorin's map and finds moon-letters, runes that appear only when the moon shines behind them. The hidden door stands five feet high, and three may walk abreast; stand by the grey stone when the thrush knocks, and the setting sun will light the key-hole on Durin's Day — the first day of the dwarves' new year, when the last moon of autumn and the sun are in the sky together.",
-    "Elrond also names the swords from the trolls' cave: Orcrist and Glamdring, twin blades forged for the goblin-wars of the First Age at Gondolin, far too fine for trolls to own. Gandalf takes Glamdring, Thorin Orcrist, and the company rides on with a deadline and better steel."
+    "Elrond also names the swords from the trolls' cave: Orcrist and Glamdring, twin blades of the High Elves, made long ago in Gondolin for the goblin-wars, far too fine for trolls to have forged. Gandalf takes Glamdring, Thorin Orcrist, and the company rides on with a deadline and better steel."
   ],
   analysis: [
     "Rivendell does more than feed the travellers; it shows how deep this world runs. Elrond reads tongues nobody else can, the troll-cave swords turn out to have names and histories, and a map keeps its secret until the right moonlight falls. Gondolin is dropped without a footnote, and the lack is the point: the past is meant to feel larger than the story. Tolkien builds wonder from glimpsed depth — the reader leaves the valley sure there is far more behind the mountains than any one chapter can tell.",
