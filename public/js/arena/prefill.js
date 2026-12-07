@@ -140,7 +140,7 @@ export function prefill() {
   // hint the pick already left there.
   for (const [side, slug] of [["a", pa], ["b", pb]]) {
     if (!slug || resolveFighter(slug)) continue;
-    const msg = `“${slug}” isn’t in the roster — ${state[side]?.name ?? "a featured warrior"} stands in instead.`;
+    const msg = `“${slug}” isn’t in the roster — ${state[side]?.name ?? "a featured warrior"} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
     const status = document.getElementById(`search-status-${side}`);
     if (status) status.textContent = status.textContent ? `${status.textContent} ${msg}` : msg;
   }
