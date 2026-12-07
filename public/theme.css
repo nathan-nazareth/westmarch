@@ -261,14 +261,18 @@ select { cursor: pointer; }
    the cards above. The zero-specificity :where keeps any page-sheet input
    rule winning without a fight, and native widgets (checkbox, radio, range,
    file) stay out of the box so the floor never squashes their affordance. */
-:where(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], select, textarea) {
+/* The date, time, datetime-local, tel, month and week fields are the same
+    free-form text family as the ones above — left to the browser they fall
+    back to native chrome and break the floor, so they ride the same surface
+    wash, border and radius as the text inputs. */
+:where(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="tel"], input[type="month"], input[type="week"], select, textarea) {
   background: var(--surface-1);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-sm);
   padding: var(--sp-2) var(--sp-3);
   transition: border-color var(--t-fast) var(--ease);
 }
-:where(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], select, textarea):hover {
+:where(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="tel"], input[type="month"], input[type="week"], select, textarea):hover {
   border-color: var(--border);
 }
 
