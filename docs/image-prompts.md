@@ -8,35 +8,35 @@ Nothing generic, nothing left to the generator.
 
 ## Aegnor
 
-Aegnor, a Noldor Elf prince of Dorthonion: tall and lean, fair-skinned, with a long face, high cheekbones, a stern mouth and pointed ears. Long straight black hair worn loose to the shoulders; clean-shaven. Pale grey eyes. He wears a hauberk of dark Elven mail under a deep-green travel cloak, black bracers and knee-high riding boots, and a long leaf-shaped Elven sword slung at his hip.
+Aegnor, a Noldor prince of Dorthonion: tall and lean, fair-skinned, with grey eyes, with long golden hair worn loose, a long face, high cheekbones and a stern mouth. He wears dark Elven mail beneath a plain cloak, and carries a long sword.
 
 ## Aerin
 
-Aerin, a woman of the Edain of Dor-lómin: fair-skinned and gently featured, in her thirties, with long golden-brown hair braided at the back. She wears an undyed woollen gown with a narrow leather belt, a wool shawl pinned at the shoulder with a plain bronze pin, and soft house shoes.
+Aerin, a woman of the Edain of Dor-lómin: fair-skinned and grey-eyed, in her thirties, with long hair braided at the back and a gently lined, weathered face. She wears a plain brown woollen gown over a leather bodice, a woollen shawl at her shoulders, and soft shoes.
 
 ## Alatar
 
-Alatar, one of the two Blue Wizards, a Maia in the form of an old man: tall and spare, weathered brown face, deep-set eyes under heavy grey brows, long grey hair and a full grey beard. He wears a hooded travelling robe of dark sea-blue wool over plain grey clothes, stout leather shoes, and leans on a plain wooden staff worn smooth by long roads.
+Alatar, one of the two Blue Wizards: a Maia in the shape of an old man, tall and spare, with a weathered brown face, deep-set eyes under heavy grey brows and long grey hair. He wears a robe of sea-blue over a grey mantle, and carries a tall staff of grey wood.
 
 ## Aldor the Old
 
-Aldor the Old, third King of Rohan, in extreme old age: tall and gaunt, long white hair, a full white beard and moustache, deep-lined weathered face, pale blue eyes. He wears a heavy dark-green woollen cloak over a long grey tunic, fastened with a gold ring brooch, a plain gold circlet, and brown leather boots; a long straight sword in a worn sheath hangs at his belt.
+Aldor the Old, third King of Rohan: a Rohirric king in extreme old age, tall and gaunt, with long white hair, a full white beard and moustache, and a deep-lined, weathered face with pale blue eyes. He wears a mail hauberk under a green cloak fastened with a gold ring brooch, and leans on a staff.
 
 ## Amdír
 
-Amdír (Malgalad), an Elven king of Lórien: tall, slender and fair-skinned, with a composed face and pointed ears. Long dark-chestnut hair drawn back from his brow; clean-shaven. Grey eyes. He wears a long grey-green cloak over a shirt of fine Elven mail, tall soft boots, and a leaf-shaped silver brooch at the collar; a long Elven sword hangs at his left hip.
+Amdír Malgalad, an Elven king of Lórien: tall and slender, fair-skinned and grey-eyed, with long golden hair drawn back from a composed, grave face. He wears a robe of pale gold over a blue mantle, a slender gold circlet, and a long sword.
 
 ## Amras
 
-Amras, the younger of Fëanor's twin sons: a Noldor Elf in his prime, tall and lean, fair-skinned and clean-shaven, with long red-brown hair worn loose about his shoulders after his mother Nerdanel. Grey eyes, pointed ears. He wears Elven mail over a dark-red tunic, tall boots, and a long Elven sword at his hip; a hunting bow is slung across his back.
+Amras, the younger of the twin sons of Fëanor: a Noldor Elf in his prime, tall and lean, grey-eyed, with fair skin, with long dark hair unbound and a keen, open-featured face — the younger of two who are alike in face and bearing. He wears dark Elven mail and a plain cloak, and carries a longbow.
 
 ## Amrod
 
-Amrod, the elder of Fëanor's identical twin sons, twin brother of Amras: a Noldor Elf in his prime, tall and lean, fair-skinned and clean-shaven, with long red-brown hair worn loose and pointed ears. Grey eyes. He wears Elven mail over a dark-red tunic with tall boots and a long Elven sword; a quiver of arrows and a hunting bow hang across his back.
+Amrod, the elder of the twin sons of Fëanor: a Noldor Elf in his prime, tall and lean, fair of complexion and grey of eye, his long dark hair falling loose and a calm, level-featured face — the elder of two who are alike in face and bearing. He wears dark Elven mail and a plain cloak, and carries a longbow and a sword.
 
 ## Amroth
 
-Amroth, Elven king of Lórien: tall and slender, fair-skinned and ageless, with a gentle beautiful face and pointed ears. Long pale-gold hair worn loose; clean-shaven. Grey eyes. He wears a long robe of grey-green Elven cloth girt with a silver belt, a simple silver circlet about his brow, and soft grey boots; no armour, no weapon.
+Amroth, an Elven king of Lórien: tall and slender, fair-skinned and ageless, with long golden hair worn loose, grey eyes, pointed ears and a gentle, beautiful face. He wears a robe of pale gold beneath a mantle of deep blue, and a slender gold circlet.
 
 ## Ancalagon
 
@@ -52,7 +52,7 @@ Andúril, the Flame of the West: a slender sword of white burnished steel with a
 
 ## Angbor
 
-Angbor, Lord of Lamedon: a hard-faced Gondorian lord of middle years, clean-shaven, broad-shouldered and lean, with a weathered, sun-darkened complexion. He wears a mail shirt under a plain black cloak, a steel helm with a low crest, and a long Gondorian sword at his belt.
+Angbor, Lord of Lamedon: a hard-faced Gondorian lord in mid-life, clean-shaven, broad-shouldered and lean, with a weathered, sun-darkened complexion. He wears a mail shirt under a plain black cloak, a steel helm with a low crest, and a long Gondorian sword at his belt.
 
 ## Angrod
 
@@ -96,7 +96,7 @@ Azog, the iron-clad head, the great Orc of Moria: a huge, heavy-shouldered Orc w
 
 ## Bain
 
-Bain, a King of Dale: a wiry, weather-beaten man of middle years with sharp eyes, wind-reddened cheeks and a lean, weathered face. He wears a plain coat of undyed wool over leather, a hood pushed back from his head, and a long yew bow slung at his shoulder.
+Bain, a King of Dale: a wiry, weather-beaten man in the middle of his years with sharp eyes, wind-reddened cheeks and a lean, weathered face. He wears a plain coat of undyed wool over leather, a hood pushed back from his head, and a long yew bow slung at his shoulder.
 
 ## Bandobras Took
 
@@ -156,11 +156,11 @@ Bifur, a Dwarf of Erebor and toymaker: short and broad, with a long beard braide
 
 ## Bilbo Baggins
 
-Bilbo Baggins of Bag End: a small, well-fed hobbit of about fifty, standing about three and a half feet tall, with a round, good-humoured face, bright eyes and short brown hair brushed flat. He wears a dark green coat over a brown waistcoat and white shirt, with soft shoes, and carries a walking stick.
+Bilbo Baggins of Bag End: a small, well-fed hobbit of about fifty, standing barely four feet tall, with a round, good-humoured face, bright eyes and short brown hair brushed flat. He wears a dark green coat over a brown waistcoat and white shirt, with soft shoes, and carries a walking stick.
 
 ## Bofur
 
-Bofur, a Dwarf of Erebor and flautist: a sturdy, round-shouldered Dwarf of middle years with a ruddy weathered face, a lively wide-eyed look and a thick brown beard worn full and unbraided. He wears a yellow hood over a brown tunic and leather waistcoat, and a wooden flute hangs at his belt.
+Bofur, a Dwarf of Erebor and flautist: a sturdy, round-shouldered Dwarf no longer young with a ruddy weathered face, a lively wide-eyed look and a thick brown beard worn full and unbraided. He wears a yellow hood over a brown tunic and leather waistcoat, and a wooden flute hangs at his belt.
 
 ## Boldog
 
@@ -172,19 +172,19 @@ Bombur, a Dwarf of Erebor: an enormous, vastly fat Dwarf with a deep barrel bell
 
 ## Boromir of Bëor
 
-Boromir of Bëor, eldest son of Bëor and lord of Dorthonion: a strong, square-shouldered Edain man in his fifties, heavy-browed and weathered, with a deep chest and long arms. He wears a mail shirt under a dark cloak, a horned helm, and carries a long sword and a round wooden shield.
+Boromir of Bëor, lord of Dorthonion: a strong, square-shouldered Edain man in his fifties, heavy-browed and weathered, with a deep chest and long arms. He wears a mail shirt under a dark cloak, a horned helm, and carries a long sword and a round wooden shield.
 
 ## Brego
 
-Brego, second King of Rohan: a tall Rohirric man of middle years, long-limbed and square-shouldered, with long fair hair worn loose, a full moustache and beard of the same colour, and pale blue eyes. He wears a mail hauberk under a plain cloak of undyed wool, a gold ring on his hand, and a long sword at his belt.
+Brego, second King of Rohan: a tall Rohirric man in mid-life, long-limbed and square-shouldered, with long fair hair worn loose, a full moustache and beard of the same colour, and pale blue eyes. He wears a mail hauberk under a plain cloak of undyed wool, a gold ring on his hand, and a long sword at his belt.
 
 ## Bregolas
 
-Bregolas, an elder of the House of Bëor and brother of Barahir: a lean, hardy Edain man in his thirties, clean-shaven, with a narrow wind-burnt face and steady eyes. He wears a leather cloak over a mail shirt, and carries a spear and a long knife.
+Bregolas, an elder of the House of Bëor: a lean, hardy Edain man in his thirties, clean-shaven, with a narrow wind-burnt face and steady eyes. He clad in a leather cloak over mail, with a spear and a long knife.
 
 ## Brodda
 
-Brodda, an Easterling lord of Dor-lómin: a broad, heavy man of middle years with swart olive-brown skin, a coarse black beard, narrow shrewd eyes and a hard mouth. He wears furs over a quilted leather jerkin, a bronze arm-ring, and a curved sword at his belt.
+Brodda, an Easterling lord of Dor-lómin: a broad, heavy man in the middle of his years with swart olive-brown skin, a coarse black beard, narrow shrewd eyes and a hard mouth. He wears furs over a quilted leather jerkin, a bronze arm-ring, and a curved sword at his belt.
 
 ## Carcharoth
 
@@ -196,7 +196,7 @@ Celeborn, Lord of Lórien: a tall, stately Sindar Elf of great age, silver-haire
 
 ## Celebrían
 
-Celebrían, Lady of Rivendell: a tall Noldor Elf-maiden, fair-skinned and ageless, with long hair worn loose over her shoulders, an oval face with high cheekbones and clear steady eyes. She wears a gown of white and silver with a mantle of pale green, Elven-made and falling to the ground.
+Celebrían, Lady of Rivendell: a tall Noldor Elf-maiden, fair-skinned and ageless, with long hair unbound over her shoulders, an oval face with high cheekbones and clear steady eyes. She wears a gown of white and silver with a mantle of pale green, Elven-made and falling to the ground.
 
 ## Daddy Twofoot
 
@@ -208,7 +208,7 @@ Damrod, a Ranger of Ithilien: a lean, weather-beaten Dúadan ranger of about thi
 
 ## Denethor (son of Lenwë)
 
-Denethor son of Lenwë, lord of the Green-elves of Ossiriand: a slender Nandorin Elf, ageless and fair-skinned, with long hair worn loose, a long narrow face and calm eyes. He wears a robe of pale green over leather, a bow at his shoulder, and soft shoes.
+Denethor, lord of the Green-elves of Ossiriand: a slender Nandorin Elf, ageless and fair-skinned, his long hair falling loose, a long narrow face and calm eyes. He wears a robe of pale green over leather, a bow at his shoulder, and soft shoes.
 
 ## Dior Eluchíl
 
@@ -236,7 +236,7 @@ Dáin Ironfoot, King under the Mountain: an old, stout, broad Dwarf-king with an
 
 ## Dís
 
-Dís, sister of Thorin Oakenshield: a stout, broad-shouldered Dwarf-woman of middle age, with a strong plain face, small deep-set eyes and dark hair bound in braids with silver. She wears a brown woollen tunic over a leather waistcoat, a broad buckled belt, a short skirt over leggings, and heavy boots.
+Dís, a Dwarf-woman of the House of Durin: a stout, broad-shouldered Dwarf-woman of middle age, with a strong plain face, small deep-set eyes and dark hair bound in braids with silver. She wears a brown woollen tunic over a leather waistcoat, a broad buckled belt, a short skirt over leggings, and heavy boots.
 
 ## Edrahil
 
@@ -248,7 +248,7 @@ Elanor the Fair, Sam Gamgee's eldest daughter: a hobbit-lass of the Shire of rar
 
 ## Eldacar
 
-Eldacar, King of Gondor: a tall Gondorian king of middle years with the fair Northern colouring of his mother's people — fair skin, light brown hair and pale blue-grey eyes. He wears white and gold robes of state over a mail shirt, a plain gold circlet, and carries a long sword.
+Eldacar, King of Gondor: a tall Gondorian king, fair-skinned and no longer young, with the fair Northern colouring of the Northmen — fair skin, light brown hair and pale blue-grey eyes. He wears white and gold robes of state over a mail shirt, a plain gold circlet, and carries a long sword.
 
 ## Elemmakil
 
@@ -264,7 +264,7 @@ Elenwë, Turgon's Vanyarin wife: a Vanyar Elf-woman of great beauty, tall and sl
 
 ## Elmo
 
-Elmo, a Sindar of Doriath, brother of Thingol and Olwë: a tall, slender woodland Elf, spare and reserved, with a long face, deep-set eyes and long dark hair bound behind the shoulder. He wears a cloak of grey-green over leather, and carries a long bow.
+Elmo, a Sindar of Doriath: a tall, slender woodland Elf, spare and reserved, with a long face, deep-set eyes and long dark hair bound behind the shoulder. He wears a cloak of grey-green over leather, and carries a long bow.
 
 ## Elrond
 
@@ -284,7 +284,7 @@ Enerdhil, the jewel-smith of Gondolin: a slender Noldor Elf-artisan with a narro
 
 ## Erendis
 
-Erendis, the Mariner's Wife of Númenórë: a tall, handsome Númenórean woman in her late twenties, dark-haired, grey-eyed and fair-skinned, with a long oval face and an air of high bearing. She wears a gown of sea-blue over a white shift, and a silver fillet across her brow set with a single diamond.
+Erendis, a high lady of Númenórë: a tall, handsome Númenórean woman in her late twenties, dark-haired, grey-eyed and fair-skinned, with a long oval face and an air of high bearing. She wears a gown of sea-blue over a white shift, and a silver fillet across her brow set with a single diamond.
 
 ## Eärnil II
 
@@ -300,11 +300,11 @@ Fang, one of Farmer Maggot's three farm dogs of the Marish: a large, heavy-boned
 
 ## Faramir
 
-Faramir, captain of Ithilien, son of Denethor: a lean, tall Gondorian captain in his prime, clean-shaven, with a narrow, thoughtful face, level eyes and a soldier's straight posture. He wears a light grey cloak over a brown riding coat and leather, a long sword at his hip, and carries a slender bow.
+Faramir, captain of Ithilien: a lean, tall Gondorian captain in his prime, clean-shaven, with a narrow, thoughtful face, level eyes and a soldier's straight posture. He wears a light grey cloak over a brown riding coat and leather, a long sword at his hip, and carries a slender bow.
 
 ## Faramir Took
 
-Faramir Took, son of Peregrin and heir of the Thain of the Shire: a young hobbit gentleman of about three and a half feet, with short brown hair, a fair round face and bright eyes, dressed in a smart brown coat and waistcoat over a white shirt, with a green necktie and leather boots.
+Faramir Took, heir of the Thain of the Shire: a young hobbit gentleman of about three and a half feet, with short brown hair, a fair round face and bright eyes, dressed in a smart brown coat and waistcoat over a white shirt, with a green necktie and leather boots.
 
 ## Farmer Maggot
 
@@ -316,7 +316,7 @@ Felaróf, the horse of the kings of Rohan: a tall, powerful grey stallion with a
 
 ## Finarfin
 
-Finarfin, youngest son of Finwë and prince of the Noldor in Valinor: a tall, ageless Elf-lord of great beauty, fair of skin and grey-eyed, with long golden hair worn loose — the golden house of his line. He wears a robe of pale gold and blue, worked with silver, over Elven mail, and carries a long sword.
+Finarfin, prince of the Noldor in Valinor: a tall, ageless Elf-lord of great beauty, his skin fair, his eyes grey, with long golden hair worn loose — the golden house of his line. He wears a robe of pale gold and blue, worked with silver, over Elven mail, and carries a long sword.
 
 ## Finduilas of Dol Amroth
 
@@ -324,11 +324,11 @@ Finduilas of Dol Amroth, Denethor's wife: a beautiful Númenórean lady of the s
 
 ## Fingolfin
 
-Fingolfin, High King of the Noldor: a tall, broad-shouldered Elf-king, fair of skin, grey-eyed, clean-shaven, with long dark hair worn loose beneath a plain helm. He wears black armour over a mail hauberk, a dark cloak, and bears a great sword on his back.
+Fingolfin, High King of the Noldor: a tall, broad-shouldered Elf-king, fair of skin, grey-eyed, clean-shaven, long dark hair worn unbound behind the shoulders beneath a plain helm. He wears black armour over a mail hauberk, a dark cloak, and bears a great sword on his back.
 
 ## Fram
 
-Fram, son of Frumgar, a lord of the Éothéod: a tall, fair-skinned Northman of about forty, lean and long-limbed, with light brown hair to his shoulders, a weathered clean-shaven face and pale eyes. He wears a fur-lined cloak over leather, a mail shirt beneath, and a great two-handed sword at his hip.
+Fram, a lord of the Éothéod: a tall, fair-skinned Northman of about forty, lean and long-limbed, with light brown hair to his shoulders, a weathered clean-shaven face and pale eyes. He wears a fur-lined cloak over leather and mail, and carries a great two-handed sword.
 
 ## Frodo Baggins
 
@@ -352,15 +352,15 @@ Gandalf the Grey, the Grey Pilgrim: a tall, lean old man with a long weather-bea
 
 ## Gelmir
 
-Gelmir, a Noldor Elf of Nargothrond in Angrod's following: tall and lean, fair of skin, grey-eyed, with long dark hair worn loose and pointed ears, clean-shaven. He wears dark Elven mail beneath a plain cloak, and bears a long sword.
+Gelmir, a Noldor Elf of Nargothrond in Angrod's following: tall and lean, fair of skin, grey-eyed, with long dark hair unbound and pointed ears, clean-shaven. He wears dark Elven mail beneath a plain cloak, and bears a long sword.
 
 ## Gildor Inglorion
 
-Gildor Inglorion, lord of a wandering company of High Elves in Eriador: a tall, fair Noldor Elf, grey-eyed, with long dark hair worn loose, pointed ears and a calm, kindly face. He wears a cloak of soft blue-grey over Elven-made robes, and carries a longbow.
+Gildor Inglorion, lord of a wandering company of High Elves in Eriador: a tall, fair Noldor Elf, grey-eyed, his long dark hair falling loose, pointed ears and a calm, kindly face. He wears a cloak of soft blue-grey over Elven-made robes, and carries a longbow.
 
 ## Gimli
 
-Gimli son of Glóin, a Dwarf of Erebor: short but very broad and strong, with a weathered ruddy face under a heavy brow, deep-set dark eyes, a broad nose and a long full beard worn braided. He wears a brown tunic under a leather waistcoat with a broad belt, a mail shirt beneath, and an axe at his belt.
+Gimli, a Dwarf of Erebor: short but very broad and strong, with a weathered ruddy face under a heavy brow, deep-set dark eyes, a broad nose and a long full beard worn braided. He wears a brown tunic under a leather waistcoat with a broad belt, a mail shirt beneath, and an axe at his belt.
 
 ## Glirhuin
 
@@ -368,7 +368,7 @@ Glirhuin, the blind harper of the Woodmen of Brethil: an old, thin man with whit
 
 ## Glorfindel
 
-Glorfindel, the Elf-lord of the Golden Flower of Gondolin: a tall, glorious Noldor Elf, fair of skin and grey-eyed, with long golden hair falling to his shoulders, a high-browed face and slender limbs. He wears a pale mantle over Elven mail, with a great sword at his hip.
+Glorfindel, the Elf-lord of the Golden Flower of Gondolin: a tall, glorious Noldor Elf, fair-skinned, with grey eyes, with long golden hair falling to his shoulders, a high-browed face and slender limbs. He wears a pale mantle over Elven mail, with a great sword at his hip.
 
 ## Grimbold
 
@@ -380,7 +380,7 @@ Gríma Wormtongue, the Rohirric counsellor: a thin, sallow-faced man in his fort
 
 ## Guilin
 
-Guilin, an Elf-lord of Nargothrond, father of Gwindor and Gelmir: a tall, grave Noldor Elf of middle years, fair of skin and grey-eyed, with long dark hair streaked with grey and a lined, sorrowful face. He wears a cloak of deep blue over Elven mail, and bears a long sword.
+Guilin, an Elf-lord of Nargothrond: a tall, grave Noldor Elf in mid-life, fair of skin and grey of eye, with long dark hair streaked with grey and a lined, sorrowful face. He wears a cloak of deep blue over Elven mail, and bears a long sword.
 
 ## Hador Lórindol
 
@@ -392,11 +392,11 @@ Halbarad, a Dúadan ranger of the North and kinsman of Aragorn: a tall, weather-
 
 ## Haldad
 
-Haldad, father of Haleth, chieftain of the Haladin: a compact, dark-skinned Edain man of about forty, short of stature and wiry, with black hair, a broad nose and keen eyes. He wears a leather jerkin over homespun with a fur vest, and carries a short bow and a hunting spear.
+Haldad, chieftain of the Haladin: a compact, dark-skinned Edain man of about forty, short of stature and wiry, with black hair, a broad nose and keen eyes. He wears a leather jerkin over homespun with a fur vest, and carries a short bow and a hunting spear.
 
 ## Haldir of Brethil
 
-Haldir of Brethil, son of Halmir, the Haladin's captain: a wiry, dark-skinned Edain man of about forty-five, short of stature, with black hair, a lean, weathered face and steady eyes. He wears a green woollen cloak over a leather vest, and carries a short bow and a spear.
+Haldir of Brethil, the Haladin's captain: a wiry, dark-skinned Edain man of about forty-five, short of stature, with black hair, a lean, weathered face and steady eyes. He wears a green woollen cloak over a leather vest, and carries a short bow and a spear.
 
 ## Hamfast Gamgee
 
@@ -436,7 +436,7 @@ Huor, a lord of the House of Hador and Húrin's brother: a tall, broad-shouldere
 
 ## Húrin the Tall
 
-Húrin the Tall, lord of Dor-lómin, father of Túrin: an exceptionally tall, powerfully built Edain man in his prime, golden-haired to the shoulders, fair-skinned and blue-eyed, with a heavy brow and a strong square jaw. He wears a mail hauberk and a great helm crested with a gold dragon, and bears a two-handed sword.
+Húrin the Tall, lord of Dor-lómin: an exceptionally tall, powerfully built Edain man in his prime, golden-haired to the shoulders, fair-skinned and blue-eyed, with a heavy brow and a strong square jaw. He wears a mail hauberk and a great helm crested with a gold dragon, and bears a two-handed sword.
 
 ## Imrahil
 
@@ -444,7 +444,7 @@ Imrahil, Prince of Dol Amroth: a tall, stately Gondorian prince in his prime, fa
 
 ## Ingwë
 
-Ingwë, High King of the Vanyar, eldest of the three Elf-kings: a tall, ageless Elf-lord, fair of skin and grey-eyed, with long hair worn loose and a serene, unlined face. He wears a robe of deep gold over a mantle of pale blue, Elven-made, and a plain circlet of gold at his brow.
+Ingwë, High King of the Vanyar, eldest of the three Elf-kings: a tall, ageless Elf-lord, grey of eye and fair of complexion, long hair worn unbound and a serene, unlined face. He wears a robe of deep gold over a mantle of pale blue, Elven-made, and a plain circlet of gold at his brow.
 
 ## Ioreth
 
@@ -456,7 +456,7 @@ Irmo, the elder Fëanturi, master of dreams, called Lórien: an ageless Vala in 
 
 ## Isildur
 
-Isildur, elder son of Elendil, King of Gondor and Arnor: a tall, powerfully built Númenórean lord in his prime, dark-haired, grey-eyed and clean-shaven, with a long, strong face. He wears a mail hauberk under a white cloak and a plain silver circlet, and carries the broken shards of Narsil at his belt.
+Isildur, King of Gondor and Arnor: a tall, powerfully built Númenórean lord in his prime, dark-haired, grey-eyed and clean-shaven, with a long, strong face. He wears a mail hauberk under a white cloak and a plain silver circlet, and carries the broken shards of Narsil at his belt.
 
 ## Khamûl
 
@@ -480,7 +480,7 @@ Lindir, the singer of Rivendell: a slight, graceful young Elf who looks scarcely
 
 ## Lothíriel
 
-Lothíriel, daughter of Imrahil of Dol Amroth: a young Gondorian lady of about twenty-five, fair-skinned and slender, with hair worn loose to her shoulders, clear grey eyes and a long oval face. She wears a gown of white and silver over a blue underdress, with a slender silver circlet.
+Lothíriel, a lady of Dol Amroth: a young Gondorian lady of about twenty-five, fair-skinned and slender, with hair worn loose to her shoulders, clear grey eyes and a long oval face. She wears a gown of white and silver over a blue underdress, with a slender silver circlet.
 
 ## Lungorthin
 
@@ -496,7 +496,7 @@ Maeglin, Lord of the Mole of Gondolin: a tall, darkly handsome Noldor Elf in his
 
 ## Maglor
 
-Maglor, second son of Fëanor and the mightiest singer of the Noldor: a tall, slender Elf of great age, fair of skin and grey-eyed, with long dark hair worn loose and a thin, high-boned face worn grave. He wears a robe of dark blue over leather and a cloak of Elven grey, and carries a harp at his back.
+Maglor, the mightiest singer of the Noldor: a tall, slender Elf of great age, his skin fair, his eyes grey, long dark hair worn unbound behind the shoulders and a thin, high-boned face worn grave. He wears a robe of dark blue over leather and a cloak of Elven grey, and carries a harp at his back.
 
 ## Makar
 
@@ -508,7 +508,7 @@ Mandos, called Námo, the Doomsman: a tall, solemn Ainu in the shape of a lord, 
 
 ## Mat Heathertoes
 
-Mat Heathertoes, a hobbit-farmer of the Marish: a stocky hobbit of middle years, about three and a half feet tall, round-faced and sunburnt, with brown hair under a battered straw hat. He wears a brown smock over a waistcoat, breeches to the knee and heavy boots.
+Mat Heathertoes, a hobbit-farmer of the Marish: a stocky hobbit in the middle of his years, barely four feet tall, round-faced and sunburnt, with brown hair under a battered straw hat. He wears a brown smock over a waistcoat, breeches to the knee and heavy boots.
 
 ## Melian
 
@@ -540,7 +540,7 @@ A Nazgûl, one of the Nine: a tall, gaunt figure wrapped in a heavy black hooded
 
 ## Nerdanel
 
-Nerdanel the Wise, Fëanor's wife: an Elven woman of middle years, tall and slender, with long red-brown hair worn loose, fair skin, grey eyes and pointed ears. She wears a robe of deep blue over a grey gown, a plain silver circlet, and a sculptor's tools hang at her girdle.
+Nerdanel the Wise, Fëanor's wife: an Elven woman no longer young, tall and slender, with long red-brown hair worn loose, fair skin, grey eyes and pointed ears. She wears a robe of deep blue over a grey gown, a plain silver circlet, and a sculptor's tools hang at her girdle.
 
 ## Nessa
 
@@ -548,7 +548,7 @@ Nessa, the Dancer, a Vala of Valinor: an ageless Ainu woman, lithe and slender a
 
 ## Nielíqui
 
-Nielíqui, daughter of Tulkas and Nessa: a young Vala maiden of great strength and grace, tall and athletic, fair-skinned, with bright eyes and long hair of a warm gold-brown tied back. She wears a green tunic of Elven weave, a quiver and a bow at her hip, and her hands are strong and steady.
+Nielíqui, a Vala maiden: a young Vala maiden of great strength and grace, tall and athletic, fair-skinned, with bright eyes and long hair of a warm gold-brown tied back. She wears a green tunic of Elven weave, a quiver and a bow at her hip, and her hands are strong and steady.
 
 ## Nienna
 
@@ -584,7 +584,7 @@ Oropher, the first King of the Woodland Realm: a tall Sindar Elf-king of great a
 
 ## Orophin
 
-Orophin, a marchwarden of Lórien, brother of Rúmil: a tall Silvan Elf of great age, fair-skinned, with long pale-grey hair worn loose, grey eyes and a weathered, watchful face. He wears a cloak of grey-green over leather, and a longbow at his shoulder.
+Orophin, a marchwarden of Lórien: a tall Silvan Elf of great age, fair-skinned, with long pale-grey hair worn loose, grey eyes and a weathered, watchful face. He wears a cloak of grey-green over leather, and a longbow at his shoulder.
 
 ## Pallando
 
@@ -592,7 +592,7 @@ Pallando, called Rómestámo, one of the two Blue Wizards: an old man of the Ist
 
 ## Pearl Took
 
-Pearl Took, Peregrin's elder daughter of the Great Smials: a small, fair hobbit-woman of about twenty-five, about three and a half feet tall, with light brown hair worn long and loose, a delicate pointed face and clear grey-brown eyes. She wears a gown of ivory silk with a slender silver brooch at her throat.
+Pearl Took, of the Great Smials: a small, fair hobbit-woman of about twenty-five, around three and a half feet high, with light brown hair worn long and loose, a delicate pointed face and clear grey-brown eyes. She wears a gown of ivory silk with a slender silver brooch at her throat.
 
 ## Pengolodh
 
@@ -616,15 +616,15 @@ Rochallor, Fingolfin's war-horse: a great dark-grey horse, taller and heavier th
 
 ## Rog
 
-Rog, Lord of the House of the Hammer of Wrath in Gondolin: a broad, powerful Noldor Elf-lord in his prime, fair of skin and grey-eyed, with long dark hair bound back and a strong square face. He wears dark Elven mail beneath a blue cloak, and a smith's hammer hangs at his belt.
+Rog, Lord of the House of the Hammer of Wrath in Gondolin: a broad, powerful Noldor Elf-lord in his prime, fair-skinned, with grey eyes, with long dark hair bound back and a strong square face. He wears dark Elven mail beneath a blue cloak, and a smith's hammer hangs at his belt.
 
 ## Rory Brandybuck
 
-Rory Brandybuck, Master of Buckland: a stout, broad hobbit gentleman of about seventy, about three and a half feet tall, with grey-streaked brown hair, a round weathered face and small brown eyes. He wears a rich coat of dark green over a waistcoat, with a white shirt and soft shoes, and carries a walking stick.
+Rory Brandybuck, Master of Buckland: a stout, broad hobbit gentleman of about seventy, some three and a half feet in height, with grey-streaked brown hair, a round weathered face and small brown eyes. He wears a rich coat of dark green over a waistcoat, with a white shirt and soft shoes, and carries a walking stick.
 
 ## Rowlie Appledore
 
-Rowlie Appledore, a hobbit of the Bree-land orchards: a plump, round hobbit of about forty, about three and a half feet tall, with soft brown hair and a placid, heavy-lidded face. He wears a brown smock over a waistcoat, a straw hat tilted back, and heavy boots stained with orchard mud.
+Rowlie Appledore, a hobbit of the Bree-land orchards: a plump, round hobbit of about forty, around three and a half feet high, with soft brown hair and a placid, heavy-lidded face. He wears a brown smock over a waistcoat, a straw hat tilted back, and heavy boots stained with orchard mud.
 
 ## Rúmil
 
@@ -636,7 +636,7 @@ Saeros, a courtier of Thingol's court in Menegroth: a tall, imperious Sindar Elf
 
 ## Salgant
 
-Salgant, Lord of the House of the Harp in Gondolin: a slight, quiet Noldor Elf-lord of middle age, fair of skin and grey-eyed, with long dark hair bound back and a thin, delicate face. He wears a cloak of pale blue-grey over a robe of muted colour, and a small harp of Elven make at his side.
+Salgant, Lord of the House of the Harp in Gondolin: a slight, quiet Noldor Elf-lord of middle age, his eyes grey, his skin fair, with long dark hair bound back and a thin, delicate face. He wears a cloak of pale blue-grey over a robe of muted colour, and a small harp of Elven make at his side.
 
 ## Salmar
 
@@ -672,7 +672,7 @@ Tar-Atanamir the Great, thirteenth King of Númenórë: a tall, heavy Númenóre
 
 ## Tar-Minastir
 
-Tar-Minastir, eleventh King of Númenórë: a tall Númenórean king of middle years, dark-haired, grey-eyed and clean-shaven, with a long weather-worn face and a heavy brow. He wears a robe of sea-blue-grey with a mantle of darker blue, a circlet of gold, and a sword at his hip.
+Tar-Minastir, eleventh King of Númenórë: a tall Númenórean king in mid-life, dark-haired, grey-eyed and clean-shaven, with a long weather-worn face and a heavy brow. He wears a robe of sea-blue-grey with a mantle of darker blue, a circlet of gold, and a sword at his hip.
 
 ## Tar-Míriel
 
@@ -688,19 +688,19 @@ Tata, the second of the Elf-fathers who woke at the waters of Cuiviénen: a broa
 
 ## Ted Sandyman
 
-Ted Sandyman, the miller's son of Hobbiton: a stocky young hobbit of about thirty, about three and a half feet tall, with brown hair worn short, small brown eyes, a heavy jaw and a broad open face. He wears a dusty shirt with rolled sleeves, a waistcoat and breeches, and carries a sack of flour on his shoulder.
+Ted Sandyman, the miller of Hobbiton: a stocky young hobbit of about thirty, three and a half feet in stature, with brown hair worn short, small brown eyes, a heavy jaw and a broad open face. He wears a dusty shirt with rolled sleeves, a waistcoat and breeches, and carries a sack of flour on his shoulder.
 
 ## Telchar
 
-Telchar, the greatest smith of Nogrod, forger of Narsil and Angrist: a stout, broad Dwarf-smith of middle years, with a weathered brown face under a heavy brow, deep-set eyes and a long iron-grey beard braided and pinned with silver. He wears a leather apron over a dark tunic, and a heavy hammer and tongs hang at his belt.
+Telchar, the greatest smith of Nogrod, forger of Narsil and Angrist: a stout, broad Dwarf-smith in the middle of his years, with a weathered brown face under a heavy brow, deep-set eyes and a long iron-grey beard braided and pinned with silver. He wears a leather apron over a dark tunic, and a heavy hammer and tongs hang at his belt.
 
 ## Telimektar
 
-Telimektar, son of Manwë, the watcher of the heavens: a tall being of the Ainur in a man's shape, with silver-grey hair, clear cold eyes and a still, remote face. He bears a long sword whose point is set with a bright star, and wears a robe of dark blue scattered with points of light.
+Telimektar, the watcher of the heavens: a tall being of the Ainur in a man's shape, with silver-grey hair, clear cold eyes and a still, remote face. He bears a long sword whose point is set with a bright star, and wears a robe of dark blue scattered with points of light.
 
 ## Thingol
 
-Thingol, Elwë Singollo, King of Doriath: the tallest of the Teleri, a towering Sindar Elf-king of great age, fair-skinned, with long dark hair worn loose, grey eyes, pointed ears and a grim, proud face. He wears a grey cloak over a mail shirt worked with silver, and bears a long sword.
+Thingol, Elwë Singollo, King of Doriath: the tallest of the Teleri, a towering Sindar Elf-king of great age, fair-skinned, with long dark hair unbound, grey eyes, pointed ears and a grim, proud face. He wears a grey cloak over a mail shirt worked with silver, and bears a long sword.
 
 ## Thorin Oakenshield
 
@@ -720,7 +720,7 @@ Thráin II, the last King in exile: a gaunt, ragged old Dwarf gone half-mad with
 
 ## Thranduil
 
-Thranduil, the Elvenking of the Wood-elves of Mirkwood: a tall, stately Sindar Elf-king of great age, fair of skin, with long hair worn loose, clear grey eyes, pointed ears and a proud narrow face. He wears a cloak of deep green and gold over a mail shirt, and bears a long sword.
+Thranduil, the Elvenking of the Wood-elves of Mirkwood: a tall, stately Sindar Elf-king of great age, fair of skin, with long hair unbound, clear grey eyes, pointed ears and a proud narrow face. He wears a cloak of deep green and gold over a mail shirt, and bears a long sword.
 
 ## Thrush of Erebor
 
@@ -732,7 +732,7 @@ Thrór, the last King under the Mountain before the dragon: a broad, old Dwarf-k
 
 ## Théodred
 
-Théodred, Second Marshal of the Riddermark, Théoden's son: a lean, strong Rohirric captain of about forty, fair-skinned, with long golden-brown hair to the collar, a short moustache and beard, and pale blue eyes. He wears a mail hauberk under a green cloak fastened with a gold ring brooch, and a long sword.
+Théodred, Second Marshal of the Riddermark, Théoden's son: a lean, strong Rohirric captain of about forty, fair-skinned, with long golden-brown hair to the collar, a short moustache and beard, and pale blue eyes. He clad in a mail hauberk beneath a green cloak fastened with a gold ring brooch, and carries a long sword.
 
 ## Tilion
 
@@ -756,7 +756,7 @@ Tuor, of the House of Hador: a tall, strong Edain man of about thirty-five, gold
 
 ## Turgon
 
-Turgon, King of the hidden city of Gondolin: a tall, ageless Noldor Elf-king, fair of skin and grey-eyed, with long dark hair worn loose, pointed ears and a proud, closed face. He wears a cloak of deep blue over a robe of Elven make worked with silver, and bears a long sword.
+Turgon, King of the hidden city of Gondolin: a tall, ageless Noldor Elf-king, his complexion fair, his eyes grey, his long dark hair falling loose, pointed ears and a proud, closed face. He wears a cloak of deep blue over a robe of Elven make worked with silver, and bears a long sword.
 
 ## Uglúk
 
@@ -764,7 +764,7 @@ Uglúk, the Uruk captain of Isengard: a huge orc, taller than a man and thick th
 
 ## Uldor the Accursed
 
-Uldor the Accursed, an Easterling lord, son of Ulfang: a lean, tall man of about thirty-five with swart brown skin, a long black beard braided with beads, narrow sly eyes and a sharp, hungry face. He wears furs over patterned Eastern cloth, and a curved sword hangs at his belt.
+Uldor the Accursed, an Easterling lord: a lean, tall man of about thirty-five with swart brown skin, a long black beard braided with beads, narrow sly eyes and a sharp, hungry face. He wears furs over patterned Eastern cloth, and a curved sword hangs at his belt.
 
 ## Ulfang the Black
 
@@ -784,7 +784,7 @@ Ungoliant in her Unlight form, the weaver of shadow: a vast spider of pure darkn
 
 ## Voronwë
 
-Voronwë, called the Steadfast, a mariner of Gondolin: a tall Noldor Elf of long years, fair of skin and grey-eyed, with long dark hair worn loose, pointed ears and a lined, patient face. He wears a sea-grey cloak over Elven mail and a mariner's belt from which hangs a horn.
+Voronwë, called the Steadfast, a mariner of Gondolin: a tall Noldor Elf of long years, fair-skinned, his eyes grey, long dark hair worn unbound behind the shoulders, pointed ears and a lined, patient face. He wears a sea-grey cloak over Elven mail and a mariner's belt from which hangs a horn.
 
 ## Watcher in the Water
 
@@ -808,847 +808,847 @@ The Witch-king of Angmar, Lord of the Nazgûl: a towering wraith-king, taller th
 
 ## Wolf
 
-Wolf, one of Farmer Maggot's three farm dogs of the Marish: a big shaggy black-and-tan guard dog — a short dense black coat with warm tan markings over the eyes, chest and paws, thicker and rougher at the ruff, amber eyes, a broad muzzle and heavy paws. A broad worn leather collar with a brass tag; no clothing, no tack.
+Wolf, one of Farmer Maggot's three farm dogs of the Marish: a large, rough-coated farm dog standing at the height of a man's knee, with a broad blunt muzzle, a deep chest, shaggy hair along the spine and dark alert eyes. His tail hangs low and his ears stand forward.
 
 ## Wulf
 
-Wulf, the Dunlending lord who took Edoras: a tall, broad, dark-featured man of about thirty-five — wild black hair to his shoulders, dark brown eyes, swart weathered skin and a short black beard. He wears furs over leather and mail, bronze arm-rings, heavy boots, and a long sword at his belt.
+Wulf, the Dunlending lord of Edoras: a tall, broad man of about thirty-five, with a heavy weather-beaten face, black hair worn loose to his shoulders, dark eyes and a rough unshaven jaw. He wears furs and coarse cloth over mail, with a curved sword at his belt.
 
 ## Adelard Took
 
-Adelard Took, Pippin's uncle, a hobbit gentleman of the Shire: a plump hobbit of about sixty, about three and a half feet tall, with thinning chestnut-brown hair, a round pink face, small brown eyes and broad hairy bare feet. He wears a mustard-yellow waistcoat over a cream linen shirt, corduroy breeches to the knee, and a wide leather belt.
+Adelard Took, a hobbit gentleman of the Shire: a tall, slender Fallohide hobbit of about sixty, a little over three and a half feet, fairer of skin and hair than most Shire-folk, with thin light-brown hair and a long, kindly, lined face. He wears a coat of dark green over a waistcoat and white shirt, with soft shoes.
 
 ## Aerandir
 
-Aerandir, the third mariner of the ship Vingilot, who sailed with Eärendil: a tall Elven mariner of the First Age — long straight dark sea-black hair, fair skin, grey eyes, pointed ears, clean-shaven. He wears a salt-crusted deep-blue sea-cloak with a torn mended hem over a grey linen tunic, a wide waxed-leather belt, a coiled hemp rope slung over one shoulder, and heavy seaman's boots.
+Aerandir, a mariner of the ship Vingilot: a tall, lean Sindar Elf of the Falas, fair of skin, his long hair falling loose behind his shoulders, grey eyes, pointed ears and a weathered, watchful face. He wears a blue sea-cloak over a grey tunic, with a coil of rope at his girdle.
 
 ## Aldamir
 
-Aldamir, King of Gondor: a weathered Gondorian king of middle years — dark-haired, grey-eyed, clean-shaven, with a soldier's lean build. He wears a mail hauberk under a plain black cloak, tall boots, and a long sword; no crown.
+Aldamir, King of Gondor: a tall Númenórean king in the middle of his life, fair-skinned, with grey eyes, lean and soldierly with a long, weathered, careworn face. He wears a mail shirt beneath a blue cloak, a thin silver circlet, and carries a long sword at his hip.
 
 ## Amandil
 
-Amandil, last Lord of Andúnië: a very old Númenórean lord, tall and spare — grey-streaked dark hair to his shoulders, deep grey eyes and a long lined face. He wears plain dark wool robes and high boots, and leans on a plain staff.
+Amandil, the last Lord of Andúnië in Númenórë: a very old Númenórean noble, tall and spare, with grey-streaked dark hair to his shoulders, deep grey eyes and a long, deeply lined face. He wears a robe of deep blue over a white under-tunic, a plain circlet of gold, and carries a slender staff.
 
 ## Amlaith
 
-Amlaith, first King of Arnor at Fornost: a tall Dúadan king of middle years — dark-haired, grey-eyed, clean-shaven, with a long face and grave eyes. He wears a mail shirt under a grey travelling cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Amlaith, first King of Arnor at Fornost: a tall, grave Dúnedain king no longer young, grey-eyed and fair-skinned, with a long thin face, high cheekbones and a still, careful bearing. He wears a mail shirt under a grey cloak, a thin silver circlet, and a long sword.
 
 ## Anardil
 
-Anardil, sixth King of Gondor: an older Gondorian king — grey-streaked dark hair, grey eyes, clean-shaven, with a heavy frame. He wears robes of state under the winged silver crown of Gondor, a long cloak, and high boots.
+Anardil, sixth King of Gondor: a tall, heavy-built Númenórean king grown old, fair-complexioned, grey-eyed, with white hair combed back and a broad, square, weathered face. He wears a robe of white and silver over mail, a gold circlet, and holds a long sceptre.
 
 ## Anborn
 
-Anborn, a Ranger of Ithilien: a grizzled Dúadan ranger of about fifty — weather-beaten, dark hair greying, a short grey beard, sharp grey eyes. He wears a mottled green-and-brown ranger's cloak over leather and plain clothes, soft boots, a longbow and quiver, and a straight sword.
+Anborn, a Ranger of Ithilien: a grizzled Dúadan ranger of about fifty, lean and weather-beaten, with dark hair greying at the temples, a short grey beard and sharp grey eyes. He wears a faded mottled-green cloak over leather, a hood, and carries a longbow and a quiver.
 
 ## Ar-Adûnakhôr
 
-Ar-Adûnakhôr, Lord of the West, twentieth King of Númenórë: a proud Númenórean king in his prime — dark-haired, grey-eyed, clean-shaven, with a heavy brow and hard jaw. He wears black robes of state over mail, the sceptre of Númenórë in his right hand, and a plain gold circlet.
+Ar-Adûnakhôr, Lord of the West, the twentieth King of Númenórë: a proud, tall Númenórean king in his prime, fair of skin with grey eyes, with a long straight face and a high, commanding bearing. He wears a robe of sea-blue over mail, a circlet of gold, and carries a long sword.
 
 ## Ar-Gimilzôr
 
-Ar-Gimilzôr, twenty-third King of Númenórë: a stern old Númenórean king — grey-streaked dark hair worn severe, cold grey eyes and thin lips. He wears black robes with the sceptre of Númenórë and a plain gold circlet; his hands are ringed with silver.
+Ar-Gimilzôr, the twenty-third King of Númenórë: a stern, ageing Númenórean king, fair-skinned, with grey eyes, with hair grey at the temples and a thin, severe face. He wears a dark robe of deep blue over mail, a heavy gold circlet, and holds a sceptre in one hand.
 
 ## Ar-Sakalthôr
 
-Ar-Sakalthôr, twenty-second King of Númenórë: a heavy-set Númenórean king grown old — grey-streaked dark hair, grey eyes, fair skin. He wears sea-blue robes of state with the sceptre of Númenórë and a plain gold circlet.
+Ar-Sakalthôr, the twenty-second King of Númenórë: a heavy-set, broad-shouldered Númenórean king grown old, fair skin and grey eyes, with grey-streaked hair and a broad, blunt face. He wears a robe of blue-grey over a mail shirt, a gold circlet, and carries a long sword.
 
 ## Ar-Zimrathôn
 
-Ar-Zimrathôn, twenty-sixth Ruler of Númenórë: a tall, handsome Númenórean queen — black-haired, grey-eyed, fair-skinned, in her prime. She wears white-and-silver robes of state with a gold-and-white diadem, and the sceptre of Númenórë rests in her right hand.
+Ar-Zimrathôn, the twenty-sixth Ruler of Númenórë: a tall, handsome Númenórean queen in her prime, grey eyes and fair complexion, with long dark hair unbound over her shoulders and a long oval face. She wears a gown of white and silver with a mantle of sea-blue.
 
 ## Arantar
 
-Arantar, third King of Arnor: an older Dúadan king — dark hair gone grey at the temples, a short dark beard, grey eyes and a grave lined face. He wears a mail shirt under a grey cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Arantar, third King of Arnor: an older Dúnedain king, his fair skin and grey eyes, with hair gone grey at the temples and a grave, lined face. He wears a mail shirt under a grey travelling cloak, a thin silver circlet, and carries a long sword.
 
 ## Aranwë
 
-Aranwë, a Grey-elf mariner of the Falas under Círdan, father of Voronwë: a tall Sindar Elf, fair-skinned, with long silver-brown hair worn loose, grey eyes, pointed ears and a clean-shaven face. He wears a sea-blue wool tunic belted with a coil of rope under a salt-scored brown leather jerkin, a heavy grey sea-cloak, and heavy seaman's boots.
+Aranwë, a Sindar mariner of the Falas under Círdan: a tall, lean Elf of the Falas, fair of skin, long hair worn unbound behind his shoulders, grey eyes, pointed ears and a spare, weathered face. He wears a blue sea-cloak over a grey tunic, with a coiled rope at his girdle.
 
 ## Araphant
 
-Araphant, King of Arthedain: a tall Dúadan king of late middle years — dark hair streaked grey, grey eyes, clean-shaven, with a careworn face. He wears a mail shirt under a grey fur-trimmed cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Araphant, King of Arthedain: a tall Dúnedain king of late middle years, fair-skinned, with grey eyes, with hair streaked grey and a careworn, lined face. He wears a mail shirt beneath a green-grey cloak, a thin silver circlet, and a long sword.
 
 ## Araphor
 
-Araphor, King of Arthedain: a young Dúadan king of about twenty-five — dark-haired, grey-eyed, clean-shaven, with a strong jaw and a fierce look. He wears a mail hauberk under a grey cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Araphor, King of Arthedain: a young Dúnedain king of about twenty-five, grey-eyed, with fair skin, with a strong square jaw and a firm, resolute bearing. He wears a mail shirt beneath a green-grey cloak, a thin silver circlet, and carries a long sword.
 
 ## Aratan
 
-Aratan, son of Isildur, a lord of Arnor: a young Númenórean lord of about thirty — tall, dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears a mail hauberk under a plain grey cloak, tall boots, and a long sword at his belt.
+Aratan, a Dúnedain lord of the North-kingdom: a tall man of about thirty, fair of complexion and grey of eye, broad-shouldered and long-limbed, with a plain strong face. He wears a mail shirt under a grey cloak with a ranger's hood, a thin silver circlet, and carries a longbow.
 
 ## Arciryas
 
-Arciryas, a prince of Gondor: a Gondorian lord of about forty — dark-haired, grey-eyed, clean-shaven, with a lean frame and grave face. He wears plain dark Gondorian cloth over a leather jerkin, high boots, and a straight sword at his hip.
+Arciryas, a prince of Gondor: a Gondorian lord of about forty, his skin fair, his eyes grey, lean and upright, with a grave long face and steady eyes. He wears a mail shirt beneath a black cloak with the White Tree worked in silver, and a long sword.
 
 ## Argeleb I
 
-Argeleb I, King of Arthedain: a broad, strong Dúadan king in his prime — dark-haired, grey-eyed, clean-shaven, with a heavy brow and a grim set to his mouth. He wears a mail hauberk under a grey cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Argeleb I, King of Arthedain: a broad, strong Dúnedain king in his prime, fair-skinned, with grey eyes, with a heavy brow and a grim set to the mouth. He wears a mail shirt under a deep grey cloak, a thin silver circlet, and carries a long sword.
 
 ## Argeleb II
 
-Argeleb II, King of Arthedain: an old Dúadan king — grey-streaked dark hair, a lined face, grey eyes, clean-shaven. He wears a mail shirt under a grey fur-trimmed cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Argeleb II, King of Arthedain: an old Dúnedain king, fair of skin and grey of eye, with hair grey at the temples and a deeply lined, weary face. He wears a mail shirt under a grey travelling cloak, a thin silver circlet, and a long sword.
 
 ## Arod
 
-Arod, the horse of Rohan given to Legolas and Gimli: a tall, quick horse of Rohan with a smooth dun coat, dark mane and tail, bright dark eyes, a deep chest and light legs. Plain Rohirric tack of dark leather; Legolas rode him without saddle or bridle.
+Arod, a war-horse of Rohan: a tall, strong horse with a smooth coat, a long arched neck, deep chest, powerful quarters and long clean legs, its mane and tail dark. His head is fine-boned, his ears alert, and he stands square and ready.
 
 ## Artamir
 
-Artamir, son of Ondoher, Prince of Gondor: a young Gondorian prince of about thirty — dark-haired, grey-eyed, clean-shaven, with a lean strong build. He wears a mail hauberk under a black cloak, high boots, and a long sword at his belt.
+Artamir, a prince of Gondor: a young Gondorian lord of about thirty, grey of eye and fair of complexion, lean and strong-featured, with a long, intent face. He wears a mail shirt beneath a black cloak with the White Tree worked in silver, and carries a long sword.
 
 ## Arthad
 
-Arthad, an outlaw hunter of the Gaurwaith in Beleriand: a hard-featured man of about thirty, weathered and wiry, with straggling dark hair, a patchy short beard and narrowed grey eyes. He wears rough hides and leather over a homespun shirt, wrapped boots, a knife at his belt and a short hunting bow slung on his back.
+Arthad, an outlaw hunter of the Gaurwaith: a hard-featured man of about thirty, weathered and wiry, with straggling dark hair and a patchy beard, his eyes narrow and watchful. He wears a hide coat over homespun, and carries a bow and a hunting spear.
 
 ## Arveleg I
 
-Arveleg I, King of Arthedain: a tall, strong Dúadan king in his prime — dark-haired, grey-eyed, clean-shaven, with a long stern face. He wears a mail hauberk under a grey fur-trimmed cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Arveleg I, King of Arthedain: a tall, strong Dúnedain king in his prime, his skin fair, his eyes grey, with a long stern face and heavy shoulders. He wears a mail shirt under a blue-grey cloak, a thin silver circlet, and a long sword.
 
 ## Arveleg II
 
-Arveleg II, King of Arthedain: an old Dúadan king — long grey-streaked dark hair, a short grey beard, grey eyes and a careworn face. He wears a mail shirt under a grey fur-trimmed cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Arveleg II, King of Arthedain: an old Dúnedain king, fair-skinned, with grey eyes, with hair gone grey and a careworn lined face. He wears a mail shirt beneath a muted green cloak, a thin silver circlet, and carries a long sword.
 
 ## Atanatar I
 
-Atanatar I, tenth King of Gondor: an old Gondorian king — grey-streaked dark hair, a lined face, grey eyes, clean-shaven. He wears white-and-silver robes of state, high boots, and the winged silver crown of Gondor.
+Atanatar I, tenth King of Gondor: an old Gondorian king, his eyes grey, his skin fair, with grey-streaked hair and a lined, patient face. He wears white and silver robes of state over mail, a plain silver circlet, and holds a long sceptre.
 
 ## Atanatar II
 
-Atanatar II Alcarin, the Glorious, sixteenth King of Gondor: a rich, well-fed Gondorian king in his prime — dark-haired, grey-eyed, clean-shaven, with a broad chest. He wears white-and-gold robes of state set with gems, a jewelled sword-belt, and a golden circlet.
+Atanatar II Alcarin, the Glorious, sixteenth King of Gondor: a rich, well-fed Gondorian king in his prime, his complexion fair, his eyes grey, with dark hair and a full, handsome face. He wears white and gold robes of state over mail, a gold circlet, and a long sword at his hip.
 
 ## Baldor
 
-Baldor, son of Brego, heir of Rohan who dared the Paths of the Dead: a tall, broad Rohirric prince in his prime — golden-brown hair to the collar, pale blue eyes, clean-shaven, heavy-shouldered. He wears a mail hauberk under a dark-green cloak with a gold ring brooch, riding boots, and a long sword at his belt.
+Baldor, a prince of Rohan: a tall, broad Rohirric man in his prime, fair-skinned, with long fair hair to the collar, pale blue eyes and a clean-shaven open face. He wears a mail hauberk under a green cloak with a gold ring brooch at the throat, a long sword at his belt.
 
 ## Barahir the Steward
 
-Barahir, a Steward of Gondor: an old Gondorian nobleman of about seventy — grey-streaked dark hair, a short dark beard, grey eyes and a grave lined face. He wears dark Gondorian robes with a plain silver collar and high boots; a long sword leans at his side.
+Barahir the Steward, a Steward of Gondor: an old Gondorian nobleman of about seventy, fair-skinned, his eyes grey, with grey hair and a deep-lined, tired face. He wears the black robes of a Steward with a white rod at his side, and a silver chain at his neck.
 
 ## Baran
 
-Baran, son of Bëor, elder of the first Men to come into Beleriand: a lean, weathered Edain man of about fifty — dark-haired, heavy-browed, grey-eyed, with a lined sun-browned face. He wears a homespun wool tunic, a coarse green travelling cloak, a leather girdle and worn boots; a hunting spear in one hand.
+Baran, an elder of the House of Bëor and the first of the Edain to come into Beleriand: a lean, weathered man of about fifty, fair-skinned, with grey eyes, with dark hair greying at the temples and a heavy brow. He wears a mail shirt under a brown cloak, and carries a hunting spear.
 
 ## Baranor
 
-Baranor, a captain of the Rangers of Ithilien: a grizzled Dúadan soldier of about fifty — dark hair gone grey, a short grey beard, weathered brown face, grey eyes. He wears a mottled green-and-brown ranger's cloak over leather and plain clothes, soft boots, a bow and quiver, and a straight sword.
+Baranor, a captain of the Citadel Guard of Gondor: a solid, weathered man of about fifty, grey-eyed and fair-skinned, with grey-streaked hair and a short grey beard. He wears a black surcoat with the White Tree worked in silver over mail, a steel helm, and a long sword.
 
 ## Beleg of Arnor
 
-Beleg, a king of the North-kingdom of Arthedain: an older Dúadan king — dark hair streaked grey, a short dark beard, grey eyes and a grave face. He wears a slate-blue wool tunic under a grey fur-lined mantle clasped with a silver pin, a thin silver circlet, high boots, and a long sword at his hip.
+Beleg, a king of the North-kingdom of Arthedain: an older Dúnedain king, fair-complexioned, grey-eyed, with long hair streaked grey and a grave, lined face. He clad in mail beneath a grey cloak, wearing a thin silver circlet and bearing a long sword.
 
 ## Belegorn
 
-Belegorn, fourth Steward of Gondor: a stern Gondorian nobleman of middle years — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears dark Gondorian robes over a mail shirt, a plain silver collar, high boots, and a long sword.
+Belegorn, fourth Ruling Steward of Gondor: a stern Gondorian nobleman in mid-life, fair of skin with grey eyes, broad-shouldered and spare, with a heavy brow, clean-shaven, set face. He wears the black robes of a Steward over a plain silver collar, the white rod at his side.
 
 ## Bell Gamgee
 
-Bell Goodchild Gamgee, Sam Gamgee's mother, a hobbit-wife of Bagshot Row: a small, stout hobbit-woman of about sixty, with white hair pinned up, a round weathered face, small brown eyes and broad hairy bare feet. She wears a plain wool dress with a white apron and a shawl pinned at the shoulder.
+Bell Goodchild Gamgee, a hobbit of Bagshot Row: a small, stout hobbit-woman of about sixty, with white hair pinned up under a kerchief, a round ruddy face and small brown eyes. She wears a faded brown dress with a white apron, woollen stockings and soft shoes.
 
 ## Belladonna Took
 
-Belladonna Took, Bilbo Baggins's mother, one of the three remarkable daughters of the Old Took: a small hobbit-woman of about fifty, fair and lively, with brown hair worn up, bright brown eyes and a quick smiling face. She wears a good green broadcloth gown with a silver clasp, a fine apron, and broad hairy bare feet.
+Belladonna Took, one of the three remarkable daughters of the Old Took: a small hobbit-woman of about fifty, fair of skin and hair after the Fallohide fashion, with a slender round face and bright eyes. She wears a fine dress of deep green with a dark shawl, and a small gold brooch at her throat.
 
 ## Bereg
 
-Bereg, a lord of the House of Bëor who led his folk away south: a tall, resolute Edain man of about forty-five — dark-haired, grey-eyed, clean-shaven, with a heavy jaw and a cold grey look. He wears a plain mail shirt under a dark travelling cloak, a leather girdle, worn boots, and a long sword at his belt.
+Bereg, a lord of the House of Bëor who led his folk away south: a tall, resolute Edain man of about forty-five, fair-skinned, with grey eyes, with long dark hair and a heavy, determined face. He wears a mail shirt under a brown cloak, and carries a long sword and a hunting spear.
 
 ## Bob
 
-Bob, the stableman of the Prancing Pony at Bree: a broad, weathered man of about forty-five — grizzled brown hair under a battered cap, a stubby grey-brown beard, a red-brown weathered face and small bright eyes. He wears a shabby waistcoat over a linen shirt, a leather apron, and nailed boots; straw dusts his sleeves.
+Bob, a stable-man of the Prancing Pony at Bree: a broad, weathered hobbit of about forty-five, with grizzled brown hair under a battered cap, a stubby grey-streaked beard and a wide, slow face. He wears a brown coat and breeches with heavy boots, and carries a coil of stable rope.
 
 ## Borin
 
-Borin, a Dwarf of Durin's line, son of Náin: a stout, broad Dwarf-king of middle years — a long iron-grey forked beard, a weathered face, deep-set dark eyes. He wears a riveted steel mail shirt under an indigo wool tunic with embroidered collar and cuffs, hobnailed boots, and a broad-bearded axe at his belt.
+Borin, a Dwarf of Durin's line: a stout, broad Dwarf in the middle of his years, with a long iron-grey forked beard, a weathered heavy face and deep-set dark eyes under a strong brow. He wears banded iron mail over a dark tunic, a broad steel helm, and carries a broad-bladed axe.
 
 ## Boromir the Steward
 
-Boromir, eleventh Steward of Gondor: a grey-bearded Gondorian lord of about sixty — dark hair gone grey, a short grey beard, grey eyes and a grave lined face. He wears dark Gondorian robes with a plain silver collar, high boots, and a long sword; the white rod of the Steward leans at his side.
+Boromir the Steward, eleventh Ruling Steward of Gondor: a tall, powerfully built Gondorian lord of about thirty-five, fair skin and grey eyes, with a broad face, a heavy brow and long hair worn loose. He wears a mail shirt under a black cloak with the White Tree worked in silver, and a long sword.
 
 ## Borthand
 
-Borthand, younger son of Bor, the Easterling lord who kept faith with the Elves: a broad, weathered man of about thirty — swart olive-brown skin, black hair to the shoulders, dark eyes and a short black beard. He wears a quilted leather jerkin over a wool tunic, a fur mantle, high boots, and a straight sword at his belt.
+Borthand, an Easterling lord of the sworn men of the Mark: a broad, weathered man of about thirty, with swart brown skin, a black beard cut short and narrow, watchful dark eyes. He wears furs over a quilted leather jerkin with bronze arm-rings, and carries a curved sword.
 
 ## Brytta
 
-Brytta Léofa, King of Rohan: a kind-faced Rohirric king of middle years — golden-brown hair to the collar, pale blue eyes, clean-shaven, broad-shouldered. He wears a mail hauberk under a dark-green cloak with a gold ring brooch, riding boots, and a long sword at his belt.
+Brytta Léofa, King of Rohan: a fair-skinned Rohirric king no longer young, broad-shouldered, with long fair hair to the collar, pale blue eyes and a clean-shaven, kind open face. He clad in a mail hauberk beneath a green cloak fastened with a gold ring brooch, and carries a long sword.
 
 ## Bungo Baggins
 
-Bungo Baggins, Bilbo's father, a well-to-do hobbit of Bag End: a plump hobbit of about sixty, about three and a half feet tall, with grey-streaked brown hair, a round ruddy face, small brown eyes and broad hairy bare feet. He wears a good brown waistcoat over a linen shirt and breeches to the knee.
+Bungo Baggins, a well-to-do hobbit of Bag End: a plump hobbit of about sixty, around three and a half feet high, with brown hair greying at the temples and a round, comfortable face with a heavy jaw. He wears a fine coat of dark cloth over a waistcoat, and his boots are polished.
 
 ## Calimehtar
 
-Calimehtar, thirty-second King of Gondor: a weathered Gondorian king of middle years — dark-haired, grey-eyed, clean-shaven, strong-armed. He wears a mail hauberk under a black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Calimehtar, thirty-second King of Gondor: a weathered Gondorian king in mid-life, grey eyes and fair complexion, strong-armed and square-shouldered, with long hair streaked grey and a firm, lined face. He wears a mail hauberk under a white cloak, a plain silver circlet, and a long sword.
 
 ## Carc
 
-Carc, the ancient raven of the Lonely Mountain, father of Roäc: a large old raven — heavy glossy black feathers gone grey at the wing-edges, a massive black beak, bright black eyes and strong scaly legs. No clothing, no tack — a wild bird.
+Carc, the ancient raven of the Lonely Mountain: a large old raven, with heavy black feathers gone grey along the wing edges, a massive yellow beak, a ragged ruff of feathers about the neck and fierce orange eyes. His talons are long and black, and his flight is slow and circling.
 
 ## Celebrindor
 
-Celebrindor, fifth King of Arthedain: an old Dúadan king — long grey-streaked dark hair, a short grey beard, grey eyes and a lined face. He wears a mail shirt under a grey fur-trimmed cloak, a thin silver circlet, high boots, and a long sword.
+Celebrindor, fifth King of Arthedain: an old Dúnedain king, his fair skin and grey eyes, with long hair gone grey and a deep-lined, patient face. He wears mail under a grey cloak with a thin silver circlet, and a long sword at his side.
 
 ## Celepharn
 
-Celepharn, fourth King of Arthedain: a Dúadan king of middle years — dark-haired, grey-eyed, clean-shaven, with a grave face. He wears a mail shirt under a grey cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Celepharn, fourth King of Arthedain: a Dúnedain king in the middle of his years, fair-skinned, with grey eyes, with long hair unbound and a grave, composed face. He wears a mail shirt beneath a green-grey cloak, a thin silver circlet, and a long sword.
 
 ## Cemendur
 
-Cemendur, second King of Gondor: a tall Gondorian king of middle years — dark-haired, grey-eyed, clean-shaven, with a calm grave face. He wears a charcoal-grey wool tunic under a black surcoat embroidered with a silver White Tree on the chest, a heavy black mantle, high boots, and a long sword.
+Cemendur, second King of Gondor: a tall Gondorian king no longer young, grey-eyed, with fair skin, with a calm grave face and long hair worn loose. He wears a mail hauberk under a white cloak bearing the White Tree in silver, a plain silver circlet, and a long sword.
 
 ## Ceorl
 
-Ceorl, a rider of Rohan: a lean Rohirric horseman of about thirty — fair-skinned, light-brown hair to the jaw, pale blue eyes, clean-shaven, wind-burnt. He wears a mail shirt over leather, a plain steel helm, riding boots, and a long spear.
+Ceorl, a rider of the Mark of Rohan: a lean Rohirric horseman of about thirty, fair-skinned, with light brown hair to the jaw, pale blue eyes and a clean-shaven, wind-burnt face. He wears a mail shirt under a plain cloak of undyed wool, a gold ring on his hand, and rides with a spear and a sword.
 
 ## Cirion
 
-Cirion, twelfth Steward of Gondor: a tall, grave Gondorian nobleman of about sixty — grey-streaked dark hair, a short dark beard, grey eyes. He wears the Steward's black-and-silver robes, a plain silver collar, high boots, and the white rod of the Steward in his left hand.
+Cirion, twelfth Ruling Steward of Gondor: a tall, grave Gondorian nobleman of about sixty, fair of complexion and grey of eye, with long hair gone grey and a lined, patient face. Clad in the black robes of a Steward, with a plain silver collar, he bears the white rod.
 
 ## Cirion's Hallas
 
-Hallas, thirteenth Ruling Steward of Gondor, son of Cirion: an older Gondorian nobleman — dark hair gone grey, a short grey beard, grey eyes and a careworn face. He wears the Steward's black-and-silver livery: a high-collared black doublet over a silver-grey shirt, a short black half-cloak, high boots, and the white rod of the Steward.
+Hallas, thirteenth Ruling Steward of Gondor: an older Gondorian nobleman of about seventy, his skin fair, his eyes grey, with hair gone white and a deeply lined, tired face. He clad in the black robes of a Steward over a mail shirt, he bears the white rod in his left hand.
 
 ## Ciryandil
 
-Ciryandil, third Ship-king of Gondor: a weathered Gondorian king-admiral of about fifty — dark-haired, grey-eyed, clean-shaven, with a sailor's lean strength and rope-scarred hands. He wears a sea-grey mail shirt under a dark blue-black cloak, high boots, and a long sword at his belt.
+Ciryandil, third Ship-king of Gondor: a weathered Gondorian king-admiral of about fifty, fair-skinned, with grey eyes, with a sailor's lean, sun-darkened face and long hair greying at the temples. He wears a blue-grey cloak over a mail shirt, a circlet of gold, and a long sword.
 
 ## Ciryon
 
-Ciryon, Isildur's youngest son, a lord of Arnor: a tall Númenórean youth of about twenty — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears a mail hauberk under a plain grey cloak, tall boots, and a long sword at his belt.
+Ciryon, a lord of the North-kingdom of Arnor: a tall Númenórean youth of about twenty, fair of skin and grey of eye, broad-shouldered, his long hair falling loose and an open, eager face. He wears a mail shirt beneath a grey cloak, a thin silver circlet, and carries a long sword.
 
 ## Daeron
 
-Daeron, the minstrel of Doriath and deviser of the runic letters: a tall Sindar Elf of Menegroth — fair-skinned, with long chestnut-brown hair worn loose, grey eyes, pointed ears and a clean-shaven face of quiet melancholy. He wears a minstrel's grey robe girt with a silver belt, soft boots, a small harp slung across his back, and a quill-case of runes at his girdle.
+Daeron, loremaster of Doriath and deviser of the runes: a tall Sindar Elf of Menegroth in his prime, fair of skin, long hair worn unbound behind his shoulders, grey eyes, pointed ears and a spare, scholarly face. He wears a robe of grey-blue over a tunic of Elven weave, and carries a tablet of wax and a stylus.
 
 ## Dagnir
 
-Dagnir, one of Barahir's twelve outlaws in Dorthonion: a wiry, weathered man of about thirty-five — dark unkempt hair, a patchy beard, narrowed grey eyes. He wears a patched leather jerkin over a rough undyed linen shirt, a shaggy grey wolfskin slung across one shoulder, wrapped boots, and a hunting knife at his belt.
+Dagnir, one of Barahir's twelve outlaws in Dorthonion: a wiry, weathered man of about thirty-five, with unkempt dark hair, a patchy beard and narrowed grey eyes. He wears a hide coat over homespun, and carries a short bow and a hunting spear.
 
 ## Dairuin
 
-Dairuin, one of Barahir's twelve outlaws in Dorthonion: a thickset, weather-beaten man of about forty — brown unkempt hair, a rough beard, deep-set grey eyes. He wears a coarse grey wool tunic under a moth-eaten brown fur vest with a broad leather shoulder-strap, wrapped boots, and a hunting spear.
+Dairuin, one of Barahir's twelve outlaws in Dorthonion: a thickset, weather-beaten man of about forty, with brown unkempt hair, a rough full beard and deep-set grey eyes. He wears a leather jerkin over a coarse tunic, and carries a great hunting spear and a short bow.
 
 ## Daisy Baggins
 
-Daisy Baggins, a hobbit-woman of the Shire, cousin to Bilbo: a stout middle-aged hobbit-woman with grey-streaked brown hair pinned up, a round ruddy face, small brown eyes and broad hairy bare feet. She wears a plain green woollen gown with a white apron and a shawl pinned at the shoulder.
+Daisy Baggins, a hobbit-woman of the Shire: a stout middle-aged hobbit-woman of about fifty, about three and a half feet tall, with grey-streaked brown hair pinned up under a kerchief and a round ruddy face. She wears a faded brown dress with a white apron, and soft shoes.
 
 ## Daisy Gamgee
 
-Daisy Gamgee, one of Sam Gamgee's sisters, a hobbit-lass of Bagshot Row: a slight hobbit-girl of about twenty, with brown hair worn loose, bright brown eyes and a quick friendly face. She wears a patched linen dress with a canvas apron and broad hairy bare feet.
+Daisy Gamgee, a hobbit-lass of Bagshot Row in the Shire: a slight hobbit-girl of about twenty, around three and a half feet high, with brown hair worn loose, bright brown eyes and a freckled, open face. She wears a plain white shift with a red bodice over a blue skirt, and soft shoes.
 
 ## Denethor I
 
-Denethor I, tenth Ruling Steward of Gondor: a grim, watchful Gondorian nobleman of middle years — dark-haired, grey-eyed, clean-shaven, with a heavy brow. He wears a black quilted gambeson under a mail hauberk and a plain black cloak, high boots, and the white rod of the Steward in his left hand.
+Denethor I, tenth Ruling Steward of Gondor: a grim, watchful Gondorian nobleman in mid-life, grey of eye and fair of complexion, with long hair unbound and a heavy brow. He wears the black robes of a Steward above a mail shirt, with the white rod in his hand.
 
 ## Derufin
 
-Derufin, an archer of the Blackroot Vale, brother of Duilin: a lean Gondorian man of about thirty — dark-haired, grey-eyed, clean-shaven, with long strong arms. He wears a leather jerkin over a grey wool tunic, soft boots, a longbow and quiver, and a short sword at his belt.
+Derufin, one of the tall bowmen of Morthond: a lean Gondorian man of about thirty, tall and spare, his skin fair, his eyes grey, his long hair falling loose. He wears a ranger's cloak of dark green-grey over leather, and carries a longbow of yew and a quiver of black-headed arrows.
 
 ## Dervorin
 
-Dervorin, son of the lord of Ringló Vale: a young Gondorian lord of about twenty-five — dark-haired, grey-eyed, clean-shaven, with a tall lean build. He wears a mail shirt under a dark-green cloak, high boots, and a straight sword at his hip.
+Dervorin, a lord of the Ringló Vale: a young Gondorian lord of about twenty-five, fair-skinned, with grey eyes, tall and lean, with a long, intent face and long hair worn loose. He wears a mail shirt under a dark cloak, a thin silver circlet, and carries a longbow.
 
 ## Dior the Steward
 
-Dior, ninth Ruling Steward of Gondor: a dignified Gondorian statesman of about sixty — dark hair gone grey, a short grey beard, grey eyes. He wears a floor-length robe of deep black velvet with the white rod of the Steward in his hand, high boots, and a plain silver collar.
+Dior, ninth Ruling Steward of Gondor: a dignified Gondorian statesman of about sixty, his eyes grey, his skin fair, with long hair gone grey and a composed, weathered face. He wears the black robes of a Steward with a plain silver collar, and holds the white rod.
 
 ## Donnamira Took
 
-Donnamira Took, one of the Old Took's daughters, a hobbit-gentlewoman of Tookland: a stout hobbit-woman of about fifty, about three and a half feet tall, with chestnut-brown hair pinned high, bright hazel eyes and a round pretty face. She wears a good red broadcloth gown, a fine lace apron, and broad hairy bare feet.
+Donnamira Took, a hobbit-gentlewoman of the Old Took's family: a stout hobbit-woman of about fifty, some three feet and a half in height, fair of skin and hair after the Fallohide fashion, with light brown hair worn smooth and a round, calm face. She wears a fine dress of deep blue with a silver brooch.
 
 ## Dora Baggins
 
-Dora Baggins, Bilbo's aunt, a hobbit-woman of the Shire: an elderly hobbit of about eighty, about three and a half feet tall, with white hair in a tight bun, a round wrinkled face, small bright brown eyes and broad hairy bare feet. She wears a good grey gown, a knitted shawl, and keeps a pencil tucked behind one ear.
+Dora Baggins, an elderly hobbit-woman of the Shire: about eighty years old and about three and a half feet high, with white hair in a tight coil, a soft wrinkled face and small brown eyes. She wears a dark grey dress with a white apron and a shawl over her shoulders.
 
 ## Drogo Baggins
 
-Drogo Baggins, Frodo's father, a well-to-do hobbit of the Shire: a plump hobbit of about forty, about three and a half feet tall, with dark brown hair worn neat, a round ruddy face, small brown eyes and broad hairy bare feet. He wears a good brown broadcloth waistcoat over a linen shirt, breeches to the knee, and a fine leather belt with a brass buckle.
+Drogo Baggins, a well-to-do hobbit gentleman of Bag End: a plump hobbit of about forty-five, about three and a half feet tall, with dark brown hair and a round, comfortable face with a heavy jaw. He wears a fine coat of dark cloth over a waistcoat and white shirt, and polished boots.
 
 ## Dudo Baggins
 
-Dudo Baggins, an elderly hobbit gentleman of the Shire, cousin to Bilbo: a thin old hobbit of about eighty, about three and a half feet tall, with wispy white hair, a lined kind face, small brown eyes and broad hairy bare feet. He wears a heavy brown waistcoat over a linen shirt, breeches to the knee, and a knitted scarf even indoors.
+Dudo Baggins, an elderly hobbit gentleman of the Shire: a thin old hobbit of about eighty, around three and a half feet high, with wispy white hair, a long, thin, freckled face and small brown eyes. He wears a threadbare brown coat over a waistcoat, and soft shoes worn thin at the heel.
 
 ## Duilin
 
-Duilin, an archer of the Blackroot Vale, brother of Derufin: a lean Gondorian man of about thirty-five — dark-haired, grey-eyed, clean-shaven, with long strong arms and broad shoulders. He wears a leather jerkin over a grey wool tunic, soft boots, a longbow and quiver, and a short sword at his belt.
+Duilin, one of the tall bowmen of Morthond: a lean Gondorian man of about thirty, tall and spare, his complexion fair, his eyes grey, long hair worn unbound and a sharp, weathered face. He wears a ranger's cloak of dark green-grey over leather, and carries a longbow of yew.
 
 ## Dunhere
 
-Dunhere, a captain of Rohan: a solid Rohirric horseman of about forty — fair-skinned, light-brown hair to the collar, pale blue eyes, clean-shaven. He wears a mail hauberk under a plain green cloak, a plain steel helm, riding boots, and a long sword at his belt.
+Dunhere, a captain of the Mark of Rohan: a solid Rohirric horseman of about forty, fair-skinned, with light brown hair to the collar, pale blue eyes and a clean-shaven, open face. He wears a mail shirt under a plain cloak of undyed wool, a gold ring on his hand, and rides with a war-horn and a spear.
 
 ## Durin III
 
-Durin III, a Dwarf-king of the Longbeards, who received one of the Seven Rings: a stout, broad Dwarf-king — a long dark beard braided with gold rings, a heavy-browed weathered face and deep-set dark eyes. He wears a mail hauberk under a fur cloak, a plain iron war-helm, hobnailed boots, and a broad-bearded axe; a plain gold ring on one finger.
+Durin III, a Dwarf-king of the Longbeards: a stout, broad Dwarf-king in his prime, with a long dark beard braided and bound with gold rings, a heavy brow and deep-set dark eyes. He wears banded iron mail over a dark tunic, a broad steel helm, and carries a broad-bladed axe.
 
 ## Durin VI
 
-Durin VI, the Dwarf-king who woke the Balrog and died: an old, broad Dwarf-king — a long iron-grey forked beard, a seamed weathered face, deep-set dark eyes. He wears a riveted mail hauberk under a fur cloak, a plain iron war-helm, hobnailed boots, and a broad-bearded axe.
+Durin VI, the Dwarf-king of Moria: an old, broad Dwarf-king, with a long iron-grey forked beard, a seamed weathered face and deep-set dark eyes under a strong brow. He wears banded iron mail and a broad steel helm, and carries a broad-bladed axe.
 
 ## Dáin I
 
-Dáin I, King of the Longbeards in the Grey Mountains: an old, broad Dwarf-king — a long grey forked beard worn braided, a weathered face, deep-set dark eyes. He wears a riveted mail hauberk under a fur cloak, a plain iron war-helm, hobnailed boots, and a broad-bearded axe.
+Dáin I, King of the Longbeards in the Grey Mountains: an old, broad Dwarf-king, with a long grey forked beard worn braided, a weathered face and deep-set dark eyes. He wears banded iron mail over a dark tunic with a broad belt, a steel helm, and a broad-bladed axe.
 
 ## Ecthelion II
 
-Ecthelion II, twenty-fifth Ruling Steward of Gondor: a tall, grizzled Gondorian nobleman of about sixty — dark hair gone grey, a short grey beard, grey eyes. He wears dark Gondorian robes with a plain silver collar, high boots, and the white rod of the Steward in his left hand.
+Ecthelion II, twenty-fifth Ruling Steward of Gondor: a tall, grizzled Gondorian nobleman of about sixty, fair-skinned, his eyes grey, with long hair gone grey and a heavy, set face. He wears the black robes of a Steward over a plain silver collar, and bears the white rod.
 
 ## Egalmoth
 
-Egalmoth, eighteenth Ruling Steward of Gondor: an old Gondorian nobleman — grey-streaked dark hair, a short dark beard, grey eyes and a careworn face. He wears dark Gondorian robes, a plain silver collar, high boots, and the white rod of the Steward.
+Egalmoth, a Ruling Steward of Gondor: an old Gondorian nobleman of about seventy, fair-skinned, with grey eyes, with hair gone white and a careworn, deeply lined face. He clad in the black robes of a Steward over a mail shirt, the white rod in his hand in his left hand.
 
 ## Eilinel
 
-Eilinel, a mortal farmwife of the First Age whose image was later conjured by Sauron's servants as a lure: a fair, strong woman of about thirty-five — light-brown hair worn loose, grey eyes, sun-browned skin, with a plain kind face. She wears the plain well-kept dress of a free farming woman: a coarse undyed linen shift under a long warm brown wool kirtle laced at the front, a canvas work apron, and soft house shoes.
+Eilinel, a farmwife of the First Age in Beleriand: a strong, fair woman of about thirty-five, with sun-brown skin, dark hair worn loose over her shoulders and grey eyes. She wears a plain undyed shift, a woollen shawl over her shoulders, and soft shoes.
 
 ## Elanor the Fair
 
-Elanor the Fair, Sam Gamgee's eldest daughter in her youth, famed as more beautiful than any hobbit born before her: a small hobbit-woman of about twenty, about three and a half feet tall, with long golden hair worn loose, fair skin, clear pale eyes and an elf-like delicate face. She wears a cream linen chemise under a long pale-green overdress buttoned with small shell buttons, a ribbon at the throat, and broad hairy bare feet.
+Elanor the Fair, a hobbit-lass of the Shire famed for Elven beauty: small and slender, three and a half feet in stature, with light brown hair worn long and loose, a delicate pointed face and very clear pale eyes. She wears a gown of ivory silk with a slender silver brooch, and soft shoes.
 
 ## Elendur
 
-Elendur, Isildur's eldest son and heir, a lord of Arnor: a tall, broad Númenórean lord of about thirty-five — dark-haired, grey-eyed, clean-shaven, strong-shouldered. He wears a mail hauberk under a plain grey cloak, tall boots, and a long sword at his belt.
+Elendur, a lord of the North-kingdom of Arnor: a tall, broad Númenórean lord of about thirty-five, grey-eyed and fair-skinned, with long hair unbound and a firm, set face. He wears a mail shirt beneath a grey cloak, a thin silver circlet, and carries a long sword.
 
 ## Elfhild
 
-Elfhild, wife of King Théoden of Rohan: a fair Rohirric lady of about thirty — golden-brown hair worn loose, pale blue eyes, fair skin, tall and slender. She wears a light woollen gown of deep blue girt with a plain silver belt, a shawl pinned at the shoulder, and soft shoes.
+Elfhild, a Rohirric lady of the Mark: a fair-skinned woman of about thirty, tall and slender, with long fair hair worn loose, pale blue eyes and a calm, composed face. She wears a gown of deep green with a cloak of undyed wool fastened by a gold ring brooch.
 
 ## Eluréd
 
-Eluréd, the infant twin son of Dior: a small child of two? a boy of about six — fair-skinned, with dark umber-brown hair worn loose, grey eyes and slightly pointed ears. He wears a simple undyed linen shift and soft house shoes; no armour, no weapon.
+Eluréd, a child of Doriath: a small, fair-skinned child with dark hair and grey eyes, thin in the frame and dressed in a small Elven-made tunic of pale blue with a soft belt. His feet are bare, and he wears a thin silver circlet on his brow.
 
 ## Elurín
 
-Elurín, the other infant twin son of Dior: a boy of about six — fair-skinned, with dark umber-brown hair worn loose, grey eyes and slightly pointed ears. He wears a simple undyed linen shift and soft house shoes; no armour, no weapon.
+Elurín, a child of Doriath: a small, fair-skinned child with dark hair and grey eyes, a little rounder in the face than his twin, dressed in a small Elven-made tunic of pale green with a soft belt. His feet are bare, and a thin silver circlet rests on his brow.
 
 ## Emeldir
 
-Emeldir, called Manhearted, mother of Beren, of the House of Bëor: a tall, stern Edain woman of about fifty — dark hair streaked grey, grey eyes, weathered fair skin. She wears a homespun wool gown with a leather belt, a shawl pinned at the shoulder, and soft house shoes.
+Emeldir, called Manhearted, a woman of the House of Bëor in Dorthonion: a tall, stern Edain woman of about fifty, fair-complexioned, grey-eyed, with long hair streaked grey and a weathered, strong, weathered face. She wears a brown woollen gown over a leather bodice, and a cloak of undyed wool.
 
 ## Eradan
 
-Eradan, one of Aragorn's three northern Dúadan companions: a lean, weather-beaten ranger of about thirty-five — dark-haired, clean-shaven, grey eyes under a deep hood. He wears a grey-green ranger's cloak over plain clothes and leather, rough boots, a bow and quiver, and a straight sword.
+Eradan, a Ranger of the North: a lean, weather-beaten Dúnedain ranger of about thirty-five, fair of skin with grey eyes, his long hair falling loose and a sun-darkened, lined face. He wears a grey-green cloak of coarse wool over leather and a mail shirt, and carries a longbow and a sword.
 
 ## Erellont
 
-Erellont, the second mariner of the ship Vingilot who sailed with Eärendil: a tall Elven mariner of the First Age — long straight dark hair, fair skin, grey eyes, pointed ears, clean-shaven. He wears a salt-crusted deep-blue sea-cloak over a grey linen tunic, a waxed-leather belt, a coiled hemp rope slung over one shoulder, and heavy seaman's boots.
+Erellont, the second mariner of the ship Vingilot: a tall Sindar Elf of the Falas, fair of skin, long hair worn unbound behind his shoulders, grey eyes, pointed ears and a spare, weathered face. He wears a blue sea-cloak over a grey tunic, with a coil of rope at his girdle.
 
 ## Everard Took
 
-Everard Took, a young hobbit gentleman of Tookland, cousin to Pippin: a plump hobbit of about thirty, about three and a half feet tall, with chestnut-brown hair, bright hazel eyes, a round cheerful face and broad hairy bare feet. He wears a good green broadcloth waistcoat over a linen shirt, breeches to the knee, and a fine leather belt.
+Everard Took, a hobbit gentleman of Tookland: a plump hobbit of about thirty, around three and a half feet high, with chestnut hair worn smooth and a round, kindly face with bright brown eyes. He wears a good coat of brown cloth over a waistcoat and white shirt, with soft shoes.
 
 ## Eärendil of Gondor
 
-Eärendil, son of Cemendur, King of Gondor: a tall, broad Gondorian king in his prime, appearing about fifty — straight raven-black hair combed back from a noble brow with the first silver at the temples, clean-shaven, cool grey eyes, fair skin lightly weathered at the cheekbones. He wears an ankle-length black velvet surcoat embroidered in silver with the White Tree of Gondor over a shirt of fine ring-mail, a dark grey wool cloak hung from silver shoulder-clasps, and a slim silver crown whose sides sweep up into small white wings; knee-high black boots, and a long straight sword with a silver pommel worked like a branching tree at his hip.
+Eärendil, a King of Gondor: a tall, broad Gondorian king in his prime, fair-skinned, with grey eyes, with a strong square jaw and a commanding bearing. He wears a mail hauberk under a white cloak worked with the White Tree in silver, a plain silver circlet, and a long sword.
 
 ## Eärendur
 
-Eärendur, tenth and last King of a united Arnor: an aged Dúnedain king — dark hair gone white, grey eyes, a long grey beard, lined fair skin, tall and spare. He wears a mail shirt under a grey fur-trimmed cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Eärendur, tenth and last King of a united Arnor: an aged Dúnedain king, fair skin and grey eyes, with hair gone grey and a deeply lined, tired face. He wears a mail shirt beneath a grey cloak, a thin silver circlet, and carries a long sword.
 
 ## Eärnil I
 
-Eärnil I, second Ship-king of Gondor: a weathered Gondorian king-admiral of about fifty — dark-haired, grey-eyed, clean-shaven, with a sailor's lean strength and rope-scarred hands. He wears a sea-grey mail shirt under a dark blue-black cloak, high boots, and a long sword at his belt.
+Eärnil I, second Ship-king of Gondor: a weathered Gondorian king-admiral of about fifty, grey eyes and fair complexion, with a sailor's lean, sun-darkened face and long hair greying at the temples. He wears a blue-grey cloak over a mail shirt, a gold circlet, and a long sword.
 
 ## Falathar
 
-Falathar, the first mariner of the ship Vingilot who sailed with Eärendil: a tall Elven mariner of the First Age — long straight dark hair, fair skin, grey eyes, pointed ears, clean-shaven. He wears a salt-crusted deep-blue sea-cloak over a grey linen tunic, a waxed-leather belt, a coiled hemp rope slung over one shoulder, and heavy seaman's boots.
+Falathar, the first mariner of the ship Vingilot: a tall, lean Sindar Elf of the First Age, fair of skin, with long hair unbound behind his shoulders, grey eyes and pointed ears. He wears a blue sea-cloak over a grey tunic, and a coil of rope hangs at his girdle.
 
 ## Farin
 
-Farin, a Dwarf of Durin's line: a stout, broad Dwarf of middle years — a long brown forked beard worn braided, a weathered face and deep-set dark eyes. He wears a riveted mail hauberk under an indigo wool tunic, hobnailed boots, and a broad-bearded axe at his belt.
+Farin, a Dwarf of Durin's line: a stout, broad Dwarf in the middle of his years, with a long brown forked beard worn braided, a weathered face and deep-set dark eyes under a heavy brow. He wears banded iron mail over a dark tunic, and carries a broad-bladed axe.
 
 ## Fastred
 
-Fastred of Greenholm, later first Warden of Westmarch: a young hobbit of the Shire of about twenty-five, about three and a half feet tall, with brown curly hair, bright brown eyes, a round cheerful face and broad hairy bare feet. He wears a homespun shirt, a brown waistcoat, breeches to the knee, and a short walking stick.
+Fastred of Greenholm, a hobbit of the Shire: a young hobbit gentleman of about twenty-five, about three and a half feet tall, with brown hair worn neat and a round, open face with bright brown eyes. He wears a brown coat over a waistcoat and white shirt, and carries a walking stick.
 
 ## Fatty Lumpkin
 
-Fatty Lumpkin, Tom Bombadil's shaggy pony: a small, sturdy, shaggy pony — a thick rough brown coat, a long unruly mane, a blunt friendly face with soft dark eyes, and short strong legs with feathered fetlocks. A plain rope halter; no clothing, no tack.
+Fatty Lumpkin, a fat old pony: a small, sturdy, shaggy pony with a thick rough brown coat, a long unruly mane and tail, a blunt friendly face with soft eyes, and a barrel body. His legs are short and his hooves are worn.
 
 ## Fengel
 
-Fengel, fifteenth King of Rohan: a fat, greedy Rohirric king grown old — golden-brown hair gone grey-white, a heavy jowl, pale blue eyes and a querulous mouth. He wears a mail shirt under a dark-green cloak with a gold ring brooch, riding boots, and a long sword at his belt.
+Fengel, fifteenth King of Rohan: a heavy-set Rohirric king of about sixty, fair-skinned, with a full round face, a heavy jowl, light hair gone grey and pale blue eyes. He clad in a mail hauberk beneath a dark green cloak fastened with a gold ring brooch, and carries a long sword.
 
 ## Fimbrethil
 
-Fimbrethil Wandlimb, the Entwife lost with the gardens of the Brown Lands: an Entwife like a slender birch — shorter and rounder than the Ents, with smooth pale grey-brown bark skin, a soft crown of small green leaves, gentle deep-set dark eyes, and long arms ending in many-fingered bark hands shaped for tending.
+Fimbrethil Wandlimb, an Entwife of Fangorn: an Entwife shaped like a slender birch, shorter and rounder than the Ents, with smooth pale bark skin, a crown of fine green leaves and long brown hair hanging in leafy strands. Her eyes are deep and gentle, and her hands are long and delicate.
 
 ## Findis
 
-Findis, eldest daughter of Finwë and Indis, a princess of the Noldor in Valinor: a tall, ageless Elf-woman of serene beauty — long golden hair worn loose, fair skin, grey eyes, pointed ears. She wears flowing white-and-gold robes of Valinor with a silver circlet, and soft shoes; no armour, no weapon.
+Findis, a princess of the Noldor in Valinor: a tall, ageless Elf-woman, fair of skin, her eyes grey, her long dark hair falling loose over her shoulders, pointed ears and a calm, noble face. She wears a robe of pale blue-grey with a mantle of deeper blue worked in silver.
 
 ## Folca
 
-Folca the Hunter, thirteenth King of Rohan: a lean, sun-browned Rohirric king in his prime — golden-brown hair to the collar, pale blue eyes, clean-shaven, with the hard hands of a great huntsman. He wears a mail shirt under a dark-green cloak with a gold ring brooch, riding boots, a long bow, and a hunting knife at his belt.
+Folca the Hunter, thirteenth King of Rohan: a lean, sun-browned Rohirric king in his prime, fair-skinned, with light hair to the collar, pale blue eyes and a clean-shaven, open face. He wears a mail hauberk under a plain cloak of undyed wool, and carries a long sword and a hunting spear.
 
 ## Folco Boffin
 
-Folco Boffin, a young hobbit of the Shire, friend of Frodo: a plump hobbit of about thirty, about three and a half feet tall, with light-brown curly hair, bright brown eyes, a round cheerful face and broad hairy bare feet. He wears a linen shirt, a mustard-yellow waistcoat, breeches to the knee, and a wide leather belt.
+Folco Boffin, a young hobbit of the Shire: a plump hobbit of about thirty, some three feet and a half in height, with light brown curly hair, a round freckled face and bright brown eyes. He wears a blue jacket over a white shirt, a brown waistcoat and breeches, and leather boots.
 
 ## Folcwine
 
-Folcwine, fourteenth King of Rohan: a strong, just Rohirric king in his prime — golden-brown hair to the collar, pale blue eyes, clean-shaven, broad-chested. He wears a mail hauberk under a dark-green cloak with a gold ring brooch, riding boots, and a long sword at his belt.
+Folcwine, fourteenth King of Rohan: a strong, just Rohirric king in his prime, fair-skinned, with long fair hair to the collar, pale blue eyes and a clean-shaven, broad face. He wears a mail hauberk under a green cloak with a gold ring brooch at the throat, a long sword at his belt.
 
 ## Freca
 
-Freca, the fat lord of the West-march who defied King Helm: a very broad, heavy Rohirric lord of about fifty — swarthy for a Rohirrim, with thick black hair, a heavy jaw, small dark eyes and a vast belly straining a rich riding coat. He wears a mail shirt under a plain brown cloak, riding boots, and a broad sword at his belt.
+Freca, the fat lord of the West-march: a very broad, heavy Rohirric lord of about fifty, swarthy-skinned, with a heavy jowl, small deep-set eyes and thick black hair cropped short. He wears furs over a heavy leather jerkin with a broad belt, and carries a curved sword.
 
 ## Frerin
 
-Frerin, younger son of Thráin II, a Dwarf prince of Erebor: a stout, broad young Dwarf — a long dark forked beard worn braided, a weathered face, deep-set dark eyes. He wears a riveted mail hauberk under an indigo wool tunic, a plain iron war-helm, hobnailed boots, and a broad-bearded axe.
+Frerin, a Dwarf prince of Erebor: a stout, broad young Dwarf with a long dark forked beard worn braided, a weathered heavy face and deep-set dark eyes under a strong brow. He wears a fine coat of dark green over mail, a broad belt with a silver clasp, and carries a broad-bladed axe.
 
 ## Frodo Gardner
 
-Frodo Gardner, Sam Gamgee's eldest son and heir of Bag End: a young hobbit of the Shire of about thirty, about three and a half feet tall, with brown curly hair, bright brown eyes, a round cheerful face and broad hairy bare feet. He wears a linen shirt, a brown broadcloth waistcoat, breeches to the knee, and a gardener's leather belt.
+Frodo Gardner, heir of Bag End: a young hobbit of the Shire of about thirty, three and a half feet in stature, with brown hair worn short and a round, open face with bright brown eyes. He wears a plain brown coat over a waistcoat and white shirt, with soft shoes and a walking stick.
 
 ## Fréawine
 
-Fréawine, nineteenth King of Rohan: an old Rohirric king — golden-brown hair gone grey-white to the collar, pale blue eyes, clean-shaven, broad-shouldered. He wears a mail hauberk under a dark-green cloak with a gold ring brooch, riding boots, and a long sword at his belt.
+Fréawine, nineteenth King of Rohan: an old Rohirric king, fair-skinned, with light hair gone grey-white to the collar, pale blue eyes and a broad, weathered face. He clad in a mail hauberk beneath a green cloak fastened with a gold ring brooch, and carries a long sword.
 
 ## Fíriel
 
-Fíriel, daughter of Ondoher, wed to Arvedui of Arthedain: a tall, grave Gondorian queen — dark-haired, grey-eyed, fair-skinned, with a noble sad face. She wears a plain white-and-silver gown girt with a narrow silver belt, a shawl pinned at the shoulder, and soft shoes.
+Fíriel, a queen of Gondor: a tall, grave Gondorian queen, fair-skinned, with grey eyes, her long hair falling loose and a noble, sorrowful face. She wears a gown of white and silver with a mantle of sea-blue, and a slender gold circlet.
 
 ## Goldilocks Gardner
 
-Goldilocks Gardner, Sam Gamgee's daughter, wed to Faramir Took: a small hobbit-woman of about twenty-five, about three and a half feet tall, with long golden hair worn loose, fair skin, clear pale eyes and a delicate elf-like face. She wears a plain green spring gown, a ribbon at the throat, and broad hairy bare feet.
+Goldilocks Gardner, a hobbit-woman of the Shire: a small, plump woman of about twenty-five, barely four feet tall, with brown hair worn long and loose, a round soft face and bright brown eyes. She wears a simple gown of white and blue with a linen apron, and soft shoes.
 
 ## Goldwine
 
-Goldwine, twentieth King of Rohan: an old Rohirric king — golden-brown hair gone grey-white to the collar, pale blue eyes, clean-shaven, broad-shouldered. He wears a mail hauberk under a dark-green cloak with a gold ring brooch, riding boots, and a long sword at his belt.
+Goldwine, twentieth King of Rohan: an old Rohirric king, fair-skinned, with light hair gone grey-white to the collar, pale blue eyes and a broad, lined face. He wears a mail hauberk under a dark green cloak with a gold ring brooch, and a long sword.
 
 ## Gorbadoc
 
-Gorbadoc, Master of Buckland, lord of Brandy Hall: a stout, broad hobbit gentleman of about sixty, about three and a half feet tall, with grey-streaked brown hair, a round weathered face, small brown eyes and broad hairy bare feet. He wears a good brown broadcloth waistcoat over a linen shirt, breeches to the knee, and a fine leather belt.
+Gorbadoc, Master of Buckland, lord of Brandy Hall: a stout, broad hobbit gentleman of about sixty, about three and a half feet high, with grey-streaked brown hair, a round ruddy face and small brown eyes. He wears a rich coat of dark green over a waistcoat, and carries a walking stick.
 
 ## Gorlim
 
-Gorlim, one of Barahir's twelve outlaws, betrayed by a false image of his lost wife: a gaunt, weathered man of about thirty-five — dark unkempt hair, hollow cheeks, a short ragged beard, grey eyes gone hollow with grief. He wears a rough fur vest over a patched linen shirt, wrapped boots, a hunting knife at his belt and a short bow on his back.
+Gorlim, one of Barahir's outlaws in Dorthonion: a gaunt, weathered Edain man of about thirty-five, grey-eyed, with fair skin, with unkempt dark hair and a hollow, drawn face. He wears a hide coat over homespun, and carries a short bow.
 
 ## Griffo Boffin
 
-Griffo Boffin, a cheerful hobbit of the Shire in his thirties of the well-connected Boffin family: a plump hobbit of about thirty-five, about three and a half feet tall, with light-brown curly hair, bright brown eyes, a round ruddy face and broad hairy bare feet. He wears a mustard-yellow waistcoat over a linen shirt, breeches to the knee, and a wide leather belt.
+Griffo Boffin, a young hobbit of the Shire: a plump hobbit of about thirty-five, around three and a half feet high, with light brown curly hair, a round freckled face and bright brown eyes. He wears a blue jacket over a waistcoat and breeches, and leather boots.
 
 ## Guthlaf
 
-Guthlaf, an orc of the storming host at Helm's Deep: a squat, bandy-legged orc with sallow grey-brown skin, a low heavy head, small deep-set eyes, jutting lower fangs, long muscled arms and short twisted legs. He wears crude mail under a black iron plate, a battered iron helm, and carries a great curved scimitar.
+Guthlaf, an orc of the storming host at Helm's Deep: a squat, bandy-legged orc with sallow grey-brown skin, a low heavy head, small deep-set eyes, jutting lower fangs and long muscled arms. He wears crude mail under a black iron plate, a battered iron helm, and carries a great curved scimitar.
 
 ## Hador the Steward
 
-Hador, seventh Ruling Steward of Gondor: a tall, stern Gondorian nobleman of about fifty — dark-haired, grey-eyed, clean-shaven, with a heavy brow. He wears dark Gondorian robes with a plain silver collar, high boots, and the white rod of the Steward in his left hand.
+Hador, seventh Ruling Steward of Gondor: a tall, stern Gondorian nobleman of about fifty, fair of complexion and grey of eye, with a heavy brow and a set, clean-shaven face. Clad in the black robes of a Steward, with a plain silver collar, he carries the white rod.
 
 ## Haldar
 
-Haldar, brother of Haleth, a leader of the Haladin: a broad, hardy Edain man of about thirty — dark-haired, heavy-browed, grey-eyed, weathered brown skin. He wears a plain mail shirt over leather, a hide cloak, boots, and a hunting spear with a round hide shield.
+Haldar, a leader of the Haladin: a broad, hardy Edain man of about thirty, dark-skinned and short of stature, with black hair, a heavy brow and wide, deep-set eyes. He wears a leather jerkin over homespun with a fur vest, and carries a short bow and a hunting spear.
 
 ## Halfast Gamgee
 
-Halfast, a hobbit of Overhill in the Northfarthing, the one who saw a Tree-man in the North Moors: a well-fed country hobbit of about forty, about three and a half feet tall, with brown hair, a round weathered face, small brown eyes and broad hairy bare feet. He wears a mustard-yellow wool waistcoat with dull brass buttons over a checked shirt, corduroy breeches, and a heavy leather belt.
+Halfast Gamgee, a country hobbit of Overhill in the Northfarthing: a well-fed hobbit of about forty, barely four feet tall, with brown hair under a wide-brimmed hat and a broad, ruddy face. He wears a smock over a waistcoat, thick boots, and carries a walking stick.
 
 ## Halfred Gamgee
 
-Halfred, one of Hamfast Gamgee's sons, a hobbit of Bagshot Row: a wiry hobbit of about thirty, about three and a half feet tall, with brown hair worn short, bright brown eyes, a plain weathered face and broad hairy bare feet. He wears a patched linen shirt, a worn brown waistcoat, breeches to the knee, and a gardener's apron.
+Halfred Gamgee, a hobbit of Bagshot Row: a wiry hobbit of about thirty, some three feet and a half in height, with brown hair worn short, a lean, sharp-featured face and bright brown eyes. He wears a plain shirt with rolled sleeves, a leather waistcoat and breeches, and soft shoes.
 
 ## Halmir
 
-Halmir, chief of the Haladin of Brethil, father of Haleth: a broad, weathered Edain man of about fifty — dark-haired, heavy-browed, grey-eyed, with a lined sun-browned face. He wears a plain mail shirt over leather, a hide cloak, boots, and a hunting spear with a round hide shield.
+Halmir, chief of the Haladin of Brethil: a broad, weathered Edain man of about fifty, dark-skinned and short of stature, with black hair greying at the temples, a heavy brow and wide, deep-set eyes. He wears a leather jerkin over homespun with a fur-trimmed cloak, and carries a short bow and a hunting spear.
 
 ## Hamson Gamgee
 
-Hamson Gamgee, eldest son of the Gaffer, a hobbit of Bagshot Row: a wiry hobbit of about forty, about three and a half feet tall, with grey-streaked brown hair, a plain weathered face, small brown eyes and broad hairy bare feet. He wears a patched linen shirt, a worn brown waistcoat, breeches to the knee, and a gardener's apron.
+Hamson Gamgee, a hobbit of Bagshot Row: a wiry hobbit of about forty, about three and a half feet tall, with grey-streaked brown hair, a lean, weathered face and clear brown eyes. He wears a plain coat of brown cloth over a waistcoat, with soft shoes and a walking stick.
 
 ## Handir
 
-Handir, a chief of the Haladin of Brethil, son of Halmir: a lean, weather-beaten Edain man of about forty-five — dark-haired, grey-eyed, clean-shaven, with a narrow wind-burnt face. He wears a plain mail shirt, a green travelling cloak, a leather girdle, worn boots, and a hunting spear.
+Handir, a chief of the Haladin of Brethil: a lean, weather-beaten Edain man of about forty-five, smaller in stature than other Men and darker of skin, with black hair and wide, deep-set eyes. He wears a leather jerkin over homespun with a fur vest, and carries a short bow and a hunting spear.
 
 ## Hasufel
 
-Hasufel, the horse of Rohan that carried Aragorn: a tall, powerful grey horse — a smooth grey coat, a dark grey mane and tail, bold dark eyes, a deep chest and strong legs. Plain Rohirric tack of dark leather; no armour, no crest.
+Hasufel, a war-horse of Rohan: a tall, powerful grey horse with a smooth coat, a dark grey mane and tail, a fine arched neck, deep chest, strong quarters and long clean legs. His head is lean, his eyes dark and bold, and he stands square and restless.
 
 ## Hathaldir
 
-Hathaldir, one of Barahir's twelve outlaws in Dorthonion: a hard-featured man of about thirty-five — brown unkempt hair, a short ragged beard, narrowed grey eyes. He wears a rough fur vest over a patched linen shirt, wrapped boots, a hunting knife at his belt and a short bow slung on his back.
+Hathaldir, one of Barahir's twelve outlaws in Dorthonion: a hard-featured man of about thirty-five, with brown unkempt hair, a short ragged beard and narrowed grey eyes. He wears a hide coat over homespun, and carries a hunting spear and a short bow.
 
 ## Herion
 
-Herion, third Ruling Steward of Gondor: a tall, grave Gondorian nobleman of about fifty — dark-haired, grey-eyed, clean-shaven. He wears dark Gondorian robes with a plain silver collar, high boots, and the white rod of the Steward in his left hand.
+Herion, third Ruling Steward of Gondor: a tall, grave Gondorian nobleman of about fifty, his fair skin and grey eyes, broad-shouldered and spare, with a heavy brow, clean-shaven set face. The black robes of a Steward hang over a plain silver collar, the white rod in his hand.
 
 ## Hildifons Took
 
-Hildifons Took, one of the Old Took's adventurous sons, who went off on his travels and never came home: a lean, wiry hobbit of about fifty, about three and a half feet tall, with grey-streaked brown hair, bright brown eyes and broad hairy bare feet. He wears a rough travelling cloak over a worn shirt and breeches, and carries a knotted walking stick.
+Hildifons Took, a traveller of the Shire: a lean, wiry hobbit of about fifty, barely four feet tall, with weathered brown hair worn long and a thin, sharp-featured face. He wears a worn travelling cloak of grey-green over leather, and carries a walking stick and a pack.
 
 ## Hirluin
 
-Hirluin the Fair, lord of Pinnath Gelin in Gondor: a young Gondorian lord of about thirty-five — dark-haired, grey-eyed, clean-shaven, with a handsome grave face. He wears a mail shirt under a bright green cloak, high boots, and a long sword at his hip.
+Hirluin the Fair, lord of Pinnath Gelin in Gondor: a young Gondorian lord of about thirty-five, fair-skinned, with grey eyes, handsome and straight-backed, with a long, noble face. He wears a green cloak over a mail shirt, a circlet of silver, and a long sword.
 
 ## Hob Hayward
 
-Hob Hayward, a hobbit watchman of Archet who keeps the Bree-land gate: a stout hobbit of about forty, about three and a half feet tall, with grey-brown hair under a battered felt hat, a weathered face, small brown eyes and broad hairy bare feet. He wears a heavy woollen coat over a leather jerkin, breeches to the knee, and leans on a tall staff of office.
+Hob Hayward, a watchman of the Bree-land gate: a stout hobbit of about forty, about three and a half feet high, with grey-brown hair under a battered cap, a broad weathered face and small brown eyes. He wears a heavy coat, leather leggings and thick boots, and carries a cudgel.
 
 ## Hobson Gamgee
 
-Hobson Gamgee, an earlier Gamgee of the old family line from which the Gaffer's household came: a sturdy hobbit of about sixty, about three and a half feet tall, with grey-brown hair, a broad weathered face, small brown eyes and broad hairy bare feet. He wears a rough shirt with sleeves rolled to the elbow, a brown waistcoat, breeches to the knee, and a heavy gardener's belt.
+Hobson Gamgee, of the old Gamgee line: a sturdy hobbit of about sixty, about three and a half feet tall, with white hair under a soft cap and a broad, weathered, red-cheeked face. He wears a smock over a waistcoat, thick boots, and a neckerchief of blue wool.
 
 ## Holfast Gardner
 
-Holfast Gardner, Sam Gamgee's second son, a hobbit gardener of the Shire: a young hobbit of about twenty-five, about three and a half feet tall, with brown curly hair, bright brown eyes, a round cheerful face and broad hairy bare feet. He wears a patched linen shirt, a brown waistcoat, breeches to the knee, and a gardener's leather belt.
+Holfast Gardner, a hobbit gardener of the Shire: a young hobbit of about twenty-five, some three and a half feet in height, with brown hair worn short, a round, open face and bright brown eyes. He wears a green smock over a waistcoat, and earth-stained boots.
 
 ## Holman Greenhand
 
-Holman Greenhand, the old gardener who kept Bag End before Hamfast Gamfee: a short, round-bellied hobbit gardener of about seventy, about three and a half feet tall, with white hair under a battered straw hat, a wrinkled weathered face, small brown eyes and broad hairy bare feet. He wears a moss-green wool waistcoat over a cream linen shirt, brown corduroy knee-breeches, and a heavy gardener's belt.
+Holman Greenhand, an old gardener of Bag End: a short, round-bellied hobbit of about seventy, around three and a half feet high, with bald pate and wisps of grey hair, a ruddy, creased face and small brown eyes. He wears a brown smock, a waistcoat and thick boots, and carries a spade.
 
 ## Hyarmendacil I
 
-Hyarmendacil I, called Ciryaher, fifteenth King of Gondor: a strong, weathered Gondorian king of about sixty — dark-haired, grey-eyed, clean-shaven, with a seaman's lean strength. He wears a mail hauberk under a black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Hyarmendacil I, called Ciryaher, fifteenth King of Gondor: a strong, weathered Gondorian king of about sixty, fair of skin and grey of eye, with a broad, square, lined face and long hair greying at the temples. He wears a mail hauberk under a white cloak, a plain silver circlet, and a long sword.
 
 ## Hyarmendacil II
 
-Hyarmendacil II, twenty-fourth King of Gondor: an older Gondorian king — dark hair gone grey, grey eyes, clean-shaven, well-fed. He wears white-and-silver robes of state, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Hyarmendacil II, twenty-fourth King of Gondor: an older Gondorian king, grey of eye and fair of complexion, well-fed and broad, with hair gone grey and a full, heavy face. He wears white and gold robes of state over mail, a gold circlet, and holds a long sceptre.
 
 ## Húrin II
 
-Húrin II, fourteenth Ruling Steward of Gondor: a tall, stern Gondorian nobleman of middle years — dark-haired, grey-eyed, clean-shaven, with a heavy brow. He wears dark Gondorian robes with a plain silver collar, high boots, and the white rod of the Steward in his left hand.
+Húrin II, fourteenth Ruling Steward of Gondor: a tall, stern Gondorian nobleman no longer young, his skin fair, his eyes grey, with a heavy brow and a set, clean-shaven face. He wears the black robes of a Steward over a plain silver collar, and bears the white rod.
 
 ## Húrin of the Keys
 
-Húrin of the Keys, Warden of the Keys of Minas Tirith: an old, dignified Gondorian nobleman — grey-streaked dark hair, a short dark beard, grey eyes. He wears dark Gondorian robes over mail, a plain silver collar with a ring of heavy keys at his belt, high boots, and a straight sword.
+Húrin of the Keys, Warden of the Keys of Minas Tirith: an old, dignified Gondorian nobleman, fair-skinned, with grey eyes, with grey-streaked hair and a careworn, lined face. He wears the black robes of his office over a mail shirt, and carries the white rod and a ring of keys at his girdle.
 
 ## Húrin the Steward
 
-Húrin I, fifth Ruling Steward of Gondor: a tall Dúadan nobleman of about sixty — dark hair gone grey, a short grey beard, grey eyes and a careworn face. He wears a floor-length robe of heavy black wool over mail, a plain silver collar, high boots, and the white rod of the Steward.
+Húrin I, fifth Ruling Steward of Gondor: a tall, grave Gondorian nobleman of about sixty, his eyes grey, his skin fair, with long hair greying at the temples and a long, tired face. Clad in the black robes of a Steward, with a plain silver collar, he carries the white rod.
 
 ## Ibun
 
-Ibun, the young Petty-dwarf son of Mîm: a small, twisted Dwarf-boy of about sixteen — thin limbs, a straggling dark chin-beard, a heavy-browed face with small deep-set dark eyes. He wears a shapeless hooded coat of coarse brown goat-hair felt patched at the elbows, a rope girdle, and soft hide shoes; a digging stick in one hand.
+Ibun, a Petty-dwarf of the Noog: a small, twisted little man of about sixteen, no taller than a child, with thin limbs, a heavy-browed face, a straggling chin-beard and matted dark hair. He wears a coat of coarse grey felt over a thin shirt, and carries a small bow.
 
 ## Indis
 
-Indis, second wife of Finwë, a Vanyarin Elf-queen of Valinor: a tall, ageless Elf-woman of radiant beauty — long golden hair worn loose, fair skin, grey-blue eyes, pointed ears. She wears flowing white-and-gold robes and a simple gold circlet; soft shoes, no armour, no weapon.
+Indis, a Vanyarin Elf-woman of Valinor: a tall, ageless woman of the Fair Elves, her complexion fair, her eyes grey, with long unbound hair, pointed ears and a calm, noble face. She wears a robe of soft gold and white, with a mantle of pale blue falling to the ground.
 
 ## Iorlas
 
-Iorlas, a young Gondorian soldier, Beregond's brother: a solid Gondorian man of about twenty-five — dark-haired, grey-eyed, clean-shaven, strong-armed. He wears the mail hauberk of the Tower Guard under a black cloak, a plain steel helm, high boots, and a spear.
+Iorlas, a soldier of Gondor: a sturdy Gondorian man of about thirty-five, his skin fair, his eyes grey, with a short brown beard and a weathered, open face. He wears a mail shirt under a black surcoat with the White Tree worked in silver, and carries a long sword.
 
 ## Irim
 
-Irimë, called Lalwen, daughter of Finwë and sister of Fingolfin: a tall, ageless Elf-woman of grave beauty — long dark hair worn loose, grey eyes, fair skin, pointed ears. She wears a warm long-sleeved tunic of deep blue wool under a laced jerkin, travelling breeches, soft boots, and a plain travelling cloak; a long knife at her belt.
+Irimë Lalwen, a princess of the Noldor in Valinor: a tall, ageless Elf-woman, fair-skinned, with grey eyes, long dark hair worn unbound behind the shoulders over her shoulders, pointed ears and a calm, noble face. She wears a robe of pale blue-grey with a mantle of deeper blue worked in silver.
 
 ## Isengrim Took
 
-Isengrim the Second, twenty-second Thain of the Shire, the Old Took's father: an old, stout hobbit gentleman of about ninety, about three and a half feet tall, with white hair, a round weathered face, small brown eyes and broad hairy bare feet. He wears a good brown broadcloth waistcoat over a linen shirt, breeches to the knee, and the plain short sword of the Thain at his belt.
+Isengrim the Second, a Thain of the Shire: an old, stout hobbit gentleman of about ninety, a little under four feet tall, with thin white hair, a round, creased face and small brown eyes. He wears a coat of dark brown cloth over a waistcoat, with a gold pin at the collar, and leans on a walking stick.
 
 ## Khim
 
-Khim, the young Petty-dwarf son of Mîm, shot dead by an outlaw's arrow: a small, twisted Dwarf-boy of about fourteen — thin limbs, a straggling dark chin-beard, a heavy-browed face with small deep-set dark eyes. He wears a shapeless hooded coat of coarse brown goat-hair felt, a rope girdle, and soft hide shoes.
+Khim, a Petty-dwarf of the Noog: a small, twisted little man of about fourteen, no taller than a child, with thin limbs, a wizened face, wide staring eyes and a straggling chin-beard. He wears a coat of coarse felt, and carries a small knife in his belt.
 
 ## Lagduf
 
-Lagduf, an orc of Moria: a squat, bandy-legged orc with sallow grey-brown skin, a low heavy head, small deep-set eyes, jutting lower fangs and long muscled arms. He wears crude mail under a black iron plate, a battered iron helm, and carries a great curved scimitar.
+Lagduf, an orc of Moria: a lean, lank orc with a long narrow head, yellow-grey skin, a flat nose, heavy lower lip and small deep-set eyes. He wears a black iron plate over patched leather, no helm, and carries a short curved sword.
 
 ## Lalaith
 
-Lalaith, Túrin's little sister, a child of the House of Hador: a toddler girl of about three — dark hair worn loose, grey eyes, fair skin, with a bright laughing face and small quick hands. She wears a simple undyed linen shift and soft house shoes; no armour, no weapon.
+Lalaith, a child of the House of Hador: a small girl of about four, fair-skinned, with golden-brown hair worn loose and blue-grey eyes. She wears a little dress of undyed wool with a soft grey cloak, and her feet are bare.
 
 ## Largo Baggins
 
-Largo Baggins, an elderly hobbit gentleman of the Shire: an old hobbit of about eighty, about three and a half feet tall, with wispy white hair, a lined kind face, small brown eyes and broad hairy bare feet. He wears a heavy brown waistcoat over a linen shirt, breeches to the knee, and a knitted scarf.
+Largo Baggins, an elderly hobbit gentleman of the Shire: an old hobbit of about eighty, about three and a half feet tall, with wispy white hair, a thin, kindly, freckled face and small brown eyes. He wears a neat brown coat over a waistcoat and white shirt, and soft shoes.
 
 ## Laura Grubb
 
-Laura Grubb, an elderly hobbit-woman of the Shire, Bilbo's grandmother: an old hobbit of about eighty, about three and a half feet tall, with white hair pinned in a bun, a round wrinkled face, small brown eyes and broad hairy bare feet. She wears a plain grey gown, a knitted shawl, and soft house shoes.
+Laura Grubb, an elderly hobbit-woman of the Shire: an old hobbit of about eighty, some three and a half feet in height, with white hair in a coil under a lace cap, a soft wrinkled face and small brown eyes. She wears a dark blue dress with a white apron and a shawl at her shoulders.
 
 ## Lily Baggins
 
-Lily Baggins, a hobbit-woman of the Shire, cousin to Bilbo: a plump middle-aged hobbit-woman, about three and a half feet tall, with brown hair pinned up, a round ruddy face, small brown eyes and broad hairy bare feet. She wears a plain green woollen gown with a white apron and a shawl pinned at the shoulder.
+Lily Baggins, a hobbit-woman of the Shire: a plump middle-aged hobbit-woman of about fifty, around three and a half feet high, with brown hair pinned up under a cap and a round, comfortable face. She wears a brown dress with a white apron, and soft shoes.
 
 ## Lotho Sackville-Baggins
 
-Lotho Sackville-Baggins, called Pimple, Saruman's stooge in the Shire: a fat young hobbit of about thirty, about three and a half feet tall, with a big pimply chin, oily brown hair, small dark eyes and broad hairy bare feet. He wears a rich silk waistcoat over a linen shirt, good breeches, and a heavy gold chain at his neck.
+Lotho Sackville-Baggins, called Pimple, the Mayor of Michel Delving: a fat, well-fed hobbit of about thirty, three and a half feet in stature, with a smooth pampered face, small eyes, a soft mouth and glossy brown hair. He wears a smart coat, a heavy gold chain and rings on thick fingers.
 
 ## Lugdush
 
-Lugdush, an orc of Isengard's Uruk company: a big orc with sallow dark skin, a low heavy head, a long scar down one cheek, small deep-set eyes, jutting lower fangs and long muscled arms. He wears crude mail under a black iron plate, a battered iron helm, and carries a great curved scimitar.
+Lugdush, an orc of Isengard's host: a big, scarred orc with sallow dark skin, a long scar down one cheek, small deep-set eyes and a heavy lower lip. He wears black iron mail and a battered iron helm, and carries a heavy scimitar.
 
 ## Mahtan
 
-Mahtan, the great Elven smith of Valinor, father of Nerdanel: a tall, ageless Noldor Elf-smith — auburn hair bound back from a broad brow, grey eyes, fair skin, pointed ears, clean-shaven. He wears a smith's leather apron over plain Elven cloth, bracers, and a great hammer at his belt.
+Mahtan, the Elven smith of Valinor: a tall, ageless Noldor Elf-smith, grey-eyed and fair-skinned, with long dark hair bound back from a broad brow. He wears a brown working robe over leather sleeves, and a smith's hammer and tongs hang at his belt.
 
 ## Mallor
 
-Mallor, King of Arthedain: a Dúadan king of middle years — dark-haired, grey-eyed, clean-shaven, with a grave face. He wears a mail shirt under a grey fur-trimmed cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Mallor, King of Arthedain: a Dúnedain king in mid-life, fair-complexioned, grey-eyed, long hair worn unbound and a grave, composed face. He clad in mail beneath a grey cloak, wearing a thin silver circlet and bearing a long sword.
 
 ## Malvegil
 
-Malvegil, King of Arthedain: an older Dúadan king — dark hair streaked grey, a short grey beard, grey eyes and a careworn face. He wears a mail shirt under a grey fur-trimmed cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Malvegil, King of Arthedain: an older Dúnedain king, fair-skinned, his eyes grey, with hair streaked grey and a careworn, lined face. He wears a mail shirt beneath a muted green cloak, a thin silver circlet, and a long sword.
 
 ## Mardil
 
-Mardil the Faithful, first Ruling Steward of Gondor: a tall, strong Gondorian nobleman in his prime — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears dark Gondorian robes over mail, a plain silver collar, high boots, and the white rod of the Steward in his left hand.
+Mardil the Faithful, first Ruling Steward of Gondor: a tall, strong Gondorian nobleman in his prime, fair-skinned, with grey eyes, broad-shouldered and stern, with a long, set face. He wears the black robes of a Steward with a plain silver collar, and keeps the white rod at his side.
 
 ## Marigold Gamgee
 
-Marigold Gamgee, one of Sam Gamgee's sisters, a hobbit-lass of Bagshot Row: a small hobbit-woman of about twenty-five, about three and a half feet tall, with brown hair worn loose, bright brown eyes, a plain cheerful face and broad hairy bare feet. She wears a patched linen dress with a canvas apron.
+Marigold Gamgee, a hobbit-lass of Bagshot Row in the Shire: a slight hobbit-girl of about twenty, some three and a half feet in height, with brown hair worn loose, bright brown eyes and a freckled, open face. She wears a plain white shift with a blue bodice and a green skirt, and soft shoes.
 
 ## Melilot Brandybuck
 
-Melilot Brandybuck, a young hobbit-lass of Buckland: a slight hobbit-girl of about twenty, about three and a half feet tall, with brown hair worn loose, bright brown eyes, a quick smiling face and broad hairy bare feet. She wears a cream linen chemise under a long pale-blue overdress, a ribbon at the throat, and broad hairy bare feet.
+Melilot Brandybuck, a hobbit-lass of Buckland: a slender hobbit-girl of about twenty, around three and a half feet high, with chestnut hair worn long and loose, clear brown eyes and a pointed, youthful face. She wears a gown of pale green with a white collar, and soft shoes.
 
 ## Meneldil
 
-Meneldil, first King of Gondor proper, son of Anárion: a tall, strong Gondorian king in his prime — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears a mail hauberk under a black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Meneldil, first King of Gondor proper: a tall, strong Gondorian king in his prime, fair skin and grey eyes, broad-shouldered, with a long, resolute face. He clad in a mail hauberk beneath a white cloak, with a plain silver circlet and a long sword.
 
 ## Milo Burrows
 
-Milo Burrows, a hobbit gentleman of the Shire: a stout hobbit of about fifty, about three and a half feet tall, with brown hair under a battered felt hat, a round weathered face, small brown eyes and broad hairy bare feet. He wears a worn brown waistcoat over a linen shirt, breeches to the knee, and a heavy leather belt.
+Milo Burrows, a hobbit gentleman of the Shire: a stout hobbit of about fifty, a little under four feet tall, with brown hair under a battered felt hat and a broad, ruddy face. He wears a heavy coat over a waistcoat, and carries a walking stick.
 
 ## Minardil
 
-Minardil, twenty-fifth King of Gondor: an old Gondorian king — grey-streaked dark hair, grey eyes, clean-shaven, heavy-framed. He wears white-and-silver robes of state, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Minardil, twenty-fifth King of Gondor: an old Gondorian king, grey eyes and fair complexion, heavy-framed, with hair gone grey and a deep-lined, tired face. He wears white and silver robes of state over mail, a plain silver circlet, and holds a long sceptre.
 
 ## Mirabella Brandybuck
 
-Mirabella Brandybuck, daughter of the Old Took and wife of Gorbadoc, Master of Buckland: a stout hobbit-woman of about sixty, about three and a half feet tall, with grey-streaked brown hair pinned up, a round weathered face, small brown eyes and broad hairy bare feet. She wears a plain green woollen gown with a white apron and a shawl pinned at the shoulder.
+Mirabella Brandybuck, a hobbit-gentlewoman of Buckland: a stout hobbit-woman of about sixty, some three feet and a half in height, with grey-streaked chestnut hair under a lace cap and a round, kindly face. She wears a deep green gown with a white shawl, and soft shoes.
 
 ## Morwen Steelsheen
 
-Morwen Steelsheen, Queen of Rohan, born of Lossarnach in Gondor: a tall, handsome dark-haired woman of about forty — black hair worn loose, grey eyes, olive-fair skin, with a straight proud carriage. She wears a deep-green Gondorian gown girt with a plain silver belt, a short Gondorian cloak, and soft shoes.
+Morwen Steelsheen, a queen of Rohan: a tall, handsome woman of about forty, fair of skin, her eyes grey, with long dark hair unbound and a proud, unbroken bearing. She wears a gown of deep green with a cloak of undyed wool fastened by a gold ring brooch, and a circlet of gold.
 
 ## Mungo Baggins
 
-Mungo Baggins, an elderly hobbit gentleman of the Shire, Bilbo's grandfather: an old hobbit of about eighty, about three and a half feet tall, with wispy white hair, a lined kind face, small brown eyes and broad hairy bare feet. He wears a heavy brown waistcoat over a linen shirt, breeches to the knee, and a knitted scarf.
+Mungo Baggins, an elderly hobbit gentleman of the Shire: an old hobbit of about eighty, about three and a half feet tall, with wispy white hair, a long, thin, kindly face and small brown eyes. He wears a neat brown coat over a waistcoat and white shirt, and leans on a walking stick.
 
 ## Muzgash
 
-Muzgash, an orc of Moria, Lagduf's companion: a squat, bandy-legged orc with sallow grey-brown skin, a low heavy head, a gashed scalp, small deep-set eyes, heavy jutting tusks and long muscled arms. He wears crude mail under a black iron plate, a battered iron helm, and carries a great curved scimitar.
+Muzgash, an orc of Moria: a squat, bandy-legged orc with sallow grey-brown skin, a gashed scalp, small deep-set eyes and a wide, heavy-lipped mouth. He wears patched leather with a mail shirt worn through at one shoulder, and carries a notched short sword.
 
 ## Narmacil I
 
-Narmacil I, seventeenth King of Gondor: an older Gondorian king — grey-streaked dark hair, grey eyes, clean-shaven, heavy-framed. He wears white-and-silver robes of state, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Narmacil I, seventeenth King of Gondor: an older Gondorian king, fair-skinned, with grey eyes, heavy-framed, with hair greying at the temples and a broad, set face. He wears a mail hauberk under a white cloak, a plain silver circlet, and a long sword.
 
 ## Narmacil II
 
-Narmacil II, twenty-ninth King of Gondor: a weathered Gondorian king of middle years — dark-haired, grey-eyed, clean-shaven, with a soldier's lean build. He wears a mail hauberk under a black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Narmacil II, twenty-ninth King of Gondor: a weathered Gondorian king in the middle of his years, grey-eyed, with fair skin, with a soldier's lean build, a long, tired face and hair greying early. He clad in a mail hauberk under a black cloak bearing the White Tree in silver, and carries a long sword.
 
 ## Narvi
 
-Narvi, the Dwarf-smith who made the Doors of Durin with Celebrimbor: a stout, broad Dwarf of middle years — a long dark beard braided with iron rings, a heavy-browed weathered face, deep-set dark eyes. He wears a smith's leather apron over a mail shirt, a plain iron cap, hobnailed boots, and a great hammer at his belt.
+Narvi, the Dwarf-smith of Nogrod: a stout, broad Dwarf no longer young, with a long dark beard braided with iron rings, a heavy brow and small deep-set eyes. He wears a leather apron over a dark tunic, and a smith's hammer and tongs hang at his belt.
 
 ## Nimloth of Doriath
 
-Nimloth, an Elf-woman of Doriath, wed to Dior Eluchíl: a tall, graceful Sindar Elf-maiden — long pale hair worn loose, grey eyes, fair skin, pointed ears, with a gentle grave face. She wears a flowing gown of white-and-silver Elven cloth, a thin silver circlet, and soft slippers; no armour, no weapon.
+Nimloth the White, an Elf-woman of Doriath: a tall, graceful Sindar Elf-maiden with long pale hair worn loose, grey eyes, fair skin and pointed ears. She wears a gown of white and silver with a mantle of pale blue, and a slender circlet of mithril at her brow.
 
 ## Nob
 
-Nob, the young hobbit stablehand of the Prancing Pony at Bree: a slight hobbit of about twenty, about three and a half feet tall, with brown hair, bright brown eyes, a quick cheerful face and broad hairy bare feet. He wears a shabby linen shirt, a worn brown waistcoat, breeches to the knee, and straw dusts his sleeves.
+Nob, the young hobbit stablehand of the Prancing Pony at Bree: a slight, quick hobbit of about twenty, some three feet and a half in height, with brown hair, bright eyes and a sharp, cheerful face. He wears a shirt with rolled sleeves, a leather waistcoat and breeches, and soft shoes.
 
 ## Náin I
 
-Náin I, a Dwarf-king of Durin's line: an old, broad Dwarf-king — a long grey forked beard worn braided, a weathered heavy face, deep-set dark eyes. He wears a riveted mail hauberk under a fur cloak, a plain iron war-helm, hobnailed boots, and a broad-bearded axe.
+Náin I, a Dwarf-king of Durin's line: an old, broad Dwarf-king with a long grey forked beard worn braided, a weathered heavy face and deep-set dark eyes. He wears banded iron mail over a dark tunic, a broad steel helm, and carries a broad-bladed axe.
 
 ## Náin II
 
-Náin II, a Dwarf-king of Durin's line: an old, broad Dwarf-king — a long iron-grey forked beard worn braided, a weathered heavy face, deep-set dark eyes. He wears a riveted mail hauberk under a fur cloak, a plain iron war-helm, hobnailed boots, and a broad-bearded axe.
+Náin II, a Dwarf-king of Durin's line: a stout, broad Dwarf-king in his prime, with a long brown forked beard braided and bound with gold rings, a heavy brow and deep-set dark eyes. He wears banded iron mail over a dark tunic, a broad steel helm, and carries a broad-bladed axe.
 
 ## Odo Proudfoot
 
-Odo Proudfoot, a hobbit gentleman of the Shire of the Proudfoot family: a plump hobbit of about fifty, about three and a half feet tall, with grey-streaked brown hair under a battered felt hat, a round ruddy face, small brown eyes and very broad hairy bare feet of which he is proud. He wears a good brown waistcoat over a linen shirt, breeches to the knee, and a wide leather belt.
+Odo Proudfoot, a gardener of Hobbiton in the Shire: a wiry old hobbit of about seventy, around three and a half feet high, with thin grey hair, a lean weathered face and small brown eyes. He wears a brown smock over a waistcoat, thick boots, and carries a spade.
 
 ## Ohtar
 
-Ohtar, the esquire of Isildur who bore the shards of Narsil to Imladris: a young Gondorian soldier of about twenty-five — dark-haired, grey-eyed, clean-shaven, lean and strong. He wears a mail shirt under a plain grey cloak, high boots, a straight sword at his hip, and the wrapped shards of a broken sword slung across his back.
+Ohtar, an esquire of the North-kingdom: a young Gondorian soldier of about twenty-five, fair of complexion and grey of eye, with a clean-shaven, set face and long hair worn short. He wears a mail shirt under a black cloak and a plain leather helm, and carries a wrapped bundle of sword shards on his back.
 
 ## Ondoher
 
-Ondoher, thirty-third King of Gondor: an old Gondorian king — grey-streaked dark hair, grey eyes, clean-shaven, heavy-framed. He wears white-and-silver robes of state, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Ondoher, thirty-third King of Gondor: an old Gondorian king, fair of skin with grey eyes, heavy-framed, with hair gone white and a deep-lined, tired face. He wears white and silver robes of state over mail, a plain silver circlet, and holds a long sceptre.
 
 ## Ostoher
 
-Ostoher, seventh King of Gondor: a Gondorian king of middle years — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears a mail hauberk under a black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Ostoher, seventh King of Gondor: a Gondorian king in mid-life, fair-skinned, with grey eyes, broad-shouldered, with a long, set face and long hair worn loose. He wears a mail hauberk under a white cloak, a plain silver circlet, and a long sword.
 
 ## Otho Sackville-Baggins
 
-Otho Sackville-Baggins, a hobbit gentleman of the Shire, Bilbo's cousin and Lobelia's husband: a plump hobbit of about fifty, about three and a half feet tall, with thinning brown hair, a smooth pink face, small brown eyes and broad hairy bare feet. He wears a good broadcloth waistcoat with brass buttons over a linen shirt, breeches to the knee, and a heavy gold chain.
+Otho Sackville-Baggins, a hobbit gentleman of the Shire: a dark, sallow-skinned hobbit of about fifty, barely four feet tall, with black hair worn sleek and a heavy-lidded, shrewd face. He wears a fine black coat over a dark waistcoat, with a heavy gold chain at his neck.
 
 ## Paladin Took
 
-Paladin Took, Thain of the Shire, Pippin's father: a stout hobbit gentleman of about sixty, about three and a half feet tall, with grey-streaked chestnut hair, a round weathered face, small brown eyes and broad hairy bare feet. He wears a good green broadcloth waistcoat over a linen shirt, breeches to the knee, and the plain short sword of the Thain at his belt.
+Paladin Took, a Thain of the Shire: a stout hobbit gentleman of about sixty, some three feet and a half in height, with grey-streaked chestnut hair, a round ruddy face and small brown eyes. He wears a coat of deep blue over a waistcoat and white shirt, and carries a walking stick.
 
 ## Polo Baggins
 
-Polo Baggins, a hobbit gentleman of the Shire: a plump hobbit of about forty, about three and a half feet tall, with brown curly hair, bright brown eyes, a round cheerful face and broad hairy bare feet. He wears a linen shirt, a mustard-yellow waistcoat, breeches to the knee, and a wide leather belt.
+Polo Baggins, a hobbit gentleman of the Shire: a plump hobbit of about forty, about three and a half feet high, with brown curly hair, bright brown eyes and a round, easy face. He wears a brown coat over a waistcoat and white shirt, with soft shoes.
 
 ## Ponto Baggins
 
-Ponto Baggins, a hobbit gentleman of the Shire: a stout hobbit of about fifty-five, about three and a half feet tall, with grey-streaked brown hair, a round weathered face, small brown eyes and broad hairy bare feet. He wears a good brown broadcloth waistcoat over a linen shirt, breeches to the knee, and a heavy gold chain.
+Ponto Baggins, a hobbit gentleman of the Shire: a stout hobbit of about fifty-five, about three and a half feet tall, with grey-streaked brown hair, a broad comfortable face and small brown eyes. He wears a heavy coat of dark cloth over a waistcoat, and carries a walking stick.
 
 ## Primula Baggins
 
-Primula Brandybuck Baggins, Frodo's mother: a slight hobbit-woman of about thirty-five, about three and a half feet tall, with dark brown hair worn up, clear grey eyes, a delicate fair face and broad hairy bare feet. She wears a plain blue woollen gown with a white apron and a shawl pinned at the shoulder.
+Primula Baggins, a hobbit-woman of the Shire: a slight hobbit-woman of about thirty-five, some three and a half feet in height, with dark brown hair worn up and a small, refined, pointed face. She wears a fine dress of deep blue with a white collar and a gold brooch, and soft shoes.
 
 ## Radbug
 
-Radbug, an orc of Moria: a squat, bandy-legged orc with sallow grey-brown skin, a low heavy head, small deep-set eyes, jutting lower fangs and long muscled arms. He wears crude mail under a black iron plate, a battered iron helm, and carries a great curved scimitar.
+Radbug, an orc of Moria: a tall, skinny orc with grey-brown skin, a long scabby neck, small watery eyes and a slack, open mouth. He wears a battered mail shirt with a leather jerkin over it, and carries a notched sword.
 
 ## Radhruin
 
-Radhruin, one of the twelve outlaws of Barahir's band in Dorthonion: a weathered man of about thirty-five — dark unkempt hair, a patchy beard, narrowed grey eyes. He wears rough hides and leather over a homespun shirt, wrapped boots, a knife at his belt and a short hunting bow slung on his back.
+Radhruin, one of the twelve outlaws of the band in Dorthonion: a weathered man of about thirty-five, with dark unkempt hair, a patchy beard and narrowed grey eyes. He wears a hide coat over homespun, and carries a short bow and a hunting spear.
 
 ## Ragnor
 
-Ragnor, a lean bearded huntsman of Barahir's outlaw band in Dorthonion: a weathered man of about forty — dark unkempt hair, a full black beard streaked grey, deep-set grey eyes. He wears a rough fur vest over a patched linen shirt, wrapped boots, a hunting knife at his belt and a short bow slung on his back.
+Ragnor, a huntsman of the outlaw band in Dorthonion: a lean, hard man of about forty, with dark unkempt hair, a full beard streaked with grey and deep-set grey eyes. He wears a leather jerkin over a coarse tunic, and carries a great hunting spear.
 
 ## Robin Smallburrow
 
-Robin Smallburrow, a Shirriff of the Shire: a plump hobbit of about forty-five, about three and a half feet tall, with grey-brown hair under a tall shirriff's hat with a white feather, a round weathered face, small brown eyes and broad hairy bare feet. He wears the shirriff's uniform — a dark green coat with brass buttons, breeches to the knee — and carries a short staff of office.
+Robin Smallburrow, a Shiriff of the Shire: a plump hobbit of about forty-five, barely four feet tall, with grey-brown hair under a tall soft hat and a broad, round face. He wears a brown coat and waistcoat with a badge of office, and carries a staff.
 
 ## Rufus Burrows
 
-Rufus Burrows, a hobbit gentleman of the Shire of the Burrows family: a plump hobbit of about fifty, about three and a half feet tall, with grey-streaked brown hair, a round ruddy face, small brown eyes and broad hairy bare feet. He wears a good brown broadcloth waistcoat over a linen shirt, breeches to the knee, and a heavy gold chain.
+Rufus Burrows, a hobbit gentleman of the Shire: a plump hobbit of about fifty, some three feet and a half in height, with grey-streaked brown hair, a jolly round face and small brown eyes. He wears a fine coat of blue-grey over a waistcoat, and soft shoes.
 
 ## Rían
 
-Rían, of the House of Bëor, wed to Huor and mother of Tuor: a fair Edain woman of about thirty — golden-brown hair worn loose, grey eyes, fair skin, with a gentle grave face. She wears a homespun wool gown with a leather belt, a shawl pinned at the shoulder, and soft house shoes.
+Rían, of the House of Bëor: a fair-skinned Edain woman of about thirty, with long hair unbound, grey eyes and a calm, strong, open face. She wears a brown woollen gown over a leather bodice, with a cloak of undyed wool at her shoulders.
 
 ## Rómendacil I
 
-Rómendacil I, called Tarostar, eighth King of Gondor: a strong Gondorian king of middle years — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears a mail hauberk under a black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Rómendacil I, called Tarostar, eighth King of Gondor: a strong Gondorian king in the middle of his years, fair of skin and grey of eye, broad-shouldered and steady, with a long, resolute face. He wears a mail hauberk beneath a white cloak, a plain silver circlet at his brow, and a long sword.
 
 ## Rómendacil II
 
-Rómendacil II, called Minalcar, nineteenth King of Gondor: a strong, severe Gondorian king in his prime — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears a mail hauberk under a black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Rómendacil II, called Minalcar, nineteenth King of Gondor: a stern Gondorian king in his prime, grey of eye and fair of complexion, tall and square-shouldered, with a long, severe face and long hair worn loose. He wears a mail hauberk beneath a black cloak worked with the White Tree in silver, a long sword at his hip.
 
 ## Sador
 
-Sador, the lamed serving-man of Húrin's house in Dor-lómin: a thin, lame man of about forty — brown hair, a plain weathered face, grey eyes, one leg shorter and thinner than the other. He wears a threadbare undyed brown wool tunic belted with a length of rope, a coarse grey cloak, and one worn boot over a woollen wrap on the bad foot.
+Sador, the lamed serving-man of Húrin's house in Dor-lómin: a thin, lame man of about forty, with a plain weathered face, grey eyes, dark hair worn short, and one leg stiff and shorter than the other. He wears a coarse brown tunic with a leather apron, and moves with a crutch and a hobble.
 
 ## Sancho Proudfoot
 
-Sancho Proudfoot, a young hobbit of the Shire of the Proudfoot family: a plump young hobbit of about twenty, about three and a half feet tall, with brown hair, bright brown eyes, a round eager face and very broad hairy bare feet. He wears a linen shirt, a mustard-yellow waistcoat, breeches to the knee, and a wide leather belt.
+Sancho Proudfoot, a hobbit of the Proudfoot family of Hobbiton: a plump young hobbit of about twenty, three and a half feet in stature, with brown curly hair, bright brown eyes and a round, open face. He wears a neat coat of blue over a waistcoat and white shirt, with soft shoes.
 
 ## Siriondil
 
-Siriondil, eleventh King of Gondor: a Gondorian king of middle years — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears a mail hauberk under a black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Siriondil, eleventh King of Gondor: a Gondorian king no longer young, his fair skin and grey eyes, broad-shouldered and calm, with a long, weathered face. He wears a mail hauberk under a white cloak, a plain silver circlet, and a long sword.
 
 ## Snaga
 
-A snaga, one of the lesser orcs: a small, bandy-legged orc with sallow grey-brown skin, a low heavy head, small deep-set eyes, jutting lower fangs and long thin arms. He wears crude mail under a black iron plate, a battered iron helm, and carries a curved scimitar.
+A snaga, one of the lesser Orcs of the tower of Cirith Ungol: a small, bandy-legged orc with sallow grey-brown skin, a low heavy head, small deep-set eyes, jutting lower fangs and long muscled arms. He wears patched leather with a mail shirt worn thin at the elbows, and carries a short curved sword.
 
 ## Snowmane
 
-Snowmane, the white horse of King Théoden of Rohan: a tall, fine white horse — a smooth white coat, a long white mane and tail, bold dark eyes, a deep chest and strong legs. Plain Rohirric tack of dark leather; no armour, no crest.
+Snowmane, the white horse of the Riders of Rohan: a tall, fine white horse with a smooth white coat, a long white mane and tail, bold dark eyes, a deep chest and fine clean legs. He stands taller than any pony and moves with the proud, easy gait of a king of horses.
 
 ## Stybba
 
-Stybba, the small shaggy pony lent to the hobbit Merry for the ride to war from Dunharrow: a small, sure-footed mountain pony — a thick rough grey-brown coat, a long unruly mane, a blunt patient face with soft dark eyes, and short strong legs with feathered fetlocks. Well-worn Rohirric tack of dark leather; no armour, no crest.
+Stybba, a small shaggy pony: a small, sure-footed mountain pony, thick and shaggy with a rough coat, a blunt patient face, small ears and a stubby tail. His legs are short and sturdy, and he carries a light saddle and a pair of small saddlebags.
 
 ## Tanta Baggins
 
-Tanta Baggins, a hobbit-woman of the Shire: a plump middle-aged hobbit-woman, about three and a half feet tall, with brown hair pinned up, a round ruddy face, small brown eyes and broad hairy bare feet. She wears a plain green woollen gown with a white apron and a shawl pinned at the shoulder.
+Tanta Baggins, a hobbit-woman of the Shire: a plump middle-aged hobbit-woman of about forty-five, about three and a half feet tall, with brown hair pinned up under a kerchief and a round, ruddy face. She wears a brown dress with a white apron, and soft shoes.
 
 ## Tar-Alcarin
 
-Tar-Alcarin, seventeenth Ruler of Númenórë: a proud Númenórean king in his prime — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears white-and-gold robes of state, the sceptre of Númenórë in his right hand, and a plain gold circlet.
+Tar-Alcarin, seventeenth Ruler of Númenórë: a proud Númenórean king in his prime, fair-skinned, with grey eyes, tall and broad-shouldered, his long hair falling loose and a commanding, high-set face. He wears a robe of sea-blue over mail, a circlet of gold, and a long sword.
 
 ## Tar-Amandil
 
-Tar-Amandil, third King of Númenórë: a tall, grave Númenórean king of middle years — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears white-and-silver robes of state, the sceptre of Númenórë in his right hand, and a plain gold circlet.
+Tar-Amandil, third King of Númenórë: a tall, grave Númenórean king in mid-life, his eyes grey, his skin fair, lean and long-limbed, with a composed, thoughtful face. A robe of sea-blue falls over a mail shirt; a plain gold circlet sits on his brow, and a long sword hangs at his belt.
 
 ## Tar-Ancalimon
 
-Tar-Ancalimon, fourteenth King of Númenórë: a proud, stern Númenórean king — dark-haired, grey-eyed, clean-shaven, heavy-framed. He wears white-and-gold robes of state, the sceptre of Númenórë in his right hand, and a plain gold circlet.
+Tar-Ancalimon, fourteenth King of Númenórë: a stern, heavy-framed Númenórean king grown old, his complexion fair, his eyes grey, with hair gone grey and a deep-lined, unbending face. He wears a robe of deep blue over mail, a heavy gold circlet, and holds a long sceptre.
 
 ## Tar-Anárion
 
-Tar-Anárion, eighth Ruler of Númenórë: a tall Númenórean king of middle years — dark-haired, grey-eyed, clean-shaven, strong-armed. He wears white-and-silver robes of state, the sceptre of Númenórë in his right hand, and a plain gold circlet.
+Tar-Anárion, eighth Ruler of Númenórë: a tall, strong Númenórean king in his prime, his skin fair, his eyes grey, broad-shouldered and long-armed, with a firm, seafaring face. He wears a robe of sea-blue over a mail shirt, a gold circlet, and a long sword.
 
 ## Tar-Calmacil
 
-Tar-Calmacil, eighteenth King of Númenórë: a weathered Númenórean king of about sixty — grey-streaked dark hair, grey eyes, clean-shaven, with a seaman's lean strength. He wears sea-blue robes of state, the sceptre of Númenórë in his right hand, and a plain gold circlet.
+Tar-Calmacil, eighteenth King of Númenórë: a weathered Númenórean king of about sixty, fair-skinned, with grey eyes, with hair greying at the temples and a seamed, tired face. He wears a robe of sea-blue-grey over mail, a gold circlet, and a long sword.
 
 ## Tar-Ciryatan
 
-Tar-Ciryatan, twelfth King of Númenórë: a hard, great-builded Númenórean king of middle years — dark-haired, grey-eyed, clean-shaven, heavy-shouldered. He wears sea-blue robes of state, the sceptre of Númenórë in his right hand, and a plain gold circlet.
+Tar-Ciryatan, twelfth King of Númenórë: a hard, great-builded Númenórean king in the middle of his years, grey-eyed and fair-skinned, heavy-shouldered and thick-armed, with a square jaw and a set mouth. He wears a robe of deep blue over mail, a heavy gold circlet, and carries a long sword.
 
 ## Tar-Elendil
 
-Tar-Elendil, fourth King of Númenórë: a tall, grave Númenórean king of middle years — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears white-and-silver robes of state, the sceptre of Númenórë in his right hand, and a plain gold circlet.
+Tar-Elendil, fourth King of Númenórë: a tall, grave Númenórean king no longer young, fair-complexioned, grey-eyed, slender and upright, with a long, thoughtful face. He wears a robe of sea-blue over a mail shirt, a plain circlet of gold, and carries a long sword.
 
 ## Tar-Meneldur
 
-Tar-Meneldur, fifth King of Númenórë: a gentle, grey-streaked Númenórean king grown old — dark hair gone grey-white, grey eyes, clean-shaven, with a long thoughtful face. He wears white-and-silver robes of state, the sceptre of Númenórë in his right hand, and a plain gold circlet.
+Tar-Meneldur, fifth King of Númenórë: a tall, gentle Númenórean king in mid-life, his skin fair, his eyes grey, lean and long-limbed, with a composed, kindly face. He clad in a robe of sea-blue over a mail shirt, with a plain gold circlet and a long sword.
 
 ## Tar-Palantir
 
-Tar-Palantir, twenty-fourth Ruler of Númenórë: a tall, sorrowful Númenórean king of middle years — dark hair streaked grey, grey eyes that look westward, clean-shaven. He wears white robes of state, the sceptre of Númenórë in his right hand, and a plain silver circlet.
+Tar-Palantir, twenty-fourth Ruler of Númenórë: a tall, sorrowful Númenórean king in the middle of his years, fair-skinned, with grey eyes, long hair worn unbound and a far-seeing gaze. He wears a robe of deep blue over mail, a gold circlet, and a long sword.
 
 ## Tar-Súrion
 
-Tar-Súrion, ninth Ruler of Númenórë: an old Númenórean king — dark hair gone grey-white, grey eyes, clean-shaven, thin-framed. He wears white-and-silver robes of state, the sceptre of Númenórë in his right hand, and a plain gold circlet.
+Tar-Súrion, ninth Ruler of Númenórë: an old, thin-framed Númenórean king, fair skin and grey eyes, with hair gone grey-white and a lined, weary face. He wears white and silver robes of state over mail, a gold circlet, and holds a long sceptre.
 
 ## Tar-Telemmait
 
-Tar-Telemmait the silver-handed, fifteenth Ruler of Númenórë: a proud Númenórean king grown old — grey-streaked black hair worn severe, grey eyes, clean-shaven. He wears deep sea-blue robes of state, silver stars worked at the collar, the sceptre of Númenórë in his right hand, and a plain gold circlet; many silver rings on his fingers.
+Tar-Telemmait, called the Silver-handed, fifteenth Ruler of Númenórë: a proud Númenórean king grown old, grey eyes and fair complexion, with hair worn severe and a hard, closed face. His right hand is withered and sheathed in a silver glove. He wears a robe of sea-blue over mail, a gold circlet, and a long sceptre.
 
 ## Tar-Telperiën
 
-Tar-Telperiën, second Ruling Queen of Númenórë: a tall, proud Númenórean queen — dark-haired, grey-eyed, fair-skinned, in her prime. She wears white-and-silver robes of state, the sceptre of Númenórë in her right hand, and a plain silver circlet.
+Tar-Telperiën, second Ruling Queen of Númenórë: a tall, proud Númenórean queen in her prime, fair-skinned, her eyes grey, slender and upright, with long hair unbound and a high, set face. She wears a gown of white and silver with a mantle of sea-blue, and a gold circlet.
 
 ## Tar-Vanimeldë
 
-Tar-Vanimeldë, sixteenth Ruling Queen of Númenórë: a young, gentle Númenórean queen — dark-haired, grey-eyed, fair-skinned, slight and graceful. She wears pale silver-white robes of state, the sceptre of Númenórë in her right hand, and a thin silver circlet.
+Tar-Vanimeldë, sixteenth Ruling Queen of Númenórë: a young, gentle Númenórean queen, fair-skinned, with grey eyes, slight and graceful, her long hair falling loose and a soft, clear-eyed face. She wears a gown of white and silver over a blue underdress, with a slender gold circlet.
 
 ## Tarannon Falastur
 
-Tarannon Falastur, first of the Ship-kings of Gondor: a weathered Gondorian king of about fifty — dark-haired, grey-eyed, clean-shaven, with a sailor's lean strength. He wears a sea-grey mail shirt under a dark blue-black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Tarannon Falastur, first Ship-king of Gondor: a weathered Gondorian king of about fifty, grey-eyed, with fair skin, with a sailor's lean, sun-darkened face and long hair worn loose. He wears a mail hauberk under a blue-grey cloak, a plain silver circlet, and a long sword.
 
 ## Tarcil
 
-Tarcil, a King of Arnor: a Dúadan king of middle years — dark-haired, grey-eyed, clean-shaven, with a grave face. He wears a mail shirt under a grey fur-trimmed cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Tarcil, a King of Arnor: a Dúnedain king no longer young, fair of complexion and grey of eye, long hair worn unbound and a grave, steady face. He wears mail under a grey cloak with a thin silver circlet, and a long sword at his side.
 
 ## Tarondor
 
-Tarondor, twenty-seventh King of Gondor: a young Gondorian king — dark-haired, grey-eyed, clean-shaven, lean and strong. He wears a mail hauberk under a black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Tarondor, twenty-seventh King of Gondor: a young Gondorian king in his prime, fair of skin with grey eyes, lean and strong, with a long, intent face. He wears a mail hauberk under a white cloak, a plain silver circlet, and a long sword.
 
 ## Tarondor of Arnor
 
-Tarondor, a King of Arnor: an old Dúadan king — long grey-streaked dark hair, a short grey beard, grey eyes and a careworn face. He wears a mail shirt under a grey fur-trimmed cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Tarondor, a King of Arnor: an old Dúnedain king, fair-skinned, with grey eyes, with long hair gone grey and a careworn, lined face. He wears a mail shirt beneath a muted green cloak, a thin silver circlet, and carries a long sword.
 
 ## Telemnar
 
-Telemnar, twenty-sixth King of Gondor: a young Gondorian king — dark-haired, grey-eyed, clean-shaven, lean. He wears white-and-silver robes of state, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Telemnar, twenty-sixth King of Gondor: a young Gondorian king in his prime, fair of skin and grey of eye, lean and upright, with a grave, thoughtful face. He wears white and silver robes of state over mail, a plain silver circlet, and holds a long sceptre.
 
 ## Telumehtar
 
-Telumehtar Umbardacil, twenty-eighth King of Gondor: a strong Gondorian king of middle years — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears a mail hauberk under a black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Telumehtar Umbardacil, twenty-eighth King of Gondor: a strong Gondorian king in mid-life, grey of eye and fair of complexion, broad-shouldered and long-armed, with a hard, weathered face. He clad in a mail hauberk under a black cloak bearing the White Tree in silver, and carries a long sword.
 
 ## Thengel
 
-Thengel, sixteenth King of Rohan, husband of Morwen of Lossarnach: a tall Rohirric king grown old — golden-brown hair gone grey-white to the collar, pale blue eyes, clean-shaven, broad-shouldered. He wears a mail hauberk under a dark-green cloak with a gold ring brooch, riding boots, and a long sword at his belt.
+Thengel, sixteenth King of Rohan: a tall Rohirric king grown old, fair-skinned, with light hair gone grey-white to the collar, pale blue eyes and a long, weathered, dignified face. He wears a mail hauberk under a green cloak with a gold ring brooch at the throat, a long sword at his belt.
 
 ## Tobold Hornblower
 
-Tobold Hornblower, called Old Toby, the first grower of pipe-weed in the Southfarthing: a stout old hobbit of about seventy, about three and a half feet tall, with white hair under a battered straw hat, a wrinkled weathered face, small brown eyes and broad hairy bare feet. He wears a moss-green wool waistcoat over a linen shirt, corduroy breeches, and a gardener's leather belt.
+Tobold Hornblower, called Old Toby, the first grower of pipe-weed in the Southfarthing: a stout old hobbit of about seventy, barely four feet tall, with white hair under a soft cap and a broad, ruddy, genial face. He wears a brown coat over a waistcoat and smock, and carries a walking stick.
 
 ## Tolman Cotton
 
-Tolman Cotton, Farmer Cotton of Bywater, father of Rosie: a stout hobbit farmer of about sixty, about three and a half feet tall, with grey-brown hair under a battered felt hat, a weathered brown face, small brown eyes and broad hairy bare feet. He wears a canvas work apron over shirt and waistcoat, breeches to the knee, and carries a heavy stick.
+Tolman Cotton, Farmer Cotton of Bywater: a stout hobbit farmer of about sixty, some three feet and a half in height, with grey-brown hair under a battered straw hat and a broad, weathered face. He wears a brown smock over a waistcoat, a waistcoat apron, thick boots, and carries a hoe.
 
 ## Turambar of Gondor
 
-Turambar, twenty-third King of Gondor: a strong Gondorian king in his prime — dark-haired, grey-eyed, clean-shaven, broad-shouldered. He wears a mail hauberk under a black cloak, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Turambar, twenty-third King of Gondor: a strong Gondorian king in his prime, his fair skin and grey eyes, broad-shouldered and long-armed, with a square, set face. He wears a mail hauberk beneath a black cloak worked with the White Tree in silver, a long sword at his hip.
 
 ## Turgon the Steward
 
-Turgon, twenty-fourth Ruling Steward of Gondor: a tall, grave Gondorian nobleman of about sixty — dark hair gone grey, a short grey beard, grey eyes. He wears dark Gondorian robes with a plain silver collar, high boots, and the white rod of the Steward in his left hand.
+Turgon, twenty-fourth Ruling Steward of Gondor: a tall, grave Gondorian nobleman of about sixty, fair-skinned, with grey eyes, with hair gone grey and a long, tired, lined face. The black robes of a Steward fall over a plain silver collar, and the white rod is in his hand.
 
 ## Túrin II
 
-Túrin II, twenty-third Ruling Steward of Gondor: a stern Gondorian nobleman of middle years — dark-haired, grey-eyed, clean-shaven, with a heavy brow. He wears dark Gondorian robes with a plain silver collar, high boots, and the white rod of the Steward in his left hand.
+Túrin II, twenty-third Ruling Steward of Gondor: a stern Gondorian nobleman in the middle of his years, his eyes grey, his skin fair, lean and set-featured, with a heavy brow. He wears the black robes of a Steward with a plain silver collar, and holds the white rod in his left hand.
 
 ## Túrin the Steward
 
-Túrin I, sixth Ruling Steward of Gondor: a tall, stern Gondorian nobleman of about fifty — dark-haired, grey-eyed, clean-shaven. He wears dark Gondorian robes with a plain silver collar, high boots, and the white rod of the Steward in his left hand.
+Túrin I, sixth Ruling Steward of Gondor: a tall, stern Gondorian nobleman of about fifty, his complexion fair, his eyes grey, broad-shouldered, with a clean-shaven, heavy-jawed face. He clad in the black robes of a Steward over a mail shirt, he bears the white rod.
 
 ## Ufthak
 
@@ -1656,44 +1656,45 @@ Ufthak, an orc of the tower of Cirith Ungol: a squat, bandy-legged orc with sall
 
 ## Ulfast
 
-Ulfast, an Easterling lord, son of Ulfang the Black: a broad, grim man of about thirty-five — swart brown skin, a coarse black beard, narrow dark eyes and a heavy jaw. He wears furs and patterned Eastern cloth over mail, bronze arm-rings, and a curved sword at his belt.
+Ulfast, an Easterling lord of the sworn men of the Mark: a broad, grim man of about thirty-five, with swart brown skin, a coarse black beard, narrow dark eyes and a heavy jaw. He wears furs and patterned Eastern cloth over mail, bronze arm-rings, and a curved sword at his belt.
 
 ## Ulwarth
 
-Ulwarth, an Easterling lord, another son of Ulfang the Black: a lean, hard-featured man of about thirty — swart brown skin, black hair braided back, narrow dark eyes and a short black beard. He wears furs over a quilted leather jerkin, high boots, and a curved sword at his belt.
+Ulwarth, an Easterling lord of the sworn men of the Mark: a lean, hard-featured man of about thirty, with swart brown skin, black hair braided back, narrow dark eyes and a short black beard. He wears furs over a quilted leather jerkin, high boots, and a curved sword at his belt.
 
 ## Urthel
 
-Urthel, a Woodman of Brethil: a wiry weather-beaten man of about thirty-five — unkempt brown hair, a patchy beard, narrow wary grey eyes. He wears rough hide-and-leather over a homespun shirt, wrapped boots, and carries a hunting spear and a short bow.
+Urthel, a Woodman of Brethil: a wiry, weather-beaten man of about thirty-five, with unkempt brown hair, a patchy beard and narrow, wary grey eyes. He wears rough hide over homespun, wrapped boots, and carries a hunting spear and a short bow.
 
 ## Valacar
 
-Valacar, twentieth King of Gondor, who wed a Northman's daughter: a tall Gondorian king of middle years with the fair Northern colouring of his queen's people — light-brown hair, blue-grey eyes, fair skin, clean-shaven. He wears white-and-silver robes of state, the winged silver crown of Gondor, high boots, and a long sword at his belt.
+Valacar, twentieth King of Gondor: a tall Gondorian king no longer young with the fair colouring of his Northman's kin — fair skin, light brown hair and pale blue-grey eyes. He wears white and silver robes of state over a mail shirt, a plain silver circlet, and a long sword.
 
 ## Valandil
 
-Valandil, Isildur's youngest son and third King of Arnor: a young Dúadan king of about twenty-five — dark-haired, grey-eyed, clean-shaven, with a grave gentle face. He wears a mail shirt under a grey travelling cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Valandil, third King of Arnor: a young Dúnedain king of about twenty-five, his skin fair, his eyes grey, with long hair unbound and a grave, gentle face. He wears a mail shirt under a grey cloak, a thin silver circlet, an heirloom brooch of a white star, and a long sword.
 
 ## Valandur
 
-Valandur, fourth King of Arnor: a Dúadan king of middle years — dark-haired, grey-eyed, clean-shaven, with a grave face. He wears a mail shirt under a grey fur-trimmed cloak, a thin silver circlet, high boots, and a long sword at his hip.
+Valandur, fourth King of Arnor: a Dúnedain king in mid-life, fair-skinned, with grey eyes, his long hair falling loose and a composed, steady face. He clad in mail beneath a grey cloak, wearing a thin silver circlet and bearing a long sword.
 
 ## Vardamir
 
-Vardamir Nólimon, son of Elros, the loremaster of Númenórë: a tall, spare Númenórean lord — dark-haired, grey-eyed, clean-shaven, with a long thoughtful face and long scholar's fingers. He wears a plain dark scholar's robe girt with a plain silver belt, soft shoes, and carries a scroll case at his girdle.
+Vardamir Nólimon, the loremaster of Númenórë: a tall, spare Númenórean lord, grey-eyed and fair-skinned, long hair worn unbound and a long, thoughtful face. He wears a plain dark scholar's robe over a white under-tunic, a silver belt, soft shoes, and carries a scroll case at his girdle.
 
 ## Walda
 
-Walda, a King of Rohan: a broad Rohirric king of middle years — golden-brown hair to the collar, pale blue eyes, clean-shaven, heavy-shouldered. He wears a mail hauberk under a dark-green cloak with a gold ring brooch, riding boots, and a long sword at his belt.
+Walda, a King of Rohan: a broad Rohirric king in the middle of his years, fair-skinned, with long fair hair to the collar, pale blue eyes and a heavy-jawed, open face. He wears a mail hauberk under a dark green cloak with a gold ring brooch at the throat, and a long sword.
 
 ## Widfara
 
-Widfara, a lean Rohirric rider of the Riddermark: a young horseman of about thirty — fair-skinned, light-brown hair to the jaw, pale blue eyes, clean-shaven, wind-burnt. He wears a mail shirt over leather, a plain steel helm, riding boots, and a long spear.
+Widfara, a rider of the Mark of Rohan: a lean Rohirric horseman of about thirty, fair-skinned, with light hair to the jaw, pale blue eyes and a clean-shaven, wind-burnt face. He wears a mail shirt under a plain cloak of undyed wool, and rides with a spear and a sword.
 
 ## Wilcome Cotton
 
-Wilcome Cotton, called Jolly, one of Farmer Cotton's sons of Bywater: a stout young hobbit of about twenty-five, about three and a half feet tall, with brown hair, bright brown eyes, a round ruddy face and broad hairy bare feet. He wears a linen shirt with sleeves rolled to the elbows, a brown tweed waistcoat with bone buttons, breeches to the knee, and a heavy gardener's belt.
+Wilcome Cotton, called Jolly, of Bywater: a stout young hobbit of about twenty-five, barely four feet tall, with brown curly hair, bright brown eyes and a round, cheerful face. He wears a linen shirt with rolled sleeves, a brown tweed waistcoat with bone buttons, breeches, and a heavy gardener's belt.
 
 ## Éomund
 
-Éomund of Eastfold, First Marshal of the Riddermark: a tall, strong Rohirric marshal in his prime — golden-brown hair to the collar, pale blue eyes, clean-shaven, broad-shouldered. He wears a mail hauberk under a dark-green cloak with a gold ring brooch, a plain steel war-helm, riding boots, and a long sword at his belt.
+Éomund of Eastfold, First Marshal of the Riddermark: a tall, strong Rohirric marshal in his prime, fair-skinned, with long fair hair to the collar, pale blue eyes and a clean-shaven, broad face. He wears a mail hauberk under a dark green cloak fastened with a gold ring brooch, a plain steel war-helm, and a long sword.
+
