@@ -241,11 +241,14 @@ export function powerScore(s: Stats): number {
   // object read per scored fighter - the same frozen cells, so the power is
   // bit-identical.
   const cells = AGE_TABLE[v];
+  // Out-of-band values go straight to the shared fallback: ageEffect would
+  // re-test the bounds this call just failed and re-load AGE_TABLE for a
+  // fallback that never uses it — outOfBandAgeEffect returns the same
+  // bit-identical value, so the one-decimal power is unchanged.
   const power =
     n >= 0 && n <= 10 && d >= 0 && d <= 10
       ? round(raw * cells[n * 11 + d] * 10) / 10
-      : round(raw * ageEffect(age, maxAge, v) * 10) / 10;
-  (s as Fighter).raw = raw;
+      : round(raw * outOfBandAgeEffect(age, maxAge, v) * 10) / 10;
   return power;
 }
 
