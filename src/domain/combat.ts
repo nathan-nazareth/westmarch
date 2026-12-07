@@ -434,13 +434,16 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // Safe: rawScore is deterministic, exactly as the power cache above.
     const ra = typeof a.raw === "number" ? a.raw : (a.raw = rawScore(a));
     const rb = typeof b.raw === "number" ? b.raw : (b.raw = rawScore(b));
-    // Hoist the two strength reads into locals: the tie path paid four
-    // index-signature property loads for two compares; plain locals keep the
-    // arithmetic bit-for-bit identical with half the dispatch.
-    const as = a.strength, bs = b.strength;
+    // Defer the strength reads to the raw-tie branch only: when ra !== rb
+    // the slug tie-breaker never fires, so two index-signature loads paid
+    // per power-tie duel are saved on the common path; the values used are
+    // identical, so every verdict is bit-for-bit unchanged.
     if (ra !== rb) aWins = ra > rb;
-    else if (as !== bs) aWins = as > bs;
-    else aWins = aSlug < bSlug;
+    else {
+      const as = a.strength, bs = b.strength;
+      if (as !== bs) aWins = as > bs;
+      else aWins = aSlug < bSlug;
+    }
   }
 
   const winnerSlug = aWins ? aSlug : bSlug;
