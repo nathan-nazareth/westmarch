@@ -36,6 +36,7 @@ import { pack as s26 } from "./session-26.js";
 import { pack as s27 } from "./session-27.js";
 import { pack as s28 } from "./session-28.js";
 import { pack as m01 } from "./maintenance/maint-01.js";
+import { pack as m0X } from "./maintenance/maint-0X.js";
 import { pack as m05 } from "./maintenance/maint-05.js";
 import { pack as m06 } from "./maintenance/maint-06.js";
 import { pack as m13 } from "./maintenance/maint-13.js";

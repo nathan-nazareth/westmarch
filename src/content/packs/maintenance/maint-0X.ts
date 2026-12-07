@@ -47,6 +47,23 @@ export const pack: Pack = {
   title: "Book-attribution corrections: batches 40-43",
   scope: "Fix corpus-verified book tags for ar-pharazon, thingol, finrod-felagund; tighten ar-pharazon DESC. Batch 41: gwindor fixes (false 'only one' escape, unattested 'fourteen years', inaccurate 'fresh grave'); orodreth DESC fix (he heard Ulmo's warning, Túrin ignored it); orodreth tag s only (not in LotR); beleg DEEP fix ('March of Esgaroth' -> 'wooded lands south of Teiglin') + tag s→s,l. Batch 42: mablung-of-ithilien (l,s→l, only LotR not Silmarillion — different character from 1st Age Mablung); golfimbul (h,l→h, only Hobbit); bert (h→h,l, stone troll appears in LotR); william-huggins (h→h,l, stone troll appears in LotR); beleg (s→s,l, appears in Silmarillion and LotR Appendices). Batch 43: place book-tag corrections — mirkwood (h,l→h,l,s), dol-guldur (h,l→h,l,s), iron-hills (h,s→h,l), grey-mountains (s,l→h,l), mount-gundabad (h,s→h,l), esgaroth (h→h,l), forodwaith (l,s→l), rhun (l,s→l).",
 
+// Batch 19 (this sweep): three character guide improvements verified against corpus.
+//   saeros: fix factual error — he mocked Túrin, not Morwen.
+//   huan: tighten colloquial 'very good dog' phrasing.
+//   brandir: fix tag s,l → s (Brandir appears only in the Silmarillion); add book-attested 'heir of the house of Haleth'; tighten phrasing.
+
+// Batch 20 (this sweep): place book-attribution corrections verified against corpus.
+//   caradhras, dimrill-dale: l,s → l (named in LotR only, 0x in Silmarillion).
+//   annuminas, cardolan, fornost, rhudaur: s → s,l (named in Silmarillion 'Of the Rings of Power' and LotR appendices).
+//   belfalas, pelargir: l → l,s (named in Silmarillion 'Of the Rings of Power' and LotR).
+//   eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie, meneltarma,
+//   arvernien, ered-gorgoroth: s → s,l (named in LotR appendices as well as Silmarillion).
+// All rows copied in full from the pack that owns them; only the books tag changed.
+
+// Batch 21 (this sweep): character book-attribution corrections verified against corpus.
+//   elwing: s → s,l (named in Silmarillion and LotR appendices).
+//   finrod-felagund: s → s,l (named in Silmarillion and LotR appendices).
+
   // Characters: keyed by slug; later packs override. Copy full [books, desc, deep].
   characters: {
     // ── Batch 40: corpus-verified book-tag corrections ──
