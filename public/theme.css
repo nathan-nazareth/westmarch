@@ -590,6 +590,10 @@ pre code {
   /* Reset the inline-code 0.85em step so a token inside a pre block keeps
      the pre's own 0.85rem size instead of compounding to ~0.72rem. */
   font-size: inherit;
+  /* The pre panel scrolls horizontally for long lines, so undo the inline
+     code's break-word floor — a long token rides the scroll track instead
+     of wrapping and fragmenting the block's line rhythm. */
+  overflow-wrap: normal;
 }
 
 /* Responsive container */
