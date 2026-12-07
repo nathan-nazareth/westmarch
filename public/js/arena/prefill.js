@@ -6,7 +6,7 @@ import { pick } from "./picker.js";
 // with a suggested stand-in: hand keyboard readers to the Resolve button the
 // way a bare arrival does, so they start the suggested duel instead of
 // hunting for it in the tab.
-function focusResolve() {
+function focusResolve(side = "a") {
   const btn = document.getElementById("fight-btn");
   if (btn && !btn.disabled) {
     btn.focus({ preventScroll: true });
@@ -19,10 +19,10 @@ function focusResolve() {
   }
   // The moment prefill runs the Resolve button can still be settling (disabled):
   // a focus on it would be swallowed as a no-op and leave keyboard and
-  // screen-reader readers stranded. Hand the keys to side A's search box instead,
-  // one keystroke from the next real action — the same fallback the chronicle
-  // replays use when the board is not yet armed.
-  const fallback = document.getElementById("input-a");
+  // screen-reader readers stranded. Hand the keys to the backfilled side's
+  // search box instead — the side the reader did not choose — one keystroke
+  // from overriding the suggestion; the same fallback chronicle replays use.
+  const fallback = document.getElementById(`input-${side}`);
   if (fallback) {
     fallback.focus({ preventScroll: true });
     fallback.scrollIntoView({ block: "nearest" });
@@ -65,8 +65,10 @@ export function prefill() {
           if (st) st.textContent = `No side B in the link — ${cand.name} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
         }
         // Side B stands in for a link that never validly named it: point a
-        // keyboard reader at Resolve so Enter starts the suggested duel.
-        focusResolve();
+        // keyboard reader at Resolve so Enter starts the suggested duel; when
+        // the button is still settling, fall back to side B's input — the
+        // stand-in the reader did not choose, one keystroke from being overridden.
+        focusResolve("b");
       }
     }
     if (!state.a && state.b) {
