@@ -147,7 +147,7 @@ body {
 .guide-search input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px var(--paper-raised) inset; -webkit-text-fill-color: var(--ink); }
 .guide-search input:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
-  outline-offset: 2px;
+  outline-offset: var(--space-1);
 }
 /* Subtle keyboard shortcut hint fades in after page load */
 .guide-search input::placeholder { color: var(--ink-faint); transition: opacity var(--duration) var(--ease); }
