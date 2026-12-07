@@ -300,12 +300,19 @@ const CANON_DUELS: Record<string, CanonNote> = {
 // the hottest domain path. Precompute a nested min → max table once so the
 // probe is two plain hash reads and the hot path stays allocation-free; a pair
 // with no canon note resolves to undefined exactly as before.
-const CANON_PAIRS: Record<string, Record<string, CanonNote> | undefined> = {};
+// Null-prototype objects: the per-duel canon probe reads CANON_PAIRS[probeA]
+// on every resolve, and most pairings have no canon note, so that read is the
+// common case. A plain {} walks Object.prototype on each miss; a null-proto
+// table resolves misses straight to undefined, keeping the hot probe cheaper.
+// Keys and values are identical to the plain-object form, so verdicts are
+// bit-for-bit unchanged.
+const CANON_PAIRS: Record<string, Record<string, CanonNote> | undefined> = Object.create(null);
 for (const key of Object.keys(CANON_DUELS)) {
   const [x, y] = key.split("|");
   const first = x < y ? x : y;
   const second = x < y ? y : x;
-  const row = CANON_PAIRS[first] ?? (CANON_PAIRS[first] = {});
+  let row = CANON_PAIRS[first];
+  if (row === undefined) row = (CANON_PAIRS[first] = Object.create(null) as Record<string, CanonNote>);
   row[second] = CANON_DUELS[key];
 }
 
