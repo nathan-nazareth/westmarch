@@ -209,7 +209,9 @@ h1 {
 
 /* ── Fighter card ── */
 .card {
-  margin-top: 14px;
+  /* The card's gap below the search box rides the shared spacing scale
+     instead of a free 14px, keeping one source with the rest of the sheet. */
+  margin-top: var(--space-4);
   background: var(--panel);
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-xl);
