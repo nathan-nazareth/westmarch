@@ -101,7 +101,7 @@ import { pack as m169 } from "./maint-169.js";
 import { pack as m170 } from "./maint-170.js";
 import { pack as m171 } from "./maint-171.js";
 import { pack as m172 } from "./maint-172.js";
-import { pack as m178 } from "./maintenance/maint-178.js";
+import { pack as m178 } from "./maint-178.js";
 import { pack as mPlacePagesForward3 } from "./maint-place-pages-forward3.js";
 import { pack as mPlacePagesForward4 } from "./maint-place-pages-forward4.js";
 import { pack as mPlacePagesForward7 } from "./maint-place-pages-forward7.js";

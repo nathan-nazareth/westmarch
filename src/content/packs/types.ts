@@ -64,4 +64,8 @@ export interface Pack {
   females?: string[];
   relations?: RelationRow[];
   groups?: GroupRow[];
+  /** Book-attested duel notes from the maintenance-era packs; the orphan
+     canon-duels module was deleted but the data stays for a future reader. */
+  canonDuels?: Record<string, { note: string; src: "h" | "l" | "s"; chronicle?: string }>;
+  loreChecks?: unknown[];
 }

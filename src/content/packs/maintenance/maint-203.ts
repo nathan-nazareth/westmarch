@@ -1,4 +1,4 @@
-import { Pack } from "../types";
+import { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-203",

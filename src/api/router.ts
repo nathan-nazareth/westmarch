@@ -36,6 +36,15 @@ const GUIDE_CACHE = "public, max-age=120, s-maxage=600, stale-while-revalidate=8
 // bounded so a long-running server cannot retain every pair it has ever seen.
 const FIGHT_CACHE_LIMIT = 512;
 
+// Hoist the two Math intrinsics the chronicle-flush and duel-stamp hot paths
+// call into module-scope constants: `Math.clz32(…)` / `Math.floor(…)` each
+// dispatch through a global-object property load on every invocation, while
+// the const is a plain intrinsic read - the same hoist combat.ts applies to
+// round/sqrt/pow. The values are the identical intrinsics, so every result
+// is bit-for-bit unchanged.
+const clz32 = Math.clz32;
+const floor = Math.floor;
+
 // Guide pages for fighters that were later split into two forms. The old
 // links are still in the wild, so they resolve to the nearer of the two.
 const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
@@ -302,7 +311,7 @@ ${placeholders}`,
     // logarithmic in rowCount. `rowCount >> 4` (linear division) selects
     // the wrong chunk and the flush silently records nothing — that
     // regression broke the two chronicle stress tests once already.
-    const rawIdx = Math.clz32(rowCount) - CHUNK_START_BASE;
+    const rawIdx = clz32(rowCount) - CHUNK_START_BASE;
     // The floor pin is a plain comparison; the ceiling pin covers flushes
     // smaller than the smallest prepared chunk, where clz32 - CHUNK_START_BASE
     // overshoots the statement table and the chunk walk would start past it
@@ -1127,7 +1136,7 @@ const HOT_FIGHT_SCAN = 8;
         if ((pendingStampDuels & 63) === 0 || pendingStamp === "") {
           const nowMs = Date.now();
           if (nowMs >= pendingStampExpiry) {
-          const nowSecond = Math.floor(nowMs / 1000);
+          const nowSecond = floor(nowMs / 1000);
           pendingStampExpiry = (nowSecond + 1) * 1000;
           // Reuse the single ISO string and slice out both date and time halves
           // instead of slicing to 19 chars and running a .replace that would

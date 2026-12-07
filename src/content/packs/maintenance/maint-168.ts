@@ -86,7 +86,4 @@ export const pack: Pack = {
   loreChecks: [],
   articles: [],
   characters: {},
-  placeRegions: {},
-  placeAliases: {},
-  placeDeep: {},
 };
