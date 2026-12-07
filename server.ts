@@ -115,6 +115,7 @@ const CSP = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
+  "frame-ancestors 'none'",
   "form-action 'self'",
   "img-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
@@ -127,6 +128,7 @@ const CSP = [
 const SECURITY_HEADERS: Record<string, string> = {
   "content-security-policy": CSP,
   "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY",
   "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
   "cross-origin-opener-policy": "same-origin",
