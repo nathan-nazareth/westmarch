@@ -154,8 +154,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (fightBtn.disabled) {
       // A mirror-duel link leaves Resolve disabled: hand the keys to side B,
       // the same way the "f" shortcut does, so a shared link never lands on
-      // a dead control.
-      inputB.focus();
+      // a dead control. The side-B box can sit below the fold on a long page,
+      // so bring it into view with the same "nearest" scroll the ready path
+      // uses, instead of leaving the replacement target hidden.
+      inputB.focus({ preventScroll: true });
+      inputB.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       inputB.select();
     } else {
       fightBtn.focus({ preventScroll: true });
