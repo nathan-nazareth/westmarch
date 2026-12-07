@@ -212,6 +212,13 @@ ${placeholders}`,
   // instead of building a fresh ApiResult per request — the fights poll's
   // memoizedFightsResult pattern applied to the arena's stats loop.
   let memoizedStatsResult: { type: "body"; status: number; body: string; mime: string } | null = null;
+  // The writable stats fallback (used only if a poll arrives before the first
+  // count change has built memoizedStatsResult) would otherwise allocate a
+  // fresh result object literal on that branch of the arena's hot stats poll.
+  // Prebuild it once at construction so the branch is allocation-free too;
+  // it reuses statsBodyCache by reference at the moment it is returned.
+  const statsFallback: { type: "body"; status: number; body: string; mime: string } =
+    { type: "body", status: 200, body: "", mime: FIGHTS_MIME };
   // Pre-initialise every ring slot at construction: the hot duel write path
   // then reads a plain array element instead of a nullable check with a
   // lazy allocation branch, and the type carries no `null` union.
@@ -1393,8 +1400,12 @@ const HOT_FIGHT_SCAN = 8;
           memoizedStatsResult = { type: "body", status: 200, body: statsBodyCache, mime: FIGHTS_MIME };
         }
         // The count is never -1, so the memo is always filled by the rebuild
-        // above on first use; the fallback keeps the type sound.
-        return memoizedStatsResult ?? { type: "body", status: 200, body: statsBodyCache, mime: FIGHTS_MIME };
+        // above on first use; reuse the prebuilt fallback object in the one
+        // edge where it is not, so even that branch of the arena's hot stats
+        // poll allocates nothing (its body is pointed at the current bytes).
+        if (memoizedStatsResult) return memoizedStatsResult;
+        statsFallback.body = statsBodyCache;
+        return statsFallback;
       }
       // Deterministic read-only payloads cache safely at the edge; encode
       // once and reuse the ApiResult on every subsequent poll, keeping the
