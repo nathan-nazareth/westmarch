@@ -99,15 +99,19 @@ export function createRouter(platform: Platform) {
   // size chunks parse at most FIGHT_CHUNK_ROWS + 1 statements, once, and
   // keep the retained SQL tiny. Every chunk of one flush shares ONE
   // explicit transaction, so the journal write count per flush is the same.
-  // Restored to 16 rows: inside one explicit transaction the capped rollback
+  // Raised to 128 rows: inside one explicit transaction the capped rollback
   // journal is written once per CHANGED PAGE, not once per chunk, and the
   // append-only fights table dirties the same trailing pages at any chunk
-  // size - so halving below 16 bought no journal savings, only more native
-  // statement.run() calls per flush (a steady-state 142-row flush: eleven
-  // 16-row INSERTs instead of seventeen 8-row plus one 6-row). The chunk
-  // table and the clz32 start index are generated from this constant, so
-  // the fixed-size statement set and the walk adapt automatically.
-  const FIGHT_CHUNK_ROWS = 16;
+  // size - so chunk size never buys journal savings, only fewer native
+  // statement.run() calls per flush. 128 is the largest power of two that
+  // still fits a steady-state FIGHT_SLACK (142-row) flush, so that flush
+  // is now 128 + 8 + 4 + 2 - four INSERTs instead of eleven 16-row plus
+  // one 6-row (twelve): ~70% fewer native calls per batch on the hottest
+  // DB write path, and a 128-row INSERT's placeholder list still parses
+  // once at construction like any other fixed size. The chunk table and
+  // the clz32 start index are generated from this constant, so the
+  // fixed-size statement set and the walk adapt automatically.
+  const FIGHT_CHUNK_ROWS = 128;
   // The statement table holds the eight fixed INSERT sizes in descending
   // powers of two, so the index of the largest prepared chunk that still
   // fits a flush of n rows is exactly 31 - clz32(n): the flush walk starts
@@ -707,24 +711,23 @@ const HOT_FIGHT_SCAN = 8;
   let portraitFiles: string[] | null = null;
   const portraitFileCache = new Map<string, string | null>();
   function portraitFile(c: any): string | null {
-    // portraitKeys(c) covers slug plus every name/alias the fight payload may
-    // present under; keyed by that set the map reuses one computed result for
-    // all the aliases that resolve to the same file instead of probing SQLite
-    // repeatedly with each variant and never storing the match.
+    // Keyed by the character's slug: a stable, allocation-free identity for
+    // the character, so a cache hit pays one Map probe and no string work
+    // (the previous key spread the portraitKeys Set and joined it per call,
+    // two allocations on every portrait request even when the answer was
+    // already cached). Every call site passes a roster row that carries a
+    // slug, and portraitCharacter() pins its data-version cache so this map
+    // is rebuilt alongside it on a reseed - alias variants of the same
+    // character still land on the one entry keyed by that character.
     // A single get() replaces the has()+get() pair: a cached null (no match)
     // is a valid stored value, so `=== undefined` is the only miss signal and
     // the hot portrait path pays one map probe instead of two.
-    const keys = c?.slug ? portraitKeys(c) : null;
-    const matcherKey = keys ? [...keys].join("|") : c?.slug;
+    const matcherKey = c?.slug ?? null;
     if (!matcherKey) return null;
     let file = portraitFileCache.get(matcherKey);
     if (file === undefined) {
       portraitFiles ??= platform.imageFiles();
-      // The keys Set built for the matcher key is the same key set the
-      // canonical matcher probes, so the miss path reuses it instead of
-      // re-running portraitKeys' NFD/casefold normalisation over the
-      // character's slug, name and aliases a second time per miss.
-      file = matchPortraitFile(portraitFiles, keys ?? portraitKeys(c)) ?? null;
+      file = matchPortraitFile(portraitFiles, portraitKeys(c)) ?? null;
       portraitFileCache.set(matcherKey, file);
     }
     return file;
