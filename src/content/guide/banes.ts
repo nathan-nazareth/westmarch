@@ -25,7 +25,7 @@ export const BANES: Record<string, string> = {
   curufin: "unknown — the histories do not record his fate after the Nirnaeth Arnoediad",
   amrod: "slain in the assault on the Mouths of Sirion",
   amras: "slain in the assault on the Mouths of Sirion",
-  fingolfin: "slain by Morgoth before the gates of Angband",
+  fingolfin: "the last High King of the Noldor rode alone before the gates of Angband and called [[melkor-prime|Morgoth]] to the field; the Dark Lord, unseen in the darkness, issued forth in terrible majesty, and the King smote him thrice upon the head with the sword Aiglos, though the fourth blow was lost as his blade broke and he was thrown down; then the shadow of [[melkor-prime|Morgoth]] closed round him and his head was crushed, and the Noldor lamented the King's fall; his spirit departed out of all the world, and his body was borne to the Halls of [[mandos|Mandós]], where it was laid upon the Thirteenth Throne — 'The Silmarillion', 'Of the Ruin of Beleriand and the Fall of Fingolfin'",
   fingon: "slain by Gothmog, Lord of Balrogs, who slew him at the River Gelion in the Nirnaeth Arnoediad — 'The Silmarillion', 'Of the Nirnaeth Arnoediad and the Fall of Gondolin'; his body was carried off to the halls of Morgoth before Fingolfin's lament",
   turgon: "died in the fall of Gondolin",
   aredhel: "slain by Eöl's poisoned dart in Gondolin",
