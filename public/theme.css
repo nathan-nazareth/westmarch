@@ -219,6 +219,12 @@ a {
 }
 a:hover { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
+/* Visited links dim to the secondary text tier — the gold stays warm but
+   steps back, so a reader scanning the table of contents can see at a
+   glance which chapters are already behind them. Hover and active still
+   lift back to the deep-gold signal the unvisited links ride. */
+a:visited { color: var(--text-dim); }
+a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 
 /* Small-caps label — the Westmarch eyebrow */
 .eyebrow {

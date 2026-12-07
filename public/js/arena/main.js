@@ -106,7 +106,7 @@ document.addEventListener("keydown", (e) => {
   e.preventDefault();
   // Continue the matchup where the user left off: once one fighter is chosen,
   // the slash shortcut takes them straight to the other slot.
-  const targetInput = state.a && !state.b ? $("input-b") : $("input-a");
+  let targetInput = state.a && !state.b ? $("input-b") : $("input-a");
   if (state.a && state.b) {
     // Both sides filled — surface the shortcut rather than dropping focus into
     // a box with no query; also update the status so the hint line stays honest.

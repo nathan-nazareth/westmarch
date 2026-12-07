@@ -287,14 +287,17 @@ export function updateFightButton() {
   // says what it's waiting for without stealing focus or scrolling like the
   // error panel does.
   if (btn) {
+    // Name which slot is empty instead of the generic "the empty field": a
+    // reader hovering the button from the top of the page has to scroll to
+    // find out which box to type in, and the two fields read identically.
     btn.title = state.resolving
       ? "The duel is unfolding — hold on…"
       : same
         ? "Both sides hold the same warrior — pick a different second fighter."
         : !both
-          ? state.a || state.b
-            ? `One side stands: type a second warrior into the empty field to open the duel.`
-            : "Pick two warriors to open the duel."
+          ? state.a
+            ? "Side B is empty — type a second warrior into the second field to open the duel."
+            : "Side A is empty — type a first warrior into the first field to open the duel."
           : "Resolve the duel — press Enter or Space to start, or S on a focused tape row to swap the sides first";
   }
   const swap = $("swap-btn");
@@ -307,7 +310,9 @@ export function updateFightButton() {
       : same
         ? "Both sides hold the same warrior — swapping changes nothing."
         : !both
-          ? "Pick two warriors to open the duel."
+          ? state.a
+            ? "Side B is empty — pick a second warrior to open the duel, then the sides can be swapped."
+            : "Side A is empty — pick a first warrior to open the duel, then the sides can be swapped."
           : "Swap the two fighters — press S on a focused tape row";
   }
   // updateFightButton runs on every center update; only touch the error element
