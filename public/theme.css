@@ -254,7 +254,13 @@ p {
      typographic care the shared heading rules already give short titles. */
   text-wrap: pretty;
 }
-strong { color: var(--text); }
+strong {
+  /* Emphasis warms one step instead of resting on the identical body tone:
+     a small gold mix on the shared text token — the same single-source
+     color-mix treatment mark above already uses — so strong reads distinct
+     without a new palette value. */
+  color: color-mix(in srgb, var(--text) 85%, var(--gold) 15%);
+}
 
 /* Lists — the shared rhythm the paragraph already carries: items close with
    the same trailing step as p, and the group keeps its own gap instead of
