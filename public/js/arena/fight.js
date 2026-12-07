@@ -14,6 +14,13 @@ function wireDuelKey() {
     if (e.key !== "Enter" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const t = e.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    // A focused control owns Enter natively: the rematch, share and replay
+    // buttons (and the clickable "closest match" suggestion links) each
+    // activate on Enter, and letting the global shortcut fire the Resolve
+    // button on top would double-trigger — Enter on Rematch would both stage
+    // the next duel and re-resolve the old one. Only a focus that is not on
+    // an interactive control may take the one-key shortcut.
+    if (t instanceof Element && t.closest("button, a")) return;
     const btn = $("fight-btn");
     if (!btn || btn.disabled || t === btn) return;
     // A focused tape row owns Enter (it may also fire an S-swap) — don't race it.
