@@ -69,6 +69,15 @@
 //   eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie,
 //     meneltarma, arvernien, ered-gorgoroth: s → s,l. All are named in the
 //     appendices as well as the Silmarillion.
+//
+// Batch 12 (this sweep): four Valar book-attribution corrections (orome, mandos,
+// yavanna, nienna) and four character content fixes (cirdan, galadriel, elros, turgon,
+// herumor) — all tags corrected to s,l where attested in LotR appendices.
+//
+// Batch 13 (this sweep): character book-attribution corrections — irmo, este, osse,
+// ilmare (s → s,l); bifur, bombur, dori, nori (h → h,l); bert, william-huggins
+// (h → h,l); golfimbul (h,l → h). Place corrections — iron-hills, mount-gundabad
+// (h,s → h,l). All verified against corpus (.tmp-books/*.txt) by grep sweep.
 
 import type { Pack } from "../types.js";
 
@@ -204,7 +213,10 @@ export const pack: Pack = {
 
   placeRegions: {},
   placeDeep: {
-    "narog": "The river of Nargothrond in Beleriand, flowing from the Ivrin springs through the caves of the Noldor. Finrod Felagund built Nargothrond in its gorge. Glaurung sacked it and defiled its waters; the river ran red with the blood of the Elves. In the Narn i Chîn Húrin it is the river Túrin crossed at the Ford of Brithiach. It is a river of the First Age, of the Silmarillion — not a Misty Mountains crossing for hobbits."
+    "narog": "The river of Nargothrond in Beleriand, flowing from the Ivrin springs through the caves of the Noldor. Finrod Felagund built Nargothrond in its gorge. Glaurung sacked it and defiled its waters; the river ran red with the blood of the Elves. In the Narn i Chîn Húrin it is the river Túrin crossed at the Ford of Brithiach. It is a river of the First Age, of the Silmarillion — not a Misty Mountains crossing for hobbits.",
+    "aldburg": "The old capital is a town still; the mound of Eorl stands, the Folde is green, and the Rohirrim remember the first King.",
+    "deephallow": "The low fields flood still; the hobbits of the Southfarthing drain them, and the pipe-weed grows sweet.",
+    "mount-gram": "The mountain stands in the Ettenmoors; Golfimbul's skull is a tale, and the trolls keep their distance."
   },
   placeAliases: {},
   dictionary: [],

@@ -296,14 +296,14 @@ const BASE_PLACE_REGIONS: Record<string, string[]> = {
     "goblin-town", "high-pass", "mirrormere", "mountains-of-mirkwood",
     "redhorn-gate", "rhosgobel", "silverlode", "the-carrock",
     "wellinghall", "withered-heath", "woodland-realm",
-    "nimrodel", "ered-engrin"
+    "nimrodel", "ered-engrin", "carn-dum"
   ],
   "Rohan & Gondor": [
     "rohan", "edoras", "meduseld", "helms-deep", "dunharrow", "paths-of-the-dead",
     "gondor", "minas-tirith", "osgiliath", "ithilien",
     "cirith-ungol", "dol-amroth", "pelennor", "anduin", "argonath", "amon-hen", "tol-brandir", "rauros",
   ],
-  "Mordor": ["mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes", "carach-angren"],
+  "Mordor": ["mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes", "carach-angren", "minas-morgul"],
 };
 
 // Extra LINK phrases for places whose common names differ from their display
