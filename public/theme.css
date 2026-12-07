@@ -558,6 +558,9 @@ pre code {
   background: none;
   border: none;
   padding: 0;
+  /* Reset the inline-code 0.85em step so a token inside a pre block keeps
+     the pre's own 0.85rem size instead of compounding to ~0.72rem. */
+  font-size: inherit;
 }
 
 /* Responsive container */
