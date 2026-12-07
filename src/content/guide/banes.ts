@@ -18,7 +18,7 @@ export const BANES: Record<string, string> = {
   // ── The fallen of the First Age ──
   "miriel-therinde": "died of grief and weariness over the quarrel of the Eldar, and [[feanor]] was born posthumously — the first death among the Eldar; 'The Silmarillion', 'Of Fëanor and the Unrest of the Noldor'",
   finwe: "slain by Melkor at Formenos",
-  feanor: "mortally wounded by the Balrogs at Dagor-nuin-Giliath; his body burned to ash",
+  feanor: "slain on Mizaroth the Hill in the Dagor-nuin-Giliath, where the Balrogs broke upon the king and his banner; his body was carried off by the orcs to the halls of Morgoth, and no tidings of it remained among the dead — 'The Silmarillion', 'Of the Noldor in Beleriand'",
   maedhros: "cast himself into a fiery chasm, the Silmaril burning his hand",
   celegorm: "slain by Dior in Menegroth",
   caranthir: "slain at Eglarest (the Dagor Bragollach), when his band from Doriath met Sauron's host in Nan Ungol — 'The Silmarillion', 'Of the Ruin of Beleriand'",
