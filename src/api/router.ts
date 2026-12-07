@@ -303,7 +303,14 @@ ${placeholders}`,
     // the wrong chunk and the flush silently records nothing — that
     // regression broke the two chronicle stress tests once already.
     const rawIdx = Math.clz32(rowCount) - CHUNK_START_BASE;
-    const startIdx = rawIdx < 0 ? 0 : rawIdx;
+    // The floor pin is a plain comparison; the ceiling pin covers flushes
+    // smaller than the smallest prepared chunk, where clz32 - CHUNK_START_BASE
+    // overshoots the statement table and the chunk walk would start past it
+    // and write zero rows while totalFights still advances - diverging the
+    // running total from MAX(id) and skewing every later trim cutoff. Pinned
+    // to the smallest statement, the walk simply skips chunks that do not
+    // fit and writes every row of the small flush.
+    const startIdx = rawIdx < 0 ? 0 : (rawIdx >= INSERT_STMT_COUNT ? INSERT_STMT_COUNT - 1 : rawIdx);
     for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
       const rowParams = rowParamsOf[s];
       const statement = insertStmts[s];
