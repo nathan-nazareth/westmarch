@@ -274,14 +274,32 @@ function refreshBoard() {
       b.disabled = false;
       b.textContent = "Refresh board";
     }
+    // A failed refresh must not read as "nothing is happening": the stamp
+    // line keeps the last good picture's timestamp, so a bare "updated …" next
+    // to a broken feed lies. Put a clickable retry door on that very line the
+    // reader is already looking at, and remove it again when the feed heals.
+    const stamp = document.getElementById("updated-at");
+    if (stamp) {
+      const door = stamp.querySelector("[data-nightshift-retry]");
+      if (!lastFetchOk && !door) {
+        stamp.insertAdjacentHTML(
+          "beforeend",
+          " · the feed broke - " +
+            `<button type="button" data-nightshift-retry class="retry-link">retry now</button>`,
+        );
+      } else if (lastFetchOk && door) {
+        door.remove();
+      }
+    }
   });
 }
 
 document.addEventListener("click", (e) => {
   const target = e.target instanceof Element ? e.target.closest("#refresh-btn") : null;
-  if (!target) return;
-  e.preventDefault();
-  refreshBoard();
+  if (target) { e.preventDefault(); refreshBoard(); return; }
+  // The "retry now" door on the stamp line after a failed refresh: the same
+  // delegated style as the refresh button, no per-element handlers.
+  if (e.target.closest && e.target.closest("[data-nightshift-retry]")) refreshBoard();
 });
 
 // Filter buttons are rendered fresh on every refresh, so they are handled by
