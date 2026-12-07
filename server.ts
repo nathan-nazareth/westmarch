@@ -50,8 +50,11 @@ const dataFs: DataFs = {
     const hit = contentCache.get(name);
     if (hit && Date.now() - hit.at < CONTENT_TTL_MS) return hit.text;
     const p = join(DATA, name);
+    // A single readFileSync is enough: a missing file throws and is caught
+    // below, so the separate existsSync stat before the read was a redundant
+    // syscall on every cache-miss. The read itself is the existence check.
     let text: string | null;
-    try { text = existsSync(p) ? readFileSync(p, "utf-8") : null; } catch { text = null; }
+    try { text = readFileSync(p, "utf-8"); } catch { text = null; }
     contentCache.set(name, { at: Date.now(), text });
     if (contentCache.size > 1024) contentCache.clear();
     return text;
