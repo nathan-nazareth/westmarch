@@ -185,6 +185,17 @@ p {
 }
 strong { color: var(--text); }
 
+/* Lists — the shared rhythm the paragraph already carries: items close with
+   the same trailing step as p, and the group keeps its own gap instead of
+   the browser's default block margins, so lists and paragraphs read one
+   voice. The indentation rides the spacing scale; no new free values. */
+ul, ol, dl {
+  margin: 0 0 var(--sp-3);
+  padding-left: var(--sp-5);
+}
+ul li, ol li, dl dt, dl dd { margin: 0 0 var(--sp-1); }
+ul li:last-child, ol li:last-child, dl dd:last-child { margin-bottom: 0; }
+
  /* Form controls and buttons inherit the shared chrome: one type stack, one
     text colour, so an input on any page never resets to the browser default.
     Page css layers its own palette on top — this only floors the base. */
