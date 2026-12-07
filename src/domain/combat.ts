@@ -193,13 +193,17 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
   // reads the age effect off a plain array instead of re-dispatching the
   // AGE_TABLE object read on every scored fighter (the same frozen cells, so
   // the one-decimal power is bit-identical).
-  const cells = AGE_TABLE[v];
-  const n = age | 0, d = maxAge | 0;
-  const power =
-    overridePower ??
-    (n >= 0 && n <= 10 && d >= 0 && d <= 10
-      ? round(raw * cells[n * 11 + d] * 10) / 10
-      : round(raw * outOfBandAgeEffect(age, maxAge, v) * 10) / 10);
+  let power: number;
+  if (overridePower != null) {
+    power = overridePower;
+  } else {
+    const cells = AGE_TABLE[v];
+    const n = age | 0, d = maxAge | 0;
+    power =
+      n >= 0 && n <= 10 && d >= 0 && d <= 10
+        ? round(raw * cells[n * 11 + d] * 10) / 10
+        : round(raw * outOfBandAgeEffect(age, maxAge, v) * 10) / 10;
+  }
   return { raw, power };
 }
 
