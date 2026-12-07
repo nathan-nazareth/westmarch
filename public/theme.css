@@ -208,10 +208,10 @@ img {
   transition: background var(--t-fast) var(--ease);
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--border); }
-/* The drag state rides the same lift one step up the charcoal stack as the
-   hover above, so grabbing the bar reads as a continuation of the hover
-   signal instead of a separate treatment — one lift, two states. */
-::-webkit-scrollbar-thumb:active { background: var(--border); }
+/* The drag state rides the documented lift one step past the hover above —
+   the dimmed neutral tier instead of the border it once shared — so grabbing
+   the bar reads as a continuation of the hover signal, one lift, two states. */
+::-webkit-scrollbar-thumb:active { background: var(--text-mute); }
 
 /* Reduced motion — the OS preference is honoured once, at the end of the
    shared floor: html drops smooth scrolling and every transition and
