@@ -175,12 +175,20 @@ export interface Scored {
 export function scoreFighter(s: Stats, overridePower?: number): Scored {
   const { strength, mental, weapon, agility, experience, age, maxAge, vigor } = s;
   const v = vigor;
-  const raw =
-    weapon * W_WEAPON +
-    strength * W_STRENGTH +
-    experience * W_EXP +
-    mental * W_MENTAL +
-    agility * W_AGILITY;
+  // Memoize the weighted raw sum on the fighter exactly as resolveFight's
+  // tie-breaker path does: the value is deterministic, so a repeat scoring of
+  // the same fighter object re-reads the stored raw instead of paying the
+  // five multiplies again on the hot path.
+  let raw = (s as Fighter).raw;
+  if (typeof raw !== "number") {
+    raw =
+      weapon * W_WEAPON +
+      strength * W_STRENGTH +
+      experience * W_EXP +
+      mental * W_MENTAL +
+      agility * W_AGILITY;
+    (s as Fighter).raw = raw;
+  }
   // Hoist the per-vigor cell table into one local: the in-band fast path then
   // reads the age effect off a plain array instead of re-dispatching the
   // AGE_TABLE object read on every scored fighter (the same frozen cells, so
