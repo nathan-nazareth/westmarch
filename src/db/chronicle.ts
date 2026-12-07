@@ -96,6 +96,11 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // trimmed — either way the DELETE would be a zero-match journal write;
   // skip it.  Hoisting the WeakMap read to a single local guarantees one
   // lookup per call on the hot path.
+  //
+  // The DELETE predicate `id <= ?` is anchored on the implicit rowid
+  // b-tree (no secondary index needed): the walk touches only the rows
+  // actually removed, so a trim batch of ≤ FIGHT_SLACK rows costs
+  // O(log n + k) page reads — O(1) amortised per duel in steady state.
   if (total <= FIGHT_CAP) return 0;
   const lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
   if (total <= lastTrimmed) return 0;
