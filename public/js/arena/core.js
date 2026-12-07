@@ -7,7 +7,15 @@ export const $ = (id) => document.getElementById(id);
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const disp = (a) => /\p{Lu}/u.test(a); // display aliases contain a capital; lowercase ones are search helpers
-export const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+// The replacement table is hoisted to module scope: the old inline arrow
+// rebuilt a fresh `{ "&": ..., "'": ... }` object on every match of every
+// esc() call — one allocation per special character on the hot render path.
+// A single module-scope callback closes over the frozen table, so esc() pays
+// no per-call, per-match object allocation. The five pairs are unchanged,
+// so every escape stays byte-identical.
+const ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const escRepl = (m) => ESC_MAP[m];
+export const esc = (s) => String(s).replace(/[&<>"']/g, escRepl);
 
 export const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 export const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
