@@ -199,8 +199,18 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("click", (e) => {
   const target = e.target instanceof Element ? e.target.closest("#floater") : null;
   if (!target || target.disabled) return;
+  // A settled duel: Rematch is the live next action — the same target the
+  // Enter/Space verdict shortcuts fire, and the floater already advertises
+  // "m Rematch · c Copy" — so a tap lands on it instead of the parked
+  // Resolve button. When both slots are filled the Resolve control sits
+  // disabled behind the verdict, so the verdict-visible branch is the only
+  // one that reaches the parked-button path below.
+  if (!$($("verdict").hidden)) {
+    $("rematch-btn")?.click();
+    return;
+  }
   const btn = $("fight-btn");
-  if ($("verdict").hidden || !btn || btn.disabled) {
+  if (!btn || btn.disabled) {
     // No warriors picked yet, or the pair is a mirror duel and Resolve is dead
     // — route to whichever slot still needs a name (or side A when the mirror
     // duel blocks the button) and bring it into view on a long page, so the
