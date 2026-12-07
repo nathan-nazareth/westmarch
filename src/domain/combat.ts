@@ -194,21 +194,12 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
       agility * W_AGILITY;
     (s as Fighter).raw = raw;
   }
-  // Hoist the per-vigor cell table into one local: the in-band fast path then
-  // reads the age effect off a plain array instead of re-dispatching the
-  // AGE_TABLE object read on every scored fighter (the same frozen cells, so
-  // the one-decimal power is bit-identical).
-  let power: number;
-  if (overridePower != null) {
-    power = overridePower;
-  } else {
-    const cells = AGE_TABLE[vigor];
-    const n = age | 0, d = maxAge | 0;
-    power =
-      n >= 0 && n <= 10 && d >= 0 && d <= 10
-        ? round(raw * cells[n * 11 + d] * 10) / 10
-        : round(raw * outOfBandAgeEffect(age, maxAge, vigor) * 10) / 10;
-  }
+  // Delegate the power math to powerScore: it reads back the raw memo we just
+  // wrote, so no weighted-sum recompute happens, and it keeps the in-band
+  // AGE_TABLE fast path and the out-of-band fallback in a single source of
+  // truth. The raw local above is still returned so the Scored contract is
+  // unchanged and every one-decimal power stays bit-identical.
+  const power = overridePower ?? powerScore(s);
   return { raw, power };
 }
 
