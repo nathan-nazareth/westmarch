@@ -157,7 +157,7 @@ Annael, an Elf of Mithrim: a lean, quiet-faced Elf of middle age with a long, na
 
 ## Aragorn
 
-Aragorn, a ranger of the North and later a king of Gondor: a tall, weathered man of eighty-seven years with a lined, sun-darkened face, deep-set grey eyes and hair greying at the temples. As a ranger he wears a worn dark-green cloak over leather, a longbow and a sword; as a king of Gondor, plain mail and a grey cloak, with an heirloom brooch of green stone at his throat.
+Aragorn, a ranger of the North and later a king of Gondor: a tall, weathered man in late middle age, with a lined, sun-darkened face, deep-set grey eyes and hair greying at the temples. As a ranger he wears a worn dark-green cloak over leather, a longbow and a sword; as a king of Gondor, plain mail and a grey cloak, with an heirloom brooch of green stone at his throat.
 
 ## Argon
 
@@ -334,7 +334,7 @@ Edrahil, captain of Nargothrond: a tall Noldor Elf-lord in his first strength, l
 
 ## Elanor Gamgee
 
-Elanor Gamgee, a hobbit-lass of the Shire: small and slender, with long fair hair and a delicate, pointed-featured face. She wears a light green gown with a plain white collar, and soft shoes.
+Elanor Gamgee, a hobbit-lass of the Shire: small and slender, with long light-brown hair and a delicate, pointed-featured face. She wears a light green gown with a plain white collar, and soft shoes.
 ## Eldacar
 
 Eldacar, King of Gondor: a tall Gondorian king and no longer young, with fair skin and yellow-brown hair of Northman descent, and grey eyes of Gondorian descent. He wears white and gold robes of state over a mail shirt, a plain gold circlet, and carries a long sword.
@@ -749,7 +749,7 @@ Tar-Minastir, eleventh King of Númenórë: a tall Númenórean king in mid-life
 
 ## Tar-Míriel
 
-Tar-Míriel, called Ar-Zimraphel, the fourth Queen of Númenórë: a tall, slender Númenórean woman in the prime of life, her complexion pale as silver or ivory, with fair hair worn loose to her shoulders, clear grey eyes and a long oval face. A gown of white and silver, with a mantle of sea-blue over it.
+Tar-Míriel, called Ar-Zimraphel, the fourth Queen of Númenórë: a tall, slender Númenórean woman in the prime of life, dark-haired and grey-eyed after her people, with her hair worn loose to her shoulders, clear grey eyes and a long oval face. A gown of white and silver, with a mantle of sea-blue over it.
 
 ## Tar-Telemmaitë
 
@@ -780,7 +780,7 @@ Thorin Oakenshield, King under the Mountain: a broad, dignified Dwarf in his fir
 
 ## Thorondor
 
-Thorondor, the first King of the Eagles: a colossal eagle, the largest of his kind, with a wingspan of thirty fathoms, plumage dark brown and grey at the wings, a great hooked beak and fierce yellow eyes. Talons the size of a man's fist grip the air, and his wings cast a shadow over a field of stone.
+Thorondor, the first King of the Eagles: a colossal eagle, the largest of his kind, with a wingspan of thirty fathoms, dark plumage, a great hooked beak and fierce eyes. His wings cast a shadow over a field of stone.
 
 ## Thrain I
 
@@ -802,7 +802,7 @@ Thrór, the last King under the Mountain before the dragon: a broad, old Dwarf-k
 
 ## Théodred
 
-Théodred, Second Marshal of the Riddermark, Théoden's son: a lean, strong Rohirric captain in middle years, with long golden-brown hair to the collar, a short moustache and beard, and clear eyes. He is clad in a mail hauberk beneath a green cloak fastened with a gold ring brooch, and carries a long sword.
+Théodred, Second Marshal of the Riddermark: a lean, strong Rohirric captain in middle years, with long golden-brown hair to the collar, a short moustache and beard, and clear eyes. He is clad in a mail hauberk beneath a green cloak fastened with a gold ring brooch, and carries a long sword.
 
 ## Tilion
 
@@ -1234,7 +1234,7 @@ Fíriel, a queen of Gondor: a tall, grave Gondorian queen, with grey eyes, her l
 
 ## Goldilocks Gardner
 
-Goldilocks Gardner, a hobbit-lass of the Shire: a small, fair hobbit-girl, with soft golden-brown curls and a round, merry, pink-cheeked face. She wears a pale green pinafore over a white blouse, woollen stockings and soft shoes.
+Goldilocks Gardner, a hobbit-lass of the Shire: a small hobbit-girl, with soft brown curls and a round, merry, pink-cheeked face. She wears a pale green pinafore over a white blouse, woollen stockings and soft shoes.
 ## Goldwine
 
 Goldwine, twentieth King of Rohan: an old Rohirric king, with light hair gone grey-white to the collar, a broad, lined face. He wears a mail hauberk under a dark green cloak with a gold ring brooch, and a long sword.

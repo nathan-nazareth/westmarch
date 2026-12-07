@@ -40,7 +40,7 @@ const MAIAR: Row[] = [
   ["Eönwë","Herald of Manwë","Maia","Valinor",90,96,99,90,99,40000,"Herald of Manwë; mightiest in arms in all of Arda - in the Siege of Angband he drove the Balrogs back at the gates of the city.",[50000,"I"]],
   ["Sauron","Necromancer,Annatar,Lord of Gifts,Dark Lord","Maia","Mordor",84,100,96,79,99,40000,"The second Dark Lord; forger of the One Ring.",[50000,"I"]],
   ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White", "Maia", "the Fellowship", 67, 95, 90, 83, 95, 40000, "Wizard with a secret fire; fell fighting the Balrog — and returned.", [40000, "I"]],
-  ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey", "Maia", "the Fellowship", 49, 77, 73, 63, 77, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide.", [40000, "I"]],
+  ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey", "Maia", "the Fellowship", 50, 77, 74, 63, 77, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide.", [40000, "I"]],
   ["Saruman","Curunír,Sharkey,Man of Skill","Maia","Isengard",76,95,91,79,96,40000,"Chief of the Five Wizards; undone by envy of the Ring.",[50000,"I"]],
   ["Radagast","Radagast the Brown","Maia","the Istari",75,85,80,78,89,40000,"Friend of birds and beasts; servant of Yavanna.",[50000,"I"]],
   ["Alatar","Morinehtar","Maia","the Istari",63,77,77,71,79,40000,"One of the Blue Wizards; went into the East.",[50000,"I"]],
