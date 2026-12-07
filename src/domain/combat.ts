@@ -186,11 +186,16 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
     experience * W_EXP +
     mental * W_MENTAL +
     agility * W_AGILITY;
+  // Hoist the per-vigor cell table into one local: the in-band fast path then
+  // reads the age effect off a plain array instead of re-dispatching the
+  // AGE_TABLE object read on every scored fighter (the same frozen cells, so
+  // the one-decimal power is bit-identical).
+  const cells = AGE_TABLE[v];
   const n = age | 0, d = maxAge | 0;
   const power =
     overridePower ??
     (n >= 0 && n <= 10 && d >= 0 && d <= 10
-      ? round(raw * AGE_TABLE[v][n * 11 + d] * 10) / 10
+      ? round(raw * cells[n * 11 + d] * 10) / 10
       : round(raw * ageEffect(age, maxAge, v) * 10) / 10);
   return { raw, power };
 }
@@ -217,9 +222,14 @@ export function powerScore(s: Stats): number {
     mental * W_MENTAL +
     agility * W_AGILITY;
   const n = age | 0, d = maxAge | 0;
+  // Hoist the per-vigor cell table into one local: the in-band fast path reads
+  // the age effect off a plain array instead of re-dispatching the AGE_TABLE
+  // object read per scored fighter - the same frozen cells, so the power is
+  // bit-identical.
+  const cells = AGE_TABLE[v];
   const power =
     n >= 0 && n <= 10 && d >= 0 && d <= 10
-      ? round(raw * AGE_TABLE[v][n * 11 + d] * 10) / 10
+      ? round(raw * cells[n * 11 + d] * 10) / 10
       : round(raw * ageEffect(age, maxAge, v) * 10) / 10;
   (s as Fighter).raw = raw;
   return power;
