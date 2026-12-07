@@ -580,7 +580,23 @@ document.addEventListener("click", (e) => {
       randomMatchup();
       break;
     case "copy-btn":
-      if (!state.a || !state.b) return; // Only copy if both fighters are picked
+      if (!state.a || !state.b) {
+        // A copy click with an open slot used to be swallowed with no
+        // feedback, reading as a dead button: say which side is missing on
+        // that slot's status line and hand the keys to it, the same way the
+        // "f" shortcut names the open warrior instead of staying silent.
+        const openSide = state.a ? "b" : "a";
+        const st = document.getElementById(`search-status-${openSide}`);
+        if (st)
+          st.textContent =
+            openSide === "a"
+              ? "Pick a first warrior before copying the duel link."
+              : "Pick a second warrior before copying the duel link.";
+        const openInput = $(`input-${openSide}`);
+        openInput?.focus({ preventScroll: true });
+        openInput?.scrollIntoView({ block: "nearest" });
+        return;
+      }
       copyPermalink($("copy-btn"));
       break;
     case "rematch-btn":
