@@ -86,9 +86,9 @@ body {
 
 /* ── header ── */
 .guide-header {
-  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  /* Header rule rides the shared spacing scale instead of two free values, so
-     the leaf's top rhythm lines up with the arena's --space-* steps. */
+  display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;
+  /* Header gap and rule ride the shared spacing scale, so the leaf's top
+     rhythm lines up with the arena's --space-* steps instead of a free 14px. */
   padding-bottom: var(--sp-4); margin-bottom: var(--sp-5);
   border-bottom: 1px solid var(--paper-edge);
   /* Evenly distribute remaining space so the brand + search + CTA don't
