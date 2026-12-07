@@ -121,23 +121,11 @@ const AGE_EFFECT: readonly number[] = (() => {
   return t as readonly number[];
 })();
 
-// Vigour→curve-code in one indexed read instead of two string comparisons on
-// the hot path; the codes are exactly the ternary's ({I:2, T:1, M:0}), so
-// every table cell and fallback value is bit-identical to before.
-const VIGOR_CODE: Record<Vigor, number> = { I: 2, T: 1, M: 0 };
-
-// Per-curve base offset into AGE_EFFECT (code * 121): the hot-path index
-// read becomes a base-table lookup plus the one in-curve (n*11 + d)
-// offset, dropping a multiply per duel off ageEffect's fast path. The
-// cell address is bit-identical to `code * 121 + n * 11 + d`.
-const AGE_BASE: readonly number[] = [0, 121, 242];
-
 // Per-vigor flattened cell tables: AGE_TABLE[v] holds the 121 in-band
 // cells (age*11 + maxAge) of curve v, exactly in the frozen order AGE_EFFECT
-// was built (M: 0–120, T: 121–241, I: 242–362). powerScore's roster hot
-// path now pays one indexed read on AGE_TABLE[vigor] instead of a call
-// frame into ageEffect plus the AGE_BASE offset read; the cells are the
-// same frozen values, so every power stays bit-identical.
+// was built (M: 0–120, T: 121–241, I: 242–362). powerScore, scoreFighter
+// and ageEffect's fast path each pay one indexed read on AGE_TABLE[vigor];
+// the cells are the same frozen values, so every power stays bit-identical.
 const AGE_TABLE: Record<Vigor, readonly number[]> = {
   M: AGE_EFFECT.slice(0, 121),
   T: AGE_EFFECT.slice(121, 242),
@@ -150,12 +138,12 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
   // math. Any out-of-band value falls back to the original expression, which
   // is also the value the table stores for the in-band cells.
   const n = ageIn | 0, d = maxAgeIn | 0;
-  const code = VIGOR_CODE[vigorIn];
   if (n >= 0 && n <= 10 && d >= 0 && d <= 10) {
-    // AGE_BASE[code] is the frozen per-curve offset code*121: the fast path
-    // now pays one table read plus the in-curve n*11+d offset instead of a
-    // multiply per duel, landing on the same bit-identical cell.
-    return AGE_EFFECT[AGE_BASE[code] + n * 11 + d];
+    // Read the in-band cell off the same per-vigor flat table powerScore
+    // and scoreFighter use: one indexed read on AGE_TABLE[vigorIn] replaces
+    // the former two-table lookup, and the cells are the same frozen values,
+    // so the result is bit-identical.
+    return AGE_TABLE[vigorIn][n * 11 + d];
   }
   if (vigorIn === "I") {
     return 0.55 + 0.45 * sqrt(ageIn / maxAgeIn);
