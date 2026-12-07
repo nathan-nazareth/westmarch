@@ -88,7 +88,12 @@ function getTokens(c: { name_norm?: string; aliases_norm?: string; name?: string
 }
 
 function scoreTokens(ctokens: string[], cwords: string[][], qn: string, query = qn): number {
-  const qc = clean(qn);
+  // The search hot path scores every roster candidate against the SAME
+  // normalized query (284 calls per /api/search), so route the query
+  // through the shared clean cache: a one-shot regex becomes one Map
+  // lookup per distinct query instead of per candidate. Output is
+  // identical — cleanCached and clean apply the same substitution.
+  const qc = cleanCached(qn);
   if (!qc) return 0;
   let best = 0;
   for (let i = 0; i < ctokens.length; i++) {
