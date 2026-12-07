@@ -44,7 +44,21 @@ export function prefill() {
     // A link that named and resolved both sides: hand keyboard readers to
     // Resolve the way the backfill and bare-arrival paths do, so a single
     // Enter starts the named duel instead of hunting for the button.
-    if (a && b) focusResolve();
+    if (a && b) {
+      focusResolve();
+      // A link that named both sides resolved cleanly: confirm the matchup on
+      // each side's status so the arrival reads as "your duel, ready", not a
+      // blank field — and name Resolve as the next keypress, the way the bare
+      // arrival and backfill lines already do. Append (not overwrite) so a
+      // ready hint the pick left behind survives, mirroring the mirror-swap
+      // line below. The URL rewrite at the end means a refresh re-shows the
+      // same line, which is correct: the link still names the duel.
+      const msg = `The link named this duel — ${a.name} vs ${b.name}. Press Resolve to start it, or pick another warrior to change the field.`;
+      for (const side of ["a", "b"]) {
+        const st = document.getElementById(`search-status-${side}`);
+        if (st) st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
+      }
+    }
     // One side arrived with an unknown or missing slug: quietly backfill it
     // with a featured warrior that isn't the filled side, so the duel is
     // never left half-dead even when the filled side is itself a featured
