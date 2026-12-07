@@ -132,6 +132,24 @@ const AGE_TABLE: Record<Vigor, readonly number[]> = {
   I: AGE_EFFECT.slice(242, 363),
 };
 
+// Out-of-band fallback shared by ageEffect and scoreFighter: the original float
+// expressions, extracted so the integer fast paths pay no re-test of the
+// bounds they already know failed. Bit-identical to the inline form.
+function outOfBandAgeEffect(age: number, maxAge: number, v: Vigor): number {
+  if (v === "I") {
+    return 0.55 + 0.45 * sqrt(age / maxAge);
+  }
+  const f = maxAge > 0 ? age / maxAge : 0;
+  const frac = f > 1 ? 1 : f < 0 ? 0 : f;
+  if (v === "T") {
+    if (frac < 0.55) return 0.7 + 0.3 * (frac / 0.55);
+    const x = (frac - 0.55) / 0.45;
+    return 1 - 0.15 * x * sqrt(x);
+  }
+  if (frac < 0.3) return 0.5 + 0.5 * (frac / 0.3);
+  return 1 - 0.55 * pow((frac - 0.3) / 0.7, 1.3);
+}
+
 export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): number {
   // Integer-domain fast path: for the roster's 0–10 age/lifespan integers the
   // cell above is exact, so one bounds test and one read replaces the float
@@ -145,18 +163,7 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
     // so the result is bit-identical.
     return AGE_TABLE[vigorIn][n * 11 + d];
   }
-  if (vigorIn === "I") {
-    return 0.55 + 0.45 * sqrt(ageIn / maxAgeIn);
-  }
-  const f = maxAgeIn > 0 ? ageIn / maxAgeIn : 0;
-  const frac = f > 1 ? 1 : f < 0 ? 0 : f;
-  if (vigorIn === "T") {
-    if (frac < 0.55) return 0.7 + 0.3 * (frac / 0.55);
-    const x = (frac - 0.55) / 0.45;
-    return 1 - 0.15 * x * sqrt(x);
-  }
-  if (frac < 0.3) return 0.5 + 0.5 * (frac / 0.3);
-  return 1 - 0.55 * pow((frac - 0.3) / 0.7, 1.3);
+  return outOfBandAgeEffect(ageIn, maxAgeIn, vigorIn);
 }
 
 /** Pre-computed raw + power in one pass — saves a second ageEffect call on resolveFight's hot path. */
@@ -184,7 +191,7 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
     overridePower ??
     (n >= 0 && n <= 10 && d >= 0 && d <= 10
       ? round(raw * cells[n * 11 + d] * 10) / 10
-      : round(raw * ageEffect(age, maxAge, v) * 10) / 10);
+      : round(raw * outOfBandAgeEffect(age, maxAge, v) * 10) / 10);
   return { raw, power };
 }
 
