@@ -429,6 +429,13 @@ document.addEventListener("click", (e) => {
   if (moreBtn && !moreBtn.disabled && !moreBtn.hidden && !pagingPending) {
     pagingPending = true;
     historyOffset += PAGE_SIZE;
+    // A keyboard reader who paged while focused inside the chronicle would
+    // otherwise sit on a rebuilt list with focus dropped to the body: capture
+    // whether the list (or one of its rows) held focus so it can be restored
+    // after the re-render lands.
+    const active = document.activeElement;
+    const focusRestored = active instanceof Element
+      && active.closest("#history-list, #history-show-more") !== null;
     // On the Bun server loadHistory awaits /api/fights before re-rendering, so
     // a same-tick scroll would target the pre-repaint layout: hand the scroll
     // to the settled state instead. (On the readonly Worker the await never
@@ -443,6 +450,12 @@ document.addEventListener("click", (e) => {
       // (A hidden button after the last page is a no-op scroll.)
       // Respect reduced motion like the replay scroll above: "auto" is an instant jump.
       if (b && !b.hidden) b.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+      // Hand the keyboard reader back where the paged re-render took them.
+      if (focusRestored) {
+        const ul = $("history-list");
+        const focusable = ul?.querySelector("button:not([disabled])");
+        (focusable ?? b ?? ul)?.focus({ preventScroll: true });
+      }
     });
     return;
   }
