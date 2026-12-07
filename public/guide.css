@@ -159,7 +159,11 @@ body {
   /* The panel rides the shared paper palette instead of a hard-light leaf, so
      it keeps its tone under the dark reading room's lamp. */
   background: var(--paper-raised); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
-  overflow: hidden auto; max-height: 62vh; box-shadow: 0 14px 40px rgba(30,20,8,.35);
+  overflow: hidden auto; max-height: 62vh;
+   /* The shadow's lift wash rides --ink through color-mix, the same treatment
+      .hint-tip's edge shadow below already uses, so under the lamplit leaf
+      the warmer ink re-tints the dropdown shadow automatically. */
+   box-shadow: 0 14px 40px color-mix(in srgb, var(--ink) 35%, transparent);
   overscroll-behavior: contain; /* scrolling inside the list shouldn't chain back to the page */
   scrollbar-width: thin;
   scrollbar-color: var(--paper-edge) transparent;
