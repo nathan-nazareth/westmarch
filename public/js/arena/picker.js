@@ -137,8 +137,18 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
       inp.closest(".searchbox")?.classList.toggle("has-text", Boolean(state[side]));
     }
     const searchStatus = document.getElementById(`search-status-${side}`);
-    if (searchStatus) searchStatus.textContent = `${opponent.name} is already in the other slot. Choose a different warrior.`;
-    $(`input-${side}`).focus();
+    if (searchStatus)
+      searchStatus.textContent =
+        `${opponent.name} is already in the other slot. Choose a different warrior, ` +
+        `or clear this slot to start over.`;
+    const inp = $(`input-${side}`);
+    inp.focus();
+    // Hand off the same way a rejected pick does: select the name the slot
+    // already holds so the next keystroke replaces it instead of appending,
+    // and bring the box into view in case the conflict was reached from a
+    // stale dropdown on a long page — focus is never left stranded.
+    inp.select();
+    inp.scrollIntoView({ block: "nearest" });
     return;
   }
   // A valid pick — from the dropdown, Enter, or a hand-entered exact match —
