@@ -25,6 +25,12 @@ const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
 
 let levPrev: Int32Array = new Int32Array(64);
 let levCur: Int32Array = new Int32Array(64);
+// One shared grow-only buffer for b's code points: lev is not reentrant
+// (it swaps the module-scope levPrev/levCur scratch), so a single shared
+// array costs nothing on the common path — the hot search loop pays no
+// Int32Array allocation per call. The pre-pass writes the identical cells,
+// so every distance (and every fuzzy verdict) stays bit-for-bit unchanged.
+let bCharsBuf: Int32Array = new Int32Array(64);
 
 export function lev(a: string, b: string): number {
   const m = a.length;
@@ -36,13 +42,14 @@ export function lev(a: string, b: string): number {
     levPrev = new Int32Array(size);
     levCur = new Int32Array(size);
   }
+  if (bCharsBuf.length < n) bCharsBuf = new Int32Array(Math.max(n + 1, 64));
   let prev = levPrev;
   let cur = levCur;
   // Hoist b's code points into one flat array: the old inner loop re-ran
   // b.charCodeAt(j - 1) m×n times, re-decoding the same byte on every row —
   // a single n-length pre-pass turns the cell test into a plain Int32Array
   // read. The distance is bit-for-bit identical, so fuzzy verdicts don't move.
-  const bChars = new Int32Array(n);
+  const bChars = bCharsBuf;
   for (let j = 0; j < n; j++) bChars[j] = b.charCodeAt(j);
   for (let i = 0; i <= n; i++) prev[i] = i;
   for (let i = 1; i <= m; i++) {

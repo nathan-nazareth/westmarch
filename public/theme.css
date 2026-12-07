@@ -67,6 +67,34 @@
   --space-5: var(--sp-5);
   --space-6: var(--sp-6);
   --space-7: var(--sp-7);
+
+  /* Radius aliases — the --r-* scale under the --radius-* names the page
+     sheets reference, same alias-not-second-source rule as --space-*.
+     NOT plain arithmetic: pages once wrote `rowCount >> 4`-style guesses
+     at this scale, so every name a sheet uses must land here. */
+  --r-hair: 3px;
+  --r-pill: 999px;
+  --r-xl: 20px;
+  --radius-hair: var(--r-hair);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-pill: var(--r-pill);
+
+  /* Type and motion aliases — the serif the parchment sheets read in is the
+     display serif; durations ride --t-*; the measure caps prose line length
+     and the control height keeps inputs at a 44px touch target. */
+  --font-serif: var(--font-display);
+  --font-serif-plain: Georgia, 'Times New Roman', serif;
+  --duration: var(--t-med);
+  --duration-fast: var(--t-fast);
+  --duration-slow: 0.4s;
+  --t-slow: 0.4s;
+  --ease-emphasized: var(--ease);
+  --measure: 68ch;
+  --control-height: 44px;
+  --base-font-size: 16px;
 }
 
 /* Base */
@@ -266,22 +294,6 @@ a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 a:visited { color: var(--text-dim); }
 a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 
-/* Small-caps label — the Westmarch eyebrow */
-.eyebrow {
-  font-family: var(--font-mono);
-  /* The eyebrow rides the same small mono label type the chips and table
-     headers already use (0.72rem), instead of a free 0.68rem that sits
-     between the two shared label sizes and breaks the mono-label scale. */
-  font-size: 0.72rem;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-mute);
-  /* An eyebrow is a label, not a control — it never answers the pointer, so
-     no hover lift and no text selection can land on it; it reads as inert chrome. */
-  pointer-events: none;
-}
-
 /* Cards — the one panel treatment */
 .card {
   min-width: 0; /* let the card shrink inside a flex or grid track instead of blowing out its parent */
@@ -463,13 +475,6 @@ pre code {
   padding: 0;
 }
 
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.fade-in { animation: fade-in var(--t-med) var(--ease) both; }
-
 /* Responsive container */
 .wrap {
   max-width: 960px;
@@ -479,24 +484,9 @@ pre code {
   padding: 0 var(--sp-4) var(--sp-7);
 }
 
-/* Visually-hidden — content available to screen readers but removed from the
-   visual flow; a 1 px clipped box with zero layout side-effects. */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade-in { animation: none; }
   /* The kill-switch that already flattens transitions also halts every
      animation, so the reduced-motion promise holds across page keyframes too. */
   *, *::before, *::after {

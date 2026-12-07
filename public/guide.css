@@ -323,7 +323,7 @@ body {
 @media (min-width: 560px) { .toc-links { columns: 2; } }
 @media (min-width: 980px) { .toc-links { columns: 3; } }
 .toc-links a {
-  display: flex; align-items: center; gap: 8px; font-size: .9rem; line-height: 1.5; color: var(--ink);
+  display: flex; align-items: center; gap: var(--space-2); font-size: .9rem; line-height: 1.5; color: var(--ink);
   text-decoration: none; break-inside: avoid;
 }
 .toc-links a:hover { color: var(--rubric); }
@@ -411,7 +411,7 @@ body {
 .rel-row .rel { color: var(--ink-faint); font-size: .78rem; min-width: 92px; padding-top: 3px; font-style: italic; }
 .rel-row .note { color: var(--ink-faint); font-size: .85rem; font-style: italic; }
 @media (max-width: 640px) {
-  .profile { grid-template-columns: 1fr; gap: 16px; }
+  .profile { grid-template-columns: 1fr; gap: var(--space-4); }
   .profile .plate { position: static; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 4px; }
   .profile img.portrait { width: auto; max-width: min(100%, 260px); height: auto; max-height: min(42vh, 300px); object-fit: contain; }
 }
@@ -837,7 +837,7 @@ body {
 
   /* Header: keep brand + controls clean on row 1, search full-width on row 2 */
   .guide-header {
-    gap: 8px;
+    gap: var(--space-2);
     padding-bottom: 12px;
     margin-bottom: 18px;
   }
@@ -962,11 +962,11 @@ body {
   #gloss-filter { padding: var(--space-3) 44px var(--space-3) 14px; font-size: 16px; }
   .gloss-kinds { gap: 6px; }
   .gloss-kind { font-size: .82rem; padding: 6px 12px; display: inline-flex; align-items: center; gap: 5px; }
-  .gloss-letters { gap: 4px; }
+  .gloss-letters { gap: var(--space-1); }
   .gloss-letters a {
     min-width: 34px; min-height: 38px;
     display: inline-flex; align-items: center; justify-content: center;
-    padding: 4px 6px;
+    padding: var(--space-1) 6px;
   }
   .gloss-entry { padding: 10px 2px 8px; max-width: none; min-height: 44px; }
   .gloss-name { font-size: 1rem; }
@@ -986,14 +986,14 @@ body {
   .riddle-card { max-width: none; padding: 14px 14px 12px; }
   .riddle-card-head { flex-wrap: wrap; gap: 6px; }
   .riddle-verse { font-size: 1.02rem; line-height: 1.78; }
-  .riddle-input-group { gap: 8px; }
+  .riddle-input-group { gap: var(--space-2); }
   .riddle-input { flex: 1 1 100%; font-size: 16px; }
   .riddle-check-btn, .riddle-gate { flex: 1 1 auto; text-align: center; }
   .riddle-gate { font-size: .88rem; padding: var(--space-2) 14px; }
 
   /* Reading & Timeline */
   .reading-book { padding: 14px 16px; }
-  .reading-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .reading-toggles { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .details-toggle { flex: 1 1 auto; min-height: 44px; }
   .tl-chip { min-height: 40px; padding: 6px 12px; display: inline-flex; align-items: center; }
 
@@ -1004,7 +1004,7 @@ body {
     align-items: center;
     gap: 10px;
     min-height: 44px;
-    padding: 8px 4px;
+    padding: var(--space-2) var(--space-1);
     font-size: .95rem;
     border-bottom: 1px dotted var(--paper-edge);
   }
@@ -1022,7 +1022,7 @@ body {
   .home-try p { line-height: 1.9; }
   .home-try a {
     display: inline-block;
-    padding: 4px 2px;
+    padding: var(--space-1) 2px;
     margin: 2px 6px 2px 0;
     font-size: .92rem;
   }

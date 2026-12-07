@@ -412,7 +412,7 @@ h1 {
   letter-spacing: .1em;
   color: var(--win);
   text-transform: uppercase;
-  padding: 4px 0 6px;
+  padding: var(--space-1) 0 6px;
 }
 .verdict-settled[hidden] { display: none; }
 
@@ -569,9 +569,6 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: var(--space-2) 12px; border-radius: var(--radius-lg); font: inherit; }
 .history button.hist-row:hover { background: #1d1813; }
 .history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold); }
-
-/* Wide character names inside stat bars: let them wrap instead of overflowing */
-.tbar .tval { overflow-wrap: anywhere; }
 
 /* ── House rules panel ────────────────────────────────────────────────────── */
 .house-rules {
@@ -783,7 +780,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   details.block { padding: var(--space-2) var(--space-3) var(--space-3); }
   details.block summary { padding: var(--space-2) 0; min-height: 44px; }
   .rank-list { grid-template-columns: 1fr; gap: 6px; }
-  .rank-list a { display: inline-block; padding: 4px 0; }
+  .rank-list a { display: inline-block; padding: var(--space-1) 0; }
 
   .tape-row {
     grid-template-columns: 30px minmax(28px, 1fr) 74px minmax(28px, 1fr) 30px;

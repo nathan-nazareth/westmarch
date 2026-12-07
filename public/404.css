@@ -31,6 +31,6 @@ body {
 .lost-note { color: var(--ink-soft); margin: 0 0 var(--space-4); }
 .lost-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .lost-links li { padding: var(--space-1) 0; }
-.lost-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 10px; color: var(--blue-ink); font-weight: 600; }
+.lost-links a { display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-1) 10px; color: var(--blue-ink); font-weight: 600; }
 .lost-links a:hover { text-decoration: underline; }
 .lost-links span { color: var(--ink-soft); display: block; font-size: .9rem; }
