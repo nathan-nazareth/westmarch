@@ -582,6 +582,23 @@ ${placeholders}`,
   };
   loadFighters();
 
+  /** Resolve a fighter by name, alias, or slug on the duel hot path. Hoisted
+   *  to router scope: fightCharacters used to allocate a per-POST arrow for
+   *  this lookup, leaving the arena's hottest write route one closure closer
+   *  to the young generation on every duel. */
+  function lookupFighter(name: string) {
+    let fighter = fighterNameMemo.get(name);
+    if (fighter !== undefined) return fighter;
+    const slug = fighterBySlug.has(name) ? name : resolveName(fighterByName, name);
+    fighter = slug ? fighterBySlug.get(slug) ?? null : null;
+    // Memo by object identity so a second call with the same row skips the
+    // string hash entirely — the WeakMap keeps the entry tied to the row's
+    // lifecycle and clears automatically on reseed.
+    if (fighter) fighterObjectMemo.set(fighter, fighter);
+    if (fighterNameMemo.size < FIGHTER_NAME_MEMO_LIMIT) fighterNameMemo.set(name, fighter);
+    return fighter;
+  }
+
   let fightCharacterCache: {
     version: number;
     results: Map<string, ReturnType<typeof resolveFight>>;
@@ -664,20 +681,8 @@ const HOT_FIGHT_SCAN = 8;
     // when both could answer, so the URL form stays exact. Repeat names
     // resolve through the memo so the NFD/regex normalisation inside
     // resolveName runs once per name string, not once per duel request.
-    const lookup = (name: string) => {
-      let fighter = fighterNameMemo.get(name);
-      if (fighter !== undefined) return fighter;
-      const slug = fighterBySlug.has(name) ? name : resolveName(fighterByName, name);
-      fighter = slug ? fighterBySlug.get(slug) ?? null : null;
-      // Also memo by object identity so a second call with the same row
-      // skips the string hash entirely — the WeakMap keeps the entry tied
-      // to the row's lifecycle and clears automatically on reseed.
-      if (fighter) fighterObjectMemo.set(fighter, fighter);
-      if (fighterNameMemo.size < FIGHTER_NAME_MEMO_LIMIT) fighterNameMemo.set(name, fighter);
-      return fighter;
-    };
-    let a = lookup(aName);
-    let b = lookup(bName);
+    let a = lookupFighter(aName);
+    let b = lookupFighter(bName);
 
     return [a, b];
   }
