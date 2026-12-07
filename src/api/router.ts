@@ -329,10 +329,14 @@ ${placeholders}`,
       const rowParams = rowParamsOf[s];
       const statement = insertStmts[s];
       const args = argsOf[s];
+      // Each chunk owns its pre-sized bind buffer: the flush copies into
+      // the retained array by index — no per-chunk allocation, and no
+      // shared buffer reset between chunks. The copy is mandatory on EVERY
+      // run: SQLite resets all bind parameters to NULL when a statement
+      // executes to DONE, and each run of this chunk inserts the NEXT row
+      // window (offset advances), so skipping a re-copy would insert stale
+      // values — never "optimize" this loop away.
       while (remaining >= rowParams) {
-        // Each chunk owns its pre-sized bind buffer: the flush copies into
-        // the retained array by index — no per-chunk allocation, and no
-        // shared buffer reset between chunks.
         for (let i = 0; i < rowParams; i++) args[i] = params[offset + i];
         // bun:sqlite accepts the bind array as a single argument: passing
         // args directly (its length is fixed at construction to rowParams)
