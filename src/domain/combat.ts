@@ -482,12 +482,11 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   const winnerIsFirst = winnerSlug < loserSlug;
   // One comparison drives both the returned winnerIsFirst flag and the two
   // canon-probe slugs: the probe pair is exactly the winner/loser slugs in
-  // sorted order, so the single branch below assigns both locals with one
-  // branch and zero re-reads of the already-hoisted slug locals — the
-  // previous form paid a second branch and two extra local loads per duel.
-  let probeA: string, probeB: string;
-  if (winnerIsFirst) { probeA = winnerSlug; probeB = loserSlug; }
-  else { probeA = loserSlug; probeB = winnerSlug; }
+  // sorted order, and winnerIsFirst already holds that ordering, so each
+  // probe reads the two already-hoisted slug locals through a single
+  // conditional — no separate branch, no re-reads, bit-for-bit identical.
+  const probeA = winnerIsFirst ? winnerSlug : loserSlug;
+  const probeB = winnerIsFirst ? loserSlug : winnerSlug;
   // Guarded plain reads beat the `?.` + `??` pair on the always-hot canon
   // probe: a missing min row falls straight to null, and a present row
   // keeps its own pair lookup, so the `CanonNote | null` result is
