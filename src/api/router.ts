@@ -106,10 +106,12 @@ export function createRouter(platform: Platform) {
   // the same single-transaction cost. Steady-state flushes are rarely more
   // than two chunks, so the common path is unchanged.
   const FIGHT_CHUNK_ROWS = 16;
-  // FIGHT_CHUNK_ROWS is a power of two, so Math.log2 resolves to an integer;
-  // pre-compute the clz32 offset once so the SQLite flush path uses a plain
-  // numeric constant — no Math.log2 call remains on any code path.
-  const CHUNK_START_BASE = 24;
+  // The statement table holds the eight fixed INSERT sizes in descending
+  // powers of two, so the index of the largest prepared chunk that still
+  // fits a flush of n rows is exactly 31 - clz32(n): the flush walk starts
+  // directly at the fitting chunk instead of paying trial iterations over
+  // the oversized ones on every flush of the hottest write path.
+  const CHUNK_START_SHIFT = 31;
   // Bound both statement preparation and retained SQL to eight fixed sizes.
   // Decomposing a flush from largest to smallest preserves row order while
   // avoiding a separate cached INSERT statement for every possible remainder.
@@ -302,14 +304,13 @@ ${placeholders}`,
     // logarithmic in rowCount. `rowCount >> 4` (linear division) selects
     // the wrong chunk and the flush silently records nothing — that
     // regression broke the two chronicle stress tests once already.
-    const rawIdx = Math.clz32(rowCount) - CHUNK_START_BASE;
-    // The floor pin is a plain comparison; the ceiling pin covers flushes
-    // smaller than the smallest prepared chunk, where clz32 - CHUNK_START_BASE
-    // overshoots the statement table and the chunk walk would start past it
-    // and write zero rows while totalFights still advances - diverging the
-    // running total from MAX(id) and skewing every later trim cutoff. Pinned
-    // to the smallest statement, the walk simply skips chunks that do not
-    // fit and writes every row of the small flush.
+    // Largest prepared chunk that fits rowCount: the exact bound 31 - clz32()
+    // (no tuned offset, no trial walk of the oversized chunks) - a floor pin
+    // for flushes larger than the top chunk and a ceiling pin for flushes
+    // smaller than the smallest one, so every flush walks from the first
+    // statement that actually fits instead of starting past the table and
+    // writing zero rows while totalFights still advances.
+    const rawIdx = CHUNK_START_SHIFT - Math.clz32(rowCount);
     const startIdx = rawIdx < 0 ? 0 : (rawIdx >= INSERT_STMT_COUNT ? INSERT_STMT_COUNT - 1 : rawIdx);
     for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
       const rowParams = rowParamsOf[s];
