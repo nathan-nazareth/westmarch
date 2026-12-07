@@ -8,7 +8,14 @@ import { pick } from "./picker.js";
 // hunting for it in the tab.
 function focusResolve() {
   const btn = document.getElementById("fight-btn");
-  if (btn && !btn.disabled) btn.focus({ preventScroll: true });
+  if (btn && !btn.disabled) {
+    btn.focus({ preventScroll: true });
+    // A shared link that names the duel hands the reader to Resolve — but the
+    // button can sit below the fold, and a focus with preventScroll alone is
+    // invisible to mouse users. "nearest" brings it into view only when it is
+    // not already on screen, so a settled viewport never jumps.
+    btn.scrollIntoView({ block: "nearest" });
+  }
 }
 
 export function prefill() {
@@ -111,9 +118,9 @@ export function prefill() {
       }
       // The welcome line names the Resolve button as the next action: hand a
       // keyboard or screen-reader reader to it the same way a settled pick
-      // does, so they start the suggested duel instead of hunting for it.
-      const btn = document.getElementById("fight-btn");
-      if (btn && !btn.disabled) btn.focus({ preventScroll: true });
+      // does, so they start the suggested duel instead of hunting for it —
+      // including scrolling it into view when it sits below the fold.
+      focusResolve();
     }
   }
   // A shared link may name a warrior the roster no longer knows: the silent
