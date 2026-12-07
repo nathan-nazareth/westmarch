@@ -16,23 +16,21 @@ const article: { slug: string; title: string; kicker?: string; body: string } = 
 
 The **Free Fair** was held on the **White Downs at the Lithe**, which Tolkien glossed as "at Midsummer". It was the occasion on which the Shire chose its one regularly elected officer, the **Mayor of Michel Delving**, or of the Shire. The Prologue states that the Mayor was "elected every seven years at the Free Fair on the White Downs at the Lithe, that is at Midsummer" (*The Fellowship of the Ring*, "Of the Ordering of the Shire").
 
-
-The **Lithe** is a season-name used in the Shire for the summer half-year (*The Fellowship of the Ring*, Prologue, "Of the Shire-folk"); the **White Downs** are a sweep of grassland near the village of **[[michel-delving]]**, where the whole Hobbitry assembled once every seven years (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). The Prologue describes the Mayor's duties plainly: he "managed both the Messenger Service and the Watch" — these were the only Shire-services (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). His ceremonial duty was to preside at banquets on the Shire-holidays:
+The **Lithe** is a season-name used in the Shire for the summer half-year (*The Fellowship of the Ring*, Prologue, "Of the Shire-folk"); the **White Downs** are a sweep of grassland near the village of [[michel-delving]], where the whole Hobbitry assembled once every seven years (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). The Prologue describes the Mayor's duties plainly: he "managed both the Messenger Service and the Watch" — these were the only Shire-services (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). His ceremonial duty was to preside at banquets on the Shire-holidays:
 
 - **[[yule]]** (the midwinter feast)
-- **Alfa-dûr** (New Year's Day)
-- **Lithess** (Midsummer, the day of the Fair itself)
+- **[[alfa-dur]]** (New Year's Day)
+- **[[lithess]]** (Midsummer, the day of the Fair itself)
 
 So that the Mayor's visible work was almost entirely to preside, while actual governance remained with the families themselves: the Shire had no standing army, no court of law beyond the Watch, no bureaucracy beyond the Messenger Service (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays"). The Prologue is plain that "the Shire-holidays" were the only formal civic occasions the families observed, and the Mayor's ceremonial role — presiding at the three Shire-holidays listed above — was the entire public face of Shire government.
 
 Of the three Shire-holidays, **Lithess** (Midsummer) was the very day of the Free Fair: the election of the Mayor and the Midsummer banquet fell on one occasion, which is why the Prologue's list of Shire-holidays ends at the Fair itself (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays").
 
-
-The contrast between the elective office and the hereditary **Thainship** matters. The Thain had passed to the [[took-family]] family some centuries before and "had ceased to be more than a nominal dignity", though still captain of the Shire-muster and master of the Shire-moot (*The Fellowship of the Ring*, "Of the Shire-Records"). The head of the Took family was styled **The Took**, with a number added if required, "such as [[isengrim-took]] the Second, for instance." Unlike the Mayor, the Thain was not chosen at the Free Fair (*The Fellowship of the Ring*, "Of the Shire-Records").
+The contrast between the elective office and the hereditary **Thainship** matters. The Thain had passed to the [[took-family]] some centuries before and "had ceased to be more than a nominal dignity", though still captain of the Shire-muster and master of the Shire-moot (*The Fellowship of the Ring*, "Of the Shire-Records"). The head of the Took family was styled **The Took**, with a number added if required, "such as [[isengrim-took]] the Second, for instance." Unlike the Mayor, the Thain was not chosen at the Free Fair (*The Fellowship of the Ring*, "Of the Shire-Records").
 
 The distinction goes back to the Shire's first independent ruler. After [[arvedui]]'s drowning the North-kingdom ended, and the Shire-folk "chose a Thain to take the place of the King": **[[bucca]]** of the Marish, from whom the Oldbucks claimed descent, became the first Shire-Thain — Appendix B dates his accession to **T.A. 1979**, some four years after [[arvedui]]'s drowning ended the North-kingdom, not to the fall of Arthedain itself (*The Return of the King*, "Of the Shire-Records" and Appendix B, "The Tale of Years"); the office was then hereditary in his family. By the Third Age the Thainship had passed into the [[took-family]] and sat with **[[isengrim-took]]**, the Thain who led the Shire-muster, while the Mayor's seven-year term remained the Shire's only recurring public election (*The Fellowship of the Ring*, "Of the Shire-Records"). The two offices were kept deliberately apart: the Thain inherited his dignity, the Mayor received his from the Shire at the Fair.
 
-**Post-Scouring practice.** After the War the Fair continued as the civic occasion. **[[frodo-baggins]]** agreed to act as Deputy Mayor while old **[[will-whitfoot]]** remained Mayor, a service by appointment (*The Return of the King*, "The Grey Havens"). In "The Grey Havens" Frodo "resigned the office of Deputy Mayor at the Free Fair that Midsummer" (*The Return of the King*, "The Grey Havens").
+**Post-Scouring practice.** After the War the Fair continued as the civic occasion. In *The Return of the King*, "The Grey Havens", Frodo "stayed in the Shire" while [[will-whitfoot]] remained Mayor, and **[[frodo-baggins]]** served as his deputy — a post that required no election, being by the Mayor's own appointment rather than the Fair's choice (*The Return of the King*, "The Grey Havens"). Frodo then "resigned the office of Deputy Mayor at the Free Fair that Midsummer" before departing for the Grey Havens, marking the end of his last civic service in the Shire (*The Return of the King*, "The Grey Havens").
 
 **Appendix B chronology** gives the cycle plainly: in **S.R. 1427** "Will Whitfoot resigns. [[samwise-gamgee]] is elected Mayor of the Shire", and again in **S.R. 1434** "Master Samwise is elected Mayor for the second time" (*The Return of the King*, Appendix B, "The Third Age"). The seven years between the two elections matches the cycle set out in the Prologue.
 
@@ -44,7 +42,7 @@ One further note on the occasion itself. The Prologue fixes the Free Fair to **L
 
 **Sources.** *The Fellowship of the Ring*, Prologue ("Of the Ordering of the Shire", "Of the Shire-Records"); *The Return of the King*, "The Scouring of the Shire", "The Grey Havens", and Appendix B ("The Tale of Years"); J.R.R. Tolkien, *The Letters of J.R.R. Tolkien*, Letter 214 (the Shire as a "free country" of Hobbits, whose self-government Tolkien defended against the notion that the Hobbits were ruled by external authority).
 
-Cross-references: [[will-whitfoot]], [[samwise-gamgee]], [[frodo-baggins]], [[michel-delving]], [[took-family]], [[meriadoc-brandybuck]], [[isengrim-took]], [[bucca]], [[aragorn]], [[arvedui]], [[yule]], [[lithess]], [[alfa-dûr]]
+Cross-references: [[will-whitfoot]], [[samwise-gamgee]], [[frodo-baggins]], [[michel-delving]], [[took-family]], [[meriadoc-brandybuck]], [[isengrim-took]], [[bucca]], [[aragorn]], [[arvedui]], [[yule]], [[lithess]], [[alfa-dur]], [[thainship]]
 `,
 };
 

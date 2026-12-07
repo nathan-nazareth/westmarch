@@ -185,7 +185,21 @@ export function searchRoster(q, excludeSlug) {
   // → Sauron) surface as near misses instead of falling through to the generic
   // "closest few" fallback.
   const cap = qn.length >= 4 ? Math.max(3, Math.round(qn.length * 0.5)) : 1;
-  const near = candidates
+  // Dedupe the candidate set by display name before slicing so two roster rows
+  // that share one name cannot crowd out a distinct warrior from the top-10 —
+  // the same guard the browse path applies (dedupe first, cap after). Keep the
+  // lower-distance occurrence when a name has two forms.
+  const uniqueCands = [];
+  {
+    const seenName = new Map();
+    for (const x of candidates) {
+      const prior = seenName.get(x.c.name);
+      if (prior && prior.d <= x.d) continue;
+      seenName.set(x.c.name, x);
+      uniqueCands.push(x);
+    }
+  }
+  const near = uniqueCands
     .filter((x) => x.d <= cap)
     .sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
     .slice(0, 10);
