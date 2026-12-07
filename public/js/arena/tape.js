@@ -25,7 +25,7 @@ export function updateCenter() {
   // reader backgrounds the tab mid-duel, with no handler wiring to maintain.
   const baseTitle = "Westmarch Arena";
   if (both) document.title = `${state.a.name} vs ${state.b.name} — ${baseTitle}`;
-  else if (state.a) document.title = `${state.a.name} — ${baseTitle}`;
+  else if (state.a) document.title = `${state.a.name} vs ? — ${baseTitle}`;
   else document.title = baseTitle;
   const tape = $("tape");
   const tapeLabel = $("tape-label");

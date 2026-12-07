@@ -89,7 +89,7 @@ h1 {
 /* Ring both inputs simultaneously during tab navigation so the reader never
    loses track of which slot is waiting for input — the other stays quietly
    still. A single ring on one box is easy to miss at the edge of vision. */
-.searchbox.is-ambient input { box-shadow: 0 0 0 3px rgba(201, 162, 39, .22); border-color: var(--gold); }
+.searchbox.is-ambient input { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent); /* ambient ring rides the gold token like the gold-wash above, not a frozen hex */ border-color: var(--gold); }
 .searchbox input:focus {
   border-color: var(--gold);
   background: var(--panel-raised);
