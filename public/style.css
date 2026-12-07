@@ -199,7 +199,7 @@ h1 {
     values — the hairline tier the scrollbar thumbs already draw and the first
     spacing step the clear-search affordance already spaces on, so the match
     list's chrome stays single-sourced with the rest of the sheet. */
-.dropdown .faction-tag { background: var(--gold-soft); color: #5a3e1b; border-radius: var(--radius-hair); padding: 0 var(--space-1); margin-left: var(--space-1); font-size: .68rem; letter-spacing: .02em; }
+.dropdown .faction-tag { background: var(--gold-soft); color: var(--bg); border-radius: var(--radius-hair); padding: 0 var(--space-1); margin-left: var(--space-1); font-size: .68rem; letter-spacing: .02em; } /* the tag's text rides the --bg token instead of a frozen brown hex, so the deepest arena surface carries the faction label on the gold-soft chip — same single-source rule the selection wash and floater rim already follow */
 .dropdown .opt:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: -2px; }
 
 .empty-hint {
