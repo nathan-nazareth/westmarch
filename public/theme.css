@@ -380,6 +380,11 @@ a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color
   border: 1px solid var(--border-soft);
   border-radius: var(--r-md);
   padding: var(--sp-4);
+  /* Anchored cards land with the same breathing room as the anchored
+     headings above: a card that is a link target keeps the shared sp-6
+     offset from the viewport top instead of landing flush, so anchor
+     landings hold one source across headings and cards. */
+  scroll-margin-top: var(--sp-6);
   transition: border-color var(--t-fast) var(--ease);
 }
 .card + .card { margin-top: var(--sp-3); }
