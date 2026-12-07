@@ -253,7 +253,13 @@ input, select, textarea, button {
 /* Cursor intent on the base floor: free-form fields answer like text,
    the select answers like a control, so no page has to re-declare the
    affordance chrome every input already has. */
-input, textarea { cursor: text; }
+input, textarea {
+  cursor: text;
+  /* The caret rides the same gold accent signal the native widgets already
+     use for accent-color, so the live text position stays on the shared
+     palette instead of falling back to the browser's default. */
+  caret-color: var(--gold);
+}
 select { cursor: pointer; }
 
 /* Text fields ride the shared chrome: the base surface wash, the soft border
