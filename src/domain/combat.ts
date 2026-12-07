@@ -1,13 +1,6 @@
 // ─── Deterministic combat engine ────────────────────────────────────────────
 import type { Vigor } from "./species.js";
 
-// Roster and seed values for the five combat stats are integers 0–10; clamp
-// to that range on lookup so an out-of-band value still resolves to a cell.
-function statIndex(v: number): number {
-  const n = v | 0;
-  return n < 0 ? 0 : n > 10 ? 10 : n;
-}
-
 // Precompute the entire score space once at module scope: 11⁵ = 161 051
 // raw-score cells, and every raw value times every possible age-effect value
 // (age 0–10 × maxAge 0–10 × three vigour curves = 331 cells, deduped) for
