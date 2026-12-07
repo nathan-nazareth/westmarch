@@ -480,15 +480,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// "N" starts a fresh duel — mirrors the <kbd>n</kbd> hint in the footer bar.
-document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "n" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if ($("verdict").hidden) return; // only when the board is settled
-  reset();
-});
-
 // "Esc" dismisses the verdict and resets the board — consistent with the
 // keyboard hint that already advertises it, and mirroring the guide search.
 
