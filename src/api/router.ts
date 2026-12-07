@@ -353,6 +353,14 @@ ${placeholders}`,
    *  commit's rows stay visible to the pending overlay instead of being
    *  lost. */
   const flushAndTrimInTx = () => {
+    // No-op early-out: an empty queue with no due trim leaves both the flush
+    // and the guarded DELETE inactive, so the only remaining work is the
+    // BEGIN/COMMIT journal write plus a cache invalidation the table did not
+    // need - skip the whole write transaction (one less rollback-journal
+    // write per no-op batch). When the queue is non-empty or the trim is due
+    // the path is byte-identical to before, including the post-flush trim test
+    // below, which still runs after totalFights has advanced.
+    if (!fightQueueLen && !(totalFights > FIGHT_CAP && totalFights > lastInlineTrimTotal)) return;
     beginFightWrite.run();
     try {
       flushFightsInTx();
