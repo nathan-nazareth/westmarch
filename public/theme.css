@@ -91,7 +91,10 @@
      display serif; durations ride --t-*; the measure caps prose line length
      and the control height keeps inputs at a 44px touch target. */
   --font-serif: var(--font-display);
-  --font-serif-plain: Georgia, 'Times New Roman', serif;
+  /* Plain-serif alias: the same display stack under a second name, aliased
+     to --font-display instead of a duplicated literal, so the two serifs
+     hold one source when the type stack is refreshed. */
+  --font-serif-plain: var(--font-display);
   --duration: var(--t-med);
   --duration-fast: var(--t-fast);
   --t-slow: 0.4s;
