@@ -425,7 +425,12 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // signature four times (tie-breaker, firstSlug, secondSlug, winnerIsFirst)
   // and .name four times more for the returned FightSide objects — plain
   // locals cost one read each and every branch below uses them.
+  // Hoist the two display names into locals up front: the branch below assigns
+  // winner/loser from them, so the common path pays one index-signature read
+  // per fighter instead of two reads re-dispatched inside the outcome branch.
+  // The values are identical, so every returned FightSide keeps its name.
   const aSlug = a.slug, bSlug = b.slug;
+  const aName = a.name, bName = b.name;
 
   let aWins: boolean;
   if (pa !== pb) aWins = pa > pb;
@@ -457,10 +462,10 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   let winnerF: Fighter, loserF: Fighter, winnerName: string, loserName: string;
   if (aWins) {
     winnerSlug = aSlug; loserSlug = bSlug; wp = pa; lp = pb;
-    winnerF = a; loserF = b; winnerName = a.name; loserName = b.name;
+    winnerF = a; loserF = b; winnerName = aName; loserName = bName;
   } else {
     winnerSlug = bSlug; loserSlug = aSlug; wp = pb; lp = pa;
-    winnerF = b; loserF = a; winnerName = b.name; loserName = a.name;
+    winnerF = b; loserF = a; winnerName = bName; loserName = aName;
   }
 
   // winnerIsFirst is simply whether the winner's slug sorts first — one
