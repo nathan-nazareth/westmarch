@@ -85,6 +85,8 @@ import { pack as m81 } from "./maintenance/maint-81.js";
 import { pack as m83 } from "./maintenance/maint-83.js";
 import { pack as m84 } from "./maintenance/maint-84.js";
 import { pack as m85 } from "./maintenance/maint-85.js";
+import { pack as m86 } from "./maintenance/maint-86.js";
+import { pack as m87 } from "./maintenance/maint-87.js";
 import { pack as m88 } from "./maintenance/maint-88.js";
 import { pack as m89 } from "./maintenance/maint-89.js";
 import { pack as m90 } from "./maintenance/maint-90.js";

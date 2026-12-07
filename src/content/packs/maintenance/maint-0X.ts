@@ -55,6 +55,21 @@
 //     meneltarma, arvernien, ered-gorgoroth: s → s,l. All are named in the
 //     appendices as well as the Silmarillion.
 
+// Batch 11 (this sweep): place book tags re-checked against the corpus. Each row
+// is copied in full from the pack that owns it; only the books tag changes.
+//   caradhras, dimrill-dale: l,s → l. Named 50x and 20x in LotR (text and
+//     appendices), 0x in the Silmarillion — the tag over-claimed the Silmarillion.
+//   lindon, eregion, annuminas, cardolan, rhudaur, fornost: s → s,l. The
+//     Silmarillion's "Of the Rings of Power" names them (Lindon, Annúminas,
+//     Cardolan, Rhudaur, Fornost) and the appendices name them too, so "s" alone
+//     under-claimed the appendices.
+//   belfalas, pelargir: l → l,s. The Silmarillion names them ("the Bay of
+//     Belfalas"; "their haven was Pelargir above the mouths of Anduin the Great"),
+//     so "l" alone under-claimed the Silmarillion.
+//   eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie,
+//     meneltarma, arvernien, ered-gorgoroth: s → s,l. All are named in the
+//     appendices as well as the Silmarillion.
+
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
@@ -188,7 +203,9 @@ export const pack: Pack = {
   ],
 
   placeRegions: {},
-  placeDeep: {},
+  placeDeep: {
+    "narog": "The river of Nargothrond in Beleriand, flowing from the Ivrin springs through the caves of the Noldor. Finrod Felagund built Nargothrond in its gorge. Glaurung sacked it and defiled its waters; the river ran red with the blood of the Elves. In the Narn i Chîn Húrin it is the river Túrin crossed at the Ford of Brithiach. It is a river of the First Age, of the Silmarillion — not a Misty Mountains crossing for hobbits."
+  },
   placeAliases: {},
   dictionary: [],
   articles: [],
