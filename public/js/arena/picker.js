@@ -1001,7 +1001,7 @@ export function wireSearchBoxes() {
             const linkFor = (c) =>
               `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(c.name)}${aliasHint(c, input.value.trim())}</a>`;
             const hintLink = near.length
-              ? `, closest match${near.length > 1 ? "es" : ""}: ${near.map(linkFor).join(" · ")}`
+              ? `, closest match${near.length > 1 ? "es" : ""} (click to pick): ${near.map(linkFor).join(" · ")}`
               : "";
             if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${esc(typed)}”${hintLink} — keeping ${esc(keep)}.`); }
             else if (input.value.trim()) {

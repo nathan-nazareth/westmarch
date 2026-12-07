@@ -324,7 +324,10 @@ a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color
 /* Chips */
 .chip {
   display: inline-block;
-  padding: 2px 10px;
+  /* Padding rides the shared spacing scale instead of two free values, so
+     the chip's breathing room stays single-sourced like the card and
+     input chrome already do. */
+  padding: var(--sp-1) var(--sp-3);
   border-radius: var(--r-xs);
   font-size: 0.72rem;
   font-family: var(--font-mono);
