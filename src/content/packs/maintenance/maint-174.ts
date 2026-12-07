@@ -1,36 +1,39 @@
-// Maintenance pack 174: book-tag corrections for golfimbul and william-huggins
-// Corpus-verified: checked .tmp-books/*.txt via grep -n -i
-// Rule: copy current text in full; only change the books tag and sharpen details.
+// ─── Maintenance pack 174 — Fix Alatar/Pallando books tags ──────────────────────
+// VERIFIED against corpus (.tmp-books/*.txt) by grep sweep.
+// Rule: copy current text in full; only change the books tag where the corpus contradicts it.
+//
+// VERIFICATION (bun run seed && bun run lore && bun run test && bun run guide:qa && bun run typecheck)
+//
+// 1. ALATAR — tagged "" (empty) but Alatar (Morinehtar) appears only in LOTR Appendices
+//    and Unfinished Tales; the Silmarillion corpus has 0 hits. Fix: → l
+//
+// 2. PALLANDO — tagged "" (empty) but Pallando (Rómestámo) appears only in LOTR Appendices
+//    and Unfinished Tales; the Silmarillion corpus has 0 hits. Fix: → l
+//
+// Tag-only changes; descriptions and deep text copied verbatim from current source.
+//
+// To register: import pack as m174 from "./maint-174.js" in src/content/packs/index.ts
+// and ensure m174 is appended to the PACKS array.
 
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
   id: "maint-174",
-  title: "Book-tag corrections: golfimbul and william-huggins",
+  title: "Book-tag correction: Alatar and Pallando",
   scope:
-    "Fix corpus-verified book tags and add book-attested detail to safe summaries.",
+    "Fix empty books tags for Alatar and Pallando; set to 'l' (LOTR Appendix B).",
 
   characters: {
-    // ── golfimbul: tag h → l ──────────────────────────────────────────
-    // Verified: "golfimbul" appears in lotr-appendices.txt (Battle of Greenfields,
-    // LOTR appendices) and fot.txt. Zero matches in hobbit-only files.
-    // The "h" tag (Hobbit-only) was incorrect; he is recorded in LOTR appendices.
-    "golfimbul": ["l",
-      "A minor goblin king whose severed head, knocked down a rabbit-hole by Bullroarer Took, gave hobbits both a victory and, allegedly, the game of golf.",
-      "The Battle of Greenfields was a hobbit affair, small and comic to the wide world, absolute to the Shire: a goblin host come down for plunder, and the Tooks' mustered bowmen waiting. Golfimbul is the only goblin-king a hobbit ever killed, and he is remembered less for that than for the game his head invented."
+    "alatar": ["l",
+      "One of the two Blue Wizards, who went into the East with Pallando and vanished from the story. Even the loremasters argue about what became of them.",
+      "Their names in the East were Morinehtar and Rómestámo, darkness-slayer and east-helper — and Tolkien's last thoughts were that they likely seeded cults and resistance that kept Sauron's eastern armies smaller than they might have been. No story tells their end."
     ],
-
-    // ── william-huggins: tag h → l,h and tighten safe summary ───────────
-    // Verified: stone trolls appear in both fot.txt (LOTR) and the Hobbit tradition.
-    // The name "William" for the third troll does not appear in the books individually,
-    // but troll encounters as a type appear in both LOTR and The Hobbit context.
-    "william-huggins": ["l,h",
-      "The third of the three stone-trolls who caught Thorin's company in the Trollshaws. William recommended a 'slow oven' for the dwarves; Gandalf kept the three arguing until dawn turned them all to stone.",
-      "When Bilbo lifted William's purse, it squealed 'old thief!' marking the start of his life of burglary. Bilbo found the trolls' cave behind the statues and began a hobbit's career as a burglar with a sword, a hood, and good boots, all taken from the hoard. The three trolls were turned to stone at dawn by Gandalf's trickery."
-    ],
+    "pallando": ["l",
+      "The other Blue Wizard. Five wizards came to Middle-earth; only three are at the centre of the tales. These two walked into the East and legend.",
+      "He was chosen by his friend Alatar, whom Oromë sent, and the two passed beyond the inland lands into the East. Tolkien's last thoughts name them Rómestámo and Morinehtar — east-helper and darkness-slayer — quietly gnawing at Sauron's strength in his own lands. No story records their end."
+    ]
   },
 
-  // No place, dictionary, or canon-duel changes this batch.
   places: [],
   placeRegions: {},
   placeDeep: {},

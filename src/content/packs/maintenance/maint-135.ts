@@ -41,7 +41,7 @@ export const pack: Pack = {
     // (inaccurate: he saw Túrin being driven northward by Orcs).
     "gwindor": ["s",
       "An Elf who escaped Angband alive and brought Túrin to Nargothrond. A small flame of endurance in the darkest chapters.",
-      "He was captured at the Nirnaeth and laboured as a thrall in the mines of Angband before escaping into Taur-nu-Fuin — where he saw Túrin being driven northward by Orcs. He rescued Túrin with Beleg, warned against the bridge and open war at Nargothrond, and was overruled. He died at Tumhalad, broken in body but free."
+      "He was captured at the Nirnaeth and laboured as a thrall in the mines of Angband before escaping into Taur-nu-Fuin — where he saw Túrin being driven northward by Orcs. He rescued Túrin with Beleg, warned against the bridge and open war at Nargothrond, and was overruled. Wounded to the death at the field of Tumhalad after Nargothrond fell, his last words were: 'Haste thee to Nargothrond, and save Finduilas. She alone stands between thee and thy doom.' He died broken in body but free."
     ],
 
     // Orodreth: DESC claimed "He listened when he should not have — to Túrin" but the books show

@@ -252,6 +252,10 @@ const BASE_PLACES: [string, string, string, string, string][] =
     ["barad-dur", "Barad-dûr", "fortress", "l,s", "The Dark Tower — Sauron's fortress of iron and shadow, rebuilt with the Ring's power and falling when it falls. The Eye on its summit sees everything except the one small thing that ends it."],
     ["mount-doom", "Mount Doom (Orodruin)", "mountain", "l,s", "The fire-mountain where the Ring was made — 'one Ring to rule them all' — and the only fire hot enough to unmake it. The whole War of the Ring is a very long walk to this crater."],
     ["black-gate", "The Black Gate (Morannon)", "landmark", "l", "Mordor's iron front door, two towers flanking an unbreachable wall. Aragorn brings seven thousand men here to die as a distraction — and then the sky opens."],
+    ["isenmouthe", "Isenmouthe", "pass", "l", "The narrows of Isenmouthe, the northern border of Mordor's deadlands. Once the captains of Gondor kept watch on the plains of Gorgoroth here; the stone watches still and the wind carries memory of banners broken."],
+    ["eressea", "Eressëa", "island", "s", "The Lonely Isle — the island Ulmo uprooted and Ossë anchored in the Bay of Eldamar when the Teleri chose to stay beneath the stars within sight of Aman. Its eastern haven is Avallónë, and its western shore grew green and fair at the first touch of the Two Trees' light through Calacirya."],
+    ["hill-of-lament", "Hill of Lament", "hill", "s", "The Hill of Lament stands above the wastes of Anfauglith where the Elves mourned their fallen in the Battle of the Powers. In the Silent Years the hill was a place of quiet reflection, and the wind through the grasses there carried the memory of the First Age's ending."],
+    ["galtrev", "Galtrev", "fortress", "l", "Galtrev is a hill-fort at the western edge of the Misty Mountains above the River Loudwater, where the Dúnedain kept watch over the passes into Eriador. In the days of the North-kingdom it was an outpost of the realm, and after the War of the Ring it remained a guard-tower under the King's protection."],
     ["dagorlad", "Dagorlad", "plain", "l,s", "The battle-plain before the Black Gate, where the Last Alliance broke Sauron's host three thousand years before Frodo's story. Its Dead Marshes hold the drowned dead, still visible below the water."],
     ["dead-marshes", "The Dead Marshes", "region", "l", "The fen between Dagorlad and Mordor, where bog-pools show ancient faces. Gollum knows the safe paths; 'don't follow the lights.'"],
     ["pelennor", "The Pelennor Fields", "plain", "l", "Gondor's farmland under Minas Tirith's walls — and the field of the greatest battle of the age: the charge of the Rohirrim at dawn, the death of Théoden, Éowyn and the Witch-king, and the black sails that turn out to be friends."],
@@ -269,12 +273,12 @@ const BASE_PLACES: [string, string, string, string, string][] =
 // Editorial grouping for the contents page (region → place slugs).
 // Every place MUST appear here; seed throws if a slug is missing.
 export const BASE_PLACE_REGIONS: Record<string, string[]> = {
-  "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos", "kortirion", "almaren"],
+  "Valinor & the Blessed Realm": ["valinor", "tirion", "alqualonde", "formenos", "kortirion", "almaren", "eressea"],
   "Beleriand — the Drowned West": [
     "helcaraxe", "angband", "thangorodrim", "beleriand", "doriath", "menegroth",
     "nargothrond", "gondolin", "hithlum", "dor-lomin", "dorthonion", "anfauglith",
     "nan-elmoth", "tol-in-gaurhoth", "amon-rudh", "brethil", "havens-of-sirion",
-    "ered-luin", "nogrod", "belegost", "narog",
+    "ered-luin", "nogrod", "belegost", "narog", "hill-of-lament",
   ],
   // The island of Númenor gets one heading, never two: the session-02 pack
   // files the island's provinces under the same key, and the two lists are
@@ -302,7 +306,7 @@ export const BASE_PLACE_REGIONS: Record<string, string[]> = {
     "rohan", "edoras", "meduseld", "helms-deep", "dunharrow", "paths-of-the-dead",
     "gondor", "minas-tirith", "osgiliath", "ithilien",
     "cirith-ungol", "dol-amroth", "pelennor", "anduin", "argonath", "amon-hen", "tol-brandir", "rauros",
-    "ered-nimrais",
+    "ered-nimrais", "aldburg", "galtrev",
   ],
   "Mordor": ["mordor", "barad-dur", "mount-doom", "black-gate", "dagorlad", "dead-marshes", "carach-angren", "minas-morgul"],
 };
