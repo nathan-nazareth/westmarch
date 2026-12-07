@@ -127,7 +127,7 @@ body {
      stronger wash, so the hover brightens with the token in both schemes. */
   box-shadow: 0 4px 14px color-mix(in srgb, var(--rubric) 40%, transparent);
 }
-.arena-link:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(138, 47, 31, .25); }
+.arena-link:active { transform: translateY(0); box-shadow: 0 2px 8px color-mix(in srgb, var(--rubric) 25%, transparent); }
 .arena-link:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
   outline-offset: var(--space-1);
