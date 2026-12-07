@@ -149,6 +149,11 @@ body { margin: 0; min-height: 100vh; font-family: var(--font-serif-plain); backg
 .refresh-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .updated-at { font-size: .8rem; color: var(--ink-faint); }
 
+/* Key hints - the board already answers 1–6 / 0 / r, but nothing says so:
+   a one-line hint makes the shortcuts discoverable without hunting for them. */
+.board-hints { font-size: .78rem; color: var(--ink-faint); margin-top: var(--space-2); font-family: var(--font-serif-plain); letter-spacing: .02em; }
+.board-hints code { background: var(--panel-edge); color: var(--ink-soft); padding: .05rem .35rem; border-radius: var(--radius-sm); font-family: inherit; }
+
 /* ---- Touch targets ----
    A thumb needs more room than a cursor. On a phone the board's controls
    grow to 44px so they can be hit without aiming. */
