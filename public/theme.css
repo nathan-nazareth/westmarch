@@ -352,7 +352,7 @@ kbd:hover { border-color: var(--border); background: var(--surface-3); }
    one value. */
 :focus-visible {
   outline: var(--focus-width) solid var(--gold);
-  outline-offset: 2px;
+  outline-offset: var(--sp-1); /* the ring's gap rides the shared first step of the spacing scale the button ring already uses — the literal 2px was a free value between tiers, so every focused element keeps one source */
 }
 
 /* Dividers — a quiet hairline in the charcoal stack, replacing the
