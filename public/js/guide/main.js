@@ -266,7 +266,11 @@ input.addEventListener("input", () => {
     if (res.length) {
       const all = document.createElement("div");
       all.className = "opt request";
-      all.innerHTML = `<span class="sub">See all ${res.length} matches in the glossary</span><span class="kind">📖</span>`;
+      // "all" only when there is more than one: a single hit reads as a
+      // door to that one result ("the match"), not a list the reader must
+      // still filter through — "See all 1 matches" reads as a plural for
+      // one.
+      all.innerHTML = `<span class="sub">See ${res.length === 1 ? "the match" : `all ${res.length} matches`} in the glossary</span><span class="kind">📖</span>`;
       all.dataset.guideHref = `/guide/glossary?q=${encodeURIComponent(q)}`;
       drop.appendChild(all);
     }
