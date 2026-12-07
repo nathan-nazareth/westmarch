@@ -200,15 +200,20 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   const searchStatus = document.getElementById(`search-status-${side}`);
   if (searchStatus) {
     const bothReady = Boolean(state.a && state.b);
+    const fightBtn = $("fight-btn");
+    // Promise the focus handoff only when it actually happens: a disabled
+    // Resolve button (a mirror duel staged programmatically) swallows
+    // focus(), so a both-ready line claiming "in focus" would lie to the
+    // reader — the same honesty guard the swap flow applies to its handoff.
     searchStatus.textContent = bothReady
-      ? `${c.name} selected. Both warriors are ready — the Resolve button is in focus — press Space or Enter to start the duel.`
+      ? `${c.name} selected. Both warriors are ready — ${fightBtn && !fightBtn.disabled ? "the Resolve button is in focus; " : ""}press Space or Enter to start the duel.`
       : `${c.name} selected. Choose the other warrior to continue.`;
     // The status line promises the Resolve button "is in focus": make it so.
     // Landing the user on the next action — the same philosophy as the
     // history-replay flow — instead of a silent focus stranded in the box.
     if (bothReady) {
-      const btn = $("fight-btn");
-      if (btn && !btn.disabled) { btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: "nearest" }); }
+      if (fightBtn && !fightBtn.disabled) { fightBtn.focus({ preventScroll: true }); fightBtn.scrollIntoView({ block: "nearest" }); }
+      else $(`input-${side}`)?.focus({ preventScroll: true });
     }
   }
   renderCard(side, c);
