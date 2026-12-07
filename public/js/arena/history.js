@@ -359,7 +359,7 @@ function showMoreButton(remaining) {
   // ones, so the hint names the direction — a bare "next 8 rows" there would
   // read as newer fights and mislead the reader about which way they paged.
   btn.title = historyAsc
-    ? `Reveals the next ${PAGE_SIZE} rows`
+    ? `Reveals the ${PAGE_SIZE} rows newer than those shown`
     : `Reveals the ${PAGE_SIZE} rows older than those shown`;
 }
 function hideMoreButton() {
