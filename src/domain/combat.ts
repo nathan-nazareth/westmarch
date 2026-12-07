@@ -374,19 +374,24 @@ function explainFight(
     if (nA > bestLossEdge) { bestLossEdge = nA; bestLossStat = L4; }
   }
 
-  // The winning stat label and the two values it prints are read from the
-  // STAT_LABELS array and the Fighter index signature inside every return
-  // template below: plain locals cost nothing on the hot path.
+  if (gap < 2) {
+    // Only the near-even variant prints the winning stat: keep the label,
+    // key and the two index-signature value reads inside this branch, so
+    // the razor-close return pays zero stat-table dispatches at all.
+    if (bestWinEdge > 0) {
+      const label = bestWinStat.label;
+      const statKey = bestWinStat.key;
+      return `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winnerName}'s ${label} (${winner[statKey]} to ${loser[statKey]}) tipped the balance.`;
+    }
+    return `A razor-close duel on paper (⚡${wp} to ⚡${lp}) — ${winnerName}'s greater overall vigour carried the day.`;
+  }
+  // Both wide-gap returns below print the winning stat, so hoist the
+  // label, key and the two index-signature value reads once, just above
+  // them: plain locals cost nothing on the hot path.
   const winLabel = bestWinStat.label;
   const winStatKey = bestWinStat.key;
   const wStat = winner[winStatKey];
   const lStat = loser[winStatKey];
-  if (gap < 2) {
-    if (bestWinEdge > 0) {
-      return `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winnerName}'s ${winLabel} (${wStat} to ${lStat}) tipped the balance.`;
-    }
-    return `A razor-close duel on paper (⚡${wp} to ⚡${lp}) — ${winnerName}'s greater overall vigour carried the day.`;
-  }
 
   if (bestLossStat) {
     // The losing-side stat is only probed on this branch, so its label and
