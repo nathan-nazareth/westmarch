@@ -40,6 +40,21 @@
 //   forodwaith: appears in LotR Appendices; NOT in Silmarillion — tag l,s → l
 //   rhun: appears in LotR Appendices; NOT in Silmarillion — tag l,s → l
 
+// Batch 11 (this sweep): place book tags re-checked against the corpus. Each row
+// is copied in full from the pack that owns it; only the books tag changes.
+//   caradhras, dimrill-dale: l,s → l. Named 50x and 20x in LotR (text and
+//     appendices), 0x in the Silmarillion — the tag over-claimed the Silmarillion.
+//   lindon, eregion, annuminas, cardolan, rhudaur, fornost: s → s,l. The
+//     Silmarillion's "Of the Rings of Power" names them (Lindon, Annúminas,
+//     Cardolan, Rhudaur, Fornost) and the appendices name them too, so "s" alone
+//     under-claimed the appendices.
+//   belfalas, pelargir: l → l,s. The Silmarillion names them ("the Bay of
+//     Belfalas"; "their haven was Pelargir above the mouths of Anduin the Great"),
+//     so "l" alone under-claimed the Silmarillion.
+//   eldamar, calacirya, taniquetil, ossiriand, neldoreth, tumladen, andunie,
+//     meneltarma, arvernien, ered-gorgoroth: s → s,l. All are named in the
+//     appendices as well as the Silmarillion.
+
 import type { Pack } from "../types.js";
 
 export const pack: Pack = {
