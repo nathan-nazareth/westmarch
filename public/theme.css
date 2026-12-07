@@ -139,7 +139,11 @@ body {
 mark {
   background: color-mix(in srgb, var(--gold) 28%, transparent);
   color: var(--text);
-  padding: 0 2px;
+  /* The highlight's breathing room rides the shared first step of the
+     spacing scale instead of a free 2px — the same single-source rule the
+     focus ring and card paddings already hold; the vertical step stays 0
+     so a mark never widens the line it sits in. */
+  padding: 0 var(--sp-1);
   border-radius: var(--r-xs);
 }
 

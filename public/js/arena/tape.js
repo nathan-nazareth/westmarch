@@ -98,10 +98,17 @@ function renderTape() {
     // The tip panel shows on focus for keyboard users AND on hover for mouse
     // users, so anyone resting a cursor on a row sees which side of it leads
     // — the same split the bars paint, in text not colour.
-    div.addEventListener("focus", () => { tip.hidden = false; });
-    div.addEventListener("blur", () => { tip.hidden = true; });
-    div.addEventListener("pointerenter", () => { tip.hidden = false; });
-    div.addEventListener("pointerleave", () => { tip.hidden = true; });
+    // The tip is owned by both hover and focus: when a keyboard reader is
+    // parked on the row, an unrelated pointer leaving it must not close the
+    // tip — it stays open while either owner holds it, and only closes when
+    // the last one releases.
+    let rowFocus = false;
+    let rowHover = false;
+    const syncTip = () => { tip.hidden = !(rowFocus || rowHover); };
+    div.addEventListener("focus", () => { rowFocus = true; syncTip(); });
+    div.addEventListener("blur", () => { rowFocus = false; syncTip(); });
+    div.addEventListener("pointerenter", () => { rowHover = true; syncTip(); });
+    div.addEventListener("pointerleave", () => { rowHover = false; syncTip(); });
     // Arrow/Home/End row-walking is owned by the container-level delegated
     // keydown listener further down: it wraps at the ends and scrolls the
     // stepped-to row into view, which a per-row handler re-attached on every
