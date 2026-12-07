@@ -171,6 +171,7 @@ const readingBanner = `
       ${featured}
       <div class="home-try">
         <h2>…or search for anyone, from Gandalf to Golfimbul —</h2>
+      <input id="toc-filter" type="search" class="toc-filter" placeholder="Filter the book — type a name, place or article" aria-label="Filter the book's entries by name" />
         <p>
           <a href="/guide/character/turin">Túrin</a> ·
           <a href="/guide/character/eowyn">Éowyn</a> ·
@@ -206,5 +207,24 @@ const readingBanner = `
     ];
     const href = pool[Math.floor(Math.random() * pool.length)];
     navigate(href);
+  });
+
+  // A live filter over the whole book: the contents page already carries every
+  // name in its DOM, so one input (plain addEventListener — no inline handlers,
+  // the strict CSP still holds) hides the rows and groups that don't match as
+  // the user types, instead of scrolling through hundreds of names. The
+  // curated featured rows live outside the .toc-group sections and stay
+  // visible, so the filter never buries the start-here doors.
+  $("toc-filter")?.addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    for (const sec of content().querySelectorAll(".toc-group")) {
+      let visible = 0;
+      for (const a of sec.querySelectorAll(".toc-links a")) {
+        const show = !q || a.textContent.toLowerCase().includes(q);
+        a.hidden = !show;
+        if (show) visible++;
+      }
+      sec.hidden = Boolean(q) && visible === 0;
+    }
   });
 }
