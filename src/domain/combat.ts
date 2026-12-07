@@ -326,33 +326,21 @@ function explainFight(
 ): string {
   const gap = wp - lp;
 
-  // Unpack the five stat pairs into locals before comparing — rawScore hoists
-  // its weights for the same reason: a loop over STAT_LABELS pays ten
-  // index-signature property lookups on the Fighter per duel, while plain
-  // local reads cost nothing. The stat label that wins a comparison is still
-  // resolved from STAT_LABELS, so the copy order above mirrors it exactly.
-  // The Fighter names arrive as locals hoisted by resolveFight, so the hot
-  // path pays no index-signature `.name` reads of its own.
-  const wWeapon = winner.weapon, lWeapon = loser.weapon;
-  const wStrength = winner.strength, lStrength = loser.strength;
-  const wExp = winner.experience, lExp = loser.experience;
-  const wMental = winner.mental, lMental = loser.mental;
-  const wAgility = winner.agility, lAgility = loser.agility;
-
   // Hoist the five label rows into locals: this comparison ladder is the most
   // executed code in the domain layer (every duel), and ten STAT_LABELS
   // array-index dispatches on the module table were the last per-duel
-  // dispatches in the hot path. The rows stay single-sourced in STAT_LABELS;
+  // dispatches on the hot path. The rows stay single-sourced in STAT_LABELS;
   // only the reads are localised, so the label and key each branch prints are
   // bit-for-bit identical to the array form.
   const L0 = STAT_LABELS[0], L1 = STAT_LABELS[1], L2 = STAT_LABELS[2], L3 = STAT_LABELS[3], L4 = STAT_LABELS[4];
 
-  // Precompute each stat edge once into locals: the old ladder paid every
-  // subtraction a second time inside its winning branch's assignment (up to
-  // twenty subtractions per duel). The edges are plain integer differences,
-  // so the loss edges are the same values as exact negations and the whole
-  // ladder reduces to comparisons — bit-for-bit identical outcomes.
-  const eW = wWeapon - lWeapon, eS = wStrength - lStrength, eX = wExp - lExp, eM = wMental - lMental, eA = wAgility - lAgility;
+  // Precompute each stat edge directly from the fighters' stat fields: the
+  // intermediate win/lose locals were used nowhere but the edge subtractions,
+  // so the ten stat reads fold straight into the five edge expressions. The
+  // edges are plain integer differences, so the loss edges are the same values
+  // as exact negations and the whole ladder reduces to comparisons —
+  // bit-for-bit identical outcomes with ten fewer local slots on every duel.
+  const eW = winner.weapon - loser.weapon, eS = winner.strength - loser.strength, eX = winner.experience - loser.experience, eM = winner.mental - loser.mental, eA = winner.agility - loser.agility;
   let bestWinStat = L0;
   let bestWinEdge = eW;
   if (eS > bestWinEdge) { bestWinEdge = eS; bestWinStat = L1; }
