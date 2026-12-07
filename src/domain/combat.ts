@@ -132,6 +132,18 @@ const VIGOR_CODE: Record<Vigor, number> = { I: 2, T: 1, M: 0 };
 // cell address is bit-identical to `code * 121 + n * 11 + d`.
 const AGE_BASE: readonly number[] = [0, 121, 242];
 
+// Per-vigor flattened cell tables: AGE_TABLE[v] holds the 121 in-band
+// cells (age*11 + maxAge) of curve v, exactly in the frozen order AGE_EFFECT
+// was built (M: 0–120, T: 121–241, I: 242–362). powerScore's roster hot
+// path now pays one indexed read on AGE_TABLE[vigor] instead of a call
+// frame into ageEffect plus the AGE_BASE offset read; the cells are the
+// same frozen values, so every power stays bit-identical.
+const AGE_TABLE: Record<Vigor, readonly number[]> = {
+  M: AGE_EFFECT.slice(0, 121),
+  T: AGE_EFFECT.slice(121, 242),
+  I: AGE_EFFECT.slice(242, 363),
+};
+
 export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): number {
   // Integer-domain fast path: for the roster's 0–10 age/lifespan integers the
   // cell above is exact, so one bounds test and one read replaces the float
@@ -166,19 +178,20 @@ export interface Scored {
 }
 
 export function scoreFighter(s: Stats, overridePower?: number): Scored {
-  // One destructure covers the five combat stats and the three age inputs, so
-  // the raw score inlines the same weighted sum rawScore computes — no second
-  // call frame, no second destructure, no index-signature property loads —
-  // and the power arithmetic is bit-for-bit identical to powerScore's, so
-  // every caller sees the same raw and the same one-decimal power.
   const { strength, mental, weapon, agility, experience, age, maxAge, vigor } = s;
+  const v = vigor;
   const raw =
     weapon * W_WEAPON +
     strength * W_STRENGTH +
     experience * W_EXP +
     mental * W_MENTAL +
     agility * W_AGILITY;
-  const power = overridePower ?? round(raw * ageEffect(age, maxAge, vigor) * 10) / 10;
+  const n = age | 0, d = maxAge | 0;
+  const power =
+    overridePower ??
+    (n >= 0 && n <= 10 && d >= 0 && d <= 10
+      ? round(raw * AGE_TABLE[v][n * 11 + d] * 10) / 10
+      : round(raw * ageEffect(age, maxAge, v) * 10) / 10);
   return { raw, power };
 }
 
@@ -196,22 +209,20 @@ export function powerScore(s: Stats): number {
   // frame and a second destructure on the hot path. The arithmetic is the
   // same weighted sum rawScore computed, so the one-decimal power is identical.
   const { strength, mental, weapon, agility, experience, age, maxAge, vigor } = s;
+  const v = vigor;
   const raw =
     weapon * W_WEAPON +
     strength * W_STRENGTH +
     experience * W_EXP +
     mental * W_MENTAL +
     agility * W_AGILITY;
-  // Write the deterministic weighted sum back onto the fighter object (the
-  // same cache write-back powerOf keeps warm for power): resolveFight's tie
-  // break memoizes raw on the fighter, so a fighter already scored here now
-  // has its weighted sum stored — a repeat power-tie between roster-scored
-  // fighters reads one value instead of re-running five multiplies. The
-  // Stats type has no raw field of its own; the cast writes through the
-  // same index signature Fighter already carries (resolveFight's tie path
-  // reads it back the identical way).
+  const n = age | 0, d = maxAge | 0;
+  const power =
+    n >= 0 && n <= 10 && d >= 0 && d <= 10
+      ? round(raw * AGE_TABLE[v][n * 11 + d] * 10) / 10
+      : round(raw * ageEffect(age, maxAge, v) * 10) / 10;
   (s as Fighter).raw = raw;
-  return round(raw * ageEffect(age, maxAge, vigor) * 10) / 10;
+  return power;
 }
 
 const STAT_LABELS: Array<{ key: keyof Pick<Stats, "weapon" | "strength" | "experience" | "mental" | "agility">; label: string }> = [
