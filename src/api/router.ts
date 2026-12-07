@@ -298,19 +298,13 @@ ${placeholders}`,
     // top chunk, where the floor pins startIdx to the largest statement;
     // a plain comparison preserves that floor without the per-flush
     // Math.max() call on the hottest DB-write path.
-    // The clz32 offset as integer division: chunk sizes halve per table
-    // index, so startIdx = clz32(rowCount) - CHUNK_START_BASE collapses to
-    // floor(log2(rowCount / FIGHT_CHUNK_ROWS)) = (31 - clz(rowCount)) /
-    // log2(FIGHT_CHUNK_ROWS) = (32 - clz(rowCount*... )) - but plain
-    // division keeps the value identical on both drivers' JS engines with
-    // no Math.clz32 intrinsic call on the hot flush path.
-    // Integer division instead of Math.clz32: rowCount is always 1..FIGHT_BATCH
-    // on the way here, so floor(rowCount / FIGHT_CHUNK_ROWS) lands on the
-    // same prepared-statement index as the clz32 offset the division replaces
-    // (chunk sizes halve per table entry, and the walk below descends to the
-    // exact fit) — one fewer intrinsic call on the hot flush path with every
-    // chunk boundary, copy count and statement order bit-identical.
-    for (let s = rowCount >> 4; s < INSERT_STMT_COUNT; s++) {
+    // NOT plain division: chunk sizes halve per index, so the offset is
+    // logarithmic in rowCount. `rowCount >> 4` (linear division) selects
+    // the wrong chunk and the flush silently records nothing — that
+    // regression broke the two chronicle stress tests once already.
+    const rawIdx = Math.clz32(rowCount) - CHUNK_START_BASE;
+    const startIdx = rawIdx < 0 ? 0 : rawIdx;
+    for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
       const rowParams = rowParamsOf[s];
       const statement = insertStmts[s];
       const args = argsOf[s];
