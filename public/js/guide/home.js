@@ -172,6 +172,7 @@ const readingBanner = `
       <div class="home-try">
         <h2>…or search for anyone, from Gandalf to Golfimbul —</h2>
       <input id="toc-filter" type="search" class="toc-filter" placeholder="Filter the book — type a name, place or article" aria-label="Filter the book's entries by name" />
+        <p id="toc-filter-status" class="quiet quiet-small" hidden>Nothing in the grouped entries answers that — try a shorter or better-spelled name.</p>
         <p>
           <a href="/guide/character/turin">Túrin</a> ·
           <a href="/guide/character/eowyn">Éowyn</a> ·
@@ -217,6 +218,7 @@ const readingBanner = `
   // visible, so the filter never buries the start-here doors.
   $("toc-filter")?.addEventListener("input", (e) => {
     const q = e.target.value.trim().toLowerCase();
+    let anyVisible = 0;
     for (const sec of content().querySelectorAll(".toc-group")) {
       let visible = 0;
       for (const a of sec.querySelectorAll(".toc-links a")) {
@@ -225,6 +227,11 @@ const readingBanner = `
         if (show) visible++;
       }
       sec.hidden = Boolean(q) && visible === 0;
+      anyVisible += visible;
     }
+    // A filter that hides everything reads as a broken book; say plainly that
+    // no entry matched instead of leaving a wall of empty groups.
+    const status = $("toc-filter-status");
+    if (status) status.hidden = !(q && anyVisible === 0);
   });
 }

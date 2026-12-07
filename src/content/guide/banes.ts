@@ -20,7 +20,7 @@ export const BANES: Record<string, string> = {
   finwe: "slain by Melkor's host when it overran Formenos, seat of the High Kings of the Noldor, as the King had long foreseen; his last son [[fingolfin|Fingolfin]] took the crown, and most of the Noldor were driven out of Formenos and settled in Mithrim and Lindon — 'The Silmarillion', 'Of the Coming of the Elves'",
   feanor: "slain on Mizaroth the Hill in the Dagor-nuin-Giliath, where the Balrogs broke upon the king and his banner; his body was carried off by the orcs to the halls of Morgoth, and no tidings of it remained among the dead — 'The Silmarillion', 'Of the Noldor in Beleriand'",
   maedhros: "cast himself into a fiery chasm, the Silmaril burning his hand",
-  celegorm: "slain by Dior in Menegroth",
+  celegorm: "was among the surviving Sons of [[feanor|Fëanor]] in the Sack of Menegroth, the hour in which [[dior-eluchil|Dior]] fell and the Nauglamír was carried off; the Silmarillion names no clear fate for the younger Sons of Fëanor after that ruin, so his death here stands as 'unknown' — 'The Silmarillion', 'Of the Ruin of Beleriand and the Fall of Fingolfin'",
   caranthir: "slain at Eglarest (the Dagor Bragollach), when his band from Doriath met Sauron's host in Nan Ungol — 'The Silmarillion', 'Of the Ruin of Beleriand'",
   curufin: "unknown — the histories do not record his fate after the Nirnaeth Arnoediad",
   amrod: "slain in the assault on the Mouths of Sirion",
