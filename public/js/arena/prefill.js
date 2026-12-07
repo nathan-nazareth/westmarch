@@ -15,6 +15,17 @@ function focusResolve() {
     // invisible to mouse users. "nearest" brings it into view only when it is
     // not already on screen, so a settled viewport never jumps.
     btn.scrollIntoView({ block: "nearest" });
+    return;
+  }
+  // The moment prefill runs the Resolve button can still be settling (disabled):
+  // a focus on it would be swallowed as a no-op and leave keyboard and
+  // screen-reader readers stranded. Hand the keys to side A's search box instead,
+  // one keystroke from the next real action — the same fallback the chronicle
+  // replays use when the board is not yet armed.
+  const fallback = document.getElementById("input-a");
+  if (fallback) {
+    fallback.focus({ preventScroll: true });
+    fallback.scrollIntoView({ block: "nearest" });
   }
 }
 
