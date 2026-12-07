@@ -150,11 +150,12 @@ app.use((_req, res, next) => {
   next();
 });
 
-// Body parsers for POST /api/*
-app.use(express.json({ limit: "1mb" }));
-app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
 // ── API Router ─────────────────────────────────────────────────────────────
+// Body parsers for POST /api/*, mounted on the /api prefix only: the JSON
+// and urlencoded parsers no longer run on every request — static assets, SPA
+// shells and GET /api/* payloads skip the two parser middlewares entirely.
+app.use("/api", express.json({ limit: "1mb" }), express.urlencoded({ extended: true, limit: "1mb" }));
 app.use("/api", async (req, res) => {
   try {
     const host = req.headers.host || `localhost:${PORT}`;
