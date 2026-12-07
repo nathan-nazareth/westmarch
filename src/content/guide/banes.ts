@@ -74,7 +74,7 @@ export const BANES: Record<string, string> = {
   glaurung: "slain by Túrin's sword in the ravine of Cabed-en-Aras",
   ancalagon: "cast down by Eärendil upon Thangorodrim",
   azaghal: "slain in battle with Glaurung, having wounded him",
-  celebrimbor: "slain by [[sauron]]'s goblins when Eregion was burned, the last king of the realm of the Elves; his head was cut off and carried to Sauron as a trophy, and the craft of the gwaith-i-Mírdin with the forges of Ost-in-Edel perished with him — 'The Silmarillion', 'Of the Rings of Power and of the Third Age'",
+  celebrimbor: "slain by the goblins of Mordor when [[sauron|Sauron]]'s armies burned Eregion (SA 1697); the books record no manner of his death — the Silmarillion says only 'Eregion was laid waste, and Celebrimbor slain' — 'The Silmarillion', 'Of the Rings of Power and of the Third Age'; the Three Rings he kept secret passed to [[gil-galad|Gil-galad]], Galadriel, and in the fullness of time to Gandalf",
   "gil-galad": "slain by Sauron's burning hand in the siege of Barad-dûr",
 
   // ── Númenor, Arnor and Gondor ──
