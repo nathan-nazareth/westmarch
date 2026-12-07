@@ -283,8 +283,12 @@ export function clearResult() {
   // sits above the cards — scrolling card-a to "start" pushes the search
   // boxes off the top of a small screen, forcing the reader to scroll back
   // up one more time before they can type a name.
-  if (matchMedia("(max-width: 900px)").matches)
-    $("input-a")?.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
+  if (matchMedia("(max-width: 900px)").matches) {
+    // Land on the slot that still needs a warrior — scrolling past a
+    // filled box to the empty one saves the reader a manual scroll.
+    const target = !state.a ? "input-a" : !state.b ? "input-b" : "fight-btn";
+    $(target)?.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
+  }
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
   // Reset the power bar to a neutral split so the next duel's animation
