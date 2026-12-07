@@ -1003,7 +1003,12 @@ export function wireSearchBoxes() {
             // shared-URL door already knows — so no new listener is needed. The
             // other side's slug rides along so the reload never clobbers an
             // already-picked opponent.
-            const near = searchRoster(input.value.trim(), opponent?.slug).slice(0, 3);
+            // A one-letter query is a browse, not a miss: searchRoster answers
+            // it with the top-powers list, which would otherwise be dressed up
+            // as the "closest match" to a stray keystroke. Only offer the
+            // click-to-pick suggestions when the typed name is at least two
+            // characters, so the miss line stays honest about what was meant.
+            const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).slice(0, 3) : [];
             const otherSide = side === "a" ? "b" : "a";
             const otherSlug = state[otherSide]?.slug;
             const linkFor = (c) =>
