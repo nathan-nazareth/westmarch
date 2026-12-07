@@ -329,11 +329,21 @@ export function swapSides() {
   // Guard like advanceFocus does: a swap reached through a path where the
   // Resolve button hasn't wired yet (or is disabled mid-clear) must not
   // crash the swap — the duel is already swapped and visible by then.
-  if (fightBtn && !fightBtn.disabled) fightBtn.focus({ preventScroll: true });
-  // A swap triggered from the chronicle or leaderboard can leave the Resolve
-  // button off-screen; bring it into view the same way advanceFocus does, so
-  // the user lands exactly on the next action instead of a blank viewport.
-  if (fightBtn) fightBtn.scrollIntoView({ block: "nearest" });
+  if (fightBtn && !fightBtn.disabled) {
+    fightBtn.focus({ preventScroll: true });
+    // A swap triggered from the chronicle or leaderboard can leave the
+    // Resolve button off-screen; bring it into view the same way
+    // advanceFocus does, so the user lands exactly on the next action
+    // instead of a blank viewport.
+    fightBtn.scrollIntoView({ block: "nearest" });
+  } else {
+    // A disabled Resolve button swallows focus(); hand the keys to side A's
+    // search box the same way the chronicle replays do, so a reader who
+    // swapped from the tape or leaderboard is one keystroke from the next
+    // real action instead of stranded on the swap trigger.
+    const fallback = $("input-a");
+    if (fallback) { fallback.focus({ preventScroll: true }); fallback.scrollIntoView({ block: "nearest" }); }
+  }
   return true;
 }
 
