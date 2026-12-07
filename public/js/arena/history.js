@@ -38,7 +38,7 @@ const PAGE_SIZE = 8;
 function relTime(foughtAt) {
   // A row without a usable stamp should read as absent, not as a garbled
   // slice of "undefined": fall back to the raw value (or nothing at all).
-  if (!foughtAt) return "";
+  if (!foughtAt || foughtAt === "undefined" || foughtAt === "null") return "";
   const s = String(foughtAt).slice(0, 16).replace(" ", "T");
   const t = new Date(s);
   if (isNaN(t)) return String(foughtAt);
