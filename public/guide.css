@@ -40,7 +40,8 @@ html { background: var(--paper); overflow-x: clip; }
     --paper-soft: #282318;
     --rubric-wash: rgba(208, 120, 83, .08);
   }
-  ::selection { background: color-mix(in srgb, var(--rubric) 30%, transparent); } /* lamplit wash keeps selections legible on the dark leaf; rides the rubric token */
+  /* no dark-mode ::selection here: the light rule below is token-driven on
+     --rubric and --ink, so the lamplit leaf re-rides the same wash automatically */
 }
 body {
   font-family: var(--font-serif);
