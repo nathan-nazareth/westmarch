@@ -86,7 +86,7 @@ function renderTape() {
     // Screen readers get no tip panel, so name the row's own lead in the label:
     // when one side outweighs the other, say which; an Eldest side leaves it flat.
     const leadTxt = (unknownA || unknownB) ? "" : va > vb ? ` — ${state.a.name} leads` : vb > va ? ` — ${state.b.name} leads` : " — tied";
-    div.setAttribute("aria-label", `${row.label}: ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}${leadTxt}`);
+    div.setAttribute("aria-label", `${row.label}: ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}${leadTxt}. Press Enter or Space to start the duel, or S to swap the sides.`);
     // A tip panel appears on focus so keyboard users who tab through the
     // tape see which side of the row leads — the same split the bars paint,
     // but in text, not colour.
