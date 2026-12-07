@@ -281,15 +281,6 @@ button:disabled {
      click landing on it; the dimmed read is reinforced by an inert affordance. */
   pointer-events: none;
 }
-button:focus-visible {
-  /* Keyboard focus lands with the shared ring the links and CTA chrome already ride
-     the shared --focus-width on a gold outline, one step up the spacing scale, so a
-     focused button on any page signals the same way instead of the browser default. */
-  outline: var(--focus-width) solid var(--gold);
-  outline-offset: var(--space-1);
-}
-
-
 /* Placeholders ride the shared muted tone, so half-filled forms never
    fall back to the browser's grey and the text stack holds on inputs too. */
 ::placeholder { color: var(--text-mute); }
