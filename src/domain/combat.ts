@@ -179,7 +179,6 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
   // path off five property reads it never used — the same frozen values feed
   // the sum, so every scored power stays bit-identical.
   const { age, maxAge, vigor } = s;
-  const v = vigor;
   // Memoize the weighted raw sum on the fighter exactly as resolveFight's
   // tie-breaker path does: the value is deterministic, so a repeat scoring of
   // the same fighter object re-reads the stored raw instead of paying the
@@ -203,12 +202,12 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
   if (overridePower != null) {
     power = overridePower;
   } else {
-    const cells = AGE_TABLE[v];
+    const cells = AGE_TABLE[vigor];
     const n = age | 0, d = maxAge | 0;
     power =
       n >= 0 && n <= 10 && d >= 0 && d <= 10
         ? round(raw * cells[n * 11 + d] * 10) / 10
-        : round(raw * outOfBandAgeEffect(age, maxAge, v) * 10) / 10;
+        : round(raw * outOfBandAgeEffect(age, maxAge, vigor) * 10) / 10;
   }
   return { raw, power };
 }
@@ -223,7 +222,6 @@ export function powerScore(s: Stats): number {
   // plain values exactly as before, so every duel computes the identical
   // one-decimal power score.
   const { age, maxAge, vigor } = s;
-  const v = vigor;
   // Reuse the raw sum memoized on the fighter by scoreFighter / resolveFight's
   // tie-breaker path: repeat scoring of the same fighter object re-reads one
   // stored value instead of paying the five multiplies again. The destructure
@@ -246,7 +244,7 @@ export function powerScore(s: Stats): number {
   // the age effect off a plain array instead of re-dispatching the AGE_TABLE
   // object read per scored fighter - the same frozen cells, so the power is
   // bit-identical.
-  const cells = AGE_TABLE[v];
+  const cells = AGE_TABLE[vigor];
   // Out-of-band values go straight to the shared fallback: ageEffect would
   // re-test the bounds this call just failed and re-load AGE_TABLE for a
   // fallback that never uses it — outOfBandAgeEffect returns the same
@@ -254,7 +252,7 @@ export function powerScore(s: Stats): number {
   const power =
     n >= 0 && n <= 10 && d >= 0 && d <= 10
       ? round(raw * cells[n * 11 + d] * 10) / 10
-      : round(raw * outOfBandAgeEffect(age, maxAge, v) * 10) / 10;
+      : round(raw * outOfBandAgeEffect(age, maxAge, vigor) * 10) / 10;
   return power;
 }
 
