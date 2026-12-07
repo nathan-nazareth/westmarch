@@ -136,7 +136,11 @@ function wireHistoryList(ul) {
       // hoverable timestamp survive the momentary label change.
       const prevHtml = button.innerHTML;
       button.innerHTML = "Replayed ✓";
-      setTimeout(() => { button.innerHTML = prevHtml; }, 1500);
+      // Lock the row out for the confirmation window: a rapid second tap on
+      // an enabled button would re-fire loadMatchup and re-swap the label,
+      // flickering the row. Disabled also reads as "handled — wait".
+      button.disabled = true;
+      setTimeout(() => { button.innerHTML = prevHtml; button.disabled = false; }, 1500);
       hooks.loadMatchup?.(winner, loser);
       // Reflect the replayed matchup in the URL so a refresh or share keeps it.
       // Use the row's own slugs, not state: loadMatchup may still be settling,
