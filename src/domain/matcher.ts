@@ -33,6 +33,13 @@ export function cleanCached(s: string): string {
 const WORD_SPLIT_RE = /[^a-z0-9]+/;
 const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
 
+// Hoist Math.min to a module-scope local: the lev inner loop is the hottest
+// code in the search hot path (one call per candidate token per fuzzy
+// branch), and re-reading Math.min off the global object three times per
+// cell costs a global-scope dispatch the weighted-sum hot path in combat.ts
+// already avoids. The local is bit-identical, so every distance and fuzzy
+// verdict is unchanged.
+const min = Math.min;
 let levPrev: Int32Array = new Int32Array(64);
 let levCur: Int32Array = new Int32Array(64);
 // One shared grow-only buffer for b's code points: lev is not reentrant
@@ -66,7 +73,7 @@ export function lev(a: string, b: string): number {
     cur[0] = i;
     const ai = a.charCodeAt(i - 1);
     for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(
+      cur[j] = min(
         prev[j] + 1,
         cur[j - 1] + 1,
         prev[j - 1] + (ai === bChars[j - 1] ? 0 : 1),
