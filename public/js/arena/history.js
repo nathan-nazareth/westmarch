@@ -48,7 +48,8 @@ function relTime(foughtAt) {
   const hrs = Math.round(mins / 60);
   if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
   const days = Math.round(hrs / 24);
-  if (days < 30) return `${days} day${days === 1 ? "" : "s"} ago`;
+  if (days === 1) return "yesterday";
+  if (days < 30) return `${days} days ago`;
   // "YYYY-MM-DDTHH:MM" → "MM-DD HH:MM": the hour was stitched on with a T,
   // so the far-past label would otherwise read "12-01T01:23". When the row
   // is from another year, keep that year in front — a bare "03-14 09:12"
