@@ -24,3 +24,4 @@ Finrod's own end was bound to the wanderers of [[Nan Elmoth]]: mortally wounded 
 
 Cross-references: [[Alqualondë]], [[Avarion]], [[Helcaraxë]], [[Finwë]], [[Indis]], [[Anairë]], [[Aredhel]], [[Amrod]], [[Amras]], [[Maedhros]], [[Dagor Aglareb]], [[Fëanor]], [[Finrod]], [[Finarfin]], [[Nargothrond]], [[Turgon]], [[Fingon]], [[Gil-galad]], [[Morgoth]], [[Thorondor]], [[Beren]], [[Lúthien]], [[Angband]], [[Hithlum]], [[Ered Luin]], [[Nirnaeth Arnoediad]], [[Dagor Bragollach]], [[Dagor-nuin-Giliath]], [[Tirion]], [[Draugluin]], [[Glaurung]], [[Nan Elmoth]], [[Gondolin]], [[Ringil]], [[Rochallor]], [[Grond]], [[Fingo]]
 
+
