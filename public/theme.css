@@ -279,6 +279,11 @@ textarea { resize: vertical; }
     wash, border and radius as the text inputs. */
 :where(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="tel"], input[type="month"], input[type="week"], select, textarea) {
   background: var(--surface-1);
+  /* A single-line control's padding floor lands just under the 44px touch
+     target the --control-height token already names; a min-height (not a
+     fixed height) closes that last step without fighting a page that sizes
+     its own control taller — the target stays single-sourced on the token. */
+  min-height: var(--control-height);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-sm);
   padding: var(--sp-2) var(--sp-3);
