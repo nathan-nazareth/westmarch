@@ -213,11 +213,6 @@ p {
 }
 strong { color: var(--text); }
 
-/* A section break rides the shared --sp-5 the heading open already uses, so a
-   rule between sections keeps the same rhythm the gap above and below it
-   carries instead of the browser default. */
-hr { border: none; border-top: 1px solid var(--border); margin: var(--sp-5) 0; }
-
 /* Lists — the shared rhythm the paragraph already carries: items close with
    the same trailing step as p, and the group keeps its own gap instead of
    the browser's default block margins, so lists and paragraphs read one
