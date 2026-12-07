@@ -827,10 +827,12 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 }
 
 /* Focus visible for accessibility — the ring width comes from the shared
-   foundation so the arena and the guide stay in step. */
+   foundation so the arena and the guide stay in step; the ring's gap rides
+   the shared first spacing step the global ring already uses instead of a
+   free 2px, so every focused element keeps one source. */
 *:focus-visible { 
   outline: var(--focus-width) solid var(--gold-bright); 
-  outline-offset: 2px; 
+  outline-offset: var(--space-1); 
 }
 
 /* Visually hidden picker announcements for assistive technology. */
