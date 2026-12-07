@@ -892,8 +892,11 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .dropdown mark {
   background: rgba(201, 162, 39, .28);
   color: inherit;
-  border-radius: 2px;
-  padding: 0 1px;
+  /* The match highlight rides the shared mark treatment in the theme floor
+     (xs radius, sub-scale padding) instead of its own free 2px/1px
+     literals, so a highlighted name keeps one chrome across every page. */
+  border-radius: var(--r-xs);
+  padding: 0 var(--sp-1);
 }
 
 /* Honour prefers-contrast: more. The arena's quiet borders and soft glows
