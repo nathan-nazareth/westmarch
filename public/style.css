@@ -67,7 +67,10 @@ h1 {
 .searchbox { position: relative; }
 .searchbox input {
   width: 100%;
-  padding: var(--space-3) 44px var(--space-3) 14px;
+  /* Left rides the shared scale (--space-4 = 16px) instead of a free 14px;
+     right 44px is clear-button geometry (28px button + 8px inset + 8px
+     breathing room), not a scale step — the .has-text rule below keeps it. */
+  padding: var(--space-3) 44px var(--space-3) var(--space-4);
   font: inherit;
   font-size: 1.05rem;
   color: var(--parchment);
