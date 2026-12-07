@@ -988,11 +988,9 @@ export function wireSearchBoxes() {
               toggleClearBtn();
               setStatus(`No warrior exactly named “${esc(typed)}”${hintLink} — try another name.`);
             }
-            // The status message only covers the local miss — it does not name
-            // who is already standing on the other side. When the other side is
-            // filled, add a one-line pointer so the reader knows whether they
-            // need a replacement or simply picked from the wrong slot.
-            else if (opponent) {
+            else if (!input.value.trim() && opponent) {
+              // Empty box (or a just-cleared miss) with the other side filled: say
+              // plainly who is standing where instead of leaving the line blank.
               setStatus(`${opponent.name} already stands on the other side — pick a different warrior.`);
             }
           }
