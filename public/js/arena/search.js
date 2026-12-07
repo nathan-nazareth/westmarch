@@ -209,7 +209,8 @@ export function searchRoster(q, excludeSlug) {
   // muddying the "no exact hit" signal for a longer, stranger query.
   const picked = near.length
     ? near
-    : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name)).slice(0, 3);
+    : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
+      .slice(0, qn.length >= 4 ? 5 : 3);
   return dedupeByName(picked.map((x) => x.c));
 }
 
