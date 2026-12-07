@@ -13,12 +13,17 @@ export function cleanCached(s: string): string {
   const cached = cleanCache.get(s);
   if (cached !== undefined) return cached;
   const result = s.replace(/[^a-z0-9]+/g, "");
-  // Evict past a generous soft cap rather than on a low cliff: /api/search
-  // re-cleans the same query across every candidate, so a 1000-entry clamp
-  // wiped the hot memo far too often and forced a recompute pass on the next
-  // search. A larger bound keeps the hot queries resident; memory stays
-  // bounded by the number of distinct cleaned strings the search actually sees.
-  if (cleanCache.size >= 8192) cleanCache.clear();
+  // Cap at 8192 entries with a single FIFO eviction instead of a whole-table
+  // clear: /api/search re-cleans the same recurring query across every
+  // candidate, so the old clear() wiped those hot memos on the first
+  // overflow and forced a recompute pass on every candidate of the next
+  // search. Evicting only the oldest entry keeps the recurring queries
+  // resident while memory still caps at one map of 8192 strings. A miss
+  // never changes cleanCached's output, so this is a pure hot-path win.
+  if (cleanCache.size >= 8192) {
+    const oldest = cleanCache.keys().next().value;
+    if (oldest !== undefined) cleanCache.delete(oldest);
+  }
   cleanCache.set(s, result);
   return result;
 }
