@@ -102,6 +102,16 @@ export async function renderGlossary(presetQuery = "") {
       else listEl.scrollIntoView({ block: "start", behavior: "smooth" });
     }, 150);
   });
+  // Escape clears the filter and restores the whole book — the same reset as
+  // the ✕ button, reachable without leaving the keyboard while the reader
+  // is narrowing the index down.
+  filterInput.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !filterInput.value) return;
+    e.preventDefault();
+    filterInput.value = "";
+    paint();
+    syncClear();
+  });
 
   function current() {
     const q = glossNorm(filterInput.value.trim());

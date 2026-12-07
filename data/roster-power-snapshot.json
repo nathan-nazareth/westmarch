@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T06:15:50.583Z",
+  "generated": "2026-12-07T08:54:55.566Z",
   "weights": {
     "weapon": 0.24,
     "strength": 0.21,
@@ -59,11 +59,11 @@
         "experience": 79
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 73.5,
-      "ageMultiplier": 0.95,
-      "power": 70
+      "ageMultiplier": 1,
+      "power": 73.5
     },
     "aldor-the-old": {
       "name": "Aldor the Old",
@@ -82,7 +82,7 @@
       "vigor": "T",
       "rawScore": 44.5,
       "ageMultiplier": 1,
-      "power": 44.5
+      "power": 44.4
     },
     "amdir": {
       "name": "Amdír",
@@ -363,11 +363,11 @@
         "experience": 92
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 85.8,
-      "ageMultiplier": 0.95,
-      "power": 81.7
+      "ageMultiplier": 1,
+      "power": 85.8
     },
     "arkenstone": {
       "name": "Arkenstone",
@@ -458,11 +458,11 @@
         "experience": 80
       },
       "age": 400,
-      "maxAge": 700,
+      "maxAge": 420,
       "vigor": "T",
       "rawScore": 80.6,
-      "ageMultiplier": 1,
-      "power": 80.5
+      "ageMultiplier": 0.87,
+      "power": 70.3
     },
     "azog": {
       "name": "Azog",
@@ -481,7 +481,7 @@
       "vigor": "T",
       "rawScore": 79.1,
       "ageMultiplier": 0.96,
-      "power": 78.6
+      "power": 76.2
     },
     "bain": {
       "name": "Bain",
@@ -515,11 +515,11 @@
         "experience": 80
       },
       "age": 231,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 81.2,
-      "ageMultiplier": 0.88,
-      "power": 71.5
+      "ageMultiplier": 0.98,
+      "power": 79.8
     },
     "bandobras-took": {
       "name": "Bandobras Took",
@@ -534,11 +534,11 @@
         "experience": 55
       },
       "age": 75,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 67.1,
-      "ageMultiplier": 0.84,
-      "power": 56.1
+      "ageMultiplier": 0.69,
+      "power": 46.3
     },
     "baragund": {
       "name": "Baragund",
@@ -785,7 +785,7 @@
       "vigor": "T",
       "rawScore": 56.6,
       "ageMultiplier": 0.96,
-      "power": 56.2
+      "power": 54.1
     },
     "beruthiel": {
       "name": "Berúthiel",
@@ -819,11 +819,11 @@
         "experience": 68
       },
       "age": 200,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 72,
-      "ageMultiplier": 0.86,
-      "power": 61.6
+      "ageMultiplier": 1,
+      "power": 71.9
     },
     "bilbo-baggins": {
       "name": "Bilbo Baggins",
@@ -838,11 +838,11 @@
         "experience": 55
       },
       "age": 111,
-      "maxAge": 130,
+      "maxAge": 135,
       "vigor": "M",
       "rawScore": 60.1,
-      "ageMultiplier": 0.59,
-      "power": 35.7
+      "ageMultiplier": 0.62,
+      "power": 37.5
     },
     "bill-ferny": {
       "name": "Bill Ferny",
@@ -895,11 +895,11 @@
         "experience": 66
       },
       "age": 195,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 71.4,
-      "ageMultiplier": 0.85,
-      "power": 60.8
+      "ageMultiplier": 1,
+      "power": 71.4
     },
     "boldog": {
       "name": "Boldog",
@@ -914,11 +914,11 @@
         "experience": 58
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 66.5,
-      "ageMultiplier": 0.95,
-      "power": 63.3
+      "ageMultiplier": 1,
+      "power": 66.5
     },
     "bolg": {
       "name": "Bolg",
@@ -937,7 +937,7 @@
       "vigor": "T",
       "rawScore": 73.6,
       "ageMultiplier": 0.97,
-      "power": 73.3
+      "power": 71.5
     },
     "bombur": {
       "name": "Bombur",
@@ -952,11 +952,11 @@
         "experience": 60
       },
       "age": 200,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 56.6,
-      "ageMultiplier": 0.86,
-      "power": 48.5
+      "ageMultiplier": 1,
+      "power": 56.6
     },
     "bor-the-faithful": {
       "name": "Bor the Faithful",
@@ -1275,11 +1275,11 @@
         "experience": 91
       },
       "age": 252,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 87.9,
-      "ageMultiplier": 0.9,
-      "power": 78.8
+      "ageMultiplier": 0.97,
+      "power": 84.8
     },
     "damrod": {
       "name": "Damrod",
@@ -1313,11 +1313,11 @@
         "experience": 20
       },
       "age": 30,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 45.6,
-      "ageMultiplier": 0.88,
-      "power": 40.3
+      "ageMultiplier": 1,
+      "power": 45.6
     },
     "denethor-ii": {
       "name": "Denethor II",
@@ -1389,11 +1389,11 @@
         "experience": 60
       },
       "age": 120,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 71.4,
-      "ageMultiplier": 0.79,
-      "power": 56.6
+      "ageMultiplier": 0.89,
+      "power": 63.3
     },
     "dori": {
       "name": "Dori",
@@ -1408,11 +1408,11 @@
         "experience": 68
       },
       "age": 210,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 74,
-      "ageMultiplier": 0.86,
-      "power": 63.9
+      "ageMultiplier": 0.99,
+      "power": 73.6
     },
     "dorlas": {
       "name": "Dorlas",
@@ -1450,7 +1450,7 @@
       "vigor": "T",
       "rawScore": 78.2,
       "ageMultiplier": 0.93,
-      "power": 77.3
+      "power": 72.4
     },
     "durin-the-deathless": {
       "name": "Durin the Deathless",
@@ -1469,7 +1469,7 @@
       "vigor": "T",
       "rawScore": 88.3,
       "ageMultiplier": 0.87,
-      "power": 86.4
+      "power": 76.7
     },
     "durins-bane": {
       "name": "Durin's Bane",
@@ -1484,11 +1484,11 @@
         "experience": 97
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 86.1,
-      "ageMultiplier": 0.95,
-      "power": 82
+      "ageMultiplier": 1,
+      "power": 86.1
     },
     "dwalin": {
       "name": "Dwalin",
@@ -1503,11 +1503,11 @@
         "experience": 77
       },
       "age": 340,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 76.8,
-      "ageMultiplier": 0.96,
-      "power": 74.1
+      "ageMultiplier": 0.86,
+      "power": 66.4
     },
     "earendil": {
       "name": "Eärendil",
@@ -1522,11 +1522,11 @@
         "experience": 99
       },
       "age": 7000,
-      "maxAge": 12000,
-      "vigor": "I",
+      "maxAge": 8000,
+      "vigor": "M",
       "rawScore": 94.8,
-      "ageMultiplier": 0.89,
-      "power": 84.7
+      "ageMultiplier": 0.57,
+      "power": 54.4
     },
     "earnil-ii": {
       "name": "Eärnil II",
@@ -1659,7 +1659,7 @@
       "vigor": "T",
       "rawScore": 81.7,
       "ageMultiplier": 0.99,
-      "power": 81.5
+      "power": 80.5
     },
     "elenwe": {
       "name": "Elenwë",
@@ -1712,11 +1712,11 @@
         "experience": 80
       },
       "age": 2900,
-      "maxAge": 12000,
-      "vigor": "I",
+      "maxAge": 8000,
+      "vigor": "M",
       "rawScore": 82.7,
-      "ageMultiplier": 0.77,
-      "power": 63.8
+      "ageMultiplier": 0.98,
+      "power": 80.8
     },
     "elrohir": {
       "name": "Elrohir",
@@ -1731,11 +1731,11 @@
         "experience": 80
       },
       "age": 2900,
-      "maxAge": 12000,
-      "vigor": "I",
+      "maxAge": 8000,
+      "vigor": "M",
       "rawScore": 82.7,
-      "ageMultiplier": 0.77,
-      "power": 63.8
+      "ageMultiplier": 0.98,
+      "power": 80.8
     },
     "elrond": {
       "name": "Elrond",
@@ -1750,11 +1750,11 @@
         "experience": 91
       },
       "age": 6500,
-      "maxAge": 12000,
-      "vigor": "I",
+      "maxAge": 8000,
+      "vigor": "M",
       "rawScore": 88.2,
-      "ageMultiplier": 0.88,
-      "power": 77.8
+      "ageMultiplier": 0.63,
+      "power": 55.9
     },
     "elros": {
       "name": "Elros",
@@ -1773,7 +1773,7 @@
       "vigor": "T",
       "rawScore": 84.6,
       "ageMultiplier": 0.87,
-      "power": 82.8
+      "power": 73.6
     },
     "elwing": {
       "name": "Elwing",
@@ -1788,11 +1788,11 @@
         "experience": 78
       },
       "age": 7000,
-      "maxAge": 12000,
-      "vigor": "I",
+      "maxAge": 8000,
+      "vigor": "M",
       "rawScore": 74.3,
-      "ageMultiplier": 0.89,
-      "power": 66.4
+      "ageMultiplier": 0.57,
+      "power": 42.6
     },
     "eol": {
       "name": "Eöl",
@@ -1819,18 +1819,18 @@
       "species": "Man",
       "faction": "Rohan",
       "stats": {
-        "strength": 86,
-        "mental": 75,
-        "weapon": 90,
-        "agility": 84,
-        "experience": 70
+        "strength": 66,
+        "mental": 54,
+        "weapon": 68,
+        "agility": 66,
+        "experience": 40
       },
       "age": 28,
       "maxAge": 90,
       "vigor": "M",
-      "rawScore": 81.4,
+      "rawScore": 59,
       "ageMultiplier": 1,
-      "power": 81.1
+      "power": 58.9
     },
     "eonwe": {
       "name": "Eönwë",
@@ -1845,11 +1845,11 @@
         "experience": 99
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 95.1,
-      "ageMultiplier": 0.95,
-      "power": 90.6
+      "ageMultiplier": 1,
+      "power": 95.1
     },
     "eorl": {
       "name": "Eorl",
@@ -1868,7 +1868,7 @@
       "vigor": "T",
       "rawScore": 70.7,
       "ageMultiplier": 0.99,
-      "power": 70.6
+      "power": 70.3
     },
     "eowyn": {
       "name": "Éowyn",
@@ -1997,11 +1997,11 @@
         "experience": 48
       },
       "age": 55,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 58,
-      "ageMultiplier": 0.94,
-      "power": 54.6
+      "ageMultiplier": 0.86,
+      "power": 49.6
     },
     "fatty-bolger": {
       "name": "Fatty Bolger",
@@ -2016,11 +2016,11 @@
         "experience": 20
       },
       "age": 30,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 37.4,
-      "ageMultiplier": 0.88,
-      "power": 33.1
+      "ageMultiplier": 1,
+      "power": 37.4
     },
     "feanor": {
       "name": "Fëanor",
@@ -2073,11 +2073,11 @@
         "experience": 55
       },
       "age": 82,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 73.6,
-      "ageMultiplier": 0.76,
-      "power": 56.3
+      "ageMultiplier": 0.83,
+      "power": 61
     },
     "finarfin": {
       "name": "Finarfin",
@@ -2301,11 +2301,11 @@
         "experience": 45
       },
       "age": 51,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 57.2,
-      "ageMultiplier": 0.96,
-      "power": 55
+      "ageMultiplier": 0.89,
+      "power": 50.7
     },
     "galadriel": {
       "name": "Galadriel",
@@ -2434,11 +2434,11 @@
         "experience": 60
       },
       "age": 130,
-      "maxAge": 130,
+      "maxAge": 135,
       "vigor": "M",
       "rawScore": 52.2,
-      "ageMultiplier": 0.45,
-      "power": 23.5
+      "ageMultiplier": 0.49,
+      "power": 25.4
     },
     "ghan-buri-ghan": {
       "name": "Ghân-buri-Ghân",
@@ -2457,7 +2457,7 @@
       "vigor": "T",
       "rawScore": 65.7,
       "ageMultiplier": 0.97,
-      "power": 65.4
+      "power": 64
     },
     "gil-galad": {
       "name": "Gil-galad",
@@ -2510,11 +2510,11 @@
         "experience": 100
       },
       "age": 139,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 98,
-      "ageMultiplier": 0.81,
-      "power": 79.2
+      "ageMultiplier": 0.92,
+      "power": 89.9
     },
     "girion": {
       "name": "Girion",
@@ -2567,11 +2567,11 @@
         "experience": 74
       },
       "age": 236,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 75.2,
-      "ageMultiplier": 0.88,
-      "power": 66.5
+      "ageMultiplier": 0.98,
+      "power": 73.6
     },
     "glorfindel": {
       "name": "Glorfindel",
@@ -2647,7 +2647,7 @@
       "vigor": "T",
       "rawScore": 61,
       "ageMultiplier": 0.88,
-      "power": 59.8
+      "power": 53.8
     },
     "gorbag": {
       "name": "Gorbag",
@@ -2666,7 +2666,7 @@
       "vigor": "T",
       "rawScore": 67.1,
       "ageMultiplier": 0.97,
-      "power": 66.8
+      "power": 65.1
     },
     "gothmog": {
       "name": "Gothmog",
@@ -2681,11 +2681,11 @@
         "experience": 99
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 89.4,
-      "ageMultiplier": 0.95,
-      "power": 85.2
+      "ageMultiplier": 1,
+      "power": 89.4
     },
     "great-goblin": {
       "name": "Great Goblin",
@@ -2704,7 +2704,7 @@
       "vigor": "T",
       "rawScore": 68.7,
       "ageMultiplier": 0.99,
-      "power": 68.7
+      "power": 68.4
     },
     "great-huorn": {
       "name": "Great Huorn",
@@ -2818,7 +2818,7 @@
       "vigor": "T",
       "rawScore": 66.7,
       "ageMultiplier": 0.99,
-      "power": 66.6
+      "power": 66.3
     },
     "gror": {
       "name": "Grór",
@@ -2833,11 +2833,11 @@
         "experience": 74
       },
       "age": 250,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 71.5,
-      "ageMultiplier": 0.89,
-      "power": 64
+      "ageMultiplier": 0.97,
+      "power": 69.2
     },
     "guilin": {
       "name": "Guilin",
@@ -2875,7 +2875,7 @@
       "vigor": "T",
       "rawScore": 72.1,
       "ageMultiplier": 0.96,
-      "power": 71.6
+      "power": 68.9
     },
     "gwindor": {
       "name": "Gwindor",
@@ -3042,11 +3042,11 @@
         "experience": 50
       },
       "age": 72,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 50.8,
-      "ageMultiplier": 0.85,
-      "power": 43.3
+      "ageMultiplier": 0.72,
+      "power": 36.4
     },
     "hardang": {
       "name": "Hardang",
@@ -3103,7 +3103,7 @@
       "vigor": "T",
       "rawScore": 75.9,
       "ageMultiplier": 0.98,
-      "power": 75.6
+      "power": 74.1
     },
     "herumor": {
       "name": "Herumor",
@@ -3122,7 +3122,7 @@
       "vigor": "T",
       "rawScore": 75.4,
       "ageMultiplier": 0.97,
-      "power": 75.1
+      "power": 73.3
     },
     "horn-of-the-mark": {
       "name": "Horn of the Mark",
@@ -3251,11 +3251,11 @@
         "experience": 81
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 72.2,
-      "ageMultiplier": 0.95,
-      "power": 68.7
+      "ageMultiplier": 1,
+      "power": 72.2
     },
     "imrahil": {
       "name": "Imrahil",
@@ -3384,11 +3384,11 @@
         "experience": 55
       },
       "age": 77,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 73.4,
-      "ageMultiplier": 0.76,
-      "power": 55.8
+      "ageMultiplier": 0.82,
+      "power": 60.2
     },
     "king-of-the-dead": {
       "name": "King of the Dead",
@@ -3426,7 +3426,7 @@
       "vigor": "T",
       "rawScore": 69.7,
       "ageMultiplier": 0.93,
-      "power": 68.9
+      "power": 65
     },
     "leaflock": {
       "name": "Leaflock",
@@ -3498,11 +3498,11 @@
         "experience": 25
       },
       "age": 78,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 39.8,
-      "ageMultiplier": 0.82,
-      "power": 32.5
+      "ageMultiplier": 0.66,
+      "power": 26.4
     },
     "lothiriel": {
       "name": "Lothíriel",
@@ -3536,11 +3536,11 @@
         "experience": 84
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 83.5,
-      "ageMultiplier": 0.95,
-      "power": 79.5
+      "ageMultiplier": 1,
+      "power": 83.5
     },
     "luthien": {
       "name": "Lúthien",
@@ -3624,18 +3624,18 @@
       "species": "Elf",
       "faction": "Gondolin",
       "stats": {
-        "strength": 80,
-        "mental": 90,
-        "weapon": 80,
-        "agility": 85,
-        "experience": 80
+        "strength": 92,
+        "mental": 94,
+        "weapon": 100,
+        "agility": 89,
+        "experience": 89
       },
       "age": 190,
       "maxAge": 4500,
       "vigor": "I",
-      "rawScore": 82.7,
+      "rawScore": 93.2,
       "ageMultiplier": 0.64,
-      "power": 53.1
+      "power": 59.9
     },
     "maglor": {
       "name": "Maglor",
@@ -3764,11 +3764,11 @@
         "experience": 98
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 85.1,
-      "ageMultiplier": 0.95,
-      "power": 81.1
+      "ageMultiplier": 1,
+      "power": 85.1
     },
     "melkor-prime": {
       "name": "Melkor (Prime)",
@@ -3806,7 +3806,7 @@
       "vigor": "T",
       "rawScore": 68.1,
       "ageMultiplier": 0.97,
-      "power": 67.8
+      "power": 66.3
     },
     "meriadoc-brandybuck": {
       "name": "Meriadoc Brandybuck",
@@ -3821,11 +3821,11 @@
         "experience": 40
       },
       "age": 37,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 59,
       "ageMultiplier": 0.97,
-      "power": 57.5
+      "power": 57.4
     },
     "mim": {
       "name": "Mîm",
@@ -3844,7 +3844,7 @@
       "vigor": "T",
       "rawScore": 60.9,
       "ageMultiplier": 0.97,
-      "power": 60.6
+      "power": 58.8
     },
     "morgoth-diminished": {
       "name": "Morgoth (Diminished)",
@@ -3901,7 +3901,7 @@
       "vigor": "T",
       "rawScore": 68.1,
       "ageMultiplier": 0.99,
-      "power": 68
+      "power": 67.4
     },
     "mouth-of-sauron": {
       "name": "Mouth of Sauron",
@@ -3920,7 +3920,7 @@
       "vigor": "T",
       "rawScore": 79.6,
       "ageMultiplier": 0.88,
-      "power": 78
+      "power": 69.8
     },
     "nain": {
       "name": "Náin",
@@ -3935,11 +3935,11 @@
         "experience": 76
       },
       "age": 134,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 79.3,
-      "ageMultiplier": 0.8,
-      "power": 63.8
+      "ageMultiplier": 0.91,
+      "power": 72.1
     },
     "nazgul": {
       "name": "Nazgûl",
@@ -3954,11 +3954,11 @@
         "experience": 100
       },
       "age": 4100,
-      "maxAge": 15000,
+      "maxAge": 12000,
       "vigor": "I",
       "rawScore": 93.7,
-      "ageMultiplier": 0.79,
-      "power": 73.6
+      "ageMultiplier": 0.81,
+      "power": 76.2
     },
     "nerdanel": {
       "name": "Nerdanel",
@@ -4068,11 +4068,11 @@
         "experience": 66
       },
       "age": 205,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 71.5,
-      "ageMultiplier": 0.86,
-      "power": 61.5
+      "ageMultiplier": 1,
+      "power": 71.3
     },
     "oin": {
       "name": "Óin",
@@ -4087,11 +4087,11 @@
         "experience": 72
       },
       "age": 167,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 72.9,
-      "ageMultiplier": 0.83,
-      "power": 60.5
+      "ageMultiplier": 0.96,
+      "power": 70
     },
     "old-man-willow": {
       "name": "Old Man Willow",
@@ -4125,11 +4125,11 @@
         "experience": 32
       },
       "age": 82,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 27.5,
-      "ageMultiplier": 0.79,
-      "power": 21.8
+      "ageMultiplier": 0.63,
+      "power": 17.2
     },
     "olog-hai": {
       "name": "Olog-hai",
@@ -4182,11 +4182,11 @@
         "experience": 62
       },
       "age": 190,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 66.8,
-      "ageMultiplier": 0.85,
-      "power": 56.7
+      "ageMultiplier": 1,
+      "power": 66.6
     },
     "orodreth": {
       "name": "Orodreth",
@@ -4277,11 +4277,11 @@
         "experience": 97
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 92.5,
-      "ageMultiplier": 0.95,
-      "power": 88.1
+      "ageMultiplier": 1,
+      "power": 92.5
     },
     "pallando": {
       "name": "Pallando",
@@ -4296,11 +4296,11 @@
         "experience": 77
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 71.5,
-      "ageMultiplier": 0.95,
-      "power": 68.1
+      "ageMultiplier": 1,
+      "power": 71.5
     },
     "pengolodh": {
       "name": "Pengolodh",
@@ -4334,11 +4334,11 @@
         "experience": 35
       },
       "age": 29,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 55.8,
-      "ageMultiplier": 0.87,
-      "power": 48.6
+      "ageMultiplier": 0.98,
+      "power": 54.9
     },
     "quickbeam": {
       "name": "Quickbeam",
@@ -4372,11 +4372,11 @@
         "experience": 89
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 81.4,
-      "ageMultiplier": 0.95,
-      "power": 77.5
+      "ageMultiplier": 1,
+      "power": 81.4
     },
     "roac": {
       "name": "Roäc",
@@ -4395,7 +4395,7 @@
       "vigor": "T",
       "rawScore": 46,
       "ageMultiplier": 0.96,
-      "power": 45.7
+      "power": 44
     },
     "rog": {
       "name": "Rog",
@@ -4429,11 +4429,11 @@
         "experience": 20
       },
       "age": 28,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 41.9,
-      "ageMultiplier": 0.86,
-      "power": 36
+      "ageMultiplier": 0.97,
+      "power": 40.5
     },
     "rumil": {
       "name": "Rúmil",
@@ -4486,11 +4486,11 @@
         "experience": 85
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 72.6,
-      "ageMultiplier": 0.95,
-      "power": 69.2
+      "ageMultiplier": 1,
+      "power": 72.6
     },
     "samwise-gamgee": {
       "name": "Samwise Gamgee",
@@ -4505,11 +4505,11 @@
         "experience": 42
       },
       "age": 38,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 61.2,
-      "ageMultiplier": 0.99,
-      "power": 60.4
+      "ageMultiplier": 0.97,
+      "power": 59.2
     },
     "saruman": {
       "name": "Saruman",
@@ -4524,11 +4524,11 @@
         "experience": 96
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 87.7,
-      "ageMultiplier": 0.95,
-      "power": 83.5
+      "ageMultiplier": 1,
+      "power": 87.7
     },
     "sauron": {
       "name": "Sauron",
@@ -4543,11 +4543,11 @@
         "experience": 99
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 92.1,
-      "ageMultiplier": 0.95,
-      "power": 87.7
+      "ageMultiplier": 1,
+      "power": 92.1
     },
     "scatha": {
       "name": "Scatha",
@@ -4623,7 +4623,7 @@
       "vigor": "T",
       "rawScore": 69,
       "ageMultiplier": 0.98,
-      "power": 68.8
+      "power": 67.9
     },
     "shelob": {
       "name": "Shelob",
@@ -4642,7 +4642,7 @@
       "vigor": "T",
       "rawScore": 76.8,
       "ageMultiplier": 0.91,
-      "power": 75.7
+      "power": 69.7
     },
     "skinbark": {
       "name": "Skinbark",
@@ -4699,7 +4699,7 @@
       "vigor": "T",
       "rawScore": 79.5,
       "ageMultiplier": 0.99,
-      "power": 79.5
+      "power": 79.1
     },
     "tar-ancalime": {
       "name": "Tar-Ancalimë",
@@ -4718,7 +4718,7 @@
       "vigor": "T",
       "rawScore": 72,
       "ageMultiplier": 0.95,
-      "power": 71.4
+      "power": 68.5
     },
     "tar-atanamir": {
       "name": "Tar-Atanamir",
@@ -4737,7 +4737,7 @@
       "vigor": "T",
       "rawScore": 77.5,
       "ageMultiplier": 0.99,
-      "power": 77.4
+      "power": 77.1
     },
     "tar-minastir": {
       "name": "Tar-Minastir",
@@ -4756,7 +4756,7 @@
       "vigor": "T",
       "rawScore": 80.8,
       "ageMultiplier": 0.99,
-      "power": 80.7
+      "power": 80.4
     },
     "tar-miriel": {
       "name": "Tar-Míriel",
@@ -4790,11 +4790,11 @@
         "experience": 30
       },
       "age": 38,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 38.6,
-      "ageMultiplier": 0.99,
-      "power": 38.1
+      "ageMultiplier": 0.97,
+      "power": 37.3
     },
     "telchar": {
       "name": "Telchar",
@@ -4809,11 +4809,11 @@
         "experience": 72
       },
       "age": 350,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 67.5,
-      "ageMultiplier": 0.97,
-      "power": 65.7
+      "ageMultiplier": 0.85,
+      "power": 57.4
     },
     "theoden": {
       "name": "Théoden",
@@ -4885,11 +4885,11 @@
         "experience": 82
       },
       "age": 195,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 85,
-      "ageMultiplier": 0.85,
-      "power": 72.4
+      "ageMultiplier": 1,
+      "power": 84.9
     },
     "thorondor": {
       "name": "Thorondor",
@@ -4923,11 +4923,11 @@
         "experience": 78
       },
       "age": 209,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 80.1,
-      "ageMultiplier": 0.86,
-      "power": 69.1
+      "ageMultiplier": 0.99,
+      "power": 79.7
     },
     "thrain-ii": {
       "name": "Thrain II",
@@ -4980,11 +4980,11 @@
         "experience": 78
       },
       "age": 278,
-      "maxAge": 700,
+      "maxAge": 350,
       "vigor": "T",
       "rawScore": 77.8,
-      "ageMultiplier": 0.92,
-      "power": 71.3
+      "ageMultiplier": 0.94,
+      "power": 73.1
     },
     "thuringwethil": {
       "name": "Thuringwethil",
@@ -4999,11 +4999,11 @@
         "experience": 78
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 74.4,
-      "ageMultiplier": 0.95,
-      "power": 70.9
+      "ageMultiplier": 1,
+      "power": 74.4
     },
     "tilion": {
       "name": "Tilion",
@@ -5018,11 +5018,11 @@
         "experience": 85
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 82.4,
-      "ageMultiplier": 0.95,
-      "power": 78.5
+      "ageMultiplier": 1,
+      "power": 82.4
     },
     "tom": {
       "name": "Tom",
@@ -5041,7 +5041,7 @@
       "vigor": "T",
       "rawScore": 56.4,
       "ageMultiplier": 0.96,
-      "power": 56
+      "power": 53.9
     },
     "tom-bombadil": {
       "name": "Tom Bombadil",
@@ -5189,11 +5189,11 @@
         "experience": 90
       },
       "age": 40000,
-      "maxAge": 50000,
+      "maxAge": 40000,
       "vigor": "I",
       "rawScore": 74.2,
-      "ageMultiplier": 0.95,
-      "power": 70.7
+      "ageMultiplier": 1,
+      "power": 74.2
     },
     "uldor-the-accursed": {
       "name": "Uldor the Accursed",
@@ -5383,7 +5383,7 @@
       "vigor": "T",
       "rawScore": 83.1,
       "ageMultiplier": 0.96,
-      "power": 82.4
+      "power": 79.4
     },
     "will-whitfoot": {
       "name": "Will Whitfoot",
@@ -5398,11 +5398,11 @@
         "experience": 32
       },
       "age": 70,
-      "maxAge": 130,
+      "maxAge": 100,
       "vigor": "M",
       "rawScore": 33.2,
-      "ageMultiplier": 0.86,
-      "power": 28.7
+      "ageMultiplier": 0.73,
+      "power": 24.4
     },
     "william-huggins": {
       "name": "William Huggins",
@@ -5421,7 +5421,7 @@
       "vigor": "T",
       "rawScore": 55.2,
       "ageMultiplier": 0.96,
-      "power": 54.8
+      "power": 52.7
     },
     "witch-king-of-angmar": {
       "name": "Witch-king of Angmar",
