@@ -52,7 +52,11 @@ function buildFighterTokens(c) {
     .filter(Boolean);
   // One pass each for clean and split: no double scan, no wasted allocation.
   const tokens = raw.map((t) => clean(t));
-  const cwords = raw.map((t) => t.split(WORD_SPLIT_RE));
+  // Lowercase the pre-split word list so the whole-word tier (score 80) fires
+  // case-insensitively: queries arrive normalized while raw names carry case
+  // ("Gandalf the Grey"), and without this the 80-point tier silently skipped
+  // every camel/initial-cased word and demoted whole-word hits to substring.
+  const cwords = raw.map((t) => t.toLowerCase().split(WORD_SPLIT_RE));
   const ctokens = tokens;
   return { tokens, ctokens, cwords };
 }
