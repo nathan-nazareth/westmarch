@@ -110,6 +110,11 @@ function wireHistoryList(ul) {
                  (m.winner === stale.dataset.staleLoser && m.loser === stale.dataset.staleWinner))
       );
       remember(list);
+      // The module-level contract (see historyOffset's declaration): the list
+      // refreshes after a stale-row dismissal back to the top of whichever
+      // order was in effect. Reset before the re-render or a paged reader
+      // keeps slicing from their old offset against a shorter list.
+      historyOffset = 0;
       loadHistory();
       setFooter();
       // Dismissing a row rebuilds the list, so keyboard focus would be
