@@ -13,7 +13,7 @@
   --ink-soft: #b8a890;
   --ink-faint: #8a7a5f;
   --gold: #c9a227;
-  --gold-bright: #e6c75a;
+  /* --gold-bright rides the shared theme.css accent — no local re-declaration */
   --blood: #a03325;
   --moss: #6b8e4b;
   --slate: #4a5a6a;

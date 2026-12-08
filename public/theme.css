@@ -19,6 +19,7 @@
 
   /* Accents */
   --gold:      #c9a961;  /* Westmarch gold — headlines, highlights */
+  --gold-bright: #e6c75a; /* lifted gold — focus rings, badges, power readouts */
   --gold-deep: #a08141;
   --rune:      #8fae8b;  /* secondary accent */
   --ember:     #d07a5a;  /* alerts, damage */
