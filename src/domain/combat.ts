@@ -156,13 +156,13 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
   // math. Any out-of-band value falls back to the original expression, which
   // is also the value the table stores for the in-band cells.
   const n = ageIn | 0, d = maxAgeIn | 0;
-  // Hoist the per-vigor cell table into one local, mirroring powerScore: the
-  // in-band fast path then reads the age effect off a plain array instead of
-  // re-dispatching the AGE_TABLE object read on every call - the same frozen
-  // cells, so the result is bit-identical.
-  const cells = AGE_TABLE[vigorIn];
+  // Keep the AGE_TABLE dispatch inside the in-band branch: the old hoisted
+  // local made even out-of-band calls pay the cell-table read they never
+  // use, so the fallback now touches the frozen table only when the bounds
+  // test actually passes. In-band cells are the same frozen values, so the
+  // result stays bit-identical.
   if (n >= 0 && n <= 10 && d >= 0 && d <= 10) {
-    return cells[n * 11 + d];
+    return AGE_TABLE[vigorIn][n * 11 + d];
   }
   return outOfBandAgeEffect(ageIn, maxAgeIn, vigorIn);
 }
@@ -241,11 +241,6 @@ export function powerScore(s: Stats): number {
     (s as Fighter).raw = raw;
   }
   const n = age | 0, d = maxAge | 0;
-  // Hoist the per-vigor cell table into one local: the in-band fast path reads
-  // the age effect off a plain array instead of re-dispatching the AGE_TABLE
-  // object read per scored fighter - the same frozen cells, so the power is
-  // bit-identical.
-  const cells = AGE_TABLE[vigor];
   // Out-of-band values go straight to the shared fallback: ageEffect would
   // re-test the bounds this call just failed and re-load AGE_TABLE for a
   // fallback that never uses it — outOfBandAgeEffect returns the same
@@ -255,9 +250,13 @@ export function powerScore(s: Stats): number {
   // (twice per duel, plus every standings build), so the intermediate
   // local cost a stack slot and a move with no consumer. The expression
   // is unchanged, so every one-decimal power stays bit-identical.
+  // The frozen cell table is now probed only inside the in-band arm of the
+  // ternary: the old hoisted `cells` local made every out-of-band scoring
+  // pay an AGE_TABLE dispatch it never consumes. The in-band fast path reads
+  // the same frozen cells, so every one-decimal power stays bit-identical.
   const factor: number =
     n >= 0 && n <= 10 && d >= 0 && d <= 10
-      ? cells[n * 11 + d]!
+      ? AGE_TABLE[vigor][n * 11 + d]!
       : outOfBandAgeEffect(age, maxAge, vigor);
   // Write the finished power back onto the fighter under its declared `power`
   // field — the same deterministic write-back cache powerOf and resolveFight
