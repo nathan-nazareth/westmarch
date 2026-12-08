@@ -114,7 +114,10 @@ h1 {
 .search-clear {
   position: absolute;
   top: 50%;
-  right: 8px;
+  /* The right inset rides the shared second step of the spacing scale instead
+     of a free 8px, so the clear-search affordance stays single-sourced with
+     the input padding above when the scale is refreshed. */
+  right: var(--space-2);
   transform: translateY(-50%);
   width: 28px;
   height: 28px;

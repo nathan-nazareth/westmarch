@@ -1325,15 +1325,25 @@ const HOT_FIGHT_SCAN = 8;
       // ring fully covers free of per-poll row-object allocation.
       pendingRows.length = 0;
       let pooled = 0;
+      // Hoist the ring's newest index into a local and decrement it under
+      // the mask each step: the walk order and every slot are unchanged, but
+      // the loop body no longer re-reads pendingSeq or re-does the
+      // subtract-per-row - the most-polled endpoint pays one counter read
+      // per poll instead of one per pending row. Indexed assignment into the
+      // pre-cleared pendingRows replaces push: the array is already sized 0
+      // and the element count is `pooled` either way, so the response is
+      // identical with no array-method dispatch per row.
+      let ringIdx = pendingSeq - 1;
       for (let i = 0; i < pendingCount; i++) {
         // Every slot is pre-initialised at construction, so the poll path
         // copies plain fields - no null guard on the ring read.
-        const entry = pendingFights[(pendingSeq - 1 - i) & PENDING_HISTORY_MASK];
+        const entry = pendingFights[ringIdx & PENDING_HISTORY_MASK];
+        ringIdx--;
         const row = pendingRowPool[pooled++];
         row.winner = entry.winner;
         row.loser = entry.loser;
         row.fought_at = entry.foughtAt;
-        pendingRows.push(row);
+        pendingRows[pooled - 1] = row;
       }
       // Repeated polls while the pending overlay is too small hit SQLite once
       // and read the cached rows on every subsequent poll; the cache clears
