@@ -106,10 +106,16 @@ export function showVerdict(result) {
   if (rematchBtn) {
     rematchBtn.setAttribute("tabindex", "-1");
     rematchBtn.focus({ preventScroll: true });
+    // The verdict can open below the fold on a short screen: preventScroll keeps
+    // the focus hand-off from jumping a settled viewport, but it can also strand
+    // the reader out of sight. "nearest" brings the panel into view only when it
+    // is not already on screen, so a short viewport is never left stranded.
+    rematchBtn.scrollIntoView({ block: "nearest" });
   } else {
     const verdictTitle = $("verdict-title");
     verdictTitle.setAttribute("tabindex", "-1");
     verdictTitle.focus({ preventScroll: true });
+    verdictTitle.scrollIntoView({ block: "nearest" });
   }
 
   const wCard = $(`card-${winnerSide}`), lCard = $(`card-${loserSide}`);
