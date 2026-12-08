@@ -140,7 +140,7 @@ body {
 
 .guide-search { position: relative; flex: 1 1 240px; max-width: 400px; min-width: 200px; }
 .guide-search input {
-  width: 100%; padding: 9px 14px; font: inherit; font-size: .98rem;
+  width: 100%; padding: var(--space-3) var(--space-4); font: inherit; font-size: .98rem;
   color: var(--ink); background: color-mix(in srgb, var(--paper-raised) 65%, transparent);
   border: 1px solid var(--paper-edge); border-radius: var(--radius-md); outline: none;
   min-height: var(--control-height); /* match shared foundation so focus ring wraps control */
