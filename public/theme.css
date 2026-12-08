@@ -304,8 +304,10 @@ ul li:last-child, ol li:last-child, dl dd:last-child { margin-bottom: 0; }
 
 /* List markers pick up the dimmed gold accent tier instead of the body text
    colour — bullets read as quiet chrome rather than a second voice, riding
-   the same single-source accent the headings already lean on. */
-ul li::marker, ol li::marker { color: var(--gold-deep); }
+   the same single-source accent the headings already lean on. A details
+   disclosure triangle joins the rule so it answers like its list-marker
+   siblings instead of falling back to the engine's default marker tone. */
+ul li::marker, ol li::marker, details summary::marker { color: var(--gold-deep); }
 
  /* Form controls and buttons inherit the shared chrome: one type stack, one
     text colour, so an input on any page never resets to the browser default.
