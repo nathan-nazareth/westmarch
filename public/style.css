@@ -22,9 +22,10 @@
 
 body {
   font-family: var(--font-serif-plain);
+  /* The two ambient washes ride the local panel tokens instead of frozen hexes, so a palette refresh reaches the arena's room-glow the way it already reaches the --gold-wash and arena shadow in this sheet; the mixes land within a step of the hexes they replace. */
   background:
-    radial-gradient(1200px 600px at 50% -100px, #1d1710 0%, transparent 60%),
-    radial-gradient(800px 400px at 90% 110%, #14100c 0%, transparent 50%),
+    radial-gradient(1200px 600px at 50% -100px, var(--panel-raised) 0%, transparent 60%),
+    radial-gradient(800px 400px at 90% 110%, color-mix(in srgb, var(--panel) 70%, var(--bg)) 0%, transparent 50%),
     var(--bg);
   color: var(--parchment);
   line-height: 1.6;
