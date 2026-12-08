@@ -149,7 +149,7 @@ body {
   box-sizing: border-box; /* padding doesn't break the 100% width when clear button appears */
   transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
-.guide-search input:focus { border-color: var(--rubric-soft); background: color-mix(in srgb, var(--paper-raised) 92%, transparent); box-shadow: 0 0 0 3px var(--rubric-wash); }
+.guide-search input:focus { border-color: var(--rubric-soft); background: color-mix(in srgb, var(--paper-raised) 92%, transparent); box-shadow: 0 0 0 var(--focus-width) var(--rubric-wash); } /* The focus glow's spread rides the shared --focus-width token instead of a free 3px, so the ring holds to the one focus width the :focus-visible outline already uses */
 .guide-search input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px var(--paper-raised) inset; -webkit-text-fill-color: var(--ink); }
 .guide-search input:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
