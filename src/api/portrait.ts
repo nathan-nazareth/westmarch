@@ -149,6 +149,12 @@ const SVG_CACHE = new Map<string, string>();
 // so a miss pays no allocation outside the SVG string itself.
 const FALLBACK_PALETTE: [string, string] = ["#222", "#999"];
 const STOP_WORDS = ["of", "the"];
+// The initials scan probes stop words once per name word on every card miss.
+// A Set gives a guaranteed O(1) membership test instead of a linear
+// includes() scan over the array; the membership result is identical, so
+// the initials — and therefore the rendered card — stay byte-for-byte the
+// same, only the probe itself gets cheaper on the hot portrait path.
+const STOP_WORD_SET = new Set(STOP_WORDS);
 
 export function portraitSVG(c: { slug: string; name: string; species: string; faction: string }): string {
   const key = c.slug;
