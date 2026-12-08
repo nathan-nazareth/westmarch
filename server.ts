@@ -217,13 +217,15 @@ app.use("/api", async (req, res) => {
         // for a value held one scope up. The captured value is byte-for-byte
         // identical, so the compress/skip decision is unchanged.
         const acceptsGz = acceptsGzip(apiReq.acceptEncoding);
+        // The content-type is identical on both compression outcomes: hoist
+        // the single setHeader off the per-branch paths so the hottest
+        // per-request work pays it once instead of in each arm.
+        res.setHeader("content-type", "application/json; charset=utf-8");
         if (acceptsGz && worthCompressing(jsonStr.length)) {
           const gz = gzipCached(jsonStr);
-          res.setHeader("content-type", "application/json; charset=utf-8");
           res.setHeader("content-encoding", "gzip");
           res.status(result.status).send(gz);
         } else {
-          res.setHeader("content-type", "application/json; charset=utf-8");
           res.status(result.status).send(jsonStr);
         }
         break;
