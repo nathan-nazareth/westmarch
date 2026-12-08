@@ -643,7 +643,8 @@ kbd:active { background: var(--surface-2); }
    --focus-width — the ring and every page that references it now read
    one value. */
 :focus-visible {
-  outline: var(--focus-width) solid var(--gold);
+  /* The ring rides the lifted gold tier: on the dark charcoal stack the headline gold reads low-contrast against its own 2px frame, so the focus signal keeps its one accent but lands on the brighter step already reserved for high-contrast readouts — no new palette value. */
+  outline: var(--focus-width) solid var(--gold-bright);
   outline-offset: var(--sp-1); /* the ring's gap rides the shared first step of the spacing scale the button ring already uses — the literal 2px was a free value between tiers, so every focused element keeps one source */
 }
 
