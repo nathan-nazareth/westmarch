@@ -367,7 +367,10 @@ button:disabled {
 }
 /* Placeholders ride the shared muted tone, so half-filled forms never
    fall back to the browser's grey and the text stack holds on inputs too. */
-::placeholder { color: var(--text-mute); }
+/* opacity: 1 overrides the browser's default 0.5 placeholder fade, so the
+   explicit --text-mute tier is the actual rendered value instead of a 50%
+   blend on the surface — one placeholder tone across engines. */
+::placeholder { color: var(--text-mute); opacity: 1; }
 
 a {
   color: var(--gold);

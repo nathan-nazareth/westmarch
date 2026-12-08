@@ -126,8 +126,10 @@ export function prefill() {
           st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
         }
         // The mirror swap just replaced side B: point the reader at Resolve so
-        // the corrected duel starts with one keypress.
-        focusResolve();
+        // the corrected duel starts with one keypress. When the button is still
+        // settling, the fallback must land on side B's input — the stand-in the
+        // reader did not choose — not side A's, which the link already named.
+        focusResolve("b");
       }
     }
   } else {
