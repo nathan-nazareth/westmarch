@@ -400,17 +400,22 @@ ${placeholders}`,
     // write per no-op batch). When the queue is non-empty or the trim is due
     // the path is byte-identical to before, including the post-flush trim test
     // below, which still runs after totalFights has advanced.
-    if (!fightQueueLen && !(totalFights > FIGHT_CAP && totalFights > lastInlineTrimTotal)) return;
+    // Hoist the closure-captured duel counter into a plain local so the
+    // two trim guards read a stack value instead of re-resolving the closure
+    // binding on the hottest flush path; the trim update writes it back.
+    let total = totalFights;
+    if (!fightQueueLen && !(total > FIGHT_CAP && total > lastInlineTrimTotal)) return;
     beginFightWrite.run();
     try {
       flushFightsInTx();
+      total = totalFights;
       // Trim only once the total judged crosses the cap and the level has
       // not been trimmed since: below the cap, or at an already-trimmed
       // level, the DELETE would match zero rows, so skip the statement
       // instead of paying its no-op write work in every batch.
-      if (totalFights > FIGHT_CAP && totalFights > lastInlineTrimTotal) {
-        trimFightsWrite.run(totalFights - FIGHT_CAP);
-        lastInlineTrimTotal = totalFights;
+      if (total > FIGHT_CAP && total > lastInlineTrimTotal) {
+        trimFightsWrite.run(total - FIGHT_CAP);
+        lastInlineTrimTotal = total;
       }
       cachedDbFights = null;
       pendingResponseVersion++;
