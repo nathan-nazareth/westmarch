@@ -69,9 +69,25 @@ export function normalize(s: string): string {
   return out;
 }
 
+// slugify is pure, and the same roster names and aliases recur constantly on
+// the matcher and portrait hot paths (every /api/search and every duel
+// re-slugifies the same strings). Memoize per input with the same bounded
+// FIFO strategy as normalize: repeated work becomes one Map lookup while
+// memory stays capped at 512 entries. A cache miss never changes slugify's
+// output, so this strictly improves the hot path at zero risk.
+const slugCache = new Map<string, string>();
 export function slugify(s: string): string {
-  return normalize(s)
+  const key = String(s ?? "");
+  const hit = slugCache.get(key);
+  if (hit !== undefined) return hit;
+  const out = normalize(key)
     .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+  if (slugCache.size >= 512) {
+    const oldest = slugCache.keys().next().value;
+    if (oldest !== undefined) slugCache.delete(oldest);
+  }
+  slugCache.set(key, out);
+  return out;
 }
