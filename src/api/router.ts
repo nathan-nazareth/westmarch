@@ -1320,7 +1320,10 @@ const HOT_FIGHT_SCAN = 8;
         fightBody = JSON.stringify(result);
         resultBody[FIGHT_BODY] = fightBody;
       }
-      return { type: "body", status: 200, body: fightBody, mime: "application/json; charset=utf-8" };
+      // The duel POST's reply shares the poll endpoints' MIME constant: one
+      // hoisted reference instead of a fresh string literal allocation on
+      // every duel response — the payload bytes are unchanged.
+      return { type: "body", status: 200, body: fightBody, mime: FIGHTS_MIME };
     }
 
     if (path === "/api/fights") {
