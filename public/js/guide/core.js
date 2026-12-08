@@ -5,7 +5,13 @@
 
 export const $ = (id) => document.getElementById(id);
 export const content = () => $("content");
-export const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+// The escape table is hoisted to module scope: the inline arrow used to build
+// a fresh object literal on every match of every esc() call — one allocation
+// per special character on the guide's hot render path. A single module-scope
+// map keeps every escape byte-identical while dropping that per-call allocation.
+const ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const escRepl = (m) => ESC_MAP[m];
+export const esc = (s) => String(s).replace(/[&<>"']/g, escRepl);
 
 export const setTitle = (t) => { document.title = t ? `${t} — The Red Book` : "Westmarch · The Red Book"; };
 
