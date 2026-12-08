@@ -117,6 +117,10 @@ html {
   /* Reserve the scrollbar gutter up front so the themed webkit bar appearing
      or disappearing never shifts the content track — the page holds still. */
   scrollbar-gutter: stable;
+  /* When the SPA smooth-scrolls to an in-page anchor, the target section
+     lands with a top breathing gap instead of flush against the viewport
+     edge — the gap rides the shared spacing scale, one source. */
+  scroll-padding-top: var(--sp-6);
 }
 
 /* Reduced motion — the OS preference is honoured once, at the end of the
