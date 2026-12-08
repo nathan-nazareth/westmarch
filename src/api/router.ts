@@ -1484,10 +1484,16 @@ const HOT_FIGHT_SCAN = 8;
           for (; i < backfillNameIdCount; i++) if (backfillNameIdScratch[i] === lid) break;
           if (i === backfillNameIdCount) backfillNameIdScratch[backfillNameIdCount++] = lid;
         }
-        // The pre-prepared IN/UNION statement binds at most 15 ids; trailing
-        // ?s left unbound match NULL. The one retained slice replaces the
-        // former Array.from(set) allocation on this rare path.
-        const nameRows = charNamesBackfill.all(...backfillNameIdScratch.slice(0, backfillNameIdCount));
+        // The pre-prepared IN/UNION statement binds all 15 slots: the ids the
+        // page carries fill the front slots and the rest bind NULL explicitly
+        // — a NULL IN-limb matches nothing on either driver, so the rows are
+        // identical to leaving the trailing ?s unbound. The retained 15-slot
+        // bind buffer (backfillNameArgs) is filled in place instead of the
+        // former per-miss .slice() allocation, so the most-polled endpoint's
+        // rare backfill path leaves no array behind for the GC.
+        for (let i = 0; i < BACKFILL_NAME_SLOTS; i++)
+          backfillNameArgs[i] = i < backfillNameIdCount ? backfillNameIdScratch[i] : null;
+        const nameRows = charNamesBackfill.all(...backfillNameArgs);
         // Reuse the one retained id→name map: no per-miss Map allocation.
         backfillNameMap.clear();
         for (const c of nameRows) backfillNameMap.set(c.id, c.name);
