@@ -122,7 +122,7 @@ export function prefill() {
         pick("b", cand, { setInput: true, quiet: true });
         const st = document.getElementById("search-status-b");
         if (st) {
-          const msg = `Both sides named ${state.a.name} — side B now shows ${cand.name}.`;
+          const msg = `Both sides named ${state.a.name} — side B now shows ${cand.name}. Press Resolve to start the duel, or pick another warrior to change the field.`;
           st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
         }
         // The mirror swap just replaced side B: point the reader at Resolve so
