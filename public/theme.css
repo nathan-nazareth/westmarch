@@ -121,6 +121,9 @@
      refresh re-tunes them beside --base-font-size, one source. */
   --leading-base: 1.55;
   --leading-tight: 1.5;
+  /* The roomy reading-room step: the guide's prose leaves once ran a free
+     1.72, so a type refresh re-tunes all three leading steps here, one source. */
+  --leading-prose: 1.72;
 }
 
 /* Base */
