@@ -354,7 +354,15 @@ select { cursor: pointer; }
    answers like the other interactive chrome with a pointer cursor instead of
    the browser's default, so a details panel's label keeps the same affordance
    signal the buttons and selects already carry. */
-summary { cursor: pointer; }
+summary {
+   cursor: pointer;
+   /* A disclosure toggle is not selectable text: clicking it should open or
+      close the panel, not start a drag-select that competes with the affordance.
+      The shared kbd key-cap and chip already ride user-select: none on their
+      interactive siblings; the summary joins that floor so a press reads as
+      one clean signal instead of a half-selected word plus a state flip. */
+   user-select: none;
+}
 
 /* A free-form field grows in height only: the horizontal resize handle
    can stretch a textarea past the 960px container and break the card
