@@ -810,6 +810,11 @@ pre {
   /* The vertical cap rides the shared --code-panel-h token instead of a free
      24rem, so a code panel's scroll track holds to one source. */
   max-height: var(--code-panel-h);
+  /* The panel's scroll track contains its own momentum: reaching the edge of
+     the code block stops the page from scrolling behind it — the same
+     self-contained scroll treatment overflow-x and overflow-y already give
+     the panel's axes, one source. */
+  overscroll-behavior: contain;
   margin: 0 0 var(--sp-3);
   /* Block code rides the same compact type step the inline code chrome
      already reads in, so a code panel never typesets larger than the
