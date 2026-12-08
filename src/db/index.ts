@@ -83,16 +83,15 @@ function getQuery(sql: string): QueryResult {
   let q = queryResultCache.get(sql);
   if (!q) {
     const stmt = getStmt(sql);
-    // The chunked-INSERT convention (`statement.run(args)` with a plain
-    // array) holds for run() on both bun:sqlite and the Worker's sql.js
-    // driver, so the hot write path passes the bind array through without
-    // a rest-spread allocation. all()/get() on bun:sqlite interpret a
-    // single array argument as named parameters, so they keep the spread
-    // binding form.
+    // The chunked-INSERT convention binds a plain array of values. The
+    // underlying driver binds one value per argument (the same convention
+    // all()/get() use), so run() passes the bind array through the spread
+    // form too: a bare-array argument reaches the driver as a single bind
+    // slot and the flush/trim writes on the hot path bind nothing.
     q = {
       all: (...params: any[]) => stmt.all(...params),
       get: (...params: any[]) => stmt.get(...params) ?? null,
-      run: (...params: any[]) => (stmt as unknown as { run(v: unknown): any }).run(params),
+      run: (...params: any[]) => stmt.run(...params),
       prepare: (s: string) => getStmt(s),
     };
     queryResultCache.set(sql, q);
