@@ -212,10 +212,12 @@ document.addEventListener("click", (e) => {
   const btn = $("fight-btn");
   if (!btn || btn.disabled) {
     // No warriors picked yet, or the pair is a mirror duel and Resolve is dead
-    // — route to whichever slot still needs a name (or side A when the mirror
-    // duel blocks the button) and bring it into view on a long page, so the
-    // tap never leaves the reader staring at the floater with no feedback.
-    const side = !state.a ? "a" : !state.b ? "b" : "a";
+    // — route to whichever slot still needs a name (side B when the mirror
+    // duel blocks the button, matching the "f" and "/" shortcuts that hand
+    // keyboard readers to side B on the same board) and bring it into view
+    // on a long page, so the tap never leaves the reader staring at the
+    // floater with no feedback.
+    const side = state.a ? "b" : "a";
     const input = $(`input-${side}`);
     if (input) { input.focus(); input.select(); input.scrollIntoView({ block: "nearest" }); }
     return;
