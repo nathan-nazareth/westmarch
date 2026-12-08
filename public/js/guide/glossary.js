@@ -15,6 +15,7 @@ const GLOSS_KIND_LABEL = { character: "person", place: "place", word: "word", ar
 const glossNorm = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 let glossaryCache = null;
+let glossKeyHandler = null; // module-scoped so each render can remove the previous listener
 async function getGlossary() {
   if (glossaryCache) return glossaryCache;
   const d = await getJson("/api/guide/glossary");
@@ -168,8 +169,11 @@ export async function renderGlossary(presetQuery = "") {
 
   // Keyboard shortcuts: 1–4 select the first four kinds so readers who want
   // quick access don't have to hunt for the buttons.
+  // A named handler kept on a module-scoped variable so each re-render can
+  // remove the previous listener first — otherwise the listener stacks up on
+  // every visit to the glossary and preventDefault fires N times on every key.
   const glossKindKeys = new Map([ ["1", "character"], ["2", "place"], ["3", "word"], ["4", "article"] ]);
-  document.addEventListener("keydown", (e) => {
+  const kindShortcutHandler = (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const t = e.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
@@ -179,7 +183,10 @@ export async function renderGlossary(presetQuery = "") {
     kind = mapped;
     for (const b of document.querySelectorAll(".gloss-kind")) b.classList.toggle("on", b.dataset.kind === mapped);
     paint();
-  });
+  };
+  if (glossKeyHandler) document.removeEventListener("keydown", glossKeyHandler);
+  glossKeyHandler = kindShortcutHandler;
+  document.addEventListener("keydown", glossKeyHandler);
 
   // The letter rail jumps inside the book's own page: intercept the click and
   // scroll to the heading instead of letting the browser take the hash — a
