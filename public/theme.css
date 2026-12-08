@@ -818,6 +818,11 @@ pre {
   /* A shared tab stop instead of the browser's default 8-space tab, so
      code blocks keep consistent indentation across engines. */
   tab-size: 4;
+   /* The code panel scrolls inside itself, so its inner tracks draw the
+      themed scrollbar instead of the browser's default bar — the same
+      thumb and track colours the shared floor already carries, one source. */
+   scrollbar-width: thin;
+   scrollbar-color: var(--surface-3) var(--bg);
   /* Tighten the inherited prose leading to the tight shared step — the standard
      step for monospace blocks, so multi-line code reads compact without
      fighting the surrounding prose rhythm. */

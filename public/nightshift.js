@@ -357,6 +357,16 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "0") {
     e.preventDefault();
     setFilter("all");
+    return;
+  }
+  // Escape undoes the current narrowed view: when a filter other than "all" is
+  // active, one keypress resets the board back to every session instead of
+  // hunting for the "all" chip — the same quick-exit shape the arena's
+  // two-step clear guard borrows. "all" has nothing to undo, so it is a no-op
+  // that never steals the press from the page's own handlers.
+  if (e.key === "Escape" && activeFilter !== "all") {
+    e.preventDefault();
+    setFilter("all");
   }
 });
 
