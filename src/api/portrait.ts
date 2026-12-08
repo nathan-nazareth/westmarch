@@ -143,15 +143,22 @@ function hashCode(s: string): number {
 // every hit — for no extra discrimination power.
 const SVG_CACHE = new Map<string, string>();
 
+// The two per-miss allocations the old code made for a portrait cache
+// miss: a fresh fallback-palette array for an unmeasured species, and a
+// fresh stop-word array on every name scan. Hoisted to module constants,
+// so a miss pays no allocation outside the SVG string itself.
+const FALLBACK_PALETTE: [string, string] = ["#222", "#999"];
+const STOP_WORDS = ["of", "the"];
+
 export function portraitSVG(c: { slug: string; name: string; species: string; faction: string }): string {
   const key = c.slug;
   const cached = SVG_CACHE.get(key);
   if (cached !== undefined) return cached;
-  const [dark, light] = SVG_PALETTES[c.species] ?? ["#222", "#999"];
+  const [dark, light] = SVG_PALETTES[c.species] ?? FALLBACK_PALETTE;
   const hue = hashCode(c.slug) % 36 - 18; // slight per-character variation
   const initials = xmlEscape(c.name
     .split(/[\s-]+/)
-    .filter((w) => !["of", "the"].includes(w.toLowerCase()))
+    .filter((w) => !STOP_WORDS.includes(w.toLowerCase()))
     .map((w) => w[0]).slice(0, 2).join("").toUpperCase());
   const name = xmlEscape(c.name);
   const kind = kindOf(c.slug, c.species);
