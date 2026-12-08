@@ -171,11 +171,15 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
         `${opponent.name} is already in the other slot. Choose a different warrior, ` +
         `or clear this slot to start over.`;
     const inp = $(`input-${side}`);
-    inp.focus();
     // Hand off the same way a rejected pick does: select the name the slot
     // already holds so the next keystroke replaces it instead of appending,
     // and bring the box into view in case the conflict was reached from a
     // stale dropdown on a long page — focus is never left stranded.
+    // preventScroll keeps the handoff to one smooth nearest-block scroll: a
+    // bare focus() would first jump the page to the input and the explicit
+    // scrollIntoView below would scroll it back — a visible double-jump on a
+    // long settled page, the same guard the rejected-pick paths use.
+    inp.focus({ preventScroll: true });
     inp.select();
     inp.scrollIntoView({ block: "nearest" });
     return;
