@@ -105,33 +105,41 @@ const GZIP_CACHE_MAX_ENTRIES = 64;
 const GZIP_CACHE_MAX_BYTES = 2 * 1024 * 1024;
 const gzipCache = new Map<string, Buffer>();
 let gzipCacheBytes = 0;
+// The LRU front (oldest key) is tracked explicitly so a cache hit compares
+// one string instead of allocating a fresh Map.keys() iterator on every
+// recurring JSON payload: the common hit lands mid-list, where eviction
+// cannot reach it, and the iterator recompute is paid only on the rare
+// front-hit refresh and the miss-path eviction loop below.
+let gzipFrontKey: string | null = null;
 function gzipCached(jsonStr: string): Buffer {
   const hit = gzipCache.get(jsonStr);
   if (hit) {
     // Recency refresh only where eviction can reach it: an entry that is
-    // not the current eviction front (the oldest key) already survives this
-    // round of budget trimming, so paying two more Map operations to
-    // reinsert it mid-list re-hashes the (often large) JSON key for no
-    // ordering benefit. Only the oldest entry — the one eviction would hit
-    // first — needs to be moved to the back on a hit.
-    if (gzipCache.keys().next().value === jsonStr) {
+    // not the LRU front already survives this round of budget trimming, so
+    // reinserting it mid-list re-hashes the (often large) JSON key for no
+    // ordering benefit. Only the front entry — the one eviction would hit
+    // first — is moved to the back on a hit.
+    if (gzipFrontKey !== null && gzipCache.size > 1 && jsonStr === gzipFrontKey) {
       gzipCache.delete(jsonStr);
       gzipCache.set(jsonStr, hit);
+      gzipFrontKey = gzipCache.keys().next().value ?? null;
     }
     return hit;
   }
   const gz = gzipSync(jsonStr, { level: 6 });
+  if (gzipCache.size === 0) gzipFrontKey = jsonStr;
   gzipCache.set(jsonStr, gz);
   gzipCacheBytes += jsonStr.length + gz.length;
   while (
     gzipCache.size > GZIP_CACHE_MAX_ENTRIES ||
     gzipCacheBytes > GZIP_CACHE_MAX_BYTES
   ) {
-    const oldest = gzipCache.keys().next().value as string | undefined;
-    if (oldest === undefined) break;
+    const oldest = gzipFrontKey;
+    if (oldest === null) break;
     const buf = gzipCache.get(oldest);
     gzipCacheBytes -= oldest.length + (buf?.length ?? 0);
     gzipCache.delete(oldest);
+    gzipFrontKey = gzipCache.keys().next().value ?? null;
   }
   return gz;
 }
