@@ -255,6 +255,10 @@ export function topScore(q, excludeSlug) {
   let best = 0;
   for (const c of store.searchIndex) {
     if (c.slug === excludeSlug) continue;
+    // A non-duellable fighter (e.g. a Vala) can match a name query at full
+    // score yet cannot actually step into the arena. Skipping it here keeps
+    // the auto-pick gate honest: it will never adopt a fighter who cannot duel.
+    if (c.duellable === false) continue;
     const s = scoreTokens(c.tokens, c.ctokens, c.cwords, qn);
     if (s > best) { best = s; if (best === 100) break; }
   }
