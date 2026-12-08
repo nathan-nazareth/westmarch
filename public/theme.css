@@ -103,6 +103,10 @@
   --ease-emphasized: var(--ease);
   --measure: 68ch;
   --control-height: 44px;
+  /* The code panel's vertical cap — an overflowing block scrolls inside
+     itself instead of stretching the page; the cap rides the shared floor
+     beside --control-height so the panel's scroll track holds to one source. */
+  --code-panel-h: 24rem;
   /* The body floor the whole app inherits — the single source for the base
      text step; secondary text scales off it (code, captions) rather than
      off a second literal. */
@@ -679,7 +683,9 @@ pre {
      the horizontal one, so a code block overflows quietly on both axes. */
   overflow-x: auto;
   overflow-y: auto;
-  max-height: 24rem;
+  /* The vertical cap rides the shared --code-panel-h token instead of a free
+     24rem, so a code panel's scroll track holds to one source. */
+  max-height: var(--code-panel-h);
   margin: 0 0 var(--sp-3);
   /* Block code rides the same compact type step the inline code chrome
      already reads in, so a code panel never typesets larger than the
