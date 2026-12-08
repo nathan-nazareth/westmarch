@@ -271,7 +271,10 @@ h1 {
   position: absolute; top: 8px; left: 50%;
   transform: translateX(-50%) scale(1);
   font-size: .72rem; letter-spacing: .12em;
-  padding: var(--space-1) 12px; border-radius: var(--radius-pill);
+  /* The badge's horizontal pad rides the shared 12px spacing step instead of a
+     free 12px, so a scale refresh reaches the verdict badges like every other
+     arena control. */
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill);
   transition: transform var(--duration-slow) var(--ease-emphasized), opacity var(--duration-slow) var(--ease);
 }
 .badge[hidden] { display: none; }

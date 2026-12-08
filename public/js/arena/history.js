@@ -154,7 +154,9 @@ function wireHistoryList(ul) {
       const sp = new URLSearchParams();
       sp.set("a", winner);
       sp.set("b", loser);
-      history.replaceState(null, "", `${location.pathname}?${sp}`);
+      // Preserve any in-page hash (e.g. #results, #history) so a refresh
+      // or shared link keeps the same anchor, matching the prefill door.
+      history.replaceState(null, "", `${location.pathname}?${sp}${location.hash}`);
       // A replay begins up at the fight board: when the tap came from the
       // chronicle down at the page's foot, bring the Resolve button into view
       // so the user lands exactly on the next action rather than a generic
