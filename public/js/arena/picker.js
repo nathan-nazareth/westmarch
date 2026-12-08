@@ -79,6 +79,13 @@ function wireSuggestionLinks() {
     if (state[otherSide]) {
       const btn = $("fight-btn");
       if (btn && !btn.disabled) { btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: "nearest" }); }
+      else {
+        // Resolve not yet armed (a duel is mid-resolve or the board is still
+        // settling): hand the keys back to the side the user just picked so
+        // they are not stranded on the suggestion link with no next action.
+        const input = $(`input-${side}`);
+        if (input) { input.focus({ preventScroll: true }); input.scrollIntoView({ block: "nearest" }); }
+      }
     } else {
       const otherInput = $(`input-${otherSide}`);
       if (otherInput) {
