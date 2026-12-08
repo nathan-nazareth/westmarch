@@ -28,7 +28,10 @@ body {
     radial-gradient(800px 400px at 90% 110%, color-mix(in srgb, var(--panel) 70%, var(--bg)) 0%, transparent 50%),
     var(--bg);
   color: var(--parchment);
-  line-height: 1.6;
+  /* The arena's prose leading rides the shared --leading-base token instead of a
+     free 1.6, so a type refresh re-tunes the arena's body rhythm beside the
+     guide's; the two sheets hold one leading source with the shared floor. */
+  line-height: var(--leading-base);
 }
 
 /* Selection washes in the arena's own gold instead of frozen hexes — the
