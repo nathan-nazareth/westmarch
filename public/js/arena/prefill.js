@@ -55,7 +55,11 @@ export function prefill() {
       // matchup as a named duel only when the two sides are distinct, so the
       // status never reads "your duel, ready" for a duel the arena just
       // corrected.
-      if (a.slug !== b.slug) {
+      // Confirm only when both picks actually stood: a link that names a folk
+      // of the Red Book (no strength record) is rejected by pick, which left
+      // its own honest "read their page" line in that side's status — the
+      // ready line must not claim a duel on a side the arena just refused.
+      if (a.slug !== b.slug && state.a?.slug === a.slug && state.b?.slug === b.slug) {
       // A link that named both sides resolved cleanly: confirm the matchup on
       // each side's status so the arrival reads as "your duel, ready", not a
       // blank field — and name Resolve as the next keypress, the way the bare
