@@ -645,6 +645,12 @@ const HOT_FIGHT_SCAN = 8;
   // allocates nothing per request.
   const noFightRecord = (x: any) => (x.duellable === 0 || x.species === "Relic" ? x.name : null);
 
+  // The duel POST is the arena's hottest route, so the lookup hands its two
+  // fighters back through one retained pair instead of allocating a fresh
+  // two-element tuple per request: the caller destructures the fields
+  // immediately and never retains the object, so refilling the slots in
+  // place changes no verdict and keeps the hot path allocation-free.
+  const lookupPair: [any, any] = [null, null];
   function fightCharacters(aName: string, bName: string): [any | null, any | null] {
     // Rebuild only when another process has committed a new data version;
     // coalesce checks to avoid a DB round-trip on every duel.
@@ -676,10 +682,9 @@ const HOT_FIGHT_SCAN = 8;
     // when both could answer, so the URL form stays exact. Repeat names
     // resolve through the memo so the NFD/regex normalisation inside
     // resolveName runs once per name string, not once per duel request.
-    let a = lookupFighter(aName);
-    let b = lookupFighter(bName);
-
-    return [a, b];
+    lookupPair[0] = lookupFighter(aName);
+    lookupPair[1] = lookupFighter(bName);
+    return lookupPair;
   }
 
   /** Guard used by data-version probes across several routes. Initialized to zero

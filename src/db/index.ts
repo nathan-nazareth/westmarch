@@ -192,7 +192,15 @@ export function createSchema(): void {
 // SQL text on every call, while a cached statement runs straight to the
 // Vdbe — the write path that opens and closes a fight-write transaction
 // stops paying a SQL parse at each BEGIN/COMMIT/ROLLBACK boundary.
-const beginStmt = rawDb.prepare("BEGIN");
+// The write transactions take IMMEDIATE: the flush+trim path opens the
+// transaction and its first statement is already a write, so a deferred
+// BEGIN would pay a read-lock-to-write-lock upgrade mid-transaction the
+// moment the first INSERT lands — and under any concurrent accessor on the
+// file that upgrade is where SQLITE_BUSY retries cluster. Taking the write
+// lock up front keeps every commit on the hot chronicle path one lock
+// step shorter, and a contention on the lock surfaces at BEGIN, where the
+// busy_timeout handles it, instead of mid-transaction.
+const beginStmt = rawDb.prepare("BEGIN IMMEDIATE");
 const commitStmt = rawDb.prepare("COMMIT");
 const rollbackStmt = rawDb.prepare("ROLLBACK");
 
