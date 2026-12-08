@@ -45,6 +45,12 @@ const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
 
 export function createRouter(platform: Platform) {
   const db: Db = platform.db;
+  // Hoist the writability flag off the per-duel hot path: platform is a
+  // closure-captured object, so `platform.writable` re-dispatched one property
+  // load through the object on every duel POST; a plain local read costs one
+  // stack slot instead, and the flag is fixed for the router's lifetime, so
+  // every write-path branch behaves identically.
+  const writable = platform.writable;
   // Transaction control is on the duel hot path. Prepare these statements
   // once so each chronicle flush does not recompile the same three commands.
   const beginFightWrite = db.prepare("BEGIN IMMEDIATE");
@@ -1245,7 +1251,7 @@ const HOT_FIGHT_SCAN = 8;
         hotB[slotIdx] = b;
         hotResult[slotIdx] = result;
       }
-      if (platform.writable) {
+      if (writable) {
         // The duel is queued rather than written immediately; history reads
         // overlay the pending rows until a full batch can be flushed.
         // The stamp only changes at second boundaries, so instead of calling

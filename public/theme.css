@@ -394,6 +394,15 @@ button {
      sheets that size their own buttons wider simply override, the base
      only holds the floor. */
   padding: var(--sp-2) var(--sp-3);
+  /* A button rides the same chrome floor the text-input family above holds —
+     one step up the surface stack, the soft border and the shared sm radius —
+     so a bare button never falls back to native chrome and the hover/press
+     lifts below have a declared border and background to ease between.
+     The zero-specificity :where(button) hover still lets a page sheet that
+     paints its own button chrome win without a fight. */
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm);
   transition: background var(--t-fast) var(--ease),
               border-color var(--t-fast) var(--ease),
               color var(--t-fast) var(--ease);
