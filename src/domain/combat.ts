@@ -258,7 +258,15 @@ export function powerScore(s: Stats): number {
     n >= 0 && n <= 10 && d >= 0 && d <= 10
       ? cells[n * 11 + d]!
       : outOfBandAgeEffect(age, maxAge, vigor);
-  return round(raw * factor * 10) / 10;
+  // Write the finished power back onto the fighter under its declared `power`
+  // field — the same deterministic write-back cache powerOf and resolveFight
+  // keep warm: the memo read above means every later scoring of the same
+  // fighter object drops to a single stored read instead of the raw cache
+  // check, bounds test, table read and round. The value is a pure function of
+  // the fighter's fields, so the one-decimal power stays bit-identical.
+  const power = round(raw * factor * 10) / 10;
+  (s as Fighter).power = power;
+  return power;
 }
 
 const STAT_LABELS: Array<{ key: keyof Pick<Stats, "weapon" | "strength" | "experience" | "mental" | "agility">; label: string }> = [
