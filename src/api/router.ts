@@ -610,8 +610,16 @@ ${placeholders}`,
   function lookupFighter(name: string) {
     let fighter = fighterNameMemo.get(name);
     if (fighter !== undefined) return fighter;
-    const slug = fighterBySlug.has(name) ? name : resolveName(fighterByName, name);
-    fighter = slug ? fighterBySlug.get(slug) ?? null : null;
+    // One get() replaces the has()+get() pair of the slug shortcut: a name
+    // that is itself a slug fetches the row in the same probe the old code
+    // paid two Map touches for, and a non-slug falls through to resolveName
+    // after that same single miss — strictly fewer probes on the duel POST
+    // hot path, with every resolved fighter identical to before.
+    fighter = fighterBySlug.get(name);
+    if (!fighter) {
+      const slug = resolveName(fighterByName, name);
+      fighter = slug ? fighterBySlug.get(slug) ?? null : null;
+    }
     if (fighterNameMemo.size < FIGHTER_NAME_MEMO_LIMIT) fighterNameMemo.set(name, fighter);
     return fighter;
   }
