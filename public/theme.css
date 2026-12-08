@@ -398,6 +398,14 @@ button {
               border-color var(--t-fast) var(--ease),
               color var(--t-fast) var(--ease);
 }
+/* A button answers like its siblings with the shared two-part signal: hover
+   lifts the frame one step up the charcoal stack and the wash one step, the
+   press holds the wash one tier below its hover — exactly the hover/press
+   pair the chips and key-caps above carry. The zero-specificity :where lets
+   any page sheet that paints its own button chrome win without a fight, the
+   same floor pattern the text-input hover above rides. */
+:where(button):hover { border-color: var(--border); background: var(--surface-2); }
+:where(button):active { background: var(--surface-1); }
 button:disabled {
   cursor: default;
   /* A disabled control drops to the muted text tier — the same --text-mute
