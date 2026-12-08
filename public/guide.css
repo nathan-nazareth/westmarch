@@ -111,7 +111,9 @@ body {
   background: linear-gradient(180deg, var(--rubric), var(--rubric-soft));
   border: 1px solid var(--rubric-soft);
   border-radius: var(--radius-pill);
-  padding: 7px 14px;
+  /* Pill padding rides the shared spacing scale (--sp-2/--sp-3) instead of
+     free 7px/14px, so the CTA's breathing room holds to one shared source. */
+  padding: var(--sp-2) var(--sp-3);
   min-height: var(--control-height);
   text-decoration: none;
   white-space: nowrap;
