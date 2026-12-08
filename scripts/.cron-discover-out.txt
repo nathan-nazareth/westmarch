@@ -1,0 +1,3 @@
+error: Cannot find module './src/domain/combat.ts' from 'C:\Users\Admin\development\westmarch\scripts\.cron-arena-discover.ts'
+
+Bun v1.4.5 (Windows x64)
