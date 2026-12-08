@@ -371,3 +371,15 @@ document.addEventListener("keydown", (e) => {
 
 // Expose for manual refresh from console
 window.refreshBoard = refreshBoard;
+
+// Keep the tab title in step with the shift clock: a reader with many tabs
+// open sees the countdown ("H:MM:SS left") in the title bar itself, not just
+// on the board — so the shift's end is visible without a single click. The
+// span holds "—" when no window is set or the board is idle, in which case
+// the title stays plain; the check is on the shape of the text (digits and
+// colons), so no dependency on the timer bar's state classes.
+setInterval(() => {
+  const t = $("timer")?.textContent?.trim() ?? "";
+  const m = /^\d[\d:]*$/.test(t) ? ` · ${t} left` : "";
+  document.title = `Westmarch · Night Shift Board${m}`;
+}, 30_000);

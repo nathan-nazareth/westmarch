@@ -974,6 +974,8 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 /* The floater speaks the same lift-and-glow language every other arena button already does — it just lacked the hover side of it. */
 .floater:hover { transform: translateY(-2px); box-shadow: 0 8px 26px color-mix(in srgb, var(--bg) 45%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--gold) 28%, transparent); }
 .floater:active { transform: translateY(0); box-shadow: 0 4px 14px color-mix(in srgb, var(--bg) 40%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--gold) 18%, transparent); } /* lifted and pressed rims ride the gold token through color-mix, the same single-source rule the selection wash and clear button already follow */
+/* The keyboard focus ring mirrors the shared focus treatment every other arena control already carries — the --focus-width gold-bright outline, the same single-source rule .search-clear:focus-visible and .searchbox input:focus-visible already follow. */
+.floater:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
 @media (max-width: 768px) {
   .floater {
     bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));

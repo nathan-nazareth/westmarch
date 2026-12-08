@@ -367,15 +367,23 @@ ${placeholders}`,
       const rowParams = rowParamsOf[s];
       const statement = insertStmts[s];
       const args = argsOf[s];
-      // Each chunk owns its pre-sized bind buffer: the flush copies into
-      // the retained array by index — no per-chunk allocation, and no
-      // shared buffer reset between chunks. The copy is mandatory on EVERY
+      // Each chunk owns its pre-sized bind buffer: the flush copies the
+      // chunk window into the retained array, and no shared buffer reset
+      // happens between chunks. The copy is mandatory on EVERY
       // run: SQLite resets all bind parameters to NULL when a statement
       // executes to DONE, and each run of this chunk inserts the NEXT row
       // window (offset advances), so skipping a re-copy would insert stale
       // values — never "optimize" this loop away.
       while (remaining >= rowParams) {
-        for (let i = 0; i < rowParams; i++) args[i] = params[offset + i];
+        // Native bulk copy of the chunk window into the retained bind buffer:
+        // subarray() is a view over the same Int32Array backing store (no
+        // copy, one small wrapper per chunk) and set() moves the window with
+        // the engine's memcpy instead of rowParams JS indexed stores — the
+        // steady-state 142-row batch (128+8+4+2 chunks) pays four bulk
+        // copies instead of ~2,048 individual indexed writes. The copy still
+        // lands in the same slots in the same order on every chunk, so the
+        // bind values reaching the driver are bit-identical.
+        args.set(params.subarray(offset, offset + rowParams), 0);
         // bun:sqlite accepts the bind array as a single argument: passing
         // args directly (its length is fixed at construction to rowParams)
         // keeps the hot chronicle write path free of any per-chunk allocation.
