@@ -439,7 +439,11 @@ ${placeholders}`,
     // two trim guards read a stack value instead of re-resolving the closure
     // binding on the hottest flush path; the trim update writes it back.
     let total = totalFights;
-    if (!fightQueueLen && !(total > FIGHT_CAP && total > lastInlineTrimTotal)) return;
+    // Mirror the post-flush slack guard: with an empty queue the total
+    // cannot advance, so the trim inside is due only a full FIGHT_SLACK
+    // past the last trimmed level - the periodic path no longer opens a
+    // no-op write transaction (and its wasted cache bust) in between.
+    if (!fightQueueLen && !(total > FIGHT_CAP && total - lastInlineTrimTotal >= FIGHT_SLACK)) return;
     beginFightWrite.run();
     try {
       flushFightsInTx();
