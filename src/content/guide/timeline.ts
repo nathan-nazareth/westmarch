@@ -281,7 +281,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "S.A. 1697",
         title: "The fall of Eregion",
-        text: "[[eregion|Eregion]] was overrun and [[celebrimbor|Celebrimbor]] slain on the pales of his own guild-hall, defiant to the last; the smiths' works were burned, and the Two Trees' lore with them. The Doors of [[khazad-dum|Khazad-dûm]] were shut against refugees and remained shut; and [[elrond|Elrond]], retreating west with the remnant, founded the hidden refuge of [[rivendell|Rivendell]] in a deep cloven valley — a house of healing and of counsel for all the ages after.",
+        text: "Sauron's forces overran [[eregion|Eregion]] and broke the last of the Elves' craft-halls: [[celebrimbor|Celebrimbor]], master of the Three Rings' lore, held the pales of his own city to the end and died there (II, 'Of Annatar and the Rings of the Noldorim'); the smiths' works were burned, and the Two Trees' craft with them. The Doors of [[khazad-dum|Khazad-dûm]] were barred against the refugees and have not been opened since — only the deep-delves of the Dwarves still hold the old songs (II, 'Of the Dwarves'). And [[elrond|Elrond]], half-Elven of the blood of [[finarfin|Finarfin]], led the remnant west and founded the hidden refuge of [[rivendell|Rivendell]], last of the Elf-houses east of Sea, keeper of the Rings' lore and a house of healing and counsel for all the ages after (III, 'The Ring goes North'); in Elrond's halls at the Ford of Bruinen was it told that the Three alone were free of the One's taint, which is why they were never offered to the power of [[sauron|Sauron]] but passed instead into Elrond's keeping.",
       },
       {
         year: "S.A. 1700",

@@ -894,6 +894,15 @@ export function wireSearchBoxes() {
         clearTimeout(searchTimer);
         clearSide(side);
       }
+      else if (e.key === "Backspace" && input.selectionStart === input.selectionEnd && input.selectionStart === input.value.length && /\S+$/.test(input.value)) {
+        // Collapsed cursor at the end of the typed name: one Backspace swallows
+        // the whole last word ("Gandalf the Gray" → "Gandalf") instead of one
+        // character at a time, and the synthetic input event re-runs the
+        // debounced search so the dropdown follows the shorter name at once.
+        e.preventDefault();
+        input.value = input.value.replace(/\S+$/, "");
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
       else if (e.key === "Enter" && state.a && state.b && !list.length) {
         e.preventDefault();
         clearTimeout(searchTimer);
