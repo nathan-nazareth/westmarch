@@ -98,7 +98,16 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     const missingSide = state.a ? "b" : "a";
     const missingInput = $(`input-${missingSide}`);
-    if (missingInput) { missingInput.focus(); missingInput.select(); }
+    if (missingInput) {
+      // A lone "f" with one warrior chosen can land on a box below the fold
+      // (a prefill or shared link already filled the other side): focus
+      // without a jump, then bring the empty slot into view the same
+      // "nearest" way the both-ready path scrolls the Resolve button, so
+      // the finish line is visible instead of hunting for the hidden box.
+      missingInput.focus({ preventScroll: true });
+      missingInput.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      missingInput.select();
+    }
     const missingStatus = document.getElementById(`search-status-${missingSide}`);
     if (missingStatus) missingStatus.textContent = "Choose the other warrior, then F starts the duel.";
   }
