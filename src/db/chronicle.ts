@@ -112,7 +112,13 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // O(log n + k) page reads — O(1) amortised per duel in steady state.
   if (total <= FIGHT_CAP) return 0;
   const lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
-  if (total <= lastTrimmed) return 0;
+  // Batch trims to one write transaction per FIGHT_SLACK new duels: in
+  // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
+  // rows, so a trim fired on every single duel would open a rollback
+  // journal (and fsync) for each new row when it can instead ride out
+  // FIGHT_SLACK-1 duels for free — the DELETE work is identical either
+  // way, only the transaction count changes.
+  if (total - lastTrimmed < FIGHT_SLACK) return 0;
   const res = chronicleStatement(db, "DELETE FROM fights WHERE id <= ?").run(total - FIGHT_CAP);
   lastTrimmedTotal.set(db, total);
   return res?.changes ?? 0;
