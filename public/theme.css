@@ -501,7 +501,11 @@ kbd {
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border-soft);
-  border-bottom-width: 2px;
+  /* The heavier bottom edge rides the shared --focus-width token instead of a
+     free 2px — the same single-source reuse the scrollbar thumb inset above
+     already makes, so the key-cap's press edge holds to the one 2px the app
+     already declares. */
+  border-bottom-width: var(--focus-width);
   border-radius: var(--r-xs);
   /* The key-cap's breathing room rides the shared spacing scale instead of
      two free 2px/6px values, so the cap's padding stays single-sourced like

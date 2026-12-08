@@ -375,15 +375,16 @@ ${placeholders}`,
       // window (offset advances), so skipping a re-copy would insert stale
       // values — never "optimize" this loop away.
       while (remaining >= rowParams) {
-        // Native bulk copy of the chunk window into the retained bind buffer:
-        // subarray() is a view over the same Int32Array backing store (no
-        // copy, one small wrapper per chunk) and set() moves the window with
-        // the engine's memcpy instead of rowParams JS indexed stores — the
-        // steady-state 142-row batch (128+8+4+2 chunks) pays four bulk
-        // copies instead of ~2,048 individual indexed writes. The copy still
-        // lands in the same slots in the same order on every chunk, so the
-        // bind values reaching the driver are bit-identical.
-        args.set(params.subarray(offset, offset + rowParams), 0);
+        // Copy the chunk window into the retained bind buffer: args is a
+        // plain array by design — the Worker's sql.js driver would bind a
+        // typed array as a single blob — so it has no typed .set() method
+        // and the former args.set(params.subarray(…), 0) threw a TypeError
+        // mid-transaction on every real flush. A plain indexed copy of
+        // rowParams 32-bit reads lands the same values in the same slots in
+        // the same order on every chunk, so the bind values reaching the
+        // driver are bit-identical; never "optimize" this back to a typed
+        // set() or subarray view.
+        for (let i = 0; i < rowParams; i++) args[i] = params[offset + i];
         // bun:sqlite accepts the bind array as a single argument: passing
         // args directly (its length is fixed at construction to rowParams)
         // keeps the hot chronicle write path free of any per-chunk allocation.
