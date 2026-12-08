@@ -319,8 +319,8 @@ ${placeholders}`,
   const clz32 = Math.clz32;
   /** Write the queued duels in chunked INSERTs. The caller owns the
    *  transaction - use flushFights() unless a transaction is already open. */
-  const flushFightsInTx = () => {
-    if (!fightQueueLen) return;
+  const flushFightsInTx = (): number => {
+    if (!fightQueueLen) return 0;
     const params = fightQueue;
     // Hoist the prepared-INSERT table to plain locals so the chunk walk
     // below indexes three flat arrays instead of re-reading closure-
@@ -416,6 +416,7 @@ ${placeholders}`,
     // as with the previous reset, while the flush path no longer touches the
     // array's length slot at all.
     fightQueueLen = 0;
+    return rowCount;
   };
   /** Shared write-transaction body of the chronicle flush path: flush the
    *  queue, run the steady-state-guarded trim, invalidate the deferred
