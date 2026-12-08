@@ -103,6 +103,11 @@ export function createRouter(platform: Platform) {
   // keeps the hot path allocation-free (one retained 2 KB buffer) while
   // every duel of the batch reaches the database.
   const FIGHT_QUEUE_MAX = FIGHT_BATCH * 4;
+  // Hoist the duel-path queue-full test: the hot branch compares
+  // `qLen + 4 >= FIGHT_QUEUE_MAX` on every duel, so the equivalent constant
+  // `qLen >= FIGHT_QUEUE_MAX - 4` drops one addition per duel — identical
+  // semantics, one less hot-path operation.
+  const FIGHT_QUEUE_FULL_AT = FIGHT_QUEUE_MAX - 4;
   // A history read can flush a different number of rows each time. One
   // prepared statement per size meant every distinct flush size paid the
   // SQL parse cost again - and a 256-row INSERT is 1024 placeholders of
@@ -1312,7 +1317,7 @@ const HOT_FIGHT_SCAN = 8;
         // The append above set the queue's new length to qLen + 4, so test
         // that value directly - the hot duel path keeps no fightQueue.length
         // property read after the append.
-        } else if (qLen + 4 >= FIGHT_QUEUE_MAX) {
+        } else if (qLen >= FIGHT_QUEUE_FULL_AT) {
           flushAndTrimInTx();
         }
       }
