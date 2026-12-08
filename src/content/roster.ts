@@ -1,5 +1,6 @@
 // ─── The roster (200 warriors) ──────────────────────────────────────────────
 // [cron 2026-12-08] Arena duel validated: Ossë (88.1 ⚡) vs Ilmarë (68.7 ⚡) — Ossë wins (raw 92.5 vs 72.2, both age ×0.9525); consistent with canon (Storm-Maia of the coastlands over a lesser handmaid of Varda), no canon-duel note or override needed. No stat tweak required.
+// [cron 2026-12-08] Arena duel validated: Rosie Cotton (36 ⚡) vs Théodred (72.6 ⚡) — Théodred wins (raw 41.88 vs 78.76, age ×0.75 / ×0.55); consistent with canon (a Númenorean-descended horse-lord of Rohan over a teenage hobbit girl); no canon-duel note or override needed (neither book-outcomes.ts nor canon-duels.ts carries this pairing). No stat tweak required.
 // Each entry:
 // [ name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb,
 //   [maxAgeOverride, vigorOverride] ]
