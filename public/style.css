@@ -200,7 +200,7 @@ h1 {
     spacing step the clear-search affordance already spaces on, so the match
     list's chrome stays single-sourced with the rest of the sheet. */
 .dropdown .faction-tag { background: var(--gold-soft); color: var(--bg); border-radius: var(--radius-hair); padding: 0 var(--space-1); margin-left: var(--space-1); font-size: .68rem; letter-spacing: .02em; } /* the tag's text rides the --bg token instead of a frozen brown hex, so the deepest arena surface carries the faction label on the gold-soft chip — same single-source rule the selection wash and floater rim already follow */
-.dropdown .opt:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: -2px; }
+.dropdown .opt:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: calc(-1 * var(--focus-width)); /* the inner ring's offset rides the shared focus-width token instead of a free -2px, the same single-source rule the guide's match list already holds */ }
 
 .empty-hint {
   margin-top: 110px; text-align: center; color: var(--quiet);
