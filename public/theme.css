@@ -664,6 +664,18 @@ table {
    margin: 0 0 var(--sp-3);
    font-size: 0.92rem;
 }
+ /* A table caption labels the grid the way a figcaption labels a figure —
+    the muted text tier and the same compact type step figcaption already
+    carries, so both label roles ride one source; the browser's default bold
+    caption riding flush against the header row drops to the quiet chrome
+    every other label on the shared floor already reads in. */
+caption {
+   font-size: 0.8rem;
+   font-weight: 400;
+   color: var(--text-mute);
+   text-align: left;
+   padding-bottom: var(--sp-2);
+}
 thead th {
    background: var(--surface-2);
    color: var(--text-dim);
