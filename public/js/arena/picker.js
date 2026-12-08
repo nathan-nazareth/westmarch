@@ -1090,6 +1090,13 @@ export function wireSearchBoxes() {
               input.value = "";
               toggleClearBtn();
               setStatus(`No warrior exactly named “${esc(typed)}”${hintLink} — try another name.`);
+              // Same handoff the rejected-pick paths use: a cleared miss should
+              // not leave the reader's hands adrift after the box empties.
+              // Park focus in the (now empty) input so the next keystroke types
+              // a corrected name instead of the reader hunting for the field.
+              input.focus({ preventScroll: true });
+              input.scrollIntoView({ block: "nearest" });
+              input.select();
             }
             else if (!input.value.trim() && opponent) {
               // Empty box (or a just-cleared miss) with the other side filled: say
