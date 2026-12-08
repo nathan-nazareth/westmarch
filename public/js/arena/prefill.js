@@ -15,6 +15,13 @@ function focusResolve(side = "a") {
     // invisible to mouse users. "nearest" brings it into view only when it is
     // not already on screen, so a settled viewport never jumps.
     btn.scrollIntoView({ block: "nearest" });
+    // A brief outline pulse draws a mouse user's eye to the button — keyboard
+    // readers already see the focus ring; this makes the hand-off visible on a
+    // settled page where the button did not move into a new scroll position.
+    btn.animate(
+      [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+      { duration: 500, easing: "ease-out" },
+    );
     return;
   }
   // The moment prefill runs the Resolve button can still be settling (disabled):
