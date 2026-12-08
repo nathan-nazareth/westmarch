@@ -358,6 +358,10 @@ export function showError(msg) {
   const alreadyShown = !el.hidden && el.textContent === msg;
   el.textContent = msg;
   el.hidden = false;
+  // An assertive live region so a screen-reader user hears the conflict the
+  // moment it is raised — not only when focus lands on the banner — and the
+  // role rides a stable element rather than a re-created node each render.
+  el.setAttribute("role", "alert");
   el.setAttribute("tabindex", "-1");
   if (!alreadyShown) {
     el.focus({ preventScroll: true });
