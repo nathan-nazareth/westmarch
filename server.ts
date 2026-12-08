@@ -69,8 +69,13 @@ const dataFs: DataFs = {
       // which is pure read amplification on the data-serving hot path.
       // Map iteration order is insertion order, so dropping from the front
       // is cheap and keeps the 512 most-recent entries warm.
+      // One shared iterator for the whole drain: Map iterators track their
+      // own position and survive deletion of already-yielded keys, so the
+      // eviction pays one iterator allocation instead of a fresh one on
+      // every iteration of the up-to-512-entry drain.
+      const evict = contentCache.keys();
       for (let i = 0; i < 512; i++) {
-        const key = contentCache.keys().next().value;
+        const key = evict.next().value;
         if (key === undefined) break;
         contentCache.delete(key);
       }
