@@ -541,7 +541,11 @@ function renderOptions(side, list, opponent, query = "") {
       drop.appendChild(none);
     }
     $(`input-${side}`).setAttribute("aria-expanded", String(Boolean(closest)));
-    $(`input-${side}`).removeAttribute("aria-activedescendant");
+    // Only clear the active-descendant when no option is active: the "did
+    // mean" suggestion above just set it via setActive, and wiping it here
+    // would leave keyboard and screen-reader users on an active option they
+    // cannot see as focused.
+    if (!closest) $(`input-${side}`).removeAttribute("aria-activedescendant");
     return;
   }
   list.forEach((c, i) => {
