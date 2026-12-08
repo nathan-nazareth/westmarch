@@ -69,15 +69,23 @@ function wireSuggestionLinks() {
     if (!c) return;
     e.preventDefault();
     pick(side, c, { setInput: true });
-    // After the suggestion pick, focus the other side's input so the reader
-    // is one keystroke from naming the opponent instead of hunting for it.
-    // Select any existing text so the next keystroke replaces the query rather
-    // than inserting into it — the same hand-off the "/" shortcut gives.
-    const otherInput = $(`input-${side === "a" ? "b" : "a"}`);
-    if (otherInput) {
-      otherInput.focus({ preventScroll: true });
-      otherInput.scrollIntoView({ block: "nearest" });
-      otherInput.select();
+    // After the suggestion pick, hand the keys to the next real action:
+    // if the other slot is already filled, focus Resolve so Space/Enter starts
+    // the duel immediately; otherwise focus the open side's input so the
+    // reader is one keystroke from naming the opponent. Select any existing
+    // text so the next keystroke replaces the query — the same hand-off the
+    // "/" shortcut gives.
+    const otherSide = side === "a" ? "b" : "a";
+    if (state[otherSide]) {
+      const btn = $("fight-btn");
+      if (btn && !btn.disabled) { btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: "nearest" }); }
+    } else {
+      const otherInput = $(`input-${otherSide}`);
+      if (otherInput) {
+        otherInput.focus({ preventScroll: true });
+        otherInput.scrollIntoView({ block: "nearest" });
+        otherInput.select();
+      }
     }
   });
 }
