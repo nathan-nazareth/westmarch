@@ -60,7 +60,10 @@ h1 {
   background: linear-gradient(180deg, #14100c 0%, #100d0a 100%);
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-xl);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .45);
+  /* The drop shadow rides the sheet's --bg token through color-mix instead of a
+     frozen rgba, so a palette refresh reaches the arena's shadow too — the
+     same single-source rule the --gold-wash wash above already follows. */
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--bg) 45%, transparent);
 }
 
 /* ── Fighter column ── */
