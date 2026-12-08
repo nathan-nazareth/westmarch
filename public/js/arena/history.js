@@ -586,9 +586,11 @@ export function renderRanks() {
   // board. The full roster keeps its two boards of five.
   const bottomN = sorted.length < 10 ? Math.floor(sorted.length / 2) : 5;
   const topN = sorted.length < 10 ? Math.ceil(sorted.length / 2) : 5;
-  // Slice instead of copy-then-reverse: the same weakest entries in
-  // ascending order, no O(n) full-roster copy and no O(n) reverse pass on
-  // every leaderboard refresh.
+  // Slice instead of copy-then-reverse: the top board takes the strongest
+  // entries straight off the sorted list and the bottom board takes the same
+  // weakest entries in ascending order — no O(n) full-roster copy and no O(n)
+  // reverse pass on every leaderboard refresh.
+  if (topN > 0) sorted.slice(0, topN).forEach((c, i) => top.appendChild(row(c, i + 1, humblest)));
   sorted.slice(0, topN).forEach((c, i) => top.appendChild(row(c, i + 1, humblest)));
   // Each entry of slice(-k) sits at index L-k+i in the full sort, so its true
   // rank is L-k+1+i: the top list's "1…n" convention carried onto the bottom
