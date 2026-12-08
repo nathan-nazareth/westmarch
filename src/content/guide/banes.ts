@@ -88,7 +88,7 @@ export const BANES: Record<string, string> = {
   eldacar: "old age",
   castamir: "slain by Eldacar",
   earnur: "rode to Minas Morgul against the Witch-king and was never seen again",
-  eorl: "slain in battle with the Easterlings in the Wold",
+  eorl: "died at great age in the Wold, after many battles with the Easterlings, and was buried in the Hoof of the Horse in the middle of the field later called the Pelennor; his son Frumgar succeeded him as King of the Mark, and his line of Kings came down in the fullness of time to [[helm-hammerhand|Helm]] — Appendix A, 'The Rohirrim'",
   fram: "slain by the dwarves quarrelling over Scatha's hoard",
   "helm-hammerhand": "froze to death where he stood at Helm's Deep, in the Long Winter",
   wulf: "slain by Fréaláf in Meduseld",
