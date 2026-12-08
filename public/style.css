@@ -287,7 +287,10 @@ h1 {
 .badge.loss { background: #3a1512; color: #d9a08d; border: 1px solid #5a2a22; }
 
 .fname { margin: var(--space-3) 0 2px; font-size: 1.3rem; color: var(--gold-bright); letter-spacing: .06em; text-wrap: balance; }
-.fmeta { margin: 0 0 6px; color: var(--quiet); font-size: .85rem; font-style: italic; }
+/* The card's inner gaps ride the shared spacing scale instead of free
+   literals, so a scale refresh reaches the fighter card like every other
+   arena control — one source for the card's internal rhythm. */
+.fmeta { margin: 0 0 var(--space-2); color: var(--quiet); font-size: .85rem; font-style: italic; }
 .akas {
   margin: 0;
   font-size: .75rem;
@@ -299,7 +302,7 @@ h1 {
   border-top: 1px solid var(--panel-edge);
 }
 .akas::first-letter { text-transform: uppercase; }
-.blurb { margin: 6px 0 12px; font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.5; min-height: 2.4em; }
+.blurb { margin: var(--space-2) 0 var(--space-3); font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.5; min-height: 2.4em; }
 
 .powerline {
   margin: 0; padding-top: 10px; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
