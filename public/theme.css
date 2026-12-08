@@ -275,11 +275,6 @@ ul li, ol li { margin: 0 0 var(--sp-1); text-wrap: pretty; }
    dt label already rides the dimmed tier, so only the item gap applies and
    the wrapping floor stays where prose needs it. */
 dl dt, dl dd { margin: 0 0 var(--sp-1); }
-/* A definition description indents one shared spacing step past the term,
-   restoring the browser's traditional dd offset on the scale instead of
-   leaving it reset to 0 by the shorthand above — the indent rides --sp-5
-   the same step the dl group already uses for its left padding. */
-dl dd { margin-left: var(--sp-5); }
 /* Definition terms read as quiet chrome, not a second voice: the dimmed
    text tier and one step of weight, riding the same muted treatment the
    table headers already give their label row. */

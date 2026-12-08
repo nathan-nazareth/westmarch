@@ -45,6 +45,9 @@ function imageHas(file: string): boolean {
 /** The data/ directory, read live off disk. */
 const CONTENT_TTL_MS = 60_000;
 const contentCache = new Map<string, { at: number; text: string | null }>();
+// Directory listings share the content cache's TTL: they are the same class
+// of deployment-constant reads, so they get the same bounded LRU treatment.
+const dirListCache = new Map<string, { at: number; files: string[] }>();
 const dataFs: DataFs = {
   readText: (name) => {
     const hit = contentCache.get(name);
@@ -78,7 +81,27 @@ const dataFs: DataFs = {
     return text;
   },
   listDir: (dir) => {
-    try { return readdirSync(join(DATA, dir)); } catch { return []; }
+    // Same TTL-cached snapshot pattern as readText: directory listings are
+    // deployment constants, so a fresh readdirSync (and its stat per entry)
+    // on every guide-listing request is pure read amplification on the
+    // asset-serving hot path. A failed read is cached as [] for one TTL
+    // window, matching the original catch semantics for the next 60 s.
+    const hit = dirListCache.get(dir);
+    if (hit && Date.now() - hit.at < CONTENT_TTL_MS) return hit.files;
+    let files: string[];
+    try { files = readdirSync(join(DATA, dir)); } catch { files = []; }
+    // delete+set as in readText: insertion order tracks recency, so the
+    // eviction front below always drops the coldest entries.
+    dirListCache.delete(dir);
+    dirListCache.set(dir, { at: Date.now(), files });
+    if (dirListCache.size > 128) {
+      for (let i = 0; i < 64; i++) {
+        const key = dirListCache.keys().next().value;
+        if (key === undefined) break;
+        dirListCache.delete(key);
+      }
+    }
+    return files;
   },
 };
 
