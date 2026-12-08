@@ -749,7 +749,13 @@ export function wireSearchBoxes() {
         pick(side, instant[0], { setInput: true });
         clearTimeout(searchTimer); // cancel the debounce — the pick is settled
         const status = document.getElementById(`search-status-${side}`);
-        if (status) status.textContent = `${instant[0].name} selected — ${!state.b ? "choose the other warrior." : "press F or Enter to start the duel."}`;
+        // The promise must check the *other* slot: the old `!state.b` looked at
+        // the side just picked, so settling side b with side a still empty
+        // claimed the duel was ready and invited a start that cannot happen.
+        if (status) {
+          const otherEmpty = side === "a" ? !state.b : !state.a;
+          status.textContent = `${instant[0].name} selected — ${otherEmpty ? "choose the other warrior." : "press F or Enter to start the duel."}`;
+        }
       } else {
         // A single unambiguous *partial* match waits briefly before choosing —
         // gives the reader room to keep typing if the hit was only partial
@@ -771,7 +777,10 @@ export function wireSearchBoxes() {
             const match = list[0];
             pick(side, match, { setInput: true });
             const status = document.getElementById(`search-status-${side}`);
-            if (status) status.textContent = `${match.name} selected — ${!state.b ? "choose the other warrior." : "press F or Enter to start the duel."}`;
+            if (status) {
+              const otherEmpty = side === "a" ? !state.b : !state.a;
+              status.textContent = `${match.name} selected — ${otherEmpty ? "choose the other warrior." : "press F or Enter to start the duel."}`;
+            }
           }
         }, 280);
       }
