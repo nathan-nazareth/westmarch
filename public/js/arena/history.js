@@ -395,7 +395,7 @@ function showMoreButton(remaining) {
   // chronicle knows which way they are moving without hovering.
   const dir = historyAsc ? "newer" : "older";
   btn.textContent = remaining <= PAGE_SIZE
-    ? `Show ${remaining} more ${dir} matchups`
+    ? `Show last ${remaining} ${dir} matchup${remaining === 1 ? "" : "s"}`
     : `Show more ${dir} matchups (${remaining} remaining)`;
   // A hover/assistive hint names the page rhythm the button already uses but
   // never announces: each tap reveals exactly PAGE_SIZE rows, not everything
