@@ -25,6 +25,14 @@ rawDb.exec("PRAGMA synchronous = NORMAL;");
 // - a further write-amplification cut on the hot chronicle path with no
 // sidecar files, so the bundled Worker database is unaffected either.
 rawDb.exec("PRAGMA journal_mode = TRUNCATE;");
+// Preallocate the TRUNCATE-mode rollback journal: with no limit set, the
+// journal file is re-extended to its worst-case size on every flush/trim
+// transaction (a file-growth write on the hottest DB write path). Capping
+// it makes SQLite truncate - not delete - the journal after each commit,
+// so the file is allocated once and reused for every subsequent batch;
+// a further write-amplification cut on the hot chronicle path with no
+// sidecar file, so the bundled Worker database is unaffected either.
+rawDb.exec("PRAGMA journal_size_limit = 200000;");
 /* Page cache: SQLite's default is 2 MB, smaller than the seeded
    duels.db. 8 MB keeps the whole database — the bounded chronicle
    plus the read-only roster, place, glossary and relation tables —
