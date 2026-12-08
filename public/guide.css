@@ -1301,3 +1301,12 @@ body {
    global reduced-motion rule covers elements (a/button/inputs/tables) but not
    the #search-drop div, which animates in via the dropIn keyframes above. */
 @media (prefers-reduced-motion: reduce) { #search-drop { animation: none; scroll-behavior: auto; } }
+
+/* ── mobile: stop iOS Safari auto-zoom on focus ──
+    A text input under 16px (1rem) makes Safari rescale the whole page when
+    the field gains focus on a phone. The arena already bumps its filter to
+    1rem on small screens; the leaf's filter gets the same treatment so
+    focusing the guide search no longer zooms the page. */
+@media (max-width: 768px) {
+  .guide-search input { font-size: 1rem; }
+}
