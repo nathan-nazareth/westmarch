@@ -131,6 +131,13 @@ function dedupeByName(rows) {
   return out;
 }
 
+// A warrior with no duel record (folk of the Red Book) carries no power:
+// rank them at -Infinity so every sort that ties on power falls through to
+// the name tiebreak instead of comparing `undefined` (NaN — an inconsistent,
+// near-random order). The browse list then shows record-bearing warriors by
+// strength, with the unrecorded sinking to the bottom in name order.
+const rankPower = (c) => (c.duellable === false ? -Infinity : c.power || 0);
+
 // excludeSlug drops the warrior already standing on the other side of the
 // duel — a fighter cannot be matched against themselves.
 export function searchRoster(q, excludeSlug) {
@@ -145,7 +152,7 @@ export function searchRoster(q, excludeSlug) {
     return dedupeByName(
       store.searchIndex
         .filter((c) => c.slug !== excludeSlug)
-        .sort((a, b) => b.power - a.power || a.name.localeCompare(b.name)),
+        .sort((a, b) => rankPower(b) - rankPower(a) || a.name.localeCompare(b.name)),
     ).slice(0, 20);
   }
   const hits = dedupeByName(
@@ -208,7 +215,7 @@ export function searchRoster(q, excludeSlug) {
   }
   const near = uniqueCands
     .filter((x) => x.d <= cap)
-    .sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
+    .sort((a, b) => a.d - b.d || rankPower(b.c) - rankPower(a.c) || a.c.name.localeCompare(b.c.name))
     .slice(0, 10);
   // No plausible near miss (pure gibberish): surface only the three closest names
   // so the box reads "no match" instead of a wall of far-off suggestions. Three
@@ -220,7 +227,7 @@ export function searchRoster(q, excludeSlug) {
   // near-miss path already applies via uniqueCands.
   const picked = near.length
     ? near
-    : uniqueCands.sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
+    : uniqueCands.sort((a, b) => a.d - b.d || rankPower(b.c) - rankPower(a.c) || a.c.name.localeCompare(b.c.name))
       .slice(0, qn.length >= 4 ? 5 : 3);
   return dedupeByName(picked.map((x) => x.c));
 }

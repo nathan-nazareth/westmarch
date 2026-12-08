@@ -1271,6 +1271,10 @@ body {
     same way it reaches the rest of the guide's body copy. */
 @media (max-width: 640px) {
   .tl-event { grid-template-columns: 1fr; gap: var(--space-1); }
+  /* Stacked layout: the year label drops above the body, so give the rubric
+     year one step of air on the way down — the same first spacing step the
+     desktop gap uses — instead of the year sitting flush on the heading. */
+  .tl-year { padding-bottom: var(--space-1); }
 }
 
 /* ── Hover hints: every word of Tolkien lifts its meaning out of the dictionary ── */
