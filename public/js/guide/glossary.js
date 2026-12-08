@@ -59,7 +59,7 @@ export async function renderGlossary(presetQuery = "") {
           <button type="button" class="clear-search" id="gloss-clear" aria-label="Clear search" title="Clear search">✕</button>
         </div>
         <div class="gloss-kinds" role="group" aria-label="Filter by kind">
-          <span class="gloss-kinds-hint quiet-small">keys 1–4</span>
+          <span class="gloss-kinds-hint quiet-small">keys 0–4</span>
           ${GLOSS_KINDS.map((k, i) => `<button type="button" class="gloss-kind${i === 0 ? " on" : ""}" data-kind="${k.key}">${k.label} <span class="n">${counts[k.key]}</span></button>`).join("")}
         </div>
       </div>
@@ -171,12 +171,12 @@ export async function renderGlossary(presetQuery = "") {
     });
   }
 
-  // Keyboard shortcuts: 1–4 select the first four kinds so readers who want
-  // quick access don't have to hunt for the buttons.
+  // Keyboard shortcuts: 0–4 select a kind (0 = Everything, the reset) so
+  // readers who want quick access don't have to hunt for the buttons.
   // A named handler kept on a module-scoped variable so each re-render can
   // remove the previous listener first — otherwise the listener stacks up on
   // every visit to the glossary and preventDefault fires N times on every key.
-  const glossKindKeys = new Map([ ["1", "character"], ["2", "place"], ["3", "word"], ["4", "article"] ]);
+  const glossKindKeys = new Map([ ["0", "all"], ["1", "character"], ["2", "place"], ["3", "word"], ["4", "article"] ]);
   const kindShortcutHandler = (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const t = e.target;
