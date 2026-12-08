@@ -50,6 +50,12 @@ export function prefill() {
     // Enter starts the named duel instead of hunting for the button.
     if (a && b) {
       focusResolve();
+      // A link that named both sides the same warrior is reworked by the
+      // mirror-swap below, whose own line explains what happened; confirm the
+      // matchup as a named duel only when the two sides are distinct, so the
+      // status never reads "your duel, ready" for a duel the arena just
+      // corrected.
+      if (a.slug !== b.slug) {
       // A link that named both sides resolved cleanly: confirm the matchup on
       // each side's status so the arrival reads as "your duel, ready", not a
       // blank field — and name Resolve as the next keypress, the way the bare
@@ -61,6 +67,7 @@ export function prefill() {
       for (const side of ["a", "b"]) {
         const st = document.getElementById(`search-status-${side}`);
         if (st) st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
+      }
       }
     }
     // One side arrived with an unknown or missing slug: quietly backfill it
