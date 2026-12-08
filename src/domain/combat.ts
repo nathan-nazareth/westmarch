@@ -240,11 +240,15 @@ export function powerScore(s: Stats): number {
   // re-test the bounds this call just failed and re-load AGE_TABLE for a
   // fallback that never uses it — outOfBandAgeEffect returns the same
   // bit-identical value, so the one-decimal power is unchanged.
-  const power =
+  // Return the result directly instead of stashing it in a local first:
+  // the ternary is the whole return value of the hottest domain function
+  // (twice per duel, plus every standings build), so the intermediate
+  // local cost a stack slot and a move with no consumer. The expression
+  // is unchanged, so every one-decimal power stays bit-identical.
+  return
     n >= 0 && n <= 10 && d >= 0 && d <= 10
       ? round(raw * cells[n * 11 + d] * 10) / 10
       : round(raw * outOfBandAgeEffect(age, maxAge, vigor) * 10) / 10;
-  return power;
 }
 
 const STAT_LABELS: Array<{ key: keyof Pick<Stats, "weapon" | "strength" | "experience" | "mental" | "agility">; label: string }> = [
