@@ -455,7 +455,11 @@ export function clearSide(side, { focus = true, keepText = false } = {}) {
       if (searchbox) searchbox.classList.remove('has-text');
     }
     if (focus) {
-      input.focus();
+      // preventScroll keeps the handoff to one smooth nearest-block scroll: a
+      // bare focus() would first jump the page to the input and the explicit
+      // scrollIntoView below would then scroll it back — the same double-jump
+      // guard the rejected-pick paths use.
+      input.focus({ preventScroll: true });
       input.select();
       // Clearing the slot hands the keys back to this box; bring it into
       // view so the user sees exactly where the next name goes — the same
