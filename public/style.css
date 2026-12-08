@@ -168,7 +168,7 @@ h1 {
   max-height: 60vh;
   overflow: auto;
   overscroll-behavior: contain; /* scrolling a long match list shouldn't chain to the page */
-  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--bg) 50%, transparent); /* the lift wash rides the sheet's --bg token through color-mix instead of a frozen rgba, the same single-source rule the .arena panel above already follows */
   backdrop-filter: blur(6px); /* softens the arena bg beneath the list so each row stays legible without a solid wall */
   scrollbar-gutter: stable; /* prevent layout shift when the scrollbar appears */
   animation: dropdownIn var(--duration-fast) var(--ease-emphasized);
