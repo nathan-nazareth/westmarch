@@ -98,7 +98,7 @@ export const BANES: Record<string, string> = {
   haldir: "slain at the battle of Helm's Deep",
   halbarad: "slain at the Pelennor Fields",
   theoden: "slain at the Battle of the Pelennor Fields",
-  forlong: "slain at the Pelennor Fields",
+  forlong: "the Lord of Lossarnach who rode to the aid of [[denethor-ii|Denethor]]'s city at the head of two hundred men — 'So few! Two hundreds, what are they?' — and fell on the Pelennor, alone and unhorsed: 'The axes hewed Forlong' — 'The Return of the King', 'The Battle of the Pelennor Fields'; the song of the Mounds of Mundburg mourns him by name: 'nor Forlong the old to the flowering vales ever' — Appendix B",
   "denethor-ii": "burned himself on a pyre in Rath Dínen",
   boromir: "slain by the Uruk-hai at Amon Hen",
   aragorn: "old age",
