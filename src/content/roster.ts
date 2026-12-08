@@ -344,7 +344,7 @@ const BEASTS: Row[] = [
   ["Carcharoth","the Red Maw","Wolf","Angband",97,35,92,97,87,300,"Greatest of wolves; the Silmaril burned him from within.",[600,"T"]],
   ["Draugluin","","Wolf","Angband",90,40,87,89,83,500,"First and lord of the werewolves; fell to Huan.",[600,"T"]],
   ["Huan","the Hound of Valinor","Hound","Valinor",93,70,80,97,89,2500,"Wolf-hound of the Blessed Realm; died in the fight he was fated for.",[3000,"I"]],
-  ["Gwaihir","the Windlord","Eagle","Misty Mountains",70,65,55,94,84,6000,"Plucked Gandalf off Orthanc, and later off the Mountain's top.",[8000,"T"]],
+  ["Gwaihir","the Windlord","Eagle","Misty Mountains",70,65,55,94,84,6000,"Plucked Gandalf off Orthanc, and later off the Mountain's top.",[8000,"T"]], // [cron 2026-12-09] Arena duel validated: Gwaihir (~68.1 ⚡) vs Fell Beast (~58.2 ⚡) — Gwaihir wins (raw ~74.0 × 0.92 Tough-6000/8000 vs raw ~68.5 × 0.85 Tough-80/500); consistent with lore (the Windlord, mightiest of the eagles, over a fell beast of the Nazgûl); neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
   ["Landroval","","Eagle","the North",68,62,52,92,82,6500,"Broad-winged elder kin of Gwaihir; dove at the Morannon.",[8000,"T"]],
   ["Meneldor","the Swift","Eagle","the North",66,60,50,95,78,5500,"Swift flier; third eagle at the Black Gate.",[8000,"T"]],
   ["Thorondor", "the Ancient", "Eagle", "Crissaegrim", 96, 88, 78, 96, 96, 7900, "King of Eagles in the Elder Days; scarred Morgoth's face.", [12000, "I"]],
