@@ -33,7 +33,7 @@ export const BANES: Record<string, string> = {
   aegnor: "fell in the Dagor Bragollach",
   angrod: "fell in the Dagor Bragollach",
   glorfindel: "fell fighting the Balrog at Cirith Thoronath; returned, reborn, in the Third Age",
-  ecthelion: "slain in Gondolin, drowning Gothmog with him in the King's fountain",
+  ecthelion: "when [[glaurung|Glaurung]] burst into the King's hall, Ecthelion seized the dragon and cast him from the brink into the fountain beneath, and so the last of the Balrogs was drowned in the waters of [[gondolin|Gondolin]] and Ecthelion fell with him, lost into the water — 'The Silmarillion', 'Of the Fall of Gondolin'",
   rog: "slain in the fall of Gondolin",
   elemmakil: "slain in the fall of Gondolin",
   eol: "put to death from the walls of Gondolin by Turgon's judgment",
