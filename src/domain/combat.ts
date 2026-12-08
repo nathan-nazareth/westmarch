@@ -186,13 +186,11 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
   // five multiplies again on the hot path.
   let raw = (s as Fighter).raw;
   if (typeof raw !== "number") {
-    const { strength, mental, weapon, agility, experience } = s;
-    raw =
-      weapon * W_WEAPON +
-      strength * W_STRENGTH +
-      experience * W_EXP +
-      mental * W_MENTAL +
-      agility * W_AGILITY;
+    // Delegate the weighted sum to rawScore — the single source of truth for
+    // the five-clamp expression above — instead of re-typing it here. The
+    // value is bit-identical, and this branch is only reached on the cold
+    // cache-miss path; the hot path returns the memoized `raw` above.
+    raw = rawScore(s);
     (s as Fighter).raw = raw;
   }
   // Delegate the power math to powerScore: it reads back the raw memo we just
