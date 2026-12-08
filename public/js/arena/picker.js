@@ -139,7 +139,11 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
         const clearBtn = $(`clear-${side}`);
         if (clearBtn) clearBtn.hidden = true;
         input.closest(".searchbox")?.classList.remove("has-text");
-        input.focus();
+        // preventScroll keeps the handoff to one smooth nearest-block scroll:
+        // a bare focus() would first jump the page to the input, and the
+        // explicit scrollIntoView below would then scroll it back — a visible
+        // double-jump on a long settled page.
+        input.focus({ preventScroll: true });
         input.select();
         // A mouse pick deep in the list can leave the box off-screen; bring
         // it into view so the user sees exactly where the hands landed.
@@ -226,7 +230,11 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
       const other = side === "a" ? "b" : "a";
       const otherInput = $(`input-${other}`);
       if (otherInput) {
-        otherInput.focus();
+        // Same handoff shape as the fresh-pick and suggestion paths: focus
+        // without scrolling, then one explicit nearest-block scroll — a bare
+        // focus() plus scrollIntoView double-jumps the page on a long, settled
+        // arena.
+        otherInput.focus({ preventScroll: true });
         otherInput.select();
         otherInput.scrollIntoView({ block: "nearest" });
       }
