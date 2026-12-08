@@ -159,7 +159,10 @@ body {
 .guide-search input::placeholder { color: var(--ink-faint); transition: opacity var(--duration) var(--ease); }
 .guide-search:hover input::placeholder, .guide-search input:focus::placeholder { opacity: 0.5; }
 #search-drop {
-  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40;
+  /* The panel's lift gap off the input rides the shared first step of the
+     spacing scale instead of a free 4px, so a scale refresh reaches the
+     match list the same way it reaches the arena's dropdown below. */
+  position: absolute; top: calc(100% + var(--space-1)); left: 0; right: 0; z-index: 40;
   /* The panel rides the shared paper palette instead of a hard-light leaf, so
      it keeps its tone under the dark reading room's lamp. */
   background: var(--paper-raised); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);

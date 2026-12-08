@@ -160,7 +160,10 @@ h1 {
 .search-clear[hidden] { display: none; }
 
 .dropdown {
-  position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+  /* The panel's lift gap off the input rides the shared first step of the
+     spacing scale instead of a free 4px, so a scale refresh reaches the
+     match list the same way it reaches every other gap in the arena. */
+  position: absolute; top: calc(100% + var(--space-1)); left: 0; right: 0;
   background: var(--panel-raised); /* follow the shared panel-raised token instead of a frozen hex, so a palette refresh reaches the match list too */
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-lg);
