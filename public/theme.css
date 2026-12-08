@@ -476,7 +476,14 @@ input[type="file"] {
    disabled text family already holds — the placeholder's --text-mute tier with
    inert affordance — so a greyed-out file picker answers like its siblings
    instead of keeping the live chrome the live state rides. */
-input[type="file"]:disabled { color: var(--text-mute); }
+input[type="file"]:disabled {
+   /* A disabled file picker drops to the same muted read the disabled text
+      family above already holds — the --text-mute tier on one step up the
+      surface stack — so its wash matches the greyed-out fields it sits
+      beside instead of keeping the live surface-1 chrome. */
+   color: var(--text-mute);
+   background: var(--surface-2);
+}
 input[type="file"]:disabled::file-selector-button { color: var(--text-mute); cursor: default; }
 
 /* A disabled field drops to the same muted read button:disabled above holds
