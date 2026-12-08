@@ -600,6 +600,10 @@ a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color
 kbd {
   font-family: var(--font-mono);
   font-size: 0.8rem;
+  /* Digits in a key-cap ride the same tabular-numeric treatment the inline
+     code tokens above already carry, so a shortcut like 1 or 2 keeps one
+     constant numeral width across the shared mono floor. */
+  font-variant-numeric: tabular-nums;
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border-soft);

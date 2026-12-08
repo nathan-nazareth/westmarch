@@ -542,8 +542,10 @@ export function renderRanks() {
       e.preventDefault();
       hooks.loadMatchup?.(a, b);
       // Reflect the replayed matchup in the URL so a refresh or share keeps it,
-      // exactly as the chronicle replays do.
-      history.replaceState(null, "", link.getAttribute("href"));
+      // exactly as the chronicle replays do. Preserve any in-page hash the
+      // reader arrived with (e.g. #history) so a refresh lands on the same
+      // anchor instead of silently snapping back to the page top.
+      history.replaceState(null, "", `${link.getAttribute("href")}${location.hash}`);
       const board = $("fight-btn");
       // Reduced motion: the replay still lands on the board, but instantly.
       board?.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
