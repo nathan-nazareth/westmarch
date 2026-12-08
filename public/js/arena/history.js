@@ -31,7 +31,17 @@ let historyOffset = 0;
 // A second "Show more" tap before the first append settles would page the
 // offset twice in one burst: hold a pending flag until the re-render lands.
 let pagingPending = false;
-let historyAsc = false; // true = oldest first, false = newest first (default)
+// The reader's chosen order is remembered in this browser so a revisited or
+// reloaded arena resumes where they left off instead of silently snapping
+// back to newest-first. The same guards as the matchup list: a reader who
+// blocks site data simply loses the preference, never the page.
+const readOrder = () => {
+  try { return localStorage.getItem("hist-asc") === "1"; } catch { return false; }
+};
+const writeOrder = (asc) => {
+  try { localStorage.setItem("hist-asc", asc ? "1" : "0"); } catch { /* no room for it */ }
+};
+let historyAsc = readOrder(); // true = oldest first, false = newest first (default)
 const PAGE_SIZE = 8;
 
 /* "3 days ago" beats "MM-DD HH:MM"; fall back to the date for far-past fights */
@@ -469,6 +479,7 @@ document.addEventListener("click", (e) => {
   const sortBtn = target?.closest("#history-sort-toggle");
   if (sortBtn && !sortBtn.disabled && !sortBtn.hidden) {
     historyAsc = !historyAsc;
+    writeOrder(historyAsc);
     historyOffset = 0;
     // Same settle-then-scroll as paging: a server-side chronicle re-render
     // lands a tick later, so scrolling the old layout would miss the new top.
