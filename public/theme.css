@@ -346,6 +346,12 @@ textarea { resize: vertical; }
    interactive elements all signal the same way on the floor of the base. */
 button {
   cursor: pointer;
+  /* A button's touch target floors on the same shared control height the
+     text fields already ride: a button that carries only a short label
+     never drops under the 44px target its sibling input holds, so the
+     form family keeps one control-height source instead of inputs tall
+     and buttons free to shrink below reach. */
+  min-height: var(--control-height);
   transition: background var(--t-fast) var(--ease),
               border-color var(--t-fast) var(--ease),
               color var(--t-fast) var(--ease);

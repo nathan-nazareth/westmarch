@@ -53,8 +53,15 @@ export function updateCenter() {
     // action too, not just the summary, so a cursor parked on the button says
     // what a click will do in both code paths.
     tapeToggle.title = winnerName ? (collapsed ? "The tale of the tape is hidden — click to expand" : `Hide the tale of the tape — ${winnerName}`) : "";
-    tapeToggle.textContent = winnerName && !collapsed
-      ? `the tale of the tape — ${winnerName}`
+    // When the tape is collapsed its matchup names are out of sight too: a
+    // mouse reader who has folded the tape has no standing cue for who is in
+    // the field (the title tooltip only arrives on hover), so keep the names
+    // in the label — collapsed reads as an invitation to expand, not a blank
+    // button.
+    tapeToggle.textContent = winnerName
+      ? (collapsed
+          ? `Show the tale of the tape — ${winnerName}`
+          : `the tale of the tape — ${winnerName}`)
       : `Show full comparison`;
     tapeToggle.setAttribute("aria-expanded", String(!collapsed));
   }
