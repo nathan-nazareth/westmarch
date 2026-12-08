@@ -367,6 +367,7 @@ const ENTS: Row[] = [
 
 // [cron 2026-12-08] Arena duel validated: Isildur (79.8 ⚡) vs Goldberry (60.9 ⚡) - Isildur wins (raw 83.71 × 0.9531 Tough-232/500 vs raw 64.85 × 0.9397 Immortal-30000/40000); consistent with canon (the Eldest of Men, Númenorean Ring-bearer of the line of Elros, over a river-daughter of the Old Forest); neither book-outcomes.ts nor canon-duels.ts exists in-tree and the pairing carries no CANON_PAIRS note or override. No stat tweak required.
 // [cron 2026-12-08] Arena duel validated: Smaug (82.2 ⚡) vs Radagast the Brown (77.5 ⚡) - Smaug wins (raw 85.60 × 0.9608 Immortal-2500/3000 vs raw 81.38 × 0.9525 Immortal-40000/50000); consistent with lore (the vast elder dragon of the Lonely Mountain over the Brown wizard, friend of beasts); neither book-outcomes.ts nor canon-duels.ts exists in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
+// [cron 2026-12-09] Arena duel validated: Mablung of Ithilien (70.9 ⚡) vs Théoden (51.3 ⚡) - Mablung wins (raw 73.62 × 0.9624 vs raw 78.34 × 0.6551); consistent with lore (a vigorous elven knight of Ithilien over the ageing king of Rohan, whose effective power is cut by the late-life age effect); neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
 export const BASE_ROSTER: Row[] = [
   ...VALAR, ...MAIAR, ...UNDEAD, ...ELF_FIRST, ...ELF_LATE, ...MEN_FIRST,
   ...MEN_NUMENOR, ...MEN_THIRD, ...HOBBITS, ...DWARVES, ...ORCS, ...TROLLS,
