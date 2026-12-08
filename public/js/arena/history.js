@@ -482,12 +482,18 @@ document.addEventListener("click", (e) => {
   }
   const sortBtn = target?.closest("#history-sort-toggle");
   if (sortBtn && !sortBtn.disabled && !sortBtn.hidden) {
+    // Disable the toggle for the settle window so a rapid second tap cannot
+    // flip the order and fire a second loadHistory() mid-render, which would
+    // race the first re-render and leave the list in a torn state (the same
+    // guard "Show more" uses via pagingPending).
+    sortBtn.disabled = true;
     historyAsc = !historyAsc;
     writeOrder(historyAsc);
     historyOffset = 0;
     // Same settle-then-scroll as paging: a server-side chronicle re-render
     // lands a tick later, so scrolling the old layout would miss the new top.
     loadHistory().then(() => {
+      sortBtn.disabled = false;
       // Flipping the order rewrites the whole visible page: bring the first
       // chronicle row back into view so the reader sees the effect of the
       // toggle instead of landing on unchanged surrounding content. A
