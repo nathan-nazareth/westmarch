@@ -120,13 +120,21 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
 // the canonical one) collapse together instead of crowding out a distinct
 // warrior from the top-20.
 function dedupeByName(rows) {
-  const seen = new Set();
   const out = [];
+  const idxByName = new Map();
   for (const c of rows) {
     const key = c.name.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push(c);
+    const idx = idxByName.get(key);
+    if (idx === undefined) {
+      idxByName.set(key, out.length);
+      out.push(c);
+      continue;
+    }
+    // Two roster rows can share one display name (a prime vs. a diminished
+    // form, or an alias row for a non-duellable Vala): keep the first
+    // position, but swap in the duellable twin so a non-duellable entry
+    // never crowds out a warrior who can actually step into the arena.
+    if (out[idx].duellable === false && c.duellable !== false) out[idx] = c;
   }
   return out;
 }
