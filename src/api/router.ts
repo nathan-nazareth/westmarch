@@ -295,6 +295,10 @@ ${placeholders}`,
   const backfillNameMap = new Map<number, string>();
   let pendingStampExpiry = 0; // ms at which the current second-stamp expires
   let pendingStamp = "";
+  // True once the first second-stamp has been written: the duel hot path's
+  // "is there a stamp yet" test becomes a boolean read instead of a string
+  // identity compare on a string that never resets after its first write.
+  let pendingStampReady = false;
   // The stamp expiry only matters at second boundaries, so Date.now() is
   // consulted on a power-of-two duel count instead of every duel POST: the
   // hottest write route pays one counter increment and one AND per duel, and
@@ -1286,7 +1290,13 @@ const HOT_FIGHT_SCAN = 8;
         // bouts pays one Date.now() call and a single range compare, and the
         // string build runs at most once per second instead of once per duel.
         pendingStampDuels++;
-        if ((pendingStampDuels & 63) === 0 || pendingStamp === "") {
+        // A boolean flag replaces the `pendingStamp === ""` string identity
+        // test on every duel: once the first stamp lands the string is never
+        // reset, so the old probe paid a string compare that was permanently
+        // false on the hot duel path. The flag is false only until the first
+        // stamp, after which only the 64-duel probe can re-enter the block —
+        // behaviour is byte-identical.
+        if ((pendingStampDuels & 63) === 0 || !pendingStampReady) {
           const nowMs = Date.now();
           if (nowMs >= pendingStampExpiry) {
           // Truncate instead of a global-object Math.floor lookup: nowMs is a
@@ -1301,6 +1311,7 @@ const HOT_FIGHT_SCAN = 8;
           // once-per-second stamp refresh of the arena's hot duel path.
           const iso = new Date(nowSecond * 1000).toISOString();
           pendingStamp = iso.slice(0, 10) + " " + iso.slice(11, 19);
+          pendingStampReady = true;
           }
         }
         // winnerIsFirst is canonical (smaller slug first), so it is valid no
