@@ -209,6 +209,11 @@ img {
 button, input, select, textarea {
   font: inherit;
   color: inherit;
+  /* A control's text rides the page's own leading instead of the UA default
+     step, so an input or textarea sitting inside a paragraph typesets in the
+     same rhythm as the prose around it; sheets that set their own control
+     leading still override. */
+  line-height: inherit;
 }
 
 /* Scrollbar — quiet, themed */
