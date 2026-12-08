@@ -164,7 +164,7 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   const hue = hashCode(c.slug) % 36 - 18; // slight per-character variation
   const initials = xmlEscape(c.name
     .split(/[\s-]+/)
-    .filter((w) => !STOP_WORDS.includes(w.toLowerCase()))
+    .filter((w) => !STOP_WORD_SET.has(w.toLowerCase()))
     .map((w) => w[0]).slice(0, 2).join("").toUpperCase());
   const name = xmlEscape(c.name);
   const kind = kindOf(c.slug, c.species);
