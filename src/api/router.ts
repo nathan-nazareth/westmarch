@@ -220,6 +220,13 @@ ${placeholders}`,
   // JSON.stringify collapse into one memoized body.
   const EMPTY_FIGHTS_RESULT: { type: "body"; status: number; body: string; mime: string } =
     { type: "body", status: 200, body: "[]", mime: FIGHTS_MIME };
+  // The duel POST's success wrapper is pooled the same way the row pools above
+  // are: the arena re-POSTs duels on the hottest write route, so every response
+  // reuses one retained body-shape result instead of a fresh wrapper object;
+  // only the body slot changes between responses, and the payload bytes and the
+  // 200/mime fields are unchanged.
+  const duelResultBody: { type: "body"; status: number; body: string; mime: string } =
+    { type: "body", status: 200, body: "", mime: FIGHTS_MIME };
   // The /api/stats payload is a pure function of the duel count (the
   // character total and the weight table are constants for the router's
   // lifetime), so memoize its encoded bytes the way the fights poll does:
@@ -1344,8 +1351,13 @@ const HOT_FIGHT_SCAN = 8;
       }
       // The duel POST's reply shares the poll endpoints' MIME constant: one
       // hoisted reference instead of a fresh string literal allocation on
-      // every duel response — the payload bytes are unchanged.
-      return { type: "body", status: 200, body: fightBody, mime: FIGHTS_MIME };
+      // every duel response — the payload bytes are unchanged. The wrapper
+      // object is pooled like the row pools above: the hottest write route
+      // re-POSTs duels constantly, so the response reuses the retained
+      // body-shape result and only the body slot changes per duel — no fresh
+      // wrapper allocation on the hot path.
+      duelResultBody.body = fightBody;
+      return duelResultBody;
     }
 
     if (path === "/api/fights") {
