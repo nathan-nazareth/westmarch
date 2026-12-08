@@ -448,7 +448,11 @@ ${placeholders}`,
     // cannot advance, so the trim inside is due only a full FIGHT_SLACK
     // past the last trimmed level - the periodic path no longer opens a
     // no-op write transaction (and its wasted cache bust) in between.
-    if (!fightQueueLen && !(total > FIGHT_CAP && total - lastInlineTrimTotal >= FIGHT_SLACK)) return;
+    // Hoist the trim level into a stack local: the no-op early-out is the
+    // steady-state path for every periodic request, so the guard reads a stack
+    // value instead of re-resolving the closure cell on each call.
+    const lastTrimmedEarly = lastInlineTrimTotal;
+    if (!fightQueueLen && !(total > FIGHT_CAP && total - lastTrimmedEarly >= FIGHT_SLACK)) return;
     beginFightWrite.run();
     try {
       flushFightsInTx();
