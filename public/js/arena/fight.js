@@ -249,7 +249,15 @@ function showSong() {
   loadHistory();
   refreshFooter();
 
-  $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+  // The song verdict can land below the fold too — land on its top edge on a
+  // phone (the panel is taller than the viewport, so "nearest" would only
+  // slide its bottom sliver into view, the same gap showVerdict's scroll
+  // already closes), keeping "nearest" on desktop where it is a no-op when
+  // the panel is on screen.
+  $("verdict").scrollIntoView({
+    block: matchMedia("(max-width: 900px)").matches ? "start" : "nearest",
+    behavior: REDUCED ? "auto" : "smooth",
+  });
   // The song verdict is a settled outcome too: re-sync the floater so it
   // points at "Rematch" instead of the stale "Resolve · Swap" labels.
   hooks.syncFloater?.();
