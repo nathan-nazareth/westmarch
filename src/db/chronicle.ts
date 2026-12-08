@@ -51,7 +51,7 @@ function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
  *  steady-state window the arena serves (an hour of dueling writes ~110,000
  *  rows, so even this cap is ~100× what an hour's worth of live history
  *  needs). */
-export const FIGHT_CAP = 2048;
+export const FIGHT_CAP = 1024;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request).
