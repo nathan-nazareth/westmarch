@@ -185,6 +185,15 @@ img {
   display: block;
 }
 
+/* Form controls — buttons, inputs, selects and textareas inherit the page's
+   type stack and text colour instead of the browser's default control face,
+   so a control dropped onto any page answers in the same letters as the
+   prose around it; sheets that type their own controls still override. */
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
 /* Scrollbar — quiet, themed */
 /* Firefox's quiet equivalent of the webkit rules below — same thumb and
    track colours, so the themed scrollbar holds across engines. width rides
