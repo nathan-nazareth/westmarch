@@ -163,7 +163,7 @@ export function searchRoster(q, excludeSlug) {
       .sort(
         (a, b) =>
           b.score - a.score ||
-          b.c.power - a.c.power ||
+          rankPower(b.c) - rankPower(a.c) ||
           a.c.name.localeCompare(b.c.name) ||
           a.c.slug.localeCompare(b.c.slug),
       )
