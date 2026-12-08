@@ -116,8 +116,12 @@ function renderTape() {
     // A visual key-hint in the tip helps sighted keyboard users who focus a
     // row without hovering: the aria-label already names the shortcuts for
     // screen readers, but the tip is the only place a keyboard-only reader
-    // sees them without the mouse title.
-    tip.innerHTML = `<span class="tw">${esc(state.a.name)} · <b>${vaTxt}</b></span><span class="tl">${esc(state.b.name)} · <b>${vbTxt}</b></span><span class="thint">Enter → duel · S → swap · ↑↓ walk · Home/End jump</span>`;
+    // sees them without the mouse title. When the Resolve button is locked
+    // the hint must say so, not promise keys that won't fire.
+    const tipHint = keysLive
+      ? "Enter → duel · S → swap · ↑↓ walk · Home/End jump"
+      : "Resolve is locked — the row's keys are idle";
+    tip.innerHTML = `<span class="tw">${esc(state.a.name)} · <b>${vaTxt}</b></span><span class="tl">${esc(state.b.name)} · <b>${vbTxt}</b></span><span class="thint">${tipHint}</span>`;
     div.appendChild(tip);
     // The tip panel shows on focus for keyboard users AND on hover for mouse
     // users, so anyone resting a cursor on a row sees which side of it leads
