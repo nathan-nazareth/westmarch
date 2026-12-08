@@ -208,12 +208,6 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
  *  rounding so the hot path pays no intermediate Scored allocation the way
  *  scoreFighter's result object would. */
 export function powerScore(s: Stats): number {
-  // Hoist the three age-related reads into locals, mirroring rawScore's
-  // destructure of the five combat stats: the body then never re-dispatches
-  // property loads on s through the index signature, and ageEffect receives
-  // plain values exactly as before, so every duel computes the identical
-  // one-decimal power score.
-  const { age, maxAge, vigor } = s;
   // Memoize the finished power on the fighter under its own declared `power`
   // field, exactly as the raw sum is memoized under `raw`: the value is a
   // pure function of the fighter's fields, so a repeat scoring of the same
@@ -223,6 +217,12 @@ export function powerScore(s: Stats): number {
   // read. The stored value is bit-identical to what the body computes.
   const memo = (s as Fighter).power;
   if (typeof memo === "number") return memo;
+  // Defer the three age-related reads to the cache-miss path: on the common
+  // cache-hit return above they were dead index-signature loads; the miss
+  // body hoists them into locals (mirroring rawScore's stat destructure), so
+  // ageEffect and the AGE_TABLE fast path receive plain values exactly as
+  // before and every one-decimal power score stays bit-identical.
+  const { age, maxAge, vigor } = s;
   // Reuse the raw sum memoized on the fighter by scoreFighter / resolveFight's
   // tie-breaker path: repeat scoring of the same fighter object re-reads one
   // stored value instead of paying the five multiplies again. The destructure
