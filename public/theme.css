@@ -633,7 +633,12 @@ pre {
   border: 1px solid var(--border-soft);
   border-radius: var(--r-md);
   padding: var(--sp-4);
+  /* A long panel scrolls inside itself instead of stretching the whole page:
+     the vertical track rides the same scroll treatment overflow-x already gives
+     the horizontal one, so a code block overflows quietly on both axes. */
   overflow-x: auto;
+  overflow-y: auto;
+  max-height: 24rem;
   margin: 0 0 var(--sp-3);
   /* Block code rides the same compact type step the inline code chrome
      already reads in, so a code panel never typesets larger than the
