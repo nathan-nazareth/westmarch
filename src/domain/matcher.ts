@@ -46,6 +46,13 @@ const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
 // already avoids. The local is bit-identical, so every distance and fuzzy
 // verdict is unchanged.
 const min = Math.min;
+// Same treatment for scoreTokens' fuzzy branch: Math.max / Math.abs /
+// Math.round are re-read off the global object on every candidate-token cell
+// of every /api/search; the module-scope locals are bit-identical, so every
+// distance, score and verdict is unchanged.
+const abs = Math.abs;
+const max = Math.max;
+const round = Math.round;
 let levPrev: Int32Array = new Int32Array(64);
 let levCur: Int32Array = new Int32Array(64);
 // One shared grow-only buffer for b's code points: lev is not reentrant
@@ -139,10 +146,10 @@ function scoreTokens(ctokens: string[], cwords: string[][], qn: string, query = 
     } else if (qc.length >= 2 && tc.includes(qc)) {
       s = 70;
     } else if (qc.length >= 3) {
-      const maxLen = Math.max(qc.length, tc.length);
-      if (Math.abs(qc.length - tc.length) <= maxLen * 0.45) {
+      const maxLen = max(qc.length, tc.length);
+      if (abs(qc.length - tc.length) <= maxLen * 0.45) {
         const sim = 1 - lev(qc, tc) / maxLen;
-        if (sim >= 0.55) s = Math.round(sim * 60);
+        if (sim >= 0.55) s = round(sim * 60);
       }
     }
     if (s > best) best = s;
