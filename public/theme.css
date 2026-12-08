@@ -116,6 +116,11 @@
      text step; secondary text scales off it (code, captions) rather than
      off a second literal. */
   --base-font-size: 15px;
+  /* Prose leading — the 1.55 the body once carried free, and the 1.5 step
+     monospace blocks tighten to; both leading steps land here so a type
+     refresh re-tunes them beside --base-font-size, one source. */
+  --leading-base: 1.55;
+  --leading-tight: 1.5;
 }
 
 /* Base */
@@ -145,7 +150,7 @@ body {
   /* The base text step rides the shared token instead of a duplicated
      literal, so secondary scales and the body floor stay one source. */
   font-size: var(--base-font-size);
-  line-height: 1.55;
+  line-height: var(--leading-base);
   -webkit-font-smoothing: antialiased;
   /* Subtle paper grain so the dark background doesn't band — the wash rides
      the charcoal stack through color-mix instead of a frozen hex, so a
@@ -784,10 +789,10 @@ pre {
   /* A shared tab stop instead of the browser's default 8-space tab, so
      code blocks keep consistent indentation across engines. */
   tab-size: 4;
-  /* Tighten the inherited body line-height (1.55) to 1.5 — the standard
+  /* Tighten the inherited prose leading to the tight shared step — the standard
      step for monospace blocks, so multi-line code reads compact without
      fighting the surrounding prose rhythm. */
-  line-height: 1.5;
+  line-height: var(--leading-tight);
 }
 pre code {
   background: none;
