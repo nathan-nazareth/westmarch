@@ -214,9 +214,13 @@ export function searchRoster(q, excludeSlug) {
   // so the box reads "no match" instead of a wall of far-off suggestions. Three
   // is enough to hint at what was meant without a sprawl of irrelevant warriors
   // muddying the "no exact hit" signal for a longer, stranger query.
+  // The "closest few" fallback dedupes before slicing too: slicing the raw
+  // candidate list first lets two rows that share one display name occupy two
+  // of the few slots and crowd out a distinct warrior — the same guard the
+  // near-miss path already applies via uniqueCands.
   const picked = near.length
     ? near
-    : candidates.sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
+    : uniqueCands.sort((a, b) => a.d - b.d || b.c.power - a.c.power || a.c.name.localeCompare(b.c.name))
       .slice(0, qn.length >= 4 ? 5 : 3);
   return dedupeByName(picked.map((x) => x.c));
 }
