@@ -968,9 +968,12 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
    to 44px so they can be hit without aiming; the little × in the search box
    keeps its looks but reaches further. */
 @media (max-width: 600px) {
-  #fight-btn, #swap-btn, #random-btn, #copy-btn, #new-btn, #rematch-btn, #tape-toggle { min-height: 44px; }
-  .history button.hist-row { min-height: 44px; }
-  .dropdown .opt { min-height: 44px; } /* search rows answer to a thumb too */
+  /* The thumb target rides the shared 44px control step single-sourced in
+     theme.css instead of a free 44px, so a control-height refresh reaches
+     the touch overrides the same way it reaches the desktop rules above. */
+  #fight-btn, #swap-btn, #random-btn, #copy-btn, #new-btn, #rematch-btn, #tape-toggle { min-height: var(--control-height); }
+  .history button.hist-row { min-height: var(--control-height); }
+  .dropdown .opt { min-height: var(--control-height); } /* search rows answer to a thumb too */
   .search-clear::after { content: ""; position: absolute; inset: -9px; }
 }
 
@@ -978,7 +981,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
    earlier than the buttons do. */
 @media (max-width: 900px) {
   .searchbox input {
-    min-height: 44px;
+    min-height: var(--control-height); /* the shared 44px control step, single-sourced in theme.css */
     /* 16px text stops iOS Safari zooming the viewport when a field gains focus */
     font-size: 1rem;
   }

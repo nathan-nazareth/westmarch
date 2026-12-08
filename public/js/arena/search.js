@@ -196,9 +196,13 @@ export function searchRoster(q, excludeSlug) {
   {
     const seenName = new Map();
     for (const x of candidates) {
-      const prior = seenName.get(x.c.name);
+      // Case-insensitive key mirrors dedupeByName: case-variant rows of one
+      // name cannot both survive the top-10 near-miss slice and crowd out a
+      // distinct warrior from the suggestion list.
+      const key = x.c.name.toLowerCase();
+      const prior = seenName.get(key);
       if (prior && prior.d <= x.d) continue;
-      seenName.set(x.c.name, x);
+      seenName.set(key, x);
       uniqueCands.push(x);
     }
   }
