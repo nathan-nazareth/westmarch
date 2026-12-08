@@ -1207,13 +1207,14 @@ const HOT_FIGHT_SCAN = 8;
       const missing = noFightRecord(a) ?? noFightRecord(b);
       if (missing) return json({ error: `There is not enough info about ${missing}'s strength to fight.` }, 400);
 
-      const aFirst = a.slug < b.slug;
       // The arena re-POSTs the same fighter names, so the most recent pairs
       // answer straight from a small linear scan over at most 64 entries —
       // zero string concat on hit; one canonical-slug pair built only on miss.
       // A request naming the pair in reverse order answers from the mirror entry,
-      // since the verdict is the same bout.
-      const cache = fightCharacterCache;
+      // since the verdict is the same bout. Both the canonical-order test and
+      // the Map reference are needed only on a miss, so the hot ring-hit path
+      // pays neither: aFirst and the cache load move into the miss branch below,
+      // where the canonical key is the only consumer of each.
       let result: ReturnType<typeof resolveFight> | undefined;
       {
         // The ring records newest at the tail, and the arena re-POSTs the
@@ -1243,13 +1244,18 @@ const HOT_FIGHT_SCAN = 8;
         }
       }
       if (!result) {
+        // Build the canonical-order key lazily here: the hot ring-hit path
+        // above never consumes it, so one string concat per miss instead of
+        // one per duel on the arena's hottest route.
+        const aFirst = a.slug < b.slug;
         const key = aFirst ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
         // Hoist the Map reference once: a cache miss is the common miss
         // path, and the refresh/eviction walks below used to re-read
         // cache?.results twice each with an optional chain per access -
         // one property load and one null check replace two on every
-        // duel that reaches this far.
-        const results = cache?.results;
+        // duel that reaches this far. The cache read itself is deferred to
+        // this miss branch, so ring hits pay no Map dispatch at all.
+        const results = fightCharacterCache?.results;
         result = results?.get(key);
         if (result) {
           // Refresh the LRU order: a Map keeps an existing key in place on
@@ -1315,9 +1321,10 @@ const HOT_FIGHT_SCAN = 8;
           }
         }
         // winnerIsFirst is canonical (smaller slug first), so it is valid no
-        // matter which order the request named the fighters; a boolean compare
-        // reuses the order test already computed for the cache key.
-        const winnerIsA = result.winnerIsFirst === aFirst;
+        // matter which order the request named the fighters; the order test is
+        // re-derived locally here (the cached aFirst lives in the miss branch,
+        // where it is the only other consumer).
+        const winnerIsA = result.winnerIsFirst === (a.slug < b.slug);
         // Hoist the winner/loser references and the id ternaries into plain
         // locals so the queue append and the pending-ring fill share them:
         // the hot duel path pays each conditional and object-field read
