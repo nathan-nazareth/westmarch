@@ -962,7 +962,10 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   left: var(--space-4);
   right: auto;
   z-index: 60;
-  padding: 0.65rem 1.15rem;
+  /* The pill's breathing room rides the shared spacing scale (--sp-3/--sp-4)
+     instead of free rem literals, the same single-source rule the position
+     insets above already follow — a scale refresh reaches the button too. */
+  padding: var(--sp-3) var(--sp-4);
   background: var(--panel);
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-pill);
@@ -984,7 +987,9 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    padding: 0.55rem 0.95rem;
+    /* The compact mobile fill rides one step down the shared scale
+       (--sp-2/--sp-3) instead of free rem literals. */
+    padding: var(--sp-2) var(--sp-3);
   }
 }
 
