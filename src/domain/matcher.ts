@@ -8,11 +8,17 @@ export function clampQuery(q: string): string {
 
 const cleanCache = new Map<string, string>();
 
+// Hoisted module-scope regex: the miss path of /api/search re-cleans the
+// same recurring queries across every candidate, and an inline literal would
+// allocate a fresh RegExp on each miss. String.replace is lastIndex-insensitive
+// for global regexes, so the output is bit-identical.
+const CLEAN_RE = /[^a-z0-9]+/g;
+
 /** Clean a string for token comparison: lowercase, remove non-alphanumeric. */
 export function cleanCached(s: string): string {
   const cached = cleanCache.get(s);
   if (cached !== undefined) return cached;
-  const result = s.replace(/[^a-z0-9]+/g, "");
+  const result = s.replace(CLEAN_RE, "");
   // Cap at 8192 entries with a single FIFO eviction instead of a whole-table
   // clear: /api/search re-cleans the same recurring query across every
   // candidate, so the old clear() wiped those hot memos on the first
