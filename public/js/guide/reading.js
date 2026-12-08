@@ -94,8 +94,8 @@ export async function renderReadingBook(slug) {
       <p class="desc intro">${esc(book.tagline)}</p>
       ${soon}
       <nav class="reading-toggles" aria-label="chapter visibility">
-        <button class="details-toggle" data-action="open-all" type="button">Open all chapters</button>
-        <button class="details-toggle" data-action="close-all" type="button">Close all chapters</button>
+        <button class="details-toggle" data-action="open-all" type="button" title="Press O to open all chapters">Open all chapters</button>
+        <button class="details-toggle" data-action="close-all" type="button" title="Press X to close all chapters">Close all chapters</button>
       </nav>
       ${book.parts.map((p) => partHtml(p, numbered)).join("")}
     </div>`;
@@ -116,4 +116,25 @@ document.addEventListener("click", (e) => {
   // a screen reader scanning left-to-right hears the fresh command first.
   const sibling = root.querySelector(`button[data-action="${open ? "close-all" : "open-all"}"]`);
   if (sibling) { btn.parentElement.insertBefore(btn, sibling.nextSibling); }
+});
+
+// Keyboard mirrors of the two toggle buttons, scoped to a reading book page:
+// when the reader is not typing, "o" opens every chapter and "x" closes them,
+// so the whole book folds in one keypress without hunting for the buttons in
+// the header. A delegated listener on the document covers every book page
+// without rewiring on navigation — the same way the click handler works, and
+// typing in any field never triggers it.
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  const page = document.querySelector(".reading-page");
+  // Only a book page carries collapsible chapters; the shelf and every other
+  // guide page would fold nothing, so stay inert outside one.
+  if (!page || !page.querySelector(".reading-chapter")) return;
+  const key = e.key.toLowerCase();
+  const open = key === "o" ? true : key === "x" ? false : null;
+  if (open === null) return;
+  e.preventDefault();
+  toggleAll(page, open);
 });
