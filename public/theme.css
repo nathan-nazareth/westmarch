@@ -401,6 +401,19 @@ button:disabled {
    blend on the surface — one placeholder tone across engines. */
 ::placeholder { color: var(--text-mute); opacity: 1; }
 
+/* A disabled field drops to the same muted read button:disabled above holds
+   — the placeholder's --text-mute tier on one step up the surface stack — so
+   a greyed-out control never falls back to the browser's native disabled
+   chrome. Placed after the hover rule so the wash wins the later-match, and
+   pointer events off like button:disabled does, so an inert control stops
+   answering the hover lift its live siblings already carry. */
+:where(input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="tel"], input[type="month"], input[type="week"], select, textarea):disabled {
+  background: var(--surface-2);
+  color: var(--text-mute);
+  cursor: default;
+  pointer-events: none;
+}
+
 a {
   color: var(--gold);
   text-decoration: none;
