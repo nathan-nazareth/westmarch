@@ -1084,7 +1084,12 @@ export function wireSearchBoxes() {
             const hintLink = near.length
               ? `, closest match${near.length > 1 ? "es" : ""} (click to pick): ${near.map(linkFor).join(" · ")}`
               : "";
-            if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${esc(typed)}”${hintLink} — keeping ${esc(keep)}.`); }
+            if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${esc(typed)}”${hintLink} — keeping ${esc(keep)}.`);
+              // A preserved pick still leaves the reader's hands out of the box: re-select the restored
+              // name and bring the field into view so the next keystroke edits it, matching the
+              // cleared-miss handoff a few lines down instead of stranding focus off-screen.
+              input.focus({ preventScroll: true }); input.select(); input.scrollIntoView({ block: "nearest" });
+            }
             else if (input.value.trim()) {
               const typed = input.value.trim();
               input.value = "";
