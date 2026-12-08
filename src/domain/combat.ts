@@ -219,7 +219,7 @@ export function powerScore(s: Stats): number {
   // only pulls the three age inputs now; the weighted sum is recomputed solely
   // on a cache miss, exactly as scoreFighter's body does. raw is deterministic,
   // so the one-decimal power stays bit-identical.
-  let raw = (s as Fighter).raw;
+  let raw: number = (s as Fighter).raw as number;
   if (typeof raw !== "number") {
     const { strength, mental, weapon, agility, experience } = s;
     raw =
@@ -245,10 +245,11 @@ export function powerScore(s: Stats): number {
   // (twice per duel, plus every standings build), so the intermediate
   // local cost a stack slot and a move with no consumer. The expression
   // is unchanged, so every one-decimal power stays bit-identical.
-  return
+  const factor: number =
     n >= 0 && n <= 10 && d >= 0 && d <= 10
-      ? round(raw * cells[n * 11 + d] * 10) / 10
-      : round(raw * outOfBandAgeEffect(age, maxAge, vigor) * 10) / 10;
+      ? cells[n * 11 + d]!
+      : outOfBandAgeEffect(age, maxAge, vigor);
+  return round(raw * factor * 10) / 10;
 }
 
 const STAT_LABELS: Array<{ key: keyof Pick<Stats, "weapon" | "strength" | "experience" | "mental" | "agility">; label: string }> = [

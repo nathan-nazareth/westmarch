@@ -69,6 +69,13 @@ function wireSuggestionLinks() {
     if (!c) return;
     e.preventDefault();
     pick(side, c, { setInput: true });
+    // After the suggestion pick, focus the other side's input so the reader
+    // is one keystroke from naming the opponent instead of hunting for it.
+    const otherInput = $(`input-${side === "a" ? "b" : "a"}`);
+    if (otherInput) {
+      otherInput.focus({ preventScroll: true });
+      otherInput.scrollIntoView({ block: "nearest" });
+    }
   });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireSuggestionLinks, { once: true });

@@ -183,7 +183,7 @@ h1 {
 .dropdown:empty { display: none; }
 .dropdown .opt {
   display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2);
-  padding: 10px 14px; cursor: pointer;
+  padding: var(--space-3); cursor: pointer; /* option row padding rides the shared 12px step instead of a free 10/14px pair, so the match-list rhythm holds to one source with every other control */
   min-height: var(--control-height); /* a row you can hit with a thumb, in step with the guide's options */
   /* The gold ruler and row wash now glide in on the shared fast curve instead of snapping on, matching the easing every other arena control already uses. */
   transition: background var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
