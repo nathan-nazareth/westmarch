@@ -486,6 +486,30 @@ input[type="file"]:disabled {
 }
 input[type="file"]:disabled::file-selector-button { color: var(--text-mute); cursor: default; }
 
+/* A fieldset groups its controls under a legend: left to the browser it
+   falls back to a native box and legend face that break the floor, so the
+   container keeps only the same surface wash, soft border, card radius and
+   padding the input floor above holds — one panel treatment, no new accent;
+   min-width 0 lets it shrink inside a flex or grid track like the cards do.
+   The legend is the group's label, so it rides the same quiet label-role
+   treatment the table caption and figcaption already carry — the compact
+   type step on the muted text tier instead of the browser's default bold —
+   and its side gutters ride the shared sub-scale step, sitting in the
+   border break the fieldset's own border makes. */
+fieldset {
+  min-width: 0;
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+}
+legend {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-mute);
+  padding: 0 var(--sp-1);
+}
+
 /* A disabled field drops to the same muted read button:disabled above holds
    — the placeholder's --text-mute tier on one step up the surface stack — so
    a greyed-out control never falls back to the browser's native disabled
