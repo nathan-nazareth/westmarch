@@ -45,6 +45,7 @@ function imageHas(file: string): boolean {
 /** The data/ directory, read live off disk. */
 const CONTENT_TTL_MS = 60_000;
 const contentCache = new Map<string, { at: number; text: string | null }>();
+const dirCache = new Map<string, { at: number; entries: string[] }>();
 const dataFs: DataFs = {
   readText: (name) => {
     const hit = contentCache.get(name);
@@ -83,7 +84,18 @@ const dataFs: DataFs = {
     return text;
   },
   listDir: (dir) => {
-    try { return readdirSync(join(DATA, dir)); } catch { return []; }
+    // Cache directory listings on a short TTL like readText does: the verse
+    // and night-shift index routes re-list the same directory on every call,
+    // so a fresh readdirSync syscall on each request is pure read
+    // amplification. A new entry still appears within CONTENT_TTL_MS without
+    // a restart, matching the readText staleness bound.
+    const hit = dirCache.get(dir);
+    if (hit && Date.now() - hit.at < CONTENT_TTL_MS) return hit.entries;
+    let entries: string[];
+    try { entries = readdirSync(join(DATA, dir)); } catch { entries = []; }
+    dirCache.delete(dir);
+    dirCache.set(dir, { at: Date.now(), entries });
+    return entries;
   },
 };
 
