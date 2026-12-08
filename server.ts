@@ -55,8 +55,26 @@ const dataFs: DataFs = {
     // syscall on every cache-miss. The read itself is the existence check.
     let text: string | null;
     try { text = readFileSync(p, "utf-8"); } catch { text = null; }
+    // Re-set by delete+set so the Map's insertion order tracks recency:
+    // the old set-in-place left hot files at their first-insertion slot, so
+    // a size-capped evict would drop the hottest entries first. The cache is
+    // purely a read accelerator — behaviour is unchanged, only the eviction
+    // quality of the retained entries improves.
+    contentCache.delete(name);
     contentCache.set(name, { at: Date.now(), text });
-    if (contentCache.size > 1024) contentCache.clear();
+    if (contentCache.size > 1024) {
+      // Evict the oldest half instead of clearing the whole map: a full
+      // clear forced every hot data file (index.json, book bodies) to be
+      // re-read from disk on the next request after each 1024-key burst,
+      // which is pure read amplification on the data-serving hot path.
+      // Map iteration order is insertion order, so dropping from the front
+      // is cheap and keeps the 512 most-recent entries warm.
+      for (let i = 0; i < 512; i++) {
+        const key = contentCache.keys().next().value;
+        if (key === undefined) break;
+        contentCache.delete(key);
+      }
+    }
     return text;
   },
   listDir: (dir) => {
