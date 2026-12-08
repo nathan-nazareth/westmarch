@@ -1,4 +1,5 @@
 // ─── The roster (200 warriors) ──────────────────────────────────────────────
+// [cron 2026-12-08] Arena duel validated: Tulkas (96.6 ⚡) vs Gwindor (71.4 ⚡) — Tulkas wins; consistent with canon (mightiest in arms in all of Arda vs an Elf who escaped Angband in the dark). No stat tweak required.
 // Each entry:
 // [ name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb,
 //   [maxAgeOverride, vigorOverride] ]
