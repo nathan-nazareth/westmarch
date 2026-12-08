@@ -644,7 +644,11 @@ document.addEventListener("click", (e) => {
       toggleTape();
       break;
   }
-  const tapeToggleEl = target.closest("#tape-toggle");
+  // A button that carries the "tape-toggle" id itself already fired the switch
+  // case above: a second closest hit would toggle the tape twice and leave it
+  // exactly where it started. Only a button nested inside a #tape-toggle
+  // wrapper still needs the closest lookup — guard against double-toggling.
+  const tapeToggleEl = target.id === "tape-toggle" ? null : target.closest("#tape-toggle");
   if (tapeToggleEl) { toggleTape(); return; }
 });
 
