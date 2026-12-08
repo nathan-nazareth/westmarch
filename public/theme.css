@@ -352,7 +352,13 @@ textarea { resize: vertical; }
   border: 1px solid var(--border-soft);
   border-radius: var(--r-sm);
   padding: var(--sp-2) var(--sp-3);
-  transition: border-color var(--t-fast) var(--ease);
+  /* The focus ring the global :focus-visible rule adds eases in on the same
+     fast curve the border already rides, instead of snapping — the outline
+     colour joins the transition so the ring on any text field, select or
+     textarea fades in smoothly, matching the border-lift the card and chip
+     chrome already carry. */
+  transition: border-color var(--t-fast) var(--ease),
+              outline-color var(--t-fast) var(--ease);
 }
 :where(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="tel"], input[type="month"], input[type="week"], select, textarea):hover {
   border-color: var(--border);
