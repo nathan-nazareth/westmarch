@@ -387,7 +387,14 @@ function explainFight(
   // edges are plain integer differences, so the loss edges are the same values
   // as exact negations and the whole ladder reduces to comparisons —
   // bit-for-bit identical outcomes with ten fewer local slots on every duel.
-  const eW = winner.weapon - loser.weapon, eS = winner.strength - loser.strength, eX = winner.experience - loser.experience, eM = winner.mental - loser.mental, eA = winner.agility - loser.agility;
+  // Destructure the five stat fields off each fighter once so the edges below
+  // subtract plain locals instead of re-dispatching ten index-signature loads
+  // through the `Fighter` `[key: string]: any` shape on the hottest domain
+  // path; the operands are the same values, so every edge and verdict is
+  // bit-for-bit identical.
+  const { weapon: wW, strength: wS, experience: wX, mental: wM, agility: wA } = winner;
+  const { weapon: lW, strength: lS, experience: lX, mental: lM, agility: lA } = loser;
+  const eW = wW - lW, eS = wS - lS, eX = wX - lX, eM = wM - lM, eA = wA - lA;
   let bestWinStat = L0;
   let bestWinEdge = eW;
   if (eS > bestWinEdge) { bestWinEdge = eS; bestWinStat = L1; }
