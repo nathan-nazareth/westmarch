@@ -156,12 +156,13 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
   // math. Any out-of-band value falls back to the original expression, which
   // is also the value the table stores for the in-band cells.
   const n = ageIn | 0, d = maxAgeIn | 0;
+  // Hoist the per-vigor cell table into one local, mirroring powerScore: the
+  // in-band fast path then reads the age effect off a plain array instead of
+  // re-dispatching the AGE_TABLE object read on every call - the same frozen
+  // cells, so the result is bit-identical.
+  const cells = AGE_TABLE[vigorIn];
   if (n >= 0 && n <= 10 && d >= 0 && d <= 10) {
-    // Read the in-band cell off the same per-vigor flat table powerScore
-    // and scoreFighter use: one indexed read on AGE_TABLE[vigorIn] replaces
-    // the former two-table lookup, and the cells are the same frozen values,
-    // so the result is bit-identical.
-    return AGE_TABLE[vigorIn][n * 11 + d];
+    return cells[n * 11 + d];
   }
   return outOfBandAgeEffect(ageIn, maxAgeIn, vigorIn);
 }
