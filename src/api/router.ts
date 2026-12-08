@@ -1362,7 +1362,11 @@ const HOT_FIGHT_SCAN = 8;
       // A full page of pending history needs no database read at all; a
       // partial page only fills the missing slots, so the hot polling
       // endpoint does no more work than the response demands.
-      const pendingCount = Math.min(pendingSeq, PENDING_HISTORY_LIMIT);
+      // Branch instead of a global Math.min intrinsic: the most-polled endpoint
+      // re-dispatched Math.min on every poll; a plain compare against the
+      // constant cap is bit-identical and keeps the read hot path off the
+      // global-object lookup.
+      const pendingCount = pendingSeq < PENDING_HISTORY_LIMIT ? pendingSeq : PENDING_HISTORY_LIMIT;
       const needFromDb = 8 - pendingCount;
       // Walk the ring newest-first: slot pendingSeq-1 is the newest, and the
       // ring wraps around the oldest. Pooled row objects keep the poll the
