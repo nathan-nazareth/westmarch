@@ -50,7 +50,7 @@ export const BANES: Record<string, string> = {
   "dior-eluchil": "slain by the sons of Fëanor in Menegroth",
   beleg: "slain by Túrin's own sword at Amon Rûdh",
   amdir: "slain at the Nirnaeth Arnoediad",
-  "haldir-of-brethil": "slain at the Nirnaeth Arnoediad",
+  "haldir-of-brethil": "Haldir son of Haldan, captain of [[beleg]]'s company when [[turin]] took refuge in Brethil; no clear record of his end remains — the tales say only that he was slain at the Nirnaeth Arnoediad — 'The Silmarillion', 'The Tragedy of Túrin Turambar'",
   morwen: "died at the Stone of the Hapless, worn out by her wanderings",
   nienor: "leapt from the cliff at Cabed-en-Aras",
   turin: "fell upon his sword at Amon Rûdh, when Glaurung's words revealed the doom of him who had fled from Nargothrond; his body and Míriel's were laid at Cabed-en-Aras, and the stream parted round the stone — 'The Silmarillion', 'The Tragedy of Túrin Turambar'",
