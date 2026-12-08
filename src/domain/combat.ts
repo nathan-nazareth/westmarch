@@ -173,12 +173,12 @@ export interface Scored {
 }
 
 export function scoreFighter(s: Stats, overridePower?: number): Scored {
-  // Mirror powerScore's destructure: pull only the three age inputs up front.
-  // The five combat stats feed solely the weighted raw sum, so deferring their
-  // index-signature loads into the cache-miss branch keeps the common cache-hit
-  // path off five property reads it never used — the same frozen values feed
-  // the sum, so every scored power stays bit-identical.
-  const { age, maxAge, vigor } = s;
+  // No up-front age destructure here: age/maxAge/vigor are read only by
+  // powerScore (which destructures them itself) and are never consumed by
+  // this body — when overridePower is given even powerScore is skipped,
+  // so the former three index-signature loads per call were pure dead work
+  // on scoreFighter's hot path. Every scored value is unchanged, so the
+  // one-decimal powers stay bit-identical.
   // Memoize the weighted raw sum on the fighter exactly as resolveFight's
   // tie-breaker path does: the value is deterministic, so a repeat scoring of
   // the same fighter object re-reads the stored raw instead of paying the
