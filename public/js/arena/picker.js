@@ -399,7 +399,14 @@ export function swapSides() {
     // swapped from the tape or leaderboard is one keystroke from the next
     // real action instead of stranded on the swap trigger.
     const fallback = $("input-a");
-    if (fallback) { fallback.focus({ preventScroll: true }); fallback.scrollIntoView({ block: "nearest" }); }
+    if (fallback) {
+      fallback.focus({ preventScroll: true });
+      fallback.scrollIntoView({ block: "nearest" });
+      // Select the backfilled name so the next keystroke replaces the stand-in
+      // instead of appending to it — the same hand-off prefill, the floater
+      // and clearSide already give a reader parked on a search box.
+      fallback.select();
+    }
   }
   return true;
 }
