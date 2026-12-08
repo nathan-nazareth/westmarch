@@ -174,8 +174,15 @@ export function showVerdict(result) {
   refreshFooter();
 
   // The verdict can land below the fold — bring it into view wherever the
-  // reader sits; block:"nearest" is a no-op when it is already in view.
-  $("verdict").scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+  // reader sits. On a phone the panel is taller than the viewport, so
+  // "nearest" would only slide its bottom sliver into view and leave the
+  // title and scores out of reach: land on the panel's top edge instead,
+  // the same mobile target clearResult uses. Desktop keeps "nearest", a
+  // no-op when the verdict is already on screen.
+  $("verdict").scrollIntoView({
+    block: matchMedia("(max-width: 900px)").matches ? "start" : "nearest",
+    behavior: REDUCED ? "auto" : "smooth",
+  });
   // The board just settled on a verdict: the floating next-action button may
   // still be showing "f Resolve · s Swap" from before the fight, so re-sync
   // it so a reader's eye lands on "m Rematch" — the action that now follows.
