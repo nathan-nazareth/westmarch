@@ -1004,7 +1004,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   #fight-btn, #swap-btn, #random-btn, #copy-btn, #new-btn, #rematch-btn, #tape-toggle { min-height: var(--control-height); }
   .history button.hist-row { min-height: var(--control-height); }
   .dropdown .opt { min-height: var(--control-height); } /* search rows answer to a thumb too */
-  .search-clear::after { content: ""; position: absolute; inset: -9px; }
+  .search-clear::after { content: ""; position: absolute; inset: -var(--space-3); /* the thumb's hit-area expansion rides the shared spacing scale instead of a free 9px literal, the same single-source rule the desktop hit-area expansion above already follows */ }
 }
 
 /* A text field on a tablet still answers to a thumb, so the inputs grow
