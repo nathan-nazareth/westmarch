@@ -37,7 +37,7 @@ export const BANES: Record<string, string> = {
   rog: "slain in the fall of Gondolin",
   elemmakil: "slain in the fall of Gondolin",
   eol: "put to death by [[turgon|Turgon]]'s judgment, cast down from the walls of [[gondolin|Gondolin]] for the poison-arrow that had killed [[aredhel|Aredhel]] — 'The Silmarillion', 'Of the Fall of Gondolin'",
-  maeglin: "cast from the walls of Gondolin by Tuor",
+  maeglin: "the half-elven son of Tuor and [[aredhel|Aredhel]], who betrayed [[gondolin|Gondolin]] to the servants of [[melkor-prime|Morgoth]] by telling where the hidden city lay, and so brought its ruin; when Tuor learned of the treachery, he seized Maeglin and cast him from the walls of the city into the waters below — 'The Silmarillion', 'Of the Fall of Gondolin'",
   edrahil: "slain in the dungeons of Tol-in-Gaurhoth",
   gelmir: "tortured to death before the trenches of Dagor Bragollach",
   "finrod-felagund": "slain by Sauron's wolf in the dungeons of Tol Sirion",
