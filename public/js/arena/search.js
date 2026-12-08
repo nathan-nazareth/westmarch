@@ -160,7 +160,12 @@ export function searchRoster(q, excludeSlug) {
     return dedupeByName(
       store.searchIndex
         .filter((c) => c.slug !== excludeSlug)
-        .sort((a, b) => rankPower(b) - rankPower(a) || a.name.localeCompare(b.name)),
+        .sort(
+          (a, b) =>
+            rankPower(b) - rankPower(a) ||
+            a.name.localeCompare(b.name) ||
+            a.slug.localeCompare(b.slug),
+        ),
     ).slice(0, 20);
   }
   const hits = dedupeByName(
