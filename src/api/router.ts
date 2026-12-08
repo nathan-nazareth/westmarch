@@ -453,7 +453,17 @@ ${placeholders}`,
       // re-resolving the cell on every flush; write it back only when a
       // trim actually runs.
       const lastTrimmed = lastInlineTrimTotal;
-      if (total > FIGHT_CAP && total > lastTrimmed) {
+      // The periodic trim path shares the same FIGHT_SLACK slack as the
+      // inline duel-triggered flush: in steady state it runs on every
+      // request while the inline flush only advances the trim level in
+      // FIGHT_SLACK steps, so without the slack guard the periodic path
+      // re-trims at the unchanged level (a zero-match journal write) up
+      // to FIGHT_SLACK times between inline flushes. Requiring the total
+      // to advance a full slack past the last trimmed level collapses
+      // those no-op trims to at most one per inline cycle, and the
+      // inline path always passes the test (its counter advances exactly
+      // FIGHT_SLACK per flush), so its trim stays byte-identical.
+      if (total > FIGHT_CAP && total > lastTrimmed && total - lastTrimmed >= FIGHT_SLACK) {
         trimFightsWrite.run(total - FIGHT_CAP);
         lastInlineTrimTotal = total;
       }
