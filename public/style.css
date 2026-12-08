@@ -4,8 +4,10 @@
   --bg: #0d0b08;
   --panel: #171310;
   --panel-edge: #2e2620;
-  --gold: #c9a227;
-  /* --gold-bright rides the shared theme.css accent — no local re-declaration */
+  /* --gold and --gold-bright both ride the shared theme.css accents — no local
+     re-declaration, so a palette refresh reaches the arena's gold the same way
+     it reaches the washes, focus rings and every other surface already on the
+     shared token. */
   --parchment: #f0e6d2;
   --quiet: #8a7d6a;
   --blood: #a03325;
