@@ -60,7 +60,9 @@ body {
 .book-page {
   max-width: min(95vw, 1100px);
   margin: 0 auto;
-  padding: clamp(24px, 5vw, 56px) clamp(20px, 6vw, 64px) 56px;
+  /* Bottom breathing room rides the shared --sp-7 step instead of a free 56px,
+     so the page's final margin stays single-sourced with the scale. */
+  padding: clamp(24px, 5vw, 56px) clamp(20px, 6vw, 64px) var(--space-7);
   background: transparent;
   border-radius: var(--radius-hair);
   /* Subtle spine shadow: the left edge of the leaf carries the faint weight

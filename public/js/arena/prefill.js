@@ -26,6 +26,10 @@ function focusResolve(side = "a") {
   if (fallback) {
     fallback.focus({ preventScroll: true });
     fallback.scrollIntoView({ block: "nearest" });
+    // Select the backfilled name so the next keystroke replaces it instead of
+    // appending — one character from overriding the stand-in, the same
+    // hand-off a rejected pick or a fresh input already gives the reader.
+    fallback.select();
   }
 }
 
