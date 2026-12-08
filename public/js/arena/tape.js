@@ -98,7 +98,15 @@ function renderTape() {
     // Screen readers get no tip panel, so name the row's own lead in the label:
     // when one side outweighs the other, say which; an Eldest side leaves it flat.
     const leadTxt = (unknownA || unknownB) ? "" : va > vb ? ` — ${state.a.name} leads` : vb > va ? ` — ${state.b.name} leads` : " — tied";
-    div.setAttribute("aria-label", `${row.label}: ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}${leadTxt}. Press Enter or Space to start the duel, or S to swap the sides.`);
+    // The row's key actions only fire while the Resolve button is unlocked: with
+    // the button locked (a duel unfolding, or the same warrior on both sides)
+    // the keys are swallowed, so the label must not promise a start that a
+    // screen-reader user pressing Enter would never see happen.
+    const keysLive = !state.resolving && state.a.slug !== state.b.slug;
+    const actionTxt = keysLive
+      ? " Press Enter or Space to start the duel, or S to swap the sides."
+      : " The Resolve button is locked, so the row's keys are idle.";
+    div.setAttribute("aria-label", `${row.label}: ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}${leadTxt}.${actionTxt}`);
     // A tip panel appears on focus so keyboard users who tab through the
     // tape see which side of the row leads — the same split the bars paint,
     // but in text, not colour.
@@ -142,7 +150,11 @@ function renderTape() {
     // The actions work even when one side is the Eldest — the row still
     // starts the duel or swaps the lineup — so never withhold the hint just
     // because a bar cannot be measured.
-    const keyHint = " · (focus this row: Enter → duel, S → swap)";
+    // Mirror the aria-label's honesty in the mouse title too: when the Resolve
+    // button is locked the hint would advertise keys that do nothing.
+    const keyHint = keysLive
+      ? " · (focus this row: Enter → duel, S → swap)"
+      : " · (the Resolve button is locked — the row's keys are idle)";
     div.title = `${row.label} — ${state.a.name}: ${vaTxt} · ${state.b.name}: ${vbTxt}${keyHint}`;
     // Append bars after tip so focus/blur listeners survive. Must use
     // insertAdjacentHTML: re-assigning innerHTML would re-parse the children
