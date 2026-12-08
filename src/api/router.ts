@@ -266,6 +266,14 @@ ${placeholders}`,
   // order of the pre-prepared IN/UNION statement is unchanged.
   const backfillNameIdScratch = new Array<number>(PENDING_HISTORY_LIMIT * 2);
   let backfillNameIdCount = 0;
+  // The pre-prepared backfill statement carries fifteen ?s, so the bind list
+  // is a retained 15-slot array: the miss path fills it in place instead of
+  // paying a fresh .slice() allocation per backfill miss. Slots beyond the
+  // distinct-id count bind NULL, matching the statement's unbound trailing
+  // placeholders (a NULL IN-limb matches nothing on either driver), so the
+  // rows returned are unchanged.
+  const BACKFILL_NAME_SLOTS = 15;
+  const backfillNameArgs: Array<number | null> = new Array(BACKFILL_NAME_SLOTS).fill(null);
   const backfillNameMap = new Map<number, string>();
   let pendingStampExpiry = 0; // ms at which the current second-stamp expires
   let pendingStamp = "";

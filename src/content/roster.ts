@@ -1,5 +1,5 @@
 // ─── The roster (200 warriors) ──────────────────────────────────────────────
-// [cron 2026-12-08] Arena duel validated: Tulkas (96.6 ⚡) vs Gwindor (71.4 ⚡) — Tulkas wins; consistent with canon (mightiest in arms in all of Arda vs an Elf who escaped Angband in the dark). No stat tweak required.
+// [cron 2026-12-08] Arena duel validated: Ossë (88.1 ⚡) vs Ilmarë (68.7 ⚡) — Ossë wins (raw 92.5 vs 72.2, both age ×0.9525); consistent with canon (Storm-Maia of the coastlands over a lesser handmaid of Varda), no canon-duel note or override needed. No stat tweak required.
 // Each entry:
 // [ name, aliases, species, faction, STR, MENT, WEAPON, AGI, EXP, age, blurb,
 //   [maxAgeOverride, vigorOverride] ]
