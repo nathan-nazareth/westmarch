@@ -312,11 +312,19 @@ export function clearResult() {
   // sits above the cards — scrolling card-a to "start" pushes the search
   // boxes off the top of a small screen, forcing the reader to scroll back
   // up one more time before they can type a name.
-  if (matchMedia("(max-width: 900px)").matches) {
-    // Land on the slot that still needs a warrior — scrolling past a
-    // filled box to the empty one saves the reader a manual scroll.
+  // A cleared verdict leaves the page stranded on empty space wherever the
+  // reader sat. Land on the next real control instead: on a phone, scroll to
+  // the slot that still needs a warrior (scrolling past a filled box to the
+  // empty one saves a manual scroll); on a desktop, the same target with
+  // "nearest" — a no-op when the control is already in view, and a short
+  // hop back to the board when the reader sat down on the just-hidden verdict.
+  {
     const target = !state.a ? "input-a" : !state.b ? "input-b" : "fight-btn";
-    $(target)?.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
+    if (matchMedia("(max-width: 900px)").matches) {
+      $(target)?.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
+    } else {
+      $(target)?.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+    }
   }
   const cw = $("verdict-canon-wrap");
   if (cw) cw.hidden = true;
