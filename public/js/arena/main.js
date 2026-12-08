@@ -184,6 +184,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (targetInput) {
       targetInput.focus();
       targetInput.select();
+      // Name the next step on the focused slot's status line the way the
+      // "/" and "f" shortcuts already do: a reader handed the keys on arrival
+      // should see the finish line immediately instead of a silent box.
+      const st = document.getElementById(`search-status-${targetInput.id.slice(-1)}`);
+      if (st) st.textContent = state.a
+        ? "Choose the other warrior, then F starts the duel."
+        : "Pick a warrior, then fill the other side.";
     }
   }
   // Wire the floating “next action” button once it enters the DOM.
