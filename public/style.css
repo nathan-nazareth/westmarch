@@ -59,7 +59,10 @@ h1 {
   gap: var(--space-5);
   align-items: start;
   padding: var(--space-5);
-  background: linear-gradient(180deg, #14100c 0%, #100d0a 100%);
+  /* The arena body fill rides the --panel → --bg tokens instead of two frozen
+      hexes, so a palette refresh reaches the panel the way it already reaches
+      the --gold-wash above — the same single-source rule this sheet follows. */
+  background: linear-gradient(180deg, var(--panel) 0%, var(--bg) 100%);
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-xl);
   /* The drop shadow rides the sheet's --bg token through color-mix instead of a
