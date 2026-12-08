@@ -24,7 +24,7 @@ const VALAR: Row[] = [
   ["Melkor (Prime)","Melkor,Prime,Bauglir,the Enemy","Vala","Angband",100,100,96,90,100,60000,"The first Dark Lord at his peak, before dispersing his power into Arda; mightiest being in existence.",[60000,"I"]],
   ["Morgoth (Diminished)","Morgoth,Bauglir,the Enemy,Melkor diminished,Melkor","Vala","Angband",94,94,90,77,100,60000,"The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel.",[60000,"I"]],
   ["Manwë","Súlimo","Vala","Valinor",97,100,90,92,100,60000,"King of the Valar; elder brother of Melkor.",[60000,"I"]],
-  ["Tulkas","Astaldo","Vala","Valinor",100,82,100,100,100,60000,"Wrestled Morgoth to the ground with his bare hands.",[60000,"I"]],
+  ["Tulkas","Astaldo","Vala","Valinor",100,82,100,100,100,60000,"Wrestled Morgoth to the ground with his bare hands.",[60000,"I"]], // [cron 2026-12-09] Arena duel validated: Tulkas vs Belegund — Tulkas wins (raw 95.32 × 1.0 age vs raw 46.40 × 0.808 Mortal 44/54, vigour band Immortal-Mortal); consistent with lore (the Thunderer, mightiest of the Valar, over a Dorthonion swordsman); neither book-outcomes.ts nor canon-duels.ts exists in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
   ["Oromë","","Vala","Valinor",97,86,93,92,100,60000,"The great hunter; first Vala to find the Elves.",[60000,"I"]],
   ["Ulmo","Lord of Waters","Vala","Valinor",97,99,92,87,100,60000,"Lord of Waters; never wholly forsook Middle-earth.",[60000,"I"]],
   ["Aulë","the Smith","Vala","Valinor",100,94,95,80,100,60000,"The smith of the Valar; teacher of crafts.",[60000,"I"]],
