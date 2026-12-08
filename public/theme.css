@@ -599,7 +599,11 @@ hr {
 blockquote {
   margin: 0 0 var(--sp-3);
   padding: var(--sp-2) 0 var(--sp-2) var(--sp-4);
-  border-left: 2px solid var(--border);
+     /* The spine's heavier 2px edge rides the shared --focus-width token instead
+      of a free 2px — the same single-source reuse the scrollbar thumb inset
+      and the key-cap's press edge above already make, so the app's one
+      declared 2px stays one source down to the blockquote. */
+   border-left: var(--focus-width) solid var(--border);
   color: var(--text-dim);
 }
 blockquote p:last-child { margin-bottom: 0; }
