@@ -99,11 +99,11 @@ h1 {
 /* Ring both inputs simultaneously during tab navigation so the reader never
    loses track of which slot is waiting for input — the other stays quietly
    still. A single ring on one box is easy to miss at the edge of vision. */
-.searchbox.is-ambient input { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent); /* ambient ring rides the gold token like the gold-wash above, not a frozen hex */ border-color: var(--gold); }
+.searchbox.is-ambient input { box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--gold) 22%, transparent); /* ambient ring rides the shared --focus-width token, the same source the guide's focus glow already holds */ border-color: var(--gold); }
 .searchbox input:focus {
   border-color: var(--gold);
   background: var(--panel-raised);
-  box-shadow: 0 0 0 3px var(--gold-wash);
+  box-shadow: 0 0 0 var(--focus-width) var(--gold-wash); /* ring spread rides the shared --focus-width token instead of a free 3px */
 }
 .searchbox input::placeholder { color: var(--quiet); }
 /* Keep autofilled values readable on the dark arena panel */
