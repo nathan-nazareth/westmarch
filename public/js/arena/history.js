@@ -591,7 +591,6 @@ export function renderRanks() {
   // weakest entries in ascending order — no O(n) full-roster copy and no O(n)
   // reverse pass on every leaderboard refresh.
   if (topN > 0) sorted.slice(0, topN).forEach((c, i) => top.appendChild(row(c, i + 1, humblest)));
-  sorted.slice(0, topN).forEach((c, i) => top.appendChild(row(c, i + 1, humblest)));
   // Each entry of slice(-k) sits at index L-k+i in the full sort, so its true
   // rank is L-k+1+i: the top list's "1…n" convention carried onto the bottom
   // (ranks ascend toward the humblest warrior, matching the slice order).
