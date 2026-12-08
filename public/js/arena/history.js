@@ -563,6 +563,12 @@ export function renderRanks() {
   const strongest = sorted[0];
   const humblest = sorted[sorted.length - 1];
   const row = (c, rank, partner) => {
+    // A warrior is never their own opponent: when the ladder is short enough
+    // that the ranked row's partner would be the very warrior being ranked
+    // (a single-warrior roster, or a two-warrior roster split half-and-half
+    // into the same slot), drop the partner instead of printing a
+    // self-duel that the arena's own rules would refuse to resolve.
+    if (partner && partner.slug === c.slug) partner = undefined;
     const q = new URLSearchParams();
     if (c) q.set("a", c.slug);
     if (partner) q.set("b", partner.slug);
