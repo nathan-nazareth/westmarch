@@ -119,20 +119,11 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* Respect the user's motion preference: drop smooth scrolling and settle all
-   transitions and entrance animations to an instant state so nothing jarring
-   plays for viewers who ask for reduced motion. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
+/* Reduced motion — the OS preference is honoured once, at the end of the
+    shared floor (with the fade-in keyframes); no rule is declared earlier
+    in the file, so the single authoritative block holds the whole kill-switch. */
 
+/* Typography helpers */
 body {
   margin: 0;
   background: var(--bg);
