@@ -1112,9 +1112,15 @@ export function wireSearchBoxes() {
               input.select();
             }
             else if (!input.value.trim() && opponent) {
-              // Empty box (or a just-cleared miss) with the other side filled: say
-              // plainly who is standing where instead of leaving the line blank.
-              setStatus(`${opponent.name} already stands on the other side — pick a different warrior.`);
+              // Empty box (or a just-cleared miss) with the other side filled:
+              // say plainly who is standing where, and offer the few strongest
+              // warriors as one-click doors so an open slot is never a dead end
+              // — the top-powers list is the most likely pick for this side.
+              const top = searchRoster("", opponent?.slug).slice(0, 3);
+              const topHint = top.length
+                ? `, strongest to take this side (click to pick): ${top.map(linkFor).join(" · ")}`
+                : "";
+              setStatus(`${opponent.name} already stands on the other side — pick a different warrior${topHint}.`);
             }
           }
         }
