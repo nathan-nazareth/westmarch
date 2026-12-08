@@ -30,6 +30,7 @@ export function updateCenter() {
   const pwOf = (c) => `⚡${isEldest(c) ? UNKNOWN : c.power}`;
   if (both) document.title = `${state.a.name} ${pwOf(state.a)} vs ${state.b.name} ${pwOf(state.b)} — ${baseTitle}`;
   else if (state.a) document.title = `${state.a.name} ${pwOf(state.a)} — choose the challenger — ${baseTitle}`;
+  else if (state.b) document.title = `${state.b.name} ${pwOf(state.b)} — choose the rival — ${baseTitle}`;
   else document.title = baseTitle;
   const tape = $("tape");
   const tapeLabel = $("tape-label");
