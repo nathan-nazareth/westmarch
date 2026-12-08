@@ -311,11 +311,13 @@ app.use("/images", express.static(IMAGES, {
   setHeaders: setCacheHeaders,
 }));
 
-// Fallback 404
+// The 404 page's existence is a deployment constant: stat it once at
+// construction instead of a filesystem syscall on every unmatched route.
+const lostPage = join(PUBLIC, "404.html");
+const has404Page = existsSync(lostPage);
 app.use((_req, res) => {
-  const lost = join(PUBLIC, "404.html");
-  if (existsSync(lost)) {
-    res.status(404).sendFile(lost);
+  if (has404Page) {
+    res.status(404).sendFile(lostPage);
   } else {
     res.status(404).send("Not found");
   }
