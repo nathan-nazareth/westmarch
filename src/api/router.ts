@@ -258,6 +258,15 @@ ${placeholders}`,
     loser: "",
     fought_at: "",
   }));
+  // The backfill's distinct ids (at most 2 × PENDING_HISTORY_LIMIT over the
+  // page's rows) collect into a fixed scratch slot instead of a fresh Set, and
+  // the id → name table reuses one cleared Map: the most-polled endpoint's miss
+  // path (at most one per flush batch) then leaves no Set/Map/Array allocation
+  // behind for the GC. First-seen order is preserved, so the bound parameter
+  // order of the pre-prepared IN/UNION statement is unchanged.
+  const backfillNameIdScratch = new Array<number>(PENDING_HISTORY_LIMIT * 2);
+  let backfillNameIdCount = 0;
+  const backfillNameMap = new Map<number, string>();
   let pendingStampExpiry = 0; // ms at which the current second-stamp expires
   let pendingStamp = "";
   // The stamp expiry only matters at second boundaries, so Date.now() is
@@ -1365,14 +1374,26 @@ const HOT_FIGHT_SCAN = 8;
         // in a short page. The cached page is invalidated on every flush/trim
         // write, so the names are re-derived per window with no stale reads
         // and zero per-poll work.
-        const nameIds = new Set<number>();
+        // Dedupe the page's ids into the fixed scratch (first-seen order, ≤ 16):
+        // no fresh Set or per-miss Array.from on the rare backfill miss.
+        backfillNameIdCount = 0;
         for (const r of rows as any[]) {
-          nameIds.add(r.winner_id);
-          nameIds.add(r.loser_id);
+          const wid = r.winner_id, lid = r.loser_id;
+          let i = 0;
+          for (; i < backfillNameIdCount; i++) if (backfillNameIdScratch[i] === wid) break;
+          if (i === backfillNameIdCount) backfillNameIdScratch[backfillNameIdCount++] = wid;
+          i = 0;
+          for (; i < backfillNameIdCount; i++) if (backfillNameIdScratch[i] === lid) break;
+          if (i === backfillNameIdCount) backfillNameIdScratch[backfillNameIdCount++] = lid;
         }
-        const nameRows = charNamesBackfill.all(...Array.from(nameIds));
-        const names = new Map<number, string>();
-        for (const c of nameRows) names.set(c.id, c.name);
+        // The pre-prepared IN/UNION statement binds at most 15 ids; trailing
+        // ?s left unbound match NULL. The one retained slice replaces the
+        // former Array.from(set) allocation on this rare path.
+        const nameRows = charNamesBackfill.all(...backfillNameIdScratch.slice(0, backfillNameIdCount));
+        // Reuse the one retained id→name map: no per-miss Map allocation.
+        backfillNameMap.clear();
+        for (const c of nameRows) backfillNameMap.set(c.id, c.name);
+        const names = backfillNameMap;
         // Rewrite the pooled slots in place: a cache miss happens at most
         // once per flush batch, so the work it leaves behind should be the
         // pooled row fields alone, not a fresh .map() array per miss — the
