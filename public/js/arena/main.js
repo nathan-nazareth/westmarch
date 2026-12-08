@@ -86,9 +86,10 @@ document.addEventListener("keydown", (e) => {
     const btn = $("fight-btn");
     if (btn?.disabled) {
       const inputB = $("input-b");
-      if (inputB) { inputB.focus(); inputB.select(); }
-    } else {
-      btn?.focus();
+      if (inputB) { inputB.focus({ preventScroll: true }); inputB.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); inputB.select(); }
+    } else if (btn) {
+      btn.focus({ preventScroll: true });
+      btn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
     return;
   }
