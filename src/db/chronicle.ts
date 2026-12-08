@@ -43,15 +43,15 @@ function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
 
 /** Rows of fight history the database keeps.
  *
- *  2048 rows (~0.20 MB at ~100 bytes a row) is enough for the history
- *  panel and any page that wants recent bouts, and halves the table the
- *  Cloudflare Worker bundles with the deploy versus the 4096-row cap: the
+ *  512 rows (~0.05 MB at ~100 bytes a row) is enough for the history
+ *  panel and any page that wants recent bouts, and quarters the table the
+ *  Cloudflare Worker bundles with the deploy versus the 2048-row cap: the
  *  Worker carries db/duels.db in the script, so every committed row is
- *  shipped on every deploy. The newest 2048 duels are still the full
- *  steady-state window the arena serves (an hour of dueling writes ~110,000
- *  rows, so even this cap is ~100× what an hour's worth of live history
- *  needs). */
-export const FIGHT_CAP = 1024;
+ *  shipped on every deploy. The arena's /api/fights poll serves only the 8
+ *  newest bouts, and an hour of dueling writes ~110,000 rows, so even this
+ *  cap is ~200× what live history needs — and the smaller tail keeps the
+ *  steady-state flush/trim transactions touching fewer pages. */
+export const FIGHT_CAP = 512;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request).
