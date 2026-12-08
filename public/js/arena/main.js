@@ -419,7 +419,12 @@ document.addEventListener("keydown", (e) => {
     // when both stand) — the same never-a-no-op handoff the Space and Enter
     // shortcuts make when the board cannot resolve.
     const input = $(`input-${state.a && state.b ? "a" : state.a ? "b" : "a"}`);
-    if (input) { e.preventDefault(); input.focus(); input.select(); }
+    if (input) {
+      e.preventDefault();
+      input.focus({ preventScroll: true });
+      input.select();
+      input.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
     return;
   }
   e.preventDefault();
