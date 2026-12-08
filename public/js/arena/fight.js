@@ -76,11 +76,14 @@ export async function resolveMatchup() {
     // truth, the same path every pick and clear already takes, instead of
     // a hand-built string that can drift from the rest of the arena.
     updateCenter();
-    // A failed resolve leaves keyboard and screen-reader users stranded
-    // wherever focus last sat — bring it back to the resolve button, the
-    // one action that can undo the miss. preventScroll keeps the error
-    // message (just painted above the board) in view.
-    btn.focus({ preventScroll: true });
+    // Hand focus to the next action that can undo the miss instead of
+    // stranding it: an open slot needs a warrior, so the empty search box
+    // gets the keys; a full lineup gets the Resolve button — the one
+    // control that retries the duel. preventScroll keeps the error message
+    // (just painted above the board) in view.
+    const emptySide = !state.a ? "a" : !state.b ? "b" : null;
+    if (emptySide) $(`input-${emptySide}`)?.focus({ preventScroll: true });
+    else btn.focus({ preventScroll: true });
   } finally {
     state.resolving = false;
     btn.textContent = "Resolve the duel";
