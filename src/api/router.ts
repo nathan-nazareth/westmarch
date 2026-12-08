@@ -456,6 +456,15 @@ ${placeholders}`,
    *  the bounded table, which keeps filling at the limit. */
   const CROSS_SITE_MEMO_LIMIT = 128;
   const crossSiteMemo = new Map<string, boolean>();
+  // Single-slot fast path of the memo: the arena re-POSTs duels from the
+  // same page on the same host, so the last (origin, hostHeader) pair
+  // covers the steady state. A slot hit is two raw-value compares and pays
+  // neither the host-comma extraction, the memo key string nor the Map
+  // probe of the duel POST's per-request cross-site check; the Map below
+  // stays byte-identical for the diverse-origin case.
+  let lastCrossSiteOrigin = "";
+  let lastCrossSiteHostHeader = "";
+  let lastCrossSiteVerdict = false;
   function crossSitePost(headers: Record<string, string | undefined>): boolean {
     const origin = headers["origin"];
     if (!origin) return false;
@@ -466,17 +475,30 @@ ${placeholders}`,
     // resolve to the same lower-cased host string — with one fewer
     // allocation on the duel POST's cross-site check.
     const hostHeader = headers["x-forwarded-host"] || headers["host"] || "";
+    // The verdict is a pure function of these two raw header values, so the
+    // slot's stored answer is exactly the value the extraction and key
+    // build below would compute again: a repeat duel re-POST skips all of
+    // that string work on the hottest write route.
+    if (origin === lastCrossSiteOrigin && hostHeader === lastCrossSiteHostHeader) {
+      return lastCrossSiteVerdict;
+    }
+    lastCrossSiteOrigin = origin;
+    lastCrossSiteHostHeader = hostHeader;
     const hostComma = hostHeader.indexOf(",");
     const host = (hostComma < 0 ? hostHeader : hostHeader.slice(0, hostComma)).trim().toLowerCase();
     const key = origin + "\0" + host;
     const memoized = crossSiteMemo.get(key);
-    if (memoized !== undefined) return memoized;
+    if (memoized !== undefined) {
+      lastCrossSiteVerdict = memoized;
+      return memoized;
+    }
     let verdict: boolean;
     try {
       verdict = new URL(origin).host.toLowerCase() !== host;
     } catch {
       verdict = true;
     }
+    lastCrossSiteVerdict = verdict;
     if (crossSiteMemo.size < CROSS_SITE_MEMO_LIMIT) crossSiteMemo.set(key, verdict);
     return verdict;
   }
