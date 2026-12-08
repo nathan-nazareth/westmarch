@@ -71,10 +71,13 @@ function wireSuggestionLinks() {
     pick(side, c, { setInput: true });
     // After the suggestion pick, focus the other side's input so the reader
     // is one keystroke from naming the opponent instead of hunting for it.
+    // Select any existing text so the next keystroke replaces the query rather
+    // than inserting into it — the same hand-off the "/" shortcut gives.
     const otherInput = $(`input-${side === "a" ? "b" : "a"}`);
     if (otherInput) {
       otherInput.focus({ preventScroll: true });
       otherInput.scrollIntoView({ block: "nearest" });
+      otherInput.select();
     }
   });
 }
