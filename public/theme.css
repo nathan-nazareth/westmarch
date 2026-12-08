@@ -679,7 +679,10 @@ figure { margin: 0 0 var(--sp-3); }
 figcaption {
   margin-top: var(--sp-1);
   font-size: 0.8rem;
-  line-height: 1.4;
+  /* A caption is compact prose, so it rides the shared tight-leading token
+     instead of a free 1.4 — the one leading source the pre blocks already
+     hold, so a type refresh re-tunes both compact steps together. */
+  line-height: var(--leading-tight);
   color: var(--text-mute);
   /* A caption is short prose, so it earns the same orphan care the shared p
      rule already gives: the last line keeps two words at a floor instead of
