@@ -127,7 +127,7 @@ body {
   transition: color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), filter var(--duration-fast) var(--ease);
 }
 .arena-link:hover {
-  color: #ffe9c8;
+  color: var(--paper-raised); /* lifted lettering rides the paper-raised token instead of a frozen warm cream, so the lamplit leaf re-rides the same source its glow already holds; in the dark reading room the raised near-white also beats the light-orange rubric gradient where the old cream sat out of legibility */
   transform: translateY(-1px);
   /* The lifted glow runs one step deeper - the same rubric token at a
      stronger wash, so the hover brightens with the token in both schemes. */
