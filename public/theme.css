@@ -234,6 +234,11 @@ h1, h2, h3, h4 {
   margin-bottom: var(--sp-3);
   letter-spacing: 0.01em;
   color: var(--text);
+  /* Balance the final line of short headings (titles, section labels) so a
+     two-line break doesn't leave a lone word dangling — ignored where the
+     engine lacks text-wrap, so this is a pure progressive-enhancement win
+     that touches no palette, spacing or radius token. */
+  text-wrap: balance;
   /* Anchored headings land with a little breathing room instead of flush
      against the viewport top — the smooth-scroll anchors already ride
      html's scroll-behavior, this just keeps their landing spot consistent.
