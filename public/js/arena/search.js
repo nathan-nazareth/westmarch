@@ -173,6 +173,13 @@ export function searchRoster(q, excludeSlug) {
   // No match: surface near-miss candidates (stray typos) so the box never
   // reads blank. A query with no plausible near miss (e.g. pure gibberish)
   // falls back to the closest few names rather than showing far-off ones.
+  // Short queries (2–3 chars) only allow a single-edit near miss: two edits on
+  // such a short string reaches almost any name, so a loose cap floods the box
+  // with wrong fighters instead of a tight, plausible suggestion list. From 4
+  // chars on, a two-edit cap lets prefix truncations ("goll" → Gollum, "saur"
+  // → Sauron) surface as near misses instead of falling through to the generic
+  // "closest few" fallback.
+  const cap = qn.length >= 4 ? Math.max(3, Math.round(qn.length * 0.5)) : 1;
   const candidates = store.searchIndex
     .filter((c) => c.slug !== excludeSlug)
     .map((c) => {
@@ -183,18 +190,22 @@ export function searchRoster(q, excludeSlug) {
       let d = qn.length;
       if (ts.length) {
         let min = Infinity;
-        for (const t of ts) { const v = lev(t, qn); if (v < min) min = v; }
-        d = min;
+        for (const t of ts) {
+          // Edit distance between two strings is at least the difference of
+          // their lengths: a token that far out of reach of the cap can never
+          // enter the near-miss list, so skip its O(m·n) edit work entirely
+          // and the box stays snappy through a burst of typos.
+          if (Math.abs(t.length - qn.length) > cap) continue;
+          const v = lev(t, qn);
+          if (v < min) min = v;
+        }
+        // Every token was length-pruned: the fighter cannot reach the
+        // near-miss list, and the sentinel places it just past the cut for
+        // the "closest few" fallback's sort tiebreakers.
+        d = min === Infinity ? cap + 1 : min;
       }
       return { c, d };
     });
-  // Short queries (2–3 chars) only allow a single-edit near miss: two edits on
-  // such a short string reaches almost any name, so a loose cap floods the box
-  // with wrong fighters instead of a tight, plausible suggestion list. From 4
-  // chars on, a two-edit cap lets prefix truncations ("goll" → Gollum, "saur"
-  // → Sauron) surface as near misses instead of falling through to the generic
-  // "closest few" fallback.
-  const cap = qn.length >= 4 ? Math.max(3, Math.round(qn.length * 0.5)) : 1;
   // Dedupe the candidate set by display name before slicing so two roster rows
   // that share one name cannot crowd out a distinct warrior from the top-10 —
   // the same guard the browse path applies (dedupe first, cap after). Keep the
