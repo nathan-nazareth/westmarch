@@ -463,7 +463,12 @@ ${placeholders}`,
       // those no-op trims to at most one per inline cycle, and the
       // inline path always passes the test (its counter advances exactly
       // FIGHT_SLACK per flush), so its trim stays byte-identical.
-      if (total > FIGHT_CAP && total > lastTrimmed && total - lastTrimmed >= FIGHT_SLACK) {
+      // `total > lastTrimmed` is subsumed by the slack test: both values are
+      // non-negative and the total only advances in flushes of FIGHT_SLACK
+      // duels, so `total - lastTrimmed >= FIGHT_SLACK` already implies
+      // `total > lastTrimmed` in every reachable state - the guard clause is
+      // dead and the hot flush path drops one compare per chronicle batch.
+      if (total > FIGHT_CAP && total - lastTrimmed >= FIGHT_SLACK) {
         trimFightsWrite.run(total - FIGHT_CAP);
         lastInlineTrimTotal = total;
       }
