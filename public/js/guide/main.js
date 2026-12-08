@@ -323,6 +323,17 @@ input.addEventListener("keydown", (e) => {
   }
 });
 input.addEventListener("blur", () => setTimeout(() => closeDrop(), 80));
+// A mousedown outside the box that is not on a suggestion leaves the list
+// open over whatever the reader is now reading - the blur fired when focus
+// moved to the clicked element, and that element is not the input, so the
+// list has no reason to stay. Close it (keeping the query for the keyboard
+// path above: a click that moved focus elsewhere is not a keystroke, so
+// Escape/ArrowDown still see the box as it was), the same dismissal the
+// pick and the "no such name" row already give the reader.
+document.addEventListener("mousedown", (e) => {
+  if (e.target === input || drop.contains(e.target)) return;
+  if (drop.innerHTML) closeDrop();
+});
 
 // "/" focuses the search from anywhere.
 document.addEventListener("keydown", (e) => {
