@@ -1262,40 +1262,14 @@ const HOT_FIGHT_SCAN = 8;
         // batches so the duel path stays cheap. MAX(id) still counts them all.
         if (fightsSinceTrim >= FIGHT_SLACK) {
           fightsSinceTrim = 0;
-          // Hoist the two closure-captured counters into plain locals so the
-          // batch branch below reads each exactly once instead of re-entering
-          // the closure on every branch of this per-batch hot path - the total
-          // is still written back to totalFights, so the running stats count
-          // is unchanged.
-          const totalBeforeBatch = totalFights;
-          // The queue is empty (a flush reset it) and the total judged is
-          // still within the cap, so the trim DELETE would match zero rows:
-          // skip the whole write transaction - no BEGIN, no journal copy,
-          // no COMMIT - and only clear the cached history page. Opening a
-          // write transaction for a no-op flush+trim costs one
-          // rollback-journal write per batch; skipping it removes that
-          // write-amplification on idle deployments below the cap while a
-          // queued flush or an over-cap total still pays for the
-          // transaction exactly as before.
-          // Over the cap, an empty-queue batch is still a no-op when the
-          // total has already been trimmed at this level: the flush inserts
-          // nothing and the DELETE would match zero rows, so skip the whole
-          // BEGIN/COMMIT journal write exactly as the below-cap branch does.
-          if (fightQueueLen === 0 && (totalBeforeBatch <= FIGHT_CAP || totalBeforeBatch <= lastInlineTrimTotal)) {
-            // No write transaction opened: no flush or trim touched the table,
-            // so the deferred db-history cache is still valid, and the duel
-            // above already bumped pendingSeq and the response version, which
-            // invalidates the memoized poll. Touching neither here keeps the
-            // next /api/fights poll off SQLite instead of re-reading after
-            // every below-cap batch.
-          } else {
-            // The queue is non-empty or the total crossed the cap: open the
-            // write transaction and run the shared flush+trim body. Below the
-            // cap the guard inside skips the no-op DELETE; above it the trim
-            // runs exactly once per level (lastInlineTrimTotal), so the
-            // steady-state batch pays no zero-match journal write.
-            flushAndTrimInTx();
-          }
+          // The append above has just queued this duel, so the queue is never
+          // empty on a batch boundary: the former fightQueueLen === 0 skip
+          // branch was unreachable dead work. flushAndTrimInTx carries the
+          // same no-op guard (skip the BEGIN/COMMIT journal write when there
+          // is nothing to flush and no due trim), so handing every batch
+          // boundary to it removes the duplicated test and its locals from the
+          // hot duel path - one call, same behaviour.
+          flushAndTrimInTx();
         // The append above set the queue's new length to qLen + 4, so test
         // that value directly - the hot duel path keeps no fightQueue.length
         // property read after the append.
