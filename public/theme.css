@@ -361,6 +361,12 @@ button {
      form family keeps one control-height source instead of inputs tall
      and buttons free to shrink below reach. */
   min-height: var(--control-height);
+  /* Horizontal breathing room rides the same spacing step the text-input
+     floor already carries, so a bare button label never lands flush
+     against its edges — one padding source across the form family; page
+     sheets that size their own buttons wider simply override, the base
+     only holds the floor. */
+  padding: var(--sp-2) var(--sp-3);
   transition: background var(--t-fast) var(--ease),
               border-color var(--t-fast) var(--ease),
               color var(--t-fast) var(--ease);
