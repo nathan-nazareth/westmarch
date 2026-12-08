@@ -227,7 +227,7 @@ body {
    spoiler-toggle already rides on the shared transform curve, so a
    click settles the same way the header button does. */
 .spoiler-toggle:active { transform: translateY(1px); }
-.spoiler-toggle.on { color: var(--rubric); border-color: var(--rubric-soft); background: rgba(138,47,31,.06); }
+.spoiler-toggle.on { color: var(--rubric); border-color: var(--rubric-soft); background: color-mix(in srgb, var(--rubric) 6%, transparent); } /* active wash rides the --rubric token through color-mix, so the lamplit leaf's warmer rubric re-tints the spoiler state automatically */
 .spoiler-toggle.on .lamp { filter: none; transform: scale(1.18); }
 .spoiler-toggle:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
