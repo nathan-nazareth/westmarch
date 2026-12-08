@@ -448,7 +448,12 @@ ${placeholders}`,
       // not been trimmed since: below the cap, or at an already-trimmed
       // level, the DELETE would match zero rows, so skip the statement
       // instead of paying its no-op write work in every batch.
-      if (total > FIGHT_CAP && total > lastInlineTrimTotal) {
+      // Hoist the closure-cell trim level into a stack local so the
+      // steady-state guard and the DELETE cutoff read a register instead of
+      // re-resolving the cell on every flush; write it back only when a
+      // trim actually runs.
+      const lastTrimmed = lastInlineTrimTotal;
+      if (total > FIGHT_CAP && total > lastTrimmed) {
         trimFightsWrite.run(total - FIGHT_CAP);
         lastInlineTrimTotal = total;
       }
