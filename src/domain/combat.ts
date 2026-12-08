@@ -213,6 +213,15 @@ export function powerScore(s: Stats): number {
   // plain values exactly as before, so every duel computes the identical
   // one-decimal power score.
   const { age, maxAge, vigor } = s;
+  // Memoize the finished power on the fighter under its own declared `power`
+  // field, exactly as the raw sum is memoized under `raw`: the value is a
+  // pure function of the fighter's fields, so a repeat scoring of the same
+  // roster fighter object (standings builds, every duel resolve that re-scores
+  // a side) re-reads one stored value instead of re-paying the raw cache
+  // check, bounds test, table read and round — the hot path drops to a single
+  // read. The stored value is bit-identical to what the body computes.
+  const memo = (s as Fighter).power;
+  if (typeof memo === "number") return memo;
   // Reuse the raw sum memoized on the fighter by scoreFighter / resolveFight's
   // tie-breaker path: repeat scoring of the same fighter object re-reads one
   // stored value instead of paying the five multiplies again. The destructure

@@ -317,6 +317,11 @@ input, textarea {
   caret-color: var(--gold);
 }
 select { cursor: pointer; }
+/* A <summary> row is the one disclosure control the base floor names: it
+   answers like the other interactive chrome with a pointer cursor instead of
+   the browser's default, so a details panel's label keeps the same affordance
+   signal the buttons and selects already carry. */
+summary { cursor: pointer; }
 
 /* A free-form field grows in height only: the horizontal resize handle
    can stretch a textarea past the 960px container and break the card
