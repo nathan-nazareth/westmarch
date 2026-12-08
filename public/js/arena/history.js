@@ -403,9 +403,13 @@ function showMoreButton(remaining) {
   // In newest-first order (the default) the revealed rows are the *older*
   // ones, so the hint names the direction — a bare "next 8 rows" there would
   // read as newer fights and mislead the reader about which way they paged.
+  // Name the actual batch size: the final page can hold fewer than PAGE_SIZE
+  // rows, and a hover title claiming "the 8 rows" for a 4-row batch would
+  // overstate what the tap will reveal.
+  const batch = Math.min(PAGE_SIZE, remaining);
   btn.title = historyAsc
-    ? `Reveals the ${PAGE_SIZE} rows newer than those shown`
-    : `Reveals the ${PAGE_SIZE} rows older than those shown`;
+    ? `Reveals the ${batch} row${batch === 1 ? "" : "s"} newer than those shown`
+    : `Reveals the ${batch} row${batch === 1 ? "" : "s"} older than those shown`;
 }
 function hideMoreButton() {
   const btn = $("history-show-more");
