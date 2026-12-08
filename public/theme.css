@@ -444,6 +444,11 @@ a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color
               background var(--t-fast) var(--ease);
 }
 .chip:hover { border-color: var(--border); background: var(--surface-3); }
+/* A press answers the hover's lift one step down the stack: the wash holds
+   one tier below its hover while the frame keeps its lift, riding the same
+   fast curve — the key-cap and chip now carry the same two-part hover/press
+   signal the scrollbar thumb already uses for its two grab states. */
+.chip:active { background: var(--surface-2); }
 
 /* Keyboard keys — the shared key-cap, used by the arena hint bar and
    anywhere a shortcut is named. Mono lettering on a raised charcoal tile,
@@ -467,6 +472,10 @@ kbd {
               background var(--t-fast) var(--ease);
 }
 kbd:hover { border-color: var(--border); background: var(--surface-3); }
+/* The key-cap's press mirrors the chip above: the wash drops one tier
+   under the hover lift instead of a free value, so both key-cap and chip
+   carry the same two-part hover/press signal on one shared curve. */
+kbd:active { background: var(--surface-2); }
 
 /* Focus — always visible, never lost */
 /* The outline already rounds to whatever radius the element itself carries
