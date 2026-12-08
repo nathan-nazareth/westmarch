@@ -1187,7 +1187,10 @@ const HOT_FIGHT_SCAN = 8;
         if ((pendingStampDuels & 63) === 0 || pendingStamp === "") {
           const nowMs = Date.now();
           if (nowMs >= pendingStampExpiry) {
-          const nowSecond = Math.floor(nowMs / 1000);
+          // Truncate instead of a global-object Math.floor lookup: nowMs is a
+          // positive integer, so the `| 0` is exact and the once-per-second
+          // stamp refresh of the hot duel path pays no global intrinsic call.
+          const nowSecond = (nowMs / 1000) | 0;
           pendingStampExpiry = (nowSecond + 1) * 1000;
           // Reuse the single ISO string and slice out both date and time halves
           // instead of slicing to 19 chars and running a .replace that would
