@@ -312,8 +312,12 @@ h1 {
 
 /* ── Center column: the tale of the tape ── */
 .center {
-  display: flex; flex-direction: column; align-items: stretch; gap: 14px;
-  padding-top: 46px;
+  display: flex; flex-direction: column; align-items: stretch;
+  /* The center column's gap and top offset ride the shared spacing scale
+     instead of free 14/46px literals, keeping one source with the rest of
+     the sheet when the scale is refreshed. */
+  gap: var(--space-4);
+  padding-top: var(--space-7);
 }
 .tape-label {
   margin: 0; text-align: center;
