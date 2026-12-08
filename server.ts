@@ -307,19 +307,19 @@ app.get(/^\/nightshift\/?$/, (req, res) => serveShell(req, res, "nightshift.html
 // load (a 24h max-age on the shells is what froze users on a stale entry file
 // after a deploy), while plain assets and images ride a long-lived cache with
 // the ETag from above still guarding against real content changes.
-// The non-HTML branch adds a one-week stale-while-revalidate window: after the
-// 24h max-age expires the browser keeps serving the asset while revalidating
-// in the background instead of blocking the page on the conditional request,
-// so a re-GET of the SPA's cached bundles costs no round trip the user can
-// feel. The ETag still answers any real content change, so the behaviour is
-// byte-identical apart from a faster, non-blocking revalidation of warm assets.
+// The non-HTML branch rides a 7-day max-age with a one-week stale-while-
+// revalidate window: committed static assets (bundler JS, CSS, and the /
+// images portraits, all of which ship in the deploy and only change on one)
+// are browser-cached for a week instead of revalidating daily - every
+// re-GET after the first 24h is answered from the local cache with no
+// round trip the user can feel. ETags still guard a real content change.
 const setCacheHeaders = (res: Parameters<typeof express.static>[0] extends never ? never : any, path: string) => {
   const isHtml = path.endsWith(".html");
   res.setHeader(
     "cache-control",
     isHtml
       ? "public, max-age=0, must-revalidate"
-      : "public, max-age=86400, stale-while-revalidate=604800",
+      : "public, max-age=604800, stale-while-revalidate=604800",
   );
 };
 app.use(express.static(PUBLIC, {
