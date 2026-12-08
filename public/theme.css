@@ -414,7 +414,14 @@ button {
    any page sheet that paints its own button chrome win without a fight, the
    same floor pattern the text-input hover above rides. */
 :where(button):hover { border-color: var(--border); background: var(--surface-2); }
-:where(button):active { background: var(--surface-1); }
+:where(button):active {
+  /* The press state recedes the frame one step with the wash — on touch a
+     press lands with no hover, so the soft border holds the tier the base
+     already carries; on a hovered press the lifted border drops back as
+     well, so the press reads as a full recede instead of a wash-only dip. */
+  background: var(--surface-1);
+  border-color: var(--border-soft);
+}
 button:disabled {
   cursor: default;
   /* A disabled control drops to the muted text tier — the same --text-mute
