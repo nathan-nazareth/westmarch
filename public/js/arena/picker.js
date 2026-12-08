@@ -1096,7 +1096,11 @@ export function wireSearchBoxes() {
             const otherSide = side === "a" ? "b" : "a";
             const otherSlug = state[otherSide]?.slug;
             const linkFor = (c) =>
-              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(c.name)}${aliasHint(c, input.value.trim())}</a>`;
+              // Show each suggestion's strength next to its name so a reader can
+              // weigh "closest match" against "strongest" before committing a
+              // click — duellable rows only, since non-duellable folk carry no
+              // record of strength (the guide link below already says that).
+              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(c.name)}${aliasHint(c, input.value.trim())}${c.duellable === false ? "" : ` ${powerLabel(c)}`}</a>`;
             const hintLink = near.length
               ? `, closest match${near.length > 1 ? "es" : ""} (click to pick): ${near.map(linkFor).join(" · ")}`
               : "";
