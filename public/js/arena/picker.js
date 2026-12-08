@@ -69,6 +69,12 @@ function wireSuggestionLinks() {
     if (!c) return;
     e.preventDefault();
     pick(side, c, { setInput: true });
+    // Only hand the keys off when the pick actually landed on this side:
+    // a non-duellable or conflicting pick resets its own slot and owns the
+    // focus handoff (back onto this side's input, next to the message that
+    // explains the refusal), so the generic hand-off below would steal focus
+    // away from that message and strand the reader on a foreign field.
+    if (state[side]?.slug !== c.slug) return;
     // After the suggestion pick, hand the keys to the next real action:
     // if the other slot is already filled, focus Resolve so Space/Enter starts
     // the duel immediately; otherwise focus the open side's input so the
