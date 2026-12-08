@@ -81,6 +81,11 @@
   --r-hair: 3px;
   --r-pill: 999px;
   --r-xl: 20px;
+  /* The smallest scale step under its alias name too — the alias list was
+     once missing the xs tier the page sheets read --r-xs for, so every name
+     a sheet uses on the radius scale lands here, one source as the comment
+     above promises. */
+  --radius-xs: var(--r-xs);
   --radius-hair: var(--r-hair);
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);
