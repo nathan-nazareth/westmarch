@@ -495,7 +495,7 @@ function reset() {
 // "c" copies the duel link - only when a verdict is on the board.
 // Modifiers are excluded so Ctrl/Cmd+C keeps doing its native copy.
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "c" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  if ((e.key !== "c" && e.key !== "C") || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (state.a && state.b) {

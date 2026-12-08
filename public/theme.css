@@ -410,6 +410,34 @@ button:disabled {
    blend on the surface — one placeholder tone across engines. */
 ::placeholder { color: var(--text-mute); opacity: 1; }
 
+/* A file input is the one text-family control the floor above must NOT box:
+   its native button and filename chrome ride their own metrics, so the input
+   keeps only a surface wash to hold the palette while the browser keeps the
+   affordance; the button itself gets the shared chrome below. */
+input[type="file"] {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2) var(--sp-3);
+}
+/* The native file-button inside rides the same chrome as the chips above —
+   one step up the surface stack with the soft border and xs radius — so the
+   button in the input answers with the same hover lift the shared fast curve
+   already carries; no new accents, all tokens are the floor's own. */
+::file-selector-button {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-xs);
+  padding: var(--sp-1) var(--sp-3);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease),
+              border-color var(--t-fast) var(--ease);
+}
+::file-selector-button:hover { background: var(--surface-3); border-color: var(--border); }
+::file-selector-button:active { background: var(--surface-2); }
+::file-selector-button:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: var(--sp-1); }
+
 /* A disabled field drops to the same muted read button:disabled above holds
    — the placeholder's --text-mute tier on one step up the surface stack — so
    a greyed-out control never falls back to the browser's native disabled
