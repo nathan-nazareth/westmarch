@@ -25,7 +25,7 @@ import { deliverRequest, mailtoLink, type RequestPayload } from "../domain/reque
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
 import { TIMELINE } from "../content/guide/timeline.js";
 import { readingIndex, readingBook } from "../content/reading/index.js";
-import { portraitKeys, matchPortraitFile, IMG_MIME } from "../portrait.js";
+import { portraitKeys, matchPortraitFile, portraitFileExt, IMG_MIME } from "../portrait.js";
 import { portraitSVG } from "./portrait.js";
 import { createRateLimiter, clientAddress } from "./rate-limit.js";
 import type { Platform, ApiRequest, ApiResult, Db } from "./platform.js";
@@ -1062,7 +1062,11 @@ const HOT_FIGHT_SCAN = 8;
       if (file) {
         let meta = portraitFileMeta.get(file);
         if (!meta) {
-          const ext = "." + (file.split(".").pop() ?? "").toLowerCase();
+          // The file's parsed extension is memoized by the matching rule
+          // (src/portrait.js): one Map read on a file-meta miss instead of a
+          // fresh split array, string concat and lower-case pass that re-parsed
+          // the same filename on every cache miss of the portrait hot path.
+          const ext = portraitFileExt(file);
           // The etag is computed once and shared by the meta object and its
           // headers, instead of hashing the file path (and building the
           // template literal) twice on every cache miss.

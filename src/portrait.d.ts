@@ -17,4 +17,9 @@ export function portraitKeys(char: PortraitChar): Set<string>;
 /** The first of `files` (image filenames) that matches one of `keys`, or null. */
 export function matchPortraitFile(files: string[], keys: Set<string>): string | null;
 
+/** The memoized lower-cased extension of `file` (leading dot, "" when it has
+ *  none) - the same parsed shape matchPortraitFile reads, so a portrait
+ *  request pays one Map read instead of re-splitting the filename. */
+export function portraitFileExt(file: string): string;
+
 export const IMG_MIME: Record<string, string>;

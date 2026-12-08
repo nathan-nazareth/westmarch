@@ -58,15 +58,24 @@ function shapeOf(file) {
   if (shape === undefined) {
     const dot = file.lastIndexOf(".");
     let rank = -1;
+    let ext = "";
     if (dot > 0) {
-      const ext = file.slice(dot).toLowerCase();
+      ext = file.slice(dot).toLowerCase();
       const extRank = EXT_ORDER.get(ext);
       if (extRank !== undefined) rank = extRank;
     }
-    shape = { rank, stem: rank < 0 ? "" : clean(file.slice(0, dot)) };
+    shape = { rank, ext: rank < 0 ? "" : ext, stem: rank < 0 ? "" : clean(file.slice(0, dot)) };
     fileShape.set(file, shape);
   }
   return shape;
+}
+
+/** The memoized, lower-cased extension of `file` (leading dot, "" when it
+ *  has none) - the same parsed shape matchPortraitFile reads, so a portrait
+ *  request pays one Map read instead of re-splitting and re-casefolding the
+ *  filename on every file-meta cache miss. */
+export function portraitFileExt(file) {
+  return shapeOf(file).ext;
 }
 
 /** Pick the matching image filename from `files` for `keys`, or null. */
