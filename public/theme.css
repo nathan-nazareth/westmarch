@@ -334,7 +334,11 @@ textarea { resize: vertical; }
     free-form text family as the ones above — left to the browser they fall
     back to native chrome and break the floor, so they ride the same surface
     wash, border and radius as the text inputs. */
-:where(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="tel"], input[type="month"], input[type="week"], select, textarea) {
+/* A bare <input> with no type attribute is the same free-text family - it
+   carries no attribute, so the type-prefixed selectors never match it and
+   it falls back to native chrome, breaking the floor; it rides the same
+   surface wash, border and radius as the text inputs above. */
+:where(input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="tel"], input[type="month"], input[type="week"], select, textarea) {
   background: var(--surface-1);
   /* A single-line control's padding floor lands just under the 44px touch
      target the --control-height token already names; a min-height (not a
