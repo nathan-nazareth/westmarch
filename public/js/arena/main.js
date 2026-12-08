@@ -501,6 +501,10 @@ function reset() {
   if (window.scrollY > 0)
     window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   $("input-a").focus();
+  // A cleared board is a new next action: re-sync the floater so it reads
+  // "/ Search" instead of still advertising the resolve shortcut of the
+  // lineup that just left the board.
+  syncFloater();
 }
 
 // "c" copies the duel link - only when a verdict is on the board.
