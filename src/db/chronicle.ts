@@ -41,8 +41,17 @@ function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
   return statement;
 }
 
-/** Rows of fight history the database keeps. */
-export const FIGHT_CAP = 4096;
+/** Rows of fight history the database keeps.
+ *
+ *  2048 rows (~0.20 MB at ~100 bytes a row) is enough for the history
+ *  panel and any page that wants recent bouts, and halves the table the
+ *  Cloudflare Worker bundles with the deploy versus the 4096-row cap: the
+ *  Worker carries db/duels.db in the script, so every committed row is
+ *  shipped on every deploy. The newest 2048 duels are still the full
+ *  steady-state window the arena serves (an hour of dueling writes ~110,000
+ *  rows, so even this cap is ~100× what an hour's worth of live history
+ *  needs). */
+export const FIGHT_CAP = 2048;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request).
@@ -51,7 +60,7 @@ export const FIGHT_CAP = 4096;
  *  the variable the flush path pays is the NUMBER OF TRIM TRANSACTIONS:
  *  each flush+trim batch is a BEGIN/INSERT/DELETE/COMMIT with its own
  *  rollback-journal fsync. Batching to 142 rows per trim keeps the table
- *  holding at most FIGHT_CAP + 142 = 4 238 rows (~0.42 MB at ~100 bytes a
+ *  holding at most FIGHT_CAP + 142 = 2 190 rows (~0.22 MB at ~100 bytes a
  *  row) — a negligible memory cost — while cutting the trim fsyncs the
  *  128-row batch paid by ~11%. The batch is bounded on both sides:
  *  the stress suite (tools/test.ts) runs exactly FIGHT_SLACK duels
