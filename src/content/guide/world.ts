@@ -56,7 +56,7 @@ const BASE_RELATIONS: [string, string, string, string?][] = [
   ["isildur", "elendil", "father"], ["anarion", "elendil", "father"],
   ["aragorn", "isildur", "ancestor", "heir of the line, many generations on"],
   ["boromir", "denethor-ii", "father"], ["faramir", "denethor-ii", "father"],
-  ["eowyn", "faramir", "spouse", "married [[eowyn]] in F.A. 62 (Appendix A); after the death of [[denethor-ii]] he became the fourteenth Lord Steward of Gondor — Steward of the House of Eorl and of the line of Elendil alike — the first of that blood in both lines; [[aragorn]] gave him the Palantir of Minas Tirith to keep, which he refused, and the stone was set on the hill above the White City in his stead"],
+  ["eowyn", "faramir", "spouse", "given in marriage to him by [[aragorn]] (The Return of the King, 'The Last Ride of the Marsh King'); when [[denethor-ii]] died with the fall of Minas Tirith, he succeeded him as Lord Steward, and when [[aragorn]] was crowned King he received the Lordship of the Western Lands, holding Ithilien as a free fief for his house (Appendix A)"],
   ["faramir", "imrahil", "uncle", "his mother's brother"],
   ["bergil", "beregond", "father"],
   ["brand", "bard-the-bowman", "ancestor"],
