@@ -1351,12 +1351,25 @@ const HOT_FIGHT_SCAN = 8;
       // covers skips the read entirely, so the deferred fetch only happens on
       // the first poll that genuinely needs history the overlay does not hold.
       if (needFromDb > 0 && !cachedDbFights) {
-        const names = characterNames ?? (() => {
-          const m = new Map<number, string>();
-          for (const c of q("SELECT id, name FROM characters").all()) m.set(c.id, c.name);
-          return (characterNames = m);
-        })();
         const rows = dbFightsBackfill.all();
+        // Resolve the names of exactly the ids the backfill page carries — at
+        // most 16 ids over at most 8 rows — instead of the full 284-row
+        // characters table the first poll after a flush/trim used to scan on
+        // the arena's most-polled endpoint: one rowid IN-query over the PK
+        // beats a full table walk, and the UNION dedupes repeated fighter ids
+        // in a short page. The cached page is invalidated on every flush/trim
+        // write, so the names are re-derived per window with no stale reads
+        // and zero per-poll work.
+        const nameIds = new Set<number>();
+        for (const r of rows as any[]) {
+          nameIds.add(r.winner_id);
+          nameIds.add(r.loser_id);
+        }
+        const nameRows = db.prepare(
+          "SELECT id, name FROM characters WHERE id IN (SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ?)",
+        ).all(...Array.from(nameIds));
+        const names = new Map<number, string>();
+        for (const c of nameRows) names.set(c.id, c.name);
         // Rewrite the pooled slots in place: a cache miss happens at most
         // once per flush batch, so the work it leaves behind should be the
         // pooled row fields alone, not a fresh .map() array per miss — the
