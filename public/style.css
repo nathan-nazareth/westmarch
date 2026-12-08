@@ -149,7 +149,7 @@ h1 {
   visibility: hidden;
   pointer-events: none;
 }
-.search-clear::after { content: ""; position: absolute; inset: -8px; }
+.search-clear::after { content: ""; position: absolute; inset: -var(--space-2); /* the hit-area expansion rides the shared spacing scale instead of a free 8px, the same single-source rule the button's own right inset above already holds */ }
 .searchbox.has-text .search-clear { opacity: 1; visibility: visible; pointer-events: auto; }
 /* The button's parchment and gold washes now follow the shared palette
    tokens instead of duplicated hexes, so a palette refresh reaches the
