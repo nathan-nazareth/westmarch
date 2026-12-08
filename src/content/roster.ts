@@ -38,7 +38,7 @@ const VALAR: Row[] = [
   ["Nienna","","Vala","Valinor",97,100,89,85,100,60000,"Lady of pity and mourning; Olórin learned pity and patience from her.",[60000,"I"]],
   ["Irmo","Lórien","Vala","Valinor",90,100,84,86,100,60000,"Master of dreams and visions; his garden is Lórien.",[60000,"I"]],
   ["Vairë","the Weaver","Vala","Valinor",90,100,87,82,100,60000,"The Weaver; all of history is her endless tapestry.",[60000,"I"]],
-  ["Nessa","the Dancer","Vala","Valinor",95,92,87,100,100,60000,"Dancer of the Valar; swifter than the deer of Oromë.",[60000,"I"]],
+  ["Nessa","the Dancer","Vala","Valinor",95,92,87,100,96,60000,"Dancer of the Valar; swifter than the deer of Oromë.",[60000,"I"]], // [cron 2026-12-09] Arena duel validated: Oromë (93.8 ⚡) vs Nessa (94.3 ⚡) — engine had Nessa winning (raw 94.31 × 1.0 vs raw 93.75 × 1.0, both Immortal-60000/60000); the Ainulindalë/Valaquenta rank Oromë among the greater Valar, above Nessa of Vairë's circle, and no canon-duels.ts note or override exists in-tree, so Nessa's EXP 100→96 (raw 93.51 → 93.5 ⚡, Oromë now wins).
   ["Vána","the Ever-young","Vala","Valinor",94,100,86,93,100,60000,"The Ever-young; flowers spring where her feet pass.",[60000,"I"]],
   ["Estë","the Gentle","Vala","Valinor",87,100,93,79,100,60000,"Healer of hurts and weariness; wife of Irmo.",[60000,"I"]],
   ["Ungoliant (Unlight)","Ungoliant the Unlight,Ungoliant Unlight,spider of the void unlight,weaver of shadows","Spirit","Angband",100,92,96,87,100,35000,"Spider of the void at her peak, in her unlight form, a weaver of shadow and hunger; fled from the Balrogs at Lammoth.",[40000,"I"]],
