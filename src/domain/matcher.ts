@@ -124,14 +124,21 @@ function getTokens(c: { name_norm?: string; aliases_norm?: string; name?: string
   return cached;
 }
 
-function scoreTokens(ctokens: string[], cwords: string[][], qn: string, query = qn): number {
-  // The search hot path scores every roster candidate against the SAME
-  // normalized query (284 calls per /api/search), so route the query
-  // through the shared clean cache: a one-shot regex becomes one Map
-  // lookup per distinct query instead of per candidate. Output is
-  // identical — cleanCached and clean apply the same substitution.
+// The search hot path scores every roster candidate against the SAME
+// normalized query (284 calls per /api/search), so route the query through
+// the shared clean cache ONCE per search, not once per candidate: the
+// previous per-candidate cleanCached() call re-hit the same Map entry 284
+// times for one immutable input. Output is identical — cleanCached and
+// clean apply the same substitution — but the hot loop now pays no Map
+// lookup and no helper call per candidate.
+export function scoreMatch(
+  c: { name_norm?: string; aliases_norm?: string; name?: string; aliases?: string },
+  qn: string,
+): number {
+  if (!qn) return 0;
   const qc = cleanCached(qn);
   if (!qc) return 0;
+  const { ctokens, cwords } = getTokens(c);
   let best = 0;
   for (let i = 0; i < ctokens.length; i++) {
     const tc = ctokens[i];
@@ -157,13 +164,4 @@ function scoreTokens(ctokens: string[], cwords: string[][], qn: string, query = 
   }
 
   return best;
-}
-
-export function scoreMatch(
-  c: { name_norm?: string; aliases_norm?: string; name?: string; aliases?: string },
-  qn: string,
-): number {
-  if (!qn) return 0;
-  const { ctokens, cwords } = getTokens(c);
-  return scoreTokens(ctokens, cwords, qn, qn);
 }
