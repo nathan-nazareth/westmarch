@@ -447,6 +447,10 @@ button:disabled {
   /* A disabled control drops to the muted text tier — the same --text-mute
      the placeholders ride — so it reads as "not available" at a glance. */
   color: var(--text-mute);
+  /* The wash steps up one tier like the disabled text-input family above, so
+     a greyed-out button and its sibling inputs share the same muted surface
+     instead of the button holding its live surface-1 wash. */
+  background: var(--surface-2);
   /* A disabled control also stops answering the pointer — no hover lift, no
      click landing on it; the dimmed read is reinforced by an inert affordance. */
   pointer-events: none;

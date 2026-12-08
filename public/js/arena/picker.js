@@ -195,6 +195,11 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     const searchbox = input.closest(".searchbox");
     if (clearBtn) clearBtn.hidden = false;
     if (searchbox) searchbox.classList.add("has-text");
+    // A valid pick supersedes any earlier miss message on this side: clear it so
+    // a stale "no warrior named …" hint doesn't linger under the now-committed
+    // name and read as a warning about a warrior that is in fact picked.
+    const status = document.getElementById(`search-status-${side}`);
+    if (status) status.innerHTML = "";
   }
 
   closeDrop(side);
