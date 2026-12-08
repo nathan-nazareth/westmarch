@@ -63,6 +63,17 @@ export function createRouter(platform: Platform) {
   const dbFightsBackfill = db.prepare(
     "SELECT winner_id, loser_id, fought_at FROM fights ORDER BY id DESC LIMIT 8",
   );
+  // Pre-prepare the backfill-miss name lookup: the 15-constant UNION IN-query
+  // was re-parsed on every /api/fights backfill cache miss (at most one per
+  // flush batch, but the parse is the only per-miss cost the most-polled
+  // endpoint paid after the row read). Binding it once at construction,
+  // mirroring dbFightsBackfill above, leaves the miss path on the prepared
+  // statement and its cached plan alone. Unbound trailing placeholders are
+  // NULL, so a miss with fewer than 15 distinct ids runs the same statement
+  // unchanged.
+  const charNamesBackfill = db.prepare(
+    "SELECT id, name FROM characters WHERE id IN (SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ?)",
+  );
   // A reader request sends a mail, and a mail cannot be taken back. Two
   // windows guard the route: one for each reader, and one for the whole
   // deployment, so a spray from many addresses cannot fill the inbox.
@@ -1368,9 +1379,7 @@ const HOT_FIGHT_SCAN = 8;
           nameIds.add(r.winner_id);
           nameIds.add(r.loser_id);
         }
-        const nameRows = db.prepare(
-          "SELECT id, name FROM characters WHERE id IN (SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ?)",
-        ).all(...Array.from(nameIds));
+        const nameRows = charNamesBackfill.all(...Array.from(nameIds));
         const names = new Map<number, string>();
         for (const c of nameRows) names.set(c.id, c.name);
         // Rewrite the pooled slots in place: a cache miss happens at most
