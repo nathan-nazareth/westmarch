@@ -195,7 +195,10 @@ img {
 ::-webkit-scrollbar-thumb {
   background: var(--surface-3);
   border-radius: var(--r-xs);
-  border: 2px solid var(--bg);
+  /* The thumb 2px track inset rides the shared --focus-width token instead
+     of a free 2px, so the scrollbar border holds to the one 2px source the
+     focus ring already uses. */
+  border: var(--focus-width) solid var(--bg);
   /* Hover lift rides the same var(--t-fast) var(--ease) curve the shared transitions use */
   transition: background var(--t-fast) var(--ease);
 }
