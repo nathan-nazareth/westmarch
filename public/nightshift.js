@@ -152,8 +152,16 @@ function render() {
     // button that jumps to that view through the same delegated [data-filter]
     // listener the filter bar uses, so a click on "3 working" narrows the
     // board without hunting for the row of small buttons.
-    const chip = (key, num, label, cls = "") =>
-      `<button type="button" class="summary-item${cls ? ` ${cls}` : ""}" data-filter="${key}" title="${cls ? `Filter the board to ${label} sessions` : "Show all sessions"}"><span class="num">${num}</span><span class="label">${label}</span></button>`;
+    // The summary chips ride the same [data-filter] listener as the filter bar,
+    // so give them the bar's active-state signals too — the active chip's
+    // "active" class recolors it and aria-pressed tells the tree which view the
+    // chip is currently holding, the way the filter buttons already do. A reader
+    // can tell at a glance which chip owns the board instead of assuming.
+    const chip = (key, num, label, cls = "") => {
+      const on = key === activeFilter;
+      const clsAll = [cls, on ? "active" : ""].filter(Boolean).join(" ");
+      return `<button type="button" class="summary-item${clsAll ? ` ${clsAll}` : ""}" data-filter="${key}" aria-pressed="${on ? "true" : "false"}" title="${cls ? `Filter the board to ${label} sessions` : "Show all sessions"}"><span class="num">${num}</span><span class="label">${label}</span></button>`;
+    };
     const summary = `
       ${chip("working", totals.working, "working", "working")}
       ${chip("done", totals.done, "done", "done")}
