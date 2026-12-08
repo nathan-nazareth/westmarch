@@ -476,8 +476,10 @@ a {
   transition: border-color var(--t-fast) var(--ease),
               color var(--t-fast) var(--ease);
 }
-a:hover { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
-a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
+/* Hover and pressed both lift to the deep-gold signal in one rule — the
+   two states share the exact same treatment, so they ride one source
+   instead of two near-identical declarations that could drift apart. */
+a:hover, a:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 /* Visited links dim to the secondary text tier — the gold stays warm but
    steps back, so a reader scanning the table of contents can see at a
    glance which chapters are already behind them. Hover and active still
