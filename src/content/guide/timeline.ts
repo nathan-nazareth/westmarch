@@ -439,7 +439,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "T.A. 3019",
         title: "The Riddermark, and Helm's Deep",
-        text: "The three hunters overtook the orcs into [[rohan|Rohan]] and met Gandalf again — sent back from death as the White, chief of the Order now that Saruman had fallen. In Rohan's darkest hour, with [[theoden|Théoden]] poisoned by Wormtongue's counsels and Saruman's hosts at the walls, Gandalf brought the king back to himself; and at [[helms-deep|Helm's Deep]] the Deeping Wall was broken and the gate stormed, until at dawn Gandalf came down from the hills with Erkenbrand's men — and the forest itself marched. Isengard's power was spent in a night.",
+        text: "The three hunters overtook the orcs into [[rohan|Rohan]] and met Gandalf again — sent back from death as the White, chief of the Order now that [[saruman|Saruman]] had fallen; Aragorn was already in the land on Shadowfax while [[gimli|Gimli]] and [[legolas|Legolas]] followed the fords. In Rohan's darkest hour, with [[theoden|Théoden]] poisoned by [[grima|Grima Wormtongue]]'s counsels and Saruman's hosts at the walls, Gandalf rode the king out of his house; and at [[helms-deep|Helm's Deep]] the Deeping Wall was broken and the gate stormed, until at dawn Erkenbrand's horn sounded, the White Rider came down the hills, and the trees themselves — the Ents and their huorns — took the battle to Isengard's heart. 'The age of Anor is over, the age of Eärn has come': Saruman's power was spent in a night (IV, 'The Riders of Rohan'; V, 'The White Rider').",
       },
       {
         year: "T.A. 3019",
