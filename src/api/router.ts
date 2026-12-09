@@ -721,7 +721,7 @@ ${placeholders}`,
   // costs two queries in total instead of one query per relation row.
   let relationsCache: { version: number; rows: RelationRow[]; names: Map<string, string> } | null = null;
   function relationsData(): { rows: RelationRow[]; names: Map<string, string> } {
-    const version = platform.writable ? currentDataVersion() : -1;
+    const version = writable ? currentDataVersion() : -1;
     if (relationsCache && relationsCache.version === version) return relationsCache;
     const rows = q("SELECT owner, other, relation, note FROM relations").all() as RelationRow[];
     const names = new Map<string, string>();
@@ -1083,14 +1083,14 @@ const HOT_FIGHT_SCAN = 8;
   function rosterPayload(): { etag: string; body: string } {
     // The read-only deployment's payload is stable per build, so a warm cache
     // is always right — serve it without rebuilding the JSON at all.
-    if (!platform.writable && rosterCache) return rosterCache;
+    if (!writable && rosterCache) return rosterCache;
     // The writable server can be re-seeded under it (`bun run seed` is another
     // process). PRAGMA data_version moves whenever another connection commits,
     // so it is a cheap change detector: the roster is rebuilt only when the
     // data actually moved. The server's own fight writes do not touch the
     // roster and do not bump the version.
-    const version = platform.writable ? currentDataVersion() : -1;
-    if (platform.writable && version >= 0 && rosterCache && rosterVersion === version) {
+    const version = writable ? currentDataVersion() : -1;
+    if (writable && version >= 0 && rosterCache && rosterVersion === version) {
       return rosterCache;
     }
     const characters = q(`SELECT slug, name, aliases, species, faction, strength, mental, weapon, agility,
@@ -1116,8 +1116,8 @@ const HOT_FIGHT_SCAN = 8;
       characters,
       // On serverless the chronicle lives in the visitor's browser; the two
       // extra keys let the client know that without a second request.
-      ...(platform.writable ? {} : { fights: [], fights_total: 0 }),
-      readonly: !platform.writable,
+      ...(writable ? {} : { fights: [], fights_total: 0 }),
+      readonly: !writable,
     };
     const body = JSON.stringify(payload);
     const etag = `"${rosterHash(body)}"`;
@@ -1147,7 +1147,7 @@ const HOT_FIGHT_SCAN = 8;
       const qn = normalize((req.query.get("q") ?? "").trim());
       if (!qn) return json([]);
       // Clear the result cache on reseed so stale queries don't survive a roster change.
-      if (platform.writable) {
+      if (writable) {
         const ver = currentDataVersion();
         if (searchResultVersion !== ver) clearSearchResultCache();
       }
@@ -1182,7 +1182,7 @@ const HOT_FIGHT_SCAN = 8;
 
     if (path.startsWith("/api/character/")) {
       const slug = decodeURIComponent(path.slice("/api/character/".length));
-      const version = platform.writable ? currentDataVersion() : -1;
+      const version = writable ? currentDataVersion() : -1;
       let cache = characterPageCache;
       if (!cache || cache.version !== version) {
         characterPageCache = cache = { version, rows: new Map() };
@@ -1668,7 +1668,7 @@ const HOT_FIGHT_SCAN = 8;
 
     if (path === "/api/stats") {
       const n = characterTotal;
-      if (platform.writable) {
+      if (writable) {
         // MAX(id), not COUNT(*): the rows are trimmed to keep the table
         // bounded, but the highest id still counts every duel ever judged.
         // Pending rows have not reached SQLite yet, but their ids will extend
@@ -1727,7 +1727,7 @@ const HOT_FIGHT_SCAN = 8;
       const how = await deliverRequest(p);
       // The local book keeps a log of every request, sent or not. A read-only
       // deployment with no delivery configured must refuse instead of losing it.
-      if (platform.writable) {
+      if (writable) {
         q("INSERT INTO requests (kind, name, meaning, book, email, delivered) VALUES (?,?,?,?,?,?)")
           .run(p.kind, p.name, p.meaning, p.book, p.email, how ?? "");
       } else if (!how && !platform.requestEmail) {
@@ -1750,7 +1750,7 @@ const HOT_FIGHT_SCAN = 8;
         if (moved) return { type: "redirect", status: 308, location: `/api/guide/character/${moved}`, headers: cache };
         // Serve the built payload straight from the version-keyed cache; the
         // DB query, linkify pass and alias/book work happen only on a miss.
-        const version = platform.writable ? currentDataVersion() : -1;
+        const version = writable ? currentDataVersion() : -1;
         if (!guideCharacterCache || guideCharacterCache.version !== version) {
           guideCharacterCache = { version, rows: new Map() };
         }
@@ -1797,7 +1797,7 @@ const HOT_FIGHT_SCAN = 8;
         const slug = decodeURIComponent(rest.slice("place/".length));
         // Serve the built payload straight from the version-keyed cache; the
         // DB query, linkify pass and notables work happen only on a miss.
-        const pVersion = platform.writable ? currentDataVersion() : -1;
+        const pVersion = writable ? currentDataVersion() : -1;
         if (!guidePlaceCache || guidePlaceCache.version !== pVersion) {
           guidePlaceCache = { version: pVersion, rows: new Map() };
         }
@@ -1830,7 +1830,7 @@ const HOT_FIGHT_SCAN = 8;
         const slug = decodeURIComponent(rest.slice("article/".length));
         // Serve the built payload straight from the version-keyed cache; the
         // DB query, linkify pass and bold/paragraph markup happen only on a miss.
-        const aVersion = platform.writable ? currentDataVersion() : -1;
+        const aVersion = writable ? currentDataVersion() : -1;
         if (!guideArticleCache || guideArticleCache.version !== aVersion) {
           guideArticleCache = { version: aVersion, rows: new Map() };
         }
@@ -1860,7 +1860,7 @@ const HOT_FIGHT_SCAN = 8;
         // Men. Static content, so the linkify pass is the only work done
         // here — every name and land in an event becomes a link to its Red
         // Book page, rebuilt only when the roster or places move.
-        const tVersion = platform.writable ? currentDataVersion() : -1;
+        const tVersion = writable ? currentDataVersion() : -1;
         if (!guideTimelineCache || guideTimelineCache.version !== tVersion) {
           guideTimelineCache = {
             version: tVersion,
@@ -1900,7 +1900,7 @@ const HOT_FIGHT_SCAN = 8;
           // A reader adds a word to the book. The local server keeps it in the
           // dictionary; the read-only deployment answers 405 and the client
           // keeps the entry in its localStorage instead.
-          if (!platform.writable)
+          if (!writable)
             return json({ error: "The library is locked — additions are kept in your browser." }, 405);
           const dictAddress = clientAddress(req.headers);
           if (dictAddress !== "" && !dictionaryLimiter.allow(dictAddress))
