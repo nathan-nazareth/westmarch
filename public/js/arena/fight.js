@@ -460,10 +460,12 @@ export function clearResult() {
       );
     }
   } else {
-    // The Resolve button is disabled while a slot is open: hand focus to the
-    // first empty search slot so a keyboard user lands where the next pick
-    // happens, instead of stranded on a disabled control.
-    const emptySide = !state.a ? "a" : "b";
-    $(`input-${emptySide}`)?.focus({ preventScroll: true });
+    // The Resolve button is disabled while a slot is open (or a mirror duel is
+    // staged): hand focus to the first empty search slot so a keyboard user
+    // lands where the next pick happens, instead of stranded on a disabled
+    // control. A mirror duel leaves both slots filled — in that case there is
+    // no empty slot to focus, so leave focus where it already sits.
+    const emptySide = !state.a ? "a" : !state.b ? "b" : null;
+    if (emptySide) $(`input-${emptySide}`)?.focus({ preventScroll: true });
   }
 }
