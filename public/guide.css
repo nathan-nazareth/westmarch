@@ -1267,7 +1267,7 @@ body {
 .tl-event:last-child { border-bottom: none; }
 .tl-year {
   /* The top lift off the year label rides the shared first step of the
-     spacing scale instead of a free 3px, so the timeline's rubric rhythm
+     spacing scale instead of a free literal, so the timeline's rubric rhythm
      holds to one source with the event gap and the mobile padding below. */
   padding-top: var(--sp-1); font-size: .8rem; font-weight: 700;
   letter-spacing: .05em; text-transform: uppercase; color: var(--rubric);
