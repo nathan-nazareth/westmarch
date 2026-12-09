@@ -351,7 +351,11 @@ export function updateFightButton() {
   // reader already looking at it undisturbed, and the flag fires only on the
   // false→true edge so repeats never re-scroll.
   if (ready && !fightReadyPrev) {
-    btn?.scrollIntoView({ block: "nearest" });
+    // Respect reduced motion like the other arena scrolls (toggleTape, the
+    // tape-row walk): an instant jump when the reader has opted out of
+    // animation, a gentle travel otherwise — so the button never jolks into
+    // view for a motion-sensitive reader.
+    btn?.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
     // The one armed edge: a reader who just typed the last fighter's name — or
     // arrived on a fully-prefilled shared URL — is parked out of sight of the
     // board. The same outline pulse a suggestion pick draws, so a mouse reader
