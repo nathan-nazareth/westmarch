@@ -31,9 +31,25 @@ export const SVG_PALETTES: Record<string, [string, string]> = {
 // input characters, so no re-escaping of inserted entities is needed).
 const XML_ESCAPE: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;" };
 // Both call sites always pass a string, so the old String() coercion was
-// dead work on the hot portrait-serving path: drop it. The scan is unchanged,
-// so the escaped bytes are byte-identical.
-const xmlEscape = (s: string): string => s.replace(/[&<>]/g, (ch) => XML_ESCAPE[ch]);
+// dead work on the hot portrait-serving path: drop it. The escaped bytes are
+// byte-identical to the old regex. A plain character scan instead of the regex
+// engine: the common roster names carry no & < >, and that clean case returns
+// the input unchanged — no allocation, no regex dispatch, no per-character
+// callback — so the hot portrait path drops to a single linear pass over the
+// raw string. The rare escaped case still emits the identical entities.
+const xmlEscape = (s: string): string => {
+  let out = "";
+  let start = 0;
+  for (let j = 0; j < s.length; j++) {
+    const e = XML_ESCAPE[s[j]];
+    if (e === undefined) continue;
+    out += s.slice(start, j) + e;
+    start = j + 1;
+  }
+  if (start === 0) return s;
+  out += s.slice(start);
+  return out;
+};
 
 /**
  * The advance widths of the characters the roster uses, in units of 1/1000 em.
