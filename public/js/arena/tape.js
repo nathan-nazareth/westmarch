@@ -62,7 +62,7 @@ export function updateCenter() {
     tapeToggle.textContent = winnerName
       ? (collapsed
           ? `Show the tale of the tape — ${winnerName}`
-          : `the tale of the tape — ${winnerName}`)
+          : `Hide the tale of the tape — ${winnerName}`)
       : `Show full comparison`;
     tapeToggle.setAttribute("aria-expanded", String(!collapsed));
   }
