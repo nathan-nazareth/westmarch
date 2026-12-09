@@ -22,7 +22,7 @@ The **Lithe** is a season-name used in the Shire for the summer half-year (*The 
 - **[[alfa-dur]]** (New Year's Day)
 - **[[lithess]]** (Midsummer, the day of the Fair itself)
 
-So that the Mayor's visible work was almost entirely to preside, while actual governance remained with the families themselves: the Shire had no standing army, no court of law beyond the Watch, no bureaucracy beyond the Messenger Service (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays"). The Prologue is plain that "the Shire-holidays" were the only formal civic occasions the families observed, and the Mayor's ceremonial role — presiding at the three Shire-holidays listed above — was the entire public face of Shire government.
+So that the Mayor's visible work was almost entirely to preside, while actual governance remained with the families themselves: the Shire had no standing army and no Court of Justice — the Prologue explains simply that "there was no crime, and the Hobbits were very law-abiding" (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays"). The Watch, a small force of armed Hobbits, policed the roads and handled the rare mischief, but it was not a court; the Messenger Service was the Shire's only standing bureaucracy. The Mayor's ceremonial role — presiding at the three Shire-holidays listed above — was the entire public face of Shire government.
 
 Of the three Shire-holidays, **Lithess** (Midsummer) was the very day of the Free Fair: the election of the Mayor and the Midsummer banquet fell on one occasion, which is why the Prologue's list of Shire-holidays ends at the Fair itself (*The Fellowship of the Ring*, Prologue, "Of the Shire-holidays").
 
