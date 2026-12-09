@@ -612,7 +612,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .rank-list .p { color: #6d6151; font-size: .78rem; }
 .rank-cap { margin: 10px 0 0; }
 .history li { padding: 0; }
-.history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: var(--space-2) 12px; border-radius: var(--radius-lg); font: inherit; }
+.history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: var(--space-2) var(--space-3); /* the row's horizontal pad rides the shared 12px step instead of a free literal — one source down to the sub-scale, the same rule the card paddings already hold */ border-radius: var(--radius-lg); font: inherit; }
 .history button.hist-row:hover { background: var(--panel-raised); }
 .history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold); }
 
