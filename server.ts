@@ -324,14 +324,35 @@ app.get("/", (req, res) => serveShell(req, res, "guide.html"));
 // megabyte-scale, so a hard cap is required, unlike the shell cache's few
 // kilobyte HTML files).
 const PORTRAIT_CACHE_MAX = 64;
-const portraitCache = new Map<string, { mtimeMs: number; etag: string; buf: Buffer }>();
+// Re-stat an in-cache portrait no more often than this: the images directory
+// only changes when a file is dropped in, the same 30 s horizon the imageFiles
+// snapshot already assumes. Warm portraits skip the statSync syscall in between.
+const PORTRAIT_RESTAT_MS = 30_000;
+const portraitCache = new Map<string, { mtimeMs: number; statAt: number; etag: string; buf: Buffer }>();
 function servePortrait(req: express.Request, res: express.Response, file: string, filePath: string, mime: string, status: number) {
   try {
-    const st = statSync(filePath);
     let entry = portraitCache.get(file);
+    const now = Date.now();
+    // A warm portrait answered entirely from memory, no statSync syscall, until
+    // the re-stat horizon elapses. Staleness bound now matches the 30 s image
+    // snapshot instead of every request paying for a directory stat.
+    if (entry && now - entry.statAt < PORTRAIT_RESTAT_MS) {
+      res.setHeader("content-type", mime);
+      res.setHeader("content-length", entry.buf.length);
+      res.setHeader("etag", entry.etag);
+      res.setHeader("cache-control", "public, max-age=604800, stale-while-revalidate=604800");
+      if (req.headers["if-none-match"] === entry.etag) {
+        res.status(304).end();
+        return;
+      }
+      res.status(status).send(entry.buf);
+      return;
+    }
+    const st = statSync(filePath);
     if (!entry || st.mtimeMs !== entry.mtimeMs) {
       entry = {
         mtimeMs: st.mtimeMs,
+        statAt: now,
         etag: `"${st.size}-${Math.round(st.mtimeMs)}"`,
         buf: readFileSync(filePath),
       };
@@ -348,6 +369,10 @@ function servePortrait(req: express.Request, res: express.Response, file: string
         const oldestKey = portraitCache.keys().next().value;
         if (oldestKey !== undefined && oldestKey !== file) portraitCache.delete(oldestKey);
       }
+    } else {
+      // Unchanged on disk: just refresh the re-stat clock, no re-read.
+      entry.statAt = now;
+      portraitCache.set(file, entry);
     }
     res.setHeader("content-type", mime);
     res.setHeader("content-length", entry.buf.length);
