@@ -234,8 +234,19 @@ function wireHistoryList(ul) {
       // lineup), focus would be swallowed as a no-op: hand the keys to side A's
       // search box instead so the reader lands one keystroke from the next real
       // action rather than stranded at the chronicle.
-      if (board && !board.disabled) board.focus({ preventScroll: true });
-      else {
+      if (board && !board.disabled) {
+        board.focus({ preventScroll: true });
+        // A replay tapped from the chronicle at the page's foot still leaves a
+        // mouse reader staring at the old scroll position: the same outline
+        // pulse prefill.js's focusResolve gives the Resolve hand-off makes the
+        // focus visible without scrolling a settled viewport. Skipped under
+        // reduced motion, where the focus ring already carries the cue.
+        if (!REDUCED)
+          board.animate(
+            [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+            { duration: 500, easing: "ease-out" },
+          );
+      } else {
         // A disabled Resolve button (mirror lineup still settling, or a
         // replay the store refuses) swallows focus: hand the keys to side
         // A's box AND bring that box into view, so a reader tapping a replay
