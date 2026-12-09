@@ -52,7 +52,7 @@
   --sp-7: 48px;
 
   /* Motion — one easing curve, one shared fast-timing token */
-  --ease: ease;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* ease-out curve — hover and entrance steps settle instead of linearly snapping */
   --t-fast: 0.15s;
   /* A medium-pace token for entrance animations: .fade-in already ran on a literal 0.25s, so both now ride the same value instead of two sources. */
   --t-med: 0.25s;
