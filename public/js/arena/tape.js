@@ -261,7 +261,7 @@ export function toggleTape() {
       const both = state.a && state.b;
       if (both) {
         const summary = `${state.a.name} ${pw(state.a)} · ${state.b.name} ${pw(state.b)}`;
-        tapeToggle.textContent = `the tale of the tape — ${summary}`;
+        tapeToggle.textContent = `Hide the tale of the tape — ${summary}`;
         tapeToggle.title = `Hide the tale of the tape — ${summary}`;
       } else {
         tapeToggle.textContent = "Hide full comparison";
