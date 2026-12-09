@@ -747,5 +747,18 @@ document.addEventListener("click", (e) => {
   updateCenter();
   // updateFightButton hides the error line whenever the two sides are not an
   // identical pair, so the missing-warrior note must land after it.
-  if (missing) showError(`${missing} is no longer in the chronicle — pick that side of the duel to continue.`);
+  if (missing) {
+    showError(`${missing} is no longer in the chronicle — pick that side of the duel to continue.`);
+    // The missing warrior leaves one side of the board dead: hand the reader's
+    // hands to that side's search box so the fix is one keystroke away — the
+    // same handoff every rejected-pick path gives instead of stranding focus
+    // on the dead link that brought the reader here.
+    const openSide = pa && !store.bySlug.has(pa) ? "a" : "b";
+    const openInput = $(`input-${openSide}`);
+    if (openInput) {
+      openInput.focus({ preventScroll: true });
+      openInput.scrollIntoView({ block: "nearest" });
+      openInput.select();
+    }
+  }
 });

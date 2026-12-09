@@ -56,6 +56,9 @@
   --t-fast: 0.15s;
   /* A medium-pace token for entrance animations: .fade-in already ran on a literal 0.25s, so both now ride the same value instead of two sources. */
   --t-med: 0.25s;
+  /* The slowest step — set-in-motion tokens now all live in this block so a
+     motion refresh re-tunes fast/med/slow beside one easing, one source. */
+  --t-slow: 0.4s;
 
   /* Focus width — the 2px the :focus-visible ring draws, lifted to a token so
      every page ring reads one width; the arena and guide both ride this
@@ -103,7 +106,6 @@
   --font-serif-plain: var(--font-display);
   --duration: var(--t-med);
   --duration-fast: var(--t-fast);
-  --t-slow: 0.4s;
   --duration-slow: var(--t-slow); /* alias, not a second literal — same rule as --duration and --duration-fast above */
   --ease-emphasized: var(--ease);
   --measure: 68ch;
