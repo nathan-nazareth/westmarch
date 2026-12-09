@@ -68,7 +68,10 @@ function relTime(foughtAt) {
   if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
   const days = Math.round(hrs / 24);
   if (days === 1) return "yesterday";
-  if (days < 30) return `${days} days ago`;
+  if (days < 7) return `${days} days ago`;
+  // "3 weeks ago" reads far better than "21 days ago" for the older rows:
+  // the week is the natural unit once a fight is more than a few days back.
+  if (days < 30) return `${Math.round(days / 7)} weeks ago`;
   // "YYYY-MM-DDTHH:MM" → "MM-DD HH:MM": the hour was stitched on with a T,
   // so the far-past label would otherwise read "12-01T01:23". When the row
   // is from another year, keep that year in front — a bare "03-14 09:12"
