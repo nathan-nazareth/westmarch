@@ -95,6 +95,7 @@ h1 {
   outline: none;
   min-height: var(--control-height); /* match the shared foundation so the focus ring wraps the control itself */
   box-sizing: border-box; /* so padding does not break the 100% width constraint when the clear button appears */
+  touch-action: manipulation; /* the arena's filter answers to a thumb immediately — the same 300ms double-tap-zoom suppression the guide's search leaf and the mobile button overrides already ride */
   transition:
     border-color var(--duration) var(--ease),
     background-color var(--duration) var(--ease),
