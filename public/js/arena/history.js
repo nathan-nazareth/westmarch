@@ -651,7 +651,11 @@ export function renderRanks() {
   }
   // The Eldest cannot be weighed, so he holds no rank — printing his real
   // power here would answer the question the arena refuses.
-  const sorted = [...store.roster.characters].filter((c) => !isEldest(c)).sort((a, b) => b.power - a.power);
+  // Non-duellable fighters (folk of the Red Book) carry no power record:
+  // including them would sort to NaN and render "⚡undefined" in a row.
+  const sorted = [...store.roster.characters]
+    .filter((c) => !isEldest(c) && c.duellable !== false)
+    .sort((a, b) => b.power - a.power);
   // A rank row links to a full duel, not just the winner's side: the top of
   // the ladder stands against its humblest rival and the bottom against its
   // strongest, so a replay opens complete instead of backfilling the far
