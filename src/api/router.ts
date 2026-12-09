@@ -563,7 +563,7 @@ ${placeholders}`,
       // it necessarily exceeds CAP as well, so the never-trimmed branch
       // folds into the same expression without changing when a due idle
       // flush opens its write transaction.
-      trimDueIdle = totalFights - CAP >= SLACK;
+      trimDueIdle = total - CAP >= SLACK;
       cachedDbFights = null;
       pendingResponseVersion++;
       commitFightWrite.run();
