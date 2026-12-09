@@ -271,6 +271,11 @@ button, input, select, textarea {
    the dimmed neutral tier instead of the border it once shared — so grabbing
    the bar reads as a continuation of the hover signal, one lift, two states. */
 ::-webkit-scrollbar-thumb:active { background: var(--text-mute); }
+/* The corner where a horizontal and vertical scrollbar meet would otherwise
+   fill with the track wash, leaving a visible square in the overlap; painting
+   it transparent keeps the themed bar's quiet charcoal edge intact, matching
+   the transparent track the webkit corner already rides. */
+::-webkit-scrollbar-corner { background: transparent; }
 
 /* Reduced motion — the OS preference is honoured once, at the end of the
    shared floor: html drops smooth scrolling and every transition and
