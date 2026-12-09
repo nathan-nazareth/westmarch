@@ -353,7 +353,7 @@ export function updateFightButton() {
           ? state.a
             ? "Side B is empty — pick a second warrior to open the duel, then the sides can be swapped."
             : "Side A is empty — pick a first warrior to open the duel, then the sides can be swapped."
-          : "Swap the two fighters — press S on a focused tape row";
+          : "Swap the two fighters — press S anywhere outside a text field";
   }
   // updateFightButton runs on every center update; only touch the error element
   // when its state actually changes, so a repeated same-warrior pick or a clean

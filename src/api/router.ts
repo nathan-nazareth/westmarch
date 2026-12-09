@@ -1230,6 +1230,13 @@ const HOT_FIGHT_SCAN = 8;
       // pays neither: aFirst and the cache load move into the miss branch below,
       // where the canonical key is the only consumer of each.
       let result: ReturnType<typeof resolveFight> | undefined;
+      // The arena re-POSTs the same pair, so the request names the two slugs
+      // in one of two orders. Hoist the single `a.slug < b.slug` compare to
+      // before the ring scan: both the cache-miss key build and the winner/
+      // loser id hoist below consume the same ordering, so the hot duel path
+      // pays one string compare per request instead of re-doing it on every
+      // path that reaches the write block. Deterministic, so byte-identical.
+      const aFirst = a.slug < b.slug;
       {
         // The ring records newest at the tail, and the arena re-POSTs the
         // most recent duel far more often than any older pair, so walk
@@ -1261,7 +1268,6 @@ const HOT_FIGHT_SCAN = 8;
         // Build the canonical-order key lazily here: the hot ring-hit path
         // above never consumes it, so one string concat per miss instead of
         // one per duel on the arena's hottest route.
-        const aFirst = a.slug < b.slug;
         const key = aFirst ? `${a.slug}\0${b.slug}` : `${b.slug}\0${a.slug}`;
         // Hoist the Map reference once: a cache miss is the common miss
         // path, and the refresh/eviction walks below used to re-read

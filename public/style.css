@@ -564,7 +564,7 @@ h1 {
 .history .when { color: var(--quiet); font-size: .78rem; white-space: nowrap; }
 
 footer { text-align: center; margin-top: 34px; color: var(--quiet); font-size: .85rem; }
-footer code { color: var(--gold); background: var(--panel-raised); padding: 1px 6px; border-radius: var(--radius-sm); }
+footer code { color: var(--gold); background: var(--panel-raised); /* The footer token's breathing room rides the shared sub-scale step instead of a free 1px, and its corner lands on the shared xs tier the shared floor already gives inline code — one radius source. */ padding: var(--sp-0) var(--sp-3); border-radius: var(--radius-xs); }
 .quiet { color: var(--quiet); }
 .disclaimer { max-width: 640px; margin: 10px auto 0; font-size: .72rem; color: #5d5344; line-height: 1.5; }
 
