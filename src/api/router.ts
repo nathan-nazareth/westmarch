@@ -1655,7 +1655,15 @@ const HOT_FIGHT_SCAN = 8;
       const rows = pendingRows;
       if (needFromDb > 0 && cachedDbFights) {
         const dbRows = cachedDbFights;
-        for (let i = 0; i < needFromDb && i < dbRows.length; i++) rows.push(dbRows[i]);
+        // Indexed append instead of push: the pending walk above already set
+        // the first pendingCount slots by index, so the db slice lands in the
+        // next free slots and one length write seals the page - no push
+        // dispatch and no array-growth work on the most-polled read path. The
+        // bound is the same min(needFromDb, dbRows.length) the former loop
+        // tested, and content, order and length are unchanged.
+        const dbCount = needFromDb < dbRows.length ? needFromDb : dbRows.length;
+        for (let i = 0; i < dbCount; i++) rows[pendingCount + i] = dbRows[i];
+        rows.length = pendingCount + dbCount;
       }
       lastFightsPollSeq = pendingSeq;
       lastFightsPollVersion = pendingResponseVersion;
