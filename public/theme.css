@@ -178,6 +178,12 @@ body {
      shared body floor holds its declared font-size on both orientations. */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Native form controls — the shared deep gold instead of the browser's
+     default blue widget accent, so checkbox, radio and range paint holds
+     to the single-source accent the app already owns; the property
+     inherits, so the body floor covers every control without a per-sheet
+     rule. */
+  accent-color: var(--gold-deep);
 }
 
 ::selection {
