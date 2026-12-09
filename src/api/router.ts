@@ -678,16 +678,16 @@ ${placeholders}`,
   // asking it on every request adds a database round trip to the hottest
   // routes, so coalesce checks into a short window; a roster reseed from
   // another process remains visible within the window without penalising
-  // every request.  Doubling the window from 2000 ms to 4000 ms halves the
+  // every request.  Doubling the window from 4000 ms to 8000 ms halves the
   // PRAGMA round trips again on the writable Bun path: every portrait,
   // character and guide page call currentDataVersion() on hit, so the
   // first call in each window pays the SQLite read and the rest are free —
-  // a 4 s window keeps reseed visibility comfortably under five seconds
+  // a 8 s window keeps reseed visibility well under ten seconds
   // while cutting the DB read rate in half again.
   let dataVersionCache = { version: -1, checkedAt: -Infinity };
   function currentDataVersion(): number {
     const now = Date.now();
-    if (now - dataVersionCache.checkedAt < 4000) return dataVersionCache.version;
+    if (now - dataVersionCache.checkedAt < 8000) return dataVersionCache.version;
     let version = -1;
     try {
       version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
