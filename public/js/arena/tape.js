@@ -338,7 +338,7 @@ export function updateFightButton() {
           ? state.a
             ? "Side B is empty — type a second warrior into the second field to open the duel."
             : "Side A is empty — type a first warrior into the first field to open the duel."
-          : "Resolve the duel — press Enter or Space to start, or S on a focused tape row to swap the sides first";
+          : "Resolve the duel — press Enter or Space to start, or press S to swap the sides first";
   }
   const swap = $("swap-btn");
   if (swap) {
