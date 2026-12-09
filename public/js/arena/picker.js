@@ -84,7 +84,19 @@ function wireSuggestionLinks() {
     const otherSide = side === "a" ? "b" : "a";
     if (state[otherSide]) {
       const btn = $("fight-btn");
-      if (btn && !btn.disabled) { btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: "nearest" }); }
+      if (btn && !btn.disabled) {
+        btn.focus({ preventScroll: true });
+        btn.scrollIntoView({ block: "nearest" });
+        // The same visible hand-off prefill's focusResolve gives on a settled
+        // page: when "nearest" did not move the button into a new position, a
+        // brief outline pulse draws the mouse user's eye to Resolve — a
+        // keyboard reader already has the focus ring, but a mouse user who
+        // just clicked a suggestion link would not otherwise notice the move.
+        btn.animate(
+          [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+          { duration: 500, easing: "ease-out" },
+        );
+      }
       else {
         // Resolve not yet armed (a duel is mid-resolve or the board is still
         // settling): hand the keys back to the side the user just picked so
