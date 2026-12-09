@@ -235,7 +235,10 @@ document.addEventListener("click", (e) => {
   // Resolve button. When both slots are filled the Resolve control sits
   // disabled behind the verdict, so the verdict-visible branch is the only
   // one that reaches the parked-button path below.
-  if (!$($("verdict").hidden)) {
+  // A single $ yields the element itself; the old double $("verdict") ran the
+  // boolean through document.getElementById and always read null, so this
+  // branch fired on every floater tap and swallowed the Resolve/fill paths.
+  if ($("verdict") && !$("verdict").hidden) {
     $("rematch-btn")?.click();
     return;
   }
