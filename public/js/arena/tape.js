@@ -459,8 +459,12 @@ document.addEventListener("keydown", (e) => {
     // cue (the button's title only arrives on hover): a brief outline pulse
     // on the locked button points at what it is waiting for — the same
     // hand-off pulse prefill gives on a settled page. Skipped under reduced
-    // motion, where the lock state is already visible.
-    if (!REDUCED)
+    // motion, where the lock state is already visible. The pulse only fires
+    // when the button is actually on the page: before the center section
+    // exists (early boot) or in a trimmed build, the guard above still holds
+    // with swap null, and calling animate on null would throw in the
+    // keydown handler and swallow every later S press on the page.
+    if (swap && !REDUCED)
       swap.animate(
         [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
         { duration: 500, easing: "ease-out" },
