@@ -341,10 +341,12 @@ function servePortrait(req: express.Request, res: express.Response, file: string
       // re-requested soon (hot portraits keep getting bumped to the back on
       // refresh, so they survive).
       if (portraitCache.size > PORTRAIT_CACHE_MAX) {
-        let oldestKey: string | null = null;
-        let oldestMtime = Infinity;
-        for (const [k, v] of portraitCache) if (v.mtimeMs < oldestMtime) { oldestMtime = v.mtimeMs; oldestKey = k; }
-        if (oldestKey !== null && oldestKey !== file) portraitCache.delete(oldestKey);
+        // O(1) eviction: every refresh re-sets the entry, so Map insertion
+        // order tracks recency (hot portraits sit at the back) and the
+        // oldest entry is the Map's first key - the same one the former
+        // full mtime scan selected, without the O(n) walk per overflow.
+        const oldestKey = portraitCache.keys().next().value;
+        if (oldestKey !== undefined && oldestKey !== file) portraitCache.delete(oldestKey);
       }
     }
     res.setHeader("content-type", mime);
