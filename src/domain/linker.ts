@@ -183,12 +183,16 @@ export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: st
       const labelPart = bar >= 0 ? written.slice(bar + 1).trim() : "";
       const slug = targetPart.toLowerCase();
       const bySlugHit = bySlug.get(slug);
-      const hit =
-        bySlugHit ??
-        phrases
-          .filter((p) => slug.startsWith(p.toLowerCase()))
-          .map((p) => byPhrase.get(p)!)
-          .find(Boolean);
+      // phrases keys are already lowercase (stored via toLowerCase at build
+      // time), so no further toLowerCase allocation is needed. A simple
+      // longest-first scan short-circuits on the first hit instead of paying
+      // filter + map + two array allocations per wiki marker.
+      let hit = bySlugHit;
+      if (!hit) {
+        for (const p of phrases) {
+          if (slug.startsWith(p)) { hit = byPhrase.get(p) ?? undefined; break; }
+        }
+      }
       const label = escHtml(labelPart || (bySlugHit ? bySlugHit.name : written));
       const html =
         hit && hit.slug !== selfSlug

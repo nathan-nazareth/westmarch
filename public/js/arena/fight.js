@@ -22,7 +22,31 @@ function wireDuelKey() {
     // an interactive control may take the one-key shortcut.
     if (t instanceof Element && t.closest("button, a")) return;
     const btn = $("fight-btn");
-    if (!btn || btn.disabled || t === btn) return;
+    if (!btn || t === btn) return;
+    if (btn.disabled) {
+      // A disabled Resolve means the board is not ready: either a slot is
+      // open, or a mirror duel is staged. When a slot is open, a bare Enter
+      // would otherwise be a silent no-op and strand the reader — hand the
+      // keys to the open slot's input exactly the way the Space handler in
+      // main.js does, one keystroke from a pick. A mirror duel has no empty
+      // slot: swapping the sides is the real next action, so leave it be.
+      if (!state.resolving) {
+        const emptySide = !state.a ? "a" : !state.b ? "b" : null;
+        if (emptySide) {
+          const input = $(`input-${emptySide}`);
+          if (input) {
+            e.preventDefault();
+            input.focus({ preventScroll: true });
+            input.scrollIntoView({ block: "nearest" });
+            // Select so the next keystroke types a name instead of appending
+            // to a stand-in the backfill may have left behind.
+            input.select();
+            return;
+          }
+        }
+      }
+      return;
+    }
     // A focused tape row owns Enter (it may also fire an S-swap) — don't race it.
     if (t && t.closest && t.closest(".tape-row")) return;
     e.preventDefault();
