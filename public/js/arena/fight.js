@@ -388,6 +388,10 @@ function fallbackCopy(text, show) {
   show();
 }
 export function clearResult() {
+  // Remember whether a verdict was just on the board: only that hand-off
+  // (Escape dismiss or the "Clear" in the "again" strip) benefits from the
+  // Resolve pulse below — a fresh resolve's opening clear should stay quiet.
+  const hadVerdict = !$("verdict").hidden;
   $("verdict").hidden = true;
   $("again-buttons").hidden = true;
   // On a phone the vanished verdict panel leaves the viewport stranded on
@@ -433,8 +437,20 @@ export function clearResult() {
   // focus to the Resolve button — the one action that still makes sense
   // from the board (a disabled target makes the focus a harmless no-op).
   const btn = $("fight-btn");
-  if (btn && !btn.disabled) btn.focus({ preventScroll: true });
-  else {
+  if (btn && !btn.disabled) {
+    btn.focus({ preventScroll: true });
+    // A just-cleared verdict leaves the reader's eye on the vanished panel:
+    // pulse the Resolve button's outline, the same brief hand-off the
+    // suggestion-pick path gives, so the next action is visible without
+    // hunting for it. Skipped on a fresh resolve's opening clear, where no
+    // panel was ever shown and the pulse would read as a random flash.
+    if (hadVerdict) {
+      btn.animate(
+        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+        { duration: 500, easing: "ease-out" },
+      );
+    }
+  } else {
     // The Resolve button is disabled while a slot is open: hand focus to the
     // first empty search slot so a keyboard user lands where the next pick
     // happens, instead of stranded on a disabled control.
