@@ -684,7 +684,17 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
       if (WHY_INT_CACHE.size < WHY_INT_CACHE_CAP) WHY_INT_CACHE.set(intKey, why);
     }
   } else {
+    // Whole-result fast path on the string-key fallback: a repeat exotic-pair
+    // duel re-shares one stored FightResult instead of allocating a fresh
+    // result plus two FightSide objects every time. This wires up the
+    // RESULT_STR_CACHE declared above for exactly this branch; the stored
+    // object is bit-identical to the one the miss path builds, so every
+    // printed word stays unchanged and the cap mirrors WHY_CACHE.
     const whyKey = probeA + "|" + probeB;
+    const cachedRes = RESULT_STR_CACHE.get(whyKey);
+    if (cachedRes !== undefined) {
+      return cachedRes;
+    }
     const cachedStr = WHY_CACHE.get(whyKey);
     if (cachedStr !== undefined) {
       why = cachedStr;
@@ -692,6 +702,20 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
       why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
       if (WHY_CACHE.size < WHY_CACHE_CAP) WHY_CACHE.set(whyKey, why);
     }
+    const result: FightResult = {
+      winnerIsFirst,
+      winner: { slug: winnerSlug, name: winnerName, power: wp },
+      loser: { slug: loserSlug, name: loserName, power: lp },
+      why,
+      canon,
+    };
+    // Store the result alongside the why entry in lockstep on the same key,
+    // so a repeat duel of the pair reads one stored object back — the
+    // allocation the miss path just paid is amortised away.
+    if (RESULT_STR_CACHE.size < RESULT_STR_CACHE_CAP) {
+      RESULT_STR_CACHE.set(whyKey, result);
+    }
+    return result;
   }
 
   return {
