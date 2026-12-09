@@ -133,7 +133,7 @@ export const BANES: Record<string, string> = {
   fili: "slain defending Thorin at the Battle of Five Armies",
   kili: "slain defending Thorin at the Battle of Five Armies",
   balin: "slain by orcs in Moria",
-  oin: "Óin son of [[gróin|Gróin]] — one of the ten dwarves of [[thorin-oakenshield|Thorin's]] company to survive the Battle of Five Armies, who followed [[balin|Balin]] back into Moria (T.A. 2989–2994) and became scribe of the Book of Mazarbul; when the colony could no longer hold out, the last page of the book names his fate: 'The pool is up to the wall at West-gate. The Watcher in the Water took Óin. We cannot get out.' — 'The Two Towers', 'Moria' (Balin's Book of Mazarbul, as read by [[gimli]]); Appendix B places Balin's expedition in T.A. 2994, so Óin was taken by the [[watcher-in-the-water]] decades before the Fellowship's own visit",
+  oin: "Óin son of [[glóin|Gróin]] — one of the ten dwarves of [[thorin-oakenshield|Thorin's]] company to survive the Battle of Five Armies, who followed [[balin|Balin]] back into Moria (T.A. 2989–2994); when the colony could no longer hold out, the Book of Mazarbul's final pages record his fate: 'The pool is up to the wall at West-gate. The Watcher in the Water took Óin. We cannot get out.' — 'The Two Towers', ch. 10, 'Moria' (Balin's Book of Mazarbul, read by [[gimli]]); the scribe's hand on those last lines was [[ori]], the colony's keeper of the book; Appendix B places Balin's expedition in T.A. 2994, so Óin was taken by the [[watcher-in-the-water]] decades before the Fellowship's own visit",
   ori: "slain defending Balin's tomb in Moria",
   "thrain-ii": "died a captive in Dol Guldur, his Ring taken by the Necromancer",
   thror: "slain by Azog in Moria",
