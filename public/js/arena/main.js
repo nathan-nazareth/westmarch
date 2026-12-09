@@ -89,6 +89,11 @@ document.addEventListener("keydown", (e) => {
     if (btn?.disabled) {
       const inputB = $("input-b");
       if (inputB) { inputB.focus({ preventScroll: true }); inputB.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); inputB.select(); }
+      // The "/" shortcut names the mirror-duel fix on side B's status line; F
+      // lands on the same dead Resolve button, so it should say the same thing
+      // instead of leaving the reader to wonder why the fight never started.
+      const statusB = document.getElementById("search-status-b");
+      if (statusB) statusB.textContent = "Both warriors are the same — pick a different one, then F starts the duel.";
     } else if (btn) {
       btn.focus({ preventScroll: true });
       btn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
