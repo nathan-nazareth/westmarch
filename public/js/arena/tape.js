@@ -126,7 +126,7 @@ function renderTape() {
     // screen-reader user pressing Enter would never see happen.
     const keysLive = !state.resolving && state.a.slug !== state.b.slug;
     const actionTxt = keysLive
-      ? " Press Enter or Space to start the duel, or S to swap the sides."
+      ? " Press Enter or Space to start the duel, S to swap the sides, arrow keys to walk the rows, and Home or End to jump to the first or last row."
       : " The Resolve button is locked, so the row's keys are idle.";
     div.setAttribute("aria-label", `${row.label}: ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}${leadTxt}.${actionTxt}`);
     // A tip panel appears on focus so keyboard users who tab through the
