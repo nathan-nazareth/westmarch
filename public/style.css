@@ -1032,7 +1032,10 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 /* The Eldest cannot be weighed — when Tom Bombadil is drawn, the screen
    glitches for a breath before his song takes the verdict's place. */
 html.is-glitching body {
-  animation: arena-glitch 0.6s steps(1, end) infinite;
+  /* The glitch loop's period rides the shared slow motion step (1.5x its
+     token) instead of a free 0.6s, so a motion re-tune reaches the
+     Tom-Bombadil glitch beside fast/med/slow, one source. */
+  animation: arena-glitch calc(var(--t-slow) * 1.5) steps(1, end) infinite;
 }
 @keyframes arena-glitch {
   0%   { filter: none; transform: none; }

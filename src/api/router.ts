@@ -300,6 +300,13 @@ ${placeholders}`,
   // "is there a stamp yet" test becomes a boolean read instead of a string
   // identity compare on a string that never resets after its first write.
   let pendingStampReady = false;
+  // The stamp's UTC date part and the day it was computed for: the date
+  // string is rebuilt only on a UTC day rollover (one whole-day Date per
+  // day instead of per second); within the day the "HH:MM:SS" half is
+  // formatted from nowSecond with pure integer arithmetic.
+  let stampDayNum = -1;
+  let stampDatePart = "";
+  const pad2 = (x: number) => (x < 10 ? "0" : "") + x;
   // The stamp expiry only matters at second boundaries, so Date.now() is
   // consulted on a power-of-two duel count instead of every duel POST: the
   // hottest write route pays one counter increment and one AND per duel, and
@@ -1066,6 +1073,14 @@ const HOT_FIGHT_SCAN = 8;
   let rosterCache: { etag: string; body: string } | null = null;
   // The data_version the cached roster was built from (writable server only).
   let rosterVersion: number | null = null;
+  // The two pooled roster responses (200 and 304) are pure functions of the
+  // cached etag/body: repeated polls of the arena's roster route return the
+  // same retained ApiResult instead of rebuilding the headers record and the
+  // result wrapper per request — the memoizedFightsResult pattern applied to
+  // the roster route. Both are nulled when rosterPayload() rebuilds the cache
+  // so the pooled bodies always track the current etag.
+  let rosterR200: ApiResult | null = null;
+  let rosterR304: ApiResult | null = null;
 
   function rosterPayload(): { etag: string; body: string } {
     // The read-only deployment's payload is stable per build, so a warm cache
@@ -1110,6 +1125,11 @@ const HOT_FIGHT_SCAN = 8;
     const etag = `"${rosterHash(body)}"`;
     rosterCache = { etag, body };
     rosterVersion = version >= 0 ? version : null;
+    // The payload moved, so the pooled responses no longer carry the
+    // current etag/body: drop them and let the next poll rebuild one of
+    // each lazily, as before.
+    rosterR200 = null;
+    rosterR304 = null;
     return rosterCache;
   }
 
@@ -1124,10 +1144,21 @@ const HOT_FIGHT_SCAN = 8;
 
     // ── Arena ──
     if (path === "/api/roster") {
-      const { etag, body } = rosterPayload();
-      const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300", etag };
-      if (req.headers["if-none-match"] === etag) return { type: "body", status: 304, body: "", mime: "text/plain", headers };
-      return { type: "body", status: 200, body, mime: "application/json; charset=utf-8", headers };
+      const { etag } = rosterPayload();
+      // The response pools track the current etag: an unchanged poll returns
+      // the retained 200 body without rebuilding the headers record and the
+      // wrapper (the 304 is its own pool, so a revalidation hit pays no
+      // allocation either). rosterPayload() nulls both on rebuild, so the
+      // lazy re-build below always lands on the fresh etag/body.
+      if (rosterR200 === null) {
+        rosterR200 = { type: "body", status: 200, body: rosterCache!.body, mime: "application/json; charset=utf-8", headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300", etag } };
+        rosterR304 = { type: "body", status: 304, body: "", mime: "text/plain", headers: { etag } };
+      }
+      // Both pools are rebuilt together and nulled together by
+      // rosterPayload(), so a non-null check on either proves the other is
+      // set: the lazy rebuild above populated both in one branch.
+      if (req.headers["if-none-match"] === etag) return rosterR304 as ApiResult;
+      return rosterR200 as ApiResult;
     }
 
     if (path === "/api/search") {
@@ -1386,13 +1417,26 @@ const HOT_FIGHT_SCAN = 8;
           // stamp refresh of the hot duel path pays no global intrinsic call.
           const nowSecond = (nowMs / 1000) | 0;
           pendingStampExpiry = (nowSecond + 1) * 1000;
-          // Reuse the single ISO string and slice out both date and time halves
-          // instead of slicing to 19 chars and running a .replace that would
-          // allocate a second full-length string: the "YYYY-MM-DDTHH:MM:SS" the
-          // reader sees is built byte-identically with one less allocation on the
-          // once-per-second stamp refresh of the arena's hot duel path.
-          const iso = new Date(nowSecond * 1000).toISOString();
-          pendingStamp = iso.slice(0, 10) + " " + iso.slice(11, 19);
+          // The date half changes only on a UTC day boundary: the stamp is
+          // built from pure integer arithmetic off nowSecond instead of a
+          // new Date().toISOString() per second — one whole-day Date object
+          // per day instead of one per second-stamp refresh on the hot duel
+          // path, and the "YYYY-MM-DD HH:MM:SS" string the reader sees is
+          // byte-identical (toISOString of a whole-second date is UTC).
+          const dayNum = (nowSecond / 86400) | 0;
+          if (dayNum !== stampDayNum) {
+            stampDayNum = dayNum;
+            stampDatePart = new Date(dayNum * 86400000).toISOString().slice(0, 10);
+          }
+          const secondsInDay = nowSecond - dayNum * 86400;
+          pendingStamp =
+            stampDatePart +
+            " " +
+            pad2((secondsInDay / 3600) | 0) +
+            ":" +
+            pad2((secondsInDay % 3600) / 60 | 0) +
+            ":" +
+            pad2(secondsInDay % 60);
           pendingStampReady = true;
           }
         }

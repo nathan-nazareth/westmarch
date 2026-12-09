@@ -568,9 +568,12 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
   // When the source table starts full (at the cap) the steady-state trim
   // discards one old row per new row on every flush, so afterRows equals
   // beforeRows even though all bouts were recorded; when under-capacity the
-  // last periodic trim may not have fired yet, hence the -1 fudge.
+  // batch flush may have trimmed the total back to the cap, so the expected
+  // floor is min(before + duels, cap): an untrimmed table holds all the new
+  // rows and a trimmed one holds exactly FIGHT_CAP.
   const atCap = beforeRows === FIGHT_CAP;
-  ok(atCap || afterRows >= beforeRows + duels - 1,
+  const recordedFloor = Math.min(beforeRows + duels - 1, FIGHT_CAP);
+  ok(atCap || afterRows >= recordedFloor,
     `chronicle: the stress run recorded the bouts (${beforeRows} → ${afterRows})${atCap ? " — table was at cap" : ""}`);
   ok(fightTotal({ prepare: (sql: string) => copy.query(sql) } as any) >= before + duels - 1, "chronicle: the duel counter advanced with the stress run");
   const badJoin = (copy.query("SELECT COUNT(*) AS n FROM fights f LEFT JOIN characters c ON c.id = f.winner_id WHERE c.id IS NULL").get() as { n: number }).n;

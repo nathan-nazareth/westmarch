@@ -276,6 +276,21 @@ if (histUl) {
       // visible row would wrap onto itself: skip it and leave the keys be.
       const sibs = Array.from(li.parentElement.children);
       const idx = sibs.indexOf(li);
+      // The visible page's last row has no next row to step onto: instead of
+      // wrapping back to the top of the list, page the chronicle forward the
+      // way a tap on "Show more" would. The delegated click handler carries the
+      // same settle, scroll and focus-restore path a real tap gets, so a
+      // keyboard reader cycling down the chronicle never has to Tab back up
+      // to the control just to reveal the next rows. Hidden on the final page
+      // (no rows left to reveal), so there the wrap below still cycles.
+      if (e.key === "ArrowDown" && idx === sibs.length - 1) {
+        const moreBtn = $("history-show-more");
+        if (moreBtn && !moreBtn.hidden && !moreBtn.disabled) {
+          e.preventDefault();
+          moreBtn.click();
+          return;
+        }
+      }
       const next = e.key === "ArrowDown"
         ? sibs[(idx + 1) % sibs.length]
         : sibs[(idx - 1 + sibs.length) % sibs.length];
