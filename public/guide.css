@@ -509,7 +509,7 @@ body {
 .dict-clear:active { transform: translateY(-50%); box-shadow: none; }
 .dict-clear:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); } /* the ring's offset rides the shared 2px step of the spacing scale instead of a free 1px literal, the same single-source rule the sibling :focus-visible rules below already follow */
 .dict-clear[hidden] { display: none; }
-.dict-page #dict-count { margin: var(--space-2) 2px 14px; font-size: .85rem; }
+.dict-page #dict-count { margin: var(--space-2) var(--sp-0) var(--sp-4); font-size: .85rem; } /* the side and bottom gaps ride the shared spacing scale instead of the free 2px / 14px literals — the 14px floor lifts to the sp-4 step so a scale refresh reaches the counter's breathing room, one source */
 .dict-letter {
   color: var(--rubric); font-size: .85rem; letter-spacing: .2em; font-weight: 700;
   border-bottom: 1px solid var(--paper-edge); padding-bottom: 4px; margin: 26px 0 4px;
