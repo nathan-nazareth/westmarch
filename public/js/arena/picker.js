@@ -1180,6 +1180,14 @@ export function wireSearchBoxes() {
                 ? `, strongest to take this side (click to pick): ${top.map(linkFor).join(" · ")}`
                 : "";
               setStatus(`${opponent.name} already stands on the other side — pick a different warrior${topHint}.`);
+              // An open slot with the other side filled leaves the reader's
+              // hands adrift after the box clears: park focus in the empty
+              // input so the next keystroke types a name — the same handoff
+              // the cleared-miss branch above gives — and bring the
+              // suggestion line into view so the one-click doors are visible.
+              input.focus({ preventScroll: true });
+              input.scrollIntoView({ block: "nearest" });
+              document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
             }
           }
         }
