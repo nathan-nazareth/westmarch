@@ -714,6 +714,15 @@ blockquote {
   color: var(--text-dim);
 }
 blockquote p:last-child { margin-bottom: 0; }
+/* The attribution line answers like the rest of the shared chrome: the muted
+   tier the figcaption and placeholder already hold, riding the compact type
+   step — so a source named under a quote stays quiet beside its text instead
+   of the browser's italic display face, one quiet label tier across the floor. */
+blockquote cite {
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--text-mute);
+}
 
 /* Figure — an image with its label reads as one unit: the figure block
    keeps the shared p trailing gap, the figcaption drops to the muted text
