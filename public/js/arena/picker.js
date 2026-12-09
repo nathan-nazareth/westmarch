@@ -348,8 +348,13 @@ function advanceFocus(side) {
     // A disabled Resolve button (a mirror duel staged programmatically) would
     // swallow focus() as a silent no-op and strand the reader on the just-closed
     // dropdown; hand the keys back to the slot they just filled instead, so the
-    // next action (editing or swapping that warrior) is one keystroke away.
-    $(`input-${side}`)?.focus({ preventScroll: true });
+    // next action (editing or swapping that warrior) is one keystroke away. A
+    // mouse pick deep in a dropdown can leave that box off-screen on a long
+    // page, so bring it into view — the same scroll the pick() path applies
+    // to its disabled-Resolve handoff before handing focus over.
+    const inp = $(`input-${side}`);
+    inp?.focus({ preventScroll: true });
+    inp?.scrollIntoView({ block: "nearest" });
     return;
   }
   fightBtn.focus({ preventScroll: true });
