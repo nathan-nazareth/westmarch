@@ -794,6 +794,12 @@ tbody tr {
   transition: background var(--t-fast) var(--ease);
 }
 tbody tr:hover { background: var(--surface-2); }
+/* Multi-line cells align their first line to the row's top edge instead of
+   the browser's baseline: a wrapped label sitting in a tall numeric column
+   keeps its reading order against the cell above it — one quiet alignment
+   step across every data cell, riding the table treatment above with no new
+   spacing or palette value. */
+th, td { vertical-align: top; }
 tfoot td {
    color: var(--text-dim);
    border-top: 1px solid var(--border);
