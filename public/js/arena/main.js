@@ -538,9 +538,11 @@ document.addEventListener("keydown", (e) => {
       e.preventDefault();
       // Land the caret exactly where the missing name goes, like the "/" and
       // Enter handoffs: select any stale text and bring the box into view.
-      input.focus();
+      // preventScroll keeps the jump smooth instead of an immediate focus
+      // lurch, matching the "n" handoff and the reduced-motion guard.
+      input.focus({ preventScroll: true });
       input.select();
-      input.scrollIntoView({ block: "nearest" });
+      input.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
   }
 });
