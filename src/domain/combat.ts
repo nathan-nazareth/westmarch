@@ -511,6 +511,10 @@ const RESULT_STR_CACHE = new Map<string, FightResult>();
 // repeat duel of a cached pair re-shares one stored FightResult instead of
 // allocating three fresh objects on the arena's hottest route.
 const RESULT_INT_CACHE_CAP = 2048;
+// The string-keyed result cache rides the string-keyed why cache (WHY_CACHE,
+// capped at WHY_CACHE_CAP), so its cap mirrors that sibling: the exotic
+// slug space stays bounded together with the why sentences it stores.
+const RESULT_STR_CACHE_CAP = WHY_CACHE_CAP;
 
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // Inline powerOf and cache in one expression: the typeof check is
