@@ -391,6 +391,23 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && activeFilter !== "all") {
     e.preventDefault();
     setFilter("all");
+    return;
+  }
+  // "n" and "p" walk the filter views with and against the order (all → working
+  // → done → blocked → idle → stale → all …) so a reader watching the board can
+  // sweep the states with two keys instead of reaching for the 1–6 numbers —
+  // the same quick-cycle shape 0/a already carry. The walk honors the filter
+  // bar's disabled rule: a state with no sessions is skipped just as a click
+  // would be, so a press hops straight to the next state that has sessions.
+  if (e.key.toLowerCase() === "n" || e.key.toLowerCase() === "p") {
+    const i = FILTERS.findIndex((f) => f.key === activeFilter);
+    if (i === -1) return;
+    const dir = e.key.toLowerCase() === "n" ? 1 : -1;
+    const next = FILTERS[(i + dir + FILTERS.length) % FILTERS.length];
+    const btn = document.querySelector(`#content [data-filter="${next.key}"]`);
+    if (btn && btn.disabled) return;
+    e.preventDefault();
+    setFilter(next.key);
   }
 });
 
