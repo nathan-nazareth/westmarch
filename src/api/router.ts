@@ -516,13 +516,18 @@ ${placeholders}`,
       throw error;
     }
   };
+  // The route set uses a closed, small family of SQL strings, so the cache
+  // fills once and then serves pure hits. Bound it so a long-running server
+  // cannot retain a prepared statement for every distinct SQL string it has
+  // ever seen (a slow memory leak); once sealed, new distinct strings
+  // prepare on demand without pinning — cached statements keep working.
+  const STATEMENT_CACHE_LIMIT = 256;
   const statements = new Map<string, ReturnType<Db["prepare"]>>();
   const q = (sql: string) => {
     let statement = statements.get(sql);
-    if (!statement) {
-      statement = db.prepare(sql);
-      statements.set(sql, statement);
-    }
+    if (statement) return statement;
+    statement = db.prepare(sql);
+    if (statements.size < STATEMENT_CACHE_LIMIT) statements.set(sql, statement);
     return statement;
   };
 
