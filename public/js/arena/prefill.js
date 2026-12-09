@@ -37,6 +37,11 @@ function focusResolve(side = "a") {
     // appending — one character from overriding the stand-in, the same
     // hand-off a rejected pick or a fresh input already gives the reader.
     fallback.select();
+    // The stand-in message ("X stands in…") can sit just off-screen on a long
+    // settled page: bring it into view too, the same guard the rejected-pick
+    // path in the picker applies next to its input focus — the reader sees
+    // the why, not just the backfilled field.
+    document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
   }
 }
 
