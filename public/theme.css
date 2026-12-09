@@ -741,7 +741,10 @@ a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color
    a heavier bottom edge suggests the physical key-press. */
 kbd {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  /* The key-cap's type step rides the shared compact-mono token (0.85em) the
+     inline-code chrome already carries, so a keyboard hint typesets exactly
+     like an inline token — one mono step across both, no free 0.8rem literal. */
+  font-size: 0.85em;
   /* Digits in a key-cap ride the same tabular-numeric treatment the inline
      code tokens above already carry, so a shortcut like 1 or 2 keeps one
      constant numeral width across the shared mono floor. */
