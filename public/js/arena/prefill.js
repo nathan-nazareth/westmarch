@@ -91,7 +91,8 @@ export function prefill() {
       // roster entry that isn't the filled side so the duel is never
       // left half-dead.
       let cand = (featB && featB.slug !== state.a.slug) ? featB : (featA && featA.slug !== state.a.slug ? featA : null);
-      if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.a.slug);
+      // Prefer a duellable stand-in: a folk of the Red Book (no strength record) cannot open a duel, and a half-filled field with a non-duellable side reads as a bug, not a suggestion.
+      if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.a.slug && c.duellable !== false);
       if (cand) {
         pick("b", cand, { setInput: true, quiet: true });
         // A link naming only side A was backfilled quietly — say plainly on
@@ -109,7 +110,8 @@ export function prefill() {
     }
     if (!state.a && state.b) {
       let cand = (featA && featA.slug !== state.b.slug) ? featA : (featB && featB.slug !== state.b.slug ? featB : null);
-      if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.b.slug);
+      // Prefer a duellable stand-in — see side B's fallback above: a folk of the Red Book cannot open a duel.
+      if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.b.slug && c.duellable !== false);
       if (cand) {
         pick("a", cand, { setInput: true, quiet: true });
         // A link naming only side B was backfilled quietly — say plainly on
@@ -128,7 +130,7 @@ export function prefill() {
     // mirrors side A, the first roster entry that isn't) so no one ends up
     // in a mirror duel.
     if (state.b?.slug && state.b.slug === state.a?.slug) {
-      const cand = (featB && featB.slug !== state.a.slug) ? featB : store.roster.characters?.find((c) => c.slug !== state.a.slug);
+      const cand = (featB && featB.slug !== state.a.slug) ? featB : store.roster.characters?.find((c) => c.slug !== state.a.slug && c.duellable !== false);
       if (cand) {
         pick("b", cand, { setInput: true, quiet: true });
         const st = document.getElementById("search-status-b");
@@ -153,7 +155,7 @@ export function prefill() {
     // isn't A so the duel is never left half-empty.
     const bPick = (featB && featB.slug !== aPick?.slug)
       ? featB
-      : store.roster.characters?.find(c => c.slug !== aPick?.slug);
+      : store.roster.characters?.find(c => c.slug !== aPick?.slug && c.duellable !== false);
     if (bPick) pick("b", bPick, { setInput: true, quiet: true });
     // A bare arrival was quietly backfilled on both sides: say so on each
     // side's status so the featured duel reads as a suggestion, not the
