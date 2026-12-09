@@ -381,6 +381,12 @@ export function updateFightButton() {
             ? "Side B is empty — type a second warrior into the second field to open the duel."
             : "Side A is empty — type a first warrior into the first field to open the duel."
           : "Resolve the duel — press Enter or Space to start, or press S to swap the sides first";
+    // title is a mouse-only hover cue: while the button is locked, mirror it to
+    // aria-label so a screen-reader or touch user gets the same "what is this
+    // waiting for" explanation; when it is armed, drop the label so the
+    // button's own text ("Resolve the duel") is the accessible name.
+    if (btn.disabled) btn.setAttribute("aria-label", btn.title);
+    else btn.removeAttribute("aria-label");
   }
   const swap = $("swap-btn");
   if (swap) {
@@ -396,6 +402,10 @@ export function updateFightButton() {
             ? "Side B is empty — pick a second warrior to open the duel, then the sides can be swapped."
             : "Side A is empty — pick a first warrior to open the duel, then the sides can be swapped."
           : "Swap the two fighters — press S anywhere outside a text field";
+    // Same mirror as the Resolve button: a locked Swap explains itself to
+    // screen readers and touch users, not just through the hover title.
+    if (swap.disabled) swap.setAttribute("aria-label", swap.title);
+    else swap.removeAttribute("aria-label");
   }
   // updateFightButton runs on every center update; only touch the error element
   // when its state actually changes, so a repeated same-warrior pick or a clean
