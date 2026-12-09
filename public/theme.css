@@ -203,6 +203,21 @@ img {
   display: block;
 }
 
+/* Figure - the UA default margin blows out the card track a figure sits in;
+   resetting to 0 lets the page spacing scale own the gap.  A figcaption rides
+   the dimmed secondary text and the same 0.85em compact step inline code
+   already reads in, so a caption typesets as a quiet sub-label without a
+   new type token. */
+figure {
+  margin: 0;
+}
+figcaption {
+  margin-top: var(--sp-2);
+  color: var(--text-dim);
+  font-size: 0.85em;
+  line-height: var(--leading-tight);
+}
+
 /* Form controls — buttons, inputs, selects and textareas inherit the page's
    type stack and text colour instead of the browser's default control face,
    so a control dropped onto any page answers in the same letters as the
