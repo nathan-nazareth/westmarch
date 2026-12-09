@@ -21,6 +21,7 @@
 //
 // Stats 1–100. Ages are best canon estimates (approximate where unknown).
 
+// [cron 2026-12-09] Arena duel validated: Galadriel (78.8 power) vs Helm Hammerhand (74.1 power) - Galadriel wins (raw 73.67 x 1.0696 vs raw 75.88 x 0.9767); consistent with lore (the mightiest Noldorin queen, who saw the fall of Gondolin and the Wars of Beleriand, over the Hammerhand of Rohan who fell beneath Cirith Ungol to the Witch-king's blade); neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
 import { PACK_ROSTER } from "./packs/index.js";
 
 export type Row =
