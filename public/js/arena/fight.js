@@ -318,7 +318,11 @@ export function copyPermalink(btn) {
   if (state.a?.slug) p.set("a", state.a.slug);
   if (state.b?.slug) p.set("b", state.b.slug);
   const qs = p.toString();
-  const url = qs ? `${location.origin}${location.pathname}?${qs}` : `${location.origin}${location.pathname}`;
+  // Preserve the in-page hash the reader arrived with (e.g. #verdict), the
+  // same way prefill's URL rewrite and the chronicle's replay links do: a
+  // shared link should land its recipient on the same anchor, not the top.
+  const hash = location.hash || "";
+  const url = qs ? `${location.origin}${location.pathname}?${qs}${hash}` : `${location.origin}${location.pathname}${hash}`;
   const toast = document.getElementById("copy-toast");
   const show = () => {
     // The button itself says "Copied!" as well as the toast, so a reader
