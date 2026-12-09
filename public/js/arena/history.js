@@ -197,9 +197,12 @@ function wireHistoryList(ul) {
         // replay the store refuses) swallows focus: hand the keys to side
         // A's box AND bring that box into view, so a reader tapping a replay
         // from the chronicle at the page's foot still sees where the hands
-        // landed instead of a focus they cannot find on screen.
+        // landed instead of a focus they cannot find on screen. Select the
+        // backfilled name so the next keystroke replaces it rather than
+        // appending — one character from overriding the stand-in, the same
+        // hand-off prefill.js's fallback already gives the reader.
         const fallback = $("input-a");
-        if (fallback) { fallback.focus({ preventScroll: true }); fallback.scrollIntoView({ block: "nearest" }); }
+        if (fallback) { fallback.focus({ preventScroll: true }); fallback.scrollIntoView({ block: "nearest" }); fallback.select(); }
       }
     }
   });
