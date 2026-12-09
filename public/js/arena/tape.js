@@ -135,6 +135,11 @@ function renderTape() {
     const tip = document.createElement("div");
     tip.className = `tape-tip${(va > vb ? " lead-a" : va < vb ? " lead-b" : "")}`;
     tip.hidden = true;
+    // The tip is a visual restatement of what the row's aria-label already gives
+    // a screen reader (both values, which side leads, the key shortcuts): keep it
+    // out of the accessibility tree so focusing a row does not double-announce
+    // the same data. Mouse hover still paints it for sighted users.
+    tip.setAttribute("aria-hidden", "true");
     // A visual key-hint in the tip helps sighted keyboard users who focus a
     // row without hovering: the aria-label already names the shortcuts for
     // screen readers, but the tip is the only place a keyboard-only reader
