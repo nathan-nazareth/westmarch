@@ -860,9 +860,9 @@ tbody tr:hover { background: var(--surface-2); }
    spacing or palette value. */
 th, td { vertical-align: top; }
 tfoot td {
-   color: var(--text-dim);
-   border-top: 1px solid var(--border);
-   border-bottom: none;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border);
+  border-bottom: none;
 }
 
 /* Code — quiet mono chrome: inline code rides the small mono type the chips
