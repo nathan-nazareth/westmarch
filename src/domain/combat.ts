@@ -392,12 +392,22 @@ function explainFight(
   const { weapon: wW, strength: wS, experience: wX, mental: wM, agility: wA } = winner;
   const { weapon: lW, strength: lS, experience: lX, mental: lM, agility: lA } = loser;
   const eW = wW - lW, eS = wS - lS, eX = wX - lX, eM = wM - lM, eA = wA - lA;
+  // Pair each winning edge with the two values its returns print: the ladder
+  // tracks the WINNER's and the LOSER's value for the best stat as plain
+  // locals, so the near-even and wide-gap returns below read locals instead
+  // of re-dispatching index-signature reads through the `Fighter` `[key: string]`
+  // shape on every duel. Each value is the same stat field the label row
+  // names, so everything printed is bit-for-bit identical to the array form.
   let bestWinStat = L0;
+  let bestWinValue: number;
+  let bestLoseValue: number;
   let bestWinEdge = eW;
-  if (eS > bestWinEdge) { bestWinEdge = eS; bestWinStat = L1; }
-  if (eX > bestWinEdge) { bestWinEdge = eX; bestWinStat = L2; }
-  if (eM > bestWinEdge) { bestWinEdge = eM; bestWinStat = L3; }
-  if (eA > bestWinEdge) { bestWinEdge = eA; bestWinStat = L4; }
+  bestWinValue = wW;
+  bestLoseValue = lW;
+  if (eS > bestWinEdge) { bestWinEdge = eS; bestWinStat = L1; bestWinValue = wS; bestLoseValue = lS; }
+  if (eX > bestWinEdge) { bestWinEdge = eX; bestWinStat = L2; bestWinValue = wX; bestLoseValue = lX; }
+  if (eM > bestWinEdge) { bestWinEdge = eM; bestWinStat = L3; bestWinValue = wM; bestLoseValue = lM; }
+  if (eA > bestWinEdge) { bestWinEdge = eA; bestWinStat = L4; bestWinValue = wA; bestLoseValue = lA; }
   // The losing-side ladder is only read on the wide-gap path below, so on a
   // near-even duel (gap < 2) it is pure dead work: defer its five negations
   // and five comparisons to that branch, keeping the razor-close hot path to
@@ -424,18 +434,25 @@ function explainFight(
     // the razor-close return pays zero stat-table dispatches at all.
     if (bestWinEdge > 0) {
       const label = bestWinStat.label;
-      const statKey = bestWinStat.key;
-      return `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winnerName}'s ${label} (${winner[statKey]} to ${loser[statKey]}) tipped the balance.`;
+      // The ladder above tracked the winner's and loser's value for the best
+      // winning stat as plain locals: read those instead of re-dispatching
+      // two index-signature reads through the `Fighter` shape on the
+      // razor-close hot path. Same values, so the printed sentence is
+      // bit-for-bit identical.
+      return `A near-even duel on paper (⚡${wp} to ⚡${lp}) — ${winnerName}'s ${label} (${bestWinValue} to ${bestLoseValue}) tipped the balance.`;
     }
     return `A razor-close duel on paper (⚡${wp} to ⚡${lp}) — ${winnerName}'s greater overall vigour carried the day.`;
   }
-  // Both wide-gap returns below print the winning stat, so hoist the
-  // label, key and the two index-signature value reads once, just above
-  // them: plain locals cost nothing on the hot path.
+  // Both wide-gap returns below print the winning stat. The label is the
+  // only value still hoisted from the row: the two printed values are the
+  // winner's and loser's value for the best winning stat, already tracked
+  // as plain locals by the ladder above — so the hot wide-gap path pays no
+  // index-signature value reads at all, only the one label read. The losing-
+  // side probe below still reads the loser's own best stat by key (the rare
+  // branch), which the ladder does not track.
   const winLabel = bestWinStat.label;
-  const winStatKey = bestWinStat.key;
-  const wStat = winner[winStatKey];
-  const lStat = loser[winStatKey];
+  const wStat = bestWinValue;
+  const lStat = bestLoseValue;
 
   if (bestLossStat) {
     // The losing-side stat is only probed on this branch, so its label and
