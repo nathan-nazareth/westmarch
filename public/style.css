@@ -312,7 +312,7 @@ h1 {
   border-top: 1px solid var(--panel-edge);
 }
 .akas::first-letter { text-transform: uppercase; }
-.blurb { margin: var(--space-2) 0 var(--space-3); font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.5; min-height: 2.4em; }
+.blurb { margin: var(--space-2) 0 var(--space-3); font-size: .88rem; color: #cbbfa8; font-style: italic; /* The blurb's leading rides the shared --leading-tight step instead of a free 1.5, so a type refresh re-tunes the fighter-card captions beside the body and mono leading — one source. */ line-height: var(--leading-tight); min-height: 2.4em; }
 
 .powerline {
   margin: 0; padding-top: 10px; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
