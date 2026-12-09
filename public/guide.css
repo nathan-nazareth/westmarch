@@ -248,7 +248,7 @@ body {
 .guide-footer .footnote { font-size: .8rem; margin: .4rem 0 0; }
 .guide-footer .quiet-link { color: inherit; text-decoration: none; }
 .guide-footer .quiet-link:hover { text-decoration: underline; }
-.guide-main .center { text-align: center; padding: 40px 0; }
+.guide-main .center { text-align: center; /* The center block's vertical breathing room rides the shared spacing scale (--sp-6) instead of a free 40px literal, so the gap holds to the same single source the wrap and card paddings already carry. */ padding: var(--sp-6) 0; }
 .guide-main { min-height: 40vh; }
 .guide-main a { color: var(--blue-ink); text-decoration: none; /* The link underline wash rides the theme's own --blue-ink through color-mix instead of a frozen light-theme hex, so the underline keeps its one-source accent when the dark parchment sheet overrides the token. */ border-bottom: 1px solid color-mix(in srgb, var(--blue-ink) 18%, transparent); }
 .guide-main a:hover { color: var(--blue-ink-hover); border-bottom-color: var(--blue-ink-hover); }
