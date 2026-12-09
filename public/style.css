@@ -54,6 +54,7 @@ h1 {
 .guide-cta { margin: var(--space-3) 0 0; }
 .guide-cta a { transition: color var(--duration-fast) var(--ease); }
 .guide-cta a:hover { color: var(--gold-bright); }
+.guide-cta a:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); } /* the keyboard focus ring mirrors the shared focus treatment every other arena control already carries — the --focus-width gold-bright outline, the same single-source rule .search-clear:focus-visible and .floater:focus-visible already follow */
 
 /* ── Arena ── */
 .arena {
