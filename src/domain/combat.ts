@@ -584,8 +584,14 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   let why = WHY_CACHE.get(whyKey);
   if (why === undefined) {
     why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
-    if (WHY_CACHE.size >= WHY_CACHE_CAP) WHY_CACHE.clear();
-    WHY_CACHE.set(whyKey, why);
+    // On overflow, drop only this new entry instead of wiping the whole
+    // cache: a full clear evicts every warm sentence and forces the hot
+    // duel path back to explainFight's interpolation ladder for the next
+    // flurry of duels. Capping the cache the same way keeps its size bounded
+    // (no open-ended growth) but bounds the eviction cost to one entry, so
+    // the steady-state cache stays warm. Output is identical either way —
+    // the cache only ever serves the same computed sentence. 
+    if (WHY_CACHE.size < WHY_CACHE_CAP) WHY_CACHE.set(whyKey, why);
   }
 
   return {
