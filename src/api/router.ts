@@ -345,6 +345,10 @@ ${placeholders}`,
     const insertStmts = fightStatements;
     const rowParamsOf = fightRowParams;
     const argsOf = fightArgs;
+    // Pin the statement-table bound to one stack local so the chunk walk
+    // and the clz32 floor compare no longer re-read the closure-captured
+    // const on every iteration of the hottest DB-write path.
+    const stmtCount = INSERT_STMT_COUNT;
     // Reset the queue in place (the buffer keeps its pre-sized capacity): a flush
     // keeps the same buffer alive, so the bounded chronicle write path leaves
     // no per-flush array allocation for the GC. The queue holds complete
@@ -392,8 +396,8 @@ ${placeholders}`,
     // statement that actually fits instead of starting past the table and
     // writing zero rows while totalFights still advances.
     const rawIdx = CHUNK_START_SHIFT - clz32(rowCount);
-    const startIdx = rawIdx < 0 ? 0 : (rawIdx >= INSERT_STMT_COUNT ? INSERT_STMT_COUNT - 1 : rawIdx);
-    for (let s = startIdx; s < INSERT_STMT_COUNT; s++) {
+    const startIdx = rawIdx < 0 ? 0 : (rawIdx >= stmtCount ? stmtCount - 1 : rawIdx);
+    for (let s = startIdx; s < stmtCount; s++) {
       const rowParams = rowParamsOf[s];
       const statement = insertStmts[s];
       const args = argsOf[s];
