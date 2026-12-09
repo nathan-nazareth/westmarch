@@ -216,7 +216,7 @@ body {
 
 /* spoiler toggle — a lantern */
 .spoiler-toggle {
-  display: inline-flex; align-items: center; gap: 7px;
+  display: inline-flex; align-items: center; gap: var(--space-2);
   font: inherit; font-size: .82rem; color: var(--ink-soft);
   background: color-mix(in srgb, var(--paper-raised) 55%, transparent); border: 1px solid var(--paper-edge);
   border-radius: var(--radius-pill); padding: var(--sp-2) var(--sp-3); cursor: pointer;
