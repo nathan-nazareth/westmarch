@@ -1,5 +1,5 @@
 // ── Featured matchup when arriving without ?a=&b= — the classic on the bridge.
-import { resolveFighter, state, store } from "./core.js";
+import { REDUCED, resolveFighter, state, store } from "./core.js";
 import { pick } from "./picker.js";
 
 // A link that left one side unnamed — or named both sides the same — arrives
@@ -18,10 +18,14 @@ function focusResolve(side = "a") {
     // A brief outline pulse draws a mouse user's eye to the button — keyboard
     // readers already see the focus ring; this makes the hand-off visible on a
     // settled page where the button did not move into a new scroll position.
-    btn.animate(
-      [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
-      { duration: 500, easing: "ease-out" },
-    );
+    // Skipped under reduced motion, the way the tape's locked-swap pulse is,
+    // so a motion-sensitive reader still gets the focus hand-off without the
+    // animation.
+    if (!REDUCED)
+      btn.animate(
+        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+        { duration: 500, easing: "ease-out" },
+      );
     return;
   }
   // The moment prefill runs the Resolve button can still be settling (disabled):
