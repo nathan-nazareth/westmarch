@@ -293,6 +293,9 @@ h1 { font-size: 2rem; }
 h2 { font-size: 1.4rem; }
 h3 { font-size: 1.1rem; }
 h4 { font-size: 1rem; }
+/* h5 and h6 complete the heading scale: two compact steps below h4, riding the same font-size rhythm so a deep section label reads as quiet chrome instead of falling back to the browser's default size. */
+h5 { font-size: 0.9rem; }
+h6 { font-size: 0.85rem; }
 
 p {
   margin: 0 0 var(--sp-3);
