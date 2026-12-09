@@ -280,7 +280,13 @@ body {
 }
 .toc .subtitle, .article .kicker { color: var(--ink-faint); font-style: italic; margin: 0 0 26px; font-size: .95rem; }
 .toc-row {
-  display: flex; align-items: baseline; gap: 10px; padding: 9px 2px;
+  display: flex; align-items: baseline; gap: 10px;
+  /* Row breathing room rides the shared spacing scale instead of a free 9/2px:
+     2px is the sub-scale step --space-0, and the vertical step lands on
+     --space-2 (8px) — the nearest scale step — so the contents-page rows
+     hold their rhythm to the one spacing source the whole sheet already
+     cites. */
+  padding: var(--space-2) var(--space-0);
   text-decoration: none; color: var(--ink); font-size: 1.02rem;
 }
 .toc-row:hover .toc-name { color: var(--rubric); }
