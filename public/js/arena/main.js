@@ -132,8 +132,12 @@ document.addEventListener("keydown", (e) => {
     // When Resolve is dead (mirror duel) the reader must replace a warrior,
     // so route to side B the same way the "f" shortcut does and say so plainly.
     if ($("fight-btn")?.disabled) targetInput = $("input-b") ?? targetInput;
-    targetInput.focus();
+    // The same "nearest" handoff the "f" shortcut gives: a bare focus() yanks
+    // the viewport to the board on a long settled page; preventScroll keeps
+    // the reader where they are unless the box is actually out of view.
+    targetInput.focus({ preventScroll: true });
     targetInput.select();
+    targetInput.scrollIntoView({ block: "nearest" });
     const side = targetInput.id.slice(-1);
     const mirror = $("fight-btn")?.disabled;
     const status = document.getElementById(`search-status-${side}`);
