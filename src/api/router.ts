@@ -1346,10 +1346,12 @@ const HOT_FIGHT_SCAN = 8;
           }
         }
         // winnerIsFirst is canonical (smaller slug first), so it is valid no
-        // matter which order the request named the fighters; the order test is
-        // re-derived locally here (the cached aFirst lives in the miss branch,
-        // where it is the only other consumer).
-        const winnerIsA = result.winnerIsFirst === (a.slug < b.slug);
+        // matter which order the request named the fighters. The ordering test
+        // is already held in the aFirst local computed up front for the miss-
+        // branch cache key, so reuse it here: the hot duel path no longer pays
+        // a second string compare for the same slug order, and the value is
+        // identical, so every verdict is byte-for-byte unchanged.
+        const winnerIsA = result.winnerIsFirst === aFirst;
         // Hoist the winner/loser references and the id ternaries into plain
         // locals so the queue append and the pending-ring fill share them:
         // the hot duel path pays each conditional and object-field read
