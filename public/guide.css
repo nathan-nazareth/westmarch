@@ -621,7 +621,7 @@ body {
 .verse-tab {
   font-family: inherit; font-size: .88rem; color: var(--ink-soft); cursor: pointer;
   background: rgba(255,252,242,.55); border: 1px solid var(--paper-edge); border-radius: var(--radius-pill);
-  padding: 5px 14px; transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease), background var(--duration) var(--ease);
+  padding: var(--space-1) var(--space-3); /* the pill's breathing room rides the shared spacing scale (4px vertical, 12px horizontal) instead of free 5/14px literals, so the verse-tab rhythm stays single-sourced with every other control */ transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease), background var(--duration) var(--ease);
 }
 .verse-tab .n { color: var(--ink-faint); font-size: .78rem; font-variant-numeric: oldstyle-nums; }
 .verse-tab:hover { color: var(--rubric); border-color: var(--rubric-soft); }
