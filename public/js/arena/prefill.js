@@ -108,7 +108,11 @@ export function prefill() {
         // side B who stands in so the duel reads as a suggestion, not a pick.
         if (!pb) {
           const st = document.getElementById("search-status-b");
-          if (st) st.textContent = `No side B in the link — ${cand.name} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
+          // Append, not overwrite — the way every other prefill message in this
+          // file does: the quiet backfill pick above can leave its own ready
+          // hint in the slot, and clobbering it would lose that affordance.
+          const msg = `No side B in the link — ${cand.name} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
+          if (st) st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
         }
         // Side B stands in for a link that never validly named it: point a
         // keyboard reader at Resolve so Enter starts the suggested duel; when
@@ -127,7 +131,11 @@ export function prefill() {
         // side A who stands in so the duel reads as a suggestion, not a pick.
         if (!pa) {
           const st = document.getElementById("search-status-a");
-          if (st) st.textContent = `No side A in the link — ${cand.name} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
+          // Append, not overwrite — consistent with the sibling backfill and
+          // mirror-swap lines: a ready hint the quiet pick left in the slot
+          // survives instead of being clobbered by the stand-in message.
+          const msg = `No side A in the link — ${cand.name} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
+          if (st) st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
         }
         // Side A stands in for a link that never validly named it: point a
         // keyboard reader at Resolve so Enter starts the suggested duel.
