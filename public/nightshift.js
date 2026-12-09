@@ -403,11 +403,25 @@ document.addEventListener("keydown", (e) => {
     const i = FILTERS.findIndex((f) => f.key === activeFilter);
     if (i === -1) return;
     const dir = e.key.toLowerCase() === "n" ? 1 : -1;
-    const next = FILTERS[(i + dir + FILTERS.length) % FILTERS.length];
-    const btn = document.querySelector(`#content [data-filter="${next.key}"]`);
-    if (btn && btn.disabled) return;
-    e.preventDefault();
-    setFilter(next.key);
+    // Walk past disabled filter states (those with no sessions) so the
+    // keypress always lands on a view that actually shows something —
+    // the same quick-exit shape 0/a already carry. A silent no-op on
+    // a dead state left the reader wondering why "n" did nothing; now
+    // the press skips straight to the next live state in the same
+    // direction, cycling through every non-disabled filter in turn.
+    let j = i;
+    for (let skip = 0; skip < FILTERS.length - 1; skip++) {
+      j = (j + dir + FILTERS.length) % FILTERS.length;
+      const key = FILTERS[j].key;
+      const btn = document.querySelector(`#content [data-filter="${key}"]`);
+      if (!btn || !btn.disabled) {
+        if (key === activeFilter) return; // every other state is disabled
+        e.preventDefault();
+        setFilter(key);
+        return;
+      }
+    }
+    // All other filters are disabled (board mid-render); bail.
   }
 });
 
