@@ -490,7 +490,7 @@ body {
 .dict-clear::after { content: ""; position: absolute; inset: -8px; }
 .dict-clear:hover { color: var(--rubric); border-color: var(--rubric-soft); transform: translateY(-50%); box-shadow: none; outline: none; }
 .dict-clear:active { transform: translateY(-50%); box-shadow: none; }
-.dict-clear:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 1px; }
+.dict-clear:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); } /* the ring's offset rides the shared 2px step of the spacing scale instead of a free 1px literal, the same single-source rule the sibling :focus-visible rules below already follow */
 .dict-clear[hidden] { display: none; }
 .dict-page #dict-count { margin: var(--space-2) 2px 14px; font-size: .85rem; }
 .dict-letter {
