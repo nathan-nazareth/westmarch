@@ -223,6 +223,10 @@ figcaption {
   color: var(--text-dim);
   font-size: 0.85em;
   line-height: var(--leading-tight);
+  /* A short caption that wraps to two lines balances instead of leaving a
+     ragged single word on the last line — the same text-wrap treatment the
+     guide's header links already ride, one typographic step, no new token. */
+  text-wrap: balance;
 }
 
 /* Form controls — buttons, inputs, selects and textareas inherit the page's
