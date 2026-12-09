@@ -32,7 +32,13 @@ rawDb.exec("PRAGMA journal_mode = TRUNCATE;");
 // so the file is allocated once and reused for every subsequent batch;
 // a further write-amplification cut on the hot chronicle path with no
 // sidecar file, so the bundled Worker database is unaffected either.
-rawDb.exec("PRAGMA journal_size_limit = 200000;");
+// The cap is sized to comfortably hold the largest steady-state commit - a
+// full FIGHT_CAP + FIGHT_SLACK flush batch plus its trim DELETE - so the
+// journal never has to grow mid-transaction: a too-small cap made the
+// biggest commit re-extend the file, undoing the truncate-reuse saving. The
+// value only bounds the writable server handle's journal; the Worker ships
+// its own bundled read-only copy on a separate engine and is unaffected.
+rawDb.exec("PRAGMA journal_size_limit = 400000;");
 /* Page cache: SQLite's default is 2 MB, smaller than the seeded
    duels.db. 8 MB keeps the whole database — the bounded chronicle
    plus the read-only roster, place, glossary and relation tables —
