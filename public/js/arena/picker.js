@@ -1160,6 +1160,10 @@ export function wireSearchBoxes() {
               // name and bring the field into view so the next keystroke edits it, matching the
               // cleared-miss handoff a few lines down instead of stranding focus off-screen.
               input.focus({ preventScroll: true }); input.select(); input.scrollIntoView({ block: "nearest" });
+              // The status line now carries the clickable "closest match" suggestions (hintLink);
+              // bring it into view too — the same guard the other miss branches below apply — so a
+              // reader who typed a miss deep in the list can see and tap the one-click doors.
+              document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
             }
             else if (input.value.trim()) {
               const typed = input.value.trim();

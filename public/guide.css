@@ -1290,7 +1290,7 @@ body {
    spacing scale instead of a free 4px, so the timeline's rhythm stays
    single-sourced with the rest of the guide. */
 .tl-body h3 { margin: 0 0 var(--space-1); font-size: 1.02rem; color: var(--ink); }
-.tl-body p { margin: 0; max-width: var(--measure); font-size: .95rem; /* the event prose's leading rides the shared --leading-base step instead of a free 1.62, so a type refresh re-tunes the timeline beside the leaf's other leading in theme.css — one leading source */ line-height: var(--leading-base); color: var(--ink-soft); }
+.tl-body p { margin: 0; max-width: var(--measure); font-size: .95rem; /* the event prose's leading rides the shared --leading-base step instead of a free 1.62, so a type refresh re-tunes the timeline beside the leaf's other leading in theme.css — one leading source */ line-height: var(--leading-base); color: var(--ink-soft); /* paragraph ends wrap clean instead of leaving a lone straggler word — a quiet refinement riding the leaf's care with ragged lines; the property is a progressive no-op where unsupported */ text-wrap: pretty; }
  /* The event prose's measure rides the shared --measure token instead of a
     duplicated 68ch literal, so a measure refresh reaches the timeline the
     same way it reaches the rest of the guide's body copy. */
