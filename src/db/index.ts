@@ -46,8 +46,16 @@ rawDb.exec("PRAGMA journal_mode = TRUNCATE;");
 // cache. If a transaction's journal ever exceeds the cap, SQLite lets the
 // file grow for that commit and truncates back to it, so the cap bounds the
 // per-commit truncate volume only - never correctness. Halved from 400 KB
-// (6.6x the worst-case commit) to 128 KB (2x it).
-rawDb.exec("PRAGMA journal_size_limit = 131072;");
+// (6.6x the worst-case commit) to 128 KB (2x it). That 128 KB limit was
+// sized for the former 256-row FIGHT_CAP; with FIGHT_CAP now at 128 and
+// FIGHT_SLACK at 142 the worst-case flush batch is ~270 rows (~27 KB of
+// row data, ~7-8 dirty 4 KB pages ~30 KB), so the limit is retuned to
+// 32 KB: steady-state commits stay under the cap (no grow-then-truncate
+// cycle) while the post-commit truncate write drops from 128 KB to 32 KB
+// per flush/trim - a 4x cut in rollback-journal write amplification on
+// the hottest chronicle path. The Worker ships its own read-only copy on
+// a separate engine, so this bound affects only the writable handle.
+rawDb.exec("PRAGMA journal_size_limit = 32768;");
 /* Page cache: SQLite's default is 2 MB, smaller than the seeded
    duels.db. 8 MB keeps the whole database — the bounded chronicle
    plus the read-only roster, place, glossary and relation tables —
