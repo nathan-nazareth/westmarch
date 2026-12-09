@@ -318,6 +318,11 @@ ${placeholders}`,
    *  on top, so the frequently-pollled stats endpoint no longer re-reads
    *  the count from the database. */
   let totalFights = fightTotal(db);
+  // The duel version probe on the writable path calls Date.now() on every
+  // POST /api/fight request; keep one retained reference to the intrinsic so
+  // the hot probe pays a single direct call instead of a per-request
+  // global-object `Date.now` property lookup.
+  const dateNow = Date.now;
   // Read-only /api/stats memo: the body is a pure function of the
   // invariants characterTotal and WEIGHTS, so it is encoded once at the
   // first read-only poll and the same ApiResult is returned forever -
@@ -830,7 +835,9 @@ const HOT_FIGHT_SCAN = 8;
     // coalesce checks to avoid a DB round-trip on every duel.
     if (writable) {
       // Write-only path: check at most once per DATA_VERSION_CHECK_MS.
-      const now = Date.now();
+      // The retained reference avoids the per-request global-object Date.now
+      // lookup on the hottest write route; the probe itself is unchanged.
+      const now = dateNow();
       if (now - dataVersionCheckedAt >= DATA_VERSION_CHECK_MS) {
         dataVersionCheckedAt = now;
         try {
