@@ -350,7 +350,20 @@ export function updateFightButton() {
   // the button into view for a reader parked off-screen — "nearest" keeps a
   // reader already looking at it undisturbed, and the flag fires only on the
   // false→true edge so repeats never re-scroll.
-  if (ready && !fightReadyPrev) btn?.scrollIntoView({ block: "nearest" });
+  if (ready && !fightReadyPrev) {
+    btn?.scrollIntoView({ block: "nearest" });
+    // The one armed edge: a reader who just typed the last fighter's name — or
+    // arrived on a fully-prefilled shared URL — is parked out of sight of the
+    // board. The same outline pulse a suggestion pick draws, so a mouse reader
+    // who never saw the scroll notices Resolve is ready; skipped under reduced
+    // motion, where the scroll alone already carried the cue.
+    if (!REDUCED && btn) {
+      btn.animate(
+        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+        { duration: 500, easing: "ease-out" },
+      );
+    }
+  }
   fightReadyPrev = ready;
   // A disabled Resolve button otherwise offers no explanation; a hover title
   // says what it's waiting for without stealing focus or scrolling like the
