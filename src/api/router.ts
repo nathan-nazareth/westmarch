@@ -66,8 +66,18 @@ export function createRouter(platform: Platform) {
   // happens at most once per flush batch, but the most-polled endpoint
   // should not re-parse the SQL string on every miss — bind the statement
   // once at construction, mirroring trimFightsWrite above.
-  const dbFightsBackfill = db.prepare(
-    "SELECT winner_id, loser_id, fought_at FROM fights ORDER BY id DESC LIMIT 8",
+  // Pre-prepare the /api/fights backfill in one JOIN: the db page and the
+  // names it displays are a single rowid-join over the characters PK, so the
+  // polled endpoint's rare backfill path pays one indexed statement instead
+  // of a row read plus a 15-slot UNION name lookup the id→name scratch,
+  // Map and bind buffer existed to feed. The rows are the same eight newest
+  // fights, the same DESC order, the same names — byte-identical to the old
+  // two-step build, with no per-miss dedupe or Map work at all.
+  const dbBackfillNames = db.prepare(
+    "SELECT w.name AS winner, l.name AS loser, f.fought_at FROM fights f " +
+    "JOIN characters w ON w.id = f.winner_id " +
+    "JOIN characters l ON l.id = f.loser_id " +
+    "ORDER BY f.id DESC LIMIT 8",
   );
   // Pre-prepare the backfill-miss name lookup: the 15-constant UNION IN-query
   // was re-parsed on every /api/fights backfill cache miss (at most one per
@@ -1548,7 +1558,7 @@ const HOT_FIGHT_SCAN = 8;
       // covers skips the read entirely, so the deferred fetch only happens on
       // the first poll that genuinely needs history the overlay does not hold.
       if (needFromDb > 0 && !cachedDbFights) {
-        const rows = dbFightsBackfill.all();
+        const rows = dbFightsBackfillRows;
         // Resolve the names of exactly the ids the backfill page carries — at
         // most 16 ids over at most 8 rows — instead of the full 284-row
         // characters table the first poll after a flush/trim used to scan on
