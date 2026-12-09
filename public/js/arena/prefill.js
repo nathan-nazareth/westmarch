@@ -1,7 +1,7 @@
 // ── Featured matchup when arriving without ?a=&b= — the classic on the bridge.
 import { REDUCED, resolveFighter, state, store } from "./core.js";
 import { pick } from "./picker.js";
-import { searchRoster } from "./search.js";
+import { searchRoster, topScore } from "./search.js";
 
 // A link that left one side unnamed — or named both sides the same — arrives
 // with a suggested stand-in: hand keyboard readers to the Resolve button the
@@ -211,7 +211,21 @@ export function prefill() {
   // hint the pick already left there.
   for (const [side, slug] of [["a", pa], ["b", pb]]) {
     if (!slug || resolveFighter(slug)) continue;
-    const msg = `“${slug}” isn’t in the roster — ${state[side]?.name ?? "a featured warrior"} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
+    let msg = `“${slug}” isn’t in the roster — ${state[side]?.name ?? "a featured warrior"} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
+    // A bad slug often means a typo, not a different warrior: offer the same
+    // near-miss candidates the search box would, so the reader can fix the
+    // link instead of starting over. Only when the slug has no real token
+    // match at all (topScore 0) — a slug that genuinely matched a name but
+    // failed to resolve is not a typo, and a "did you mean" would just
+    // mislead. Keep it to the closest few names; a wall of warriors reads as
+    // noise next to the stand-in line.
+    if (topScore(slug) === 0) {
+      const suggestions = searchRoster(slug, state[side]?.slug ?? null)
+        .filter((c) => c.duellable !== false)
+        .slice(0, 3)
+        .map((c) => c.name);
+      if (suggestions.length) msg += ` Did you mean ${suggestions.join(", ")}?`;
+    }
     const status = document.getElementById(`search-status-${side}`);
     if (status) status.textContent = status.textContent ? `${status.textContent} ${msg}` : msg;
   }
