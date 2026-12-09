@@ -199,10 +199,18 @@ function render() {
       return `<button type="button" class="filter-btn${on ? " active" : ""}" data-filter="${f.key}" aria-pressed="${on ? "true" : "false"}"${disabled} title="${hint}">${f.label} <span class="filter-count">${n}</span></button>`;
     }).join("")}</div>`;
 
+    // A narrowed view that comes up empty used to leave the reader with no
+    // in-view exit: the "all" chip and the 0/a key press exist, but a mouse
+    // reader staring at "No sessions are blocked right now" has to hunt for
+    // the filter bar to widen back out. An inline "show all" door rides the
+    // same delegated [data-filter] listener as the chips and the bar - the
+    // same shape the stamp line's "retry now" link already uses after a
+    // failed refresh, reusing its retry-link styling.
+    const emptyLabel = (FILTERS.find((f) => f.key === activeFilter)?.label || activeFilter).toLowerCase();
     const sessionsHTML = shown.length
       ? shown.map(renderSession).join("")
       : sessions.length
-        ? `<p class="empty">No sessions are ${(FILTERS.find((f) => f.key === activeFilter)?.label || activeFilter).toLowerCase()} right now.</p>`
+        ? `<p class="empty">No sessions are ${emptyLabel} right now — <button type="button" data-filter="all" class="retry-link">show all sessions</button>.</p>`
         : `<p class="empty">No session reports yet. Create <code>data/nightshift/session-01.json</code> to start.</p>`;
 
     // The bar tells the reader where the shift stands: a countdown while it
