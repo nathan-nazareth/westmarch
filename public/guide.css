@@ -112,9 +112,7 @@ body {
   letter-spacing: .04em;
   color: var(--paper);
   background: linear-gradient(180deg, var(--rubric), var(--rubric-soft));
-  /* The CTA settles with the same fast motion the brand already rides —
-     the shared --duration-fast/--ease tokens, no free values. */
-  transition: background var(--duration-fast) var(--ease);
+
   border: 1px solid var(--rubric-soft);
   border-radius: var(--radius-pill);
   /* Pill padding rides the shared spacing scale (--sp-2/--sp-3) instead of
@@ -128,10 +126,10 @@ body {
      the ::selection wash above uses - so the lamplit leaf re-rides its own
      warmer --rubric instead of a frozen light-mode hex. */
   box-shadow: 0 2px 8px color-mix(in srgb, var(--rubric) 25%, transparent);
-  /* The hover brightens the CTA's lettering - ease that color shift on the
-     shared fast curve so it settles with the .brand link in the same
-     header instead of snapping while the shadow and lift already ease. */
-  transition: color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), filter var(--duration-fast) var(--ease);
+  /* The hover eases every property the CTA shifts — lettering, gradient wash,
+     lift and glow — on the shared fast curve so nothing snaps while the
+     surrounding .brand link settles; one transition declaration, no override. */
+  transition: color var(--duration-fast) var(--ease), background var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), filter var(--duration-fast) var(--ease);
 }
 .arena-link:hover {
   color: var(--paper-raised); /* lifted lettering rides the paper-raised token instead of a frozen warm cream, so the lamplit leaf re-rides the same source its glow already holds; in the dark reading room the raised near-white also beats the light-orange rubric gradient where the old cream sat out of legibility */

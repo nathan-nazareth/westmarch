@@ -406,6 +406,11 @@ window.refreshBoard = refreshBoard;
 // colons), so no dependency on the timer bar's state classes.
 setInterval(() => {
   const t = $("timer")?.textContent?.trim() ?? "";
-  const m = /^\d[\d:]*$/.test(t) ? ` · ${t} left` : "";
+  // A countdown that has run out reads "0:00" in the timer bar: with many
+  // tabs open the title is the only cue a reader sees, so it must say the
+  // shift is over rather than carry a permanent "0:00 left" that reads as
+  // still in progress. The "—" placeholder (no window set) never matches
+  // the digits-and-colons shape, so it keeps the plain title as before.
+  const m = /^\d[\d:]*$/.test(t) ? (t === "0:00" ? " · shift ended" : ` · ${t} left`) : "";
   document.title = `Westmarch · Night Shift Board${m}`;
 }, 30_000);
