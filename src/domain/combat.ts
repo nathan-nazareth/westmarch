@@ -159,10 +159,12 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
   // test actually passes. In-band cells are the same frozen values, so the
   // result stays bit-identical.
   if (n >= 0 && n <= 10 && d >= 0 && d <= 10) {
-    // In-band cells read straight off the flat table through the per-vigor
-    // offset: one offset lookup, one add and one read where the per-vigor
-    // slice tables needed a double dispatch on the same frozen values.
-    return AGE_EFFECT[VIGOR_OFFSET[vigorIn] + n * 11 + d];
+    // In-band cells read straight off the flat table: a plain string-
+    // compare branch selects the vigor base instead of a generic Record
+    // property lookup (two per duel, one per scored side) — the JIT keeps
+    // the branch monomorphic, and the bases are the same frozen 0/121/242,
+    // so the cell read stays bit-identical.
+    return AGE_EFFECT[(vigorIn === "T" ? 121 : vigorIn === "I" ? 242 : 0) + n * 11 + d];
   }
   return outOfBandAgeEffect(ageIn, maxAgeIn, vigorIn);
 }
