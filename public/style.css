@@ -183,7 +183,7 @@ h1 {
   box-shadow: 0 10px 30px color-mix(in srgb, var(--bg) 50%, transparent); /* the lift wash rides the sheet's --bg token through color-mix instead of a frozen rgba, the same single-source rule the .arena panel above already follows */
   backdrop-filter: blur(6px); /* softens the arena bg beneath the list so each row stays legible without a solid wall */
   scrollbar-gutter: stable; /* prevent layout shift when the scrollbar appears */
-  animation: dropdownIn var(--duration-fast) var(--ease-emphasized);
+  animation: dropdownIn var(--duration-fast) var(--ease); /* --ease-emphasized is a pure alias of --ease; using the base token directly keeps the animation shorthand on the canonical source */
   scroll-behavior: smooth; /* long match lists scroll gracefully instead of snapping */
 }
 /* A thin dark ruler instead of the browser's default bar — the same
