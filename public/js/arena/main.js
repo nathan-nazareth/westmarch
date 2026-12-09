@@ -28,11 +28,13 @@ function syncFloater() {
   if (!btn) return;
   if (state.a && state.b && !$("verdict").hidden) {
     // A settled duel invites sharing as much as refighting: surface the copy
-    // shortcut alongside rematch so a result is one C away without leaving
-    // the floater, the same way the ready-state bar pairs "f Resolve · s Swap".
-    btn.textContent = "m Rematch · c Copy";
+    // shortcut alongside rematch and the side swap so a result is one
+    // M/W/C away without leaving the floater, the same way the ready-state
+    // bar pairs "f Resolve · s Swap". W was previously missing here even
+    // though the verdict strip's swap button already advertises it.
+    btn.textContent = "m Rematch · w Swap · c Copy";
     btn.disabled = false;
-    btn.title = "Press M to fight again, or C to copy the duel link";
+    btn.title = "Press M to fight again, W to swap the sides, or C to copy the duel link";
   } else if (state.a && state.b && !$("fight-btn").disabled) {
     // Two ready warriors make resolve the next natural step; also name swap so
     // a reader who wants the order flipped knows how, without hunting for the

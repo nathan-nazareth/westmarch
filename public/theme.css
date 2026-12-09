@@ -338,6 +338,10 @@ p {
   /* Optimize line breaks so the last line isn't a lone orphan — the same
      typographic care the shared heading rules already give short titles. */
   text-wrap: pretty;
+  /* A long unbroken word in prose (a URL, a technical token) wraps inside
+     the .wrap container instead of blowing it out — the same break-word
+     floor the img and inline code rules already carry, one single source. */
+  overflow-wrap: break-word;
 }
 strong {
   /* Emphasis warms one step instead of resting on the identical body tone:
