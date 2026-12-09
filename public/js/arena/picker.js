@@ -97,6 +97,11 @@ function wireSuggestionLinks() {
           // instead of appending — the same hand-off every other fallback in
           // the module gives a reader parked on a filled box.
           input.select();
+          // The side's status line (a miss message, a ready hint, or the
+          // just-corrected matchup) can sit just off-screen on a long, settled
+          // page: bring it into view too, the same guard the rejected-pick
+          // path applies next to its input focus.
+          document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
         }
       }
     } else {
