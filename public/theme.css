@@ -210,6 +210,11 @@ img {
 button, input, select, textarea {
   font: inherit;
   color: inherit;
+  /* Native form widgets (checkboxes, radios, range tracks, select markers)
+     paint their accent in Westmarch gold instead of the browser's default
+     blue, riding the shared --gold token the focus rings and washes already
+     hold — one accent source across the shared floor. */
+  accent-color: var(--gold);
   /* A control's text rides the page's own leading instead of the UA default
      step, so an input or textarea sitting inside a paragraph typesets in the
      same rhythm as the prose around it; sheets that set their own control
