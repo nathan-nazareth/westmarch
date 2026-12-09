@@ -612,24 +612,39 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // old string key, which is allocation-free on the common roster. Both
   // caches are bounded to 4 096 entries total, and every stored value is
   // what explainFight computes, so all printed words are unchanged.
+  // Hoist the two slug-id reads to plain locals: the int-key fast path
+  // tested `typeof === "number"` and then re-fetched the same values inside
+  // the branch, paying a double WHY_SLUG_IDS probe on the arena's hottest
+  // domain path. The locals keep every branch bit-identical — the int path
+  // reads the same numbers, the fallback still assigns on the first miss via
+  // WHY_SLUG_COUNT++, so the stored keys and sentences are unchanged.
   const idA = WHY_SLUG_IDS[probeA];
   const idB = WHY_SLUG_IDS[probeB];
   if (typeof idA === "number" && typeof idB === "number") {
     const intKey = (idA << 13) | idB;
+    // Hoist the two int-keyed cache Maps into plain locals: the hot path
+    // probes each twice (a .get plus a .size before the bounded .set) on the
+    // arena's hottest domain route, so reading the module-scope const
+    // binding four times paid redundant property loads. The locals keep the
+    // probe order, the lockstep storage and the caps byte-identical — a result
+    // hit still returns the same stored FightResult and a miss still computes
+    // and caches the same why string and result object.
+    const resultCache = RESULT_INT_CACHE;
+    const whyCache = WHY_INT_CACHE;
     // Whole-result fast path: a repeat duel of a cached pair re-shares one
     // stored FightResult instead of allocating the result object plus two
     // fresh FightSide objects on the arena's hottest route. The stored
     // object is bit-identical to the one the miss path below builds, and
     // every consumer reads only the six public fields — the router's
     // symbol-keyed body memo is idempotent per pair, so sharing is safe.
-    let cachedResult = RESULT_INT_CACHE.get(intKey);
+    let cachedResult = resultCache.get(intKey);
     if (cachedResult !== undefined) {
       return cachedResult;
     }
-    let why = WHY_INT_CACHE.get(intKey);
+    let why = whyCache.get(intKey);
     if (why === undefined) {
       why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
-      if (WHY_INT_CACHE.size < WHY_INT_CACHE_CAP) WHY_INT_CACHE.set(intKey, why);
+      if (whyCache.size < WHY_INT_CACHE_CAP) whyCache.set(intKey, why);
     }
     const result: FightResult = {
       winnerIsFirst,
@@ -642,7 +657,7 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // same int key, so a result hit always implies the why it embeds is the
     // same string the miss path would have read — one allocation per pair
     // for the whole cache's lifetime.
-    if (RESULT_INT_CACHE.size < RESULT_INT_CACHE_CAP) RESULT_INT_CACHE.set(intKey, result);
+    if (resultCache.size < RESULT_INT_CACHE_CAP) resultCache.set(intKey, result);
     return result;
   }
   // String-key fallback: only reached when a slug has no id — i.e. after the
