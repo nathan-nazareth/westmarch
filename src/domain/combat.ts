@@ -121,16 +121,13 @@ const AGE_EFFECT: readonly number[] = (() => {
   return t as readonly number[];
 })();
 
-// Per-vigor flattened cell tables: AGE_TABLE[v] holds the 121 in-band
-// cells (age*11 + maxAge) of curve v, exactly in the frozen order AGE_EFFECT
-// was built (M: 0–120, T: 121–241, I: 242–362). powerScore, scoreFighter
-// and ageEffect's fast path each pay one indexed read on AGE_TABLE[vigor];
-// the cells are the same frozen values, so every power stays bit-identical.
-const AGE_TABLE: Record<Vigor, readonly number[]> = {
-  M: AGE_EFFECT.slice(0, 121),
-  T: AGE_EFFECT.slice(121, 242),
-  I: AGE_EFFECT.slice(242, 363),
-};
+// Flat cell table shared by powerScore and ageEffect: one frozen 363-cell
+// array in AGE_EFFECT's build order (M: 0–120, T: 121–241, I: 242–362).
+// powerScore and ageEffect's in-band fast path pay a single VIGOR_OFFSET
+// lookup plus one add and one array read instead of the two-step dispatch
+// through the per-vigor slice tables; the cells are the same frozen values,
+// so every power stays bit-identical.
+const VIGOR_OFFSET: Record<Vigor, number> = { M: 0, T: 121, I: 242 };
 
 // Out-of-band fallback shared by ageEffect and scoreFighter: the original float
 // expressions, extracted so the integer fast paths pay no re-test of the
@@ -162,7 +159,10 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
   // test actually passes. In-band cells are the same frozen values, so the
   // result stays bit-identical.
   if (n >= 0 && n <= 10 && d >= 0 && d <= 10) {
-    return AGE_TABLE[vigorIn][n * 11 + d];
+    // In-band cells read straight off the flat table through the per-vigor
+    // offset: one offset lookup, one add and one read where the per-vigor
+    // slice tables needed a double dispatch on the same frozen values.
+    return AGE_EFFECT[VIGOR_OFFSET[vigorIn] + n * 11 + d];
   }
   return outOfBandAgeEffect(ageIn, maxAgeIn, vigorIn);
 }
@@ -248,13 +248,14 @@ export function powerScore(s: Stats): number {
   // (twice per duel, plus every standings build), so the intermediate
   // local cost a stack slot and a move with no consumer. The expression
   // is unchanged, so every one-decimal power stays bit-identical.
-  // The frozen cell table is now probed only inside the in-band arm of the
-  // ternary: the old hoisted `cells` local made every out-of-band scoring
-  // pay an AGE_TABLE dispatch it never consumes. The in-band fast path reads
-  // the same frozen cells, so every one-decimal power stays bit-identical.
+  // The flat cell table is now probed through the per-vigor offset inside
+  // the in-band arm of the ternary: the old two-step dispatch through the
+  // per-vigor slice tables cost an AGE_TABLE record read plus a second array
+  // read that never happened on a cache hit. The in-band fast path reads the
+  // same frozen cells, so every one-decimal power stays bit-identical.
   const factor: number =
     n >= 0 && n <= 10 && d >= 0 && d <= 10
-      ? AGE_TABLE[vigor][n * 11 + d]!
+      ? AGE_EFFECT[VIGOR_OFFSET[vigor] + n * 11 + d]!
       : outOfBandAgeEffect(age, maxAge, vigor);
   // Write the finished power back onto the fighter under its declared `power`
   // field — the same deterministic write-back cache powerOf and resolveFight
