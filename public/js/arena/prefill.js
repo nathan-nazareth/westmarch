@@ -234,7 +234,7 @@ export function prefill() {
         msg += ` Did you mean ${near
           .map(
             (c) =>
-              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(c.name)}</a>`,
+              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}${location.hash}">${esc(c.name)}</a>`,
           )
           .join(" · ")}?`;
     }
