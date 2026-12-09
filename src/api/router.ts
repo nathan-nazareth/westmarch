@@ -693,24 +693,26 @@ ${placeholders}`,
   // first call in each window pays the SQLite read and the rest are free —
   // a 8 s window keeps reseed visibility well under ten seconds
   // while cutting the DB read rate in half again.
-  let dataVersionCache = { version: -1, checkedAt: -Infinity };
+  // Two plain closure scalars instead of a retained cache object:
+  // currentDataVersion runs on every portrait, character and guide-page
+  // request, so each probe paid two property loads through the captured
+  // object; plain let cells drop those loads to register reads while the
+  // 8 s coalesced window and the reseed semantics stay byte-identical.
+  let cachedDataVersion = -1;
+  let cachedDataVersionAt = -Infinity;
   function currentDataVersion(): number {
     // The probe fires on every guide/roster/search/relations route through
     // its coalesced window, so the Date.now call lands on each one. Use the
     // same retained intrinsic the writable duel path already hoisted: one
     // direct call instead of a per-probe global-object property lookup.
     const now = dateNow();
-    if (now - dataVersionCache.checkedAt < 8000) return dataVersionCache.version;
+    if (now - cachedDataVersionAt < 8000) return cachedDataVersion;
     let version = -1;
     try {
       version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
     } catch { version = -1; }
-    // Update the cache object in place: a per-check object allocation
-    // (once per coalesced window) landed in the GC's young generation on the
-    // hottest guide/duel routes; the fields are plain slots, so in-place
-    // writes keep the single retained object and its warm shape.
-    dataVersionCache.version = version;
-    dataVersionCache.checkedAt = now;
+    cachedDataVersion = version;
+    cachedDataVersionAt = now;
     return version;
   }
 
