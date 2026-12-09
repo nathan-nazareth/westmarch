@@ -45,6 +45,17 @@ export function updateCenter() {
   // while its rows stay focusable (axe aria-hidden-focus).
   tape.hidden = !both;
   tape.setAttribute("aria-hidden", both ? "false" : "true");
+  // The one transition from a half-picked duel (one side filled) into a full
+  // one (both sides) is the moment the full comparison first earns its showing:
+  // re-open a tape the reader collapsed while picking, but only on that single
+  // transition. A manual collapse made while both sides were already set stays
+  // folded — bothPrev is the one flag that tells those two cases apart.
+  const wasBoth = bothPrev;
+  bothPrev = both;
+  if (both && !wasBoth && tape.classList.contains("collapsed")) {
+    tape.classList.remove("collapsed");
+    tape.setAttribute("aria-collapsed", "false");
+  }
   if (tapeToggle) {
     tapeToggle.hidden = !both;
     // The Eldest has no power to print — see the tape rows.
