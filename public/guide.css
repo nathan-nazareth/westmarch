@@ -169,7 +169,7 @@ body {
   /* The panel rides the shared paper palette instead of a hard-light leaf, so
      it keeps its tone under the dark reading room's lamp. */
   background: var(--paper-raised); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
-  overflow: hidden auto; max-height: 62vh;
+  overflow: hidden auto; max-height: 60vh; /* the match list's height rides the same step the arena's .dropdown already holds, so the two search panels open to one height across the app */
    /* The shadow's lift wash rides --ink through color-mix, the same treatment
       .hint-tip's edge shadow below already uses, so under the lamplit leaf
       the warmer ink re-tints the dropdown shadow automatically. */
