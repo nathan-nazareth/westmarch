@@ -296,7 +296,7 @@ body {
 
 /* ── profile ── */
 .profile { display: grid; grid-template-columns: 320px 1fr; gap: 30px; align-items: start; }
-.profile .plate { position: sticky; top: 16px; }
+.profile .plate { position: sticky; top: var(--sp-4); } /* the sticky offset rides the shared spacing step instead of a free 16px, keeping the profile plate's breathing room single-sourced with the rest of the guide sheet */
 .profile img.portrait {
   width: auto; max-width: 100%; height: auto; max-height: 82vh; object-fit: contain; margin: 0 auto;
   background: radial-gradient(circle at 50% 40%, #241d16 0%, #171310 80%);
