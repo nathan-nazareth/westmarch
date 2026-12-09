@@ -48,7 +48,7 @@ export const BANES: Record<string, string> = {
   luthien: "died of grief in Doriath; mortal at last, laid down her life in Tol Galen",
   beren: "died of wounds taken in the wolf-hunt",
   "dior-eluchil": "slain by the sons of Fëanor in Menegroth",
-  beleg: "slain by Túrin's own sword at Amon Rûdh",
+  beleg: "slain by [[glaurung|Glaurung]], whose fire burst upon him as he kept watch at the ford of the River Bruinen when the dragon broke out of [[nargothrond|Nargothrond]] — 'The Silmarillion', 'The Tragedy of Túrin Turambar'; his full tale, including the last hours he spent with [[turin|Túrin]], is told in 'Of Beleg the Halfling' (Unfinished Tales)",
   amdir: "slain at the Nirnaeth Arnoediad",
   "haldir-of-brethil": "Haldir son of Haldan, captain of [[beleg]]'s company when [[turin]] took refuge in Brethil; no clear record of his end remains — the tales say only that he was slain at the Nirnaeth Arnoediad — 'The Silmarillion', 'The Tragedy of Túrin Turambar'",
   morwen: "died at the Stone of the Hapless, worn out by her wanderings",
