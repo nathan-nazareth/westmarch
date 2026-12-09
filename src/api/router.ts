@@ -499,7 +499,17 @@ ${placeholders}`,
       // duels, so `total - lastTrimmed >= FIGHT_SLACK` already implies
       // `total > lastTrimmed` in every reachable state - the guard clause is
       // dead and the hot flush path drops one compare per chronicle batch.
-      if (total > CAP && total - lastTrimmed >= SLACK) {
+      // The `total > CAP` half of the former test is subsumed by the
+      // slack test for every reachable state EXCEPT the never-trimmed
+      // start (lastTrimmed = -1), where a total above the cap must still
+      // fire the first trim: total is non-negative, so
+      // `total - lastTrimmed >= SLACK` already implies `total > CAP` as
+      // soon as lastTrimmed >= 0 (a trim level is recorded only after a
+      // successful trim, which requires total > CAP). The hot flush path
+      // therefore pays one compare instead of two: the never-trimmed case
+      // falls through on the -1 sentinel, and every later flush tests
+      // only the slack guard.
+      if (lastTrimmed >= 0 ? total - lastTrimmed >= SLACK : total > CAP) {
         trimFightsWrite.run(total - CAP);
         lastInlineTrimTotal = total;
       }
