@@ -14,7 +14,7 @@ const article: { slug: string; title: string; kicker?: string; body: string } = 
   body: `
 # The Free Fair of the Shire
 
-The **Free Fair** was held on the **White Downs at the Lithe**, which Tolkien glossed as "at Midsummer". It was the occasion on which the Shire chose its one regularly elected officer, the **Mayor of Michel Delving**, or of the Shire. The Prologue states that the Mayor was "elected every seven years at the Free Fair on the White Downs at the Lithe, that is at Midsummer" (*The Fellowship of the Ring*, "Of the Ordering of the Shire").
+The **Free Fair** was held on the **White Downs at the Lithe**, which Tolkien glossed as "at Midsummer". It was the occasion on which the Shire chose its one regularly elected officer, the **Mayor of Michel Delving**, or of the Shire. The Prologue states that the Mayor was "elected every seven years at the Free Fair on the White Downs at the Lithess, that is at Midsummer" (*The Fellowship of the Ring*, "Of the Ordering of the Shire").
 
 The **Lithe** is a season-name used in the Shire for the summer half-year (*The Fellowship of the Ring*, Prologue, "Of the Shire-folk"); the **White Downs** are a sweep of grassland near the village of [[michel-delving]], where the whole Hobbitry assembled once every seven years (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). The Prologue describes the Mayor's duties plainly: he "managed both the Messenger Service and the Watch" — these were the only Shire-services (*The Fellowship of the Ring*, "Of the Ordering of the Shire"). His ceremonial duty was to preside at banquets on the Shire-holidays:
 

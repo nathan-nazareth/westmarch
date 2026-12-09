@@ -243,7 +243,17 @@ export function searchRoster(q, excludeSlug) {
       // replace the earlier, farther entry in place so the "closest few" slice
       // keeps only the single nearest form of each name — the same guard
       // dedupeByName applies to the main results list, previously missing here.
-      if (x.d < uniqueCands[idx].d) uniqueCands[idx] = x;
+      // On a tie, prefer the duellable twin: an equally-close non-duellable
+      // row (a folk of the Red Book, or a non-duellable alias) crowding out a
+      // warrior who can actually step into the arena reads as a dead end in
+      // the near-miss list — the same swap dedupeByName makes on the main path.
+      if (
+        x.d < uniqueCands[idx].d ||
+        (x.d === uniqueCands[idx].d &&
+          x.c.duellable !== false &&
+          uniqueCands[idx].c.duellable === false)
+      )
+        uniqueCands[idx] = x;
     }
   }
   const near = uniqueCands
