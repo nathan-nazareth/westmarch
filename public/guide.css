@@ -106,6 +106,8 @@ body {
   transition: color var(--duration-fast) var(--ease);
 }
 .brand:hover { color: var(--rubric-soft); }
+/* The keyboard focus ring mirrors the shared rubric treatment the sibling .arena-link:focus-visible already carries — the --focus-width / --space-1 step riding the shared floor, so the brand link reads the same ring as every other guide control instead of dropping it under the tab order. */
+.brand:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--space-1); }
 .arena-link {
   font-size: .82rem;
   font-weight: 700;
