@@ -83,12 +83,21 @@ export function dbFromQuery(query: (sql: string) => Stmt): Db {
 
 /** bun's .get() returns null for a missing row; node's returns undefined.
  * Also passes through prepare() so the router's statement cache receives
- * already-compiled handles and does not re-compile the same SQL twice. */
+ * already-compiled handles and does not re-compile the same SQL twice.
+ *
+ * The wrapper object is memoised per driver handle: the hot read path used
+ * to build a fresh four-method closure object on every stmtFrom() call, so
+ * the request-bound routes paid a per-call allocation for an adapter whose
+ * behaviour is stable for the whole life of the connection. The WeakMap
+ * keyed on the raw handle returns the same wrapper on repeat calls and
+ * lets GC reclaim it with the connection. */
 export function stmtFrom(raw: {
   all(...p: any[]): any[]; get(...p: any[]): any; run(...p: any[]): any;
   prepare?(sql: string): any;
 }): Stmt & { prepare?: (sql: string) => any } {
-  return {
+  const hit = stmtFromCache.get(raw);
+  if (hit) return hit;
+  const wrapped: Stmt & { prepare?: (sql: string) => any } = {
     all: (...p) => (p.length === 1 && Array.isArray(p[0]) ? raw.all(...p[0]) : raw.all(...p)),
     get: (...p) => ((p.length === 1 && Array.isArray(p[0]) ? raw.get(...p[0]) : raw.get(...p)) ?? undefined),
     run: (...p) => (p.length === 1 && Array.isArray(p[0]) ? raw.run(...p[0]) : raw.run(...p)),
@@ -97,4 +106,8 @@ export function stmtFrom(raw: {
     // recompiling every fresh SQL string.
     prepare: raw.prepare && ((sql: string) => raw.prepare!(sql)),
   };
+  stmtFromCache.set(raw, wrapped);
+  return wrapped;
 }
+
+const stmtFromCache = new WeakMap<object, any>();
