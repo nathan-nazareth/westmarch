@@ -452,6 +452,15 @@ summary {
    user-select: none;
 }
 
+details {
+   /* A details panel in a flex or grid track must be allowed to shrink with
+      its slot instead of holding the widest child's natural width and
+      blowing the track out — the same min-width 0 floor the figure,
+      fieldset and card panels already ride, so every disclosure and
+      content panel shrinks one way. */
+   min-width: 0;
+}
+
 /* A free-form field grows in height only: the horizontal resize handle
    can stretch a textarea past the 960px container and break the card
    track it sits in, while a vertical drag is the actual writing
