@@ -502,6 +502,13 @@ let WHY_SLUG_COUNT = 0;
 const WHY_INT_CACHE = new Map<number, string>();
 const WHY_INT_CACHE_CAP = 2048;
 const WHY_INT_SLUG_CAP = 8192; // ids are packed 13-bit; beyond this, fall back to string keys
+// Whole-result sibling caches: a FightResult is a pure function of the same
+// probe key the why-string caches use (winner/loser slugs, names, powers and
+// the canon note are all deterministic of the pair), so a hit can re-share
+// one stored object instead of allocating three fresh ones per duel.
+// Storing follows the why caches' cap, so both stay bounded together.
+const RESULT_INT_CACHE = new Map<number, FightResult>();
+const RESULT_STR_CACHE = new Map<string, FightResult>();
 
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // Inline powerOf and cache in one expression: the typeof check is
