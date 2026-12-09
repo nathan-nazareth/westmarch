@@ -165,9 +165,12 @@ export function prefill() {
     // below means it never reappears on a refresh or shared link.
     if (state.a && state.b) {
       const msg = `Welcome to the arena — ${state.a.name} and ${state.b.name} stand in for you. Press Resolve to start the duel, or pick another warrior to change the field.`;
+      // Append, not overwrite: a pick can leave its own ready hint in the
+      // status slot, and every other prefill message (named-duel, backfill,
+      // mirror-swap, bad-slug) preserves it — the welcome line clobbered it.
       for (const side of ["a", "b"]) {
         const st = document.getElementById(`search-status-${side}`);
-        if (st) st.textContent = msg;
+        if (st) st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
       }
       // The welcome line names the Resolve button as the next action: hand a
       // keyboard or screen-reader reader to it the same way a settled pick
