@@ -770,6 +770,18 @@ figcaption {
   text-wrap: pretty;
 }
 
+/* Abbreviations — the one quiet text chrome the floor still left to the
+   browser: an abbr with an expansion in its title answers with the help
+   cursor and a dotted underline in the muted text tier the caption and
+   placeholder rules above already ride, so a term with documentation
+   behind it reads as hoverable chrome instead of plain prose; no new
+   palette value, the dot and tier both hold to the shared tokens. */
+abbr[title] {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--text-mute);
+}
+
 /* Tables — the quiet data treatment: collapsed hairlines on the soft border
    tier, header cells one step up the charcoal stack in the dimmed text
    tier, and cell padding on the shared spacing scale so a table on any
