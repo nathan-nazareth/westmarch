@@ -219,7 +219,7 @@ body {
   display: inline-flex; align-items: center; gap: 7px;
   font: inherit; font-size: .82rem; color: var(--ink-soft);
   background: color-mix(in srgb, var(--paper-raised) 55%, transparent); border: 1px solid var(--paper-edge);
-  border-radius: var(--radius-pill); padding: 7px 13px; cursor: pointer;
+  border-radius: var(--radius-pill); padding: var(--sp-2) var(--sp-3); cursor: pointer;
   min-height: var(--control-height);
   transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease), background var(--duration) var(--ease), transform var(--duration-fast) var(--ease);
   user-select: none; white-space: nowrap;
