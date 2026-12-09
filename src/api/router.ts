@@ -1476,7 +1476,11 @@ const HOT_FIGHT_SCAN = 8;
     }
 
     if (path === "/api/fights") {
-      if (!platform.writable) return EMPTY_FIGHTS_RESULT; // history is client-side on serverless
+      // The arena's most-polled endpoint re-dispatched one property load
+      // through the closure-captured platform object on every poll; the
+      // construction-time local below holds the same fixed flag, so the
+      // serverless early-out now pays a stack read like the duel path does.
+      if (!writable) return EMPTY_FIGHTS_RESULT; // history is client-side on serverless
       // A poll that finds the ring and the deferred db-history cache both
       // unchanged since the last-built response reuses it: the two state
       // values that built the memoized rows (pendingSeq + response version)
