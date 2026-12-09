@@ -475,6 +475,19 @@ export function powerOf(f: Fighter): number {
   return typeof f.power === "number" ? f.power : (f.power = powerScore(f));
 }
 
+// explainFight's text is a pure function of the judged pair: the printed
+// powers, names and stat edges are deterministic values of the two roster
+// fighters, so the finished sentence never changes when the same pair is
+// judged again. Cache it keyed on the sorted probe pair the canon lookup
+// already computes; repeat duels then re-read one stored string instead of
+// re-running explainFight's ladder and re-interpolating its templates.
+// The cap bounds memory on the open-ended duel space: once the cache holds
+// 4 096 sentences, the next write clears it and re-fills — a rare, O(1)
+// amortised cost on the hot path. Every stored value is what the body would
+// compute, so every printed word stays bit-for-bit unchanged.
+const WHY_CACHE = new Map<string, string>();
+const WHY_CACHE_CAP = 4096;
+
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // Inline powerOf and cache in one expression: the typeof check is
   // behaviorally identical to powerOf (returns the stored number when present,
@@ -550,12 +563,26 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // handling detour.
   const canonRow = CANON_PAIRS[probeA];
   const canon = canonRow ? (canonRow[probeB] ?? null) : null;
+  // The finished `why` sentence is a pure function of the judged pair, so a
+  // repeat duel re-reads the cached string through one Map probe on the
+  // probe pair the canon lookup already computed — the hot path skips
+  // explainFight's ladder and template interpolation entirely. A cache miss
+  // computes and stores the identical value; the cap bounds memory on the
+  // open-ended duel space (the cleared-and-refilled cache is bit-for-bit the
+  // same sentences, so nothing printed changes).
+  const whyKey = probeA + "|" + probeB;
+  let why = WHY_CACHE.get(whyKey);
+  if (why === undefined) {
+    why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
+    if (WHY_CACHE.size >= WHY_CACHE_CAP) WHY_CACHE.clear();
+    WHY_CACHE.set(whyKey, why);
+  }
 
   return {
     winnerIsFirst,
     winner: { slug: winnerSlug, name: winnerName, power: wp },
     loser: { slug: loserSlug, name: loserName, power: lp },
-    why: explainFight(winnerF, wp, loserF, lp, winnerName, loserName),
+    why,
     canon,
   };
 }
