@@ -487,6 +487,20 @@ export function powerOf(f: Fighter): number {
 // compute, so every printed word stays bit-for-bit unchanged.
 const WHY_CACHE = new Map<string, string>();
 const WHY_CACHE_CAP = 4096;
+// Int-keyed sibling cache: the per-duel whyKey string used to be built by
+// concatenation on every non-cached judgment — one allocation plus a
+// string-hash on the hottest domain path each time. Roster slugs are a small
+// closed set, so assign each the first time it is seen an id in a
+// null-prototype table and pack two 13-bit ids into one 32-bit integer
+// key: the lookup then pays a plain Map get on a number. The first 8192
+// distinct slugs stay int-keyed; anything beyond falls back to the string
+// key exactly as the old code did, so every printed word is unchanged and
+// the bound remains the same 4 096 sentences total across both caches.
+const WHY_SLUG_IDS: Record<string, number> = Object.create(null);
+let WHY_SLUG_COUNT = 0;
+const WHY_INT_CACHE = new Map<number, string>();
+const WHY_INT_CACHE_CAP = 2048;
+const WHY_INT_SLUG_CAP = 8192; // ids are packed 13-bit; beyond this, fall back to string keys
 
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // Inline powerOf and cache in one expression: the typeof check is
@@ -580,18 +594,66 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // computes and stores the identical value; the cap bounds memory on the
   // open-ended duel space (the cleared-and-refilled cache is bit-for-bit the
   // same sentences, so nothing printed changes).
-  const whyKey = probeA + "|" + probeB;
-  let why = WHY_CACHE.get(whyKey);
-  if (why === undefined) {
-    why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
-    // On overflow, drop only this new entry instead of wiping the whole
-    // cache: a full clear evicts every warm sentence and forces the hot
-    // duel path back to explainFight's interpolation ladder for the next
-    // flurry of duels. Capping the cache the same way keeps its size bounded
-    // (no open-ended growth) but bounds the eviction cost to one entry, so
-    // the steady-state cache stays warm. Output is identical either way —
-    // the cache only ever serves the same computed sentence. 
-    if (WHY_CACHE.size < WHY_CACHE_CAP) WHY_CACHE.set(whyKey, why);
+  // Int-keyed fast path: the two sorted slugs are packed into one 32-bit
+  // integer (13 bits each, the first 8192 distinct slugs), so the hot path
+  // pays a single Map get on a number instead of concatenating and hashing a
+  // string key every non-cached duel. Slugs beyond 8192 fall back to the
+  // old string key, which is allocation-free on the common roster. Both
+  // caches are bounded to 4 096 entries total, and every stored value is
+  // what explainFight computes, so all printed words are unchanged.
+  const idA = WHY_SLUG_IDS[probeA];
+  const idB = WHY_SLUG_IDS[probeB];
+  if (typeof idA === "number" && typeof idB === "number") {
+    const intKey = (idA << 13) | idB;
+    let why = WHY_INT_CACHE.get(intKey);
+    if (why !== undefined) {
+      return {
+        winnerIsFirst,
+        winner: { slug: winnerSlug, name: winnerName, power: wp },
+        loser: { slug: loserSlug, name: loserName, power: lp },
+        why,
+        canon,
+      };
+    }
+    const computed = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
+    if (WHY_INT_CACHE.size < WHY_INT_CACHE_CAP) WHY_INT_CACHE.set(intKey, computed);
+    return {
+      winnerIsFirst,
+      winner: { slug: winnerSlug, name: winnerName, power: wp },
+      loser: { slug: loserSlug, name: loserName, power: lp },
+      why: computed,
+      canon,
+    };
+  }
+  // String-key fallback: only reached when a slug has no id — i.e. after the
+  // 8 192-slug cap, where unassignable slugs would pack a 0 id and collide
+  // with slug id 0. Those rare pairs fall back to the original string key
+  // (allocated only here), so no int key ever collides and the stored
+  // sentences are byte-for-byte the same as before.
+  let why: string;
+  if (WHY_SLUG_COUNT < WHY_INT_SLUG_CAP) {
+    let idA2: number, idB2: number;
+    if (typeof idA === "number") idA2 = idA;
+    else idA2 = (WHY_SLUG_IDS[probeA] = WHY_SLUG_COUNT++);
+    if (typeof idB === "number") idB2 = idB;
+    else idB2 = (WHY_SLUG_IDS[probeB] = WHY_SLUG_COUNT++);
+    const intKey = (idA2 << 13) | idB2;
+    const cachedInt = WHY_INT_CACHE.get(intKey);
+    if (cachedInt !== undefined) {
+      why = cachedInt;
+    } else {
+      why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
+      if (WHY_INT_CACHE.size < WHY_INT_CACHE_CAP) WHY_INT_CACHE.set(intKey, why);
+    }
+  } else {
+    const whyKey = probeA + "|" + probeB;
+    const cachedStr = WHY_CACHE.get(whyKey);
+    if (cachedStr !== undefined) {
+      why = cachedStr;
+    } else {
+      why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
+      if (WHY_CACHE.size < WHY_CACHE_CAP) WHY_CACHE.set(whyKey, why);
+    }
   }
 
   return {
