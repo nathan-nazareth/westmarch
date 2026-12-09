@@ -429,12 +429,24 @@ document.addEventListener("keydown", (e) => {
     // dying as a no-op, hand the caret to the next open search slot (side A
     // when both stand) — the same never-a-no-op handoff the Space and Enter
     // shortcuts make when the board cannot resolve.
-    const input = $(`input-${state.a && state.b ? "a" : state.a ? "b" : "a"}`);
+    const side = state.a && state.b ? "a" : state.a ? "b" : "a";
+    const input = $(`input-${side}`);
     if (input) {
       e.preventDefault();
       input.focus({ preventScroll: true });
       input.select();
       input.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      // Name the next step on the slot's status line, the way the "f" and "/"
+      // handoffs do: a reader sent here by "n" should see the finish line
+      // instead of a silent box.
+      const st = document.getElementById(`search-status-${side}`);
+      if (st)
+        st.textContent =
+          state.a && state.b
+            ? "Press F to resolve the current pair, or type a replacement here."
+            : state.a
+              ? "Choose the other warrior, then F starts the duel."
+              : "Pick a warrior, then fill the other side.";
     }
     return;
   }
