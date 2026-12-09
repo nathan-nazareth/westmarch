@@ -225,16 +225,25 @@ export function searchRoster(q, excludeSlug) {
   // lower-distance occurrence when a name has two forms.
   const uniqueCands = [];
   {
+    // seenName maps a display name to its position in uniqueCands so a later,
+    // closer row for the same name can replace the earlier one in place instead
+    // of appending a second entry. Case-insensitive key mirrors dedupeByName:
+    // two case-variant rows of one name cannot both survive the near-miss
+    // slice and crowd out a distinct warrior.
     const seenName = new Map();
     for (const x of candidates) {
-      // Case-insensitive key mirrors dedupeByName: case-variant rows of one
-      // name cannot both survive the top-10 near-miss slice and crowd out a
-      // distinct warrior from the suggestion list.
       const key = x.c.name.toLowerCase();
-      const prior = seenName.get(key);
-      if (prior && prior.d <= x.d) continue;
-      seenName.set(key, x);
-      uniqueCands.push(x);
+      const idx = seenName.get(key);
+      if (idx === undefined) {
+        seenName.set(key, uniqueCands.length);
+        uniqueCands.push(x);
+        continue;
+      }
+      // A later row of the same display name sits closer in edit distance:
+      // replace the earlier, farther entry in place so the "closest few" slice
+      // keeps only the single nearest form of each name — the same guard
+      // dedupeByName applies to the main results list, previously missing here.
+      if (x.d < uniqueCands[idx].d) uniqueCands[idx] = x;
     }
   }
   const near = uniqueCands
