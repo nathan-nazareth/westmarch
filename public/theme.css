@@ -220,6 +220,12 @@ button, input, select, textarea {
      same rhythm as the prose around it; sheets that set their own control
      leading still override. */
   line-height: inherit;
+  /* Disable the legacy 300 ms tap-zoom delay on touch screens: a tap on a
+     button or field responds immediately without waiting for the browser to
+     decide whether a second tap is a pinch — the same no-delay promise the
+     -webkit-tap-highlight-color treatment above already gives the press
+     feedback, one source for both touch signals. */
+  touch-action: manipulation;
 }
 
 /* Scrollbar — quiet, themed */
