@@ -411,7 +411,14 @@ select { cursor: pointer; }
 /* A label bound to its control toggles it: it answers with the same pointer
    affordance the summary and select floors above already carry, so pressing
    a caption reads as one clean intent instead of the browser's text cursor. */
-label[for] { cursor: pointer; }
+label[for] {
+   cursor: pointer;
+   /* A label toggles its bound control like a button on a touch screen, so it
+      carries the same no-delay manipulation promise the interactive-chrome floor
+      above already gives buttons and fields — a tap answers immediately instead
+      of waiting for the browser's 300 ms double-tap-zoom decision. */
+   touch-action: manipulation;
+}
 /* A <summary> row is the one disclosure control the base floor names: it
    answers like the other interactive chrome with a pointer cursor instead of
    the browser's default, so a details panel's label keeps the same affordance
