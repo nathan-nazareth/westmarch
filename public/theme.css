@@ -1022,6 +1022,11 @@ kbd {
   border: 1px solid var(--border-soft);
   border-radius: var(--r-xs);
   padding: var(--sp-0) var(--sp-1);
+  /* A keyboard hint is interface chrome, not content a user copies — a drag
+     across a paragraph that carries a kbd token skips the token instead of
+     dragging it into the selection, so the selection track reads prose-only.
+     The property rides the shared floor, one source, no new accent. */
+  user-select: none;
   /* A keyboard hint lifts on hover — a one-step-up charcoal wash via color-mix,
      the same treatment the mark and ::selection washes already ride, so the
      hover signal holds to the single-source palette; the transition rides the
