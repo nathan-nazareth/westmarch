@@ -701,11 +701,12 @@ a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color
    transition already declared on .card now has somewhere to go. */
 .card:hover { border-color: var(--border); }
 /* A card that swallows a keyboard focus announces it the same way the
-   global :focus-visible ring does — gold on the frame, not a new accent.
-   Same --gold as the ring itself, so one single focus signal across the
-   app. Declared after :hover so a card that is both hovered and holding
-   focus keeps its gold frame instead of the hover dim. */
-.card:focus-within { border-color: var(--gold); }
+   global :focus-visible ring does — the ring's own --gold-bright frame, not
+   a new accent, so the card's edge and its child's outline read as one
+   single focus signal across the app. Declared after :hover so a card that
+   is both hovered and holding focus keeps its lifted frame instead of the
+   hover dim. */
+.card:focus-within { border-color: var(--gold-bright); }
 
 /* Chips */
 .chip {
