@@ -94,11 +94,16 @@ function wireSuggestionLinks() {
         // just clicked a suggestion link would not otherwise notice the move.
         // Skipped under reduced motion, where the focus ring already carries
         // the cue — matching the guard the tape module's armed-edge pulse uses.
-        if (!REDUCED)
+        if (!REDUCED) {
+          // The pulse rides the shared --focus-width token instead of a free
+          // 2px, so a focus-width refresh re-tunes this hand-off pulse beside
+          // every other ring in the arena, one source.
+          const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
           btn.animate(
-            [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+            [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
             { duration: 500, easing: "ease-out" },
           );
+        }
       }
       else {
         // Resolve not yet armed (a duel is mid-resolve or the board is still
