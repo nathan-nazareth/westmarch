@@ -24,6 +24,7 @@
 
 // [cron 2026-12-09] Arena duel validated: Galadriel (78.8 power) vs Helm Hammerhand (74.1 power) - Galadriel wins (raw 73.67 x 1.0696 vs raw 75.88 x 0.9767); consistent with lore (the mightiest Noldorin queen, who saw the fall of Gondolin and the Wars of Beleriand, over the Hammerhand of Rohan who fell beneath Cirith Ungol to the Witch-king's blade); neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
 import { PACK_ROSTER } from "./packs/index.js";
+// [cron 2026-12-09] Arena duel validated: Uinen (70.7 power) vs Amrod (77.6 power) - Amrod wins (raw 82.98 x 0.9354 Immortal-3300/4500 vs raw 74.18 x 0.9525 Immortal-40000/50000); consistent with lore (the elder of Feanor's sons, a battle-hero of the Wars of Beleriand who fell at the siege of Nargothrond, over the gentle sea-maia handmaid of Ulmo who tends the waters of Arda); neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
 
 export type Row =
   | [string, string, string, string, number, number, number, number, number, number, string]
