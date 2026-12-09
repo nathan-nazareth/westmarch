@@ -62,7 +62,10 @@ function relTime(foughtAt) {
   const t = new Date(s);
   if (isNaN(t)) return String(foughtAt);
   const mins = Math.round((Date.now() - t.getTime()) / 60000);
-  if (mins < 1) return "just now";
+  // A negative reading means the stamp sits in the future (clock skew or a
+  // mis-dated row): "just now" is wrong for a far-future fight, so fall back
+  // to the raw value instead of misreading it as the current moment.
+  if (mins < 1) return mins >= -1 ? "just now" : String(foughtAt);
   if (mins < 60) return `${mins} min ago`;
   const hrs = Math.round(mins / 60);
   if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
