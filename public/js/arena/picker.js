@@ -1,5 +1,5 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
-import { $, clean, disp, esc, hooks, isEldest, normalize, opponentOf, state, store, UNKNOWN } from "./core.js";
+import { $, REDUCED, clean, disp, esc, hooks, isEldest, normalize, opponentOf, state, store, UNKNOWN } from "./core.js";
 
 /** Marker matched fragments of `text` with `<mark>` so a name like “Tironwe” lights up inside
  *  “Luthien Tinuviel” as the user types — one pass per option, no RegExp recompile. */
@@ -92,10 +92,13 @@ function wireSuggestionLinks() {
         // brief outline pulse draws the mouse user's eye to Resolve — a
         // keyboard reader already has the focus ring, but a mouse user who
         // just clicked a suggestion link would not otherwise notice the move.
-        btn.animate(
-          [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
-          { duration: 500, easing: "ease-out" },
-        );
+        // Skipped under reduced motion, where the focus ring already carries
+        // the cue — matching the guard the tape module's armed-edge pulse uses.
+        if (!REDUCED)
+          btn.animate(
+            [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+            { duration: 500, easing: "ease-out" },
+          );
       }
       else {
         // Resolve not yet armed (a duel is mid-resolve or the board is still
