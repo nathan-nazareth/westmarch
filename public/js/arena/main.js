@@ -280,19 +280,28 @@ document.addEventListener("keydown", (e) => {
       const input = $(`input-${side}`);
       if (input) {
         e.preventDefault();
-        input.focus();
+        // The hand-off mirrors the "f" and "/" shortcuts: preventScroll keeps
+        // the settled viewport from lurching, and "nearest" brings the open
+        // slot into view when the reader is standing on the chronicle, so the
+        // box the keys just landed on is visible instead of off-screen.
+        input.focus({ preventScroll: true });
         input.select();
+        input.scrollIntoView({ block: "nearest" });
         return;
       }
     }
     // Both sides stand but are the same warrior: Enter cannot resolve, so
     // hand the caret to side B to break the mirror duel with one keystroke.
+    // The same preventScroll + "nearest" hand-off the "f" shortcut gives, so
+    // a reader parked on the chronicle sees side B's box instead of keys
+    // landing on an off-screen field.
     if (state.a && state.b) {
       e.preventDefault();
       const input = $("input-b");
       if (input) {
-        input.focus();
+        input.focus({ preventScroll: true });
         input.select();
+        input.scrollIntoView({ block: "nearest" });
         return;
       }
     }
@@ -350,13 +359,28 @@ document.addEventListener("keydown", (e) => {
   // slot that still needs a warrior.
   if (!state.resolving && !(state.a && state.b)) {
     const input = $(`input-${!state.a ? "a" : "b"}`);
-    if (input) { e.preventDefault(); input.focus(); input.select(); }
+    if (input) {
+      // Same hand-off as the Enter and "f" paths: keep the viewport settled
+      // with preventScroll and bring the open slot into view with "nearest",
+      // so Space never leaves the keys on an off-screen box.
+      e.preventDefault();
+      input.focus({ preventScroll: true });
+      input.select();
+      input.scrollIntoView({ block: "nearest" });
+    }
     return;
   }
   if (state.a && state.b) {
     e.preventDefault();
     const input = $("input-b");
-    if (input) { input.focus(); input.select(); }
+    if (input) {
+      // The mirror-duel hand-off brings side B into view with the same
+      // preventScroll + "nearest" pattern the "f" shortcut uses, so Space
+      // never parks the caret on a box the reader cannot see.
+      input.focus({ preventScroll: true });
+      input.select();
+      input.scrollIntoView({ block: "nearest" });
+    }
   }
 });
 
