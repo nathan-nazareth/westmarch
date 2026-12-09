@@ -144,6 +144,7 @@ h1 {
   font-weight: 700;
   color: var(--quiet);
   cursor: pointer;
+  touch-action: manipulation; /* the × answers to a thumb immediately — the same 300ms double-tap-zoom suppression the inputs and the mobile button overrides above already ride */
   background: color-mix(in srgb, var(--parchment) 15%, transparent);
   border: 1px solid var(--panel-edge);
   display: inline-flex;
