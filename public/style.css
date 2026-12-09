@@ -1004,6 +1004,10 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
     /* The compact mobile fill rides one step down the shared scale
        (--sp-2/--sp-3) instead of free rem literals. */
     padding: var(--sp-2) var(--sp-3);
+    /* The floater answers to a thumb immediately — the same 300ms
+       double-tap-zoom suppression the 600px button group already rides,
+       so the floating action's touch signal holds to the sheet's source. */
+    touch-action: manipulation;
   }
 }
 
