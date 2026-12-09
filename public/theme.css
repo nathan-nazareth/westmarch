@@ -975,6 +975,21 @@ pre code {
   overflow-wrap: normal;
 }
 
+/* Kbd — a keyboard hint reads in the shared mono step, lifted one surface
+   tier above the charcoal body so the key pops, with the soft border and xs
+   radius the inline-code chrome already carries; the sub-scale padding holds
+   to the shared floor so a key never widens the line it sits in. No new
+   accents — every value above rides the single-source tokens. */
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-xs);
+  padding: var(--sp-0) var(--sp-1);
+}
+
 /* Responsive container */
 .wrap {
   max-width: 960px;
