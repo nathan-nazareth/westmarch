@@ -730,7 +730,12 @@ ${placeholders}`,
   // b-tree index for nothing. Remember the highest total trimmed here and
   // skip the statement until the total grows past it — mirroring
   // trimFights' steady-state guard without paying the no-op write work.
-  let lastInlineTrimTotal = 0;
+  // -1 sentinel: the inline trim guard tests `lastTrimmed >= 0 ? slack :
+  // total > CAP`, and the old 0 sentinel mis-fired the first trims at
+  // totals 142/284/426 — zero-match DELETEs inside write transactions that
+  // the 512-row cap had not even crossed. -1 defers the first trim to
+  // total > CAP, matching trimFights' documented never-trimmed start.
+  let lastInlineTrimTotal = -1;
 
   const fighterBySlug = new Map<string, any>();
   // Alias → slug: one map consolidates name and alias lookup so a duel that
