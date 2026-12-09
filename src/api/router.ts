@@ -400,7 +400,12 @@ ${placeholders}`,
     // statement that actually fits instead of starting past the table and
     // writing zero rows while totalFights still advances.
     const rawIdx = CHUNK_START_SHIFT - clz32(rowCount);
-    const startIdx = rawIdx < 0 ? 0 : (rawIdx >= stmtCount ? stmtCount - 1 : rawIdx);
+    // Reuse the already-computed `lastIdx` local (stmtCount - 1) instead of
+    // re-reading the closure-captured stmtCount and re-doing the subtraction
+    // on every flush of the hottest DB-write path: identical value, one less
+    // local read. The clz32 floor/ceiling pins are unchanged, so every
+    // flush starts at the same fitting chunk as before.
+    const startIdx = rawIdx < 0 ? 0 : (rawIdx >= stmtCount ? lastIdx : rawIdx);
     for (let s = startIdx; s < stmtCount; s++) {
       const rowParams = rowParamsOf[s];
       const statement = insertStmts[s];
