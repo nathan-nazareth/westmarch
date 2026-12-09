@@ -997,6 +997,14 @@ kbd {
   border: 1px solid var(--border-soft);
   border-radius: var(--r-xs);
   padding: var(--sp-0) var(--sp-1);
+  /* A keyboard hint lifts on hover — a one-step-up charcoal wash via color-mix,
+     the same treatment the mark and ::selection washes already ride, so the
+     hover signal holds to the single-source palette; the transition rides the
+     shared fast-timing and easing tokens, one source. */
+  transition: background var(--t-fast) var(--ease);
+}
+kbd:hover {
+  background: color-mix(in srgb, var(--border) 40%, var(--surface-3));
 }
 
 /* Responsive container */

@@ -342,6 +342,10 @@ ${placeholders}`,
     // and the clz32 floor compare no longer re-read the closure-captured
     // const on every iteration of the hottest DB-write path.
     const stmtCount = INSERT_STMT_COUNT;
+    // Precompute the floor index once per flush: the clz32 floor compare
+    // below would otherwise re-pay the table bound's subtraction on every
+    // flush of the hottest DB-write path; a plain local lands the same index.
+    const lastIdx = stmtCount - 1;
     // Reset the queue in place (the buffer keeps its pre-sized capacity): a flush
     // keeps the same buffer alive, so the bounded chronicle write path leaves
     // no per-flush array allocation for the GC. The queue holds complete
