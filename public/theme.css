@@ -174,6 +174,10 @@ body {
      shared surface wash, so the press signal holds to the one palette the
      ::selection and hover treatments already use. */
   -webkit-tap-highlight-color: var(--surface-2);
+  /* Prevent iOS Safari from auto-scaling text on device rotation — the
+     shared body floor holds its declared font-size on both orientations. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 ::selection {
