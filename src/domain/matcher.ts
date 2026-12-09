@@ -141,9 +141,23 @@ export function scoreMatch(
   c: { name_norm?: string; aliases_norm?: string; name?: string; aliases?: string },
   qn: string,
 ): number {
-  if (!qn) return 0;
   const qc = cleanCached(qn);
   if (!qc) return 0;
+  return scoreMatchClean(c, qn, qc);
+}
+
+// The /api/search hot path scores every roster candidate (284 calls per
+// request) against the SAME normalized query, so the search loop cleans the
+// query ONCE and passes it through: scoreMatchClean pays no Map lookup and no
+// helper call per candidate - the previous body re-ran cleanCached(qn) 284
+// times for one immutable input (283 of them hitting the same cache entry
+// and the empty-query early-out). The body is the original one minus the
+// clean step, so every score and verdict stays bit-identical.
+export function scoreMatchClean(
+  c: { name_norm?: string; aliases_norm?: string; name?: string; aliases?: string },
+  qn: string,
+  qc: string,
+): number {
   const { ctokens, cwords } = getTokens(c);
   let best = 0;
   for (let i = 0; i < ctokens.length; i++) {

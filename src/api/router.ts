@@ -10,7 +10,7 @@
 
 import { resolveFight, UNWEIGHABLE, WEIGHTS } from "../domain/combat.js";
 import { normalize } from "../domain/species.js";
-import { scoreMatch } from "../domain/matcher.js";
+import { cleanCached, scoreMatchClean } from "../domain/matcher.js";
 import { buildNameIndex, resolveName } from "../domain/names.js";
 import { placeJoin, topNotables } from "../domain/places.js";
 import { FIGHT_CAP, FIGHT_SLACK, fightTotal } from "../db/chronicle.js";
@@ -1140,8 +1140,15 @@ const HOT_FIGHT_SCAN = 8;
       const cached = searchResultCache?.get(qn);
       if (cached !== undefined) return json(cached);
       const all = searchRows();
+      // The whole scan shares one normalized query: clean it once here and
+      // pass it through, so the 284 scoreMatchClean calls pay no clean-cache
+      // Map lookup per candidate (the old scoreMatch re-ran cleanCached(qn)
+      // for every row, 283 of them hitting the same entry). Every score is
+      // the same value the old body computed, so the sort and top-8 are
+      // unchanged.
+      const qc = cleanCached(qn);
       const scored = all
-        .map((c: any) => ({ c, score: scoreMatch(c, qn) }))
+        .map((c: any) => ({ c, score: qc ? scoreMatchClean(c, qn, qc) : 0 }))
         .filter((x: any) => x.score > 0)
         .sort((a: any, b: any) => b.score - a.score || b.c.power - a.c.power);
       const result = scored.slice(0, 8).map(({ c }: any) => ({
