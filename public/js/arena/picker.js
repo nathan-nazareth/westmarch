@@ -445,6 +445,16 @@ export function swapSides() {
     // advanceFocus does, so the user lands exactly on the next action
     // instead of a blank viewport.
     fightBtn.scrollIntoView({ block: "nearest" });
+    // The same visible hand-off the suggestion-link pick and prefill give
+    // when Resolve receives focus: a brief outline pulse draws the mouse
+    // user's eye to the button after a click-initiated swap, where the
+    // focus ring alone is easy to miss — skipped under reduced motion,
+    // matching the guards those hand-offs apply.
+    if (!REDUCED)
+      fightBtn.animate(
+        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+        { duration: 500, easing: "ease-out" },
+      );
   } else {
     // A disabled Resolve button swallows focus(); hand the keys to side A's
     // search box the same way the chronicle replays do, so a reader who
