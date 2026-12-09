@@ -121,13 +121,10 @@ const AGE_EFFECT: readonly number[] = (() => {
   return t as readonly number[];
 })();
 
-// Flat cell table shared by powerScore and ageEffect: one frozen 363-cell
-// array in AGE_EFFECT's build order (M: 0–120, T: 121–241, I: 242–362).
-// powerScore and ageEffect's in-band fast path pay a single VIGOR_OFFSET
-// lookup plus one add and one array read instead of the two-step dispatch
-// through the per-vigor slice tables; the cells are the same frozen values,
-// so every power stays bit-identical.
-const VIGOR_OFFSET: Record<Vigor, number> = { M: 0, T: 121, I: 242 };
+// powerScore and ageEffect's in-band fast path select the vigor base with a
+// plain string-compare branch (monomorphic for the JIT) plus one add and one
+// frozen-table read instead of a generic Record property lookup; the cells
+// are the same frozen values, so every power stays bit-identical.
 
 // Out-of-band fallback shared by ageEffect and scoreFighter: the original float
 // expressions, extracted so the integer fast paths pay no re-test of the
@@ -250,14 +247,14 @@ export function powerScore(s: Stats): number {
   // (twice per duel, plus every standings build), so the intermediate
   // local cost a stack slot and a move with no consumer. The expression
   // is unchanged, so every one-decimal power stays bit-identical.
-  // The flat cell table is now probed through the per-vigor offset inside
-  // the in-band arm of the ternary: the old two-step dispatch through the
-  // per-vigor slice tables cost an AGE_TABLE record read plus a second array
-  // read that never happened on a cache hit. The in-band fast path reads the
+  // The in-band fast path selects the vigor base by a monomorphic string-compare branch
+  // (the same frozen 0/121/242 offsets the old Record held), so the lookup is
+  // one add and one frozen-table read with no generic Record property dispatch
+  // ; the in-band fast path reads the
   // same frozen cells, so every one-decimal power stays bit-identical.
   const factor: number =
     n >= 0 && n <= 10 && d >= 0 && d <= 10
-      ? AGE_EFFECT[VIGOR_OFFSET[vigor] + n * 11 + d]!
+      ? AGE_EFFECT[(vigor === "T" ? 121 : vigor === "I" ? 242 : 0) + n * 11 + d]!
       : outOfBandAgeEffect(age, maxAge, vigor);
   // Write the finished power back onto the fighter under its declared `power`
   // field — the same deterministic write-back cache powerOf and resolveFight
