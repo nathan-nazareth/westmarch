@@ -455,11 +455,17 @@ export function swapSides() {
     // user's eye to the button after a click-initiated swap, where the
     // focus ring alone is easy to miss — skipped under reduced motion,
     // matching the guards those hand-offs apply.
-    if (!REDUCED)
+    if (!REDUCED) {
+      // The pulse rides the shared --focus-width token instead of a free 2px,
+      // so a focus-width refresh re-tunes every hand-off pulse beside all the
+      // other rings in the arena, one source — matching the suggestion-pick
+      // and prefill pulses.
+      const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
       fightBtn.animate(
-        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+        [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
         { duration: 500, easing: "ease-out" },
       );
+    }
   } else {
     // A disabled Resolve button swallows focus(); hand the keys to side A's
     // search box the same way the chronicle replays do, so a reader who
