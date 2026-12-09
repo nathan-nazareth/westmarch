@@ -1300,7 +1300,11 @@ body {
      so under the dark reading room's lamp the leaf's warmer ink re-tints the
      hint's edge instead of a frozen light-leaf hex sitting out of tune. */
   box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 18%, transparent);
-  font-size: .85rem; line-height: 1.5;
+  font-size: .85rem;
+  /* The hover hint's leading rides the shared --leading-tight step instead of a
+     free 1.5, so a type refresh re-tunes the hint beside the other mono/prose
+     leading in theme.css — one leading source across the leaf. */
+  line-height: var(--leading-tight);
   pointer-events: none;
 }
 .hint-tip[hidden] { display: none; }
