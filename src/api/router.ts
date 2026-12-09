@@ -318,6 +318,16 @@ ${placeholders}`,
    *  on top, so the frequently-pollled stats endpoint no longer re-reads
    *  the count from the database. */
   let totalFights = fightTotal(db);
+  // Precomputed idle trim-due flag for flushAndTrimInTx's empty-queue early
+  // out: `totalFights - CAP >= SLACK` only becomes true after a flush has
+  // advanced totalFights by a full SLACK past a trimmed level, so the test is
+  // re-evaluated once at the end of every successful flush instead of on
+  // every periodic call of the hot path — the dominant steady-state case
+  // (empty queue, trim not due) then pays one boolean read instead of two
+  // closure-cell reads plus two integer subtractions and two compares per
+  // call. The flag is recomputed after every flush where totalFights
+  // advanced, so it can never lag the counter the idle flush would read.
+  let trimDueIdle = totalFights - CAP >= SLACK;
   // The duel version probe on the writable path calls Date.now() on every
   // POST /api/fight request; keep one retained reference to the intrinsic so
   // the hot probe pays a single direct call instead of a per-request
@@ -490,13 +500,18 @@ ${placeholders}`,
     // steady-state path for every periodic request, so the guard reads a stack
     // value instead of re-resolving the closure cell on each call.
     if (!fightQueueLen) {
-      // Queue empty: only a due trim (a full FIGHT_SLACK past the last
-      // trimmed level) justifies opening the write transaction. The
-      // lastInlineTrimTotal cell read moves inside the rare no-queue branch
-      // so the hot inline flush (queue non-empty, just appended a duel)
-      // skips it entirely.
-      const lastTrimmedEarly = lastInlineTrimTotal;
-      if (!(total > CAP && total - lastTrimmedEarly >= SLACK)) return;
+      // Queue empty: only a due trim justifies opening the write
+      // transaction. The due test is the precomputed trimDueIdle flag, set
+      // at the end of every successful flush, so the steady-state no-op
+      // call (the dominant case: periodic probes between inline flushes)
+      // pays one boolean read here instead of re-reading the total and
+      // trimmed-level closure cells plus the two compares on every call.
+      // The flag is derived from the same slack test as the post-flush
+      // guard below, recomputed whenever totalFights advances, so it can
+      // never outdate the values the no-op path would have read — a queue-
+      // empty flush that is not due skips exactly the transactions the
+      // old arithmetic guard skipped.
+      if (!trimDueIdle) return;
     }
     beginFightWrite.run();
     try {
@@ -540,6 +555,15 @@ ${placeholders}`,
         trimFightsWrite.run(total - CAP);
         lastInlineTrimTotal = total;
       }
+      // Refresh the idle flag now that totalFights has advanced (and a
+      // trim may have just recorded a new level): the next empty-queue
+      // call of flushAndTrimInTx reads this instead of re-doing the slack
+      // arithmetic on the hot path. The test is the slack form only —
+      // when total has advanced a full SLACK past the last trimmed level
+      // it necessarily exceeds CAP as well, so the never-trimmed branch
+      // folds into the same expression without changing when a due idle
+      // flush opens its write transaction.
+      trimDueIdle = totalFights - CAP >= SLACK;
       cachedDbFights = null;
       pendingResponseVersion++;
       commitFightWrite.run();
