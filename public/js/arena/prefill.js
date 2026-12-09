@@ -1,5 +1,5 @@
 // ── Featured matchup when arriving without ?a=&b= — the classic on the bridge.
-import { REDUCED, resolveFighter, state, store } from "./core.js";
+import { REDUCED, esc, resolveFighter, state, store } from "./core.js";
 import { pick } from "./picker.js";
 import { searchRoster, topScore } from "./search.js";
 
@@ -211,7 +211,7 @@ export function prefill() {
   // hint the pick already left there.
   for (const [side, slug] of [["a", pa], ["b", pb]]) {
     if (!slug || resolveFighter(slug)) continue;
-    let msg = `“${slug}” isn’t in the roster — ${state[side]?.name ?? "a featured warrior"} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
+    let msg = `“${esc(slug)}” isn’t in the roster — ${state[side]?.name ?? "a featured warrior"} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
     // A bad slug often means a typo, not a different warrior: offer the same
     // near-miss candidates the search box would, so the reader can fix the
     // link instead of starting over. Only when the slug has no real token
@@ -220,14 +220,29 @@ export function prefill() {
     // mislead. Keep it to the closest few names; a wall of warriors reads as
     // noise next to the stand-in line.
     if (topScore(slug) === 0) {
-      const suggestions = searchRoster(slug, state[side]?.slug ?? null)
+      const otherSide = side === "a" ? "b" : "a";
+      const otherSlug = state[otherSide]?.slug;
+      // Make each candidate a one-click, in-place suggestion the way the
+      // picker's miss line does: the same delegated .sug door the picker
+      // wired (data-slug + data-side, href as the no-JS door) picks the
+      // warrior without retyping the link, and the other side's slug rides
+      // along so a settled opponent is never clobbered by the fix.
+      const near = searchRoster(slug, state[side]?.slug ?? null)
         .filter((c) => c.duellable !== false)
-        .slice(0, 3)
-        .map((c) => c.name);
-      if (suggestions.length) msg += ` Did you mean ${suggestions.join(", ")}?`;
+        .slice(0, 3);
+      if (near.length)
+        msg += ` Did you mean ${near
+          .map(
+            (c) =>
+              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(c.name)}</a>`,
+          )
+          .join(" · ")}?`;
     }
     const status = document.getElementById(`search-status-${side}`);
-    if (status) status.textContent = status.textContent ? `${status.textContent} ${msg}` : msg;
+    // Append as HTML, not textContent: the picker's miss line can already
+    // carry its own suggestion links, and a text write would flatten them to
+    // inert markup — the stand-in message must not bury the one-click doors.
+    if (status) status.innerHTML = status.innerHTML ? `${status.innerHTML} ${msg}` : msg;
   }
   // Reflect the resolved pair in the URL so a refresh or shared link keeps the same matchup.
   if (state.a?.slug || state.b?.slug) {
