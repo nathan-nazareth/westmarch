@@ -90,7 +90,14 @@ function wireSuggestionLinks() {
         // settling): hand the keys back to the side the user just picked so
         // they are not stranded on the suggestion link with no next action.
         const input = $(`input-${side}`);
-        if (input) { input.focus({ preventScroll: true }); input.scrollIntoView({ block: "nearest" }); }
+        if (input) {
+          input.focus({ preventScroll: true });
+          input.scrollIntoView({ block: "nearest" });
+          // Select the just-picked name so the next keystroke replaces it
+          // instead of appending — the same hand-off every other fallback in
+          // the module gives a reader parked on a filled box.
+          input.select();
+        }
       }
     } else {
       const otherInput = $(`input-${otherSide}`);
