@@ -1032,6 +1032,14 @@ kbd:hover {
   background: color-mix(in srgb, var(--border) 40%, var(--surface-3));
 }
 
+/* The pressed state — a key's grab signal rides the same two-step thumb
+   treatment the scrollbar already holds: hover lifts one step, active settles
+   one step deeper, so the press step stays in the single-source charcoal
+   stack instead of a free value. */
+kbd:active {
+  background: color-mix(in srgb, var(--border) 60%, var(--surface-3));
+}
+
 /* Responsive container */
 .wrap {
   max-width: 960px;

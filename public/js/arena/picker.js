@@ -971,6 +971,13 @@ export function wireSearchBoxes() {
           if (matches.length || onlyTheOpponent) {
             renderOptions(side, matches, onlyTheOpponent ? opponent : null, q);
             if (matches.length) setActive(side, e.key === "ArrowDown" ? 0 : matches.length - 1);
+          } else {
+            // A typo with no plausible near-miss: open the dead-end box so
+            // the arrow press gives a visible cue ("no warrior found — try a
+            // shorter name or a different spelling") instead of a silent no-op.
+            // The pending 60 ms debounce re-renders the same dead end through
+            // the same renderOptions path, so the two renders never conflict.
+            renderOptions(side, [], opponent, q);
           }
         } else {
           setActive(side, e.key === "ArrowDown"
