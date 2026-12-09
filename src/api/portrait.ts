@@ -30,8 +30,10 @@ export const SVG_PALETTES: Record<string, [string, string]> = {
 // lookup is byte-identical in output (the map is disjoint from the
 // input characters, so no re-escaping of inserted entities is needed).
 const XML_ESCAPE: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;" };
-const xmlEscape = (s: string): string =>
-  String(s).replace(/[&<>]/g, (ch) => XML_ESCAPE[ch]);
+// Both call sites always pass a string, so the old String() coercion was
+// dead work on the hot portrait-serving path: drop it. The scan is unchanged,
+// so the escaped bytes are byte-identical.
+const xmlEscape = (s: string): string => s.replace(/[&<>]/g, (ch) => XML_ESCAPE[ch]);
 
 /**
  * The advance widths of the characters the roster uses, in units of 1/1000 em.
