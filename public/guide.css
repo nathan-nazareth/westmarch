@@ -120,6 +120,7 @@ body {
   min-height: var(--control-height);
   text-decoration: none;
   white-space: nowrap;
+  touch-action: manipulation; /* the CTA answers to a thumb immediately — the same 300ms double-tap-zoom suppression the arena's touch buttons already ride */
   /* The glow rides the rubric token through color-mix, the same treatment
      the ::selection wash above uses - so the lamplit leaf re-rides its own
      warmer --rubric instead of a frozen light-mode hex. */
