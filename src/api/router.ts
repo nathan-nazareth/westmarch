@@ -686,7 +686,11 @@ ${placeholders}`,
   // while cutting the DB read rate in half again.
   let dataVersionCache = { version: -1, checkedAt: -Infinity };
   function currentDataVersion(): number {
-    const now = Date.now();
+    // The probe fires on every guide/roster/search/relations route through
+    // its coalesced window, so the Date.now call lands on each one. Use the
+    // same retained intrinsic the writable duel path already hoisted: one
+    // direct call instead of a per-probe global-object property lookup.
+    const now = dateNow();
     if (now - dataVersionCache.checkedAt < 8000) return dataVersionCache.version;
     let version = -1;
     try {
