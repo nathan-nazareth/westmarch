@@ -509,6 +509,10 @@ const WHY_INT_SLUG_CAP = 8192; // ids are packed 13-bit; beyond this, fall back 
 // Storing follows the why caches' cap, so both stay bounded together.
 const RESULT_INT_CACHE = new Map<number, FightResult>();
 const RESULT_STR_CACHE = new Map<string, FightResult>();
+// Whole-result cap mirrors the int-keyed why cache it rides alongside: a
+// repeat duel of a cached pair re-shares one stored FightResult instead of
+// allocating three fresh objects on the arena's hottest route.
+const RESULT_INT_CACHE_CAP = 2048;
 
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // Inline powerOf and cache in one expression: the typeof check is
@@ -613,25 +617,34 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   const idB = WHY_SLUG_IDS[probeB];
   if (typeof idA === "number" && typeof idB === "number") {
     const intKey = (idA << 13) | idB;
-    let why = WHY_INT_CACHE.get(intKey);
-    if (why !== undefined) {
-      return {
-        winnerIsFirst,
-        winner: { slug: winnerSlug, name: winnerName, power: wp },
-        loser: { slug: loserSlug, name: loserName, power: lp },
-        why,
-        canon,
-      };
+    // Whole-result fast path: a repeat duel of a cached pair re-shares one
+    // stored FightResult instead of allocating the result object plus two
+    // fresh FightSide objects on the arena's hottest route. The stored
+    // object is bit-identical to the one the miss path below builds, and
+    // every consumer reads only the six public fields — the router's
+    // symbol-keyed body memo is idempotent per pair, so sharing is safe.
+    let cachedResult = RESULT_INT_CACHE.get(intKey);
+    if (cachedResult !== undefined) {
+      return cachedResult;
     }
-    const computed = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
-    if (WHY_INT_CACHE.size < WHY_INT_CACHE_CAP) WHY_INT_CACHE.set(intKey, computed);
-    return {
+    let why = WHY_INT_CACHE.get(intKey);
+    if (why === undefined) {
+      why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
+      if (WHY_INT_CACHE.size < WHY_INT_CACHE_CAP) WHY_INT_CACHE.set(intKey, why);
+    }
+    const result: FightResult = {
       winnerIsFirst,
       winner: { slug: winnerSlug, name: winnerName, power: wp },
       loser: { slug: loserSlug, name: loserName, power: lp },
-      why: computed,
+      why,
       canon,
     };
+    // Storing alongside the why entry keeps both caches in lockstep on the
+    // same int key, so a result hit always implies the why it embeds is the
+    // same string the miss path would have read — one allocation per pair
+    // for the whole cache's lifetime.
+    if (RESULT_INT_CACHE.size < RESULT_INT_CACHE_CAP) RESULT_INT_CACHE.set(intKey, result);
+    return result;
   }
   // String-key fallback: only reached when a slug has no id — i.e. after the
   // 8 192-slug cap, where unassignable slugs would pack a 0 id and collide
