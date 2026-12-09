@@ -1275,6 +1275,10 @@ body {
      treatment the mono blocks and data cells already carry, so the
      rubric year column stays aligned across the timeline. */
   font-variant-numeric: tabular-nums;
+  /* The year label's compact cap-step leading rides the shared tight step
+     instead of inheriting the roomy prose leading, so the rubric column
+     reads tight against the event body without a free literal. */
+  line-height: var(--leading-tight);
 }
 /* The gap under an event heading rides the shared first step of the
    spacing scale instead of a free 4px, so the timeline's rhythm stays
