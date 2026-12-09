@@ -141,6 +141,17 @@ function wireHistoryList(ul) {
         clearBtn.dataset.armed = "";
         clearBtn.textContent = "Clear all?";
         clearBtn.setAttribute("aria-label", "Confirm clearing all history");
+        // A brief outline pulse marks the transition to the armed state, so a
+        // reader who just clicked "Clear" sees the button confirm the arming
+        // instead of only the label quietly changing — the same visible
+        // hand-off the picker's suggestion link gives Resolve. Skipped under
+        // reduced motion, where the changed label and aria state already carry
+        // the cue.
+        if (!REDUCED)
+          clearBtn.animate(
+            [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+            { duration: 500, easing: "ease-out" },
+          );
         clearTimeout(clearConfirmTimer);
         clearConfirmTimer = setTimeout(() => {
           delete clearBtn.dataset.armed;
