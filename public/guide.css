@@ -514,7 +514,7 @@ body {
   min-height: 24px; /* a button you can hit with a thumb */
 }
 .dict-more:hover { color: var(--rubric-soft); }
-.dict-more:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
+.dict-more:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); /* the ring's gap rides the shared 2px sub-scale step instead of a free literal — the same single-source rule the clear-search ring already holds */ }
 .dict-more[disabled] { color: var(--ink-faint); cursor: progress; text-decoration: none; }
 .dict-add { margin-top: 34px; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); background: rgba(255,252,242,.5); padding: 14px 18px; max-width: var(--measure); }
 .dict-add summary { cursor: pointer; color: var(--rubric); font-style: italic; font-size: .95rem; }
@@ -525,7 +525,7 @@ body {
   background: rgba(255,252,242,.85); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); resize: vertical;
 }
 .dict-add input:focus, .dict-add textarea:focus { border-color: var(--rubric-soft); }
-.dict-add input:focus-visible, .dict-add textarea:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
+.dict-add input:focus-visible, .dict-add textarea:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); /* the ring's gap rides the shared 2px sub-scale step instead of a free literal — the same single-source rule the clear-search ring already holds */ }
 .dict-add button { align-self: flex-start; cursor: pointer; }
 #dict-add-note { margin: 0; font-size: .85rem; min-height: 1.2em; }
 
@@ -540,7 +540,7 @@ body {
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #gloss-filter:focus { border-color: var(--rubric-soft); background: #fffcf2; }
-#gloss-filter:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
+#gloss-filter:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); /* the ring's gap rides the shared 2px sub-scale step instead of a free literal — the same single-source rule the clear-search ring already holds */ }
 
 /* The clear-search affordance: a small × tucked inside the right end of the
    filter. It is a real button (not a CSS pseudo) so it is reachable from
@@ -709,7 +709,7 @@ body {
   padding: 7px 12px; background: #fffcf2; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 .riddle-input:focus { border-color: var(--rubric-soft); }
-.riddle-input:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
+.riddle-input:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); /* the ring's gap rides the shared 2px sub-scale step instead of a free literal — the same single-source rule the clear-search ring already holds */ }
 .riddle-check-btn {
   font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
   color: #fff; background: var(--rubric); border: 1px solid var(--rubric-soft); border-radius: var(--radius-hair);
@@ -718,7 +718,7 @@ body {
   color: #fff; background: var(--rubric); border: 1px solid var(--rubric-soft); border-radius: var(--radius-sm);
 }
 .riddle-check-btn:hover { background: var(--rubric-soft); }
-.riddle-check-btn:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
+.riddle-check-btn:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); /* the ring's gap rides the shared 2px sub-scale step instead of a free literal — the same single-source rule the clear-search ring already holds */ }
 .riddle-feedback {
   margin-top: 8px; font-size: .9rem; font-style: italic; min-height: 1.2em;
 }
@@ -739,7 +739,7 @@ body {
   transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
 }
 .riddle-next:hover:not(:disabled) { background: rgba(138,47,31,.07); border-color: var(--rubric-soft); }
-.riddle-next:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: 2px; }
+.riddle-next:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); /* the ring's gap rides the shared 2px sub-scale step instead of a free literal — the same single-source rule the clear-search ring already holds */ }
 .riddle-next:disabled { opacity: .4; cursor: default; }
 
 /* ── Living Banner (Featured on /guide Contents page) ── */
