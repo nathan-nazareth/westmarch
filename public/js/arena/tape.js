@@ -454,7 +454,19 @@ document.addEventListener("keydown", (e) => {
   const t = e.target;
   if (t instanceof Element && (t.closest(".tape-row") || t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   const swap = $("swap-btn");
-  if (!swap || swap.disabled) return;
+  if (!swap || swap.disabled) {
+    // A keyboard user pressing S while the swap is locked otherwise gets no
+    // cue (the button's title only arrives on hover): a brief outline pulse
+    // on the locked button points at what it is waiting for — the same
+    // hand-off pulse prefill gives on a settled page. Skipped under reduced
+    // motion, where the lock state is already visible.
+    if (!REDUCED)
+      swap.animate(
+        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+        { duration: 500, easing: "ease-out" },
+      );
+    return;
+  }
   e.preventDefault();
   swap.click();
 });
