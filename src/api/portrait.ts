@@ -118,6 +118,14 @@ function textUnits(text: string): number {
   return units;
 }
 
+// Hoist the rounding intrinsics to module-scope locals: the card-miss path
+// floors and clamps the font sizes and the slug hash on every first render
+// of a portrait, and the global Math.* lookup costs a property access on
+// that path. The values are bit-identical to the Math.* originals.
+const floor = Math.floor;
+const max = Math.max;
+const abs = Math.abs;
+
 /** The width of `text` drawn at `size`, in pixels. */
 export function textWidth(text: string, size: number): number {
   return (textUnits(text) * size * WIDTH_MARGIN) / 1000;
@@ -127,7 +135,7 @@ export function textWidth(text: string, size: number): number {
 export function fitFontSize(text: string, maxWidth: number, maxSize: number, minSize: number): number {
   const width = textWidth(text, maxSize);
   if (width <= maxWidth) return maxSize;
-  return Math.max(minSize, Math.floor((maxSize * maxWidth) / width));
+  return max(minSize, floor((maxSize * maxWidth) / width));
 }
 
 /** The sizes the card writes a fighter's name and faction line at. */
@@ -141,7 +149,7 @@ export function cardFontSizes(name: string, factionLine: string): { name: number
 function hashCode(s: string): number {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-  return Math.abs(h);
+  return abs(h);
 }
 
 /**
