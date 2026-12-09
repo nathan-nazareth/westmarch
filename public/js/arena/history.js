@@ -80,6 +80,24 @@ function relTime(foughtAt) {
 function wireHistoryList(ul) {
   if (historyClickWired) return;
   historyClickWired = true;
+  // The two-step Clear confirmation is mouse-only by default: a keyboard
+  // reader who arms it (Enter on the Clear button) has to wait out the
+  // four-second disarm timer or click through to actually wipe the chronicle.
+  // Escape now cancels a pending "Clear all?" the same way the timer does,
+  // so a stray keyboard confirmation is undone with one well-known key.
+  (ul.closest("section") ?? ul).addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const clearBtn = document.querySelector("[data-history-clear]");
+    if (clearBtn?.dataset.armed) {
+      clearTimeout(clearConfirmTimer);
+      delete clearBtn.dataset.armed;
+      clearBtn.textContent = "Clear";
+      clearBtn.removeAttribute("aria-label");
+      // Keep the hands on the control they just escaped from so the next
+      // keystroke re-arms or moves on deliberately, not by accident.
+      clearBtn.focus({ preventScroll: true });
+    }
+  });
   (ul.closest("section") ?? ul).addEventListener("click", (e) => {
     const target = e.target instanceof Element ? e.target : null;
     const clearBtn = target?.closest("[data-history-clear]");
