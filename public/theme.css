@@ -536,6 +536,11 @@ input[type="file"]:disabled::file-selector-button { color: var(--text-mute); cur
    border break the fieldset's own border makes. */
 fieldset {
   min-width: 0;
+  /* An anchored group panel lands with the same breathing room the cards
+     above carry: the shared sp-6 offset instead of flush against the
+     viewport edge, so panel anchor landings hold one source with the
+     card and heading rules. */
+  scroll-margin-top: var(--sp-6);
   background: var(--surface-1);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-md);
