@@ -114,6 +114,14 @@ export function createRouter(platform: Platform) {
   // `qLen >= FIGHT_QUEUE_MAX - 4` drops one addition per duel — identical
   // semantics, one less hot-path operation.
   const FIGHT_QUEUE_FULL_AT = FIGHT_QUEUE_MAX - 4;
+  // Hoist the two imported chronicle constants into construction-time locals:
+  // the duel POST hot path (the arena's hottest write route) and the flush
+  // trim guard both read them on every duel, so a plain stack local drops the
+  // module-scope read those hot branches paid on each call. The values are
+  // the same FIGHT_SLACK / FIGHT_CAP the module exports, so every cadence
+  // and cutoff stays byte-identical.
+  const SLACK = FIGHT_SLACK;
+  const CAP = FIGHT_CAP;
   // A history read can flush a different number of rows each time. One
   // prepared statement per size meant every distinct flush size paid the
   // SQL parse cost again - and a 256-row INSERT is 1024 placeholders of
@@ -461,7 +469,7 @@ ${placeholders}`,
       // so the hot inline flush (queue non-empty, just appended a duel)
       // skips it entirely.
       const lastTrimmedEarly = lastInlineTrimTotal;
-      if (!(total > FIGHT_CAP && total - lastTrimmedEarly >= FIGHT_SLACK)) return;
+      if (!(total > CAP && total - lastTrimmedEarly >= SLACK)) return;
     }
     beginFightWrite.run();
     try {
@@ -491,8 +499,8 @@ ${placeholders}`,
       // duels, so `total - lastTrimmed >= FIGHT_SLACK` already implies
       // `total > lastTrimmed` in every reachable state - the guard clause is
       // dead and the hot flush path drops one compare per chronicle batch.
-      if (total > FIGHT_CAP && total - lastTrimmed >= FIGHT_SLACK) {
-        trimFightsWrite.run(total - FIGHT_CAP);
+      if (total > CAP && total - lastTrimmed >= SLACK) {
+        trimFightsWrite.run(total - CAP);
         lastInlineTrimTotal = total;
       }
       cachedDbFights = null;
@@ -1396,7 +1404,7 @@ const HOT_FIGHT_SCAN = 8;
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
         // batches so the duel path stays cheap. MAX(id) still counts them all.
-        if (fightsSinceTrim >= FIGHT_SLACK) {
+        if (fightsSinceTrim >= SLACK) {
           fightsSinceTrim = 0;
           // The append above has just queued this duel, so the queue is never
           // empty on a batch boundary: the former fightQueueLen === 0 skip
