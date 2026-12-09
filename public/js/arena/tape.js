@@ -22,6 +22,13 @@ const TAPE_BY_KEY = new Map(TAPE.map((r) => [r.key, r]));
 // from a half-picked duel into a full one can re-open a collapsed tape (below)
 // without overriding a manual collapse made while both sides were already set.
 let bothPrev = false;
+// Tracks whether the Resolve button was ready on the last update, so the single
+// transition into a ready duel (both sides filled, different warriors, not mid-
+// resolve) can bring the button gently into view for a reader who just named the
+// last fighter and is parked out of sight of it. No scroll on repeats — only the
+// one false→true edge — and "nearest" so a reader already looking at the button
+// is never yanked.
+let fightReadyPrev = false;
 
 export function updateCenter() {
   const both = !!(state.a && state.b);
@@ -337,7 +344,14 @@ export function updateFightButton() {
   const both = !!(state.a && state.b);
   const same = both && state.a.slug === state.b.slug;
   btn?.toggleAttribute("disabled", !both || same || state.resolving);
-  btn?.classList.toggle("is-ready", both && !same && !state.resolving);
+  const ready = both && !same && !state.resolving;
+  btn?.classList.toggle("is-ready", ready);
+  // The one transition into a ready duel (the last fighter just named): bring
+  // the button into view for a reader parked off-screen — "nearest" keeps a
+  // reader already looking at it undisturbed, and the flag fires only on the
+  // false→true edge so repeats never re-scroll.
+  if (ready && !fightReadyPrev) btn?.scrollIntoView({ block: "nearest" });
+  fightReadyPrev = ready;
   // A disabled Resolve button otherwise offers no explanation; a hover title
   // says what it's waiting for without stealing focus or scrolling like the
   // error panel does.
