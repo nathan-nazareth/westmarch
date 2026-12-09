@@ -183,10 +183,27 @@ export interface GlossaryHit {
 const cleanRe = /[^a-z0-9]+/g;
 const clean = (s: string) => s.replace(cleanRe, "");
 
+// The search hot path runs scoreEntry over every glossary entry on every
+// /api/guide/search, so the two normalisation passes on the entry name cost
+// one NFD normalise + one clean regex per entry per query (~838 passes for
+// a 419-entry book). Memoise the cleaned, normalised name ONCE on the entry
+// object: the value is a pure function of e.name (the entries are built a
+// single time and never mutated), so every later search re-reads one stored
+// string instead of re-paying both passes — every score and verdict stays
+// bit-identical.
+const CLEAN_NAME = "_cleanName" as unknown as keyof GlossaryEntry;
+function cleanNameOf(e: GlossaryEntry): string {
+  const memo = e[CLEAN_NAME];
+  if (typeof memo === "string") return memo;
+  const value = clean(glossNorm(e.name));
+  (e as unknown as Record<string, unknown>)[CLEAN_NAME] = value;
+  return value;
+}
+
 function scoreEntry(e: GlossaryEntry, q: string, qWords: string[]): { score: number; via: string } {
   const qc = clean(q);
   const nameN = glossNorm(e.name);
-  const nameC = clean(nameN);
+  const nameC = cleanNameOf(e);
   let best = 0;
   let via = "";
 
