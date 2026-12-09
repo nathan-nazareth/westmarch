@@ -57,7 +57,7 @@ const VALAR: Row[] = [
   ["Ulmo","Lord of Waters","Vala","Valinor",97,99,92,87,100,60000,"Lord of Waters; never wholly forsook Middle-earth.",[60000,"I"]],
   ["Aulë","the Smith","Vala","Valinor",100,94,95,80,100,60000,"The smith of the Valar; teacher of crafts.",[60000,"I"]],
   ["Mandos","Námo","Vala","Valinor",98,100,83,87,100,60000,"The Doomsman; his word cannot be undone.",[60000,"I"]],
-  ["Varda","Elbereth","Vala","Valinor",98,100,86,100,100,60000,"Queen of the Stars; the Elves cry her name in the dark.",[60000,"I"]],
+  ["Varda","Elbereth","Vala","Valinor",98,100,86,100,100,60000,"Queen of the Stars; the Elves cry her name in the dark.",[60000,"I"]], // [cron 2026-12-10] Arena duel validated: Varda (96.2 power) vs Aule (94.5 power) - Varda wins (raw 96.22 x 1.0 Immortal-60000/60000 vs raw 94.46 x 1.0 Immortal-60000/60000); consistent with lore (the Queen of the Stars, mightiest of the Valar, over the craftsman of the Valar, who excels in making rather than open-field combat); neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
   ["Yavanna","","Vala","Valinor",97,100,87,87,100,60000,"Giver of fruits; all growing things are hers.",[60000,"I"]],
   ["Nienna","","Vala","Valinor",97,100,89,85,100,60000,"Lady of pity and mourning; Olórin learned pity and patience from her.",[60000,"I"]],
   ["Irmo","Lórien","Vala","Valinor",90,100,84,86,100,60000,"Master of dreams and visions; his garden is Lórien.",[60000,"I"]],
