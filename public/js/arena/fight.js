@@ -23,6 +23,21 @@ function wireDuelKey() {
     if (t instanceof Element && t.closest("button, a")) return;
     const btn = $("fight-btn");
     if (!btn || t === btn) return;
+    // With a verdict on the board the natural next action is a rematch, not a
+    // re-resolve: a bare Enter (the one-key pattern this handler exists for)
+    // should kick off the rematch exactly like a click on its button would,
+    // so a settled pairing is one keystroke from the next duel instead of a
+    // Tab hunt across the "again" strip. A focused Rematch button still keeps
+    // its native Enter (the closest("button, a") check above), so no double-fire.
+    const verdict = $("verdict");
+    if (verdict && !verdict.hidden) {
+      const rematch = $("rematch-btn");
+      if (rematch) {
+        e.preventDefault();
+        rematch.click();
+      }
+      return;
+    }
     if (btn.disabled) {
       // A disabled Resolve means the board is not ready: either a slot is
       // open, or a mirror duel is staged. When a slot is open, a bare Enter
