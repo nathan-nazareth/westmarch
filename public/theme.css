@@ -807,6 +807,12 @@ abbr[title] {
   text-decoration-color: var(--text-mute);
 }
 
+/* An address is the one text face the floor still left to the browser's
+   default italic: dropping the slant joins the cite rule above, so a
+   contact block typesets in the shared floor's own voice instead of a
+   second, engine-supplied one — no palette or spacing value moves. */
+address { font-style: normal; }
+
 /* Tables — the quiet data treatment: collapsed hairlines on the soft border
    tier, header cells one step up the charcoal stack in the dimmed text
    tier, and cell padding on the shared spacing scale so a table on any
