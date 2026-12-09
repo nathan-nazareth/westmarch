@@ -451,8 +451,15 @@ ${placeholders}`,
     // Hoist the trim level into a stack local: the no-op early-out is the
     // steady-state path for every periodic request, so the guard reads a stack
     // value instead of re-resolving the closure cell on each call.
-    const lastTrimmedEarly = lastInlineTrimTotal;
-    if (!fightQueueLen && !(total > FIGHT_CAP && total - lastTrimmedEarly >= FIGHT_SLACK)) return;
+    if (!fightQueueLen) {
+      // Queue empty: only a due trim (a full FIGHT_SLACK past the last
+      // trimmed level) justifies opening the write transaction. The
+      // lastInlineTrimTotal cell read moves inside the rare no-queue branch
+      // so the hot inline flush (queue non-empty, just appended a duel)
+      // skips it entirely.
+      const lastTrimmedEarly = lastInlineTrimTotal;
+      if (!(total > FIGHT_CAP && total - lastTrimmedEarly >= FIGHT_SLACK)) return;
+    }
     beginFightWrite.run();
     try {
       flushFightsInTx();
