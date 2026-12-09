@@ -225,12 +225,25 @@ export const db: DbHandle = {
   exec: (sql: string) => rawDb.exec(sql),
   close: () => rawDb.close(),
   transaction: (fn: () => void) => {
+    // BEGIN runs outside the rollback net: when it loses the write lock
+    // (SQLITE_BUSY after the busy_timeout) no transaction is open, so a
+    // ROLLBACK would fail itself and mask the busy error the caller needs
+    // to retry. Letting it propagate instead keeps the chronicle write
+    // path free of a spurious failed-write on the journal.
     beginStmt.run();
     try {
       fn();
       commitStmt.run();
     } catch (err) {
-      rollbackStmt.run();
+      // Unwind only as far as the driver allows: if the failing commit
+      // already reverted the transaction, a second ROLLBACK throws "no
+      // transaction is active" on top of the real error. Swallow that
+      // secondary failure and rethrow the original.
+      try {
+        rollbackStmt.run();
+      } catch {
+        /* transaction already closed by the driver */
+      }
       throw err;
     }
   },
