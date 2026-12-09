@@ -569,6 +569,11 @@ document.addEventListener("click", (e) => {
   }
   const sortBtn = target?.closest("#history-sort-toggle");
   if (sortBtn && !sortBtn.disabled && !sortBtn.hidden) {
+    // A keyboard reader who armed the toggle holds it focused; disabling it
+    // for the settle window drops focus to the body, so remember whether the
+    // toggle owned the keys and hand them back when it re-arms — otherwise a
+    // keyboard-only order flip strands the reader hunting for the button.
+    const toggleHeldFocus = document.activeElement === sortBtn;
     // Disable the toggle for the settle window so a rapid second tap cannot
     // flip the order and fire a second loadHistory() mid-render, which would
     // race the first re-render and leave the list in a torn state (the same
@@ -581,6 +586,7 @@ document.addEventListener("click", (e) => {
     // lands a tick later, so scrolling the old layout would miss the new top.
     loadHistory().then(() => {
       sortBtn.disabled = false;
+      if (toggleHeldFocus) sortBtn.focus({ preventScroll: true });
       // Flipping the order rewrites the whole visible page: bring the first
       // chronicle row back into view so the reader sees the effect of the
       // toggle instead of landing on unchanged surrounding content. A
