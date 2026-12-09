@@ -112,7 +112,9 @@ h1 {
   background: var(--panel-raised);
   box-shadow: 0 0 0 var(--focus-width) var(--gold-wash); /* ring spread rides the shared --focus-width token instead of a free 3px */
 }
-.searchbox input::placeholder { color: var(--quiet); }
+.searchbox input::placeholder { color: var(--quiet); transition: opacity var(--duration) var(--ease); }
+/* The placeholder's settle mirrors the guide's search leaf — the same medium motion its focus wash already rides — and fades to the guide's one quiet step when the box is hovered or focused, so both sheets hold to one motion source. */
+.searchbox:hover input::placeholder, .searchbox input:focus::placeholder { opacity: 0.5; }
 /* Keep autofilled values readable on the dark arena panel */
 .searchbox input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 40px var(--panel) inset;
