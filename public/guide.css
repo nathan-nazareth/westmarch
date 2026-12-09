@@ -1271,6 +1271,10 @@ body {
      holds to one source with the event gap and the mobile padding below. */
   padding-top: var(--sp-1); font-size: .8rem; font-weight: 700;
   letter-spacing: .05em; text-transform: uppercase; color: var(--rubric);
+  /* Digits in a year label hold one constant width — the same numeric
+     treatment the mono blocks and data cells already carry, so the
+     rubric year column stays aligned across the timeline. */
+  font-variant-numeric: tabular-nums;
 }
 /* The gap under an event heading rides the shared first step of the
    spacing scale instead of a free 4px, so the timeline's rhythm stays
