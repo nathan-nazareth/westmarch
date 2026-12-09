@@ -289,7 +289,12 @@ h1, h2, h3, h4, h5, h6 {
   scroll-margin-top: var(--sp-6);
 }
 
-h1 { font-size: 2rem; }
+ /* H1 rides the same display scale but scales down gently on narrow
+    viewports instead of holding the desktop 2rem step and squeezing the
+    title: a 1.6rem floor, a 1vw rise, a 2rem cap — the cap stays the
+    desktop step, so the heading type scale keeps one source while small
+    screens get breathing room. */
+h1 { font-size: clamp(1.6rem, 1.25rem + 1vw, 2rem); }
 h2 { font-size: 1.4rem; }
 h3 { font-size: 1.1rem; }
 h4 { font-size: 1rem; }
