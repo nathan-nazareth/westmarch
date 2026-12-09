@@ -27,7 +27,11 @@ let clearConfirmTimer;
 let historyClockStarted = false;
 // Track how many rows the user has scrolled through via "Show more";
 // reset whenever the list refreshes after a clear or stale-row dismiss.
-let historyOffset = 0;
+// A shared "Copy link" carries the reader's depth into the chronicle; read
+// it back so a shared link reopens the page its sharer was looking at
+// instead of silently snapping to the top of the list.
+const _sp0 = new URLSearchParams(location.search);
+let historyOffset = Math.max(0, parseInt(_sp0.get("hist-offset") || "0", 10) || 0);
 // A second "Show more" tap before the first append settles would page the
 // offset twice in one burst: hold a pending flag until the re-render lands.
 let pagingPending = false;
@@ -41,7 +45,12 @@ const readOrder = () => {
 const writeOrder = (asc) => {
   try { localStorage.setItem("hist-asc", asc ? "1" : "0"); } catch { /* no room for it */ }
 };
-let historyAsc = readOrder(); // true = oldest first, false = newest first (default)
+// A shared link's explicit order (the ?hist-asc= param a "Copy link" wrote)
+// beats this browser's remembered preference: the reader who opened the
+// share lands on the order the sharer was looking at, and the visit writes
+// it back, so their next unlinked load follows suit.
+const _qsOrder = _sp0.get("hist-asc");
+let historyAsc = _qsOrder === null ? readOrder() : _qsOrder === "1";
 const PAGE_SIZE = 8;
 
 /* "3 days ago" beats "MM-DD HH:MM"; fall back to the date for far-past fights */
@@ -312,6 +321,7 @@ export async function loadHistory() {
       clearBtn.setAttribute("hidden", "");
     }
     hideSortToggle();
+    hideCopyLinkButton();
     hideMoreButton();
     return;
   }
@@ -363,8 +373,10 @@ export async function loadHistory() {
   // The sort toggle only makes sense when there are multiple pages to traverse.
   if (totalRows > PAGE_SIZE) {
     showSortToggle();
+    showCopyLinkButton();
   } else {
     hideSortToggle();
+    hideCopyLinkButton();
   }
   if (historyAsc) {
     // Ascending mode pages from the front of the array — cap it at the list size.
@@ -383,6 +395,21 @@ export async function loadHistory() {
 }
 
 let moreWired = false;
+// "Copy link" rides the same show/hide rhythm as the sort toggle: it only
+// makes sense when a reader has paged deep into the chronicle, and it shares
+// the delegated click path so the markup stays free of inline handlers.
+function showCopyLinkButton() {
+  const btn = $("history-copy-link");
+  if (!btn) return;
+  btn.hidden = false;
+  btn.setAttribute("aria-pressed", "false");
+}
+function hideCopyLinkButton() {
+  const btn = $("history-copy-link");
+  if (!btn) return;
+  btn.hidden = true;
+  btn.setAttribute("hidden", "");
+}
 function showMoreButton(remaining) {
   const btn = $("history-show-more");
   if (!btn) return;
@@ -478,6 +505,42 @@ document.addEventListener("click", (e) => {
         (focusable ?? b ?? ul)?.focus({ preventScroll: true });
       }
     });
+    return;
+  }
+  const copyBtn = target?.closest("#history-copy-link");
+  if (copyBtn && !copyBtn.hidden) {
+    // A paged reader shares the view, not just the page: encode the current
+    // sort order and page depth into the link so a shared chronicle reopens
+    // exactly where the sharer was looking. The order rides a query param
+    // (hist-asc), not localStorage, because a friend's browser holds its own.
+    const sp = new URLSearchParams(location.search);
+    sp.set("hist-asc", historyAsc ? "1" : "0");
+    if (historyOffset > 0) sp.set("hist-offset", String(historyOffset));
+    const href = `${location.pathname}?${sp}${location.hash}`;
+    const done = () => {
+      copyBtn.textContent = "Link copied";
+      copyBtn.setAttribute("aria-pressed", "true");
+      clearTimeout(copyBtn._copyT);
+      copyBtn._copyT = setTimeout(() => {
+        copyBtn.textContent = "Copy link";
+        copyBtn.setAttribute("aria-pressed", "false");
+      }, 1500);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(href).then(done, () => { done(); });
+    } else {
+      // A clipboard API the page cannot reach (an insecure context, a blocked
+      // permission) falls back to a transient selection the reader can grab.
+      const ta = document.createElement("textarea");
+      ta.value = href;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch { /* no grab, no harm */ }
+      ta.remove();
+    }
     return;
   }
   const sortBtn = target?.closest("#history-sort-toggle");
