@@ -228,13 +228,12 @@ export function powerScore(s: Stats): number {
   // so the one-decimal power stays bit-identical.
   let raw: number = (s as Fighter).raw as number;
   if (typeof raw !== "number") {
-    const { strength, mental, weapon, agility, experience } = s;
-    raw =
-      weapon * W_WEAPON +
-      strength * W_STRENGTH +
-      experience * W_EXP +
-      mental * W_MENTAL +
-      agility * W_AGILITY;
+    // Delegate the weighted sum to rawScore — the single source of truth for
+    // the five-multiplier expression — instead of re-typing it here: the cold
+    // cache-miss path no longer re-destructures the five stats, and the two
+    // copies can no longer diverge. rawScore returns the identical value, so
+    // the one-decimal power stays bit-identical.
+    raw = rawScore(s);
     (s as Fighter).raw = raw;
   }
   const n = age | 0, d = maxAge | 0;
