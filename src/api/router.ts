@@ -62,24 +62,7 @@ export function createRouter(platform: Platform) {
   // on every periodic trim — avoids re-parsing the SQL string that is only
   // ever executed during batch flushes.
   const trimFightsWrite = db.prepare("DELETE FROM fights WHERE id <= ?");
-  // Pre-prepare the /api/fights db-backfill read: a backfill cache miss
-  // happens at most once per flush batch, but the most-polled endpoint
-  // should not re-parse the SQL string on every miss — bind the statement
-  // once at construction, mirroring trimFightsWrite above.
-  // Pre-prepare the /api/fights backfill in one JOIN: the db page and the
-  // names it displays are a single rowid-join over the characters PK, so the
-  // polled endpoint's rare backfill path pays one indexed statement instead
-  // of a row read plus a 15-slot UNION name lookup the id→name scratch,
-  // Map and bind buffer existed to feed. The rows are the same eight newest
-  // fights, the same DESC order, the same names — byte-identical to the old
-  // two-step build, with no per-miss dedupe or Map work at all.
-  const dbBackfillNames = db.prepare(
-    "SELECT w.name AS winner, l.name AS loser, f.fought_at FROM fights f " +
-    "JOIN characters w ON w.id = f.winner_id " +
-    "JOIN characters l ON l.id = f.loser_id " +
-    "ORDER BY f.id DESC LIMIT 8",
-  );
-  // Pre-prepare the backfill-miss name lookup: the 15-constant UNION IN-query
+// Pre-prepare the backfill-miss name lookup: the 15-constant UNION IN-query
   // was re-parsed on every /api/fights backfill cache miss (at most one per
   // flush batch, but the parse is the only per-miss cost the most-polled
   // endpoint paid after the row read). Binding it once at construction,
