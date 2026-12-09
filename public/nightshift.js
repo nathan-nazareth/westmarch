@@ -366,6 +366,15 @@ document.addEventListener("keydown", (e) => {
     setFilter("all");
     return;
   }
+  // "a" also returns to the all-sessions view: a reader cycling the numbered
+  // state filters (1–6) has a plain-letter exit back to the full board, the
+  // same quick-exit shape 0 already carries. A press on the "all" view is a
+  // no-op, exactly like 0, and never steals from the 1–6 or r presses.
+  if (e.key.toLowerCase() === "a") {
+    e.preventDefault();
+    setFilter("all");
+    return;
+  }
   // Escape undoes the current narrowed view: when a filter other than "all" is
   // active, one keypress resets the board back to every session instead of
   // hunting for the "all" chip — the same quick-exit shape the arena's
