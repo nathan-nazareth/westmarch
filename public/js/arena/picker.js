@@ -161,6 +161,11 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
         // A mouse pick deep in the list can leave the box off-screen; bring
         // it into view so the user sees exactly where the hands landed.
         input.scrollIntoView({ block: "nearest" });
+        // The refusal line names the remedy (read the Red Book page or retype)
+        // — "nearest" on the input alone can leave that status just off-screen,
+        // so bring it into view too: the reader sees the why, not just an
+        // emptied field.
+        document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
       }
     }
     return;
