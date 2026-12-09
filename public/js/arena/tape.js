@@ -385,3 +385,20 @@ export function showError(msg) {
   }
 }
 export function hideError() { $("arena-error").hidden = true; }
+
+// S to swap, from anywhere: a keyboard reader resting in the search fields or
+// the roster can reverse the lineup without tabbing down to a tape row. The
+// tape row's own keydown handler owns the shortcut there, so this document
+// listener skips tape rows (a double firing would swap the sides twice and
+// land back on the same lineup); text entry never triggers it, and the locked
+// Swap button keeps the shortcut inert while a pick settles or a mirrored
+// lineup stands.
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t instanceof Element && (t.closest(".tape-row") || t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  const swap = $("swap-btn");
+  if (!swap || swap.disabled) return;
+  e.preventDefault();
+  swap.click();
+});
