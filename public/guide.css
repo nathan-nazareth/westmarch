@@ -429,6 +429,13 @@ body {
   transform: translateY(-1px);
 }
 .arena-cta:active { transform: translateY(0); }
+.arena-cta:focus-visible {
+  /* The keyboard focus ring mirrors the shared rubric treatment the sibling
+     .arena-link:focus-visible already carries — the --focus-width / --space-1
+     step riding the shared floor, so the CTA answers to the keyboard too. */
+  outline: var(--focus-width) solid var(--rubric);
+  outline-offset: var(--space-1);
+}
 
 /* relations */
 .rels { margin-top: 36px; max-width: var(--measure); }
