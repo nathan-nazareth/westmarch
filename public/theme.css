@@ -896,7 +896,7 @@ pre {
   /* Block code rides the same compact type step the inline code chrome
      already reads in, so a code panel never typesets larger than the
      inline tokens it contains — one mono step across both. */
-  font-size: 0.85rem;
+  font-size: 0.85em;
   /* A shared tab stop instead of the browser's default 8-space tab, so
      code blocks keep consistent indentation across engines. */
   tab-size: 4;
