@@ -112,6 +112,9 @@ body {
   letter-spacing: .04em;
   color: var(--paper);
   background: linear-gradient(180deg, var(--rubric), var(--rubric-soft));
+  /* The CTA settles with the same fast motion the brand already rides —
+     the shared --duration-fast/--ease tokens, no free values. */
+  transition: background var(--duration-fast) var(--ease);
   border: 1px solid var(--rubric-soft);
   border-radius: var(--radius-pill);
   /* Pill padding rides the shared spacing scale (--sp-2/--sp-3) instead of
