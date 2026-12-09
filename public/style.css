@@ -928,7 +928,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
    exactly which part of each dropdown name answered their query — names like
    "Luthien Tinuviel" light up the matching segment as you type. */
 .dropdown mark {
-  background: rgba(201, 162, 39, .28);
+  background: color-mix(in srgb, var(--gold) 28%, transparent);
   color: inherit;
   /* The match highlight rides the shared mark treatment in the theme floor
      (xs radius, sub-scale padding) instead of its own free 2px/1px
