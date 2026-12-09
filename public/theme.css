@@ -352,6 +352,10 @@ ul li, ol li { margin: 0 0 var(--sp-1); text-wrap: pretty; }
    dt label already rides the dimmed tier, so only the item gap applies and
    the wrapping floor stays where prose needs it. */
 dl dt, dl dd { margin: 0 0 var(--sp-1); }
+/* Definition descriptions get the same ragged-last-line care as p and li —
+   the shared pretty-wrap floor, so a dd that wraps doesn't strand a lone
+   word on its closing line. */
+dl dd { text-wrap: pretty; }
 /* Definition terms read as quiet chrome, not a second voice: the dimmed
    text tier and one step of weight, riding the same muted treatment the
    table headers already give their label row. */
