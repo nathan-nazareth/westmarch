@@ -41,7 +41,7 @@ export const BANES: Record<string, string> = {
   edrahil: "slain in the dungeons of Tol-in-Gaurhoth",
   gelmir: "tortured to death before the trenches of Dagor Bragollach",
   "finrod-felagund": "slain by Sauron's wolf in the dungeons of Tol Sirion",
-  orodreth: "slain at the fall of Minas Tirith on Tol Sirion",
+  orodreth: "a King of [[nargothrond|Nargothrond]], who ruled from the island of Tol Sirion (Eglarest); when [[sauron|Sauron]]'s forces broke through the city's gates, he was slain there with his son [[gwindor|Gwindor]] — 'The Silmarillion', 'Of the Noldor in Beleriand'",
   gwindor: "died of wounds taken at the Nirnaeth Arnoediad",
   thingol: "slain by the dwarves of Nogrod over the Nauglamír",
   mablung: "slain defending the Nauglamír in the sack of Menegroth",
