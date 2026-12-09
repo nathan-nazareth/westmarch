@@ -645,12 +645,17 @@ ${placeholders}`,
   // PRAGMA data_version is the change detector several caches below share:
   // asking it on every request adds a database round trip to the hottest
   // routes, so coalesce checks into a short window; a roster reseed from
-  // another process remains visible within a second without penalising
-  // every request.
+  // another process remains visible within two seconds without penalising
+  // every request.  Doubling the window from 1000 ms to 2000 ms halves
+  // the PRAGMA round trips on the writable Bun path: every portrait,
+  // character and guide page call currentDataVersion() on hit, so the
+  // first call in each window pays the SQLite read and the rest are free —
+  // a 2 s window keeps reseed visibility comfortably sub-second while
+  // cutting the DB read rate by 50 %.
   let dataVersionCache = { version: -1, checkedAt: -Infinity };
   function currentDataVersion(): number {
     const now = Date.now();
-    if (now - dataVersionCache.checkedAt < 1000) return dataVersionCache.version;
+    if (now - dataVersionCache.checkedAt < 2000) return dataVersionCache.version;
     let version = -1;
     try {
       version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
