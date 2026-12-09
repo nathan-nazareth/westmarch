@@ -978,7 +978,7 @@ const HOT_FIGHT_SCAN = 8;
   // Generated portrait cards are deterministic but relatively expensive to
   // lay out. Cache one card per fighter; the fingerprint invalidates it
   // when a reseed changes the metadata shown on the card.
-  const portraitSvgCache = new Map<string, { character: any; svg: string; etag: string; headers: Record<string, string> }>();
+  const portraitSvgCache = new Map<string, { character: any; svg: string; etag: string; headers: Record<string, string>; r200: any; r304: any }>();
 
   // A picture file's extension, content type and etag are fixed for the
   // lifetime of the file, so compute them once per file instead of
@@ -1255,21 +1255,21 @@ const HOT_FIGHT_SCAN = 8;
       if (!cachedPortrait || cachedPortrait.character !== c) {
         const svg = portraitSVG(c);
         const etag = `"portrait-${rosterHash(svg)}"`;
-        // The SVG and its etag are fixed for the row, so the header object
-        // is built once per cache entry: a portrait poll then reuses the
-        // same object on every request, like the file path's memoized
-        // headers - no per-request object allocation on the hot read path.
-        cachedPortrait = { character: c, svg, etag, headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag } };
+        const headers = { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag };
+        // The 200 and 304 results are pure functions of the pinned entry, so
+        // both are pre-built once per cache entry - mirroring the
+        // character-page cache: a repeat portrait poll pays one header
+        // compare and returns a pinned object instead of allocating a fresh
+        // result on every request for an imageless fighter.
+        cachedPortrait = {
+          character: c, svg, etag, headers,
+          r200: { type: "body", status: 200, body: svg, mime: "image/svg+xml; charset=utf-8", headers },
+          r304: { type: "body", status: 304, body: "", mime: "text/plain", headers },
+        };
         portraitSvgCache.set(c.slug, cachedPortrait);
       }
-      const headers = cachedPortrait.headers;
-      if (req.headers["if-none-match"] === cachedPortrait.etag) {
-        return { type: "body", status: 304, body: "", mime: "text/plain", headers };
-      }
-      return {
-        type: "body", status: 200, body: cachedPortrait.svg, mime: "image/svg+xml; charset=utf-8",
-        headers,
-      };
+      if (req.headers["if-none-match"] === cachedPortrait.etag) return cachedPortrait.r304;
+      return cachedPortrait.r200;
     }
 
     if (path === "/api/fight" && req.method === "POST") {
