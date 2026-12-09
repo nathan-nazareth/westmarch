@@ -4,7 +4,13 @@ import { content, esc, setTitle, setDescription, getJson, failed, notFound, erro
 export async function renderCharacter(slug) {
   const d = await getJson(`/api/guide/character/${slug}`);
   if (failed(d)) return errorPanel("This page");
-  if (notFound(d) || !d || !d.name) { content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents.</a></p>`; return; }
+  if (notFound(d) || !d || !d.name) {
+    // A dead deep link is not a dead end: the glossary's index covers
+    // people, places and words, so offer a pre-filled search door as well
+    // as the contents page.
+    content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug)}">search the glossary</a>.</p>`;
+    return;
+  }
   setTitle(d.name);
   setDescription(d.desc_html);
   const badges = (d.books || []).map((b) => `<span class="badge book">${esc(b)}</span>`).join("");
@@ -67,7 +73,10 @@ export async function renderCharacter(slug) {
 export async function renderPlace(slug) {
   const d = await getJson(`/api/guide/place/${slug}`);
   if (failed(d)) return errorPanel("This page");
-  if (notFound(d) || !d || !d.name) { content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents.</a></p>`; return; }
+  if (notFound(d) || !d || !d.name) {
+    content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug)}">search the glossary</a>.</p>`;
+    return;
+  }
   setTitle(d.name);
   setDescription(d.desc_html);
   content().innerHTML = `
@@ -90,7 +99,10 @@ export async function renderPlace(slug) {
 export async function renderArticle(slug) {
   const d = await getJson(`/api/guide/article/${slug}`);
   if (failed(d)) return errorPanel("This page");
-  if (notFound(d) || !d || !d.title) { content().innerHTML = `<p class="quiet">No such article. <a href="/guide">Contents.</a></p>`; return; }
+  if (notFound(d) || !d || !d.title) {
+    content().innerHTML = `<p class="quiet">No such article. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug)}">search the glossary</a>.</p>`;
+    return;
+  }
   setTitle(d.title);
   setDescription(d.html);
   saveHub(`/guide/article/${slug}`, d.title);
