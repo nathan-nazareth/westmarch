@@ -1337,7 +1337,9 @@ body {
     A text input under 16px (1rem) makes Safari rescale the whole page when
     the field gains focus on a phone. The arena already bumps its filter to
     1rem on small screens; the leaf's filter gets the same treatment so
-    focusing the guide search no longer zooms the page. */
-@media (max-width: 768px) {
+    focusing the guide search no longer zooms the page. The boundary rides
+    the arena's tablet step (900px) instead of the phone step, so a leaf in
+    a tablet's browser pane holds the same zoom-proof 16px floor. */
+@media (max-width: 900px) {
   .guide-search input { font-size: 1rem; }
 }
