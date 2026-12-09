@@ -733,7 +733,13 @@ export function renderRanks() {
     const linkLabel = partner
       ? `replay ${esc(c.name)} vs ${esc(partner.name)} (ranked ${rank})`
       : `replay ${esc(c.name)} (ranked ${rank})`;
-    li.innerHTML = `<a class="rank-link" href="/arena?${q}" title="${linkLabel}" aria-label="${esc(c.name)}, ranked ${rank}${partner ? ` versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${esc(c.kind ?? c.species)} · ⚡${c.power}</span>`;
+    // The species/power detail renders in the `.p` span *outside* the rank
+    // link, so it is visible but not part of the link's accessible name: a
+    // keyboard or screen-reader reader tabbing onto the link would hear only
+    // the warrior and rank. Fold the kind and power into the aria-label so the
+    // row is fully self-describing without changing the visible layout.
+    const kind = esc(c.kind ?? c.species);
+    li.innerHTML = `<a class="rank-link" href="/arena?${q}" title="${linkLabel}" aria-label="${esc(c.name)}, ranked ${rank} · ${kind} ⚡${c.power}${partner ? `, versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${kind} · ⚡${c.power}</span>`;
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";
