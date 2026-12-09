@@ -18,6 +18,10 @@ const TAPE = [
 // Key the rows by key so markTapeLeads' per-iteration lookup is a map read
 // instead of a linear scan of the seven rows.
 const TAPE_BY_KEY = new Map(TAPE.map((r) => [r.key, r]));
+// Tracks whether the last render had both sides filled, so the one transition
+// from a half-picked duel into a full one can re-open a collapsed tape (below)
+// without overriding a manual collapse made while both sides were already set.
+let bothPrev = false;
 
 export function updateCenter() {
   const both = !!(state.a && state.b);
