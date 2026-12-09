@@ -3,6 +3,15 @@ import { $, REDUCED, esc, hooks, isEldest, state, wait } from "./core.js";
 import { markTapeLeads, hideError, showError, updateCenter, updateFightButton } from "./tape.js";
 import { loadHistory, recordMatchup, refreshFooter } from "./history.js";
 
+// clearResult's two scrollIntoView hops test the 900px mobile/desktop
+// split twice per call. A live MediaQueryList read is one of the costlier
+// DOM probes available; memoize its boolean and keep it fresh through the
+// one 'change' event a resize past the breakpoint fires, so the hot path
+// drops to two plain reads while the scroll targets stay byte-identical.
+const _mql900 = matchMedia("(max-width: 900px)");
+let _isNarrow = _mql900.matches;
+_mql900.addEventListener("change", (e) => { _isNarrow = e.matches; });
+
 /* One-key duel start from anywhere: when the Resolve button is armed and the
    reader is not typing, Enter kicks off the verdict the way a click does, so
    a settled pairing is one keystroke from its outcome instead of a hunt for
@@ -408,7 +417,7 @@ export function clearResult() {
   // hop back to the board when the reader sat down on the just-hidden verdict.
   {
     const target = !state.a ? "input-a" : !state.b ? "input-b" : "fight-btn";
-    if (matchMedia("(max-width: 900px)").matches) {
+    if (_isNarrow) {
       $(target)?.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
     } else {
       $(target)?.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
