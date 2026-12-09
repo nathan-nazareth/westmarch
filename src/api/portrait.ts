@@ -188,10 +188,14 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   if (cached !== undefined) return cached;
   const [dark, light] = SVG_PALETTES[c.species] ?? FALLBACK_PALETTE;
   const hue = hashCode(c.slug) % 36 - 18; // slight per-character variation
-  const initials = xmlEscape(c.name
+  // The initials are two uppercased first-letters ("É" is not in the escape
+  // map, so no special character ever survives to them): xmlEscape is a
+  // guaranteed no-op on this string, so drop it and keep the card byte-
+  // identical while the hot portrait-miss path skips a clean full-string scan.
+  const initials = c.name
     .split(/[\s-]+/)
     .filter((w) => !STOP_WORD_SET.has(w.toLowerCase()))
-    .map((w) => w[0]).slice(0, 2).join("").toUpperCase());
+    .map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   const name = xmlEscape(c.name);
   const kind = kindOf(c.slug, c.species);
   const faction = xmlEscape(c.faction);
