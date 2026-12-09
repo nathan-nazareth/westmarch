@@ -26,6 +26,14 @@ function focusResolve(side = "a") {
         [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
         { duration: 500, easing: "ease-out" },
       );
+    // The prefill lines written to the status slots (the named-duel
+    // confirmation, the stand-in explanations, the welcome) can sit just
+    // off-screen on a long, settled page: bring them into view the way the
+    // fallback path below already does, so the reader sees the why next to
+    // the Resolve hand-off — "nearest" never scrolls a line that is already
+    // on screen, so a settled viewport stays put.
+    for (const s of ["a", "b"])
+      document.getElementById(`search-status-${s}`)?.scrollIntoView({ block: "nearest" });
     return;
   }
   // The moment prefill runs the Resolve button can still be settling (disabled):
