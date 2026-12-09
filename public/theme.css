@@ -217,6 +217,11 @@ img {
    new type token. */
 figure {
   margin: 0;
+  /* A figure that carries a wide img inside a flex or grid track must be
+     allowed to shrink with its slot instead of holding the image's natural
+     width and blowing the track out — the same min-width 0 floor the card
+     and fieldset panels already ride, so media panels shrink one way. */
+  min-width: 0;
 }
 figcaption {
   margin-top: var(--sp-2);
