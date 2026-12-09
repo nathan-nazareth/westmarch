@@ -322,7 +322,11 @@ function advanceFocus(side) {
   if (!state[other]) {
     const otherInput = $(`input-${other}`);
     if (!otherInput) return;
-    otherInput.focus();
+    // preventScroll keeps the handoff to one smooth nearest-block scroll: a
+    // bare focus() would first jump the page to the input and the explicit
+    // scrollIntoView below would scroll it back — the same double-jump guard
+    // the other focus handoffs in this module apply.
+    otherInput.focus({ preventScroll: true });
     otherInput.select();
     // A mouse pick on a long page can leave the next open slot off-screen;
     // bring it into view so the user sees exactly where the hands went.
