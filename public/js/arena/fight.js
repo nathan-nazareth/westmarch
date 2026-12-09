@@ -20,7 +20,13 @@ _mql900.addEventListener("change", (e) => { _isNarrow = e.matches; });
    double-fires. */
 function wireDuelKey() {
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const isEnter = e.key === "Enter";
+    // A mnemonic rematch key: "r" joins Enter as a one-key rematch when a
+    // verdict is on the board — mouse readers find it under the Rematch
+    // button's label, and it never re-resolves a staged duel (below).
+    const isRematchKey = !isEnter && (e.key === "r" || e.key === "R");
+    if (!isEnter && !isRematchKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const t = e.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
     // A focused control owns Enter natively: the rematch, share and replay
@@ -47,6 +53,10 @@ function wireDuelKey() {
       }
       return;
     }
+    // "r" only rematches a finished duel: without a verdict on the board it
+    // must not stage a resolve (a typed "r" in a settled matchup would
+    // otherwise fire the fight the reader never asked for).
+    if (!isEnter) return;
     if (btn.disabled) {
       // A disabled Resolve means the board is not ready: either a slot is
       // open, or a mirror duel is staged. When a slot is open, a bare Enter
