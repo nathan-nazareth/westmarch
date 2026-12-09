@@ -185,11 +185,18 @@ function render() {
       : activeFilter === "stale"
         ? sessions.filter((s) => isStale(s))
         : sessions.filter((s) => s.state === activeFilter);
-    const filterBar = `<div class="board-filter" role="group" aria-label="Filter sessions by state">${FILTERS.map((f) => {
+    const filterBar = `<div class="board-filter" role="group" aria-label="Filter sessions by state">${FILTERS.map((f, i) => {
       const n = counts[f.key] || 0;
       const on = f.key === activeFilter;
       const disabled = n === 0 && f.key !== "all" ? " disabled" : "";
-      return `<button type="button" class="filter-btn${on ? " active" : ""}" data-filter="${f.key}" aria-pressed="${on ? "true" : "false"}"${disabled}>${f.label} <span class="filter-count">${n}</span></button>`;
+      // Keyboard discoverability: the 1–6 / 0 filter shortcuts are wired on the
+      // document but nothing on the board advertises them — a hover title names
+      // each button's number key so a mouse reader finds the one-key view out.
+      const keyNum = i + 1;
+      const hint = f.key === "all"
+        ? `Show every session — press ${keyNum} (or 0)`
+        : `Filter to ${f.label.toLowerCase()} sessions — press ${keyNum}, 0 shows all`;
+      return `<button type="button" class="filter-btn${on ? " active" : ""}" data-filter="${f.key}" aria-pressed="${on ? "true" : "false"}"${disabled} title="${hint}">${f.label} <span class="filter-count">${n}</span></button>`;
     }).join("")}</div>`;
 
     const sessionsHTML = shown.length
