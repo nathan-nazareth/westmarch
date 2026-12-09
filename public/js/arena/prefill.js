@@ -1,6 +1,7 @@
 // ── Featured matchup when arriving without ?a=&b= — the classic on the bridge.
 import { REDUCED, resolveFighter, state, store } from "./core.js";
 import { pick } from "./picker.js";
+import { searchRoster } from "./search.js";
 
 // A link that left one side unnamed — or named both sides the same — arrives
 // with a suggested stand-in: hand keyboard readers to the Resolve button the

@@ -441,8 +441,11 @@ body {
 .rels { margin-top: 36px; max-width: var(--measure); }
 .rels h2 {
   color: var(--rubric); font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
-  margin: 26px 0 6px; font-weight: 700;
-  border-bottom: 1px solid var(--paper-edge); padding-bottom: 5px;
+  /* The section heading's rhythm rides the shared spacing scale instead of
+     free 26/6/5px literals, so a scale refresh reaches the relations block
+     the same way it reaches the rest of the leaf — one source. */
+  margin: var(--sp-5) 0 var(--sp-2); font-weight: 700;
+  border-bottom: 1px solid var(--paper-edge); padding-bottom: var(--sp-1);
 }
 .rel-row { display: flex; gap: var(--space-3); padding: 7px 2px; border-bottom: 1px dotted var(--paper-edge); font-size: 1rem; }
 .rel-row .rel { color: var(--ink-faint); font-size: .78rem; min-width: 92px; padding-top: 3px; font-style: italic; }
