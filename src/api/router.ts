@@ -409,7 +409,10 @@ ${placeholders}`,
         offset += rowParams;
         remaining -= rowParams;
       }
-      if (remaining === 0) break;
+      // `remaining` is a non-negative int32, so the zero test is a single
+      // truthiness read instead of a === compare against a fresh 0 constant
+      // on the inner loop of the hottest chronicle write path.
+      if (!remaining) break;
     }
     // Reset only the logical counter after every value has been read.
     // The array's .length property is never read by any code path — flushes
