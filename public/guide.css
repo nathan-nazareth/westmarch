@@ -251,7 +251,7 @@ body {
 .guide-footer .quiet-link:hover { text-decoration: underline; }
 .guide-main .center { text-align: center; padding: 40px 0; }
 .guide-main { min-height: 40vh; }
-.guide-main a { color: var(--blue-ink); text-decoration: none; border-bottom: 1px solid rgba(44,74,110,.18); }
+.guide-main a { color: var(--blue-ink); text-decoration: none; /* The link underline wash rides the theme's own --blue-ink through color-mix instead of a frozen light-theme hex, so the underline keeps its one-source accent when the dark parchment sheet overrides the token. */ border-bottom: 1px solid color-mix(in srgb, var(--blue-ink) 18%, transparent); }
 .guide-main a:hover { color: var(--blue-ink-hover); border-bottom-color: var(--blue-ink-hover); }
 
 /* Anchor jumps land below the top of the page, not buried — applies to both
