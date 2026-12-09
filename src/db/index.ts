@@ -107,10 +107,17 @@ function getQuery(sql: string): QueryResult {
     // generic form allocates an argument array per call; a zero-arg fast
     // path skips that allocation on the hottest request-bound code, and the
     // parameterised form still covers the chunked-INSERT bind convention.
+    // The common call shapes on the hot paths are zero-arg (the flush/trim
+    // guards read from the table) and one-arg (the chunked-INSERT bind, the
+    // MAX(id) total, the id-bound DELETE). The rest-param spread allocates an
+    // argument array on every call; a single-arg fast path forwards the lone
+    // value directly so those two hottest shapes take zero per-call
+    // allocations. The generic spread still covers any larger bind (the
+    // chunked-INSERT bind array), unchanged.
     q = {
-      all: (...params: any[]) => (params.length ? stmt.all(...params) : stmt.all()),
-      get: (...params: any[]) => (params.length ? stmt.get(...params) : stmt.get()) ?? null,
-      run: (...params: any[]) => (params.length ? stmt.run(...params) : stmt.run()),
+      all: (...params: any[]) => (params.length === 1 ? stmt.all(params[0]) : params.length ? stmt.all(...params) : stmt.all()),
+      get: (...params: any[]) => (params.length === 1 ? stmt.get(params[0]) : params.length ? stmt.get(...params) : stmt.get()) ?? null,
+      run: (...params: any[]) => (params.length === 1 ? stmt.run(params[0]) : params.length ? stmt.run(...params) : stmt.run()),
       prepare: (s: string) => getStmt(s),
     };
     queryResultCache.set(sql, q);
