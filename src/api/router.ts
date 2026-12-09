@@ -800,7 +800,7 @@ const HOT_FIGHT_SCAN = 8;
   function fightCharacters(aName: string, bName: string): [any | null, any | null] {
     // Rebuild only when another process has committed a new data version;
     // coalesce checks to avoid a DB round-trip on every duel.
-    if (platform.writable) {
+    if (writable) {
       // Write-only path: check at most once per DATA_VERSION_CHECK_MS.
       const now = Date.now();
       if (now - dataVersionCheckedAt >= DATA_VERSION_CHECK_MS) {
@@ -842,7 +842,7 @@ const HOT_FIGHT_SCAN = 8;
   // process changes the seeded character data.
   let searchRowsCache: { version: number; rows: any[] } | null = null;
   function searchRows(): any[] {
-    const version = platform.writable ? currentDataVersion() : -1;
+    const version = writable ? currentDataVersion() : -1;
     if (searchRowsCache?.version === version) return searchRowsCache.rows;
     const rows = q("SELECT name, slug, species, faction, power, name_norm, aliases_norm, duellable FROM characters").all();
     searchRowsCache = { version, rows };
@@ -857,7 +857,7 @@ const HOT_FIGHT_SCAN = 8;
   let searchResultVersion = -1;
   function clearSearchResultCache() {
     searchResultCache = new Map();
-    searchResultVersion = platform.writable ? currentDataVersion() : -1;
+    searchResultVersion = writable ? currentDataVersion() : -1;
   }
 
   // Portrait assets do not change while the server is running. Enumerate and
@@ -899,7 +899,7 @@ const HOT_FIGHT_SCAN = 8;
   } | null = null;
 
   function portraitCharacter(slug: string): any | null {
-    const version = platform.writable ? currentDataVersion() : -1;
+    const version = writable ? currentDataVersion() : -1;
     if (!portraitCharacterCache || portraitCharacterCache.version !== version) {
       portraitCharacterCache = { version, bySlug: new Map() };
     }
