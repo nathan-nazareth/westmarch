@@ -192,7 +192,7 @@ export function searchRoster(q, excludeSlug) {
   // chars on, a two-edit cap lets prefix truncations ("goll" → Gollum, "saur"
   // → Sauron) surface as near misses instead of falling through to the generic
   // "closest few" fallback.
-  const cap = qn.length >= 4 ? Math.max(3, Math.round(qn.length * 0.5)) : 1;
+  const cap = qn.length >= 4 ? Math.max(2, Math.round(qn.length * 0.5)) : 1;
   const candidates = store.searchIndex
     .filter((c) => c.slug !== excludeSlug)
     .map((c) => {
