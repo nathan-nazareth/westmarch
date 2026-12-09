@@ -154,6 +154,10 @@ h1 {
   align-items: center;
   justify-content: center;
   padding: 0;
+  /* A drag across the filter skips the × the way the shared floor's kbd does —
+     the affordance is interface chrome, not copyable content, so the selection
+     track reads input-only. One source, no new accent. */
+  user-select: none;
   transition:
     background var(--duration) var(--ease),
     color var(--duration) var(--ease),
