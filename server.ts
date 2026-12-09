@@ -251,15 +251,11 @@ app.use("/api", async (req, res) => {
         const filePath = join(IMAGES, result.file);
         // The warm imageFiles snapshot answers the common case without a stat
         // syscall on every portrait request; only a file dropped within the
-        // snapshot window falls back to existsSync, and the sendFile callback
-        // turns that stale-snapshot race (file deleted after the last scan)
-        // into a clean 404 instead of a thrown 500.
+        // snapshot window falls back to existsSync, and a stale-snapshot race
+        // (file deleted after the last scan) still resolves to a clean 404
+        // inside the buffer-cached serve.
         if (imageHas(result.file) || existsSync(filePath)) {
-          res.setHeader("content-type", result.mime);
-          res.status(result.status);
-          res.sendFile(filePath, (err) => {
-            if (err) res.status(404).send("Portrait not found");
-          });
+          servePortrait(req, res, result.file, filePath, result.mime, result.status);
         } else {
           res.status(404).send("Portrait not found");
         }
@@ -312,6 +308,58 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
 }
 
 app.get("/", (req, res) => serveShell(req, res, "guide.html"));
+
+// ── Portrait buffer cache ──────────────────────────────────────────────────
+// A portrait can be served two ways: the router's static /images express
+// mount, or the /api character-card route that returns a portrait ApiResult
+// this adapter turns into a file send. The second path is the one the arena
+// hammers - every character card on screen requests its portrait - and it
+// paid a fresh open/read of the image on every single request. The images
+// directory only changes when a file is dropped in (the 30 s imageFiles
+// snapshot already assumes that), so read each file once, keep its
+// mtime-guarded etag and its buffer, and answer repeat requests -
+// conditional or not - entirely from memory.
+// Two bounded caches keep the cost down: at most 64 portraits are retained
+// at once, evicted by mtime when the limit is hit (portrait images are
+// megabyte-scale, so a hard cap is required, unlike the shell cache's few
+// kilobyte HTML files).
+const PORTRAIT_CACHE_MAX = 64;
+const portraitCache = new Map<string, { mtimeMs: number; etag: string; buf: Buffer }>();
+function servePortrait(req: express.Request, res: express.Response, file: string, filePath: string, mime: string, status: number) {
+  try {
+    const st = statSync(filePath);
+    let entry = portraitCache.get(file);
+    if (!entry || st.mtimeMs !== entry.mtimeMs) {
+      entry = {
+        mtimeMs: st.mtimeMs,
+        etag: `"${st.size}-${Math.round(st.mtimeMs)}"`,
+        buf: readFileSync(filePath),
+      };
+      portraitCache.set(file, entry);
+      // mtime-order eviction: Map insertion order tracks recency, so on
+      // overflow drop the oldest-updated file - the one least likely to be
+      // re-requested soon (hot portraits keep getting bumped to the back on
+      // refresh, so they survive).
+      if (portraitCache.size > PORTRAIT_CACHE_MAX) {
+        let oldestKey: string | null = null;
+        let oldestMtime = Infinity;
+        for (const [k, v] of portraitCache) if (v.mtimeMs < oldestMtime) { oldestMtime = v.mtimeMs; oldestKey = k; }
+        if (oldestKey !== null && oldestKey !== file) portraitCache.delete(oldestKey);
+      }
+    }
+    res.setHeader("content-type", mime);
+    res.setHeader("content-length", entry.buf.length);
+    res.setHeader("etag", entry.etag);
+    res.setHeader("cache-control", "public, max-age=604800, stale-while-revalidate=604800");
+    if (req.headers["if-none-match"] === entry.etag) {
+      res.status(304).end();
+      return;
+    }
+    res.status(status).send(entry.buf);
+  } catch {
+    res.status(404).send("Portrait not found");
+  }
+}
 app.get(/^\/guide(?:\/.*)?$/, (req, res) => serveShell(req, res, "guide.html"));
 app.get(/^\/arena\/?$/, (req, res) => serveShell(req, res, "arena.html"));
 app.get(/^\/nightshift\/?$/, (req, res) => serveShell(req, res, "nightshift.html"));
