@@ -55,7 +55,7 @@ rawDb.exec("PRAGMA journal_mode = TRUNCATE;");
 // per flush/trim - a 4x cut in rollback-journal write amplification on
 // the hottest chronicle path. The Worker ships its own read-only copy on
 // a separate engine, so this bound affects only the writable handle.
-rawDb.exec("PRAGMA journal_size_limit = 32768;");
+rawDb.exec("PRAGMA journal_size_limit = 65536;");
 /* Page cache: SQLite's default is 2 MB, smaller than the seeded
    duels.db. 8 MB keeps the whole database — the bounded chronicle
    plus the read-only roster, place, glossary and relation tables —
