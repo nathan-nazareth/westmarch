@@ -1378,7 +1378,11 @@ const HOT_FIGHT_SCAN = 8;
         // stamp, after which only the 64-duel probe can re-enter the block —
         // behaviour is byte-identical.
         if ((pendingStampDuels & 63) === 0 || !pendingStampReady) {
-          const nowMs = Date.now();
+          // The hoisted intrinsic (same stack local the version probe uses):
+          // the 64-duel stamp probe pays a direct call instead of a global-
+          // object Date.now property lookup; Date.now is a stable intrinsic,
+          // so the millisecond reading is bit-identical.
+          const nowMs = dateNow();
           if (nowMs >= pendingStampExpiry) {
           // Truncate instead of a global-object Math.floor lookup: nowMs is a
           // positive integer, so the `| 0` is exact and the once-per-second
