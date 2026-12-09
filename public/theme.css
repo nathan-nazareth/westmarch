@@ -235,6 +235,9 @@ button, input, select, textarea {
      of a free 2px, so the scrollbar border holds to the one 2px source the
      focus ring already uses. */
   border: var(--focus-width) solid var(--bg);
+  /* The thumb's corner rides the shared --r-xs tier, so the bar's silhouette
+     holds to the same radius scale every other control in the sheet already uses */
+  border-radius: var(--r-xs);
   /* Hover lift rides the same var(--t-fast) var(--ease) curve the shared transitions use */
   transition: background var(--t-fast) var(--ease);
 }
