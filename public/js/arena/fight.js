@@ -32,6 +32,23 @@ function wireDuelKey() {
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireDuelKey, { once: true });
 else wireDuelKey();
 
+/* Escape dismisses the verdict: a keyboard reader who has just read the
+   outcome can press Escape to clear it and return to the pick stage without
+   hunting for the "Clear" control in the "again" strip, which is easy to
+   miss on a short screen. The handler ignores inputs and contenteditable
+   targets so an active search box keeps its native Escape-to-blur behaviour. */
+function wireEscapeDismiss() {
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    const verdict = $("verdict");
+    if (verdict && !verdict.hidden) clearResult();
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireEscapeDismiss, { once: true });
+else wireEscapeDismiss();
+
 export async function resolveMatchup() {
   if (!state.a || !state.b || state.resolving) return;
   state.resolving = true;
