@@ -187,12 +187,13 @@ export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: st
       // time), so no further toLowerCase allocation is needed. A simple
       // longest-first scan short-circuits on the first hit instead of paying
       // filter + map + two array allocations per wiki marker.
-      let hit = bySlugHit;
-      if (!hit) {
+      let phraseHit: { slug: string; kind: "character" | "place"; phrase: string } | undefined;
+      if (!bySlugHit) {
         for (const p of phrases) {
-          if (slug.startsWith(p)) { hit = byPhrase.get(p) ?? undefined; break; }
+          if (slug.startsWith(p)) { phraseHit = byPhrase.get(p); break; }
         }
       }
+      const hit = bySlugHit ?? phraseHit;
       const label = escHtml(labelPart || (bySlugHit ? bySlugHit.name : written));
       const html =
         hit && hit.slug !== selfSlug
