@@ -136,6 +136,11 @@ html {
   /* Reserve the scrollbar gutter up front so the themed webkit bar appearing
      or disappearing never shifts the content track — the page holds still. */
   scrollbar-gutter: stable;
+  /* The document's own scrollbar draws the themed thin bar too — the same
+     thumb/track colours the pre panel already rides, so the page scroll track
+     holds to the charcoal stack instead of the browser default, one source. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) var(--bg);
   /* When the SPA smooth-scrolls to an in-page anchor, the target section
      lands with a breathing gap on both edges instead of flush against the viewport
      edge — the gap rides the shared spacing scale, one source. */
