@@ -1429,14 +1429,20 @@ const HOT_FIGHT_SCAN = 8;
             stampDatePart = new Date(dayNum * 86400000).toISOString().slice(0, 10);
           }
           const secondsInDay = nowSecond - dayNum * 86400;
+          // Hoist the seconds-within-the-minute off the per-second pad reads:
+          // 60 and 1000 are coprime, so the seconds-within-minute half of
+          // the stamp is nowSecond % 60 — one division per second instead
+          // of two per second (the two pad2 reads below), and the stamp
+          // string is byte-identical.
+          const minuteOffset = nowSecond % 60;
           pendingStamp =
             stampDatePart +
             " " +
             pad2((secondsInDay / 3600) | 0) +
             ":" +
-            pad2((secondsInDay % 3600) / 60 | 0) +
+            pad2((minuteOffset * 60 / 3600) | 0) +
             ":" +
-            pad2(secondsInDay % 60);
+            pad2(minuteOffset);
           pendingStampReady = true;
           }
         }
