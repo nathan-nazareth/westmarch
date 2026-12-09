@@ -1,7 +1,9 @@
 /* ── Westmarch · the arena ── */
 :root {
   color-scheme: dark;
-  --bg: #0d0b08;
+  /* --bg rides the shared theme.css charcoal stack instead of a local frozen
+     hex, so a palette refresh reaches the arena's floor the same way it reaches
+     the rest of the app — the body washes above layer their panel tokens on top. */
   --panel: #171310;
   --panel-edge: #2e2620;
   /* --gold and --gold-bright both ride the shared theme.css accents — no local

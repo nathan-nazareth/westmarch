@@ -417,6 +417,12 @@ ${placeholders}`,
       // executes to DONE, and each run of this chunk inserts the NEXT row
       // window (offset advances), so skipping a re-copy would insert stale
       // values — never "optimize" this loop away.
+      // Walk the source window with a single moving pointer so the copy loop
+      // pays one 32-bit read and one increment per slot instead of
+      // re-adding the chunk `offset` to `i` on every store of the hottest
+      // DB-write path. The read order, slot order and values are unchanged,
+      // so the bind values reaching the driver stay bit-identical.
+      let src = offset;
       while (remaining >= rowParams) {
         // Copy the chunk window into the retained bind buffer: args is a
         // plain array by design — the Worker's sql.js driver would bind a
@@ -427,12 +433,12 @@ ${placeholders}`,
         // the same order on every chunk, so the bind values reaching the
         // driver are bit-identical; never "optimize" this back to a typed
         // set() or subarray view.
-        for (let i = 0; i < rowParams; i++) args[i] = params[offset + i];
+        for (let i = 0; i < rowParams; i++) args[i] = params[src++];
         // bun:sqlite accepts the bind array as a single argument: passing
         // args directly (its length is fixed at construction to rowParams)
         // keeps the hot chronicle write path free of any per-chunk allocation.
         statement.run(args);
-        offset += rowParams;
+        offset = src;
         remaining -= rowParams;
       }
       // `remaining` is a non-negative int32, so the zero test is a single
