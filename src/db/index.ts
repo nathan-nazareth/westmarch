@@ -102,10 +102,15 @@ function getQuery(sql: string): QueryResult {
     // all()/get() use), so run() passes the bind array through the spread
     // form too: a bare-array argument reaches the driver as a single bind
     // slot and the flush/trim writes on the hot path bind nothing.
+    // Hot duel path: the flush/trim writes bind nothing, so the common call
+    // is run()/get()/all() with zero params. The rest-param spread in the
+    // generic form allocates an argument array per call; a zero-arg fast
+    // path skips that allocation on the hottest request-bound code, and the
+    // parameterised form still covers the chunked-INSERT bind convention.
     q = {
-      all: (...params: any[]) => stmt.all(...params),
-      get: (...params: any[]) => stmt.get(...params) ?? null,
-      run: (...params: any[]) => stmt.run(...params),
+      all: (...params: any[]) => (params.length ? stmt.all(...params) : stmt.all()),
+      get: (...params: any[]) => (params.length ? stmt.get(...params) : stmt.get()) ?? null,
+      run: (...params: any[]) => (params.length ? stmt.run(...params) : stmt.run()),
       prepare: (s: string) => getStmt(s),
     };
     queryResultCache.set(sql, q);
