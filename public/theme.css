@@ -397,6 +397,12 @@ ul li:last-child, ol li:last-child, dl dd:last-child { margin-bottom: 0; }
    siblings instead of falling back to the engine's default marker tone. */
 ul li::marker, ol li::marker, details summary::marker { color: var(--gold-deep); }
 
+/* A disclosure summary answers like its bound label and select above: pressing
+   the caption or triangle toggles the panel, so it carries the same pointer
+   affordance and no-delay tap promise the label[for] floor already rides —
+   one source across the interactive chrome, no new values. */
+details summary { cursor: pointer; touch-action: manipulation; }
+
  /* Form controls and buttons inherit the shared chrome: one type stack, one
     text colour, so an input on any page never resets to the browser default.
     Page css layers its own palette on top — this only floors the base. */
