@@ -618,7 +618,11 @@ hooks.loadMatchup = (wa, lb) => {
     // its slot so the reader can pick a replacement with one more keystroke.
     const side = !pa ? "a" : "b";
     const input = $(`input-${side}`);
-    if (input) { input.focus(); input.select(); }
+    // Land the hands on the missing side's box AND bring that box into view:
+    // a replay tapped from the chronicle down at the page's foot otherwise
+    // focuses an input the reader cannot see, the same hand-off the settling
+    // replay path below already gives.
+    if (input) { input.focus({ preventScroll: true }); input.select(); input.scrollIntoView({ block: "nearest" }); }
     const status = document.getElementById(`search-status-${side}`);
     if (status) status.textContent = `“${!pa ? wa : lb}” is no longer in the chronicle — pick that side to continue.`;
     return;
