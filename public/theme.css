@@ -562,6 +562,24 @@ legend {
   padding: 0 var(--sp-1);
 }
 
+/* A modal <dialog> keeps the shared panel treatment — one step up the
+   charcoal stack, the soft border and card radius the fieldset panel
+   above already rides — so a showModal() surface never falls back to the
+   browser's default white box with its 3em padding; the box padding rides
+   the same spacing steps the card floor holds. The backdrop dims with the
+   same color-mix wash the ::selection and mark rules already use, so the
+   charcoal stack stays one source under a modal. */
+dialog {
+  background: var(--surface-1);
+  color: var(--text);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  padding: var(--sp-4) var(--sp-5);
+}
+dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
 /* A disabled field drops to the same muted read button:disabled above holds
    — the placeholder's --text-mute tier on one step up the surface stack — so
    a greyed-out control never falls back to the browser's native disabled
