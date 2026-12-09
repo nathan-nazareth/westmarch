@@ -67,7 +67,13 @@ export function lev(a: string, b: string): number {
   const n = b.length;
   if (!m) return n;
   if (!n) return m;
-  if (levPrev.length < n + 1 || levCur.length < n + 1) {
+  // levPrev and levCur are sized together — the initial 64-cell allocation and
+  // the grow path below build both buffers from the same size — and they are
+  // only ever swapped with each other, so their lengths stay equal for the
+  // module's lifetime. The hot lev call therefore pays one bounds test
+  // instead of the redundant pair it used to run on every candidate-token
+  // fuzzy cell of a /api/search; the grow branch is bit-identical.
+  if (levPrev.length < n + 1) {
     const size = Math.max(n + 2, 64);
     levPrev = new Int32Array(size);
     levCur = new Int32Array(size);
