@@ -312,7 +312,7 @@ h1 {
   transition: transform var(--duration-slow) var(--ease-emphasized), opacity var(--duration-slow) var(--ease);
 }
 .badge[hidden] { display: none; }
-.badge.win { background: linear-gradient(180deg, var(--gold-bright), #a5811a); color: #1a1206; box-shadow: 0 2px 10px rgba(201,162,39,.5); }
+.badge.win { background: linear-gradient(180deg, var(--gold-bright), #a5811a); color: #1a1206; box-shadow: 0 2px 10px color-mix(in srgb, var(--gold) 50%, transparent); /* the win badge's gold glow rides the shared --gold token through color-mix instead of a frozen off-palette rgba, the same single-source rule the floater rim and selection wash already hold */ }
 .badge.loss { background: #3a1512; color: #d9a08d; border: 1px solid #5a2a22; }
 
 .fname { margin: var(--space-3) 0 2px; font-size: 1.3rem; color: var(--gold-bright); letter-spacing: .06em; text-wrap: balance; }
