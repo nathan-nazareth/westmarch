@@ -659,6 +659,12 @@ legend {
    same color-mix wash the ::selection and mark rules already use, so the
    charcoal stack stays one source under a modal. */
 dialog {
+  /* A dialog that carries a wide figure or media inside a flex or grid
+     track must be allowed to shrink with its slot instead of holding the
+     child's natural width and blowing the track out — the same min-width 0
+     floor the figure, fieldset and card panels already ride, so the panel
+     family shrinks one way. */
+  min-width: 0;
   background: var(--surface-1);
   color: var(--text);
   border: 1px solid var(--border-soft);
