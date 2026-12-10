@@ -10,6 +10,18 @@ import { loadHistory, recordMatchup, refreshFooter } from "./history.js";
 // per-call matchMedia() probes that built a fresh object every scroll hop.
 const _isNarrow = () => scrollBlock() === "start";
 
+/* Brief outline pulse that shares its width with every other focus ring in
+   the arena: it reads the same --focus-width token the suggestion-pick
+   hand-off in picker.js uses, so a focus-width refresh re-tunes these
+   hand-off pulses beside every other ring in the arena, one source. */
+function pulseOutline(el) {
+  const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+  el.animate(
+    [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+    { duration: 500, easing: "ease-out" },
+  );
+}
+
 /* One-key duel start from anywhere: when the Resolve button is armed and the
    reader is not typing, Enter kicks off the verdict the way a click does, so
    a settled pairing is one keystroke from its outcome instead of a hunt for
@@ -182,10 +194,7 @@ export async function resolveMatchup() {
       // that can undo it: pulse the focused control's outline the way
       // clearResult does on its hand-off, so the next action is visible
       // without hunting for it.
-      focusTarget.animate(
-        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
-        { duration: 500, easing: "ease-out" },
-      );
+      pulseOutline(focusTarget);
     }
   } finally {
     state.resolving = false;
@@ -492,10 +501,7 @@ export function clearResult() {
     // hunting for it. Skipped on a fresh resolve's opening clear, where no
     // panel was ever shown and the pulse would read as a random flash.
     if (hadVerdict) {
-      btn.animate(
-        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
-        { duration: 500, easing: "ease-out" },
-      );
+      pulseOutline(btn);
     }
   } else {
     // The Resolve button is disabled while a slot is open (or a mirror duel is
@@ -513,10 +519,7 @@ export function clearResult() {
         // just-cleared verdict leaves the reader's eye on the vanished panel,
         // so flash the focused input's outline the same brief way, marking
         // where the next pick happens without hunting for it.
-        inp.animate(
-          [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
-          { duration: 500, easing: "ease-out" },
-        );
+        pulseOutline(inp);
       }
     }
   }
