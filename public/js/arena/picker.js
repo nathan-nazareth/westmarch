@@ -1113,7 +1113,30 @@ export function wireSearchBoxes() {
               // dynamic value is esc()-ed before it reaches the markup.
               searchStatus.innerHTML = `No warriors found${missHint} — try a shorter name or a different spelling.`;
             } else {
-              searchStatus.textContent = "Enter a warrior's name to search.";
+              // An emptied box with a warrior already standing on the other side
+              // is not just an idle prompt: offer the few strongest candidates
+              // as one-click doors (the same remedy the blur-miss path gives),
+              // so the open slot is never a dead end — the top-powers picks are
+              // the most likely fill for this side.
+              const otherSide = side === "a" ? "b" : "a";
+              const otherSlug = state[otherSide]?.slug;
+              if (opponent) {
+                const top = searchRoster("", otherSlug).slice(0, 3);
+                const topHint = top.length
+                  ? `. Strongest to take this side (click to pick): ${top
+                      .map(
+                        (c) =>
+                          `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(c.name)}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>`,
+                      )
+                      .join(" · ")}`
+                  : "";
+                // innerHTML: the suggestion links ride the delegated .sug
+                // listener already wired in this module; every dynamic value is
+                // esc()-ed before it reaches the markup.
+                searchStatus.innerHTML = `${opponent.name} already stands on the other side${topHint}.`;
+              } else {
+                searchStatus.textContent = "Enter a warrior's name to search.";
+              }
             }
           }
         }
