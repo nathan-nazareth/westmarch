@@ -259,6 +259,10 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     inp.focus({ preventScroll: true });
     inp.select();
     inp.scrollIntoView({ block: "nearest" });
+    // The conflict line explains the remedy (choose another, or clear the slot):
+    // the same guard the rejected-pick paths apply — on a long, settled page the
+    // status can sit just off-screen, so bring it into view beside the input.
+    document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
     return;
   }
   // A valid pick — from the dropdown, Enter, or a hand-entered exact match —
