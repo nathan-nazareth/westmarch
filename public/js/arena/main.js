@@ -689,6 +689,40 @@ document.addEventListener("click", (e) => {
       if (!$("verdict").hidden) reset();
       randomMatchup();
       break;
+    case "floater":
+      // The floater names one primary next action; clicking it performs that
+      // action instead of only advertising it, so a pointer user gets the same
+      // handoff the keyboard shortcuts give. The branch conditions mirror
+      // syncFloater's floater text one-to-one: verdict on the board rematches,
+      // a ready pair resolves, a mirror duel and any open slot hand the caret
+      // to the slot that still needs a warrior, exactly like the "/" key.
+      if (state.a && state.b && !$("verdict").hidden) {
+        resolveMatchup();
+        break;
+      }
+      if (state.a && state.b) {
+        if ($("fight-btn")?.disabled) {
+          // A mirror duel can't resolve: route to side B's box the same way the
+          // "/" shortcut does so the click promises a visible change.
+          const inB = $("input-b");
+          if (inB) {
+            inB.focus({ preventScroll: true });
+            inB.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+            inB.select();
+          }
+        } else {
+          resolveMatchup();
+        }
+        break;
+      }
+      const open = state.a ? "b" : "a";
+      const inp = $(`input-${open}`);
+      if (inp) {
+        inp.focus({ preventScroll: true });
+        inp.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+        inp.select();
+      }
+      break;
     case "copy-btn":
       if (!state.a || !state.b) {
         // A copy click with an open slot used to be swallowed with no
