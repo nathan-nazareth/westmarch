@@ -204,7 +204,12 @@ export function prefill() {
   } else {
     // A bare arrival never leaves side A empty: use the featured warrior, or
     // the first roster entry when the featured slug is missing from the store.
-    const aPick = featA ?? store.roster.characters?.[0];
+    // A non-duellable stand-in (folk of the Red Book, no strength record)
+    // would leave a half-dead featured duel — the same guard the side-B
+    // fallback below applies — so prefer a duellable entry instead.
+    const aPick = featA && featA.duellable !== false
+      ? featA
+      : store.roster.characters?.find((c) => c.duellable !== false);
     if (aPick) pick("a", aPick, { setInput: true, quiet: true });
     // Ensure side B is always filled on a bare arrival: use featB if it is
     // distinct from A, otherwise fall back to the first roster entry that
