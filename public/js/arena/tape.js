@@ -497,11 +497,18 @@ document.addEventListener("keydown", (e) => {
     // exists (early boot) or in a trimmed build, the guard above still holds
     // with swap null, and calling animate on null would throw in the
     // keydown handler and swallow every later S press on the page.
-    if (swap && !REDUCED)
+    if (swap && !REDUCED) {
+      // The pulse only points at the button when the reader can see it: a
+      // keyboard user who pressed S from a search field or the roster is out
+      // of sight of the locked button, so bring it into view first — the
+      // same nearest-block hand-off the focus paths use — then pulse, so the
+      // locked-state cue lands on screen instead of a glow nobody sees.
+      swap.scrollIntoView({ block: "nearest" });
       swap.animate(
         [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
         { duration: 500, easing: "ease-out" },
       );
+    }
     return;
   }
   e.preventDefault();
