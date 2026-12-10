@@ -157,19 +157,23 @@ function wireEscapeClear() {
     // open underneath — one more stray tap to dismiss. Close it first, so the
     // same keypress that cancels the field also cancels the pick it surfaced.
     closeDrop(side);
+    // The status line must agree with the blank box on every Escape, not
+    // only on a typed-text clear: a reader who backs out of an open browse
+    // or a standing miss message with an already-empty input would otherwise
+    // read a warning that no longer describes anything. A programmatic
+    // clear never fires the debounced "input" handler that restores the
+    // idle prompt, so reset the line here to the same idle prompt main.js
+    // gives a freshly cleared side.
+    const status = document.getElementById(`search-status-${side}`);
+    const idlePrompt = "Enter a warrior's name to search.";
     if (input.value) {
       input.value = "";
       const clearBtn = $(`clear-${side}`);
       if (clearBtn) clearBtn.hidden = true;
       input.closest(".searchbox")?.classList.remove("has-text");
-      // A programmatic clear never fires the debounced "input" handler that
-      // restores the idle prompt, so a miss or no-warriors message can linger
-      // under the now-empty box: reset the status line here to the same idle
-      // prompt main.js gives a freshly cleared side, so the line and the blank
-      // input agree instead of the reader reading a warning that no longer
-      // describes anything.
-      const status = document.getElementById(`search-status-${side}`);
-      if (status) status.textContent = "Enter a warrior's name to search.";
+      if (status) status.textContent = idlePrompt;
+    } else if (status && status.textContent !== idlePrompt) {
+      status.textContent = idlePrompt;
     }
     // preventScroll keeps the handoff to one smooth nearest-block scroll:
     // a bare focus() would first jump the page to the input, and the

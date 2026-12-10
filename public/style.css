@@ -637,7 +637,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .history li { padding: 0; }
 .history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: var(--space-2) var(--space-3); /* the row's horizontal pad rides the shared 12px step instead of a free literal — one source down to the sub-scale, the same rule the card paddings already hold */ border-radius: var(--radius-lg); font: inherit; }
 .history button.hist-row:hover { background: var(--panel-raised); }
-.history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold); }
+.history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); } /* the keyboard ring rides the shared gold-bright / --space-1 step every other arena control already holds — the same single-source rule the .floater:focus-visible and .search-clear:focus-visible treatments follow */
 
 /* ── House rules panel ────────────────────────────────────────────────────── */
 .house-rules {
