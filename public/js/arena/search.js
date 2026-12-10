@@ -151,10 +151,14 @@ const rankPower = (c) => (c.duellable === false ? -Infinity : c.power || 0);
 export function searchRoster(q, excludeSlug) {
   const qn = normalize(q);
   if (!store.searchIndex) return [];
-  // A 1-char query is too ambiguous to yield meaningful near-misses; treat it
-  // the same as an empty query so the user sees the top-powers list rather than
-  // a near-miss filter that is no better than showing arbitrary fighters.
-  if (!qn || qn.length <= 1) {
+  // An empty query is the top-powers browse. A lone character falls through
+  // to the scoring path instead: the prefix tier (85) surfaces every name
+  // starting with that letter, so typing "g" lists the G-fighters rather than
+  // the whole top-20 board. The substring and Levenshtein tiers are length-
+  // gated (>= 2 / >= 3) so a 1-char query can never adopt a near-miss here —
+  // and topScore keeps its <= 1 gate, so an auto-pick still treats a lone
+  // character as a browse, not a name lookup.
+  if (!qn) {
     // The arena's browse list only holds warriors who can actually step into
     // the duel: non-duellable Red Book folk sink to the bottom of this sort
     // (rankPower -Infinity) yet still occupy top-20 slots, crowding out
