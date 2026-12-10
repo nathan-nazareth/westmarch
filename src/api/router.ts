@@ -89,10 +89,9 @@ export function createRouter(platform: Platform) {
   // write amplification falls by the size of the batch.
   // Pending bouts are overlaid on history reads, so reads do not force a
   // write while the duel counter still accounts for every queued fight.
-  const FIGHT_BATCH = FIGHT_SLACK;
   // Precomputed upper bound on the un-flushed queue, folded once at
   // construction so the per-duel hot path never pays a multiply to test it.
-  // 4× the batch, i.e. exactly FIGHT_SLACK fights: the flush fires every
+  // 4× the batch (FIGHT_SLACK), i.e. exactly FIGHT_SLACK fights: the flush fires every
   // FIGHT_SLACK duels and history reads never force a write, so the queue
   // must hold a full batch before the flush runs. The previous 2× size held
   // only FIGHT_SLACK/2 fights, so the 65th queued duel of a batch stored
@@ -101,7 +100,7 @@ export function createRouter(platform: Platform) {
   // running total drifted from MAX(id). Restoring the full-batch capacity
   // keeps the hot path allocation-free (one retained 2 KB buffer) while
   // every duel of the batch reaches the database.
-  const FIGHT_QUEUE_MAX = FIGHT_BATCH * 4;
+  const FIGHT_QUEUE_MAX = FIGHT_SLACK * 4;
   // Hoist the duel-path queue-full test: the hot branch compares
   // `qLen + 4 >= FIGHT_QUEUE_MAX` on every duel, so the equivalent constant
   // `qLen >= FIGHT_QUEUE_MAX - 4` drops one addition per duel — identical
@@ -384,7 +383,7 @@ ${placeholders}`,
     // leading-zero count — no log2 float round-trip; a small flush (the
     // common batch size) still skips the empty iterations a walk from the
     // top pays, and a full-size flush lands on index 0 (clz32(1024) = 21).
-    // rowCount is always 1..FIGHT_BATCH on the way here, so clz32(rowCount)
+    // rowCount is always 1..FIGHT_SLACK on the way here, so clz32(rowCount)
     // lands in 21..30 and the subtraction is already non-negative: the
     // Math.max(0, …) clamp paid a call per chunk for a floor that never
     // fired.
