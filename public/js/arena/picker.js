@@ -162,6 +162,14 @@ function wireEscapeClear() {
       const clearBtn = $(`clear-${side}`);
       if (clearBtn) clearBtn.hidden = true;
       input.closest(".searchbox")?.classList.remove("has-text");
+      // A programmatic clear never fires the debounced "input" handler that
+      // restores the idle prompt, so a miss or no-warriors message can linger
+      // under the now-empty box: reset the status line here to the same idle
+      // prompt main.js gives a freshly cleared side, so the line and the blank
+      // input agree instead of the reader reading a warning that no longer
+      // describes anything.
+      const status = document.getElementById(`search-status-${side}`);
+      if (status) status.textContent = "Enter a warrior's name to search.";
     }
     // preventScroll keeps the handoff to one smooth nearest-block scroll:
     // a bare focus() would first jump the page to the input, and the
