@@ -104,6 +104,9 @@ body {
   font-size: 1.05rem; color: var(--rubric); text-decoration: none;
   letter-spacing: .04em; font-weight: 700;
   transition: color var(--duration-fast) var(--ease);
+  /* The brand link answers to a thumb immediately — the same 300ms
+     double-tap-zoom suppression the .arena-link already rides. */
+  touch-action: manipulation;
 }
 .brand:hover { color: var(--rubric-soft); }
 /* The keyboard focus ring mirrors the shared rubric treatment the sibling .arena-link:focus-visible already carries — the --focus-width / --space-1 step riding the shared floor, so the brand link reads the same ring as every other guide control instead of dropping it under the tab order. */
