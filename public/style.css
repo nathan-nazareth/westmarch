@@ -92,7 +92,8 @@ h1 {
   font-size: 1.05rem;
   color: var(--parchment);
   background: var(--panel);
-  border: 1px solid var(--panel-edge);
+  /* The filter's stroke rides the shared --hairline token instead of a free 1px literal, so a stroke refresh reaches the arena's search field beside every other hairline border in theme.css — one source. */
+  border: var(--hairline) solid var(--panel-edge);
   border-radius: var(--radius-lg);
   outline: none;
   min-height: var(--control-height); /* match the shared foundation so the focus ring wraps the control itself */
@@ -157,7 +158,8 @@ h1 {
   cursor: pointer;
   touch-action: manipulation; /* the × answers to a thumb immediately — the same 300ms double-tap-zoom suppression the inputs and the mobile button overrides above already ride */
   background: color-mix(in srgb, var(--parchment) 15%, transparent);
-  border: 1px solid var(--panel-edge);
+  /* The clear button's stroke rides the shared --hairline token instead of a free 1px literal, so a stroke refresh reaches the affordance beside every other hairline border in theme.css — one source. */
+  border: var(--hairline) solid var(--panel-edge);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -191,7 +193,8 @@ h1 {
      match list the same way it reaches every other gap in the arena. */
   position: absolute; top: calc(100% + var(--space-1)); left: 0; right: 0;
   background: var(--panel-raised); /* follow the shared panel-raised token instead of a frozen hex, so a palette refresh reaches the match list too */
-  border: 1px solid var(--panel-edge);
+  /* The match list's stroke rides the shared --hairline token instead of a free 1px literal, so a stroke refresh reaches the dropdown beside every other hairline border in theme.css — one source. */
+  border: var(--hairline) solid var(--panel-edge);
   border-radius: var(--radius-lg);
   z-index: 40;
   max-height: 60vh;
