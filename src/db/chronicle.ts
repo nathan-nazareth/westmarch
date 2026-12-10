@@ -120,7 +120,14 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // b-tree (no secondary index needed): the walk touches only the rows
   // actually removed, so a trim batch of ≤ FIGHT_SLACK rows costs
   // O(log n + k) page reads — O(1) amortised per duel in steady state.
-  if (total <= FIGHT_CAP) return 0;
+  // Fold both early-outs into one: a trim is worthwhile only when the
+  // total is past the cap AND at least FIGHT_SLACK new duels have piled up
+  // since the last trimmed total. The cutoff (total - FIGHT_CAP) is the
+  // DELETE bound, so compute it once and reuse it for both the guard and
+  // the parameter instead of subtracting twice on the trim hot path —
+  // identical semantics, one fewer hot-path operation.
+  const cutoff = total - FIGHT_CAP;
+  if (cutoff <= 0) return 0;
   const lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
   // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
@@ -129,7 +136,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // FIGHT_SLACK-1 duels for free — the DELETE work is identical either
   // way, only the transaction count changes.
   if (total - lastTrimmed < FIGHT_SLACK) return 0;
-  const res = chronicleStatement(db, DELETE_OLD_SQL).run(total - FIGHT_CAP);
+  const res = chronicleStatement(db, DELETE_OLD_SQL).run(cutoff);
   lastTrimmedTotal.set(db, total);
   return res?.changes ?? 0;
 }
