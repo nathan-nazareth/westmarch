@@ -147,11 +147,10 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // FIGHT_SLACK new duels since the last trimmed total and bail here,
   // so defer the cutoff math to the rare path that actually trims.
   let lastTrimmed =
-    db === lastTrimDb ? lastTrimLevel : lastTrimmedTotal.get(db) ?? -1;
-  if (db !== lastTrimDb) {
-    lastTrimDb = db;
-    lastTrimLevel = lastTrimmed;
-  }
+    db === lastTrimDb ? lastTrimLevel : (lastTrimDb = db, lastTrimLevel = lastTrimmedTotal.get(db) ?? -1);
+  // (L1 update folded into the miss branch above: the hot steady-state call
+  //  pays two identity compares plus two plain reads, and a miss refreshes
+  //  the pair without the separate if block it used to re-read it through.)
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
   // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
   // rows, so a trim fired on every single duel would open a rollback
