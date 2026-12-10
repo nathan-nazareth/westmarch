@@ -137,6 +137,40 @@ function wireSuggestionLinks() {
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireSuggestionLinks, { once: true });
 else wireSuggestionLinks();
 
+// ── Esc clears the side's box: a reader who typed a miss or a partial name
+//    can back out of the field in one keypress instead of selecting-and-
+//    deleting. The same handoff the cleared-miss branch gives a few lines
+//    down — focus back in the (now empty) input, the clear button and the
+//    has-text chrome agree with the empty slot, and the field is brought into
+//    view so the reader sees exactly where the hands landed. One delegated
+//    listener on the document covers both boxes (no per-input onkeydown, no
+//    inline handlers, so the strict CSP still holds).
+function wireEscapeClear() {
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const input = e.target;
+    if (!input || !input.matches || !input.matches("input[id^='input-']")) return;
+    const side = input.id === "input-a" ? "a" : "b";
+    e.preventDefault();
+    if (input.value) {
+      input.value = "";
+      const clearBtn = $(`clear-${side}`);
+      if (clearBtn) clearBtn.hidden = true;
+      input.closest(".searchbox")?.classList.remove("has-text");
+    }
+    // preventScroll keeps the handoff to one smooth nearest-block scroll:
+    // a bare focus() would first jump the page to the input, and the
+    // explicit scrollIntoView below would then scroll it back — a visible
+    // double-jump on a long, settled page. Re-select the (now empty) field so
+    // the next keystroke types a corrected name, not appends to a stale one.
+    input.focus({ preventScroll: true });
+    input.scrollIntoView({ block: "nearest" });
+    input.select();
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireEscapeClear, { once: true });
+else wireEscapeClear();
+
 /* When the closest match differs from the typed name only by alias, name the
    alias the user actually typed — e.g. "Morgoth" → "Melkor — also known as
    morgoth" — so a hit that reads as a miss is not one. */
