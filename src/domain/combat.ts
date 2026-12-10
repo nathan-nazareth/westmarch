@@ -690,7 +690,12 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     }
     let why = whyCache.get(intKey);
     if (why === undefined) {
-      why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
+      // Hoist the explainFight reference into a local: the why-miss path is the
+      // arena's only per-duel allocation site, and the call resolved the
+      // module-scope binding through the global scope on every miss. The local
+      // is the same function object, so the printed sentence is bit-identical.
+      const explain = explainFight;
+      why = explain(winnerF, wp, loserF, lp, winnerName, loserName);
       if (whyCache.size < WHY_INT_CACHE_CAP) whyCache.set(intKey, why);
     }
     const result: FightResult = {
