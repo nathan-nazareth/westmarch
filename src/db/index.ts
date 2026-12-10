@@ -117,7 +117,17 @@ export interface QueryResult {
 // already cached and captured, so nothing re-parses.
 const queryResultCache = new Map<string, QueryResult>();
 
+// L1 last-used pair: the hot duel path calls db.query with only a few
+// SQL texts (the flush/trim guards and the MAX(id) total read), so nearly
+// every steady-state call repeats the same text; one identity compare and a
+// plain read replace the Map lookup on that path. A miss falls through to
+// the Map path unchanged and refreshes the pair, so a first call per text
+// is byte-identical to before.
+let lastQuerySql = "";
+let lastQuery: QueryResult | null = null;
+
 function getQuery(sql: string): QueryResult {
+  if (sql === lastQuerySql && lastQuery !== null) return lastQuery;
   let q = queryResultCache.get(sql);
   if (!q) {
     const stmt = getStmt(sql);
@@ -144,6 +154,8 @@ function getQuery(sql: string): QueryResult {
       run: (...params: any[]) => (params.length === 0 ? stmt.run() : params.length === 1 ? stmt.run(params[0]) : stmt.run(...params)),
       prepare: (s: string) => getStmt(s),
     };
+    lastQuerySql = sql;
+    lastQuery = q;
     queryResultCache.set(sql, q);
   }
   return q;
