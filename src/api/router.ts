@@ -1523,10 +1523,18 @@ const HOT_FIGHT_SCAN = 8;
         // - no allocation, since flushFightsInTx only reads the queue by
         // index and length.
         const qLen = fightQueueLen;
+        // Read each side's power into a local once: the hot duel path was
+        // re-dispatching two index-signature property loads (winner.power / 
+        // loser.power) straight off the cached result object on every duel,
+        // when the values are fixed for the pair. The locals feed both the
+        // queue stores below and nothing else, so the writes are
+        // byte-identical and the hot path pays no property loads.
+        const wp = winner.power;
+        const lp = loser.power;
         fightQueue[qLen]     = winId;
         fightQueue[qLen + 1] = loseId;
-        fightQueue[qLen + 2] = winner.power;
-        fightQueue[qLen + 3] = loser.power;
+        fightQueue[qLen + 2] = wp;
+        fightQueue[qLen + 3] = lp;
         fightQueueLen = qLen + 4;
         // Pool the pending-history slots: after the first eight duels every
         // slot exists, so the hot write path overwrites fields in place and
