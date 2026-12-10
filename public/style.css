@@ -228,7 +228,7 @@ h1 {
   transition: background var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
 }
 .dropdown .opt:hover, .dropdown .opt.active {
-  background: var(--panel-raised);
+  background: var(--panel-soft); /* one step above the dropdown's own fill, so the hover lift reads against the panel instead of disappearing into it */
   box-shadow: inset 3px 0 0 var(--gold);
 }
 .dropdown .opt.active .who { color: var(--gold-bright); }

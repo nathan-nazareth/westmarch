@@ -152,6 +152,11 @@ function wireEscapeClear() {
     if (!input || !input.matches || !input.matches("input[id^='input-']")) return;
     const side = input.id === "input-a" ? "a" : "b";
     e.preventDefault();
+    // An open search dropdown (a partial name still on screen) must close too:
+    // previously Escape only cleared the typed text, leaving the result list
+    // open underneath — one more stray tap to dismiss. Close it first, so the
+    // same keypress that cancels the field also cancels the pick it surfaced.
+    closeDrop(side);
     if (input.value) {
       input.value = "";
       const clearBtn = $(`clear-${side}`);
