@@ -10,11 +10,21 @@ import { searchRoster, topScore } from "./search.js";
 function focusResolve(side = "a") {
   const btn = document.getElementById("fight-btn");
   if (btn && !btn.disabled) {
-    btn.focus({ preventScroll: true });
+    // Bring the status lines (the "why" explanations: stand-in, welcome, named-duel
+    // confirmation) into view BEFORE the button so that scrolling the button into
+    // view does not push the lines out of sight: the search-area status slots sit
+    // above the center section in the DOM, so scrolling the button down first
+    // would scroll the status lines up out of the viewport, then the status
+    // scroll would pull the button back out. Reversing the order keeps both
+    // visible when they are close enough, and ends on the button — the
+    // primary target — when they are not.
+    for (const s of ["a", "b"])
+      document.getElementById(`search-status-${s}`)?.scrollIntoView({ block: "nearest" });
     // A shared link that names the duel hands the reader to Resolve — but the
     // button can sit below the fold, and a focus with preventScroll alone is
     // invisible to mouse users. "nearest" brings it into view only when it is
     // not already on screen, so a settled viewport never jumps.
+    btn.focus({ preventScroll: true });
     btn.scrollIntoView({ block: "nearest" });
     // A brief outline pulse draws a mouse user's eye to the button — keyboard
     // readers already see the focus ring; this makes the hand-off visible on a
@@ -27,14 +37,6 @@ function focusResolve(side = "a") {
         [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
         { duration: 500, easing: "ease-out" },
       );
-    // The prefill lines written to the status slots (the named-duel
-    // confirmation, the stand-in explanations, the welcome) can sit just
-    // off-screen on a long, settled page: bring them into view the way the
-    // fallback path below already does, so the reader sees the why next to
-    // the Resolve hand-off — "nearest" never scrolls a line that is already
-    // on screen, so a settled viewport stays put.
-    for (const s of ["a", "b"])
-      document.getElementById(`search-status-${s}`)?.scrollIntoView({ block: "nearest" });
     return;
   }
   // The moment prefill runs the Resolve button can still be settling (disabled):
