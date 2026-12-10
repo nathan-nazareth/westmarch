@@ -75,6 +75,19 @@ function wireDuelKey() {
             input.select();
             return;
           }
+        } else {
+          // Mirror duel (both slots hold the same warrior): Enter with no
+          // empty slot was a silent no-op that stranded the reader on the
+          // settled board with no visible next action. Focus side A's input
+          // — matching the floater's "/ Replace" hint — so starting the
+          // replacement is one keystroke from here.
+          e.preventDefault();
+          const input = $("input-a");
+          if (input) {
+            input.focus({ preventScroll: true });
+            input.scrollIntoView({ block: "nearest" });
+            input.select();
+          }
         }
       }
       return;
