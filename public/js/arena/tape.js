@@ -460,6 +460,11 @@ document.addEventListener("keydown", (e) => {
   if (t instanceof Element && (t.closest(".tape-row") || t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   const swap = $("swap-btn");
   if (!swap || swap.disabled) {
+    // Swallow the keypress even when the shortcut is inert: without
+    // preventDefault the S key passes through to the browser and can fire an
+    // unexpected default action — the same behaviour the armed path already
+    // prevents by calling e.preventDefault() before swap.click().
+    e.preventDefault();
     // A keyboard user pressing S while the swap is locked otherwise gets no
     // cue (the button's title only arrives on hover): a brief outline pulse
     // on the locked button points at what it is waiting for — the same
