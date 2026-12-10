@@ -159,7 +159,8 @@ body {
 .guide-search input {
   width: 100%; padding: var(--space-3) var(--space-4); font: inherit; font-size: .98rem;
   color: var(--ink); background: color-mix(in srgb, var(--paper-raised) 65%, transparent);
-  border: 1px solid var(--paper-edge); border-radius: var(--radius-md); outline: none;
+  /* The filter's border rides the shared --hairline token instead of a free 1px, so a stroke refresh re-tunes the leaf's search field beside every other hairline border in theme.css — one source. */
+  border: var(--hairline) solid var(--paper-edge); border-radius: var(--radius-md); outline: none;
   min-height: var(--control-height); /* match shared foundation so focus ring wraps control */
   box-sizing: border-box; /* padding doesn't break the 100% width when clear button appears */
   touch-action: manipulation; /* the leaf's filter answers to a thumb immediately — the same 300ms double-tap-zoom suppression the CTA and the arena's touch buttons already ride */
