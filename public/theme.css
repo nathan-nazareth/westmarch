@@ -1150,6 +1150,14 @@ kbd:focus-visible {
   padding: 0 var(--sp-4) var(--sp-7);
 }
 
+/* Form chrome — placeholder text rides one dimmed token on the shared floor
+   instead of the browser-default gray, so every search field across both SPAs
+   reads in the charcoal stack; page sheets may still override per surface. */
+::placeholder {
+  color: var(--text-mute);
+  opacity: 1;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
