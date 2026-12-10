@@ -132,9 +132,9 @@ function getQuery(sql: string): QueryResult {
     // allocations. The generic spread still covers any larger bind (the
     // chunked-INSERT bind array), unchanged.
     q = {
-      all: (...params: any[]) => (params.length === 1 ? stmt.all(params[0]) : params.length ? stmt.all(...params) : stmt.all()),
-      get: (...params: any[]) => (params.length === 1 ? stmt.get(params[0]) : params.length ? stmt.get(...params) : stmt.get()) ?? null,
-      run: (...params: any[]) => (params.length === 1 ? stmt.run(params[0]) : params.length ? stmt.run(...params) : stmt.run()),
+      all: (...params: any[]) => (params.length === 0 ? stmt.all() : params.length === 1 ? stmt.all(params[0]) : stmt.all(...params)),
+      get: (...params: any[]) => (params.length === 0 ? stmt.get() : params.length === 1 ? stmt.get(params[0]) : stmt.get(...params)) ?? null,
+      run: (...params: any[]) => (params.length === 0 ? stmt.run() : params.length === 1 ? stmt.run(params[0]) : stmt.run(...params)),
       prepare: (s: string) => getStmt(s),
     };
     queryResultCache.set(sql, q);
