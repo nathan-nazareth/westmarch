@@ -177,6 +177,10 @@ body {
   font-size: var(--base-font-size);
   line-height: var(--leading-base);
   -webkit-font-smoothing: antialiased;
+  /* Prose hyphenation — the shared body floor breaks long words on narrow
+     viewports so the measure stays clean-ragged; progressive no-op in
+     engines without the property. */
+  hyphens: auto;
   /* Sub-pixel glyph positioning — the shared body floor asks the engine to
      favour legibility over raw paint speed, so both SPAs render the same
      type without a per-sheet override; the property is a progressive no-op
