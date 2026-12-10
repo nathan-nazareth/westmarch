@@ -31,13 +31,28 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
   if (cached !== undefined) return cached;
   let result = false;
   for (const part of acceptEncoding.split(",")) {
-    const [rawEncoding, ...params] = part.split(";");
-    if (rawEncoding.trim().toLowerCase() !== "gzip") continue;
-    const q = params
-      .map((p) => p.trim().toLowerCase())
-      .find((p) => p.startsWith("q="));
-    if (q && Number.parseFloat(q.slice(2)) === 0) continue;
-    result = true;
+    // The raw encoding is everything before the first ';' - scanning with
+    // indexOf keeps the parse allocation-free (the old part.split(';') plus
+    // params.map(...).find(...) built two fresh arrays on every parse of a
+    // new Accept-Encoding value), and the split only happens for the rare
+    // first parse of a value the cache has not seen. The first q= parameter
+    // decides, exactly as the old find() did: a q of 0 refuses gzip.
+    const first = part.indexOf(";");
+    const enc = (first === -1 ? part : part.slice(0, first)).trim().toLowerCase();
+    if (enc !== "gzip") continue;
+    let start = first;
+    let refused = false;
+    for (;;) {
+      const next = part.indexOf(";", start + 1);
+      const param = part.slice(start + 1, next === -1 ? undefined : next).trim().toLowerCase();
+      if (param.startsWith("q=")) {
+        refused = Number.parseFloat(param.slice(2)) === 0;
+        break;
+      }
+      if (next === -1) break;
+      start = next;
+    }
+    if (!refused) result = true;
     break;
   }
   if (acceptsGzipCache.size >= ACCEPTS_GZIP_CACHE_MAX) acceptsGzipCache.clear();
