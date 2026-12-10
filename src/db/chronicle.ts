@@ -78,8 +78,14 @@ export const FIGHT_SLACK = 142;
  *  count instead: the bounded table always keeps the newest rows, so the
  *  implicit rowid stays above every historical id. MAX() on a rowid column
  *  is a single b-tree seek, not a scan. */
+// Hoist the SQL text to module-scope constants: the hot counter/trim paths
+// built these literals fresh on every call, and a stable const keeps the
+// statement cache's key read off the allocation path.
+const SELECT_TOTAL_SQL = "SELECT MAX(id) AS n FROM fights";
+const DELETE_OLD_SQL = "DELETE FROM fights WHERE id <= ?";
+
 export function fightTotal(db: ChronicleDb): number {
-  const row = chronicleStatement(db, "SELECT MAX(id) AS n FROM fights").get() as { n: number | null } | undefined;
+  const row = chronicleStatement(db, SELECT_TOTAL_SQL).get() as { n: number | null } | undefined;
   return row?.n ?? 0;
 }
 
@@ -120,7 +126,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // FIGHT_SLACK-1 duels for free — the DELETE work is identical either
   // way, only the transaction count changes.
   if (total - lastTrimmed < FIGHT_SLACK) return 0;
-  const res = chronicleStatement(db, "DELETE FROM fights WHERE id <= ?").run(total - FIGHT_CAP);
+  const res = chronicleStatement(db, DELETE_OLD_SQL).run(total - FIGHT_CAP);
   lastTrimmedTotal.set(db, total);
   return res?.changes ?? 0;
 }

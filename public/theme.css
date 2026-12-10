@@ -146,6 +146,10 @@ html {
      edge — the gap rides the shared spacing scale, one source. */
   scroll-padding-top: var(--sp-6);
   scroll-padding-bottom: var(--sp-6);
+  /* The horizontal anchor gap rides the same shared step as the vertical
+     pair above, so an in-page jump lands with breathing room on the left and
+     right edges too — the gutter holds to one spacing source. */
+  scroll-padding-inline: var(--sp-6);
 }
 
 /* Reduced motion — the OS preference is honoured once, at the end of the
