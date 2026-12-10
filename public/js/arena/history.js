@@ -246,7 +246,10 @@ function wireHistoryList(ul) {
       // Use the row's own slugs, not state: loadMatchup may still be settling,
       // and a refight can have the winner on either side — the URL must record
       // exactly the two warriors this row just chose, in the slots it passed.
-      const sp = new URLSearchParams();
+      // Start from the reader's current query so a shared link's page depth
+      // (hist-asc / hist-offset) survives the replay instead of snapping the
+      // chronicle back to its top; only the a/b slots are overwritten.
+      const sp = new URLSearchParams(location.search);
       sp.set("a", winner);
       sp.set("b", loser);
       // Preserve any in-page hash (e.g. #results, #history) so a refresh
