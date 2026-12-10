@@ -742,12 +742,18 @@ a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color
      offset from the viewport top instead of landing flush, so anchor
      landings hold one source across headings and cards. */
   scroll-margin-top: var(--sp-6);
-  transition: border-color var(--t-fast) var(--ease);
+  /* A card's frame and wash ease on the same shared fast curve the chip and
+     key-cap chrome already ride, so a hover lift reads as one signal across
+     the panel family instead of the border alone stepping. */
+  transition: border-color var(--t-fast) var(--ease),
+              background var(--t-fast) var(--ease);
 }
 .card + .card { margin-top: var(--sp-3); }
-/* Hover lifts the frame one step up the charcoal stack — the border-color
-   transition already declared on .card now has somewhere to go. */
-.card:hover { border-color: var(--border); }
+/* Hover lifts the card the same two-part way the chip and key-cap chrome
+   already answer — frame up one step to --border, wash up one step to
+   surface-2 — so the panel family carries the same shared hover/press
+   signal instead of the border alone stepping. */
+.card:hover { border-color: var(--border); background: var(--surface-2); }
 /* A card that swallows a keyboard focus announces it the same way the
    global :focus-visible ring does — the ring's own --gold-bright frame, not
    a new accent, so the card's edge and its child's outline read as one
