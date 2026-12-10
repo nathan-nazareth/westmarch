@@ -753,7 +753,19 @@ export function renderRanks() {
       if (board && !board.disabled) board.focus({ preventScroll: true });
       else {
         const fallback = $("input-a");
-        if (fallback) { fallback.focus({ preventScroll: true }); fallback.scrollIntoView({ block: "nearest" }); }
+        if (fallback) {
+          fallback.focus({ preventScroll: true });
+          fallback.scrollIntoView({ block: "nearest" });
+          // The same hand-off pulse every other focus hand-off in the arena
+          // uses (prefill, clear, picker): skipped under reduced motion.
+          if (!REDUCED) {
+            const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+            fallback.animate(
+              [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+              { duration: 500, easing: "ease-out" },
+            );
+          }
+        }
       }
     });
   }
