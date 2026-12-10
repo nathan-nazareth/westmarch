@@ -3,7 +3,7 @@
    One typographic flourish: the drop cap. Spoilers live behind a rubric rule. */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --paper: #f2e8d3;
   --paper-deep: #e9dcc0;
   --paper-edge: #d8c8a4;
