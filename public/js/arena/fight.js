@@ -1,16 +1,14 @@
 // ── Resolving a matchup, and the verdict it produces ──────────────────────
-import { $, REDUCED, esc, hooks, isEldest, state, wait } from "./core.js";
+import { $, REDUCED, esc, hooks, isEldest, state, wait, scrollBehavior, scrollBlock } from "./core.js";
 import { markTapeLeads, hideError, showError, updateCenter, updateFightButton } from "./tape.js";
 import { loadHistory, recordMatchup, refreshFooter } from "./history.js";
 
-// clearResult's two scrollIntoView hops test the 900px mobile/desktop
-// split twice per call. A live MediaQueryList read is one of the costlier
-// DOM probes available; memoize its boolean and keep it fresh through the
-// one 'change' event a resize past the breakpoint fires, so the hot path
-// drops to two plain reads while the scroll targets stay byte-identical.
-const _mql900 = matchMedia("(max-width: 900px)");
-let _isNarrow = _mql900.matches;
-_mql900.addEventListener("change", (e) => { _isNarrow = e.matches; });
+// The 900px mobile/desktop split and the reduced-motion preference both live
+// behind the shared live readers in scroll-behavior.js (re-exported from
+// core.js): one MediaQueryList each, one 'change' event on resize or setting
+// flip, and a plain boolean read on the hot path instead of the old
+// per-call matchMedia() probes that built a fresh object every scroll hop.
+const _isNarrow = () => scrollBlock() === "start";
 
 /* One-key duel start from anywhere: when the Resolve button is armed and the
    reader is not typing, Enter kicks off the verdict the way a click does, so
@@ -264,8 +262,8 @@ export function showVerdict(result) {
   // the same mobile target clearResult uses. Desktop keeps "nearest", a
   // no-op when the verdict is already on screen.
   $("verdict").scrollIntoView({
-    block: matchMedia("(max-width: 900px)").matches ? "start" : "nearest",
-    behavior: REDUCED ? "auto" : "smooth",
+    block: scrollBlock(),
+    behavior: scrollBehavior(),
   });
   // The board just settled on a verdict: the floating next-action button may
   // still be showing "f Resolve · s Swap" from before the fight, so re-sync
@@ -330,8 +328,8 @@ function showSong() {
   // already closes), keeping "nearest" on desktop where it is a no-op when
   // the panel is on screen.
   $("verdict").scrollIntoView({
-    block: matchMedia("(max-width: 900px)").matches ? "start" : "nearest",
-    behavior: REDUCED ? "auto" : "smooth",
+    block: scrollBlock(),
+    behavior: scrollBehavior(),
   });
   // The song verdict is a settled outcome too: re-sync the floater so it
   // points at "Rematch" instead of the stale "Resolve · Swap" labels.
@@ -427,10 +425,10 @@ export function clearResult() {
   // hop back to the board when the reader sat down on the just-hidden verdict.
   {
     const target = !state.a ? "input-a" : !state.b ? "input-b" : "fight-btn";
-    if (_isNarrow) {
-      $(target)?.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
+    if (_isNarrow()) {
+      $(target)?.scrollIntoView({ block: "start", behavior: scrollBehavior() });
     } else {
-      $(target)?.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+      $(target)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     }
   }
   const cw = $("verdict-canon-wrap");

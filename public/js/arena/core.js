@@ -3,9 +3,16 @@
 // reassigned from importing modules, so everything the boot/pick/fight flow
 // mutates lives as a property here instead of a bare `let`.
 
+import { scrollBehavior, scrollBlock, isReduced } from "./scroll-behavior.js";
+export { scrollBehavior, scrollBlock };
+
 export const $ = (id) => document.getElementById(id);
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-export const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// The reduced-motion preference lives behind one shared MediaQueryList in
+// scroll-behavior.js: the old per-call matchMedia() probe built a fresh
+// object on every scroll hand-off, while the live reader pays one 'change'
+// event on resize or setting flip. The boolean value is the same.
+export const REDUCED = isReduced();
 export const disp = (a) => /\p{Lu}/u.test(a); // display aliases contain a capital; lowercase ones are search helpers
 // The replacement table is hoisted to module scope: the old inline arrow
 // rebuilt a fresh `{ "&": ..., "'": ... }` object on every match of every

@@ -13,7 +13,7 @@
      history.js  — matchup history, footer, leaderboard
      main.js     — wiring and start-up
 */
-import { $, hooks, state, store } from "./core.js";
+import { $, hooks, state, store, scrollBehavior } from "./core.js";
 // Expose the floater re-sync to modules that change board state (fight verdicts,
 // clears) so the floating next-action button stays honest after every event.
 hooks.syncFloater = syncFloater;
@@ -90,7 +90,7 @@ document.addEventListener("keydown", (e) => {
     const btn = $("fight-btn");
     if (btn?.disabled) {
       const inputB = $("input-b");
-      if (inputB) { inputB.focus({ preventScroll: true }); inputB.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); inputB.select(); }
+      if (inputB) { inputB.focus({ preventScroll: true }); inputB.scrollIntoView({ block: "nearest", behavior: scrollBehavior() }); inputB.select(); }
       // The "/" shortcut names the mirror-duel fix on side B's status line; F
       // lands on the same dead Resolve button, so it should say the same thing
       // instead of leaving the reader to wonder why the fight never started.
@@ -98,7 +98,7 @@ document.addEventListener("keydown", (e) => {
       if (statusB) statusB.textContent = "Both warriors are the same — pick a different one, then F starts the duel.";
     } else if (btn) {
       btn.focus({ preventScroll: true });
-      btn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     }
     return;
   }
@@ -114,7 +114,7 @@ document.addEventListener("keydown", (e) => {
       // "nearest" way the both-ready path scrolls the Resolve button, so
       // the finish line is visible instead of hunting for the hidden box.
       missingInput.focus({ preventScroll: true });
-      missingInput.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      missingInput.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       missingInput.select();
     }
     const missingStatus = document.getElementById(`search-status-${missingSide}`);
@@ -188,11 +188,11 @@ document.addEventListener("DOMContentLoaded", () => {
       // so bring it into view with the same "nearest" scroll the ready path
       // uses, instead of leaving the replacement target hidden.
       inputB.focus({ preventScroll: true });
-      inputB.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      inputB.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       inputB.select();
     } else {
       fightBtn.focus({ preventScroll: true });
-      fightBtn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      fightBtn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     }
   } else if (inputA) {
     // On a fresh board, the most useful place for the hands is the first
@@ -410,7 +410,7 @@ function randomMatchup() {
   // replayed matchup does, so the next Enter actually lands on a visible control.
   const btn = $("fight-btn");
   btn.focus({ preventScroll: true });
-  btn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
 }
 
 const randomBtn = $("random-btn");
@@ -473,7 +473,7 @@ document.addEventListener("keydown", (e) => {
       e.preventDefault();
       input.focus({ preventScroll: true });
       input.select();
-      input.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       // Name the next step on the slot's status line, the way the "f" and "/"
       // handoffs do: a reader sent here by "n" should see the finish line
       // instead of a silent box.
@@ -549,7 +549,7 @@ function reset() {
   // reader was likely standing on the chronicle and does not know the verdict
   // vanished above them.
   if (window.scrollY > 0)
-    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   $("input-a").focus();
   // A cleared board is a new next action: re-sync the floater so it reads
   // "/ Search" instead of still advertising the resolve shortcut of the
@@ -580,7 +580,7 @@ document.addEventListener("keydown", (e) => {
       // lurch, matching the "n" handoff and the reduced-motion guard.
       input.focus({ preventScroll: true });
       input.select();
-      input.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     }
   }
 });
@@ -639,7 +639,7 @@ hooks.loadMatchup = (wa, lb) => {
   // follows the pointer instead of staying on the history list.
   const btn = $("fight-btn");
   btn.focus({ preventScroll: true });
-  btn.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
 };
 
 wireSearchBoxes();
