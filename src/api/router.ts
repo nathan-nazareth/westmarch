@@ -1726,8 +1726,15 @@ const HOT_FIGHT_SCAN = 8;
         // bound is the same min(needFromDb, dbRows.length) the former loop
         // tested, and content, order and length are unchanged.
         const dbCount = needFromDb < dbRows.length ? needFromDb : dbRows.length;
-        for (let i = 0; i < dbCount; i++) rows[pendingCount + i] = dbRows[i];
-        rows.length = pendingCount + dbCount;
+        // Hoist the slice's write offset into the loop counter: the append
+        // walk pays one precomputed base slot instead of re-adding the
+        // pending count into the index expression on every row of the
+        // arena's most-polled read path, and the sealing length write reuses
+        // the counter's end instead of redoing the addition — the content,
+        // order and length of the page are byte-identical.
+        let off = pendingCount;
+        for (let i = 0; i < dbCount; i++) rows[off++] = dbRows[i];
+        rows.length = off;
       }
       lastFightsPollSeq = pendingSeq;
       lastFightsPollVersion = pendingResponseVersion;
