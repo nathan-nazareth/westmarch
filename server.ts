@@ -277,24 +277,53 @@ app.use("/api", async (req, res) => {
 // memory once, re-stat for mtime, and let the ETag answer conditional
 // loads. Every page load then pays a single stat + a Buffer copy instead of
 // sendFile's open/read of the HTML file.
-const shellCache = new Map<string, { mtimeMs: number; size: number; etag: string; buf: Buffer }>();
+const shellCache = new Map<string, { mtimeMs: number; size: number; etag: string; buf: Buffer; filePath: string }>();
 function serveShell(req: express.Request, res: express.Response, name: string) {
-  let entry: { mtimeMs: number; size: number; etag: string; buf: Buffer } | undefined;
-  try {
-    const st = statSync(join(PUBLIC, name));
-    entry = shellCache.get(name);
-    if (!entry || st.mtimeMs !== entry.mtimeMs || st.size !== entry.size) {
-      entry = {
+  const warm = shellCache.get(name);
+  // A re-stat no more often than the 30 s portrait horizon: the shells only
+  // change on a deploy, so warm requests skip the statSync syscall and the
+  // join() allocation and answer from the retained buffer. A change on disk
+  // is picked up within the horizon, the same staleness bound the image
+  // snapshot already uses.
+  if (warm) {
+    if (Date.now() - warm.statAt < 30_000) {
+      if (req.headers["if-none-match"] === warm.etag) {
+        res.setHeader("etag", warm.etag);
+        res.status(304).end();
+        return;
+      }
+      res.setHeader("content-type", "text/html; charset=utf-8");
+      res.setHeader("content-length", warm.buf.length);
+      res.setHeader("etag", warm.etag);
+      res.setHeader("cache-control", "public, max-age=0, must-revalidate");
+      res.status(200).send(warm.buf);
+      return;
+    }
+    const st = statSync(warm.filePath);
+    if (st.mtimeMs !== warm.mtimeMs || st.size !== warm.size) {
+      warm.mtimeMs = st.mtimeMs;
+      warm.size = st.size;
+      warm.etag = `"${st.size}-${Math.round(st.mtimeMs)}"`;
+      warm.buf = readFileSync(warm.filePath);
+    }
+    warm.statAt = Date.now();
+  } else {
+    try {
+      const filePath = join(PUBLIC, name);
+      const st = statSync(filePath);
+      warm = {
         mtimeMs: st.mtimeMs,
         size: st.size,
         etag: `"${st.size}-${Math.round(st.mtimeMs)}"`,
-        buf: readFileSync(join(PUBLIC, name)),
+        buf: readFileSync(filePath),
+        filePath,
+        statAt: Date.now(),
       };
-      shellCache.set(name, entry);
+      shellCache.set(name, warm);
+    } catch {
+      res.status(404).send("Not found");
+      return;
     }
-  } catch {
-    res.status(404).send("Not found");
-    return;
   }
   res.setHeader("content-type", "text/html; charset=utf-8");
   res.setHeader("content-length", entry.buf.length);
