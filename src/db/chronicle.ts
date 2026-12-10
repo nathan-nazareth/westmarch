@@ -81,12 +81,15 @@ export const FIGHT_SLACK = 142;
 // Hoist the SQL text to module-scope constants: the hot counter/trim paths
 // built these literals fresh on every call, and a stable const keeps the
 // statement cache's key read off the allocation path.
-const SELECT_TOTAL_SQL = "SELECT MAX(id) AS n FROM fights";
+const SELECT_TOTAL_SQL = "SELECT COALESCE(MAX(id), 0) AS n FROM fights";
 const DELETE_OLD_SQL = "DELETE FROM fights WHERE id <= ?";
 
 export function fightTotal(db: ChronicleDb): number {
-  const row = chronicleStatement(db, SELECT_TOTAL_SQL).get() as { n: number | null } | undefined;
-  return row?.n ?? 0;
+  // COALESCE moves the empty-table fallback into the single b-tree seek:
+  // the reader gets a plain number (0 when no rows remain) instead of a
+  // null union, so the hot counter path pays no ?? check — the value is
+  // identical for every state of the bounded table.
+  return chronicleStatement(db, SELECT_TOTAL_SQL).get().n as number;
 }
 
 /** Drop every fight row older than the newest FIGHT_CAP. Idempotent.
