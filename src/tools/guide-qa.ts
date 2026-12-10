@@ -49,6 +49,12 @@ const slugsOf = (rows: { slug: string }[]) => new Set(rows.map((r) => r.slug));
 // linker already knows. The linker renders an unknown target as plain words,
 // so a typo'd slug loses the link silently; this check makes it loud.
 const slugsKnown = new Set(entities.map((e) => e.slug.toLowerCase()));
+// Wiki targets may also point at articles (e.g. [[free-fair]]); their slugs
+// live in the articles table, so a target that names a known article is
+// valid too.
+for (const a of db.query("SELECT slug FROM articles").all() as any[]) {
+  slugsKnown.add(a.slug.toLowerCase());
+}
 const phrasesKnown = new Set(entities.map((e) => normalizePhrase(e.phrase)));
 const WIKI_TARGET = /\[\[([^\]]+)\]\]/g;
 const checkWikiTargets = (kind: string, slug: string, field: string, text: string | null) => {

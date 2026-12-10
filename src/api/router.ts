@@ -501,6 +501,13 @@ ${placeholders}`,
     // two trim guards read a stack value instead of re-resolving the closure
     // binding on the hottest flush path; the trim update writes it back.
     let total = totalFights;
+    // Hoist the last-trimmed level the same way the total is: the trim
+    // guard, the idle-flag refresh and the cache-bust test all read the
+    // lastInlineTrimTotal closure cell on every flush of the hottest write
+    // path. One stack local feeds them all; only the successful-trim
+    // branch writes the cell back, so every value is byte-identical and
+    // the steady-state flush drops its closure-cell loads.
+    let lastTrimmed = lastInlineTrimTotal;
     // Mirror the post-flush slack guard: with an empty queue the total
     // cannot advance, so the trim inside is due only a full FIGHT_SLACK
     // past the last trimmed level - the periodic path no longer opens a
@@ -538,43 +545,11 @@ ${placeholders}`,
       // not been trimmed since: below the cap, or at an already-trimmed
       // level, the DELETE would match zero rows, so skip the statement
       // instead of paying its no-op write work in every batch.
-      // Hoist the closure-cell trim level into a stack local so the
-      // steady-state guard and the DELETE cutoff read a register instead of
-      // re-resolving the cell on every flush; write it back only when a
-      // trim actually runs.
-      const lastTrimmed = lastInlineTrimTotal;
-      // The periodic trim path shares the same FIGHT_SLACK slack as the
-      // inline duel-triggered flush: in steady state it runs on every
-      // request while the inline flush only advances the trim level in
-      // FIGHT_SLACK steps, so without the slack guard the periodic path
-      // re-trims at the unchanged level (a zero-match journal write) up
-      // to FIGHT_SLACK times between inline flushes. Requiring the total
-      // to advance a full slack past the last trimmed level collapses
-      // those no-op trims to at most one per inline cycle, and the
-      // inline path always passes the test (its counter advances exactly
-      // FIGHT_SLACK per flush), so its trim stays byte-identical.
-      // `total > lastTrimmed` is subsumed by the slack test: both values are
-      // non-negative and the total only advances in flushes of FIGHT_SLACK
-      // duels, so `total - lastTrimmed >= FIGHT_SLACK` already implies
-      // `total > lastTrimmed` in every reachable state - the guard clause is
-      // dead and the hot flush path drops one compare per chronicle batch.
-      // The `total > CAP` half of the former test is subsumed by the
-      // slack test for every reachable state EXCEPT the never-trimmed
-      // start (lastTrimmed = -1), where a total above the cap must still
-      // fire the first trim: total is non-negative, so
-      // `total - lastTrimmed >= SLACK` already implies `total > CAP` as
-      // soon as lastTrimmed >= 0 (a trim level is recorded only after a
-      // successful trim, which requires total > CAP). The hot flush path
-      // therefore pays one compare instead of two: the never-trimmed case
-      // falls through on the -1 sentinel, and every later flush tests
-      // only the slack guard.
-      // The -1 sentinel needs no branch of its own: `total - (-1)` is
-      // `total + 1`, so the single slack test fires the first trim at
-      // total >= SLACK - 1 (one no-op-earlier than the old total > CAP
-      // guard, which trimmed at every total past the cap until 141 and
-      // mostly matched zero rows). Cold-start trims are deferred at most
-      // SLACK - CAP - 1 duels; the CAP + SLACK table bound is unchanged
-      // and steady-state trims are byte-identical to before.
+      // The trim guard, the idle-flag refresh and the cache-bust test all
+      // read the lastInlineTrimTotal closure cell on every flush; the
+      // hoisted local feeds them instead. Write the cell back only when a
+      // trim actually runs, so the value is byte-identical to before and
+      // the steady-state flush pays no closure-cell load.
       let trimmedLevel = lastTrimmed;
       if (total - trimmedLevel >= SLACK) {
         trimFightsWrite.run(total - CAP);

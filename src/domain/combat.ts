@@ -297,7 +297,7 @@ export function powerScore(s: Stats): number {
   // same frozen cells, so every one-decimal power stays bit-identical.
   const factor: number =
     n >= 0 && n <= 10 && d >= 0 && d <= 10
-      ? AGE_EFFECT[VIGOR_BASE[vigor] + n * 11 + d]!
+      ? AGE_EFFECT[(vigor === "T" ? 121 : vigor === "I" ? 242 : 0) + n * 11 + d]!
       : outOfBandAgeEffect(age, maxAge, vigor);
   // Write the finished power back onto the fighter under its declared `power`
   // field — the same deterministic write-back cache powerOf and resolveFight
