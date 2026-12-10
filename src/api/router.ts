@@ -558,12 +558,19 @@ ${placeholders}`,
       // Refresh the idle flag now that totalFights has advanced (and a
       // trim may have just recorded a new level): the next empty-queue
       // call of flushAndTrimInTx reads this instead of re-doing the slack
-      // arithmetic on the hot path. The test is the slack form only —
-      // when total has advanced a full SLACK past the last trimmed level
-      // it necessarily exceeds CAP as well, so the never-trimmed branch
-      // folds into the same expression without changing when a due idle
-      // flush opens its write transaction.
-      trimDueIdle = total - CAP >= SLACK;
+      // arithmetic on the hot path. The test must mirror the inline trim
+      // guard above exactly — total against lastInlineTrimTotal, with the
+      // total > CAP fallback for the never-trimmed start — because the
+      // idle flush only opens its write transaction when a trim would
+      // actually run inside it. The former total - CAP >= SLACK form
+      // stayed permanently true after every inline flush (lastInlineTrimTotal
+      // tracks total, so total - CAP outgrows SLACK by CAP), which opened
+      // a no-op BEGIN/COMMIT journal write on every periodic empty-queue
+      // probe — the dominant steady-state case — and that write amplification
+      // is exactly what this flag exists to prevent.
+      trimDueIdle = lastInlineTrimTotal >= 0
+        ? total - lastInlineTrimTotal >= SLACK
+        : total > CAP;
       cachedDbFights = null;
       pendingResponseVersion++;
       commitFightWrite.run();
