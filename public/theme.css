@@ -335,6 +335,11 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.25;
+  /* A long unbroken word in a heading (a proper noun, a technical token)
+     wraps inside the container instead of blowing the track out — the same
+     break-word floor the paragraph rule below already carries, so the
+     overflow-wrap floor stays one single source across the type hierarchy. */
+  overflow-wrap: break-word;
   /* Headings open with the shared section gap instead of sitting flush on the
      paragraph above — the rhythm rides the same --sp-5 that hr already uses,
      so breaks between sections keep one source of breathing room. */

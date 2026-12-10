@@ -238,8 +238,13 @@ export function prefill() {
       // wired (data-slug + data-side, href as the no-JS door) picks the
       // warrior without retyping the link, and the other side's slug rides
       // along so a settled opponent is never clobbered by the fix.
-      const near = searchRoster(slug, state[side]?.slug ?? null)
-        .filter((c) => c.duellable !== false)
+      // The stand-in already on this side is not a "did you mean" candidate:
+      // a typo that nearly spells the warrior standing in would suggest the
+      // exact same duel the arena just built — the miss line reads as a
+      // loop, not a fix. Keep only candidates that change the field.
+      const standInSlug = state[side]?.slug;
+      const near = searchRoster(slug, standInSlug ?? null)
+        .filter((c) => c.duellable !== false && c.slug !== standInSlug)
         .slice(0, 3);
       if (near.length)
         msg += ` Did you mean ${near
