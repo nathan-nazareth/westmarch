@@ -18,7 +18,7 @@
   --panel-raised: #1d1813;
   --panel-soft: #211b16;
   --gold-wash: color-mix(in srgb, var(--gold) 12%, transparent); /* derived from --gold instead of a frozen hex, so a palette refresh reaches the wash too */
-  --gold-soft: #f2e2b0;
+  --gold-soft: color-mix(in srgb, var(--gold-bright) 50%, white); /* rides the shared --gold-bright accent instead of a frozen hex, so a gold refresh reaches the arena's soft gold the same way the --gold-wash above already follows; the 50/50 mix lands within a step of the hex it replaces */
   --page-width: 1200px;
 }
 

@@ -124,7 +124,6 @@ function textUnits(text: string): number {
 // that path. The values are bit-identical to the Math.* originals.
 const floor = Math.floor;
 const max = Math.max;
-const abs = Math.abs;
 
 /** The width of `text` drawn at `size`, in pixels. */
 export function textWidth(text: string, size: number): number {
@@ -149,7 +148,12 @@ export function cardFontSizes(name: string, factionLine: string): { name: number
 function hashCode(s: string): number {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-  return abs(h);
+  // An explicit ternary instead of Math.abs: the hash is already a 32-bit
+  // int, so `h < 0 ? -h : h` returns the same non-negative value abs() did
+  // for every input (including the most-negative int32) while skipping the
+  // global-object property access on the hot miss path — the hue stays
+  // bit-identical.
+  return h < 0 ? -h : h;
 }
 
 /**
@@ -168,6 +172,10 @@ function hashCode(s: string): number {
 // string concatenations — a fresh allocation before the Map lookup on
 // every hit — for no extra discrimination power.
 const SVG_CACHE = new Map<string, string>();
+// kindOf's mapping is a pure function of (slug, species) and the roster is
+// finite, so the cache is bounded by it: one lookup per repeat miss instead
+// of re-running the kind decision on the hot serving path.
+const KIND_CACHE = new Map<string, string>();
 
 // The two per-miss allocations the old code made for a portrait cache
 // miss: a fresh fallback-palette array for an unmeasured species, and a
@@ -197,7 +205,16 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
     .filter((w) => !STOP_WORD_SET.has(w.toLowerCase()))
     .map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   const name = xmlEscape(c.name);
-  const kind = kindOf(c.slug, c.species);
+  // kindOf is deterministic per (slug, species) and re-rendering a cached
+  // card still re-ran it on every miss. Memoize the mapping: the roster is
+  // finite, so the cache stays bounded by it, and a repeat portrait miss
+  // pays one lookup instead of the kind decision on the hot serving path.
+  const kindKey = c.slug + "|" + c.species;
+  let kind = KIND_CACHE.get(kindKey);
+  if (kind === undefined) {
+    kind = kindOf(c.slug, c.species);
+    KIND_CACHE.set(kindKey, kind);
+  }
   const faction = xmlEscape(c.faction);
   const sizes = cardFontSizes(c.name, `${kind} · ${c.faction}`);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480">
