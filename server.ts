@@ -277,9 +277,9 @@ app.use("/api", async (req, res) => {
 // memory once, re-stat for mtime, and let the ETag answer conditional
 // loads. Every page load then pays a single stat + a Buffer copy instead of
 // sendFile's open/read of the HTML file.
-const shellCache = new Map<string, { mtimeMs: number; size: number; etag: string; buf: Buffer; filePath: string }>();
+const shellCache = new Map<string, { mtimeMs: number; size: number; etag: string; buf: Buffer; filePath: string; statAt: number }>();
 function serveShell(req: express.Request, res: express.Response, name: string) {
-  const warm = shellCache.get(name);
+  let warm = shellCache.get(name);
   // A re-stat no more often than the 30 s portrait horizon: the shells only
   // change on a deploy, so warm requests skip the statSync syscall and the
   // join() allocation and answer from the retained buffer. A change on disk
@@ -326,14 +326,14 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
     }
   }
   res.setHeader("content-type", "text/html; charset=utf-8");
-  res.setHeader("content-length", entry.buf.length);
-  res.setHeader("etag", entry.etag);
+  res.setHeader("content-length", warm.buf.length);
+  res.setHeader("etag", warm.etag);
   res.setHeader("cache-control", "public, max-age=0, must-revalidate");
-  if (req.headers["if-none-match"] === entry.etag) {
+  if (req.headers["if-none-match"] === warm.etag) {
     res.status(304).end();
     return;
   }
-  res.status(200).send(entry.buf);
+  res.status(200).send(warm.buf);
 }
 
 app.get("/", (req, res) => serveShell(req, res, "guide.html"));
