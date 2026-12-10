@@ -1,5 +1,5 @@
 // ── Featured matchup when arriving without ?a=&b= — the classic on the bridge.
-import { REDUCED, esc, resolveFighter, state, store } from "./core.js";
+import { REDUCED, esc, isEldest, resolveFighter, state, store, UNKNOWN } from "./core.js";
 import { pick } from "./picker.js";
 import { searchRoster, topScore } from "./search.js";
 
@@ -243,7 +243,7 @@ export function prefill() {
         msg += ` Did you mean ${near
           .map(
             (c) =>
-              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}${location.hash}">${esc(c.name)}</a>`,
+              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}${location.hash}">${esc(c.name)}${isEldest(c) ? ` ⚡${UNKNOWN}` : ` ⚡${c.power}`}</a>`,
           )
           .join(" · ")}?`;
     }
