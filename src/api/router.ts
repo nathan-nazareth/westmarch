@@ -1572,21 +1572,15 @@ const HOT_FIGHT_SCAN = 8;
         // when the values are fixed for the pair. The locals feed both the
         // queue stores below and nothing else, so the writes are
         // byte-identical and the hot path pays no property loads.
-        const wp = winner.power;
-        const lp = loser.power;
-        // Hoist the retained queue buffer off the closure cell: the four
-        // slot stores below re-read the `fightQueue` closure binding on every
-        // duel of the arena's hottest write route. The buffer is created once
-        // at construction and never reassigned (flushFightsInTx resets only
-        // the `fightQueueLen` counter, keeping the same warm capacity), so a
-        // plain stack local is the very same Int32Array and each store drops
-        // one closure-cell load — the bind values, slot order and the logical
-        // length advance are all unchanged.
+        // Store the power values straight off the winner/loser result objects
+        // into the four queue slots: the two intermediate locals added no
+        // consumer, so the hot write path drops two stack slots and two moves
+        // while the written slots, order and length advance are unchanged.
         const fq = fightQueue;
         fq[qLen]     = winId;
         fq[qLen + 1] = loseId;
-        fq[qLen + 2] = wp;
-        fq[qLen + 3] = lp;
+        fq[qLen + 2] = winner.power;
+        fq[qLen + 3] = loser.power;
         fightQueueLen = qLen + 4;
         // Pool the pending-history slots: after the first eight duels every
         // slot exists, so the hot write path overwrites fields in place and
@@ -1610,10 +1604,12 @@ const HOT_FIGHT_SCAN = 8;
         // objects per duel for values fixed for the pair; the locals feed
         // the pending-ring stores below and nothing else, so the written
         // bytes are identical and the hot path drops the two loads.
-        const wn = winner.name;
-        const ln = loser.name;
-        slot.winner = wn;
-        slot.loser = ln;
+        // Store the names straight off the winner/loser result objects into
+        // the pooled slot: the two intermediate locals fed nothing else, so
+        // the hot write path drops two stack slots and two moves while the
+        // written fields are the same values.
+        slot.winner = winner.name;
+        slot.loser = loser.name;
         slot.foughtAt = pendingStamp;
         pendingSeq++;
         pendingResponseVersion++; // the newest ring slot changed, so the pending page changes too
