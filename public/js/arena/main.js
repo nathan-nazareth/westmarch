@@ -119,6 +119,19 @@ document.addEventListener("keydown", (e) => {
     }
     const missingStatus = document.getElementById(`search-status-${missingSide}`);
     if (missingStatus) missingStatus.textContent = "Choose the other warrior, then F starts the duel.";
+  } else {
+    // An empty board: F previously did nothing, which read as a dead key.
+    // Hand the caret to side A's search box (the first slot to fill) and name
+    // the next step on its status line, the same way the one-warrior path
+    // does, so F always lands somewhere useful instead of vanishing.
+    const firstInput = $("input-a");
+    if (firstInput) {
+      firstInput.focus({ preventScroll: true });
+      firstInput.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+      firstInput.select();
+    }
+    const firstStatus = document.getElementById("search-status-a");
+    if (firstStatus) firstStatus.textContent = "Both sides are open — name a warrior, then F starts the duel.";
   }
 });
 
