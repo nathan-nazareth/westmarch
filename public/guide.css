@@ -1320,7 +1320,7 @@ body {
 /* ── Hover hints: every word of Tolkien lifts its meaning out of the dictionary ── */
 .hint-word { border-bottom: 1px dotted var(--rubric-soft); cursor: help; transition: border-color var(--duration-fast) var(--ease); }
 .hint-word:hover { border-bottom-color: var(--rubric); }
-.hint-word:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--space-1); }
+.hint-word:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--space-1); border-bottom-color: var(--rubric); /* keyboard focus reads the same rubric signal as hover — the dotted underline lifts to the full rubric step the instant a key-tab lands, so both input paths hold one accent source */ }
 .hint-tip {
   position: absolute; z-index: 60; max-width: 24rem;
   padding: var(--space-2) var(--space-3);
