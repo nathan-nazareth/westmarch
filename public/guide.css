@@ -504,7 +504,7 @@ body {
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
 #dict-filter:focus { border-color: var(--rubric-soft); background: var(--paper-raised); } /* focus wash rides the paper-raised token so it holds on the lamplit leaf too */
-#dict-filter:focus-visible { /* The ring's offset rides the shared first spacing step via the --space-0 alias instead of a free 2px literal, so a scale refresh reaches the dictionary filter's ring the same way it reaches the sibling rules below — one offset source. */ outline: var(--focus-width) solid var(--rubric); outline-offset: var(--space-0); }
+#dict-filter:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); /* the ring's gap rides the shared 2px sub-scale step instead of a free 2px literal — the same single-source rule the sibling dict-clear and clear-search rings already hold */ }
 
 /* The clear-search affordance: a small × tucked inside the right end of the
    filter. It is a real button (not a CSS pseudo) so it is reachable from
