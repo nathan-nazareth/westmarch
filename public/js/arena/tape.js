@@ -504,8 +504,11 @@ document.addEventListener("keydown", (e) => {
       // same nearest-block hand-off the focus paths use — then pulse, so the
       // locked-state cue lands on screen instead of a glow nobody sees.
       swap.scrollIntoView({ block: "nearest" });
+      // Ride the shared --focus-width token like every other hand-off pulse in
+      // the arena, so a focus-width refresh re-tunes the locked-swap cue too.
+      const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
       swap.animate(
-        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+        [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
         { duration: 500, easing: "ease-out" },
       );
     }
@@ -518,9 +521,13 @@ document.addEventListener("keydown", (e) => {
   // actually flip, so the shortcut's effect is visible even when the button
   // itself was never targeted. Skipped under reduced motion, the way the
   // inert path above skips its lock pulse.
-  if (!REDUCED)
+  if (!REDUCED) {
+    // Ride the shared --focus-width token like every other hand-off pulse in
+    // the arena, so a focus-width refresh re-tunes the swap-landed cue too.
+    const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
     swap.animate(
-      [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+      [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
       { duration: 500, easing: "ease-out" },
     );
+  }
 });
