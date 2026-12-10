@@ -175,6 +175,11 @@ body {
   /* The base text step rides the shared token instead of a duplicated
      literal, so secondary scales and the body floor stay one source. */
   font-size: var(--base-font-size);
+  /* Optical sizing — the shared body floor asks the engine to track the
+     font's optical size when the stack carries the tag, so a heading set
+     large drifts slightly looser and body copy stays tight without a
+     second size source; progressive no-op where unsupported. */
+  font-optical-sizing: auto;
   line-height: var(--leading-base);
   -webkit-font-smoothing: antialiased;
   /* Prose hyphenation — the shared body floor breaks long words on narrow
