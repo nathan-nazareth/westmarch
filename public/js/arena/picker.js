@@ -169,7 +169,13 @@ function wireEscapeClear() {
     // idle prompt, so reset the line here to the same idle prompt main.js
     // gives a freshly cleared side.
     const status = document.getElementById(`search-status-${side}`);
-    const idlePrompt = "Enter a warrior's name to search.";
+    // Mirror the backspace-to-empty path in the input handler: when the
+    // opponent slot already holds a warrior, the idle prompt names that
+    // warrior so the reader knows exactly who to face next.
+    const opp = state[side === "a" ? "b" : "a"];
+    const idlePrompt = opp
+      ? `Enter a warrior's name to face ${opp.name}.`
+      : "Enter a warrior's name to search.";
     if (input.value) {
       input.value = "";
       const clearBtn = $(`clear-${side}`);
