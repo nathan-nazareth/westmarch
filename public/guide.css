@@ -170,6 +170,10 @@ body {
 .guide-search input::placeholder { color: var(--ink-faint); transition: opacity var(--duration) var(--ease); }
 .guide-search:hover input::placeholder, .guide-search input:focus::placeholder { opacity: 0.5; }
 #search-drop {
+  /* The match list's own scroll track holds its gutter up front, the same
+     stable-gutter treatment the .book-page spine already rides — the panel
+     showing or hiding its scrollbar never shifts the list's content track. */
+  scrollbar-gutter: stable;
   /* The panel's lift gap off the input rides the shared first step of the
      spacing scale instead of a free 4px, so a scale refresh reaches the
      match list the same way it reaches the arena's dropdown below. */
