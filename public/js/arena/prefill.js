@@ -239,8 +239,10 @@ export function prefill() {
   // backfill would otherwise read as the link just working. Say plainly on
   // the side whose link was bad who stands in instead, keeping any ready
   // hint the pick already left there.
+  let badSide = null;
   for (const [side, slug] of [["a", pa], ["b", pb]]) {
     if (!slug || resolveFighter(slug)) continue;
+    badSide = side;
     let msg = `“${esc(slug)}” isn’t in the roster — ${state[side]?.name ?? "a featured warrior"} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
     // A bad slug often means a typo, not a different warrior: offer the same
     // near-miss candidates the search box would, so the reader can fix the
@@ -279,6 +281,11 @@ export function prefill() {
     // inert markup — the stand-in message must not bury the one-click doors.
     if (status) status.innerHTML = status.innerHTML ? `${status.innerHTML} ${msg}` : msg;
   }
+  // A link that carried a typoed slug stands a warrior in for a side the reader
+  // did not choose: hand them to Resolve the way a clean arrival or a backfill
+  // does, so Enter starts the suggested duel instead of hunting for the button
+  // in a settled, full-looking field.
+  if (badSide) focusResolve(badSide);
   // Reflect the resolved pair in the URL so a refresh or shared link keeps the same matchup.
   if (state.a?.slug || state.b?.slug) {
     const sp = new URLSearchParams();
