@@ -163,7 +163,11 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
   // use, so the fallback now touches the frozen table only when the bounds
   // test actually passes. In-band cells are the same frozen values, so the
   // result stays bit-identical.
-  if (n >= 0 && n <= 10 && d >= 0 && d <= 10) {
+  // n and d are already `| 0`-truncated, so the two non-negative tests fold
+  // into one bitwise OR: a negative two's-complement integer always has its
+  // top bit set, so (n | d) >= 0 holds iff both are non-negative — three
+  // tests instead of four on the per-duel ageEffect hot path, same domain.
+  if (n <= 10 && d <= 10 && (n | d) >= 0) {
     // In-band cells read straight off the flat table: a plain string-
     // compare branch selects the vigor base instead of a generic Record
     // property lookup (two per duel, one per scored side) — the JIT keeps
