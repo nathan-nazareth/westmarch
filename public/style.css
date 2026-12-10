@@ -54,7 +54,7 @@ h1 {
 }
 .tagline { margin: var(--space-2) auto 0; max-width: var(--measure); color: var(--quiet); font-style: italic; text-wrap: balance; }
 .guide-cta { margin: var(--space-3) 0 0; }
-.guide-cta a { transition: color var(--duration-fast) var(--ease); }
+.guide-cta a { transition: color var(--duration-fast) var(--ease); touch-action: manipulation; /* the CTA link answers to a thumb immediately — the same 300ms double-tap-zoom suppression the arena's touch buttons and the guide's own CTA already ride, so both sheets hold one touch source */ }
 .guide-cta a:hover { color: var(--gold-bright); text-decoration: underline; text-underline-offset: var(--sp-1); /* the hover underline's lift rides the shared spacing scale instead of a free 3px, the same step the focus-ring offsets already hold */ } /* hover underline makes the CTA read as a link, not just a color shift */
 .guide-cta a:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); } /* the keyboard focus ring mirrors the shared focus treatment every other arena control already carries — the --focus-width gold-bright outline, the same single-source rule .search-clear:focus-visible and .floater:focus-visible already follow */
 
@@ -1020,8 +1020,8 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
   transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
 /* The floater speaks the same lift-and-glow language every other arena button already does — it just lacked the hover side of it. */
-.floater:hover { transform: translateY(-2px); box-shadow: 0 8px 26px color-mix(in srgb, var(--bg) 45%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--gold) 28%, transparent); }
-.floater:active { transform: translateY(0); box-shadow: 0 4px 14px color-mix(in srgb, var(--bg) 40%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--gold) 18%, transparent); } /* lifted and pressed rims ride the gold token through color-mix, the same single-source rule the selection wash and clear button already follow */
+.floater:hover { transform: translateY(-2px); box-shadow: 0 8px 26px color-mix(in srgb, var(--bg) 45%, transparent), inset 0 0 0 var(--hairline) color-mix(in srgb, var(--gold) 28%, transparent); } /* the lifted rim's 1px stroke now rides the shared --hairline token instead of a free literal, the same single-source rule the .floater:active press step below already follows */
+.floater:active { transform: translateY(0); box-shadow: 0 4px 14px color-mix(in srgb, var(--bg) 40%, transparent), inset 0 0 0 var(--hairline) color-mix(in srgb, var(--gold) 18%, transparent); } /* lifted and pressed rims ride the gold token through color-mix, the same single-source rule the selection wash and clear button already follow */
 /* The keyboard focus ring mirrors the shared focus treatment every other arena control already carries — the --focus-width gold-bright outline, the same single-source rule .search-clear:focus-visible and .searchbox input:focus-visible already follow. */
 .floater:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
 @media (max-width: 768px) {

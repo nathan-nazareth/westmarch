@@ -69,6 +69,14 @@ const round = Math.round;
 const sqrt = Math.sqrt;
 const pow = Math.pow;
 
+// Frozen AGE_EFFECT base offsets per vigor code. The two hottest scoring
+// paths (ageEffect's fast path and powerScore's miss path) each re-selected
+// the vigor base with a 3-way string ternary on every call; the bases are the
+// same frozen 0/121/242 the flat table was built with, so reading them off a
+// null-proto map keyed by the vigor char is a single property read with no
+// branch — bit-identical cells, and the ternary is gone from the per-duel
+// hot path.
+
 export function rawScore(
   s: Pick<Stats, "strength" | "mental" | "weapon" | "agility" | "experience">,
 ): number {
@@ -289,7 +297,7 @@ export function powerScore(s: Stats): number {
   // same frozen cells, so every one-decimal power stays bit-identical.
   const factor: number =
     n >= 0 && n <= 10 && d >= 0 && d <= 10
-      ? AGE_EFFECT[(vigor === "T" ? 121 : vigor === "I" ? 242 : 0) + n * 11 + d]!
+      ? AGE_EFFECT[VIGOR_BASE[vigor] + n * 11 + d]!
       : outOfBandAgeEffect(age, maxAge, vigor);
   // Write the finished power back onto the fighter under its declared `power`
   // field — the same deterministic write-back cache powerOf and resolveFight

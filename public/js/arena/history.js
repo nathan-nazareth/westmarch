@@ -75,6 +75,15 @@ function relTime(foughtAt) {
     const hrsA = Math.round(ahead / 60);
     if (hrsA < 24) return `in ${hrsA} hr${hrsA === 1 ? "" : "s"}`;
     const daysA = Math.round(hrsA / 24);
+    // A stamp weeks or more in the future is almost always a mis-dated row or a
+    // bad clock skew, not an upcoming fight: "in 90 days" reads as a countdown
+    // to nothing, so hand back the raw stamp for the far-future band and keep
+    // the conversational label only for the genuinely near band. Same far-past
+    // date-label shape the function already prints for ancient rows.
+    if (daysA > 14) {
+      const label = String(foughtAt).slice(0, 16).replace("T", " ");
+      return label;
+    }
     return daysA === 1 ? "tomorrow" : `in ${daysA} days`;
   }
   if (mins < 60) return `${mins} min ago`;
