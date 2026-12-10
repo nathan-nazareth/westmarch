@@ -48,8 +48,12 @@ const contentCache = new Map<string, { at: number; text: string | null }>();
 const dirCache = new Map<string, { at: number; entries: string[] }>();
 const dataFs: DataFs = {
   readText: (name) => {
+    // One clock read per cache lookup: the miss path used to pay a second
+    // Date.now() when stamping the fresh entry, and the hit test paid one
+    // of its own — a single hoisted read covers both branches.
+    const now = Date.now();
     const hit = contentCache.get(name);
-    if (hit && Date.now() - hit.at < CONTENT_TTL_MS) return hit.text;
+    if (hit && now - hit.at < CONTENT_TTL_MS) return hit.text;
     const p = join(DATA, name);
     // A single readFileSync is enough: a missing file throws and is caught
     // below, so the separate existsSync stat before the read was a redundant
@@ -60,9 +64,10 @@ const dataFs: DataFs = {
     // the old set-in-place left hot files at their first-insertion slot, so
     // a size-capped evict would drop the hottest entries first. The cache is
     // purely a read accelerator — behaviour is unchanged, only the eviction
-    // quality of the retained entries improves.
+    // quality of the retained entries improves. The stamp reuses the single
+    // clock read hoisted above the hit test.
     contentCache.delete(name);
-    contentCache.set(name, { at: Date.now(), text });
+    contentCache.set(name, { at: now, text });
     if (contentCache.size > 1024) {
       // Evict the oldest half instead of clearing the whole map: a full
       // clear forced every hot data file (index.json, book bodies) to be
@@ -88,13 +93,15 @@ const dataFs: DataFs = {
     // and night-shift index routes re-list the same directory on every call,
     // so a fresh readdirSync syscall on each request is pure read
     // amplification. A new entry still appears within CONTENT_TTL_MS without
-    // a restart, matching the readText staleness bound.
+    // a restart, matching the readText staleness bound. One clock read covers
+    // both the hit test and the fresh-entry stamp.
+    const now = Date.now();
     const hit = dirCache.get(dir);
-    if (hit && Date.now() - hit.at < CONTENT_TTL_MS) return hit.entries;
+    if (hit && now - hit.at < CONTENT_TTL_MS) return hit.entries;
     let entries: string[];
     try { entries = readdirSync(join(DATA, dir)); } catch { entries = []; }
     dirCache.delete(dir);
-    dirCache.set(dir, { at: Date.now(), entries });
+    dirCache.set(dir, { at: now, entries });
     return entries;
   },
 };
