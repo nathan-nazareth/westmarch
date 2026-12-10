@@ -740,10 +740,9 @@ body {
 .riddle-input:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); /* the ring's gap rides the shared 2px sub-scale step instead of a free literal — the same single-source rule the clear-search ring already holds */ }
 .riddle-check-btn {
   font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
-  color: #fff; background: var(--rubric); border: 1px solid var(--rubric-soft); border-radius: var(--radius-hair);
+  color: #fff; background: var(--rubric); border: 1px solid var(--rubric-soft); border-radius: var(--radius-sm);
   padding: var(--space-2) 16px;
   min-height: 40px;
-  color: #fff; background: var(--rubric); border: 1px solid var(--rubric-soft); border-radius: var(--radius-sm);
 }
 .riddle-check-btn:hover { background: var(--rubric-soft); }
 .riddle-check-btn:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); /* the ring's gap rides the shared 2px sub-scale step instead of a free literal — the same single-source rule the clear-search ring already holds */ }
