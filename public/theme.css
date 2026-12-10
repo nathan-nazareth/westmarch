@@ -65,6 +65,10 @@
      instead of a free 2px. */
   --focus-width: 2px;
 
+  /* Hairline — the 1px stroke hr's rule rides instead of a free literal, so a
+     stroke refresh re-tunes hairline rules in one source. */
+  --hairline: 1px;
+
   /* Spacing aliases — the --sp-* scale under the --space-* names the arena
      and guide sheets reference; alias, not a new source, so the spacing
      scale stays single-sourced on --sp-* above. */
@@ -846,7 +850,9 @@ kbd:active { background: var(--surface-2); }
    browser's default heavy rule so breaks between sections stay subtle. */
 hr {
   border: none;
-  border-top: 1px solid var(--border-soft);
+  /* The hairline stroke rides the shared --hairline token instead of a free
+     1px, so a stroke refresh re-tunes the divider in one source. */
+  border-top: var(--hairline) solid var(--border-soft);
   margin: var(--sp-5) 0;
 }
 
