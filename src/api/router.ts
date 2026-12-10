@@ -560,7 +560,14 @@ ${placeholders}`,
       // therefore pays one compare instead of two: the never-trimmed case
       // falls through on the -1 sentinel, and every later flush tests
       // only the slack guard.
-      if (lastTrimmed >= 0 ? total - lastTrimmed >= SLACK : total > CAP) {
+      // The -1 sentinel needs no branch of its own: `total - (-1)` is
+      // `total + 1`, so the single slack test fires the first trim at
+      // total >= SLACK - 1 (one no-op-earlier than the old total > CAP
+      // guard, which trimmed at every total past the cap until 141 and
+      // mostly matched zero rows). Cold-start trims are deferred at most
+      // SLACK - CAP - 1 duels; the CAP + SLACK table bound is unchanged
+      // and steady-state trims are byte-identical to before.
+      if (total - lastTrimmed >= SLACK) {
         trimFightsWrite.run(total - CAP);
         lastInlineTrimTotal = total;
       }
@@ -577,9 +584,11 @@ ${placeholders}`,
       // a no-op BEGIN/COMMIT journal write on every periodic empty-queue
       // probe — the dominant steady-state case — and that write amplification
       // is exactly what this flag exists to prevent.
-      trimDueIdle = lastInlineTrimTotal >= 0
-        ? total - lastInlineTrimTotal >= SLACK
-        : total > CAP;
+      // Mirror the single slack test the inline guard above now uses:
+      // `total - (-1) = total + 1`, so the flag reads one subtraction and
+      // one compare per flush instead of the branch the sentinel form
+      // paid — the flag stays byte-identical to the guard it precomputes.
+      trimDueIdle = total - lastInlineTrimTotal >= SLACK;
       cachedDbFights = null;
       pendingResponseVersion++;
       commitFightWrite.run();
