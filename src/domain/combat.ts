@@ -183,14 +183,15 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
   // tie-breaker path does: the value is deterministic, so a repeat scoring of
   // the same fighter object re-reads the stored raw instead of paying the
   // five multiplies again on the hot path.
-  let raw = (s as Fighter).raw;
+  const f = s as Fighter;
+  let raw = f.raw;
   if (typeof raw !== "number") {
     // Delegate the weighted sum to rawScore — the single source of truth for
     // the five-clamp expression above — instead of re-typing it here. The
     // value is bit-identical, and this branch is only reached on the cold
     // cache-miss path; the hot path returns the memoized `raw` above.
     raw = rawScore(s);
-    (s as Fighter).raw = raw;
+    f.raw = raw;
   }
   // Delegate the power math to powerScore: it reads back the raw memo we just
   // wrote, so no weighted-sum recompute happens, and it keeps the in-band
@@ -212,7 +213,8 @@ export function powerScore(s: Stats): number {
   // a side) re-reads one stored value instead of re-paying the raw cache
   // check, bounds test, table read and round — the hot path drops to a single
   // read. The stored value is bit-identical to what the body computes.
-  const memo = (s as Fighter).power;
+  const f = s as Fighter;
+  const memo = f.power;
   if (typeof memo === "number") return memo;
   // Defer the three age-related reads to the cache-miss path: on the common
   // cache-hit return above they were dead index-signature loads; the miss
@@ -226,7 +228,7 @@ export function powerScore(s: Stats): number {
   // only pulls the three age inputs now; the weighted sum is recomputed solely
   // on a cache miss, exactly as scoreFighter's body does. raw is deterministic,
   // so the one-decimal power stays bit-identical.
-  let raw: number = (s as Fighter).raw as number;
+  let raw: number = f.raw as number;
   if (typeof raw !== "number") {
     // Delegate the weighted sum to rawScore — the single source of truth for
     // the five-multiplier expression — instead of re-typing it here: the cold
@@ -234,7 +236,7 @@ export function powerScore(s: Stats): number {
     // copies can no longer diverge. rawScore returns the identical value, so
     // the one-decimal power stays bit-identical.
     raw = rawScore(s);
-    (s as Fighter).raw = raw;
+    f.raw = raw;
   }
   const n = age | 0, d = maxAge | 0;
   // Out-of-band values go straight to the shared fallback: ageEffect would
@@ -262,7 +264,7 @@ export function powerScore(s: Stats): number {
   // check, bounds test, table read and round. The value is a pure function of
   // the fighter's fields, so the one-decimal power stays bit-identical.
   const power = round(raw * factor * 10) / 10;
-  (s as Fighter).power = power;
+  f.power = power;
   return power;
 }
 

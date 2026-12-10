@@ -453,8 +453,18 @@ summary {
       The shared kbd key-cap and chip already ride user-select: none on their
       interactive siblings; the summary joins that floor so a press reads as
       one clean signal instead of a half-selected word plus a state flip. */
-   user-select: none;
+       user-select: none;
+    /* A disclosure caption answers on hover like its interactive siblings -
+       the transition rides the shared fast curve, so the colour lift below
+       eases in instead of snapping; one motion source with the cards. */
+    transition: color var(--t-fast) var(--ease);
 }
+/* The caption's hover lift takes the deep-gold signal the link hover already
+   carries, so a disclosure reads as a live toggle affordance instead of a
+   static label - the same warm step-up every clickable floor answers with.
+   The zero-specificity :where lets a page sheet that types its own summary
+   hover win without a fight, the floor pattern the button hover above rides. */
+:where(summary):hover { color: var(--gold-deep); }
 
 details {
    /* A details panel in a flex or grid track must be allowed to shrink with
