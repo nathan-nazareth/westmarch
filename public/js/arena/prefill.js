@@ -164,7 +164,10 @@ export function prefill() {
     // mirrors side A, the first roster entry that isn't) so no one ends up
     // in a mirror duel.
     if (state.b?.slug && state.b.slug === state.a?.slug) {
-      const cand = (featB && featB.slug !== state.a.slug) ? featB : store.roster.characters?.find((c) => c.slug !== state.a.slug && c.duellable !== false);
+      // The same duellable guard the backfill paths apply: a featured stand-in that has
+      // no strength record would open a corrected field the Resolve button refuses to
+      // fight — read as a bug, not a suggestion — so fall through to a duellable entry.
+      const cand = (featB && featB.slug !== state.a.slug && featB.duellable !== false) ? featB : store.roster.characters?.find((c) => c.slug !== state.a.slug && c.duellable !== false);
       if (cand) {
         pick("b", cand, { setInput: true, quiet: true });
         const st = document.getElementById("search-status-b");

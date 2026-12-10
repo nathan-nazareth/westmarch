@@ -291,7 +291,7 @@ body {
   font-weight: 700; letter-spacing: .01em;
   text-wrap: balance;
 }
-.toc .subtitle, .article .kicker { color: var(--ink-faint); font-style: italic; margin: 0 0 26px; font-size: .95rem; }
+.toc .subtitle, .article .kicker { color: var(--ink-faint); font-style: italic; margin: 0 0 var(--space-5); font-size: .95rem; } /* the kicker's bottom margin rides the shared --space-5 step instead of a free 26px, so the leaf's top rhythm holds to the one spacing source the sheet already cites */
 .toc-row {
   display: flex; align-items: baseline; gap: 10px;
   /* Row breathing room rides the shared spacing scale instead of a free 9/2px:
