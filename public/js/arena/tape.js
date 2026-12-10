@@ -145,9 +145,17 @@ function renderTape() {
     // screen readers, but the tip is the only place a keyboard-only reader
     // sees them without the mouse title. When the Resolve button is locked
     // the hint must say so, not promise keys that won't fire.
+    // Mirror the Resolve and Swap button titles: a locked key-hint explains
+    // *why* the rows' keys are idle, not just that they are — a reader
+    // resting on a row mid-resolve hears the same "unfolding" promise the
+    // buttons make, and a mirror duel gets the same "pick a different
+    // fighter" nudge the error banner prints, instead of a dead-end
+    // "the keys are idle" with no next step named.
     const tipHint = keysLive
       ? "Enter → duel · S → swap · ↑↓ walk · Home/End jump"
-      : "Resolve is locked — the row's keys are idle";
+      : state.resolving
+        ? "The duel is unfolding — the row's keys are idle"
+        : "Choose two different warriors to unlock the rows' keys";
     tip.innerHTML = `<span class="tw">${esc(state.a.name)} · <b>${vaTxt}</b></span><span class="tl">${esc(state.b.name)} · <b>${vbTxt}</b></span><span class="thint">${tipHint}</span>`;
     div.appendChild(tip);
     // The tip panel shows on focus for keyboard users AND on hover for mouse
