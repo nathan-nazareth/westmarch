@@ -969,6 +969,10 @@ pre {
   border: 1px solid var(--border-soft);
   border-radius: var(--r-md);
   padding: var(--sp-4);
+  /* min-width: 0 stops a code panel inside a flex or grid track from
+     forcing that track wider than its container — the panel scrolls
+     internally instead of stretching the layout. */
+  min-width: 0;
   /* A long panel scrolls inside itself instead of stretching the whole page:
      the vertical track rides the same scroll treatment overflow-x already gives
      the horizontal one, so a code block overflows quietly on both axes. */
