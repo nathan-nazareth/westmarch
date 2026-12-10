@@ -119,7 +119,8 @@ export const BANES: Record<string, string> = {
   gothmog: "slain by Ecthelion in the fountains of Gondolin",
 
   // ── The Shire ──
-  "bilbo-baggins": "old age, in the West",
+  "bilbo-baggins": "died of old age in the Undying Lands, having sailed west in T.A. 1027 at the age of 131; his passing was the West-ward fare of the Shire's last great hobbit, and he lived at the House of Elrond in Nimbrethil beside the lake Mithril — 'The Lord of the Rings', ch. 10 'Many Partings' (the farewell and the West-ward ship); Appendix B ('Bilbo's Ageing and Death'), T.A. 1027 — see also [[gollum|Gollum]], who fell with the Ring into the Fire of Mount Doom in that same season of the War's end",
+
   "gerontius-took": "old age",
   "hamfast-gamgee": "old age",
   "rosie-cotton": "old age",

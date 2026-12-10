@@ -506,7 +506,18 @@ export function clearResult() {
     const emptySide = !state.a ? "a" : !state.b ? "b" : null;
     if (emptySide) {
       const inp = $(`input-${emptySide}`);
-      if (inp) { inp.focus({ preventScroll: true }); inp.select(); }
+      if (inp) {
+        inp.focus({ preventScroll: true });
+        inp.select();
+        // Match the outline pulse the Resolve-button hand-off gets above: a
+        // just-cleared verdict leaves the reader's eye on the vanished panel,
+        // so flash the focused input's outline the same brief way, marking
+        // where the next pick happens without hunting for it.
+        inp.animate(
+          [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+          { duration: 500, easing: "ease-out" },
+        );
+      }
     }
   }
 }
