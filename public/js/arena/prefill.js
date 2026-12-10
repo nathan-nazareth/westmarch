@@ -271,7 +271,14 @@ export function prefill() {
   // A shared-link arrival leaves the tab title stuck on the default "Arena" —
   // name the resolved duel so the tab reads "Gandalf vs Durin's Bane — Arena"
   // instead, making a multi-tab session or a returned-to tab identifiable at a glance.
-  if (state.a?.slug && state.b?.slug) {
-    document.title = `${state.a.name} vs ${state.b.name} — Arena`;
+  // Name the tab even when only one side stands (the other's backfill could
+  // not be found, leaving a half-dead field): the reader returns to a multi-tab
+  // session and identifies the tab by the warrior that IS named, not a bare
+  // "Arena". A missing side reads as "—", the same placeholder the status lines
+  // already use for an empty slot.
+  if (state.a?.slug || state.b?.slug) {
+    const an = state.a?.name ?? "—";
+    const bn = state.b?.name ?? "—";
+    document.title = `${an} vs ${bn} — Arena`;
   }
 }
