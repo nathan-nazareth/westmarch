@@ -1599,8 +1599,16 @@ const HOT_FIGHT_SCAN = 8;
         // queue append above hoisted - the hot duel path pays zero
         // re-reads of the result object through the index signature, and
         // the pending history shows the very bout object the arena returned.
-        slot.winner = winner.name;
-        slot.loser = loser.name;
+        // Hoist the two name loads off the winner/loser result objects to
+        // stack locals the same way the power values above: the hot duel
+        // path paid two index-signature property loads on the cached result
+        // objects per duel for values fixed for the pair; the locals feed
+        // the pending-ring stores below and nothing else, so the written
+        // bytes are identical and the hot path drops the two loads.
+        const wn = winner.name;
+        const ln = loser.name;
+        slot.winner = wn;
+        slot.loser = ln;
         slot.foughtAt = pendingStamp;
         pendingSeq++;
         pendingResponseVersion++; // the newest ring slot changed, so the pending page changes too

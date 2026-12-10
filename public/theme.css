@@ -1065,10 +1065,10 @@ pre {
    /* The code panel scrolls inside itself, so its inner tracks draw the
       themed scrollbar instead of the browser's default bar — the same
       thumb and track colours the shared floor already carries, one source.
-      The thumb rides --text-mute rather than --surface-3 so it reads
-      against the near-black panel floor without leaving the palette. */
+      The thumb rides --surface-3, the same step the document
+      scrollbar's thumb already carries — both tracks hold to one source. */
    scrollbar-width: thin;
-   scrollbar-color: var(--text-mute) var(--bg);
+   scrollbar-color: var(--surface-3) var(--bg);
   /* Tighten the inherited prose leading to the tight shared step — the standard
      step for monospace blocks, so multi-line code reads compact without
      fighting the surrounding prose rhythm. */
