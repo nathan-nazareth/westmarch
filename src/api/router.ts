@@ -918,8 +918,8 @@ const HOT_FIGHT_SCAN = 8;
       // The retained reference avoids the per-request global-object Date.now
       // lookup on the hottest write route; the probe itself is unchanged.
       const now = dateNow();
-      if (now - dataVersionCheckedAt >= DATA_VERSION_CHECK_MS) {
-        dataVersionCheckedAt = now;
+      if (now >= dataVersionCheckExpiry) {
+        dataVersionCheckExpiry = now + DATA_VERSION_CHECK_MS;
         try {
           const v = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
           if (v !== fightCharacterCache?.version) {
@@ -950,7 +950,12 @@ const HOT_FIGHT_SCAN = 8;
 
   /** Guard used by data-version probes across several routes. Initialized to zero
    *  so the first call always proceeds; updated in place by each coalesced check. */
-  let dataVersionCheckedAt = 0;
+  // Absolute ms timestamp at which the next PRAGMA data_version probe is due:
+  // the duel hot path's in-window test is a single compare (now >= expiry)
+  // instead of a subtraction + compare, dropping one operation off the arena's
+  // hottest write route per duel. The expiry is advanced by exactly
+  // DATA_VERSION_CHECK_MS after each probe, so the cadence is bit-identical.
+  let dataVersionCheckExpiry = 0;
 
   // Search is called repeatedly while the visitor types. Keep its small,
   // read-only roster snapshot in memory and refresh it only when another
