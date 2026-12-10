@@ -169,5 +169,6 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   const cutoff = total - FIGHT_CAP;
   const res = chronicleStatement(db, DELETE_OLD_SQL).run(cutoff);
   lastTrimmedTotal.set(db, total);
+  lastTrimLevel = total; // keep the L1 in sync so the next periodic trim is a hit
   return res?.changes ?? 0;
 }
