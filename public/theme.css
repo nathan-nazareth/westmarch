@@ -574,9 +574,14 @@ button {
   background: var(--surface-1);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-sm);
+  /* The focus ring the global :focus-visible rule adds eases in on the same
+     fast curve the border already rides — the text-input family above joins
+     its outline to the same transition, so a button's ring fades in one way
+     across the whole form floor instead of snapping. */
   transition: background var(--t-fast) var(--ease),
               border-color var(--t-fast) var(--ease),
-              color var(--t-fast) var(--ease);
+              color var(--t-fast) var(--ease),
+              outline-color var(--t-fast) var(--ease);
 }
 /* A button answers like its siblings with the shared two-part signal: hover
    lifts the frame one step up the charcoal stack and the wash one step, the

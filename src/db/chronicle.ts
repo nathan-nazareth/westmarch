@@ -27,7 +27,17 @@ type ChronicleStatement = ReturnType<ChronicleDb["prepare"]>;
 // Reuse statements across requests so frequent counter reads and periodic
 // trims do not pay SQLite's SQL preparation cost every time.
 const statementCache = new WeakMap<ChronicleDb, Map<string, ChronicleStatement>>();
+// L1 last-used pair: the arena's hot counter/trim paths run against one db
+// handle with only the two hoisted SQL texts, so nearly every call repeats
+// the same (db, sql) pair; two identity compares and two plain reads replace
+// the WeakMap lookup plus the per-sql Map lookup on the steady-state hot
+// path. A miss falls through to the WeakMap path unchanged and updates the
+// pair, so the first call per (db, sql) is byte-identical to before.
+let lastDb: ChronicleDb | null = null;
+let lastSql = "";
+let lastStmt: ChronicleStatement | null = null;
 function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
+  if (db === lastDb && sql === lastSql && lastStmt !== null) return lastStmt;
   let cache = statementCache.get(db);
   if (!cache) {
     cache = new Map();
@@ -38,6 +48,9 @@ function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
     statement = db.prepare(sql);
     cache.set(sql, statement);
   }
+  lastDb = db;
+  lastSql = sql;
+  lastStmt = statement;
   return statement;
 }
 
