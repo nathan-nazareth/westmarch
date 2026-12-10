@@ -522,9 +522,15 @@ h1 {
 }
 
 .arena-error {
-  margin: 0; text-align: center; font-size: .85rem; color: #d9a08d;
-  background: #2a1512; border: 1px solid #5a2a22; border-radius: var(--radius-lg);
-  padding: 9px 12px;
+  /* The alert panel rides the shared ember accent instead of frozen hex
+     literals, so a palette refresh re-tints the error state alongside every
+     other damage treatment in one source; the stroke and padding steps hold
+     to the hairline and spacing tokens the theme floor already carries. */
+  margin: 0; text-align: center; font-size: .85rem; color: var(--ember);
+  background: color-mix(in srgb, var(--ember) 12%, var(--bg));
+  border: var(--hairline) solid color-mix(in srgb, var(--ember) 35%, var(--border));
+  border-radius: var(--radius-lg);
+  padding: var(--sp-2) var(--sp-3);
 }
 
 /* ── Verdict ── */
