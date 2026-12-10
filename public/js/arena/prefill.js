@@ -164,6 +164,15 @@ export function prefill() {
           const msg = `Both sides named ${state.a.name} — side B now shows ${cand.name}. Press Resolve to start the duel, or pick another warrior to change the field.`;
           st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
         }
+        // A reader parked on side A (still showing the original warrior) gets
+        // the same explanation of the swap: without it, side A's status reads
+        // as a clean named pick with no hint that the link's mirror was
+        // corrected and a stand-in now fills side B.
+        const stA = document.getElementById("search-status-a");
+        if (stA) {
+          const msgA = `Both sides named ${state.a.name} — ${cand.name} now stands on side B. Press Resolve, or pick another warrior to change the field.`;
+          stA.textContent = stA.textContent ? `${stA.textContent} ${msgA}` : msgA;
+        }
         // The mirror swap just replaced side B: point the reader at Resolve so
         // the corrected duel starts with one keypress. When the button is still
         // settling, the fallback must land on side B's input — the stand-in the
