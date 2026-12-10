@@ -567,9 +567,11 @@ ${placeholders}`,
       // mostly matched zero rows). Cold-start trims are deferred at most
       // SLACK - CAP - 1 duels; the CAP + SLACK table bound is unchanged
       // and steady-state trims are byte-identical to before.
-      if (total - lastTrimmed >= SLACK) {
+      let trimmedLevel = lastTrimmed;
+      if (total - trimmedLevel >= SLACK) {
         trimFightsWrite.run(total - CAP);
-        lastInlineTrimTotal = total;
+        trimmedLevel = total;
+        lastInlineTrimTotal = trimmedLevel;
       }
       // Refresh the idle flag now that totalFights has advanced (and a
       // trim may have just recorded a new level): the next empty-queue
@@ -588,7 +590,7 @@ ${placeholders}`,
       // `total - (-1) = total + 1`, so the flag reads one subtraction and
       // one compare per flush instead of the branch the sentinel form
       // paid — the flag stays byte-identical to the guard it precomputes.
-      trimDueIdle = total - lastInlineTrimTotal >= SLACK;
+      trimDueIdle = total - trimmedLevel >= SLACK;
       cachedDbFights = null;
       pendingResponseVersion++;
       commitFightWrite.run();
