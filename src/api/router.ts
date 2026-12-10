@@ -1364,13 +1364,27 @@ const HOT_FIGHT_SCAN = 8;
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
       // Folk and relics have a page in the Red Book but no duel record: the
       // books never pitted them against a warrior, so the arena refuses.
-      // Probe inlined at this single call site: the guard fires on every
-      // duel POST, so one field read each for a and b beats two closure
-      // calls on the arena's hottest write route — verdicts are byte-
-      // identical (a and b are guaranteed non-null here).
-      const missing =
-        (a.duellable === 0 || a.species === "Relic" ? a.name : null) ??
-        (b.duellable === 0 || b.species === "Relic" ? b.name : null);
+      // The duellable verdict is memoized on the roster row object itself
+      // (the same write-back style the combat engine uses for raw/power):
+      // the hot ring's reference-equality hit proves a repeat POST of the
+      // same names hands back the very same row objects, so a repeat duel
+      // pays stored-string reads instead of the duellable/species/"Relic"
+      // probe on the arena's hottest write route; a first sight (or a
+      // post-reseed fresh row) pays one write plus the probe once. The empty
+      // string stands for "duellable" — a name is never empty — and the
+      // fall-through to b only runs when a is duellable, so every verdict
+      // and error string is byte-identical to the old `??` chain.
+      const missingA: string =
+        (a as any).__missing ??
+        ((a as any).__missing =
+          a.duellable === 0 || a.species === "Relic" ? a.name : "");
+      const missingB: string =
+        missingA === ""
+          ? (b as any).__missing ??
+            ((b as any).__missing =
+              b.duellable === 0 || b.species === "Relic" ? b.name : "")
+          : "";
+      const missing = missingA !== "" ? missingA : missingB !== "" ? missingB : null;
       if (missing) return json({ error: `There is not enough info about ${missing}'s strength to fight.` }, 400);
 
       // The arena re-POSTs the same fighter names, so the most recent pairs
