@@ -401,6 +401,12 @@ export async function loadHistory() {
   // "Show more" walks backward); toggling to oldest-first reverses the slice
   // so the earliest fights land at the top and "Show more" walks forward.
   const totalRows = list.length;
+  // A shared link can carry a page depth deeper than the chronicle now is
+  // (a friend's copy had more rows, or rows were dismissed since the link
+  // was copied): clamp the offset to the deepest page that still holds rows,
+  // so the reader lands on that page instead of an empty list with a live
+  // Clear button sitting over nothing.
+  historyOffset = Math.min(historyOffset, Math.max(0, totalRows - PAGE_SIZE));
   const startIdx = historyAsc ? historyOffset : Math.max(0, totalRows - PAGE_SIZE - historyOffset);
   const count = Math.min(PAGE_SIZE, totalRows - historyOffset);
   const page = historyAsc ? list.slice(startIdx, startIdx + count) : list.slice(startIdx, startIdx + count).reverse();
