@@ -402,14 +402,13 @@ app.get(/^\/nightshift\/?$/, (req, res) => serveShell(req, res, "nightshift.html
 // are browser-cached for a week instead of revalidating daily - every
 // re-GET after the first 24h is answered from the local cache with no
 // round trip the user can feel. ETags still guard a real content change.
+// The two cache-policy strings are constants of the deployment; hoisting them
+// keeps the per-request setHeaders callback off the allocation path — every
+// static file and portrait GET paid a fresh string literal build here before.
+const CACHE_HTML = "public, max-age=0, must-revalidate";
+const CACHE_ASSET = "public, max-age=604800, stale-while-revalidate=604800";
 const setCacheHeaders = (res: Parameters<typeof express.static>[0] extends never ? never : any, path: string) => {
-  const isHtml = path.endsWith(".html");
-  res.setHeader(
-    "cache-control",
-    isHtml
-      ? "public, max-age=0, must-revalidate"
-      : "public, max-age=604800, stale-while-revalidate=604800",
-  );
+  res.setHeader("cache-control", path.endsWith(".html") ? CACHE_HTML : CACHE_ASSET);
 };
 app.use(express.static(PUBLIC, {
   etag: true,
