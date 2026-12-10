@@ -579,7 +579,15 @@ document.addEventListener("click", (e) => {
       // Hand the keyboard reader back where the paged re-render took them.
       if (focusRestored) {
         const ul = $("history-list");
-        const focusable = ul?.querySelector("button:not([disabled])");
+        // "Show more" appends the next page to the FOOT of the list in both
+        // orders, so the freshly revealed rows sit at the bottom: hand focus
+        // to the last visible row's control (the newest revealed row), not the
+        // first (the top of the list), which would fling the reader back to
+        // the rows they just paged past. A stale quiet row carries no
+        // enabled control (or only the dismiss button), so fall through to
+        // the page button exactly as the first-row fallback did.
+        const lastRow = ul?.lastElementChild;
+        const focusable = lastRow?.querySelector("button:not([disabled])");
         (focusable ?? b ?? ul)?.focus({ preventScroll: true });
       }
     });
