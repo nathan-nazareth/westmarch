@@ -1352,6 +1352,10 @@ body {
   /* Paragraph ends wrap clean instead of leaving a lone straggler word —
      the same quiet refinement .tl-body p already rides; progressive no-op. */
   text-wrap: pretty;
+  /* A long unbroken token inside a hint (a coined word, a long glossary sense)
+     wraps instead of spilling past the hint's cap and off the leaf — the same
+     word-break care the inline code chrome already rides, no new accent. */
+  overflow-wrap: break-word;
   pointer-events: none;
 }
 .hint-tip[hidden] { display: none; }

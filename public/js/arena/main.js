@@ -170,8 +170,13 @@ document.addEventListener("keydown", (e) => {
       ? "A mirror duel can't resolve — press F or pick a replacement"
       : "Press F or Enter to resolve";
   } else {
-    targetInput.focus();
+    // The same "nearest" handoff the both-ready branch gives: a bare focus() yanks
+    // the viewport to the board on a long settled page; preventScroll keeps the
+    // reader where they are unless the open slot is out of view, and the
+    // reduced-motion–aware scroll behavior matches the "f" shortcut's handoff.
+    targetInput.focus({ preventScroll: true });
     targetInput.select();
+    targetInput.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     // The "f" shortcut names its next step on the status line; do the same
     // here so a reader who lands on the open slot with / sees the finish line
     // instead of a silent box.
