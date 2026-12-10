@@ -337,14 +337,20 @@ function servePortrait(req: express.Request, res: express.Response, file: string
     // the re-stat horizon elapses. Staleness bound now matches the 30 s image
     // snapshot instead of every request paying for a directory stat.
     if (entry && now - entry.statAt < PORTRAIT_RESTAT_MS) {
+      // A 304 revalidation is the steady-state portrait request: the browser
+      // holds the one-week warm cache, so most portrait GETs carry an
+      // If-None-Match that matches the etag. The RFC only requires the ETag
+      // on a 304, so answer it with that single header before paying the
+      // three other setHeader calls the full-body path needs.
+      if (req.headers["if-none-match"] === entry.etag) {
+        res.setHeader("etag", entry.etag);
+        res.status(304).end();
+        return;
+      }
       res.setHeader("content-type", mime);
       res.setHeader("content-length", entry.buf.length);
       res.setHeader("etag", entry.etag);
       res.setHeader("cache-control", "public, max-age=604800, stale-while-revalidate=604800");
-      if (req.headers["if-none-match"] === entry.etag) {
-        res.status(304).end();
-        return;
-      }
       res.status(status).send(entry.buf);
       return;
     }
