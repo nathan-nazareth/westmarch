@@ -165,11 +165,17 @@ function wireHistoryList(ul) {
         // hand-off the picker's suggestion link gives Resolve. Skipped under
         // reduced motion, where the changed label and aria state already carry
         // the cue.
-        if (!REDUCED)
+        if (!REDUCED) {
+          // The pulse rides the shared --focus-width token instead of a free
+          // 2px, the way every other hand-off pulse in the arena does: a
+          // focus-width refresh re-tunes this cue beside every other ring,
+          // one source.
+          const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
           clearBtn.animate(
-            [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+            [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
             { duration: 500, easing: "ease-out" },
           );
+        }
         clearTimeout(clearConfirmTimer);
         clearConfirmTimer = setTimeout(() => {
           delete clearBtn.dataset.armed;
