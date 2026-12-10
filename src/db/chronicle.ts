@@ -132,12 +132,14 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // way, only the transaction count changes.
   if (total - lastTrimmed < FIGHT_SLACK) return 0;
   // The cutoff (total - FIGHT_CAP) is the DELETE bound, computed once and
-  // reused as the bind parameter. lastTrimmed is only ever recorded at
-  // totals past the cap, so once the slack guard passes the cutoff is
-  // necessarily positive — the guard stays as the invariant that makes
-  // the batch check above total-safe.
+  // reused as the bind parameter. The slack guard above carries the invariant
+  // that makes it total-safe: lastTrimmed starts at -1 and is only ever
+  // recorded at totals past the cap (a guard pass at -1 needs total >=
+  // FIGHT_SLACK - 1 = 141 > FIGHT_CAP), so once the guard passes the cutoff
+  // is necessarily strictly positive — the old `cutoff <= 0` early-out was
+  // provably dead and cost a compare on every trim that actually writes;
+  // the DELETE keeps removing exactly ids <= total - FIGHT_CAP.
   const cutoff = total - FIGHT_CAP;
-  if (cutoff <= 0) return 0;
   const res = chronicleStatement(db, DELETE_OLD_SQL).run(cutoff);
   lastTrimmedTotal.set(db, total);
   return res?.changes ?? 0;
