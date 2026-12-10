@@ -204,9 +204,15 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
   // would return, so the one-decimal powers are unchanged. The overridePower
   // path and a genuine power cache-miss still flow through powerScore below,
   // keeping it the single source of truth for the in-band / out-of-band math.
-  const memoPower = f.power;
-  if (overridePower === undefined && typeof memoPower === "number") {
-    return { raw, power: memoPower };
+  // Defer the power-memo read to the no-override branch: on the override
+  // path the memo is never consulted, so the load was a dead index-signature
+  // read on that call. The memo-hit fast path returns the same stored value
+  // (bit-identical) and the miss path falls through to powerScore unchanged.
+  if (overridePower === undefined) {
+    const memoPower = f.power;
+    if (typeof memoPower === "number") {
+      return { raw, power: memoPower };
+    }
   }
   const power = overridePower ?? powerScore(s);
   return { raw, power };
