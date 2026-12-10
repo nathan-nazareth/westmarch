@@ -110,7 +110,7 @@ export function prefill() {
       // available or both mirror the filled side, fall back to the first
       // roster entry that isn't the filled side so the duel is never
       // left half-dead.
-      let cand = (featB && featB.slug !== state.a.slug) ? featB : (featA && featA.slug !== state.a.slug ? featA : null);
+      let cand = (featB && featB.slug !== state.a.slug && featB.duellable !== false) ? featB : (featA && featA.slug !== state.a.slug && featA.duellable !== false ? featA : null);
       // Prefer a duellable stand-in: a folk of the Red Book (no strength record) cannot open a duel, and a half-filled field with a non-duellable side reads as a bug, not a suggestion.
       if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.a.slug && c.duellable !== false);
       if (cand) {
@@ -133,7 +133,7 @@ export function prefill() {
       }
     }
     if (!state.a && state.b) {
-      let cand = (featA && featA.slug !== state.b.slug) ? featA : (featB && featB.slug !== state.b.slug ? featB : null);
+      let cand = (featA && featA.slug !== state.b.slug && featA.duellable !== false) ? featA : (featB && featB.slug !== state.b.slug && featB.duellable !== false ? featB : null);
       // Prefer a duellable stand-in — see side B's fallback above: a folk of the Red Book cannot open a duel.
       if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.b.slug && c.duellable !== false);
       if (cand) {
