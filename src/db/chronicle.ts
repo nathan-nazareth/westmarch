@@ -121,10 +121,19 @@ export function fightTotal(db: ChronicleDb): number {
   // falls through to chronicleStatement unchanged, so the first call per
   // (db, sql) is byte-identical to before and the value is the same plain
   // number for every state of the bounded table.
-  if (db === lastDb && lastSql === SELECT_TOTAL_SQL && lastStmt !== null) {
-    return lastStmt.get().n as number;
+  if (db === totalL1Db && totalL1Stmt !== null) {
+    return totalL1Stmt.get().n as number;
   }
-  return chronicleStatement(db, SELECT_TOTAL_SQL).get().n as number;
+  // Steady state alternates the counter read with a trim that flips the
+  // shared last-used pair to the DELETE statement, so the dedicated pair
+  // keeps the hot counter read at two identity compares plus one .get()
+  // regardless of what the trim path did; a miss refreshes it and falls
+  // through to chronicleStatement unchanged (first call per db is
+  // byte-identical to before, same plain number for every table state).
+  const stmt = chronicleStatement(db, SELECT_TOTAL_SQL);
+  totalL1Db = db;
+  totalL1Stmt = stmt;
+  return stmt.get().n as number;
 }
 
 /** Drop every fight row older than the newest FIGHT_CAP. Idempotent.
