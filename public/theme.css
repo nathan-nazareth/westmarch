@@ -1015,6 +1015,12 @@ code, pre {
 }
 code {
   font-size: 0.85em;
+  /* Inline code typesets at 0.85em but would otherwise keep the prose's
+     1.55 inherited leading, stretching the line box taller than the letters
+     around it; a tight 1.0 step keeps the token's line box in scale with the
+     reduced size. The pre panel restores the tight shared leading below, so
+     multi-line blocks keep the pre's own rhythm. */
+  line-height: 1;
   /* Digits in an inline token stay column-aligned: tabular figures give
      every numeral one constant width, riding the same numeric treatment the
      data cells above already carry — one numeric source across mono text. */
@@ -1082,6 +1088,10 @@ pre code {
   background: none;
   border: none;
   padding: 0;
+  /* The pre panel owns the block's leading — undo the inline code's 1.0 step
+     so a token inside a pre keeps the pre's tight shared leading instead of
+     the inline token's flush line box. */
+  line-height: inherit;
   /* Reset the inline-code 0.85em step so a token inside a pre block keeps
      the pre's own 0.85rem size instead of compounding to ~0.72rem. */
   font-size: inherit;
