@@ -421,7 +421,13 @@ ${placeholders}`,
     // on every flush of the hottest DB-write path: identical value, one less
     // local read. The clz32 floor/ceiling pins are unchanged, so every
     // flush starts at the same fitting chunk as before.
-    const startIdx = rawIdx < 0 ? 0 : (rawIdx >= stmtCount ? lastIdx : rawIdx);
+    // The `rawIdx < 0` pin is dead: the empty-queue early-out above keeps
+    // rowCount >= 1 here, and clz32(rowCount) <= 31 makes rawIdx non-negative.
+    // The oversized-flush ceiling (rawIdx >= stmtCount -> lastIdx) stays: a
+    // flush larger than the top chunk must start the walk at the smallest
+    // statement, exactly as before — one fewer ternary on the hottest DB
+    // write path, byte-identical chunk start for every reachable rowCount.
+    const startIdx = rawIdx >= stmtCount ? lastIdx : rawIdx;
     for (let s = startIdx; s < stmtCount; s++) {
       const rowParams = rowParamsOf[s];
       const statement = insertStmts[s];
