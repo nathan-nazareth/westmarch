@@ -156,14 +156,24 @@ export async function resolveMatchup() {
     // (just painted above the board) in view.
     const emptySide = !state.a ? "a" : !state.b ? "b" : null;
     const emptyInput = emptySide ? $(`input-${emptySide}`) : null;
-    if (emptyInput) {
-      emptyInput.focus({ preventScroll: true });
-      // Select any backfill placeholder text so the next keystroke types a
-      // name instead of appending to the stand-in — mirrors the Enter-key
-      // handler above, which does the same on its focus hand-off.
-      emptyInput.select();
+    const focusTarget = emptyInput || btn;
+    if (focusTarget) {
+      focusTarget.focus({ preventScroll: true });
+      if (emptyInput) {
+        // Select any backfill placeholder text so the next keystroke types a
+        // name instead of appending to the stand-in — mirrors the Enter-key
+        // handler above, which does the same on its focus hand-off.
+        emptyInput.select();
+      }
+      // A failed resolve leaves the reader's eye on the error, not the control
+      // that can undo it: pulse the focused control's outline the way
+      // clearResult does on its hand-off, so the next action is visible
+      // without hunting for it.
+      focusTarget.animate(
+        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+        { duration: 500, easing: "ease-out" },
+      );
     }
-    else btn.focus({ preventScroll: true });
   } finally {
     state.resolving = false;
     btn.textContent = "Resolve the duel";
