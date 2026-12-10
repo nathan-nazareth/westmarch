@@ -115,6 +115,15 @@ export function fightTotal(db: ChronicleDb): number {
 // periodic trims between duels would otherwise open a rollback-journal
 // write that changes nothing).
 const lastTrimmedTotal = new WeakMap<ChronicleDb, number>();
+// L1 last-used pair for the trimmed-total guard: the arena's hot trim path
+// runs against one db handle, so nearly every periodic trim repeats the same
+// db and reads the same level. Two identity compares and two plain reads
+// replace the WeakMap lookup on the steady-state hot path; a miss falls
+// through to the WeakMap path unchanged and updates the pair, so the first
+// call per db is byte-identical to before. The level is -1 (untrimmed) until
+// a trim records a real total, mirroring the WeakMap's missing-key default.
+let lastTrimDb: ChronicleDb | null = null;
+let lastTrimLevel = -1;
 
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // Resolve the highest id ever judged, then bind the cutoff to a single
@@ -126,8 +135,9 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // transaction.  In steady state the table holds ≤ cap + slack rows, so
   // most trims find (a) the total still within cap or (b) the total already
   // trimmed — either way the DELETE would be a zero-match journal write;
-  // skip it.  Hoisting the WeakMap read to a single local guarantees one
-  // lookup per call on the hot path.
+  // skip it.  The guard read lands on the L1 pair when the hot path repeats
+  // its single db handle, paying two identity compares instead of the
+  // WeakMap lookup; a miss falls through and refreshes the pair.
   //
   // The DELETE predicate `id <= ?` is anchored on the implicit rowid
   // b-tree (no secondary index needed): the walk touches only the rows
@@ -136,7 +146,12 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // The cheaper guard first: in steady state most trims find fewer than
   // FIGHT_SLACK new duels since the last trimmed total and bail here,
   // so defer the cutoff math to the rare path that actually trims.
-  const lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
+  let lastTrimmed =
+    db === lastTrimDb ? lastTrimLevel : lastTrimmedTotal.get(db) ?? -1;
+  if (db !== lastTrimDb) {
+    lastTrimDb = db;
+    lastTrimLevel = lastTrimmed;
+  }
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
   // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
   // rows, so a trim fired on every single duel would open a rollback
