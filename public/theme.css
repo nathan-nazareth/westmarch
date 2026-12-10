@@ -1118,6 +1118,10 @@ pre code {
    to the shared floor so a key never widens the line it sits in. No new
    accents — every value above rides the single-source tokens. */
 kbd {
+  /* One block per key - multi-character combos keep one contiguous
+     background wash instead of per-glyph inline fragments, so the hover
+     and active steps read as a single key-cap. */
+  display: inline-block;
   font-family: var(--font-mono);
   font-size: 0.85em;
   font-variant-numeric: tabular-nums;
