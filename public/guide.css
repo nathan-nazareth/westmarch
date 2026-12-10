@@ -1344,6 +1344,9 @@ body {
      free 1.5, so a type refresh re-tunes the hint beside the other mono/prose
      leading in theme.css — one leading source across the leaf. */
   line-height: var(--leading-tight);
+  /* Paragraph ends wrap clean instead of leaving a lone straggler word —
+     the same quiet refinement .tl-body p already rides; progressive no-op. */
+  text-wrap: pretty;
   pointer-events: none;
 }
 .hint-tip[hidden] { display: none; }
