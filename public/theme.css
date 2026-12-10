@@ -305,6 +305,14 @@ button, input, select, textarea {
      feedback, one source for both touch signals. */
   touch-action: manipulation;
 }
+/* Buttons — the affordance cursor rides the shared floor: an actionable
+   button answers a hover with the pointer signal on every engine, and a
+   disabled button drops it back to the default cursor so the dead state
+   reads as inoperable, the same dead signal the page sheets' :disabled
+   washes already carry; one source, no new token. */
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+
 
 /* Scrollbar — quiet, themed */
 /* Firefox's quiet equivalent of the webkit rules below — same thumb and

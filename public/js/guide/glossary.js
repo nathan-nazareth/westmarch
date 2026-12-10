@@ -91,9 +91,8 @@ export async function renderGlossary(presetQuery = "") {
     paint();
     syncClear();
   });
-  // Scrolling the list into view so filtered results are visible without
-  // the reader hunting for them — the filter bar itself stays where it is,
-  // and a kind switch resets to the top of the reshuffled list. Honors
+  // Scrolling the reshuffled list into view when the reader picks a kind —
+  // a deliberate button tap snaps them to the top of the new list. Honors
   // reduced motion the same way the letter-rail jumps do.
   function scrollToList() {
     listEl.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -103,7 +102,10 @@ export async function renderGlossary(presetQuery = "") {
     debounceTimer = setTimeout(() => {
       paint();
       syncClear();
-      scrollToList();
+      // No snap while typing: the reader's hands are in the filter box, and a
+      // forced scroll on every debounced keystroke would yank that box out of
+      // view. The results sit right under the controls, so the reader scrolls
+      // to them at their own pace instead of being dragged on each character.
     }, 150);
   });
   // Escape clears the filter and restores the whole book — the same reset as
