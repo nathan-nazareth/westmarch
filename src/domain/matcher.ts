@@ -165,6 +165,13 @@ export function scoreMatchClean(
   qc: string,
 ): number {
   const { ctokens, cwords } = getTokens(c);
+  // qc is fixed for the whole call, so read its length once: the fuzzy
+  // branch below consulted qc.length up to four times per token (two
+  // threshold tests plus the max/abs pair). A string's length is
+  // immutable, so the hoisted local is bit-identical and the arena's
+  // 284-candidate search scan drops those repeated property reads off the
+  // inner loop - every distance, score and verdict stays unchanged.
+  const qcLen = qc.length;
   let best = 0;
   for (let i = 0; i < ctokens.length; i++) {
     const tc = ctokens[i];
@@ -176,11 +183,11 @@ export function scoreMatchClean(
       s = 85;
     } else if (cwords[i].includes(qn)) {
       s = 80;
-    } else if (qc.length >= 2 && tc.includes(qc)) {
+    } else if (qcLen >= 2 && tc.includes(qc)) {
       s = 70;
-    } else if (qc.length >= 3) {
-      const maxLen = max(qc.length, tc.length);
-      if (abs(qc.length - tc.length) <= maxLen * 0.45) {
+    } else if (qcLen >= 3) {
+      const maxLen = max(qcLen, tc.length);
+      if (abs(qcLen - tc.length) <= maxLen * 0.45) {
         const sim = 1 - lev(qc, tc) / maxLen;
         if (sim >= 0.55) s = round(sim * 60);
       }
