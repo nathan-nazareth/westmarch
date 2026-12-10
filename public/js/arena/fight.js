@@ -155,7 +155,14 @@ export async function resolveMatchup() {
     // control that retries the duel. preventScroll keeps the error message
     // (just painted above the board) in view.
     const emptySide = !state.a ? "a" : !state.b ? "b" : null;
-    if (emptySide) $(`input-${emptySide}`)?.focus({ preventScroll: true });
+    const emptyInput = emptySide ? $(`input-${emptySide}`) : null;
+    if (emptyInput) {
+      emptyInput.focus({ preventScroll: true });
+      // Select any backfill placeholder text so the next keystroke types a
+      // name instead of appending to the stand-in — mirrors the Enter-key
+      // handler above, which does the same on its focus hand-off.
+      emptyInput.select();
+    }
     else btn.focus({ preventScroll: true });
   } finally {
     state.resolving = false;
