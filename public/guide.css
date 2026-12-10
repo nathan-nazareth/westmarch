@@ -1339,7 +1339,7 @@ body {
   position: absolute; z-index: 60; max-width: var(--hint-max-w);
   padding: var(--space-2) var(--space-3);
   background: var(--paper-raised); color: var(--ink);
-  border: 1px solid var(--paper-edge); border-left: var(--focus-width) solid var(--rubric);
+  border: var(--hairline) solid var(--paper-edge); border-left: var(--focus-width) solid var(--rubric); /* the outer hairline stroke rides the shared --hairline token instead of a free 1px literal, so a stroke refresh re-tunes the hint's edge beside every other hairline border in the sheet — one source */
   border-radius: var(--radius-hair);
   /* The hover hint's lift shadow rides the --ink token through color-mix the
      same way the selection wash, CTA glow and drop-down shadows above do,
