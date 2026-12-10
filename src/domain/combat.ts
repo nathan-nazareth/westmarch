@@ -193,11 +193,21 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
     raw = rawScore(s);
     f.raw = raw;
   }
-  // Delegate the power math to powerScore: it reads back the raw memo we just
-  // wrote, so no weighted-sum recompute happens, and it keeps the in-band
-  // AGE_TABLE fast path and the out-of-band fallback in a single source of
-  // truth. The raw local above is still returned so the Scored contract is
-  // unchanged and every one-decimal power stays bit-identical.
+  // A fighter that has already been scored carries its finished power memo on
+  // the same field powerScore reads and writes back, and that memo only ever
+  // coexists with a written raw memo. So when overridePower is absent and the
+  // power memo is present, both raw and power are already the stored values —
+  // the hot repeat path (standings builds, every duel resolve that re-scores a
+  // side) returns after two reads instead of delegating to powerScore and
+  // paying its memo check, age destructure, raw re-read, bounds test, table
+  // read and round. The stored power is the same bit-identical value powerScore
+  // would return, so the one-decimal powers are unchanged. The overridePower
+  // path and a genuine power cache-miss still flow through powerScore below,
+  // keeping it the single source of truth for the in-band / out-of-band math.
+  const memoPower = f.power;
+  if (overridePower === undefined && typeof memoPower === "number") {
+    return { raw, power: memoPower };
+  }
   const power = overridePower ?? powerScore(s);
   return { raw, power };
 }
