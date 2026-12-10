@@ -599,8 +599,17 @@ ${placeholders}`,
       // one compare per flush instead of the branch the sentinel form
       // paid — the flag stays byte-identical to the guard it precomputes.
       trimDueIdle = total - trimmedLevel >= SLACK;
-      cachedDbFights = null;
-      pendingResponseVersion++;
+      // Bust the deferred db-history cache and the pending-poll memo only
+      // when the transaction actually changed the page: a flush advanced
+      // totalFights or a trim fired (trimmedLevel moved). The no-op probe
+      // that opened nothing changed busts a memo that still describes the
+      // served page, forcing the next /api/fights poll to rebuild rows and
+      // re-encode the whole body for a state that did not move — write-
+      // adjacent read amplification on the most-polled arena endpoint.
+      if (fightQueueLen || trimmedLevel !== lastTrimmed) {
+        cachedDbFights = null;
+        pendingResponseVersion++;
+      }
       commitFightWrite.run();
       // The commit landed: the pending ring's rows are now in the database,
       // so the ring and its deferred cache can be reset. Resetting only

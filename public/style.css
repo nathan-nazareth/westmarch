@@ -499,6 +499,16 @@ h1 {
   border-color: var(--gold);
   background-color: var(--gold-wash);
 }
+/* A ghost button settles one step on press — the grab reads as a deeper gold
+   wash (one step up the wash strength from hover) plus the same micro-press
+   the resolve button already carries, so the press step holds to the shared
+   motion and accent sources instead of a free value. */
+.ghost-btn:active:not(:disabled) {
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  background-color: color-mix(in srgb, var(--gold) 18%, transparent);
+  transform: translateY(var(--sp-0));
+}
 
 /* The copy-link button: a chain drawn with two slanted bars, so it reads
    as "share this" without needing an icon asset. */
