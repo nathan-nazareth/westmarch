@@ -186,8 +186,13 @@ export function scoreMatchClean(
     } else if (qcLen >= 2 && tc.includes(qc)) {
       s = 70;
     } else if (qcLen >= 3) {
-      const maxLen = max(qcLen, tc.length);
-      if (abs(qcLen - tc.length) <= maxLen * 0.45) {
+      // Hoist tc.length to a local: the fuzzy branch read it twice (max and
+      // the abs-difference test), and a string's length is immutable, so one
+      // read is bit-identical and drops two property loads off the arena's
+      // 284-candidate scan. Every distance and verdict is unchanged.
+      const tcLen = tc.length;
+      const maxLen = max(qcLen, tcLen);
+      if (abs(qcLen - tcLen) <= maxLen * 0.45) {
         const sim = 1 - lev(qc, tc) / maxLen;
         if (sim >= 0.55) s = round(sim * 60);
       }
