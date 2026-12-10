@@ -17,6 +17,10 @@
   --paper-raised: #fffcf2;
   --paper-soft: #f8f0df;
   --rubric-wash: color-mix(in srgb, var(--rubric) 7%, transparent); /* wash re-rides the --rubric token instead of a frozen hex that duplicates it, so a rubric refresh reaches the wash the same way the selection wash above already holds */
+  /* The hover-hint panel's width cap rides this token instead of a free 24rem
+     literal, so a leaf-width refresh re-tunes the hint beside the rest of the
+     guide's panel caps in one source. */
+  --hint-max-w: 24rem;
 }
 html { background: var(--paper); overflow-x: clip; }
 
@@ -1329,7 +1333,7 @@ body {
 .hint-word:hover { border-bottom-color: var(--rubric); }
 .hint-word:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--space-1); border-bottom-color: var(--rubric); /* keyboard focus reads the same rubric signal as hover — the dotted underline lifts to the full rubric step the instant a key-tab lands, so both input paths hold one accent source */ }
 .hint-tip {
-  position: absolute; z-index: 60; max-width: 24rem;
+  position: absolute; z-index: 60; max-width: var(--hint-max-w);
   padding: var(--space-2) var(--space-3);
   background: var(--paper-raised); color: var(--ink);
   border: 1px solid var(--paper-edge); border-left: var(--focus-width) solid var(--rubric);
