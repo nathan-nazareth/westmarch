@@ -81,6 +81,8 @@ export type Row =
   | [string, string, string, string, number, number, number, number, number, number, string, [number, string]];
 
 // ── Valar & great spirits ──
+// [cron 2026-12-11 04:41] Arena duel validated: Tulkas (96.6 ⚡) vs Smaug (82.2 ⚡) - Tulkas wins (raw 96.58 × 1.0000 Immortal-60000/60000 vs raw 85.60 × 0.9608 Immortal-2500/3000, verdict identical in both orders); consistent with lore (the Thunderer, mightiest of the Valar, who wrestled Morgoth to the ground with his bare hands, over the vast elder dragon of the Lonely Mountain; no book pits the two in single combat, and since neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, no stat tweak was required).
+
 const VALAR: Row[] = [
   ["Melkor (Prime)","Melkor,Prime,Bauglir,the Enemy","Vala","Angband",100,100,96,90,100,60000,"The first Dark Lord at his peak, before dispersing his power into Arda; mightiest being in existence.",[60000,"I"]],
   ["Morgoth (Diminished)","Morgoth,Bauglir,the Enemy,Melkor diminished,Melkor","Vala","Angband",94,94,90,77,100,60000,"The Dark Lord after pouring his power into Arda; bound to a vulnerable physical form, lamish from Fingolfin's duel.",[60000,"I"]],
