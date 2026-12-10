@@ -95,7 +95,8 @@ body {
   /* Header gap and rule ride the shared spacing scale, so the leaf's top
      rhythm lines up with the arena's --space-* steps instead of a free 14px. */
   padding-bottom: var(--sp-4); margin-bottom: var(--sp-5);
-  border-bottom: 1px solid var(--paper-edge);
+  /* The header rule rides the shared hairline token instead of a free 1px, so a stroke refresh reaches the leaf the same way the shared floor already does. */
+  border-bottom: var(--hairline) solid var(--paper-edge);
   /* Evenly distribute remaining space so the brand + search + CTA don't
      crowd into an awkward single line when the viewport shrinks. */
   text-wrap: balance;
