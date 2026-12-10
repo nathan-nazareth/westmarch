@@ -95,7 +95,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "Melkor is taken and chained",
-        text: "[[tulkas|Tulkas]] caught [[melkor-prime|Melkor]] fleeing and drove him back to the gates of [[utumno|Utumno]], and the Valar broke his fortress and bound him in Ainkar, the unbreakable chain that [[aule|Aulë]] wrought at the Valar's bidding — not the first Angainor, which Melkor himself had shattered — and shut him in the halls of [[mandos|Mandos]] for three ages. But his brood escaped the ruin: the Balrogs went deep under [[angband|Angband]] to wait.",
+        text: "[[tulkas|Tulkas]] caught [[melkor-prime|Melkor]] fleeing and drove him back to the gates of [[utumno|Utumno]], and the Valar broke his fortress and bound him in Ainkar, the unbreakable chain that [[aule|Aulë]] wrought at the Valar's bidding — not the first Angainor, which Melkor himself had shattered — and shut him in the halls of [[mandos|Mandos]] for three ages. But his brood escaped the ruin: the Balrogs, his own kindred, fled and lay hidden beneath the mountains in the East, where they waited for the day when Melkor should be loosed.",
       },
       {
         year: "Years of the Trees",

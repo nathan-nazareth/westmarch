@@ -1294,6 +1294,11 @@ const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).sl
               input.focus({ preventScroll: true });
               input.scrollIntoView({ block: "nearest" });
               input.select();
+              // The status line now carries the clickable “closest match”
+              // suggestions (hintLink): bring it into view too, the same guard
+              // the keeping-the-pick branch above applies, so a reader who
+              // typed a miss sees the one-click doors without scrolling back.
+              document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
             }
             else if (!input.value.trim() && opponent) {
               // Empty box (or a just-cleared miss) with the other side filled:
