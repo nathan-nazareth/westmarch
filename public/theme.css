@@ -90,6 +90,8 @@
      above promises. */
   --radius-xs: var(--r-xs);
   --radius-hair: var(--r-hair);
+  /* The sm tier — every radius alias a page sheet reads lands in this single
+     block, aliased to --r-* above, never a second literal. */
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);
   --radius-lg: var(--r-lg);

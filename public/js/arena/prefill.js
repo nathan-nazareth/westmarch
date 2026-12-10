@@ -268,4 +268,10 @@ export function prefill() {
     // Preserve any in-page hash (e.g. #results) so a deep-link survives the rewrite.
     history.replaceState(null, "", `${location.pathname}?${sp}${location.hash}`);
   }
+  // A shared-link arrival leaves the tab title stuck on the default "Arena" —
+  // name the resolved duel so the tab reads "Gandalf vs Durin's Bane — Arena"
+  // instead, making a multi-tab session or a returned-to tab identifiable at a glance.
+  if (state.a?.slug && state.b?.slug) {
+    document.title = `${state.a.name} vs ${state.b.name} — Arena`;
+  }
 }
