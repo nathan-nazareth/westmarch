@@ -171,6 +171,11 @@ function wireEscapeClear() {
     input.focus({ preventScroll: true });
     input.scrollIntoView({ block: "nearest" });
     input.select();
+    // The side's status line (a miss message, a stand-in hint, or the
+    // just-corrected matchup) can sit just off-screen on a long, settled
+    // page: bring it into view too, the same guard the rejected-pick path
+    // in pick() applies next to its input focus.
+    document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
   });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireEscapeClear, { once: true });
