@@ -567,7 +567,7 @@ body {
   font-family: inherit; font-size: 1rem; color: var(--ink);
   background: rgba(255,252,242,.7); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair);
 }
-#gloss-filter:focus { border-color: var(--rubric-soft); background: #fffcf2; }
+#gloss-filter:focus { border-color: var(--rubric-soft); background: var(--paper-raised); } /* focus wash rides the paper-raised token instead of a frozen light-leaf hex — the same single-source rule the sibling #dict-filter:focus already holds, so the lamplit leaf re-tints the glossary filter the same way it re-tints the dictionary */
 #gloss-filter:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); /* the ring's gap rides the shared 2px sub-scale step instead of a free literal — the same single-source rule the clear-search ring already holds */ }
 
 /* The clear-search affordance: a small × tucked inside the right end of the
