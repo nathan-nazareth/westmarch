@@ -1616,11 +1616,14 @@ const HOT_FIGHT_SCAN = 8;
         slot.foughtAt = pendingStamp;
         pendingSeq++;
         pendingResponseVersion++; // the newest ring slot changed, so the pending page changes too
-        fightsSinceTrim++;
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
         // batches so the duel path stays cheap. MAX(id) still counts them all.
-        if (fightsSinceTrim >= SLACK) {
+        // Fold the counter advance into the guard: the old form wrote the
+        // closure cell and then re-read it for the compare — one write and one
+        // read instead, and the batch boundary (fightsSinceTrim = 0 inside the
+        // guard) lands on the very same duel, so flush cadence is unchanged.
+        if (++fightsSinceTrim >= SLACK) {
           fightsSinceTrim = 0;
           // The append above has just queued this duel, so the queue is never
           // empty on a batch boundary: the former fightQueueLen === 0 skip
