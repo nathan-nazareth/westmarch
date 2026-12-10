@@ -661,8 +661,21 @@ document.addEventListener("click", (e) => {
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); done(); } catch { /* no grab, no harm */ }
+      // execCommand("copy") reports its verdict as a boolean — an old engine
+      // or a reader who blocks site data can refuse it. Claiming "Link copied"
+      // on a failed grab reads as a bug: say the link is selected instead, so
+      // the reader knows a manual Ctrl+C will take it, and let the label rest.
+      const grabbed = (() => { try { return document.execCommand("copy"); } catch { return false; } })();
       ta.remove();
+      if (grabbed) {
+        done();
+      } else {
+        copyBtn.textContent = "Link selected — press Ctrl+C";
+        clearTimeout(copyBtn._copyT);
+        copyBtn._copyT = setTimeout(() => {
+          copyBtn.textContent = "Copy link";
+        }, 3000);
+      };
     }
     return;
   }

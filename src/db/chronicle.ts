@@ -64,6 +64,16 @@ function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
 // db is byte-identical to before and the value is the same plain number.
 let totalL1Db: ChronicleDb | null = null;
 let totalL1Stmt: ChronicleStatement | null = null;
+// Dedicated L1 pair for the trim's write: the steady-state flush/trim
+// batch alternates the counter read with the DELETE, and each flips the
+// shared last-used pair, so the shared-L1 trim write missed on every
+// batch that followed a counter read and fell back to the WeakMap path.
+// A (db, stmt) pair dedicated to the DELETE keeps the write at two
+// identity compares and one .run() regardless of what the counter read
+// did with the shared pair; a miss falls through to chronicleStatement
+// unchanged, so the first call per db is byte-identical to before.
+let deleteL1Db: ChronicleDb | null = null;
+let deleteL1Stmt: ChronicleStatement | null = null;
 
 /** Rows of fight history the database keeps.
  *
@@ -198,7 +208,22 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // provably dead and cost a compare on every trim that actually writes;
   // the DELETE keeps removing exactly ids <= total - FIGHT_CAP.
   const cutoff = total - FIGHT_CAP;
-  const res = chronicleStatement(db, DELETE_OLD_SQL).run(cutoff);
+  // Inline the dedicated L1 pair for the DELETE write: in steady state the
+  // counter read and the trim alternate against one db handle, and each
+  // flips the shared last-used pair, so the shared-L1 trim write missed on
+  // every batch that followed a counter read and paid the WeakMap fall-
+  // through. The dedicated pair keeps the write at two identity compares
+  // plus one .run() regardless of the shared pair's state; a miss — a new
+  // handle, or the first call per db — falls through to chronicleStatement
+  // unchanged and refreshes it, so the first call per db is byte-identical
+  // to before and the DELETE work is the same.
+  let delStmt = deleteL1Stmt;
+  if (db !== deleteL1Db || delStmt === null) {
+    delStmt = chronicleStatement(db, DELETE_OLD_SQL);
+    deleteL1Db = db;
+    deleteL1Stmt = delStmt;
+  }
+  const res = delStmt.run(cutoff);
   lastTrimmedTotal.set(db, total);
   lastTrimLevel = total; // keep the L1 in sync so the next periodic trim is a hit
   return res?.changes ?? 0;
