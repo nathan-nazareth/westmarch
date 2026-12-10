@@ -207,9 +207,13 @@ mark {
   /* The highlight's breathing room rides the shared first step of the
      spacing scale instead of a free 2px — the same single-source rule the
      focus ring and card paddings already hold; the vertical step stays 0
-     so a mark never widens the line it sits in. */
+     so a mark never widens the line it sits in. The wash settles with the
+     shared fast-timing and easing tokens — the same motion the kbd hover
+     already rides — so a highlight painted by a page script eases in
+     instead of snapping. */
   padding: 0 var(--sp-1);
   border-radius: var(--r-xs);
+  transition: background var(--t-fast) var(--ease);
 }
 
 /* Images — a shared floor so a portrait or figure can never blow out its
