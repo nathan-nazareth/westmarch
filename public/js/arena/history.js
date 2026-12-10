@@ -408,7 +408,11 @@ export async function loadHistory() {
   // Clear button sitting over nothing.
   historyOffset = Math.min(historyOffset, Math.max(0, totalRows - PAGE_SIZE));
   const startIdx = historyAsc ? historyOffset : Math.max(0, totalRows - PAGE_SIZE - historyOffset);
-  const count = Math.min(PAGE_SIZE, totalRows - historyOffset);
+  // The page fills from its own start, not from the shared offset: in the
+  // newest-first (default) order the start index already walks backward from
+  // the foot of the list, so a count measured from historyOffset would drop
+  // the newest rows of every paged view and show fewer than PAGE_SIZE rows.
+  const count = Math.min(PAGE_SIZE, totalRows - startIdx);
   const page = historyAsc ? list.slice(startIdx, startIdx + count) : list.slice(startIdx, startIdx + count).reverse();
   let html = "";
   for (const f of page) {
