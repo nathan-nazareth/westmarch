@@ -678,6 +678,13 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // and caches the same why string and result object.
     const resultCache = RESULT_INT_CACHE;
     const whyCache = WHY_INT_CACHE;
+    // Hoist the two sibling caps into plain locals next to the cache maps: the
+    // miss path probes each cache's .size against its module-scope cap const
+    // on every non-cached duel, and the locals keep that compare on the hot
+    // path off the module-binding read; the values are identical, so the
+    // bounded-set behavior is byte-for-byte unchanged.
+    const whyCap = WHY_INT_CACHE_CAP;
+    const resultCap = RESULT_INT_CACHE_CAP;
     // Whole-result fast path: a repeat duel of a cached pair re-shares one
     // stored FightResult instead of allocating the result object plus two
     // fresh FightSide objects on the arena's hottest route. The stored
@@ -696,7 +703,7 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
       // is the same function object, so the printed sentence is bit-identical.
       const explain = explainFight;
       why = explain(winnerF, wp, loserF, lp, winnerName, loserName);
-      if (whyCache.size < WHY_INT_CACHE_CAP) whyCache.set(intKey, why);
+      if (whyCache.size < whyCap) whyCache.set(intKey, why);
     }
     const result: FightResult = {
       winnerIsFirst,
@@ -709,7 +716,7 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // same int key, so a result hit always implies the why it embeds is the
     // same string the miss path would have read — one allocation per pair
     // for the whole cache's lifetime.
-    if (resultCache.size < RESULT_INT_CACHE_CAP) resultCache.set(intKey, result);
+    if (resultCache.size < resultCap) resultCache.set(intKey, result);
     return result;
   }
   // String-key fallback: only reached when a slug has no id — i.e. after the
