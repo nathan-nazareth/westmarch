@@ -380,7 +380,12 @@ function servePortrait(req: express.Request, res: express.Response, file: string
       res.setHeader("content-length", entry.buf.length);
       res.setHeader("etag", entry.etag);
       res.setHeader("cache-control", "public, max-age=604800, stale-while-revalidate=604800");
-      res.status(status).send(entry.buf);
+      // end() instead of send(): content-type, content-length, etag and
+      // cache-control are all set above, so send()'s Buffer-branch
+      // bookkeeping (charset sniff, etag re-derivation) is pure overhead on
+      // the arena's hottest delivery path — end() writes the same bytes
+      // with the same headers, one fewer frame of work per portrait GET.
+      res.status(status).end(entry.buf);
       return;
     }
     const st = statSync(filePath);
@@ -417,7 +422,7 @@ function servePortrait(req: express.Request, res: express.Response, file: string
       res.status(304).end();
       return;
     }
-    res.status(status).send(entry.buf);
+    res.status(status).end(entry.buf);
   } catch {
     res.status(404).send("Portrait not found");
   }
