@@ -1549,11 +1549,11 @@ const HOT_FIGHT_SCAN = 8;
           // boundary to it removes the duplicated test and its locals from the
           // hot duel path - one call, same behaviour.
           flushAndTrimInTx();
-        // The append above set the queue's new length to qLen + 4, so test
-        // that value directly - the hot duel path keeps no fightQueue.length
-        // property read after the append.
-        } else if (qLen >= FIGHT_QUEUE_FULL_AT) {
-          flushAndTrimInTx();
+        // No overflow guard anymore: the batch boundary above flushes on the
+        // very duel where qLen first reaches FIGHT_QUEUE_MAX, so the state
+        // past every flush has qLen below the bound - the former second
+        // queue compare on the hot duel path was unreachable dead work and
+        // is dropped (one compare and branch prediction per duel, freed).
         }
       }
       // The adapter serializes json ApiResults with JSON.stringify per
