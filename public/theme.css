@@ -246,6 +246,15 @@ figure {
      and fieldset panels already ride, so media panels shrink one way. */
   min-width: 0;
 }
+
+/* Paragraph — the shared body's own line-break step: a paragraph's final
+   line settles without a single ragged word stranded at the edge, the same
+   text-wrap treatment the figcaption below already rides, one typographic
+   step across both. Progressive no-op where unsupported, so pages that
+   never use it stay untouched. */
+p {
+  text-wrap: pretty;
+}
 figcaption {
   margin-top: var(--sp-2);
   color: var(--text-dim);
