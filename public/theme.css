@@ -999,6 +999,10 @@ pre {
      step for monospace blocks, so multi-line code reads compact without
      fighting the surrounding prose rhythm. */
   line-height: var(--leading-tight);
+   /* Numeric values read in a single tabular column — multi-line logs and
+      stats keep their digits aligned, the same tabular step kbd already
+      rides on its keyboard hints. */
+   font-variant-numeric: tabular-nums;
 }
 pre code {
   background: none;
