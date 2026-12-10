@@ -53,6 +53,17 @@ function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
   lastStmt = statement;
   return statement;
 }
+// Dedicated L1 pair for the hottest read: the arena's steady state
+// alternates the counter read with a trim, and a trim flips the shared
+// last-used pair to the DELETE statement, so the inline hit in
+// fightTotal missed on every counter read that followed a trim and fell
+// back to the WeakMap path. A (db, stmt) pair dedicated to the SELECT
+// keeps the hot counter read at two identity compares and one .get()
+// regardless of what the trim path did with the shared pair; a miss
+// falls through to chronicleStatement unchanged, so the first call per
+// db is byte-identical to before and the value is the same plain number.
+let totalL1Db: ChronicleDb | null = null;
+let totalL1Stmt: ChronicleStatement | null = null;
 
 /** Rows of fight history the database keeps.
  *
