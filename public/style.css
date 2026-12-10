@@ -50,7 +50,7 @@ h1 {
   color: var(--gold-bright);
   /* Balanced line breaks keep a two-line title from running one long orphan to the right — the same treatment .tagline already holds. */
   text-wrap: balance;
-  text-shadow: 0 2px 16px color-mix(in srgb, var(--gold-bright) 20%, transparent); /* halo tracks the gold-bright token instead of a baked-in rgba */
+  text-shadow: 0 var(--sp-0) var(--sp-4) color-mix(in srgb, var(--gold-bright) 20%, transparent); /* halo rides the shared spacing scale (2px y-offset = --sp-0, 16px blur = --sp-4) and the gold-bright accent through color-mix — no free literals */
 }
 .tagline { margin: var(--space-2) auto 0; max-width: var(--measure); color: var(--quiet); font-style: italic; text-wrap: balance; }
 .guide-cta { margin: var(--space-3) 0 0; }

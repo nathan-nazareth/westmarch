@@ -345,7 +345,22 @@ if (tapeEl) {
     // checking the Resolve button's readiness so a keyboard reader's next
     // Space isn't swallowed by an accidental scroll while a pick settles.
     e.preventDefault();
-    if (!btn || btn.disabled) return;
+    if (!btn || btn.disabled) {
+      // A keyboard reader who pressed Enter/Space on a row while the Resolve
+      // button was still locked otherwise gets no cue: the row's aria-label
+      // names the idle keys to screen readers, but a sighted keyboard-only
+      // user sees nothing happen. A brief outline pulse on the button — the
+      // same hand-off cue the S-to-swap and prefill paths draw — points at what
+      // it is waiting for. Skipped under reduced motion, where the locked state
+      // is already visible; null-guarded for a trimmed build where the button
+      // is absent.
+      if (btn && !REDUCED)
+        btn.animate(
+          [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+          { duration: 500, easing: "ease-out" },
+        );
+      return;
+    }
     btn.click();
   });
 }
