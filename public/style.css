@@ -200,7 +200,7 @@ h1 {
   max-height: 60vh;
   overflow: auto;
   overscroll-behavior: contain; /* scrolling a long match list shouldn't chain to the page — mirrors the guide's #search-drop treatment, so both match lists hold their own scroll track */
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--bg) 50%, transparent); /* the lift wash rides the sheet's --bg token through color-mix instead of a frozen rgba, the same single-source rule the .arena panel above already follows */
+  box-shadow: 0 var(--sp-2) var(--sp-5) color-mix(in srgb, var(--bg) 50%, transparent); /* the lift wash rides the sheet's --bg token through color-mix instead of a frozen rgba, and the y-offset and blur now ride the shared spacing scale (--sp-2/--sp-5, the 8px/24px the free 10px/30px once held) instead of free literals — the same lift-and-glow language the .floater above already holds, so both lift shadows stay single-sourced on the scale */
   backdrop-filter: blur(6px); /* softens the arena bg beneath the list so each row stays legible without a solid wall */
   scrollbar-gutter: stable; /* prevent layout shift when the scrollbar appears */
   animation: dropdownIn var(--duration-fast) var(--ease); /* --ease-emphasized is a pure alias of --ease; using the base token directly keeps the animation shorthand on the canonical source */
