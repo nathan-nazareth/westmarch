@@ -58,6 +58,16 @@ function focusResolve(side = "a") {
     // appending — one character from overriding the stand-in, the same
     // hand-off a rejected pick or a fresh input already gives the reader.
     fallback.select();
+    // A brief outline pulse draws a mouse user's eye to the focused input, the
+    // same hand-off the main path gives the Resolve button and the picker's
+    // suggestion link gives its Resolve pulse: skipped under reduced motion.
+    if (!REDUCED) {
+      const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+      fallback.animate(
+        [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+        { duration: 500, easing: "ease-out" },
+      );
+    }
     // The stand-in message ("X stands in…") can sit just off-screen on a long
     // settled page: bring it into view too, the same guard the rejected-pick
     // path in the picker applies next to its input focus — the reader sees
