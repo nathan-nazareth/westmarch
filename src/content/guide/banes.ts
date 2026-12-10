@@ -32,7 +32,7 @@ export const BANES: Record<string, string> = {
   elenwe: "died on the crossing of the Helcaraxë",
   aegnor: "fell in the Dagor Bragollach",
   angrod: "fell in the Dagor Bragollach",
-  glorfindel: "fell fighting the Balrog at Cirith Thoronath; returned, reborn, in the Third Age",
+  glorfindel: "Captain of [[turgon|Turgon]], Lord of [[gondolin|Gondolin]], he held the city's gate on the day of its fall and bought time for its people to escape by the secret bridge; when most of those who fled perished in the ravine, he lingered in the ruined city and later went east alone, and in the pass of Cirith Thoronath he met a Balrog of [[melkor-prime|Morgoth]] that guarded the stronghold there, and he slew it, but he himself died in the fight; in a later age his spirit was called back to Valinor and he was reborn, and in the Third Age he was named among the mightiest of the Elves of the West — *Unfinished Tales*, 'The Fall of Gondolin'",
   ecthelion: "when [[glaurung|Glaurung]] burst into the King's hall, Ecthelion seized the dragon and cast him from the brink into the fountain beneath, and so the last of the Balrogs was drowned in the waters of [[gondolin|Gondolin]] and Ecthelion fell with him, lost into the water — 'The Silmarillion', 'Of the Fall of Gondolin'",
   rog: "slain in the fall of Gondolin",
   elemmakil: "slain in the fall of Gondolin",
