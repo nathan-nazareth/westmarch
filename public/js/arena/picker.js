@@ -157,6 +157,10 @@ function wireEscapeClear() {
     // open underneath — one more stray tap to dismiss. Close it first, so the
     // same keypress that cancels the field also cancels the pick it surfaced.
     closeDrop(side);
+    // A stale arrow-key highlight must not survive the escape: if the
+    // dropdown's index survived, the next arrow press would re-open the list
+    // on a hidden row. Reset it so the hands land on a clean box.
+    activeIdx[side] = -1;
     // The status line must agree with the blank box on every Escape, not
     // only on a typed-text clear: a reader who backs out of an open browse
     // or a standing miss message with an already-empty input would otherwise
