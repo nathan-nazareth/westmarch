@@ -211,10 +211,28 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
   if (overridePower === undefined) {
     const memoPower = f.power;
     if (typeof memoPower === "number") {
-      return { raw, power: memoPower };
+      // Re-share one stored Scored for the fighter's whole memoized life: a
+      // repeat scoring (standings builds, every duel resolve that re-scores a
+      // side) returns the same value pair instead of allocating a fresh
+      // object on the hot path. The fields are the bit-identical raw/power
+      // values the caller would build, so every downstream comparison is
+      // unchanged; the guard re-stores only when the memos have since
+      // shifted under us (e.g. a stale pair from an earlier power memo).
+      let scored = f._scored as { raw: number; power: number } | undefined;
+      if (!scored || scored.raw !== raw || scored.power !== memoPower) {
+        scored = (f._scored = { raw, power: memoPower });
+      }
+      return scored;
     }
   }
   const power = overridePower ?? powerScore(s);
+  if (overridePower === undefined) {
+    // Same sharing on the miss path: powerScore has written its power memo
+    // back, so the next hot call re-shares this one stored object.
+    const scored = { raw, power };
+    f._scored = scored;
+    return scored;
+  }
   return { raw, power };
 }
 

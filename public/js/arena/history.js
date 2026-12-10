@@ -2,6 +2,7 @@
 // On serverless (the Worker, readonly roster) matchups live in this browser's
 // localStorage; on the Bun server the chronicle is authoritative.
 import { $, REDUCED, esc, hooks, isEldest, normName, state, store, UNKNOWN } from "./core.js";
+import { prefill } from "./prefill.js";
 
 const localMatches = () => {
   try { return JSON.parse(localStorage.getItem("matchups") || "[]"); } catch { return []; }
@@ -114,6 +115,13 @@ function wireHistoryList(ul) {
   });
   (ul.closest("section") ?? ul).addEventListener("click", (e) => {
     const target = e.target instanceof Element ? e.target : null;
+    // The empty chronicle's "start the featured duel" door used to reload the whole arena just to run prefill: a full repaint, a jump back to the top of the page, and the reader dropped out of the foot of the chronicle where they were standing. Prefill now stages the classic duel in place and hands the keys to Resolve, so the empty list below stays exactly where it is; without JS the handler never fires and the native /arena navigation covers the door.
+    const featured = target ? target.closest("a[data-featured-duel]") : null;
+    if (featured) {
+      e.preventDefault();
+      prefill();
+      return;
+    }
     const clearBtn = target?.closest("[data-history-clear]");
     if (clearBtn) {
       // Two-step guard: the first tap asks, the second confirms; the
@@ -380,7 +388,7 @@ export async function loadHistory() {
     // Two doors out of the void: type a name yourself (focus the search box)
     // or one-click the featured duel, which prefills both sides and lands you
     // ready to press Space.
-    ul.innerHTML = '<li class="quiet">No matchups yet. <a href="#input-a">Choose two warriors</a> to begin the chronicle, or <a href="/arena" aria-label="Start the featured duel at the arena">start the featured duel</a>.</li>';
+    ul.innerHTML = '<li class="quiet">No matchups yet. <a href="#input-a">Choose two warriors</a> to begin the chronicle, or <a href="/arena" data-featured-duel aria-label="Start the featured duel at the arena">start the featured duel</a>.</li>';
     const clearBtn = document.querySelector("[data-history-clear]");
     if (clearBtn) {
       // A chronicle that empties disarms the two-step clear: the button must
