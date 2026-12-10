@@ -1287,7 +1287,15 @@ const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).sl
               `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" title="Pick ${esc(c.name)}${c.duellable === false ? " (folk of the Red Book, no duel record)" : ""}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}${location.hash}">${esc(c.name)}${aliasHint(c, input.value.trim())}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>`;
             const hintLink = near.length
               ? `, closest match${near.length > 1 ? "es" : ""} (click to pick): ${near.map(linkFor).join(" · ")}`
-              : "";
+              : (() => {
+                  // A gibberish miss has no plausible near match: instead of a dead end,
+                  // offer one-click doors to the strongest warriors — the same door the
+                  // empty-box branch a few lines down gives an open slot.
+                  const top = searchRoster("", opponent?.slug).slice(0, 3);
+                  return top.length
+                    ? `, strongest to try instead (click to pick): ${top.map(linkFor).join(" · ")}`
+                    : "";
+                })();
             if (state[side]) { const keep = state[side].name; const typed = input.value.trim(); input.value = keep; setStatus(`No warrior exactly named “${esc(typed)}”${hintLink} — keeping ${esc(keep)}.`);
               // A preserved pick still leaves the reader's hands out of the box: re-select the restored
               // name and bring the field into view so the next keystroke edits it, matching the

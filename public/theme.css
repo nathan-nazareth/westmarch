@@ -1010,7 +1010,10 @@ code {
      data cells above already carry — one numeric source across mono text. */
   font-variant-numeric: tabular-nums;
   background: var(--surface-2);
-  border: 1px solid var(--border-soft);
+  /* The stroke rides the shared --hairline token instead of a free 1px —
+     the same single-source reuse the kbd key-cap border above already makes,
+     so a hairline refresh re-tunes both in one source. */
+  border: var(--hairline) solid var(--border-soft);
   border-radius: var(--r-xs);
   /* The sub-scale step instead of free 1/5px literals — one source down to 2px */
   padding: var(--sp-0) var(--sp-1);
