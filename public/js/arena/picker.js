@@ -1190,7 +1190,11 @@ export function wireSearchBoxes() {
             // as the "closest match" to a stray keystroke. Only offer the
             // click-to-pick suggestions when the typed name is at least two
             // characters, so the miss line stays honest about what was meant.
-            const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).slice(0, 3) : [];
+            // A longer typo reaches more plausible warriors: surface up to five near
+// matches once the query is five characters on, so a stray miss is still
+// one click from the intended name. Shorter queries stay at three so the
+// suggestion line never sprawls for a two- or three-letter fragment.
+const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).slice(0, q.length >= 5 ? 5 : 3) : [];
             const otherSide = side === "a" ? "b" : "a";
             const otherSlug = state[otherSide]?.slug;
             const linkFor = (c) =>
