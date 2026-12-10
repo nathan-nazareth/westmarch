@@ -110,6 +110,10 @@
   --ease-emphasized: var(--ease);
   --measure: 68ch;
   --control-height: 44px;
+  /* Page track cap — the .wrap once carried a free 960px literal; the cap
+     now rides this token so a layout refresh re-tunes the page width in
+     one source, the same rule the spacing and radius scales already hold. */
+  --wrap-max: 960px;
   /* The code panel's vertical cap — an overflowing block scrolls inside
      itself instead of stretching the page; the cap rides the shared floor
      beside --control-height so the panel's scroll track holds to one source. */
@@ -1090,7 +1094,9 @@ kbd:active {
 
 /* Responsive container */
 .wrap {
-  max-width: 960px;
+  /* The page track cap rides the shared --wrap-max token instead of a free
+     literal, so a layout refresh re-tunes the width in one source. */
+  max-width: var(--wrap-max);
   margin: 0 auto;
   /* Bottom breathing room rides the spacing scale via --sp-7 instead of a
      literal value, so every page gap holds to one shared source. */
