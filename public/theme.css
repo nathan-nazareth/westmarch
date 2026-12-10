@@ -1122,6 +1122,15 @@ kbd:active {
   background: color-mix(in srgb, var(--border) 60%, var(--surface-3));
 }
 
+/* Keyboard focus — a kbd hint that gains focus (tabbed-to) draws the shared
+   lifted-gold focus ring at the single-source focus width, with the ring set
+   off one scale step so it never sits flush against the key's hairline border;
+   every token above rides the shared foundations, no new accent. */
+kbd:focus-visible {
+  outline: var(--focus-width) solid var(--gold-bright);
+  outline-offset: var(--sp-1);
+}
+
 /* Responsive container */
 .wrap {
   /* The page track cap rides the shared --wrap-max token instead of a free

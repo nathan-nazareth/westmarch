@@ -303,6 +303,11 @@ document.addEventListener("keydown", (e) => {
   // A focused link (leaderboard row, a famous-duel link) must keep its native
   // Enter-to-navigate: the fight button must not swallow it.
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable || t.tagName === "BUTTON" || t.tagName === "A")) return;
+  // A verdict on the board owns Enter: the Enter/Space rematch listener below
+  // refights the settled pair, and without this guard this handler's mirror-duel
+  // branch would also park the caret on side B in the very same keypress — one
+  // key both refighting the duel and silently moving focus behind the reader.
+  if ($("verdict") && !$("verdict").hidden) return;
   const btn = $("fight-btn");
   if (!btn) return;
   if (btn.disabled) {
@@ -381,6 +386,11 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== " " || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable || t.tagName === "BUTTON" || t.tagName === "A")) return;
+  // A verdict on the board owns Space: the shared Enter/Space rematch listener
+  // refights the settled pair, so guard out here instead of letting this
+  // handler's dead-Resolve branch park the caret on side B in the very same
+  // keypress that refights the duel.
+  if ($("verdict") && !$("verdict").hidden) return;
   const btn = $("fight-btn");
   if (!btn) return;
   if (!btn.disabled) {

@@ -1501,20 +1501,18 @@ const HOT_FIGHT_SCAN = 8;
       if (writable) {
         // The duel is queued rather than written immediately; history reads
         // overlay the pending rows until a full batch can be flushed.
+        // The 64-duel stamp probe and its & 63 mask are only meaningful on the
+        // writable path (the serverless/read-only branch returns before the
+        // stamp is ever consumed), so the counter increment is gated here: the
+        // read-only POST pays neither the increment nor the mask on the arena's
+        // hottest write route, while the writable path is byte-identical.
+        pendingStampDuels++;
         // The stamp only changes at second boundaries, so instead of calling
         // Date.now() and Math.floor() on every duel to re-derive the current
         // second, remember the millisecond at which the stamp expires and
         // re-stamp only once it has been crossed: a same-second burst of
         // bouts pays one Date.now() call and a single range compare, and the
         // string build runs at most once per second instead of once per duel.
-        pendingStampDuels++;
-        // The former pendingStampReady boolean flag is subsumed by the
-        // monotonic stampSecond counter: it is -1 only until the first stamp
-        // has been written, so `stampSecond < 0` is the same "is there a
-        // stamp yet" test — one permanently-true boolean closure read is
-        // dropped off every duel of the arena's hottest write route, and
-        // the cold path (first duel: pendingStampDuels = 1, the 64-duel mask
-        // does not fire) still forces the stamp's first build, byte-identical.
         if ((pendingStampDuels & 63) === 0 || stampSecond < 0) {
           // The hoisted intrinsic (same stack local the version probe uses):
           // the 64-duel stamp probe pays a direct call instead of a global-
