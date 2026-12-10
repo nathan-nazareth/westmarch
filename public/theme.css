@@ -167,6 +167,11 @@ body {
   font-size: var(--base-font-size);
   line-height: var(--leading-base);
   -webkit-font-smoothing: antialiased;
+  /* Sub-pixel glyph positioning — the shared body floor asks the engine to
+     favour legibility over raw paint speed, so both SPAs render the same
+     type without a per-sheet override; the property is a progressive no-op
+     where unsupported. */
+  text-rendering: optimizeLegibility;
   /* Subtle paper grain so the dark background doesn't band — the wash rides
      the charcoal stack through color-mix instead of a frozen hex, so a
      palette refresh reaches the body glow the same way ::selection and

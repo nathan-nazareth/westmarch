@@ -178,7 +178,7 @@ const aliasHint = (c, q) => {
   const qc = clean(normalize(q));
   if (!qc) return "";
   const part = (c.aliases || "").split(",").map((t) => t.trim()).find((t) => disp(t) && clean(normalize(t)) === qc);
-  return part ? ` — also known as ${part}` : "";
+  return part ? ` — also known as <mark>${esc(part)}</mark>` : "";
 };
 
 export function pick(side, c, { setInput = false, quiet = false } = {}) {
