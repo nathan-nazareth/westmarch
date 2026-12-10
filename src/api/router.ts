@@ -1524,20 +1524,25 @@ const HOT_FIGHT_SCAN = 8;
             stampDatePart = new Date(dayNum * 86400000).toISOString().slice(0, 10);
           }
           const secondsInDay = nowSecond - dayNum * 86400;
-          // Hoist the seconds-within-the-minute off the per-second pad reads:
-          // 60 and 1000 are coprime, so the seconds-within-minute half of
-          // the stamp is nowSecond % 60 — one division per second instead
-          // of two per second (the two pad2 reads below), and the stamp
-          // string is byte-identical.
-          const minuteOffset = nowSecond % 60;
+          // The hour, minute and second slots all come off secondsInDay
+          // with pure integer math (no per-second Date work): the minutes
+          // slot needs the minutes-within-the-hour — (secondsInDay / 60)
+          // truncated, then mod 60 — and the seconds slot is nowSecond %
+          // 60. A previous fold used nowSecond % 60 for the minutes slot
+          // (minuteOffset * 60 / 3600 | 0 ≡ 0 for 0..59), so every stamp
+          // read HH:00:SS with the minutes zeroed; the form below is
+          // byte-identical to the toISOString-derived stamp it replaced,
+          // at one 60-division and one modulo per second.
+          const minutesInHour = ((secondsInDay / 60) | 0) % 60;
+          const secondsInMinute = nowSecond % 60;
           pendingStamp =
             stampDatePart +
             " " +
             pad2((secondsInDay / 3600) | 0) +
             ":" +
-            pad2((minuteOffset * 60 / 3600) | 0) +
+            pad2(minutesInHour) +
             ":" +
-            pad2(minuteOffset);
+            pad2(secondsInMinute);
           }
         }
         // winnerIsFirst is canonical (smaller slug first), so it is valid no
