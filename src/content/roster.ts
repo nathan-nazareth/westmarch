@@ -340,6 +340,7 @@ const DWARVES: Row[] = [
   ["Náin","","Dwarf","Erebor",84,72,86,76,76,134,"Felled by Azog at Azanulbizar moments before his son's charge.",[700,"T"]],
   ["Grór","","Dwarf","Iron Hills",72,70,74,66,74,250,"Founded the realm of the Iron Hills; Dáin's grandfather.",[700,"T"]],
   ["Gimli","Gimli son of Glóin","Dwarf","the Fellowship",99,95,100,95,100,139,"Beat Legolas by one orc at Helm's Deep; walked the Paths of the Dead.",[700,"T"]],
+// [cron 2026-12-10] Arena duel validated: Gimli (79.2 power) vs Radagast (77.5 power) - Gimli wins (raw 98.04 x 0.8083 Tough-139/700 vs raw 81.38 x 0.9525 Immortal-40000/50000, verdict identical in both orders); consistent with lore (the all-100 dwarf of the Fellowship who beat Legolas by an orc’s margin, over the Brown Maia wizard who served Yavanna; a near-even 1.7-power gap with no book contradiction); neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
   ["Azaghâl","Lord of Belegost","Dwarf","Belegost",84,76,86,74,80,400,"Stabbed Glaurung in the belly with his last strength as he died.",[700,"T"]],
   ["Telchar","","Dwarf","Nogrod",58,85,70,50,72,350,"Greatest of dwarf-smiths; forged Angrist and Narsil.",[700,"T"]],
   ["Mîm","","Petty-dwarf","Amon Rûdh",55,70,62,55,62,180,"The last petty-dwarf; sold Túrin's band to orcs for gold.",[250,"T"]],
