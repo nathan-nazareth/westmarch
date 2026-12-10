@@ -246,7 +246,21 @@ document.addEventListener("DOMContentLoaded", () => {
 // A delegated listener fires the floating action for both mouse and keyboard.
 document.addEventListener("click", (e) => {
   const target = e.target instanceof Element ? e.target.closest("#floater") : null;
-  if (!target || target.disabled) return;
+  if (!target) return;
+  if (target.disabled) {
+    // A tap on the not-yet-ready floater (the roster is still settling, so
+    // syncFloater has not enabled it yet) used to die silently: route it to
+    // the open search slot the idle label already names ("/ Search" or
+    // "/ Fill B"), so the tap is never a no-op while the store arrives.
+    const side = state.a ? "b" : "a";
+    const input = $(`input-${side}`);
+    if (input) {
+      input.focus({ preventScroll: true });
+      input.select();
+      input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+    }
+    return;
+  }
   // A settled duel: Rematch is the live next action — the same target the
   // Enter/Space verdict shortcuts fire, and the floater already advertises
   // "m Rematch · c Copy" — so a tap lands on it instead of the parked
