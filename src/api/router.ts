@@ -296,9 +296,6 @@ ${placeholders}`,
   let pendingStampExpiry = 0; // ms at which the current second-stamp expires
   let pendingStamp = "";
   // True once the first second-stamp has been written: the duel hot path's
-  // "is there a stamp yet" test becomes a boolean read instead of a string
-  // identity compare on a string that never resets after its first write.
-  let pendingStampReady = false;
   // The stamp's UTC date part and the day it was computed for: the date
   // string is rebuilt only on a UTC day rollover (one whole-day Date per
   // day instead of per second); within the day the "HH:MM:SS" half is
@@ -312,6 +309,11 @@ ${placeholders}`,
   // the ms read amortizes to ~1 call per 64 duels — the stamp string and the
   // same-second burst behaviour are unchanged.
   let pendingStampDuels = 0;
+  // The UTC second the current pendingStamp describes, advanced monotonically
+  // by one on each refresh instead of re-derived from the wall clock. -1
+  // until the first stamp, after which the refresh path pays a plain
+  // increment in the common case and a division only on a clock jump.
+  let stampSecond = -1;
   /** Total duels ever judged: the highest fight id at startup plus
    *  every row flushed since. /api/stats adds only the still-pending rows
    *  on top, so the frequently-pollled stats endpoint no longer re-reads
@@ -1487,13 +1489,14 @@ const HOT_FIGHT_SCAN = 8;
         // bouts pays one Date.now() call and a single range compare, and the
         // string build runs at most once per second instead of once per duel.
         pendingStampDuels++;
-        // A boolean flag replaces the `pendingStamp === ""` string identity
-        // test on every duel: once the first stamp lands the string is never
-        // reset, so the old probe paid a string compare that was permanently
-        // false on the hot duel path. The flag is false only until the first
-        // stamp, after which only the 64-duel probe can re-enter the block —
-        // behaviour is byte-identical.
-        if ((pendingStampDuels & 63) === 0 || !pendingStampReady) {
+        // The former pendingStampReady boolean flag is subsumed by the
+        // monotonic stampSecond counter: it is -1 only until the first stamp
+        // has been written, so `stampSecond < 0` is the same "is there a
+        // stamp yet" test — one permanently-true boolean closure read is
+        // dropped off every duel of the arena's hottest write route, and
+        // the cold path (first duel: pendingStampDuels = 1, the 64-duel mask
+        // does not fire) still forces the stamp's first build, byte-identical.
+        if ((pendingStampDuels & 63) === 0 || stampSecond < 0) {
           // The hoisted intrinsic (same stack local the version probe uses):
           // the 64-duel stamp probe pays a direct call instead of a global-
           // object Date.now property lookup; Date.now is a stable intrinsic,
@@ -1503,7 +1506,19 @@ const HOT_FIGHT_SCAN = 8;
           // Truncate instead of a global-object Math.floor lookup: nowMs is a
           // positive integer, so the `| 0` is exact and the once-per-second
           // stamp refresh of the hot duel path pays no global intrinsic call.
-          const nowSecond = (nowMs / 1000) | 0;
+          // The refresh runs at most once per second, and the stamp's second
+          // advances by exactly one on each refresh — so instead of paying
+          // the wall-clock division (nowMs / 1000) on every refresh, advance
+          // a monotonic stampSecond from its previous value. Only a clock
+          // jump backwards leaves stampSecond + 1 behind the wall clock, in
+          // which case fall back to the full re-derivation; the emitted stamp
+          // string is byte-identical on every path.
+          if (stampSecond < 0 || (stampSecond + 1) * 1000 < nowMs) {
+            stampSecond = (nowMs / 1000) | 0;
+          } else {
+            stampSecond++;
+          }
+          const nowSecond = stampSecond;
           pendingStampExpiry = (nowSecond + 1) * 1000;
           // The date half changes only on a UTC day boundary: the stamp is
           // built from pure integer arithmetic off nowSecond instead of a
@@ -1531,7 +1546,6 @@ const HOT_FIGHT_SCAN = 8;
             pad2((minuteOffset * 60 / 3600) | 0) +
             ":" +
             pad2(minuteOffset);
-          pendingStampReady = true;
           }
         }
         // winnerIsFirst is canonical (smaller slug first), so it is valid no
