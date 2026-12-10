@@ -102,6 +102,17 @@ export function fightTotal(db: ChronicleDb): number {
   // the reader gets a plain number (0 when no rows remain) instead of a
   // null union, so the hot counter path pays no ?? check — the value is
   // identical for every state of the bounded table.
+  // Inline the L1 hit for the counter read: the arena's hot path re-reads
+  // MAX(id) against one db handle, so the two identity compares plus a
+  // direct .get() drop the chronicleStatement call (its L1 lookup and the
+  // WeakMap fall-through wiring) on the steady-state read. A miss — a
+  // different handle, the trim SQL as the last-used, or no cache yet —
+  // falls through to chronicleStatement unchanged, so the first call per
+  // (db, sql) is byte-identical to before and the value is the same plain
+  // number for every state of the bounded table.
+  if (db === lastDb && lastSql === SELECT_TOTAL_SQL && lastStmt !== null) {
+    return lastStmt.get().n as number;
+  }
   return chronicleStatement(db, SELECT_TOTAL_SQL).get().n as number;
 }
 
