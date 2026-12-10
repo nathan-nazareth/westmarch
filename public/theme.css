@@ -144,8 +144,10 @@
 html {
   scroll-behavior: smooth;
   /* Reserve the scrollbar gutter up front so the themed webkit bar appearing
-     or disappearing never shifts the content track — the page holds still. */
-  scrollbar-gutter: stable;
+     or disappearing never shifts the content track — the page holds still;
+     both-edges splits the reservation symmetrically so the .wrap's centered
+     track never drifts a half-gutter toward one side. */
+  scrollbar-gutter: stable both-edges;
   /* The document's own scrollbar draws the themed thin bar too — the same
      thumb/track colours the pre panel already rides, so the page scroll track
      holds to the charcoal stack instead of the browser default, one source. */
