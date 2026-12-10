@@ -64,9 +64,19 @@ function relTime(foughtAt) {
   if (isNaN(t)) return String(foughtAt);
   const mins = Math.round((Date.now() - t.getTime()) / 60000);
   // A negative reading means the stamp sits in the future (clock skew or a
-  // mis-dated row): "just now" is wrong for a far-future fight, so fall back
-  // to the raw value instead of misreading it as the current moment.
-  if (mins < 1) return mins >= -1 ? "just now" : String(foughtAt);
+  // mis-dated row): "just now" is wrong for a far-future fight, and the raw
+  // "2026-12-11T03:15" stamp reads as a bug, so name the gap conversationally
+  // with the same units the past-side labels already use — "in 3 hr", not a
+  // garbled timestamp.
+  if (mins < 1) {
+    if (mins >= -1) return "just now";
+    const ahead = -mins;
+    if (ahead < 60) return `in ${ahead} min`;
+    const hrsA = Math.round(ahead / 60);
+    if (hrsA < 24) return `in ${hrsA} hr${hrsA === 1 ? "" : "s"}`;
+    const daysA = Math.round(hrsA / 24);
+    return daysA === 1 ? "tomorrow" : `in ${daysA} days`;
+  }
   if (mins < 60) return `${mins} min ago`;
   const hrs = Math.round(mins / 60);
   if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
