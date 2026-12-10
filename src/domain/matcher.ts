@@ -37,7 +37,13 @@ export function cleanCached(s: string): string {
 // ─── Fuzzy search scoring — matches public/js/arena/search.js ──────────────
 
 const WORD_SPLIT_RE = /[^a-z0-9]+/;
-const clean = (s: string) => s.replace(/[^a-z0-9]+/g, "");
+// Reuse the hoisted CLEAN_RE (identical pattern + /g flag) instead of a fresh
+// inline global RegExp on every call: with the /g flag, String.prototype
+// replace always starts at 0 and ignores lastIndex, so sharing the module-
+// scope regex is bit-identical to the inline literal. getTokens maps over
+// clean once per candidate, so this removes a per-token RegExp allocation on
+// the /api/search hot path (matching the CLEAN_RE hoist cleanCached already uses).
+const clean = (s: string) => s.replace(CLEAN_RE, "");
 
 // Hoist Math.min to a module-scope local: the lev inner loop is the hottest
 // code in the search hot path (one call per candidate token per fuzzy
