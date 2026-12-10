@@ -514,8 +514,16 @@ ${placeholders}`,
     }
     beginFightWrite.run();
     try {
-      flushFightsInTx();
-      total = totalFights;
+      // Flush only when rows are queued: with an empty queue the walk inserts
+      // nothing (totalFights advances by zero) yet still pays the clz32
+      // chunk-floor plus a full walk over every prepared INSERT statement. On
+      // the pure-trim path that walk is dead, so skip it; the trim below only
+      // re-reads totalFights when a flush actually advanced it, so the hoisted
+      // `total` stays byte-identical to the value the trim tests.
+      if (fightQueueLen) {
+        flushFightsInTx();
+        total = totalFights;
+      }
       // Trim only once the total judged crosses the cap and the level has
       // not been trimmed since: below the cap, or at an already-trimmed
       // level, the DELETE would match zero rows, so skip the statement
