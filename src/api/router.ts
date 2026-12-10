@@ -371,11 +371,13 @@ ${placeholders}`,
     totalFights += rowCount;
     // Bound the chunk walk to the rows actually flushed, not the buffer's warm
     // capacity: walking a floored length would re-insert the stale values that
-    // sat beyond rowCount*4 from the previous batch. pLen is the queue's own
-    // length (rowCount*4), so read it straight off the closure cell instead of
-    // re-multiplying the shifted rowCount on the hottest DB-write path - the
-    // chunk walk bound is byte-identical, one multiply dropped per flush.
-    const pLen = fightQueueLen;
+    // sat beyond rowCount*4 from the previous batch. The queue's length is
+    // always a multiple of 4 - the duel path appends exactly four slots at a
+    // time and a flush resets the counter to 0 - so pLen is exactly rowCount*4.
+    // Derive it from the already-shifted rowCount instead of re-reading the
+    // closure cell on the hottest DB-write path: one less closure read per
+    // flush, byte-identical chunk walk bound.
+    const pLen = rowCount << 2;
     let offset = 0;
     let remaining = pLen;
     // The prepared INSERT sizes run 1024 → 1 in powers of two, so the index
