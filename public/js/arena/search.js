@@ -155,11 +155,17 @@ export function searchRoster(q, excludeSlug) {
   // the same as an empty query so the user sees the top-powers list rather than
   // a near-miss filter that is no better than showing arbitrary fighters.
   if (!qn || qn.length <= 1) {
+    // The arena's browse list only holds warriors who can actually step into
+    // the duel: non-duellable Red Book folk sink to the bottom of this sort
+    // (rankPower -Infinity) yet still occupy top-20 slots, crowding out
+    // pickable fighters. Drop them so all 20 slots are actionable picks.
+    // The no-hit near-miss paths below keep them: their "Red Book" links are
+    // a feature of the miss line, not of the browse result.
     // Dedupe first, cap after: slicing to 20 before dedupe lets two rows that
     // share one display name crowd out a warrior the user would otherwise see.
     return dedupeByName(
       store.searchIndex
-        .filter((c) => c.slug !== excludeSlug)
+        .filter((c) => c.slug !== excludeSlug && c.duellable !== false)
         .sort(
           (a, b) =>
             rankPower(b) - rankPower(a) ||
