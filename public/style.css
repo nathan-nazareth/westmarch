@@ -125,6 +125,14 @@ h1 {
   -webkit-text-fill-color: var(--parchment);
   caret-color: var(--parchment);
 }
+/* When the autofilled field is focused, the focus rule lifts the box to
+   --panel-raised; lift the autofill wash one step with it so the text block
+   sits flush with its own raised box instead of a step darker. The wash
+   rides the same shared panel tokens the unfocused autofill already holds,
+   so a palette refresh reaches both steps the same way. */
+.searchbox input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 40px var(--panel-raised) inset;
+}
 
 /* The clear-search affordance: a small × tucked inside the right end of the
    filter. It is a real button (not a CSS pseudo) so it is reachable from
