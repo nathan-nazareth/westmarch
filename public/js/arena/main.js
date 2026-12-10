@@ -32,9 +32,9 @@ function syncFloater() {
     // M/W/C away without leaving the floater, the same way the ready-state
     // bar pairs "f Resolve · s Swap". W was previously missing here even
     // though the verdict strip's swap button already advertises it.
-    btn.textContent = "m Rematch · w Swap · c Copy";
+    btn.textContent = "m Rematch · w Swap · c Copy · n New";
     btn.disabled = false;
-    btn.title = "Press M to fight again, W to swap the sides, or C to copy the duel link";
+    btn.title = "Press M to fight again, W to swap the sides, C to copy the duel link, or N to start a new duel";
   } else if (state.a && state.b && !$("fight-btn").disabled) {
     // Two ready warriors make resolve the next natural step; also name swap so
     // a reader who wants the order flipped knows how, without hunting for the
