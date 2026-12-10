@@ -46,7 +46,7 @@ export const BANES: Record<string, string> = {
   thingol: "slain by the dwarves of Nogrod over the Nauglamír",
   mablung: "slain defending the Nauglamír in the sack of Menegroth",
   luthien: "died of grief in Doriath; mortal at last, laid down her life in Tol Galen",
-  beren: "died of wounds taken in the wolf-hunt",
+  beren: "slain by the hunters of [[sauron|Sauron]] at the gate of [[angband|Angband]], when [[luthien|Lúthien]] had brought back the Silmaril, and the Ring of Power passed from the wolf's jaws to [[sauron|Sauron]] — the published text names no manner of his death beyond that; *Unfinished Tales*, 'The Gift of Beren', gives the fuller account, and says that after his death Lúthien sought out the Halls of [[mandos|Mandos]] and gave her own life, that he might return among the living for a single season; [[dior-eluchil|Dior]], their son, continued their line in [[doriath|Doriath]] — 'The Silmarillion', 'Of Beren and Lúthien'; 'The Rings of Power'; *Unfinished Tales*, 'The Gift of Beren'",
   "dior-eluchil": "slain by the sons of Fëanor in Menegroth",
   beleg: "slain by [[glaurung|Glaurung]], whose fire burst upon him as he kept watch at the ford of the River Bruinen when the dragon broke out of [[nargothrond|Nargothrond]] — 'The Silmarillion', 'The Tragedy of Túrin Turambar'; his full tale, including the last hours he spent with [[turin|Túrin]], is told in 'Of Beleg the Halfling' (Unfinished Tales)",
   amdir: "slain at the Nirnaeth Arnoediad",
