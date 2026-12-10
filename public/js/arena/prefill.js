@@ -32,11 +32,17 @@ function focusResolve(side = "a") {
     // Skipped under reduced motion, the way the tape's locked-swap pulse is,
     // so a motion-sensitive reader still gets the focus hand-off without the
     // animation.
-    if (!REDUCED)
+    if (!REDUCED) {
+      // The pulse rides the shared --focus-width token instead of a free 2px,
+      // so a focus-width refresh re-tunes this hand-off pulse beside every
+      // other ring in the arena, one source — the same guard the suggestion
+      // hand-off in picker.js applies to its Resolve pulse.
+      const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
       btn.animate(
-        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+        [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
         { duration: 500, easing: "ease-out" },
       );
+    }
     return;
   }
   // The moment prefill runs the Resolve button can still be settling (disabled):
