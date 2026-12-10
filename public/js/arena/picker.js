@@ -1265,7 +1265,7 @@ export function wireSearchBoxes() {
 // matches once the query is five characters on, so a stray miss is still
 // one click from the intended name. Shorter queries stay at three so the
 // suggestion line never sprawls for a two- or three-letter fragment.
-const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).slice(0, q.length >= 5 ? 5 : 3) : [];
+const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).slice(0, q.length >= 4 ? 5 : 3) : [];
             const otherSide = side === "a" ? "b" : "a";
             const otherSlug = state[otherSide]?.slug;
             const linkFor = (c) =>
