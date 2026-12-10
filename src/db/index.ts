@@ -95,12 +95,24 @@ rawDb.exec("PRAGMA mmap_size = 4194304;");
 
 const stmtCache = new Map<string, StatementSync>();
 
+// L1 last-used pair: the hot duel path's db.prepare(...) and every lazy
+// getStmt call from getQuery repeat the same handful of SQL texts, so
+// one identity compare plus a plain read replace the Map lookup on the
+// steady-state path. A miss falls through to the Map path unchanged and
+// refreshes the pair, so a first call per text returns the same cached
+// StatementSync as before.
+let lastStmtSql = "";
+let lastStmt: StatementSync | null = null;
+
 function getStmt(sql: string): StatementSync {
+  if (sql === lastStmtSql && lastStmt !== null) return lastStmt;
   let stmt = stmtCache.get(sql);
   if (!stmt) {
     stmt = rawDb.prepare(sql);
     stmtCache.set(sql, stmt);
   }
+  lastStmtSql = sql;
+  lastStmt = stmt;
   return stmt;
 }
 
