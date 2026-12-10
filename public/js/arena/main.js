@@ -252,7 +252,13 @@ document.addEventListener("click", (e) => {
     // floater with no feedback.
     const side = state.a ? "b" : "a";
     const input = $(`input-${side}`);
-    if (input) { input.focus(); input.select(); input.scrollIntoView({ block: "nearest" }); }
+    if (input) {
+      // preventScroll keeps the handoff to one smooth nearest-block scroll:
+      // a bare focus() would first jump the page to the input, then the
+      // scrollIntoView below would scroll it back — a visible double-jump on
+      // a long, settled page (the same guard the picker's Escape clear gives).
+      input.focus({ preventScroll: true }); input.select(); input.scrollIntoView({ block: "nearest" });
+    }
     return;
   }
   btn.click();
