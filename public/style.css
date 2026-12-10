@@ -324,7 +324,10 @@ h1 {
   margin: 0;
   font-size: .75rem;
   color: var(--quiet);
-  padding-top: 4px;
+  /* The lift above the hairline rule rides the shared first spacing step
+     instead of a free 4px, so the alias line's rhythm stays single-sourced
+     with the .fmeta and powerline gaps above — one scale for the card. */
+  padding-top: var(--space-1);
   /* A hairline rule sets the aliases apart from the species/faction meta —
      the same visual language as the powerline below, keeping the card
      internally structured without needing an extra wrapper element. */
