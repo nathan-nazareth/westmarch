@@ -506,4 +506,14 @@ document.addEventListener("keydown", (e) => {
   }
   e.preventDefault();
   swap.click();
+  // A keyboard reader who pressed S from a search field or the roster is out
+  // of sight of the Swap button: a brief pulse on it shows the lineup did
+  // actually flip, so the shortcut's effect is visible even when the button
+  // itself was never targeted. Skipped under reduced motion, the way the
+  // inert path above skips its lock pulse.
+  if (!REDUCED)
+    swap.animate(
+      [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+      { duration: 500, easing: "ease-out" },
+    );
 });
