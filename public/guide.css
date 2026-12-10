@@ -218,7 +218,7 @@ body {
 }
 #search-drop::-webkit-scrollbar-thumb:hover { background: var(--rubric-soft); }
 #search-drop:empty { display: none; }
-#search-drop .opt { display: flex; justify-content: space-between; gap: var(--space-3); /* Row padding rides the shared spacing scale (8px vertical, 12px horizontal) instead of free 9/14px literals, so the match-list rhythm stays single-sourced with the arena's .dropdown .opt and every other control */ padding: var(--space-2) var(--space-3); cursor: pointer; min-height: var(--control-height); transition: background var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease); }
+#search-drop .opt { display: flex; justify-content: space-between; gap: var(--space-3); /* Row padding rides the shared spacing scale (8px vertical, 12px horizontal) instead of free 9/14px literals, so the match-list rhythm stays single-sourced with the arena's .dropdown .opt and every other control */ padding: var(--space-2) var(--space-3); cursor: pointer; min-height: var(--control-height); touch-action: manipulation; /* the match-list rows answer to a thumb immediately — the same 300ms double-tap-zoom suppression the leaf's filter and the arena's dropdown rows already ride, so both sheets hold one touch source */ transition: background var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease); }
 #search-drop .opt:hover, #search-drop .opt.active {
   background: var(--paper-deep);
   box-shadow: inset 3px 0 0 var(--rubric-soft);
