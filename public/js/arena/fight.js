@@ -491,6 +491,9 @@ export function clearResult() {
     // control. A mirror duel leaves both slots filled — in that case there is
     // no empty slot to focus, so leave focus where it already sits.
     const emptySide = !state.a ? "a" : !state.b ? "b" : null;
-    if (emptySide) $(`input-${emptySide}`)?.focus({ preventScroll: true });
+    if (emptySide) {
+      const inp = $(`input-${emptySide}`);
+      if (inp) { inp.focus({ preventScroll: true }); inp.select(); }
+    }
   }
 }
