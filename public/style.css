@@ -55,7 +55,7 @@ h1 {
 .tagline { margin: var(--space-2) auto 0; max-width: var(--measure); color: var(--quiet); font-style: italic; text-wrap: balance; }
 .guide-cta { margin: var(--space-3) 0 0; }
 .guide-cta a { transition: color var(--duration-fast) var(--ease); }
-.guide-cta a:hover { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; } /* hover underline makes the CTA read as a link, not just a color shift */
+.guide-cta a:hover { color: var(--gold-bright); text-decoration: underline; text-underline-offset: var(--sp-1); /* the hover underline's lift rides the shared spacing scale instead of a free 3px, the same step the focus-ring offsets already hold */ } /* hover underline makes the CTA read as a link, not just a color shift */
 .guide-cta a:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); } /* the keyboard focus ring mirrors the shared focus treatment every other arena control already carries — the --focus-width gold-bright outline, the same single-source rule .search-clear:focus-visible and .floater:focus-visible already follow */
 
 /* ── Arena ── */
