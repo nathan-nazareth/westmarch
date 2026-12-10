@@ -70,7 +70,7 @@ h1 {
       hexes, so a palette refresh reaches the panel the way it already reaches
       the --gold-wash above — the same single-source rule this sheet follows. */
   background: linear-gradient(180deg, var(--panel) 0%, var(--bg) 100%);
-  border: 1px solid var(--panel-edge);
+  border: var(--hairline) solid var(--panel-edge); /* the arena's stroke rides the shared --hairline token instead of a free 1px, the same single-source rule the --gold-wash and every other hairline border in this sheet already follow */
   border-radius: var(--radius-xl);
   /* The drop shadow rides the sheet's --bg token through color-mix instead of a
      frozen rgba, so a palette refresh reaches the arena's shadow too — the
