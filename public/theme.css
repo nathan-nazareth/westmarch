@@ -413,17 +413,7 @@ ul li::marker, ol li::marker, details summary::marker { color: var(--gold-deep);
    one source across the interactive chrome, no new values. */
 details summary { cursor: pointer; touch-action: manipulation; }
 
- /* Form controls and buttons inherit the shared chrome: one type stack, one
-    text colour, so an input on any page never resets to the browser default.
-    Page css layers its own palette on top — this only floors the base. */
-input, select, textarea, button {
-  font: inherit;
-  color: inherit;
-  /* Native form widgets (checkbox, radio, range, color picker) ride the
-     shared gold accent instead of the browser's default blue, so one focus
-     and selection signal holds across the app. */
-  accent-color: var(--gold);
-}
+
 
 /* Cursor intent on the base floor: free-form fields answer like text,
    the select answers like a control, so no page has to re-declare the
