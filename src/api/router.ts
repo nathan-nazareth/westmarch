@@ -1581,10 +1581,19 @@ const HOT_FIGHT_SCAN = 8;
         // byte-identical and the hot path pays no property loads.
         const wp = winner.power;
         const lp = loser.power;
-        fightQueue[qLen]     = winId;
-        fightQueue[qLen + 1] = loseId;
-        fightQueue[qLen + 2] = wp;
-        fightQueue[qLen + 3] = lp;
+        // Hoist the retained queue buffer off the closure cell: the four
+        // slot stores below re-read the `fightQueue` closure binding on every
+        // duel of the arena's hottest write route. The buffer is created once
+        // at construction and never reassigned (flushFightsInTx resets only
+        // the `fightQueueLen` counter, keeping the same warm capacity), so a
+        // plain stack local is the very same Int32Array and each store drops
+        // one closure-cell load — the bind values, slot order and the logical
+        // length advance are all unchanged.
+        const fq = fightQueue;
+        fq[qLen]     = winId;
+        fq[qLen + 1] = loseId;
+        fq[qLen + 2] = wp;
+        fq[qLen + 3] = lp;
         fightQueueLen = qLen + 4;
         // Pool the pending-history slots: after the first eight duels every
         // slot exists, so the hot write path overwrites fields in place and
