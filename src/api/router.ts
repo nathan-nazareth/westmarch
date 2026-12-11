@@ -592,6 +592,14 @@ ${placeholders}`,
       if (fightQueueLen || trimmedLevel !== lastTrimmed) {
         cachedDbFights = null;
         pendingResponseVersion++;
+      } else if (trimmedLevel !== lastTrimmed) {
+        // A pure-trim idle flush removed rows from the fights table even
+        // though the pending ring (fightQueueLen) is empty, so the deferred
+        // db-history cache now describes a pre-trim page; the /api/fights
+        // memo's version test above misses and the poll rebuilds the backfill
+        // row window correctly instead of serving the stale pre-trim bytes.
+        cachedDbFights = null;
+        pendingResponseVersion++;
       }
       commitFightWrite.run();
       // The commit landed, but the pending ring is deliberately NOT reset:
