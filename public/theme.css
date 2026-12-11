@@ -267,13 +267,17 @@ a:focus-visible {
   outline-offset: var(--focus-offset);
 }
 
-/* Focusable controls — a tabbed-to button, select or textarea paints the
-   same lifted-gold ring an anchor does instead of the browser's default
+/* Focusable controls — a tabbed-to button, text field, select or textarea paints
+   the same lifted-gold ring an anchor does instead of the browser's default
    outline, so the keyboard user's position reads the same on every control
    across both SPAs; the ring rides the shared --focus-width and
-   --gold-bright tokens beside the anchor rule above, one source. Sheets
+   --gold-bright tokens beside the anchor rule above, one source. The text
+   input was once missing from this list — its own UA outline survived on
+   every sheet while its siblings painted the shared ring — so the whole
+   control floor now rides one ring. Sheets
    that paint their own control focus treatment still override. */
 button:focus-visible,
+input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: var(--focus-width) solid var(--gold-bright);
