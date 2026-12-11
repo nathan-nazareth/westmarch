@@ -65,6 +65,12 @@
      instead of a free 2px. */
   --focus-width: 2px;
 
+  /* Focus offset — the ring's set-off step and the 4px a kbd hint lifts by
+     ride this token instead of free --sp-1 refs, so a ring refresh re-tunes
+     every focus offset in one source, the same single-source rule the
+     focus-width token above already holds. */
+  --focus-offset: var(--sp-1);
+
   /* Hairline — the 1px stroke hr's rule rides instead of a free literal, so a
      stroke refresh re-tunes hairline rules in one source. */
   --hairline: 1px;
@@ -1185,7 +1191,10 @@ kbd:active {
    every token above rides the shared foundations, no new accent. */
 kbd:focus-visible {
   outline: var(--focus-width) solid var(--gold-bright);
-  outline-offset: var(--sp-1);
+  /* The ring's set-off step rides the shared focus-offset token instead of a
+     free sp-1 ref, so a ring refresh re-tunes it beside --focus-width in one
+     source. */
+  outline-offset: var(--focus-offset);
 }
 
 /* Responsive container */

@@ -280,6 +280,13 @@ input.addEventListener("input", () => {
     req.innerHTML = `<span class="sub">Can't find what you want? Give feedback</span><span class="kind">✉️</span>`;
     req.dataset.guideHref = `/guide/request?q=${encodeURIComponent(q)}&type=other`;
     drop.appendChild(req);
+    // Highlight the first real result by default when the dropdown opens,
+    // so a keyboard reader sees which row Enter will act on without having
+    // to press ArrowDown first. The "no such name" hint row carries no
+    // data-guideHref, so it stays unselected and the highlight lands on the
+    // first actionable row (a result, the glossary door, or the feedback
+    // row) in the order they are rendered.
+    if (res.length) highlight = 0;
     paintHighlight();
   }, 80);
 });
