@@ -56,7 +56,7 @@ function buildFighterTokens(c) {
   // case-insensitively: queries arrive normalized while raw names carry case
   // ("Gandalf the Grey"), and without this the 80-point tier silently skipped
   // every camel/initial-cased word and demoted whole-word hits to substring.
-  const cwords = raw.map((t) => t.toLowerCase().split(WORD_SPLIT_RE));
+  const cwords = raw.map((t) => clean(t).split(WORD_SPLIT_RE));
   const ctokens = tokens;
   return { tokens, ctokens, cwords };
 }
