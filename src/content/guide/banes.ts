@@ -143,7 +143,7 @@ export const BANES: Record<string, string> = {
   azog: "slain by Dáin Ironfoot at Nanduhirion",
   bolg: "slain by Beorn at the Battle of Five Armies",
   "great-goblin": "slain by Gandalf in Goblin-town",
-  golfimbul: "slain by Bandobras Took at the Battle of Greenfields",
+  golfimbul: "slain by Bandobras Took, called Bullroarer, at the Battle of Greenfields, where the goblin-chief's band was broken by the Took-hobbits of the Shire — 'The Lord of the Rings', Prologue, 'Concerning Hobbits'",
 
   // ── Beasts, orcs and other fell folk ──
   smaug: "slain by Bard's black arrow while he lay on his hoard in Erebor, having just landed after visiting Lake-town; his body fell upon Dale and burned the town — 'The Hobbit', ch. 14",
