@@ -53,6 +53,16 @@ const writeOrder = (asc) => {
 const _qsOrder = _sp0.get("hist-asc");
 let historyAsc = _qsOrder === null ? readOrder() : _qsOrder === "1";
 const PAGE_SIZE = 8;
+// The leaderboard's sort is the arena's only O(n log n) pass over the full
+// roster, and it runs on every refresh of the chronicle. Roster powers are
+// boot data — /api/roster's payload carries each fighter's precomputed power,
+// and the duel engine's memo writes only ever re-store that same
+// deterministic value — so the sort order depends only on the roster
+// reference itself. Cache the sorted array per roster and rebuild only when
+// the roster changes, so repeated history refreshes stop copying and sorting
+// all 284 fighters over and over.
+let _lbRoster = null;
+let _lbSorted = null;
 
 /* "3 days ago" beats "MM-DD HH:MM"; fall back to the date for far-past fights */
 function relTime(foughtAt) {
@@ -821,9 +831,13 @@ export function renderRanks() {
   // power here would answer the question the arena refuses.
   // Non-duellable fighters (folk of the Red Book) carry no power record:
   // including them would sort to NaN and render "⚡undefined" in a row.
-  const sorted = [...store.roster.characters]
-    .filter((c) => !isEldest(c) && c.duellable !== false)
-    .sort((a, b) => b.power - a.power);
+  if (_lbSorted === null || _lbRoster !== store.roster) {
+    _lbRoster = store.roster;
+    _lbSorted = [...store.roster.characters]
+      .filter((c) => !isEldest(c) && c.duellable !== false)
+      .sort((a, b) => b.power - a.power);
+  }
+  const sorted = _lbSorted;
   // A rank row links to a full duel, not just the winner's side: the top of
   // the ladder stands against its humblest rival and the bottom against its
   // strongest, so a replay opens complete instead of backfilling the far
