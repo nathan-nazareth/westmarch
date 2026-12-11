@@ -109,7 +109,10 @@ function renderTape() {
   // the tip panel re-opens for free.
   const focusKey = document.activeElement instanceof Element ? document.activeElement.closest(".tape-row")?.dataset.key : null;
   tape.innerHTML = "";
-  for (const row of TAPE) {
+  // Announce each row's position ("3 of 7") in the label too: a keyboard
+  // reader walking the rows with the arrow keys keeps a place in the list
+  // without a visual scrollbar, and Home/End land on named ends.
+  for (const [i, row] of TAPE.entries()) {
     const va = row.get(state.a), vb = row.get(state.b);
     const div = document.createElement("div");
     div.className = "tape-row" + (row.isPower ? " is-power" : "");
@@ -134,7 +137,7 @@ function renderTape() {
     const actionTxt = keysLive
       ? " Press Enter or Space to start the duel, S to swap the sides, arrow keys to walk the rows, and Home or End to jump to the first or last row."
       : " The Resolve button is locked, so the row's keys are idle.";
-    div.setAttribute("aria-label", `${row.label}: ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}${leadTxt}.${actionTxt}`);
+    div.setAttribute("aria-label", `${row.label} (${i + 1} of ${TAPE.length}): ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}${leadTxt}.${actionTxt}`);
     // A tip panel appears on focus so keyboard users who tab through the
     // tape see which side of the row leads — the same split the bars paint,
     // but in text, not colour.
