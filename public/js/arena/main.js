@@ -293,7 +293,7 @@ document.addEventListener("click", (e) => {
       // a bare focus() would first jump the page to the input, then the
       // scrollIntoView below would scroll it back — a visible double-jump on
       // a long, settled page (the same guard the picker's Escape clear gives).
-      input.focus({ preventScroll: true }); input.select(); input.scrollIntoView({ block: "nearest" });
+      input.focus({ preventScroll: true }); input.select(); input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     }
     return;
   }
@@ -343,7 +343,7 @@ document.addEventListener("keydown", (e) => {
         // box the keys just landed on is visible instead of off-screen.
         input.focus({ preventScroll: true });
         input.select();
-        input.scrollIntoView({ block: "nearest" });
+        input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         return;
       }
     }
@@ -358,7 +358,7 @@ document.addEventListener("keydown", (e) => {
       if (input) {
         input.focus({ preventScroll: true });
         input.select();
-        input.scrollIntoView({ block: "nearest" });
+        input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         return;
       }
     }
@@ -428,7 +428,7 @@ document.addEventListener("keydown", (e) => {
       e.preventDefault();
       input.focus({ preventScroll: true });
       input.select();
-      input.scrollIntoView({ block: "nearest" });
+      input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     }
     return;
   }
@@ -441,7 +441,7 @@ document.addEventListener("keydown", (e) => {
       // never parks the caret on a box the reader cannot see.
       input.focus({ preventScroll: true });
       input.select();
-      input.scrollIntoView({ block: "nearest" });
+      input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     }
   }
 });
@@ -709,7 +709,7 @@ hooks.loadMatchup = (wa, lb) => {
     // a replay tapped from the chronicle down at the page's foot otherwise
     // focuses an input the reader cannot see, the same hand-off the settling
     // replay path below already gives.
-    if (input) { input.focus({ preventScroll: true }); input.select(); input.scrollIntoView({ block: "nearest" }); }
+    if (input) { input.focus({ preventScroll: true }); input.select(); input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() }); }
     const status = document.getElementById(`search-status-${side}`);
     if (status) status.textContent = `“${!pa ? wa : lb}” is no longer in the chronicle — pick that side to continue.`;
     return;
@@ -796,7 +796,7 @@ document.addEventListener("click", (e) => {
               : "Pick a second warrior before copying the duel link.";
         const openInput = $(`input-${openSide}`);
         openInput?.focus({ preventScroll: true });
-        openInput?.scrollIntoView({ block: "nearest" });
+        openInput?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         return;
       }
       copyPermalink($("copy-btn"));
@@ -878,7 +878,7 @@ document.addEventListener("click", (e) => {
     const openInput = $(`input-${openSide}`);
     if (openInput) {
       openInput.focus({ preventScroll: true });
-      openInput.scrollIntoView({ block: "nearest" });
+      openInput.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       openInput.select();
     }
   }

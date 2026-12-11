@@ -891,7 +891,10 @@ kbd {
   font-variant-numeric: tabular-nums;
   color: var(--text);
   background: var(--surface-2);
-  border: 1px solid var(--border-soft);
+  /* The key-cap's hairline rides the shared --hairline stroke token instead of a
+     free 1px literal, so a stroke refresh re-tunes it beside the hr, input and
+     control rules in one source. */
+  border: var(--hairline) solid var(--border-soft);
   /* The heavier bottom edge rides the shared --focus-width token instead of a
      free 2px — the same single-source reuse the scrollbar thumb inset above
      already makes, so the key-cap's press edge holds to the one 2px the app
@@ -925,7 +928,7 @@ kbd:active { background: var(--surface-2); }
 :focus-visible {
   /* The ring rides the lifted gold tier: on the dark charcoal stack the headline gold reads low-contrast against its own 2px frame, so the focus signal keeps its one accent but lands on the brighter step already reserved for high-contrast readouts — no new palette value. */
   outline: var(--focus-width) solid var(--gold-bright);
-  outline-offset: var(--sp-1); /* the ring's gap rides the shared first step of the spacing scale the button ring already uses — the literal 2px was a free value between tiers, so every focused element keeps one source */
+  outline-offset: var(--focus-offset); /* the ring's set-off step rides the shared --focus-offset token, the same single source the kbd and anchor rings above already hold */
 }
 
 /* Dividers — a quiet hairline in the charcoal stack, replacing the
