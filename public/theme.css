@@ -1327,14 +1327,6 @@ select {
   accent-color: var(--gold);
 }
 
-/* Form chrome — placeholder text rides one dimmed token on the shared floor
-   instead of the browser-default gray, so every search field across both SPAs
-   reads in the charcoal stack; page sheets may still override per surface. */
-::placeholder {
-  color: var(--text-mute);
-  opacity: 1;
-}
-
 /* Headings — the shared floor asks the engine to balance multi-line heading
    wraps, so a two-line title breaks at equal widths instead of a long-short
    rag; progressive no-op where unsupported, no second literal introduced. */
