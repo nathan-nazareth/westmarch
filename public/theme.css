@@ -605,6 +605,10 @@ button {
               color var(--t-fast) var(--ease),
               outline-color var(--t-fast) var(--ease);
 }
+/* The bare button floor above carries a free 1px stroke; the frame's hairline
+   now rides the shared --hairline token instead, so a stroke refresh reaches
+   the button's border with every other hairline rule in one source. */
+:where(button) { border-width: var(--hairline); }
 /* A button answers like its siblings with the shared two-part signal: hover
    lifts the frame one step up the charcoal stack and the wash one step, the
    press holds the wash one tier below its hover — exactly the hover/press
