@@ -168,6 +168,19 @@ function getQuery(sql: string): QueryResult {
     lastQuerySql = sql;
     lastQuery = q;
     queryResultCache.set(sql, q);
+  } else {
+    // Map hit: refresh the L1 pair too. getStmt updates its pair
+    // unconditionally, but getQuery only did so on the prepare-miss
+    // branch, so a steady state that interleaves two prepared texts
+    // (a total read between the flush/trim guards) kept the pair stuck
+    // on whichever text was prepared and paid the Map lookup on every
+    // call of the other text after the switch. Refreshing here keeps
+    // the pair pointed at the most recent text — the hot duel path
+    // then takes two identity compares and one plain read through runs
+    // of repeated calls — with the same object, so every returned
+    // QueryResult is byte-identical to before.
+    lastQuerySql = sql;
+    lastQuery = q;
   }
   return q;
 }
