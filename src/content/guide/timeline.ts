@@ -125,7 +125,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "The Sun and the Moon",
-        text: "From the last flower of Telperion and the last fruit of Laurelin the Valar made the Moon and the Sun, set in vessels and given to two Maiar to steer. The Moon rose first over Middle-earth; and at the first dawn of the Sun a new count of years began, and the ages of the Children of Ilúvatar with it.",
+        text: "From the last flower of Telperion the Valar made the Moon, and from the last fruit of Laurelin the Sun, each set in a vessel and given to two Maiar to steer: Tíriël, Lady of the Moon, and Auriën, Lady of the Sun (Silmarillion, 'Of the Sun and Moon'). The Moon rose first over Middle-earth; and at the Sun's first dawn the count of the Years of the Sun began — with it the ages of the Children of Ilúvatar — while [[fingolfin|Fingolfin]]'s host was coming down into Middle-earth (see F.A. 1).",
       },
     ],
   },

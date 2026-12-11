@@ -239,4 +239,15 @@ const readingBanner = `
     const status = $("toc-filter-status");
     if (status) status.hidden = !(q && anyVisible === 0);
   });
+  // A reader parked on the filter who typed a miss or a too-narrow query can
+  // back out with one well-known key: Escape clears the text and re-shows every
+  // row — the same quick-exit shape the night-shift board's narrowed views carry.
+  // Clearing the value and dispatching "input" rides the listener above, so the
+  // row, group and status-line restore logic runs exactly once, no duplication.
+  $("toc-filter")?.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    e.preventDefault();
+    e.target.value = "";
+    e.target.dispatchEvent(new Event("input"));
+  });
 }
