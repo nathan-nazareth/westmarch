@@ -80,7 +80,7 @@ export async function renderDictionary(presetQuery = "") {
       const more = d.gloss ? "" : ` <button class="dict-more" type="button" data-word="${esc(d.word)}">read the rest</button>`;
       html += `<div class="dict-entry"><div class="dict-word">${esc(d.word)} ${origin} ${mine} ${badges}</div><div class="dict-gloss">${esc(text)}${more}</div></div>`;
     }
-    listEl.innerHTML = html || `<p class="quiet">No such word yet — you could add it below.</p>`;
+    listEl.innerHTML = html || `<p class="quiet">No such word yet — <button class="dict-add-link" type="button">add it yourself</button> below.</p>`;
   }
 
   async function load() {
@@ -129,6 +129,16 @@ export async function renderDictionary(presetQuery = "") {
 
   // Open a word: the server hands over the whole definition.
   listEl.addEventListener("click", async (e) => {
+    // Empty-state door: one click opens the add form and hands the keys to the
+    // word input, so a reader who searched and missed is one keystroke from
+    // inking the word instead of scrolling down to the collapsed form.
+    const addLink = e.target instanceof Element ? e.target.closest(".dict-add-link") : null;
+    if (addLink) {
+      const form = document.querySelector(".dict-add");
+      if (form) form.open = true;
+      document.querySelector('.dict-add input[name="word"]')?.focus();
+      return;
+    }
     const btn = e.target instanceof Element ? e.target.closest(".dict-more") : null;
     if (!btn) return;
     const word = btn.getAttribute("data-word") || "";
