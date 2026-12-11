@@ -199,6 +199,11 @@ ${placeholders}`,
   // modulo — the duel queue push and the history poll walk each index the
   // buffer once per event, and the mask stays cheaper than % at the JIT.
   const PENDING_HISTORY_MASK = PENDING_HISTORY_LIMIT - 1;
+  // The polled /api/fights page size (8 newest bouts). Hoisted to a
+  // construction-time constant so the hot poll path's needFromDb test reads
+  // one stack local instead of re-emitting the magic 8 on every poll -
+  // same value, byte-identical arithmetic, off the per-poll literal load.
+  const FIGHTS_PAGE_SIZE = 8;
   // The foughtAt value is pre-formatted at push time, so the frequently
   // polled /api/fights endpoint maps pending bouts without Date work per poll.
   // A ring buffer keeps the duel hot path off array.shift() - the cap is a
@@ -1724,7 +1729,7 @@ const HOT_FIGHT_SCAN = 8;
       // constant cap is bit-identical and keeps the read hot path off the
       // global-object lookup.
       const pendingCount = pendingSeq < PENDING_HISTORY_LIMIT ? pendingSeq : PENDING_HISTORY_LIMIT;
-      const needFromDb = 8 - pendingCount;
+      const needFromDb = FIGHTS_PAGE_SIZE - pendingCount;
       // Walk the ring newest-first: slot pendingSeq-1 is the newest, and the
       // ring wraps around the oldest. Pooled row objects keep the poll the
       // ring fully covers free of per-poll row-object allocation.
