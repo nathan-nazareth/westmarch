@@ -194,8 +194,14 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // The cheaper guard first: in steady state most trims find fewer than
   // FIGHT_SLACK new duels since the last trimmed total and bail here,
   // so defer the cutoff math to the rare path that actually trims.
-  let lastTrimmed =
-    db === lastTrimDb ? lastTrimLevel : (lastTrimDb = db, lastTrimLevel = lastTrimmedTotal.get(db) ?? -1);
+  let lastTrimmed: number;
+  if (db === lastTrimDb) {
+    lastTrimmed = lastTrimLevel;
+  } else {
+    lastTrimDb = db;
+    lastTrimLevel = lastTrimmedTotal.get(db) ?? -1;
+    lastTrimmed = lastTrimLevel;
+  }
   // (L1 update folded into the miss branch above: the hot steady-state call
   //  pays two identity compares plus two plain reads, and a miss refreshes
   //  the pair without the separate if block it used to re-read it through.)
