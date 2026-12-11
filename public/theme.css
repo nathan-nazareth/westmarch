@@ -1239,7 +1239,7 @@ select {
 /* Headings — the shared floor asks the engine to balance multi-line heading
    wraps, so a two-line title breaks at equal widths instead of a long-short
    rag; progressive no-op where unsupported, no second literal introduced. */
-h1, h2, h3, h4 {
+h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 

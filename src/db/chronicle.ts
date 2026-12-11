@@ -77,7 +77,7 @@ let deleteL1Stmt: ChronicleStatement | null = null;
 
 /** Rows of fight history the database keeps.
  *
- *  64 rows (~0.006 MB at ~100 bytes a row) is enough for the history
+ *  32 rows (~0.003 MB at ~100 bytes a row) is enough for the history
  *  panel and any page that wants recent bouts: the arena's /api/fights
  *  poll serves only the 8 newest bouts, so even this cap is 8× what live
  *  history needs. It halves the table the Cloudflare Worker bundles with
@@ -86,7 +86,7 @@ let deleteL1Stmt: ChronicleStatement | null = null;
  *  smaller tail keeps the steady-state flush/trim transactions touching
  *  fewer pages. FIGHT_SLACK (142, sized to the 284-fighter stress suite)
  *  stays the batch size, so the flush cadence is unchanged. */
-export const FIGHT_CAP = 64;
+export const FIGHT_CAP = 32;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request).
