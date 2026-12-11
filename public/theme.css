@@ -1233,11 +1233,13 @@ button,
 input,
 select,
 textarea {
-  touch-action: manipulation;
-  /* A tap on these controls on touch screens flashes the browser-default
-     highlight box, which breaks the charcoal stack on the first press —
-     suppress it so press feedback rides each control's own hover/active
-     states instead; a progressive no-op on engines without the property. */
+  /* The no-delay tap promise is single-sourced in the form-controls floor
+     above, so this block owns only the highlight suppression: a tap on
+     these controls on touch screens would otherwise flash the
+     browser-default highlight box, breaking the charcoal stack on the
+     first press — suppress it so press feedback rides each control's own
+     hover/active states instead; a progressive no-op on engines without
+     the property. */
   -webkit-tap-highlight-color: transparent;
 }
 
