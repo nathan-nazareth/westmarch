@@ -459,6 +459,14 @@ strong {
   color: color-mix(in srgb, var(--text) 85%, var(--gold) 15%);
 }
 
+/* Italic emphasis rides a quieter warm shift than strong — a smaller gold
+   mix on the same shared text token, so an em-set phrase reads as a soft
+   voice-step below its bold sibling without a second palette value; the
+   single-source color-mix rule strong already holds. */
+em {
+  color: color-mix(in srgb, var(--text) 92%, var(--gold) 8%);
+}
+
 /* Lists — the shared rhythm the paragraph already carries: items close with
    the same trailing step as p, and the group keeps its own gap instead of
    the browser's default block margins, so lists and paragraphs read one
