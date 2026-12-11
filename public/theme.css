@@ -9,6 +9,12 @@
   color: var(--text);
 }
 
+/* Placeholder text sits in the muted tone, so empty fields read as hints, not content. */
+::placeholder {
+  color: var(--text-mute);
+  opacity: 1;
+}
+
 /* Users who ask their OS to reduce motion get effectively instant transitions
    and animations; the motion tokens stay the single source for normal use. */
 @media (prefers-reduced-motion: reduce) {
