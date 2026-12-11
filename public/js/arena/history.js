@@ -279,7 +279,11 @@ function wireHistoryList(ul) {
         // reduced motion, where the focus ring already carries the cue.
         if (!REDUCED)
           board.animate(
-            [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+            // The pulse rides the shared --focus-width token the way every
+            // other hand-off pulse in the arena does: var() resolves in the
+            // element's computed style, so a focus-width refresh re-tunes this
+            // cue beside the picker, prefill and clear pulses, one source.
+            [{ outline: "var(--focus-width, 2px) solid currentColor", outlineOffset: "var(--focus-width, 2px)" }, { outline: "none" }],
             { duration: 500, easing: "ease-out" },
           );
       } else {
