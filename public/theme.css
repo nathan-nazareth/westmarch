@@ -25,6 +25,13 @@
   }
 }
 
+/* Headings break into balanced lines, so a wrapped title never leaves a single orphaned word. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 html {
   text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
