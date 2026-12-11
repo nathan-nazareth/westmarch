@@ -216,13 +216,18 @@ const readingBanner = `
   // the user types, instead of scrolling through hundreds of names. The
   // curated featured rows live outside the .toc-group sections and stay
   // visible, so the filter never buries the start-here doors.
+  // Names in the book carry their accented spellings (Túrin, Lothlórien…); a
+  // reader who types the unaccented form ("turin") would otherwise find
+  // nothing, so the query and each name are both stripped of their diacritics
+  // before comparing — the same folding the category keys already do.
+  const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   $("toc-filter")?.addEventListener("input", (e) => {
-    const q = e.target.value.trim().toLowerCase();
+    const q = fold(e.target.value.trim());
     let anyVisible = 0;
     for (const sec of content().querySelectorAll(".toc-group")) {
       let visible = 0;
       for (const a of sec.querySelectorAll(".toc-links a")) {
-        const show = !q || a.textContent.toLowerCase().includes(q);
+        const show = !q || fold(a.textContent).includes(q);
         a.hidden = !show;
         if (show) visible++;
       }
