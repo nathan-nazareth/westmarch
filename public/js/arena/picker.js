@@ -130,6 +130,12 @@ function wireSuggestionLinks() {
         otherInput.focus({ preventScroll: true });
         otherInput.scrollIntoView({ block: "nearest" });
         otherInput.select();
+        // The just-filled side's status line (its ready hint or the confirmation
+        // a pick left behind) can sit just off-screen on a long, settled page:
+        // bring it into view too, the same guard the filled-other-side branch
+        // above applies, so the reader sees the field is ready on the side they
+        // just picked, not only the now-empty box holding the hands.
+        document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
       }
     }
   });
