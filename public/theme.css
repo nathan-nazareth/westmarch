@@ -18,6 +18,11 @@
   }
 }
 
+html {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
 :root {
   color-scheme: dark;
 
