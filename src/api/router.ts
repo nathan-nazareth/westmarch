@@ -589,15 +589,13 @@ ${placeholders}`,
       // served page, forcing the next /api/fights poll to rebuild rows and
       // re-encode the whole body for a state that did not move — write-
       // adjacent read amplification on the most-polled arena endpoint.
+      // Single flush-path bust test: the two conditions are one disjunction
+      // (fightQueueLen || trimmedLevel !== lastTrimmed) — the old second
+      // `else if (trimmedLevel !== lastTrimmed)` was provably unreachable, the
+      // first arm subsumes it, so a second compare on the flush hot path was
+      // dead work. Pure-trims (fightQueueLen empty but the trim removed rows)
+      // still bust the deferred db-history cache through the disjunction.
       if (fightQueueLen || trimmedLevel !== lastTrimmed) {
-        cachedDbFights = null;
-        pendingResponseVersion++;
-      } else if (trimmedLevel !== lastTrimmed) {
-        // A pure-trim idle flush removed rows from the fights table even
-        // though the pending ring (fightQueueLen) is empty, so the deferred
-        // db-history cache now describes a pre-trim page; the /api/fights
-        // memo's version test above misses and the poll rebuilds the backfill
-        // row window correctly instead of serving the stale pre-trim bytes.
         cachedDbFights = null;
         pendingResponseVersion++;
       }
