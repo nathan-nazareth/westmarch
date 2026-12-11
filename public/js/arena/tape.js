@@ -62,6 +62,12 @@ export function updateCenter() {
   if (both && !wasBoth && tape.classList.contains("collapsed")) {
     tape.classList.remove("collapsed");
     tape.setAttribute("aria-collapsed", "false");
+    // The reader just named the last warrior from a search field and is
+    // likely out of sight of the tape: on this single re-open transition,
+    // a nearest-block scroll brings the comparison into view without yanking
+    // a reader who already sees it (no scroll on repeats — bothPrev gates it
+    // the same way the class removal is gated).
+    tape.scrollIntoView({ block: "nearest" });
   }
   if (tapeToggle) {
     tapeToggle.hidden = !both;
