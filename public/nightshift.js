@@ -462,4 +462,4 @@ setInterval(() => {
   // the digits-and-colons shape, so it keeps the plain title as before.
   const m = /^\d[\d:]*$/.test(t) ? (t === "0:00" ? " · shift ended" : ` · ${t} left`) : "";
   document.title = `Westmarch · Night Shift Board${m}`;
-}, 30_000);
+}, 10_000);
