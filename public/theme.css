@@ -195,6 +195,7 @@ body {
   font-optical-sizing: auto;
   line-height: var(--leading-base);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   /* Prose hyphenation — the shared body floor breaks long words on narrow
      viewports so the measure stays clean-ragged; progressive no-op in
      engines without the property. */
