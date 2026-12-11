@@ -552,9 +552,39 @@ document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "m" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if ($("verdict").hidden || state.resolving) return;
+  if (!$("verdict").hidden && !state.resolving) {
+    e.preventDefault();
+    $("rematch-btn").click();
+    return;
+  }
+  // No verdict on the board yet: "m" has nothing to refight, so instead of
+  // dying as a silent no-op, point at the one step that would produce one —
+  // the same never-a-no-op handoff the "f" and "n" shortcuts make.
   e.preventDefault();
-  $("rematch-btn").click();
+  if (state.a && state.b) {
+    const btn = $("fight-btn");
+    if (btn?.disabled) {
+      // A mirror duel can't resolve: land the caret on side B the way the
+      // "f" shortcut does and say why on its status line.
+      const inputB = $("input-b");
+      if (inputB) { inputB.focus({ preventScroll: true }); inputB.select(); inputB.scrollIntoView({ block: "nearest", behavior: scrollBehavior() }); }
+      const st = document.getElementById("search-status-b");
+      if (st) st.textContent = "Both warriors are the same — pick a different one, then F starts the duel.";
+    } else if (btn) {
+      btn.focus({ preventScroll: true });
+      btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+    }
+  } else {
+    // One side still open: hand the caret to it so the next keystroke names
+    // the missing warrior, like the "n" handoff.
+    const side = state.a ? "b" : "a";
+    const input = $(`input-${side}`);
+    if (input) {
+      input.focus({ preventScroll: true });
+      input.select();
+      input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+    }
+  }
 });
 
 // "w" re-stages the settled duel with the sides reversed: Rematch refights the
