@@ -243,9 +243,17 @@ app.use("/api", async (req, res) => {
         if (acceptsGz && worthCompressing(jsonStr.length)) {
           const gz = gzipCached(jsonStr);
           res.setHeader("content-encoding", "gzip");
-          res.status(result.status).send(gz);
+          // end() instead of send(): content-type, content-encoding and the
+          // length are all set here, so send()'s Buffer-branch bookkeeping
+          // (charset sniff, etag re-derivation) is pure overhead on the
+          // arena's hottest JSON delivery path — end() writes the same bytes
+          // with the same headers, one frame of work fewer per response.
+          res.setHeader("content-length", gz.length);
+          res.status(result.status).end(gz);
         } else {
-          res.status(result.status).send(jsonStr);
+          const buf = Buffer.from(jsonStr, "utf8");
+          res.setHeader("content-length", buf.length);
+          res.status(result.status).end(buf);
         }
         break;
       }
