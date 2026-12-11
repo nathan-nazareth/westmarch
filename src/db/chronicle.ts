@@ -167,6 +167,13 @@ let lastTrimDb: ChronicleDb | null = null;
 let lastTrimLevel = -1;
 
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
+  // Hoist the two module-scope caps into plain locals at the top of the
+  // body: the guard and the cutoff below each read FIGHT_SLACK / FIGHT_CAP
+  // on every trim, and a plain local read drops the module-scope binding
+  // load those hot branches paid on each call. The values are the same
+  // frozen constants, so the guard level and cutoff stay byte-identical.
+  const slack = FIGHT_SLACK;
+  const cap = FIGHT_CAP;
   // Resolve the highest id ever judged, then bind the cutoff to a single
   // cached DELETE. With knownTotal the caller already holds it; otherwise
   // read MAX(id) — one b-tree seek on the rowid, so the trim path pays no
@@ -198,7 +205,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // journal (and fsync) for each new row when it can instead ride out
   // FIGHT_SLACK-1 duels for free — the DELETE work is identical either
   // way, only the transaction count changes.
-  if (total - lastTrimmed < FIGHT_SLACK) return 0;
+  if (total - lastTrimmed < slack) return 0;
   // The cutoff (total - FIGHT_CAP) is the DELETE bound, computed once and
   // reused as the bind parameter. The slack guard above carries the invariant
   // that makes it total-safe: lastTrimmed starts at -1 and is only ever
@@ -207,7 +214,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // is necessarily strictly positive — the old `cutoff <= 0` early-out was
   // provably dead and cost a compare on every trim that actually writes;
   // the DELETE keeps removing exactly ids <= total - FIGHT_CAP.
-  const cutoff = total - FIGHT_CAP;
+  const cutoff = total - cap;
   // Inline the dedicated L1 pair for the DELETE write: in steady state the
   // counter read and the trim alternate against one db handle, and each
   // flips the shared last-used pair, so the shared-L1 trim write missed on
