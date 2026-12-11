@@ -38,16 +38,7 @@ let lastSql = "";
 let lastStmt: ChronicleStatement | null = null;
 function chronicleStatement(db: ChronicleDb, sql: string): ChronicleStatement {
   if (db === lastDb && sql === lastSql && lastStmt !== null) return lastStmt;
-  let cache = statementCache.get(db);
-  if (!cache) {
-    cache = new Map();
-    statementCache.set(db, cache);
-  }
-  let statement = cache.get(sql);
-  if (!statement) {
-    statement = db.prepare(sql);
-    cache.set(sql, statement);
-  }
+  const statement = cachedStatement(db, sql);
   lastDb = db;
   lastSql = sql;
   lastStmt = statement;
