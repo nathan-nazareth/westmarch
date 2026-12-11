@@ -37,6 +37,11 @@ p {
   text-wrap: pretty;
 }
 
+/* Links underline a little below the baseline, so descenders in serif headings never collide with the line. */
+a {
+  text-underline-offset: 0.2em;
+}
+
 html {
   text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
