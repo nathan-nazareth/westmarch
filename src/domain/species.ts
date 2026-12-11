@@ -48,7 +48,11 @@ export const SPECIES: Record<string, { maxAge: number; vigor: Vigor }> = {
 // common case (few dozen distinct queries/names) never pays the clear.
 const normCache = new Map<string, string>();
 export function normalize(s: string): string {
-  const key = String(s ?? "");
+  // String hot-path fast lane: every recurring caller passes a plain string,
+  // so the identity read skips the String(s ?? "") wrap and its null-check
+  // on the steady-state call; non-string inputs still resolve to the exact
+  // same key the wrap produced, so the cache key is byte-identical.
+  const key = typeof s === "string" ? s : String(s ?? "");
   const hit = normCache.get(key);
   if (hit !== undefined) return hit;
   const out = key
@@ -77,7 +81,10 @@ export function normalize(s: string): string {
 // output, so this strictly improves the hot path at zero risk.
 const slugCache = new Map<string, string>();
 export function slugify(s: string): string {
-  const key = String(s ?? "");
+  // Same hot-path fast lane as normalize: a plain-string input skips the
+  // String(s ?? "") wrap; a non-string input resolves to the identical key,
+  // so the cache key is byte-identical to the old path.
+  const key = typeof s === "string" ? s : String(s ?? "");
   const hit = slugCache.get(key);
   if (hit !== undefined) return hit;
   const out = normalize(key)
