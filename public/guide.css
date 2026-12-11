@@ -562,7 +562,7 @@ mark { color: var(--ink); }
 .dict-more:hover { color: var(--rubric-soft); }
 .dict-more:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--sp-0); /* the ring's gap rides the shared 2px sub-scale step instead of a free literal — the same single-source rule the clear-search ring already holds */ }
 .dict-more[disabled] { color: var(--ink-faint); cursor: progress; text-decoration: none; }
-.dict-add { margin-top: 34px; border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); background: rgba(255,252,242,.5); padding: 14px 18px; max-width: var(--measure); }
+.dict-add { /* The add-panel's top gap rides the shared --sp-6 step instead of a free 34px literal, so a scale refresh reaches the panel's breathing room beside every other spacing step in the sheet. */ margin-top: var(--sp-6); border: 1px solid var(--paper-edge); border-radius: var(--radius-hair); background: rgba(255,252,242,.5); padding: 14px 18px; max-width: var(--measure); }
 .dict-add summary { cursor: pointer; color: var(--rubric); font-style: italic; font-size: .95rem; }
 .dict-add summary:hover { color: var(--rubric-soft); }
 .dict-add form { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
