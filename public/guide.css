@@ -269,7 +269,7 @@ body {
 .guide-footer .quiet-link:hover { text-decoration: underline; }
 .guide-main .center { text-align: center; /* The center block's vertical breathing room rides the shared spacing scale (--sp-6) instead of a free 40px literal, so the gap holds to the same single source the wrap and card paddings already carry. */ padding: var(--sp-6) 0; }
 .guide-main { min-height: 40vh; }
-.guide-main a { color: var(--blue-ink); text-decoration: none; /* The link underline wash rides the theme's own --blue-ink through color-mix instead of a frozen light-theme hex, so the underline keeps its one-source accent when the dark parchment sheet overrides the token. */ border-bottom: 1px solid color-mix(in srgb, var(--blue-ink) 18%, transparent); }
+.guide-main a { color: var(--blue-ink); text-decoration: none; /* The link underline wash rides the theme's own --blue-ink through color-mix instead of a frozen light-theme hex, so the underline keeps its one-source accent when the dark parchment sheet overrides the token. */ border-bottom: var(--hairline) solid color-mix(in srgb, var(--blue-ink) 18%, transparent); /* the link underline's stroke rides the shared --hairline token instead of a free 1px, so a stroke refresh re-tunes the leaf's link rules beside every other hairline border in the sheet — one source */ }
 .guide-main a:hover { color: var(--blue-ink-hover); border-bottom-color: var(--blue-ink-hover); }
 
 /* Anchor jumps land below the top of the page, not buried — applies to both
