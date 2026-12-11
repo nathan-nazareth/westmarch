@@ -76,7 +76,11 @@ mark { color: var(--ink); }
   margin: 0 auto;
   /* Bottom breathing room rides the shared --sp-7 step instead of a free 56px,
      so the page's final margin stays single-sourced with the scale. */
-  padding: clamp(24px, 5vw, 56px) clamp(20px, 6vw, 64px) var(--space-7);
+  /* The leaf's top and side padding clamps ride the shared spacing steps
+     instead of free 24/32/20/48px literals, so a spacing-scale refresh
+     re-tunes the page's breathing room beside the bottom --space-7 step the
+     comment above already holds; the 5vw/6vw fluid middles stay free. */
+  padding: clamp(var(--sp-5), 5vw, var(--sp-6)) clamp(var(--sp-3), 6vw, var(--sp-5));
   background: transparent;
   border-radius: var(--radius-hair);
   /* Subtle spine shadow: the left edge of the leaf carries the faint weight
