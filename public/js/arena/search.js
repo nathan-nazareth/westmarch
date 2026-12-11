@@ -57,8 +57,7 @@ function buildFighterTokens(c) {
   // ("Gandalf the Grey"), and without this the 80-point tier silently skipped
   // every camel/initial-cased word and demoted whole-word hits to substring.
   const cwords = raw.map((t) => clean(t).split(WORD_SPLIT_RE));
-  const ctokens = tokens;
-  return { tokens, ctokens, cwords };
+  return { tokens, ctokens: tokens, cwords };
 }
 
 function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
