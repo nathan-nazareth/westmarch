@@ -703,7 +703,10 @@ input[type="file"] {
 ::file-selector-button {
   background: var(--surface-2);
   color: var(--text);
-  border: 1px solid var(--border-soft);
+  /* The native file button's stroke rides the shared --hairline token like
+     the bare button floor above, so a stroke refresh reaches the file
+     picker in one source instead of a second free 1px literal. */
+  border: var(--hairline) solid var(--border-soft);
   border-radius: var(--r-xs);
   padding: var(--sp-1) var(--sp-3);
   cursor: pointer;
@@ -712,6 +715,7 @@ input[type="file"] {
 }
 ::file-selector-button:hover { background: var(--surface-3); border-color: var(--border); }
 ::file-selector-button:active { background: var(--surface-2); }
+::file-selector-button:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: var(--sp-1); }
 /* A disabled file input drops its native button to the same muted read the
    disabled text family already holds — the placeholder's --text-mute tier with
    inert affordance — so a greyed-out file picker answers like its siblings
