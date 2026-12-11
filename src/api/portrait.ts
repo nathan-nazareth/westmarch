@@ -224,7 +224,8 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
     KIND_CACHE.set(kindKey, kind);
   }
   const faction = xmlEscape(c.faction);
-  const sizes = cardFontSizes(c.name, `${kind} · ${c.faction}`);
+  const factionLine = kind + " · " + c.faction;
+  const sizes = cardFontSizes(c.name, factionLine);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
