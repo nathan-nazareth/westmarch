@@ -3,7 +3,8 @@
 
 /* Text selection picks up the Westmarch gold at low strength, so highlighted
    passages read as part of the palette rather than the browser default. */
-::selection {
+::selection,
+::-moz-selection {
   background: rgba(201, 169, 97, 0.22);
   color: var(--text);
 }
