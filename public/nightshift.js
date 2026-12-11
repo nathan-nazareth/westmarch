@@ -290,8 +290,18 @@ function refreshBoard() {
     btn.disabled = true;
     btn.textContent = "Refreshing\u2026";
   }
+  // A keyboard reader focused on a filter chip when the board redraws
+  // would otherwise be dropped onto the page body: remember which view
+  // the focus owned and hand it back to the redrawn control.
+  const active = document.activeElement;
+  const focusFilter =
+    active instanceof Element && active.dataset && active.dataset.filter ? active.dataset.filter : null;
   return Promise.resolve(render()).finally(() => {
     refreshing = false;
+    if (focusFilter) {
+      const chip = document.querySelector(`#content [data-filter="${focusFilter}"]`);
+      if (chip && !chip.disabled) chip.focus({ preventScroll: true });
+    }
     const b = document.getElementById("refresh-btn");
     if (b) {
       b.disabled = false;
