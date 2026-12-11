@@ -63,6 +63,13 @@ body {
 
 ::selection { color: var(--ink); background: color-mix(in srgb, var(--rubric) 20%, transparent); } /* selection wash rides the rubric token instead of a frozen hex */
 
+/* A highlighted term on the parchment leaf rides the leaf's own ink instead
+   of the charcoal floor's --text the shared mark rule carries, so in the
+   light reading room a mark no longer reads bone-on-gold; in the lamplit
+   room the warmer ink re-tints the same token the way the selection wash
+   above already does. No new accent — one token re-ride. */
+mark { color: var(--ink); }
+
 /* the page itself: a leaf of the Red Book */
 .book-page {
   max-width: min(95vw, 1100px);
