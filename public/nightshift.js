@@ -453,7 +453,7 @@ window.refreshBoard = refreshBoard;
 // span holds "—" when no window is set or the board is idle, in which case
 // the title stays plain; the check is on the shape of the text (digits and
 // colons), so no dependency on the timer bar's state classes.
-setInterval(() => {
+function syncTitle() {
   const t = $("timer")?.textContent?.trim() ?? "";
   // A countdown that has run out reads "0:00" in the timer bar: with many
   // tabs open the title is the only cue a reader sees, so it must say the
@@ -462,4 +462,12 @@ setInterval(() => {
   // the digits-and-colons shape, so it keeps the plain title as before.
   const m = /^\d[\d:]*$/.test(t) ? (t === "0:00" ? " · shift ended" : ` · ${t} left`) : "";
   document.title = `Westmarch · Night Shift Board${m}`;
-}, 10_000);
+}
+// The countdown paints every frame but the title used to refresh only every
+// ten seconds, so a reader with the tab backgrounded watched the bar tick on
+// while the tab title sat ten reads behind — and "shift ended" landed up to
+// ten seconds after the bar already read 0:00. A one-second cadence keeps the
+// tab cue honest with what is on screen (a title write per second is cheap
+// and never more than a second stale).
+setInterval(syncTitle, 1000);
+syncTitle();
