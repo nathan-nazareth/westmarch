@@ -501,6 +501,14 @@ ${placeholders}`,
     // two trim guards read a stack value instead of re-resolving the closure
     // binding on the hottest flush path; the trim update writes it back.
     let total = totalFights;
+    // Hoist the two module-scope caps into plain locals at the top of the
+    // shared flush body: the post-flush trim guard, the inline DELETE bind and
+    // the idle-flag refresh each read the CAP / SLACK closure cells on the
+    // hottest write path, and a stack-local read drops that cell load per
+    // call. The values are the same frozen constants, so the guard level, the
+    // DELETE cutoff and the flag stay byte-identical.
+    const cap = CAP;
+    const slack = SLACK;
     // Hoist the last-trimmed level the same way the total is: the trim
     // guard, the idle-flag refresh and the cache-bust test all read the
     // lastInlineTrimTotal closure cell on every flush of the hottest write
@@ -551,8 +559,8 @@ ${placeholders}`,
       // trim actually runs, so the value is byte-identical to before and
       // the steady-state flush pays no closure-cell load.
       let trimmedLevel = lastTrimmed;
-      if (total - trimmedLevel >= SLACK) {
-        trimFightsWrite.run(total - CAP);
+      if (total - trimmedLevel >= slack) {
+        trimFightsWrite.run(total - cap);
         trimmedLevel = total;
         lastInlineTrimTotal = trimmedLevel;
       }
@@ -573,7 +581,7 @@ ${placeholders}`,
       // `total - (-1) = total + 1`, so the flag reads one subtraction and
       // one compare per flush instead of the branch the sentinel form
       // paid — the flag stays byte-identical to the guard it precomputes.
-      trimDueIdle = total - trimmedLevel >= SLACK;
+      trimDueIdle = total - trimmedLevel >= slack;
       // Bust the deferred db-history cache and the pending-poll memo only
       // when the transaction actually changed the page: a flush advanced
       // totalFights or a trim fired (trimmedLevel moved). The no-op probe
