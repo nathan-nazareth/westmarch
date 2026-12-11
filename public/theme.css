@@ -1,6 +1,13 @@
 /* Westmarch shared foundations — one palette, one type stack, one radius scale.
    Import this from every stylesheet; page css extends, never fights it. */
 
+/* Text selection picks up the Westmarch gold at low strength, so highlighted
+   passages read as part of the palette rather than the browser default. */
+::selection {
+  background: rgba(201, 169, 97, 0.22);
+  color: var(--text);
+}
+
 :root {
   color-scheme: dark;
 
