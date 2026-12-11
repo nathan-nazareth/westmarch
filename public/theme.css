@@ -8,6 +8,16 @@
   color: var(--text);
 }
 
+/* Users who ask their OS to reduce motion get effectively instant transitions
+   and animations; the motion tokens stay the single source for normal use. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 :root {
   color-scheme: dark;
 
