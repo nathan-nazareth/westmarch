@@ -712,7 +712,6 @@ input[type="file"] {
 }
 ::file-selector-button:hover { background: var(--surface-3); border-color: var(--border); }
 ::file-selector-button:active { background: var(--surface-2); }
-::file-selector-button:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: var(--sp-1); }
 /* A disabled file input drops its native button to the same muted read the
    disabled text family already holds — the placeholder's --text-mute tier with
    inert affordance — so a greyed-out file picker answers like its siblings
