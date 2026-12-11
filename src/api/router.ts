@@ -1577,11 +1577,17 @@ const HOT_FIGHT_SCAN = 8;
         // consumer, so the hot write path drops two stack slots and two moves
         // while the written slots, order and length advance are unchanged.
         const fq = fightQueue;
-        fq[qLen]     = winId;
-        fq[qLen + 1] = loseId;
-        fq[qLen + 2] = winner.power;
-        fq[qLen + 3] = loser.power;
-        fightQueueLen = qLen + 4;
+        // Advance a single cursor through the four slots instead of re-adding
+        // the qLen base to each store on the hottest write route: the same
+        // slots hold the same values in the same order and fightQueueLen
+        // lands on qLen + 4, so the queue is byte-identical, but the per-duel
+        // append drops three redundant integer additions.
+        let q = qLen;
+        fq[q++] = winId;
+        fq[q++] = loseId;
+        fq[q++] = winner.power;
+        fq[q++] = loser.power;
+        fightQueueLen = q;
         // Pool the pending-history slots: after the first eight duels every
         // slot exists, so the hot write path overwrites fields in place and
         // leaves no per-bout allocation for the GC. The /api/fights poll
