@@ -469,17 +469,27 @@ function explainFight(
   // win edges, so the deferral is bit-for-bit identical when it does run.
   let bestLossStat: (typeof STAT_LABELS)[number] | null = null;
   let bestLossEdge = 0;
+  // Track the loser's and winner's value for the best losing stat as plain
+  // locals, mirroring the win-ladder's bestWinValue/bestLoseValue: the
+  // wide-gap return prints both, so reading them off the Fighter index
+  // signature was two hot-path dispatches. The values are the same stat
+  // fields the losing edge names, so everything printed is bit-identical.
+  // They are read only when bestLossStat is non-null — the moment the
+  // ladder's edge test last won — so the 0 initializers are never printed
+  // and every printed word stays unchanged.
+  let bestLossLoseValue = 0;
+  let bestLossWinValue = 0;
   if (gap >= 2) {
     // Hoist the five loss-edge negations into locals: the ladder's compare
     // and assignment both read the negated edge, so the branch as written
     // re-negated every losing stat once more on the wide-gap hot path. The
     // locals keep every comparison and assignment bit-identical.
     const nW = -eW, nS = -eS, nX = -eX, nM = -eM, nA = -eA;
-    if (nW > bestLossEdge) { bestLossEdge = nW; bestLossStat = L0; }
-    if (nS > bestLossEdge) { bestLossEdge = nS; bestLossStat = L1; }
-    if (nX > bestLossEdge) { bestLossEdge = nX; bestLossStat = L2; }
-    if (nM > bestLossEdge) { bestLossEdge = nM; bestLossStat = L3; }
-    if (nA > bestLossEdge) { bestLossEdge = nA; bestLossStat = L4; }
+    if (nW > bestLossEdge) { bestLossEdge = nW; bestLossStat = L0; bestLossLoseValue = lW; bestLossWinValue = wW; }
+    if (nS > bestLossEdge) { bestLossEdge = nS; bestLossStat = L1; bestLossLoseValue = lS; bestLossWinValue = wS; }
+    if (nX > bestLossEdge) { bestLossEdge = nX; bestLossStat = L2; bestLossLoseValue = lX; bestLossWinValue = wX; }
+    if (nM > bestLossEdge) { bestLossEdge = nM; bestLossStat = L3; bestLossLoseValue = lM; bestLossWinValue = wM; }
+    if (nA > bestLossEdge) { bestLossEdge = nA; bestLossStat = L4; bestLossLoseValue = lA; bestLossWinValue = wA; }
   }
 
   if (gap < 2) {
@@ -510,11 +520,12 @@ function explainFight(
 
   if (bestLossStat) {
     // The losing-side stat is only probed on this branch, so its label and
-    // printed values stay local to it: two fewer index-signature reads on the
-    // two common branches that skip the probe entirely.
+    // printed values stay local to it: the two printed values are the plain
+    // locals the losing ladder tracked for the best losing stat, so the
+    // return pays no index-signature dispatches and every printed word is
+    // bit-for-bit identical to the array form.
     const lossLabel = bestLossStat.label;
-    const lossStatKey = bestLossStat.key;
-    return `Even though ${loserName}'s ${lossLabel} was the better (${loser[lossStatKey]} to ${winner[lossStatKey]}), ${winnerName}'s ${winLabel} (${wStat} to ${lStat}) and overall power (⚡${wp} to ⚡${lp}) was too much for it to make a difference.`;
+    return `Even though ${loserName}'s ${lossLabel} was the better (${bestLossLoseValue} to ${bestLossWinValue}), ${winnerName}'s ${winLabel} (${wStat} to ${lStat}) and overall power (⚡${wp} to ⚡${lp}) was too much for it to make a difference.`;
   }
 
   return `${winnerName} held the upper hand across the board (⚡${wp} to ⚡${lp}), led by ${winLabel} (${wStat} to ${lStat}).`;
