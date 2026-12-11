@@ -261,7 +261,10 @@ mark {
    that paint their own link focus treatment still override. */
 a:focus-visible {
   outline: var(--focus-width) solid var(--gold-bright);
-  outline-offset: var(--space-1);
+  /* The ring's set-off step rides the shared --focus-offset token instead of a
+     free --space-1 ref, so a ring refresh re-tunes every focus offset in one
+     source — the same single-source rule the kbd and page-sheet rings hold. */
+  outline-offset: var(--focus-offset);
 }
 
 /* Focusable controls — a tabbed-to button, select or textarea paints the
@@ -274,7 +277,10 @@ button:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: var(--focus-width) solid var(--gold-bright);
-  outline-offset: var(--sp-1);
+  /* The ring's set-off step rides the shared --focus-offset token instead of a
+     free --sp-1 ref, so a ring refresh re-tunes every focus offset in one
+     source — the same single-source rule the kbd and page-sheet rings hold. */
+  outline-offset: var(--focus-offset);
 }
 
 /* Images — a shared floor so a portrait or figure can never blow out its
