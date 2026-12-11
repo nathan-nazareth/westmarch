@@ -118,6 +118,23 @@ export const FIGHT_SLACK = 142;
 const SELECT_TOTAL_SQL = "SELECT COALESCE(MAX(id), 0) AS n FROM fights";
 const DELETE_OLD_SQL = "DELETE FROM fights WHERE id <= ?";
 
+// WeakMap-only statement lookup: the dedicated counter/trim L1 pairs call this
+// on a miss so the shared last-used pair is not flipped by every counter read
+// or DELETE, which would otherwise thrash the shared L1 on each batch.
+function cachedStatement(db: ChronicleDb, sql: string): ChronicleStatement {
+  let cache = statementCache.get(db);
+  if (!cache) {
+    cache = new Map();
+    statementCache.set(db, cache);
+  }
+  let statement = cache.get(sql);
+  if (!statement) {
+    statement = db.prepare(sql);
+    cache.set(sql, statement);
+  }
+  return statement;
+}
+
 export function fightTotal(db: ChronicleDb): number {
   // COALESCE moves the empty-table fallback into the single b-tree seek:
   // the reader gets a plain number (0 when no rows remain) instead of a
@@ -140,7 +157,7 @@ export function fightTotal(db: ChronicleDb): number {
   // regardless of what the trim path did; a miss refreshes it and falls
   // through to chronicleStatement unchanged (first call per db is
   // byte-identical to before, same plain number for every table state).
-  const stmt = chronicleStatement(db, SELECT_TOTAL_SQL);
+  const stmt = cachedStatement(db, SELECT_TOTAL_SQL);
   totalL1Db = db;
   totalL1Stmt = stmt;
   return stmt.get().n as number;
@@ -232,7 +249,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // to before and the DELETE work is the same.
   let delStmt = deleteL1Stmt;
   if (db !== deleteL1Db || delStmt === null) {
-    delStmt = chronicleStatement(db, DELETE_OLD_SQL);
+    delStmt = cachedStatement(db, DELETE_OLD_SQL);
     deleteL1Db = db;
     deleteL1Stmt = delStmt;
   }
