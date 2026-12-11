@@ -1585,8 +1585,17 @@ const HOT_FIGHT_SCAN = 8;
         // every consumer of the result.
         const winner = result.winner;
         const loser = result.loser;
-        const winId = winnerIsA ? a.id : b.id;
-        const loseId = winnerIsA ? b.id : a.id;
+        // One branch instead of two conditional selects: the hot duel path
+        // re-loaded a.id and b.id inside both ternaries; a single taken branch
+        // resolves both ids and the written queue slots stay bit-identical.
+        let winId, loseId;
+        if (winnerIsA) {
+          winId = a.id;
+          loseId = b.id;
+        } else {
+          winId = b.id;
+          loseId = a.id;
+        }
         // Write the row into the pre-sized queue instead of push(): push
         // writes four values into the pre-sized int32 queue on every duel
         // - no allocation, since flushFightsInTx only reads the queue by
