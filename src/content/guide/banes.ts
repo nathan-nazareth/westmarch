@@ -68,7 +68,7 @@ export const BANES: Record<string, string> = {
   "bor-the-faithful": "slain at the Nirnaeth, fighting Ulfang's treachery",
   "ulfang-the-black": "slain at the Nirnaeth by the sons of Bór",
   saeros: "fled in terror and fell from a high place",
-  carcharoth: "slain by Huan, dying of the wolf-hunt's wounds",
+  carcharoth: "Morgoth chose a whelp of Draugluin's kind and fed it with his own hand, breeding the Red Maw to guard the gate of [[angband|Angband]] against [[huan|Huan]]'s coming; when [[beren|Beren]] and [[luthien|Lúthien]] fled from the throne-room with the Silmaril, the Wolf tore the jewel from Beren's cut-off hand, and the holy fire seared its innards and drove it mad, so it burst through [[melian|Melian]]'s Girdle and ran ravaging into [[doriath|Doriath]]; in the Hunting of the Wolf [[huan|Huan]] slew the beast and died of his own doom, and [[mablung|Mablung]] cut the Silmaril open from the Wolf's belly and laid it in Beren's living hand — 'The Silmarillion', 'Of Beren and Lúthien'",
   draugluin: "slain by Huan at Tol Sirion",
   huan: "died of wounds from the wolf-hunt with Carcharoth",
   glaurung: "slain by Túrin's sword in the ravine of Cabed-en-Aras",
