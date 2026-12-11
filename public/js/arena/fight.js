@@ -10,6 +10,11 @@ import { loadHistory, recordMatchup, refreshFooter } from "./history.js";
 // per-call matchMedia() probes that built a fresh object every scroll hop.
 const _isNarrow = () => scrollBlock() === "start";
 
+// One retained headers object for the duel POST: the arena re-POSTs the same
+// pair constantly, so hoisting the content-type header keeps the hot resolve
+// path off the fresh object-literal allocation on every duel.
+const FIGHT_HEADERS = { "content-type": "application/json" };
+
 /* Brief outline pulse that shares its width with every other focus ring in
    the arena: it reads the same --focus-width token the suggestion-pick
    hand-off in picker.js uses, so a focus-width refresh re-tunes these
@@ -144,7 +149,7 @@ export async function resolveMatchup() {
     const [result] = await Promise.all([
       fetch("/api/fight", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: FIGHT_HEADERS,
         body: JSON.stringify({ a: state.a.slug, b: state.b.slug }),
       }).then(async (r) => {
         if (!r.ok) {
