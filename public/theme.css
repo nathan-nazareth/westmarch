@@ -137,6 +137,10 @@
   /* The roomy reading-room step: the guide's prose leaves once ran a free
      1.72, so a type refresh re-tunes all three leading steps here, one source. */
   --leading-prose: 1.72;
+  /* The heading step — the 1.25 the type hierarchy once carried free; all
+     four leading steps now land in this block so a type refresh re-tunes
+     them beside --base-font-size, one source. */
+  --leading-heading: 1.25;
 }
 
 /* Base */
@@ -369,7 +373,9 @@ button:disabled { cursor: default; }
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.25;
+  /* The heading leading step rides the shared --leading-heading token instead
+     of a free 1.25, so all four leading steps hold to one source. */
+  line-height: var(--leading-heading);
   /* A long unbroken word in a heading (a proper noun, a technical token)
      wraps inside the container instead of blowing the track out — the same
      break-word floor the paragraph rule below already carries, so the
