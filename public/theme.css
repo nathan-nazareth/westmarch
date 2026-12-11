@@ -1231,6 +1231,11 @@ input,
 select,
 textarea {
   touch-action: manipulation;
+  /* A tap on these controls on touch screens flashes the browser-default
+     highlight box, which breaks the charcoal stack on the first press —
+     suppress it so press feedback rides each control's own hover/active
+     states instead; a progressive no-op on engines without the property. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Native form controls — checkboxes, radios and range sliders draw in the
