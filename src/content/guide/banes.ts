@@ -43,7 +43,7 @@ export const BANES: Record<string, string> = {
   "finrod-felagund": "slain by Sauron's wolf in the dungeons of Tol Sirion",
   orodreth: "a King of [[nargothrond|Nargothrond]], who ruled from the island of Tol Sirion (Eglarest); when [[sauron|Sauron]]'s forces broke through the city's gates, he was slain there with his son [[gwindor|Gwindor]] — 'The Silmarillion', 'Of the Noldor in Beleriand'",
   gwindor: "died of wounds taken at the Nirnaeth Arnoediad",
-  thingol: "slain by the dwarves of Nogrod over the Nauglamír",
+  thingol: "slain by the dwarves of Nogrod in his own halls of [[doriath|Menegroth]], over the Nauglamír that [[beren|Beren]] and [[luthien|Lúthien]] had brought back from Angband; the Silmarillion records that the dwarves, who had made the necklace, came to claim it and that Thingol was struck down in the quarrel — 'The Silmarillion', 'Of Beren and Lúthien'",
   mablung: "slain defending the Nauglamír in the sack of Menegroth",
   luthien: "died of grief in Doriath; mortal at last, laid down her life in Tol Galen",
   beren: "slain by the hunters of [[sauron|Sauron]] at the gate of [[angband|Angband]], when [[luthien|Lúthien]] had brought back the Silmaril, and the Ring of Power passed from the wolf's jaws to [[sauron|Sauron]] — the published text names no manner of his death beyond that; *Unfinished Tales*, 'The Gift of Beren', gives the fuller account, and says that after his death Lúthien sought out the Halls of [[mandos|Mandos]] and gave her own life, that he might return among the living for a single season; [[dior-eluchil|Dior]], their son, continued their line in [[doriath|Doriath]] — 'The Silmarillion', 'Of Beren and Lúthien'; 'The Rings of Power'; *Unfinished Tales*, 'The Gift of Beren'",
