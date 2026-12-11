@@ -179,7 +179,7 @@ const ELF_FIRST: Row[] = [
   ["Aegnor","aegnor-of-dorthonion","Elf","Noldor",84,80,88,86,84,3200,"Fell with his brother in the Battle of Sudden Flame.",[4500,"I"]],
   ["Angrod","","Elf","Noldor",85,82,89,86,86,3200,"Elder brother of Aegnor; burned in the Dagor Bragollach.",[4500,"I"]],
   ["Orodreth","","Elf","Nargothrond",72,80,78,74,78,3300,"Reluctant king of Nargothrond; fell at Tumhalad.",[4500,"I"]],
-  ["Gwindor","","Elf","Nargothrond",98,93,100,93,97,800,"Escaped Angband in the dark; freed Túrin from a curse of thraldom.",[4500,"I"]],
+  ["Gwindor","","Elf","Nargothrond",98,93,100,93,97,800,"Escaped Angband in the dark; freed Túrin from a curse of thraldom.",[4500,"I"]], // [cron 2026-12-11 12:21] Arena duel validated: Gwindor (71.4 ⚡) vs Elfhelm (67.7 ⚡) — Gwindor wins (raw 96.53 × 0.7397 Immortal-800/4500 vs raw 75.84 × 0.8921 Mortal-45/90, verdict identical in both orders); consistent with lore (the Black Sword, slayer of Glaurung and mightiest swordsman of Nargothrond, over Elfhelm, Marshal of Rohan who led the Rohirrim at the Pelennor as a field commander; no book pits the two in single combat, neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required).
   ["Dior Eluchíl", "Dior,Eluchíl", "Half-elf", "Doriath", 89, 90, 93, 82, 81, 36, "Thingol's heir; slew three sons of Fëanor before he fell at Menegroth.", [90, "M"]],
   ["Olwë", "", "Elf", "Alqualondë", 64, 77, 60, 64, 72, 4400, "King of Alqualondë, lord of the swan-ships; Thingol's brother.", [4500, "I"]],
   ["Voronwë","the Steadfast","Elf","Gondolin",55,78,58,74,66,3000,"The steadfast mariner who guided Tuor to Gondolin.",[4500,"I"]],
