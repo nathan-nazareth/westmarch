@@ -1180,6 +1180,17 @@ kbd:focus-visible {
   padding: 0 var(--sp-4) var(--sp-7);
 }
 
+/* Touch controls answer to a thumb immediately: the shared floor suppresses
+   the browser's 300ms double-tap-zoom wait on every control, the same treatment
+   the guide's CTA and search input already ride, so both SPAs hold one touch
+   source without per-sheet overrides. */
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
 /* Form chrome — placeholder text rides one dimmed token on the shared floor
    instead of the browser-default gray, so every search field across both SPAs
    reads in the charcoal stack; page sheets may still override per surface. */
