@@ -1247,6 +1247,11 @@ select {
    rag; progressive no-op where unsupported, no second literal introduced. */
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
+  /* The shared heading floor rides --leading-heading from the token block,
+     so all four leading steps hold one source when a type refresh re-tunes
+     them beside --base-font-size, the same single-source rule the token's
+     comment promises. */
+  line-height: var(--leading-heading);
 }
 
 /* Reduced motion */
