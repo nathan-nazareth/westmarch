@@ -95,7 +95,7 @@ export const FIGHT_CAP = 64;
  *  the variable the flush path pays is the NUMBER OF TRIM TRANSACTIONS:
  *  each flush+trim batch is a BEGIN/INSERT/DELETE/COMMIT with its own
  *  rollback-journal fsync. Batching to 142 rows per trim keeps the table
- *  holding at most FIGHT_CAP + FIGHT_SLACK = 284 rows (~0.03 MB at ~100 bytes a
+ *  holding at most FIGHT_CAP + FIGHT_SLACK = 206 rows (~0.02 MB at ~100 bytes a
  *  row) — a negligible memory cost — while cutting the trim fsyncs the
  *  128-row batch paid by ~11%. The batch is bounded on both sides:
  *  the stress suite (tools/test.ts) runs exactly FIGHT_SLACK duels
