@@ -70,6 +70,18 @@ export async function boot() {
     if (serverEtag && serverEtag !== etag) {
       try { sessionStorage.setItem(ETAG_KEY, serverEtag); } catch {}
     }
-  } catch { /* offline: the cached roster (if any) still runs the arena */ }
+  } catch {
+    // Offline (or the live endpoint is down): the cached roster (if any) still
+    // runs the arena. Make the degraded state diagnosable instead of silent —
+    // a reader with a live connection who never got a roster has an arena
+    // with empty search boxes and no ranks, and the only signal today was a
+    // blank page. Distinguish "we are running on cache" from "there is no
+    // roster at all" so the former is a no-op and the latter reads clearly.
+    if (cached && Array.isArray(cached.characters) && cached.characters.length) {
+      console.warn("Westmarch arena: live roster fetch failed — running on the cached roster.");
+    } else {
+      console.warn("Westmarch arena: live roster fetch failed and no cached roster is available — the arena is running with no data.");
+    }
+  }
   refreshFooter(); // the fight count is no longer part of the roster payload
 }
