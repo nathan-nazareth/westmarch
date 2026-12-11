@@ -161,7 +161,27 @@ export async function renderGlossary(presetQuery = "") {
     // The ask link carries the word the reader actually searched for, so the
     // feedback form opens pre-filled instead of making them retype it.
     const askHref = q ? `/guide/request?q=${encodeURIComponent(q)}` : "/guide/request";
-    listEl.innerHTML = html || `<p class="quiet">Nothing under that name. <a href="${askHref}">Ask the book-keepers for it.</a></p>`;
+    if (html) { listEl.innerHTML = html; }
+    else {
+      // "Did you mean?" — when the filter yields nothing, offer up to 3 close
+      // names as one-click .sug doors (the same pattern the arena's prefill
+      // miss line uses for bad slugs): clicking one re-sets the filter to that
+      // name instead of forcing the reader to retype. The delegated handler
+      // below wires .sug[data-gloss-suggest] on listEl; without JS the native
+      // ?q= navigation still covers the door.
+      let emptyHtml = `<p class="quiet">Nothing under that name. <a href="${askHref}">Ask the book-keepers for it.</a></p>`;
+      const qN = glossNorm(q);
+      if (q && qN) {
+        const close = all
+          .map((e) => ({ e, n: glossNorm(e.name) }))
+          .filter(({ n }) => n.startsWith(qN.slice(0, 3)) || qN.startsWith(n.slice(0, 3)) || n.includes(qN.slice(0, 4)))
+          .slice(0, 3)
+          .map(({ e }) => `<a class="sug" data-gloss-suggest="${esc(e.name)}" href="/guide/glossary?q=${encodeURIComponent(e.name)}">${esc(e.name)}</a>`);
+        if (close.length)
+          emptyHtml = `<p class="quiet">Nothing under that name. Did you mean ${close.join(" · ")}? <a href="${askHref}">Ask the book-keepers for it.</a></p>`;
+      }
+      listEl.innerHTML = emptyHtml;
+    }
   }
 
   for (const btn of document.querySelectorAll(".gloss-kind")) {
@@ -208,6 +228,20 @@ export async function renderGlossary(presetQuery = "") {
     heading.setAttribute("tabindex", "-1");
     heading.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     heading.focus({ preventScroll: true }); // keyboard and screen-reader readers land on the letter itself
+  });
+
+  // "Did you mean?" suggestion doors: a delegated click on listEl catches
+  // .sug[data-gloss-suggest] links (rendered in the empty state above) and
+  // re-sets the filter to the suggested name in place — no page reload, the
+  // reader stays in the glossary. The href is the no-JS fallback.
+  listEl.addEventListener("click", (e) => {
+    const sug = e.target instanceof Element ? e.target.closest("a[data-gloss-suggest]") : null;
+    if (!sug) return;
+    e.preventDefault();
+    filterInput.value = sug.dataset.glossSuggest;
+    paint();
+    syncClear();
+    filterInput.focus();
   });
 
   paint();

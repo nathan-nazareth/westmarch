@@ -391,7 +391,10 @@ h1 {
 .tape-row .tbar.left { justify-content: flex-end; }
 .tape-row .tfill { display: block; height: 100%; width: 0; border-radius: var(--radius-md);
   background: linear-gradient(90deg, #8a6d1f, var(--gold-bright));
-  box-shadow: inset 0 1px 4px rgba(230, 199, 90, .35);
+  /* The tape fill's inner glow rides the --gold-bright token through color-mix
+     instead of a frozen hex that duplicates it, so a gold refresh re-tints the
+     glow beside the gradient above the same way the shared floor's washes already do. */
+  box-shadow: inset 0 1px 4px color-mix(in srgb, var(--gold-bright) 35%, transparent);
   transition: width var(--duration-slow) var(--ease-emphasized), background var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease);
 }
 .tape-row .tbar.left .tfill { background: linear-gradient(270deg, #8a6d1f, var(--gold-bright)); }
