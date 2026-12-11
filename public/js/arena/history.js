@@ -371,6 +371,23 @@ if (histUl) {
     }
     // Focus is on the list itself: no arrow nav.
   });
+  // Keyboard readers who Tab into the chronicle land on the list, not on the
+  // "Show more" button: with a paged list they would have to Tab past every
+  // visible row just to reach the paging control. Pressing Enter on the list
+  // pages it the same way a tap on "Show more" does — one delegated listener
+  // rides the exact same settle, scroll and focus-restore path a real click
+  // gets, so no per-control handler and no inline markup (the strict CSP still
+  // holds). A row or control that owns Enter (a replay, or the clear, copy or
+  // sort buttons) is left to its own default action instead of paging.
+  histUl.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const target = e.target instanceof Element ? e.target : null;
+    if (target?.closest("button")) return; // a row or chronicle control owns Enter
+    const moreBtn = $("history-show-more");
+    if (!moreBtn || moreBtn.hidden || moreBtn.disabled || pagingPending) return;
+    e.preventDefault();
+    moreBtn.click();
+  });
 }
 
 export const recordMatchup = (winner, loser) => {
