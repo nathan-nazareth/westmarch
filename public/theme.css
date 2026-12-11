@@ -32,6 +32,11 @@ h3 {
   text-wrap: balance;
 }
 
+/* Body paragraphs avoid a single short last line, so long analysis passages end on a fuller line. */
+p {
+  text-wrap: pretty;
+}
+
 html {
   text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
