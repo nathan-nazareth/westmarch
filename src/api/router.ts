@@ -594,11 +594,23 @@ ${placeholders}`,
         pendingResponseVersion++;
       }
       commitFightWrite.run();
-      // The commit landed: the pending ring's rows are now in the database,
-      // so the ring and its deferred cache can be reset. Resetting only
-      // after the COMMIT keeps a failed commit's rows visible to the pending
-      // overlay instead of losing them.
-      pendingSeq = 0;
+      // The commit landed, but the pending ring is deliberately NOT reset:
+      // the arena's most-polled /api/fights endpoint re-serves the page from
+      // the ring overlay while it holds the eight newest bouts, and after a
+      // flush those eight are exactly the rows that just landed in the
+      // database - the ring now describes the DB page, not un-flushed work.
+      // Resetting it forced every poll after every FIGHT_SLACK batch into the
+      // SQLite backfill (IN/UNION name query, pooled-row rewrite, cache
+      // build) even though the overlay fully covers the page; the ring walk
+      // stays ring-wrap-correct as pendingSeq grows monotonically (slots
+      // are written by & PENDING_HISTORY_MASK and re-read under the same
+      // mask), the stamp probe's 64-duel counter is a plain increment and
+      // its mask is offset-independent, and a failed commit leaves the ring
+      // intact exactly as the reset-after-COMMIT form did (the reset lived
+      // inside the committed branch, so the rollback path kept it too).
+      // One fewer forced backfill miss per flush batch: the read path the
+      // most-polled endpoint pays on every batch boundary becomes a memo
+      // hit that reuses the last-built page while the ring fully covers it.
     } catch (error) {
       rollbackFightWrite.run();
       throw error;
