@@ -5,7 +5,7 @@
      hex, so a palette refresh reaches the arena's floor the same way it reaches
      the rest of the app — the body washes above layer their panel tokens on top. */
   --panel: #171310;
-  --panel-edge: #2e2620;
+  --panel-edge: color-mix(in srgb, var(--border) 60%, var(--surface-3)); /* derived from the shared --border → --surface-3 steps instead of a frozen hex, so a palette refresh reaches the arena's panel stroke the way the --gold-wash wash already follows; the mix lands within a step of the hex it replaces */
   /* --gold and --gold-bright both ride the shared theme.css accents — no local
      re-declaration, so a palette refresh reaches the arena's gold the same way
      it reaches the washes, focus rings and every other surface already on the
