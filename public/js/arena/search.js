@@ -148,7 +148,9 @@ const rankPower = (c) => (c.duellable === false ? -Infinity : c.power || 0);
 // excludeSlug drops the warrior already standing on the other side of the
 // duel — a fighter cannot be matched against themselves.
 export function searchRoster(q, excludeSlug) {
-  const qn = normalize(q);
+  // Tolerate an unset query (e.g. an empty input restored from history) so the
+  // browse list renders instead of throwing on undefined.
+  const qn = normalize(String(q ?? ""));
   if (!store.searchIndex) return [];
   // An empty query is the top-powers browse. A lone character falls through
   // to the scoring path instead: the prefix tier (85) surfaces every name
