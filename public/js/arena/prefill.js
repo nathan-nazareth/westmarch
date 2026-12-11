@@ -2,6 +2,7 @@
 import { REDUCED, esc, isEldest, resolveFighter, state, store, UNKNOWN } from "./core.js";
 import { pick } from "./picker.js";
 import { searchRoster, topScore } from "./search.js";
+import { updateCenter } from "./tape.js";
 
 // A link that left one side unnamed — or named both sides the same — arrives
 // with a suggested stand-in: hand keyboard readers to the Resolve button the
@@ -299,17 +300,12 @@ export function prefill() {
     // Preserve any in-page hash (e.g. #results) so a deep-link survives the rewrite.
     history.replaceState(null, "", `${location.pathname}?${sp}${location.hash}`);
   }
-  // A shared-link arrival leaves the tab title stuck on the default "Arena" —
-  // name the resolved duel so the tab reads "Gandalf vs Durin's Bane — Arena"
-  // instead, making a multi-tab session or a returned-to tab identifiable at a glance.
-  // Name the tab even when only one side stands (the other's backfill could
-  // not be found, leaving a half-dead field): the reader returns to a multi-tab
-  // session and identifies the tab by the warrior that IS named, not a bare
-  // "Arena". A missing side reads as "—", the same placeholder the status lines
-  // already use for an empty slot.
-  if (state.a?.slug || state.b?.slug) {
-    const an = state.a?.name ?? "—";
-    const bn = state.b?.name ?? "—";
-    document.title = `${an} vs ${bn} — Arena`;
-  }
+  // A shared-link arrival would otherwise leave the tab title stuck on the
+  // default. Derive it from the tape's single source of truth, the same path
+  // every pick, clear and error already takes: a multi-tab session or a
+  // returned-to tab then reads the same "… — Westmarch Arena" shape (with the
+  // power figures, and the one-sided "choose the challenger/rival" phrasing)
+  // the arena maintains everywhere else, instead of a hand-built string that
+  // can drift — a missing side still reads named, not a bare "Arena".
+  if (state.a?.slug || state.b?.slug) updateCenter();
 }
