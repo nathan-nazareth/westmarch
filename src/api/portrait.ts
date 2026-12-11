@@ -107,12 +107,21 @@ const UNIT_CACHE = new Map<string, number>();
 function textUnits(text: string): number {
   let units = UNIT_CACHE.get(text);
   if (units === undefined) {
-    // Hoist the module-scope width table to a local so the per-character
-    // scan indexes a plain local record instead of re-resolving the
-    // module binding on every iteration of the hottest portrait loop.
+    // Hoist the module-scope width table and its fallback to locals so the
+    // per-character scan indexes a plain local record instead of re-resolving
+    // the module binding on every iteration of the hottest portrait loop.
     const widths = CHAR_WIDTHS;
+    const fallback = DEFAULT_CHAR_WIDTH;
     units = 0;
-    for (let i = 0; i < text.length; i++) units += widths[text[i]] ?? DEFAULT_CHAR_WIDTH;
+    for (let i = 0; i < text.length; i++) {
+      // One plain record read plus a branch instead of `?? DEFAULT_CHAR_WIDTH`:
+      // the nullish coalescing reloaded the module-scope fallback binding on
+      // every measured character (the common case — the table covers the whole
+      // roster alphabet) just to find it present. The stored total is the
+      // same integer, so the sized cards stay byte-identical.
+      const w = widths[text[i]];
+      units += w === undefined ? fallback : w;
+    }
     UNIT_CACHE.set(text, units);
   }
   return units;
