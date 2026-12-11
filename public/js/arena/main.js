@@ -157,7 +157,11 @@ document.addEventListener("keydown", (e) => {
     // the reader where they are unless the box is actually out of view.
     targetInput.focus({ preventScroll: true });
     targetInput.select();
-    targetInput.scrollIntoView({ block: "nearest" });
+    // The other branches of this handoff (and the "f" shortcut's) all use the
+    // reduced-motion-aware scroll behavior; this one was a bare "nearest" scroll,
+    // so a settled duel that sits below the fold gave the only lurch in the
+    // board's keyboard handoffs. Same nearest-block, motion-aware behavior.
+    targetInput.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     const side = targetInput.id.slice(-1);
     const mirror = $("fight-btn")?.disabled;
     const status = document.getElementById(`search-status-${side}`);
