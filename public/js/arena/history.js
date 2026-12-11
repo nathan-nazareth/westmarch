@@ -653,7 +653,18 @@ document.addEventListener("click", (e) => {
       }, 1500);
     };
     if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(href).then(done, () => { done(); });
+      // A denied or failed copy must not announce success: a brief
+      // "Copy failed" state keeps the button honest so the reader knows to
+      // grab the URL by hand, instead of a false "Link copied" that vanishes
+      // and leaves them holding no link at all.
+      navigator.clipboard.writeText(href).then(done, () => {
+        clearTimeout(copyBtn._copyT);
+        copyBtn.textContent = "Copy failed";
+        copyBtn.setAttribute("aria-pressed", "false");
+        copyBtn._copyT = setTimeout(() => {
+          copyBtn.textContent = "Copy link";
+        }, 2000);
+      });
     } else {
       // A clipboard API the page cannot reach (an insecure context, a blocked
       // permission) falls back to a transient selection the reader can grab.
