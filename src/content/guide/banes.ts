@@ -61,7 +61,7 @@ export const BANES: Record<string, string> = {
   bregolas: "fell in the Dagor Bragollach",
   baragund: "fell in the Dagor Bragollach",
   belegund: "fell in the Dagor Bragollach",
-  mim: "slain by Húrin at Amon Rûdh",
+  mim: "the Petty-dwarf of Nogrod, who dwelt in Amon Rûdh with his sons; [[turin|Túrin]] came upon him there, and Mîm was slain in the hold he had made, after the long feud over the Dragon-helm and the hoard of Glaurung — 'The Silmarillion', 'The Tragedy of Túrin Turambar'",
   aerin: "burned in Brodda's hall after Túrin's vengeance",
   hunthor: "struck by a falling stone in the dragon-hunt",
   haldad: "slain in an orc-raid",
