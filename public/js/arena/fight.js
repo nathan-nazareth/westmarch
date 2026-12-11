@@ -174,6 +174,12 @@ export async function resolveMatchup() {
     // truth, the same path every pick and clear already takes, instead of
     // a hand-built string that can drift from the rest of the arena.
     updateCenter();
+    // A failed resolve leaves the board's state unchanged (slots still open, or
+    // the full lineup ready to retry), but the floater may still advertise
+    // the pre-fight actions — re-sync it the way showVerdict and clearResult
+    // do, so it points at the next real action: search for an open slot,
+    // retry the Resolve on a full one, not the stale labels of the miss.
+    hooks.syncFloater?.();
     // Hand focus to the next action that can undo the miss instead of
     // stranding it: an open slot needs a warrior, so the empty search box
     // gets the keys; a full lineup gets the Resolve button — the one
