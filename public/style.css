@@ -56,7 +56,7 @@ h1 {
 .guide-cta { margin: var(--space-3) 0 0; }
 .guide-cta a { transition: color var(--duration-fast) var(--ease); touch-action: manipulation; /* the CTA link answers to a thumb immediately — the same 300ms double-tap-zoom suppression the arena's touch buttons and the guide's own CTA already ride, so both sheets hold one touch source */ }
 .guide-cta a:hover { color: var(--gold-bright); text-decoration: underline; text-underline-offset: var(--sp-1); /* the hover underline's lift rides the shared spacing scale instead of a free 3px, the same step the focus-ring offsets already hold */ } /* hover underline makes the CTA read as a link, not just a color shift */
-.guide-cta a:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); } /* the keyboard focus ring mirrors the shared focus treatment every other arena control already carries — the --focus-width gold-bright outline, the same single-source rule .search-clear:focus-visible and .floater:focus-visible already follow */
+.guide-cta a:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); } /* the keyboard focus ring mirrors the shared focus treatment every other arena control already carries — the --focus-width gold-bright outline, the same single-source rule .search-clear:focus-visible and .floater:focus-visible already follow */
 
 /* ── Arena ── */
 .arena {
@@ -107,7 +107,7 @@ h1 {
 .searchbox.has-text input {
   padding-right: 44px; /* let the clear button have room without overlapping the typed text */
 }
-.searchbox input:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
+.searchbox input:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 /* Ring both inputs simultaneously during tab navigation so the reader never
    loses track of which slot is waiting for input — the other stays quietly
    still. A single ring on one box is easy to miss at the edge of vision. */
@@ -184,7 +184,7 @@ h1 {
    clear-search affordance too. */
 .search-clear:hover { color: var(--gold-bright); border-color: var(--gold); background: color-mix(in srgb, var(--gold) 18%, transparent); transform: translateY(-50%); box-shadow: none; outline: none; }
 .search-clear:active { transform: translateY(-50%); background: color-mix(in srgb, var(--gold) 28%, transparent); box-shadow: none; }
-.search-clear:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
+.search-clear:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 .search-clear[hidden] { display: none; }
 
 .dropdown {
@@ -286,7 +286,7 @@ h1 {
 @keyframes selectPulse { 0% { box-shadow: inset 0 0 0 2px rgba(201,162,39,.6), inset 0 0 18px 2px rgba(201,162,39,.25), 0 4px 14px rgba(201,162,39,.2); } 100% { box-shadow: inset 0 0 0 1px rgba(201,162,39,.25), inset 0 0 18px 2px rgba(201,162,39,.1), 0 4px 14px rgba(201,162,39,.12); } }
 /* Keyboard users land on a card before clicking — a warm gold ring makes
    their position obvious even while mouse-hover still dominates on pointer devices. */
-.card:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
+.card:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 
 .portrait-wrap { position: relative; display: block; overflow: hidden; border-radius: var(--radius-xl); }
 .portrait {
@@ -530,7 +530,7 @@ h1 {
 }
 #copy-btn[aria-label="Copied!"] { border-color: var(--win); color: var(--win); }
 .ghost-btn:focus-visible, .fight-btn:focus-visible, .searchbox input:focus-visible {
-  outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1);
+  outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset);
 }
 /* In forced-colors mode the gold ring would flatten: fall back to the OS Highlight color. */
 @media (forced-colors: active) {
@@ -640,7 +640,7 @@ details.block { margin-top: 14px; background: var(--panel); border: 1px solid va
 details.block summary { cursor: pointer; color: var(--quiet); font-size: .85rem; letter-spacing: .04em; user-select: none; transition: color var(--duration-fast) var(--ease); }
 details.block summary::marker { color: var(--gold); }
 details.block summary:hover { color: var(--gold-bright); }
-details.block summary:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
+details.block summary:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 details.block[open] summary { margin-bottom: 8px; }
 details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: var(--space-2) 0; }
 .rank-list { list-style: none; margin: var(--space-2) 0 4px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 3px 22px; counter-reset: rank; }
@@ -653,7 +653,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .history li { padding: 0; }
 .history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: var(--space-2) var(--space-3); /* the row's horizontal pad rides the shared 12px step instead of a free literal — one source down to the sub-scale, the same rule the card paddings already hold */ border-radius: var(--radius-lg); font: inherit; }
 .history button.hist-row:hover { background: var(--panel-raised); }
-.history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); } /* the keyboard ring rides the shared gold-bright / --space-1 step every other arena control already holds — the same single-source rule the .floater:focus-visible and .search-clear:focus-visible treatments follow */
+.history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); } /* the keyboard ring rides the shared gold-bright / --space-1 step every other arena control already holds — the same single-source rule the .floater:focus-visible and .search-clear:focus-visible treatments follow */
 
 /* ── House rules panel ────────────────────────────────────────────────────── */
 .house-rules {
@@ -910,7 +910,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
    free 2px, so every focused element keeps one source. */
 *:focus-visible { 
   outline: var(--focus-width) solid var(--gold-bright); 
-  outline-offset: var(--space-1); 
+  outline-offset: var(--focus-offset); 
 }
 
 /* Visually hidden picker announcements for assistive technology. */
@@ -1029,7 +1029,7 @@ details.block p { font-size: .85rem; color: #cbbfa8; line-height: 1.6; margin: v
 .floater:hover { transform: translateY(-2px); box-shadow: 0 var(--sp-2) 26px color-mix(in srgb, var(--bg) 45%, transparent), inset 0 0 0 var(--hairline) color-mix(in srgb, var(--gold) 28%, transparent); } /* the lifted rim's 1px stroke now rides the shared --hairline token instead of a free literal, the same single-source rule the .floater:active press step below already follows */
 .floater:active { transform: translateY(0); box-shadow: 0 var(--sp-1) 14px color-mix(in srgb, var(--bg) 40%, transparent), inset 0 0 0 var(--hairline) color-mix(in srgb, var(--gold) 18%, transparent); } /* lifted and pressed rims ride the gold token through color-mix, the same single-source rule the selection wash and clear button already follow */
 /* The keyboard focus ring mirrors the shared focus treatment every other arena control already carries — the --focus-width gold-bright outline, the same single-source rule .search-clear:focus-visible and .searchbox input:focus-visible already follow. */
-.floater:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--space-1); }
+.floater:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 @media (max-width: 768px) {
   .floater {
     bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));

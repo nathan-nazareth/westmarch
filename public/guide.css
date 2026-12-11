@@ -126,7 +126,7 @@ mark { color: var(--ink); }
 }
 .brand:hover { color: var(--rubric-soft); }
 /* The keyboard focus ring mirrors the shared rubric treatment the sibling .arena-link:focus-visible already carries — the --focus-width / --space-1 step riding the shared floor, so the brand link reads the same ring as every other guide control instead of dropping it under the tab order. */
-.brand:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--space-1); }
+.brand:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--focus-offset); }
 .arena-link {
   font-size: .82rem;
   font-weight: 700;
@@ -163,7 +163,7 @@ mark { color: var(--ink); }
 .arena-link:active { transform: translateY(0); box-shadow: 0 2px 8px color-mix(in srgb, var(--rubric) 25%, transparent); }
 .arena-link:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
-  outline-offset: var(--space-1);
+  outline-offset: var(--focus-offset);
 }
 .spacer { flex: 1; }
 
@@ -185,7 +185,7 @@ mark { color: var(--ink); }
 .guide-search input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px var(--paper-raised) inset; -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
 .guide-search input:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
-  outline-offset: var(--space-1);
+  outline-offset: var(--focus-offset);
 }
 /* Subtle keyboard shortcut hint fades in after page load */
 .guide-search input::placeholder { color: var(--ink-faint); /* The placeholder's fade rides the shared fast step instead of the medium-pace one, so the opacity settles at the same pace the sibling input's border already answers on focus — one fast-timing source across the filter chrome. */ transition: opacity var(--duration-fast) var(--ease); }
@@ -267,7 +267,7 @@ mark { color: var(--ink); }
 .spoiler-toggle.on .lamp { filter: none; transform: scale(1.18); }
 .spoiler-toggle:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
-  outline-offset: var(--space-1);
+  outline-offset: var(--focus-offset);
 }
 
 /* ── content column ── */
@@ -299,7 +299,7 @@ mark { color: var(--ink); }
 .backlink:hover { color: var(--rubric); border-bottom-color: var(--rubric-soft); }
 .backlink:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
-  outline-offset: var(--space-1);
+  outline-offset: var(--focus-offset);
 }
 
 /* home = contents page */
@@ -462,7 +462,7 @@ mark { color: var(--ink); }
      .arena-link:focus-visible already carries — the --focus-width / --space-1
      step riding the shared floor, so the CTA answers to the keyboard too. */
   outline: var(--focus-width) solid var(--rubric);
-  outline-offset: var(--space-1);
+  outline-offset: var(--focus-offset);
 }
 
 /* relations */
@@ -1216,7 +1216,7 @@ mark { color: var(--ink); }
 .reading-book:hover, .reading-book:focus-visible {
   border-color: var(--rubric); transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(36, 29, 18, .1);
-  outline: var(--focus-width) solid var(--rubric); outline-offset: var(--space-1);
+  outline: var(--focus-width) solid var(--rubric); outline-offset: var(--focus-offset);
 }
 .reading-book-title { font-size: 1.25rem; font-weight: 700; color: var(--rubric); }
 .reading-book-tag { color: var(--ink-soft); }
@@ -1272,7 +1272,7 @@ mark { color: var(--ink); }
 .details-toggle:hover { background: var(--rubric-wash); border-color: var(--rubric-soft); color: var(--rubric); }
 .details-toggle:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
-  outline-offset: var(--space-1);
+  outline-offset: var(--focus-offset);
 }
 @media (max-width: 600px) {
   .reading-ch-body { padding-left: 2px; }
@@ -1297,7 +1297,7 @@ mark { color: var(--ink); }
 }
 .tl-chip:hover { background: color-mix(in srgb, var(--rubric) 15%, transparent); }
 .tl-chip.active { color: var(--paper); background: var(--rubric); border-color: var(--rubric); }
-.tl-chip:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--space-1); }
+.tl-chip:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--focus-offset); }
 .tl-era { margin: 0 0 var(--space-6); }
 .tl-era[hidden] { display: none; }
 .tl-era-head { border-bottom: 2px solid var(--paper-edge); padding-bottom: var(--space-2); margin-bottom: var(--space-3); }
@@ -1345,7 +1345,7 @@ mark { color: var(--ink); }
 /* The hover-hint underline's 1px stroke rides the shared --hairline token instead of a free literal, so a stroke refresh re-tunes the hint's rubric rule beside every other hairline border in theme.css — one source, no new value. */
 .hint-word { border-bottom: var(--hairline) dotted var(--rubric-soft); cursor: help; transition: border-color var(--duration-fast) var(--ease); }
 .hint-word:hover { border-bottom-color: var(--rubric); }
-.hint-word:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--space-1); border-bottom-color: var(--rubric); /* keyboard focus reads the same rubric signal as hover — the dotted underline lifts to the full rubric step the instant a key-tab lands, so both input paths hold one accent source */ }
+.hint-word:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--focus-offset); border-bottom-color: var(--rubric); /* keyboard focus reads the same rubric signal as hover — the dotted underline lifts to the full rubric step the instant a key-tab lands, so both input paths hold one accent source */ }
 .hint-tip {
   position: absolute; z-index: 60; max-width: var(--hint-max-w);
   padding: var(--space-2) var(--space-3);
