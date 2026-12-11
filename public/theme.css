@@ -594,7 +594,10 @@ textarea { resize: vertical; }
      fixed height) closes that last step without fighting a page that sizes
      its own control taller — the target stays single-sourced on the token. */
   min-height: var(--control-height);
-  border: 1px solid var(--border-soft);
+  /* The control's hairline border rides the shared --hairline stroke token
+     instead of a free 1px literal, so a stroke refresh re-tunes text-field
+     rules beside the hr, kbd and chip hairlines in one source. */
+  border: var(--hairline) solid var(--border-soft);
   border-radius: var(--r-sm);
   padding: var(--sp-2) var(--sp-3);
   /* The focus ring the global :focus-visible rule adds eases in on the same
