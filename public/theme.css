@@ -1241,6 +1241,11 @@ textarea {
      hover/active states instead; a progressive no-op on engines without
      the property. */
   -webkit-tap-highlight-color: transparent;
+  /* The floor's tap-delay promise also rides the touch-action step: the
+     browser's double-tap-zoom wait on these controls is suppressed here
+     instead of per-sheet, so press feedback answers to a thumb immediately
+     on both SPAs; a progressive no-op where unsupported. */
+  touch-action: manipulation;
 }
 
 /* Native form controls — checkboxes, radios and range sliders draw in the
