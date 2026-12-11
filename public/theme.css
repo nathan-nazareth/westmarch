@@ -1197,6 +1197,15 @@ textarea {
   touch-action: manipulation;
 }
 
+/* Native form controls — checkboxes, radios and range sliders draw in the
+   shared --gold accent instead of the browser-default blue, so any control a
+   page sheet forgets to style still rides the single-source palette; the
+   property is a progressive no-op on engines without it. */
+input,
+select {
+  accent-color: var(--gold);
+}
+
 /* Form chrome — placeholder text rides one dimmed token on the shared floor
    instead of the browser-default gray, so every search field across both SPAs
    reads in the charcoal stack; page sheets may still override per surface. */
