@@ -194,8 +194,8 @@ function render() {
       // each button's number key so a mouse reader finds the one-key view out.
       const keyNum = i + 1;
       const hint = f.key === "all"
-        ? `Show every session — press ${keyNum} (or 0)`
-        : `Filter to ${f.label.toLowerCase()} sessions — press ${keyNum}, 0 shows all`;
+        ? `Show every session — press ${keyNum}, 0 or a`
+        : `Filter to ${f.label.toLowerCase()} sessions — press ${keyNum} (0 or a shows all)`;
       return `<button type="button" class="filter-btn${on ? " active" : ""}" data-filter="${f.key}" aria-pressed="${on ? "true" : "false"}"${disabled} title="${hint}">${f.label} <span class="filter-count">${n}</span></button>`;
     }).join("")}</div>`;
 
