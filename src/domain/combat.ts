@@ -299,10 +299,17 @@ export function powerScore(s: Stats): number {
   // one add and one frozen-table read with no generic Record property dispatch
   // ; the in-band fast path reads the
   // same frozen cells, so every one-decimal power stays bit-identical.
-  const factor: number =
-    n >= 0 && n <= 10 && d >= 0 && d <= 10
-      ? AGE_EFFECT[(vigor === "T" ? 121 : vigor === "I" ? 242 : 0) + n * 11 + d]!
-      : outOfBandAgeEffect(age, maxAge, vigor);
+  // Fold the two non-negative tests into one bitwise OR, the same fold
+  // ageEffect's fast path already uses: a negative two's-complement integer
+  // always has its top bit set, so (n | d) >= 0 holds iff both n and d are
+  // non-negative. Three tests replace the four compares on the hottest
+  // domain call (twice per duel plus every standings build); the domain is
+  // identical and the in-band table cells and out-of-band fallback values
+  // stay bit-identical, so every one-decimal power is unchanged.
+  const inBand = n <= 10 && d <= 10 && (n | d) >= 0;
+  const factor: number = inBand
+    ? AGE_EFFECT[(vigor === "T" ? 121 : vigor === "I" ? 242 : 0) + n * 11 + d]!
+    : outOfBandAgeEffect(age, maxAge, vigor);
   // Write the finished power back onto the fighter under its declared `power`
   // field — the same deterministic write-back cache powerOf and resolveFight
   // keep warm: the memo read above means every later scoring of the same
