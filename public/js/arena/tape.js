@@ -360,11 +360,15 @@ if (tapeEl) {
       // it is waiting for. Skipped under reduced motion, where the locked state
       // is already visible; null-guarded for a trimmed build where the button
       // is absent.
-      if (btn && !REDUCED)
+      if (btn && !REDUCED) {
+        // Ride the shared --focus-width token like every other hand-off pulse
+        // in the arena, so a focus-width refresh re-tunes this cue too.
+        const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
         btn.animate(
-          [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+          [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
           { duration: 500, easing: "ease-out" },
         );
+      }
       return;
     }
     btn.click();
