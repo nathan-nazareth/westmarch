@@ -330,6 +330,9 @@ input.addEventListener("keydown", (e) => {
     }
   } else if (e.key === "Escape") {
     e.preventDefault();
+    // With nothing typed and no list open, Escape hands focus back to the
+    // page, so a keyboard reader is never trapped in the search box.
+    if (!input.value && !drop.innerHTML) { input.blur(); return; }
     // Escape dismisses the whole query, not only the list of suggestions:
     // a stale name left in the box would otherwise sit waiting for the next
     // Enter, which would send the reader off to a glossary page they thought
