@@ -9,6 +9,13 @@
   color: var(--text);
 }
 
+/* Highlighted passages (<mark>) take the same low-strength gold as selection, so search hits sit inside the palette. */
+mark {
+  background: rgba(201, 169, 97, 0.18);
+  color: inherit;
+  padding: 0 0.1em;
+}
+
 /* Placeholder text sits in the muted tone, so empty fields read as hints, not content. */
 ::placeholder {
   color: var(--text-mute);
