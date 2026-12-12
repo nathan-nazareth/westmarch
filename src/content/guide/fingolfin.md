@@ -16,4 +16,4 @@ The High Kingship passed to Fingolfin's son [[Fingon]], and after the [[Nirnaeth
 
 **Book sources.** *The Silmarillion*: "Of the Noldor"; "Of the Flight of the Noldor"; "Of the Chaining of Melkor"; "Of the Siege of Angband"; "Of the Return of the Noldor to Beleriand"; "The Rings of Power"; "The Last Alliance of Elves and Men". *Unfinished Tales*: "The Annals of the Days of Bitterness".
 
-Cross-references: [[Alqualondë]], [[Anairë]], [[Angband]], [[Aredhel]], [[Fëanor]], [[Finarfin]], [[Finwë]], [[Fingon]], [[Gil-galad]], [[Grond]], [[Helcaraxë]], [[Hithlum]], [[Indis]], [[Maedhros]], [[Míriel]], [[Nirnaeth Arnoediad]], [[Ringil]], [[Rochallor]], [[Thorondor]], [[Turgon]].
+Cross-references: [[Alqualondë]], [[Anairë]], [[Angband]], [[Aredhel]], [[Dagor Bragollach]], [[Dagor-nuin-Giliath]], [[Fëanor]], [[Finarfin]], [[Finwë]], [[Fingon]], [[Gil-galad]], [[Grond]], [[Helcaraxë]], [[Hithlum]], [[Indis]], [[Maedhros]], [[Melkor]], [[Míriel]], [[Morgoth]], [[Nirnaeth Arnoediad]], [[Ringil]], [[Rochallor]], [[Thorondor]], [[Turgon]].
