@@ -38,6 +38,12 @@ function redirectArenaParams() {
   return true;
 }
 
+// A malformed #anchor (a stray "%") must not throw and strand the reader on
+// the old page: fall back to the raw text, which simply finds no element.
+function safeDecode(text) {
+  try { return decodeURIComponent(text); } catch { return text; }
+}
+
 /** Go to a path inside the book, without a page load. */
 function navigate(href) {
   const main = document.getElementById("content");
@@ -46,7 +52,7 @@ function navigate(href) {
   route();
   // A link that names an anchor (#section) opens at that anchor; any other
   // link opens a fresh page at its top, not mid-scroll.
-  const hash = href.includes("#") ? decodeURIComponent(href.slice(href.indexOf("#") + 1)) : "";
+  const hash = href.includes("#") ? safeDecode(href.slice(href.indexOf("#") + 1)) : "";
   const target = hash ? document.getElementById(hash) : null;
   if (target) target.scrollIntoView({ block: "start" });
   else window.scrollTo(0, 0);
