@@ -67,6 +67,11 @@ button:disabled,
   outline-offset: 2px;
 }
 
+/* Pointer focus draws no ring, so a mouse click on a control never leaves a stray gold outline behind. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 :root {
   color-scheme: dark;
 
