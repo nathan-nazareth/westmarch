@@ -183,7 +183,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // journal (and fsync) for each new row when it can instead ride out
   // FIGHT_SLACK-1 duels for free — the DELETE work is identical either
   // way, only the transaction count changes.
-  if (total - lastTrimmed < FIGHT_SLACK) return 0;
+  if (total - lastTrimmed < slack) return 0;
   // The cutoff (total - FIGHT_CAP) is the DELETE bound, computed once and
   // reused as the bind parameter. The slack guard above carries the invariant
   // that makes it total-safe: lastTrimmed starts at -1 and is only ever
