@@ -1357,6 +1357,13 @@ h1, h2, h3, h4, h5, h6 {
   line-height: var(--leading-heading);
 }
 
+/* Images scale down to their column rather than overflowing a narrow screen; height follows the aspect ratio so portraits never stretch. */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
