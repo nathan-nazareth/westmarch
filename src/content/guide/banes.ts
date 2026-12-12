@@ -40,7 +40,7 @@ export const BANES: Record<string, string> = {
   maeglin: "the half-elven son of Tuor and [[aredhel|Aredhel]], who betrayed [[gondolin|Gondolin]] to the servants of [[melkor-prime|Morgoth]] by telling where the hidden city lay, and so brought its ruin; when Tuor learned of the treachery, he seized Maeglin and cast him from the walls of the city into the waters below — 'The Silmarillion', 'Of the Fall of Gondolin'",
   edrahil: "slain in the dungeons of Tol-in-Gaurhoth",
   gelmir: "tortured to death before the trenches of Dagor Bragollach",
-  "finrod-felagund": "slain by Sauron's wolf in the dungeons of Tol Sirion",
+  "finrod-felagund": "slain by [[sauron|Sauron]]'s wolf in the dungeons of Tol Sirion, where he had gone to the island as a captive of the Lord of Werewolves, and died in the dark — 'The Silmarillion', 'Of Beren and Lúthien'",
   orodreth: "a King of [[nargothrond|Nargothrond]], who ruled from the island of Tol Sirion (Eglarest); when [[sauron|Sauron]]'s forces broke through the city's gates, he was slain there with his son [[gwindor|Gwindor]] — 'The Silmarillion', 'Of the Noldor in Beleriand'",
   gwindor: "died of wounds taken at the Nirnaeth Arnoediad",
   thingol: "slain by the dwarves of Nogrod in his own halls of [[doriath|Menegroth]], over the Nauglamír that [[beren|Beren]] and [[luthien|Lúthien]] had brought back from Angband; the Silmarillion records that the dwarves, who had made the necklace, came to claim it and that Thingol was struck down in the quarrel — 'The Silmarillion', 'Of Beren and Lúthien'",
