@@ -150,7 +150,9 @@ const rankPower = (c) => (c.duellable === false ? -Infinity : c.power || 0);
 export function searchRoster(q, excludeSlug) {
   // Tolerate an unset query (e.g. an empty input restored from history) so the
   // browse list renders instead of throwing on undefined.
-  const qn = normalize(String(q ?? ""));
+  // Trim first so a stray leading or trailing space (common after pasting a
+  // name) still gets the browse list rather than a spurious near-miss.
+  const qn = normalize(String(q ?? "").trim());
   if (!store.searchIndex) return [];
   // An empty query is the top-powers browse. A lone character falls through
   // to the scoring path instead: the prefix tier (85) surfaces every name
@@ -281,7 +283,7 @@ export function searchRoster(q, excludeSlug) {
   // near-miss path already applies via uniqueCands.
   const picked = near.length
     ? near
-    : uniqueCands.sort((a, b) => a.d - b.d || rankPower(b.c) - rankPower(a.c) || a.c.name.localeCompare(b.c.name))
+    : uniqueCands.sort((a, b) => a.d - b.d || (b.c.duellable !== false) - (a.c.duellable !== false) || rankPower(b.c) - rankPower(a.c) || a.c.name.localeCompare(b.c.name))
       .slice(0, qn.length >= 4 ? 5 : 3);
   return dedupeByName(picked.map((x) => x.c));
 }

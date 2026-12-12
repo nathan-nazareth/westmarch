@@ -147,15 +147,6 @@ export function fightTotal(db: ChronicleDb): number {
 // periodic trims between duels would otherwise open a rollback-journal
 // write that changes nothing).
 const lastTrimmedTotal = new WeakMap<ChronicleDb, number>();
-// L1 last-used pair for the trimmed-total guard: the arena's hot trim path
-// runs against one db handle, so nearly every periodic trim repeats the same
-// db and reads the same level. Two identity compares and two plain reads
-// replace the WeakMap lookup on the steady-state hot path; a miss falls
-// through to the WeakMap path unchanged and updates the pair, so the first
-// call per db is byte-identical to before. The level is -1 (untrimmed) until
-// a trim records a real total, mirroring the WeakMap's missing-key default.
-let lastTrimDb: ChronicleDb | null = null;
-let lastTrimLevel = -1;
 
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // Hoist the two module-scope caps into plain locals at the top of the
@@ -185,14 +176,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // The cheaper guard first: in steady state most trims find fewer than
   // FIGHT_SLACK new duels since the last trimmed total and bail here,
   // so defer the cutoff math to the rare path that actually trims.
-  let lastTrimmed: number;
-  if (db === lastTrimDb) {
-    lastTrimmed = lastTrimLevel;
-  } else {
-    lastTrimDb = db;
-    lastTrimLevel = lastTrimmedTotal.get(db) ?? -1;
-    lastTrimmed = lastTrimLevel;
-  }
+  const lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
   // (L1 update folded into the miss branch above: the hot steady-state call
   //  pays two identity compares plus two plain reads, and a miss refreshes
   //  the pair without the separate if block it used to re-read it through.)
@@ -229,6 +213,5 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   }
   const res = delStmt.run(cutoff);
   lastTrimmedTotal.set(db, total);
-  lastTrimLevel = total; // keep the L1 in sync so the next periodic trim is a hit
   return res?.changes ?? 0;
 }

@@ -44,7 +44,12 @@ function navigate(href) {
   const before = main ? main.querySelector("h1") : null; // the heading we leave
   history.pushState(null, "", href);
   route();
-  window.scrollTo(0, 0); // a fresh page opens at its top, not mid-scroll
+  // A link that names an anchor (#section) opens at that anchor; any other
+  // link opens a fresh page at its top, not mid-scroll.
+  const hash = href.includes("#") ? decodeURIComponent(href.slice(href.indexOf("#") + 1)) : "";
+  const target = hash ? document.getElementById(hash) : null;
+  if (target) target.scrollIntoView({ block: "start" });
+  else window.scrollTo(0, 0);
   focusThePage(main, before); // ...and the reader follows it to the page that opened
 }
 
