@@ -14,6 +14,7 @@ mark {
   background: rgba(201, 169, 97, 0.18);
   color: inherit;
   padding: 0 0.1em;
+  border-radius: var(--r-xs);
 }
 
 /* Placeholder text sits in the muted tone, so empty fields read as hints, not content. */
