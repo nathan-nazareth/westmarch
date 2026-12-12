@@ -122,8 +122,8 @@ export function fightTotal(db: ChronicleDb): number {
   // falls through to chronicleStatement unchanged, so the first call per
   // (db, sql) is byte-identical to before and the value is the same plain
   // number for every state of the bounded table.
-  if (db === totalL1Db && totalL1Stmt !== null) {
-    return totalL1Stmt.get().n as number;
+  if (db === totalL1Db) {
+    return totalL1Stmt!.get().n as number;
   }
   // Steady state alternates the counter read with a trim that flips the
   // shared last-used pair to the DELETE statement, so the dedicated pair
