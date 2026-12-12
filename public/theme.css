@@ -72,7 +72,7 @@ button:disabled,
 /* Horizontal rules use the soft border tone, so section breaks sit quietly on the charcoal stack. */
 hr {
   border: 0;
-  border-top: 1px solid var(--border-soft);
+  border-top: var(--hairline) solid var(--border-soft);
 }
 
 /* Keyboard focus shows the lifted gold ring, so it reads as part of the palette. */
