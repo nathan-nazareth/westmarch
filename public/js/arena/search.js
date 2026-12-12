@@ -292,7 +292,7 @@ export function searchRoster(q, excludeSlug) {
  *  count). Callers use it to tell a genuine hit from searchRoster's
  *  "closest few" fallback, so auto-picks never adopt a near-miss. */
 export function topScore(q, excludeSlug) {
-  const qn = normalize(String(q ?? ""));
+  const qn = normalize(String(q ?? "").trim());
   // A 1-char query is treated as a top-powers browse, not a name lookup, by
   // searchRoster — keep the auto-pick gate aligned so a lone character's
   // prefix score (85) can never trigger an auto-pick over the browse list.
