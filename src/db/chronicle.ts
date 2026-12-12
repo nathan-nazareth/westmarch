@@ -195,7 +195,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // is necessarily strictly positive — the old `cutoff <= 0` early-out was
   // provably dead and cost a compare on every trim that actually writes;
   // the DELETE keeps removing exactly ids <= total - FIGHT_CAP.
-  const cutoff = total - FIGHT_CAP;
+  const cutoff = total - cap;
   // Inline the dedicated L1 pair for the DELETE write: in steady state the
   // counter read and the trim alternate against one db handle, and each
   // flips the shared last-used pair, so the shared-L1 trim write missed on
