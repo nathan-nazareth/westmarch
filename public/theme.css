@@ -76,6 +76,14 @@ hr {
   border-top: var(--hairline) solid var(--border-soft);
 }
 
+/* Images, portraits and inline SVG never overflow their column, so narrow screens keep the reading width intact. */
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
 /* The hidden attribute always hides its element, even when a page sheet sets an explicit display value, so toggled panels never leak back into view. */
 [hidden] {
   display: none !important;
