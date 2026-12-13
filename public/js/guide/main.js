@@ -186,6 +186,8 @@ setTimeout(() => {
   input.placeholder += `  /  ·  ${mac ? "⌘" : "Ctrl"}K`;
 }, 500);
 input.setAttribute("role", "combobox");
+// Screen readers announce the box by name; the placeholder alone is not a label.
+if (!input.getAttribute("aria-label")) input.setAttribute("aria-label", "Search the guide");
 input.setAttribute("aria-haspopup", "listbox");
 input.setAttribute("aria-autocomplete", "list");
 drop.id = drop.id || "search-drop";
