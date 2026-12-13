@@ -364,7 +364,7 @@ document.addEventListener("keydown", (e) => {
   const searchKey = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
   if ((!slash && !searchKey) || e.defaultPrevented) return;
   const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable) && !searchKey) return;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable) && !searchKey) return;
   e.preventDefault();
   input.focus();
   // Selecting existing text lets the user start typing over it instead of
