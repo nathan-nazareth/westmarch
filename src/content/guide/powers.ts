@@ -136,7 +136,7 @@ export const POWERS: Record<string, [string, string, string]> = {
     "In the Last Alliance he swore to fight for Isildur and did not come; cursed to rest not until his oath was fulfilled, he haunted the Paths of the Dead. In 3019 Aragorn summoned the Dead, and they seized the corsair fleet at Pelargir — terror clearing the river of Sauron's allies. Oath fulfilled at last, before the black sails reached Minas Tirith, the king bowed to Elessar, and his host broke like mist and was gone at last."],
   "barrow-wight": ["l",
     "A cold spirit in the Barrow-downs that traps the hobbits in an ancient grave and starts chanting. Tom Bombadil breaks the spell — the first real hint that this world is very old.",
-    "The wights were sent by the Witch-king of Angmar to haunt the downs of old Arnor — evil spirits animating the dead in the barrows. Tom broke this one's spell with a song, dispersed it, and scattered the barrow's treasure on the grass so the spell could not be remade."],
+    "The wights were sent by the Witch-king of Angmar to haunt the downs of old Arnor — evil spirits animating the dead in the barrows. Tom broke this one's spell with a song, dispersed it, and scattered the barrow's treasure on the grass so the spell could not be remade. (*The Fellowship of the Ring*, Book I, ch. 8, “Fog on the Barrow-downs.”)"],
 
   "lungorthin": ["h",
     "A lesser Balrog of Angband named in the old lays, a whip of flame in Morgoth's train beneath [[gothmog]], lord of Balrogs.",
