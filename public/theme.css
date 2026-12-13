@@ -33,6 +33,11 @@ mark {
   }
 }
 
+/* List markers take the muted tone, so bullets and numerals recede behind the text they introduce. */
+::marker {
+  color: var(--text-mute);
+}
+
 /* Headings break into balanced lines, so a wrapped title never leaves a single orphaned word. */
 h1,
 h2,
