@@ -48,7 +48,8 @@ function safeDecode(text) {
 function navigate(href) {
   const main = document.getElementById("content");
   const before = main ? main.querySelector("h1") : null; // the heading we leave
-  history.pushState(null, "", href);
+  // Re-clicking the page you are already on must not stack a duplicate Back entry.
+  if (href !== location.pathname + location.search + location.hash) history.pushState(null, "", href);
   route();
   // A link that names an anchor (#section) opens at that anchor; any other
   // link opens a fresh page at its top, not mid-scroll.
