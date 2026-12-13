@@ -41,7 +41,8 @@ h3 {
 }
 
 /* Body paragraphs avoid a single short last line, so long analysis passages end on a fuller line. */
-p {
+p,
+blockquote {
   text-wrap: pretty;
 }
 
