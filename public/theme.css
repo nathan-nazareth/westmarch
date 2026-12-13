@@ -24,6 +24,10 @@ html {
   text-size-adjust: 100%;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 img,
 svg {
   max-width: 100%;
