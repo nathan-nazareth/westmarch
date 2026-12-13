@@ -53,6 +53,10 @@ button:disabled,
   opacity: 0.6;
 }
 
+summary {
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
