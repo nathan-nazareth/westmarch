@@ -76,6 +76,11 @@ button:disabled,
   cursor: not-allowed;
 }
 
+/* Busy controls show the progress cursor, so a pending action reads as working rather than stalled. */
+[aria-busy="true"] {
+  cursor: progress;
+}
+
 /* Horizontal rules use the soft border tone, so section breaks sit quietly on the charcoal stack. */
 hr {
   border: 0;
