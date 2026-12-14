@@ -1553,6 +1553,8 @@ input[type="file"]::file-selector-button {
 /* Range sliders show the pointer cursor like the checkboxes and radios beside them, so every form control that takes a click reads as interactive. */
 input[type="range"] {
   cursor: pointer;
+  /* Range sliders take the deep gold accent like checkboxes, so the thumb and fill match the palette. */
+  accent-color: var(--gold-deep);
 }
 
 /* Dropdown selects show the pointer cursor like the other form controls, so an openable list reads as clickable. */
