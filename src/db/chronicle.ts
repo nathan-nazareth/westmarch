@@ -189,17 +189,10 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // provably dead and cost a compare on every trim that actually writes;
   // the DELETE keeps removing exactly ids <= total - FIGHT_CAP.
   const cutoff = total - cap;
-  // Inline the dedicated L1 pair for the DELETE write: in steady state the
-  // counter read and the trim alternate against one db handle, and each
-  // flips the shared last-used pair, so the shared-L1 trim write missed on
-  // every batch that followed a counter read and paid the WeakMap fall-
-  // through. The dedicated pair keeps the write at two identity compares
-  // plus one .run() regardless of the shared pair's state; a miss — a new
-  // handle, or the first call per db — falls through to chronicleStatement
-  // unchanged and refreshes it, so the first call per db is byte-identical
-  // to before and the DELETE work is the same.
-  // cachedStatement already memoizes per db handle in its WeakMap, so the
-  // trim write needs no second L1 pair of its own.
+  // The DELETE is looked up through cachedStatement, which memoizes one
+  // prepared statement per (db handle, SQL) in a WeakMap. No separate L1
+  // pair is kept for the trim write: the counter read uses its own pair
+  // (totalL1Db/totalL1Stmt), so the two never evict each other.
   const res = cachedStatement(db, DELETE_OLD_SQL).run(cutoff);
   lastTrimmedTotal.set(db, total);
   return res?.changes ?? 0;
