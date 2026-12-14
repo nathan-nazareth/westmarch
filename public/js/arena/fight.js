@@ -127,7 +127,8 @@ function wireEscapeDismiss() {
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const t = e.target;
-    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    // A focused <select> uses Escape to close its own open list; leave that alone.
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
     const verdict = $("verdict");
     if (verdict && !verdict.hidden) clearResult();
   });
