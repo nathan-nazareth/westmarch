@@ -199,6 +199,9 @@ document.addEventListener("keydown", (e) => {
 
 // ── Header search ─────────────────────────────────────────────────────────
 const input = $("search-input"), drop = $("search-drop");
+// The header search box is a bare placeholder-only field; screen-reader users
+// need an accessible name, so give it one when the markup does not.
+if (input && !input.getAttribute("aria-label")) input.setAttribute("aria-label", "Search the guide");
 // Hint for keyboard users: reveal the shortcut once the page has loaded,
 // naming the keys the reader's own keyboard carries (/ as the simplest
 // key, ⌘K on a Mac, Ctrl K everywhere else) instead of a mac-only glyph
