@@ -290,6 +290,12 @@ input.addEventListener("input", () => {
       glossary.dataset.guideHref = `/guide/glossary?q=${encodeURIComponent(q)}`;
       glossary.innerHTML = `<span class="sub">search the glossary for “${esc(q)}”</span>`;
       drop.appendChild(glossary);
+      // And a reader who finds nothing can ask for it to be added to the book.
+      const request = document.createElement("div");
+      request.className = "opt";
+      request.dataset.guideHref = `/guide/request?q=${encodeURIComponent(q)}`;
+      request.innerHTML = `<span class="sub">ask for “${esc(q)}” to be added</span>`;
+      drop.appendChild(request);
     }
     for (const r of res) {
       const div = document.createElement("div");
