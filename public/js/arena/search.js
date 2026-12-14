@@ -283,7 +283,7 @@ export function searchRoster(q, excludeSlug) {
   // near-miss path already applies via uniqueCands.
   const picked = near.length
     ? near
-    : uniqueCands.sort((a, b) => a.d - b.d || (b.c.duellable !== false) - (a.c.duellable !== false) || rankPower(b.c) - rankPower(a.c) || a.c.name.localeCompare(b.c.name))
+    : [...uniqueCands].sort((a, b) => a.d - b.d || (b.c.duellable !== false) - (a.c.duellable !== false) || rankPower(b.c) - rankPower(a.c) || a.c.name.localeCompare(b.c.name))
       .slice(0, qn.length >= 4 ? 5 : 3);
   return dedupeByName(picked.map((x) => x.c));
 }
@@ -292,7 +292,7 @@ export function searchRoster(q, excludeSlug) {
  *  count). Callers use it to tell a genuine hit from searchRoster's
  *  "closest few" fallback, so auto-picks never adopt a near-miss. */
 export function topScore(q, excludeSlug) {
-  const qn = normalize(String(q ?? "").trim());
+  const qn = normalize(String(q ?? "").trim().replace(/[?!.,;:]+$/, ""));
   // A 1-char query is treated as a top-powers browse, not a name lookup, by
   // searchRoster — keep the auto-pick gate aligned so a lone character's
   // prefix score (85) can never trigger an auto-pick over the browse list.

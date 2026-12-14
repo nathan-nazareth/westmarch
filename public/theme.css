@@ -47,7 +47,8 @@ h3 {
 
 /* Body paragraphs avoid a single short last line, so long analysis passages end on a fuller line. */
 p,
-blockquote {
+blockquote,
+figcaption {
   text-wrap: pretty;
 }
 
@@ -75,6 +76,12 @@ button,
 summary,
 [role="button"] {
   cursor: pointer;
+}
+
+/* Disabled controls show the not-allowed cursor, so an inert button never invites a click. */
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }
 
 /* Disabled controls drop the pointer to the not-allowed cursor, so an inert button never reads as clickable. */

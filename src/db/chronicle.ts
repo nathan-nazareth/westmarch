@@ -202,8 +202,10 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // handle, or the first call per db — falls through to chronicleStatement
   // unchanged and refreshes it, so the first call per db is byte-identical
   // to before and the DELETE work is the same.
-  let delStmt = deleteL1Stmt;
-  if (db !== deleteL1Db || delStmt === null) {
+  let delStmt: ChronicleStatement;
+  if (db === deleteL1Db && deleteL1Stmt !== null) {
+    delStmt = deleteL1Stmt;
+  } else {
     delStmt = cachedStatement(db, DELETE_OLD_SQL);
     deleteL1Db = db;
     deleteL1Stmt = delStmt;

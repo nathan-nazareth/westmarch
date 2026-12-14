@@ -168,7 +168,11 @@ window.addEventListener("popstate", () => {
   const main = document.getElementById("content");
   const before = main ? main.querySelector("h1") : null; // the heading we leave
   route();
-  window.scrollTo(0, 0);
+  // Back or Forward to an anchor (#section) opens at that anchor, as a link would.
+  const hash = location.hash ? safeDecode(location.hash.slice(1)) : "";
+  const target = hash ? document.getElementById(hash) : null;
+  if (target) target.scrollIntoView({ block: "start" });
+  else window.scrollTo(0, 0);
   focusThePage(main, before);
 });
 
