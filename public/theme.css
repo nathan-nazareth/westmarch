@@ -1648,6 +1648,12 @@ small {
   color: var(--text-dim);
 }
 
+/* Date and time pickers show the pointer cursor on their calendar icon, so the picker trigger reads as clickable like the other controls. */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
