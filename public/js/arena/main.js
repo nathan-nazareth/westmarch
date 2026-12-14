@@ -681,15 +681,16 @@ document.addEventListener("keydown", (e) => {
   // bubble here and reset the whole board behind the reader's back.
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  // An open dropdown is the innermost thing on screen: close it first, so a
+  // verdict showing behind it survives the Escape and only the next one resets.
+  for (const side of ["a", "b"]) {
+    const drop = $(`drop-${side}`);
+    if (drop && !drop.hidden) { e.preventDefault(); closeDrop(side); return; }
+  }
   if (!$("verdict").hidden) {
     e.preventDefault();
     reset();
     return;
-  }
-  // If a dropdown is open, close it instead.
-  for (const side of ["a", "b"]) {
-    const drop = $(`drop-${side}`);
-    if (drop && !drop.hidden) { closeDrop(side); return; }
   }
 });
 
