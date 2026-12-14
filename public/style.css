@@ -179,6 +179,7 @@ h1 {
 }
 .search-clear::after { content: ""; position: absolute; inset: -var(--space-2); /* the hit-area expansion rides the shared spacing scale instead of a free 8px, the same single-source rule the button's own right inset above already holds */ }
 .searchbox.has-text .search-clear { opacity: 1; visibility: visible; pointer-events: auto; }
+.search-clear { touch-action: manipulation; /* the clear button answers to a thumb immediately, the same 300ms double-tap-zoom suppression the floater and guide CTA already ride */ }
 /* The button's parchment and gold washes now follow the shared palette
    tokens instead of duplicated hexes, so a palette refresh reaches the
    clear-search affordance too. */
