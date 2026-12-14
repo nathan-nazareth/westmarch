@@ -147,14 +147,18 @@ const rankPower = (c) => (c.duellable === false ? -Infinity : c.power || 0);
 
 // excludeSlug drops the warrior already standing on the other side of the
 // duel — a fighter cannot be matched against themselves.
+// One query normaliser shared by searchRoster and topScore, so the browse list
+// and the auto-pick gate always read the same query the same way. Tolerates an
+// unset query (e.g. an empty input restored from history). Trims stray spaces
+// (common after pasting a name), strips wrapping quotes, and strips trailing
+// sentence punctuation so "Gandalf?" finds Gandalf instead of dropping to the
+// near-miss list.
+function normaliseQuery(q) {
+  return normalize(String(q ?? "").trim().replace(/^["'`]+|["'`]+$/g, "").replace(/[?!.,;:]+$/, ""));
+}
+
 export function searchRoster(q, excludeSlug) {
-  // Tolerate an unset query (e.g. an empty input restored from history) so the
-  // browse list renders instead of throwing on undefined.
-  // Trim first so a stray leading or trailing space (common after pasting a
-  // name) still gets the browse list rather than a spurious near-miss.
-  // Strip trailing sentence punctuation the same way topScore does, so "Gandalf?"
-  // finds Gandalf instead of dropping to the near-miss list.
-  const qn = normalize(String(q ?? "").trim().replace(/^["'`]+|["'`]+$/g, "").replace(/[?!.,;:]+$/, ""));
+  const qn = normaliseQuery(q);
   if (!store.searchIndex) return [];
   // An empty query is the top-powers browse. A lone character falls through
   // to the scoring path instead: the prefix tier (85) surfaces every name
@@ -294,7 +298,7 @@ export function searchRoster(q, excludeSlug) {
  *  count). Callers use it to tell a genuine hit from searchRoster's
  *  "closest few" fallback, so auto-picks never adopt a near-miss. */
 export function topScore(q, excludeSlug) {
-  const qn = normalize(String(q ?? "").trim().replace(/^["'`]+|["'`]+$/g, "").replace(/[?!.,;:]+$/, ""));
+  const qn = normaliseQuery(q);
   // A 1-char query is treated as a top-powers browse, not a name lookup, by
   // searchRoster — keep the auto-pick gate aligned so a lone character's
   // prefix score (85) can never trigger an auto-pick over the browse list.
