@@ -1527,6 +1527,8 @@ summary {
 pre {
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
+  /* Tabs in sample code render two columns wide, so indented listings keep a tight, consistent measure. */
+  tab-size: 2;
 }
 
 /* Reduced motion */
