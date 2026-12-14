@@ -128,6 +128,13 @@ textarea {
   cursor: progress;
 }
 
+/* Buttons, summaries and role="button" controls skip the double-tap zoom delay on touch screens, so a tap on a control responds at once. */
+button,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 /* Disabled form fields and buttons recede to a dimmed opacity and drop the text cursor, so an inert control reads as unavailable rather than editable or pressable. */
 input:disabled,
 textarea:disabled,
