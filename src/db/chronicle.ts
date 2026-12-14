@@ -185,9 +185,9 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // provably dead and cost a compare on every trim that actually writes;
   // the DELETE keeps removing exactly ids <= total - FIGHT_CAP.
   const cutoff = total - cap;
-  // The DELETE is looked up through cachedStatement, which memoizes one
-  // prepared statement per (db handle, SQL) in a WeakMap. No separate L1
-  // pair is kept for the trim write: the counter read uses its own pair
+  // The DELETE uses the dedicated trim L1 pair (trimL1Db/trimL1Stmt) and
+  // falls back to cachedStatement, which memoizes one prepared statement per
+  // (db handle, SQL) in a WeakMap. The counter read keeps its own pair
   // (totalL1Db/totalL1Stmt), so the two never evict each other.
   let stmt: ChronicleStatement;
   if (db === trimL1Db) {
