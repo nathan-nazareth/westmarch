@@ -101,10 +101,11 @@ img {
   height: auto;
 }
 
-/* Form controls inherit the page type stack, so inputs and selects never fall back to the browser's system font. */
+/* Form controls inherit the page type stack, so inputs, selects and buttons never fall back to the browser's system font. */
 input,
 textarea,
-select {
+select,
+button {
   font: inherit;
 }
 
