@@ -675,7 +675,9 @@ document.addEventListener("keydown", (e) => {
 // keyboard hint that already advertises it, and mirroring the guide search.
 
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || e.ctrlKey || e.metaKey || e.altKey) return;
+  // Ignore auto-repeat so holding Escape doesn't keep tearing down the board;
+  // a deliberate second press still resets (same guard as fight.js).
+  if (e.key !== "Escape" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   // The search boxes own their Escape (cancel the search, close their
   // dropdown — see picker.js); without this guard the event would also
   // bubble here and reset the whole board behind the reader's back.
