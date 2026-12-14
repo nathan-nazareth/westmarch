@@ -1595,6 +1595,12 @@ ins {
   text-decoration-color: var(--gold-deep);
 }
 
+/* Text entry carets take the lifted gold, so the blinking cursor in a search or note field matches the focus ring and stays inside the palette. */
+input,
+textarea {
+  caret-color: var(--gold-bright);
+}
+
 /* Defined terms take the gold tone with a dotted underline, so a term introduced in the text reads as a glossary entry within the palette. */
 dfn {
   color: var(--gold);
