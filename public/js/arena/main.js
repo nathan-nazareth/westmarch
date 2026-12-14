@@ -41,7 +41,7 @@ function syncFloater() {
     // small button below the Resolve control.
     btn.textContent = "f Resolve · s Swap";
     btn.disabled = false;
-    btn.title = "Press F to resolve, S to swap sides";
+    btn.title = "Press F to focus Resolve, then Enter to fight; press S to swap sides";
   } else if (state.a && state.b) {
     // Both slots are filled but the pair is a mirror duel, so Resolve is
     // disabled: the board is full, not empty. Point to the search shortcut so
