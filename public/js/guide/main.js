@@ -283,6 +283,13 @@ input.addEventListener("input", () => {
       div.className = "opt none";
       div.innerHTML = `<span class="sub">no such name in the book</span>`;
       drop.appendChild(div);
+      // Offer a way forward instead of a dead end: the glossary searches the
+      // same words, so a reader who typed a term can look it up from here.
+      const glossary = document.createElement("div");
+      glossary.className = "opt";
+      glossary.dataset.guideHref = `/guide/glossary?q=${encodeURIComponent(q)}`;
+      glossary.innerHTML = `<span class="sub">search the glossary for “${esc(q)}”</span>`;
+      drop.appendChild(glossary);
     }
     for (const r of res) {
       const div = document.createElement("div");
