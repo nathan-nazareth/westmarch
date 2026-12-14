@@ -1487,6 +1487,12 @@ dialog::backdrop {
   background: rgba(11, 10, 9, 0.72);
 }
 
+/* Preformatted and sample text share the shared mono stack, so code blocks and sample output never fall back to the browser's default monospace. */
+pre,
+samp {
+  font-family: var(--font-mono);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
