@@ -198,6 +198,9 @@ input.setAttribute("role", "combobox");
 if (!input.getAttribute("aria-label")) input.setAttribute("aria-label", "Search the guide");
 input.setAttribute("aria-haspopup", "listbox");
 input.setAttribute("aria-autocomplete", "list");
+// The browser's own history dropdown would stack on top of the guide's
+// suggestion list, so the native autofill is switched off for this box.
+input.setAttribute("autocomplete", "off");
 drop.id = drop.id || "search-drop";
 input.setAttribute("aria-controls", drop.id);
 input.setAttribute("aria-expanded", "false");
