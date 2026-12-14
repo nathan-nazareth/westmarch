@@ -497,6 +497,10 @@ document.addEventListener("click", (e) => {
   swapSides();
 });
 
+// The swap button advertises its S shortcut to assistive tech, matching Resolve and Copy.
+  const swapBtnHint = $("swap-btn");
+  if (swapBtnHint) swapBtnHint.setAttribute("aria-keyshortcuts", "s");
+
 // "s" swaps the two sides for keyboard users.
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
