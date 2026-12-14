@@ -1531,6 +1531,12 @@ pre {
   tab-size: 2;
 }
 
+/* File pickers show the pointer cursor on their browse button and inherit the page type stack, so an upload control reads like the other buttons. */
+input[type="file"]::file-selector-button {
+  cursor: pointer;
+  font: inherit;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
