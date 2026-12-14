@@ -20,4 +20,14 @@ export function renderRequest(presetQuery = "", presetType = "other") {
     </div>`;
 
   bindFeedback(content().querySelector(".fb-form"));
+
+  // An SPA navigation leaves focus on the link that was clicked, so a
+  // keyboard or screen-reader reader is stranded far from the new page.
+  // Move focus to the page heading (without scrolling) so the reader starts
+  // at the top of the feedback form.
+  const heading = content().querySelector(".request-page h1");
+  if (heading) {
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+  }
 }
