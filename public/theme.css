@@ -1453,6 +1453,13 @@ abbr[title] {
   cursor: help;
 }
 
+/* Users who ask for more contrast get the muted tone lifted to the dim secondary tone, so hints and captions stay legible on the charcoal stack. */
+@media (prefers-contrast: more) {
+  :root {
+    --text-mute: var(--text-dim);
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
