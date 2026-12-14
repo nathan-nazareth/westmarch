@@ -390,7 +390,7 @@ document.addEventListener("keydown", (e) => {
 // The "both ready" hint in picker.js already names this shortcut, so making it
 // actually work closes the gap between the message and the keyboard path.
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey)) return;
+  if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey) || e.repeat) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (!state.a || !state.b || state.resolving) return;
