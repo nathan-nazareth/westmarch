@@ -102,6 +102,12 @@ select {
   cursor: progress;
 }
 
+/* Superscript and subscript keep their line box, so footnote markers and chemical-style numerals never stretch the line height of the passage around them. */
+sup,
+sub {
+  line-height: 0;
+}
+
 /* Horizontal rules use the soft border tone, so section breaks sit quietly on the charcoal stack. */
 hr {
   border: 0;
