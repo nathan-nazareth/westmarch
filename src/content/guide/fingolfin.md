@@ -6,7 +6,7 @@ After the Kinslaying at [[Alqualondë]], Fingolfin led the largest of the three 
 
 In Middle-earth, Fingolfin's first battle was the **[[Dagor-nuin-Giliath]]** (the Battle under the Stars), fought against [[Morgoth]], who had fled to Angband before the exiles set out and came out to meet them (*The Silmarillion*, "Of the Chaining of Melkor"; "Of the Flight of the Noldor"). Fingolfin broke the encirclement, though many Noldor fell. He then took and held the north-west, the land of [[Hithlum]], and the Noldor kept a long blockade of the passes of [[Angband]] (*The Silmarillion*, "Of the Siege of Angband"). The Siege lasted for centuries, and it was Fingolfin's house that kept watch over the northern front.
 
-**Spoiler note: the end of Fingolfin and the fates that follow.** Everything from this point on is fate-of-later-chapters material, kept out of the safe summary above.
+**Spoiler note: the end of Fingolfin and the fates that follow.** Everything from this point on is fate-of-later-chapters material, kept out of the safe summary above. Read no further if you have not yet reached the fall of the Siege of Angband in *The Silmarillion*.
 
 Fingolfin's end came in **FA 455**, after [[Morgoth]]'s sudden flame shattered the Siege of Angband at the **[[Dagor Bragollach]]** (the Battle of Sudden Flame). In grief and wrath, Fingolfin rode alone from his camp on his horse [[Rochallor]] to the gates of Angband, sounded his horn and challenged Morgoth to single combat (*The Silmarillion*, "Of the Ruin of Beleriand and the Fall of Fingolfin").
 
