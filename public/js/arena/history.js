@@ -494,7 +494,7 @@ export async function loadHistory() {
       html += `<li><button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>↻ Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</button></li>`;
     } else {
       const dismiss = canDismiss ? `<button class="hist-dismiss" type="button" data-stale-winner="${esc(f.winner)}" data-stale-loser="${esc(f.loser)}" title="Dismiss this stale entry" aria-label="Dismiss stale entry: ${esc(f.winner)} bested ${esc(f.loser)}">✕</button>` : "";
-      html += `<li class="quiet"><span class="stale" title="This warrior is no longer in the roster, so this old matchup cannot be replayed"><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}${dismiss}</li>`;
+      html += `<li class="quiet"><span class="stale" tabindex="0" title="This warrior is no longer in the roster, so this old matchup cannot be replayed" aria-label="Cannot be replayed: a warrior in this matchup is no longer in the roster"><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}${dismiss}</li>`;
     }
   }
   ul.innerHTML = html; // one write instead of per-row appendChild + innerHTML reflows

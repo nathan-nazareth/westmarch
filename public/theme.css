@@ -69,6 +69,8 @@ video {
 /* The page reserves its scrollbar gutter, so opening a panel that adds or removes scrolling never shifts the layout sideways. */
 html {
   scrollbar-gutter: stable;
+  /* Native scrollbars take the charcoal stack instead of the browser's default grey, so the thumb sits inside the palette. */
+  scrollbar-color: var(--border) var(--surface-1);
   text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
