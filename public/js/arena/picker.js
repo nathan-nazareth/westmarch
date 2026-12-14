@@ -40,7 +40,7 @@ function mark(text, query) {
 
 // Folk of the Red Book are searchable but have no duel record: the books
 // never showed how strong they are, so there is nothing behind their ⚡.
-const powerLabel = (c) => (c.duellable === false ? `no record of strength` : `⚡${isEldest(c) ? " " + UNKNOWN : " " + c.power}`);
+const powerLabel = (c) => (c.duellable === false ? `no duel record (Red Book)` : `⚡${isEldest(c) ? " " + UNKNOWN : " " + c.power}`);
 import { searchRoster, topScore } from "./search.js";
 import { clearResult } from "./fight.js";
 import { updateCenter } from "./tape.js";
