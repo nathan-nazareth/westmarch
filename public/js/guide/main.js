@@ -376,6 +376,9 @@ input.addEventListener("keydown", (e) => {
     input.select();
   }
 });
+// Screen readers and keyboard users are told the search's shortcuts up front:
+// "/" and Ctrl+K both jump into the box (see the document keydown below).
+input.setAttribute("aria-keyshortcuts", "/ Control+K");
 input.addEventListener("blur", () => setTimeout(() => closeDrop(), 80));
 // Returning to a box that still holds a query reopens its suggestions: a
 // click away closes the list but keeps the query, so the reader should not
