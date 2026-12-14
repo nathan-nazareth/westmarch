@@ -1699,6 +1699,11 @@ caption {
   text-align: left;
 }
 
+/* Timestamps and dates set their digits in tabular figures, so a column of dates or times lines up within the same type stack. */
+time {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
