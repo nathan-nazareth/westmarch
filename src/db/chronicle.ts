@@ -46,8 +46,6 @@ let totalL1Stmt: ChronicleStatement | null = null;
 // identity compares and one .run() regardless of what the counter read
 // did with the shared pair; a miss falls through to chronicleStatement
 // unchanged, so the first call per db is byte-identical to before.
-let deleteL1Db: ChronicleDb | null = null;
-let deleteL1Stmt: ChronicleStatement | null = null;
 
 /** Rows of fight history the database keeps.
  *
@@ -202,15 +200,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // handle, or the first call per db — falls through to chronicleStatement
   // unchanged and refreshes it, so the first call per db is byte-identical
   // to before and the DELETE work is the same.
-  let delStmt: ChronicleStatement;
-  if (db === deleteL1Db) {
-    delStmt = deleteL1Stmt!;
-  } else {
-    delStmt = cachedStatement(db, DELETE_OLD_SQL);
-    deleteL1Db = db;
-    deleteL1Stmt = delStmt;
-  }
-  const res = delStmt.run(cutoff);
+  const res = cachedStatement(db, DELETE_OLD_SQL).run(cutoff);
   lastTrimmedTotal.set(db, total);
   return res?.changes ?? 0;
 }
