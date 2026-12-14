@@ -1553,6 +1553,11 @@ input[type="range"] {
   cursor: pointer;
 }
 
+/* Disclosure summaries round their focus ring onto the xs radius step, so a keyboard ring hugs the summary's own box instead of a square corner. */
+summary:focus-visible {
+  border-radius: var(--r-xs);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
