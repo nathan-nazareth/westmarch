@@ -190,6 +190,10 @@ document.addEventListener("keydown", (e) => {
   if (list && !list.hidden && list.innerHTML) {
     e.preventDefault();
     closeDrop();
+  } else if (e.target.value) {
+    // With the suggestions already closed, a second Escape clears the query too.
+    e.preventDefault();
+    e.target.value = "";
   }
 });
 
