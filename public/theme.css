@@ -1576,6 +1576,12 @@ table {
   border-spacing: 0;
 }
 
+/* Progress bars and meters take the deep gold accent, so loading fills match the palette instead of the browser's default blue. */
+progress,
+meter {
+  accent-color: var(--gold-deep);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
