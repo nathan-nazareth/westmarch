@@ -1548,6 +1548,11 @@ input[type="file"]::file-selector-button {
   font: inherit;
 }
 
+/* Range sliders show the pointer cursor like the checkboxes and radios beside them, so every form control that takes a click reads as interactive. */
+input[type="range"] {
+  cursor: pointer;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
