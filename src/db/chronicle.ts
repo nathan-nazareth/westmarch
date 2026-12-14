@@ -123,12 +123,6 @@ export function fightTotal(db: ChronicleDb): number {
   if (db === totalL1Db) {
     return totalL1Stmt!.get().n as number;
   }
-  // Steady state alternates the counter read with a trim that flips the
-  // shared last-used pair to the DELETE statement, so the dedicated pair
-  // keeps the hot counter read at two identity compares plus one .get()
-  // regardless of what the trim path did; a miss refreshes it and falls
-  // through to chronicleStatement unchanged (first call per db is
-  // byte-identical to before, same plain number for every table state).
   const stmt = cachedStatement(db, SELECT_TOTAL_SQL);
   totalL1Db = db;
   totalL1Stmt = stmt;
