@@ -1625,6 +1625,12 @@ q {
   quotes: "\201C" "\201D" "\2018" "\2019";
 }
 
+/* Form outputs (computed readouts such as a live power total) take the gold-bright readout tone in the mono stack, so a calculated value reads as a figure within the palette. */
+output {
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
