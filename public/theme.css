@@ -89,6 +89,12 @@ button::-moz-focus-inner {
   padding: 0;
 }
 
+/* Checkboxes and radios show the pointer cursor too, so every toggle reads as clickable like a button. */
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+}
+
 /* Disabled controls show the not-allowed cursor, so an inert button never looks clickable. */
 button:disabled,
 [aria-disabled="true"] {
