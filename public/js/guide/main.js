@@ -391,6 +391,10 @@ if (!input.title) input.title = "Search the book (press / or Ctrl+K)";
 // The browser's own autofill history would open over the suggestion list the
 // search draws itself, so the two dropdowns collide. Turn autofill off here.
 input.setAttribute("autocomplete", "off");
+// Tie the box to the suggestion list it drives, so a screen reader announces
+// the list as the box's own results and says it is a list-style autocomplete.
+input.setAttribute("aria-controls", "search-drop");
+input.setAttribute("aria-autocomplete", "list");
 input.addEventListener("blur", () => setTimeout(() => closeDrop(), 80));
 // Returning to a box that still holds a query reopens its suggestions: a
 // click away closes the list but keeps the query, so the reader should not
