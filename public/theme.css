@@ -1531,6 +1531,11 @@ pre {
   tab-size: 2;
 }
 
+/* List items wrap with the same balanced rag as paragraphs, so a short final line in a long list entry never dangles beneath its bullet. */
+li {
+  text-wrap: pretty;
+}
+
 /* File pickers show the pointer cursor on their browse button and inherit the page type stack, so an upload control reads like the other buttons. */
 input[type="file"]::file-selector-button {
   cursor: pointer;
