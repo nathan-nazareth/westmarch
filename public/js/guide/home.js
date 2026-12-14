@@ -247,6 +247,9 @@ const readingBanner = `
   $("toc-filter")?.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     e.preventDefault();
+    // With nothing typed, Escape hands focus back to the page (as the header
+    // search does) so a keyboard reader is never trapped in the filter.
+    if (!e.target.value) { e.target.blur(); return; }
     e.target.value = "";
     e.target.dispatchEvent(new Event("input"));
   });

@@ -1478,6 +1478,11 @@ abbr[title] {
   }
 }
 
+/* Labels bound to a control show the pointer cursor, so clicking the label text toggles its field and reads as clickable like the control itself. */
+label[for] {
+  cursor: pointer;
+}
+
 /* Search clear buttons show the pointer cursor, so the native cancel control in a search field reads as clickable like every other control. */
 input[type="search"]::-webkit-search-cancel-button {
   cursor: pointer;
