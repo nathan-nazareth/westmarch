@@ -23,7 +23,7 @@ export async function renderDictionary(presetQuery = "") {
         <input id="dict-filter" type="text" aria-label="Search the dictionary" placeholder="Search the dictionary — try mithril, or mathom…" autocomplete="off" spellcheck="false" value="${esc(presetQuery)}" />
         <button id="dict-clear" class="dict-clear" type="button" aria-label="Clear search" title="Clear search" hidden>✕</button>
       </div>
-      <p id="dict-count" class="quiet"></p>
+      <p id="dict-count" class="quiet" role="status" aria-live="polite"></p>
       <div id="dict-list"></div>
       <details class="dict-add">
         <summary>Add a word of the books</summary>
