@@ -1471,6 +1471,11 @@ abbr[title] {
   }
 }
 
+/* Search clear buttons show the pointer cursor, so the native cancel control in a search field reads as clickable like every other control. */
+input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
 /* Table cells keep figures on tabular widths, so columns of stats and years line up digit-for-digit down the table. */
 td,
 th {
