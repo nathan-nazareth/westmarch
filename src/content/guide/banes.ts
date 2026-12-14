@@ -108,7 +108,7 @@ export const BANES: Record<string, string> = {
   brand: "slain defending Dale in the War of the Ring",
 
   // ── The Wise and the fell ──
-  gandalf: "slain by the Balrog on Zirakzigil — and returned clothed in white",
+  gandalf: "slain by the Balrog on Zirakzigil, after the Fellowship's flight across the bridge of Khazad-dûm, when he struck the [[durins-bane|Balrog]] down and fell with it into the abyss — 'The Fellowship of the Ring', Book II, ch. 5, 'The Bridge of Khazad-dûm'; he returned clothed in white as Gandalf the White — 'The Two Towers', Book III, ch. 5, 'The White Rider'",
   "gandalf-the-grey": "slain by the Balrog on Zirakzigil — and returned clothed in white",
   saruman: "slain by Gríma at Bag End; his spirit wasted away westward",
   grima: "shot by the Hobbits' arrows at Bag End's gate",
