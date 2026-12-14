@@ -299,6 +299,7 @@ mark { color: var(--ink); }
   transition: color var(--duration-fast) var(--ease), border-bottom-color var(--duration-fast) var(--ease);
 }
 .backlink:hover { color: var(--rubric); border-bottom-color: var(--rubric-soft); }
+.backlink:active { color: var(--rubric); border-bottom-color: var(--rubric); }
 .backlink:focus-visible {
   outline: var(--focus-width) solid var(--rubric);
   outline-offset: var(--focus-offset);
