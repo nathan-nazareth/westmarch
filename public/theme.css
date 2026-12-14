@@ -1558,6 +1558,11 @@ summary:focus-visible {
   border-radius: var(--r-xs);
 }
 
+/* Headings break long unbroken words (compound names, URLs pasted into titles) at the edge of the column, so a title never overflows a narrow screen. */
+h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
