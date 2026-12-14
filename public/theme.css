@@ -76,6 +76,12 @@ button:disabled,
   cursor: not-allowed;
 }
 
+/* Images scale down with their column, so a wide portrait or figure never overflows the reading width. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Form controls inherit the page type stack, so inputs and selects never fall back to the browser's system font. */
 input,
 textarea,
