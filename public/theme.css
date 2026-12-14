@@ -111,6 +111,14 @@ textarea {
   cursor: progress;
 }
 
+/* Disabled form fields recede to a dimmed opacity and drop the text cursor, so an inert input reads as unavailable rather than editable. */
+input:disabled,
+textarea:disabled,
+select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 /* Superscript and subscript keep their line box, so footnote markers and chemical-style numerals never stretch the line height of the passage around them. */
 sup,
 sub {
