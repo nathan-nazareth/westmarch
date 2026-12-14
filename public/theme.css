@@ -97,6 +97,12 @@ select {
   font: inherit;
 }
 
+/* Text areas resize only vertically, so a longer note grows downward without ever pushing the reading column sideways. */
+textarea {
+  resize: vertical;
+  max-width: 100%;
+}
+
 /* Busy controls show the progress cursor, so a pending action reads as working rather than stalled. */
 [aria-busy="true"] {
   cursor: progress;
