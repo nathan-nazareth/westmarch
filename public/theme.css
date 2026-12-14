@@ -126,10 +126,11 @@ textarea {
   cursor: progress;
 }
 
-/* Disabled form fields recede to a dimmed opacity and drop the text cursor, so an inert input reads as unavailable rather than editable. */
+/* Disabled form fields and buttons recede to a dimmed opacity and drop the text cursor, so an inert control reads as unavailable rather than editable or pressable. */
 input:disabled,
 textarea:disabled,
-select:disabled {
+select:disabled,
+button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
