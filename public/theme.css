@@ -1691,6 +1691,14 @@ input[type="range"] {
   cursor: pointer;
 }
 
+/* Table captions sit below their table in the dimmed secondary tone, so a stat table's caption reads as a note on the grid rather than a heading competing with it. */
+caption {
+  caption-side: bottom;
+  color: var(--text-dim);
+  padding-top: var(--sp-2);
+  text-align: left;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
