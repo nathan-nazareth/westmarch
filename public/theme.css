@@ -116,6 +116,12 @@ video {
   height: auto;
 }
 
+/* Embedded frames and canvases scale down with their column too, so an iframe or canvas never pushes the reading width sideways on narrow screens. */
+iframe,
+canvas {
+  max-width: 100%;
+}
+
 /* The hidden attribute always hides its element, even when a page sheet sets an explicit display value, so toggled panels never leak back into view. */
 [hidden] {
   display: none !important;
