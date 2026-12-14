@@ -1614,6 +1614,12 @@ dfn {
   text-underline-offset: 0.2em;
 }
 
+/* Citations take the dimmed secondary tone in upright type, so a source credit reads as an attribution beside the passage rather than competing with it. */
+cite {
+  font-style: normal;
+  color: var(--text-dim);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
