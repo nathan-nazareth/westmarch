@@ -93,6 +93,8 @@ button::-moz-focus-inner {
 input[type="checkbox"],
 input[type="radio"] {
   cursor: pointer;
+  /* Checked boxes and radios take the deep gold accent, so toggles match the palette instead of the browser's default blue. */
+  accent-color: var(--gold-deep);
 }
 
 /* Disabled controls show the not-allowed cursor, so an inert button never looks clickable. */
