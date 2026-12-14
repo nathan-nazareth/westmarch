@@ -38,6 +38,10 @@ const statementCache = new WeakMap<ChronicleDb, Map<string, ChronicleStatement>>
 // db is byte-identical to before and the value is the same plain number.
 let totalL1Db: ChronicleDb | null = null;
 let totalL1Stmt: ChronicleStatement | null = null;
+// Matching L1 pair for the trim DELETE, so the periodic trim write reuses a
+// dedicated prepared statement instead of a WeakMap lookup on every batch.
+let trimL1Db: ChronicleDb | null = null;
+let trimL1Stmt: ChronicleStatement | null = null;
 
 /** Rows of fight history the database keeps.
  *
@@ -185,7 +189,15 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // prepared statement per (db handle, SQL) in a WeakMap. No separate L1
   // pair is kept for the trim write: the counter read uses its own pair
   // (totalL1Db/totalL1Stmt), so the two never evict each other.
-  const res = cachedStatement(db, DELETE_OLD_SQL).run(cutoff);
+  let stmt: ChronicleStatement;
+  if (db === trimL1Db) {
+    stmt = trimL1Stmt!;
+  } else {
+    stmt = cachedStatement(db, DELETE_OLD_SQL);
+    trimL1Db = db;
+    trimL1Stmt = stmt;
+  }
+  const res = stmt.run(cutoff);
   lastTrimmedTotal.set(db, total);
   return res?.changes ?? 0;
 }
