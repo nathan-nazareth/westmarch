@@ -1704,6 +1704,11 @@ time {
   font-variant-numeric: tabular-nums;
 }
 
+/* Colour swatches show the pointer cursor like the other pickers, so a colour input reads as clickable within the same control family. */
+input[type="color"] {
+  cursor: pointer;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
