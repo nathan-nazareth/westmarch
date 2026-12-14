@@ -177,6 +177,10 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // The cheaper guard first: in steady state most trims find fewer than
   // FIGHT_SLACK new duels since the last trimmed total and bail here,
   // so defer the cutoff math to the rare path that actually trims.
+  // Below the cap there is nothing to delete, so bail before the WeakMap read
+  // and never open a write transaction (lastTrimmed is always past the cap
+  // once a trim has run, so this cannot skip a needed trim).
+  if (total <= cap) return 0;
   const lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
   // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
