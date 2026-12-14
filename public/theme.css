@@ -103,6 +103,11 @@ button:disabled,
   cursor: not-allowed;
 }
 
+/* Select menus show the pointer cursor like buttons, so a dropdown reads as clickable within the same control family. */
+select {
+  cursor: pointer;
+}
+
 /* Images scale down with their column, so a wide portrait or figure never overflows the reading width. */
 img {
   max-width: 100%;
