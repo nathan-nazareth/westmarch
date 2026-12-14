@@ -1523,6 +1523,12 @@ summary {
   user-select: none;
 }
 
+/* Scrollable code blocks draw a thin scrollbar in the border tone, so a long line scrolls within the charcoal palette instead of a bulky default bar. */
+pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
