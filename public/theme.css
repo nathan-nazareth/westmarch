@@ -1423,6 +1423,13 @@ video {
   height: auto;
 }
 
+/* Abbreviations with a title show a dotted muted underline and the help cursor, so expandable terms read as hints rather than plain text. */
+abbr[title] {
+  text-decoration: underline dotted var(--text-mute);
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
