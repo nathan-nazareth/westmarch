@@ -1482,6 +1482,11 @@ th {
   font-variant-numeric: tabular-nums;
 }
 
+/* Modal dialogs veil the page in the charcoal background tone rather than the browser's default grey, so an open dialog dims the page within the palette. */
+dialog::backdrop {
+  background: rgba(11, 10, 9, 0.72);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
