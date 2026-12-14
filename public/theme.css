@@ -1620,6 +1620,11 @@ cite {
   color: var(--text-dim);
 }
 
+/* Inline quotations use typographic curly quotes, so a quoted line in the chronicle reads as printed prose rather than straight typewriter marks. */
+q {
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
