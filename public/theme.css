@@ -83,6 +83,12 @@ summary,
   cursor: pointer;
 }
 
+/* Firefox adds an inner focus padding to buttons that throws off the control's height, so the inner box is removed and focus rings draw on the control itself. */
+button::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+
 /* Disabled controls show the not-allowed cursor, so an inert button never looks clickable. */
 button:disabled,
 [aria-disabled="true"] {
