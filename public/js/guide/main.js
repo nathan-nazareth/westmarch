@@ -359,6 +359,12 @@ input.addEventListener("keydown", (e) => {
   }
 });
 input.addEventListener("blur", () => setTimeout(() => closeDrop(), 80));
+// Returning to a box that still holds a query reopens its suggestions: a
+// click away closes the list but keeps the query, so the reader should not
+// have to retype it to see the same results again.
+input.addEventListener("focus", () => {
+  if (input.value.trim() && !drop.innerHTML) input.dispatchEvent(new Event("input"));
+});
 // A mousedown outside the box that is not on a suggestion leaves the list
 // open over whatever the reader is now reading - the blur fired when focus
 // moved to the clicked element, and that element is not the input, so the
