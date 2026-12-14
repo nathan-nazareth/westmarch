@@ -1660,6 +1660,14 @@ strong {
   font-weight: 600;
 }
 
+/* Variables in running prose (placeholders a passage names, such as a speaker's
+   symbol) take the upright dimmed secondary tone, so they read as labels rather
+   than emphasis within the palette. */
+var {
+  font-style: normal;
+  color: var(--text-dim);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
