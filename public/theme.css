@@ -1536,6 +1536,12 @@ li {
   text-wrap: pretty;
 }
 
+/* Dropdown options take the raised charcoal surface and bone text, so an open select list stays inside the palette rather than the browser's default panel. */
+select option {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
 /* File pickers show the pointer cursor on their browse button and inherit the page type stack, so an upload control reads like the other buttons. */
 input[type="file"]::file-selector-button {
   cursor: pointer;
