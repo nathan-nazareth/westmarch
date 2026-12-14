@@ -1584,6 +1584,17 @@ meter {
   accent-color: var(--gold-deep);
 }
 
+/* Struck and inserted text take the muted and gold tones, so edits in a passage read within the palette rather than the browser's defaults. */
+del {
+  color: var(--text-mute);
+  text-decoration-color: var(--ember);
+}
+
+ins {
+  color: var(--gold);
+  text-decoration-color: var(--gold-deep);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
