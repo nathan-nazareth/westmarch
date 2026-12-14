@@ -168,6 +168,9 @@ window.addEventListener("popstate", () => {
   const main = document.getElementById("content");
   const before = main ? main.querySelector("h1") : null; // the heading we leave
   route();
+  // A suggestion list left open over the page we came from is stale after Back
+  // or Forward: clear it, so the new page is not covered by the old results.
+  if (drop && drop.innerHTML) closeDrop();
   // Back or Forward to an anchor (#section) opens at that anchor, as a link would.
   const hash = location.hash ? safeDecode(location.hash.slice(1)) : "";
   const target = hash ? document.getElementById(hash) : null;
