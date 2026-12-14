@@ -111,7 +111,16 @@ export async function renderGlossary(presetQuery = "") {
   // Escape clears the filter and restores the whole book — the same reset as
   // the ✕ button, reachable without leaving the keyboard while the reader
   // is narrowing the index down.
+  // Enter applies the pending debounced filter at once, as the dictionary
+  // search does, so keyboard readers never wait out the debounce.
   filterInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      clearTimeout(debounceTimer);
+      paint();
+      syncClear();
+      return;
+    }
     if (e.key !== "Escape" || !filterInput.value) return;
     e.preventDefault();
     filterInput.value = "";
