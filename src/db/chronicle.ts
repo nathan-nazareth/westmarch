@@ -38,14 +38,6 @@ const statementCache = new WeakMap<ChronicleDb, Map<string, ChronicleStatement>>
 // db is byte-identical to before and the value is the same plain number.
 let totalL1Db: ChronicleDb | null = null;
 let totalL1Stmt: ChronicleStatement | null = null;
-// Dedicated L1 pair for the trim's write: the steady-state flush/trim
-// batch alternates the counter read with the DELETE, and each flips the
-// shared last-used pair, so the shared-L1 trim write missed on every
-// batch that followed a counter read and fell back to the WeakMap path.
-// A (db, stmt) pair dedicated to the DELETE keeps the write at two
-// identity compares and one .run() regardless of what the counter read
-// did with the shared pair; a miss falls through to chronicleStatement
-// unchanged, so the first call per db is byte-identical to before.
 
 /** Rows of fight history the database keeps.
  *
