@@ -52,7 +52,7 @@ export const BANES: Record<string, string> = {
   amdir: "slain at the Nirnaeth Arnoediad, the Battle of Unnumbered Tears, in the same ruin that claimed [[huor|Huor]] and [[hador-lorindol|Hador]] — 'The Silmarillion', 'Of the Fifth Battle: Nirnaeth Arnoediad'",
   "haldir-of-brethil": "Haldir son of Haldan, captain of [[beleg]]'s company when [[turin]] took refuge in Brethil; no clear record of his end remains — the tales say only that he was slain at the Nirnaeth Arnoediad — 'The Silmarillion', 'The Tragedy of Túrin Turambar'",
   morwen: "died at the Stone of the Hapless, worn out by her wanderings, after she had gone far and long seeking her lost children [[turin|Túrin]] and [[nienor|Nienor]] through the wilds of Beleriand; her husband [[hurin|Húrin]] had been held captive by [[melkor-prime|Morgoth]] and the tale of her house ends in her grief — 'The Silmarillion', 'The Tragedy of Túrin Turambar'",
-  nienor: "leapt from the cliff at Cabed-en-Aras",
+  nienor: "twin sister of [[turin|Turin]] and daughter of [[hurin|Hurin]] and [[morwen|Morwen]]; after she had lost her memory and wedded her own brother unknowing, she came to the cliff at Cabed-en-Aras and leapt into the gorge when she recovered her memory and learned the truth - 'The Silmarillion', 'Of Turin Turambar'",
   turin: "fell upon his sword at Amon Rûdh, when Glaurung's words revealed the doom of him who had fled from Nargothrond; his body and Míriel's were laid at Cabed-en-Aras, and the stream parted round the stone — 'The Silmarillion', 'The Tragedy of Túrin Turambar'",
   finduilas: "slain by orcs, pinned to a tree in the Forest of Brethil",
   huor: "slain defending the rearguard at the Nirnaeth, pierced by a venomed arrow",
