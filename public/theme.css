@@ -1471,6 +1471,11 @@ abbr[title] {
   cursor: help;
 }
 
+/* Custom controls marked aria-disabled recede to the same dimmed opacity as native disabled fields, so every inert control reads alike. */
+[aria-disabled="true"] {
+  opacity: 0.55;
+}
+
 /* Users who ask for more contrast get the muted tone lifted to the dim secondary tone, so hints and captions stay legible on the charcoal stack. */
 @media (prefers-contrast: more) {
   :root {
