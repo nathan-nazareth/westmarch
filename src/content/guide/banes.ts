@@ -116,7 +116,7 @@ export const BANES: Record<string, string> = {
   nazgul: "perished when the One Ring was destroyed in Mount Doom",
   khamul: "perished when the One Ring was destroyed in Mount Doom",
   "durins-bane": "slain by Gandalf on Zirakzigil",
-  gothmog: "slain by Ecthelion in the fountains of Gondolin",
+  gothmog: "Lord of Balrogs, slain by [[ecthelion|Ecthelion]] of the Fountain in the fountains of [[gondolin|Gondolin]] during the sack of the city — 'The Silmarillion', 'Of the Fall of Gondolin'",
 
   // ── The Shire ──
 
