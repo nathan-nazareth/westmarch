@@ -65,7 +65,9 @@ video {
   height: auto;
 }
 
+/* The page reserves its scrollbar gutter, so opening a panel that adds or removes scrolling never shifts the layout sideways. */
 html {
+  scrollbar-gutter: stable;
   text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
