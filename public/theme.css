@@ -1638,6 +1638,11 @@ abbr[title] {
   text-underline-offset: 0.2em;
 }
 
+/* Small print (sources, captions, footnote asides) takes the dimmed secondary tone, so fine print recedes behind the passage it annotates. */
+small {
+  color: var(--text-dim);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
