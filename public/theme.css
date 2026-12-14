@@ -1568,6 +1568,12 @@ h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
 }
 
+/* Tables collapse their cell borders into one hairline grid, so stat tables sit as a single block on the charcoal stack instead of boxed cells. */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
