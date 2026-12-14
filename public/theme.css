@@ -1631,6 +1631,13 @@ output {
   font-family: var(--font-mono);
 }
 
+/* Abbreviations that carry a title show the help cursor and a dotted muted underline, so an expandable term reads as hoverable within the palette. */
+abbr[title] {
+  cursor: help;
+  text-decoration: underline dotted var(--text-mute);
+  text-underline-offset: 0.2em;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
