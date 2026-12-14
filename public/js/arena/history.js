@@ -856,7 +856,7 @@ export function renderRanks() {
     if (partner) q.set("b", partner.slug);
     const li = document.createElement("li");
     const linkLabel = partner
-      ? `replay ${esc(c.name)} vs ${esc(partner.name)} (ranked ${rank})`
+      ? `replay ${esc(c.name)} vs ${esc(partner.name)} (ranked ${rank}) — opens the full duel`
       : `replay ${esc(c.name)} (ranked ${rank})`;
     // The species/power detail renders in the `.p` span *outside* the rank
     // link, so it is visible but not part of the link's accessible name: a

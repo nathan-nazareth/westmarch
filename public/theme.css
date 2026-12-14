@@ -76,6 +76,13 @@ button:disabled,
   cursor: not-allowed;
 }
 
+/* Form controls inherit the page type stack, so inputs and selects never fall back to the browser's system font. */
+input,
+textarea,
+select {
+  font: inherit;
+}
+
 /* Busy controls show the progress cursor, so a pending action reads as working rather than stalled. */
 [aria-busy="true"] {
   cursor: progress;
