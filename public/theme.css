@@ -1460,6 +1460,12 @@ abbr[title] {
   }
 }
 
+/* Table cells keep figures on tabular widths, so columns of stats and years line up digit-for-digit down the table. */
+td,
+th {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
