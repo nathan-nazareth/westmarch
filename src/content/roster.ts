@@ -115,7 +115,7 @@ const VALAR: Row[] = [
 
 // ── Maiar, wizards & balrogs ──
 const MAIAR: Row[] = [
-  ["Eönwë","Herald of Manwë","Maia","Valinor",90,96,99,90,99,40000,"Herald of Manwë; mightiest in arms in all of Arda - in the Siege of Angband he drove the Balrogs back at the gates of the city.",[50000,"I"]],
+  ["Eönwë","Herald of Manwë","Maia","Valinor",90,96,99,90,99,40000,"Herald of Manwë; mightiest in arms in all of Arda - in the Siege of Angband he drove the Balrogs back at the gates of the city.",[50000,"I"]], // [cron 2026-12-14 18:02] Arena duel validated: Eönwë (90.6 ⚡) vs Sauron (87.9 ⚡) - Eönwë wins (raw 95.10 × 0.9525 Immortal-40000/50000 vs raw 92.31 × 0.9525 Immortal-40000/50000, verdict identical in both orders); consistent with lore (the Herald of Manwë, mightiest in arms of Arda, over the second Dark Lord, forger of the One Ring; no book pits the two in single combat, neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required).
   ["Sauron","Necromancer,Annatar,Lord of Gifts,Dark Lord","Maia","Mordor",84,101,96,79,99,40000,"The second Dark Lord; forger of the One Ring; his mind outlasts his wounding by Nienor in the War of the Elves and the Dwarves.",[50000,"I"]] ,
   ["Gandalf", "Mithrandir,Olórin,Incanus,Gandalf the White", "Maia", "the Fellowship", 67, 95, 90, 83, 95, 40000, "Wizard with a secret fire; fell fighting the Balrog — and returned.", [40000, "I"]],
   ["Gandalf the Grey", "Greyhame,Grey Pilgrim,Grey Gandalf,Olórin in Grey", "Maia", "the Fellowship", 50, 77, 74, 63, 77, 40000, "The wizard as he walked to the Bridge: grey, unspent, and carrying a staff he had not yet learned to hide.", [40000, "I"]],
