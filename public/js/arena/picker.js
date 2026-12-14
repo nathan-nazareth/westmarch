@@ -372,7 +372,11 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   if (!quiet) clearResult();
   state[side] = c;
   const clearBtn = $(`clear-${side}`);
-  if (clearBtn) clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter`);
+  if (clearBtn) {
+    clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter`);
+    // Mirror the label as a hover tooltip so a mouse reader sees what × will clear.
+    clearBtn.title = `Clear ${side === "a" ? "first" : "second"} fighter`;
+  }
   const searchStatus = document.getElementById(`search-status-${side}`);
   if (searchStatus) {
     const bothReady = Boolean(state.a && state.b);
@@ -580,7 +584,10 @@ export function fmtAge(age) {
 export function clearSide(side, { focus = true, keepText = false } = {}) {
   state[side] = null;
   const clearBtn = $(`clear-${side}`);
-  if (clearBtn) clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter search`);
+  if (clearBtn) {
+    clearBtn.setAttribute("aria-label", `Clear ${side === "a" ? "first" : "second"} fighter search`);
+    clearBtn.title = `Clear ${side === "a" ? "first" : "second"} fighter search`;
+  }
   $(`card-${side}`).hidden = true;
   $(`hint-${side}`).hidden = false;
   $(`badge-${side}`).hidden = true;
