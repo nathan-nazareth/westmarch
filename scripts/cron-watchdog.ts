@@ -68,7 +68,17 @@ for (const job of stale) {
   console.log(`cleared stale lock on ${job.id.slice(0, 8)} (held since ${job.locked_at})`);
 }
 
-// 3. Report, so the cron run's own output shows what happened.
+// 3. Count runs that did no work: tool-call markup printed as text, or no real output.
+const recent = db
+  .query("SELECT output FROM cron_runs WHERE started_at > ?")
+  .all(new Date(Date.now() - 3_600_000).toISOString()) as { output: string | null }[];
+const MARKUP = /<invoke|<parameter|_call_placeholder|tool_call/;
+const idle = recent.filter((r) => {
+  const text = String(r.output ?? "");
+  return MARKUP.test(text) || text.trim().length < 20;
+}).length;
+
+// 4. Report, so the cron run's own output shows what happened.
 const summary = db
   .query(
     `SELECT COUNT(*) AS total,
@@ -79,5 +89,5 @@ const summary = db
   .get() as { total: number; enabled: number; locked: number };
 const held = locked.length - stale.length;
 console.log(
-  `watchdog: ${summary.enabled}/${summary.total} enabled, ${summary.locked} locked, ${paused.length} re-enabled, ${stale.length} locks cleared, ${held} still running`,
+  `watchdog: ${summary.enabled}/${summary.total} enabled, ${summary.locked} locked, ${paused.length} re-enabled, ${stale.length} locks cleared, ${held} still running, ${idle}/${recent.length} idle runs in last hour`,
 );

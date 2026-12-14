@@ -78,13 +78,7 @@ summary,
   cursor: pointer;
 }
 
-/* Disabled controls show the not-allowed cursor, so an inert button never invites a click. */
-button:disabled,
-[aria-disabled="true"] {
-  cursor: not-allowed;
-}
-
-/* Disabled controls drop the pointer to the not-allowed cursor, so an inert button never reads as clickable. */
+/* Disabled controls show the not-allowed cursor, so an inert button never looks clickable. */
 button:disabled,
 [aria-disabled="true"] {
   cursor: not-allowed;

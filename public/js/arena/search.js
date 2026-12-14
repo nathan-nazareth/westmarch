@@ -152,7 +152,9 @@ export function searchRoster(q, excludeSlug) {
   // browse list renders instead of throwing on undefined.
   // Trim first so a stray leading or trailing space (common after pasting a
   // name) still gets the browse list rather than a spurious near-miss.
-  const qn = normalize(String(q ?? "").trim());
+  // Strip trailing sentence punctuation the same way topScore does, so "Gandalf?"
+  // finds Gandalf instead of dropping to the near-miss list.
+  const qn = normalize(String(q ?? "").trim().replace(/[?!.,;:]+$/, ""));
   if (!store.searchIndex) return [];
   // An empty query is the top-powers browse. A lone character falls through
   // to the scoring path instead: the prefix tier (85) surfaces every name
