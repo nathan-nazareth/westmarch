@@ -316,9 +316,11 @@ input.addEventListener("keydown", (e) => {
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     if (!list.length) return;
     e.preventDefault();
+    // With nothing highlighted yet (-1), ArrowUp should land on the last
+    // row, not on the second-to-last one that the modular formula gave.
     highlight = e.key === "ArrowDown"
       ? (highlight + 1) % list.length
-      : (highlight - 1 + list.length) % list.length;
+      : highlight < 0 ? list.length - 1 : (highlight - 1 + list.length) % list.length;
     paintHighlight();
   } else if (e.key === "Enter") {
     e.preventDefault();
