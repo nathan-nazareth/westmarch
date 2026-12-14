@@ -152,8 +152,8 @@ canvas {
 
 /* Keyboard focus shows the lifted gold ring, so it reads as part of the palette. */
 :focus-visible {
-  outline: 2px solid var(--gold-bright);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--gold-bright);
+  outline-offset: var(--focus-offset);
 }
 
 /* Pointer focus draws no ring, so a mouse click on a control never leaves a stray gold outline behind. */

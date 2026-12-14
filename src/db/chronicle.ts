@@ -145,6 +145,9 @@ export function fightTotal(db: ChronicleDb): number {
 // periodic trims between duels would otherwise open a rollback-journal
 // write that changes nothing).
 const lastTrimmedTotal = new WeakMap<ChronicleDb, number>();
+// Dedicated L1 pair for the trim DELETE (see the note above totalL1Db).
+let deleteL1Db: ChronicleDb | null = null;
+let deleteL1Stmt: ChronicleStatement | null = null;
 
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // Hoist the two module-scope caps into plain locals at the top of the
@@ -200,7 +203,15 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // handle, or the first call per db — falls through to chronicleStatement
   // unchanged and refreshes it, so the first call per db is byte-identical
   // to before and the DELETE work is the same.
-  const res = cachedStatement(db, DELETE_OLD_SQL).run(cutoff);
+  let deleteStmt: ChronicleStatement;
+  if (db === deleteL1Db) {
+    deleteStmt = deleteL1Stmt!;
+  } else {
+    deleteStmt = cachedStatement(db, DELETE_OLD_SQL);
+    deleteL1Db = db;
+    deleteL1Stmt = deleteStmt;
+  }
+  const res = deleteStmt.run(cutoff);
   lastTrimmedTotal.set(db, total);
   return res?.changes ?? 0;
 }
