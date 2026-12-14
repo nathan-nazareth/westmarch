@@ -1709,6 +1709,11 @@ input[type="color"] {
   cursor: pointer;
 }
 
+/* The file picker's "Choose file" button shows the pointer cursor too, so an upload control reads as clickable like the other buttons. */
+input[type="file"]::file-selector-button {
+  cursor: pointer;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
