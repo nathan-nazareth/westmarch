@@ -1654,6 +1654,12 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
+/* Strong text sits at a 600 weight rather than the heavy bold, so emphasis in the serif-and-sans stack stays measured against the charcoal ground. */
+b,
+strong {
+  font-weight: 600;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
