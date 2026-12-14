@@ -182,6 +182,17 @@ window.addEventListener("popstate", () => {
 // The header search form must never submit — it searches as you type.
 document.getElementById("search-form")?.addEventListener("submit", (e) => e.preventDefault());
 
+// Escape in the header search closes its suggestion list, so a reader can
+// dismiss stale results without tabbing away. One delegated listener, no inline handler.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.target?.id !== "search-input") return;
+  const list = document.getElementById("search-drop");
+  if (list && !list.hidden && list.innerHTML) {
+    e.preventDefault();
+    closeDrop();
+  }
+});
+
 // ── Header search ─────────────────────────────────────────────────────────
 const input = $("search-input"), drop = $("search-drop");
 // Hint for keyboard users: reveal the shortcut once the page has loaded,
