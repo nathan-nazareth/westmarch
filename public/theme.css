@@ -1518,6 +1518,11 @@ h3[id] {
   scroll-margin-top: var(--sp-5);
 }
 
+/* Disclosure summaries stay unselectable, so a quick click to open or close a panel never highlights its heading text. */
+summary {
+  user-select: none;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
