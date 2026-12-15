@@ -115,6 +115,16 @@ document.addEventListener("mouseout", (e) => {
 });
 window.addEventListener("scroll", hideTip, { passive: true });
 window.addEventListener("blur", hideTip);
+// The tip sits on top of the sentence the reader is trying to read, and until
+// now the only way to clear it was to move the pointer off the word — which a
+// touch reader, who has no hover to leave, cannot do at all. Escape, or a
+// press anywhere that is not a hint word, dismisses it.
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") hideTip();
+});
+document.addEventListener("pointerdown", (e) => {
+  if (!e.target.closest?.(".hint-word")) hideTip();
+});
 
 // ── Page hookup ──
 
