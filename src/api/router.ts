@@ -1621,14 +1621,20 @@ const HOT_FIGHT_SCAN = 8;
         // stamp is ever consumed), so the counter increment is gated here: the
         // read-only POST pays neither the increment nor the mask on the arena's
         // hottest write route, while the writable path is byte-identical.
-        pendingStampDuels++;
+        // Fold the probe's counter read into the increment: the old form
+        // re-loaded the closure cell for the & 63 mask test after the write,
+        // so the hot duel path paid a second read of the value it had just
+        // produced — one pre-increment into a stack local feeds both the
+        // write and the mask test, and the masked value is bit-identical on
+        // every duel.
+        const stampProbe = ++pendingStampDuels;
         // The stamp only changes at second boundaries, so instead of calling
         // Date.now() and Math.floor() on every duel to re-derive the current
         // second, remember the millisecond at which the stamp expires and
         // re-stamp only once it has been crossed: a same-second burst of
         // bouts pays one Date.now() call and a single range compare, and the
         // string build runs at most once per second instead of once per duel.
-        if ((pendingStampDuels & 63) === 0 || stampSecond < 0) {
+        if ((stampProbe & 63) === 0 || stampSecond < 0) {
           // The hoisted intrinsic (same stack local the version probe uses):
           // the 64-duel stamp probe pays a direct call instead of a global-
           // object Date.now property lookup; Date.now is a stable intrinsic,
