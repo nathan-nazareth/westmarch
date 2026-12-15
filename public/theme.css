@@ -1033,7 +1033,7 @@ dialog {
   min-width: 0;
   background: var(--surface-1);
   color: var(--text);
-  border: 1px solid var(--border-soft);
+  border: var(--hairline) solid var(--border-soft); /* the modal stroke rides the shared --hairline token instead of a free 1px literal, so a stroke refresh reaches the dialog beside every other hairline border in this sheet - one source. */
   border-radius: var(--r-md);
   padding: var(--sp-4) var(--sp-5);
 }
