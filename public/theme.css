@@ -1886,6 +1886,15 @@ select:user-invalid {
   font-variant-numeric: tabular-nums;
 }
 
+/* Editorial marks read in the palette: a struck-through word takes the ember alert tone, and a newly inserted word takes the gold accent, so an edit in the text carries the same signal colours as an error or a focus. */
+del {
+  text-decoration-color: var(--ember);
+}
+
+ins {
+  text-decoration-color: var(--gold);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -10,7 +10,20 @@ const RE_COMBINING = /[\u0300-\u036f]/g;
 // text while still accepting the accent-free spellings the scorer (core's
 // normalize) already matches — typing "eomer" highlights "Éomer" instead
 // of leaving a hit unmarked.
-const alignedNorm = (s) => [...s].map((ch) => ch.normalize("NFD").replace(RE_COMBINING, "").toLowerCase()).join("");
+// The accent-stripped form of a single codepoint depends only on that
+// codepoint, so memoize it: names reuse the same few accented letters on
+// every keystroke, and the old per-char normalize("NFD") paid O(n) string
+// work for each of the O(n) chars — one O(n²) pass per mark() call.
+const alignedChar = new Map();
+const alignedCharOf = (ch) => {
+  let m = alignedChar.get(ch);
+  if (m === undefined) {
+    m = ch.normalize("NFD").replace(RE_COMBINING, "").toLowerCase();
+    alignedChar.set(ch, m);
+  }
+  return m;
+};
+const alignedNorm = (s) => [...s].map(alignedCharOf).join("");
 function mark(text, query) {
   if (!query) return esc(text);
   const q = alignedNorm(text);
