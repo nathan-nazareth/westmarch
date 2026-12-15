@@ -256,7 +256,15 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
     const w = words[i];
     const first = w[0];
     if (first === undefined) continue;
-    if (STOP_WORD_SET.has(w.toLowerCase())) continue;
+    // The only stop words are "of" (2) and "the" (3) — a word of any other
+    // length can never equal one after lowercasing, so gate the
+    // toLowerCase() call on the length: every name word that is not 2 or 3
+    // characters long now skips the fresh lowercased-string allocation and
+    // the Set hash it paid on every card miss. Words of length 2 or 3
+    // still take the identical Set probe, so the initials — and the
+    // rendered card — stay byte-for-byte the same.
+    const wl = w.length;
+    if ((wl === 2 || wl === 3) && STOP_WORD_SET.has(w.toLowerCase())) continue;
     initialsRaw += first;
   }
   const initials = xmlEscape(initialsRaw.toUpperCase());
