@@ -152,6 +152,8 @@ select {
 input[type="range"] {
   cursor: pointer;
   accent-color: var(--gold-deep);
+  /* The range track skips the double-tap zoom delay like the other touch controls in the shared touch-action rule, so a tap-and-drag on the track responds at once on touch screens. */
+  touch-action: manipulation;
 }
 
 /* Form controls inherit the page type stack, so inputs, selects and buttons never fall back to the browser's system font. */

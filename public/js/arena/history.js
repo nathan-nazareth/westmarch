@@ -151,6 +151,23 @@ function wireHistoryList(ul) {
       prefill();
       return;
     }
+    // The empty chronicle's "Choose two warriors" door jumps to the search box
+    // with a native fragment, but a fragment navigation never focuses an input,
+    // so the reader lands scrolled to the box without their hands on it. Hand
+    // the keys over the same way the replay fallback does — focus side A's box,
+    // bring it into view, and select any backfilled name so the next keystroke
+    // replaces it — so one tap on the empty state is one keystroke from typing.
+    const choose = target ? target.closest('a[href="#input-a"]') : null;
+    if (choose) {
+      e.preventDefault();
+      const inputA = $("input-a");
+      if (inputA) {
+        inputA.focus({ preventScroll: true });
+        inputA.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
+        inputA.select();
+      }
+      return;
+    }
     const clearBtn = target?.closest("[data-history-clear]");
     if (clearBtn) {
       // Two-step guard: the first tap asks, the second confirms; the
