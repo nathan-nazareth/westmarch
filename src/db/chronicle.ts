@@ -200,6 +200,15 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
     stmt = cachedStatement(db, DELETE_OLD_SQL);
     trimL1Db = db;
     trimL1Stmt = stmt;
+    // Adopt the new handle's own watermark as it enters the L1 pair: the
+    // guard above read lastTrimmedTotal for this handle, so mirror that value
+    // instead of leaving trimL1Last holding the previous handle's total. A
+    // stale mirror made every later guard on this handle compare against a
+    // foreign total, which could suppress trims it owed (the table then grew
+    // past cap + slack, so the next real trim had more pages to dirty and the
+    // bundled database carried more rows). The mirror now matches the WeakMap
+    // exactly, so the L1 hit and the WeakMap read return the same number.
+    trimL1Last = lastTrimmedTotal.get(db) ?? -1;
   }
   const res = stmt.run(cutoff);
   lastTrimmedTotal.set(db, total);
