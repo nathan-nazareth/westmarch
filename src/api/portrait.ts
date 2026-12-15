@@ -99,6 +99,29 @@ const CHAR_WIDTHS: Record<string, number> = {
 const DEFAULT_CHAR_WIDTH = 900;
 
 /**
+ * The same measured widths, flattened onto the code-unit axis.
+ *
+ * textUnits walks a name on the portrait miss path and indexed the record
+ * with `widths[text[i]]`, which materialises a one-character string and
+ * hashes it as a property key for every position. The widths are the same
+ * numbers read by charCodeAt instead: one integer load, no allocation, no
+ * hash. Characters the table never measured keep the DEFAULT_CHAR_WIDTH the
+ * record lookup fell back to, so every total — and therefore every rendered
+ * card — stays byte-identical.
+ */
+const CHAR_WIDTH_BY_CODE: Uint16Array = (() => {
+  let top = 0;
+  for (const ch in CHAR_WIDTHS) {
+    const code = ch.charCodeAt(0);
+    if (code > top) top = code;
+  }
+  const t = new Uint16Array(top + 1).fill(DEFAULT_CHAR_WIDTH);
+  for (const ch in CHAR_WIDTHS) t[ch.charCodeAt(0)] = CHAR_WIDTHS[ch] ?? DEFAULT_CHAR_WIDTH;
+  return t;
+})();
+const CHAR_WIDTH_BY_CODE_LEN = CHAR_WIDTH_BY_CODE.length;
+
+/**
  * A browser may draw the face a little wider than the face measured here, so
  * the estimate is padded — the card must never lose a letter to the frame.
  */
@@ -118,20 +141,21 @@ const UNIT_CACHE = new Map<string, number>();
 function textUnits(text: string): number {
   let units = UNIT_CACHE.get(text);
   if (units === undefined) {
-    // Hoist the module-scope width table and its fallback to locals so the
-    // per-character scan indexes a plain local record instead of re-resolving
-    // the module binding on every iteration of the hottest portrait loop.
-    const widths = CHAR_WIDTHS;
-    const fallback = DEFAULT_CHAR_WIDTH;
+    // Hoist the flattened width table and its length to locals so the
+    // per-character scan indexes a plain local typed array instead of
+    // re-resolving the module binding on every iteration of the hottest
+    // portrait loop.
+    const byCode = CHAR_WIDTH_BY_CODE;
+    const len = CHAR_WIDTH_BY_CODE_LEN;
     units = 0;
     for (let i = 0; i < text.length; i++) {
-      // One plain record read plus a branch instead of `?? DEFAULT_CHAR_WIDTH`:
-      // the nullish coalescing reloaded the module-scope fallback binding on
-      // every measured character (the common case — the table covers the whole
-      // roster alphabet) just to find it present. The stored total is the
-      // same integer, so the sized cards stay byte-identical.
-      const w = widths[text[i]];
-      units += w === undefined ? fallback : w;
+      // One integer-indexed load behind a bounds test: no one-character
+      // string is built and no property key is hashed per position, and the
+      // unmeasured-character fallback stays a single constant read. The
+      // stored total is the same integer the record lookup produced, so the
+      // sized cards stay byte-identical.
+      const code = text.charCodeAt(i);
+      units += code < len ? byCode[code] : DEFAULT_CHAR_WIDTH;
     }
     UNIT_CACHE.set(text, units);
   }
