@@ -671,6 +671,19 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// "/" focuses the first warrior's search from anywhere on the board, matching
+// the guide's shortcut. Typing inside a field keeps its literal "/".
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  const input = $("input-a");
+  if (!input) return;
+  e.preventDefault();
+  input.focus({ preventScroll: true });
+  input.select();
+});
+
 // "Esc" dismisses the verdict and resets the board — consistent with the
 // keyboard hint that already advertises it, and mirroring the guide search.
 
