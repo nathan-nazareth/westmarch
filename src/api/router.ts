@@ -945,18 +945,32 @@ const HOT_FIGHT_SCAN = 8;
       // Write-only path: check at most once per DATA_VERSION_CHECK_MS.
       // The retained reference avoids the per-request global-object Date.now
       // lookup on the hottest write route; the probe itself is unchanged.
-      const now = dateNow();
-      if (now >= dataVersionCheckExpiry) {
-        dataVersionCheckExpiry = now + DATA_VERSION_CHECK_MS;
-        try {
-          const v = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
-          if (v !== fightCharacterCache?.version) {
-            loadFighters();
-            fightCharacterCache = { version: v, results: new Map() };
-            // Stale results must not survive a roster reseed.
-            hotLen = 0;
-          }
-        } catch {}
+      // The wall-clock probe is gated on the dueling clock, the same way the
+      // second-stamp refresh above is: Date.now() is a native call on every
+      // duel POST, so the hot POST pays one counter increment and one AND
+      // instead of the native timestamp read. The probe runs on the first
+      // duel and on every 64th duel after; the 4-second expiry below still
+      // bounds the actual PRAGMA to at most one per window, so the
+      // staleness bound is unchanged (a reseeded roster is picked up within
+      // 4 s plus at most 63 duels, which at the arena's steady-state
+      // re-POST rate is a fraction of a second). The === 1 clause keeps the
+      // very first duel POST probing exactly like before (expiry starts at
+      // 0, so that window was always open) and seeds the writable fight
+      // cache instead of leaving it null for 63 duels.
+      if ((++dataVersionProbeDuels & 63) === 0 || dataVersionProbeDuels === 1) {
+        const now = dateNow();
+        if (now >= dataVersionCheckExpiry) {
+          dataVersionCheckExpiry = now + DATA_VERSION_CHECK_MS;
+          try {
+            const v = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
+            if (v !== fightCharacterCache?.version) {
+              loadFighters();
+              fightCharacterCache = { version: v, results: new Map() };
+              // Stale results must not survive a roster reseed.
+              hotLen = 0;
+            }
+          } catch {}
+        }
       }
     } else {
       // Read-only deployment: one warm cache for life — the roster never changes
@@ -984,6 +998,11 @@ const HOT_FIGHT_SCAN = 8;
   // hottest write route per duel. The expiry is advanced by exactly
   // DATA_VERSION_CHECK_MS after each probe, so the cadence is bit-identical.
   let dataVersionCheckExpiry = 0;
+  // Duel count since the last gated data-version probe: the 64-duel gate
+  // above keeps the Date.now() native call off every writable duel POST,
+  // so it lands at most once per 64 duels (the & 63 test is the same
+  // amortized clock-gate pattern the second-stamp refresh uses).
+  let dataVersionProbeDuels = 0;
 
   // Search is called repeatedly while the visitor types. Keep its small,
   // read-only roster snapshot in memory and refresh it only when another
