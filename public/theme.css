@@ -1307,6 +1307,11 @@ tbody tr {
   transition: background var(--t-fast) var(--ease);
 }
 tbody tr:hover { background: var(--surface-2); }
+/* Keyboard focus draws the same wash as hover, so a row that holds a focused
+   link or control answers a tab stop the way it already answers the pointer -
+   the row's own transition above carries the ease, so no second timing value
+   and no new palette step are introduced. */
+tbody tr:focus-within { background: var(--surface-2); }
 /* Multi-line cells align their first line to the row's top edge instead of
    the browser's baseline: a wrapped label sitting in a tall numeric column
    keeps its reading order against the cell above it — one quiet alignment
