@@ -104,9 +104,6 @@ h1 {
     background-color var(--duration-fast) var(--ease),
     box-shadow var(--duration-fast) var(--ease);
 }
-.searchbox.has-text input {
-  padding-right: 44px; /* let the clear button have room without overlapping the typed text */
-}
 .searchbox input:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 /* Ring both inputs simultaneously during tab navigation so the reader never
    loses track of which slot is waiting for input — the other stays quietly
