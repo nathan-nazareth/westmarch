@@ -143,6 +143,7 @@ select {
 /* Range slider thumbs show the pointer cursor like the other interactive controls, so the value control reads as pressable within the same family. */
 input[type="range"] {
   cursor: pointer;
+  accent-color: var(--gold-deep);
 }
 
 /* Form controls inherit the page type stack, so inputs, selects and buttons never fall back to the browser's system font. */
