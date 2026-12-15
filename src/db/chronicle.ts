@@ -137,6 +137,17 @@ export function fightTotal(db: ChronicleDb): number {
   if (db === totalL1Db) {
     return totalL1Stmt!.get().n as number;
   }
+  // Second-most-recent handle: the shared WeakMap L1 (weakL1*) already holds
+  // a prepared statement for this handle. When it is the counter SELECT itself
+  // — the steady state that alternates counter reads with trims on a second db
+  // handle — reuse that cached statement object directly instead of paying the
+  // WeakMap.get + Map.get fall-through. It is the identical object
+  // cachedStatement would return, so the read is byte-identical.
+  if (db === weakL1Db && weakL1Sql === SELECT_TOTAL_SQL && weakL1Stmt) {
+    totalL1Db = db;
+    totalL1Stmt = weakL1Stmt;
+    return weakL1Stmt.get().n as number;
+  }
   const stmt = cachedStatement(db, SELECT_TOTAL_SQL);
   totalL1Db = db;
   totalL1Stmt = stmt;
