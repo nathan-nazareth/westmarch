@@ -168,11 +168,12 @@ a {
   touch-action: manipulation;
 }
 
-/* Disabled form fields and buttons recede to a dimmed opacity and drop the text cursor, so an inert control reads as unavailable rather than editable or pressable. */
+/* Disabled form fields, buttons and range sliders recede to a dimmed opacity and drop the text cursor, so an inert control reads as unavailable rather than editable or pressable. */
 input:disabled,
 textarea:disabled,
 select:disabled,
-button:disabled {
+button:disabled,
+input[type="range"]:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
