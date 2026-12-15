@@ -352,7 +352,25 @@ if (tapeEl) {
     // without tabbing away from the tape.
     if (e.key.toLowerCase() === "s") {
       const swap = $("swap-btn");
-      if (!swap || swap.disabled) return;
+      if (!swap || swap.disabled) {
+        // Swapping stays locked while a duel unfolds or both sides hold the
+        // same warrior: a keyboard reader resting on a tape row pressing S
+        // otherwise gets no cue that the keypress did nothing (the document
+        // listener owns S everywhere else, so this row's own path is the
+        // only one they hit). Point at the locked button the way the
+        // document-level inert S path does — a nearest-block scroll plus a
+        // brief outline pulse, skipped under reduced motion, where the lock
+        // state is already visible.
+        if (swap && !REDUCED) {
+          const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+          swap.scrollIntoView({ block: "nearest" });
+          swap.animate(
+            [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+            { duration: 500, easing: "ease-out" },
+          );
+        }
+        return;
+      }
       e.preventDefault();
       swap.click();
       return;
