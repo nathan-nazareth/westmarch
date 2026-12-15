@@ -171,8 +171,13 @@ function normaliseQuery(q) {
       // either end, so a quoted paste finds its fighter like a typed one.
       .replace(/^[\u0022\u0027`]+|[\u0022\u0027`]+$/g, "")
       .replace(/^[\u201C\u201D\u2018\u2019\u201E\u201F]+|[\u201C\u201D\u2018\u2019\u201E\u201F]+$/g, "")
-      .replace(/^[?!.,;:]+/, "")
-      .replace(/[?!.,;:]+$/, "")
+      .replace(/^[?!.,;:\-–—_]+/, "")
+      .replace(/[?!.,;:\-–—_]+$/, "")
+      // Pasted and shared names often carry joining hyphens or dashes
+      // ("gandalf-the-grey", a dash-trailing "Fëanor—"): strip them on
+      // either end so the query reaches the scorer as a clean word run,
+      // like a typed one. Interior hyphens stay — a hyphenated alias still
+      // matches on its own exact spelling.
       // Ellipses are stray punctuation no fighter name ever contains — a
       // trailing "gandalf…", a leading "…gandalf", or a mid-name truncation
       // paste like "gandalf… the grey" all shred the query into unmatchable
