@@ -141,6 +141,15 @@ export async function renderGlossary(presetQuery = "") {
 
   function paint() {
     const shown = current();
+    // Keep the address bar in step with the box: a refresh, a share, or a
+    // Back/forward must land on the filter the reader is actually looking at,
+    // not the ?q= the page was opened with. replaceState, not pushState — the
+    // book's own Back button must not walk through the filter's states.
+    {
+      const q = filterInput.value.trim();
+      const target = `/guide/glossary${q ? `?q=${encodeURIComponent(q)}` : ""}`;
+      if (location.pathname + location.search !== target) history.replaceState(null, "", target);
+    }
     const q = filterInput.value.trim();
     countEl.textContent = q
       ? `${shown.length} entr${shown.length === 1 ? "y" : "ies"} for “${q}”`
