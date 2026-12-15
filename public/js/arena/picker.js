@@ -1071,6 +1071,13 @@ export function wireSearchBoxes() {
           if (state[side] && state[side].slug === list[activeIdx[side]].slug) advanceFocus(side);
           return;
         }
+        // Leaving the box without adopting a highlighted row: dismiss the open
+        // results list, so the input stops claiming aria-expanded and a stale
+        // dropdown does not linger on the side the reader just tabbed away
+        // from. The status line keeps its "selected" confirmation when one is
+        // standing (closeDrop preserves it); arrows or a new keystroke re-open
+        // the list on the reader's return.
+        if (list.length) closeDrop(side);
         if (side === "a" && !state.b) {
           e.preventDefault();
           const next = $("input-b");
