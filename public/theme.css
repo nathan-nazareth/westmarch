@@ -1937,6 +1937,12 @@ ins {
   animation: target-wash-dim 1.2s var(--ease) 0.3s both;
 }
 
+/* Elements marked inert recede to the same dimmed opacity as disabled fields and drop the text cursor, so a section temporarily pulled out of the tab order reads as unavailable beside the disabled controls it joins. */
+[inert] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

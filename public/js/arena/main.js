@@ -689,7 +689,12 @@ function reset() {
   // vanished above them.
   if (window.scrollY > 0)
     window.scrollTo({ top: 0, behavior: scrollBehavior() });
-  $("input-a").focus();
+  // A bare focus() would scroll the viewport to the input synchronously,
+  // cancelling the smooth scroll-to-top that just started and landing the
+  // reader with a jarring jump instead of a glide. The input sits at the top,
+  // so preventScroll keeps the smooth hand-off and the ring still marks it
+  // (the same guard the picker's Escape clear gives).
+  $("input-a").focus({ preventScroll: true });
   // A cleared board is a new next action: re-sync the floater so it reads
   // "/ Search" instead of still advertising the resolve shortcut of the
   // lineup that just left the board.
