@@ -220,6 +220,11 @@ dialog {
   color: var(--text);
 }
 
+/* The modal scrim behind an open dialog takes the deep base tone at a wash, so the backdrop sits inside the charcoal palette instead of the browser's default flat grey overlay. The wash rides color-mix beside the shared base token — one accent source, no new token. */
+dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+
 /* Jumped-to anchors (headings reached by a contents link) keep a breathing gap above them, so the target never sits flush against the top edge of the viewport. */
 :target {
   scroll-margin-top: var(--sp-5);

@@ -79,16 +79,20 @@ rawDb.exec("PRAGMA temp_store = MEMORY;");
 // keeps the same NORMAL-sync, TRUNCATE-journal behaviour - no new file, no
 // new fsync, no behaviour change, one fewer syscall class on the read hot
 // path.
-// Sized to 4 MB instead of 8: the entire seeded duels.db is far smaller
-// than 4 MB (the largest table - the roster - is a few tens of pages, and
-// the bounded chronicle holds at most ~398 rows), so halving the window
-// again still keeps every guide read and the hot duel path's journal/page
-// traffic resident in the page cache with the same one-fault-then-mmap
-// behaviour. The saving is purely the per-process virtual-address
-// reservation - no behaviour change on the read hot path, no new file, no
-// new fsync - and the Worker's bundled read-only copy on its separate
-// engine is unaffected by this handle's pragmas either way.
-rawDb.exec("PRAGMA mmap_size = 4194304;");
+// Sized to 2 MB instead of 4: the entire seeded duels.db is ~1.9 MB on
+// disk (the largest table - the roster - is a few tens of pages, and the
+// bounded chronicle holds at most FIGHT_CAP + FIGHT_SLACK ~174 rows), so
+// halving the window again still maps the whole database - every guide
+// read and the hot duel path's journal/page traffic resolves inside the
+// process address space with the same one-fault-then-mmap behaviour. The
+// saving is purely the per-process virtual-address reservation - no
+// behaviour change on the read hot path, no new file, no new fsync - and
+// the Worker's bundled read-only copy on its separate engine is unaffected
+// by this handle's pragmas either way. A read past the mapped region (the
+// database growing over 2 MB, which the bounded chronicle cannot do in
+// steady state) simply falls back to read() - a slower path, not a
+// correctness change.
+rawDb.exec("PRAGMA mmap_size = 2097152;");
 
 const stmtCache = new Map<string, StatementSync>();
 
