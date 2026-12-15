@@ -157,7 +157,13 @@ function normaliseQuery(q) {
   return normalize(
     String(q ?? "")
       .trim()
-      .replace(/^["'`]+|["'`]+$/g, "")
+      // Pasted text from the reading guides (or any formatted source) wraps
+      // names in typographic quotes — “Gandalf” — which the ASCII strip above
+      // never matches: the whole quoted string then falls through to the
+      // near-miss path as one garbled token. Strip the curly family too, on
+      // either end, so a quoted paste finds its fighter like a typed one.
+      .replace(/^[\u0022\u0027`]+|[\u0022\u0027`]+$/g, "")
+      .replace(/^[\u201C\u201D\u2018\u2019\u201E\u201F]+|[\u201C\u201D\u2018\u2019\u201E\u201F]+$/g, "")
       .replace(/^[?!.,;:]+/, "")
       .replace(/[?!.,;:]+$/, "")
       // A trailing ellipsis is the same stray-punctuation shape a paste or a
