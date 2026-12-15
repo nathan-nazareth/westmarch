@@ -1709,6 +1709,11 @@ input[type="color"] {
   cursor: pointer;
 }
 
+/* The search field's clear (×) control shows the pointer cursor too, so clearing a query reads as clickable like the other buttons. */
+input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
 /* The file picker's "Choose file" button shows the pointer cursor too, so an upload control reads as clickable like the other buttons. */
 input[type="file"]::file-selector-button {
   cursor: pointer;
