@@ -216,6 +216,9 @@ dialog {
 /* Jumped-to anchors (headings reached by a contents link) keep a breathing gap above them, so the target never sits flush against the top edge of the viewport. */
 :target {
   scroll-margin-top: var(--sp-5);
+  /* The jumped-to section carries the same low-strength gold wash as ::target-text, so the arrival target reads inside the palette instead of the page simply stopping there. The wash rides color-mix beside the mark and selection floors — one accent source, no new token — and settles on the shared fast timing and easing step so the marker eases in rather than snapping. */
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  transition: background var(--t-fast) var(--ease);
 }
 
 /* Keyboard focus shows the lifted gold ring, so it reads as part of the palette. */
