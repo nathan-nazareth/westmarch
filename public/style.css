@@ -1017,9 +1017,9 @@ details.block p { font-size: .85rem; color: color-mix(in srgb, var(--parchment) 
      insets above already follow — a scale refresh reaches the button too. */
   padding: var(--sp-3) var(--sp-4);
   background: var(--panel);
-  border: 1px solid var(--panel-edge);
+  border: var(--hairline) solid var(--panel-edge); /* the pill's stroke rides the shared --hairline token its hover/active steps already follow, instead of a free 1px — one source */
   border-radius: var(--radius-pill);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--bg) 40%, transparent), inset 0 0 0 1px var(--gold-wash); /* the drop shadow rides the sheet's --bg token through color-mix instead of a frozen rgba, like the arena panel above — a palette refresh reaches the floater's shadow too; the gold rim rides the shared gold-wash token */
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--bg) 40%, transparent), inset 0 0 0 var(--hairline) var(--gold-wash); /* the drop shadow rides the sheet's --bg token through color-mix instead of a frozen rgba, like the arena panel above — a palette refresh reaches the floater's shadow too; the gold rim now rides the shared --hairline token beside the gold-wash, the same single-source rule the hover/active press steps already hold */
   color: var(--parchment);
   font-size: 0.9rem;
   transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
