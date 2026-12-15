@@ -157,6 +157,13 @@ function normaliseQuery(q) {
   return normalize(
     String(q ?? "")
       .trim()
+      // Pasted text (PDFs, rich editors, copy from web pages) smuggles in
+      // zero-width characters — ZWSP, ZWNJ, ZWJ, BOM — that are invisible in
+      // the input box yet sit between letters and shred the query into
+      // unmatchable fragments. The scorer's clean() only strips them at token
+      // boundaries, so "gan\u200Bdalf" still reaches the scorer garbled.
+      // Remove them here so pasted names match exactly like typed ones.
+      .replace(/[\u200B-\u200D\uFEFF]/g, "")
       // Pasted text from the reading guides (or any formatted source) wraps
       // names in typographic quotes — “Gandalf” — which the ASCII strip above
       // never matches: the whole quoted string then falls through to the
