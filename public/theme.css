@@ -1714,6 +1714,12 @@ input[type="file"]::file-selector-button {
   cursor: pointer;
 }
 
+/* Progress bars and meters take the deep gold accent, so a loading or fill readout matches the palette instead of the browser's default blue. */
+progress,
+meter {
+  accent-color: var(--gold-deep);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
