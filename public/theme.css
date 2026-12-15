@@ -1046,6 +1046,10 @@ dialog {
   border: var(--hairline) solid var(--border-soft); /* the modal stroke rides the shared --hairline token instead of a free 1px literal, so a stroke refresh reaches the dialog beside every other hairline border in this sheet - one source. */
   border-radius: var(--r-md);
   padding: var(--sp-4) var(--sp-5);
+  /* A dialog's own box can outgrow a small viewport, so it caps on both axes at the page's breathing step and scrolls inside instead — the min-width floor above already stops the track from inflating it; no new literal, both bounds ride --sp-5. */
+  max-width: calc(100vw - var(--sp-5) * 2);
+  max-height: calc(100vh - var(--sp-5) * 2);
+  overflow: auto;
 }
 dialog::backdrop {
   background: color-mix(in srgb, var(--bg) 72%, transparent);
