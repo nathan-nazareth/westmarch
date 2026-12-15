@@ -183,7 +183,7 @@ export function scoreMatchClean(
       s = 85;
     } else if (cwords[i].includes(qn)) {
       s = 80;
-    } else if (qcLen >= 2 && tc.includes(qc)) {
+    } else if (qcLen >= 2 && tc.length >= qcLen && tc.includes(qc)) {
       s = 70;
     } else if (qcLen >= 3) {
       // Hoist tc.length to a local: the fuzzy branch read it twice (max and
