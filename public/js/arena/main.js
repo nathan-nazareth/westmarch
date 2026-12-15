@@ -13,7 +13,7 @@
      history.js  — matchup history, footer, leaderboard
      main.js     — wiring and start-up
 */
-import { $, hooks, state, store, scrollBehavior } from "./core.js";
+import { $, REDUCED, hooks, state, store, scrollBehavior } from "./core.js";
 // Expose the floater re-sync to modules that change board state (fight verdicts,
 // clears) so the floating next-action button stays honest after every event.
 hooks.syncFloater = syncFloater;
@@ -107,6 +107,19 @@ document.addEventListener("keydown", (e) => {
     } else if (btn) {
       btn.focus({ preventScroll: true });
       btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+      // A shared-link or settled page can leave the Resolve button already in
+      // view, so the F press moves focus without moving the viewport — only the
+      // focus ring marks the hand-off, and mouse readers get no signal at all.
+      // The brief outline pulse draws their eye to the button, the same guard
+      // prefill's focusResolve applies to its Resolve hand-off, and skipped
+      // under reduced motion the way the tape's locked-swap pulse is.
+      if (!REDUCED) {
+        const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+        btn.animate(
+          [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+          { duration: 500, easing: "ease-out" },
+        );
+      }
     }
     return;
   }
