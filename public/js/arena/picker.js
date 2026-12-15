@@ -1042,6 +1042,39 @@ export function wireSearchBoxes() {
         $("fight-btn").click();
         return;
       }
+      if (e.key === "Tab") {
+        // A tabbing reader leaves the search box toward the next slot or the
+        // Resolve button. With a match list open, Tab adopts the highlighted
+        // row instead of tabbing out of the listbox (the native ARIA pattern:
+        // Tab dismisses the list), so keyboard users stay inside the flow;
+        // with nothing to adopt, Tab just lets the browser walk to the next
+        // focusable control. The Enter+Ctrl door below already jumps to the
+        // missing slot, but plain Tab now carries that hand-off too.
+        if (list.length && activeIdx[side] >= 0) {
+          e.preventDefault();
+          pick(side, list[activeIdx[side]], { setInput: true });
+          closeDrop(side);
+          if (state[side] && state[side].slug === list[activeIdx[side]].slug) advanceFocus(side);
+          return;
+        }
+        if (side === "a" && !state.b) {
+          e.preventDefault();
+          const next = $("input-b");
+          if (next) { next.focus({ preventScroll: true }); next.select(); }
+          return;
+        }
+        if (state.a && state.b) {
+          e.preventDefault();
+          const btn = $("fight-btn");
+          if (btn && !btn.disabled) btn.focus({ preventScroll: true });
+          else {
+            const input = $(`input-${side}`);
+            if (input) { input.focus({ preventScroll: true }); input.select(); }
+          }
+        }
+        // Otherwise leave native Tab in place: the browser walks to the next
+        // control and the reader is never stranded on a swallowed keypress.
+      }
       if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
         if (state.a && state.b) {
