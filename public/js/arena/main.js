@@ -95,7 +95,15 @@ document.addEventListener("keydown", (e) => {
       // lands on the same dead Resolve button, so it should say the same thing
       // instead of leaving the reader to wonder why the fight never started.
       const statusB = document.getElementById("search-status-b");
-      if (statusB) statusB.textContent = "Both warriors are the same — pick a different one, then F starts the duel.";
+      if (statusB) {
+        statusB.textContent = "Both warriors are the same — pick a different one, then F starts the duel.";
+        // The status line can sit just off-screen on a long, settled page
+        // (both slots filled by a shared link or suggestions): bring the
+        // message into view so the reader sees why the fight never started —
+        // the same guard the picker's hand-off branches apply to their own
+        // status lines, previously missing on this one.
+        statusB.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+      }
     } else if (btn) {
       btn.focus({ preventScroll: true });
       btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
