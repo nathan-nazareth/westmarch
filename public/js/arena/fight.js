@@ -130,7 +130,7 @@ function wireEscapeDismiss() {
     // A focused <select> uses Escape to close its own open list; leave that alone.
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
     const verdict = $("verdict");
-    if (verdict && !verdict.hidden) clearResult();
+    if (verdict && !verdict.hidden) { clearResult(); $("input-a")?.focus({ preventScroll: true }); }
   });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireEscapeDismiss, { once: true });
