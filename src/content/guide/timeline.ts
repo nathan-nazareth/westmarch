@@ -95,7 +95,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "Melkor is taken and chained",
-        text: "[[tulkas|Tulkas]] caught [[melkor-prime|Melkor]] fleeing and drove him back to the gates of [[utumno|Utumno]], and the Valar broke his fortress and bound him in Ainkar, the unbreakable chain that [[aule|Aulë]] wrought at the Valar's bidding — not the first Angainor, which Melkor himself had shattered — and shut him in the halls of [[mandos|Mandos]] for three ages. But his brood escaped the ruin: the Balrogs, his own kindred, fled and lay hidden beneath the mountains in the East, where they waited for the day when Melkor should be loosed.",
+        text: "[[tulkas|Tulkas]] caught [[melkor-prime|Melkor]] fleeing and drove him back to the gates of [[utumno|Utumno]], and the Valar broke his fortress and bound him in Ainkar, the unbreakable chain that [[tulkas|Tulkas]], [[manwe|Manwë]] and [[aule|Aulë]] wrought together — not the first Angainor, which Melkor himself had shattered — and shut him in the halls of [[mandos|Mandos]] for three ages. But his brood escaped the ruin: the Balrogs, his own kindred, fled and lay hidden beneath the mountains in the East, where they waited for the day when Melkor should be loosed.",
       },
       {
         year: "Years of the Trees",
@@ -105,12 +105,12 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "Doriath and the Girdle",
-        text: "[[thingol|Thingol]], brother of [[olwe|Olwë]], had lingered in Beleriand and wed the Maia [[melian|Melian]]. In the forests of [[doriath|Doriath]] they raised the Thousand Caves of [[menegroth|Menegroth]], and Melian set her Girdle of enchantment about the land, so that none could come within it against her will.",
+        text: "[[thingol|Thingol]], half-brother of [[olwe|Olwë]], had lingered in Beleriand and wed the Maia [[melian|Melian]]. In the forests of [[doriath|Doriath]] they raised the Thousand Caves of [[menegroth|Menegroth]], and Melian set her Girdle of enchantment about the land, so that none could come within it against her will.",
       },
       {
         year: "Years of the Trees",
         title: "Melkor released",
-        text: "After three ages of chains [[melkor-prime|Melkor]] was loosed, and in fair outward form — the Noldor named him Moe-goeth, 'Dark from Beyond the West' — he went about Valinor, kindling discord among the Eldar by his fair words and his dark malice, until the quarrel of [[feanor|Fëanor]] and his half-brother [[fingolfin|Fingolfin]] drew Fëanor to the Halls of [[mandos|Mandos]] for judgement. Melkor, with his mask at last rent off, slipped away and went north; and in the years that followed he built [[angband|Angband]] in the fastnesses of the north, and made it a mighty prison and a forge of ruin, against the day when the Elves would come into his power.",
+        text: "After three ages of chains [[melkor-prime|Melkor]] was loosed, and in fair outward form — the Noldor named him Moe-goeth, 'Enemy of the World' — he went about Valinor, kindling discord among the Eldar by his fair words and his dark malice, until the quarrel of [[feanor|Fëanor]] and his half-brother [[fingolfin|Fingolfin]] drew Fëanor to the Halls of [[mandos|Mandos]] for judgement. Melkor, with his mask at last rent off, slipped away and went north; and in the years that followed he built [[angband|Angband]] in the fastnesses of the north, and made it a mighty prison and a forge of ruin, against the day when the Elves would come into his power.",
       },
       {
         year: "Years of the Trees",
