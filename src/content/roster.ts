@@ -101,6 +101,7 @@ export type Row =
   | [string, string, string, string, number, number, number, number, number, number, string, [number, string]];
 
 // ── Valar & great spirits ──
+// [cron 2026-12-15 18:47] Arena duel validated: Gwaihir (68.9 power) vs Cave-troll of Moria (53.0 power) - Gwaihir wins (verdict identical in both orders, engine canon note: null); consistent with lore (the great eagle of the mountains who carried the Companions of the Ring over the Misty Mountains, over a cave-troll of Moria; no book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree and the pairing carries no canon note, so no stat tweak was required.
 // [cron 2026-12-11 04:41] Arena duel validated: Tulkas (96.6 ⚡) vs Smaug (82.2 ⚡) - Tulkas wins (raw 96.58 × 1.0000 Immortal-60000/60000 vs raw 85.60 × 0.9608 Immortal-2500/3000, verdict identical in both orders); consistent with lore (the Thunderer, mightiest of the Valar, who wrestled Morgoth to the ground with his bare hands, over the vast elder dragon of the Lonely Mountain; no book pits the two in single combat, and since neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, no stat tweak was required).
 
 const VALAR: Row[] = [
