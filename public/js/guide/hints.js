@@ -59,6 +59,9 @@ function decorate(root) {
       frag.append(text.slice(last, m.index));
       const span = document.createElement("span");
       span.className = "hint-word";
+      // A keyboard reader has no pointer to hover or leave: make the word a
+      // tab stop so the gloss lifts on focus exactly as it does on hover.
+      span.tabIndex = 0;
       span.dataset.key = map[m[0]] !== undefined ? m[0] : findKey(m[0]);
       span.textContent = m[0];
       frag.append(span);
@@ -142,6 +145,17 @@ document.addEventListener("keydown", (e) => {
 });
 document.addEventListener("pointerdown", (e) => {
   if (!e.target.closest?.(".hint-word")) hideTip();
+});
+// Hover alone never reaches a keyboard reader: focus in now shows the
+// gloss on the word the pointer would have rested on, and focus out takes
+// it back - delegated on the document, so every decorated page gets both
+// without touching its own markup.
+document.addEventListener("focusin", (e) => {
+  const word = e.target.closest?.(".hint-word");
+  if (word) showTip(word);
+});
+document.addEventListener("focusout", (e) => {
+  if (e.target.closest?.(".hint-word")) hideTip();
 });
 
 // ── Page hookup ──
