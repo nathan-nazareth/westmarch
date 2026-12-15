@@ -226,10 +226,13 @@ function render() {
       // Keyboard discoverability: the 1–6 / 0 filter shortcuts are wired on the
       // document but nothing on the board advertises them — a hover title names
       // each button's number key so a mouse reader finds the one-key view out.
+      // The step and refresh keys (n / p walk the views, r re-fetches) ride in
+      // the same hint: they exist in the keydown handler but no control on the
+      // board ever mentions them, so a mouse reader has no door to the sweep.
       const keyNum = i + 1;
       const hint = f.key === "all"
-        ? `Show every session — press ${keyNum}, 0 or a`
-        : `Filter to ${f.label.toLowerCase()} sessions — press ${keyNum} (0 or a shows all)`;
+        ? `Show every session — press ${keyNum}, 0 or a (n / p step the views · r refreshes)`
+        : `Filter to ${f.label.toLowerCase()} sessions — press ${keyNum} (Esc clears the view · n / p step · 0 or a shows all · r refreshes)`;
       return `<button type="button" class="filter-btn${on ? " active" : ""}" data-filter="${f.key}" aria-pressed="${on ? "true" : "false"}"${disabled} title="${hint}">${f.label} <span class="filter-count">${n}</span></button>`;
     }).join("")}</div>`;
 
