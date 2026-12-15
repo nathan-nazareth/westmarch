@@ -244,7 +244,7 @@ function render() {
     const sessionsHTML = shown.length
       ? shown.map(renderSession).join("")
       : sessions.length
-        ? `<p class="empty">No sessions are ${emptyLabel} right now — <button type="button" data-filter="all" class="retry-link">show all sessions</button>.</p>`
+        ? `<p class="empty">No sessions are ${emptyLabel} right now — <button type="button" data-filter="all" class="retry-link" title="Widen back out — or press 0, a or Esc">show all sessions</button>.</p>`
         : `<p class="empty">No session reports yet. Create <code>data/nightshift/session-01.json</code> to start.</p>`;
 
     // The bar tells the reader where the shift stands: a countdown while it
