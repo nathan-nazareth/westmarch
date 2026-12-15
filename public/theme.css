@@ -1755,6 +1755,16 @@ address {
   }
 }
 
+/* Definition terms sit in the bone text tone and their definitions in the dimmed secondary tone, so a glossary entry's term leads and its gloss recedes. */
+dt {
+  color: var(--text);
+}
+
+dd {
+  color: var(--text-dim);
+  margin-inline-start: var(--sp-5);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

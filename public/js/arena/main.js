@@ -57,7 +57,7 @@ function syncFloater() {
     const open = state.a ? "B" : "A";
     btn.textContent = `/ Fill ${open}`;
     btn.disabled = false;
-    btn.title = `Press / to name warrior ${open} and complete the duel`;
+    btn.title = `Press / or F to name warrior ${open} and complete the duel`;
   } else {
     // A fresh board needs both sides: the search shortcut is most useful.
     btn.textContent = "/ Search";
