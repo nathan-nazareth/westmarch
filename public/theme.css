@@ -1750,6 +1750,12 @@ input[type="number"] {
   font-variant-numeric: tabular-nums;
 }
 
+/* A number field's stepper arrows show the pointer cursor too, so stepping a stat value reads as clickable like the date, colour and file pickers beside it. Each engine gets its own rule: an engine without the WebKit steppers simply drops the rule. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  cursor: pointer;
+}
+
 /* Colour swatches show the pointer cursor like the other pickers, so a colour input reads as clickable within the same control family. */
 input[type="color"] {
   cursor: pointer;
