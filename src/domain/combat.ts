@@ -306,10 +306,15 @@ export function powerScore(s: Stats): number {
   // domain call (twice per duel plus every standings build); the domain is
   // identical and the in-band table cells and out-of-band fallback values
   // stay bit-identical, so every one-decimal power is unchanged.
-  const inBand = n <= 10 && d <= 10 && (n | d) >= 0;
-  const factor: number = inBand
-    ? AGE_EFFECT[(vigor === "T" ? 121 : vigor === "I" ? 242 : 0) + n * 11 + d]!
-    : outOfBandAgeEffect(age, maxAge, vigor);
+  // The bounds test is folded straight into the factor ternary instead of an
+  // intermediate `inBand` local: factor's sole consumer is the power line
+  // below, so the local was a stack slot plus a move with no reader on the
+  // per-duel hot path. The predicate and both outcomes are unchanged, so
+  // every one-decimal power stays bit-identical.
+  const factor: number =
+    n <= 10 && d <= 10 && (n | d) >= 0
+      ? AGE_EFFECT[(vigor === "T" ? 121 : vigor === "I" ? 242 : 0) + n * 11 + d]!
+      : outOfBandAgeEffect(age, maxAge, vigor);
   // Write the finished power back onto the fighter under its declared `power`
   // field — the same deterministic write-back cache powerOf and resolveFight
   // keep warm: the memo read above means every later scoring of the same
