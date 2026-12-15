@@ -1281,6 +1281,19 @@ export function wireSearchBoxes() {
           // through to the "did you mean" miss message below instead.
           if (q && topScore(q, opponentOf(side)?.slug) > 0)
             choice = searchRoster(q, opponentOf(side)?.slug)[0] ?? null;
+          else if (!q) {
+            // A blank box is not a miss: open the top-powers browse
+            // dropdown (the same door a first arrow press gives) so a
+            // keyboard user with one side filled reaches the strongest
+            // one-click picks with arrow keys instead of a mouse. No
+            // auto-pick — renderOptions' own hand-off arms row 0 and the
+            // reader confirms with a second Enter.
+            const matches = searchRoster("", opponentOf(side)?.slug);
+            if (matches.length) {
+              renderOptions(side, matches, opponentOf(side), "");
+              return;
+            }
+          }
         }
         if (choice) {
           pick(side, choice, { setInput: true });
