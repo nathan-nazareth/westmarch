@@ -84,6 +84,19 @@ function formatDuration(ms) {
 // stamp stays for precision; the relative label is the one you actually read.
 function relAgo(ms) {
   if (ms == null) return "";
+  // A negative reading means the stamp sits in the future (clock skew or a
+  // mis-dated report): "just now" is wrong for a far-future stamp, so name
+  // the gap conversationally with the same units the past-side labels use —
+  // the arena's relTime makes the same choice for its chronicle rows.
+  if (ms < 0) {
+    const ahead = Math.round(-ms / 60000);
+    if (ahead < 1) return "just now";
+    if (ahead < 60) return `in ${ahead} min`;
+    const hrsA = Math.round(ahead / 60);
+    if (hrsA < 24) return `in ${hrsA} hr${hrsA === 1 ? "" : "s"}`;
+    const daysA = Math.round(hrsA / 24);
+    return `in ${daysA} day${daysA === 1 ? "" : "s"}`;
+  }
   const mins = Math.round(ms / 60000);
   if (mins < 1) return "just now";
   if (mins < 60) return `${mins} min ago`;
