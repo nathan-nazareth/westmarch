@@ -139,17 +139,21 @@ export interface QueryResult {
 // already cached and captured, so nothing re-parses.
 const queryResultCache = new Map<string, QueryResult>();
 
-// L1 last-used pair: the hot duel path calls db.query with only a few
-// SQL texts (the flush/trim guards and the MAX(id) total read), so nearly
-// every steady-state call repeats the same text; one identity compare and a
-// plain read replace the Map lookup on that path. A miss falls through to
-// the Map path unchanged and refreshes the pair, so a first call per text
-// is byte-identical to before.
+// Two-slot L1: the hot duel path interleaves three SQL texts (the flush
+// guard, the MAX(id) total read and the trim guard), so a single last-used
+// slot thrashes on that alternation and pays the Map lookup on every call
+// of the non-last text. The second slot keeps two of the three texts at an
+// identity compare each; a miss rotates the last slot down and falls through
+// to the Map, so a first call per text still returns the same cached
+// QueryResult as before.
 let lastQuerySql = "";
 let lastQuery: QueryResult | null = null;
+let prevQuerySql = "";
+let prevQuery: QueryResult | null = null;
 
 function getQuery(sql: string): QueryResult {
   if (sql === lastQuerySql && lastQuery !== null) return lastQuery;
+  if (sql === prevQuerySql && prevQuery !== null) return prevQuery;
   let q = queryResultCache.get(sql);
   if (!q) {
     const stmt = getStmt(sql);
@@ -177,20 +181,21 @@ function getQuery(sql: string): QueryResult {
       run: (...params: any[]) => (params.length === 0 ? stmt.run() : params.length === 1 ? stmt.run(params[0]) : params.length === 2 ? stmt.run(params[0], params[1]) : stmt.run(...params)),
       prepare: (s: string) => getStmt(s),
     };
+    prevQuerySql = lastQuerySql;
+    prevQuery = lastQuery;
     lastQuerySql = sql;
     lastQuery = q;
     queryResultCache.set(sql, q);
   } else {
-    // Map hit: refresh the L1 pair too. getStmt updates its pair
-    // unconditionally, but getQuery only did so on the prepare-miss
-    // branch, so a steady state that interleaves two prepared texts
-    // (a total read between the flush/trim guards) kept the pair stuck
-    // on whichever text was prepared and paid the Map lookup on every
-    // call of the other text after the switch. Refreshing here keeps
-    // the pair pointed at the most recent text — the hot duel path
-    // then takes two identity compares and one plain read through runs
-    // of repeated calls — with the same object, so every returned
-    // QueryResult is byte-identical to before.
+    // Map hit: refresh the two L1 slots too, rotating the last slot down
+    // into the second. A steady state that interleaves three prepared
+    // texts (the flush guard, the total read and the trim guard) otherwise
+    // pays the Map lookup on every call of the text that is not the most
+    // recent; the second slot keeps the alternation at two identity
+    // compares with the same cached object, so every returned QueryResult
+    // is byte-identical to before.
+    prevQuerySql = lastQuerySql;
+    prevQuery = lastQuery;
     lastQuerySql = sql;
     lastQuery = q;
   }
