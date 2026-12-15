@@ -397,6 +397,13 @@ if (histUl) {
     if (e.key !== "Enter") return;
     const target = e.target instanceof Element ? e.target : null;
     if (target?.closest("button")) return; // a row or chronicle control owns Enter
+    // The stale row's text block is itself focusable: when a dismiss button
+    // sits in that row, Enter on the block dismisses the row instead of
+    // paging the list, so the key always does the focused row's own job.
+    // A stale row without a dismiss button (the server chronicle) falls
+    // through to the paging path, exactly as before.
+    const dismiss = target?.closest("li")?.querySelector("button[data-stale-winner]");
+    if (dismiss) { e.preventDefault(); dismiss.click(); return; }
     const moreBtn = $("history-show-more");
     if (!moreBtn || moreBtn.hidden || moreBtn.disabled || pagingPending) return;
     e.preventDefault();

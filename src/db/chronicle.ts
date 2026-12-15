@@ -93,7 +93,18 @@ const DELETE_OLD_SQL = "DELETE FROM fights WHERE id <= ?";
 // WeakMap-only statement lookup: the dedicated counter/trim L1 pairs call this
 // on a miss so the shared last-used pair is not flipped by every counter read
 // or DELETE, which would otherwise thrash the shared L1 on each batch.
+// The hot (db, sql) pair is mirrored in module locals so the steady-state
+// fall-through pays two identity compares and one Map.get instead of the
+// WeakMap lookup a repeat miss on the same handle would otherwise pay; the
+// mirror is written on the same paths that create or prepare a statement, so
+// it matches the WeakMap's (db, sql) -> statement cell exactly.
+let weakL1Db: ChronicleDb | null = null;
+let weakL1Sql = "";
+let weakL1Stmt: ChronicleStatement | null = null;
 function cachedStatement(db: ChronicleDb, sql: string): ChronicleStatement {
+  if (db === weakL1Db && sql === weakL1Sql) {
+    return weakL1Stmt!;
+  }
   let cache = statementCache.get(db);
   if (!cache) {
     cache = new Map();
@@ -104,6 +115,9 @@ function cachedStatement(db: ChronicleDb, sql: string): ChronicleStatement {
     statement = db.prepare(sql);
     cache.set(sql, statement);
   }
+  weakL1Db = db;
+  weakL1Sql = sql;
+  weakL1Stmt = statement;
   return statement;
 }
 
