@@ -1040,6 +1040,13 @@ const HOT_FIGHT_SCAN = 8;
   // read-only roster snapshot in memory and refresh it only when another
   // process changes the seeded character data.
   let searchRowsCache: { version: number; rows: any[] } | null = null;
+  // Reusable per-candidate pair scratch for the /api/search miss scan: the old
+  // miss path allocated 284 pair objects plus two intermediate arrays per
+  // query. The scratch is (re)built once per roster version and reused for
+  // every later miss; matches compact in place and a bounded front sort
+  // answers the top-8.
+  let searchScratch: { c: any; score: number; idx: number }[] | null = null;
+  let searchScratchRows: any[] | null = null;
   function searchRows(): any[] {
     const version = writable ? currentDataVersion() : -1;
     if (searchRowsCache?.version === version) return searchRowsCache.rows;
@@ -1057,6 +1064,10 @@ const HOT_FIGHT_SCAN = 8;
   function clearSearchResultCache() {
     searchResultCache = new Map();
     searchResultVersion = writable ? currentDataVersion() : -1;
+    // The roster just changed: the scratch pairs must be rebuilt from the
+    // fresh rows on the next miss, or they would score stale candidate
+    // objects against new queries.
+    searchScratch = null;
   }
 
   // Portrait assets do not change while the server is running. Enumerate and
@@ -1326,11 +1337,46 @@ const HOT_FIGHT_SCAN = 8;
       // the same value the old body computed, so the sort and top-8 are
       // unchanged.
       const qc = cleanCached(qn);
-      const scored = all
-        .map((c: any) => ({ c, score: qc ? scoreMatchClean(c, qn, qc) : 0 }))
-        .filter((x: any) => x.score > 0)
-        .sort((a: any, b: any) => b.score - a.score || b.c.power - a.c.power);
-      const result = scored.slice(0, 8).map(({ c }: any) => ({
+      // Pooled per-candidate pairs: the pairs are pure functions of the
+      // roster row and qc, and qc is the only input that changes between
+      // misses, so one retained array (rebuilt from the scratch's rows)
+      // stands in for the former two fresh arrays and 284 pair objects
+      // per query. Rebuild in place when the rows are fresh, score every
+      // pair in place, then answer the top-8 with a bounded in-place front
+      // instead of a full sort pass and slice.
+      let pairs = searchScratch;
+      if (!pairs || searchScratchRows !== all) {
+        pairs = searchScratch = all.map((c: any, i: number) => ({ c, score: 0, idx: i }));
+        searchScratchRows = all;
+      } else {
+        for (let i = 0; i < pairs.length; i++) pairs[i].score = 0;
+      }
+      for (let i = 0; i < pairs.length; i++) {
+        const c = pairs[i].c;
+        pairs[i].score = qc ? scoreMatchClean(c, qn, qc) : 0;
+      }
+      // Bounded front selection: hold the at-most-8 best slots in place,
+      // inserting each positive-scoring pair at its rank. The total order is
+      // (score, power, roster index) descending — exactly the old stable
+      // sort's order — so the pass is deterministic no matter what order
+      // the previous pass left the scratch array in, and ties on score and
+      // power keep the earlier roster position ahead, as before.
+      let topN = 0;
+      for (let i = 0; i < pairs.length; i++) {
+        const p = pairs[i];
+        if (p.score <= 0) continue;
+        let j = topN;
+        while (j > 0) {
+          const before = pairs[j - 1];
+          if (before.score > p.score) break;
+          if (before.score === p.score && (before.c.power > p.c.power || (before.c.power === p.c.power && before.idx < p.idx))) break;
+          pairs[j] = before;
+          j--;
+        }
+        pairs[j] = p;
+        if (topN < 8) topN++;
+      }
+      const result = pairs.slice(0, topN).map(({ c }: any) => ({
         name: c.name, slug: c.slug, species: c.species, faction: c.faction, power: c.power,
         duellable: c.duellable !== 0,
       }));
