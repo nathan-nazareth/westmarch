@@ -26,6 +26,8 @@ mark {
 ::target-text {
   background: rgba(201, 169, 97, 0.22);
   color: var(--text);
+  /* A jumped-to passage drops any inherited text-shadow exactly as a selected one does, so a glowing headline's shadow never smears under the gold wash. */
+  text-shadow: none;
 }
 
 /* A misspelled word in a spell-checked field takes the ember alert tone for its

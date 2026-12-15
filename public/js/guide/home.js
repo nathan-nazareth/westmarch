@@ -245,6 +245,19 @@ const readingBanner = `
   // Clearing the value and dispatching "input" rides the listener above, so the
   // row, group and status-line restore logic runs exactly once, no duplication.
   $("toc-filter")?.addEventListener("keydown", (e) => {
+    // Enter opens the first match: a reader who has narrowed the book to a name
+    // can go straight to its page from the keyboard instead of hunting for the
+    // row with the mouse. With nothing typed, or nothing matching, Enter does
+    // nothing — the status line above already says a miss is a miss.
+    if (e.key === "Enter") {
+      const q = fold(e.target.value.trim());
+      if (!q) return;
+      const first = content().querySelector(".toc-group:not([hidden]) .toc-links a:not([hidden])");
+      if (!first) return;
+      e.preventDefault();
+      navigate(first.getAttribute("href"));
+      return;
+    }
     if (e.key !== "Escape") return;
     e.preventDefault();
     // With nothing typed, Escape hands focus back to the page (as the header
