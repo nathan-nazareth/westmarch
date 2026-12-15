@@ -190,6 +190,11 @@ function normaliseQuery(q) {
       // of whitespace to single spaces so a pasted query reaches the scorer
       // shaped exactly like a typed one.
       .replace(/\s+/g, " ")
+      // Pasted duel lines ("Gandalf vs Sauron") drag the opponent's name
+      // across the joiner; cut everything from a "vs" on so the first
+      // fighter reaches the scorer on its own instead of as one garbled
+      // multi-word query that scores both halves weakly.
+      .replace(/\s+vs\b.*$/i, "")
     // A possessive is the commonest way a plain name arrives garbled — typed
     // ("Gandalf's") or pasted from the guides ("Húrin’s"). The scorer's clean()
     // keeps the bare "s", so the query token becomes "gandalfs" and drops out

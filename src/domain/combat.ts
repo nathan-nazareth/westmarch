@@ -604,6 +604,11 @@ let l1WhyIntKey = -1;
 let l1WhyInt: string | undefined;
 let l1WhyStrKey = "";
 let l1WhyStr: string | undefined;
+// The string-keyed RESULT_STR_CACHE gets its own dedicated L1 pair: the old
+// code probed the int-keyed l1Result slot against the string whyKey, so a
+// stale int-keyed result object could be returned for a string-keyed pair.
+let l1ResultStrKey = "";
+let l1ResultStr: FightResult | undefined;
 // L0 fighter-pair mirror: repeat verdicts for the very last judged pair are
 // object-identity hits on the two roster rows themselves, so a repeat POST
 // of the same ordered pair returns the stored FightResult in two identity
@@ -852,18 +857,18 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // object is bit-identical to the one the miss path builds, so every
     // printed word stays unchanged and the cap mirrors WHY_CACHE.
     const whyKey = probeA + "|" + probeB;
-    // Same L1 pair shape as the int-keyed hot path: a steady-state repeat of a
-    // cached exotic pair reads the stored result in two property reads instead
-    // of the two Map.get() probes; the slots mirror the caches on every miss
-    // so they never disagree.
+    // The string-keyed result cache gets its own L1 pair, kept in lockstep
+    // with RESULT_STR_CACHE on every miss so the two never disagree: a
+    // steady-state repeat of a cached exotic pair reads the stored result in
+    // two property reads instead of the Map.get probe.
     let cachedRes: FightResult | undefined;
-    if (l1WhyStrKey === whyKey) {
-      cachedRes = l1Result;
+    if (l1ResultStrKey === whyKey) {
+      cachedRes = l1ResultStr;
     }
     if (cachedRes === undefined) {
       cachedRes = RESULT_STR_CACHE.get(whyKey);
-      l1WhyStrKey = whyKey;
-      l1Result = cachedRes;
+      l1ResultStrKey = whyKey;
+      l1ResultStr = cachedRes;
     }
     if (cachedRes !== undefined) {
       // Same L0 adoption as the int-keyed hit: a repeat POST of this exact
@@ -898,10 +903,18 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     };
     // Store the result alongside the why entry in lockstep on the same key,
     // so a repeat duel of the pair reads one stored object back — the
-    // allocation the miss path just paid is amortised away.
+    // allocation the miss path just paid is amortised away. The L1 pair and
+    // the L0 slots adopt the same stored object, exactly as the int-keyed
+    // miss path does, so a repeat POST of this exotic ordered pair answers
+    // in two identity compares instead of re-probing the caches.
     if (RESULT_STR_CACHE.size < RESULT_STR_CACHE_CAP) {
       RESULT_STR_CACHE.set(whyKey, result);
     }
+    l1ResultStrKey = whyKey;
+    l1ResultStr = result;
+    l0A = a;
+    l0B = b;
+    l0Result = result;
     return result;
   }
 
