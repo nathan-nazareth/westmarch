@@ -26,6 +26,18 @@ mark {
   color: var(--text);
 }
 
+/* A misspelled word in a spell-checked field takes the ember alert tone for its
+   squiggle, so a typo flagged in the request box reads in the palette instead of
+   the browser's default red. Each engine gets its own rule: an engine that does
+   not know one of the two pseudo-elements drops only that rule. */
+::spelling-error {
+  text-decoration-color: var(--ember);
+}
+
+::-moz-spelling-error {
+  text-decoration-color: var(--ember);
+}
+
 /* Placeholder text sits in the muted tone, so empty fields read as hints, not content. */
 ::placeholder {
   color: var(--text-mute);
