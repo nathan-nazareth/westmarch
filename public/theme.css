@@ -1674,6 +1674,14 @@ cite {
 /* Inline quotations use typographic curly quotes, so a quoted line in the chronicle reads as printed prose rather than straight typewriter marks. */
 q {
   quotes: "\201C" "\201D" "\2018" "\2019";
+  /* Quoted runs take the dimmed secondary tone, so an inline quotation recedes behind the passage that carries it — like small print — instead of reading at full text strength. */
+  color: var(--text-dim);
+}
+
+/* The opening and closing quotation marks take the muted tone, so the generated punctuation recedes one step further than the words it brackets, keeping the quoted text itself readable in the dimmed tone. */
+q::before,
+q::after {
+  color: var(--text-mute);
 }
 
 /* Form outputs (computed readouts such as a live power total) take the gold-bright readout tone in the mono stack, so a calculated value reads as a figure within the palette. Digits ride the same tabular step the kbd key-cap and inline code already carry, so a column of computed values lines up to the single numeric source across mono text. */
