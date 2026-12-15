@@ -130,6 +130,8 @@ input[type="radio"] {
   cursor: pointer;
   /* Checked boxes and radios take the deep gold accent, so toggles match the palette instead of the browser's default blue. */
   accent-color: var(--gold-deep);
+  /* Toggles skip the double-tap zoom delay like the other touch controls in the shared touch-action rule, so a tap on a box or radio responds at once on touch screens. */
+  touch-action: manipulation;
 }
 
 /* Disabled controls show the not-allowed cursor, so an inert button never looks clickable. */
