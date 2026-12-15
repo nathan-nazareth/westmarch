@@ -1,5 +1,5 @@
 // ── Featured matchup when arriving without ?a=&b= — the classic on the bridge.
-import { REDUCED, esc, isEldest, resolveFighter, state, store, UNKNOWN } from "./core.js";
+import { REDUCED, esc, isEldest, resolveFighter, scrollBehavior, state, store, UNKNOWN } from "./core.js";
 import { pick } from "./picker.js";
 import { searchRoster, topScore } from "./search.js";
 import { updateCenter } from "./tape.js";
@@ -20,13 +20,13 @@ function focusResolve(side = "a") {
     // visible when they are close enough, and ends on the button — the
     // primary target — when they are not.
     for (const s of ["a", "b"])
-      document.getElementById(`search-status-${s}`)?.scrollIntoView({ block: "nearest" });
+      document.getElementById(`search-status-${s}`)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     // A shared link that names the duel hands the reader to Resolve — but the
     // button can sit below the fold, and a focus with preventScroll alone is
     // invisible to mouse users. "nearest" brings it into view only when it is
     // not already on screen, so a settled viewport never jumps.
     btn.focus({ preventScroll: true });
-    btn.scrollIntoView({ block: "nearest" });
+    btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     // A brief outline pulse draws a mouse user's eye to the button — keyboard
     // readers already see the focus ring; this makes the hand-off visible on a
     // settled page where the button did not move into a new scroll position.
@@ -54,7 +54,7 @@ function focusResolve(side = "a") {
   const fallback = document.getElementById(`input-${side}`);
   if (fallback) {
     fallback.focus({ preventScroll: true });
-    fallback.scrollIntoView({ block: "nearest" });
+    fallback.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     // Select the backfilled name so the next keystroke replaces it instead of
     // appending — one character from overriding the stand-in, the same
     // hand-off a rejected pick or a fresh input already gives the reader.
@@ -73,7 +73,7 @@ function focusResolve(side = "a") {
     // settled page: bring it into view too, the same guard the rejected-pick
     // path in the picker applies next to its input focus — the reader sees
     // the why, not just the backfilled field.
-    document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
+    document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   }
 }
 
