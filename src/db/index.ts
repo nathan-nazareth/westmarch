@@ -98,16 +98,27 @@ const stmtCache = new Map<string, StatementSync>();
 // steady-state path. A miss falls through to the Map path unchanged and
 // refreshes the pair, so a first call per text returns the same cached
 // StatementSync as before.
+// Two-slot L1: the hot duel path alternates between a couple of SQL texts
+// (the flush guard and the trim guard), and a single last-used slot thrashes
+// on that alternation, falling to the Map lookup every other call. A second
+// slot keeps the two alternating texts at an identity compare each; a miss
+// rotates the last slot down and falls through to the Map, so the first call
+// per text still returns the same cached StatementSync as before.
 let lastStmtSql = "";
 let lastStmt: StatementSync | null = null;
+let prevStmtSql = "";
+let prevStmt: StatementSync | null = null;
 
 function getStmt(sql: string): StatementSync {
   if (sql === lastStmtSql && lastStmt !== null) return lastStmt;
+  if (sql === prevStmtSql && prevStmt !== null) return prevStmt;
   let stmt = stmtCache.get(sql);
   if (!stmt) {
     stmt = rawDb.prepare(sql);
     stmtCache.set(sql, stmt);
   }
+  prevStmtSql = lastStmtSql;
+  prevStmt = lastStmt;
   lastStmtSql = sql;
   lastStmt = stmt;
   return stmt;
