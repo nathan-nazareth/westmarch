@@ -1627,6 +1627,12 @@ ins {
   text-decoration-color: var(--gold-deep);
 }
 
+/* Text struck as no longer accurate (s) recedes to the muted tone with a muted rule, so a retired figure or outdated note reads as set aside rather than as an error — deletions keep the ember rule, and only the tone is shared. */
+s {
+  color: var(--text-mute);
+  text-decoration-color: var(--text-mute);
+}
+
 /* Search clear buttons show the pointer cursor, so the inline × on a search field reads as clickable like the other controls. */
 input[type="search"]::-webkit-search-cancel-button {
   cursor: pointer;
