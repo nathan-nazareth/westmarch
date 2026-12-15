@@ -1541,6 +1541,11 @@ const HOT_FIGHT_SCAN = 8;
         hotResult[slotIdx] = result;
       }
       if (writable) {
+        // Hoist the pending ring array to a stack local: the hot duel path
+        // re-read the closure-captured reference on every bout; the ring is
+        // the one construction-time array, so the local is byte-identical
+        // and the hot write route drops the per-duel closure-cell load.
+        const pendingRing = pendingFights;
         // The duel is queued rather than written immediately; history reads
         // overlay the pending rows until a full batch can be flushed.
         // The 64-duel stamp probe and its & 63 mask are only meaningful on the
@@ -1674,7 +1679,7 @@ const HOT_FIGHT_SCAN = 8;
         // re-reading the array for the write branch on every duel. The
         // slot exists from construction, so the read is a plain index —
         // no nullable check, no lazy allocation branch.
-        const slot = pendingFights[pendingSeq & PENDING_HISTORY_MASK];
+        const slot = pendingRing[pendingSeq & PENDING_HISTORY_MASK];
         // The cached result already carries the winner/loser names on its
         // FightSide objects, so read them off the winner/loser locals the
         // queue append above hoisted - the hot duel path pays zero
