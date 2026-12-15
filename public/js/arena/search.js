@@ -180,6 +180,17 @@ function normaliseQuery(q) {
       // just the ends, so a truncated name pasted from a sentence still finds
       // its fighter instead of falling through to the near-miss path.
       .replace(/\u2026+/g, "")
+    // A possessive is the commonest way a plain name arrives garbled — typed
+    // ("Gandalf's") or pasted from the guides ("Húrin’s"). The scorer's clean()
+    // keeps the bare "s", so the query token becomes "gandalfs" and drops out
+    // of the exact and prefix tiers into a weak ~53-point fuzzy hit, which is
+    // exactly the sort of near miss the auto-pick gate refuses to adopt. Strip a
+    // trailing possessive on every word (singular "'s" and plural "s'", straight
+    // or typographic) so the name matches as if it had been typed without it.
+    // A fighter whose own name ended in "'s" would only fall from exact to a
+    // prefix hit (85), so nothing can disappear from the results.
+    .replace(/['\u2019]s(?=\s|$)/g, "")
+    .replace(/s['\u2019](?=\s|$)/g, "")
   );
 }
 
