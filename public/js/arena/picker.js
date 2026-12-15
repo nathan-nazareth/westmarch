@@ -1097,8 +1097,13 @@ export function wireSearchBoxes() {
           const missingSide = state.a ? "b" : "a";
           const missingInput = $(`input-${missingSide}`);
           if (missingInput) {
-            missingInput.focus();
+            // The same hand-off every other branch in this module gives: focus
+            // without a scroll jump, then one nearest-block hop so a reader
+            // deep on a long, settled page sees the box they are meant to
+            // fill instead of the page leaping to it under a bare focus().
+            missingInput.focus({ preventScroll: true });
             missingInput.select();
+            missingInput.scrollIntoView({ block: "nearest" });
           }
           const missingStatus = document.getElementById(`search-status-${missingSide}`);
           if (missingStatus) {
