@@ -1703,9 +1703,12 @@ small {
   color: var(--text-dim);
 }
 
-/* Date and time pickers show the pointer cursor on their calendar icon, so the picker trigger reads as clickable like the other controls. */
+/* Date, time, month, week and datetime-local pickers show the pointer cursor on their calendar icon, so the picker trigger reads as clickable like the other controls. */
 input[type="date"]::-webkit-calendar-picker-indicator,
-input[type="time"]::-webkit-calendar-picker-indicator {
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="week"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
