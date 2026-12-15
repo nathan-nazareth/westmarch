@@ -599,8 +599,28 @@ let l1WhyIntKey = -1;
 let l1WhyInt: string | undefined;
 let l1WhyStrKey = "";
 let l1WhyStr: string | undefined;
+// L0 fighter-pair mirror: repeat verdicts for the very last judged pair are
+// object-identity hits on the two roster rows themselves, so a repeat POST
+// of the same ordered pair returns the stored FightResult in two identity
+// compares — before the power memo reads, the slug reads, the canon probe,
+// the slug-id keying and the L1/Map dispatch. The stored object is the very
+// one the body returned, so every field is bit-identical. Only the exact
+// same-order repeat hits: a reverse-order POST falls through to the body,
+// which re-shares the same stored object through the L1 mirror below.
+let l0A: Fighter | null = null;
+let l0B: Fighter | null = null;
+let l0Result: FightResult | undefined;
 
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
+  // L0 fighter-pair mirror: the arena re-POSTs the same ordered pair, so the
+  // hottest repeat verdict is answered by two object-identity compares — no
+  // power reads, slug reads, canon probe, key build or Map dispatch. The
+  // returned object is the very one the body stored below, so every field
+  // is bit-identical; a first sight or a reverse-order POST falls through to
+  // the body, which re-shares the same object.
+  if (a === l0A && b === l0B) {
+    return l0Result!;
+  }
   // Inline powerOf and cache in one expression: the typeof check is
   // behaviorally identical to powerOf (returns the stored number when present,
   // otherwise computes powerScore), and it now also writes the result back so
@@ -752,6 +772,12 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
       l1Result = cachedResult;
     }
     if (cachedResult !== undefined) {
+      // The L1 hit re-shares the stored object for this ordered pair, so the
+      // L0 slots adopt it too: a repeat POST of this exact ordering then
+      // answers in two identity compares on the next call.
+      l0A = a;
+      l0B = b;
+      l0Result = cachedResult;
       return cachedResult;
     }
     let why: string | undefined;
@@ -785,6 +811,12 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // same string the miss path would have read — one allocation per pair
     // for the whole cache's lifetime.
     if (resultCache.size < resultCap) resultCache.set(intKey, result);
+    // Mirror the stored result into the L0 fighter-pair slots so a repeat
+    // verdict for this exact ordered pair answers in two identity compares
+    // before any power, slug or keying work on the next call.
+    l0A = a;
+    l0B = b;
+    l0Result = result;
     return result;
   }
   // String-key fallback: only reached when a slug has no id — i.e. after the
@@ -829,6 +861,11 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
       l1Result = cachedRes;
     }
     if (cachedRes !== undefined) {
+      // Same L0 adoption as the int-keyed hit: a repeat POST of this exact
+      // ordered pair then answers in two identity compares.
+      l0A = a;
+      l0B = b;
+      l0Result = cachedRes;
       return cachedRes;
     }
     let cachedStr: string | undefined;
@@ -863,11 +900,18 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     return result;
   }
 
-  return {
+  // The id-assignment fallback (both slugs still under the cap) flows out
+  // through this single return: adopt the L0 slots here too, so a repeat
+  // POST of the exact ordered pair answers in two identity compares.
+  const result: FightResult = {
     winnerIsFirst,
     winner: { slug: winnerSlug, name: winnerName, power: wp },
     loser: { slug: loserSlug, name: loserName, power: lp },
     why,
     canon,
   };
+  l0A = a;
+  l0B = b;
+  l0Result = result;
+  return result;
 }
