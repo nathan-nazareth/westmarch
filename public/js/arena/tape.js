@@ -403,8 +403,13 @@ export function updateFightButton() {
     // who never saw the scroll notices Resolve is ready; skipped under reduced
     // motion, where the scroll alone already carried the cue.
     if (!REDUCED && btn) {
+      // Ride the shared --focus-width token like every other hand-off pulse in
+      // the arena (prefill, the picker's suggestion hand-off, the S-swap cues),
+      // so a focus-width refresh re-tunes the Resolve-armed cue too instead of
+      // leaving it stuck on a free 2px beside the re-tuned rings.
+      const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
       btn.animate(
-        [{ outline: "2px solid currentColor", outlineOffset: "2px" }, { outline: "none" }],
+        [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
         { duration: 500, easing: "ease-out" },
       );
     }
