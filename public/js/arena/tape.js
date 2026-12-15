@@ -1,5 +1,5 @@
 // ── The tale of the tape: power, the five weighted stats, and vigour ─────
-import { $, REDUCED, esc, isEldest, state, store, UNKNOWN } from "./core.js";
+import { $, REDUCED, esc, isEldest, scrollBehavior, state, store, UNKNOWN } from "./core.js";
 
 const rawOf = (c) =>
   c.strength * store.weights.strength + c.mental * store.weights.mental + c.weapon * store.weights.weapon +
@@ -67,7 +67,7 @@ export function updateCenter() {
     // a nearest-block scroll brings the comparison into view without yanking
     // a reader who already sees it (no scroll on repeats — bothPrev gates it
     // the same way the class removal is gated).
-    tape.scrollIntoView({ block: "nearest" });
+    tape.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   }
   if (tapeToggle) {
     tapeToggle.hidden = !both;
