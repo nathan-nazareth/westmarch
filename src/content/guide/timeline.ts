@@ -266,7 +266,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "S.A. 1590",
         title: "The Three are completed",
-        text: "Alone, without their teacher, [[celebrimbor|Celebrimbor]] and his guild forged the Three Elf-rings of highest craft: Narya the Ring of Fire, Nenya the Ring of adamant, Vilya the Ring of sapphire, mightiest of the three. They were made free of the Dark Lord's direct design — and so the three Keepers' fates became the hidden history of the whole age that followed.",
+        text: "Alone, without their teacher, [[celebrimbor|Celebrimbor]] and the guilds of Eregion forged the Three Elf-rings of highest craft: Narya, red as fire, Nenya, white as water, and Vilya, bright as air (II, 'Of Annatar'). They were made free of the Dark Lord's direct design — and so the three Keepers' fates became the hidden history of the whole age that followed; they would pass in the last hour to [[galadriel|Galadriel]], [[gil-galad|Gil-galad]] and [[elrond|Elrond]] to keep (II, 'Of the Rings of Power').",
       },
       {
         year: "S.A. 1600",
