@@ -257,6 +257,22 @@ ${placeholders}`,
   // it reuses statsBodyCache by reference at the moment it is returned.
   const statsFallback: { type: "body"; status: number; body: string; mime: string } =
     { type: "body", status: 200, body: "", mime: FIGHTS_MIME };
+  // Pre-build the night-shift board's response wrapper and header table at
+  // construction: the /nightshift poll re-encodes the shift every five-second
+  // TTL window, and the old refresh allocated a fresh nested ApiResult plus
+  // headers object on each of those refreshes — the most-polled endpoint of
+  // the board then returned a new reference instead of reusing one retained
+  // result. The body slot is rewritten in place on a refresh; everything else
+  // (mime, headers, status) is fixed for the router's lifetime, so a
+  // refresh pays one string store instead of two object allocations while
+  // the encoded bytes and response shape are byte-identical.
+  const nightshiftResultBody: { type: "body"; status: number; body: string; mime: string; headers: Record<string, string> } = {
+    type: "body",
+    status: 200,
+    body: "",
+    mime: "application/json; charset=utf-8",
+    headers: { "cache-control": "public, max-age=5" },
+  };
   // Pre-initialise every ring slot at construction: the hot duel write path
   // then reads a plain array element instead of a nullable check with a
   // lazy allocation branch, and the type carries no `null` union.
@@ -1905,18 +1921,16 @@ const HOT_FIGHT_SCAN = 8;
       const shift = readNightShift(platform.dataFs, window);
       // Encode the shift once per five-second window and return the finished
       // body result: polls inside the TTL reuse the memoized ApiResult and pay
-      // no per-poll JSON.stringify, mirroring the fights/stats memo above.
+      // no per-poll JSON.stringify, mirroring the fights/stats memo above. The
+      // result wrapper is the prebuilt nightshiftResultBody, so a refresh
+      // writes only the body slot — no per-refresh object allocations — and
+      // the cached entry holds that same retained reference.
       const cached = {
         shift,
         fetchedAt: nsNow,
-        result: {
-          type: "body",
-          status: 200,
-          body: JSON.stringify(shift),
-          mime: "application/json; charset=utf-8",
-          headers: { "cache-control": "public, max-age=5" },
-        } as ApiResult,
+        result: nightshiftResultBody,
       };
+      nightshiftResultBody.body = JSON.stringify(shift);
       nightshiftCache = cached;
       return cached.result;
     }
