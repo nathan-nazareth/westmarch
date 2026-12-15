@@ -111,6 +111,14 @@ function wireDuelKey() {
             input.select();
           }
         }
+      } else {
+        // While a resolve is in flight Enter was a silent no-op: the reader
+        // had no feedback that the key registered and no cue for where the
+        // outcome would land. Bring the busy board into view instead — the
+        // "Resolving…" button and the verdict area are exactly where the
+        // attention should go next.
+        e.preventDefault();
+        btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       }
       return;
     }
