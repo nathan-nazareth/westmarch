@@ -1700,9 +1700,15 @@ const HOT_FIGHT_SCAN = 8;
         // written fields are the same values.
         const wName = winner.name;
         const lName = loser.name;
+        // Hoist the retained second-stamp into a stack local so the
+        // pending-ring fill pays one closure-cell read per duel instead of
+        // re-resolving the binding at the foughtAt store: the same string
+        // is written on every duel within the second, so the value is
+        // byte-identical.
+        const stamp = pendingStamp;
         slot.winner = wName;
         slot.loser = lName;
-        slot.foughtAt = pendingStamp;
+        slot.foughtAt = stamp;
         pendingSeq++;
         pendingResponseVersion++; // the newest ring slot changed, so the pending page changes too
         // The chronicle is bounded: db/duels.db is committed and bundled into
