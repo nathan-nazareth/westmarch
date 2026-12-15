@@ -467,9 +467,14 @@ function fallbackCopy(text, show) {
   ta.className = "copy-ghost"; // off-screen, invisible — see .copy-ghost in style.css
   document.body.appendChild(ta);
   ta.select();
-  try { document.execCommand("copy"); } catch {}
+  // execCommand can fail silently (focus quirks on some engines): the
+  // confirmation must say "Copied!" only when the link really is on the
+  // clipboard, so a reader who shares the button's promise gets an honest
+  // "not copied" state instead of a false success.
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { /* no clipboard access */ }
   document.body.removeChild(ta);
-  show();
+  if (ok) show();
 }
 export function clearResult() {
   // Remember whether a verdict was just on the board: only that hand-off
