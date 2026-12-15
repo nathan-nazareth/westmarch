@@ -26,8 +26,14 @@ const DATA = join(ROOT, "data");
 // newly-dropped images still appear without requiring a server restart.
 const IMAGE_FILES_TTL_MS = 30_000;
 let imageFilesSnapshot: { at: number; files: string[]; names: Set<string> } | null = null;
+// Hoist the clock intrinsic to a retained reference: every portrait request
+// on the Bun server's hot read path resolves imageHas() through this snapshot
+// refresher, and `Date.now` as a global-object property load is paid on each
+// call; one direct intrinsic call replaces it with the same bit-identical
+// millisecond value.
+const imageNow = Date.now;
 function imageFiles(): string[] {
-  const now = Date.now();
+  const now = imageNow();
   if (!imageFilesSnapshot || now - imageFilesSnapshot.at >= IMAGE_FILES_TTL_MS) {
     const files = readdirSync(IMAGES);
     imageFilesSnapshot = { at: now, files, names: new Set(files) };
