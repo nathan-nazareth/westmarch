@@ -1888,6 +1888,25 @@ ins {
   text-decoration-color: var(--gold);
 }
 
+/* The jumped-to section's gold wash settles in, holds for a beat, then dims
+   back to the page, so the arrival marker reads as a pointer that acknowledges
+   the landing and recedes rather than a stain that stays lit under the
+   heading. The wash's own rule keeps its fast ease-in transition as the
+   fallback when animations are unavailable, and the dim-out rides the same
+   gold-mix floor — one accent source, no new token. */
+@keyframes target-wash-dim {
+  from {
+    background: color-mix(in srgb, var(--gold) 10%, transparent);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+:target {
+  animation: target-wash-dim 1.2s var(--ease) 0.3s both;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
