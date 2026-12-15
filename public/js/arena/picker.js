@@ -1136,6 +1136,14 @@ export function wireSearchBoxes() {
           // at the fix, instead of leaving the user stranded.
           const status = document.getElementById(`search-status-${side}`);
           if (status) status.textContent = `${state.a.name} stands on both sides — no warrior duels himself. Clear one side to choose a new opponent.`;
+          // The message points at the fix but leaves the hands on the box they
+          // just pressed Enter in: hand the keys to the *other* side's input
+          // and select its standing name so the next keystroke types a new
+          // opponent in place — the same hand-off the suggestion picks give,
+          // so the dead end is one character from a valid duel.
+          const other = $(`input-${side === "a" ? "b" : "a"}`);
+          if (other) other.focus({ preventScroll: true });
+          other?.select();
         } else if (btn && !btn.disabled) {
           btn.click();
         }
@@ -1155,6 +1163,12 @@ export function wireSearchBoxes() {
         } else if (state.a.slug === state.b.slug) {
           const status = document.getElementById(`search-status-${side}`);
           if (status) status.textContent = `${state.a.name} stands on both sides — no warrior duels himself. Clear one side to choose a new opponent.`;
+          // The same hand-off the Enter path gives: the other side's input
+          // takes the keys with its standing name selected, one keystroke
+          // from a new opponent instead of a stranded box.
+          const other = $(`input-${side === "a" ? "b" : "a"}`);
+          if (other) other.focus({ preventScroll: true });
+          other?.select();
         } else if (btn && !btn.disabled) {
           btn.click();
         }
