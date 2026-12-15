@@ -220,6 +220,27 @@ app.use((_req, res, next) => {
 // and urlencoded parsers no longer run on every request — static assets, SPA
 // shells and GET /api/* payloads skip the two parser middlewares entirely.
 app.use("/api", express.json({ limit: "1mb" }), express.urlencoded({ extended: true, limit: "1mb" }));
+
+// JSON.stringify memo for the router's json results. The router's steady-state
+// responses are shared, immutable result objects (the roster payload, the
+// guide data), so the same object identity reaches this arm on every repeat
+// request — yet the old path re-ran JSON.stringify over the whole payload on
+// each one. A WeakMap from the data object to its serialized form makes the
+// hot repeat request a single identity-lookup instead of a full re-serialize;
+// entries live no longer than the shared result object itself, so memory is
+// bounded by the router's cache, not by request volume. Primitive or first-
+// sight payloads fall through to a plain JSON.stringify, byte-identical.
+const jsonStringifyMemo = new WeakMap<object, string>();
+function memoJsonify(data: unknown): string {
+  if (data !== null && typeof data === "object") {
+    const hit = jsonStringifyMemo.get(data as object);
+    if (hit !== undefined) return hit;
+    const s = JSON.stringify(data);
+    jsonStringifyMemo.set(data as object, s);
+    return s;
+  }
+  return JSON.stringify(data);
+}
 app.use("/api", async (req, res) => {
   try {
     const host = req.headers.host || `localhost:${PORT}`;
@@ -250,7 +271,7 @@ app.use("/api", async (req, res) => {
     }
     switch (result.type) {
       case "json": {
-        const jsonStr = JSON.stringify(result.data);
+        const jsonStr = memoJsonify(result.data);
         // Reuse the accept-encoding value the router already captured into
         // apiReq: re-reading req.headers["accept-encoding"] through the live
         // headers object re-dispatches a property load on every JSON request
