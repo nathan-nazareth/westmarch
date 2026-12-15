@@ -394,7 +394,7 @@ input.addEventListener("keydown", (e) => {
 input.setAttribute("aria-keyshortcuts", "/ Control+K");
 // Sighted readers get the same hint as a tooltip, so the shortcut is discoverable
 // without a screen reader. Only fills in a title the markup does not already set.
-if (!input.title) input.title = "Search the book (press / or Ctrl+K)";
+if (!input.title) input.title = "Search the book (press / or Ctrl+K; Esc clears)";
 // The browser's own autofill history would open over the suggestion list the
 // search draws itself, so the two dropdowns collide. Turn autofill off here.
 input.setAttribute("autocomplete", "off");
