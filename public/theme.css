@@ -223,10 +223,7 @@ dialog {
   color: var(--text);
 }
 
-/* The modal scrim behind an open dialog takes the deep base tone at a wash, so the backdrop sits inside the charcoal palette instead of the browser's default flat grey overlay. The wash rides color-mix beside the shared base token — one accent source, no new token. */
-dialog::backdrop {
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
-}
+/* The modal scrim behind an open dialog is set once, with the shared base token, in the dialog panel rule further down the file. */
 
 /* Jumped-to anchors (headings reached by a contents link) keep a breathing gap above them, so the target never sits flush against the top edge of the viewport. */
 :target {
@@ -1030,7 +1027,7 @@ dialog {
   padding: var(--sp-4) var(--sp-5);
 }
 dialog::backdrop {
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
 }
 
 /* A disabled field drops to the same muted read button:disabled above holds
@@ -1571,11 +1568,6 @@ th {
   font-variant-numeric: tabular-nums;
 }
 
-/* Modal dialogs veil the page in the charcoal background tone rather than the browser's default grey, so an open dialog dims the page within the palette. */
-dialog::backdrop {
-  background: rgba(11, 10, 9, 0.72);
-}
-
 /* Preformatted and sample text share the shared mono stack, so code blocks and sample output never fall back to the browser's default monospace. */
 pre,
 samp {
@@ -1747,11 +1739,6 @@ samp {
 var {
   font-style: normal;
   color: var(--text-dim);
-}
-
-/* Modal dialog backdrops take a dimmed tint of the charcoal ground, so an open dialog sets the page back within the palette rather than the browser's grey. */
-dialog::backdrop {
-  background: rgba(11, 10, 9, 0.72);
 }
 
 /* Range sliders take the deep gold accent, so a slider's thumb and track match the palette instead of the browser's default blue. */
