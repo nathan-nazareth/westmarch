@@ -102,25 +102,36 @@ const stmtCache = new Map<string, StatementSync>();
 // steady-state path. A miss falls through to the Map path unchanged and
 // refreshes the pair, so a first call per text returns the same cached
 // StatementSync as before.
-// Two-slot L1: the hot duel path alternates between a couple of SQL texts
-// (the flush guard and the trim guard), and a single last-used slot thrashes
-// on that alternation, falling to the Map lookup every other call. A second
-// slot keeps the two alternating texts at an identity compare each; a miss
+// Three-slot L1: the hot duel path interleaves a couple of SQL texts (the
+// flush guard and the trim guard), and a single last-used slot thrashes on
+// that alternation, falling to the Map lookup on every other call. A second
+// slot keeps two alternating texts at an identity compare each; a miss
 // rotates the last slot down and falls through to the Map, so the first call
-// per text still returns the same cached StatementSync as before.
+// per text still returns the same cached StatementSync as before. The lazy
+// getStmt call path can interleave a third text on the same handle, so a
+// third slot extends the rotation one deeper: a miss demotes the last two
+// slots, and any text inside the last three still pays two identity
+// compares instead of the Map lookup; only a fourth-distinct-text miss falls
+// through to the Map exactly as before, returning the same cached
+// StatementSync as the Map path always did.
 let lastStmtSql = "";
 let lastStmt: StatementSync | null = null;
 let prevStmtSql = "";
 let prevStmt: StatementSync | null = null;
+let prev2StmtSql = "";
+let prev2Stmt: StatementSync | null = null;
 
 function getStmt(sql: string): StatementSync {
   if (sql === lastStmtSql && lastStmt !== null) return lastStmt;
   if (sql === prevStmtSql && prevStmt !== null) return prevStmt;
+  if (sql === prev2StmtSql && prev2Stmt !== null) return prev2Stmt;
   let stmt = stmtCache.get(sql);
   if (!stmt) {
     stmt = rawDb.prepare(sql);
     stmtCache.set(sql, stmt);
   }
+  prev2StmtSql = prevStmtSql;
+  prev2Stmt = prevStmt;
   prevStmtSql = lastStmtSql;
   prevStmt = lastStmt;
   lastStmtSql = sql;
@@ -143,21 +154,26 @@ export interface QueryResult {
 // already cached and captured, so nothing re-parses.
 const queryResultCache = new Map<string, QueryResult>();
 
-// Two-slot L1: the hot duel path interleaves three SQL texts (the flush
+// Three-slot L1: the hot duel path interleaves three SQL texts (the flush
 // guard, the MAX(id) total read and the trim guard), so a single last-used
 // slot thrashes on that alternation and pays the Map lookup on every call
-// of the non-last text. The second slot keeps two of the three texts at an
-// identity compare each; a miss rotates the last slot down and falls through
-// to the Map, so a first call per text still returns the same cached
-// QueryResult as before.
+// of the non-last text; the two-slot rotation kept two of the three at an
+// identity compare each but still fell to the Map on the third. A third
+// slot extends the rotation one deeper: all three texts now stay at two
+// identity compares each — the same cached QueryResult object the Map path
+// returned, so every result is byte-identical to before; only a miss on a
+// fourth-distinct text falls through to the Map unchanged.
 let lastQuerySql = "";
 let lastQuery: QueryResult | null = null;
 let prevQuerySql = "";
 let prevQuery: QueryResult | null = null;
+let prev2QuerySql = "";
+let prev2Query: QueryResult | null = null;
 
 function getQuery(sql: string): QueryResult {
   if (sql === lastQuerySql && lastQuery !== null) return lastQuery;
   if (sql === prevQuerySql && prevQuery !== null) return prevQuery;
+  if (sql === prev2QuerySql && prev2Query !== null) return prev2Query;
   let q = queryResultCache.get(sql);
   if (!q) {
     const stmt = getStmt(sql);
@@ -185,19 +201,22 @@ function getQuery(sql: string): QueryResult {
       run: (...params: any[]) => (params.length === 0 ? stmt.run() : params.length === 1 ? stmt.run(params[0]) : params.length === 2 ? stmt.run(params[0], params[1]) : stmt.run(...params)),
       prepare: (s: string) => getStmt(s),
     };
+    prev2QuerySql = prevQuerySql;
+    prev2Query = prevQuery;
     prevQuerySql = lastQuerySql;
     prevQuery = lastQuery;
     lastQuerySql = sql;
     lastQuery = q;
     queryResultCache.set(sql, q);
   } else {
-    // Map hit: refresh the two L1 slots too, rotating the last slot down
-    // into the second. A steady state that interleaves three prepared
-    // texts (the flush guard, the total read and the trim guard) otherwise
-    // pays the Map lookup on every call of the text that is not the most
-    // recent; the second slot keeps the alternation at two identity
-    // compares with the same cached object, so every returned QueryResult
-    // is byte-identical to before.
+    // Map hit: refresh the three L1 slots too, rotating the last two down
+    // so the steady state that interleaves three prepared texts (the flush
+    // guard, the total read and the trim guard) keeps all three at two
+    // identity compares instead of paying the Map lookup on the third;
+    // the same cached object is returned, so every result is byte-identical
+    // to before.
+    prev2QuerySql = prevQuerySql;
+    prev2Query = prevQuery;
     prevQuerySql = lastQuerySql;
     prevQuery = lastQuery;
     lastQuerySql = sql;
