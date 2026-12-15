@@ -1835,6 +1835,22 @@ dd {
   margin-inline-start: var(--sp-5);
 }
 
+/* A field group draws a quiet hairline rule on the soft border tone, so a grouped form's boundary reads inside the palette instead of the browser's default thick bevel. The group's breathing room and corner ride the shared spacing and radius steps — one source. */
+fieldset {
+  border: var(--hairline) solid var(--border-soft);
+  border-radius: var(--r-xs);
+  padding: var(--sp-4) var(--sp-3) var(--sp-2);
+  margin-block: var(--sp-4);
+}
+
+/* A group's legend caption leads the group in the dimmed secondary tone, with a little air on either side so the label never crowds the hairline it breaks. */
+legend {
+  color: var(--text-dim);
+  padding-inline: var(--sp-1);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
 /* A disabled fieldset's legend recedes to the muted tone, so a locked group's caption reads as unavailable beside the dimmed controls it names. */
 fieldset:disabled legend {
   color: var(--text-mute);
