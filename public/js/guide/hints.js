@@ -80,6 +80,9 @@ function findKey(matched) {
 // ── The one tooltip ──
 
 let tip = null;
+// The word the tip is currently describing, so hideTip() can take the
+// reference back off the very element showTip() put it on.
+let tipFor = null;
 
 function showTip(word) {
   const gloss = map[word.dataset.key];
@@ -87,11 +90,20 @@ function showTip(word) {
   tip ??= (() => {
     const el = document.createElement("div");
     el.className = "hint-tip";
+    // The tip carried role="tooltip" but nothing tied it to the word it
+    // describes, so a screen-reader reader who points at a word (low-vision
+    // readers navigate a page with the pointer) saw the gloss lift off the
+    // page and heard nothing. Give the tip an id and point the word at it
+    // while it shows; hideTip() removes the reference again.
+    el.id = "hint-tip";
     el.setAttribute("role", "tooltip");
     document.body.append(el);
     return el;
   })();
   tip.textContent = gloss;
+  if (tipFor && tipFor !== word) tipFor.removeAttribute("aria-describedby");
+  tipFor = word;
+  word.setAttribute("aria-describedby", tip.id);
   const r = word.getBoundingClientRect();
   tip.hidden = false;
   let x = r.left + r.width / 2 - tip.offsetWidth / 2;
@@ -103,6 +115,12 @@ function showTip(word) {
 }
 
 function hideTip() {
+  // A stale word (a page repaint replaced the span) is harmless here: the
+  // attribute is removed from a detached node and nothing is left behind.
+  if (tipFor) {
+    tipFor.removeAttribute("aria-describedby");
+    tipFor = null;
+  }
   if (tip) tip.hidden = true;
 }
 
