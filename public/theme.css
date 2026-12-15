@@ -1773,6 +1773,13 @@ fieldset:disabled legend {
   color: var(--text-mute);
 }
 
+/* Option group labels in a select menu take the muted tone at a 600 weight, so a grouped dropdown's labels recede behind the options they introduce, like the other quiet captions in the palette. */
+optgroup {
+  color: var(--text-mute);
+  font-style: normal;
+  font-weight: 600;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
