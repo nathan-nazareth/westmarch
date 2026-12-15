@@ -582,6 +582,24 @@ const RESULT_INT_CACHE_CAP = 2048;
 // slug space stays bounded together with the why sentences it stores.
 const RESULT_STR_CACHE_CAP = WHY_CACHE_CAP;
 
+// L1 mirror slots for the resolveFight cache pairs, in the shape
+// src/db/chronicle.ts uses for its counter/trim hot paths: the arena's steady
+// state repeats a small set of duels, and each repeat currently pays two
+// Map.get() dispatches (plus the string-key path's why-cache probe) on the
+// domain's hottest route. A dedicated (key, value) slot per cache keeps the
+// steady-state repeat at plain property reads and one Map.get() — the same
+// stored objects the miss path writes, so the values are identical. A slot
+// hit only trusts the cached value when it matches the L1 key; any mismatch
+// (a different pair, the caches cleared, or a first-time exotic slug) falls
+// through to the Map probes, which on their miss update the slots alongside
+// the caches, so a slot and its Map never disagree.
+let l1ResultKey = -1;
+let l1Result: FightResult | undefined;
+let l1WhyIntKey = -1;
+let l1WhyInt: string | undefined;
+let l1WhyStrKey = "";
+let l1WhyStr: string | undefined;
+
 export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // Inline powerOf and cache in one expression: the typeof check is
   // behaviorally identical to powerOf (returns the stored number when present,
@@ -720,19 +738,40 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // object is bit-identical to the one the miss path below builds, and
     // every consumer reads only the six public fields — the router's
     // symbol-keyed body memo is idempotent per pair, so sharing is safe.
-    let cachedResult = resultCache.get(intKey);
+    let cachedResult: FightResult | undefined;
+    // L1 pair mirror: the steady-state repeat duel reads the whole stored
+    // FightResult in two property reads instead of two Map.get() dispatches —
+    // the same object the miss path stores, so the returned fields are
+    // bit-identical.
+    if (l1ResultKey === intKey) {
+      cachedResult = l1Result;
+    }
+    if (cachedResult === undefined) {
+      cachedResult = resultCache.get(intKey);
+      l1ResultKey = intKey;
+      l1Result = cachedResult;
+    }
     if (cachedResult !== undefined) {
       return cachedResult;
     }
-    let why = whyCache.get(intKey);
+    let why: string | undefined;
+    if (l1WhyIntKey === intKey) {
+      why = l1WhyInt;
+    }
     if (why === undefined) {
-      // Hoist the explainFight reference into a local: the why-miss path is the
-      // arena's only per-duel allocation site, and the call resolved the
-      // module-scope binding through the global scope on every miss. The local
-      // is the same function object, so the printed sentence is bit-identical.
-      const explain = explainFight;
-      why = explain(winnerF, wp, loserF, lp, winnerName, loserName);
-      if (whyCache.size < whyCap) whyCache.set(intKey, why);
+      why = whyCache.get(intKey);
+      l1WhyIntKey = intKey;
+      l1WhyInt = why;
+      if (why === undefined) {
+        // Hoist the explainFight reference into a local: the why-miss path is the
+        // arena's only per-duel allocation site, and the call resolved the
+        // module-scope binding through the global scope on every miss. The local
+        // is the same function object, so the printed sentence is bit-identical.
+        const explain = explainFight;
+        why = explain(winnerF, wp, loserF, lp, winnerName, loserName);
+        if (whyCache.size < whyCap) whyCache.set(intKey, why);
+        l1WhyInt = why;
+      }
     }
     const result: FightResult = {
       winnerIsFirst,
@@ -776,16 +815,37 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // object is bit-identical to the one the miss path builds, so every
     // printed word stays unchanged and the cap mirrors WHY_CACHE.
     const whyKey = probeA + "|" + probeB;
-    const cachedRes = RESULT_STR_CACHE.get(whyKey);
+    // Same L1 pair shape as the int-keyed hot path: a steady-state repeat of a
+    // cached exotic pair reads the stored result in two property reads instead
+    // of the two Map.get() probes; the slots mirror the caches on every miss
+    // so they never disagree.
+    let cachedRes: FightResult | undefined;
+    if (l1WhyStrKey === whyKey) {
+      cachedRes = l1Result;
+    }
+    if (cachedRes === undefined) {
+      cachedRes = RESULT_STR_CACHE.get(whyKey);
+      l1WhyStrKey = whyKey;
+      l1Result = cachedRes;
+    }
     if (cachedRes !== undefined) {
       return cachedRes;
     }
-    const cachedStr = WHY_CACHE.get(whyKey);
+    let cachedStr: string | undefined;
+    if (l1WhyStrKey === whyKey) {
+      cachedStr = l1WhyStr;
+    }
+    if (cachedStr === undefined) {
+      cachedStr = WHY_CACHE.get(whyKey);
+      l1WhyStrKey = whyKey;
+      l1WhyStr = cachedStr;
+    }
     if (cachedStr !== undefined) {
       why = cachedStr;
     } else {
       why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
       if (WHY_CACHE.size < WHY_CACHE_CAP) WHY_CACHE.set(whyKey, why);
+      l1WhyStr = why;
     }
     const result: FightResult = {
       winnerIsFirst,
