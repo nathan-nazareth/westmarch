@@ -50,6 +50,8 @@ p,
 blockquote,
 figcaption {
   text-wrap: pretty;
+  /* Long analysis passages hyphenate at line ends, so the reading column keeps an even texture instead of wide gaps. */
+  hyphens: auto;
 }
 
 /* Links underline a little below the baseline, so descenders in serif headings never collide with the line. */
