@@ -1867,7 +1867,9 @@ optgroup {
 }
 
 /* An abbreviation that carries a title answers a hover by lifting its dotted underline to the gold accent, so the term that can be explained acknowledges the pointer instead of staying as still as plain prose. It only re-tints the underline the shared abbr rule already draws: no new token, no second decoration. */
-abbr[title]:hover {
+/* Keyboard focus draws the same gold lift as hover, so a tabbed-in abbr acknowledges the pointer with the same signal a mouse already gets — the shared :focus-visible ring carries the position, this keeps the underline treatment one source with the hover state above. */
+abbr[title]:hover,
+abbr[title]:focus-visible {
   text-decoration-color: var(--gold);
 }
 
