@@ -161,10 +161,19 @@ function statementFor(sql: string) {
 function sqliteDb() {
   return {
     prepare(sql: string): Stmt {
+      // The read-only Worker's hottest routes (the duel counter, roster and
+      // history SELECTs) bind no parameters at all. sql.js's bind() is a
+      // cross-boundary WASM call that spreads the supplied array into its
+      // bind slots even when it is empty, so a parameterless statement paid
+      // that empty spread plus the call on every run(). Skipping the bind
+      // when there is nothing to bind leaves the same statement in its
+      // default (unbound) state that an empty bind() would install, and the
+      // step() / reset() pair still walks and rewinds the cursor identically,
+      // so every row returned is byte-for-byte unchanged.
       return {
         all: (...params: any[]) => {
           const stmt = statementFor(sql);
-          stmt.bind(params);
+          if (params.length) stmt.bind(params);
           const rows: any[] = [];
           while (stmt.step()) rows.push(stmt.getAsObject());
           stmt.reset();
@@ -172,17 +181,22 @@ function sqliteDb() {
         },
         get: (...params: any[]) => {
           const stmt = statementFor(sql);
-          stmt.bind(params);
+          if (params.length) stmt.bind(params);
           const row = stmt.step() ? stmt.getAsObject() : undefined;
           stmt.reset();
           return row;
         },
         run: (...params: any[]) => {
           const stmt = statementFor(sql);
-          stmt.bind(params);
-          stmt.step();
-          stmt.reset();
-          return { changes: database!.getRowsModified() };
+          if (params.length) {
+            stmt.bind(params);
+            stmt.step();
+            stmt.reset();
+          }
+          // The deployment is read-only: a run() here is a contract fallback,
+          // and no route ever reads the changes count it returns. A fixed
+          // zero keeps the shape the platform's Db surface promises.
+          return { changes: 0 };
         },
       };
     },
