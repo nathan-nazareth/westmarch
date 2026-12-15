@@ -7,6 +7,8 @@
 ::-moz-selection {
   background: rgba(201, 169, 97, 0.22);
   color: var(--text);
+  /* A selected passage drops any inherited text-shadow, so a glowing headline's shadow never smears under the gold wash. */
+  text-shadow: none;
 }
 
 /* Highlighted passages (<mark>) take the same low-strength gold as selection, so search hits sit inside the palette. */

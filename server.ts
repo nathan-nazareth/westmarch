@@ -617,6 +617,17 @@ app.use("/images", (req, res, next) => {
         imageCacheBytes -= dropped?.buf.length ?? 0;
         imageCache.delete(oldest);
       }
+    } else {
+      // Warm hit: refresh recency so the byte-budget drain drops the coldest
+      // portrait rather than the hottest. Insertion order used to advance only
+      // on the 30 s restat path, so a portrait requested constantly could still
+      // sit at the eviction front — with ~78 MB of portraits against a 48 MB
+      // byte budget that meant a hot roster portrait was dropped and its next
+      // GET paid a statSync plus a full ~430 KB readFileSync. One delete+set on
+      // a short name key is negligible next to the response write, and the
+      // entry object and the byte accounting are unchanged.
+      imageCache.delete(name);
+      imageCache.set(name, entry);
     }
     res.setHeader("content-type", mime);
     res.setHeader("cache-control", CACHE_ASSET);
