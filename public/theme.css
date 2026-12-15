@@ -1336,7 +1336,10 @@ code {
 }
 pre {
   background: var(--surface-1);
-  border: 1px solid var(--border-soft);
+  /* The panel's stroke rides the shared --hairline token instead of a free
+     1px literal, so a hairline refresh re-tunes the code panel's border with
+     the inline code, key-cap and input chrome in one source. */
+  border: var(--hairline) solid var(--border-soft);
   border-radius: var(--r-md);
   padding: var(--sp-4);
   /* min-width: 0 stops a code panel inside a flex or grid track from
