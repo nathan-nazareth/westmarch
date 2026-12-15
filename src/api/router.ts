@@ -613,7 +613,10 @@ ${placeholders}`,
       // product is true the above-cap test is guaranteed. Folding it in
       // drops the steady-state idle probe's totalFights and cap closure
       // reads: the flag alone now gates the whole early-out.
-      trimDueIdle = total - trimmedLevel >= slack && totalFights > cap;
+      // Above-cap test provably implied: trimmedLevel is -1 or a trimmed 
+      // level past the cap, so total - trimmedLevel >= slack already forces 
+      // total > cap - the redundant closure-cell read and compare are dropped.
+      trimDueIdle = total - trimmedLevel >= slack;
       // Bust the deferred db-history cache and the pending-poll memo only
       // when the transaction actually changed the page: a flush advanced
       // totalFights or a trim fired (trimmedLevel moved). The no-op probe
