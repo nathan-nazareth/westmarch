@@ -1745,6 +1745,16 @@ time {
   font-variant-numeric: tabular-nums;
 }
 
+/* Keyboard shortcut labels (kbd) sit on the lifted charcoal stack in the mono type: the soft border and xs radius read as a physical keycap, so a shortcut hint holds within the palette instead of the browser's default thick-bordered chip. */
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-2);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--r-xs);
+  padding: var(--sp-0) var(--sp-1);
+}
+
 /* Number fields set their digits in tabular figures, so a column of stat values typed or stepped in a form lines up within the mono-free type stack. */
 input[type="number"] {
   font-variant-numeric: tabular-nums;

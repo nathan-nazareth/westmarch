@@ -164,6 +164,10 @@ function normaliseQuery(q) {
       // half-typed name leaves behind: "gandalf…" or "…" alone must not
       // silently fall through to the Levenshtein near-miss path as a query.
       .replace(/\u2026+$/, "")
+      // A leading ellipsis is the mirror of the trailing one — "…gandalf"
+      // pasted from a sentence or a truncated copy must not reach the scorer
+      // as a real query token: the same fall-through "…" alone gets.
+      .replace(/^\u2026+/, "")
   );
 }
 
