@@ -260,6 +260,13 @@ export async function renderGlossary(presetQuery = "") {
     if (!sug) return;
     e.preventDefault();
     filterInput.value = sug.dataset.glossSuggest;
+    // The "did you mean?" doors are searched across the whole book, not just
+    // the visible kind — so a suggestion can name an entry the active kind
+    // filter would hide. Reset to Everything on the click: otherwise the
+    // reader lands back on the same empty list with their new filter and the
+    // door looks broken.
+    kind = "all";
+    for (const b of document.querySelectorAll(".gloss-kind")) b.classList.toggle("on", b.dataset.kind === "all");
     paint();
     syncClear();
     filterInput.focus();
