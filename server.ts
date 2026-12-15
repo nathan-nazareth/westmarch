@@ -554,8 +554,17 @@ app.use(express.static(PUBLIC, {
 // appears within the same 30 s bound as the snapshot. Unknown paths —
 // missing files, non-image extensions, traversal attempts — fall through
 // to the express.static mount below, so behaviour there is unchanged.
-const IMAGE_CACHE_MAX = 64;
+// The directory holds ~182 portraits (~78 MB, ~430 KB each), so a 64-entry
+// cap let the roster's working set spill: most /images GETs paid a statSync
+// plus a full readFileSync of a ~430 KB PNG. The entry cap now covers the
+// whole directory and a byte budget bounds the resident memory, so after one
+// warm-up pass portrait delivery answers from memory with zero syscalls.
+const IMAGE_CACHE_MAX = 256;
+const IMAGE_CACHE_MAX_BYTES = 48 * 1024 * 1024;
 const IMAGE_RESTAT_MS = 30_000;
+// Bytes currently held by imageCache, so the byte budget below is enforced
+// without walking the map on every insert.
+let imageCacheBytes = 0;
 const IMAGE_MIME: Record<string, string> = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
@@ -577,6 +586,9 @@ app.use("/images", (req, res, next) => {
     let entry = imageCache.get(name);
     const now = Date.now();
     if (!entry || now - entry.statAt >= IMAGE_RESTAT_MS) {
+      // Bytes this name held before the refresh, so the byte budget stays
+      // exact whether the entry is re-stamped (same buffer) or re-read.
+      const prevLen = entry ? entry.buf.length : 0;
       const filePath = join(IMAGES, name);
       const st = statSync(filePath);
       if (!entry || st.mtimeMs !== entry.mtimeMs) {
@@ -589,13 +601,21 @@ app.use("/images", (req, res, next) => {
       } else {
         entry.statAt = now;
       }
+      imageCacheBytes += entry.buf.length - prevLen;
       // delete+set keeps Map insertion order tracking recency, so the
       // overflow eviction below drops the coldest image, not a hot one.
       imageCache.delete(name);
       imageCache.set(name, entry);
-      if (imageCache.size > IMAGE_CACHE_MAX) {
+      // Two budgets, one drain: the entry cap covers the whole images/
+      // directory and the byte cap bounds resident memory, so a warm roster
+      // answers every /images GET from memory instead of paying a statSync
+      // plus a ~430 KB readFileSync per portrait.
+      while (imageCache.size > IMAGE_CACHE_MAX || imageCacheBytes > IMAGE_CACHE_MAX_BYTES) {
         const oldest = imageCache.keys().next().value;
-        if (oldest !== undefined && oldest !== name) imageCache.delete(oldest);
+        if (oldest === undefined || oldest === name) break;
+        const dropped = imageCache.get(oldest);
+        imageCacheBytes -= dropped?.buf.length ?? 0;
+        imageCache.delete(oldest);
       }
     }
     res.setHeader("content-type", mime);
