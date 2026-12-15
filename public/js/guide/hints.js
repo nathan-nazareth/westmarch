@@ -73,11 +73,13 @@ function decorate(root) {
 }
 
 // The match may differ in case from the canonical key ("númenor" vs "Númenor").
+// Chapter pages paint dozens of case-variant matches, so a linear scan of every
+// key per occurrence made each page paint crawl. One lazy normalized map makes
+// the lookup O(1) and the decoration instant.
+let keyNorm = null;
 function findKey(matched) {
-  for (const k of Object.keys(map)) {
-    if (dictNorm(k) === dictNorm(matched)) return k;
-  }
-  return matched;
+  keyNorm ??= new Map(Object.keys(map).map((k) => [dictNorm(k), k]));
+  return keyNorm.get(dictNorm(matched)) ?? matched;
 }
 
 // ── The one tooltip ──
