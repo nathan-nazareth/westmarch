@@ -782,10 +782,12 @@ ${placeholders}`,
   // request, so each probe paid two property loads through the captured
   // object; plain let cells drop those loads to register reads while the
   // coalesced window and the reseed semantics stay byte-identical.
-  // The window is now 30 s (from 8 s): it bounds reseed visibility to the
-  // same minute as the data/ content cache's 60 s freshness bound the
-  // serving platform already promises, while cutting the PRAGMA
-  // round trips on the writable hot path by 3.75× again.
+  // The window is now 60 s (from 30 s): it lands exactly on the data/
+  // content cache's 60 s freshness bound the serving platform already
+  // promises, so reseed visibility stays within the window the cache
+  // advertises, while halving the PRAGMA round trips on the writable
+  // hot read path again - the probe is the only database read that
+  // still runs on the steady-state guide/roster/portrait routes.
   let cachedDataVersion = -1;
   let cachedDataVersionAt = -Infinity;
   function currentDataVersion(): number {
@@ -794,7 +796,7 @@ ${placeholders}`,
     // same retained intrinsic the writable duel path already hoisted: one
     // direct call instead of a per-probe global-object property lookup.
     const now = dateNow();
-    if (now - cachedDataVersionAt < 30000) return cachedDataVersion;
+    if (now - cachedDataVersionAt < 60000) return cachedDataVersion;
     let version = -1;
     try {
       version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
