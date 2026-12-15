@@ -4,12 +4,19 @@ import { $, REDUCED, clean, disp, esc, hooks, isEldest, normalize, opponentOf, s
 /** Marker matched fragments of `text` with `<mark>` so a name like “Tironwe” lights up inside
  *  “Luthien Tinuviel” as the user types — one pass per option, no RegExp recompile. */
 const RE_NON_ALPHANUM = /[^a-z0-9]+/g;
+const RE_COMBINING = /[\u0300-\u036f]/g;
+// Per-codepoint accent strip ("é" → "e"): one source char to one output
+// char, so <mark> slice indexes stay aligned with the original display
+// text while still accepting the accent-free spellings the scorer (core's
+// normalize) already matches — typing "eomer" highlights "Éomer" instead
+// of leaving a hit unmarked.
+const alignedNorm = (s) => [...s].map((ch) => ch.normalize("NFD").replace(RE_COMBINING, "").toLowerCase()).join("");
 function mark(text, query) {
   if (!query) return esc(text);
-  const q = text.toLowerCase();
+  const q = alignedNorm(text);
   // Hoist the RegExp out of the hot loop — compiled once, reused per call.
   RE_NON_ALPHANUM.lastIndex = 0;
-  const p = query.toLowerCase().replace(RE_NON_ALPHANUM, " ");
+  const p = alignedNorm(String(query)).replace(RE_NON_ALPHANUM, " ");
   if (!p) return esc(text);
   // Split the query into segments once, not once per character of the name,
   // so multi-word searches over long display names don't re-allocate the
