@@ -302,7 +302,35 @@ app.use("/api", async (req, res) => {
 // memory once, re-stat for mtime, and let the ETag answer conditional
 // loads. Every page load then pays a single stat + a Buffer copy instead of
 // sendFile's open/read of the HTML file.
-const shellCache = new Map<string, { mtimeMs: number; size: number; etag: string; buf: Buffer; filePath: string; statAt: number }>();
+type ShellEntry = { mtimeMs: number; size: number; etag: string; buf: Buffer; gz: Buffer | null; filePath: string; statAt: number };
+const shellCache = new Map<string, ShellEntry>();
+// Gzip the shell once per (file, mtime) and keep it beside the plain buffer.
+// Every page load revalidates the shell (max-age=0, must-revalidate), so a
+// 200 answer ships the whole HTML body again — tens of kilobytes per
+// navigation that gzip cuts by roughly 4-5×. The compressed buffer is built
+// lazily on the first gzip-capable request and dropped whenever the file
+// changes on disk, so a deploy can never serve a stale variant, and the
+// global `vary: Accept-Encoding` header already keeps the two variants apart
+// in caches. Conditional requests still answer 304 before any of this runs.
+const SHELL_GZIP_OPTS = { level: 6 };
+function sendShell(res: express.Response, warm: ShellEntry, wantsGzip: boolean) {
+  res.setHeader("content-type", "text/html; charset=utf-8");
+  res.setHeader("etag", warm.etag);
+  res.setHeader("cache-control", "public, max-age=0, must-revalidate");
+  if (wantsGzip && worthCompressing(warm.buf.length)) {
+    if (!warm.gz) warm.gz = gzipSync(warm.buf, SHELL_GZIP_OPTS);
+    res.setHeader("content-encoding", "gzip");
+    res.setHeader("content-length", warm.gz.length);
+    // end() instead of send(): content-type, content-encoding, content-length
+    // and etag are all set here, so send()'s Buffer-branch bookkeeping (charset
+    // sniff, etag re-derivation) is pure overhead on the shell delivery path —
+    // it writes the same bytes with the same headers.
+    res.status(200).end(warm.gz);
+    return;
+  }
+  res.setHeader("content-length", warm.buf.length);
+  res.status(200).end(warm.buf);
+}
 function serveShell(req: express.Request, res: express.Response, name: string) {
   let warm = shellCache.get(name);
   // A re-stat no more often than the 30 s portrait horizon: the shells only
@@ -317,11 +345,7 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
         res.status(304).end();
         return;
       }
-      res.setHeader("content-type", "text/html; charset=utf-8");
-      res.setHeader("content-length", warm.buf.length);
-      res.setHeader("etag", warm.etag);
-      res.setHeader("cache-control", "public, max-age=0, must-revalidate");
-      res.status(200).send(warm.buf);
+      sendShell(res, warm, acceptsGzip(req.headers["accept-encoding"] as string | undefined));
       return;
     }
     const st = statSync(warm.filePath);
@@ -330,6 +354,9 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
       warm.size = st.size;
       warm.etag = `"${st.size}-${Math.round(st.mtimeMs)}"`;
       warm.buf = readFileSync(warm.filePath);
+      // The file changed: drop the compressed variant so it is rebuilt from
+      // the new bytes instead of being served stale.
+      warm.gz = null;
     }
     warm.statAt = Date.now();
   } else {
@@ -341,6 +368,7 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
         size: st.size,
         etag: `"${st.size}-${Math.round(st.mtimeMs)}"`,
         buf: readFileSync(filePath),
+        gz: null,
         filePath,
         statAt: Date.now(),
       };
@@ -350,15 +378,12 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
       return;
     }
   }
-  res.setHeader("content-type", "text/html; charset=utf-8");
-  res.setHeader("content-length", warm.buf.length);
-  res.setHeader("etag", warm.etag);
-  res.setHeader("cache-control", "public, max-age=0, must-revalidate");
   if (req.headers["if-none-match"] === warm.etag) {
+    res.setHeader("etag", warm.etag);
     res.status(304).end();
     return;
   }
-  res.status(200).send(warm.buf);
+  sendShell(res, warm, acceptsGzip(req.headers["accept-encoding"] as string | undefined));
 }
 
 app.get("/", (req, res) => serveShell(req, res, "guide.html"));
