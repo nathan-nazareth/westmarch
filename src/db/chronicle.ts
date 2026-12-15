@@ -221,6 +221,19 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   let stmt: ChronicleStatement;
   if (db === trimL1Db) {
     stmt = trimL1Stmt!;
+  } else if (db === weakL1Db && weakL1Sql === DELETE_OLD_SQL && weakL1Stmt) {
+    // The shared WeakMap L1 already holds this handle's prepared DELETE —
+    // the steady state that alternates a counter read with a trim on a
+    // second db handle flips weakL1 between the two statements. Reuse the
+    // mirror instead of cachedStatement's WeakMap.get + Map.get
+    // fall-through: the mirror matches the WeakMap cell exactly, so it is
+    // the identical object cachedStatement would return and the trim is
+    // byte-identical. lastTrimmed above was read from the WeakMap for
+    // this handle (db !== trimL1Db), so the mirrored trimL1Last matches.
+    stmt = weakL1Stmt;
+    trimL1Db = db;
+    trimL1Stmt = stmt;
+    trimL1Last = lastTrimmed;
   } else {
     stmt = cachedStatement(db, DELETE_OLD_SQL);
     trimL1Db = db;
