@@ -962,7 +962,7 @@ input[type="file"] {
 }
 ::file-selector-button:hover { background: var(--surface-3); border-color: var(--border); }
 ::file-selector-button:active { background: var(--surface-2); }
-::file-selector-button:focus-visible { outline: var(--focus-width) solid var(--gold); outline-offset: var(--sp-1); }
+::file-selector-button:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); } /* the ring's colour and set-off ride the shared lifted-gold focus tokens, the same single source the global :focus-visible rule already holds, so the file picker's button answers keyboard focus like every other control */
 /* A disabled file input drops its native button to the same muted read the
    disabled text family already holds — the placeholder's --text-mute tier with
    inert affordance — so a greyed-out file picker answers like its siblings
