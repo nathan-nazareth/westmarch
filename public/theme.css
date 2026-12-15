@@ -253,7 +253,8 @@ dialog {
 
 /* Jumped-to anchors (headings reached by a contents link) keep a breathing gap above them, so the target never sits flush against the top edge of the viewport. */
 :target {
-  scroll-margin-top: var(--sp-5);
+  /* Jumped-to anchors keep the same breathing gap the page's scroll-padding step already holds for contents links, so a target with its own id lands beside that gap instead of flush under the viewport's top edge — one shared step, no new literal. */
+  scroll-margin: var(--sp-5);
   /* The jumped-to section carries the same low-strength gold wash as ::target-text, so the arrival target reads inside the palette instead of the page simply stopping there. The wash rides color-mix beside the mark and selection floors — one accent source, no new token — and settles on the shared fast timing and easing step so the marker eases in rather than snapping. */
   background: color-mix(in srgb, var(--gold) 10%, transparent);
   transition: background var(--t-fast) var(--ease);
