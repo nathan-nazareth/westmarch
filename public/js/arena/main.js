@@ -722,6 +722,11 @@ document.addEventListener("keydown", (e) => {
   e.preventDefault();
   input.focus({ preventScroll: true });
   input.select();
+  // A verdict or a shared link can leave the search boxes above the fold while
+  // the reader sits on the result; "/ -landed on the first box" should bring
+  // that box into view the same nearest-block way the "f" and "n" handoffs do,
+  // instead of focusing a box the reader cannot see.
+  input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
 });
 
 // "Esc" dismisses the verdict and resets the board — consistent with the
