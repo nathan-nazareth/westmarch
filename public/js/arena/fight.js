@@ -562,6 +562,11 @@ export function clearResult() {
       if (inp) {
         inp.focus({ preventScroll: true });
         inp.select();
+        // The empty slot can sit above the fold on a settled desktop page
+        // (the reader was stranded on the just-hidden verdict below it): the
+        // narrow path above already hops to it, so mirror that on desktop
+        // with "nearest" — a no-op when the slot is already in view.
+        inp.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         // Match the outline pulse the Resolve-button hand-off gets above: a
         // just-cleared verdict leaves the reader's eye on the vanished panel,
         // so flash the focused input's outline the same brief way, marking
