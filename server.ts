@@ -500,13 +500,20 @@ const CACHE_ASSET = "public, max-age=604800, stale-while-revalidate=604800";
 const setCacheHeaders = (res: Parameters<typeof express.static>[0] extends never ? never : any, path: string) => {
   res.setHeader("cache-control", path.endsWith(".html") ? CACHE_HTML : CACHE_ASSET);
 };
+// lastModified: false — send() otherwise formats stats.mtime into an HTTP
+// date (a fresh Date#toUTCString allocation) and writes a ~40-byte header on
+// every static and /images response, 200 and 304 alike. The ETag stays, so
+// conditional revalidation still works; only the redundant second validator
+// and its per-request formatting leave the asset hot path.
 app.use(express.static(PUBLIC, {
   etag: true,
+  lastModified: false,
   setHeaders: setCacheHeaders,
 }));
 
 app.use("/images", express.static(IMAGES, {
   etag: true,
+  lastModified: false,
   setHeaders: setCacheHeaders,
 }));
 
