@@ -763,8 +763,13 @@ app.use("/images", (req, res, next) => {
       // directory and the byte cap bounds resident memory, so a warm roster
       // answers every /images GET from memory instead of paying a statSync
       // plus a ~430 KB readFileSync per portrait.
+      // One shared iterator for the whole drain: Map iterators track their
+      // own position and survive deletion of already-yielded keys, so the
+      // eviction loop pays a single iterator allocation instead of a fresh
+      // Map.keys() iterator on every iteration.
+      const drain = imageCache.keys();
       while (imageCache.size > IMAGE_CACHE_MAX || imageCacheBytes > IMAGE_CACHE_MAX_BYTES) {
-        const oldest = imageCache.keys().next().value;
+        const oldest = drain.next().value;
         if (oldest === undefined || oldest === name) break;
         const dropped = imageCache.get(oldest);
         imageCacheBytes -= dropped?.buf.length ?? 0;
