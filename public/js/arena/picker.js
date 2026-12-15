@@ -1091,6 +1091,16 @@ export function wireSearchBoxes() {
       }
       else if (e.key === "Home" && list.length) { e.preventDefault(); setActive(side, 0); }
       else if (e.key === "End" && list.length) { e.preventDefault(); setActive(side, list.length - 1); }
+      else if ((e.key === "PageDown" || e.key === "PageUp") && list.length) {
+        // A full result list is 20 warriors deep: crossing it one arrow press
+        // at a time is twenty keypresses to reach the bottom. PageDown/PageUp
+        // leap five rows and clamp at the ends (they never wrap the way a
+        // single arrow does), so a keyboard user reaches a distant match fast.
+        e.preventDefault();
+        const cur = Number.isFinite(activeIdx[side]) ? activeIdx[side] : 0;
+        const step = e.key === "PageDown" ? 5 : -5;
+        setActive(side, Math.min(list.length - 1, Math.max(0, cur + step)));
+      }
       else if (e.key === "Delete" && input.selectionStart === 0 && input.selectionEnd === input.value.length && input.value) {
         // The name was just selected by the tab/pick handoff: one Delete resets
         // the whole slot — state, card and URL — not just the box.
