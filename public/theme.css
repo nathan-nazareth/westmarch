@@ -1829,6 +1829,13 @@ abbr[title]:hover {
   text-decoration-color: var(--gold);
 }
 
+/* A field the user has left in an invalid state takes the ember border tone, so a slip in a form reads in the palette instead of the browser's default red ring. :user-invalid waits for the user's own edit, so a pristine empty required field is never flagged on page load. An engine that does not know the pseudo-class drops the rule and nothing else. */
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  border-color: var(--ember);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
