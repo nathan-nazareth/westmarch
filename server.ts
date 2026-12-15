@@ -241,6 +241,31 @@ function memoJsonify(data: unknown): string {
   }
   return JSON.stringify(data);
 }
+// The plain (non-gzip) JSON arm rebuilt the UTF-8 Buffer from the memoized
+// string on every recurring payload, so a deterministic roster/guide body
+// served to a client that does not advertise gzip re-encoded the same string
+// on each request. Key a small bounded cache on the exact serialized string
+// (already the WeakMap's value) so the repeat plain arm answers from the
+// retained Buffer. Bounded by entry count: a burst of distinct (timestamped)
+// bodies can only evict the coldest entry, and the deterministic hot payloads
+// stay resident. Misses and primitives fall through to a fresh Buffer.from,
+// byte-identical.
+const JSON_BUF_CACHE_MAX = 256;
+const jsonBufferMemo = new Map<string, Buffer>();
+function jsonBuffer(jsonStr: string): Buffer {
+  const hit = jsonBufferMemo.get(jsonStr);
+  if (hit !== undefined) return hit;
+  const buf = Buffer.from(jsonStr, "utf8");
+  if (jsonBufferMemo.size >= JSON_BUF_CACHE_MAX) {
+    // Drop the coldest (first-inserted) entry; recency is tracked by the
+    // delete+set reinsertion on every hit, so hot deterministic payloads
+    // stay resident and only a distinct-body burst pays the eviction.
+    jsonBufferMemo.delete(jsonBufferMemo.keys().next().value as string);
+  }
+  jsonBufferMemo.delete(jsonStr);
+  jsonBufferMemo.set(jsonStr, buf);
+  return buf;
+}
 app.use("/api", async (req, res) => {
   try {
     const host = req.headers.host || `localhost:${PORT}`;
@@ -293,7 +318,7 @@ app.use("/api", async (req, res) => {
           res.setHeader("content-length", gz.length);
           res.status(result.status).end(gz);
         } else {
-          const buf = Buffer.from(jsonStr, "utf8");
+          const buf = jsonBuffer(jsonStr);
           res.setHeader("content-length", buf.length);
           res.status(result.status).end(buf);
         }

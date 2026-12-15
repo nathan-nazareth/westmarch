@@ -232,6 +232,11 @@ audio {
   display: none !important;
 }
 
+/* The <search> element is block-level in the spec, but an engine that predates it renders it inline like a plain span, so a group of fields the author wrapped in a search landmark keeps the same block flow a field group gets. An engine with the element's UA rule already agrees with the value. */
+search {
+  display: block;
+}
+
 /* Dialogs take the bone text tone, so a modal's copy reads in the palette rather than the browser's default canvas colour. */
 dialog {
   color: var(--text);
