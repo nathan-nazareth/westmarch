@@ -339,7 +339,13 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
   // is picked up within the horizon, the same staleness bound the image
   // snapshot already uses.
   if (warm) {
-    if (Date.now() - warm.statAt < 30_000) {
+    // One clock read covers the hit test and the refresh stamp: the warm
+    // fast paths return without touching warm.statAt, so without this the
+    // stale timestamp re-fired the statSync horizon check on every
+    // conditional shell request — the steady-state 304 path paid Date.now()
+    // twice per request instead of once.
+    const now = Date.now();
+    if (now - warm.statAt < 30_000) {
       if (req.headers["if-none-match"] === warm.etag) {
         res.setHeader("etag", warm.etag);
         res.status(304).end();
@@ -358,7 +364,7 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
       // the new bytes instead of being served stale.
       warm.gz = null;
     }
-    warm.statAt = Date.now();
+    warm.statAt = now;
   } else {
     try {
       const filePath = join(PUBLIC, name);
