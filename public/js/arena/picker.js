@@ -1225,6 +1225,19 @@ export function wireSearchBoxes() {
           btn.click();
         }
       }
+      else if (list.length && /^[1-9]$/.test(e.key)) {
+        // Quick pick while the results are on screen: "3" adopts the third row
+        // straight away instead of a walk of two-and-a-half arrow presses.
+        // Only when a list is actually open — with none, the digit is an
+        // ordinary keystroke that narrows the search (the input default).
+        // Mirror the Enter-pick flow exactly: adopt the row, move on to the
+        // next slot, and cancel any pending debounce so a stale re-render
+        // never pops a list back open over the settled pick.
+        e.preventDefault();
+        clearTimeout(searchTimer);
+        pick(side, list[Number(e.key) - 1], { setInput: true });
+        advanceFocus(side);
+      }
       else if (e.key === "Enter") {
         e.preventDefault();
         // Cancel any pending debounced search so choosing a quick matchup does not reopen the results.
