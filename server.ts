@@ -4,7 +4,7 @@
 // a writable database (via node:sqlite), image bytes off disk, and the
 // static frontend. The Cloudflare Worker (worker/index.ts) is the other
 // adapter for the same routes.
-import { join } from "node:path";
+import { extname, join } from "node:path";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import express from "express";
@@ -543,6 +543,75 @@ app.use(express.static(PUBLIC, {
   lastModified: false,
   setHeaders: setCacheHeaders,
 }));
+
+// ── Warm /images cache ────────────────────────────────────────────────────────
+// express.static stats and re-reads the portrait bytes off disk on every
+// /images GET, including the steady-state ETag 304s the arena's character
+// cards poll. The images directory only changes when a file is dropped in
+// (the imageFiles snapshot already assumes a 30 s horizon), so keep an
+// mtime-guarded in-memory copy of each served image: warm requests answer
+// from the cached buffer with zero filesystem syscalls, and a fresh image
+// appears within the same 30 s bound as the snapshot. Unknown paths —
+// missing files, non-image extensions, traversal attempts — fall through
+// to the express.static mount below, so behaviour there is unchanged.
+const IMAGE_CACHE_MAX = 64;
+const IMAGE_RESTAT_MS = 30_000;
+const IMAGE_MIME: Record<string, string> = {
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".svg": "image/svg+xml",
+  ".avif": "image/avif",
+  ".ico": "image/x-icon",
+};
+const imageCache = new Map<string, { mtimeMs: number; statAt: number; etag: string; buf: Buffer }>();
+app.use("/images", (req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  const name = req.path.replace(/^\/+/, "");
+  if (!name || name.includes("..")) return next();
+  const mime = IMAGE_MIME[extname(name).toLowerCase()];
+  if (!mime) return next();
+  try {
+    let entry = imageCache.get(name);
+    const now = Date.now();
+    if (!entry || now - entry.statAt >= IMAGE_RESTAT_MS) {
+      const filePath = join(IMAGES, name);
+      const st = statSync(filePath);
+      if (!entry || st.mtimeMs !== entry.mtimeMs) {
+        entry = {
+          mtimeMs: st.mtimeMs,
+          statAt: now,
+          etag: `"${st.size}-${Math.round(st.mtimeMs)}"`,
+          buf: readFileSync(filePath),
+        };
+      } else {
+        entry.statAt = now;
+      }
+      // delete+set keeps Map insertion order tracking recency, so the
+      // overflow eviction below drops the coldest image, not a hot one.
+      imageCache.delete(name);
+      imageCache.set(name, entry);
+      if (imageCache.size > IMAGE_CACHE_MAX) {
+        const oldest = imageCache.keys().next().value;
+        if (oldest !== undefined && oldest !== name) imageCache.delete(oldest);
+      }
+    }
+    res.setHeader("content-type", mime);
+    res.setHeader("cache-control", CACHE_ASSET);
+    res.setHeader("etag", entry.etag);
+    if (req.headers["if-none-match"] === entry.etag) {
+      res.status(304).end();
+      return;
+    }
+    res.setHeader("content-length", entry.buf.length);
+    if (req.method === "HEAD") res.status(200).end();
+    else res.status(200).end(entry.buf);
+  } catch {
+    next(); // file missing or unreadable: let express.static answer
+  }
+});
 
 app.use("/images", express.static(IMAGES, {
   etag: true,
