@@ -268,8 +268,19 @@ app.use("/api", async (req, res) => {
         break;
       }
       case "body": {
+        const bodyStr = typeof result.body === "string" ? result.body : JSON.stringify(result.body);
+        const buf = Buffer.from(bodyStr, "utf8");
         res.setHeader("content-type", result.mime);
-        res.status(result.status).send(result.body);
+        const acceptsGz = acceptsGzip(apiReq.acceptEncoding);
+        if (acceptsGz && worthCompressing(buf.length)) {
+          const gz = gzipCached(bodyStr);
+          res.setHeader("content-encoding", "gzip");
+          res.setHeader("content-length", gz.length);
+          res.status(result.status).end(gz);
+        } else {
+          res.setHeader("content-length", buf.length);
+          res.status(result.status).end(buf);
+        }
         break;
       }
       case "portrait": {
