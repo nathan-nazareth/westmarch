@@ -594,13 +594,14 @@ ${placeholders}`,
       // served page, forcing the next /api/fights poll to rebuild rows and
       // re-encode the whole body for a state that did not move — write-
       // adjacent read amplification on the most-polled arena endpoint.
-      // Single flush-path bust test: the two conditions are one disjunction
-      // (fightQueueLen || trimmedLevel !== lastTrimmed) — the old second
-      // `else if (trimmedLevel !== lastTrimmed)` was provably unreachable, the
-      // first arm subsumes it, so a second compare on the flush hot path was
-      // dead work. Pure-trims (fightQueueLen empty but the trim removed rows)
-      // still bust the deferred db-history cache through the disjunction.
-      if (fightQueueLen || trimmedLevel !== lastTrimmed) {
+      // Single flush-path bust test: the trim's level test alone is the
+      // complete condition. The former first disjunct (fightQueueLen) was
+      // provably dead: flushFightsInTx resets the queue to zero before it
+      // returns, and the no-flush branch enters with it already zero, so at
+      // this point the read is always falsy and the level test carries the
+      // whole condition. One fewer closure-cell read per flush of the
+      // hottest DB-write path, byte-identical bust decision every time.
+      if (trimmedLevel !== lastTrimmed) {
         cachedDbFights = null;
         pendingResponseVersion++;
       }
