@@ -185,6 +185,11 @@ function normaliseQuery(q) {
       // just the ends, so a truncated name pasted from a sentence still finds
       // its fighter instead of falling through to the near-miss path.
       .replace(/\u2026+/g, "")
+      // Stripping ellipses and edge punctuation can leave doubled or ragged
+      // spaces inside a pasted name ("gandalf  the grey"); collapse all runs
+      // of whitespace to single spaces so a pasted query reaches the scorer
+      // shaped exactly like a typed one.
+      .replace(/\s+/g, " ")
     // A possessive is the commonest way a plain name arrives garbled — typed
     // ("Gandalf's") or pasted from the guides ("Húrin’s"). The scorer's clean()
     // keeps the bare "s", so the query token becomes "gandalfs" and drops out
