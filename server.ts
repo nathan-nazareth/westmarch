@@ -122,6 +122,10 @@ const router = createRouter({
 // distinct (timestamped) responses can't grow it without bound.
 const GZIP_CACHE_MAX_ENTRIES = 64;
 const GZIP_CACHE_MAX_BYTES = 2 * 1024 * 1024;
+// Hoist the gzip options object to a module-scope constant: a cache miss used
+// to build a fresh `{ level: 6 }` literal on every fresh compression, an
+// avoidable allocation on the JSON gzip hot path.
+const GZIP_OPTS = { level: 6 };
 const gzipCache = new Map<string, Buffer>();
 let gzipCacheBytes = 0;
 // The LRU front (oldest key) is tracked explicitly so a cache hit compares
@@ -145,7 +149,7 @@ function gzipCached(jsonStr: string): Buffer {
     }
     return hit;
   }
-  const gz = gzipSync(jsonStr, { level: 6 });
+  const gz = gzipSync(jsonStr, GZIP_OPTS);
   if (gzipCache.size === 0) gzipFrontKey = jsonStr;
   gzipCache.set(jsonStr, gz);
   gzipCacheBytes += jsonStr.length + gz.length;
