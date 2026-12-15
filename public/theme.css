@@ -1880,6 +1880,12 @@ select:user-invalid {
   border-color: var(--ember);
 }
 
+/* Numeric columns that should align to the single tabular-numeric source the key-cap, inline code, output and time rules already carry: a .tabular-nums column keeps its digits one constant width down the column instead of re-declaring the variant per element — one source for every tabular step. */
+.tabular-nums,
+[tabular] {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
