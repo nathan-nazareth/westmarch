@@ -159,7 +159,11 @@ function normaliseQuery(q) {
       .trim()
       .replace(/^["'`]+|["'`]+$/g, "")
       .replace(/^[?!.,;:]+/, "")
-      .replace(/[?!.,;:]+$/, ""),
+      .replace(/[?!.,;:]+$/, "")
+      // A trailing ellipsis is the same stray-punctuation shape a paste or a
+      // half-typed name leaves behind: "gandalf…" or "…" alone must not
+      // silently fall through to the Levenshtein near-miss path as a query.
+      .replace(/\u2026+$/, "")
   );
 }
 
