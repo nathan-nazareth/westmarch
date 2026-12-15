@@ -208,7 +208,11 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
     // past cap + slack, so the next real trim had more pages to dirty and the
     // bundled database carried more rows). The mirror now matches the WeakMap
     // exactly, so the L1 hit and the WeakMap read return the same number.
-    trimL1Last = lastTrimmedTotal.get(db) ?? -1;
+    // In this branch db !== trimL1Db, so the guard above already held
+    // lastTrimmed = lastTrimmedTotal.get(db) ?? -1 — the exact value a
+    // re-read would return. Mirroring it saves the redundant second WeakMap
+    // read on the handle-switch path; the mirror matches the WeakMap exactly.
+    trimL1Last = lastTrimmed;
   }
   const res = stmt.run(cutoff);
   lastTrimmedTotal.set(db, total);
