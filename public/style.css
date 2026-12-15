@@ -256,7 +256,7 @@ h1 {
      instead of a free 14px, keeping one source with the rest of the sheet. */
   margin-top: var(--space-4);
   background: var(--panel);
-  border: 1px solid var(--panel-edge);
+  border: var(--hairline) solid var(--panel-edge); /* the card's stroke rides the shared --hairline token instead of a free 1px literal, the same single-source rule the .searchbox, .dropdown and .search-clear rules above already follow */
   border-radius: var(--radius-xl);
   padding: var(--space-4);
   text-align: center;
