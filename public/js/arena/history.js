@@ -242,10 +242,13 @@ function wireHistoryList(ul) {
     if (winner && loser) {
       // Immediate visual confirmation: the replayed row's button briefly
       // reads "Replayed ✓" so a tap deep in a long chronicle is unmistakable.
-      // Swap innerHTML, not textContent, so the winner/loser spans and the
-      // hoverable timestamp survive the momentary label change.
+      // Keep the row's hoverable "… ago" stamp alive through the momentary
+      // label change: without re-embedding the timestamp span, the whole row
+      // would read as a bare "Replayed ✓" for the 1.5s lockout and a reader
+      // mid-chronicle loses their visual anchor to when the fight happened.
       const prevHtml = button.innerHTML;
-      button.innerHTML = "Replayed ✓";
+      const whenSpan = button.querySelector(".when");
+      button.innerHTML = "Replayed ✓" + (whenSpan ? whenSpan.outerHTML : "");
       // Lock the row out for the confirmation window: a rapid second tap on
       // an enabled button would re-fire loadMatchup and re-swap the label,
       // flickering the row. Disabled also reads as "handled — wait".
