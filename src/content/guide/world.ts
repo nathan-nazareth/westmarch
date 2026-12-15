@@ -388,7 +388,17 @@ And **Smaug** rhymes with house (SMOWG), never SMOG. Say it right and the dragon
     kicker: "the one subject everyone thinks they know",
     body: `Long before the story you know, Elven-smiths in Eregion made rings of power, learning the craft from Sauron himself, who came to them in a fair shape and called himself Annatar, the Dark Lord of Gifts (*The Silmarillion*, "Of the Rings of Power and the Rule of Morgoth").
 
-**Three** were made last, and in secret, by the three Elf-lords, not with Sauron's aid: Narya the Fire, Nenya the Water and Vilya the Wind, each named for the lord who made it. What the smiths had never learned from Sauron they could not do; so these three rings were made for healing and for preserving the memories of the Green
+**Three** were made last, and in secret, by the three Elf-lords, not with Sauron's aid: Narya the Fire, Nenya the Water and Vilya the Wind, each named for the lord who made it. What the smiths had never learned from Sauron they could not do; so these three were made to heal and to preserve — and not to rule. **Seven** went to the Dwarf-lords in their halls of stone, and **Nine** to kings and lords of mortal Men.
+
+Then [[sauron]] returned to Mordor and forged the **One Ring** in the fires of Orodruin, the mountain Morgoth had first made his house of power (*The Silmarillion*), pouring a great part of his own power into it. While he wore it he could see and direct the thoughts of every other ring-bearer. The Elves heard the moment it was on his hand, and hid the Three; war followed, and Eregion was destroyed.
+
+The Nine bound their bearers. The great Men of old faded into wraiths — the Nazgûl, nine kings of the Northern Men of the late Second Age, whose lives ran out long before their shapes did (*The Lord of the Rings*, Appendix B; *Unfinished Tales*, "Of the Nine Kings of Men").
+
+The Seven fared otherwise. Dwarves are hard to master or to unmake: the rings multiplied their greed for gold, but made no ghosts of them. Some of the Seven perished in the fire of the long wars; the rest Sauron gathered over the years, and the last was torn from [[thrain-ii]] of Durin's line when a Balrog dragged him to the secret pits of Mordor (*Unfinished Tales*, "The Fall of Númenor").
+
+Through the Third Age the Three were worn in hiding: Nenya by [[galadriel]] of Lothlórien, Vilya by [[elrond]] of Rivendell, and Narya, which Círdan the Shipwright gave to [[gandalf-the-grey]] in the year 1000 of the Third Age (*The Lord of the Rings*, Appendix B). When the One was cast into the fire of Orodruin, they lost their power: what the Three had long preserved began to fade, and Galadriel told the Company that the days of the Three were past.
+
+Two things worth keeping straight. The One was not evil magic in itself — it was Sauron's own strength set outside himself, which is why undoing it undid him. And the Three, though made by Elves, were never his: that is why they could preserve Lothlórien and Rivendell, and why their passing is a grief rather than a relief.`
   },
   {
     slug: "little-dictionary",
