@@ -22,18 +22,33 @@ const norm = (s) =>
 
 const clean = (s) => norm(s).replace(/[^a-z0-9]+/g, "");
 
+// The per-field normalization (NFD + casefold + the [^a-z0-9]+ strip) in clean()
+// is pure and depends only on the character's own fields, so a character object
+// yields the same key set on every call. A portrait request for the same
+// roster entry recomputes all of it on the hot path; a WeakMap keyed on the
+// character object makes repeated calls pay one Map read instead. Callers
+// only read keys via matchPortraitFile (`.has()` / `.size`) and never mutate
+// the returned Set, so sharing it is safe. Non-object inputs fall through
+// to a fresh empty Set as before.
+const keysCache = new WeakMap();
+
 /** Every normalized stem key that can claim a portrait for `c`. */
 export function portraitKeys(c) {
-  const keys = new Set();
-  if (!c) return keys;
-  if (c.slug) keys.add(clean(c.slug));
-  if (c.name) keys.add(clean(c.name));
-  const rawAliases = c.aliases_norm || c.aliases || "";
-  for (const a of String(rawAliases).split(",")) {
-    const k = clean(a);
-    if (k) keys.add(k);
+  if (c && typeof c === "object") {
+    let keys = keysCache.get(c);
+    if (keys) return keys;
+    keys = new Set();
+    if (c.slug) keys.add(clean(c.slug));
+    if (c.name) keys.add(clean(c.name));
+    const rawAliases = c.aliases_norm || c.aliases || "";
+    for (const a of String(rawAliases).split(",")) {
+      const k = clean(a);
+      if (k) keys.add(k);
+    }
+    keysCache.set(c, keys);
+    return keys;
   }
-  return keys;
+  return new Set();
 }
 
 const EXT_ORDER = new Map([
