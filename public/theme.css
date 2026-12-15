@@ -1719,6 +1719,12 @@ strong {
   font-weight: 600;
 }
 
+/* Sample output (command responses, system text quoted in the chronicle) takes the shared mono stack in the dimmed secondary tone, so a quoted machine response reads as output within the palette instead of falling back to the browser's default monospace at full text strength. */
+samp {
+   font-family: var(--font-mono);
+   color: var(--text-dim);
+}
+
 /* Variables in running prose (placeholders a passage names, such as a speaker's
    symbol) take the upright dimmed secondary tone, so they read as labels rather
    than emphasis within the palette. */
