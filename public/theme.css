@@ -103,6 +103,11 @@ button:disabled,
   cursor: not-allowed;
 }
 
+/* ARIA-disabled controls (custom buttons that are not native form fields) dim like their native counterparts, so every inert control reads the same. */
+[aria-disabled="true"] {
+  opacity: 0.55;
+}
+
 /* Select menus show the pointer cursor like buttons, so a dropdown reads as clickable within the same control family. */
 select {
   cursor: pointer;
