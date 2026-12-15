@@ -51,10 +51,15 @@ function isStale(s) {
 }
 
 let lastFetchOk = false;
+// Distinguishes "we tried and it failed" (board genuinely unreachable) from
+// "the first fetch is still in flight": the title's cue must not read as a
+// failure before the first request has even resolved.
+let fetchAttempted = false;
 // A failed fetch (network blip, 500, …) must not masquerade as "no shift data
 // yet": the reader needs to know to retry, not to start the shift.
 async function fetchJSON(url) {
   lastFetchOk = false;
+  fetchAttempted = true;
   try {
     const r = await fetch(url);
     if (!r.ok) throw new Error(`${r.status}`);
@@ -477,7 +482,14 @@ function syncTitle() {
   // still in progress. The "—" placeholder (no window set) never matches
   // the digits-and-colons shape, so it keeps the plain title as before.
   const m = /^\d[\d:]*$/.test(t) ? (t === "0:00" ? " · shift ended" : ` · ${t} left`) : "";
-  document.title = `Westmarch · Night Shift Board${m}`;
+  // A failed fetch leaves the timer on its last value, so the title would keep
+  // reading as a live shift while the board is actually unreachable. When the
+  // last fetch did not succeed, mark the title "board unreachable" instead of
+  // showing a countdown that no longer reflects anything — the reader with the
+  // tab backgrounded sees the cue and knows to press r or Refresh rather than
+  // trusting a stale "… left".
+  const cue = lastFetchOk ? m : `${m} · board unreachable`;
+  document.title = `Westmarch · Night Shift Board${cue}`;
 }
 // The countdown paints every frame but the title used to refresh only every
 // ten seconds, so a reader with the tab backgrounded watched the bar tick on

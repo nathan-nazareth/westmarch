@@ -1691,10 +1691,11 @@ q {
   quotes: "\201C" "\201D" "\2018" "\2019";
 }
 
-/* Form outputs (computed readouts such as a live power total) take the gold-bright readout tone in the mono stack, so a calculated value reads as a figure within the palette. */
+/* Form outputs (computed readouts such as a live power total) take the gold-bright readout tone in the mono stack, so a calculated value reads as a figure within the palette. Digits ride the same tabular step the kbd key-cap and inline code already carry, so a column of computed values lines up to the single numeric source across mono text. */
 output {
   color: var(--gold-bright);
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Abbreviations that carry a title show the help cursor and a dotted muted underline, so an expandable term reads as hoverable within the palette. */
