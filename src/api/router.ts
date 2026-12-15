@@ -1865,7 +1865,11 @@ const HOT_FIGHT_SCAN = 8;
       // shift is memoized for the same five-second window the header
       // advertises, so a poll inside the TTL reuses the object instead of
       // re-reading the board's files off the platform on every request.
-      const nsNow = Date.now();
+      // The hoisted intrinsic (the same retained reference the duel stamp
+      // probe and the data-version probe use): one direct call instead of a
+      // per-poll global-object Date.now property lookup; Date.now is a
+      // stable intrinsic, so the millisecond reading is bit-identical.
+      const nsNow = dateNow();
       if (nightshiftCache && nsNow - nightshiftCache.fetchedAt < 5000)
         return nightshiftCache.result;
       const window = shiftWindow(platform.dataFs);
