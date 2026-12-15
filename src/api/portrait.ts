@@ -29,7 +29,14 @@ export const SVG_PALETTES: Record<string, [string, string]> = {
 // for every imageless fighter. One character-class scan with a table
 // lookup is byte-identical in output (the map is disjoint from the
 // input characters, so no re-escaping of inserted entities is needed).
-const XML_ESCAPE: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;" };
+// The three characters that matter, as code units: comparing an integer is a
+// single compare, while the old record lookup had to materialise a one-char
+// string per position and hash it as a property key — per character, on every
+// portrait miss. The mapping is the same one the record held, so the emitted
+// entities are byte-identical.
+const AMP = 38; // &
+const LT = 60; // <
+const GT = 62; // >
 // Both call sites always pass a string, so the old String() coercion was
 // dead work on the hot portrait-serving path: drop it. The escaped bytes are
 // byte-identical to the old regex. A plain character scan instead of the regex
@@ -41,8 +48,12 @@ const xmlEscape = (s: string): string => {
   let out = "";
   let start = 0;
   for (let j = 0; j < s.length; j++) {
-    const e = XML_ESCAPE[s[j]];
-    if (e === undefined) continue;
+    const code = s.charCodeAt(j);
+    let e: string;
+    if (code === AMP) e = "&amp;";
+    else if (code === LT) e = "&lt;";
+    else if (code === GT) e = "&gt;";
+    else continue;
     out += s.slice(start, j) + e;
     start = j + 1;
   }
