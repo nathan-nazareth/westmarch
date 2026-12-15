@@ -239,7 +239,16 @@ function renderTape() {
   }
   // Restore the parked focus (aria-hidden rows are skipped — tape is hidden
   // until both warriors stand, so there is nothing to return to there).
-  if (focusKey) tape.querySelector(`.tape-row[data-key="${focusKey}"]`)?.focus({ preventScroll: true });
+  // A re-render can also move the tape on the page: the one-sided-to-full
+  // transition re-opens a collapsed tape, and the Resolve button's armed
+  // scroll shifts the viewport. A keyboard reader whose row re-focused
+  // off-screen would lose the tip panel that focus re-opened, so bring the
+  // restored row back into view the way the arrow-key walk does — "nearest"
+  // so an in-view row never scrolls, and reduced motion respected like every
+  // other arena scroll.
+  const restoredRow = focusKey ? tape.querySelector(`.tape-row[data-key="${focusKey}"]`) : null;
+  restoredRow?.focus({ preventScroll: true });
+  if (restoredRow) restoredRow.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
 }
 
 export function markTapeLeads() {
