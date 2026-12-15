@@ -297,6 +297,16 @@ export function prefill() {
     const sp = new URLSearchParams();
     if (state.a?.slug) sp.set("a", state.a.slug);
     if (state.b?.slug) sp.set("b", state.b.slug);
+    // Keep the chronicle view a shared link carried (?hist-offset / ?hist-asc).
+    // The rewrite used to keep only a and b, so a reader who arrived on a
+    // shared link lost the sharer's page depth and sort order the moment they
+    // refreshed — or copied the address bar — and the chronicle silently
+    // snapped back to the top in the default order. Every other param is still
+    // dropped: the rewritten link's job is the duel, not the whole query.
+    for (const k of ["hist-offset", "hist-asc"]) {
+      const v = params.get(k);
+      if (v !== null) sp.set(k, v);
+    }
     // Preserve any in-page hash (e.g. #results) so a deep-link survives the rewrite.
     history.replaceState(null, "", `${location.pathname}?${sp}${location.hash}`);
   }
