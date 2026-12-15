@@ -180,6 +180,11 @@ canvas {
   display: none !important;
 }
 
+/* Dialogs take the bone text tone, so a modal's copy reads in the palette rather than the browser's default canvas colour. */
+dialog {
+  color: var(--text);
+}
+
 /* Jumped-to anchors (headings reached by a contents link) keep a breathing gap above them, so the target never sits flush against the top edge of the viewport. */
 :target {
   scroll-margin-top: var(--sp-5);
