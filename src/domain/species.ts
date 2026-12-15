@@ -47,6 +47,14 @@ export const SPECIES: Record<string, { maxAge: number; vigor: Vigor }> = {
 // at 512 entries keeps memory flat under adversarial input while the
 // common case (few dozen distinct queries/names) never pays the clear.
 const normCache = new Map<string, string>();
+// Pure-ASCII inputs carry no combining marks (U+0300–U+036F), so NFD
+// normalization and the diacritic strip are both no-ops for them: the
+// steady-state miss (a roster name or arena query the cache hasn't seen yet)
+// pays a toLowerCase + trim instead of the full NFD + replace chain. The
+// roster and query traffic is almost entirely ASCII, so the fast lane wins
+// in practice; any non-ASCII input falls through to the unchanged full path,
+// so every output stays byte-identical.
+const ASCII_ONLY = /^[\x00-\x7f]*$/;
 export function normalize(s: string): string {
   // String hot-path fast lane: every recurring caller passes a plain string,
   // so the identity read skips the String(s ?? "") wrap and its null-check
@@ -55,11 +63,13 @@ export function normalize(s: string): string {
   const key = typeof s === "string" ? s : String(s ?? "");
   const hit = normCache.get(key);
   if (hit !== undefined) return hit;
-  const out = key
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
+  const out = ASCII_ONLY.test(key)
+    ? key.toLowerCase().trim()
+    : key
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
   // Evict a single oldest entry (FIFO via Map insertion order) instead of
   // clear()-ing the whole table: the arena's few dozen recurring query and
   // name inputs stay warm, so the common case keeps hitting the cache while
