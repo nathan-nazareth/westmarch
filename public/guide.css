@@ -446,7 +446,6 @@ mark { color: var(--ink); }
   letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
 }
 .deep-inner p { font-size: 1.02rem; line-height: 1.75; margin: 0 0 1em; color: #3d3220; }
-@media (prefers-reduced-motion: reduce) { .deep-body { transition: none; } }
 
 .arena-cta {
   display: inline-block; margin-top: 22px; padding: 9px 18px;
