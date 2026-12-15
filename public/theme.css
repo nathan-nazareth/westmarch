@@ -1716,6 +1716,11 @@ time {
   font-variant-numeric: tabular-nums;
 }
 
+/* Number fields set their digits in tabular figures, so a column of stat values typed or stepped in a form lines up within the mono-free type stack. */
+input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Colour swatches show the pointer cursor like the other pickers, so a colour input reads as clickable within the same control family. */
 input[type="color"] {
   cursor: pointer;
