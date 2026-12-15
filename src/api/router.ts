@@ -355,6 +355,12 @@ ${placeholders}`,
   // the hot probe pays a single direct call instead of a per-request
   // global-object `Date.now` property lookup.
   const dateNow = Date.now;
+   // Hoist the JSON.stringify intrinsic to a per-router local: the duel result
+   // memo and the /api/fights page rebuild re-resolved the global-object
+   // property on every first judgement of a pair and every page change - one
+   // retained direct call keeps both hot paths off the global lookup, with a
+   // bit-identical encoding.
+   const jsonEncode = JSON.stringify;
   // Read-only /api/stats memo: the body is a pure function of the
   // invariants characterTotal and WEIGHTS, so it is encoded once at the
   // first read-only poll and the same ApiResult is returned forever -
@@ -1793,7 +1799,7 @@ const HOT_FIGHT_SCAN = 8;
       const resultBody = result as unknown as Record<typeof FIGHT_BODY, string | undefined>;
       let fightBody = resultBody[FIGHT_BODY];
       if (fightBody === undefined) {
-        fightBody = JSON.stringify(result);
+        fightBody = jsonEncode(result);
         resultBody[FIGHT_BODY] = fightBody;
       }
       // The duel POST's reply shares the poll endpoints' MIME constant: one
@@ -1952,9 +1958,9 @@ const HOT_FIGHT_SCAN = 8;
       // retained object — no per-change wrapper allocation on the most-polled
       // endpoint's read path.
       if (memoizedFightsResult) {
-        memoizedFightsResult.body = JSON.stringify(rows);
+        memoizedFightsResult.body = jsonEncode(rows);
       } else {
-        memoizedFightsResult = { type: "body", status: 200, body: JSON.stringify(rows), mime: FIGHTS_MIME };
+        memoizedFightsResult = { type: "body", status: 200, body: jsonEncode(rows), mime: FIGHTS_MIME };
       }
       return memoizedFightsResult;
     }
