@@ -565,6 +565,11 @@ ${placeholders}`,
       // the steady-state flush pays no closure-cell load.
       let trimmedLevel = lastTrimmed;
       if (total - trimmedLevel >= slack) {
+        // totalFights IS MAX(id) here: the flush just advanced it by rowCount
+        // and the highest id is monotonic, so pass it to the bounded trim and
+        // skip the fightTotal SELECT — one fewer statement run and no page
+        // read on the hottest write path; a conservative (low) total only
+        // defers a trim to the next batch, never mis-deletes.
         trimFightsWrite.run(total - cap);
         trimmedLevel = total;
         lastInlineTrimTotal = trimmedLevel;
