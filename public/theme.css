@@ -1765,6 +1765,11 @@ dd {
   margin-inline-start: var(--sp-5);
 }
 
+/* A disabled fieldset's legend recedes to the muted tone, so a locked group's caption reads as unavailable beside the dimmed controls it names. */
+fieldset:disabled legend {
+  color: var(--text-mute);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
