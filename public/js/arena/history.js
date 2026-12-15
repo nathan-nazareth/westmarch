@@ -325,6 +325,26 @@ function wireHistoryList(ul) {
       clearBtn.removeAttribute("aria-label");
     }
   });
+  // A "Clear all?" armed with the mouse can outlive the pointer's focus: the
+  // four-second fuse keeps burning after the reader clicks away (and Safari
+  // never focuses a clicked button at all), so the section listener above —
+  // which only hears keys pressed inside the chronicle — leaves no key that
+  // cancels it. Escape anywhere on the page now disarms the fuse too. The
+  // hands stay exactly where they are: only the in-section listener walks
+  // focus back to the button, so an Escape that belongs to another control
+  // (clearing a search box, closing a dropdown) is never turned into a focus
+  // jump, and no preventDefault here competes with that control's own key.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const section = ul.closest("section");
+    if (section && section.contains(e.target)) return; // the listener above owns it
+    const clearBtn = document.querySelector("[data-history-clear]");
+    if (!clearBtn?.dataset.armed) return;
+    clearTimeout(clearConfirmTimer);
+    delete clearBtn.dataset.armed;
+    clearBtn.textContent = "Clear";
+    clearBtn.removeAttribute("aria-label");
+  });
 }
 
 // A keyboard reader parked on a replay row otherwise has to Tab the whole way
