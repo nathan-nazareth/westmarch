@@ -270,8 +270,13 @@ export function prefill() {
       // exact same duel the arena just built — the miss line reads as a
       // loop, not a fix. Keep only candidates that change the field.
       const standInSlug = state[side]?.slug;
+      // A candidate that spells the settled opponent's name does not change
+      // the field either: the link carries the other side, so a pick identical
+      // to the opponent would just land back on the mirror-swap rework the
+      // arena performs on a same-warrior duel. (otherSlug is undefined when
+      // the other side never settled; the comparison then matches nothing.)
       const near = searchRoster(slug, standInSlug ?? null)
-        .filter((c) => c.duellable !== false && c.slug !== standInSlug)
+        .filter((c) => c.duellable !== false && c.slug !== standInSlug && c.slug !== otherSlug)
         .slice(0, 3);
       if (near.length)
         msg += ` Did you mean ${near
