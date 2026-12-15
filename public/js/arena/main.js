@@ -613,6 +613,38 @@ document.addEventListener("keydown", (e) => {
   vswapBtn?.click();
 });
 
+// "c" copies the shareable duel link: the Copy button already declares C in
+// its aria-keyshortcuts and the floater advertises "c Copy" on a settled duel,
+// but no listener ever bound the key, so a keyboard reader pressing C saw
+// nothing happen. Mirror the delegated click's own copy-btn case: one side
+// still open has no link to copy, so the key hands the caret to the slot
+// that still needs a warrior and says why on its status line — the same
+// never-a-no-op handoff the "n" and "m" shortcuts make.
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "c" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (!state.a || !state.b) {
+    const openSide = state.a ? "b" : "a";
+    const input = $(`input-${openSide}`);
+    if (input) {
+      e.preventDefault();
+      input.focus({ preventScroll: true });
+      input.select();
+      input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+    }
+    const st = document.getElementById(`search-status-${openSide}`);
+    if (st)
+      st.textContent =
+        openSide === "a"
+          ? "Pick a first warrior before copying the duel link."
+          : "Pick a second warrior before copying the duel link.";
+    return;
+  }
+  e.preventDefault();
+  copyPermalink($("copy-btn"));
+});
+
 function reset() {
   clearResult();
   for (const side of ["a", "b"]) {
