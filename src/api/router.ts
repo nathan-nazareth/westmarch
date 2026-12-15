@@ -1678,22 +1678,14 @@ const HOT_FIGHT_SCAN = 8;
         // no nullable check, no lazy allocation branch.
         const slot = pendingRing[pendingSeq & PENDING_HISTORY_MASK];
         // The cached result already carries the winner/loser names on its
-        // FightSide objects, so read them off the winner/loser locals the
-        // queue append above hoisted - the hot duel path pays zero
-        // re-reads of the result object through the index signature, and
-        // the pending history shows the very bout object the arena returned.
-        // Hoist the two name loads off the winner/loser result objects to
-        // stack locals the same way the power values above: the hot duel
-        // path paid two index-signature property loads on the cached result
-        // objects per duel for values fixed for the pair; the locals feed
-        // the pending-ring stores below and nothing else, so the written
-        // bytes are identical and the hot path drops the two loads.
-        // Store the names straight off the winner/loser result objects into
-        // the pooled slot: the two intermediate locals fed nothing else, so
-        // the hot write path drops two stack slots and two moves while the
+        // FightSide objects; hoist both loads to stack locals so the ring
+        // slot stores below pay two plain moves instead of two
+        // index-signature property loads on the hot duel write path — the
         // written fields are the same values.
-        slot.winner = winner.name;
-        slot.loser = loser.name;
+        const wName = winner.name;
+        const lName = loser.name;
+        slot.winner = wName;
+        slot.loser = lName;
         slot.foughtAt = pendingStamp;
         pendingSeq++;
         pendingResponseVersion++; // the newest ring slot changed, so the pending page changes too
