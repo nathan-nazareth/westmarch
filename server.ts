@@ -584,8 +584,21 @@ app.use(express.static(PUBLIC, {
 // plus a full readFileSync of a ~430 KB PNG. The entry cap now covers the
 // whole directory and a byte budget bounds the resident memory, so after one
 // warm-up pass portrait delivery answers from memory with zero syscalls.
+// Sized to hold the WHOLE portrait set warm, not a fraction of it. images/
+// currently carries 182 files totalling 78.2 MB, so the old 48 MB byte budget
+// could retain only ~60% of the roster at once: every arena roster paint
+// (dozens of portrait GETs in a burst) pushed hot cards out the front of the
+// cache and the next GET for each evicted name paid a statSync plus a full
+// ~430 KB readFileSync and re-inserted it, only to be evicted again by the
+// next burst. That is pure read amplification on the hottest asset path —
+// the directory is finite and known, so the budget is set just above the
+// measured footprint and the steady state becomes "every portrait is read
+// from disk exactly once". The entry cap (256) already covers the 182 files
+// with headroom, so with both budgets above the real footprint the drain
+// below never fires in practice and stays as the safety net for a directory
+// that grows past them.
 const IMAGE_CACHE_MAX = 256;
-const IMAGE_CACHE_MAX_BYTES = 48 * 1024 * 1024;
+const IMAGE_CACHE_MAX_BYTES = 96 * 1024 * 1024;
 const IMAGE_RESTAT_MS = 30_000;
 // Bytes currently held by imageCache, so the byte budget below is enforced
 // without walking the map on every insert.
