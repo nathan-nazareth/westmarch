@@ -173,14 +173,13 @@ function normaliseQuery(q) {
       .replace(/^[\u201C\u201D\u2018\u2019\u201E\u201F]+|[\u201C\u201D\u2018\u2019\u201E\u201F]+$/g, "")
       .replace(/^[?!.,;:]+/, "")
       .replace(/[?!.,;:]+$/, "")
-      // A trailing ellipsis is the same stray-punctuation shape a paste or a
-      // half-typed name leaves behind: "gandalf…" or "…" alone must not
-      // silently fall through to the Levenshtein near-miss path as a query.
-      .replace(/\u2026+$/, "")
-      // A leading ellipsis is the mirror of the trailing one — "…gandalf"
-      // pasted from a sentence or a truncated copy must not reach the scorer
-      // as a real query token: the same fall-through "…" alone gets.
-      .replace(/^\u2026+/, "")
+      // Ellipses are stray punctuation no fighter name ever contains — a
+      // trailing "gandalf…", a leading "…gandalf", or a mid-name truncation
+      // paste like "gandalf… the grey" all shred the query into unmatchable
+      // fragments if the "…" survives as a real token. Strip every run, not
+      // just the ends, so a truncated name pasted from a sentence still finds
+      // its fighter instead of falling through to the near-miss path.
+      .replace(/\u2026+/g, "")
   );
 }
 
