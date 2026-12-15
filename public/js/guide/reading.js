@@ -66,6 +66,25 @@ function toggleAll(root, open) {
   for (const el of root.querySelectorAll(".reading-chapter")) {
     if (open) el.setAttribute("open", ""); else el.removeAttribute("open");
   }
+  syncToggleState(root);
+}
+
+// Folding every chapter used to be a silent act for a screen-reader reader:
+// pressing O or X (or clicking "Open all chapters") moved a dozen details that
+// are not the focused element, so nothing was announced and the reader could
+// not tell whether the keypress had landed. Mirror the aggregate state back
+// onto both toggle buttons as aria-expanded, so the control the reader is
+// standing on announces what the page now looks like — no extra markup, no
+// change to the layout, and the value stays honest when only some chapters
+// are open.
+function syncToggleState(root) {
+  if (!root) return;
+  const chapters = root.querySelectorAll(".reading-chapter");
+  if (!chapters.length) return;
+  const allOpen = [...chapters].every((el) => el.hasAttribute("open"));
+  for (const btn of root.querySelectorAll("button[data-action]")) {
+    btn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+  }
 }
 
 export async function renderReadingBook(slug) {
