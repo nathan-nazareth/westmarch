@@ -541,6 +541,15 @@ ${placeholders}`,
       // empty flush that is not due skips exactly the transactions the
       // old arithmetic guard skipped.
       if (!trimDueIdle) return;
+      // The idle trim only pays for itself above the cap: the inline
+      // DELETE binds total - CAP, which matches zero rows while the
+      // table holds at most total <= CAP rows. In steady state the
+      // table sits exactly at the cap, so a due-idle idle call would
+      // open a write transaction (BEGIN/COMMIT journal write plus the
+      // unconditional cache-bust below) that deletes nothing —
+      // pure write amplification. Bail here; the next batch that
+      // actually crosses the cap trims exactly where it always did.
+      if (totalFights <= cap) return;
     }
     beginFightWrite.run();
     try {
