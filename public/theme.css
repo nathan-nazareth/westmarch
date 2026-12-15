@@ -1821,6 +1821,11 @@ address {
   color: var(--text-dim);
 }
 
+/* A form result readout (<output>) recedes to the dimmed secondary tone like the other quiet notes in the palette, so a computed value sits beside its label as a result rather than as fresh emphasis. */
+output {
+  color: var(--text-dim);
+}
+
 /* Users who ask their OS for more contrast get a heavier keyboard focus ring (twice the shared focus width), so the gold ring stays visible against the charcoal stack. */
 @media (prefers-contrast: more) {
   :focus-visible {
