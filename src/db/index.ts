@@ -154,15 +154,16 @@ function getQuery(sql: string): QueryResult {
     // parameterised form still covers the chunked-INSERT bind convention.
     // The common call shapes on the hot paths are zero-arg (the flush/trim
     // guards read from the table) and one-arg (the chunked-INSERT bind, the
-    // MAX(id) total, the id-bound DELETE). The rest-param spread allocates an
-    // argument array on every call; a single-arg fast path forwards the lone
-    // value directly so those two hottest shapes take zero per-call
-    // allocations. The generic spread still covers any larger bind (the
-    // chunked-INSERT bind array), unchanged.
+     // MAX(id) total, the id-bound DELETE) and two-arg (a two-value write
+     // bind). The rest-param spread allocates an argument array on every
+     // call; fast paths forward the values directly so the zero/one/two-arg
+     // shapes take zero per-call allocations on all of all()/get()/run().
+     // The generic spread still covers any larger bind (the chunked-INSERT
+     // bind array), unchanged.
     q = {
       all: (...params: any[]) => (params.length === 0 ? stmt.all() : params.length === 1 ? stmt.all(params[0]) : params.length === 2 ? stmt.all(params[0], params[1]) : stmt.all(...params)),
       get: (...params: any[]) => (params.length === 0 ? stmt.get() : params.length === 1 ? stmt.get(params[0]) : params.length === 2 ? stmt.get(params[0], params[1]) : stmt.get(...params)) ?? null,
-      run: (...params: any[]) => (params.length === 0 ? stmt.run() : params.length === 1 ? stmt.run(params[0]) : stmt.run(...params)),
+      run: (...params: any[]) => (params.length === 0 ? stmt.run() : params.length === 1 ? stmt.run(params[0]) : params.length === 2 ? stmt.run(params[0], params[1]) : stmt.run(...params)),
       prepare: (s: string) => getStmt(s),
     };
     lastQuerySql = sql;
