@@ -163,6 +163,12 @@ input[type="range"] {
   touch-action: manipulation;
 }
 
+/* Progress bars and meters fill in the deep gold accent like the other value controls, so a partial fill or a measured value reads inside the palette instead of the browser's default blue bar on the grey track. */
+progress,
+meter {
+  accent-color: var(--gold-deep);
+}
+
 /* Form controls inherit the page type stack, so inputs, selects and buttons never fall back to the browser's system font. */
 input,
 textarea,
