@@ -184,7 +184,7 @@ const BASE_PLACES: [string, string, string, string, string][] =
   // [slug, name, type, books, description]
   [
     ["valinor", "Valinor", "the Blessed Realm", "s", "The home of the gods across the western sea — the Undying Lands. Elves can sail there; mortals who try just sail around the world and come back. Frodo goes there at the end, and it is not heaven, but it is close."],
-    ["tirion", "Tirion", "city", "s", "The city of the High-Elves in Valinor, built on a green hill beneath the Two Trees. Fëanor's people left it in anger, and the light of the Trees never fell on it again."],
+    ["tirion", "Tirion", "city", "s", "The city of the Noldor in Valinor, raised on the hill of Túna beneath the Two Trees, its white towers crowned by Mindon Eldaliéva, the Tower of the Elves. [[finwe]] ruled there, and [[feanor]]'s people left it in anger in the Flight of the Noldor; the Vanyar and the Noldor who did not follow him stayed behind, and the light of the Trees never fell on it again. (The Silmarillion, 'Of Eldamar and the Princes of the Elves'.)"],
     ["alqualonde", "Alqualondë", "city", "s", "The haven of the swan-ships, home of the Sea-Elves. Here the Kinslaying — Elves murdering Elves for their ships — began the Noldor's long curse."],
     ["formenos", "Formenos", "fortress", "s", "Fëanor's northern stronghold in Valinor, where he hoarded the Silmarils after his quarrel with the gods. Morgoth came, killed Finwë at its doors, and took them."],
     ["helcaraxe", "Helcaraxë", "region", "s", "The Grinding Ice — the deadly strait between Valinor and Middle-earth, which Fingolfin's people crossed on foot when the ships were gone. Many did not make it."],
