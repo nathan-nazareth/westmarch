@@ -1633,9 +1633,10 @@ table {
   border-spacing: 0;
 }
 
-/* Progress bars and meters take the deep gold accent, so loading fills match the palette instead of the browser's default blue. */
+/* Progress bars, meters and audio players take the deep gold accent, so loading fills, value fills and the audio progress bar match the palette instead of the browser's default blue. */
 progress,
-meter {
+meter,
+audio {
   accent-color: var(--gold-deep);
 }
 

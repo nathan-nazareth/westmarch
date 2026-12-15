@@ -53,6 +53,11 @@ function wireDuelKey() {
     if (t instanceof Element && t.closest("button, a")) return;
     const btn = $("fight-btn");
     if (!btn || t === btn) return;
+    // A focused tape row owns Enter (it may also fire an S-swap) — guard here,
+    // before either the rematch or the resolve branch, so pressing Enter on a
+    // selected chronicle row never silently rematches a settled verdict or
+    // re-resolves the old one instead of doing what the row intends.
+    if (t && t.closest && t.closest(".tape-row")) return;
     // With a verdict on the board the natural next action is a rematch, not a
     // re-resolve: a bare Enter (the one-key pattern this handler exists for)
     // should kick off the rematch exactly like a click on its button would,
