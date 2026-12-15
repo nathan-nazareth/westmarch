@@ -88,7 +88,7 @@ export async function renderReadingBook(slug) {
   // listener takes care of both buttons after every page switch.
   content().innerHTML = `
     <a class="backlink" href="/guide/reading">← reading guides</a>
-    <div class="article reading-page">
+    <div class="article reading-page" data-book="${esc(slug)}">
       <p class="kicker">reading guide</p>
       <h1>${esc(book.title)}</h1>
       <p class="desc intro">${esc(book.tagline)}</p>
@@ -99,6 +99,9 @@ export async function renderReadingBook(slug) {
       </nav>
       ${book.parts.map((p) => partHtml(p, numbered)).join("")}
     </div>`;
+  // Hand the freshly painted page back its own folds: whichever chapters this
+  // reader left open the last time they were on this book open again now.
+  restoreOpenChapters(slug, content().querySelector(".reading-page"));
 }
 
 // A single delegated listener handles the two toggle buttons on every reading
@@ -138,3 +141,56 @@ document.addEventListener("keydown", (e) => {
   e.preventDefault();
   toggleAll(page, open);
 });
+
+// ── Remembering the folds a reader left open ────────────────────────────────
+// Opening three chapters, following a glossary link and coming Back used to
+// land on a freshly rendered page with every chapter shut again — the place
+// the reader had reached was simply gone. The open set is kept per book in
+// sessionStorage (this tab only, so a later visit still starts clean) and
+// re-applied the moment a book page paints, so Back and any re-render return
+// the reader to their own folds. Chapters are keyed by their position on the
+// page, which is stable for a given book and needs no ids on the markup.
+
+const openStoreKey = (slug) => `westmarch:reading-open:${slug}`;
+
+function readOpenChapters(slug) {
+  try {
+    const raw = sessionStorage.getItem(openStoreKey(slug));
+    const list = raw ? JSON.parse(raw) : null;
+    return Array.isArray(list) ? list.filter((n) => Number.isInteger(n) && n >= 0) : [];
+  } catch {
+    // Storage can be unavailable (private mode, blocked storage): the page
+    // simply starts with every chapter folded, exactly as it did before.
+    return [];
+  }
+}
+
+/** Re-open the chapters remembered for this book, if any. Hoisted, so the
+ *  render above can call it. */
+function restoreOpenChapters(slug, page) {
+  if (!page) return;
+  const open = new Set(readOpenChapters(slug));
+  if (!open.size) return;
+  page.querySelectorAll(".reading-chapter").forEach((el, i) => {
+    if (open.has(i)) el.setAttribute("open", "");
+  });
+}
+
+// `toggle` does not bubble, so this delegated listener runs in the capture
+// phase to see every fold on the page — including the ones the Open/Close-all
+// buttons flip in one go, each of which fires its own event. The shelf page
+// carries no data-book, so it is never touched.
+document.addEventListener("toggle", (e) => {
+  const el = e.target;
+  if (!(el instanceof HTMLElement) || !el.classList.contains("reading-chapter")) return;
+  const page = el.closest(".reading-page");
+  const slug = page?.dataset.book;
+  if (!slug) return;
+  const open = [];
+  page.querySelectorAll(".reading-chapter").forEach((d, i) => { if (d.open) open.push(i); });
+  try {
+    sessionStorage.setItem(openStoreKey(slug), JSON.stringify(open));
+  } catch {
+    // Nothing to do: the folds simply are not remembered this session.
+  }
+}, true);
