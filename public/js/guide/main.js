@@ -44,6 +44,22 @@ function safeDecode(text) {
   try { return decodeURIComponent(text); } catch { return text; }
 }
 
+// Put the focus on the anchor a link named, so a reader who followed a
+// contents link (or any in-page #section link) continues from that section
+// instead of from the top of the page. A heading or a section is not focusable
+// on its own, so give it a programmatic tab stop — but never touch a control
+// that is already in the tab order, or tabindex="-1" would silently drop it
+// out of it. Returns false when the focus did not land (an anchor inside a
+// closed spoiler gate, say), so the caller can fall back to the page heading.
+function focusAnchor(target) {
+  if (!target) return false;
+  if (!target.matches("a[href], button, input, select, textarea, summary, [tabindex]")) {
+    target.setAttribute("tabindex", "-1");
+  }
+  target.focus({ preventScroll: true });
+  return document.activeElement === target;
+}
+
 /** Go to a path inside the book, without a page load. */
 function navigate(href) {
   const main = document.getElementById("content");
@@ -57,6 +73,10 @@ function navigate(href) {
   const target = hash ? document.getElementById(hash) : null;
   if (target) target.scrollIntoView({ block: "start" });
   else window.scrollTo(0, 0);
+  // A link that names an anchor opens at that anchor, so the reader's hands
+  // belong there too: focus the section itself rather than the page heading
+  // above it (or the contents link that was clicked, which now sits off-screen).
+  if (focusAnchor(target)) return;
   focusThePage(main, before); // ...and the reader follows it to the page that opened
 }
 
