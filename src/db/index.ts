@@ -67,7 +67,16 @@ rawDb.exec("PRAGMA journal_size_limit = 20480;");
    The cost is one bounded 8 MB charge per server process; the
    Worker ships its own bundled read-only copy on a separate engine
    and is unaffected by this handle's pragmas. */
-rawDb.exec("PRAGMA cache_size = -8192;");
+// 4 MB (1024 pages) still holds the whole database — the seeded
+// duels.db is ~1.9 MB, and the bounded chronicle can never grow it
+// past the capped FIGHT_CAP + FIGHT_SLACK rows — so the hot duel
+// path and every guide read keep the same one-fault-then-cached
+// behaviour as the 8 MB cache, but the per-process reservation drops
+// from 8 MB to 4 MB: half a megabyte of cache pages the database
+// could never fill anyway. The Worker ships its own bundled
+// read-only copy on a separate engine and is unaffected by this
+// handle's pragmas either way.
+rawDb.exec("PRAGMA cache_size = -4096;");
 // Keep temp tables (sorts, hash joins, materialized subqueries) in RAM so
 // the hot read path never faults a scratch file into the OS page cache.
 // Safe: the largest working set a single query can build is bounded by the

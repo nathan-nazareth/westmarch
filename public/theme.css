@@ -50,11 +50,11 @@ mark {
   text-decoration-color: var(--ember);
 }
 
-  /* Media captions (<track> cues) take the bone text tone on a soft charcoal wash, so a captioned video's subtitles read in the palette instead of the browser's default white on black. An engine without the cue pseudo-element drops the rule. */
-  ::cue {
-    background: color-mix(in srgb, var(--surface-1) 82%, transparent);
-    color: var(--text);
-  }
+/* Media captions (<track> cues) take the bone text tone on a soft charcoal wash, so a captioned video's subtitles read in the palette instead of the browser's default white on black. An engine without the cue pseudo-element drops the rule. */
+::cue {
+  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+  color: var(--text);
+}
 
 /* Placeholder text sits in the muted tone, so empty fields read as hints, not content. */
 ::placeholder {
