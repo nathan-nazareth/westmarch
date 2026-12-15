@@ -38,6 +38,14 @@ mark {
   text-decoration-color: var(--ember);
 }
 
+/* A grammar slip takes the same ember squiggle as a misspelling, so the two
+   proofing marks read as one palette signal rather than the browser's green
+   sitting beside our red in the same field. Declared on its own: an engine
+   that does not know the pseudo-element simply drops the rule. */
+::grammar-error {
+  text-decoration-color: var(--ember);
+}
+
 /* Placeholder text sits in the muted tone, so empty fields read as hints, not content. */
 ::placeholder {
   color: var(--text-mute);
