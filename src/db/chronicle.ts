@@ -201,7 +201,36 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // and never open a write transaction (lastTrimmed is always past the cap
   // once a trim has run, so this cannot skip a needed trim).
   if (total <= cap) return 0;
-  const lastTrimmed = db === trimL1Db ? trimL1Last : (lastTrimmedTotal.get(db) ?? -1);
+  // Resolve the last-trimmed total off the L1 pair when this handle holds
+  // it: the periodic-trim hot path re-runs trimFights on one db handle
+  // between duels, and the steady-state guard read below would otherwise
+  // pay the WeakMap.get on every call. A miss (a handle switch or the
+  // very first trim) falls through to the WeakMap read, so the value is
+  // byte-identical to the pre-mirror read; the mirror write happens on
+  // exactly the paths that record a new trimmed total.
+  let lastTrimmed: number;
+  if (db === trimL1Db) {
+    lastTrimmed = trimL1Last;
+  } else {
+    lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
+    // Adopt the handle's own watermark and prepared DELETE into the L1 pair
+    // as it enters: without this the mirror would keep the previous
+    // handle's total, and every later guard on this handle would compare
+    // against a foreign value — which could suppress an owed trim (the
+    // table then grows past cap + slack, so the next real trim dirties
+    // more pages and the bundled database carries more rows). The DELETE
+    // branch below keys on db === trimL1Db and trusts trimL1Stmt, so the
+    // statement slot is mirrored here too: the WeakMap L1 cell when it
+    // already holds this handle's prepared DELETE, else one cachedStatement
+    // pass now instead of the next due trim finding a stale pair.
+    trimL1Db = db;
+    if (db === weakL1Db && weakL1Sql === DELETE_OLD_SQL && weakL1Stmt) {
+      trimL1Stmt = weakL1Stmt;
+    } else {
+      trimL1Stmt = cachedStatement(db, DELETE_OLD_SQL);
+    }
+    trimL1Last = lastTrimmed;
+  }
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
   // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
   // rows, so a trim fired on every single duel would open a rollback
@@ -218,45 +247,14 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // provably dead and cost a compare on every trim that actually writes;
   // the DELETE keeps removing exactly ids <= total - FIGHT_CAP.
   const cutoff = total - cap;
-  // The DELETE uses the dedicated trim L1 pair (trimL1Db/trimL1Stmt) and
-  // falls back to cachedStatement, which memoizes one prepared statement per
-  // (db handle, SQL) in a WeakMap. The counter read keeps its own pair
-  // (totalL1Db/totalL1Stmt), so the two never evict each other.
-  let stmt: ChronicleStatement;
-  if (db === trimL1Db) {
-    stmt = trimL1Stmt!;
-  } else if (db === weakL1Db && weakL1Sql === DELETE_OLD_SQL && weakL1Stmt) {
-    // The shared WeakMap L1 already holds this handle's prepared DELETE —
-    // the steady state that alternates a counter read with a trim on a
-    // second db handle flips weakL1 between the two statements. Reuse the
-    // mirror instead of cachedStatement's WeakMap.get + Map.get
-    // fall-through: the mirror matches the WeakMap cell exactly, so it is
-    // the identical object cachedStatement would return and the trim is
-    // byte-identical. lastTrimmed above was read from the WeakMap for
-    // this handle (db !== trimL1Db), so the mirrored trimL1Last matches.
-    stmt = weakL1Stmt;
-    trimL1Db = db;
-    trimL1Stmt = stmt;
-    trimL1Last = lastTrimmed;
-  } else {
-    stmt = cachedStatement(db, DELETE_OLD_SQL);
-    trimL1Db = db;
-    trimL1Stmt = stmt;
-    // Adopt the new handle's own watermark as it enters the L1 pair: the
-    // guard above read lastTrimmedTotal for this handle, so mirror that value
-    // instead of leaving trimL1Last holding the previous handle's total. A
-    // stale mirror made every later guard on this handle compare against a
-    // foreign total, which could suppress trims it owed (the table then grew
-    // past cap + slack, so the next real trim had more pages to dirty and the
-    // bundled database carried more rows). The mirror now matches the WeakMap
-    // exactly, so the L1 hit and the WeakMap read return the same number.
-    // In this branch db !== trimL1Db, so the guard above already held
-    // lastTrimmed = lastTrimmedTotal.get(db) ?? -1 — the exact value a
-    // re-read would return. Mirroring it saves the redundant second WeakMap
-    // read on the handle-switch path; the mirror matches the WeakMap exactly.
-    trimL1Last = lastTrimmed;
-  }
-  const res = stmt.run(cutoff);
+   // The watermark branch above mirrored the FULL L1 pair on every handle
+   // entry (the hit path already held it), so by the time a trim writes
+   // db === trimL1Db and trimL1Stmt is this handle’s prepared DELETE —
+   // the three-branch lookup collapsed to a direct run. The counter read
+   // keeps its own pair (totalL1Db/totalL1Stmt), so the two never evict
+   // each other; the WeakMap stays the durable watermark, mirrored into
+   // the L1 pair on the same write path below.
+   const res = trimL1Stmt!.run(cutoff);
   lastTrimmedTotal.set(db, total);
   trimL1Last = total;
   return res?.changes ?? 0;
