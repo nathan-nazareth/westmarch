@@ -68,6 +68,13 @@ function wireSuggestionLinks() {
     const slug = a.dataset.slug;
     const side = a.dataset.side;
     if (!slug || (side !== "a" && side !== "b")) return;
+    // A modified click (Ctrl/Cmd/Shift/Alt) or a non-primary button is the
+    // reader asking for a new tab or window: let the link's own href carry it
+    // instead of swallowing the click into an in-place pick, so a suggestion
+    // can be opened alongside the duel rather than replacing it. A plain click
+    // — and Enter on the focused link, which reports no modifiers — still picks
+    // in place. Without JS the href door covers every case anyway.
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const c = store.bySlug.get(slug);
     // A slug that left the roster (a reseed or a trimmed build) cannot be
     // picked in place: don't swallow the click, let the link's own
