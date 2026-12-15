@@ -563,6 +563,87 @@ const setCacheHeaders = (res: Parameters<typeof express.static>[0] extends never
 // every static and /images response, 200 and 304 alike. The ETag stays, so
 // conditional revalidation still works; only the redundant second validator
 // and its per-request formatting leave the asset hot path.
+// ── Gzipped, memory-cached text assets ───────────────────────────────────────
+// The static mount below re-stats and re-reads every JS/CSS/JSON/SVG file off
+// disk on each GET and sends it uncompressed, so the guide and arena SPAs pay
+// a full text transfer for every module the browser has not cached yet. These
+// files only change when the tree does, so keep an mtime-guarded gzipped copy
+// in memory: a warm asset answers with zero filesystem reads and roughly 70%
+// fewer bytes on the wire. Anything this middleware does not claim - small
+// files, other extensions, clients that refuse gzip, missing files, traversal
+// attempts - falls through to express.static, whose behaviour is unchanged.
+const GZ_ASSET_TYPES = new Map<string, string>([
+  [".js", "text/javascript; charset=utf-8"],
+  [".mjs", "text/javascript; charset=utf-8"],
+  [".css", "text/css; charset=utf-8"],
+  [".json", "application/json; charset=utf-8"],
+  [".svg", "image/svg+xml"],
+]);
+const GZ_ASSET_CACHE_MAX_ENTRIES = 256;
+const GZ_ASSET_CACHE_MAX_BYTES = 8 * 1024 * 1024;
+const assetGzCache = new Map<string, { mtimeMs: number; size: number; etag: string; gz: Buffer }>();
+let assetGzBytes = 0;
+
+app.use((req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  if (!acceptsGzip(req.headers["accept-encoding"] as string | undefined)) return next();
+  const pathname = req.path;
+  if (pathname.includes("\\") || pathname.includes("\0")) return next();
+  const type = GZ_ASSET_TYPES.get(extname(pathname).toLowerCase());
+  if (!type) return next();
+  // join() would happily walk out of PUBLIC on a `..` segment, so refuse one
+  // outright; without it the path can never leave the served directory.
+  if (pathname.split("/").includes("..")) return next();
+  const file = join(PUBLIC, pathname);
+  let st: ReturnType<typeof statSync>;
+  try { st = statSync(file); } catch { return next(); }
+  if (!st.isFile()) return next();
+  let entry = assetGzCache.get(pathname);
+  if (!entry || entry.mtimeMs !== st.mtimeMs || entry.size !== st.size) {
+    let raw: Buffer;
+    try { raw = readFileSync(file); } catch { return next(); }
+    // A body under the shared threshold is not worth a gzip round: leave it to
+    // express.static rather than compress a file that saves a few hundred bytes.
+    if (!worthCompressing(raw.length)) return next();
+    const gz = gzipSync(raw, GZIP_OPTS);
+    if (entry) assetGzBytes -= entry.gz.length;
+    // Same weak-validator shape express.static derives from the stat, so a
+    // browser holding an ETag from the static mount still revalidates to a 304.
+    entry = {
+      mtimeMs: st.mtimeMs,
+      size: st.size,
+      etag: `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`,
+      gz,
+    };
+    assetGzCache.delete(pathname);
+    assetGzCache.set(pathname, entry);
+    assetGzBytes += gz.length;
+    while (assetGzCache.size > GZ_ASSET_CACHE_MAX_ENTRIES || assetGzBytes > GZ_ASSET_CACHE_MAX_BYTES) {
+      const oldest = assetGzCache.keys().next().value;
+      // Never evict the entry just built: a file bigger than the whole byte
+      // budget would otherwise be re-read and re-gzipped on every request.
+      if (oldest === undefined || oldest === pathname) break;
+      assetGzBytes -= assetGzCache.get(oldest)?.gz.length ?? 0;
+      assetGzCache.delete(oldest);
+    }
+  }
+  const hit = entry!;
+  res.setHeader("content-type", type);
+  res.setHeader("cache-control", CACHE_ASSET);
+  res.setHeader("etag", hit.etag);
+  if (req.headers["if-none-match"] === hit.etag) {
+    res.status(304).end();
+    return;
+  }
+  res.setHeader("content-encoding", "gzip");
+  res.setHeader("content-length", hit.gz.length);
+  if (req.method === "HEAD") {
+    res.status(200).end();
+    return;
+  }
+  res.status(200).end(hit.gz);
+});
+
 app.use(express.static(PUBLIC, {
   etag: true,
   lastModified: false,
