@@ -114,6 +114,12 @@ function wireSuggestionLinks() {
       if (btn && !btn.disabled) {
         btn.focus({ preventScroll: true });
         btn.scrollIntoView({ block: "nearest" });
+        // The just-picked side's status line (a ready hint or a corrected
+        // matchup) can sit just off-screen on a long, settled page: bring it
+        // into view too — the same guard the other hand-off branches apply — so
+        // the reader sees the field is ready on the side they just picked, not
+        // only the now-armed Resolve button holding the hands.
+        document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
         // The same visible hand-off prefill's focusResolve gives on a settled
         // page: when "nearest" did not move the button into a new position, a
         // brief outline pulse draws the mouse user's eye to Resolve — a
