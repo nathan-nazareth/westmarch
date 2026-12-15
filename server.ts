@@ -197,8 +197,15 @@ const app = express();
 
 // Security headers middleware
 app.use((_req, res, next) => {
-  for (const [key, value] of SECURITY_HEADER_ENTRIES) {
-    res.setHeader(key, value);
+  // Indexed walk over the retained array instead of `for (const [key, value] of …)`:
+  // the destructuring form allocates a fresh iterator plus one two-element array
+  // per header on every single request — ten short-lived allocations on the
+  // hottest path in the server, for all routes including static and portrait
+  // GETs. Reading entry[0]/entry[1] off the stored tuple is allocation-free and
+  // emits the same headers in the same order.
+  for (let i = 0; i < SECURITY_HEADER_ENTRIES.length; i++) {
+    const entry = SECURITY_HEADER_ENTRIES[i];
+    res.setHeader(entry[0], entry[1]);
   }
   next();
 });
