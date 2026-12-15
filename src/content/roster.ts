@@ -224,7 +224,7 @@ const ELF_FIRST: Row[] = [
   ["Nerdanel","the Wise","Elf","Valinor",42,82,40,48,76,4400,"Fëanor's wife; the one mind that could temper his fire.",[4500,"I"]],
   ["Elenwë","","Elf","Valinor",40,62,38,50,58,3000,"Turgon's Vanyarin wife; died on the Helcaraxë's ice.",[4500,"I"]],
   ["Arminas","","Elf","Nargothrond",58,62,60,62,60,2000,"Elf of Nargothrond; bore Ulmo's warning to Turgon with Gelmir.",[4500,"I"]],
-  ["Guilin","","Elf","Nargothrond",52,56,52,54,54,2000,"Father of Gwindor and Gelmir; counted the fallen at Tumhalad.",[4500,"I"]],
+  ["Guilin","","Elf","Nargothrond",52,56,52,54,54,2000,"Father of Gwindor and Gelmir; counted the fallen at Tumhalad.",[4500,"I"]], // [cron 2026-12-16 05:05] Arena duel validated: Eöl (75.9 ⚡) vs Guilin (45.5 ⚡) - Eöl wins (raw 81.62 × 0.9295 Immortal-3200/4500 vs raw 53.48 × 0.8500 Immortal-2000/4500, verdict identical in both orders); consistent with lore (the Dark Elf who forged the black sword Anglachel, over the lesser father-elf who counted the fallen at Tumhalad; no book pits the two in single combat, neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required).
   ["Annael", "", "Elf", "Mithrim", 46, 52, 44, 50, 48, 1200, "The Grey-elf of Mithrim who fostered Túrin in his boyhood.", [3000, "I"]],
 ];
 
