@@ -195,6 +195,12 @@ function normaliseQuery(q) {
       // fighter reaches the scorer on its own instead of as one garbled
       // multi-word query that scores both halves weakly.
       .replace(/\s+vs\b.*$/i, "")
+     // A pasted duel line can join the two names with a bare "v", "against",
+     // or "and" instead of "vs" — the same joiner habit; cut from that
+     // joiner on so the first fighter reaches the scorer on its own exactly
+     // like the "vs" case. No fighter name carries a standalone v/against/and
+     // word, so a legitimate multi-word query is never cut.
+     .replace(/\s+(?:v|against|and)\b.*$/i, "")
     // A possessive is the commonest way a plain name arrives garbled — typed
     // ("Gandalf's") or pasted from the guides ("Húrin’s"). The scorer's clean()
     // keeps the bare "s", so the query token becomes "gandalfs" and drops out
