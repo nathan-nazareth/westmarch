@@ -683,25 +683,15 @@ document.addEventListener("click", (e) => {
         copyBtn.setAttribute("aria-pressed", "false");
       }, 1500);
     };
-    if (navigator.clipboard?.writeText) {
-      // A denied or failed copy must not announce success: a brief
-      // "Copy failed" state keeps the button honest so the reader knows to
-      // grab the URL by hand, instead of a false "Link copied" that vanishes
-      // and leaves them holding no link at all.
-      navigator.clipboard.writeText(href).then(done, () => {
-        clearTimeout(copyBtn._copyT);
-        copyBtn.textContent = "Copy failed";
-        copyBtn.setAttribute("aria-pressed", "false");
-        copyBtn._copyT = setTimeout(() => {
-          copyBtn.textContent = "Copy link";
-        }, 2000);
-      });
-    } else {
-      // A clipboard API the page cannot reach (an insecure context, a blocked
-      // permission) falls back to a transient selection the reader can grab.
+    // A clipboard API the page cannot reach (an insecure context, a blocked
+    // permission) — or one that exists but refuses the write — falls back to a
+    // transient selection the reader can grab, so a refused clipboard never
+    // dead-ends on "Copy failed" with no link in hand.
+    const grab = () => {
       const ta = document.createElement("textarea");
       ta.value = href;
       ta.setAttribute("readonly", "");
+      ta.setAttribute("aria-label", "Share link");
       ta.style.position = "fixed";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
@@ -711,16 +701,33 @@ document.addEventListener("click", (e) => {
       // on a failed grab reads as a bug: say the link is selected instead, so
       // the reader knows a manual Ctrl+C will take it, and let the label rest.
       const grabbed = (() => { try { return document.execCommand("copy"); } catch { return false; } })();
-      ta.remove();
       if (grabbed) {
+        ta.remove();
         done();
-      } else {
-        copyBtn.textContent = "Link selected — press Ctrl+C";
-        clearTimeout(copyBtn._copyT);
-        copyBtn._copyT = setTimeout(() => {
-          copyBtn.textContent = "Copy link";
-        }, 3000);
-      };
+        return;
+      }
+      // The grab failed, so the field has to stay: removing it here would drop
+      // the selection and leave "press Ctrl+C" with nothing to copy. Focus it
+      // (so the keys land on the selected text) and clear it once the label
+      // rests, handing focus back only if the reader never left the field.
+      ta.focus({ preventScroll: true });
+      ta.select();
+      copyBtn.textContent = "Link selected — press Ctrl+C";
+      copyBtn.setAttribute("aria-pressed", "false");
+      clearTimeout(copyBtn._copyT);
+      copyBtn._copyT = setTimeout(() => {
+        if (document.activeElement === ta) copyBtn.focus({ preventScroll: true });
+        ta.remove();
+        copyBtn.textContent = "Copy link";
+      }, 6000);
+    };
+    if (navigator.clipboard?.writeText) {
+      // A denied or failed write must not announce success — and must not
+      // strand the reader either: hand them the same selection fallback the
+      // no-API branch uses, so a refused clipboard still leaves a link to copy.
+      try { navigator.clipboard.writeText(href).then(done, grab); } catch { grab(); }
+    } else {
+      grab();
     }
     return;
   }
