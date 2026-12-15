@@ -222,9 +222,19 @@ app.use("/api", async (req, res) => {
       acceptEncoding: req.headers["accept-encoding"] as string | undefined,
     };
     const result = await router(apiReq);
-    if (result.headers) {
-      for (const [k, v] of Object.entries(result.headers)) {
-        res.setHeader(k, v);
+    // for-in over the result's header object instead of Object.entries():
+    // the entries call built a fresh key array plus one [k, v] pair array per
+    // header on every single API request, and this is the hottest per-request
+    // path on the server. The router's header objects are plain literals, so
+    // for-in walks exactly the same own enumerable keys in the same order and
+    // setHeader receives the same values — the response is byte-identical,
+    // the per-request allocation is gone. The cast keeps the indexed read
+    // typed without paying for an Object.keys() array either.
+    const headers = result.headers as Record<string, string | undefined> | undefined;
+    if (headers) {
+      for (const k in headers) {
+        const v = headers[k];
+        if (v !== undefined) res.setHeader(k, v);
       }
     }
     switch (result.type) {
