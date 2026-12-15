@@ -150,11 +150,17 @@ const rankPower = (c) => (c.duellable === false ? -Infinity : c.power || 0);
 // One query normaliser shared by searchRoster and topScore, so the browse list
 // and the auto-pick gate always read the same query the same way. Tolerates an
 // unset query (e.g. an empty input restored from history). Trims stray spaces
-// (common after pasting a name), strips wrapping quotes, and strips trailing
-// sentence punctuation so "Gandalf?" finds Gandalf instead of dropping to the
-// near-miss list.
+// (common after pasting a name), strips wrapping quotes, and strips sentence
+// punctuation at either end: "Gandalf?" or a comma-led paste like ", Gandalf"
+// both find Gandalf instead of dropping to the near-miss list.
 function normaliseQuery(q) {
-  return normalize(String(q ?? "").trim().replace(/^["'`]+|["'`]+$/g, "").replace(/[?!.,;:]+$/, ""));
+  return normalize(
+    String(q ?? "")
+      .trim()
+      .replace(/^["'`]+|["'`]+$/g, "")
+      .replace(/^[?!.,;:]+/, "")
+      .replace(/[?!.,;:]+$/, ""),
+  );
 }
 
 export function searchRoster(q, excludeSlug) {
