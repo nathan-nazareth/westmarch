@@ -208,10 +208,23 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   // A word in the name may begin with & < > — the initials are the first
   // character of each word, so a raw & or < can land in the string and
   // break the SVG. Escape it like every other name/faction field.
-  const initials = xmlEscape(c.name
-    .split(/[\s-]+/)
-    .filter((w) => !STOP_WORD_SET.has(w.toLowerCase()))
-    .map((w) => w[0]).slice(0, 2).join("").toUpperCase());
+  // One walk over the split words instead of filter → map → slice → join:
+  // the old chain allocated four arrays and two closures on every card miss —
+  // the last per-miss array churn left on the portrait hot path. Each surviving
+  // word contributes exactly one code unit (w[0]), so the two-initial cap is
+  // the same "first two filtered words" slice(0, 2) took, an empty word still
+  // contributes nothing (join() rendered undefined as ""), and the joined
+  // string is byte-identical before the shared toUpperCase + escape.
+  const words = c.name.split(/[\s-]+/);
+  let initialsRaw = "";
+  for (let i = 0; i < words.length && initialsRaw.length < 2; i++) {
+    const w = words[i];
+    const first = w[0];
+    if (first === undefined) continue;
+    if (STOP_WORD_SET.has(w.toLowerCase())) continue;
+    initialsRaw += first;
+  }
+  const initials = xmlEscape(initialsRaw.toUpperCase());
   const name = xmlEscape(c.name);
   // kindOf is deterministic per (slug, species) and re-rendering a cached
   // card still re-ran it on every miss. Memoize the mapping: the roster is
