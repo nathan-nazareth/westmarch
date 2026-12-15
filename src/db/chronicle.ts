@@ -42,6 +42,10 @@ let totalL1Stmt: ChronicleStatement | null = null;
 // dedicated prepared statement instead of a WeakMap lookup on every batch.
 let trimL1Db: ChronicleDb | null = null;
 let trimL1Stmt: ChronicleStatement | null = null;
+// Last trimmed total for trimL1Db, mirrored from lastTrimmedTotal so the
+// steady-state guard read skips the WeakMap lookup. Invariant: whenever
+// trimL1Db === db, trimL1Last === lastTrimmedTotal.get(db).
+let trimL1Last = -1;
 
 /** Rows of fight history the database keeps.
  *
@@ -168,7 +172,7 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // and never open a write transaction (lastTrimmed is always past the cap
   // once a trim has run, so this cannot skip a needed trim).
   if (total <= cap) return 0;
-  const lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
+  const lastTrimmed = db === trimL1Db ? trimL1Last : (lastTrimmedTotal.get(db) ?? -1);
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
   // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
   // rows, so a trim fired on every single duel would open a rollback
@@ -199,5 +203,6 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   }
   const res = stmt.run(cutoff);
   lastTrimmedTotal.set(db, total);
+  trimL1Last = total;
   return res?.changes ?? 0;
 }
