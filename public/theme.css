@@ -20,6 +20,12 @@ mark {
   box-decoration-break: clone;
 }
 
+/* A passage a text-fragment link jumps to (:target-text) takes the same low-strength gold as selection, so a shared link's highlight sits inside the palette instead of the browser's default yellow. */
+::target-text {
+  background: rgba(201, 169, 97, 0.22);
+  color: var(--text);
+}
+
 /* Placeholder text sits in the muted tone, so empty fields read as hints, not content. */
 ::placeholder {
   color: var(--text-mute);
