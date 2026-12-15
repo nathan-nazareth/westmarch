@@ -1569,13 +1569,7 @@ samp {
   font-family: var(--font-mono);
 }
 
-/* Anchored headings clear the top edge when jumped to, so a section link never tucks its title under the viewport edge. */
-[id]:target,
-h1[id],
-h2[id],
-h3[id] {
-  scroll-margin-top: var(--sp-5);
-}
+/* Anchored headings clear the top edge when jumped to, so a section link never tucks its title under the viewport edge. The rule folds into the base :target above — :target already matches every element carrying an id — so the jump gap stays one source instead of a duplicated step. */
 
 /* Disclosure summaries stay unselectable, so a quick click to open or close a panel never highlights its heading text. */
 summary {
