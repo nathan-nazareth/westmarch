@@ -216,10 +216,10 @@ function hashCode(s: string): number {
 // string concatenations — a fresh allocation before the Map lookup on
 // every hit — for no extra discrimination power.
 const SVG_CACHE = new Map<string, string>();
-// kindOf's mapping is a pure function of (slug, species) and the roster is
-// finite, so the cache is bounded by it: one lookup per repeat miss instead
-// of re-running the kind decision on the hot serving path.
-const KIND_CACHE = new Map<string, string>();
+// kindOf's mapping is a pure function of (slug, species), so no memo is kept
+// here: the SVG_CACHE hit at the top of portraitSVG returns before kindOf is
+// ever reached again for a slug, so a per-slug memo could never be read a
+// second time — it only ever paid its own costs on every miss.
 
 // The two per-miss allocations the old code made for a portrait cache
 // miss: a fresh fallback-palette array for an unmeasured species, and a
@@ -261,16 +261,14 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   }
   const initials = xmlEscape(initialsRaw.toUpperCase());
   const name = xmlEscape(c.name);
-  // kindOf is deterministic per (slug, species) and re-rendering a cached
-  // card still re-ran it on every miss. Memoize the mapping: the roster is
-  // finite, so the cache stays bounded by it, and a repeat portrait miss
-  // pays one lookup instead of the kind decision on the hot serving path.
-  const kindKey = c.slug + "|" + c.species;
-  let kind = KIND_CACHE.get(kindKey);
-  if (kind === undefined) {
-    kind = kindOf(c.slug, c.species);
-    KIND_CACHE.set(kindKey, kind);
-  }
+  // No kind memo: the first miss for a slug stores the finished card in
+  // SVG_CACHE, so every later request for that slug returns at the top of
+  // this function and never reaches here — a per-slug memo of this value
+  // could not be hit even once. The old one therefore only cost the miss
+  // path a fresh key string, a Map get and a Map set, and left one
+  // never-read entry per slug in the Worker's heap. kindOf is deterministic
+  // per (slug, species), so the rendered card is byte-identical.
+  const kind = kindOf(c.slug, c.species);
   const faction = xmlEscape(c.faction);
   const factionLine = kind + " · " + c.faction;
   const sizes = cardFontSizes(c.name, factionLine);
