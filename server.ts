@@ -269,15 +269,24 @@ app.use("/api", async (req, res) => {
       }
       case "body": {
         const bodyStr = typeof result.body === "string" ? result.body : JSON.stringify(result.body);
-        const buf = Buffer.from(bodyStr, "utf8");
         res.setHeader("content-type", result.mime);
         const acceptsGz = acceptsGzip(apiReq.acceptEncoding);
-        if (acceptsGz && worthCompressing(buf.length)) {
+        // Decide on the ENCODED size without materialising the buffer: the
+        // gzip arm sends the cached compressed bytes and never touches the
+        // plain buffer, so the old unconditional Buffer.from() was a full
+        // UTF-8 encode plus copy of every body response that was then thrown
+        // away. Buffer.byteLength() is the same native length scan the encode
+        // would do, so worthCompressing() still sees the exact encoded size
+        // (not the character count) and the decision stays byte-identical;
+        // the plain buffer is now built only on the arm that actually sends
+        // it.
+        if (acceptsGz && worthCompressing(Buffer.byteLength(bodyStr, "utf8"))) {
           const gz = gzipCached(bodyStr);
           res.setHeader("content-encoding", "gzip");
           res.setHeader("content-length", gz.length);
           res.status(result.status).end(gz);
         } else {
+          const buf = Buffer.from(bodyStr, "utf8");
           res.setHeader("content-length", buf.length);
           res.status(result.status).end(buf);
         }
