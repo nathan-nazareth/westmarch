@@ -1107,7 +1107,11 @@ a:visited:focus-visible { color: var(--gold-deep); border-bottom-color: var(--go
 .card {
   min-width: 0; /* let the card shrink inside a flex or grid track instead of blowing out its parent */
   background: var(--surface-1);
-  border: 1px solid var(--border-soft);
+  /* The card frame's stroke rides the shared --hairline token instead of a
+     free 1px literal — the key-cap, fieldset and pre rules above already do
+     — so a stroke refresh reaches the panel floor with every other hairline
+     border in one source. */
+  border: var(--hairline) solid var(--border-soft);
   border-radius: var(--r-md);
   padding: var(--sp-4);
   /* Anchored cards land with the same breathing room as the anchored
