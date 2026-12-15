@@ -121,8 +121,11 @@ export async function renderGlossary(presetQuery = "") {
       syncClear();
       return;
     }
-    if (e.key !== "Escape" || !filterInput.value) return;
+    if (e.key !== "Escape") return;
     e.preventDefault();
+    // With nothing typed, Escape hands focus back to the page (as the home
+    // contents filter does) so a keyboard reader is never trapped in the box.
+    if (!filterInput.value) { filterInput.blur(); return; }
     filterInput.value = "";
     paint();
     syncClear();

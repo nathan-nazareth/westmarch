@@ -114,7 +114,11 @@ export async function renderDictionary(presetQuery = "") {
       e.preventDefault();
       clearTimeout(timer);
       load();
-    } else if (e.key === "Escape" && filterInput.value) {
+    } else if (e.key === "Escape") {
+      // An empty box has nothing to clear: hand focus back to the page so a
+      // keyboard reader is never trapped in the filter (same quick-exit as
+      // the home contents filter and the glossary box).
+      if (!filterInput.value) { filterInput.blur(); return; }
       filterInput.value = "";
       syncClear();
       paint();
