@@ -152,6 +152,12 @@ function wireEscapeDismiss() {
       const inp = $("input-a");
       if (inp) {
         inp.focus({ preventScroll: true });
+        // The just-cleared verdict can sit in the viewport while side A's
+        // search box is above the fold (a phone, a settled long page): bring
+        // it into view the same way the clearResult hand-off does, so a
+        // reader who dismissed the verdict sees where the next pick happens
+        // instead of hunting up the board.
+        inp.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         inp.select();
       }
     }
