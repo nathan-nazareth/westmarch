@@ -49,19 +49,20 @@ let trimL1Last = -1;
 
 /** Rows of fight history the database keeps.
  *
- *  12 rows (~0.001 MB at ~100 bytes a row) is enough for the history
- *  panel and any page that wants recent bouts: the arena's /api/fights
- *  poll serves only the 8 newest bouts, so this cap is 1.5× what live
- *  history needs (8 duels fit with 4 of headroom before a poll's page
- *  would reach backwards). It trims the table tail the Cloudflare Worker
- *  bundles with the deploy — the Worker carries db/duels.db in the
- *  script, so every committed row is shipped on every deploy — versus the
- *  16-row cap, and the smaller tail keeps the steady-state flush/trim
- *  transactions touching fewer pages. The per-batch DELETE work is
- *  unchanged: a trim still removes FIGHT_SLACK rows and leaves FIGHT_CAP
- *  behind. FIGHT_SLACK (142, sized to the 284-fighter stress suite)
- *  stays the batch size, so the flush cadence is unchanged. */
-export const FIGHT_CAP = 12;
+ *  8 rows (~0.0008 MB at ~100 bytes a row) is exactly what the history
+ *  panel can demand from the database: the arena's /api/fights poll
+ *  serves FIGHTS_PAGE_SIZE = 8 bouts total, and the DB backfill slice is
+ *  bounded by needFromDb = 8 − pendingCount, so even the poll with an
+ *  empty pending ring reaches no further back than 8 rows. The 12-row
+ *  tail held 4 rows the backfill could never read — the extra tail sat
+ *  in the duels.db the Cloudflare Worker bundles with the deploy and
+ *  dirtied the same trailing pages on every steady-state flush/trim.
+ *  Dropping the cap to 8 trims that dead tail without changing the
+ *  per-batch DELETE work: a trim still removes FIGHT_SLACK rows and
+ *  leaves FIGHT_CAP behind. FIGHT_SLACK (142, sized to the 284-fighter
+ *  stress suite) stays the batch size, so the flush cadence is
+ *  unchanged. */
+export const FIGHT_CAP = 8;
 
 /** How many new rows may pile up before the next trim runs (batching keeps
  *  the hot duel path free of a DELETE on every request).
