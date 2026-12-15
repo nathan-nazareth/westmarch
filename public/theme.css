@@ -1053,6 +1053,8 @@ dialog {
 }
 dialog::backdrop {
   background: color-mix(in srgb, var(--bg) 72%, transparent);
+  /* The scrim's fade-in rides the same medium-pace entrance curve the .fade-in panels already ride, so a modal's darkening settles like the card it reveals instead of snapping to full wash; the fade rides one shared timing source, no new token. */
+  transition: opacity var(--t-med) var(--ease);
 }
 
 /* A disabled field drops to the same muted read button:disabled above holds
