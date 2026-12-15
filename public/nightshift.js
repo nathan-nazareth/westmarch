@@ -88,6 +88,22 @@ function relAgo(ms) {
   return `${days} day${days === 1 ? "" : "s"} ago`;
 }
 
+// The board is only re-fetched by hand (Refresh / "r"), so the "4 min ago"
+// labels would sit frozen at their first-paint value while the countdown keeps
+// ticking — the very signal a reader uses to spot a session going quiet would
+// age badly exactly when the shift is busiest. One local ticker re-reads the
+// stamps already on the page once a minute: no network, no re-render, and so
+// no lost focus, no reset filter button and no restarted countdown.
+function tickAges() {
+  const now = Date.now();
+  for (const el of document.querySelectorAll("#content [data-updated]")) {
+    const stamp = Date.parse(el.dataset.updated || "");
+    if (Number.isNaN(stamp)) continue;
+    el.textContent = relAgo(now - stamp);
+  }
+}
+setInterval(tickAges, 60000);
+
 // Overnight shifts cross midnight: a bare clock time for a stamp from another
 // day reads as today's time, so carry the date until the stamp is today again.
 function whenLabel(iso) {
@@ -112,7 +128,7 @@ function renderSession(s) {
     : "";
   const meta = [
     s.startedAt && `started: ${whenLabel(s.startedAt)}`,
-    s.updatedAt && `last: ${whenLabel(s.updatedAt)} (${relAgo(ageMs)})`,
+    s.updatedAt && `last: ${whenLabel(s.updatedAt)} (<span data-updated="${esc(s.updatedAt)}">${relAgo(ageMs)}</span>)`,
     s.commits > 0 && `commits: ${s.commits}`,
   ].filter(Boolean).join(" | ");
   const notes = s.notes && s.notes.length
