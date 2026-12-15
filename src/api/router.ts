@@ -541,15 +541,6 @@ ${placeholders}`,
       // empty flush that is not due skips exactly the transactions the
       // old arithmetic guard skipped.
       if (!trimDueIdle) return;
-      // The idle trim only pays for itself above the cap: the inline
-      // DELETE binds total - CAP, which matches zero rows while the
-      // table holds at most total <= CAP rows. In steady state the
-      // table sits exactly at the cap, so a due-idle idle call would
-      // open a write transaction (BEGIN/COMMIT journal write plus the
-      // unconditional cache-bust below) that deletes nothing —
-      // pure write amplification. Bail here; the next batch that
-      // actually crosses the cap trims exactly where it always did.
-      if (totalFights <= cap) return;
     }
     beginFightWrite.run();
     try {
@@ -600,7 +591,13 @@ ${placeholders}`,
       // `total - (-1) = total + 1`, so the flag reads one subtraction and
       // one compare per flush instead of the branch the sentinel form
       // paid — the flag stays byte-identical to the guard it precomputes.
-      trimDueIdle = total - trimmedLevel >= slack;
+      // Fold in the idle early-out's above-cap test: totalFights can only
+      // advance here (a flush that just ran), and a due level always sits
+      // at least slack past the trimmed level — slack > cap — so when this
+      // product is true the above-cap test is guaranteed. Folding it in
+      // drops the steady-state idle probe's totalFights and cap closure
+      // reads: the flag alone now gates the whole early-out.
+      trimDueIdle = total - trimmedLevel >= slack && totalFights > cap;
       // Bust the deferred db-history cache and the pending-poll memo only
       // when the transaction actually changed the page: a flush advanced
       // totalFights or a trim fired (trimmedLevel moved). The no-op probe
