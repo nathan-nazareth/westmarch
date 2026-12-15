@@ -709,6 +709,11 @@ const IMAGE_RESTAT_MS = 30_000;
 // Bytes currently held by imageCache, so the byte budget below is enforced
 // without walking the map on every insert.
 let imageCacheBytes = 0;
+// Module-level pointer to the Map's most-recently-inserted key (the back of
+// the recency order): the warm-hit refresh below only needs to know whether
+// this name already sits at the back, and a pointer read replaces a keys()
+// scan that a per-entry back reference would otherwise pay on every GET.
+let imageCacheMostRecent: string | null = null;
 const IMAGE_MIME: Record<string, string> = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
@@ -750,6 +755,10 @@ app.use("/images", (req, res, next) => {
       // overflow eviction below drops the coldest image, not a hot one.
       imageCache.delete(name);
       imageCache.set(name, entry);
+      // Drains only evict front (coldest) entries, so when the just-inserted
+      // name survives this round it is the back (most-recent) key; an emptied
+      // cache has none. The warm-hit refresh below keys off this pointer.
+      let mostRecentAfterSet: string | null = name;
       // Two budgets, one drain: the entry cap covers the whole images/
       // directory and the byte cap bounds resident memory, so a warm roster
       // answers every /images GET from memory instead of paying a statSync
@@ -761,17 +770,20 @@ app.use("/images", (req, res, next) => {
         imageCacheBytes -= dropped?.buf.length ?? 0;
         imageCache.delete(oldest);
       }
+      if (imageCache.size === 0) mostRecentAfterSet = null;
+      imageCacheMostRecent = mostRecentAfterSet;
     } else {
       // Warm hit: refresh recency so the byte-budget drain drops the coldest
-      // portrait rather than the hottest. Insertion order used to advance only
-      // on the 30 s restat path, so a portrait requested constantly could still
-      // sit at the eviction front — with ~78 MB of portraits against a 48 MB
-      // byte budget that meant a hot roster portrait was dropped and its next
-      // GET paid a statSync plus a full ~430 KB readFileSync. One delete+set on
-      // a short name key is negligible next to the response write, and the
-      // entry object and the byte accounting are unchanged.
-      imageCache.delete(name);
-      imageCache.set(name, entry);
+      // portrait rather than the hottest. A name already at the back (the
+      // most-recent key tracked above) needs no reinsertion, so only a non-
+      // back hit pays the one delete+set on a short name key — negligible
+      // next to the response write — and the entry object and the byte
+      // accounting are unchanged either way.
+      if (imageCacheMostRecent !== name) {
+        imageCache.delete(name);
+        imageCache.set(name, entry);
+        imageCacheMostRecent = name;
+      }
     }
     res.setHeader("content-type", mime);
     res.setHeader("cache-control", CACHE_ASSET);
