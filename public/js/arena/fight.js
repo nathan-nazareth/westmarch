@@ -130,7 +130,18 @@ function wireEscapeDismiss() {
     // A focused <select> uses Escape to close its own open list; leave that alone.
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
     const verdict = $("verdict");
-    if (verdict && !verdict.hidden) { clearResult(); $("input-a")?.focus({ preventScroll: true }); }
+    if (verdict && !verdict.hidden) {
+      clearResult();
+      // The dismissal strands the reader's cursor on the first slot with the
+      // dismissed warrior's name still in it: select it, the same way the
+      // Enter hand-offs above do, so the next keystroke types a fresh name
+      // instead of appending to the one that was just cleared.
+      const inp = $("input-a");
+      if (inp) {
+        inp.focus({ preventScroll: true });
+        inp.select();
+      }
+    }
   });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireEscapeDismiss, { once: true });
