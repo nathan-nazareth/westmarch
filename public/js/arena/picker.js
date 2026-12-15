@@ -1062,11 +1062,14 @@ export function wireSearchBoxes() {
         }
         return;
       }
-      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && input.value.trim()) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
         if (!list.length) {
           // Do not swallow the first arrow key while the 60 ms search debounce
           // is pending: show the matches now and let the user choose at once.
+          // A blank box opens the top-powers browse list instead of a silent
+          // no-op, so a keyboard reader can walk the strongest warriors with
+          // no typing at all (searchRoster("") is the browse path).
           clearTimeout(searchTimer);
           const q = input.value.trim();
           const opponent = opponentOf(side);

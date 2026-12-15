@@ -149,10 +149,12 @@ textarea {
   cursor: progress;
 }
 
-/* Buttons, summaries and role="button" controls skip the double-tap zoom delay on touch screens, so a tap on a control responds at once. */
+/* Buttons, summaries, role="button" controls and links skip the double-tap
+   zoom delay on touch screens, so a tap on a control or link responds at once. */
 button,
 summary,
-[role="button"] {
+[role="button"],
+a {
   touch-action: manipulation;
 }
 
