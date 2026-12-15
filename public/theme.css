@@ -1720,6 +1720,12 @@ meter {
   accent-color: var(--gold-deep);
 }
 
+/* Contact and author blocks sit upright in the dimmed secondary tone, so an attribution reads as a note beside the text rather than as emphasis. */
+address {
+  font-style: normal;
+  color: var(--text-dim);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
