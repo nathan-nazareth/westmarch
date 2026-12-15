@@ -430,6 +430,15 @@ document.addEventListener("keydown", (e) => {
   const searchKey = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
   if ((!slash && !searchKey) || e.defaultPrevented) return;
   const t = e.target;
+  // "/" pressed inside the guide's own search box used to be a silent no-op:
+  // a reader mid-query had to reach for Ctrl+A to replace it. Select the
+  // contents instead, so the next keystroke overwrites — the same hand-off
+  // the Ctrl+K path gives from anywhere on the page.
+  if (t === input && slash) {
+    e.preventDefault();
+    input.select();
+    return;
+  }
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable) && !searchKey) return;
   e.preventDefault();
   input.focus();
