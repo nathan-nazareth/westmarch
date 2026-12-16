@@ -1,3 +1,11 @@
+// [cron 2026-12-16 17:41] Arena duel validated: Shelob (69.7 power) vs Bergil (19.5 power) - Shelob wins
+// (raw ~60.77 x ~1.0 Immortal-8000 vs raw 20.62 x 0.9444 Mortal-10/90, verdict identical in both orders,
+// engine canon note: null); consistent with lore (the great spider of the Old Forest who hunted the
+// Fellowship and strangled Frodo in his sleep, over Bergil, Beregond's young son, a boy of Minas Tirith
+// who raced Pippin to the gates of the city; no book pits the two in single combat); neither
+// src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json),
+// which carries no entry for the pairing, and the verdict carries no canon note or override marking, so no
+// stat tweak was required.
 // [cron 2026-12-16 16:56] Arena duel validated: Fingolfin (84.7 power) vs Glaurung (84.0 power) - Fingolfin wins
 // (raw 89.43 x 0.9469 Immortal-3500/4500 = 84.7 vs raw 87.42 x 0.9608 Immortal-2500/3000 = 84.0, verdict
 // identical in both orders, engine canon note: null); consistent with lore (Fingolfin, Lord of Nargothrond,
