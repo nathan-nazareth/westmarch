@@ -260,8 +260,7 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   let initialsRaw = "";
   for (let i = 0; i < words.length && initialsRaw.length < 2; i++) {
     const w = words[i];
-    const first = w[0];
-    if (first === undefined) continue;
+    if (w.length === 0) continue;
     // The only stop words are "of" (2) and "the" (3) — a word of any other
     // length can never equal one after lowercasing, so gate the probe on the
     // length. The 2/3-letter stop words only ever reach the initials scan in
@@ -286,7 +285,12 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
       if (!stop) stop = STOP_WORD_SET.has(w.toLowerCase());
     }
     if (stop) continue;
-    initialsRaw += first;
+    // The initial is one code unit: `w[0]` materialised a one-character string
+    // per surviving word on the card-miss path. The integer form is the same
+    // character, so the two-initial cap is the same "first two filtered words"
+    // slice(0, 2) took and the joined string stays byte-identical.
+    initialsRaw += String.fromCharCode(w.charCodeAt(0));
+    if (initialsRaw.length >= 2) break;
   }
   const initials = xmlEscape(initialsRaw.toUpperCase());
   const name = xmlEscape(c.name);
