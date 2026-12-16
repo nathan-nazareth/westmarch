@@ -189,11 +189,18 @@ export function fightTotal(db: ChronicleDb): number {
   weakL1Db = db;
   weakL1Sql = SELECT_TOTAL_SQL;
   weakL1Stmt = stmt;
-  totalL1Db = db;
-  totalL1Stmt = stmt;
+  // The fall-through can run with totalL1Db already holding db (the inline
+  // L1 check missed only because the weak mirror just flipped to the trim
+  // DELETE): the cell then already holds the same prepared SELECT object
+  // (the statement cache is keyed on the handle), so guard the refresh and
+  // drop two module-scope stores from the steady-state alternating read —
+  // the .get() reads the identical statement either way.
+  if (totalL1Db !== db) {
+    totalL1Db = db;
+    totalL1Stmt = stmt;
+  }
   return stmt.get().n as number;
 }
-
 /** Drop every fight row older than the newest FIGHT_CAP. Idempotent.
  *  Passing knownTotal (the MAX(id) the caller already holds) lets the
  *  cutoff bind as a plain parameter instead of a subquery. */
