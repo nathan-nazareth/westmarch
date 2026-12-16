@@ -894,9 +894,21 @@ const has404Page = existsSync(lostPage);
 // it once at construction and answer from memory: same 404 status, same
 // text/html body, without the filesystem round-trip per request.
 const lostPageBuf = has404Page ? readFileSync(lostPage) : null;
+// …and its gzip: crawler probes of dead routes are a steady share of traffic
+// and the page is text, so paying zlib per request for the same bytes is pure
+// CPU waste. Compress once at construction and answer from memory when the
+// client advertises gzip; the identity body stays the fallback.
+const lostPageGz = lostPageBuf ? gzipSync(lostPageBuf, GZIP_OPTS) : null;
 app.use((_req, res) => {
   if (lostPageBuf) {
-    res.status(404).type("html").end(lostPageBuf);
+    res.status(404).type("html");
+    if (lostPageGz && acceptsGzip(_req.headers["accept-encoding"])) {
+      res.setHeader("content-encoding", "gzip");
+      res.setHeader("vary", "accept-encoding");
+      res.end(lostPageGz);
+    } else {
+      res.end(lostPageBuf);
+    }
   } else {
     res.status(404).send("Not found");
   }

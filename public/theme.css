@@ -89,6 +89,14 @@ summary::-webkit-details-marker {
   color: var(--text-mute);
 }
 
+/* A select's dropdown arrow (::picker-icon) takes the same muted tone as the
+   disclosure triangle and the list markers, so a dropdown's affordance recedes
+   behind the value it opens. An engine without the customizable-select
+   pseudo-element drops the rule and keeps its own arrow. */
+select::picker-icon {
+  color: var(--text-mute);
+}
+
 /* Headings break into balanced lines, so a wrapped title never leaves a single orphaned word. */
 h1,
 h2,
