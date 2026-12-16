@@ -99,13 +99,6 @@ a {
   text-decoration-skip-ink: auto;
 }
 
-/* Images and video scale down to their container, so wide plates never push the reading column sideways. */
-img,
-video {
-  max-width: 100%;
-  height: auto;
-}
-
 /* The page reserves its scrollbar gutter, so opening a panel that adds or removes scrolling never shifts the layout sideways. */
 html {
   scrollbar-gutter: stable;
