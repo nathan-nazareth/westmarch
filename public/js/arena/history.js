@@ -947,13 +947,14 @@ export function renderRanks() {
     // A ladder replay is a full navigation, so the chronicle it lands on would
     // otherwise snap back to the top in the default order: a reader who had
     // paged deep or flipped to oldest-first loses their place for tapping a
-    // rank row. Carry the same view params a "Copy link" already writes —
-    // prefill keeps them through its own URL rewrite, so the arrival resumes
-    // where the reader was standing instead of resetting the chronicle.
-    for (const k of ["hist-offset", "hist-asc"]) {
-      const v = _sp0.get(k);
-      if (v !== null) q.set(k, v);
-    }
+    // rank row. Carry the reader's CURRENT view — the live depth and order the
+    // "Show more" and order-toggle handlers have already moved — not the
+    // page-load snapshot the module captured on boot: a reader who paged deep
+    // since load would otherwise land back where they started, not where they
+    // are standing. Prefill keeps both params through its own URL rewrite, so
+    // the arrival resumes in place instead of resetting the chronicle.
+    if (historyOffset) q.set("hist-offset", String(historyOffset));
+    if (historyAsc) q.set("hist-asc", "1");
     const li = document.createElement("li");
     const linkLabel = partner
       ? `replay ${esc(c.name)} vs ${esc(partner.name)} (ranked ${rank}) — opens the full duel`

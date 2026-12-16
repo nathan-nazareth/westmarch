@@ -1990,6 +1990,13 @@ select:user-invalid:focus-visible {
   outline-color: var(--ember);
 }
 
+/* A field holding a value outside its min or max bounds takes the same ember border tone as a field the user has left invalid, so an out-of-bounds reading carries the shared warning signal instead of the engine's own red indicator sitting beside a gold border. The shared :focus-visible rule still draws its ring in the field's own colour. An engine without the pseudo-class drops the rule and keeps the native indicator. */
+input[type="number"]:out-of-range,
+input[type="date"]:out-of-range,
+input[type="time"]:out-of-range {
+  border-color: var(--ember);
+}
+
 /* Numeric columns that should align to the single tabular-numeric source the key-cap, inline code, output and time rules already carry: a .tabular-nums column keeps its digits one constant width down the column instead of re-declaring the variant per element — one source for every tabular step. */
 .tabular-nums,
 [tabular] {
