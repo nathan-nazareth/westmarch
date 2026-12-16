@@ -58,6 +58,7 @@ function imageHas(file: string): boolean {
 }
 
 /** The data/ directory, read live off disk. */
+const dataNow = Date.now;
 const CONTENT_TTL_MS = 60_000;
 const contentCache = new Map<string, { at: number; text: string | null }>();
 const dirCache = new Map<string, { at: number; entries: string[] }>();
@@ -66,7 +67,7 @@ const dataFs: DataFs = {
     // One clock read per cache lookup: the miss path used to pay a second
     // Date.now() when stamping the fresh entry, and the hit test paid one
     // of its own — a single hoisted read covers both branches.
-    const now = Date.now();
+    const now = dataNow();
     const hit = contentCache.get(name);
     if (hit && now - hit.at < CONTENT_TTL_MS) return hit.text;
     const p = join(DATA, name);
@@ -110,7 +111,7 @@ const dataFs: DataFs = {
     // amplification. A new entry still appears within CONTENT_TTL_MS without
     // a restart, matching the readText staleness bound. One clock read covers
     // both the hit test and the fresh-entry stamp.
-    const now = Date.now();
+    const now = dataNow();
     const hit = dirCache.get(dir);
     if (hit && now - hit.at < CONTENT_TTL_MS) return hit.entries;
     let entries: string[];
@@ -507,7 +508,7 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
     // stale timestamp re-fired the statSync horizon check on every
     // conditional shell request — the steady-state 304 path paid Date.now()
     // twice per request instead of once.
-    const now = Date.now();
+    const now = dataNow();
     if (now - warm.statAt < 30_000) {
       if (req.headers["if-none-match"] === warm.etag) {
         res.setHeader("etag", warm.etag);
@@ -580,7 +581,7 @@ const portraitCache = new Map<string, { mtimeMs: number; statAt: number; etag: s
 function servePortrait(req: express.Request, res: express.Response, file: string, filePath: string, mime: string, status: number) {
   try {
     let entry = portraitCache.get(file);
-    const now = Date.now();
+    const now = dataNow();
     // A warm portrait answered entirely from memory, no statSync syscall, until
     // the re-stat horizon elapses. Staleness bound now matches the 30 s image
     // snapshot instead of every request paying for a directory stat.
@@ -840,7 +841,7 @@ app.use("/images", (req, res, next) => {
   if (!mime) return next();
   try {
     let entry = imageCache.get(name);
-    const now = Date.now();
+    const now = dataNow();
     if (!entry || now - entry.statAt >= IMAGE_RESTAT_MS) {
       // Bytes this name held before the refresh, so the byte budget stays
       // exact whether the entry is re-stamped (same buffer) or re-read.
