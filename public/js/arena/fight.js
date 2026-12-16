@@ -475,13 +475,35 @@ export function copyPermalink(btn) {
       toast.setAttribute("hidden", "");
     }, 1800);
   };
+  // A failed clipboard hand-off (private mode, a blocked site, an engine
+  // without execCommand) must not read as a silent no-op: flip the button
+  // to "Copy failed" for a moment, the same brief hand-off the success
+  // path gives, so the reader knows the link is not on the clipboard and
+  // can grab it another way instead of assuming the share worked.
+  const fail = () => {
+    if (!btn) return;
+    if (btn.dataset.origText === undefined) {
+      btn.dataset.origText = btn.textContent;
+      btn.dataset.origLabel = btn.getAttribute("aria-label") ?? "";
+    }
+    btn.textContent = "Copy failed";
+    btn.setAttribute("aria-label", "Copy failed");
+    clearTimeout(copyLabelTimer);
+    copyLabelTimer = setTimeout(() => {
+      btn.textContent = btn.dataset.origText;
+      if (btn.dataset.origLabel) btn.setAttribute("aria-label", btn.dataset.origLabel);
+      else btn.removeAttribute("aria-label");
+      delete btn.dataset.origText;
+      delete btn.dataset.origLabel;
+    }, 1800);
+  };
   // The clipboard API needs a gesture; fall back to a hidden textarea.
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(show).catch(() => fallbackCopy(url, show));
-  } else fallbackCopy(url, show);
+    navigator.clipboard.writeText(url).then(show).catch(() => fallbackCopy(url, show, fail));
+  } else fallbackCopy(url, show, fail);
 }
 
-function fallbackCopy(text, show) {
+function fallbackCopy(text, show, fail) {
   const ta = document.createElement("textarea");
   ta.value = text;
   ta.setAttribute("aria-hidden", "true");
@@ -496,6 +518,7 @@ function fallbackCopy(text, show) {
   try { ok = document.execCommand("copy"); } catch { /* no clipboard access */ }
   document.body.removeChild(ta);
   if (ok) show();
+  else fail?.();
 }
 export function clearResult() {
   // Remember whether a verdict was just on the board: only that hand-off
