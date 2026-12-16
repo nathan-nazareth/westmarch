@@ -83,6 +83,11 @@ mark {
   color: var(--text-mute);
 }
 
+/* A keyboard shortcut (kbd) keeps its own box so the key-cap chip style the page rules draw never bleeds across a line break; the arena's hint chips carry their own surface and border, so the shared floor claims only the box, never the paint. */
+kbd {
+  display: inline-block;
+}
+
 /* A details' disclosure triangle sits in the muted tone like the other list markers, so the open/close affordance recedes behind the summary text it introduces. Each engine gets its own rule: an engine without the WebKit marker drops only that rule. */
 summary::marker,
 summary::-webkit-details-marker {
