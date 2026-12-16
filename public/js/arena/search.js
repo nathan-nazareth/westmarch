@@ -240,6 +240,12 @@ function normaliseQuery(q) {
      // like the "vs" case. No fighter name carries a standalone v/against/and
      // word, so a legitimate multi-word query is never cut.
      .replace(/\s+(?:v|versus|against|and|or)\b.*$/i, "")
+     // Names copied out of numbered or bulleted lists ("1. Gandalf", "• Sauron",
+     // "– Aragorn") carry the list marker, and no fighter spelling starts with a
+     // digit or bullet, so strip the marker and its following space: a list-item
+     // paste then reaches the scorer shaped exactly like a typed name.
+     .replace(/^\d+\s*[.)]\s+/, "")
+     .replace(/^[\u2022\u25CF\u2013\u2014]+\s+/, "")
     // A possessive is the commonest way a plain name arrives garbled — typed
     // ("Gandalf's") or pasted from the guides ("Húrin’s"). The scorer's clean()
     // keeps the bare "s", so the query token becomes "gandalfs" and drops out
