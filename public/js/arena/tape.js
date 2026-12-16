@@ -510,7 +510,10 @@ export function showError(msg) {
   el.setAttribute("tabindex", "-1");
   if (!alreadyShown) {
     el.focus({ preventScroll: true });
-    el.scrollIntoView({ block: "nearest" });
+    // Honour the reader's reduced-motion preference on the hand-off scroll,
+    // the way every other focus hand-off in the arena does — a conflict raised
+    // off-screen should still reach the reader, but without a smooth glide.
+    el.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   }
 }
 export function hideError() { $("arena-error").hidden = true; }
