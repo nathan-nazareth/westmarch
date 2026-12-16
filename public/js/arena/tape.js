@@ -548,7 +548,11 @@ document.addEventListener("keydown", (e) => {
       // of sight of the locked button, so bring it into view first — the
       // same nearest-block hand-off the focus paths use — then pulse, so the
       // locked-state cue lands on screen instead of a glow nobody sees.
-      swap.scrollIntoView({ block: "nearest" });
+      // The scroll honours the reader's reduced-motion preference (auto under
+      // REDUCED, smooth otherwise) the way every other hand-off scroll in the
+      // arena does, instead of falling back to the page's unpinned CSS
+      // scroll-behavior.
+      swap.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       // Ride the shared --focus-width token like every other hand-off pulse in
       // the arena, so a focus-width refresh re-tunes the locked-swap cue too.
       const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
