@@ -225,6 +225,14 @@ input[type="range"]:disabled {
   cursor: not-allowed;
 }
 
+/* Read-only fields recede to a lighter dim than their disabled siblings and keep the text cursor, so a locked-but-consultable field reads as viewable rather than inert — the signal that sits between the fully dimmed disabled control and an editable one. */
+input:read-only,
+textarea:read-only,
+select:read-only {
+  opacity: 0.7;
+  cursor: text;
+}
+
 /* Superscript and subscript keep their line box, so footnote markers and chemical-style numerals never stretch the line height of the passage around them. */
 sup,
 sub {

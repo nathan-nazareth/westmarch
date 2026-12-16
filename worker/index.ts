@@ -257,36 +257,59 @@ const SECURITY_HEADERS: Record<string, string> = {
   "vary": "Accept-Encoding", // Enable compression negotiation
 };
 
-/** Attach the security headers to a response. */
-function secure(res: Response): Response {
-  const headers = new Headers(res.headers);
-  for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
-  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+// One response's material — body, status and a flat header record. `secure`
+// merges the security headers into that record with a single object spread
+// and builds the one Response the fetch actually returns: no per-call
+// Headers instance, no Object.entries() array, and no second Response that
+// just copies the first. SECURITY_HEADERS is the frozen module-scope const,
+// so the spread carries the same values the per-entry Headers.set loop
+// wrote, with the security headers still taking precedence.
+interface RawResponse {
+  body: BodyInit | null;
+  status: number;
+  statusText?: string;
+  headers: Record<string, string>;
 }
 
-/** Translate a platform-neutral ApiResult into a Worker response. */
-function toResponse(result: ApiResult, _acceptEncoding?: string | null): Response {
+/** Merge the security headers and hand back the response. */
+function secure(raw: RawResponse): Response {
+  return new Response(raw.body, {
+    status: raw.status,
+    statusText: raw.statusText,
+    headers: { ...raw.headers, ...SECURITY_HEADERS },
+  });
+}
+
+/** Translate a platform-neutral ApiResult into response material. */
+function toResponse(result: ApiResult): RawResponse {
   const headers = result.headers ?? {};
   switch (result.type) {
     case "json":
-      return new Response(JSON.stringify(result.data), {
+      return {
+        body: JSON.stringify(result.data),
         status: result.status,
         headers: { "content-type": "application/json; charset=utf-8", ...headers },
-      });
+      };
     case "body":
-      return new Response(result.body as BodyInit, {
+      return {
+        body: result.body as BodyInit,
         status: result.status,
         headers: { "content-type": result.mime, ...headers },
-      });
+      };
     case "portrait":
       // The picture is a static asset — redirect to it rather than pushing
       // megabytes through a Worker invocation.
-      return new Response(null, {
+      return {
+        body: null,
         status: 308,
         headers: { location: `/images/${encodeURIComponent(result.file)}`, ...headers },
-      });
+      };
     case "redirect":
-      return new Response(null, { status: result.status, headers: { location: result.location, ...headers } });
+      return {
+        body: null,
+        status: result.status,
+        headers: { location: result.location, ...headers },
+      };
   }
 }
 
@@ -303,13 +326,14 @@ export default {
         headers: Object.fromEntries(request.headers),
         acceptEncoding: request.headers.get("accept-encoding"),
       };
-      return secure(toResponse(await handle(apiReq), apiReq.acceptEncoding));
+      return secure(toResponse(await handle(apiReq)));
     } catch (err) {
       console.error(err);
-      return secure(new Response(JSON.stringify({ error: "The Eye is watching. Try again." }), {
+      return secure({
+        body: JSON.stringify({ error: "The Eye is watching. Try again." }),
         status: 500,
         headers: { "content-type": "application/json; charset=utf-8" },
-      }));
+      });
     }
   },
 };
