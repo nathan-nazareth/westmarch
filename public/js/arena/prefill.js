@@ -80,6 +80,22 @@ function focusResolve(side = "a") {
 export function prefill() {
   const params = new URLSearchParams(location.search);
   const pa = params.get("a"), pb = params.get("b");
+  // Every line prefill writes into a search-status slot — the stand-in notice,
+  // the named-duel confirmation, the "did you mean" doors — lands in a slot
+  // the search inputs already point at with aria-describedby, but a slot
+  // filled in after load is silent to a screen reader unless it is a live
+  // region. Promote both slots up front, before the first write below, and
+  // only when nothing has claimed the role already, so a screen reader hears
+  // the arrival message the moment it lands instead of the slot going quiet
+  // again — the picker's own messages keep whatever politeness they were
+  // built with. A slot that does not exist yet is left alone: the arena's
+  // own writers own its creation.
+  for (const side of ["a", "b"]) {
+    const st = document.getElementById(`search-status-${side}`);
+    if (!st) continue;
+    if (!st.hasAttribute("role")) st.setAttribute("role", "status");
+    if (!st.hasAttribute("aria-live")) st.setAttribute("aria-live", "polite");
+  }
   const featA = store.bySlug.get("gandalf") ?? store.roster.characters[0];
   const featB = store.bySlug.get("durins-bane") ?? store.roster.characters[1];
   // A shared link may carry a slug, a name or an alias — all three name a
@@ -325,19 +341,5 @@ export function prefill() {
   // power figures, and the one-sided "choose the challenger/rival" phrasing)
   // the arena maintains everywhere else, instead of a hand-built string that
   // can drift — a missing side still reads named, not a bare "Arena".
-  // Every line prefill just wrote into a search-status slot — the stand-in
-  // notice, the named-duel confirmation, the "did you mean" doors — lands in a
-  // slot the search inputs already point at with aria-describedby, but a slot
-  // filled in after load is silent to a screen reader unless it is a live
-  // region. Promote both slots once, after all the writes above, and only when
-  // nothing has claimed the role already, so the picker's own messages keep
-  // whatever politeness they were built with. A slot that does not exist yet
-  // is left alone: the arena's own writers own its creation.
-  for (const side of ["a", "b"]) {
-    const st = document.getElementById(`search-status-${side}`);
-    if (!st) continue;
-    if (!st.hasAttribute("role")) st.setAttribute("role", "status");
-    if (!st.hasAttribute("aria-live")) st.setAttribute("aria-live", "polite");
-  }
   if (state.a?.slug || state.b?.slug) updateCenter();
 }

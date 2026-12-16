@@ -343,7 +343,7 @@ h1 {
   font-size: .8rem;
 }
 .powerline .powerlabel { color: var(--quiet); font-style: italic; }
-.powerline .powernum { color: var(--gold-bright); font-size: 1.05rem; }
+.powerline .powernum { color: var(--gold-bright); font-size: 1.05rem; /* The power figure sits in tabular numerals like the tape figures above, so a number that changes after a duel (the ⚡ re-tune) keeps identical digit widths and never nudges the card's right edge sideways. */ font-variant-numeric: tabular-nums; }
 
 /* ── Card verdict states ── */
 .card.defeated { filter: saturate(.3) brightness(.62); transform: scale(.985); border-color: #5a2a22; }
