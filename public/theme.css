@@ -196,6 +196,15 @@ button:disabled,
   opacity: 0.55;
 }
 
+/* Inert subtrees (the inert attribute, or an open <dialog> that is not in focus order) dim one step like their disabled siblings, so an unfocusable region reads as unavailable instead of a full-strength panel the cursor can pass over — the same quiet step the disabled value rule already gives the inert tiers. An engine that drops the :inert pseudo-class keeps the attribute rule above, which still covers the explicit attribute. */
+[inert] {
+  opacity: 0.55;
+}
+
+:inert {
+  opacity: 0.55;
+}
+
 /* Select menus show the pointer cursor like buttons, so a dropdown reads as clickable within the same control family. */
 select {
   cursor: pointer;
