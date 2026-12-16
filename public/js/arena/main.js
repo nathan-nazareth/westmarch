@@ -100,7 +100,22 @@ document.addEventListener("keydown", (e) => {
     const btn = $("fight-btn");
     if (btn?.disabled) {
       const inputB = $("input-b");
-      if (inputB) { inputB.focus({ preventScroll: true }); inputB.scrollIntoView({ block: "nearest", behavior: scrollBehavior() }); inputB.select(); }
+      if (inputB) {
+        inputB.focus({ preventScroll: true });
+        inputB.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+        inputB.select();
+        // The same brief outline pulse the enabled branch gives the Resolve
+        // button below: on a settled page the focus jump is invisible to a
+        // mouse reader, so the pulse marks the hand-off to side B's box.
+        // Skipped under reduced motion, the way the tape's locked-swap pulse is.
+        if (!REDUCED) {
+          const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+          inputB.animate(
+            [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+            { duration: 500, easing: "ease-out" },
+          );
+        }
+      }
       // The "/" shortcut names the mirror-duel fix on side B's status line; F
       // lands on the same dead Resolve button, so it should say the same thing
       // instead of leaving the reader to wonder why the fight never started.
