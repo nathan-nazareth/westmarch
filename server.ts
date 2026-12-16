@@ -43,8 +43,17 @@ function imageFiles(): string[] {
 // O(1) membership for the portrait hot path: the warm snapshot's Set answers
 // "is this file present?" without an O(n) Array.includes() scan over the whole
 // image directory on every portrait request.
+// Warm fast path: the TTL test is inlined against the retained snapshot, so a
+// portrait request inside the 30 s window answers from the Set it already
+// holds — one clock read, one compare, one Set probe — instead of paying a
+// call frame into imageFiles() plus a second module-cell load and non-null
+// assertion for the snapshot that call just returned. imageFiles() remains the
+// only place the snapshot is built, and the cold/expired path still delegates
+// to it, so the refresh condition and the answer are byte-identical.
 function imageHas(file: string): boolean {
-  imageFiles(); // refresh the snapshot if its TTL has expired
+  const snap = imageFilesSnapshot;
+  if (snap !== null && imageNow() - snap.at < IMAGE_FILES_TTL_MS) return snap.names.has(file);
+  imageFiles(); // TTL expired (or no snapshot yet): refresh, then answer
   return imageFilesSnapshot!.names.has(file);
 }
 
