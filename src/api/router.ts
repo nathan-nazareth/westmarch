@@ -635,7 +635,13 @@ ${placeholders}`,
       // Above-cap test provably implied: trimmedLevel is -1 or a trimmed 
       // level past the cap, so total - trimmedLevel >= slack already forces 
       // total > cap - the redundant closure-cell read and compare are dropped.
-      trimDueIdle = total - trimmedLevel >= slack;
+      // Provably always false at this point: when a trim just ran,
+      // trimmedLevel = total, so total - trimmedLevel = 0 < slack; when no
+      // trim ran, the guard above failed, which is this exact inequality.
+      // The refresh is a constant store, dropping one subtraction and one
+      // compare from every flush of the hottest write path - byte-identical
+      // steady state, since the idle early-out reads the same value either way.
+      trimDueIdle = false;
       // Bust the deferred db-history cache and the pending-poll memo only
       // when the transaction actually changed the page: a flush advanced
       // totalFights or a trim fired (trimmedLevel moved). The no-op probe

@@ -189,9 +189,25 @@ function wireQuickFocus() {
   document.addEventListener("keydown", (e) => {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
     const t = e.target;
-    if (t && (t.isContentEditable || (t.matches && t.matches("input, textarea, select")))) return;
     const a = $("input-a");
     const b = $("input-b");
+    // The reader's hands may already be parked in one fighter box: when the
+    // other box is still waiting for a name, the same "/" that quick-focuses
+    // from anywhere now jumps across to it instead of typing a character no
+    // warrior name or alias ever contains — one stroke from naming the rival
+    // without a mouse trip. Both boxes filled, the slash types through
+    // untouched (nothing to hand focus to yet, and it costs nothing to type).
+    if (t && (t.id === "input-a" || t.id === "input-b")) {
+      const other = t.id === "input-a" ? b : a;
+      if (other && !other.value.trim()) {
+        e.preventDefault();
+        other.focus({ preventScroll: true });
+        other.scrollIntoView({ block: "nearest" });
+        if (typeof other.select === "function") other.select();
+      }
+      return;
+    }
+    if (t && (t.isContentEditable || (t.matches && t.matches("input, textarea, select")))) return;
     const target = a && !a.value.trim() ? a : b && !b.value.trim() ? b : a;
     if (!target) return;
     e.preventDefault();
