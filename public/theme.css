@@ -93,6 +93,8 @@ figcaption {
   hyphens: auto;
   /* Hyphenation only breaks words of six letters or more, and never leaves fewer than three letters on either side of the break, so a short word stays whole and a fragment like "re-" never dangles at the end of a line. An engine without the property drops the declaration and keeps the plain hyphenation above. */
   hyphenate-limit-chars: 6 3 3;
+  /* A long unbroken token that no dictionary can split — a web address, a compound name — wraps at the column edge instead of pushing the reading width sideways. Hyphenation still takes precedence wherever it can break cleanly, and an engine without the property keeps the plain flow above. */
+  overflow-wrap: break-word;
 }
 
 /* Links underline a little below the baseline, so descenders in serif headings never collide with the line. */
