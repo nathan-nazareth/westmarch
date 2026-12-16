@@ -392,6 +392,13 @@ function showSong() {
   if (rematchBtn) {
     rematchBtn.setAttribute("tabindex", "-1");
     rematchBtn.focus({ preventScroll: true });
+    // The same nearest-block hop showVerdict gives its focused rematch button:
+    // a short screen can hold the song panel below the fold, and the bare
+    // preventScroll focus would strand the reader out of sight of the panel
+    // that just opened. "nearest" is a no-op when the panel is already on
+    // screen, and it honours the reduced-motion preference like every other
+    // hand-off scroll in the arena.
+    rematchBtn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   }
 
   markTapeLeads();
