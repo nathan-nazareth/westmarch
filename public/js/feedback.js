@@ -56,9 +56,30 @@ export function bindFeedback(form) {
   form.dataset.fbBound = "1";
   const status = form.querySelector(".fb-status");
   const submit = form.querySelector(".fb-submit");
+  // Clear the "still needed" mark the moment the reader starts filling that
+  // field in, so the flag never outlives the mistake it was raised for.
+  form.addEventListener("input", (e) => {
+    if (e.target instanceof Element) e.target.removeAttribute("aria-invalid");
+  });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const fields = form.elements;
+    // The form carries `required` but `novalidate`, so a reader who taps Send
+    // with an empty box would otherwise seal a blank letter and get the
+    // keeper's generic failure back. Name what is missing, mark it, and hand
+    // the keys to the first empty field so one tap on Send is one keystroke
+    // from finishing the report.
+    const missing = [
+      [fields.name, "a name or description"],
+      [fields.meaning, "a note on what is wrong"],
+    ].filter(([el]) => !el.value.trim());
+    if (missing.length) {
+      status.textContent = `The letter still needs ${missing.map(([, label]) => label).join(" and ")}.`;
+      const [first] = missing[0];
+      first.setAttribute("aria-invalid", "true");
+      first.focus();
+      return;
+    }
     submit.disabled = true;
     status.textContent = "Sealing the letter…";
     try {
