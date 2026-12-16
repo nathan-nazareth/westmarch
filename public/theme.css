@@ -1922,6 +1922,13 @@ select:user-invalid {
   border-color: var(--ember);
 }
 
+/* The same slipped field keeps its ember signal when keyboard focus lands on it, so the ring never re-tints a field the user has left invalid back to the gold accent the border is warning against. Only the ring's colour changes: the shared :focus-visible rule keeps the width and set-off. An engine without the pseudo-class drops the rule and keeps the gold ring. */
+input:user-invalid:focus-visible,
+textarea:user-invalid:focus-visible,
+select:user-invalid:focus-visible {
+  outline-color: var(--ember);
+}
+
 /* Numeric columns that should align to the single tabular-numeric source the key-cap, inline code, output and time rules already carry: a .tabular-nums column keeps its digits one constant width down the column instead of re-declaring the variant per element — one source for every tabular step. */
 .tabular-nums,
 [tabular] {
