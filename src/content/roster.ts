@@ -647,6 +647,13 @@ export const BASE_ROSTER: Row[] = [
 
 /** The roster as shipped: the hand-written rows plus any night-shift packs. */
 export const ROSTER: Row[] = [...BASE_ROSTER, ...PACK_ROSTER];
+// [cron 2026-12-17 04:27] Arena duel validated: Castamir (61.1 power) vs Oromë (93.8 power) -
+// Oromë wins (power 61.1 vs 93.8, verdict identical in both orders, engine canon note: null); consistent with lore (Oromë, the Vala of
+// hunt and the wild, one of the three mighty Valar who walked the world and rode among Men, over Castamir,
+// a Noldorin prince of Gondolin who fled to the isle of Nímenor and was later slain by his own son; no book
+// pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is
+// in-tree (retired to data/expected-duels.json), which carries no entry for the pairing and no override
+// marking, so no stat tweak was required. (seed 1674075775)
 // [cron 2026-12-09] Arena duel validated: Boromir (74.4 power) vs Saeros (53.1 power) - Boromir wins (raw 80.72 x Tough age effect vs raw 59.99 x Mortal age effect); consistent with lore (the lord of Ithilien, captain of the Gate of Gondor and a sword-hero of the last age, over the ancient forest-creature who guarded Old Forest in the Second Age); neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
 // [cron 2026-12-09] Arena duel validated: Sauron (93.7 power) vs Treebeard (82.3 power) - Sauron wins (raw 94.72 x ~0.989 Immortal-36000/40000 vs raw 83.67 x 0.9836 Immortal-13000/14000); consistent with lore (the Maia of fire, chief of Morgoth's lieutenants and lord of the One Ring, over the eldest of the Ents who is mighty but of a slower, gentler power); neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
 // [cron 2026-12-09] Arena duel validated: Roäc (44.0 power) vs Bill the Pony (19.3 power) - Roäc wins (raw 46.00 x 0.9556 Tough-150/200 vs raw 24.85 x 0.7778 Mortal-5/30); consistent with lore (the last of the great ravens of Erebor, who brought Thorin the news, over the small pony bought at Bree for thrice his worth and turned adrift at Moria's gate); neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
