@@ -1790,17 +1790,12 @@ const HOT_FIGHT_SCAN = 8;
         // - no allocation, since flushFightsInTx only reads the queue by
         // index and length.
         const qLen = fightQueueLen;
-        // Read each side's power into a local once: the hot duel path was
-        // re-dispatching two index-signature property loads (winner.power / 
-        // loser.power) straight off the cached result object on every duel,
-        // when the values are fixed for the pair. The locals feed both the
-        // queue stores below and nothing else, so the writes are
-        // byte-identical and the hot path pays no property loads.
-        // Store the power values straight off the winner/loser result objects
-        // into the four queue slots: the two intermediate locals added no
-        // consumer, so the hot write path drops two stack slots and two moves
-        // while the written slots, order and length advance are unchanged.
+        // Hoist the power values to stack locals alongside the names: each
+        // index-signature load off the cached result object happens once
+        // per duel, not once per queue store.
         const fq = fightQueue;
+        const wPow = winner.power;
+        const lPow = loser.power;
         // Advance a single cursor through the four slots instead of re-adding
         // the qLen base to each store on the hottest write route: the same
         // slots hold the same values in the same order and fightQueueLen
@@ -1809,8 +1804,8 @@ const HOT_FIGHT_SCAN = 8;
         let q = qLen;
         fq[q++] = winId;
         fq[q++] = loseId;
-        fq[q++] = winner.power;
-        fq[q++] = loser.power;
+        fq[q++] = wPow;
+        fq[q++] = lPow;
         fightQueueLen = q;
         // Pool the pending-history slots: after the first eight duels every
         // slot exists, so the hot write path overwrites fields in place and
@@ -1845,8 +1840,12 @@ const HOT_FIGHT_SCAN = 8;
         slot.loser = lName;
         slot.foughtAt = stamp;
         pendingSeq = pseq + 1; // write the sequence back once from the local: same value as pendingSeq++, one fewer closure-cell read per duel
-        pendingResponseVersion++; // the newest ring slot changed, so the pending page changes too
-        lastFightsPollVersion = pendingResponseVersion;
+        // The newest ring slot changed, so the pending page changes too; the
+        // poll's version lands on that same post-increment value, so one
+        // compound statement writes both cells instead of two sequential
+        // closure-cell stores on every duel of the arena's hottest write
+        // route — the final values of both cells are byte-identical.
+        lastFightsPollVersion = ++pendingResponseVersion;
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
         // batches so the duel path stays cheap. MAX(id) still counts them all.
