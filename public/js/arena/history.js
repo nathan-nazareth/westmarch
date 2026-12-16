@@ -908,6 +908,16 @@ export function renderRanks() {
     const q = new URLSearchParams();
     if (c) q.set("a", c.slug);
     if (partner) q.set("b", partner.slug);
+    // A ladder replay is a full navigation, so the chronicle it lands on would
+    // otherwise snap back to the top in the default order: a reader who had
+    // paged deep or flipped to oldest-first loses their place for tapping a
+    // rank row. Carry the same view params a "Copy link" already writes —
+    // prefill keeps them through its own URL rewrite, so the arrival resumes
+    // where the reader was standing instead of resetting the chronicle.
+    for (const k of ["hist-offset", "hist-asc"]) {
+      const v = _sp0.get(k);
+      if (v !== null) q.set(k, v);
+    }
     const li = document.createElement("li");
     const linkLabel = partner
       ? `replay ${esc(c.name)} vs ${esc(partner.name)} (ranked ${rank}) — opens the full duel`
