@@ -863,10 +863,10 @@ details summary { cursor: pointer; touch-action: manipulation; }
    affordance chrome every input already has. */
 input, textarea {
   cursor: text;
-  /* The caret rides the same gold accent signal the native widgets already
-     use for accent-color, so the live text position stays on the shared
-     palette instead of falling back to the browser's default. */
-  caret-color: var(--gold);
+  /* The caret rides the lifted gold the later caret rule and the autofilled
+     field's caret already carry, so every text-entry caret sits on one value
+     instead of two gold tiers answering to the same blink. */
+  caret-color: var(--gold-bright);
 }
 select { cursor: pointer; }
 
