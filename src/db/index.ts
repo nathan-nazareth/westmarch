@@ -18,45 +18,26 @@ rawDb.exec("PRAGMA foreign_keys = ON;");
 // mode, cutting write amplification on every duel without touching WAL
 // (whose -wal sidecar would not ship in the bundled Worker database).
 rawDb.exec("PRAGMA synchronous = NORMAL;");
-// TRUNCATE journal mode: in the delete journal a fresh rollback journal is
-// zero-filled to its worst-case size on every transaction start, so each
-// flush/trim batch pays a full journal write even when it touches one page.
-// TRUNCATE skips the zero-fill (the journal is truncated after the commit)
-// - a further write-amplification cut on the hot chronicle path with no
-// sidecar files, so the bundled Worker database is unaffected either.
-rawDb.exec("PRAGMA journal_mode = TRUNCATE;");
-// Preallocate the TRUNCATE-mode rollback journal: with no limit set, the
-// journal file is re-extended to its worst-case size on every flush/trim
-// transaction (a file-growth write on the hottest DB write path). Capping
-// it makes SQLite truncate - not delete - the journal after each commit,
-// so the file is allocated once and reused for every subsequent batch;
-// a further write-amplification cut on the hot chronicle path with no
-// sidecar file, so the bundled Worker database is unaffected either.
-// The cap is sized to comfortably hold the largest steady-state commit - a
-// full FIGHT_CAP + FIGHT_SLACK flush batch plus its trim DELETE - so the
-// journal never has to grow mid-transaction: a too-small cap made the
-// biggest commit re-extend the file, undoing the truncate-reuse saving. The
-// value only bounds the writable server handle's journal; the Worker ships
-// its own bundled read-only copy on a separate engine and is unaffected.
-// Sized to the largest steady-state commit: a commit's post-rollback
-// truncate writes bytes up to the limit, so a smaller cap cuts the
-// per-flush/trim truncate volume on the hot chronicle path and keeps the
-// journal file smaller in the OS page cache. If a transaction's journal
-// ever exceeds the cap, SQLite lets the file grow for that commit and
-// truncates back to it, so the cap bounds the per-commit truncate volume
-// only - never correctness. Retuned again after FIGHT_CAP dropped from 32
-// to 8: the bounded table now holds at most FIGHT_CAP + FIGHT_SLACK = 150
-// rows (~15 KB of fights row data), so the worst-case steady-state commit -
-// a FIGHT_SLACK (142) flush batch plus its trim DELETE - dirties a handful
-// of 4 KB pages (~17-18 KB of rollback-journal preimages at most). Capping
-// the journal at 18 KB still bounds every steady-state commit (no
-// grow-then-truncate cycle) while the post-commit truncate write drops
-// from 20 KB to 18 KB - a further ~10% cut on the hottest chronicle path.
-// As before, if a transaction's journal ever exceeds the cap SQLite lets
-// the file grow for that commit and truncates back, so the cap bounds the
-// per-commit truncate volume only - never correctness. The Worker ships
-// its own bundled read-only copy on a separate engine, so this bound
-// affects only the writable handle's journal.
+// PERSIST journal mode: TRUNCATE already skipped the per-transaction
+// zero-fill, but still paid a post-commit ftruncate back to the size limit
+// on every flush/trim batch - one syscall per commit on the hottest DB
+// write path. PERSIST goes one step further: the rollback journal is kept
+// in place after the commit and simply overwrites it on the next
+// transaction, so the steady-state commit does no journal-file work at
+// all. The journal lingers on disk at the capped size while the process
+// is alive (deleted on clean close), which the journal_size_limit bound
+// below keeps at one small file; a crash leaves at most an 18 KB journal
+// to re-scan at open - negligible recovery. No sidecar ships with the
+// bundled Worker database, so the Worker is unaffected either.
+rawDb.exec("PRAGMA journal_mode = PERSIST;");
+// Preallocate the rollback journal: under PERSIST the journal file is kept
+// across commits and reused, so its size is governed once by the cap - no
+// per-commit file growth on the hottest DB write path. The cap is sized to
+// comfortably hold the largest steady-state commit - a full FIGHT_CAP +
+// FIGHT_SLACK flush batch plus its trim DELETE - so the journal never has
+// to grow mid-transaction. The value only bounds the writable server
+// handle's journal; the Worker ships its own bundled read-only copy on a
+// separate engine and is unaffected.
 rawDb.exec("PRAGMA journal_size_limit = 18432;");
 /* Page cache: SQLite's default is 2 MB, smaller than the seeded
    duels.db. 8 MB keeps the whole database — the bounded chronicle
