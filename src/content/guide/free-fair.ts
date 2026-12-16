@@ -48,7 +48,7 @@ One further note on the occasion itself. The Prologue's line that the Mayor "pre
 
 **One correction of record.** The earlier note on the Fourth Age had paired [[peregrin-took]] with **[[buckland]]**; the books keep the two chief families' dignities separate. *The Return of the King*, "The Grey Havens" says plainly: "Pippin became Thain of the Shire and inherited all the ancient honours of the Tooks; and Meriadoc was made Chief of the Oldbucks, Master of Buckland." It is Appendix B, "The Fourth Age", that names all three of the Shire's chief families — Thain, Master and Mayor — together as Elessar's counsellors (*The Return of the King*, "The Grey Havens" and Appendix B, "The Fourth Age"). So the inherited dignity in the Fourth Age sat with **[[peregrin-took]]** as Thain of the Shire, the family headship with **[[meriadoc-brandybuck]]** as Master of Buckland, and the seven-yearly elective office was held at the Free Fair, as it had been in the Third Age.
 
-Cross-references: [[will-whitfoot]], [[samwise-gamgee]], [[frodo-baggins]], [[michel-delving]], [[took-family]], [[peregrin-took]], [[meriadoc-brandybuck]], [[buckland]], [[isengrim-took]], [[bucca]], [[aragorn]], [[arvedui]], [[yule]], [[lithess]], [[alfa-dur]], [[thainship]]
+Cross-references: [[will-whitfoot]], [[samwise-gamgee]], [[frodo-baggins]], [[michel-delving]], [[took-family]], [[peregrin-took]], [[meriadoc-brandybuck]], [[buckland]], [[isengrim-took]], [[bucca]], [[aragorn]], [[yule]], [[lithess]], [[alfa-dur]], [[thainship]]
 `,
 };
 
