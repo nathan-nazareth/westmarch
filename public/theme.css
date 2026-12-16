@@ -1490,6 +1490,11 @@ pre {
      the inline code, key-cap and input chrome in one source. */
   border: var(--hairline) solid var(--border-soft);
   border-radius: var(--r-md);
+  /* The panel reserves its own scrollbar gutter the way the document floor
+     already does, so a code block that starts and stops scrolling — a short
+     panel on a tall page, a long one after a paste — never shifts the panel's
+     width sideways. One source for the reserved track. */
+  scrollbar-gutter: stable;
   padding: var(--sp-4);
   /* min-width: 0 stops a code panel inside a flex or grid track from
      forcing that track wider than its container — the panel scrolls
