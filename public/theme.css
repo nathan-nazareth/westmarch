@@ -1113,6 +1113,13 @@ dialog::backdrop {
   transition: opacity var(--t-med) var(--ease);
 }
 
+/* The transition above only has effect on the way out, so without a starting style the wash snaps to full strength on open and eases away on close. The starting style sets the open's from-point, so a modal darkens in beside the card it reveals instead of under it; an engine without @starting-style drops the block and keeps the instant wash, and the reduced-motion kill-switch at the foot of this file already flattens the transition it rides. */
+@starting-style {
+  dialog::backdrop {
+    opacity: 0;
+  }
+}
+
 /* A disabled field drops to the same muted read button:disabled above holds
    — the placeholder's --text-mute tier on one step up the surface stack — so
    a greyed-out control never falls back to the browser's native disabled
