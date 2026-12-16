@@ -26,6 +26,11 @@ import { showError, updateCenter, toggleTape } from "./tape.js";
 function syncFloater() {
   const btn = $("floater");
   if (!btn) return;
+  // Announce label changes to screen readers: the floater's text updates on
+  // every state transition (empty → one side → both → settled), so without
+  // aria-live a keyboard or SR reader parking on the button never hears the
+  // new next-action cue until they refocus it manually.
+  if (btn.getAttribute("aria-live") !== "polite") btn.setAttribute("aria-live", "polite");
   if (state.a && state.b && !$("verdict").hidden) {
     // A settled duel invites sharing as much as refighting: surface the copy
     // shortcut alongside rematch and the side swap so a result is one
