@@ -157,6 +157,13 @@ function normaliseQuery(q) {
   return normalize(
     String(q ?? "")
       .trim()
+      // A name copied out of a sentence drags its possessive along — "Gandalf's"
+      // or the typographic "Gandalf’s". No fighter name or alias ends in "'s",
+      // so without this the query reaches the scorer as one garbled token and
+      // falls through to the near-miss list. Strip a trailing possessive here
+      // (straight and curly apostrophe alike) so a possessive paste finds its
+      // fighter exactly like a typed name does.
+      .replace(/['’]s$/i, "")
       // Pasted text (PDFs, rich editors, copy from web pages) smuggles in
       // zero-width characters — ZWSP, ZWNJ, ZWJ, BOM — that are invisible in
       // the input box yet sit between letters and shred the query into
