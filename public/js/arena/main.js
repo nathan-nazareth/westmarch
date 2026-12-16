@@ -55,7 +55,12 @@ function syncFloater() {
     // One side is already named: point at the open slot so the next move
     // reads as filling a single box instead of restarting from a blank board.
     const open = state.a ? "B" : "A";
-    btn.textContent = `/ Fill ${open}`;
+    // Both the "/" and "F" shortcuts hand the caret to the open slot, so the
+    // visible label should name both — the same style the ready-state bar uses
+    // ("f Resolve · s Swap") — instead of advertising only the one that
+    // happens to be the primary door. A keyboard reader who knows F but not /
+    // previously saw a label that hid their working key.
+    btn.textContent = `/ or f Fill ${open}`;
     btn.disabled = false;
     btn.title = `Press / or F to name warrior ${open} and complete the duel`;
   } else {
@@ -276,7 +281,7 @@ document.addEventListener("click", (e) => {
     // A tap on the not-yet-ready floater (the roster is still settling, so
     // syncFloater has not enabled it yet) used to die silently: route it to
     // the open search slot the idle label already names ("/ Search" or
-    // "/ Fill B"), so the tap is never a no-op while the store arrives.
+    // "/ or f Fill B"), so the tap is never a no-op while the store arrives.
     const side = state.a ? "b" : "a";
     const input = $(`input-${side}`);
     if (input) {
