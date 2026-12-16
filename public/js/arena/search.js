@@ -72,8 +72,14 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
       s = 100;
     } else if (tc.startsWith(qc)) {
       s = 85;
-    } else if (cwords[i].includes(qn)) {
+    } else if (cwords[i].includes(qc)) {
       // Pre-split word list avoids recompiling the regex on every match attempt.
+      // Compare against the cleaned query rather than the raw normalised one:
+      // the word list is built from cleaned, split tokens, so a query still
+      // carrying stray punctuation ("Gandalf," / "Gandalf?") could never equal
+      // a word and silently fell from the whole-word tier to the weaker
+      // substring tier — letting a name that merely contains the string
+      // outrank the warrior whose name is that word.
       s = 80;
     } else if (qc.length >= 2 && tc.includes(qc)) {
       s = 70;

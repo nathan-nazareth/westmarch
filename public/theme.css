@@ -2144,6 +2144,15 @@ option::checkmark {
   color: var(--gold-bright);
 }
 
+/* A locked option group's heading (optgroup:disabled) takes the muted tone like
+   the unavailable rows it names, so a whole disabled section of a dropdown
+   recedes together instead of a full-strength label sitting over greyed rows —
+   the same quiet step the disabled field values and the disabled rows already
+   carry. An engine that drops the pseudo-class keeps the plain label. */
+optgroup:disabled {
+  color: var(--text-mute);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
