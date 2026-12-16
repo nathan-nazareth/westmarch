@@ -165,6 +165,16 @@ export function fightTotal(db: ChronicleDb): number {
 // periodic trims between duels would otherwise open a rollback-journal
 // write that changes nothing).
 const lastTrimmedTotal = new WeakMap<ChronicleDb, number>();
+// L1 mirror of the trim watermark for the single hot db handle: the
+// steady-state periodic trim that passes the below-cap guard pays one
+// WeakMap hash read on every call. The arena's hot path repeats one
+// handle, so a last-used (db, total) pair keeps that read at two identity
+// compares. The WeakMap remains the source of truth and is written on the
+// same path, so a second handle still gets its own watermark and can never
+// see a first handle's prepared DELETE (the same invariant the WeakMap-only
+// statement lookup relies on).
+let trimL1Db: ChronicleDb | null = null;
+let trimL1Total = -1;
 
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // Hoist the two module-scope caps into plain locals at the top of the
@@ -208,14 +218,28 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // statement cache, and it keys it on this handle, so a second database
   // can never run a prepared DELETE owned by the first (the mirror L1 pair
   // removed here previously let exactly that happen on a handle switch).
-  const lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
+  // L1: the hot handle repeats between trims, so the last-used pair is a two-
+  // identity-compare read that never touches the WeakMap; a miss (a second
+  // handle or the first call) reads the WeakMap — the source of truth — and
+  // refreshes the pair. The pair mirrors the WeakMap for that handle: both
+  // are refreshed on every read and the write path below updates both, so a
+  // hit always sees the latest watermark and a handle switch can never run
+  // a second handle's stale trim level.
+  let lastTrimmed: number;
+  if (db === trimL1Db) {
+    lastTrimmed = trimL1Total;
+  } else {
+    lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
+    trimL1Db = db;
+    trimL1Total = lastTrimmed;
+  }
+  if (total - lastTrimmed < slack) return 0;
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
   // steady state the table already holds at most FIGHT_CAP + FIGHT_SLACK
   // rows, so a trim fired on every single duel would open a rollback
   // journal (and fsync) for each new row when it can instead ride out
   // FIGHT_SLACK-1 duels for free — the DELETE work is identical either
   // way, only the transaction count changes.
-  if (total - lastTrimmed < slack) return 0;
   // The cutoff (total - FIGHT_CAP) is the DELETE bound, computed once and
   // reused as the bind parameter. The slack guard above carries the invariant
   // that makes it total-safe: lastTrimmed starts at -1 and is only ever
@@ -227,5 +251,6 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   const cutoff = total - cap;
   const res = cachedStatement(db, DELETE_OLD_SQL).run(cutoff);
   lastTrimmedTotal.set(db, total);
+  trimL1Total = total;
   return res?.changes ?? 0;
 }
