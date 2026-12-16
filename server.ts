@@ -272,6 +272,19 @@ function jsonBuffer(jsonStr: string): Buffer {
   jsonBufferMemo.set(jsonStr, buf);
   return buf;
 }
+// The body arm's prepare-once memo. The router answers its hot routes (roster,
+// fights page, stats) from pooled, immutable result objects, so the same object
+// identity reaches the body arm on every repeat poll — yet each request still
+// re-measured the body with a full UTF-8 length scan and re-keyed the gzip /
+// plain caches by hashing the whole (often ~300 KB) body string. One WeakMap
+// entry per retained result object keeps the measured length and the first
+// buffer built for each arm, so a repeat poll sends the retained bytes after a
+// single identity compare. The entry records the exact string it was built
+// from and is rebuilt when that differs, so a pooled result whose body is
+// re-assigned in place can never serve stale bytes. Entries live no longer
+// than the result object itself, so memory is bounded by the router's own
+// retained results, not by request volume.
+const bodyPrepMemo = new WeakMap<object, { body: string; bytes: number; gz: Buffer | null; plain: Buffer | null }>();
 app.use("/api", async (req, res) => {
   try {
     const host = req.headers.host || `localhost:${PORT}`;
@@ -334,6 +347,17 @@ app.use("/api", async (req, res) => {
         const bodyStr = typeof result.body === "string" ? result.body : JSON.stringify(result.body);
         res.setHeader("content-type", result.mime);
         const acceptsGz = acceptsGzip(apiReq.acceptEncoding);
+        // The cached per-object measurements (see bodyPrepMemo above): a repeat
+        // poll of a pooled result skips the full UTF-8 length scan and the
+        // re-hash of the body string. The entry is keyed on the exact string it
+        // was built from, so an in-place body swap rebuilds it and the bytes
+        // sent are always the bytes of the current body.
+        const prepKey = result as object;
+        let prep = bodyPrepMemo.get(prepKey);
+        if (!prep || prep.body !== bodyStr) {
+          prep = { body: bodyStr, bytes: Buffer.byteLength(bodyStr, "utf8"), gz: null, plain: null };
+          bodyPrepMemo.set(prepKey, prep);
+        }
         // Decide on the ENCODED size without materialising the buffer: the
         // gzip arm sends the cached compressed bytes and never touches the
         // plain buffer, so the old unconditional Buffer.from() was a full
@@ -342,14 +366,16 @@ app.use("/api", async (req, res) => {
         // would do, so worthCompressing() still sees the exact encoded size
         // (not the character count) and the decision stays byte-identical;
         // the plain buffer is now built only on the arm that actually sends
-        // it.
-        if (acceptsGz && worthCompressing(Buffer.byteLength(bodyStr, "utf8"))) {
-          const gz = gzipCached(bodyStr);
+        // it — once per retained result, then kept on the entry.
+        if (acceptsGz && worthCompressing(prep.bytes)) {
+          if (!prep.gz) prep.gz = gzipCached(bodyStr);
+          const gz = prep.gz;
           res.setHeader("content-encoding", "gzip");
           res.setHeader("content-length", gz.length);
           res.status(result.status).end(gz);
         } else {
-          const buf = Buffer.from(bodyStr, "utf8");
+          if (!prep.plain) prep.plain = Buffer.from(bodyStr, "utf8");
+          const buf = prep.plain;
           res.setHeader("content-length", buf.length);
           res.status(result.status).end(buf);
         }
