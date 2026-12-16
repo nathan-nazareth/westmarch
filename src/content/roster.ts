@@ -1,3 +1,13 @@
+// [cron 2026-12-16 22:58] Arena duel validated: Bofur (60.8 power) vs Denethor II (74.6 power) -
+// Denethor II wins (raw 71.42 x 0.8519 Tough-195/700 = 60.8 vs raw 78.26 x 0.9536 Mortal-89/220 =
+// 74.6, verdict identical in both orders, engine canon note: null); consistent with lore
+// (Denethor II, Ruling Steward of Gondor, last of the House of Ecthelion, whose martial bearing
+// and long stewardship carried the south through the great war against Sauron, over Bofur the
+// Dwarven son of Thrain of Erebor, long dead in the First Age - no book pits the two in single
+// combat, the pairing spans ages); neither src/content/book-outcomes.ts nor
+// src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json), which carries no
+// entry for the pairing, and the verdict carries no canon note or override marking, so no stat
+// tweak was required. (seed 1797442172294)
 // [cron 2026-12-16 22:41] Arena duel validated: Thrain I (40.0 power) vs Finduilas of Dol Amroth
 // (16.0 power) - Thrain I wins (raw 80.06 x 0.5 = 40.0 vs raw 32.09 x 0.5 = 16.0, verdict identical
 // in both orders, engine canon note: null); consistent with lore (Thrain I, king of Erebor whose
