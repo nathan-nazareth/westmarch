@@ -165,6 +165,16 @@ export function scoreMatchClean(
   qc: string,
 ): number {
   const { ctokens, cwords } = getTokens(c);
+  // Hoist the token arrays and the loop bound to locals: the arena search
+  // re-reads `ctokens.length` (an array property load) on every iteration and
+  // re-loads the `ctokens`/`cwords` identifier on each index. getTokens
+  // caches the exact same array objects in a WeakMap and never mutates them
+  // during the call, so plain locals are bit-identical - the 284-candidate
+  // scan drops those repeated property loads off the inner loop while every
+  // distance, score and verdict stays unchanged.
+  const ct = ctokens;
+  const cw = cwords;
+  const ctLen = ct.length;
   // qc is fixed for the whole call, so read its length once: the fuzzy
   // branch below consulted qc.length up to four times per token (two
   // threshold tests plus the max/abs pair). A string's length is
@@ -173,15 +183,15 @@ export function scoreMatchClean(
   // inner loop - every distance, score and verdict stays unchanged.
   const qcLen = qc.length;
   let best = 0;
-  for (let i = 0; i < ctokens.length; i++) {
-    const tc = ctokens[i];
+  for (let i = 0; i < ctLen; i++) {
+    const tc = ct[i];
     if (!tc) continue;
     let s = 0;
     if (tc === qc) {
       s = 100;
     } else if (tc.startsWith(qc)) {
       s = 85;
-    } else if (cwords[i].includes(qn)) {
+    } else if (cw[i].includes(qn)) {
       s = 80;
     } else if (qcLen >= 2 && tc.length >= qcLen && tc.includes(qc)) {
       s = 70;
