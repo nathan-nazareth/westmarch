@@ -62,17 +62,24 @@ export function createRouter(platform: Platform) {
   // on every periodic trim — avoids re-parsing the SQL string that is only
   // ever executed during batch flushes.
   const trimFightsWrite = db.prepare("DELETE FROM fights WHERE id <= ?");
-// Pre-prepare the backfill-miss name lookup: the 15-constant UNION IN-query
-  // was re-parsed on every /api/fights backfill cache miss (at most one per
-  // flush batch, but the parse is the only per-miss cost the most-polled
-  // endpoint paid after the row read). Binding it once at construction,
-  // mirroring dbFightsBackfill above, leaves the miss path on the prepared
-  // statement and its cached plan alone. Unbound trailing placeholders are
-  // NULL, so a miss with fewer than 15 distinct ids runs the same statement
-  // unchanged.
-  const charNamesBackfill = db.prepare(
-    "SELECT id, name FROM characters WHERE id IN (SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ? UNION SELECT ?)",
-  );
+  // One pre-prepared IN-query per exact id count (1..15) instead of one
+  // 15-constant UNION bound with trailing NULLs: a backfill page carries at
+  // most FIGHTS_PAGE_SIZE*2 distinct fighter ids, so the right-sized query
+  // binds only the slots it needs - the rare miss path of the most-polled
+  // endpoint stops paying 10+ NULL binds and 14 extra UNION sub-selects
+  // when the page holds few ids. The SQL rows are identical for a given
+  // id set, and the statement table is prepared once at construction like
+  // the chunked INSERTs above. The bound 15 is PENDING_HISTORY_LIMIT*2,
+  // which the scratch array sized by that same bound (declared later in
+  // this factory) guarantees, so the literal keeps construction off the
+  // const's temporal-dead zone.
+  const charNamesBackfill = new Array<ReturnType<Db["prepare"]>>(15);
+  for (let slots = 1; slots <= 15; slots++)
+    charNamesBackfill[slots - 1] = db.prepare(
+      "SELECT id, name FROM characters WHERE id IN (" +
+        new Array(slots).fill("?").join(",") +
+        ")",
+    );
   // A reader request sends a mail, and a mail cannot be taken back. Two
   // windows guard the route: one for each reader, and one for the whole
   // deployment, so a spray from many addresses cannot fill the inbox.
@@ -1898,16 +1905,16 @@ const HOT_FIGHT_SCAN = 8;
           for (; i < backfillNameIdCount; i++) if (backfillNameIdScratch[i] === lid) break;
           if (i === backfillNameIdCount) backfillNameIdScratch[backfillNameIdCount++] = lid;
         }
-        // The pre-prepared IN/UNION statement binds all 15 slots: the ids the
-        // page carries fill the front slots and the rest bind NULL explicitly
-        // — a NULL IN-limb matches nothing on either driver, so the rows are
-        // identical to leaving the trailing ?s unbound. The retained 15-slot
-        // bind buffer (backfillNameArgs) is filled in place instead of the
-        // former per-miss .slice() allocation, so the most-polled endpoint's
-        // rare backfill path leaves no array behind for the GC.
-        for (let i = 0; i < BACKFILL_NAME_SLOTS; i++)
-          backfillNameArgs[i] = i < backfillNameIdCount ? backfillNameIdScratch[i] : null;
-        const nameRows = charNamesBackfill.all(...backfillNameArgs);
+        // The right-sized statement binds exactly the ids the page carries:
+        // charNamesBackfill[k-1] declares k placeholders, so the retained
+        // bind buffer's front k slots are passed through the one small
+        // .slice() the rare miss path (at most once per flush batch)
+        // already paid for — the most-polled endpoint's backfill path stops
+        // binding 10+ NULL slots and scanning 14 extra UNION sub-selects
+        // when the page holds few ids, with the same rows returned.
+        const nameRows = charNamesBackfill[backfillNameIdCount - 1].all(
+          ...backfillNameArgs.slice(0, backfillNameIdCount),
+        );
         // Reuse the one retained id→name map: no per-miss Map allocation.
         backfillNameMap.clear();
         for (const c of nameRows) backfillNameMap.set(c.id, c.name);
