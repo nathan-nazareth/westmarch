@@ -2054,6 +2054,13 @@ select:autofill {
   caret-color: var(--gold-bright);
 }
 
+/* A locked text field's value recedes to the muted tone like the disabled control's opacity already does, so an uneditable value reads as quiet beside the live fields of the same form. An engine that paints the value in its own disabled grey keeps that grey, and the standard property is the one every engine that knows it answers. */
+input:disabled,
+textarea:disabled,
+select:disabled {
+  color: var(--text-mute);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
