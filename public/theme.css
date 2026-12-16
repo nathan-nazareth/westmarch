@@ -1433,9 +1433,11 @@ pre {
      already reads in, so a code panel never typesets larger than the
      inline tokens it contains — one mono step across both. */
   font-size: 0.85em;
-  /* A shared tab stop instead of the browser's default 8-space tab, so
-     code blocks keep consistent indentation across engines. */
-  tab-size: 4;
+  /* A shared two-column tab stop instead of the browser's default 8-space tab,
+     so code blocks keep consistent indentation across engines — the one
+     source every pre panel's tabbing rides on, no second declaration later
+     in the sheet. */
+  tab-size: 2;
    /* The code panel scrolls inside itself, so its inner tracks draw the
       themed scrollbar instead of the browser's default bar — the same
       thumb and track colours the shared floor already carries, one source.
@@ -1634,12 +1636,10 @@ summary {
   user-select: none;
 }
 
-/* Scrollable code blocks draw a thin scrollbar in the border tone, so a long line scrolls within the charcoal palette instead of a bulky default bar. */
+/* Scrollable code blocks draw a thin scrollbar in the border tone, so a long line scrolls within the charcoal palette instead of a bulky default bar. Tabs ride the shared two-column stop the pre panel above already declares, so sample output keeps the same tabbing without a second declaration. */
 pre {
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
-  /* Tabs in sample code render two columns wide, so indented listings keep a tight, consistent measure. */
-  tab-size: 2;
 }
 
 /* List items wrap with the same balanced rag as paragraphs, so a short final line in a long list entry never dangles beneath its bullet. */
