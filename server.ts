@@ -672,7 +672,15 @@ const GZ_ASSET_TYPES = new Map<string, string>([
 ]);
 const GZ_ASSET_CACHE_MAX_ENTRIES = 256;
 const GZ_ASSET_CACHE_MAX_BYTES = 8 * 1024 * 1024;
-const assetGzCache = new Map<string, { mtimeMs: number; size: number; etag: string; gz: Buffer }>();
+// How long a warm entry answers without re-stat'ing its file. The served tree
+// only changes on a deploy, and the imageFiles snapshot already assumes the
+// same 30 s horizon, so a warm asset skips the statSync syscall for that
+// window instead of paying one on every GET and every 304 revalidation.
+const ASSET_STAT_TTL_MS = 30_000;
+// Retained clock intrinsic: the hot asset path reads the time once per request,
+// and `Date.now` as a global-object property load is paid on each call.
+const assetNow = Date.now;
+const assetGzCache = new Map<string, { mtimeMs: number; size: number; at: number; etag: string; gz: Buffer }>();
 let assetGzBytes = 0;
 
 app.use((req, res, next) => {
@@ -685,37 +693,50 @@ app.use((req, res, next) => {
   // join() would happily walk out of PUBLIC on a `..` segment, so refuse one
   // outright; without it the path can never leave the served directory.
   if (pathname.split("/").includes("..")) return next();
-  const file = join(PUBLIC, pathname);
-  let st: ReturnType<typeof statSync>;
-  try { st = statSync(file); } catch { return next(); }
-  if (!st.isFile()) return next();
+  // Warm fast path: an entry validated inside the TTL window answers from the
+  // bytes it already holds — no path join, no statSync, no read — so the
+  // dominant browser revalidation costs a Map probe and a clock read. The ETag
+  // and every header below are unchanged, so both the 304 and the 200 body are
+  // byte-identical to the stat'd path.
+  const now = assetNow();
   let entry = assetGzCache.get(pathname);
-  if (!entry || entry.mtimeMs !== st.mtimeMs || entry.size !== st.size) {
-    let raw: Buffer;
-    try { raw = readFileSync(file); } catch { return next(); }
-    // A body under the shared threshold is not worth a gzip round: leave it to
-    // express.static rather than compress a file that saves a few hundred bytes.
-    if (!worthCompressing(raw.length)) return next();
-    const gz = gzipSync(raw, GZIP_OPTS);
-    if (entry) assetGzBytes -= entry.gz.length;
-    // Same weak-validator shape express.static derives from the stat, so a
-    // browser holding an ETag from the static mount still revalidates to a 304.
-    entry = {
-      mtimeMs: st.mtimeMs,
-      size: st.size,
-      etag: `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`,
-      gz,
-    };
-    assetGzCache.delete(pathname);
-    assetGzCache.set(pathname, entry);
-    assetGzBytes += gz.length;
-    while (assetGzCache.size > GZ_ASSET_CACHE_MAX_ENTRIES || assetGzBytes > GZ_ASSET_CACHE_MAX_BYTES) {
-      const oldest = assetGzCache.keys().next().value;
-      // Never evict the entry just built: a file bigger than the whole byte
-      // budget would otherwise be re-read and re-gzipped on every request.
-      if (oldest === undefined || oldest === pathname) break;
-      assetGzBytes -= assetGzCache.get(oldest)?.gz.length ?? 0;
-      assetGzCache.delete(oldest);
+  if (entry === undefined || now - entry.at >= ASSET_STAT_TTL_MS) {
+    const file = join(PUBLIC, pathname);
+    let st: ReturnType<typeof statSync>;
+    try { st = statSync(file); } catch { return next(); }
+    if (!st.isFile()) return next();
+    if (!entry || entry.mtimeMs !== st.mtimeMs || entry.size !== st.size) {
+      let raw: Buffer;
+      try { raw = readFileSync(file); } catch { return next(); }
+      // A body under the shared threshold is not worth a gzip round: leave it to
+      // express.static rather than compress a file that saves a few hundred bytes.
+      if (!worthCompressing(raw.length)) return next();
+      const gz = gzipSync(raw, GZIP_OPTS);
+      if (entry) assetGzBytes -= entry.gz.length;
+      // Same weak-validator shape express.static derives from the stat, so a
+      // browser holding an ETag from the static mount still revalidates to a 304.
+      entry = {
+        mtimeMs: st.mtimeMs,
+        size: st.size,
+        at: now,
+        etag: `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`,
+        gz,
+      };
+      assetGzCache.delete(pathname);
+      assetGzCache.set(pathname, entry);
+      assetGzBytes += gz.length;
+      while (assetGzCache.size > GZ_ASSET_CACHE_MAX_ENTRIES || assetGzBytes > GZ_ASSET_CACHE_MAX_BYTES) {
+        const oldest = assetGzCache.keys().next().value;
+        // Never evict the entry just built: a file bigger than the whole byte
+        // budget would otherwise be re-read and re-gzipped on every request.
+        if (oldest === undefined || oldest === pathname) break;
+        assetGzBytes -= assetGzCache.get(oldest)?.gz.length ?? 0;
+        assetGzCache.delete(oldest);
+      }
+    } else {
+      // Same bytes, same ETag: only the validation window is restamped, so the
+      // next request inside it answers without the stat.
+      entry.at = now;
     }
   }
   const hit = entry!;
