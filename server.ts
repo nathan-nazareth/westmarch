@@ -854,9 +854,15 @@ app.use("/images", express.static(IMAGES, {
 // construction instead of a filesystem syscall on every unmatched route.
 const lostPage = join(PUBLIC, "404.html");
 const has404Page = existsSync(lostPage);
+// …and so are its bytes: sendFile() re-stat'd, re-opened and re-streamed the
+// page — plus an ETag/Last-Modified computation — on every unmatched request,
+// and crawler probes of dead routes are a steady share of the traffic. Read
+// it once at construction and answer from memory: same 404 status, same
+// text/html body, without the filesystem round-trip per request.
+const lostPageBuf = has404Page ? readFileSync(lostPage) : null;
 app.use((_req, res) => {
-  if (has404Page) {
-    res.status(404).sendFile(lostPage);
+  if (lostPageBuf) {
+    res.status(404).type("html").end(lostPageBuf);
   } else {
     res.status(404).send("Not found");
   }
