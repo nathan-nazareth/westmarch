@@ -251,6 +251,26 @@ const readingBanner = `
   // Clearing the value and dispatching "input" rides the listener above, so the
   // row, group and status-line restore logic runs exactly once, no duplication.
   $("toc-filter")?.addEventListener("keydown", (e) => {
+    // ArrowUp/ArrowDown walk the matching rows in place: a keyboard reader who
+    // has narrowed the book can step through the visible hits one at a time
+    // and open the one they want, without reaching for the mouse. From the
+    // filter box itself the walk starts at the first row (or the last on
+    // ArrowUp); from a row it moves to the neighbour, wrapping at the ends
+    // the way the arena's tape and history rows do. Focus lands on the
+    // anchor, so the browser's own Enter opens it.
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      const rows = [...content().querySelectorAll(".toc-group:not([hidden]) .toc-links a:not([hidden])")];
+      if (!rows.length) return;
+      e.preventDefault();
+      const idx = rows.indexOf(document.activeElement);
+      const next =
+        e.key === "ArrowDown"
+          ? rows[idx < 0 ? 0 : (idx + 1) % rows.length]
+          : rows[idx <= 0 ? rows.length - 1 : idx - 1];
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ block: "nearest" });
+      return;
+    }
     // Enter opens the first match: a reader who has narrowed the book to a name
     // can go straight to its page from the keyboard instead of hunting for the
     // row with the mouse. With nothing typed, or nothing matching, Enter does
