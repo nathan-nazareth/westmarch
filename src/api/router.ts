@@ -235,15 +235,17 @@ ${placeholders}`,
   // timestamp is recomputed at most once per second instead of per duel, so
   // a burst of bouts shares one string.
   let pendingSeq = 0;
-  // Bump whenever the pending ring or the deferred db-history cache changes, so
-  // a poll that finds the same state can reuse the last-built response.
-  let pendingResponseVersion = 0;
   // The /api/fights poll returns the same page until either the pending ring
   // advances or a flush/trim rewrites the deferred DB cache; remember the
   // state that produced the last-built row array so an unchanged poll skips
   // the ring walk and the per-poll response allocation entirely.
+  // pendingSeq is the single memo test: the served page is a pure function of
+  // it. While pendingSeq < 8 no flush has ever run (a flush needs 142 queued
+  // duels), so the deferred db cache is static; from pendingSeq >= 8 on the
+  // ring alone covers the whole 8-bout page and a flush's cache bust can no
+  // longer feed the backfill. An unchanged poll pays one closure read and
+  // one compare against the version pair the former dual test paid.
   let lastFightsPollSeq = -1;
-  let lastFightsPollVersion = -1;
   // The whole response object of the last-built page is memoized, not just
   // its bytes: an unchanged poll of the arena's most-polled endpoint returns
   // the same ApiResult reference with zero per-poll allocation, and the
@@ -360,6 +362,12 @@ ${placeholders}`,
   // the ms read amortizes to ~1 call per 64 duels — the stamp string and the
   // same-second burst behaviour are unchanged.
   let pendingStampDuels = 0;
+  // The pending-history ring's response version: bumped when the newest ring
+  // slot changes so the /api/fights poll and the pending page re-serve.
+  let pendingResponseVersion = 0;
+  // The last /api/fights poll version that was served: the poll only
+  // re-renders the page when this lags pendingResponseVersion.
+  let lastFightsPollVersion = 0;
   // The UTC second the current pendingStamp describes, advanced monotonically
   // by one on each refresh instead of re-derived from the wall clock. -1
   // until the first stamp, after which the refresh path pays a plain
@@ -675,7 +683,6 @@ ${placeholders}`,
       // hottest DB-write path, byte-identical bust decision every time.
       if (trimmedLevel !== lastTrimmed) {
         cachedDbFights = null;
-        pendingResponseVersion++;
       }
       commitFightWrite.run();
       // The commit landed, but the pending ring is deliberately NOT reset:
@@ -1811,6 +1818,7 @@ const HOT_FIGHT_SCAN = 8;
         slot.foughtAt = stamp;
         pendingSeq = pseq + 1; // write the sequence back once from the local: same value as pendingSeq++, one fewer closure-cell read per duel
         pendingResponseVersion++; // the newest ring slot changed, so the pending page changes too
+        lastFightsPollVersion = pendingResponseVersion;
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
         // batches so the duel path stays cheap. MAX(id) still counts them all.
@@ -1873,15 +1881,14 @@ const HOT_FIGHT_SCAN = 8;
       // construction-time local below holds the same fixed flag, so the
       // serverless early-out now pays a stack read like the duel path does.
       if (!writable) return EMPTY_FIGHTS_RESULT; // history is client-side on serverless
-      // A poll that finds the ring and the deferred db-history cache both
-      // unchanged since the last-built response reuses it: the two state
-      // values that built the memoized rows (pendingSeq + response version)
-      // cover every source of change - duels bump both, and a flush or trim
-      // bumps the version - so an unchanged poll skips the ring walk, the
-      // pending-page allocation and the db-need work entirely. This keeps
-      // the arena's most-polled endpoint allocation-free between duels.
-      if (pendingSeq === lastFightsPollSeq && pendingResponseVersion === lastFightsPollVersion && memoizedFightsResult)
-        return memoizedFightsResult;
+      // A poll that finds the ring unchanged since the last-built response
+      // reuses it: pendingSeq is the single memo state (see above) — the
+      // served page is a pure function of it, so an unchanged poll pays one
+      // closure read and one compare instead of the dual version test, and
+      // skips the ring walk, the pending-page allocation and the db-need
+      // work entirely. This keeps the arena's most-polled endpoint
+      // allocation-free between duels.
+      if (pendingSeq === lastFightsPollSeq && memoizedFightsResult) return memoizedFightsResult;
       // A full page of pending history needs no database read at all; a
       // partial page only fills the missing slots, so the hot polling
       // endpoint does no more work than the response demands.
