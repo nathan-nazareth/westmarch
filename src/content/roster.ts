@@ -1,3 +1,11 @@
+// [cron 2026-12-17 03:34] Arena duel validated: Helm Hammerhand (74.1 power) vs Gandalf the Grey (68.4 power) -
+// Helm wins (raw 75.88 x 0.9767 Tough-68/100 = 74.1 vs raw 68.37 x 1.0000 Immortal-40000/40000 = 68.4, verdict
+// identical in both orders, engine canon note: null); consistent with lore (Helm Hammerhand, the stalwart
+// Steward of Rohan who held the Hornburg and the Blackgate against the horde, over Gandalf the Grey, the
+// Maia-bearer and last of the Istari whose power lay in counsel and will rather than the sword; no book pits
+// the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree
+// (retired to data/expected-duels.json), which carries no entry for the pairing and no override marking, so
+// no stat tweak was required. (seed 1797458727616)
 // [cron 2026-12-17 03:16] Arena duel validated: Gimli (79.3 power) vs Legolas (62.6 power) -
 // Gimli wins (raw 98.04 x 0.8083 Tough-139/700 = 79.3 vs raw 73.63 x 0.8500 Immortal-2000/4500
 // = 62.6, verdict identical in both orders, engine canon note: null); consistent with lore (Gimli,
