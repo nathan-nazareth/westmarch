@@ -822,13 +822,20 @@ app.use("/images", (req, res, next) => {
         imageCacheMostRecent = name;
       }
     }
-    res.setHeader("content-type", mime);
-    res.setHeader("cache-control", CACHE_ASSET);
+    // Revalidation first: a portrait the browser already holds is the dominant
+    // case on this route, and the old order wrote content-type and
+    // cache-control before it knew the answer was a bodyless 304 — two header
+    // writes thrown away on every hit. The ETag is tested up front so a
+    // revalidation answers with the one header it must carry (RFC 9110 keeps
+    // ETag on a 304); the 200 path below still writes the full set, so every
+    // body response is byte-identical to before.
     res.setHeader("etag", entry.etag);
     if (req.headers["if-none-match"] === entry.etag) {
       res.status(304).end();
       return;
     }
+    res.setHeader("content-type", mime);
+    res.setHeader("cache-control", CACHE_ASSET);
     res.setHeader("content-length", entry.buf.length);
     if (req.method === "HEAD") res.status(200).end();
     else res.status(200).end(entry.buf);

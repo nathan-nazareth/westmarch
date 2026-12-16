@@ -1941,6 +1941,8 @@ ins {
 
 :target {
   animation: target-wash-dim 1.2s var(--ease) 0.3s both;
+  /* The jumped-to section lands with one spacing step of air above it, so the arrival never sits flush against the top edge of the viewport, where a pinned bar would cover it. It rides the shared spacing step the other block gaps use — no free pixel value. */
+  scroll-margin-block-start: var(--sp-5);
 }
 
 /* Elements marked inert recede to the same dimmed opacity as disabled fields and drop the text cursor, so a section temporarily pulled out of the tab order reads as unavailable beside the disabled controls it joins. */
