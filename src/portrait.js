@@ -93,9 +93,32 @@ export function portraitFileExt(file) {
   return shapeOf(file).ext;
 }
 
+// matchPortraitFile is pure in (files, keys), and the arena asks the same
+// question for the same roster entry on every character-card portrait
+// request: the scan below walks every filename in images/ (a Map read plus
+// a Set membership test per file) to reach an answer that cannot change
+// while the image-directory snapshot and the character's key set are the
+// same objects. A per-key-set memo holding the last (files, result) pair
+// turns the repeat call into two identity compares and one WeakMap read.
+// The key set is the one portraitKeys() caches per character, which callers
+// only read - the keysCache above already depends on that - and the files
+// array is the server's snapshot, replaced by a fresh array rather than
+// mutated when the directory is rescanned, so a stale hit is impossible.
+// The memo is written only for real Sets, so an exotic key object can never
+// throw on the WeakMap.
+const matchMemo = new WeakMap();
+
 /** Pick the matching image filename from `files` for `keys`, or null. */
 export function matchPortraitFile(files, keys) {
   if (!files || !keys || keys.size === 0) return null;
+  const memo = matchMemo.get(keys);
+  if (memo !== undefined && memo.files === files) return memo.result;
+  const result = scanPortraitFile(files, keys);
+  if (keys instanceof Set) matchMemo.set(keys, { files, result });
+  return result;
+}
+
+function scanPortraitFile(files, keys) {
   let best = null;
   let bestRank = Infinity;
   for (const f of files) {
