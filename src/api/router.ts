@@ -1795,28 +1795,21 @@ const HOT_FIGHT_SCAN = 8;
         // longer pays the second counter (closure read, increment, compare,
         // reset) on the arena's hottest write route, and the flush cadence
         // is unchanged — one write transaction per FIGHT_SLACK duels.
-        // The append above has queued this duel, so the queue holds exactly
-        // one pending row here: fightQueueLen > 0 is the true batch gate. A
-        // write transaction is due only when a full FIGHT_SLACK has piled up
-        // since the last flush (the 142nd duel) or a cold-start trim is due;
-        // on the other 141 duels of the batch the queued row is left alone
-        // and the journal write is deferred to the boundary.
-        //
-        // Handing every duel to flushAndTrimInTx — even though its empty
-        // queue early-out returned on the 141 no-op duels — still paid a
-        // function call and two closure-cell reads on the arena's hottest
-        // write route, and once a trim had fired the idle flag stayed
-        // permanently true (lastInlineTrimTotal tracks total, so total -
-        // lastTrimmed outgrows SLACK by CAP), so the gate never skipped the
-        // BEGIN/COMMIT. Gating here drops the per-duel call and its reads:
-        // the 141 duels pay a single local compare against the just-written
-        // fightQueueLen, and only the batch boundary opens a write
-        // transaction, restoring the documented "one write transaction per
-        // FIGHT_SLACK duels" cadence and cutting the write amplification by
-        // FIGHT_SLACK-1. The cold-start path (queue empty, a high total with
-        // the trim due) is untouched: flushAndTrimInTx's own
-        // `!fightQueueLen -> trimDueIdle` early-out still handles it.
-        if (fightQueueLen > 0) flushAndTrimInTx();
+        // The append above queued this duel, so gate on the queue instead of
+        // the write: a flush is due exactly when the queue has filled to
+        // FIGHT_QUEUE_MAX slots — one full FIGHT_SLACK batch (142 duels, the
+        // 142nd duel of the batch stores the final four slots). The append
+        // extends the queue by 4, so the post-append length is a multiple of
+        // 4 that lands on FIGHT_QUEUE_MAX only when the batch is complete:
+        // `fightQueueLen >= FIGHT_QUEUE_MAX` fires on the 142nd duel and no
+        // earlier. Gating here makes the hot path pay one compare on every
+        // queued duel and opens a write transaction exactly once per
+        // FIGHT_SLACK duels — one journal write per 142 duels instead of one
+        // per duel, the write-amplification cut the batching exists for.
+        // Cold-start trims stay untouched: a queue-empty flush driven by
+        // trimDueIdle still runs through flushAndTrimInTx's own idle
+        // early-out.
+        if (fightQueueLen >= FIGHT_QUEUE_MAX) flushAndTrimInTx();
       }
       // The adapter serializes json ApiResults with JSON.stringify per
       // request. A judged pair's body is fixed, so the string is memoized

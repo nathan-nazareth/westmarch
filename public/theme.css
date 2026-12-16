@@ -175,6 +175,12 @@ meter {
   accent-color: var(--gold-deep);
 }
 
+/* Media players' native controls ride the same deep gold accent, so a video or audio scrubber and play badge read inside the palette beside the other value controls — an engine that does not apply accent-color to media controls keeps its own native chrome. */
+video,
+audio {
+  accent-color: var(--gold-deep);
+}
+
 /* Form controls inherit the page type stack, so inputs, selects, buttons and live output values never fall back to the browser's system font. */
 input,
 textarea,
