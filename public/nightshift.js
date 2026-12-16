@@ -331,13 +331,23 @@ function refreshBoard() {
   // would otherwise be dropped onto the page body: remember which view
   // the focus owned and hand it back to the redrawn control.
   const active = document.activeElement;
+  // The redraw also replaces the stamp line's "retry now" door (a failed
+  // refresh leaves a reader who pressed r parked on exactly that link):
+  // remember it by its data attribute so focus lands back on the
+  // re-inserted retry when the feed is still broken.
   const focusFilter =
     active instanceof Element && active.dataset && active.dataset.filter ? active.dataset.filter : null;
+  const focusRetry =
+    active instanceof Element && active.hasAttribute("data-nightshift-retry") ? "retry" : null;
   return Promise.resolve(render()).finally(() => {
     refreshing = false;
     if (focusFilter) {
       const chip = document.querySelector(`#content [data-filter="${focusFilter}"]`);
       if (chip && !chip.disabled) chip.focus({ preventScroll: true });
+    }
+    if (focusRetry) {
+      const door = document.querySelector("[data-nightshift-retry]");
+      if (door) door.focus({ preventScroll: true });
     }
     const b = document.getElementById("refresh-btn");
     if (b) {
