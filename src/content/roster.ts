@@ -1,3 +1,11 @@
+// [cron 2026-12-16 15:08] Arena duel validated: Roäc (44.0 power) vs Shadowfax (51.2 power) - Shadowfax
+// wins (raw 46 x 0.9556 Tough-150/200 = 44.0 vs raw 60.15 x 0.8515 Tough-25/90 = 51.2, verdict identical
+// in both orders, engine canon note: null); consistent with lore (Shadowfax the winged-omen-free Mearas,
+// swiftest horse of the Third Age who carried Aragorn into the Pelennor without a hoof-strike of dust, over
+// Roäc the last of the great ravens of Erebor, a scout whose flight was the pride of the Iron Hills; no
+// book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts
+// exists in-tree (retired to data/expected-duels.json), which carries no entry for the pairing, and the
+// verdict carries no canon note or override marking, so no stat tweak was required.
 // [cron 2026-12-16 12:38] Arena duel validated: Fingon (81.2 power) vs Orodreth (71.5 power) - Fingon wins (raw 86.31 x 0.9412 Immortal-3400/4500 = 81.2 vs raw 76.48 x 0.9354 Immortal-3300/4500 = 71.5, verdict identical in both orders, engine canon note: null); consistent with lore (Fingon the Valiant, Noldorin king who rescued Maedhros at Thangorodrim and fell at the Nirnaeth, over Orodreth the reluctant king of Nargothrond who fell at Tumhalad; no book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts exists in-tree (retired to data/expected-duels.json), which carries no entry for the pairing, and the verdict carries no canon note or override marking, so no stat tweak was required.
 // [cron 2026-12-16 12:19] Arena duel validated: Brand (58.1 power) vs Lothiriel (37.3 power) - Brand wins
 // (raw 76.18 x 0.7627 Mortal-60/90 = 58.1 vs raw 39.50 x 0.9444 Mortal-24/90 = 37.3,
