@@ -138,6 +138,20 @@ document.addEventListener("mouseout", (e) => {
 });
 window.addEventListener("scroll", hideTip, { passive: true });
 window.addEventListener("blur", hideTip);
+// The tip is placed in page coordinates taken from the word's box, so a window
+// resize or a phone rotating leaves it floating over the wrong sentence. Scroll
+// already dismisses it; a resize re-anchors the gloss to its word while that
+// word is still on the page, and dismisses it when a repaint has taken the
+// word away.
+window.addEventListener(
+  "resize",
+  () => {
+    if (!tip || tip.hidden) return;
+    if (tipFor && tipFor.isConnected) showTip(tipFor);
+    else hideTip();
+  },
+  { passive: true },
+);
 // The tip sits on top of the sentence the reader is trying to read, and until
 // now the only way to clear it was to move the pointer off the word — which a
 // touch reader, who has no hover to leave, cannot do at all. Escape, or a
