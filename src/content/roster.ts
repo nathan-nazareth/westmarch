@@ -1,3 +1,10 @@
+// [cron 2026-12-17 03:16] Arena duel validated: Gimli (79.3 power) vs Legolas (62.6 power) -
+// Gimli wins (raw 98.04 x 0.8083 Tough-139/700 = 79.3 vs raw 73.63 x 0.8500 Immortal-2000/4500
+// = 62.6, verdict identical in both orders, engine canon note: null); consistent with lore (Gimli,
+// the dwarven swordsman of the Fellowship who beat Legolas by one orc at Helms Deep, over Legolas
+// the Elven prince of Mirkwood who lost that very contest; no book-outcomes.ts or canon-duels.ts
+// is in-tree, and data/expected-duels.json carries no entry for the pairing, so no stat tweak was
+// required. (seed 1797459805378)
 // [cron 2026-12-17 02:03] Arena duel validated: Orophin (39.5 power) vs Gothmog (85.2 power) - Gothmog wins
 // (raw 46.44 x 0.8500 Immortal-2000/4500 = 39.5 vs raw 89.40 x 0.9525 Immortal-40000/50000 = 85.2, verdict
 // identical in both orders, engine canon note: null); consistent with lore (Gothmog, Lord of Balrogs and

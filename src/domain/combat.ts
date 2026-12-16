@@ -860,6 +860,27 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
       why = explainFight(winnerF, wp, loserF, lp, winnerName, loserName);
       if (WHY_INT_CACHE.size < WHY_INT_CACHE_CAP) WHY_INT_CACHE.set(intKey, why);
     }
+    // Build the result here, in scope for intKey, and mirror it into the
+    // int-keyed L1 slots plus the bounded result cache exactly as the hot
+    // fast path does: a first-visit pair (both slugs just registered under
+    // the cap) then answers its next judgment from the L1/L0 slots or the
+    // int-keyed result cache instead of re-entering this allocation branch
+    // and re-probing the why cache - the stored object is the very one
+    // returned, so every field is bit-identical and the cap is unchanged.
+    const result: FightResult = {
+      winnerIsFirst,
+      winner: { slug: winnerSlug, name: winnerName, power: wp },
+      loser: { slug: loserSlug, name: loserName, power: lp },
+      why,
+      canon,
+    };
+    if (RESULT_INT_CACHE.size < RESULT_INT_CACHE_CAP) RESULT_INT_CACHE.set(intKey, result);
+    l1ResultKey = intKey;
+    l1Result = result;
+    l0A = a;
+    l0B = b;
+    l0Result = result;
+    return result;
   } else {
     // Whole-result fast path on the string-key fallback: a repeat exotic-pair
     // duel re-shares one stored FightResult instead of allocating a fresh
@@ -929,18 +950,4 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     return result;
   }
 
-  // The id-assignment fallback (both slugs still under the cap) flows out
-  // through this single return: adopt the L0 slots here too, so a repeat
-  // POST of the exact ordered pair answers in two identity compares.
-  const result: FightResult = {
-    winnerIsFirst,
-    winner: { slug: winnerSlug, name: winnerName, power: wp },
-    loser: { slug: loserSlug, name: loserName, power: lp },
-    why,
-    canon,
-  };
-  l0A = a;
-  l0B = b;
-  l0Result = result;
-  return result;
 }
