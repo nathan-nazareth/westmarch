@@ -1190,7 +1190,7 @@ const HOT_FIGHT_SCAN = 8;
   // A picture file's extension, content type and etag are fixed for the
   // lifetime of the file, so compute them once per file instead of
   // re-splitting the name and re-hashing it on every portrait request.
-  const portraitFileMeta = new Map<string, { mime: string; etag: string; headers: Record<string, string> }>();
+  const portraitFileMeta = new Map<string, { mime: string; etag: string; headers: Record<string, string>; r200: ApiResult; r304: ApiResult }>();
 
   // /api/character/:slug serves the raw roster row. The row only changes when
   // a reseed commits a new data version, so hold the serialised JSON with a
@@ -1494,20 +1494,25 @@ const HOT_FIGHT_SCAN = 8;
           // headers, instead of hashing the file path (and building the
           // template literal) twice on every cache miss.
           const etag = `"portrait-file-${rosterHash(file)}"`;
+          const mime = IMG_MIME[ext] ?? "application/octet-stream";
+          const headers = { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag };
+          // Both portrait-file results are pure functions of the pinned meta,
+          // so they are built once per meta miss: a repeat portrait poll pays
+          // one etag compare and returns the pinned result - zero per-request
+          // object allocation on the portrait delivery hot path (previously
+          // every 200 portrait request allocated a fresh result object even
+          // though the meta object it depends on was cached).
           meta = {
-            mime: IMG_MIME[ext] ?? "application/octet-stream",
+            mime,
             etag,
-            headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800", etag },
+            headers,
+            r200: { type: "portrait" as const, status: 200, file, mime, headers },
+            r304: { type: "body" as const, status: 304, body: "", mime: "text/plain", headers },
           };
           portraitFileMeta.set(file, meta);
         }
-        if (req.headers["if-none-match"] === meta.etag) {
-          return { type: "body", status: 304, body: "", mime: "text/plain", headers: meta.headers };
-        }
-        return {
-          type: "portrait", status: 200, file, mime: meta.mime,
-          headers: meta.headers,
-        };
+        if (req.headers["if-none-match"] === meta.etag) return meta.r304;
+        return meta.r200;
       }
       // The character row's object identity is the invalidation signal:
       // portraitCharacter's cache is version-keyed and re-queries on reseed,
