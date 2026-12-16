@@ -1053,6 +1053,10 @@ dialog {
   max-height: calc(100vh - var(--sp-5) * 2);
   overflow: auto;
 }
+/* A modal dialog lifts off its scrim with the same drop shadow the arena panel already rides — the same two spacing steps and the same bg-mix floor, so a modal's shadow stays single-sourced with the rest of the sheet when the scale is refreshed. */
+dialog:modal {
+  box-shadow: 0 var(--sp-4) var(--sp-7) color-mix(in srgb, var(--bg) 45%, transparent);
+}
 dialog::backdrop {
   background: color-mix(in srgb, var(--bg) 72%, transparent);
   /* The scrim's fade-in rides the same medium-pace entrance curve the .fade-in panels already ride, so a modal's darkening settles like the card it reveals instead of snapping to full wash; the fade rides one shared timing source, no new token. */
