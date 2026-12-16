@@ -1513,6 +1513,12 @@ kbd {
      hover signal holds to the single-source palette; the transition rides the
      shared fast-timing and easing tokens, one source. */
   transition: background var(--t-fast) var(--ease);
+  /* The top-lit inset edge the later duplicate kbd rule carried now lives here
+     beside the base keycap: a hairline inset on the lifted charcoal face rides
+     the shared --border-soft step through color-mix, so the keycap reads as a
+     physical key with a lit top instead of a flat chip - one accent source, no
+     new token. */
+  box-shadow: inset 0 var(--hairline) 0 color-mix(in srgb, var(--border-soft) 60%, transparent);
 }
 kbd:hover {
   background: color-mix(in srgb, var(--border) 40%, var(--surface-3));
@@ -1826,18 +1832,6 @@ caption {
 /* Timestamps and dates set their digits in tabular figures, so a column of dates or times lines up within the same type stack. */
 time {
   font-variant-numeric: tabular-nums;
-}
-
-/* Keyboard shortcut labels (kbd) sit on the lifted charcoal stack in the mono type: the soft border and xs radius read as a physical keycap, so a shortcut hint holds within the palette instead of the browser's default thick-bordered chip. */
-kbd {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-  background: var(--surface-2);
-  border: var(--hairline) solid var(--border);
-  border-radius: var(--r-xs);
-  padding: var(--sp-0) var(--sp-1);
-  /* A hairline top-lit inset edge on the lifted charcoal face, riding the shared --border-soft step through color-mix, so the keycap reads as a physical key with a lit top instead of a flat chip; no new token, one accent source. */
-  box-shadow: inset 0 var(--hairline) 0 color-mix(in srgb, var(--border-soft) 60%, transparent);
 }
 
 /* Number fields set their digits in tabular figures, so a column of stat values typed or stepped in a form lines up within the mono-free type stack. */
