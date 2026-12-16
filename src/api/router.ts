@@ -1025,6 +1025,21 @@ const HOT_FIGHT_SCAN = 8;
   // immediately and never retains the object, so refilling the slots in
   // place changes no verdict and keeps the hot path allocation-free.
   const lookupPair: [any, any] = [null, null];
+  // L1 name-pair mirror: the arena re-POSTs the same two fighter names, so the
+  // last input pair and its resolved fighters are kept in two raw slots — a
+  // repeat POST pays two string compares instead of the two fighterNameMemo
+  // Map probes (each a hash + get dispatch) on the arena's hottest write
+  // route. The stored fighters are the very objects lookupFighter returned,
+  // so every resolved row is bit-identical; nulls (unknown names) store as
+  // null and re-serve the same 404 the miss path builds. The initial names
+  // are "" and the request validation above rejects empty names, so the
+  // first duel can never false-hit the empty slots. The slots die with the
+  // roster: the reseed path below clears them with the hot ring, so a
+  // reseeded roster can never answer from a stale row.
+  let l1NamesA = "";
+  let l1NamesB = "";
+  let l1FighterA: any = null;
+  let l1FighterB: any = null;
   function fightCharacters(aName: string, bName: string): [any | null, any | null] {
     // Rebuild only when another process has committed a new data version;
     // coalesce checks to avoid a DB round-trip on every duel.
