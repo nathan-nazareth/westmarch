@@ -258,6 +258,8 @@ dialog {
   /* The jumped-to section carries the same low-strength gold wash as ::target-text, so the arrival target reads inside the palette instead of the page simply stopping there. The wash rides color-mix beside the mark and selection floors — one accent source, no new token — and settles on the shared fast timing and easing step so the marker eases in rather than snapping. */
   background: color-mix(in srgb, var(--gold) 10%, transparent);
   transition: background var(--t-fast) var(--ease);
+  /* The wash's dim-out holds for a beat after arrival, then eases back to the page, so the marker reads as a pointer that acknowledges the landing and recedes rather than a stain that stays lit under the heading. It rides the same gold-mix floor the wash above already declares — one accent source, no new token. */
+  animation: target-wash-dim 1.2s var(--ease) 0.3s both;
 }
 
 /* Keyboard focus shows the lifted gold ring, so it reads as part of the palette. */
@@ -1939,11 +1941,7 @@ ins {
   }
 }
 
-:target {
-  animation: target-wash-dim 1.2s var(--ease) 0.3s both;
-  /* The jumped-to section lands with one spacing step of air above it, so the arrival never sits flush against the top edge of the viewport, where a pinned bar would cover it. It rides the shared spacing step the other block gaps use — no free pixel value. */
-  scroll-margin-block-start: var(--sp-5);
-}
+/* The duplicate :target rule that previously re-declared the wash and scroll margin at the end of the file now lives with the rule above, so the one source for the arrival marker's scroll gap, wash and dim-out sits in one place. */
 
 /* Elements marked inert recede to the same dimmed opacity as disabled fields and drop the text cursor, so a section temporarily pulled out of the tab order reads as unavailable beside the disabled controls it joins. */
 [inert] {
