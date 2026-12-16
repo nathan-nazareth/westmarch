@@ -1856,9 +1856,14 @@ const HOT_FIGHT_SCAN = 8;
         // early-out.
         // The post-append local q already holds fightQueueLen, so the flush
         // gate reads the stack local instead of the closure cell: one fewer
-        // per-duel closure load on the arena's hottest write route, with a
-        // byte-identical condition.
-        if (q >= FIGHT_QUEUE_MAX) flushAndTrimInTx();
+        // per-duel closure load on the arena's hottest write route. The gate
+        // compares against the precomputed FIGHT_QUEUE_FULL_AT (= FIGHT_QUEUE_MAX
+        // - 4, the last duel a slot-4 append can still fit): appending extends
+        // the queue by 4, so `q >= FIGHT_QUEUE_MAX` and `q > FIGHT_QUEUE_MAX - 4`
+        // are the same test, with the subtraction paid once at construction
+        // instead of on every queued duel of the arena's hottest write route —
+        // the byte-identical condition the constant was hoisted for.
+        if (q > FIGHT_QUEUE_FULL_AT) flushAndTrimInTx();
       }
       // The adapter serializes json ApiResults with JSON.stringify per
       // request. A judged pair's body is fixed, so the string is memoized
