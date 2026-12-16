@@ -158,16 +158,14 @@ export function fightTotal(db: ChronicleDb): number {
     // Writing the pair every time is the only correct behaviour: a handle
     // switch is exactly when the pair must move, and no call ever reaches
     // this second branch with the pair already pointing at `db`.
+    // The unconditional refresh the earlier form paid was a store-then-load of
+    // the identical statement: totalL1Stmt was just assigned weakL1Stmt above
+    // and no other path writes this handle's totalL1 cell, so the read goes
+    // straight through weakL1Stmt — two fewer module-cell stores on every
+    // handle-switch counter read, value byte-identical.
     totalL1Db = db;
     totalL1Stmt = weakL1Stmt!;
-    // totalL1Stmt is provably the same prepared SELECT as weakL1Stmt for this
-    // handle: a handle switch just assigned it from weakL1Stmt above, and on
-    // the already-current branch it was set to that same object on the last
-    // refresh, so both cells now hold the identical statement. Reading the
-    // hot counter result through totalL1Stmt drops the redundant weakL1Stmt
-    // module-cell load the refresh-then-return form paid on every hit — the
-    // value is the same .get() either way, so the read stays byte-identical.
-    return totalL1Stmt!.get().n as number;
+    return weakL1Stmt!.get().n as number;
   }
   // The two inline L1 hits above have failed, so cachedStatement's own L1
   // check (the identical (db, sql) identity compare) is provably false on
