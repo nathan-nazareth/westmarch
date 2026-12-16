@@ -319,14 +319,34 @@ function jsonBuffer(jsonStr: string): Buffer {
 // than the result object itself, so memory is bounded by the router's own
 // retained results, not by request volume.
 const bodyPrepMemo = new WeakMap<object, { body: string; bytes: number; gz: Buffer | null; plain: Buffer | null }>();
+// Shared empty query for the queryless fast path: a single URLSearchParams
+// serves every API hit that carries no query string (the /api/fights poll
+// and the roster GET — the two hottest routes), so the common request pays
+// no URL parse and no new-parameter-object allocation.
+const EMPTY_QUERY = new URLSearchParams();
 app.use("/api", async (req, res) => {
   try {
+    // The per-request URL build allocates a URL plus a URLSearchParams on
+    // every API hit — and the two hottest routes (the /api/fights poll and
+    // the roster GET) never carry a query string. The string split answers
+    // the common case with one indexOf and one substring: identical
+    // pathname and an empty query. A query string still pays the full
+    // parse, so URLSearchParams semantics (decoding, repeated keys) stay
+    // byte-identical for the rare searched request.
     const host = req.headers.host || `localhost:${PORT}`;
-    const url = new URL(req.originalUrl || req.url, `http://${host}`);
+    // The per-request URL build allocates a URL plus a URLSearchParams on
+    // every API hit — and the two hottest routes (the /api/fights poll and
+    // the roster GET) never carry a query string. The string split answers
+    // the common case with one indexOf and one slice: identical pathname and
+    // the shared empty query. A query string still pays the full parse, so
+    // URLSearchParams semantics (decoding, repeated keys) stay
+    // byte-identical for the rare searched request.
+    const reqUrl = req.originalUrl || req.url || "";
+    const qMark = reqUrl.indexOf("?");
     const apiReq: ApiRequest = {
       method: req.method,
-      path: url.pathname,
-      query: url.searchParams,
+      path: qMark === -1 ? reqUrl : reqUrl.slice(0, qMark),
+      query: qMark === -1 ? EMPTY_QUERY : new URL(reqUrl, `http://${host}`).searchParams,
       body: req.method === "POST" ? req.body : null,
       headers: req.headers as Record<string, string | undefined>,
       acceptEncoding: req.headers["accept-encoding"] as string | undefined,
