@@ -1,3 +1,11 @@
+// [cron 2026-12-17 01:06] Arena duel validated: Ossie (92.5 power) vs Thuringwethil (74.4 power) -
+// Ossie wins (raw 92.46 x 1.0000 Immortal-40000/40000 = 92.5 vs raw 74.40 x 1.0000 Immortal-40000/40000
+// = 74.4, verdict identical in both orders, engine canon note: null); consistent with lore (Ossie, the
+// storm-Maia of the coastlands whose wings drive the sea-bursts and who loves the roar of waves, over
+// Thuringwethil, the bat-winged Maia messenger who carries Sauron's whispers between the towers; no book
+// pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts
+// is in-tree (retired to data/expected-duels.json), which carries no entry for the pairing and no
+// override marking, so no stat tweak was required. (seed 1811124567)
 // [cron 2026-12-17 00:24] Arena duel validated: Bard the Bowman (72.4 power) vs Girion (66.3 power) -
 // Bard the Bowman wins (raw 81.14 x 0.8921 Mortal-45/90 = 72.4 vs raw 77.91 x 0.8516 Mortal-50/90 =
 // 66.3, verdict identical in both orders, engine canon note: null); consistent with lore (Bard the
