@@ -1251,7 +1251,7 @@ export function wireSearchBoxes() {
           btn.click();
         }
       }
-      else if (list.length && /^[1-9]$/.test(e.key)) {
+      else if (list.length && /^[0-9]$/.test(e.key)) {
         // Quick pick while the results are on screen: "3" adopts the third row
         // straight away instead of a walk of two-and-a-half arrow presses.
         // Only when a list is actually open — with none, the digit is an
@@ -1261,7 +1261,7 @@ export function wireSearchBoxes() {
         // never pops a list back open over the settled pick.
         e.preventDefault();
         clearTimeout(searchTimer);
-        pick(side, list[Number(e.key) - 1], { setInput: true });
+        pick(side, list[Number(e.key) === 0 ? list.length - 1 : Number(e.key) - 1], { setInput: true });
         advanceFocus(side);
       }
       else if (e.key === "Enter") {
