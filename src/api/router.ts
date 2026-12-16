@@ -36,6 +36,23 @@ const GUIDE_CACHE = "public, max-age=120, s-maxage=600, stale-while-revalidate=8
 // bounded so a long-running server cannot retain every pair it has ever seen.
 const FIGHT_CACHE_LIMIT = 512;
 
+// The two dictionary routes rebuild the same book-tag list from the raw
+// `books` column on every cache bust: split + drop-empties + BOOK_NAMES
+// lookup + drop-unknowns, once per row, and rows share book strings, so
+// the work repeats byte for byte across requests. Memoize per raw value
+// at module scope: the cache holds one immutable array per distinct
+// book-string (dozens at most), and the first build is byte-identical to
+// the inline form, so route payloads stay unchanged.
+const BOOK_TAGS_CACHE = new Map<string, string[]>();
+function bookTags(raw: string | null | undefined): string[] {
+  let tags = BOOK_TAGS_CACHE.get(raw ?? "");
+  if (tags === undefined) {
+    tags = (raw || "").split(",").filter(Boolean).map((b) => BOOK_NAMES[b]).filter(Boolean);
+    BOOK_TAGS_CACHE.set(raw ?? "", tags);
+  }
+  return tags;
+}
+
 // Guide pages for fighters that were later split into two forms. The old
 // links are still in the wild, so they resolve to the nearer of the two.
 const LEGACY_CHARACTER_SLUGS: Record<string, string> = {
@@ -2336,7 +2353,7 @@ const HOT_FIGHT_SCAN = 8;
         return json(rows.map((d) => ({
           word: d.word,
           origin: d.origin,
-          books: (d.books || "").split(",").filter(Boolean).map((b) => BOOK_NAMES[b]).filter(Boolean),
+          books: bookTags(d.books),
           source: d.source,
           // A word that matches by name shows its head; one that matches
           // inside its definition shows the match itself. The term's
@@ -2358,7 +2375,7 @@ const HOT_FIGHT_SCAN = 8;
           word: row.word,
           gloss: row.gloss,
           origin: row.origin,
-          books: (row.books || "").split(",").filter(Boolean).map((b) => BOOK_NAMES[b]).filter(Boolean),
+          books: bookTags(row.books),
           source: row.source,
         }, 200, cache);
       }
