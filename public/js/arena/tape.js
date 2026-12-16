@@ -526,6 +526,11 @@ export function hideError() { $("arena-error").hidden = true; }
 // Swap button keeps the shortcut inert while a pick settles or a mirrored
 // lineup stands.
 document.addEventListener("keydown", (e) => {
+  // A held S key auto-repeats, and swap is a toggle: without this guard the
+  // auto-repeat flips the lineup back and forth for as long as the key stays
+  // down (and, on a locked swap, re-pulses the locked button and re-scrolls to
+  // it on every repeat). One press must mean one swap — ignore the echoes.
+  if (e.repeat) return;
   if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target;
   if (t instanceof Element && (t.closest(".tape-row") || t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;

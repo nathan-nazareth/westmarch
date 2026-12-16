@@ -1999,6 +1999,31 @@ rp {
   color: var(--text-mute);
 }
 
+/* The region a disclosure reveals (::details-content) fades up from nothing when
+   its <details> opens, so an expanded panel arrives softly instead of snapping
+   into place — an opacity-only entrance that shifts no layout and needs no script.
+   The transition rides the open state alone, so a panel that closes leaves at
+   once rather than holding its space while it fades, and an engine without the
+   box pseudo-element drops the rule and keeps the instant reveal. The
+   reduced-motion guard is declared here because the universal selector in the
+   kill-switch at the foot of this file cannot reach a box pseudo-element, so
+   this entrance keeps the file's promise only if it says so itself. */
+details[open]::details-content {
+  transition: opacity 160ms ease-out;
+}
+
+@starting-style {
+  details[open]::details-content {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details[open]::details-content {
+    transition: none;
+  }
+}
+
 /* A label whose own control is disabled takes the muted tone, so a locked field's caption reads as unavailable beside the dimmed control it names — the same signal the disabled fieldset's legend already carries. A control inside a disabled fieldset counts as disabled, so a locked group's labels recede with it. An engine without :has() drops the rule and keeps the plain caption. */
 label:has(:disabled) {
   color: var(--text-mute);
