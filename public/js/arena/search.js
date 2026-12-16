@@ -193,8 +193,12 @@ function normaliseQuery(q) {
       // the near-miss list. Strip the same marker family on either end, interior
       // markers kept, so an emphasized paste finds its fighter like a typed one.
       .replace(/^[*_`~]+|[*_`~]+$/g, "")
-      .replace(/^[?!.,;:\-–—_]+/, "")
-      .replace(/[?!.,;:\-–—_]+$/, "")
+      // Pasted names shared from chat-style sources can lead or trail an
+      // "@" mention marker ("@gandalf") that no fighter spelling starts or
+      // ends with: strip it on either end, interior kept, so a mention paste
+      // finds its fighter like a typed one does.
+      .replace(/^[?!.,;:@\-–—_]+/, "")
+      .replace(/[?!.,;:@\-–—_]+$/, "")
       // Pasted and shared names often carry joining hyphens or dashes
       // ("gandalf-the-grey", a dash-trailing "Fëanor—"): strip them on
       // either end so the query reaches the scorer as a clean word run,
