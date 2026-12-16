@@ -205,6 +205,12 @@ const readingBanner = `
       "/guide/reading",
       "/guide/watching",
       "/guide/watching-lotr",
+      // The same two doors the page's own banners offer (the Timeline and the
+      // Riddles/Living Chronicles): the random pick is a stand-in for the
+      // reader's own choice, so it should be able to land anywhere the page
+      // itself says to go — not only on the three lists above.
+      "/guide/verse",
+      "/guide/timeline",
     ];
     const href = pool[Math.floor(Math.random() * pool.length)];
     navigate(href);
