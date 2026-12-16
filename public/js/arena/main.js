@@ -729,13 +729,17 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// "/" focuses the first warrior's search from anywhere on the board, matching
-// the guide's shortcut. Typing inside a field keeps its literal "/".
+// "/" focuses the search from anywhere on the board, matching the guide's
+// shortcut. When one side is still open it lands on that slot — the next
+// useful place to type — and only on a fresh or full board does it open the
+// first box to start over. Typing inside a field keeps its literal "/".
 document.addEventListener("keydown", (e) => {
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
-  const input = $("input-a");
+  // One side still open: "/" lands on that slot instead of restarting on side A.
+  const side = state.a && !state.b ? "b" : "a";
+  const input = $(`input-${side}`);
   if (!input) return;
   e.preventDefault();
   input.focus({ preventScroll: true });
