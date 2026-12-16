@@ -631,6 +631,14 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   if (a === l0A && b === l0B) {
     return l0Result!;
   }
+  // Reverse-order L0 mirror: the stored FightResult is a pure function of the
+  // sorted probe pair (intKey packs the sorted slugs), so a POST of the last
+  // judged pair in reverse order answers in two identity compares as well -
+  // skipping the power memo, slug/name reads, canon probe and keying. The
+  // returned object is the same bit-identical stored result.
+  if (b === l0A && a === l0B) {
+    return l0Result!;
+  }
   // Inline powerOf and cache in one expression: the typeof check is
   // behaviorally identical to powerOf (returns the stored number when present,
   // otherwise computes powerScore), and it now also writes the result back so
