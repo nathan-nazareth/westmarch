@@ -210,10 +210,26 @@ function getQuery(sql: string): QueryResult {
      // shapes take zero per-call allocations on all of all()/get()/run().
      // The generic spread still covers any larger bind (the chunked-INSERT
      // bind array), unchanged.
+    // Declared two-arity functions instead of rest params: `(...params)`
+    // allocates a fresh argument array on every all()/get()/run() call, and
+    // the hot duel path calls these on every request-bound query. A fixed
+    // two-parameter signature plus `arguments.length` forwards the common
+    // zero/one/two-arg shapes straight to the driver with no per-call
+    // allocation; the generic spread still covers any larger bind (the
+    // chunked-INSERT bind array), unchanged.
     q = {
-      all: (...params: any[]) => (params.length === 0 ? stmt.all() : params.length === 1 ? stmt.all(params[0]) : params.length === 2 ? stmt.all(params[0], params[1]) : stmt.all(...params)),
-      get: (...params: any[]) => (params.length === 0 ? stmt.get() : params.length === 1 ? stmt.get(params[0]) : params.length === 2 ? stmt.get(params[0], params[1]) : stmt.get(...params)) ?? null,
-      run: (...params: any[]) => (params.length === 0 ? stmt.run() : params.length === 1 ? stmt.run(params[0]) : params.length === 2 ? stmt.run(params[0], params[1]) : stmt.run(...params)),
+      all: function (a?: any, b?: any) {
+        const n = arguments.length;
+        return n === 0 ? stmt.all() : n === 1 ? stmt.all(a) : n === 2 ? stmt.all(a, b) : stmt.all(...Array.prototype.slice.call(arguments));
+      },
+      get: function (a?: any, b?: any) {
+        const n = arguments.length;
+        return (n === 0 ? stmt.get() : n === 1 ? stmt.get(a) : n === 2 ? stmt.get(a, b) : stmt.get(...Array.prototype.slice.call(arguments))) ?? null;
+      },
+      run: function (a?: any, b?: any) {
+        const n = arguments.length;
+        return n === 0 ? stmt.run() : n === 1 ? stmt.run(a) : n === 2 ? stmt.run(a, b) : stmt.run(...Array.prototype.slice.call(arguments));
+      },
       prepare: (s: string) => getStmt(s),
     };
     prev2QuerySql = prevQuerySql;

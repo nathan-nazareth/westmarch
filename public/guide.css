@@ -72,6 +72,13 @@ body {
    above already does. No new accent — one token re-ride. */
 mark { color: var(--ink); }
 
+/* A passage a shared text-fragment link jumps to re-rides the leaf's own ink for
+   the same reason the mark rule above does: the shared floor tints ::target-text
+   with the charcoal room's --text, which on the light parchment leaf would read
+   bone-on-gold. No new accent — one token re-ride, and the lamplit room warms it
+   the way it warms the selection wash. */
+::target-text { color: var(--ink); }
+
 /* the page itself: a leaf of the Red Book */
 .book-page {
   max-width: min(95vw, 1100px);
