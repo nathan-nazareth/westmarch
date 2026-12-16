@@ -1970,7 +1970,18 @@ const HOT_FIGHT_SCAN = 8;
       // router's life, so a page change re-encodes only the body into the
       // retained object — no per-change wrapper allocation on the most-polled
       // endpoint's read path.
-      if (memoizedFightsResult) {
+      // The steady-state poll after a flush boundary carries the full page in
+      // the deferred db cache with zero pending rows: encode the retained db
+      // rows directly instead of copying eight pooled rows into pendingRows,
+      // and the encoded bytes are identical (the page holds exactly those
+      // three fields in the same order).
+      if (pendingCount === 0 && cachedDbFights) {
+        if (memoizedFightsResult) {
+          memoizedFightsResult.body = jsonEncode(cachedDbFights);
+        } else {
+          memoizedFightsResult = { type: "body", status: 200, body: jsonEncode(cachedDbFights), mime: FIGHTS_MIME };
+        }
+      } else if (memoizedFightsResult) {
         memoizedFightsResult.body = jsonEncode(rows);
       } else {
         memoizedFightsResult = { type: "body", status: 200, body: jsonEncode(rows), mime: FIGHTS_MIME };
