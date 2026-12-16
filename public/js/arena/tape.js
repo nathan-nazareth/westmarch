@@ -134,9 +134,15 @@ function renderTape() {
     // the keys are swallowed, so the label must not promise a start that a
     // screen-reader user pressing Enter would never see happen.
     const keysLive = !state.resolving && state.a.slug !== state.b.slug;
+    // Name the locked reason, not just the lock: a screen reader hearing "the
+    // keys are idle" with no cause can't tell a duel unfolding from a mirrored
+    // lineup, and the two states need different next moves (wait, or break the
+    // mirror with S).
     const actionTxt = keysLive
       ? " Press Enter or Space to start the duel, S to swap the sides, arrow keys to walk the rows, and Home or End to jump to the first or last row."
-      : " The Resolve button is locked, so the row's keys are idle.";
+      : state.resolving
+        ? " The duel is unfolding, so the row's keys are idle until it settles."
+        : " The same warrior stands on both sides, so the row's keys are idle. Use S to swap the sides.";
     div.setAttribute("aria-label", `${row.label} (${i + 1} of ${TAPE.length}): ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}${leadTxt}.${actionTxt}`);
     // A tip panel appears on focus so keyboard users who tab through the
     // tape see which side of the row leads — the same split the bars paint,
