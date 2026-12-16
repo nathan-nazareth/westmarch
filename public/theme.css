@@ -2086,6 +2086,14 @@ select:disabled {
   color: var(--text-mute);
 }
 
+/* A locked field the browser has filled in (an autofilled value on a read-only or disabled control) recedes to the muted tone like the other disabled values, so a manager's entry in a locked slot reads as quiet beside the live fields of the same form — the same step the disabled value rule above already gives every inert tier. An engine that drops the autofill pseudo-class keeps the disabled value's mute, and an engine that drops the compound rule keeps the autofill paint above on its live fields. */
+input:autofill:disabled,
+input:autofill:read-only,
+textarea:autofill:disabled,
+select:autofill:disabled {
+  color: var(--text-mute);
+}
+
 /* A `hidden` attribute always wins over a component's own display value. The
    per-component rules in guide.css and style.css exist because those elements
    set a display of their own; lifting the guard into the shared foundations
