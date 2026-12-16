@@ -561,6 +561,10 @@ export async function loadHistory() {
     }
   }
   ul.innerHTML = html; // one write instead of per-row appendChild + innerHTML reflows
+  // Cache the re-stamp targets so the one-minute clock iterates the list it
+  // just rendered instead of re-running the attribute-selector walk
+  // (#history-list .when[data-when]) on every 60s tick.
+  loadHistory.__wmClockNodes = Array.from(ul.querySelectorAll(".when[data-when]"));
   const clearBtn = document.querySelector("[data-history-clear]");
   if (clearBtn) {
     // A chronicle with rows arms the clear button for action; disarm it any-
@@ -577,9 +581,12 @@ export async function loadHistory() {
   if (!historyClockStarted) {
     historyClockStarted = true;
     setInterval(() => {
-      document.querySelectorAll("#history-list .when[data-when]").forEach((el) => {
-        el.textContent = relTime(el.dataset.when);
-      });
+      // Walk the render-cached node list instead of re-querying the DOM on
+      // each tick; empty after a list that had no .when rows.
+      const nodes = loadHistory.__wmClockNodes;
+      if (nodes && nodes.length) {
+        for (const el of nodes) el.textContent = relTime(el.dataset.when);
+      }
     }, 60000);
   }
   // The sort toggle only makes sense when there are multiple pages to traverse.
