@@ -2139,6 +2139,11 @@ select:autofill:disabled {
    means a new flex or grid component never silently paints while hidden. */
 :where([hidden]) { display: none !important; }
 
+/* The tick a customizable select draws beside its chosen row (::checkmark) takes the lifted gold the caret and the focus ring already carry, so the selected option's mark reads in the palette instead of the engine's own accent. The mark belongs to the row inside the popup, so the rule sits on the option rather than the select; an engine without the pseudo-element drops it and keeps its own tick. */
+option::checkmark {
+  color: var(--gold-bright);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
