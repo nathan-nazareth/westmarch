@@ -205,47 +205,42 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
     raw = rawScore(s);
     f.raw = raw;
   }
+  // Handle the rare override case up front: a caller-supplied power never
+  // consults or writes the fighter's power memo, so it skips the memo reads
+  // and the _scored sharing entirely and returns a fresh pair — the same
+  // { raw, power: overridePower } the old trailing branch built.
+  if (overridePower !== undefined) {
+    return { raw, power: overridePower };
+  }
   // A fighter that has already been scored carries its finished power memo on
   // the same field powerScore reads and writes back, and that memo only ever
-  // coexists with a written raw memo. So when overridePower is absent and the
-  // power memo is present, both raw and power are already the stored values —
-  // the hot repeat path (standings builds, every duel resolve that re-scores a
-  // side) returns after two reads instead of delegating to powerScore and
-  // paying its memo check, age destructure, raw re-read, bounds test, table
-  // read and round. The stored power is the same bit-identical value powerScore
-  // would return, so the one-decimal powers are unchanged. The overridePower
-  // path and a genuine power cache-miss still flow through powerScore below,
-  // keeping it the single source of truth for the in-band / out-of-band math.
-  // Defer the power-memo read to the no-override branch: on the override
-  // path the memo is never consulted, so the load was a dead index-signature
-  // read on that call. The memo-hit fast path returns the same stored value
-  // (bit-identical) and the miss path falls through to powerScore unchanged.
-  if (overridePower === undefined) {
-    const memoPower = f.power;
-    if (typeof memoPower === "number") {
-      // Re-share one stored Scored for the fighter's whole memoized life: a
-      // repeat scoring (standings builds, every duel resolve that re-scores a
-      // side) returns the same value pair instead of allocating a fresh
-      // object on the hot path. The fields are the bit-identical raw/power
-      // values the caller would build, so every downstream comparison is
-      // unchanged; the guard re-stores only when the memos have since
-      // shifted under us (e.g. a stale pair from an earlier power memo).
-      let scored = f._scored as { raw: number; power: number } | undefined;
-      if (!scored || scored.raw !== raw || scored.power !== memoPower) {
-        scored = (f._scored = { raw, power: memoPower });
-      }
-      return scored;
+  // coexists with a written raw memo. So when the power memo is present, both
+  // raw and power are already the stored values — the hot repeat path
+  // (standings builds, every duel resolve that re-scores a side) returns
+  // after two reads instead of delegating to powerScore and paying its memo
+  // check, age destructure, raw re-read, bounds test, table read and round.
+  const memoPower = f.power;
+  if (typeof memoPower === "number") {
+    // Re-share one stored Scored for the fighter's whole memoized life: a
+    // repeat scoring (standings builds, every duel resolve that re-scores a
+    // side) returns the same value pair instead of allocating a fresh
+    // object on the hot path. The fields are the bit-identical raw/power
+    // values the caller would build, so every downstream comparison is
+    // unchanged; the guard re-stores only when the memos have since
+    // shifted under us (e.g. a stale pair from an earlier power memo).
+    let scored = f._scored as { raw: number; power: number } | undefined;
+    if (!scored || scored.raw !== raw || scored.power !== memoPower) {
+      scored = (f._scored = { raw, power: memoPower });
     }
-  }
-  const power = overridePower ?? powerScore(s);
-  if (overridePower === undefined) {
-    // Same sharing on the miss path: powerScore has written its power memo
-    // back, so the next hot call re-shares this one stored object.
-    const scored = { raw, power };
-    f._scored = scored;
     return scored;
   }
-  return { raw, power };
+  // Genuine power cache-miss: powerScore is the single source of truth for
+  // the in-band / out-of-band math and writes its power memo back, so the
+  // next hot call re-shares this one stored object.
+  const power = powerScore(s);
+  const scored = { raw, power };
+  f._scored = scored;
+  return scored;
 }
 
 /** Computes power for callers that don't need the raw score. Inlines the

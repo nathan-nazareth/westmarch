@@ -1,3 +1,12 @@
+// [cron 2026-12-16 23:21] Arena duel validated: Maedhros (81.9 power) vs Eldacar (71.9 power) -
+// Maedhros wins (raw 85.94 x 0.9525 Immortal-3600/4500 = 81.9 vs raw 80.58 x 0.8921 Mortal-120/240 =
+// 71.9, verdict identical in both orders, engine canon note: null); consistent with lore (Maedhros,
+// the red-haired eldest son of Fingolfin and lord of the exiles, whose hand of flame and the sword
+// Anglachel carried him through the First Age wars, over Eldacar, the last king of Gondor in exile
+// whose return ended Ecthelion's dynasty; no book pits the two in single combat, the pairing spans
+// ages); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry for the pairing, and the verdict carries no canon
+// note or override marking, so no stat tweak was required. (seed 1804401234501)
 // [cron 2026-12-16 22:58] Arena duel validated: Bofur (60.8 power) vs Denethor II (74.6 power) -
 // Denethor II wins (raw 71.42 x 0.8519 Tough-195/700 = 60.8 vs raw 78.26 x 0.9536 Mortal-89/220 =
 // 74.6, verdict identical in both orders, engine canon note: null); consistent with lore
