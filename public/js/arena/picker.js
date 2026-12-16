@@ -1378,7 +1378,26 @@ export function wireSearchBoxes() {
                 }).join(" or ")}?`
               : "";
             if (isOpponent) {
-              searchStatus.textContent = `${opponent.name} already stands on the other side — pick a different warrior.`;
+              // Typing the opponent's name is a conflict, not a miss — and the
+              // text-only "pick a different warrior" left a keyboard-only reader
+              // with no door out. Give the same remedy the emptied-box branch
+              // gives: the few strongest candidates as clickable links (the
+              // delegated .sug listener already wired in this module picks them
+              // in place, and the href preserves the standing opponent so a
+              // no-JS click still lands correctly).
+              const otherSide = side === "a" ? "b" : "a";
+              const top = searchRoster("", opponent?.slug).slice(0, 3);
+              const topHint = top.length
+                ? `. Strongest to take this side (click to pick): ${top
+                    .map(
+                      (c) =>
+                        `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}&${otherSide}=${esc(opponent.slug)}">${esc(c.name)}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>`,
+                    )
+                    .join(" · ")}`
+                : "";
+              // innerHTML: the suggestion links ride the delegated .sug
+              // listener; every dynamic value is esc()-ed before markup.
+              searchStatus.innerHTML = `${opponent.name} already stands on the other side${topHint}.`;
             } else if (q) {
               // innerHTML: the near-miss names are clickable links; every
               // dynamic value is esc()-ed before it reaches the markup.
