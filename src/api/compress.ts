@@ -25,10 +25,24 @@ export const COMPRESS_MIN_BYTES = 1024;
  */
 const ACCEPTS_GZIP_CACHE_MAX = 256;
 const acceptsGzipCache = new Map<string, boolean>();
+// L1 pair for the hottest read: every JSON answer on the local server asks
+// this question with the visitor's single recurring Accept-Encoding value, and
+// the Map probe above hashes the whole header string on each of those calls.
+// The pair answers a repeat in one string compare before the Map is touched;
+// the parse is deterministic per header value, so the pair mirrors the Map's
+// cell exactly (it survives a cap clear, which only forgets entries the parse
+// would relearn identically) and the boolean is unchanged for every input.
+let lastAcceptEncoding: string | null = null;
+let lastAcceptsGzip = false;
 export function acceptsGzip(acceptEncoding: string | null | undefined): boolean {
   if (!acceptEncoding) return false;
+  if (acceptEncoding === lastAcceptEncoding) return lastAcceptsGzip;
   const cached = acceptsGzipCache.get(acceptEncoding);
-  if (cached !== undefined) return cached;
+  if (cached !== undefined) {
+    lastAcceptEncoding = acceptEncoding;
+    lastAcceptsGzip = cached;
+    return cached;
+  }
   let result = false;
   for (const part of acceptEncoding.split(",")) {
     // The raw encoding is everything before the first ';' - scanning with
@@ -57,6 +71,8 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
   }
   if (acceptsGzipCache.size >= ACCEPTS_GZIP_CACHE_MAX) acceptsGzipCache.clear();
   acceptsGzipCache.set(acceptEncoding, result);
+  lastAcceptEncoding = acceptEncoding;
+  lastAcceptsGzip = result;
   return result;
 }
 

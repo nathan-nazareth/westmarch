@@ -117,6 +117,18 @@ a {
   text-decoration-skip-ink: auto;
 }
 
+/* An abbreviation that carries a gloss (abbr[title]) takes a dotted underline in
+   the muted tone and the help cursor, so a shortened term reads as explainable
+   without shouting louder than the links beside it. The mark sits at the same
+   offset and thickness as a link's underline, so the two marks line up on a
+   shared line; an abbreviation with no title stays plain text. */
+abbr[title] {
+  text-decoration: underline dotted var(--text-mute);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  cursor: help;
+}
+
 /* The page reserves its scrollbar gutter, so opening a panel that adds or removes scrolling never shifts the layout sideways. */
 html {
   scrollbar-gutter: stable;
