@@ -885,7 +885,15 @@ select { cursor: pointer; }
 /* A label bound to its control toggles it: it answers with the same pointer
    affordance the summary and select floors above already carry, so pressing
    a caption reads as one clean intent instead of the browser's text cursor. */
-label[for] {
+label[for],
+/* A wrapping label — one that carries its control inside it rather than
+   binding it by name — toggles the control the same way the bound floor
+   above does, yet the [for] attribute never matches that shape, so
+   pressing the caption fell back to the engine's plain cursor and the
+   300 ms tap decision. The :has step reaches the wrapping form only: a
+   label with no control inside it stays a plain caption. An engine
+   without :has() drops the selector and keeps the bound form alone. */
+label:has(input, select, textarea) {
    cursor: pointer;
    /* A label toggles its bound control like a button on a touch screen, so it
       carries the same no-delay manipulation promise the interactive-chrome floor
