@@ -221,6 +221,18 @@ const lastTrimmedTotal = new WeakMap<ChronicleDb, number>();
 // statement lookup relies on).
 let trimL1Db: ChronicleDb | null = null;
 let trimL1Total = -1;
+// Dedicated L1 pair for the hot handle's prepared DELETE: a hit keeps the
+// trim write at one identity compare instead of the cachedStatement call
+// frame (its own weakL1 compare plus a WeakMap/Map fall-through when the
+// counter read or a second handle has flipped the shared pair), and it
+// keeps trims from flipping weakL1 to the DELETE, so the counter read's
+// weakL1-based branches stop thrashing on the alternating cycle. The pair
+// carries its own handle: a switch refreshes the mirror through
+// cachedStatement, so a second database always re-prepares under its own
+// key and can never run a first handle's prepared DELETE — the same
+// invariant the statement cache's (db, sql) keying relies on.
+let trimStmtL1Db: ChronicleDb | null = null;
+let trimStmtL1Stmt: ChronicleStatement | null = null;
 
 export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // Hoist the two module-scope caps into plain locals at the top of the
@@ -295,7 +307,21 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // provably dead and cost a compare on every trim that actually writes;
   // the DELETE keeps removing exactly ids <= total - FIGHT_CAP.
   const cutoff = total - cap;
-  const res = cachedStatement(db, DELETE_OLD_SQL).run(cutoff);
+  // L1: the hot handle repeats between trims, so the last-used pair is an
+  // identity-compare read of the prepared DELETE; a miss (a second handle
+  // or the first call) refreshes through cachedStatement — the statement
+  // cache — so the mirror always holds this handle's own prepared DELETE
+  // and never crosses handles.
+  if (trimStmtL1Db === db && trimStmtL1Stmt !== null) {
+    const res = trimStmtL1Stmt.run(cutoff);
+    lastTrimmedTotal.set(db, total);
+    trimL1Total = total;
+    return res?.changes ?? 0;
+  }
+  const delStmt = cachedStatement(db, DELETE_OLD_SQL);
+  trimStmtL1Db = db;
+  trimStmtL1Stmt = delStmt;
+  const res = delStmt.run(cutoff);
   lastTrimmedTotal.set(db, total);
   trimL1Total = total;
   return res?.changes ?? 0;
