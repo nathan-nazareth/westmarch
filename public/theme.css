@@ -1906,11 +1906,7 @@ input[type="file"]::file-selector-button {
   cursor: pointer;
 }
 
-/* Progress bars and meters take the deep gold accent, so a loading or fill readout matches the palette instead of the browser's default blue. */
-progress,
-meter {
-  accent-color: var(--gold-deep);
-}
+/* The progress and meter rules that once duplicated the accent-color floor at the top of this sheet are consolidated into that one source, so a value-control refresh reaches every fill through the single rule the checkbox, range and media accents already ride. */
 
 /* Contact and author blocks sit upright in the dimmed secondary tone, so an attribution reads as a note beside the text rather than as emphasis. */
 address {
