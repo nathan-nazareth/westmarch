@@ -1951,6 +1951,18 @@ ins {
   cursor: not-allowed;
 }
 
+/* A ruby annotation (rt) sits in the muted tone at a smaller size, so a gloss over a term recedes behind the base text it explains, like the other quiet captions in the palette — the legend, the optgroup label, the list marker. An engine without ruby support lays the annotation out inline, where the same smaller muted tone still reads as a gloss rather than as more of the sentence. */
+rt {
+  color: var(--text-mute);
+  font-size: 0.7em;
+  line-height: 1;
+}
+
+/* The fallback parentheses (rp) take the same muted tone as the annotation they wrap, so an engine that shows them reads as one quiet gloss around the term instead of two tones competing over the same word. */
+rp {
+  color: var(--text-mute);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
