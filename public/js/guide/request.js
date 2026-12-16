@@ -30,4 +30,12 @@ export function renderRequest(presetQuery = "", presetType = "other") {
     heading.setAttribute("tabindex", "-1");
     heading.focus({ preventScroll: true });
   }
+  // An SPA arrival also inherits the previous page's scroll position — a reader
+  // mid-way through a long guide page lands on the feedback page scrolled,
+  // with the form header above the fold. The heading focus above is
+  // deliberately preventScroll (it must not jump a settled mouse reader), so
+  // settle the document to the top ourselves: an instant jump, not an
+  // animated one, because the page content was just replaced and there is no
+  // old position worth easing away from.
+  window.scrollTo(0, 0);
 }
