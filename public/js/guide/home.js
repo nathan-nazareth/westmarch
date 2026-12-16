@@ -197,7 +197,23 @@ const readingBanner = `
 
   $("random-btn").addEventListener("click", async () => {
     const d = await getIndex();
-    if (!d) return;
+    if (!d) {
+      // A failed index fetch used to leave the button a silent no-op: the reader
+      // tapped, nothing happened, and the board read as broken. Surface an
+      // honest retry cue next to the button instead — created lazily, announced
+      // to screen readers, and cleared the moment a pick does land.
+      let cue = document.getElementById("random-error");
+      if (!cue) {
+        cue = document.createElement("p");
+        cue.id = "random-error";
+        cue.className = "quiet quiet-small";
+        cue.setAttribute("role", "status");
+        $("random-btn").insertAdjacentElement("afterend", cue);
+      }
+      cue.hidden = false;
+      cue.textContent = "The book's index could not be reached just now — check the connection and open the book again.";
+      return;
+    }
     const pool = [
       ...d.characters.map((c) => `/guide/character/${c.slug}`),
       ...d.places.map((p) => `/guide/place/${p.slug}`),
@@ -212,6 +228,10 @@ const readingBanner = `
       "/guide/verse",
       "/guide/timeline",
     ];
+    // The fetch recovered on a retry: the failed-index cue earned its keep
+    // and goes away so the board reads clean again.
+    const cue = document.getElementById("random-error");
+    if (cue) cue.hidden = true;
     const href = pool[Math.floor(Math.random() * pool.length)];
     navigate(href);
   });
