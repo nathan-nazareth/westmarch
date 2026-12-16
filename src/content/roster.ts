@@ -1,3 +1,12 @@
+// [cron 2026-12-17 00:24] Arena duel validated: Bard the Bowman (72.4 power) vs Girion (66.3 power) -
+// Bard the Bowman wins (raw 81.14 x 0.8921 Mortal-45/90 = 72.4 vs raw 77.91 x 0.8516 Mortal-50/90 =
+// 66.3, verdict identical in both orders, engine canon note: null); consistent with lore (Bard the
+// Black, Bowman of Esgaroth, whose arrow found the hollow of Smaug's left breast and who won the
+// title "Bard the Bowman" from the dragon's fall, over Girion, Lord of Dale, who fled in terror when
+// the dragon came and whose arrows bounced off the beast's hide; no book pits the two in single
+// combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry for the pairing and no override marking, so no
+// stat tweak was required. (seed 1811123456789)
 // [cron 2026-12-16 23:55] Arena duel validated: Olwë (66.8 power) vs Kíli (55.8 power) - Olwë wins
 // (raw 67.11 x 0.9950 Immortal-4400/4500 = 66.8 vs raw 73.38 x 0.7600 Tough-77/700 = 55.8, verdict
 // identical in both orders, engine canon note: null); consistent with lore (Olwë, the Elven lady of the
