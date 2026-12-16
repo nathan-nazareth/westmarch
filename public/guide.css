@@ -79,6 +79,13 @@ mark { color: var(--ink); }
    the way it warms the selection wash. */
 ::target-text { color: var(--ink); }
 
+/* A passage a find-in-page search lights up re-rides the leaf's own ink for the
+   same reason the mark and target-text rules above do: the shared floor tints
+   ::search-text with the charcoal room's --text, which on the light parchment
+   leaf would read bone-on-gold. One token re-ride; an engine without the
+   pseudo-element drops the rule and keeps its own highlight. */
+::search-text { color: var(--ink); }
+
 /* the page itself: a leaf of the Red Book */
 .book-page {
   max-width: min(95vw, 1100px);

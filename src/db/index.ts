@@ -220,15 +220,15 @@ function getQuery(sql: string): QueryResult {
     q = {
       all: function (a?: any, b?: any) {
         const n = arguments.length;
-        return n === 0 ? stmt.all() : n === 1 ? stmt.all(a) : n === 2 ? stmt.all(a, b) : stmt.all(...Array.prototype.slice.call(arguments));
+        return n === 0 ? stmt.all() : n === 1 ? stmt.all(a) : n === 2 ? stmt.all(a, b) : stmt.all(...sliceArgs.call(arguments));
       },
       get: function (a?: any, b?: any) {
         const n = arguments.length;
-        return (n === 0 ? stmt.get() : n === 1 ? stmt.get(a) : n === 2 ? stmt.get(a, b) : stmt.get(...Array.prototype.slice.call(arguments))) ?? null;
+        return (n === 0 ? stmt.get() : n === 1 ? stmt.get(a) : n === 2 ? stmt.get(a, b) : stmt.get(...sliceArgs.call(arguments))) ?? null;
       },
       run: function (a?: any, b?: any) {
         const n = arguments.length;
-        return n === 0 ? stmt.run() : n === 1 ? stmt.run(a) : n === 2 ? stmt.run(a, b) : stmt.run(...Array.prototype.slice.call(arguments));
+        return n === 0 ? stmt.run() : n === 1 ? stmt.run(a) : n === 2 ? stmt.run(a, b) : stmt.run(...sliceArgs.call(arguments));
       },
       prepare: (s: string) => getStmt(s),
     };
@@ -356,6 +356,14 @@ export function createSchema(): void {
 // lock up front keeps every commit on the hot chronicle path one lock
 // step shorter, and a contention on the lock surfaces at BEGIN, where the
 // busy_timeout handles it, instead of mid-transaction.
+// Hoist the >2-arg bind fallback's slice off the global object: the three
+// fast-path result functions in getQuery below re-loaded
+// `Array.prototype.slice` as a global-object property lookup on every
+// large-bind call; a module-scope local keeps the fallback off the global
+// scope. The sliced values are bit-identical, so every bound argument the
+// driver receives is unchanged.
+const sliceArgs = Array.prototype.slice;
+
 const beginStmt = rawDb.prepare("BEGIN IMMEDIATE");
 const commitStmt = rawDb.prepare("COMMIT");
 const rollbackStmt = rawDb.prepare("ROLLBACK");
