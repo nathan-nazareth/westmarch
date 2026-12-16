@@ -1824,9 +1824,10 @@ s {
   text-decoration-color: var(--text-mute);
 }
 
-/* Text entry carets take the lifted gold, so the blinking cursor in a search or note field matches the focus ring and stays inside the palette. */
+/* Text entry carets take the lifted gold, so the blinking cursor in a search or note field matches the focus ring and stays inside the palette. An editable region (contenteditable) answers to the same gold, so a caret inside an in-page editor never drops to the engine's default black beside the gold caret the fields above already carry; an engine that ignores the property on the attribute form keeps the input/textarea floor. */
 input,
-textarea {
+textarea,
+[contenteditable="true"] {
   caret-color: var(--gold-bright);
 }
 

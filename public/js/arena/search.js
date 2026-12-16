@@ -197,7 +197,14 @@ function normaliseQuery(q) {
       // wrapper family on either end so a wrapped paste finds its fighter
       // exactly like a typed name does; interior wrappers stay, so no
       // legitimate spelling is harmed.
-      .replace(/^[\u0022\u0027`()\[\]{}<>]+|[\u0022\u0027`()\[\]{}<>]+$/g, "")
+      // Pasted names copied from a list, bullet or footnote arrive wrapped in
+      // dashes — "- Gandalf", "—Sauron—" (en- and em-dash alike) — which none
+      // of the wrapper strips above matched: the bullet character rode into
+      // the scorer as token glue and demoted the clean hit to the near-miss
+      // list. Strip the dash family on either end too, so a bulleted paste
+      // finds its fighter exactly like a typed name; no fighter name begins
+      // or ends in a dash, so interior hyphens (if any ever exist) are safe.
+      .replace(/^[\u0022\u0027`()\[\]{}<>\u002D\u2013\u2014]+|[\u0022\u0027`()\[\]{}<>\u002D\u2013\u2014]+$/g, "")
       .replace(/^[\u201C\u201D\u2018\u2019\u201E\u201F]+|[\u201C\u201D\u2018\u2019\u201E\u201F]+$/g, "")
       // Pasted names copied from markdown or rich-text sources can arrive wrapped
       // in emphasis markers — "*Gandalf*", "**Gandalf**", "_Gandalf_", `Gandalf` —
