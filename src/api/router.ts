@@ -252,6 +252,12 @@ ${placeholders}`,
   // the adapter's JSON.stringify on every poll.
   let lastStatsFights = -1;
   let statsBodyCache = "";
+  // The stats payload is a closed JSON shape (constant keys, one number), so
+  // build it with string concatenation instead of JSON.stringify on the
+  // arena's hot stats poll: one string store per count change, no encoder
+  // call — the emitted bytes are byte-identical.
+  const statsBodyOf = (fights: number): string =>
+    '{"characters":' + characterTotal + ',"fights":' + fights + ',"weights":{"weapon":0.24,"strength":0.21,"experience":0.2,"mental":0.19,"agility":0.16}}';
   // The whole encoded stats response of the last-computed count is memoized,
   // not just its bytes: an unchanged poll returns the same object reference
   // instead of building a fresh ApiResult per request — the fights poll's
@@ -2042,7 +2048,7 @@ const HOT_FIGHT_SCAN = 8;
         // unchanged poll, keeping the arena's stats loop off JSON.stringify.
         if (f !== lastStatsFights) {
           lastStatsFights = f;
-          statsBodyCache = JSON.stringify({ characters: n, fights: f, weights: WEIGHTS });
+          statsBodyCache = statsBodyOf(f);
           // Rebuild the memoized result together with its bytes: an unchanged
           // poll of the arena's stats loop then returns the same ApiResult
           // reference with zero per-poll allocation, and the only allocation
