@@ -196,6 +196,12 @@ select {
   cursor: pointer;
 }
 
+/* A progress bar or meter fills with the same deep gold the checked box and radio already carry, so every control that paints its state in the engine's own accent slot sits inside the palette instead of the engine's default blue sitting beside its gold siblings. An engine that drops accent-color keeps its native fill. */
+progress,
+meter {
+  accent-color: var(--gold-deep);
+}
+
 /* A disabled option in a select listbox dims to the muted tone like the other inert fields, so an unselectable entry recedes beside the live choices instead of sitting in the engine's own default grey — the same quiet signal the disabled control already carries in the shared floor. */
 option:disabled {
   color: var(--text-mute);
