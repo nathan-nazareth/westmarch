@@ -107,10 +107,13 @@ select::picker-icon {
   color: var(--text-mute);
 }
 
-/* Headings break into balanced lines, so a wrapped title never leaves a single orphaned word. */
+/* Headings break into balanced lines, so a wrapped title never leaves a single orphaned word. The smaller headings carry the same step, so a section heading wrapped in a narrow column keeps the even two-line shape the main titles already have. */
 h1,
 h2,
-h3 {
+h3,
+h4,
+h5,
+h6 {
   text-wrap: balance;
 }
 
