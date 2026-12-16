@@ -1027,7 +1027,8 @@ button:disabled {
    affordance; the button itself gets the shared chrome below. */
 input[type="file"] {
   background: var(--surface-1);
-  border: 1px solid var(--border-soft);
+  /* The file input's stroke rides the shared --hairline token like the text-input floor and the bare button frame above, so a stroke refresh reaches it in the same single source instead of a free 1px literal. */
+  border: var(--hairline) solid var(--border-soft);
   border-radius: var(--r-sm);
   padding: var(--sp-2) var(--sp-3);
 }
