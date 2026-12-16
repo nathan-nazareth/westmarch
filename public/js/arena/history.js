@@ -330,21 +330,6 @@ function wireHistoryList(ul) {
       }
     }
   });
-  // A keyboard reader who arms the two-step "Clear all?" guard can now cancel
-  // it with Escape instead of waiting out the four-second disarm timer: the
-  // first Escape hands the armed button straight back to its resting label.
-  (ul.closest("section") ?? ul).addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    const section = ul.closest("section");
-    const clearBtn = section ? section.querySelector("[data-history-clear]") : null;
-    if (clearBtn && clearBtn.dataset.armed) {
-      e.preventDefault();
-      clearTimeout(clearConfirmTimer);
-      delete clearBtn.dataset.armed;
-      clearBtn.textContent = "Clear";
-      clearBtn.removeAttribute("aria-label");
-    }
-  });
   // A "Clear all?" armed with the mouse can outlive the pointer's focus: the
   // four-second fuse keeps burning after the reader clicks away (and Safari
   // never focuses a clicked button at all), so the section listener above —
