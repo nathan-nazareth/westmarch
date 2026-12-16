@@ -176,6 +176,33 @@ function wireSuggestionLinks() {
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireSuggestionLinks, { once: true });
 else wireSuggestionLinks();
 
+// ── "/" jumps straight to a fighter box from anywhere on the page ──
+// Typing a name is the first thing most readers do here, yet reaching the box
+// costs a mouse trip (or a Tab run past the header links) every single time.
+// A bare "/" — the quick-find key many sites train people to expect — hands
+// focus to the first box still waiting for a name, falling back to the first
+// box once both are filled. Delegated on the document like the other arena
+// shortcuts, so there is no per-input handler and no inline attribute; it
+// stays silent while the reader is typing in a field, so a query that really
+// contains "/" still types through untouched.
+function wireQuickFocus() {
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || (t.matches && t.matches("input, textarea, select")))) return;
+    const a = $("input-a");
+    const b = $("input-b");
+    const target = a && !a.value.trim() ? a : b && !b.value.trim() ? b : a;
+    if (!target) return;
+    e.preventDefault();
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "nearest" });
+    if (typeof target.select === "function") target.select();
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireQuickFocus, { once: true });
+else wireQuickFocus();
+
 // ── Esc clears the side's box: a reader who typed a miss or a partial name
 //    can back out of the field in one keypress instead of selecting-and-
 //    deleting. The same handoff the cleared-miss branch gives a few lines
