@@ -80,13 +80,23 @@ export function normalize(s: string): string {
   const key = typeof s === "string" ? s : String(s ?? "");
   const hit = normCache.get(key);
   if (hit !== undefined) return hit;
-  const out = isAsciiOnly(key)
-    ? key.toLowerCase().trim()
-    : key
-        .normalize("NFD")
-        .replace(DIACRITICS_RE, "")
-        .toLowerCase()
-        .trim();
+  // ASCII lane: no combining marks survive, so the trimmable code points are
+  // exactly 0x09–0x20; when neither end carries one — the steady state, no
+  // roster name or query carries edge whitespace — the trim() call is
+  // skipped: two charCodeAt reads and two compare pairs instead of a
+  // property-load, method-lookup and call per cache miss. Empty input
+  // reads NaN from charCodeAt, every compare is false, and "" stays,
+  // which is exactly what trim would have returned. The non-ASCII lane
+  // keeps the full trim.
+  const ascii = isAsciiOnly(key);
+  const lower = ascii ? key.toLowerCase() : key.normalize("NFD").replace(DIACRITICS_RE, "").toLowerCase();
+  const c0 = lower.charCodeAt(0);
+  const c1 = lower.charCodeAt(lower.length - 1);
+  const out = ascii
+    ? c0 >= 0x09 && c0 <= 0x20 || c1 >= 0x09 && c1 <= 0x20
+      ? lower.trim()
+      : lower
+    : lower.trim();
   // Evict a single oldest entry (FIFO via Map insertion order) instead of
   // clear()-ing the whole table: the arena's few dozen recurring query and
   // name inputs stay warm, so the common case keeps hitting the cache while
