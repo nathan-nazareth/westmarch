@@ -1,3 +1,11 @@
+// [cron 2026-12-16 16:37] Arena duel validated: Eorl (70.3 power) vs Ori (56.7 power) - Eorl wins
+// (raw 70.66 x 0.9944 Tough-60/100 = 70.3 vs raw 66.82 x 0.8481 Tough-190/700 = 56.7, verdict
+// identical in both orders, engine canon note: null); consistent with lore (Eorl the Young, first
+// King of Rohan whose riders broke the enemy at the Field of Celebrant, over Ori the dwarf who
+// wrote the last words in the Book of Mazarbul, out of his prime at 190 of a 700 lifespan; no book
+// pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts
+// exists in-tree (retired to data/expected-duels.json), which carries no entry for the pairing, and
+// the verdict carries no canon note or override marking, so no stat tweak was required.
 // [cron 2026-12-16 15:29] Arena duel validated: Sauron (92.3 power) vs Tuor (80.3 power) - Sauron wins
 // (raw 92.31 x 1.0000 Immortal-40000/50000 = 92.3 vs raw 83.48 x 0.9624 Mortal-35/90 = 80.3, verdict
 // identical in both orders, engine canon note: null); consistent with lore (the second Dark Lord, forger
