@@ -1,7 +1,7 @@
 // ── Resolving a matchup, and the verdict it produces ──────────────────────
 import { $, REDUCED, esc, hooks, isEldest, state, wait, scrollBehavior, scrollBlock } from "./core.js";
 import { markTapeLeads, hideError, showError, updateCenter, updateFightButton } from "./tape.js";
-import { loadHistory, recordMatchup, refreshFooter } from "./history.js";
+import { loadHistory, recordMatchup, refreshFooter, chronicleShareParams } from "./history.js";
 
 // The 900px mobile/desktop split and the reduced-motion preference both live
 // behind the shared live readers in scroll-behavior.js (re-exported from
@@ -437,6 +437,11 @@ export function copyPermalink(btn) {
   const p = new URLSearchParams();
   if (state.a?.slug) p.set("a", state.a.slug);
   if (state.b?.slug) p.set("b", state.b.slug);
+  // A shared link reopens the chronicle where the sharer was looking: a reader
+  // who paged deep or flipped to oldest-first hands that view to the recipient
+  // instead of silently snapping them back to the top of the list. The default
+  // view writes nothing, so an ordinary link stays exactly as slim as before.
+  for (const [k, v] of chronicleShareParams()) p.set(k, v);
   const qs = p.toString();
   // Preserve the in-page hash the reader arrived with (e.g. #verdict), the
   // same way prefill's URL rewrite and the chronicle's replay links do: a

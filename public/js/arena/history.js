@@ -52,6 +52,18 @@ const writeOrder = (asc) => {
 // it back, so their next unlinked load follows suit.
 const _qsOrder = _sp0.get("hist-asc");
 let historyAsc = _qsOrder === null ? readOrder() : _qsOrder === "1";
+// The shared "Copy link" door writes the reader's CURRENT chronicle view —
+// the live depth and order the "Show more" and order-toggle handlers have
+// already moved — so a shared duel link reopens the chronicle where its
+// sharer was looking instead of snapping to the top of the list. The default
+// view (top, newest-first) writes nothing, keeping ordinary links as slim
+// as before.
+export const chronicleShareParams = () => {
+  const q = new URLSearchParams();
+  if (historyOffset) q.set("hist-offset", String(historyOffset));
+  if (historyAsc) q.set("hist-asc", "1");
+  return q;
+};
 const PAGE_SIZE = 8;
 // The leaderboard's sort is the arena's only O(n log n) pass over the full
 // roster, and it runs on every refresh of the chronicle. Roster powers are
