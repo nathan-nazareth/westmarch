@@ -270,24 +270,18 @@ ${placeholders}`,
   // a stats poll that sees no new duel reuses the string instead of paying
   // the adapter's JSON.stringify on every poll.
   let lastStatsFights = -1;
-  let statsBodyCache = "";
   // The stats payload is a closed JSON shape (constant keys, one number), so
   // build it with string concatenation instead of JSON.stringify on the
   // arena's hot stats poll: one string store per count change, no encoder
   // call — the emitted bytes are byte-identical.
   const statsBodyOf = (fights: number): string =>
     '{"characters":' + characterTotal + ',"fights":' + fights + ',"weights":{"weapon":0.24,"strength":0.21,"experience":0.2,"mental":0.19,"agility":0.16}}';
-  // The whole encoded stats response of the last-computed count is memoized,
-  // not just its bytes: an unchanged poll returns the same object reference
-  // instead of building a fresh ApiResult per request — the fights poll's
-  // memoizedFightsResult pattern applied to the arena's stats loop.
-  let memoizedStatsResult: { type: "body"; status: number; body: string; mime: string } | null = null;
-  // The writable stats fallback (used only if a poll arrives before the first
-  // count change has built memoizedStatsResult) would otherwise allocate a
-  // fresh result object literal on that branch of the arena's hot stats poll.
-  // Prebuild it once at construction so the branch is allocation-free too;
-  // it reuses statsBodyCache by reference at the moment it is returned.
-  const statsFallback: { type: "body"; status: number; body: string; mime: string } =
+  // The writable stats response is one retained object: the body slot is
+  // rewritten in place when the count changes, and an unchanged poll returns
+  // the same reference forever — no per-change, per-poll object allocation
+  // on the arena's hot stats loop. The construction-time body is empty, so
+  // the first count change must fill it before any poll can be answered.
+  const statsResult: { type: "body"; status: number; body: string; mime: string } =
     { type: "body", status: 200, body: "", mime: FIGHTS_MIME };
   // Pre-build the night-shift board's response wrapper and header table at
   // construction: the /nightshift poll re-encodes the shift every five-second
@@ -403,7 +397,7 @@ ${placeholders}`,
   // invariants characterTotal and WEIGHTS, so it is encoded once at the
   // first read-only poll and the same ApiResult is returned forever -
   // the read-only stats loop pays no per-poll object build or
-  // JSON encoding, mirroring the writable branch's memoizedStatsResult.
+  // JSON encoding, mirroring the writable branch's statsResult.
   let readonlyStatsMemo: any;
   // Hoist the clz32 intrinsic to a per-router local: the chunk walk below reads
   // it once per flush of the hottest DB-write path, and a plain local keeps the
@@ -2116,24 +2110,17 @@ const HOT_FIGHT_SCAN = 8;
         // keeps frequent stats reads off the chronicle write path.
         const f = totalFights + (fightQueueLen >> 2);
         // The body is a pure function of f — n and WEIGHTS never change — so
-        // encode it only when the count moves and reuse the bytes on every
-        // unchanged poll, keeping the arena's stats loop off JSON.stringify.
+        // encode it only when the count moves: one string store into the
+        // retained statsResult per count change, and every poll (changed or
+        // not) then returns that same reference, so the arena's hot stats
+        // loop leaves the heap of fresh result objects behind entirely.
+        // The count is never -1, so the first poll always rebuilds the body
+        // before the returned object can be read.
         if (f !== lastStatsFights) {
           lastStatsFights = f;
-          statsBodyCache = statsBodyOf(f);
-          // Rebuild the memoized result together with its bytes: an unchanged
-          // poll of the arena's stats loop then returns the same ApiResult
-          // reference with zero per-poll allocation, and the only allocation
-          // left in the hot path is the count change itself.
-          memoizedStatsResult = { type: "body", status: 200, body: statsBodyCache, mime: FIGHTS_MIME };
+          statsResult.body = statsBodyOf(f);
         }
-        // The count is never -1, so the memo is always filled by the rebuild
-        // above on first use; reuse the prebuilt fallback object in the one
-        // edge where it is not, so even that branch of the arena's hot stats
-        // poll allocates nothing (its body is pointed at the current bytes).
-        if (memoizedStatsResult) return memoizedStatsResult;
-        statsFallback.body = statsBodyCache;
-        return statsFallback;
+        return statsResult;
       }
       // Deterministic read-only payloads cache safely at the edge; encode
       // once and reuse the ApiResult on every subsequent poll, keeping the

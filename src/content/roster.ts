@@ -1,3 +1,11 @@
+// [cron 2026-12-17 05:06] Arena duel validated: Glaurung (84.0 power) vs Radagast (77.5 power) -
+// Glaurung wins (raw 87.42 x 0.9609 Immortal-2500/3000 = 84.0 vs raw 81.38 x 0.9525 Immortal-40000/50000
+// = 77.5, verdict identical in both orders, engine canon note: null); consistent with lore (Glaurung,
+// the great dragon father of the kindred who slew Fingon's host and was finally slain by Turambar's
+// sword, over Radagast the Brown, the last of the Istari sent to confront him at the end of the
+// Dragon's reign; no book pits the two in single combat, and neither src/content/book-outcomes.ts nor
+// src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json), which carries no entry
+// for the pairing and no override marking, so no stat tweak was required. (seed 1797464227778)
 // [cron 2026-12-17 03:34] Arena duel validated: Helm Hammerhand (74.1 power) vs Gandalf the Grey (68.4 power) -
 // Helm wins (raw 75.88 x 0.9767 Tough-68/100 = 74.1 vs raw 68.37 x 1.0000 Immortal-40000/40000 = 68.4, verdict
 // identical in both orders, engine canon note: null); consistent with lore (Helm Hammerhand, the stalwart
