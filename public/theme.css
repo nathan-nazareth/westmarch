@@ -2093,6 +2093,12 @@ select:disabled {
   color: var(--text-mute);
 }
 
+/* A `hidden` attribute always wins over a component's own display value. The
+   per-component rules in guide.css and style.css exist because those elements
+   set a display of their own; lifting the guard into the shared foundations
+   means a new flex or grid component never silently paints while hidden. */
+:where([hidden]) { display: none !important; }
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

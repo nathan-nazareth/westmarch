@@ -161,13 +161,31 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// The "\" shortcut sends the caret to the slot that still needs a warrior
+// The "/" shortcut sends the caret to the slot that still needs a warrior
 // instead of always back to the first one. It also updates the status so the
 // UI reflects that resolving is the next step when both sides are filled.
+// Ctrl/Cmd+K opens the same door, so a reader who learned that key on a guide
+// page (or in any other search box) finds it waiting in the arena too.
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "/" || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  const slash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+  const searchKey = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
+  if ((!slash && !searchKey) || e.defaultPrevented) return;
   const target = e.target;
-  if (target instanceof HTMLElement && (target.matches("input, textarea, select") || target.isContentEditable)) return;
+  const inField = target instanceof HTMLElement && (target.matches("input, textarea, select") || target.isContentEditable);
+  // "/" pressed inside one of the arena's own search boxes used to be a silent
+  // no-op: a reader mid-query had to reach for Ctrl+A to replace what they had
+  // typed. Select that box's contents instead, so the next keystroke overwrites
+  // it — the same hand-off the guide's search box already gives, and the one
+  // Ctrl+K gives from anywhere on the page. Other fields (the feedback dialog's
+  // textarea) keep swallowing "/" so a slash typed there is still a slash.
+  if (slash && inField) {
+    if (target.id === "input-a" || target.id === "input-b") {
+      e.preventDefault();
+      target.select();
+    }
+    return;
+  }
+  if (inField && !searchKey) return;
   e.preventDefault();
   // Continue the matchup where the user left off: once one fighter is chosen,
   // the slash shortcut takes them straight to the other slot.
