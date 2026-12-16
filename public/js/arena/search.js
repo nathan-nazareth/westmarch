@@ -176,7 +176,15 @@ function normaliseQuery(q) {
       // never matches: the whole quoted string then falls through to the
       // near-miss path as one garbled token. Strip the curly family too, on
       // either end, so a quoted paste finds its fighter like a typed one.
-      .replace(/^[\u0022\u0027`]+|[\u0022\u0027`]+$/g, "")
+      // Pasted names sometimes arrive wrapped in parentheses, brackets or
+      // braces — "(Gandalf)", "[Sauron]" — straight from a glossary, a
+      // footnote, or a copied list entry. The quote strips above never
+      // matched them, so the wrapper chars rode into the scorer as token
+      // glue and demoted the hit to the near-miss path. Strip the same
+      // wrapper family on either end so a wrapped paste finds its fighter
+      // exactly like a typed name does; interior wrappers stay, so no
+      // legitimate spelling is harmed.
+      .replace(/^[\u0022\u0027`()\[\]{}<>]+|[\u0022\u0027`()\[\]{}<>]+$/g, "")
       .replace(/^[\u201C\u201D\u2018\u2019\u201E\u201F]+|[\u201C\u201D\u2018\u2019\u201E\u201F]+$/g, "")
       .replace(/^[?!.,;:\-–—_]+/, "")
       .replace(/[?!.,;:\-–—_]+$/, "")
