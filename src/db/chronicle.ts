@@ -151,16 +151,15 @@ export function fightTotal(db: ChronicleDb): number {
     // totalL1 refresh, which never touches the weak pair, so the SQL match
     // alone implies a non-null statement — the hot counter read drops the
     // redundant truthiness load with the value unchanged for every state.
-    // The mirror refresh is conditional: when this handle is already the L1
-    // pair, re-assigning the two module locals is pure write traffic on the
-    // alternating-handle steady state, where every read would otherwise pay
-    // two module-scope stores before the same .get(). Only a handle switch
-    // (the case that needs the pair to change) writes, so the mirrored cell
-    // is identical to before for every sequence of handles.
-    if (totalL1Db !== db) {
-      totalL1Db = db;
-      totalL1Stmt = weakL1Stmt!;
-    }
+    // The mirror refresh is unconditional on this branch: it is reached only
+    // when `db !== totalL1Db` (the first-branch guard above already returned
+    // for the matching handle), so a second handle can never find
+    // totalL1Db === db here — the former conditional's skip case was dead.
+    // Writing the pair every time is the only correct behaviour: a handle
+    // switch is exactly when the pair must move, and no call ever reaches
+    // this second branch with the pair already pointing at `db`.
+    totalL1Db = db;
+    totalL1Stmt = weakL1Stmt!;
     // totalL1Stmt is provably the same prepared SELECT as weakL1Stmt for this
     // handle: a handle switch just assigned it from weakL1Stmt above, and on
     // the already-current branch it was set to that same object on the last

@@ -218,12 +218,6 @@ input[type="range"] {
   -webkit-user-select: none;
 }
 
-/* Progress bars and meters fill in the deep gold accent like the other value controls, so a partial fill or a measured value reads inside the palette instead of the browser's default blue bar on the grey track. */
-progress,
-meter {
-  accent-color: var(--gold-deep);
-}
-
 /* Media players' native controls ride the same deep gold accent, so a video or audio scrubber and play badge read inside the palette beside the other value controls — an engine that does not apply accent-color to media controls keeps its own native chrome. */
 video,
 audio {
