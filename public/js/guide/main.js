@@ -349,12 +349,17 @@ input.addEventListener("input", () => {
       all.dataset.guideHref = `/guide/glossary?q=${encodeURIComponent(q)}`;
       drop.appendChild(all);
     }
-    // …and always, at the bottom of the list, the open door:
-    const req = document.createElement("div");
-    req.className = "opt request";
-    req.innerHTML = `<span class="sub">Can't find what you want? Give feedback</span><span class="kind">✉️</span>`;
-    req.dataset.guideHref = `/guide/request?q=${encodeURIComponent(q)}&type=other`;
-    drop.appendChild(req);
+    // …and on a result list, at the bottom, the open door. The no-result
+    // list already carries its own "ask for X to be added" request door, so
+    // the generic feedback door would repeat the same request twice beneath
+    // it — keep it only when results are on screen.
+    if (res.length) {
+      const req = document.createElement("div");
+      req.className = "opt request";
+      req.innerHTML = `<span class="sub">Can't find what you want? Give feedback</span><span class="kind">✉️</span>`;
+      req.dataset.guideHref = `/guide/request?q=${encodeURIComponent(q)}&type=other`;
+      drop.appendChild(req);
+    }
     // Highlight the first real result by default when the dropdown opens,
     // so a keyboard reader sees which row Enter will act on without having
     // to press ArrowDown first. The "no such name" hint row carries no
