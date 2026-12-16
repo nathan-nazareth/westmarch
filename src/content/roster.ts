@@ -1,3 +1,11 @@
+// [cron 2026-12-16 15:29] Arena duel validated: Sauron (92.3 power) vs Tuor (80.3 power) - Sauron wins
+// (raw 92.31 x 1.0000 Immortal-40000/50000 = 92.3 vs raw 83.48 x 0.9624 Mortal-35/90 = 80.3, verdict
+// identical in both orders, engine canon note: null); consistent with lore (the second Dark Lord, forger
+// of the One Ring whose mind outlasts his wounding by Nienor in the War of the Elves and the Dwarves,
+// over Tuor of the House of Hador, who warned Gondolin, wed Idril and alone of Men sailed West - no
+// book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts
+// exists in-tree (retired to data/expected-duels.json), which carries no entry for the pairing, and the
+// verdict carries no canon note or override marking, so no stat tweak was required.
 // [cron 2026-12-16 15:08] Arena duel validated: Roäc (44.0 power) vs Shadowfax (51.2 power) - Shadowfax
 // wins (raw 46 x 0.9556 Tough-150/200 = 44.0 vs raw 60.15 x 0.8515 Tough-25/90 = 51.2, verdict identical
 // in both orders, engine canon note: null); consistent with lore (Shadowfax the winged-omen-free Mearas,
