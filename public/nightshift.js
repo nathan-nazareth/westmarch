@@ -394,6 +394,24 @@ document.addEventListener("click", (e) => {
   setFilter(btn.dataset.filter);
 });
 
+// The filter chips and summary buttons are real <button> elements that a
+// keyboard reader can tab to, but without a Space/Enter handler on them the
+// tab stop is a dead end: pressing Enter or Space on a focused button
+// activates nothing — only a mouse click applies the view. A delegated
+// keydown on the document closes that gap with the same no-per-element-handler
+// shape the click listener above uses: when a [data-filter] button has focus
+// and Space or Enter is pressed, apply its filter exactly as the click path
+// would, and preventDefault so Space does not also scroll the board.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== " " && e.key !== "Enter") return;
+  const t = e.target instanceof Element ? e.target : null;
+  if (!t) return;
+  const btn = t.closest("[data-filter]");
+  if (!btn || btn.disabled || !btn.matches("button")) return;
+  e.preventDefault();
+  setFilter(btn.dataset.filter);
+});
+
 // Number keys 1-6 pick a view directly (1 all, 2 working, 3 done, 4 blocked,
 // 5 idle, 6 stale) and 0 returns to all: a reader watching one state of the
 // board switches with a single keypress instead of hunting for the button
