@@ -1903,6 +1903,12 @@ const HOT_FIGHT_SCAN = 8;
       // pre-cleared pendingRows replaces push: the array is already sized 0
       // and the element count is the loop counter `i` either way, so the
       // response is identical with no array-method dispatch per row.
+      // Hoist the pending ring array to a stack local: the ring walk re-read
+      // the closure-captured reference for every slot of the page, and the
+      // ring is the one construction-time array, so the local is
+      // byte-identical and the arena's most-polled read path drops the
+      // per-row closure-cell load.
+      const ring = pendingFights;
       let ringIdx = pendingSeq - 1;
       for (let i = 0; i < pendingCount; i++) {
         // Every slot is pre-initialised at construction, so the poll path
@@ -1911,7 +1917,7 @@ const HOT_FIGHT_SCAN = 8;
         // the pool starts at 0 and steps by 1 per row, so `i` replaces the
         // former separate `pooled` counter with one fewer increment and one
         // fewer subtraction on the arena's most-polled read path.
-        const entry = pendingFights[ringIdx & PENDING_HISTORY_MASK];
+        const entry = ring[ringIdx & PENDING_HISTORY_MASK];
         ringIdx--;
         const row = pendingRowPool[i];
         row.winner = entry.winner;
