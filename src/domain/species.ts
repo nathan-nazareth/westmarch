@@ -54,17 +54,21 @@ const normCache = new Map<string, string>();
 // roster and query traffic is almost entirely ASCII, so the fast lane wins
 // in practice; any non-ASCII input falls through to the unchanged full path,
 // so every output stays byte-identical.
-// ASCII detection by code-point walk instead of the anchored regex the
-// cache-miss path used to pay: the JIT turns the /../.test() call into a
-// RegExp engine dispatch (pattern compile check, lastIndex handling,
-// internal call) on every steady-state miss, while the loop is a single
-// indexed character-code compare per unit and bails early on the first
-// high-bit character — the same decision point the regex reached, minus
-// the engine. Same decision for every input: a string is ASCII-lane iff
-// every code unit is < 0x80.
+// ASCII detection by the sign bit of the UTF-16 code unit instead of a
+// charCodeAt walk: every non-ASCII code unit is >= 0x80, so (c & 0x80) is
+// non-zero exactly when it is — one AND plus one compare per unit, no
+// property load or indexed method call, and the early bail on the first
+// high-bit character is the same decision point the loop made.
+// The two diacritic-strip / slugify shapers are module constants, so a
+// non-ASCII cache miss no longer pays literal allocation plus a fresh
+// RegExp check per call; same pattern, byte-identical output.
+const DIACRITICS_RE = /[\u0300-\u036f]/g;
+const SLUG_STRIP_RE = /['’]/g;
+const SLUG_CLASS_RE = /[^a-z0-9]+/g;
+const SLUG_TRIM_RE = /^-|-$/g;
 function isAsciiOnly(s: string): boolean {
   for (let i = 0; i < s.length; i++) {
-    if (s.charCodeAt(i) > 127) return false;
+    if (s.charCodeAt(i) & 0x80) return false;
   }
   return true;
 }
@@ -80,7 +84,7 @@ export function normalize(s: string): string {
     ? key.toLowerCase().trim()
     : key
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(DIACRITICS_RE, "")
         .toLowerCase()
         .trim();
   // Evict a single oldest entry (FIFO via Map insertion order) instead of
@@ -111,9 +115,9 @@ export function slugify(s: string): string {
   const hit = slugCache.get(key);
   if (hit !== undefined) return hit;
   const out = normalize(key)
-    .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+    .replace(SLUG_STRIP_RE, "")
+    .replace(SLUG_CLASS_RE, "-")
+    .replace(SLUG_TRIM_RE, "");
   if (slugCache.size >= 512) {
     const oldest = slugCache.keys().next().value;
     if (oldest !== undefined) slugCache.delete(oldest);
