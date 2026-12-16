@@ -213,6 +213,9 @@ input[type="range"] {
   accent-color: var(--gold-deep);
   /* The range track skips the double-tap zoom delay like the other touch controls in the shared touch-action rule, so a tap-and-drag on the track responds at once on touch screens. */
   touch-action: manipulation;
+  /* Dragging the thumb paints the track's own fill instead of a rubber-band text selection creeping across the control, so a value control's gesture never leaves a selection smear beside it. */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* Progress bars and meters fill in the deep gold accent like the other value controls, so a partial fill or a measured value reads inside the palette instead of the browser's default blue bar on the grey track. */

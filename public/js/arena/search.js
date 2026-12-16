@@ -157,6 +157,13 @@ function normaliseQuery(q) {
   return normalize(
     String(q ?? "")
       .trim()
+      // A name copied out of a markdown source arrives wrapped in link syntax —
+      // "[Gandalf](/guide/gandalf)" or a bare "[Gandalf]" — which the wrapper
+      // edge-strips below would mangle into a glued, unmatchable token ("gandalf](…").
+      // Unwrap any link to its label text up front so the paste reaches the scorer
+      // shaped exactly like a typed name. Interior text is kept, so a genuine
+      // bracketed spelling is never harmed.
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
       // A name copied out of a sentence drags its possessive along — "Gandalf's"
       // or the typographic "Gandalf’s". No fighter name or alias ends in "'s",
       // so without this the query reaches the scorer as one garbled token and
