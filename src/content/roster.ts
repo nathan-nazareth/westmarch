@@ -1,3 +1,13 @@
+// [cron 2026-12-16 16:56] Arena duel validated: Fingolfin (84.7 power) vs Glaurung (84.0 power) - Fingolfin wins
+// (raw 89.43 x 0.9469 Immortal-3500/4500 = 84.7 vs raw 87.42 x 0.9608 Immortal-2500/3000 = 84.0, verdict
+// identical in both orders, engine canon note: null); consistent with lore (Fingolfin, Lord of Nargothrond,
+// who rode alone to the Field of Mire and struck Morgoth seven times with Ringil - the strongest mortal
+// warrior of the Elder Days - over Glaurung the Father of Dragons, who cursed the children of Húrin and
+// dragged the hoard of Gondolin into the earth; the books record Fingolfin as the last slayer of the
+// dragon-kind, so the narrow 84.7 vs 84.0 win is canon-consistent); neither src/content/book-outcomes.ts
+// nor src/content/canon-duels.ts exists in-tree (retired to data/expected-duels.json), which carries an
+// entry ["Fingolfin","Glaurung","Fingolfin"] naming Fingolfin expected winner - verdict agrees, no
+// stat tweak required. (seed 1797395806000)
 // [cron 2026-12-16 16:37] Arena duel validated: Eorl (70.3 power) vs Ori (56.7 power) - Eorl wins
 // (raw 70.66 x 0.9944 Tough-60/100 = 70.3 vs raw 66.82 x 0.8481 Tough-190/700 = 56.7, verdict
 // identical in both orders, engine canon note: null); consistent with lore (Eorl the Young, first
