@@ -281,12 +281,20 @@ export function prefill() {
     let msg = `“${esc(slug)}” isn’t in the roster — ${state[side]?.name ?? "a featured warrior"} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
     // A bad slug often means a typo, not a different warrior: offer the same
     // near-miss candidates the search box would, so the reader can fix the
-    // link instead of starting over. Only when the slug has no real token
-    // match at all (topScore 0) — a slug that genuinely matched a name but
-    // failed to resolve is not a typo, and a "did you mean" would just
-    // mislead. Keep it to the closest few names; a wall of warriors reads as
-    // noise next to the stand-in line.
-    if (topScore(slug) === 0) {
+    // link instead of starting over. Open the doors whenever the slug fails
+    // to resolve yet the search box still fuzzy-matched real names below the
+    // whole-word tier (topScore < 80): a typoed link like "gandalfs" or
+    // "gandal" scores in the substring/Levenshtein tiers (70/60) but today
+    // offers no one-click fix, forcing the reader to retype what the box
+    // already knows. The candidate filter below drops the stand-in and the
+    // settled opponent, so the doors never point back at the field the
+    // arena just built. At the strong tiers (whole-word 80, prefix 85, exact
+    // 100) the slug genuinely matched a name that failed to resolve — a Red
+    // Book folk with no arena record, not a typo — and a "did you mean" for
+    // the same name would just mislead, so the doors stay closed there.
+    // Keep it to the closest few names; a wall of warriors reads as noise
+    // next to the stand-in line.
+    if (topScore(slug) < 80) {
       const otherSide = side === "a" ? "b" : "a";
       const otherSlug = state[otherSide]?.slug;
       // Make each candidate a one-click, in-place suggestion the way the
