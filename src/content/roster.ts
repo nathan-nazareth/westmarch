@@ -1,3 +1,11 @@
+// [cron 2026-12-16 23:55] Arena duel validated: Olwë (66.8 power) vs Kíli (55.8 power) - Olwë wins
+// (raw 67.11 x 0.9950 Immortal-4400/4500 = 66.8 vs raw 73.38 x 0.7600 Tough-77/700 = 55.8, verdict
+// identical in both orders, engine canon note: null); consistent with lore (Olwë, the Elven lady of the
+// house of Elwë, whose long craft and lineage far outlast Kíli, the dwarf prince of Durin's house who
+// fell under the mountain of Erebor; no book pits the two in single combat, the pairing spans ages);
+// neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry for the pairing, and the verdict carries no canon
+// note or override marking, so no stat tweak was required. (seed 1797445609162)
 // [cron 2026-12-16 23:21] Arena duel validated: Maedhros (81.9 power) vs Eldacar (71.9 power) -
 // Maedhros wins (raw 85.94 x 0.9525 Immortal-3600/4500 = 81.9 vs raw 80.58 x 0.8921 Mortal-120/240 =
 // 71.9, verdict identical in both orders, engine canon note: null); consistent with lore (Maedhros,
