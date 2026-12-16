@@ -261,6 +261,13 @@ dialog {
   outline-offset: var(--focus-offset);
 }
 
+/* In forced-colours mode the lifted-gold ring would flatten to a system colour and disappear against the high-contrast canvas, so the ring falls back to the OS Highlight tone — the same fallback the arena's control rings already ride in style.css, now declared once on the shared floor so every ring on every page survives forced colours without each sheet re-declaring it. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
 /* Pointer focus draws no ring, so a mouse click on a control never leaves a stray gold outline behind. */
 :focus:not(:focus-visible) {
   outline: none;
