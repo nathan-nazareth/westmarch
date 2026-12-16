@@ -148,14 +148,20 @@ export function prefill() {
       if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.a.slug && c.duellable !== false);
       if (cand) {
         pick("b", cand, { setInput: true, quiet: true });
-        // A link naming only side A was backfilled quietly — say plainly on
-        // side B who stands in so the duel reads as a suggestion, not a pick.
-        if (!pb) {
+        // A link that did not deliver a resolvable side B was backfilled
+        // quietly — say plainly on side B who stands in so the duel reads as
+        // a suggestion, not a pick. Two cases: the link omitted side B, or it
+        // named one that could not be resolved. The latter must be said
+        // honestly — otherwise a stand-in silently replaces a name the user
+        // asked for, and the slot stays blank about a name the link carried.
+        if (!pb || resolveFighter(pb) === null) {
           const st = document.getElementById("search-status-b");
           // Append, not overwrite — the way every other prefill message in this
           // file does: the quiet backfill pick above can leave its own ready
           // hint in the slot, and clobbering it would lose that affordance.
-          const msg = `No side B in the link — ${cand.name} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
+          const msg = pb
+            ? `The link's side B (${pb}) could not be found — ${cand.name} stands in; press Resolve to start the duel, or pick anyone to change the field.`
+            : `No side B in the link — ${cand.name} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
           if (st) st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
         }
         // Side B stands in for a link that never validly named it: point a
@@ -171,14 +177,18 @@ export function prefill() {
       if (!cand) cand = store.roster.characters?.find(c => c.slug !== state.b.slug && c.duellable !== false);
       if (cand) {
         pick("a", cand, { setInput: true, quiet: true });
-        // A link naming only side B was backfilled quietly — say plainly on
-        // side A who stands in so the duel reads as a suggestion, not a pick.
-        if (!pa) {
+        // A link that did not deliver a resolvable side A was backfilled
+        // quietly — say plainly on side A who stands in so the duel reads as
+        // a suggestion, not a pick; the same honest case for a named-but-
+        // unresolvable side A as the side B backfill above.
+        if (!pa || resolveFighter(pa) === null) {
           const st = document.getElementById("search-status-a");
           // Append, not overwrite — consistent with the sibling backfill and
           // mirror-swap lines: a ready hint the quiet pick left in the slot
           // survives instead of being clobbered by the stand-in message.
-          const msg = `No side A in the link — ${cand.name} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
+          const msg = pa
+            ? `The link's side A (${pa}) could not be found — ${cand.name} stands in; press Resolve to start the duel, or pick anyone to change the field.`
+            : `No side A in the link — ${cand.name} stands in; press Resolve to start the duel, or pick anyone to change the field.`;
           if (st) st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
         }
         // Side A stands in for a link that never validly named it: point a
