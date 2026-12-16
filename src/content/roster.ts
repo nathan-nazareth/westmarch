@@ -1,3 +1,11 @@
+// [cron 2026-12-17 02:03] Arena duel validated: Orophin (39.5 power) vs Gothmog (85.2 power) - Gothmog wins
+// (raw 46.44 x 0.8500 Immortal-2000/4500 = 39.5 vs raw 89.40 x 0.9525 Immortal-40000/50000 = 85.2, verdict
+// identical in both orders, engine canon note: null); consistent with lore (Gothmog, Lord of Balrogs and
+// captain of Angband who slew Fingon at the Nirnaeth and fell to Ecthelion at Gondolin, over Orophin, a
+// march-warden of Lothlorien, brother of Haldir and Rumil, who fell at Amon Hen; no book pits the two in
+// single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired
+// to data/expected-duels.json), which carries no entry for the pairing, and the verdict carries no canon
+// note or override marking, so no stat tweak was required. (seed 1797453305378)
 // [cron 2026-12-17 01:38] Arena duel validated: Túrin (83.5 power) vs Frodo Baggins (55.0 power) -
 // Túrin wins (raw 85.74 x 0.9741 Mortal-33/90 = 83.5 vs raw 57.24 x 0.9605 Mortal-51/130 = 55.0, verdict
 // identical in both orders, engine canon note: null); consistent with lore (Túrin Turambar, who drove
