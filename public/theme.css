@@ -2004,6 +2004,23 @@ label:has(:disabled) {
   color: var(--text-mute);
 }
 
+/* A field the browser has filled in for the user takes the palette instead of the
+   engine's own pale fill and dark text, which would sit as a bright slab inside a
+   dark form. The inset shadow paints the field's own surface under the value and
+   the text-fill colour rides the shared text tone, so a filled-in field reads
+   exactly like one the user typed; the caret keeps the lifted gold the text-entry
+   caret rule already holds. The standard pseudo-class reaches the engines that do
+   not know the WebKit one the guide and arena search fields each carry for their
+   own panel, and those page rules stay more specific, so a page that already
+   answers autofill keeps its own wash. */
+input:autofill,
+textarea:autofill,
+select:autofill {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: 0 0 0 1000px var(--surface-1) inset;
+  caret-color: var(--gold-bright);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

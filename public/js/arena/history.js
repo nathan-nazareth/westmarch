@@ -380,7 +380,11 @@ if (histUl) {
   histUl.setAttribute("role", "log");
   histUl.setAttribute("aria-live", "polite");
   histUl.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") return;
+    // Ctrl/Cmd/Alt combos stay with the browser (Ctrl+Home scrolls the page to
+    // the top): only the bare Home/End keys walk the chronicle's rows, so a
+    // reader's browser-level shortcut is never swallowed by the list.
+    if ((e.key === "Home" || e.key === "End") && (e.ctrlKey || e.metaKey || e.altKey)) return;
     const target = e.target instanceof Element ? e.target : null;
     if (!target) return;
     // Focus is on a row's button (replay or stale-dismiss): step to the next
@@ -411,9 +415,21 @@ if (histUl) {
           return;
         }
       }
-      const next = e.key === "ArrowDown"
-        ? sibs[(idx + 1) % sibs.length]
-        : sibs[(idx - 1 + sibs.length) % sibs.length];
+      // Home/End jump straight to the ends of the visible page, the way a
+      // listbox does: a keyboard reader who has paged deep no longer has to
+      // arrow through every revealed row just to get back to the first (or on
+      // to the last) fight on screen. They ride the same focus-and-centre path
+      // the arrow steps use, so the hand-off looks and behaves identically.
+      // End deliberately stops at the last visible row — revealing the next
+      // page stays ArrowDown's job, so a key never moves focus onto a row the
+      // reader cannot see yet.
+      const next = e.key === "Home"
+        ? sibs[0]
+        : e.key === "End"
+          ? sibs[sibs.length - 1]
+          : e.key === "ArrowDown"
+            ? sibs[(idx + 1) % sibs.length]
+            : sibs[(idx - 1 + sibs.length) % sibs.length];
       if (next === li) return;
       e.preventDefault();
       const stepBtn = next.querySelector("button");
