@@ -1307,7 +1307,7 @@ export function wireSearchBoxes() {
             // plainly who is already standing where instead of a dead-end
             // "no warriors found".
             const isOpponent = !!(q && opponent && normalize(q) === normalize(opponent.name));
-            const near = !isOpponent && q ? searchRoster(q, opponent?.slug).slice(0, 2) : [];
+            const near = !isOpponent && q.length >= 2 ? searchRoster(q, opponent?.slug).slice(0, q.length >= 4 ? 5 : 3) : [];
             // A clickable door like the blur-miss link: each suggestion prefills
             // through the shared ?<side>=<slug> URL (the other side's slug rides
             // along so the click never clobbers a picked opponent), so a typo
