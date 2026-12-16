@@ -390,14 +390,22 @@ if (tapeEl) {
       // it is waiting for. Skipped under reduced motion, where the locked state
       // is already visible; null-guarded for a trimmed build where the button
       // is absent.
-      if (btn && !REDUCED) {
-        // Ride the shared --focus-width token like every other hand-off pulse
-        // in the arena, so a focus-width refresh re-tunes this cue too.
-        const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
-        btn.animate(
-          [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
-          { duration: 500, easing: "ease-out" },
-        );
+      if (btn) {
+        // A keyboard reader who pressed Enter/Space on a tape row is out of
+        // sight of the locked Resolve button on a long settled page: bring it
+        // into view first, exactly the way the document-level inert-S path
+        // does — "nearest" keeps an already-visible button in place, and the
+        // scroll honours reduced motion like every other arena hand-off.
+        btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+        if (!REDUCED) {
+          // Ride the shared --focus-width token like every other hand-off
+          // pulse in the arena, so a focus-width refresh re-tunes this cue too.
+          const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+          btn.animate(
+            [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+            { duration: 500, easing: "ease-out" },
+          );
+        }
       }
       return;
     }

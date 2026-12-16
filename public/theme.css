@@ -269,11 +269,7 @@ sub {
   line-height: 0;
 }
 
-/* Horizontal rules use the soft border tone, so section breaks sit quietly on the charcoal stack. */
-hr {
-  border: 0;
-  border-top: var(--hairline) solid var(--border-soft);
-}
+/* The first hr rule that carried only the border reset now lives with the divider rule further down, so the one source for the hairline stroke and the section-break margins sits in one place. */
 
 /* Images, portraits and inline SVG never overflow their column, so narrow screens keep the reading width intact. */
 img,
