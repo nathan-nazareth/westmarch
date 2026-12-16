@@ -1599,6 +1599,11 @@ th {
   font-variant-numeric: tabular-nums;
 }
 
+/* A header cell labels its column from the start edge, like the cells beneath it, so a stat table's headings sit over their figures instead of floating centred between columns as the browser's default table style leaves them. A page sheet that centres a header of its own still wins: this is the shared floor, not a page decision. */
+th {
+  text-align: start;
+}
+
 /* Preformatted and sample text share the shared mono stack, so code blocks and sample output never fall back to the browser's default monospace. */
 pre,
 samp {
