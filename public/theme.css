@@ -2,10 +2,13 @@
    Import this from every stylesheet; page css extends, never fights it. */
 
 /* Text selection picks up the Westmarch gold at low strength, so highlighted
-   passages read as part of the palette rather than the browser default. */
+   passages read as part of the palette rather than the browser default. The
+   wash rides the shared --gold accent through color-mix instead of a frozen
+   hex, so a gold refresh reaches the selection wash the same way the ::cue
+   panel and every other derived wash in this sheet already follows. */
 ::selection,
 ::-moz-selection {
-  background: rgba(201, 169, 97, 0.22);
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
   color: var(--text);
   /* A selected passage drops any inherited text-shadow, so a glowing headline's shadow never smears under the gold wash. */
   text-shadow: none;
@@ -13,7 +16,7 @@
 
 /* Highlighted passages (<mark>) take the same low-strength gold as selection, so search hits sit inside the palette. */
 mark {
-  background: rgba(201, 169, 97, 0.18);
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
   color: inherit;
   padding: 0 0.1em;
   border-radius: var(--r-xs);
@@ -24,7 +27,7 @@ mark {
 
 /* A passage a text-fragment link jumps to (:target-text) takes the same low-strength gold as selection, so a shared link's highlight sits inside the palette instead of the browser's default yellow. */
 ::target-text {
-  background: rgba(201, 169, 97, 0.22);
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
   color: var(--text);
   /* A jumped-to passage drops any inherited text-shadow exactly as a selected one does, so a glowing headline's shadow never smears under the gold wash. */
   text-shadow: none;
