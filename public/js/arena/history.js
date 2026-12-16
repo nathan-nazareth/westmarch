@@ -465,6 +465,19 @@ if (histUl) {
     e.preventDefault();
     moreBtn.click();
   });
+  // The natural "next page" key is PageDown: a keyboard reader paging a long
+  // chronicle reaches for it reflexively and previously found it inert - the
+  // Enter-on-list path above was the only key that paged. Ride the same
+  // delegated click so a PageDown tap gets the exact settle, scroll and
+  // focus-restore path a real "Show more" tap gets; hidden or in-flight
+  // (pagingPending) buttons fall through to the browser's own page scroll.
+  histUl.addEventListener("keydown", (e) => {
+    if (e.key !== "PageDown" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const moreBtn = $("history-show-more");
+    if (!moreBtn || moreBtn.hidden || moreBtn.disabled || pagingPending) return;
+    e.preventDefault();
+    moreBtn.click();
+  });
 }
 
 export const recordMatchup = (winner, loser) => {
