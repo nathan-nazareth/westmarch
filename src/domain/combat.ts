@@ -821,6 +821,14 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // same string the miss path would have read — one allocation per pair
     // for the whole cache's lifetime.
     if (resultCache.size < resultCap) resultCache.set(intKey, result);
+    // Mirror the stored result into the L1 slot as well: the miss probe above
+    // recorded l1ResultKey = intKey with l1Result = undefined, so without this
+    // mirror a repeat of the same pair (the steady state of the arena's hot
+    // route) fell back to a Map.get on every subsequent judgment. Adopting
+    // the stored object keeps the repeat at two property reads, exactly as
+    // the hit path above; the shared object is the same bit-identical result.
+    l1ResultKey = intKey;
+    l1Result = result;
     // Mirror the stored result into the L0 fighter-pair slots so a repeat
     // verdict for this exact ordered pair answers in two identity compares
     // before any power, slug or keying work on the next call.
