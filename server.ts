@@ -82,7 +82,12 @@ const dataFs: DataFs = {
     // purely a read accelerator — behaviour is unchanged, only the eviction
     // quality of the retained entries improves. The stamp reuses the single
     // clock read hoisted above the hit test.
-    contentCache.delete(name);
+    // A genuine miss holds no entry, so the unconditional delete paid a hash
+    // probe on every cold read for nothing; an expired entry (hit with a stale
+    // stamp) still needs the delete+set so insertion order keeps tracking
+    // recency. Guard the delete on the entry already loaded above — the cache
+    // contents and their order stay identical.
+    if (hit) contentCache.delete(name);
     contentCache.set(name, { at: now, text });
     if (contentCache.size > 1024) {
       // Evict the oldest half instead of clearing the whole map: a full
