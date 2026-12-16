@@ -1438,8 +1438,9 @@ mark { color: var(--ink); }
   clip: auto;
   margin: 0;
   padding: .5rem 1rem;
-  background: #14100a;
-  color: #c9a227;
+  /* The focused skip link's slab rides the shared charcoal and gold tokens instead of two frozen hexes, so a palette refresh reaches the affordance the same way it reaches every other gold wash in the sheet — one accent source, no literal. */
+  background: var(--surface-1, #14100a);
+  color: var(--gold, #c9a227);
   font-family: inherit;
   text-decoration: none;
 }
