@@ -1138,10 +1138,23 @@ dialog::backdrop {
   transition: opacity var(--t-med) var(--ease);
 }
 
-/* The transition above only has effect on the way out, so without a starting style the wash snaps to full strength on open and eases away on close. The starting style sets the open's from-point, so a modal darkens in beside the card it reveals instead of under it; an engine without @starting-style drops the block and keeps the instant wash, and the reduced-motion kill-switch at the foot of this file already flattens the transition it rides. */
+/* The transition above only has effect on the way out, so without a starting style the wash snaps to full strength on open and eases away on close. The starting style sets the open's from-point, so a modal darkens in beside the card it reveals instead of under it; an engine without @starting-style drops the block and keeps the instant wash, and the reduced-motion guard below halts the transition it rides where the universal kill-switch at the foot of this file cannot reach the box pseudo-element. */
 @starting-style {
   dialog::backdrop {
     opacity: 0;
+  }
+}
+
+/* The scrim's fade rides the transition above, and the universal
+   reduced-motion kill-switch at the foot of this file selects only
+   `*`, `*::before` and `*::after` — the box pseudo-element ::backdrop is
+   out of its reach, so the fade would still run under reduced motion.
+   The guard is declared here, beside the details-content entrance above,
+   which keeps the file's reduced-motion promise: a modal darkens
+   instantly instead of easing. */
+@media (prefers-reduced-motion: reduce) {
+  dialog::backdrop {
+    transition: none;
   }
 }
 
