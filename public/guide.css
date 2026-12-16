@@ -268,7 +268,8 @@ mark { color: var(--ink); }
 .spoiler-toggle {
   display: inline-flex; align-items: center; gap: var(--space-2);
   font: inherit; font-size: .82rem; color: var(--ink-soft);
-  background: color-mix(in srgb, var(--paper-raised) 55%, transparent); border: 1px solid var(--paper-edge);
+  /* The lantern's edge stroke rides the shared --hairline token instead of a free 1px, so a stroke refresh re-tunes the toggle beside every other hairline border in the sheet — one source, no new value. */
+  background: color-mix(in srgb, var(--paper-raised) 55%, transparent); border: var(--hairline) solid var(--paper-edge);
   border-radius: var(--radius-pill); padding: var(--sp-2) var(--sp-3); cursor: pointer;
   min-height: var(--control-height);
   transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease), background var(--duration) var(--ease), transform var(--duration-fast) var(--ease);
