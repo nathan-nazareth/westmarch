@@ -1,3 +1,11 @@
+// [cron 2026-12-17 01:38] Arena duel validated: Túrin (83.5 power) vs Frodo Baggins (55.0 power) -
+// Túrin wins (raw 85.74 x 0.9741 Mortal-33/90 = 83.5 vs raw 57.24 x 0.9605 Mortal-51/130 = 55.0, verdict
+// identical in both orders, engine canon note: null); consistent with lore (Túrin Turambar, who drove
+// Gurthang up into Glaurung's belly and stands among the greatest of Men in arms, over Frodo Baggins,
+// the Ring-bearer of the Shire, whose power was endurance and will rather than the sword; no book pits
+// the two in single combat, the pairing spans ages); neither src/content/book-outcomes.ts nor
+// src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json), which carries no entry
+// for the pairing and no override marking, so no stat tweak was required.
 // [cron 2026-12-17 01:22] Arena duel validated: King of the Dead (62.2 power) vs Lindir (43.8 power) -
 // King of the Dead wins (raw 82.82 x 0.7512 Immortal-Undead vs raw 47.72 x 0.9174 Immortal-4500/4500
 // = 43.8, verdict identical in both orders, engine canon note: null); consistent with lore (the dread
