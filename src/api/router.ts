@@ -1759,8 +1759,13 @@ const HOT_FIGHT_SCAN = 8;
         // share a single ring index instead of recomputing the mask and
         // re-reading the array for the write branch on every duel. The
         // slot exists from construction, so the read is a plain index —
-        // no nullable check, no lazy allocation branch.
-        const slot = pendingRing[pendingSeq & PENDING_HISTORY_MASK];
+        // no nullable check, no lazy allocation branch. Read the sequence
+        // into a plain local once: the hot duel path took it from the
+        // closure cell twice (the mask read and the pendingSeq++ compound
+        // below), so one read plus one write back keeps the ring slot
+        // byte-identical while dropping a per-duel closure-cell load.
+        const pseq = pendingSeq;
+        const slot = pendingRing[pseq & PENDING_HISTORY_MASK];
         // The cached result already carries the winner/loser names on its
         // FightSide objects; hoist both loads to stack locals so the ring
         // slot stores below pay two plain moves instead of two
@@ -1777,7 +1782,7 @@ const HOT_FIGHT_SCAN = 8;
         slot.winner = wName;
         slot.loser = lName;
         slot.foughtAt = stamp;
-        pendingSeq++;
+        pendingSeq = pseq + 1; // write the sequence back once from the local: same value as pendingSeq++, one fewer closure-cell read per duel
         pendingResponseVersion++; // the newest ring slot changed, so the pending page changes too
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
