@@ -1442,7 +1442,7 @@ const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).sl
               // title tooltip names the warrior up front so a mouse reader sees
               // exactly who the click will pick before it lands — the one-click
               // door stays a standard link, so the strict CSP holds.
-              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" title="Pick ${esc(c.name)}${c.duellable === false ? " (folk of the Red Book, no duel record)" : ""}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}${location.hash}">${esc(c.name)}${aliasHint(c, input.value.trim())}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>`;
+              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" title="Pick ${esc(c.name)}${c.duellable === false ? " (folk of the Red Book, no duel record)" : ""} into the ${side === "a" ? "first" : "second"} fighter slot" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}${location.hash}">${esc(c.name)}${aliasHint(c, input.value.trim())}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>`;
             const hintLink = near.length
               ? `, closest match${near.length > 1 ? "es" : ""} (click to pick): ${near.map(linkFor).join(" · ")}`
               : (() => {
