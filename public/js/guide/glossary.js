@@ -134,11 +134,20 @@ export async function renderGlossary(presetQuery = "") {
   function current() {
     const q = glossNorm(filterInput.value.trim());
     const kf = GLOSS_KINDS.find((k) => k.key === kind).match;
+    // Every typed word must appear somewhere in the entry — in any order, and
+    // across the name, the other names, the sub-line and the gloss: "grey
+    // gandalf" finds "Gandalf the Grey" exactly as "gandalf grey" does. The
+    // old single-substring test read a two-word query as one literal phrase,
+    // so the most natural thing a reader types (a name plus a word that is in
+    // it, in either order) fell straight to the empty state. The words are
+    // split once here rather than per entry, so a long glossary still costs
+    // one pass per keystroke.
+    const words = q ? q.split(/\s+/).filter(Boolean) : [];
     return all.filter((e) => {
       if (!kf(e)) return false;
-      if (!q) return true;
+      if (!words.length) return true;
       const hay = glossNorm([e.name, e.sub, e.gloss, ...(e.aliases || [])].join(" "));
-      return hay.includes(q);
+      return words.every((w) => hay.includes(w));
     });
   }
 
