@@ -1972,6 +1972,11 @@ rp {
   color: var(--text-mute);
 }
 
+/* A label whose own control is disabled takes the muted tone, so a locked field's caption reads as unavailable beside the dimmed control it names — the same signal the disabled fieldset's legend already carries. A control inside a disabled fieldset counts as disabled, so a locked group's labels recede with it. An engine without :has() drops the rule and keeps the plain caption. */
+label:has(:disabled) {
+  color: var(--text-mute);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
