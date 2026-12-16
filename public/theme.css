@@ -2085,6 +2085,17 @@ details[open]::details-content {
   }
 }
 
+/* An open dialog fades up from nothing when it arrives, so a panel enters softly instead of snapping into place against its scrim — the same opacity-only entrance the details disclosure above already gives its revealed content, riding the same 160ms ease-out step so the two soft arrivals read as one motion language. The transition rides the open state alone, so a dialog that closes leaves at once rather than holding its shadow while it fades; an engine without @starting-style shows the panel at full strength and needs no fallback. This rule is declared on the plain open element, not a box pseudo-element, so the reduced-motion kill-switch at the foot of the file already flattens the transition there — no second guard is needed here, unlike the details entrance. */
+dialog[open] {
+  transition: opacity 160ms ease-out;
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+  }
+}
+
 /* A label whose own control is disabled takes the muted tone, so a locked field's caption reads as unavailable beside the dimmed control it names — the same signal the disabled fieldset's legend already carries. A control inside a disabled fieldset counts as disabled, so a locked group's labels recede with it. An engine without :has() drops the rule and keeps the plain caption. */
 label:has(:disabled) {
   color: var(--text-mute);
