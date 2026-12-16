@@ -33,6 +33,14 @@ mark {
   text-shadow: none;
 }
 
+/* The passages a find-in-page search lights up (:search-text) take the same low-strength gold as a selection and a jumped-to passage, so a search hit reads inside the palette instead of the browser's default yellow. It sits one step under the arrival marker's wash, so a search hit over a jumped-to passage stays distinguishable. An engine without the pseudo-element drops the rule and keeps its own highlight. */
+::search-text {
+  background: color-mix(in srgb, var(--gold) 16%, transparent);
+  color: var(--text);
+  /* A searched passage drops any inherited text-shadow exactly as a selected or jumped-to one does, so a glowing headline's shadow never smears under the gold wash. */
+  text-shadow: none;
+}
+
 /* A misspelled word in a spell-checked field takes the ember alert tone for its
    squiggle, so a typo flagged in the request box reads in the palette instead of
    the browser's default red. Each engine gets its own rule: an engine that does

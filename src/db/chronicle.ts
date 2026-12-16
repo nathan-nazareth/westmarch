@@ -150,8 +150,16 @@ export function fightTotal(db: ChronicleDb): number {
     // totalL1 refresh, which never touches the weak pair, so the SQL match
     // alone implies a non-null statement — the hot counter read drops the
     // redundant truthiness load with the value unchanged for every state.
-    totalL1Db = db;
-    totalL1Stmt = weakL1Stmt!;
+    // The mirror refresh is conditional: when this handle is already the L1
+    // pair, re-assigning the two module locals is pure write traffic on the
+    // alternating-handle steady state, where every read would otherwise pay
+    // two module-scope stores before the same .get(). Only a handle switch
+    // (the case that needs the pair to change) writes, so the mirrored cell
+    // is identical to before for every sequence of handles.
+    if (totalL1Db !== db) {
+      totalL1Db = db;
+      totalL1Stmt = weakL1Stmt!;
+    }
     return weakL1Stmt!.get().n as number;
   }
   const stmt = cachedStatement(db, SELECT_TOTAL_SQL);
