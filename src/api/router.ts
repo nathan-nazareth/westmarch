@@ -1821,7 +1821,11 @@ const HOT_FIGHT_SCAN = 8;
         // Cold-start trims stay untouched: a queue-empty flush driven by
         // trimDueIdle still runs through flushAndTrimInTx's own idle
         // early-out.
-        if (fightQueueLen >= FIGHT_QUEUE_MAX) flushAndTrimInTx();
+        // The post-append local q already holds fightQueueLen, so the flush
+        // gate reads the stack local instead of the closure cell: one fewer
+        // per-duel closure load on the arena's hottest write route, with a
+        // byte-identical condition.
+        if (q >= FIGHT_QUEUE_MAX) flushAndTrimInTx();
       }
       // The adapter serializes json ApiResults with JSON.stringify per
       // request. A judged pair's body is fixed, so the string is memoized
