@@ -170,12 +170,23 @@ function gzipCached(jsonStr: string): Buffer {
       gzipCache.set(jsonStr, hit);
       gzipFrontKey = gzipCache.keys().next().value ?? null;
     }
+    // Refresh the L1 pair on every hit: the recurring payload re-GETs the
+    // same key next time and answers at the entry check above, so the Map
+    // probe is skipped entirely. The stored value is the same Buffer the
+    // cache holds, so the bytes are unchanged.
+    gzipL1Key = jsonStr;
+    gzipL1Buf = hit;
     return hit;
   }
   const gz = gzipSync(jsonStr, GZIP_OPTS);
   if (gzipCache.size === 0) gzipFrontKey = jsonStr;
   gzipCache.set(jsonStr, gz);
   gzipCacheBytes += jsonStr.length + gz.length;
+  // The fresh entry becomes the L1 pair: the recurring payload of the next
+  // request (the common case for the memoized fight/stats bodies) skips the
+  // Map probe and the eviction walk entirely on its repeat read.
+  gzipL1Key = jsonStr;
+  gzipL1Buf = gz;
   while (
     gzipCache.size > GZIP_CACHE_MAX_ENTRIES ||
     gzipCacheBytes > GZIP_CACHE_MAX_BYTES
@@ -185,6 +196,12 @@ function gzipCached(jsonStr: string): Buffer {
     const buf = gzipCache.get(oldest);
     gzipCacheBytes -= oldest.length + (buf?.length ?? 0);
     gzipCache.delete(oldest);
+    // A payload larger than the whole byte budget can evict itself: clear
+    // the L1 pair on that eviction so it never serves a dropped entry.
+    if (oldest === gzipL1Key) {
+      gzipL1Key = null;
+      gzipL1Buf = null;
+    }
     gzipFrontKey = gzipCache.keys().next().value ?? null;
   }
   return gz;
