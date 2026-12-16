@@ -121,6 +121,7 @@ export function matchPortraitFile(files, keys) {
 function scanPortraitFile(files, keys) {
   let best = null;
   let bestRank = Infinity;
+ 
   for (const f of files) {
     const shape = shapeOf(f);
     const rank = shape.rank;

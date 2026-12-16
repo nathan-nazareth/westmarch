@@ -38,11 +38,12 @@ const statementCache = new WeakMap<ChronicleDb, Map<string, ChronicleStatement>>
 // db is byte-identical to before and the value is the same plain number.
 let totalL1Db: ChronicleDb | null = null;
 let totalL1Stmt: ChronicleStatement | null = null;
-// No mirror for the trim watermark: the steady-state trims between duels
-// exit on the two cheap guards without ever touching the watermark, so a
-// mirrored last-trimmed pair paid an identity-compare branch per call
-// while the WeakMap read it mirrored costs one hash on the rare batch
-// that actually writes. The WeakMap is the single source of truth.
+// The trim watermark below (trimL1Db/trimL1Total) is a single-slot last-used
+// (db, total) pair: steady-state trims on the hot handle repeat one database,
+// so the guard read costs two identity compares instead of a WeakMap hash,
+// while a second handle still misses to the WeakMap — the single source of
+// truth — and refreshes the pair, so a second handle can never run a stale
+// trim level owned by the first.
 
 /** Rows of fight history the database keeps.
  *
