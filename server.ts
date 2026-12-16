@@ -149,7 +149,15 @@ let gzipCacheBytes = 0;
 // cannot reach it, and the iterator recompute is paid only on the rare
 // front-hit refresh and the miss-path eviction loop below.
 let gzipFrontKey: string | null = null;
+// L1 pair: the JSON hot payloads re-GET the same gzip on every request, and
+// the full-string Map.get re-hashes the entire payload each time. The L1 pair
+// retains the last key/value, so the recurring steady-state payload answers
+// with two identity compares before the Map is touched; the returned value
+// is the same Buffer object the cache holds, so the bytes are unchanged.
+let gzipL1Key: string | null = null;
+let gzipL1Buf: Buffer | null = null;
 function gzipCached(jsonStr: string): Buffer {
+  if (gzipL1Key !== null && jsonStr === gzipL1Key) return gzipL1Buf!;
   const hit = gzipCache.get(jsonStr);
   if (hit) {
     // Recency refresh only where eviction can reach it: an entry that is

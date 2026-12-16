@@ -1063,7 +1063,7 @@ fieldset {
      card and heading rules. */
   scroll-margin-top: var(--sp-6);
   background: var(--surface-1);
-  border: 1px solid var(--border-soft);
+  border: var(--hairline) solid var(--border-soft);
   border-radius: var(--r-md);
   padding: var(--sp-4);
 }
