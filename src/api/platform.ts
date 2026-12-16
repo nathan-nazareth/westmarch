@@ -98,9 +98,18 @@ export function stmtFrom(raw: {
   const hit = stmtFromCache.get(raw);
   if (hit) return hit;
   const wrapped: Stmt & { prepare?: (sql: string) => any } = {
-    all: (...p) => (p.length === 1 && Array.isArray(p[0]) ? raw.all(...p[0]) : raw.all(...p)),
-    get: (...p) => ((p.length === 1 && Array.isArray(p[0]) ? raw.get(...p[0]) : raw.get(...p)) ?? undefined),
-    run: (...p) => (p.length === 1 && Array.isArray(p[0]) ? raw.run(...p[0]) : raw.run(...p)),
+    // A single-array dispatch passes the array through unspread: bun:sqlite,
+    // node:sqlite and sql.js all accept one array argument, while spreading
+    // that array into a native statement's varargs makes the engine build a
+    // fresh argument array on the native call — the flush chunk walk (the
+    // hottest DB write path) re-paid that allocation on every chunk INSERT
+    // although the retained fightArgs buffers could be reused as-is.
+    // Multiple scalar args keep the spread; zero args answer directly. The
+    // bound values are the same arrays, so every statement sees
+    // byte-identical parameters on every call.
+    all: (...p) => (p.length === 1 && Array.isArray(p[0]) ? raw.all(p[0]) : p.length ? raw.all(...p) : raw.all()),
+    get: (...p) => ((p.length === 1 && Array.isArray(p[0]) ? raw.get(p[0]) : p.length ? raw.get(...p) : raw.get()) ?? undefined),
+    run: (...p) => (p.length === 1 && Array.isArray(p[0]) ? raw.run(p[0]) : p.length ? raw.run(...p) : raw.run()),
     // bun:sqlite provides prepare on its Database instance; forward it so
     // router.ts can cache compiled statements across requests instead of
     // recompiling every fresh SQL string.
