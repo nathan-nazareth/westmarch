@@ -95,7 +95,7 @@ export const TIMELINE: readonly TimelineEra[] = [
       {
         year: "Years of the Trees",
         title: "Melkor is taken and chained",
-        text: "[[tulkas|Tulkas]] caught [[melkor-prime|Melkor]] fleeing and drove him back to the gates of [[utumno|Utumno]], and the Valar broke his fortress and bound him in Ainkar, the unbreakable chain that [[tulkas|Tulkas]], [[manwe|Manwë]] and [[aule|Aulë]] wrought together — not the first Angainor, which Melkor himself had shattered — and shut him in the halls of [[mandos|Mandos]] for three ages. But his brood escaped the ruin: the Balrogs, his own kindred, fled and lay hidden beneath the mountains in the East, where they waited for the day when Melkor should be loosed.",
+        text: "[[tulkas|Tulkas]] alone could catch [[melkor-prime|Melkor]] flying, and drove him back to the gates of [[utumno|Utumno]]. There the Valar broke the fortress, and [[aule|Aulë]] bound him with the chain Angainor, which [[tulkas|Tulkas]] and [[manwe|Manwë]] had forged with him; and he was shut in the halls of [[mandos|Mandos]] for three ages. Yet not even the ruin of Utumno scattered everything: the Balrogs, the fire-spirits of [[melkor-prime|Melkor]]'s house, fled and lay hidden in the deep fastnesses of the East, waiting for the day when their lord should be loosed. In the North, where the lamps had fallen, the first Elves were wakened and the Valar gathered them toward the West — a tale told later in these chronicles under the years of the Trees.",
       },
       {
         year: "Years of the Trees",
