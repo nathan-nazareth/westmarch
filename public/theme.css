@@ -150,6 +150,11 @@ input[type="radio"] {
   touch-action: manipulation;
 }
 
+/* A checkbox in its indeterminate state carries the muted tone instead of the checked accent, so a half-set toggle reads as "undecided" beside its fully committed siblings — the same quiet step the disabled and read-only floors already give the inert tiers. An engine that drops accent-color here keeps the native indeterminate paint, which never clashes with the palette. */
+input[type="checkbox"]:indeterminate {
+  accent-color: var(--text-mute);
+}
+
 /* Disabled controls show the not-allowed cursor, so an inert button never looks clickable. */
 button:disabled,
 [aria-disabled="true"] {

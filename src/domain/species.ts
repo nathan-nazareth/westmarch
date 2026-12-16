@@ -54,7 +54,20 @@ const normCache = new Map<string, string>();
 // roster and query traffic is almost entirely ASCII, so the fast lane wins
 // in practice; any non-ASCII input falls through to the unchanged full path,
 // so every output stays byte-identical.
-const ASCII_ONLY = /^[\x00-\x7f]*$/;
+// ASCII detection by code-point walk instead of the anchored regex the
+// cache-miss path used to pay: the JIT turns the /../.test() call into a
+// RegExp engine dispatch (pattern compile check, lastIndex handling,
+// internal call) on every steady-state miss, while the loop is a single
+// indexed character-code compare per unit and bails early on the first
+// high-bit character — the same decision point the regex reached, minus
+// the engine. Same decision for every input: a string is ASCII-lane iff
+// every code unit is < 0x80.
+function isAsciiOnly(s: string): boolean {
+  for (let i = 0; i < s.length; i++) {
+    if (s.charCodeAt(i) > 127) return false;
+  }
+  return true;
+}
 export function normalize(s: string): string {
   // String hot-path fast lane: every recurring caller passes a plain string,
   // so the identity read skips the String(s ?? "") wrap and its null-check
@@ -63,7 +76,7 @@ export function normalize(s: string): string {
   const key = typeof s === "string" ? s : String(s ?? "");
   const hit = normCache.get(key);
   if (hit !== undefined) return hit;
-  const out = ASCII_ONLY.test(key)
+  const out = isAsciiOnly(key)
     ? key.toLowerCase().trim()
     : key
         .normalize("NFD")
