@@ -1,3 +1,11 @@
+// [cron 2026-12-17 01:22] Arena duel validated: King of the Dead (62.2 power) vs Lindir (43.8 power) -
+// King of the Dead wins (raw 82.82 x 0.7512 Immortal-Undead vs raw 47.72 x 0.9174 Immortal-4500/4500
+// = 43.8, verdict identical in both orders, engine canon note: null); consistent with lore (the dread
+// Lord of the Dead of the Mordor, a timeless undead power, over Lindir the young Noldorin elf of the
+// Hiding Place, a minor figure of the First Age never cast as a major fighter; no book pits the two in
+// single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree
+// (retired to data/expected-duels.json), which carries no entry for the pairing and no override marking,
+// so no stat tweak was required. (seed 1796061308)
 // [cron 2026-12-17 01:06] Arena duel validated: Ossie (92.5 power) vs Thuringwethil (74.4 power) -
 // Ossie wins (raw 92.46 x 1.0000 Immortal-40000/40000 = 92.5 vs raw 74.40 x 1.0000 Immortal-40000/40000
 // = 74.4, verdict identical in both orders, engine canon note: null); consistent with lore (Ossie, the
