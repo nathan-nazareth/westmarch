@@ -173,6 +173,24 @@ document.addEventListener("focusin", (e) => {
 document.addEventListener("focusout", (e) => {
   if (e.target.closest?.(".hint-word")) hideTip();
 });
+// A keyboard reader with a hint word focused has no pointer to travel with:
+// ArrowRight / ArrowLeft now hop to the next / previous glossed term in
+// document order (the same order a Tab run takes), and the existing focus
+// hookup lifts each new word's gloss along the way. Only intercepted while
+// a hint word actually has focus, so arrows in real inputs never change
+// hands.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const word = e.target.closest?.(".hint-word");
+  if (!word) return;
+  const words = [...content().querySelectorAll(".hint-word")];
+  const i = words.indexOf(word);
+  if (i === -1) return;
+  const next = words[e.key === "ArrowRight" ? i + 1 : i - 1];
+  if (!next) return;
+  e.preventDefault();
+  next.focus();
+});
 
 // ── Page hookup ──
 
