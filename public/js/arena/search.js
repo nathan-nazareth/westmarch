@@ -186,6 +186,13 @@ function normaliseQuery(q) {
       // legitimate spelling is harmed.
       .replace(/^[\u0022\u0027`()\[\]{}<>]+|[\u0022\u0027`()\[\]{}<>]+$/g, "")
       .replace(/^[\u201C\u201D\u2018\u2019\u201E\u201F]+|[\u201C\u201D\u2018\u2019\u201E\u201F]+$/g, "")
+      // Pasted names copied from markdown or rich-text sources can arrive wrapped
+      // in emphasis markers — "*Gandalf*", "**Gandalf**", "_Gandalf_", `Gandalf` —
+      // which none of the wrapper strips above matched: the markers rode into the
+      // scorer as stray leading/trailing characters and demoted a clean hit to
+      // the near-miss list. Strip the same marker family on either end, interior
+      // markers kept, so an emphasized paste finds its fighter like a typed one.
+      .replace(/^[*_`~]+|[*_`~]+$/g, "")
       .replace(/^[?!.,;:\-–—_]+/, "")
       .replace(/[?!.,;:\-–—_]+$/, "")
       // Pasted and shared names often carry joining hyphens or dashes
