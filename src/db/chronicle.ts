@@ -311,16 +311,20 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // identity-compare read of the prepared DELETE; a miss (a second handle
   // or the first call) refreshes through cachedStatement — the statement
   // cache — so the mirror always holds this handle's own prepared DELETE
-  // and never crosses handles.
+  // and never crosses handles. The single write path below runs the
+  // resolved statement: the L1 hit skips the cachedStatement frame and the
+  // miss falls through to the cache, so the two branches were never
+  // separate code paths in effect — both ran the same statement and wrote
+  // the same watermark — and one path keeps the hot trim at two identity
+  // compares on a hit with no duplicated frames on the miss.
+  let delStmt: ChronicleStatement;
   if (trimStmtL1Db === db && trimStmtL1Stmt !== null) {
-    const res = trimStmtL1Stmt.run(cutoff);
-    lastTrimmedTotal.set(db, total);
-    trimL1Total = total;
-    return res?.changes ?? 0;
+    delStmt = trimStmtL1Stmt;
+  } else {
+    delStmt = cachedStatement(db, DELETE_OLD_SQL);
+    trimStmtL1Db = db;
+    trimStmtL1Stmt = delStmt;
   }
-  const delStmt = cachedStatement(db, DELETE_OLD_SQL);
-  trimStmtL1Db = db;
-  trimStmtL1Stmt = delStmt;
   const res = delStmt.run(cutoff);
   lastTrimmedTotal.set(db, total);
   trimL1Total = total;
