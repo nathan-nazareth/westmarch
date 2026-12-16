@@ -144,10 +144,15 @@ export function fightTotal(db: ChronicleDb): number {
   // handle — reuse that cached statement object directly instead of paying the
   // WeakMap.get + Map.get fall-through. It is the identical object
   // cachedStatement would return, so the read is byte-identical.
-  if (db === weakL1Db && weakL1Sql === SELECT_TOTAL_SQL && weakL1Stmt) {
+  if (db === weakL1Db && weakL1Sql === SELECT_TOTAL_SQL) {
+    // weakL1Stmt is provably live here: the weak mirror is written atomically
+    // by cachedStatement (SQL and statement together) and by this path's own
+    // totalL1 refresh, which never touches the weak pair, so the SQL match
+    // alone implies a non-null statement — the hot counter read drops the
+    // redundant truthiness load with the value unchanged for every state.
     totalL1Db = db;
-    totalL1Stmt = weakL1Stmt;
-    return weakL1Stmt.get().n as number;
+    totalL1Stmt = weakL1Stmt!;
+    return weakL1Stmt!.get().n as number;
   }
   const stmt = cachedStatement(db, SELECT_TOTAL_SQL);
   totalL1Db = db;
