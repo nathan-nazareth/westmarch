@@ -239,8 +239,19 @@ document.addEventListener("DOMContentLoaded", () => {
       inputB.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       inputB.select();
     } else {
+      // A shared link lands the reader on an armed Resolve button: a mouse reader
+      // sees no focus ring on a plain button, so the brief outline pulse — the
+      // same guard the "f" shortcut's hand-off applies — draws the eye to the
+      // control that is ready to fire, and is skipped under reduced motion.
       fightBtn.focus({ preventScroll: true });
       fightBtn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+      if (!REDUCED) {
+        const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+        fightBtn.animate(
+          [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+          { duration: 500, easing: "ease-out" },
+        );
+      }
     }
   } else if (inputA) {
     // On a fresh board, the most useful place for the hands is the first
