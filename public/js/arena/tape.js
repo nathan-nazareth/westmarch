@@ -585,7 +585,12 @@ document.addEventListener("keydown", (e) => {
   // of sight of the Swap button: a brief pulse on it shows the lineup did
   // actually flip, so the shortcut's effect is visible even when the button
   // itself was never targeted. Skipped under reduced motion, the way the
-  // inert path above skips its lock pulse.
+  // inert path above skips its lock pulse. The pulse only lands where the
+  // reader can see it: bring the button into view first — "nearest" keeps a
+  // button already on screen in place — exactly the way the inert path's
+  // lock pulse does, so the cue doesn't glow on an off-screen button nobody
+  // sees. The scroll honours reduced motion like every other hand-off.
+  swap.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   if (!REDUCED) {
     // Ride the shared --focus-width token like every other hand-off pulse in
     // the arena, so a focus-width refresh re-tunes the swap-landed cue too.
