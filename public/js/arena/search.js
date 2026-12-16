@@ -227,6 +227,15 @@ function normaliseQuery(q) {
     // prefix hit (85), so nothing can disappear from the results.
     .replace(/['\u2019]s(?=\s|$)/g, "")
     .replace(/s['\u2019](?=\s|$)/g, "")
+    // A pasted or dictated name sometimes arrives wearing an article —
+    // “the White Council”, “a Balrog” — and the bare article word scores
+    // nothing against any fighter, dragging the whole query down the
+    // near-miss path. Drop a leading “the ” / “a ” / “an ” (word boundary:
+    // the next character must be whitespace, so “Amon” and “Anar” are
+    // untouched) so an article-wrapped paste matches exactly like the bare
+    // name. Only position 0 is stripped, so an interior article — “the Grey”
+    // in “Gandalf the Grey” — is never touched.
+    .replace(/^(?:the|an|a)(?=\s)/i, "")
   );
 }
 
