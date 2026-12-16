@@ -186,8 +186,12 @@ document.addEventListener("keydown", (e) => {
   const words = [...content().querySelectorAll(".hint-word")];
   const i = words.indexOf(word);
   if (i === -1) return;
-  const next = words[e.key === "ArrowRight" ? i + 1 : i - 1];
-  if (!next) return;
+  // Wrap at either end: on the last word, ArrowRight circles back to the
+  // first, and on the first word, ArrowLeft jumps to the last. A keyboard
+  // reader running through a densely glossed chapter can keep cycling the
+  // terms without re-Tabbing from the top of the page; the existing focus
+  // hookup lifts each new word's gloss along the way.
+  const next = words[e.key === "ArrowRight" ? (i + 1) % words.length : (i - 1 + words.length) % words.length];
   e.preventDefault();
   next.focus();
 });
