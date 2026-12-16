@@ -238,6 +238,17 @@ export async function renderGlossary(presetQuery = "") {
     e.preventDefault();
     kind = mapped;
     for (const b of document.querySelectorAll(".gloss-kind")) b.classList.toggle("on", b.dataset.kind === mapped);
+    // A keyboard reader who picked the kind by number is stranded on whatever
+    // control held focus before the keys; hand the keys to the newly active
+    // kind button — the same hand-off the letter-rail jumps give the letter
+    // heading — so the next Tab continues from the control that now owns the
+    // state. preventScroll + nearest keeps the settled viewport in step with
+    // the motion-aware scrollToList below.
+    const active = document.querySelector(`.gloss-kind[data-kind="${mapped}"]`);
+    if (active) {
+      active.focus({ preventScroll: true });
+      active.scrollIntoView({ block: "nearest" });
+    }
     paint();
     scrollToList();
   };
