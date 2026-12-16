@@ -169,7 +169,26 @@ export function fightTotal(db: ChronicleDb): number {
     // value is the same .get() either way, so the read stays byte-identical.
     return totalL1Stmt!.get().n as number;
   }
-  const stmt = cachedStatement(db, SELECT_TOTAL_SQL);
+  // The two inline L1 hits above have failed, so cachedStatement's own L1
+  // check (the identical (db, sql) identity compare) is provably false on
+  // this call: the steady-state handle-switch read inlines the WeakMap
+  // lookup instead — one redundant compare and one call-frame entry off
+  // the hot path — and refreshes both L1 pairs exactly as
+  // cachedStatement would, so the statement and the mirrors stay
+  // byte-identical.
+  let cache = statementCache.get(db);
+  if (!cache) {
+    cache = new Map();
+    statementCache.set(db, cache);
+  }
+  let stmt = cache.get(SELECT_TOTAL_SQL);
+  if (!stmt) {
+    stmt = db.prepare(SELECT_TOTAL_SQL);
+    cache.set(SELECT_TOTAL_SQL, stmt);
+  }
+  weakL1Db = db;
+  weakL1Sql = SELECT_TOTAL_SQL;
+  weakL1Stmt = stmt;
   totalL1Db = db;
   totalL1Stmt = stmt;
   return stmt.get().n as number;
