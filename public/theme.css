@@ -166,6 +166,11 @@ select {
   cursor: pointer;
 }
 
+/* A disabled option in a select listbox dims to the muted tone like the other inert fields, so an unselectable entry recedes beside the live choices instead of sitting in the engine's own default grey — the same quiet signal the disabled control already carries in the shared floor. */
+option:disabled {
+  color: var(--text-mute);
+}
+
 /* Range slider thumbs show the pointer cursor like the other interactive controls, so the value control reads as pressable within the same family. */
 input[type="range"] {
   cursor: pointer;
