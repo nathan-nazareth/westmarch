@@ -869,8 +869,6 @@ ${placeholders}`,
   // for every relation the page happens to mention.
   const nameOf = (slug: string) => relationsData().names.get(slug) ?? null;
 
-  // Duel counter since the last trim — the chronicle is trimmed in batches.
-  let fightsSinceTrim = 0;
   // Monotonic trim guard for the router's inline DELETE: MAX(id) never
   // decreases, so once a batch has trimmed at total T a repeat trim at the
   // same T (a zero-row flush that still opened the write transaction because
@@ -1787,26 +1785,24 @@ const HOT_FIGHT_SCAN = 8;
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
         // batches so the duel path stays cheap. MAX(id) still counts them all.
-        // Fold the counter advance into the guard: the old form wrote the
-        // closure cell and then re-read it for the compare — one write and one
-        // read instead, and the batch boundary (fightsSinceTrim = 0 inside the
-        // guard) lands on the very same duel, so flush cadence is unchanged.
-        if (++fightsSinceTrim >= SLACK) {
-          fightsSinceTrim = 0;
-          // The append above has just queued this duel, so the queue is never
-          // empty on a batch boundary: the former fightQueueLen === 0 skip
-          // branch was unreachable dead work. flushAndTrimInTx carries the
-          // same no-op guard (skip the BEGIN/COMMIT journal write when there
-          // is nothing to flush and no due trim), so handing every batch
-          // boundary to it removes the duplicated test and its locals from the
-          // hot duel path - one call, same behaviour.
-          flushAndTrimInTx();
-        // No overflow guard anymore: the batch boundary above flushes on the
-        // very duel where qLen first reaches FIGHT_QUEUE_MAX, so the state
-        // past every flush has qLen below the bound - the former second
-        // queue compare on the hot duel path was unreachable dead work and
-        // is dropped (one compare and branch prediction per duel, freed).
-        }
+        // Trim in batches so the duel path stays cheap. MAX(id) still counts them all.
+        // The flush boundary rides the monotonic trim watermark instead of its own
+        // batch counter: flushAndTrimInTx trims exactly when
+        // totalFights - lastInlineTrimTotal >= FIGHT_SLACK, and at every flush
+        // totalFights is precisely MAX(id), so the watermark reaches
+        // FIGHT_SLACK duels past its last trimmed level on the very same
+        // duel the former FIGHT_SLACK-count boundary fired. The duel path no
+        // longer pays the second counter (closure read, increment, compare,
+        // reset) on the arena's hottest write route, and the flush cadence
+        // is unchanged — one write transaction per FIGHT_SLACK duels.
+        // The append above has just queued this duel, so the queue is never
+        // empty on a batch boundary: the former fightQueueLen === 0 skip
+        // branch was unreachable dead work. flushAndTrimInTx carries the
+        // same no-op guard (skip the BEGIN/COMMIT journal write when there
+        // is nothing to flush and no due trim), so handing every batch
+        // boundary to it removes the duplicated test and its locals from the
+        // hot duel path - one call, same behaviour.
+        flushAndTrimInTx();
       }
       // The adapter serializes json ApiResults with JSON.stringify per
       // request. A judged pair's body is fixed, so the string is memoized
