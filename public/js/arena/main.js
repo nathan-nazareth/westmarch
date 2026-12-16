@@ -963,6 +963,24 @@ document.addEventListener("click", (e) => {
   if (pb && store.bySlug.has(pb)) {
     pick("b", store.bySlug.get(pb), { setInput: true, quiet: true });
   }
+  // The board was staged in place, so the address bar has to follow it: the
+  // leaderboard replay above already rewrites the URL for the same reason, and
+  // without this a famous duel that opened in place left the bar showing the
+  // previous matchup — a bookmark or a copy straight out of the address bar
+  // then shared a duel nobody was looking at. Only rewrite once something
+  // actually landed, so a link naming no known warrior still reports its miss
+  // against the page the reader is on. The chronicle's own view params ride
+  // along untouched, so a reload after a famous duel resumes the same depth
+  // and order instead of snapping back to the top.
+  if ((pa && store.bySlug.has(pa)) || (pb && store.bySlug.has(pb))) {
+    const staged = new URL(link.href, location.origin);
+    const here = new URLSearchParams(location.search);
+    for (const k of ["hist-offset", "hist-asc"]) {
+      const v = here.get(k);
+      if (v !== null) staged.searchParams.set(k, v);
+    }
+    history.replaceState(null, "", staged.pathname + staged.search);
+  }
   // A famous-duel link that names a warrior no longer in the roster would
   // otherwise stall on an empty side of the board: name the missing side so
   // the user knows to pick a replacement instead of waiting on the Resolve
