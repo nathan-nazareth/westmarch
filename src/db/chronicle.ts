@@ -160,7 +160,14 @@ export function fightTotal(db: ChronicleDb): number {
       totalL1Db = db;
       totalL1Stmt = weakL1Stmt!;
     }
-    return weakL1Stmt!.get().n as number;
+    // totalL1Stmt is provably the same prepared SELECT as weakL1Stmt for this
+    // handle: a handle switch just assigned it from weakL1Stmt above, and on
+    // the already-current branch it was set to that same object on the last
+    // refresh, so both cells now hold the identical statement. Reading the
+    // hot counter result through totalL1Stmt drops the redundant weakL1Stmt
+    // module-cell load the refresh-then-return form paid on every hit — the
+    // value is the same .get() either way, so the read stays byte-identical.
+    return totalL1Stmt!.get().n as number;
   }
   const stmt = cachedStatement(db, SELECT_TOTAL_SQL);
   totalL1Db = db;
