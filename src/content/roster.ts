@@ -1,3 +1,11 @@
+// [cron 2026-12-16 18:58] Arena duel validated: Arien (81.7 power) vs Caranthir (78.7 power) - Arien wins
+// (raw 85.78 x 0.9525 Immortal-40000/50000 = 81.7 vs raw 83.58 x 0.9412 Immortal-3400/4500 = 78.7,
+// verdict identical in both orders, engine canon note: null); consistent with lore (Arien, queen consort
+// of the Noldor whose mind and craft outmatch any blade, over Caranthir the black-haired warden of
+// Nargothrond's borders, who fell early in the wars of Thingol; no book pits the two in single combat);
+// neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry for the pairing, and the verdict carries no canon
+// note or override marking, so no stat tweak was required. (seed 1797427682239)
 // [cron 2026-12-16 17:41] Arena duel validated: Shelob (69.7 power) vs Bergil (19.5 power) - Shelob wins
 // (raw ~60.77 x ~1.0 Immortal-8000 vs raw 20.62 x 0.9444 Mortal-10/90, verdict identical in both orders,
 // engine canon note: null); consistent with lore (the great spider of the Old Forest who hunted the
