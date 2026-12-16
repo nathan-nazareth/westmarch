@@ -798,6 +798,20 @@ function renderOptions(side, list, opponent, query = "") {
       else if (e.key === "ArrowUp") { e.preventDefault(); setActive(side, activeIdx[side] <= 0 ? list.length - 1 : activeIdx[side] - 1); }
       else if (e.key === "Home") { e.preventDefault(); setActive(side, 0); }
       else if (e.key === "End") { e.preventDefault(); setActive(side, list.length - 1); }
+      else if (e.key === "PageDown" || e.key === "PageUp") {
+        // The input's own keydown door already leaps five rows on PageDown /
+        // PageUp, but a reader whose hands sit on an option (a pointer that
+        // clicked one and left the focus there, a screen reader moving the
+        // caret onto it) only had the single-row arrows, so crossing the
+        // twenty-deep result list still cost twenty keypresses. Mirror the
+        // input's clamped five-row leap here so the list behaves the same
+        // wherever the focus happens to be — clamped at both ends, never
+        // wrapping the way a single arrow does.
+        e.preventDefault();
+        const cur = Number.isFinite(activeIdx[side]) ? activeIdx[side] : 0;
+        const step = e.key === "PageDown" ? 5 : -5;
+        setActive(side, Math.min(list.length - 1, Math.max(0, cur + step)));
+      }
       else if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         pick(side, c, { setInput: true });
