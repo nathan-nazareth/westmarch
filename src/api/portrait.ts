@@ -225,6 +225,12 @@ const SVG_CACHE = new Map<string, string>();
 // miss: a fresh fallback-palette array for an unmeasured species, and a
 // fresh stop-word array on every name scan. Hoisted to module constants,
 // so a miss pays no allocation outside the SVG string itself.
+// The word-split regex for the initials scan: a regex literal inside
+// portraitSVG would build a fresh RegExp object on every card miss; a
+// module-scope constant is parsed once at load and every miss reuses the
+// same compiled pattern, so the split behaves byte-identically while the
+// hot miss path drops the per-miss allocation.
+const WORD_SPLIT_RE = /[\s-]+/;
 const FALLBACK_PALETTE: [string, string] = ["#222", "#999"];
 const STOP_WORDS = ["of", "the"];
 // The initials scan probes stop words once per name word on every card miss.
@@ -250,7 +256,7 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   // the same "first two filtered words" slice(0, 2) took, an empty word still
   // contributes nothing (join() rendered undefined as ""), and the joined
   // string is byte-identical before the shared toUpperCase + escape.
-  const words = c.name.split(/[\s-]+/);
+  const words = c.name.split(WORD_SPLIT_RE);
   let initialsRaw = "";
   for (let i = 0; i < words.length && initialsRaw.length < 2; i++) {
     const w = words[i];
