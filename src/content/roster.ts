@@ -223,6 +223,7 @@ const MAIAR: Row[] = [
   ["Durin's Bane","the Balrog of Moria","Maia","Moria",93,69,92,75,97,40000,"Slept under Khazad-dûm for millennia; woke to fire.",[50000,"I"]],
   ["Melian","the Maia Queen","Maia","Doriath",74,98,76,82,98,40000,"Queen of Doriath; her girdle of shadow and bewilderment guarded the realm.",[50000,"I"]],
   ["Arien","the Sun-maiden","Maia","Valinor",70,92,88,88,92,40000,"Sun-maiden; too bright for Morgoth to gaze upon.",[50000,"I"]],
+// [cron 2026-12-16 18:13] Arena duel validated: Tilion (78.5) vs Landroval (65) — Tilion wins (raw 82.43 x 1.0 Immortal-40000/50000 vs raw 69.66 x 0.9352 Tough-6500/8000, verdict identical in both orders); consistent with lore (the Moons Steersman, a Maia of Valinor, over the broad-winged elder eagle kin of Gwaihir; neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON note or override marking, so no stat tweak was required).
   ["Tilion","the Moon's Steersman","Maia","Valinor",75,80,87,85,85,40000,"Steersman of the Moon; wayward hunter of the stars.",[50000,"I"]],
   ["Ossë","the Storm-Maia","Maia","Valinor",94,84,97,88,97,40000,"Storm-Maia of the coastlands; loves the roar of waves.",[50000,"I"]],
   ["Uinen","Lady of the Seas","Maia","Valinor",62,92,55,78,90,40000,"Lady of the Seas; her hair lies through all the waters.",[50000,"I"]],
