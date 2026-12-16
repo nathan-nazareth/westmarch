@@ -215,7 +215,10 @@ export function prefill() {
     // Ensure side B is always filled on a bare arrival: use featB if it is
     // distinct from A, otherwise fall back to the first roster entry that
     // isn't A so the duel is never left half-empty.
-    const bPick = (featB && featB.slug !== aPick?.slug)
+    // The same duellable guard the aPick path and every backfill path above
+    // apply: a featB with no strength record would open a half-dead featured
+    // duel — the exact trap this branch's aPick comment warns about.
+    const bPick = (featB && featB.slug !== aPick?.slug && featB.duellable !== false)
       ? featB
       : store.roster.characters?.find(c => c.slug !== aPick?.slug && c.duellable !== false);
     if (bPick) pick("b", bPick, { setInput: true, quiet: true });
