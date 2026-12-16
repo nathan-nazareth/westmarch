@@ -263,14 +263,29 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
     const first = w[0];
     if (first === undefined) continue;
     // The only stop words are "of" (2) and "the" (3) — a word of any other
-    // length can never equal one after lowercasing, so gate the
-    // toLowerCase() call on the length: every name word that is not 2 or 3
-    // characters long now skips the fresh lowercased-string allocation and
-    // the Set hash it paid on every card miss. Words of length 2 or 3
-    // still take the identical Set probe, so the initials — and the
-    // rendered card — stay byte-for-byte the same.
+    // length can never equal one after lowercasing, so gate the probe on the
+    // length. The 2/3-letter stop words only ever reach the initials scan in
+    // their lowercase spelling ("of", "the"), so the hot case compares raw
+    // code units against two constants instead of allocating a lowercased
+    // string and hashing it: `of` is 111/102, `the` is 116/104/101. Any
+    // other length-2/3 spelling (mixed or upper case, an accented "of"…)
+    // falls back to the Set probe against its lowercase form — the original
+    // semantics for every such word — while the common lowercase "of"/"the"
+    // drop to a few integer compares. The surviving initials and their
+    // order are byte-for-byte the same.
     const wl = w.length;
-    if ((wl === 2 || wl === 3) && STOP_WORD_SET.has(w.toLowerCase())) continue;
+    let stop = false;
+    if (wl === 2) {
+      stop = w.charCodeAt(0) === 111 && w.charCodeAt(1) === 102; // "of"
+      if (!stop) stop = STOP_WORD_SET.has(w.toLowerCase());
+    } else if (wl === 3) {
+      stop =
+        w.charCodeAt(0) === 116 &&
+        w.charCodeAt(1) === 104 &&
+        w.charCodeAt(2) === 101; // "the"
+      if (!stop) stop = STOP_WORD_SET.has(w.toLowerCase());
+    }
+    if (stop) continue;
     initialsRaw += first;
   }
   const initials = xmlEscape(initialsRaw.toUpperCase());
