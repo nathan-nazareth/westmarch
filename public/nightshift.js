@@ -475,6 +475,11 @@ document.addEventListener("keydown", (e) => {
   // bar's disabled rule: a state with no sessions is skipped just as a click
   // would be, so a press hops straight to the next state that has sessions.
   if (e.key.toLowerCase() === "n" || e.key.toLowerCase() === "p") {
+    // A held key fires an autorepeat burst: a reader resting on "n" or "p"
+    // would otherwise page the filter views several times a second and lose
+    // the sweep. Ignore repeats — one press, one hop, like the "r" refresh
+    // key already does.
+    if (e.repeat) return;
     const i = FILTERS.findIndex((f) => f.key === activeFilter);
     if (i === -1) return;
     const dir = e.key.toLowerCase() === "n" ? 1 : -1;

@@ -1709,7 +1709,7 @@ abbr[title] {
   }
 }
 
-/* Search clear buttons show the pointer cursor, so the native cancel control in a search field reads as clickable like every other control. */
+/* Search clear buttons show the pointer cursor, so the native cancel control in a search field reads as clickable like every other control. The two duplicate rules that once sat later in this sheet are consolidated into this single source, so a cursor refresh reaches the search clear control through the one rule the floor already carries. */
 input[type="search"]::-webkit-search-cancel-button {
   cursor: pointer;
 }
@@ -1810,11 +1810,6 @@ ins {
 s {
   color: var(--text-mute);
   text-decoration-color: var(--text-mute);
-}
-
-/* Search clear buttons show the pointer cursor, so the inline × on a search field reads as clickable like the other controls. */
-input[type="search"]::-webkit-search-cancel-button {
-  cursor: pointer;
 }
 
 /* Text entry carets take the lifted gold, so the blinking cursor in a search or note field matches the focus ring and stays inside the palette. */
@@ -1930,11 +1925,6 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* Colour swatches show the pointer cursor like the other pickers, so a colour input reads as clickable within the same control family. */
 input[type="color"] {
-  cursor: pointer;
-}
-
-/* The search field's clear (×) control shows the pointer cursor too, so clearing a query reads as clickable like the other buttons. */
-input[type="search"]::-webkit-search-cancel-button {
   cursor: pointer;
 }
 
