@@ -61,6 +61,11 @@ mark {
   text-decoration-color: var(--ember);
 }
 
+/* Firefox spells a grammar slip under the WebKit engine's ::grammar-error plus its own -moz- variant, so the second rule reaches that engine — the same two-engine split the spelling-error block above already carries for its squiggle, keeping both proofing marks symmetric across engines. */
+::-moz-grammar-error {
+  text-decoration-color: var(--ember);
+}
+
 /* Media captions (<track> cues) take the bone text tone on a soft charcoal wash, so a captioned video's subtitles read in the palette instead of the browser's default white on black. An engine without the cue pseudo-element drops the rule. */
 ::cue {
   background: color-mix(in srgb, var(--surface-1) 82%, transparent);

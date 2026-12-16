@@ -547,7 +547,10 @@ document.addEventListener("keydown", (e) => {
   if (e.repeat) return;
   if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target;
-  if (t instanceof Element && (t.closest(".tape-row") || t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  // SELECT is skipped too: a keyboard reader resting on a native <select> presses S
+  // to jump to an option starting with S, and the select would swallow the key
+  // (and move the selection) instead of the swap ever landing.
+  if (t instanceof Element && (t.closest(".tape-row") || t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
   const swap = $("swap-btn");
   if (!swap || swap.disabled) {
     // Swallow the keypress even when the shortcut is inert: without
