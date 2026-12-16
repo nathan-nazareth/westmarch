@@ -716,9 +716,15 @@ app.use((req, res, next) => {
   if (pathname.includes("\\") || pathname.includes("\0")) return next();
   const type = GZ_ASSET_TYPES.get(extname(pathname).toLowerCase());
   if (!type) return next();
-  // join() would happily walk out of PUBLIC on a `..` segment, so refuse one
-  // outright; without it the path can never leave the served directory.
-  if (pathname.split("/").includes("..")) return next();
+  // Refuse a `..` segment outright — join() would happily walk out of PUBLIC.
+  // The scan is allocation-free: the old pathname.split("/").includes("..")
+  // built a fresh array of every segment on each JS/CSS/JSON/SVG GET, and this
+  // is the guard the asset hot path pays before the warm-cache probe. It
+  // over-matches a file name that merely carries two dots ("notes..js"); such a
+  // request simply falls through to express.static, which serves the same file
+  // uncompressed exactly as before — the guard only decides whether this
+  // middleware claims a request, never whether the file is served.
+  if (pathname.includes("..")) return next();
   // Warm fast path: an entry validated inside the TTL window answers from the
   // bytes it already holds — no path join, no statSync, no read — so the
   // dominant browser revalidation costs a Map probe and a clock read. The ETag
