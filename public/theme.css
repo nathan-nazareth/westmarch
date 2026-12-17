@@ -178,13 +178,14 @@ button::-moz-focus-inner {
   padding: 0;
 }
 
-/* Checkboxes and radios show the pointer cursor too, so every toggle reads as clickable like a button. */
+/* Checkboxes, radios and sliders show the pointer cursor too, so every toggle and control reads as clickable like a button. */
 input[type="checkbox"],
-input[type="radio"] {
+input[type="radio"],
+input[type="range"] {
   cursor: pointer;
-  /* Checked boxes and radios take the deep gold accent, so toggles match the palette instead of the browser's default blue. */
+  /* Checked boxes, radios and a dragged slider take the deep gold accent, so toggles match the palette instead of the browser's default blue. */
   accent-color: var(--gold-deep);
-  /* Toggles skip the double-tap zoom delay like the other touch controls in the shared touch-action rule, so a tap on a box or radio responds at once on touch screens. */
+  /* Toggles and sliders skip the double-tap zoom delay like the other touch controls in the shared touch-action rule, so a tap or drag on a box, radio or slider responds at once on touch screens. */
   touch-action: manipulation;
 }
 
