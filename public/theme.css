@@ -2305,6 +2305,8 @@ hr {
   border: 0;
   border-top: 1px solid var(--hairline);
   color: inherit;
+  /* The divider's hairline stays full-width inside its column, so a section break never overhangs the reading edge. */
+  max-width: 100%;
 }
 
 /* A region marked busy (aria-busy="true") shows the progress pointer, so a panel that is still loading reads as working rather than idle. */
