@@ -2424,6 +2424,13 @@ canvas {
   height: auto;
 }
 
+/* Superscript and subscript marks (sup, sub) keep their own line box, so a footnote marker or chemical-style index never stretches the line height of the paragraph it sits in. */
+sup,
+sub {
+  line-height: 0;
+  font-size: 0.75em;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
