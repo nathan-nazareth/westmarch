@@ -408,6 +408,8 @@ document.addEventListener("click", (e) => {
 const copyBtn = $("copy-btn");
 copyBtn.setAttribute("aria-keyshortcuts", "c");
 copyBtn.title = "Press C to copy the duel link";
+// Announce the shortcut to screen readers too, not just on hover.
+copyBtn.setAttribute("aria-keyshortcuts", "C");
 
 
 // "f" puts keyboard users one keystroke away from resolving a ready duel.
