@@ -102,7 +102,7 @@ export function rawScore(
 // integer multiplies, one bounds test and one table read instead of the
 // float division, clamp, curve branch and pow/sqrt — the table is frozen
 // after build, so every duel resolves through one array access.
-const AGE_EFFECT: readonly number[] = (() => {
+const AGE_EFFECT: Float64Array = (() => {
   const t: number[] = [];
   const clamp = (f: number) => (f > 1 ? 1 : f < 0 ? 0 : f);
   for (let code = 0; code < 3; code++) {
@@ -126,7 +126,15 @@ const AGE_EFFECT: readonly number[] = (() => {
       }
     }
   }
-  return t as readonly number[];
+  // Flatten the finished cells onto a Float64Array. The two in-band reads
+  // above are the engine's hottest table accesses (twice per duel, plus
+  // every standings build), and a fixed-length double array has one
+  // monomorphic element kind, no hole checks and a single contiguous
+  // 8-byte-per-cell block instead of a generic JS array's boxed elements.
+  // Every cell the loop pushes is a finite IEEE-754 double, so each value —
+  // and therefore every power and verdict — is bit-identical to the plain
+  // array form.
+  return Float64Array.from(t);
 })();
 
 // powerScore and ageEffect's in-band fast path select the vigor base with a
