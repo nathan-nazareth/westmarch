@@ -281,8 +281,17 @@ ${placeholders}`,
   // build it with string concatenation instead of JSON.stringify on the
   // arena's hot stats poll: one string store per count change, no encoder
   // call — the emitted bytes are byte-identical.
+  // Hoist the longest constant of the stats body — the weight table — into a
+  // construction local: the closure still reads the factory's characterTotal
+  // lazily at rebuild time (its initializer sits past the `let`'s
+  // assignment, so it cannot be folded into this const), but the rebuilt body
+  // is now a two-piece concatenation (the closure prefix + the number, then
+  // the retained suffix) instead of the old four-piece chain that re-spliced
+  // the weight suffix on every count change of the arena's hot stats poll.
+  // The emitted bytes are byte-identical.
+  const STATS_BODY_SUFFIX = ',"weights":{"weapon":0.24,"strength":0.21,"experience":0.2,"mental":0.19,"agility":0.16}}';
   const statsBodyOf = (fights: number): string =>
-    '{"characters":' + characterTotal + ',"fights":' + fights + ',"weights":{"weapon":0.24,"strength":0.21,"experience":0.2,"mental":0.19,"agility":0.16}}';
+    '{"characters":' + characterTotal + ',"fights":' + fights + STATS_BODY_SUFFIX;
   // The writable stats response is one retained object: the body slot is
   // rewritten in place when the count changes, and an unchanged poll returns
   // the same reference forever — no per-change, per-poll object allocation
