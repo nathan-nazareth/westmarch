@@ -191,6 +191,12 @@ function normaliseQuery(q) {
       // boundaries, so "gan\u200Bdalf" still reaches the scorer garbled.
       // Remove them here so pasted names match exactly like typed ones.
       .replace(/[\u200B-\u200D\uFEFF]/g, "")
+      // Pasted names sometimes arrive wrapped in parentheses — "(Gandalf)" or
+      // "Gandalf (the Grey)" — a wiki or citation artifact. No roster name
+      // spells itself with parentheses, so unwrap a leading or trailing
+      // wrapper and let the enclosed name reach the scorer shaped exactly
+      // like a typed name, instead of falling to the near-miss list.
+      .replace(/^\(+/g, "").replace(/\)+$/g, "")
       // Pasted text from the reading guides (or any formatted source) wraps
       // names in typographic quotes — “Gandalf” — which the ASCII strip above
       // never matches: the whole quoted string then falls through to the
