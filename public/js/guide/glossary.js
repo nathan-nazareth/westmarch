@@ -86,6 +86,9 @@ export async function renderGlossary(presetQuery = "") {
     clearBtn.toggleAttribute("hidden", !filterInput.value);
   }
   clearBtn.addEventListener("click", () => {
+    // Drop any still-pending debounced filter so it can't repaint a stale query
+    // after the reader has already cleared the box.
+    clearTimeout(debounceTimer);
     filterInput.value = "";
     filterInput.focus();
     paint();
