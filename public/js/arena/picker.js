@@ -238,6 +238,34 @@ function wireEscapeClear() {
     // previously Escape only cleared the typed text, leaving the result list
     // open underneath — one more stray tap to dismiss. Close it first, so the
     // same keypress that cancels the field also cancels the pick it surfaced.
+    // Escape backs out one step at a time, the way a reader expects: the first
+    // press dismisses an open result list and leaves the typed name in the box,
+    // a second press clears the box itself. Wiping the query along with the
+    // list forced anyone who only wanted the list out of the way — to read the
+    // page, or to re-check a spelling — to retype the whole name. An open
+    // browse list over an already-empty box has nothing to preserve, so it
+    // keeps the old single-press behaviour.
+    const typedNow = input.value;
+    const listOpen = !!document.getElementById(`drop-${side}`)?.querySelector(".opt")
+      || input.getAttribute("aria-expanded") === "true";
+    if (listOpen && typedNow.trim()) {
+      closeDrop(side);
+      activeIdx[side] = -1;
+      const status = document.getElementById(`search-status-${side}`);
+      // closeDrop blanks the result line; say plainly what the next Escape does
+      // so the two-step hand-off explains itself instead of reading as a dead key.
+      if (status) status.textContent = "List closed — press Esc again to clear the box.";
+      // A debounced search from the last keystroke can land just after this
+      // Escape and re-open the list the reader just dismissed: close once more
+      // after that window, but only while the query is unchanged — a keystroke
+      // typed since means the reader is searching again and owns the list.
+      setTimeout(() => {
+        if (input.value === typedNow && activeIdx[side] === -1 && document.getElementById(`drop-${side}`)?.querySelector(".opt")) closeDrop(side);
+      }, 120);
+      input.focus({ preventScroll: true });
+      input.select();
+      return;
+    }
     closeDrop(side);
     // A stale arrow-key highlight must not survive the escape: if the
     // dropdown's index survived, the next arrow press would re-open the list
