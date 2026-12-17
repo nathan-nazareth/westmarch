@@ -62,6 +62,15 @@ mark {
 }
 
 /* Firefox spells a grammar slip under the WebKit engine's ::grammar-error plus its own -moz- variant, so the second rule reaches that engine — the same two-engine split the spelling-error block above already carries for its squiggle, keeping both proofing marks symmetric across engines. */
+/* The flash a touch tap paints over a tapped element (-webkit-tap-highlight-color)
+   takes the same low-strength gold wash as a highlighted passage, so a tap on a
+   phone or tablet reads inside the palette instead of the engine's default
+   grey-blue box. It is declared on the root so every tappable control inherits
+   one wash; an engine that does not know the property keeps its own highlight. */
+:root {
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--gold) 18%, transparent);
+}
+
 ::-moz-grammar-error {
   text-decoration-color: var(--ember);
 }
