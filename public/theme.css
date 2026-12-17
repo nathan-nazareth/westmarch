@@ -2284,6 +2284,11 @@ details[open] > summary {
   color: var(--text);
 }
 
+/* A details' summary shows the pointer, so a disclosure row reads as clickable like the other tappable controls beside it. */
+summary {
+  cursor: pointer;
+}
+
 /* Ruby annotations (rt) sit in the muted tone at a step under the base size, so a reading gloss recedes behind the word it sits over. */
 rt {
   color: var(--text-mute);
