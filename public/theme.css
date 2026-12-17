@@ -2175,6 +2175,15 @@ optgroup:disabled {
   color: var(--text-mute);
 }
 
+/* A scroll-snap carousel's pagination dots (::scroll-marker) sit in the muted tone like the list markers and the disclosure triangle, so the dots recede behind the slides they index; the dot for the slide in view (::scroll-marker:target-current) takes the lifted gold the caret and the focus ring already carry, so the one active dot reads in the palette instead of the engine's own accent. Only the colour is claimed — the group box keeps the engine's spacing. A page that never sets scroll-marker-group never paints a dot, and an engine without the pseudo-elements drops both rules and keeps its own pagination. */
+::scroll-marker {
+  color: var(--text-mute);
+}
+
+::scroll-marker:target-current {
+  color: var(--gold-bright);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
