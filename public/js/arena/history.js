@@ -589,7 +589,7 @@ export async function loadHistory() {
     // Two doors out of the void: type a name yourself (focus the search box)
     // or one-click the featured duel, which prefills both sides and lands you
     // ready to press Space.
-    ul.innerHTML = '<li class="quiet">No matchups yet. <a href="#input-a">Choose two warriors</a> to begin the chronicle, or <a href="/arena" data-featured-duel aria-label="Start the featured duel at the arena">start the featured duel</a>.</li>';
+    ul.innerHTML = '<li class="quiet">No matchups yet. <a href="#input-a" title="Jump to the fighter pickers">Choose two warriors</a> to begin the chronicle, or <a href="/arena" data-featured-duel aria-label="Start the featured duel at the arena">start the featured duel</a>.</li>';
     const clearBtn = document.querySelector("[data-history-clear]");
     if (clearBtn) {
       // A chronicle that empties disarms the two-step clear: the button must
