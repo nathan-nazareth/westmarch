@@ -2289,6 +2289,11 @@ summary {
   cursor: pointer;
 }
 
+/* An enabled select shows the pointer like the other tappable controls, so a dropdown reads as clickable. Disabled selects are left to the not-allowed rule below. */
+select:not(:disabled) {
+  cursor: pointer;
+}
+
 /* Ruby annotations (rt) sit in the muted tone at a step under the base size, so a reading gloss recedes behind the word it sits over. */
 rt {
   color: var(--text-mute);
