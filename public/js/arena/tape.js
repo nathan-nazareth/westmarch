@@ -1,9 +1,24 @@
 // ── The tale of the tape: power, the five weighted stats, and vigour ─────
 import { $, REDUCED, esc, isEldest, scrollBehavior, state, store, UNKNOWN } from "./core.js";
 
-const rawOf = (c) =>
-  c.strength * store.weights.strength + c.mental * store.weights.mental + c.weapon * store.weights.weapon +
-  c.agility * store.weights.agility + c.experience * store.weights.experience;
+// Memoize the weighted raw sum per fighter object: a roster fighter's five
+// stats are immutable for the life of the loaded roster and the weights are
+// frozen, so repeat tape re-renders and resolves answer the five multiplies
+// from one stored slot instead of re-paying them on every pass. The WeakMap
+// key is the fighter object itself, so the memo holds nothing after a reload
+// replaces the roster (no manual clearing, zero retained cost), and the
+// stored value is bit-identical to the fresh arithmetic.
+const RAW_MEMO = new WeakMap();
+const rawOf = (c) => {
+  let r = RAW_MEMO.get(c);
+  if (r === undefined) {
+    r = c.strength * store.weights.strength + c.mental * store.weights.mental +
+        c.weapon * store.weights.weapon + c.agility * store.weights.agility +
+        c.experience * store.weights.experience;
+    RAW_MEMO.set(c, r);
+  }
+  return r;
+};
 const vigourOf = (c) => { const raw = rawOf(c); return raw > 0 ? Math.max(0, Math.min(100, Math.round((c.power / raw) * 100))) : 0; };
 
 const TAPE = [
