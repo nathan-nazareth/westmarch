@@ -1418,7 +1418,23 @@ export function wireSearchBoxes() {
                   const tail = other && other !== c.slug ? `&${otherSide}=${esc(other)}` : "";
                   return `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${tail}${location.hash}">${esc(c.name)}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>${aliasHint(c, q)}`;
                 }).join(" or ")}?`
-              : "";
+              : (() => {
+                  // No plausible near miss (a gibberish or lone-character browse): instead of a
+                  // dead end, offer the few strongest warriors as one-click doors — the same
+                  // remedy the blur-miss path gives — so an Enter-keyed miss is never a status
+                  // line with no clickable way out.
+                  const top = searchRoster("", opponent?.slug).slice(0, 3);
+                  return top.length
+                    ? `. Strongest to try instead (click to pick): ${top
+                        .map((c) => {
+                          const otherSide = side === "a" ? "b" : "a";
+                          const other = state[otherSide]?.slug;
+                          const tail = other && other !== c.slug ? `&${otherSide}=${esc(other)}` : "";
+                          return `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${tail}${location.hash}">${esc(c.name)}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>`;
+                        })
+                        .join(" · ")}`
+                    : "";
+                })();
             if (isOpponent) {
               // Typing the opponent's name is a conflict, not a miss — and the
               // text-only "pick a different warrior" left a keyboard-only reader
@@ -1442,8 +1458,13 @@ export function wireSearchBoxes() {
               searchStatus.innerHTML = `${opponent.name} already stands on the other side${topHint}.`;
             } else if (q) {
               // innerHTML: the near-miss names are clickable links; every
-              // dynamic value is esc()-ed before it reaches the markup.
-              searchStatus.innerHTML = `No warriors found${missHint} — try a shorter name or a different spelling.`;
+              // dynamic value is esc()-ed before it reaches the markup. When the
+              // hint carried the "strongest to try" door (no plausible near miss),
+              // the clickable list already ends the sentence, so drop the
+              // "try a shorter name" tail that would contradict it.
+              searchStatus.innerHTML = near.length
+                ? `No warriors found${missHint} — try a shorter name or a different spelling.`
+                : `No warriors found${missHint}.`;
             } else {
               // An emptied box with a warrior already standing on the other side
               // is not just an idle prompt: offer the few strongest candidates
