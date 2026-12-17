@@ -210,8 +210,9 @@ input[type="range"] {
    touch-action: manipulation;
 }
 
-/* Disabled controls show the not-allowed cursor, so an inert button never looks clickable. */
+/* Disabled controls show the not-allowed cursor, so an inert button never looks clickable. Disabled form fields join the rule too, so the pointer cursor the live toggle and slider rules grant above is withdrawn the moment the control is inert — a disabled checkbox or slider reads quiet, not clickable. */
 button:disabled,
+input:disabled,
 [aria-disabled="true"] {
   cursor: not-allowed;
 }
