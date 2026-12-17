@@ -218,7 +218,7 @@ function normaliseQuery(q) {
       // finds its fighter exactly like a typed name; no fighter name begins
       // or ends in a dash, so interior hyphens (if any ever exist) are safe.
       .replace(/^[\u0022\u0027`()\[\]{}<>\u002D\u2013\u2014]+|[\u0022\u0027`()\[\]{}<>\u002D\u2013\u2014]+$/g, "")
-      .replace(/^[\u201C\u201D\u2018\u2019\u201E\u201F]+|[\u201C\u201D\u2018\u2019\u201E\u201F]+$/g, "")
+      .replace(/^[\u201C\u201D\u2018\u2019\u201E\u201F\u00AB\u00BB]+|[\u201C\u201D\u2018\u2019\u201E\u201F\u00AB\u00BB]+$/g, "")
       // Pasted names copied from markdown or rich-text sources can arrive wrapped
       // in emphasis markers — "*Gandalf*", "**Gandalf**", "_Gandalf_", `Gandalf` —
       // which none of the wrapper strips above matched: the markers rode into the

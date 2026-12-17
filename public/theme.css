@@ -203,13 +203,6 @@ input[type="checkbox"]:indeterminate {
   accent-color: var(--text-mute);
 }
 
-/* A range slider takes the same deep gold accent the checked checkboxes and radios already carry, so a scrubber's paint reads in the palette instead of the engine's default blue; its thumb answers to a drag like the touch controls beside it. An engine that drops accent-color here keeps the native paint, which never clashes with the palette. */
-input[type="range"] {
-   accent-color: var(--gold-deep);
-   cursor: pointer;
-   touch-action: manipulation;
-}
-
 /* An inert slider shows the muted tone instead of the live gold accent, exactly the step its indeterminate checkbox sibling already takes, so a disabled scrubber reads quiet beside its live controls. An engine that drops accent-color here keeps the native dim paint, which never clashes with the palette. */
 input[type="range"]:disabled {
    accent-color: var(--text-mute);
