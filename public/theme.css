@@ -2323,6 +2323,11 @@ hr {
   cursor: pointer;
 }
 
+/* A hovered file picker's browse button lifts its hairline to the gold accent, so the upload control answers the pointer the way the other tappable controls do. */
+::file-selector-button:hover {
+  border-color: var(--gold);
+}
+
 /* Images and video never overflow their reading column: they shrink with the column and keep their aspect ratio, so a wide portrait or capture cannot push the layout sideways on a narrow screen. */
 img,
 video {
