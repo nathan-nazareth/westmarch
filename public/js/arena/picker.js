@@ -1,5 +1,5 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
-import { $, REDUCED, clean, disp, esc, hooks, isEldest, normalize, opponentOf, state, store, UNKNOWN } from "./core.js";
+import { $, REDUCED, clean, disp, esc, hooks, isEldest, normalize, opponentOf, scrollBehavior, state, store, UNKNOWN } from "./core.js";
 
 /** Marker matched fragments of `text` with `<mark>` so a name like “Tironwe” lights up inside
  *  “Luthien Tinuviel” as the user types — one pass per option, no RegExp recompile. */
@@ -113,13 +113,13 @@ function wireSuggestionLinks() {
       const btn = $("fight-btn");
       if (btn && !btn.disabled) {
         btn.focus({ preventScroll: true });
-        btn.scrollIntoView({ block: "nearest" });
+        btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         // The just-picked side's status line (a ready hint or a corrected
         // matchup) can sit just off-screen on a long, settled page: bring it
         // into view too — the same guard the other hand-off branches apply — so
         // the reader sees the field is ready on the side they just picked, not
         // only the now-armed Resolve button holding the hands.
-        document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
+        document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         // The same visible hand-off prefill's focusResolve gives on a settled
         // page: when "nearest" did not move the button into a new position, a
         // brief outline pulse draws the mouse user's eye to Resolve — a
@@ -145,7 +145,7 @@ function wireSuggestionLinks() {
         const input = $(`input-${side}`);
         if (input) {
           input.focus({ preventScroll: true });
-          input.scrollIntoView({ block: "nearest" });
+          input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
           // Select the just-picked name so the next keystroke replaces it
           // instead of appending — the same hand-off every other fallback in
           // the module gives a reader parked on a filled box.
@@ -154,21 +154,21 @@ function wireSuggestionLinks() {
           // just-corrected matchup) can sit just off-screen on a long, settled
           // page: bring it into view too, the same guard the rejected-pick
           // path applies next to its input focus.
-          document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
+          document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         }
       }
     } else {
       const otherInput = $(`input-${otherSide}`);
       if (otherInput) {
         otherInput.focus({ preventScroll: true });
-        otherInput.scrollIntoView({ block: "nearest" });
+        otherInput.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         otherInput.select();
         // The just-filled side's status line (its ready hint or the confirmation
         // a pick left behind) can sit just off-screen on a long, settled page:
         // bring it into view too, the same guard the filled-other-side branch
         // above applies, so the reader sees the field is ready on the side they
         // just picked, not only the now-empty box holding the hands.
-        document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
+        document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       }
     }
   });
@@ -202,7 +202,7 @@ function wireQuickFocus() {
       if (other && !other.value.trim()) {
         e.preventDefault();
         other.focus({ preventScroll: true });
-        other.scrollIntoView({ block: "nearest" });
+        other.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         if (typeof other.select === "function") other.select();
       }
       return;
@@ -212,7 +212,7 @@ function wireQuickFocus() {
     if (!target) return;
     e.preventDefault();
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: "nearest" });
+    target.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     if (typeof target.select === "function") target.select();
   });
 }
@@ -273,13 +273,13 @@ function wireEscapeClear() {
     // double-jump on a long, settled page. Re-select the (now empty) field so
     // the next keystroke types a corrected name, not appends to a stale one.
     input.focus({ preventScroll: true });
-    input.scrollIntoView({ block: "nearest" });
+    input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     input.select();
     // The side's status line (a miss message, a stand-in hint, or the
     // just-corrected matchup) can sit just off-screen on a long, settled
     // page: bring it into view too, the same guard the rejected-pick path
     // in pick() applies next to its input focus.
-    document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
+    document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireEscapeClear, { once: true });
@@ -333,12 +333,12 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
         input.select();
         // A mouse pick deep in the list can leave the box off-screen; bring
         // it into view so the user sees exactly where the hands landed.
-        input.scrollIntoView({ block: "nearest" });
+        input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         // The refusal line names the remedy (read the Red Book page or retype)
         // — "nearest" on the input alone can leave that status just off-screen,
         // so bring it into view too: the reader sees the why, not just an
         // emptied field.
-        document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
+        document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       }
     }
     return;
@@ -372,11 +372,11 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     // long settled page, the same guard the rejected-pick paths use.
     inp.focus({ preventScroll: true });
     inp.select();
-    inp.scrollIntoView({ block: "nearest" });
+    inp.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     // The conflict line explains the remedy (choose another, or clear the slot):
     // the same guard the rejected-pick paths apply — on a long, settled page the
     // status can sit just off-screen, so bring it into view beside the input.
-    document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
+    document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     return;
   }
   // A valid pick — from the dropdown, Enter, or a hand-entered exact match —
@@ -417,7 +417,7 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     // next real action is choosing the opponent, one keystroke away.
     if (state.a && state.b) {
       const btn = $("fight-btn");
-      if (btn && !btn.disabled) { btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: "nearest" }); }
+      if (btn && !btn.disabled) { btn.focus({ preventScroll: true }); btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() }); }
       else {
         // A disabled Resolve button (a mirror duel staged programmatically)
         // would swallow focus() as a silent no-op; hand the keys back to the
@@ -428,7 +428,7 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
         // A mouse re-confirm deep in the dropdown can leave the box off-screen;
         // bring it into view so the user sees where the hands landed, matching
         // the enabled-Resolve path's scroll handoff.
-        inp?.scrollIntoView({ block: "nearest" });
+        inp?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       }
     } else {
       const other = side === "a" ? "b" : "a";
@@ -440,7 +440,7 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
         // arena.
         otherInput.focus({ preventScroll: true });
         otherInput.select();
-        otherInput.scrollIntoView({ block: "nearest" });
+        otherInput.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       }
     }
     return;
@@ -468,7 +468,7 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
     // Landing the user on the next action — the same philosophy as the
     // history-replay flow — instead of a silent focus stranded in the box.
     if (bothReady) {
-      if (fightBtn && !fightBtn.disabled) { fightBtn.focus({ preventScroll: true }); fightBtn.scrollIntoView({ block: "nearest" }); }
+      if (fightBtn && !fightBtn.disabled) { fightBtn.focus({ preventScroll: true }); fightBtn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() }); }
       else $(`input-${side}`)?.focus({ preventScroll: true });
     }
   }
@@ -494,7 +494,7 @@ function advanceFocus(side) {
     otherInput.select();
     // A mouse pick on a long page can leave the next open slot off-screen;
     // bring it into view so the user sees exactly where the hands went.
-    otherInput.scrollIntoView({ block: "nearest" });
+    otherInput.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     return;
   }
   // Both sides are ready: put the user at the action that resolves the duel.
@@ -515,11 +515,11 @@ function advanceFocus(side) {
     // to its disabled-Resolve handoff before handing focus over.
     const inp = $(`input-${side}`);
     inp?.focus({ preventScroll: true });
-    inp?.scrollIntoView({ block: "nearest" });
+    inp?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     return;
   }
   fightBtn.focus({ preventScroll: true });
-  fightBtn.scrollIntoView({ block: "nearest" });
+  fightBtn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
 }
 
 export function renderCard(side, c) {
@@ -605,7 +605,7 @@ export function swapSides() {
     // Resolve button off-screen; bring it into view the same way
     // advanceFocus does, so the user lands exactly on the next action
     // instead of a blank viewport.
-    fightBtn.scrollIntoView({ block: "nearest" });
+    fightBtn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     // The same visible hand-off the suggestion-link pick and prefill give
     // when Resolve receives focus: a brief outline pulse draws the mouse
     // user's eye to the button after a click-initiated swap, where the
@@ -630,7 +630,7 @@ export function swapSides() {
     const fallback = $("input-a");
     if (fallback) {
       fallback.focus({ preventScroll: true });
-      fallback.scrollIntoView({ block: "nearest" });
+      fallback.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       // Select the backfilled name so the next keystroke replaces the stand-in
       // instead of appending to it — the same hand-off prefill, the floater
       // and clearSide already give a reader parked on a search box.
@@ -703,7 +703,7 @@ export function clearSide(side, { focus = true, keepText = false } = {}) {
       // Clearing the slot hands the keys back to this box; bring it into
       // view so the user sees exactly where the next name goes — the same
       // handoff philosophy as advanceFocus after a mouse pick.
-      input.scrollIntoView({ block: "nearest" });
+      input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     }
   }
 }
@@ -892,7 +892,7 @@ function setActive(side, i) {
   });
   const el = kids[i];
   if (el) {
-    el.scrollIntoView({ block: "nearest" });
+    el.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     $(`input-${side}`).setAttribute("aria-activedescendant", el.id);
   }
 }
@@ -1186,7 +1186,7 @@ export function wireSearchBoxes() {
             // fill instead of the page leaping to it under a bare focus().
             missingInput.focus({ preventScroll: true });
             missingInput.select();
-            missingInput.scrollIntoView({ block: "nearest" });
+            missingInput.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
           }
           const missingStatus = document.getElementById(`search-status-${missingSide}`);
           if (missingStatus) {
@@ -1534,11 +1534,11 @@ const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).sl
               // A preserved pick still leaves the reader's hands out of the box: re-select the restored
               // name and bring the field into view so the next keystroke edits it, matching the
               // cleared-miss handoff a few lines down instead of stranding focus off-screen.
-              input.focus({ preventScroll: true }); input.select(); input.scrollIntoView({ block: "nearest" });
+              input.focus({ preventScroll: true }); input.select(); input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
               // The status line now carries the clickable "closest match" suggestions (hintLink);
               // bring it into view too — the same guard the other miss branches below apply — so a
               // reader who typed a miss deep in the list can see and tap the one-click doors.
-              document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
+              document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
             }
             else if (input.value.trim()) {
               const typed = input.value.trim();
@@ -1550,13 +1550,13 @@ const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).sl
               // Park focus in the (now empty) input so the next keystroke types
               // a corrected name instead of the reader hunting for the field.
               input.focus({ preventScroll: true });
-              input.scrollIntoView({ block: "nearest" });
+              input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
               input.select();
               // The status line now carries the clickable “closest match”
               // suggestions (hintLink): bring it into view too, the same guard
               // the keeping-the-pick branch above applies, so a reader who
               // typed a miss sees the one-click doors without scrolling back.
-              document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
+              document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
             }
             else if (!input.value.trim() && opponent) {
               // Empty box (or a just-cleared miss) with the other side filled:
@@ -1574,8 +1574,8 @@ const near = q.length >= 2 ? searchRoster(input.value.trim(), opponent?.slug).sl
               // the cleared-miss branch above gives — and bring the
               // suggestion line into view so the one-click doors are visible.
               input.focus({ preventScroll: true });
-              input.scrollIntoView({ block: "nearest" });
-              document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest" });
+              input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+              document.getElementById(`search-status-${side}`)?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
             }
           }
         }
