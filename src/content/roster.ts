@@ -1,4 +1,12 @@
-// [cron 2026-12-17 09:22] Arena duel validated: Elrond (raw 88.24) vs Beorn (raw 71.32) - Elrond
+// [cron 2026-12-17 09:42] Arena duel validated: Arien (81.7 power) vs Fingon (81.2 power) - Arien
+// wins (raw 85.78 x 0.9525 Immortal-40000/50000 = 81.7 vs raw 86.31 x 0.9412 Immortal-3400/4500 = 81.2,
+// verdict identical in both orders, engine canon note: null); consistent with lore (the Sun-maiden of
+// Valinor, too bright for Morgoth to gaze upon, over the Noldorin king who fell at the Nirnaeth; no
+// book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts
+// is in-tree, and data/expected-duels.json carries the pairing ["Arien","Fingon","Arien"] with expected
+// winner Arien and no override marking, so the verdict matches the books and no stat tweak was required.
+// (seed 1797470100000)
+// [cron 2026-12-17 09:22] Arena duel validated: Elrond (raw 88.24) vs Beorn (raw 71.32) - Elr
 // wins (Elrond's Half-elf age effect beats Beorn's Tough-60/140 = 0.7902; verdict identical in both
 // orders, engine canon note: null); consistent with lore (Elrond Half-elven, lord of Rivendell and
 // last of the Eldar of the Third Age, keeper of Vilya and herald of Gil-galad, over Beorn the
