@@ -81,6 +81,21 @@ export async function boot() {
       console.warn("Westmarch arena: live roster fetch failed — running on the cached roster.");
     } else {
       console.warn("Westmarch arena: live roster fetch failed and no cached roster is available — the arena is running with no data.");
+      // A reader with no roster and a dead connection used to get the only
+      // signal there is: empty search boxes and no ranks, with the reason
+      // buried in the console. Say it where they are already looking — the
+      // status slot under each search box, the same live region prefill
+      // writes its arrival lines into — so a screen reader announces it and a
+      // mouse reader sees why the field is empty, together with the one thing
+      // that fixes it. A slot that does not exist is left alone.
+      for (const side of ["a", "b"]) {
+        const st = document.getElementById(`search-status-${side}`);
+        if (!st) continue;
+        if (!st.hasAttribute("role")) st.setAttribute("role", "status");
+        if (!st.hasAttribute("aria-live")) st.setAttribute("aria-live", "polite");
+        st.textContent =
+          "The roster could not be loaded, so there is nobody to pit against anyone yet. Check the connection and reload the page to try again.";
+      }
     }
   }
   refreshFooter(); // the fight count is no longer part of the roster payload
