@@ -110,7 +110,12 @@ const stmtCache = new Map<string, StatementSync>();
 // compares instead of the Map lookup; only a fourth-distinct-text miss falls
 // through to the Map exactly as before, returning the same cached
 // StatementSync as the Map path always did.
-let lastStmtSql = "";
+// Sentinel "\u0000" is impossible in any real SQL text, so an empty-string
+// call still falls through to the prepare/Map path exactly as the
+// null-guarded form did — the dead null tests dropped off the hot slots
+// cannot turn that degenerate call into a slot hit.
+const IMPOSSIBLE_SQL = "\u0000";
+let lastStmtSql = IMPOSSIBLE_SQL;
 let lastStmt: StatementSync | null = null;
 let prevStmtSql = "";
 let prevStmt: StatementSync | null = null;
@@ -165,7 +170,7 @@ const queryResultCache = new Map<string, QueryResult>();
 // identity compares each — the same cached QueryResult object the Map path
 // returned, so every result is byte-identical to before; only a miss on a
 // fourth-distinct text falls through to the Map unchanged.
-let lastQuerySql = "";
+let lastQuerySql = IMPOSSIBLE_SQL;
 let lastQuery: QueryResult | null = null;
 let prevQuerySql = "";
 let prevQuery: QueryResult | null = null;
@@ -173,9 +178,12 @@ let prev2QuerySql = "";
 let prev2Query: QueryResult | null = null;
 
 function getQuery(sql: string): QueryResult {
-  if (sql === lastQuerySql && lastQuery !== null) return lastQuery;
-  if (sql === prevQuerySql && prevQuery !== null) return prevQuery;
-  if (sql === prev2QuerySql && prev2Query !== null) return prev2Query;
+  // Same invariant as getStmt: the (sql, result) pairs are written at once
+  // and the initial "" slots can never match a real SQL text, so a matching
+  // slot implies a live result and the null tests were dead on every hit.
+  if (sql === lastQuerySql) return lastQuery!;
+  if (sql === prevQuerySql) return prevQuery!;
+  if (sql === prev2QuerySql) return prev2Query!;
   let q = queryResultCache.get(sql);
   if (!q) {
     const stmt = getStmt(sql);
