@@ -2302,6 +2302,17 @@ hr {
   cursor: progress;
 }
 
+/* A file picker's browse button (::file-selector-button) takes the same soft charcoal wash and bone text as the caption and progress tracks, with a hairline border and the small radius step, so an upload control sits inside the palette instead of the engine's default grey chip. */
+::file-selector-button {
+  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 0.3em 0.8em;
+  margin-inline-end: 0.6em;
+  cursor: pointer;
+}
+
 /* Images and video never overflow their reading column: they shrink with the column and keep their aspect ratio, so a wide portrait or capture cannot push the layout sideways on a narrow screen. */
 img,
 video {
