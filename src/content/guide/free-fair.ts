@@ -25,7 +25,7 @@ The office of Mayor was set beside the hereditary **[[thainship]]**. The Prologu
 
 ## The years the Fair could not meet
 
-The seven-year cycle was broken once within the tale's own time. While the Shire lay under the "Chief", [[saruman]] in his last days, called Sharkey by the hobbits, the Shire's ordinary ordering was overborne by his men, and the books record the Ruffians' rule and the hobbits' resistance in "The Scouring of the Shire". The books do not say whether the Fair was held on the White Downs during that rule, and this page does not assume it was either way. After the Scouring, Appendix B records that "[[will-whitfoot]] resigns. [[samwise-gamgee]] is elected Mayor of the Shire" in **S.R. 1427**. The Mayor was then chosen at the Fair again.
+The seven-year cycle was broken once within the tale's own time. While the Shire lay under the "Chief", [[saruman]] in his last days, called Sharkey by the hobbits, the Shire's ordinary ordering was overborne by his men, and the books record the Ruffians' rule and the hobbits' resistance in "The Scouring of the Shire". The books do not say whether the Fair was held on the White Downs during that rule, and this page does not assume it was either way. After the Scouring, Appendix B records that "[[will-whitfoot]] resigns. [[samwise-gamgee]] is elected Mayor of the Shire" in **S.R. 1427**. The Mayor was then chosen at the Fair again. Appendix B gives these two dates as the only Mayoral elections the tale records, so the Shire's own civic calendar is known here only through Sam's terms.
 
 ## After the War
 

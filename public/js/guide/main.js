@@ -242,6 +242,9 @@ setTimeout(() => {
   input.placeholder += `  /  ·  ${mac ? "⌘" : "Ctrl"}K`;
 }, 500);
 input.setAttribute("role", "combobox");
+// The box offers a suggestion list as you type: say so, so screen readers
+// announce the results as a list to step through rather than plain text.
+input.setAttribute("aria-autocomplete", "list");
 // Screen readers announce the box by name; the placeholder alone is not a label.
 if (!input.getAttribute("aria-label")) input.setAttribute("aria-label", "Search the guide");
 input.setAttribute("aria-haspopup", "listbox");
