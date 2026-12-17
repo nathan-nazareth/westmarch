@@ -73,18 +73,39 @@ export function lev(a: string, b: string): number {
   const n = b.length;
   if (!m) return n;
   if (!n) return m;
+  // Strip the shared prefix and suffix before building the matrix: the
+  // Levenshtein distance is invariant under removing a common prefix and a
+  // common suffix, so the DP then spans only the differing middle. Fuzzy
+  // search tokens share long runs at both ends ("morgoth" / "morgul",
+  // "gandalf" / "gandalf-the-grey"), and the strip is plain integer compares
+  // over the code units — no substring is allocated, so a pair that shares
+  // nothing pays two compares and the full matrix as before. Every distance,
+  // and therefore every fuzzy verdict, is bit-for-bit unchanged.
+  const minLen = m < n ? m : n;
+  let lo = 0;
+  while (lo < minLen && a.charCodeAt(lo) === b.charCodeAt(lo)) lo++;
+  let endA = m;
+  let endB = n;
+  while (endA > lo && endB > lo && a.charCodeAt(endA - 1) === b.charCodeAt(endB - 1)) {
+    endA--;
+    endB--;
+  }
+  const mm = endA - lo;
+  const nn = endB - lo;
+  if (!mm) return nn;
+  if (!nn) return mm;
   // levPrev and levCur are sized together — the initial 64-cell allocation and
   // the grow path below build both buffers from the same size — and they are
   // only ever swapped with each other, so their lengths stay equal for the
   // module's lifetime. The hot lev call therefore pays one bounds test
   // instead of the redundant pair it used to run on every candidate-token
   // fuzzy cell of a /api/search; the grow branch is bit-identical.
-  if (levPrev.length < n + 1) {
-    const size = Math.max(n + 2, 64);
+  if (levPrev.length < nn + 1) {
+    const size = Math.max(nn + 2, 64);
     levPrev = new Int32Array(size);
     levCur = new Int32Array(size);
   }
-  if (bCharsBuf.length < n) bCharsBuf = new Int32Array(Math.max(n + 1, 64));
+  if (bCharsBuf.length < nn) bCharsBuf = new Int32Array(Math.max(nn + 1, 64));
   let prev = levPrev;
   let cur = levCur;
   // Hoist b's code points into one flat array: the old inner loop re-ran
@@ -92,11 +113,11 @@ export function lev(a: string, b: string): number {
   // a single n-length pre-pass turns the cell test into a plain Int32Array
   // read. The distance is bit-for-bit identical, so fuzzy verdicts don't move.
   const bChars = bCharsBuf;
-  for (let j = 0; j < n; j++) bChars[j] = b.charCodeAt(j);
-  for (let i = 0; i <= n; i++) prev[i] = i;
-  for (let i = 1; i <= m; i++) {
+  for (let j = 0; j < nn; j++) bChars[j] = b.charCodeAt(lo + j);
+  for (let i = 0; i <= nn; i++) prev[i] = i;
+  for (let i = 1; i <= mm; i++) {
     cur[0] = i;
-    const ai = a.charCodeAt(i - 1);
+    const ai = a.charCodeAt(lo + i - 1);
     // Roll the two neighbour cells the inner loop re-reads into locals: `diag`
     // carries prev[j - 1] and `left` carries cur[j - 1] across the row, so a
     // cell pays one prev read and one bChars read instead of three typed-array
@@ -120,7 +141,7 @@ export function lev(a: string, b: string): number {
   }
   levPrev = prev;
   levCur = cur;
-  return prev[n];
+  return prev[nn];
 }
 
 interface TokenCache {
