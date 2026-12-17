@@ -1,3 +1,11 @@
+// [cron 2026-12-17 06:32] Arena duel validated: Andúril (0.7 power) vs Khamûl (76.1 power) - Khamûl wins
+// (raw 1.00 x 0.7001 Tough-1/8000 = 0.7 vs raw 93.18 x 0.8162 Immortal-4200/12000 = 76.1, verdict identical
+// in both orders, engine canon note: null); consistent with lore (Khamûl, the second of the Nine and
+// Sauron's lieutenant in the East, over Andúril, the reforged sword of Elendil standing as an un-wielded
+// relic; no book pits the two in single combat); neither src/content/book-outcomes.ts nor
+// src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json), whose only Khamûl entry is
+// Beleg vs Khamul (Beleg) and which carries no entry or override marking for this pairing, so no stat
+// tweak was required. (seed 1797469387241)
 // [cron 2026-12-17 05:48] Arena duel validated: Dís (56.6 power) vs Gollum (53.8 power) - Dís wins
 // (raw 71.35 x age effect Tough-120/700 = 56.6 vs raw 61.03 x age effect Tough-560/600 = 53.8, verdict
 // identical in both orders, engine canon note: null); consistent with lore (Dís, the dwarf-woman of
