@@ -2431,6 +2431,19 @@ sub {
   font-size: 0.75em;
 }
 
+/* Inserted and deleted passages (ins, del) take the gold and ember accents as
+   quiet text tones, with the standard underline and strike marks kept so the
+   edit reads without relying on colour alone. */
+ins {
+  color: var(--gold);
+  text-decoration-thickness: 1px;
+}
+
+del {
+  color: var(--ember);
+  text-decoration-thickness: 1px;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
