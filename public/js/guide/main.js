@@ -226,6 +226,9 @@ document.addEventListener("keydown", (e) => {
 
 // ── Header search ─────────────────────────────────────────────────────────
 const input = $("search-input"), drop = $("search-drop");
+// The guide's own suggestion list is the search answer; the browser's autofill
+// history would open a second, unrelated dropdown over it. Turn it off.
+if (input && input.getAttribute("autocomplete") !== "off") input.setAttribute("autocomplete", "off");
 // The header search box is a bare placeholder-only field; screen-reader users
 // need an accessible name, so give it one when the markup does not.
 if (input && !input.getAttribute("aria-label")) input.setAttribute("aria-label", "Search the guide");
