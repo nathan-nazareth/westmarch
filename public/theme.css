@@ -2256,6 +2256,15 @@ optgroup:disabled {
   color: var(--text-mute);
 }
 
+/* A native progress or meter bar paints its fill in the lifted gold the caret and the focus ring already carry, and its track in the same soft charcoal wash the cue region and the disabled fields sit on, so a value bar in the arena or on a form reads in the palette instead of the engine's default blue on white. An engine that keeps its own progress styling ignores the declarations and stays unchanged. */
+progress {
+  accent-color: var(--gold-bright);
+}
+
+meter {
+  accent-color: var(--gold-bright);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -118,9 +118,15 @@ let prev2StmtSql = "";
 let prev2Stmt: StatementSync | null = null;
 
 function getStmt(sql: string): StatementSync {
-  if (sql === lastStmtSql && lastStmt !== null) return lastStmt;
-  if (sql === prevStmtSql && prevStmt !== null) return prevStmt;
-  if (sql === prev2StmtSql && prev2Stmt !== null) return prev2Stmt;
+  // The three slots are written as (sql, stmt) pairs at once, so a matching
+  // SQL text implies a live statement: the initial "" slots can never match
+  // a real SQL text and every rotation stores a non-null statement, so the
+  // null tests were dead on every hit — drop one load and one compare from
+  // each slot check. The miss path below is unchanged and still prepares
+  // the same StatementSync the Map path always returned.
+  if (sql === lastStmtSql) return lastStmt!;
+  if (sql === prevStmtSql) return prevStmt!;
+  if (sql === prev2StmtSql) return prev2Stmt!;
   let stmt = stmtCache.get(sql);
   if (!stmt) {
     stmt = rawDb.prepare(sql);
