@@ -1683,9 +1683,7 @@ textarea {
    page sheet forgets to style still rides the single-source palette; the
    property is a progressive no-op on engines without it. */
 input,
-select,
-progress,
-meter {
+select {
   accent-color: var(--gold);
 }
 

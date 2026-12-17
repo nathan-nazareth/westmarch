@@ -375,6 +375,7 @@ input.addEventListener("keydown", (e) => {
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     if (!list.length) return;
     e.preventDefault();
+    explicitNav = true;
     // With nothing highlighted yet (-1), ArrowUp should land on the last
     // row, not on the second-to-last one that the modular formula gave.
     highlight = e.key === "ArrowDown"
