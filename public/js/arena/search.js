@@ -163,6 +163,13 @@ function normaliseQuery(q) {
   return normalize(
     String(q ?? "")
       .trim()
+      // A name copied out of a wiki page, a slug-style source or a filename
+      // arrives with underscores standing in for spaces — "Gandalf_the_Grey".
+      // No roster name spells itself with an underscore, so the scorer's
+      // clean() glued the words into one unmatchable token and the paste fell
+      // through to the near-miss list. Restore the spaces up front so an
+      // underscored paste searches exactly like the typed name.
+      .replace(/_/g, " ")
       // A name copied out of a markdown source arrives wrapped in link syntax —
       // "[Gandalf](/guide/gandalf)" or a bare "[Gandalf]" — which the wrapper
       // edge-strips below would mangle into a glued, unmatchable token ("gandalf](…").
