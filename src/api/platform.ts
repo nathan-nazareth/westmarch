@@ -107,9 +107,28 @@ export function stmtFrom(raw: {
     // Multiple scalar args keep the spread; zero args answer directly. The
     // bound values are the same arrays, so every statement sees
     // byte-identical parameters on every call.
-    all: (...p) => (p.length === 1 && Array.isArray(p[0]) ? raw.all(p[0]) : p.length ? raw.all(...p) : raw.all()),
-    get: (...p) => ((p.length === 1 && Array.isArray(p[0]) ? raw.get(p[0]) : p.length ? raw.get(...p) : raw.get()) ?? undefined),
-    run: (...p) => (p.length === 1 && Array.isArray(p[0]) ? raw.run(p[0]) : p.length ? raw.run(...p) : raw.run()),
+    // Declared two-arity functions instead of rest params: `(...p)` built a
+    // fresh argument array on every wrapped all/get/run call — the chronicle
+    // chunk walk and every guarded DB read pay one allocation per native
+    // call. A fixed two-parameter signature forwards the common
+    // zero/one/two-arg shapes straight to the driver with no per-call
+    // allocation; the generic spread still covers larger binds.
+    all: function (a?: any, b?: any) {
+      const n = arguments.length;
+      if (n === 0) return raw.all();
+      if (n === 1) return raw.all(a);
+      if (n === 2) return raw.all(a, b);
+      return raw.all(...(arguments as any));
+    },
+    get: function (a?: any, b?: any) {
+      const n = arguments.length;
+      const r = n === 0 ? raw.get() : n === 1 ? raw.get(a) : n === 2 ? raw.get(a, b) : raw.get(...(arguments as any));
+      return r ?? undefined;
+    },
+    run: function (a?: any, b?: any) {
+      const n = arguments.length;
+      return n === 0 ? raw.run() : n === 1 ? raw.run(a) : n === 2 ? raw.run(a, b) : raw.run(...(arguments as any));
+    },
     // bun:sqlite provides prepare on its Database instance; forward it so
     // router.ts can cache compiled statements across requests instead of
     // recompiling every fresh SQL string.
