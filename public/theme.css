@@ -2280,6 +2280,13 @@ rt {
   font-size: 0.6em;
 }
 
+/* A horizontal rule draws its divider in the shared hairline token, so section breaks read as a quiet line in the palette instead of the engine's default inset grey. */
+hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  color: inherit;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
