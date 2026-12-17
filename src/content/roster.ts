@@ -1,3 +1,11 @@
+// [cron 2026-12-17 05:48] Arena duel validated: Dís (56.6 power) vs Gollum (53.8 power) - Dís wins
+// (raw 71.35 x age effect Tough-120/700 = 56.6 vs raw 61.03 x age effect Tough-560/600 = 53.8, verdict
+// identical in both orders, engine canon note: null); consistent with lore (Dís, the dwarf-woman of
+// Erebor, sister of Thorin Oakenshield who kept the line of Durin in the Lonely Mountain, over Gollum,
+// the river-hobbit of the Anduin worn down by the Ring and the long years in the dark; no book pits the
+// two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree
+// (retired to data/expected-duels.json), which carries no entry for the pairing and no override marking,
+// so no stat tweak was required. (seed 1797466812244)
 // [cron 2026-12-17 05:06] Arena duel validated: Glaurung (84.0 power) vs Radagast (77.5 power) -
 // Glaurung wins (raw 87.42 x 0.9609 Immortal-2500/3000 = 84.0 vs raw 81.38 x 0.9525 Immortal-40000/50000
 // = 77.5, verdict identical in both orders, engine canon note: null); consistent with lore (Glaurung,
