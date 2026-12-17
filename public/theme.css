@@ -2386,6 +2386,12 @@ time {
   font-variant-numeric: tabular-nums;
 }
 
+/* A contact block (address) sits upright in the body tone, so the engine's default italic does not slant a page's colophon or author line away from the reading column. */
+address {
+  font-style: normal;
+  color: inherit;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
