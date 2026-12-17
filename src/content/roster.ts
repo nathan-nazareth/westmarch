@@ -1,3 +1,12 @@
+// [cron 2026-12-17 16:37] Arena duel validated: Leaflock (72.8 power) vs Finduilas (35.9 power) - Leaflock
+// wins (raw 75.34 x 0.9666 Immortal-12000/14000 = 72.8 vs raw 56.05 x 0.6400 Immortal-180/4500 = 35.9, verdict
+// identical in both orders, engine canon note: null); consistent with lore (Leaflock, the loremaster of
+// Doriath and one of the two who kept the memory of the First Age through the ruin of Beleriand and the
+// Havens, over Finduilas, daughter of Orodreth and sister of Gwindor, who fell at the sack of Nargothrond
+// before her skill had matured; no book pits the two in single combat); neither
+// src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry or override marking for this pairing, so the verdict
+// matches the books and no stat tweak was required. (seed 1797505664219)
 // [cron 2026-12-17 15:34] Arena duel validated: Barahir (68.7 power) vs Great Goblin (68.4 power) - Barahir
 // wins (raw 80.64 x 0.8516 Mortal-50/90 = 68.7 vs raw 68.74 x 0.9944 Tough-120/200 = 68.4, verdict identical
 // in both orders, engine canon note: null); consistent with lore (Barahir, lord of the House of Beor, who
