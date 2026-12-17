@@ -210,6 +210,11 @@ input[type="range"] {
    touch-action: manipulation;
 }
 
+/* An inert slider shows the muted tone instead of the live gold accent, exactly the step its indeterminate checkbox sibling already takes, so a disabled scrubber reads quiet beside its live controls. An engine that drops accent-color here keeps the native dim paint, which never clashes with the palette. */
+input[type="range"]:disabled {
+   accent-color: var(--text-mute);
+}
+
 /* Disabled controls show the not-allowed cursor, so an inert button never looks clickable. Disabled form fields join the rule too, so the pointer cursor the live toggle and slider rules grant above is withdrawn the moment the control is inert — a disabled checkbox or slider reads quiet, not clickable. */
 button:disabled,
 input:disabled,
