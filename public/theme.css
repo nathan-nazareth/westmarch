@@ -75,10 +75,12 @@ mark {
   text-decoration-color: var(--ember);
 }
 
-/* Media captions (<track> cues) take the bone text tone on a soft charcoal wash, so a captioned video's subtitles read in the palette instead of the browser's default white on black. An engine without the cue pseudo-element drops the rule. */
+/* Media captions (<track> cues) take the bone text tone on a soft charcoal wash, so a captioned video's subtitles read in the palette instead of the browser's default white on black. The caption text keeps a little inner breathing room on the shared sub-scale spacing step and rounds its corners on the xs radius the mark chip already rides, so a caption band reads as a quiet chip in the palette rather than a flat engine-default slab. An engine without the cue pseudo-element drops the rule. */
 ::cue {
   background: color-mix(in srgb, var(--surface-1) 82%, transparent);
   color: var(--text);
+  padding: 0.2em 0.5em;
+  border-radius: var(--r-xs);
 }
 
 /* The caption box the cues live in (::cue-region) takes the same soft charcoal wash, so a captioned player's backdrop sits inside the palette beside its own cues rather than the engine's black band behind them. An engine without the pseudo-element drops the rule and keeps its own box. */
