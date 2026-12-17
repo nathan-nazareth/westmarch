@@ -20,7 +20,6 @@ import { relationsFor as relationsForRows, type RelationRow } from "../domain/re
 import { buildGlossary, searchGlossary, glossNorm, firstLine, snippetAround, type GlossaryEntry } from "../domain/glossary.js";
 import { kindOf } from "../domain/gender.js";
 import { readVerseDoc, readVerseIndex } from "../domain/verse.js";
-import { shiftWindow, readNightShift } from "../domain/nightshift.js";
 import { deliverRequest, mailtoLink, type RequestPayload } from "../domain/request-mail.js";
 import { PLACE_LINK_ALIASES } from "../content/guide/world.js";
 import { TIMELINE } from "../content/guide/timeline.js";
@@ -291,22 +290,6 @@ ${placeholders}`,
   // the first count change must fill it before any poll can be answered.
   const statsResult: { type: "body"; status: number; body: string; mime: string } =
     { type: "body", status: 200, body: "", mime: FIGHTS_MIME };
-  // Pre-build the night-shift board's response wrapper and header table at
-  // construction: the /nightshift poll re-encodes the shift every five-second
-  // TTL window, and the old refresh allocated a fresh nested ApiResult plus
-  // headers object on each of those refreshes — the most-polled endpoint of
-  // the board then returned a new reference instead of reusing one retained
-  // result. The body slot is rewritten in place on a refresh; everything else
-  // (mime, headers, status) is fixed for the router's lifetime, so a
-  // refresh pays one string store instead of two object allocations while
-  // the encoded bytes and response shape are byte-identical.
-  const nightshiftResultBody: { type: "body"; status: number; body: string; mime: string; headers: Record<string, string> } = {
-    type: "body",
-    status: 200,
-    body: "",
-    mime: "application/json; charset=utf-8",
-    headers: { "cache-control": "public, max-age=5" },
-  };
   // Pre-initialise every ring slot at construction: the hot duel write path
   // then reads a plain array element instead of a nullable check with a
   // lazy allocation branch, and the type carries no `null` union.
@@ -741,17 +724,6 @@ ${placeholders}`,
   // The retained backfill array: the /api/fights db-read rewrites it in place
   // on a cache miss instead of allocating a fresh .map() array each time.
   const dbFightsBackfillRows: { winner: string; loser: string; fought_at: string }[] = [];
-  // The night-shift board re-reads data/nightshift/ off the platform's
-  // dataFs on every poll. Its cache-control already advertises a five-second
-  // freshness window, so memoize the last built shift for that same window:
-  // polls inside the TTL reuse the object and skip the file reads entirely,
-  // and a poll after the TTL pays exactly the one re-read the header promises.
-  let nightshiftCache: {
-    shift: unknown;
-    fetchedAt: number;
-    result: ApiResult;
-  } | null = null;
-
   const json = (data: unknown, status = 200, headers?: Record<string, string>): ApiResult =>
     ({ type: "json", status, data, headers });
 
@@ -2084,37 +2056,6 @@ const HOT_FIGHT_SCAN = 8;
         memoizedFightsResult = { type: "body", status: 200, body: jsonEncode(rows), mime: FIGHTS_MIME };
       }
       return memoizedFightsResult;
-    }
-
-    if (path === "/api/nightshift") {
-      // Read the shift window and all session reports from data/nightshift/.
-      // dataFs is the platform's view of the data/ directory. The built
-      // shift is memoized for the same five-second window the header
-      // advertises, so a poll inside the TTL reuses the object instead of
-      // re-reading the board's files off the platform on every request.
-      // The hoisted intrinsic (the same retained reference the duel stamp
-      // probe and the data-version probe use): one direct call instead of a
-      // per-poll global-object Date.now property lookup; Date.now is a
-      // stable intrinsic, so the millisecond reading is bit-identical.
-      const nsNow = dateNow();
-      if (nightshiftCache && nsNow - nightshiftCache.fetchedAt < 5000)
-        return nightshiftCache.result;
-      const window = shiftWindow(platform.dataFs);
-      const shift = readNightShift(platform.dataFs, window);
-      // Encode the shift once per five-second window and return the finished
-      // body result: polls inside the TTL reuse the memoized ApiResult and pay
-      // no per-poll JSON.stringify, mirroring the fights/stats memo above. The
-      // result wrapper is the prebuilt nightshiftResultBody, so a refresh
-      // writes only the body slot — no per-refresh object allocations — and
-      // the cached entry holds that same retained reference.
-      const cached = {
-        shift,
-        fetchedAt: nsNow,
-        result: nightshiftResultBody,
-      };
-      nightshiftResultBody.body = JSON.stringify(shift);
-      nightshiftCache = cached;
-      return cached.result;
     }
 
     if (path === "/api/stats") {
