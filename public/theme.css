@@ -1944,6 +1944,12 @@ input[type="number"]::-webkit-outer-spin-button {
   cursor: pointer;
 }
 
+/* A locked number field's stepper arrows drop to the not-allowed cursor the disabled input and the disabled file button rules above already hold, so inert steppers answer like their disabled siblings instead of still reading as pressable. An engine without the WebKit steppers drops the rule and keeps the plain disabled field floor. */
+input[type="number"]:disabled::-webkit-inner-spin-button,
+input[type="number"]:disabled::-webkit-outer-spin-button {
+  cursor: not-allowed;
+}
+
 /* Colour swatches show the pointer cursor like the other pickers, so a colour input reads as clickable within the same control family. */
 input[type="color"] {
   cursor: pointer;

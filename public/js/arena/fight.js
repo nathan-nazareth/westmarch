@@ -91,7 +91,7 @@ function wireDuelKey() {
           if (input) {
             e.preventDefault();
             input.focus({ preventScroll: true });
-            input.scrollIntoView({ block: "nearest" });
+            input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
             // Select so the next keystroke types a name instead of appending
             // to a stand-in the backfill may have left behind.
             input.select();
