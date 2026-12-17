@@ -246,6 +246,9 @@ input.setAttribute("aria-autocomplete", "list");
 // The browser's own history dropdown would stack on top of the guide's
 // suggestion list, so the native autofill is switched off for this box.
 input.setAttribute("autocomplete", "off");
+// The book is full of invented names (Gil-galad, Ungoliant...). Stop the browser
+// underlining every one of them with a spelling squiggle while the reader types.
+input.setAttribute("spellcheck", "false");
 drop.id = drop.id || "search-drop";
 input.setAttribute("aria-controls", drop.id);
 input.setAttribute("aria-expanded", "false");
