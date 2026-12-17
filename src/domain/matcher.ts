@@ -97,12 +97,22 @@ export function lev(a: string, b: string): number {
   for (let i = 1; i <= m; i++) {
     cur[0] = i;
     const ai = a.charCodeAt(i - 1);
+    // Roll the two neighbour cells the inner loop re-reads into locals: `diag`
+    // carries prev[j - 1] and `left` carries cur[j - 1] across the row, so a
+    // cell pays one prev read and one bChars read instead of three typed-array
+    // loads on top of the write. Every candidate is the same integer the old
+    // expression produced (up, diag, left are exactly prev[j], prev[j - 1],
+    // cur[j - 1] at that cell), so every distance — and every fuzzy verdict —
+    // stays bit-for-bit identical. lev is the hottest code in the search path:
+    // one call per candidate token per fuzzy branch of a 284-fighter scan.
+    let diag = prev[0];
+    let left = i;
     for (let j = 1; j <= n; j++) {
-      cur[j] = min(
-        prev[j] + 1,
-        cur[j - 1] + 1,
-        prev[j - 1] + (ai === bChars[j - 1] ? 0 : 1),
-      );
+      const up = prev[j];
+      const v = min(diag + (ai === bChars[j - 1] ? 0 : 1), up + 1, left + 1);
+      cur[j] = v;
+      diag = up;
+      left = v;
     }
     const t = prev;
     prev = cur;
