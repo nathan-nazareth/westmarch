@@ -316,9 +316,14 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // separate code paths in effect — both ran the same statement and wrote
   // the same watermark — and one path keeps the hot trim at two identity
   // compares on a hit with no duplicated frames on the miss.
+  // One compare instead of two: trimStmtL1Db and trimStmtL1Stmt are written
+  // together (the pair starts null/null and the miss branch stores both at
+  // once), and db is never null, so `trimStmtL1Db === db` already implies a
+  // live statement — the second null test dropped a compare from every hot
+  // trim write, byte-identical statement resolution.
   let delStmt: ChronicleStatement;
-  if (trimStmtL1Db === db && trimStmtL1Stmt !== null) {
-    delStmt = trimStmtL1Stmt;
+  if (trimStmtL1Db === db) {
+    delStmt = trimStmtL1Stmt!;
   } else {
     delStmt = cachedStatement(db, DELETE_OLD_SQL);
     trimStmtL1Db = db;
