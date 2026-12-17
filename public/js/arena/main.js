@@ -92,6 +92,27 @@ document.addEventListener("keydown", (e) => {
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (state.resolving) return;
+  // A settled duel owns "f": with the verdict on the board the Resolve button
+  // is dead (the pair is already fought), so focusing it would park the caret
+  // on a hidden control. Hand the key to the rematch button instead — the same
+  // "fight again" door Enter/Space and "m" open — with the same brief outline
+  // pulse the setup hand-offs use, skipped under reduced motion.
+  if ($("verdict") && !$("verdict").hidden) {
+    const rematch = $("rematch-btn");
+    if (rematch) {
+      e.preventDefault();
+      rematch.focus({ preventScroll: true });
+      rematch.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+      if (!REDUCED) {
+        const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+        rematch.animate(
+          [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+          { duration: 500, easing: "ease-out" },
+        );
+      }
+    }
+    return;
+  }
   // Both warriors chosen: focus the Resolve button — but when the pair is a
   // mirror duel (Resolve button disabled), hand the caret to side B so the
   // reader can replace one warrior instead of focusing a dead control.
