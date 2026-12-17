@@ -910,14 +910,6 @@ details.block p { font-size: .85rem; color: color-mix(in srgb, var(--parchment) 
   scrollbar-width: thin;
   scrollbar-color: var(--panel-edge) transparent;
 }
-.dropdown::-webkit-scrollbar { width: 6px; }
-.dropdown::-webkit-scrollbar-track { background: transparent; }
-.dropdown::-webkit-scrollbar-thumb {
-  background: var(--panel-edge);
-  border-radius: var(--radius-pill);
-  transition: background var(--duration-fast) var(--ease);
-}
-.dropdown::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 @media (max-width: 480px) {
   .dropdown { left: 0; right: 0; max-height: 45vh; }
 }
