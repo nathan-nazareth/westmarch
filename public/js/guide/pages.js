@@ -23,7 +23,7 @@ export async function renderCharacter(slug) {
   const akas = allAka.slice(0, 8);
   const moreAka = allAka.length - akas.length;
   const akasLine = akas.length
-    ? `<p class="akas">also called <span>${akas.map(esc).join(" · ")}</span>${moreAka ? ` <span class="quiet" title="${allAka.slice(8).map(esc).join(" · ")}">and ${moreAka} more</span>` : ""}</p>`
+    ? `<p class="akas">also called <span>${akas.map(esc).join(" · ")}</span>${moreAka ? ` <span class="quiet" tabindex="0" title="${allAka.slice(8).map(esc).join(" · ")}">and ${moreAka} more</span>` : ""}</p>`
     : "";
   const grouped = REL_GROUPS.map(([title, kinds]) => {
     let rows = (d.relations || []).filter((r) => kinds.includes(r.relation));
