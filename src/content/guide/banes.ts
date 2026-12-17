@@ -126,7 +126,7 @@ export const BANES: Record<string, string> = {
   "meriadoc-brandybuck": "old age",
   "peregrin-took": "old age",
   gollum: "Sméagol, who had strangled his friend [[deagol|Deagol]] in the Gladden and kept the Ring as his 'precious' for three hundred years until the taking of [[bilbo|Bilbo]] — 'The Fellowship of the Ring', Book I, ch. 10, 'The Flight of the Ring' — bit the One Ring from [[frodo|Frodo]]'s hand on the Slope above the Chasm of Doom, when Frodo declared the Ring his own by the power of his will; the 'precious' was his again, and in claiming it Gollum slipped and fell with the Ring into the Fires of Mount Doom, where the One Ring was unmade; his last cries rang out on the brink, and after that there was silence — 'The Lord of the Rings', 'The Return of the King', ch. 4, 'Mount Doom'",
-  deagol: "murdered by Sméagol for the Ring",
+  deagol: "murdered by [[gollum|Sméagol]] on the banks of the Gladden, who strangled him for a golden ring he had found in the river-bed; Gandalf relates the deed to Frodo as the origin of the Ring's long hold on its bearers — 'The Fellowship of the Ring', Book I, ch. 2, 'The Shadow of the Past'",
 
   // ── The Dwarves ──
   "thorin-oakenshield": "died of the wound to his side and of weariness, at the tomb of Balin, after the Battle of Five Armies — 'The Hobbit', ch. 19; his sons Fili and Kili fell in that battle defending him",
