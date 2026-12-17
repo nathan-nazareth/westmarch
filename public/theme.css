@@ -77,6 +77,11 @@ mark {
   background: color-mix(in srgb, var(--surface-1) 82%, transparent);
 }
 
+/* The scrim a native <dialog> draws behind itself (dialog::backdrop) takes the shared charcoal floor through color-mix instead of the engine's default black, so an opened panel's backdrop sits inside the palette beside the cue region's wash. An engine without the pseudo-element drops the rule and keeps its own scrim. */
+dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+
 /* Placeholder text sits in the muted tone, so empty fields read as hints, not content. */
 ::placeholder {
   color: var(--text-mute);
