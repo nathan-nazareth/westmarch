@@ -556,7 +556,12 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
       path: "/api/fight",
       query: new URLSearchParams(),
       headers: { host: "westmarch.test" },
-      body: { a: fighters[i], b: fighters[(i + duels >> 1) % duels] },
+      // + binds tighter than >>, so parenthesise the half-roster offset:
+      // (i + duels) >> 1 folds the last warrior back onto himself — a
+      // self-duel the router refuses with 400 — while i + (duels >> 1)
+      // keeps the partner exactly half the roster away, off the duel's own
+      // slug for every i in the batch.
+      body: { a: fighters[i], b: fighters[(i + (duels >> 1)) % duels] },
     } as any)) as { status: number; data?: { winner?: { slug?: string } }; body?: string };
     if (res.status !== 200) { allJudged = false; break; }
     const verdict = res.data ?? (res.body ? (JSON.parse(res.body) as { winner?: { slug?: string } }) : undefined);
