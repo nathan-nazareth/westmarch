@@ -2464,3 +2464,8 @@ figure {
   margin: var(--sp-5) 0;
 }
 
+/* An illustration sits on its own line box, so an image inside a figure never leaves a descender gap beneath it before the caption. */
+figure > img {
+  display: block;
+}
+
