@@ -116,11 +116,29 @@ export async function renderReadingBook(slug) {
         <button class="details-toggle" data-action="open-all" type="button" title="Press O to open all chapters">Open all chapters</button>
         <button class="details-toggle" data-action="close-all" type="button" title="Press X to close all chapters">Close all chapters</button>
       </nav>
+      <p class="desc reading-fold-status" role="status" aria-live="polite"></p>
       ${book.parts.map((p) => partHtml(p, numbered)).join("")}
     </div>`;
   // Hand the freshly painted page back its own folds: whichever chapters this
   // reader left open the last time they were on this book open again now.
   restoreOpenChapters(slug, content().querySelector(".reading-page"));
+  updateFoldStatus(content().querySelector(".reading-page"));
+}
+
+/** Write the receipt for a fold into the status line under the two toggle
+ *  buttons. Pressing O or X (or either button) folds a whole book in one go
+ *  and otherwise changes nothing but a wall of headings, so the count says
+ *  what just happened — for a sighted reader and, through the line's polite
+ *  live region, for a screen reader as well. */
+function updateFoldStatus(page) {
+  if (!page) return;
+  const status = page.querySelector(".reading-fold-status");
+  if (!status) return;
+  const chapters = page.querySelectorAll(".reading-chapter");
+  if (!chapters.length) { status.textContent = ""; return; }
+  let open = 0;
+  chapters.forEach((d) => { if (d.open) open++; });
+  status.textContent = `${open} of ${chapters.length} chapters open.`;
 }
 
 // A single delegated listener handles the two toggle buttons on every reading
@@ -207,6 +225,7 @@ document.addEventListener("toggle", (e) => {
   if (!slug) return;
   const open = [];
   page.querySelectorAll(".reading-chapter").forEach((d, i) => { if (d.open) open.push(i); });
+  updateFoldStatus(page);
   try {
     sessionStorage.setItem(openStoreKey(slug), JSON.stringify(open));
   } catch {
