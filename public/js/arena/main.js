@@ -98,7 +98,8 @@ export function toggleBoardVisibility(visible) {
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "f" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  // A focused <select> keeps "f" for its own type-ahead, as the Escape rule does.
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
   if (state.resolving) return;
   // A settled duel owns "f": with the verdict on the board the Resolve button
   // is dead (the pair is already fought), so focusing it would park the caret
