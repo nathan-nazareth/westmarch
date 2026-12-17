@@ -747,3 +747,5 @@ export const ROSTER: Row[] = [...BASE_ROSTER, ...PACK_ROSTER];
 // Fingolfin, Celegorm and Huan supports the verdict, so no stat tweak was required. (seed 1797448320000)
 
 // [cron 2026-12-17] Arena duel validated: Aegnor (power 78.6) vs Helm Hammerhand (power 74.1) - Aegnor wins (raw 84.52 vs raw 75.88 after age effect; verdict identical in both orders); consistent with lore (the elf lord of the house of Finarfin over the Third-Age king of Gondor; the two come from separate books and no book pits them in single combat), and no book-outcomes.ts or canon-duels.ts is in tree and data/expected-duels.json carries no entry for the pairing, so no contradiction and no stat tweak was required.
+
+// [2026-12-17T13:58:42.349Z] Arena duel validated: Mauhúr (67.5 power) vs Beren (80.5 power) - Beren wins (raw 68.40 vs 85.40, engine verdict order-independent); no book-outcomes.ts or canon-duels.ts in tree and no override marking, so no stat tweak was required.
