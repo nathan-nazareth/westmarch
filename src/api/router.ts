@@ -246,6 +246,14 @@ ${placeholders}`,
   // longer feed the backfill. An unchanged poll pays one closure read and
   // one compare against the version pair the former dual test paid.
   let lastFightsPollSeq = -1;
+  // Bumped whenever the deferred DB backfill page changes underneath the ring
+  // overlay (nullified by a flush/trim, or rebuilt from SQLite): the served
+  // page is a function of (pendingSeq, bust), so a poll whose sequence did
+  // not move still rebuilds when the DB page was swapped out or in.
+  let dbFightsCacheBust = 0;
+  // The bust value the last-built memo response was produced from, paired
+  // with lastFightsPollSeq for the unchanged-poll memo test.
+  let lastFightsPollDbBust = -1;
   // The whole response object of the last-built page is memoized, not just
   // its bytes: an unchanged poll of the arena's most-polled endpoint returns
   // the same ApiResult reference with zero per-poll allocation, and the
@@ -677,6 +685,7 @@ ${placeholders}`,
       // hottest DB-write path, byte-identical bust decision every time.
       if (trimmedLevel !== lastTrimmed) {
         cachedDbFights = null;
+        dbFightsCacheBust++; // backfill page under the ring changed: bust the poll memo
       }
       commitFightWrite.run();
       // The commit landed, but the pending ring is deliberately NOT reset:
@@ -1907,14 +1916,20 @@ const HOT_FIGHT_SCAN = 8;
       // construction-time local below holds the same fixed flag, so the
       // serverless early-out now pays a stack read like the duel path does.
       if (!writable) return EMPTY_FIGHTS_RESULT; // history is client-side on serverless
-      // A poll that finds the ring unchanged since the last-built response
-      // reuses it: pendingSeq is the single memo state (see above) — the
-      // served page is a pure function of it, so an unchanged poll pays one
-      // closure read and one compare instead of the dual version test, and
-      // skips the ring walk, the pending-page allocation and the db-need
-      // work entirely. This keeps the arena's most-polled endpoint
-      // allocation-free between duels.
-      if (pendingSeq === lastFightsPollSeq && memoizedFightsResult) return memoizedFightsResult;
+      // The memo test compares both memo inputs: a poll that finds the ring
+      // unchanged AND the DB page unchanged since the last-built response
+      // reuses it — pendingSeq alone is not enough because a flush/trim
+      // nullifies or rebuilds the backfill page underneath the ring, and
+      // the served page is a function of both, so an unchanged sequence
+      // still pays one ring walk, the pending-page allocation and the db-need
+      // work when the page actually changed. This keeps the arena's
+      // most-polled endpoint allocation-free between page changes.
+      if (
+        pendingSeq === lastFightsPollSeq &&
+        dbFightsCacheBust === lastFightsPollDbBust &&
+        memoizedFightsResult
+      )
+        return memoizedFightsResult;
       // A full page of pending history needs no database read at all; a
       // partial page only fills the missing slots, so the hot polling
       // endpoint does no more work than the response demands.
@@ -2005,6 +2020,7 @@ const HOT_FIGHT_SCAN = 8;
         // backfill is only read back by reference and by its truthiness, so
         // one retained array, reset in place, carries the rows.
         const dst = (cachedDbFights = dbFightsBackfillRows);
+        dbFightsCacheBust++; // a rebuilt DB page can change what a pending-only poll serves next
         dst.length = 0;
         for (let i = 0; i < rows.length; i++) {
           const r = rows[i] as any;
@@ -2043,6 +2059,7 @@ const HOT_FIGHT_SCAN = 8;
       }
       lastFightsPollSeq = pendingSeq;
       lastFightsPollVersion = pendingResponseVersion;
+      lastFightsPollDbBust = dbFightsCacheBust;
       // Serialize once when the page changes; the unchanged-poll path returns
       // the remembered object, so the arena's most-polled endpoint leaves
       // per-poll JSON encoding and per-poll allocation entirely behind.
