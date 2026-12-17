@@ -253,7 +253,8 @@ input[type="range"] {
 
 /* Media players' native controls ride the same deep gold accent, so a video or audio scrubber and play badge read inside the palette beside the other value controls — an engine that does not apply accent-color to media controls keeps its own native chrome. */
 video,
-audio {
+audio,
+progress {
   accent-color: var(--gold-deep);
 }
 
