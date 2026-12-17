@@ -2276,7 +2276,8 @@ meter {
 }
 
 /* The track behind a native meter bar takes the same soft charcoal wash as the progress track, so a gauge's empty part sits in the palette like a value bar's does. */
-meter::-webkit-meter-bar {
+meter::-webkit-meter-bar,
+meter::-moz-meter-bar {
   background: color-mix(in srgb, var(--surface-1) 82%, transparent);
 }
 
