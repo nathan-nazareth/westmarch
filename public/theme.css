@@ -2267,6 +2267,13 @@ meter {
   accent-color: var(--gold-bright);
 }
 
+/* An open disclosure's summary lifts to the full bone tone, so the expanded
+   item reads as the active one beside its closed siblings; the closed rows
+   stay in the default text tier. */
+details[open] > summary {
+  color: var(--text);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
