@@ -158,14 +158,15 @@ export function fightTotal(db: ChronicleDb): number {
     // Writing the pair every time is the only correct behaviour: a handle
     // switch is exactly when the pair must move, and no call ever reaches
     // this second branch with the pair already pointing at `db`.
-    // The unconditional refresh the earlier form paid was a store-then-load of
-    // the identical statement: totalL1Stmt was just assigned weakL1Stmt above
-    // and no other path writes this handle's totalL1 cell, so the read goes
-    // straight through weakL1Stmt — two fewer module-cell stores on every
-    // handle-switch counter read, value byte-identical.
+    // Read the statement into one local: the branch refreshes the totalL1
+    // cell from weakL1Stmt and then runs the same statement, so a second
+    // null-asserted module-cell load on every handle-switch counter read is
+    // the only cost of the old form - the local keeps the refresh store and
+    // the .get() on one value, byte-identical.
+    const total = weakL1Stmt!;
     totalL1Db = db;
-    totalL1Stmt = weakL1Stmt!;
-    return weakL1Stmt!.get().n as number;
+    totalL1Stmt = total;
+    return total.get().n as number;
   }
   // The two inline L1 hits above have failed, so cachedStatement's own L1
   // check (the identical (db, sql) identity compare) is provably false on
