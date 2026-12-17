@@ -2200,10 +2200,10 @@ select:autofill:disabled {
    means a new flex or grid component never silently paints while hidden. */
 :where([hidden]) { display: none !important; }
 
-  /* An inert section (inert attribute) fades to the muted tone like the disabled controls already do, so a panel switched off with inert reads as quiet beside its live siblings without dimming each child by hand. Only the outermost inert element dims: a section nested inside an already-inert one keeps full strength against its dimmed parent, the way a muted value inside a disabled field does not stack the field's mute on top of itself, so the fade never compounds down a tree of inert panels. An engine that does not know the pseudo-class keeps the section's own paint, and the inert behaviour still holds. */
-  :inert:not(:inert *) {
-    opacity: 0.55;
-  }
+/* An inert section (inert attribute) fades to the muted tone like the disabled controls already do, so a panel switched off with inert reads as quiet beside its live siblings without dimming each child by hand. Only the outermost inert element dims: a section nested inside an already-inert one keeps full strength against its dimmed parent, the way a muted value inside a disabled field does not stack the field's mute on top of itself, so the fade never compounds down a tree of inert panels. An engine that does not know the pseudo-class keeps the section's own paint, and the inert behaviour still holds. */
+:inert:not(:inert *) {
+  opacity: 0.55;
+}
 
 /* The tick a customizable select draws beside its chosen row (::checkmark) takes the lifted gold the caret and the focus ring already carry, so the selected option's mark reads in the palette instead of the engine's own accent. The mark belongs to the row inside the popup, so the rule sits on the option rather than the select; an engine without the pseudo-element drops it and keeps its own tick. */
 option::checkmark {
