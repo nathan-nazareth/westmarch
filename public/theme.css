@@ -2392,6 +2392,11 @@ address {
   color: inherit;
 }
 
+/* A figure's caption sits in the muted tone, so an illustration's credit recedes behind the reading column it sits in. */
+figcaption {
+  color: var(--text-mute);
+}
+
 /* A details' summary answers the pointer like the other tappable controls, so a disclosure reads as clickable across engines. */
 summary {
   cursor: pointer;
