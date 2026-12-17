@@ -421,6 +421,9 @@ input.setAttribute("aria-keyshortcuts", "/ Control+K");
 // Sighted readers get the same hint as a tooltip, so the shortcut is discoverable
 // without a screen reader. Only fills in a title the markup does not already set.
 if (!input.title) input.title = "Search the book (press / or Ctrl+K; Esc clears)";
+// A box with a placeholder but no label leaves a screen reader announcing a
+// bare "edit text". Name it, unless the markup already does.
+if (!input.getAttribute("aria-label") && !input.labels?.length) input.setAttribute("aria-label", "Search the book");
 // The browser's own autofill history would open over the suggestion list the
 // search draws itself, so the two dropdowns collide. Turn autofill off here.
 input.setAttribute("autocomplete", "off");
