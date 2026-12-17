@@ -1,3 +1,11 @@
+// [cron 2026-12-17 09:22] Arena duel validated: Elrond (raw 88.24) vs Beorn (raw 71.32) - Elrond
+// wins (Elrond's Half-elf age effect beats Beorn's Tough-60/140 = 0.7902; verdict identical in both
+// orders, engine canon note: null); consistent with lore (Elrond Half-elven, lord of Rivendell and
+// last of the Eldar of the Third Age, keeper of Vilya and herald of Gil-galad, over Beorn the
+// skin-changer who fell on the goblin lines as a bear at the Five Armies; no book pits the two in
+// single combat, the pairing spans ages, neither src/content/book-outcomes.ts nor
+// src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json), and that file carries
+// no entry or override marking for this pairing, so no stat tweak was required. (seed 1797487260000)
 // [cron 2026-12-17 06:32] Arena duel validated: Andúril (0.7 power) vs Khamûl (76.1 power) - Khamûl wins
 // (raw 1.00 x 0.7001 Tough-1/8000 = 0.7 vs raw 93.18 x 0.8162 Immortal-4200/12000 = 76.1, verdict identical
 // in both orders, engine canon note: null); consistent with lore (Khamûl, the second of the Nine and
