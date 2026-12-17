@@ -1,3 +1,10 @@
+// [cron 2026-12-18 03:22] Arena duel validated: Bifur (61.6 power) vs Bert (54.1 power) - Bifur wins
+// (raw 72.02 x 0.8558 Tough-200/700 = 61.6 vs raw 56.57 x 0.9556 Tough-300/400 = 54.1, verdict identical
+// in both orders, engine canon note: null); consistent with lore (Bifur, the dwarf of Erebor who came out
+// of the Lonely Mountain's wars with the axe still in his head, over Bert the Troll, the stone-hearted
+// troll of the Wild Wood who was turned to stone by dawn in The Hobbit; no book pits the two in single
+// combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree, and no entry
+// or override marking applies to this pairing, so no stat tweak was required.
 // [cron 2026-12-17 16:37] Arena duel validated: Leaflock (72.8 power) vs Finduilas (35.9 power) - Leaflock
 // wins (raw 75.34 x 0.9666 Immortal-12000/14000 = 72.8 vs raw 56.05 x 0.6400 Immortal-180/4500 = 35.9, verdict
 // identical in both orders, engine canon note: null); consistent with lore (Leaflock, the loremaster of
