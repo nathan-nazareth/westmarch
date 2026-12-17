@@ -86,6 +86,14 @@ mark { color: var(--ink); }
    pseudo-element drops the rule and keeps its own highlight. */
 ::search-text { color: var(--ink); }
 
+/* A field's hint text on the leaf rides the leaf's own faint ink instead of the
+   charcoal room's --text-mute the shared floor carries, the same re-ride the
+   mark and search-text rules above already do — so a hint in the request box
+   or any new field reads quiet on the parchment rather than grey on bone. The
+   guide-search placeholder's more specific rule keeps its own fade; the
+   lamplit room warms the token the way it warms the selection wash. */
+::placeholder { color: var(--ink-faint); }
+
 /* the page itself: a leaf of the Red Book */
 .book-page {
   max-width: min(95vw, 1100px);
