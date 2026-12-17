@@ -2381,6 +2381,11 @@ output {
   font-variant-numeric: tabular-nums;
 }
 
+/* A machine-readable time (time) sets its figures in tabular numerals, so chronicle dates and durations line up in a column instead of jittering by digit width. */
+time {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
