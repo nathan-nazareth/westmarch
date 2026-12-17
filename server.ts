@@ -265,7 +265,26 @@ app.use((_req, res, next) => {
 // Body parsers for POST /api/*, mounted on the /api prefix only: the JSON
 // and urlencoded parsers no longer run on every request — static assets, SPA
 // shells and GET /api/* payloads skip the two parser middlewares entirely.
-app.use("/api", express.json({ limit: "1mb" }), express.urlencoded({ extended: true, limit: "1mb" }));
+// The parsers are built once at module scope and dispatched by method: both
+// body-parser middlewares ran on *every* /api request, including the GET polls
+// that dominate the traffic (the /api/fights poll, the roster GET, the guide
+// data GET). Each one still paid a middleware frame, a req._body probe, a
+// req.body default and a type-is content-type match before bailing on the
+// empty body — pure per-request work on the hottest API path. A GET/HEAD
+// carries no body the router ever reads (the adapter only passes req.body for
+// POST), so it now skips both parsers outright; every other method runs exactly
+// the same json → urlencoded chain as before, so parsing and its errors are
+// unchanged.
+const jsonParser = express.json({ limit: "1mb" });
+const urlencodedParser = express.urlencoded({ extended: true, limit: "1mb" });
+app.use("/api", (req, res, next) => {
+  const method = req.method;
+  if (method === "GET" || method === "HEAD") return next();
+  jsonParser(req, res, (err?: unknown) => {
+    if (err) return next(err as Error);
+    urlencodedParser(req, res, next);
+  });
+});
 
 // JSON.stringify memo for the router's json results. The router's steady-state
 // responses are shared, immutable result objects (the roster payload, the
