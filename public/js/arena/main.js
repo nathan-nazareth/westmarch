@@ -80,7 +80,7 @@ function syncFloater() {
     // A fresh board needs both sides: the search shortcut is most useful.
     btn.textContent = "/ Search";
     btn.disabled = false;
-    btn.title = "Press / to focus fighter search, or F to start with warrior A";
+    btn.title = "Press / to search for a fighter, or F to start with warrior A";
   }
 }
 
