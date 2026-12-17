@@ -2333,6 +2333,12 @@ hr {
   border-color: var(--gold);
 }
 
+/* A keyboard-focused file picker's browse button shows the gold focus ring, so an upload control reached by Tab is visible without a pointer. */
+::file-selector-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
 /* Images and video never overflow their reading column: they shrink with the column and keep their aspect ratio, so a wide portrait or capture cannot push the layout sideways on a narrow screen. */
 img,
 video {
