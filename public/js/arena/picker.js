@@ -758,7 +758,9 @@ function renderOptions(side, list, opponent, query = "") {
         ? `No exact match for that name — did you mean ${closest.name}? Click or press Enter to pick.`
         : opponent
           ? `No warrior found for that name — and ${opponent.name} is already in this duel, so choose a different warrior.`
-          : "No warriors found — try a shorter name or a different spelling.";
+          : query
+            ? "No warriors found — try a shorter name or a different spelling."
+            : "No warriors on the board yet — type a name to search.";
   }
   if (!list.length) {
     const none = document.createElement("div");

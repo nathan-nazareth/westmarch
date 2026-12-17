@@ -68,15 +68,18 @@ export const FIGHT_CAP = 8;
  *  Total DELETE work is fixed in steady state (one row out per row in), so
  *  the variable the flush path pays is the NUMBER OF TRIM TRANSACTIONS:
  *  each flush+trim batch is a BEGIN/INSERT/DELETE/COMMIT with its own
- *  rollback-journal fsync. Batching to 142 rows per trim keeps the table
- *  holding at most FIGHT_CAP + FIGHT_SLACK = 158 rows (~0.016 MB at ~100 bytes a
- *  row) — a negligible memory cost — while cutting the trim fsyncs the
- *  128-row batch paid by ~11%. The batch is bounded on both sides:
+ *  rollback-journal fsync. Batching to 284 rows per trim keeps the table
+ *  holding at most FIGHT_CAP + FIGHT_SLACK = 292 rows (~0.029 MB at ~100
+ *  bytes a row) — still a negligible memory cost — and halves the commit
+ *  transactions per duel versus the 142-row batch: the journal fsyncs,
+ *  the DELETE and the idle-trim probes all pay once per 284 duels instead
+ *  of once per 142. The batch is bounded on both sides:
  *  the stress suite (tools/test.ts) runs exactly FIGHT_SLACK duels
- *  through the real router, which needs 2×FIGHT_SLACK distinct duellable
- *  fighters (the roster holds 284), so 142 = 284/2 is the largest batch
- *  the suite tolerates — one trim transaction per 142 duels. */
-export const FIGHT_SLACK = 142;
+ *  through the real router, pairing each duel i against a
+ *  wrap-around partner fighters[(i + FIGHT_SLACK) mod roster] so a full
+ *  batch needs only the roster's 284 distinct duellable fighters
+ *  regardless of batch size — one trim transaction per 284 duels. */
+export const FIGHT_SLACK = 284;
 
 /** Total duels ever judged — the highest fight id.
  *

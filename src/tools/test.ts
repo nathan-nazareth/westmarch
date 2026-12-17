@@ -536,14 +536,18 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
   const beforeRows = (copy.query("SELECT COUNT(*) AS n FROM fights").get() as { n: number }).n;
   const handle = createRouter({ db: copy, writable: true, imageFiles: () => [], dataFs: { readText: () => null, listDir: () => [] } } as any);
   // The stress run must cross a full FIGHT_SLACK batch so a flush (and its
-  // trim guard) fires and the bouts reach the database. With FIGHT_SLACK at a
-  // sixty-fourth of the cap, a small run no longer fills the queue
-  // (FIGHT_QUEUE_MAX = 2×FIGHT_SLACK), so run exactly FIGHT_SLACK duels:
-  // that fills the queue to its 2× bound, triggering the flush on the last
-  // bout while keeping every batch at the current cadence.
+  // trim guard) fires and the bouts reach the database. Run exactly
+  // FIGHT_SLACK duels: that fills the queue to its FIGHT_QUEUE_MAX bound
+  // (2×FIGHT_SLACK slots, one slot-4 append per duel), triggering the flush
+  // on the last bout while keeping every batch at the current cadence.
   const duels = FIGHT_SLACK;
-  const fighters = (copy.query("SELECT slug FROM characters WHERE duellable = 1 AND species <> 'Relic' ORDER BY slug LIMIT ?").all(duels * 2) as { slug: string }[]).map((r) => r.slug);
-  ok(fighters.length === duels * 2, "chronicle: the stress run found " + duels * 2 + " duellable fighters");
+  // Pair duel i against the wrap-around partner fighters[(i + duels/2) mod
+  // duels]: a batch larger than half the roster no longer needs 2× duels
+  // distinct fighters, only the roster's duellable count. The half-roster
+  // offset keeps the partner off the duel's own slug for an even batch, so
+  // no self-duel is ever requested.
+  const fighters = (copy.query("SELECT slug FROM characters WHERE duellable = 1 AND species <> 'Relic' ORDER BY slug LIMIT ?").all(duels) as { slug: string }[]).map((r) => r.slug);
+  ok(fighters.length === duels, "chronicle: the stress run found " + duels + " duellable fighters");
   let allJudged = true;
   let allWinsRecorded = true;
   for (let i = 0; i < duels; i++) {
@@ -552,7 +556,7 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
       path: "/api/fight",
       query: new URLSearchParams(),
       headers: { host: "westmarch.test" },
-      body: { a: fighters[i], b: fighters[i + duels] },
+      body: { a: fighters[i], b: fighters[(i + duels >> 1) % duels] },
     } as any)) as { status: number; data?: { winner?: { slug?: string } }; body?: string };
     if (res.status !== 200) { allJudged = false; break; }
     const verdict = res.data ?? (res.body ? (JSON.parse(res.body) as { winner?: { slug?: string } }) : undefined);

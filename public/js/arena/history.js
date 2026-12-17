@@ -1,7 +1,7 @@
 // ── History, footer and the leaderboard ───────────────────────────────────
 // On serverless (the Worker, readonly roster) matchups live in this browser's
 // localStorage; on the Bun server the chronicle is authoritative.
-import { $, REDUCED, esc, hooks, isEldest, normName, state, store, UNKNOWN } from "./core.js";
+import { $, REDUCED, esc, hooks, isEldest, normName, scrollBehavior, state, store, UNKNOWN } from "./core.js";
 import { prefill } from "./prefill.js";
 
 const localMatches = () => {
@@ -179,8 +179,24 @@ function wireHistoryList(ul) {
       const inputA = $("input-a");
       if (inputA) {
         inputA.focus({ preventScroll: true });
-        inputA.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
+        // The shared live reduced-motion reader, not a hand-rolled ternary:
+        // the setting can flip live while the page sits open, the way every
+        // other hand-off scroll in the arena does.
+        inputA.scrollIntoView({ block: "center", behavior: scrollBehavior() });
         inputA.select();
+        // The empty chronicle's door is the arena's only hand-off without the
+        // brief outline pulse: a mouse reader tapping "Choose two warriors"
+        // got no visible cue that the search box just took their hands — the
+        // focus ring is keyboard-reader hardware. Add the same --focus-width
+        // pulse every other hand-off (prefill, the replay fallback, the
+        // Resolve button) uses, skipped under reduced motion the way they are.
+        if (!REDUCED) {
+          const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+          inputA.animate(
+            [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+            { duration: 500, easing: "ease-out" },
+          );
+        }
       }
       return;
     }

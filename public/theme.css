@@ -1247,7 +1247,9 @@ a:visited { color: var(--text-dim); }
 a:visited:hover, a:visited:active { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 /* A visited link that gains keyboard focus answers the same way its hover and
    pressed states already do, so the three live signals stay consistent on a
-   link the reader has already followed. */
+   link the reader has already followed — the same single-source rule the
+   unvisited a:focus-visible above rides, so the two link families share one
+   focus treatment instead of drifting apart. */
 a:visited:focus-visible { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 
 /* Cards — the one panel treatment */
