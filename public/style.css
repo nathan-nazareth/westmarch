@@ -649,7 +649,12 @@ details.block p { font-size: .85rem; color: color-mix(in srgb, var(--parchment) 
 .rank-list a:hover { color: var(--gold-bright); }
 .rank-list .p { color: #6d6151; font-size: .78rem; }
 .rank-cap { margin: 10px 0 0; }
-.history li { padding: 0; }
+.history li { padding: 0; display: flex; align-items: stretch; gap: 6px; }
+.history button.hist-row { flex: 1 1 auto; }
+.history button.hist-copy { all: unset; box-sizing: border-box; flex: 0 0 auto; cursor: pointer; padding: 0 10px; display: flex; align-items: center; border: 1px solid var(--panel-edge); border-radius: var(--radius-lg); background: var(--panel); color: var(--quiet); font-size: .85rem; } /* the row's share door: copy a permalink for THIS past matchup without replaying it first — rides the same token-based treatment the other arena controls hold */
+.history button.hist-copy:hover { border-color: var(--gold); background: var(--panel-raised); color: #cbbfa8; }
+.history button.hist-copy:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
+.history button.hist-copy:disabled { opacity: .55; cursor: default; }
 .history button.hist-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: var(--space-2) var(--space-3); /* the row's horizontal pad rides the shared 12px step instead of a free literal — one source down to the sub-scale, the same rule the card paddings already hold */ border-radius: var(--radius-lg); font: inherit; }
 .history button.hist-row:hover { background: var(--panel-raised); }
 .history button.hist-row:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); } /* the keyboard ring rides the shared gold-bright / --space-1 step every other arena control already holds — the same single-source rule the .floater:focus-visible and .search-clear:focus-visible treatments follow */

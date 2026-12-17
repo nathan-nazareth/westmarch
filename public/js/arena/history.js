@@ -32,6 +32,10 @@ let historyClockStarted = false;
 // it back so a shared link reopens the page its sharer was looking at
 // instead of silently snapping to the top of the list.
 const _sp0 = new URLSearchParams(location.search);
+// The shared toast the verdict's "Copy link" button already owns: a rapid
+// re-copy on a row's copy door must extend its confirmation instead of racing
+// the verdict-side timer, so the row path keeps its own handle.
+let historyCopyToastTimer = null;
 let historyOffset = Math.max(0, parseInt(_sp0.get("hist-offset") || "0", 10) || 0);
 // A second "Show more" tap before the first append settles would page the
 // offset twice in one burst: hold a pending flag until the re-render lands.
@@ -262,6 +266,55 @@ function wireHistoryList(ul) {
         const section = ul.closest("section");
         if (section) { section.setAttribute("tabindex", "-1"); section.focus({ preventScroll: true }); }
       }
+      return;
+    }
+    // A row's "⧉ Copy link" button copies a shareable permalink for THAT past
+    // matchup — the row's own slugs, not the duel currently on the board — so a
+    // reader can share a fight from deep in the chronicle without first
+    // replaying it. One delegated door rides the section listener, no inline
+    // handlers. Confirmation rides the same brief label swap + toast the
+    // verdict's Copy button uses, and the reader's chronicle view params
+    // (hist-asc / hist-offset) carry through so the recipient reopens where
+    // the sharer was looking.
+    const copyRow = target ? target.closest("button[data-copy-a]") : null;
+    if (copyRow) {
+      const sp = new URLSearchParams();
+      sp.set("a", copyRow.dataset.copyA);
+      sp.set("b", copyRow.dataset.copyB);
+      for (const [k, v] of chronicleShareParams()) sp.set(k, v);
+      const url = `${location.origin}${location.pathname}?${sp}${location.hash}`;
+      const flash = (ok) => {
+        const orig = copyRow.dataset.origText ?? (copyRow.dataset.origText = copyRow.textContent);
+        copyRow.textContent = ok ? "✓ Copied" : "✕";
+        copyRow.disabled = ok;
+        if (ok) {
+          const toast = document.getElementById("copy-toast");
+          if (toast) {
+            toast.classList.add("show");
+            toast.removeAttribute("hidden");
+            clearTimeout(historyCopyToastTimer);
+            historyCopyToastTimer = setTimeout(() => {
+              toast.classList.remove("show");
+              toast.setAttribute("hidden", "");
+            }, 1800);
+          }
+        }
+        setTimeout(() => { copyRow.textContent = orig; copyRow.disabled = false; delete copyRow.dataset.origText; }, 1500);
+      };
+      const fallback = () => {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("aria-hidden", "true");
+        ta.className = "copy-ghost";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand && document.execCommand("copy");
+        ta.remove();
+        flash(!!ok);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(url).then(() => flash(true)).catch(fallback);
+      else fallback();
       return;
     }
     const button = target ? target.closest("button[data-winner-slug]") : null;
@@ -564,7 +617,7 @@ export async function loadHistory() {
     // timestamp hoverable so a user can pin down when a fight actually happened.
     const when = `<span class="when" data-when="${esc(f.fought_at)}" title="${esc(f.fought_at)}">${esc(relTime(f.fought_at))}</span>`;
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
-      html += `<li><button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>↻ Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</button></li>`;
+      html += `<li><button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>↻ Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</button><button class="hist-copy" type="button" title="Copy a shareable link to this matchup" aria-label="Copy link: ${esc(f.winner)} vs ${esc(f.loser)}" data-copy-a="${wa}" data-copy-b="${lb}">⧉</button></li>`;
     } else {
       const dismiss = canDismiss ? `<button class="hist-dismiss" type="button" data-stale-winner="${esc(f.winner)}" data-stale-loser="${esc(f.loser)}" title="Dismiss this stale entry" aria-label="Dismiss stale entry: ${esc(f.winner)} bested ${esc(f.loser)}">✕</button>` : "";
       html += `<li class="quiet"><span class="stale" tabindex="0" title="This warrior is no longer in the roster, so this old matchup cannot be replayed" aria-label="Cannot be replayed: a warrior in this matchup is no longer in the roster"><span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}${dismiss}</li>`;
