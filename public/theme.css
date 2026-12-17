@@ -2307,14 +2307,6 @@ hr {
   color: inherit;
 }
 
-/* A fieldset draws its frame in the shared hairline token on the small radius step, so grouped form controls read as one quiet panel in the palette instead of the engine's default inset grey box. */
-fieldset {
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-sm);
-  padding: 0.6em 0.9em;
-  margin-inline: 0;
-}
-
 /* A region marked busy (aria-busy="true") shows the progress pointer, so a panel that is still loading reads as working rather than idle. */
 [aria-busy="true"] {
   cursor: progress;
