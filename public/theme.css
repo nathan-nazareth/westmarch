@@ -2352,6 +2352,12 @@ input[type="search"]::-webkit-search-cancel-button {
   cursor: not-allowed;
 }
 
+/* A select's option group label (optgroup) sits in the muted tone and upright, so the group heading recedes behind the options it introduces. */
+optgroup {
+  color: var(--text-mute);
+  font-style: normal;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
