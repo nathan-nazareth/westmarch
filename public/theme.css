@@ -2287,6 +2287,11 @@ hr {
   color: inherit;
 }
 
+/* A region marked busy (aria-busy="true") shows the progress pointer, so a panel that is still loading reads as working rather than idle. */
+[aria-busy="true"] {
+  cursor: progress;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
