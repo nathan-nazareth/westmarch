@@ -13,7 +13,7 @@ const article: { slug: string; title: string; kicker?: string; body: string } = 
   body: `
 # The Free Fair of the Shire
 
-The **Free Fair** was held on the **White Downs** at **Lithess**, Midsummer. The Prologue states that the Mayor was "elected every seven years at the Free Fair on the White Downs at the Lithe, that is at Midsummer" (*The Fellowship of the Ring*, Prologue, "Of the Ordering of the Shire"). The Downs were where the whole Hobbitry gathered for it. The office elected there was the **Mayor of the Shire**, and the only two Mayors the tale names are **[[will-whitfoot]]** and **[[samwise-gamgee]]**.
+The **Free Fair** was held on the **White Downs** at **the Lithe** (see [[lithess]]), that is at Midsummer. The Prologue states that the Mayor was "elected every seven years at the Free Fair on the White Downs at the Lithe, that is at Midsummer" (*The Fellowship of the Ring*, Prologue, "Of the Ordering of the Shire"). The Downs were where the whole Hobbitry gathered for it. The office elected there was the **Mayor of the Shire**, and the only two Mayors the tale names are **[[will-whitfoot]]** and **[[samwise-gamgee]]**.
 
 ## What the Mayor did
 
