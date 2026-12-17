@@ -339,7 +339,6 @@ app.use("/api", async (req, res) => {
     // pathname and an empty query. A query string still pays the full
     // parse, so URLSearchParams semantics (decoding, repeated keys) stay
     // byte-identical for the rare searched request.
-    const host = req.headers.host || `localhost:${PORT}`;
     // The per-request URL build allocates a URL plus a URLSearchParams on
     // every API hit — and the two hottest routes (the /api/fights poll and
     // the roster GET) never carry a query string. The string split answers
@@ -352,7 +351,7 @@ app.use("/api", async (req, res) => {
     const apiReq: ApiRequest = {
       method: req.method,
       path: qMark === -1 ? reqUrl : reqUrl.slice(0, qMark),
-      query: qMark === -1 ? EMPTY_QUERY : new URL(reqUrl, `http://${host}`).searchParams,
+      query: qMark === -1 ? EMPTY_QUERY : new URL(reqUrl, "http://" + (req.headers.host || `localhost:${PORT}`)).searchParams,
       body: req.method === "POST" ? req.body : null,
       headers: req.headers as Record<string, string | undefined>,
       acceptEncoding: req.headers["accept-encoding"] as string | undefined,
