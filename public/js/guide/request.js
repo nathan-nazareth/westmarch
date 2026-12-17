@@ -37,5 +37,7 @@ export function renderRequest(presetQuery = "", presetType = "other") {
   // settle the document to the top ourselves: an instant jump, not an
   // animated one, because the page content was just replaced and there is no
   // old position worth easing away from.
-  window.scrollTo(0, 0);
+  // A deep link with a #fragment (a shared link to a field or section of the
+  // form) should keep its place; only a plain arrival settles to the top.
+  if (!location.hash) window.scrollTo(0, 0);
 }
