@@ -952,18 +952,32 @@ const lostPageBuf = has404Page ? readFileSync(lostPage) : null;
 // CPU waste. Compress once at construction and answer from memory when the
 // client advertises gzip; the identity body stays the fallback.
 const lostPageGz = lostPageBuf ? gzipSync(lostPageBuf, GZIP_OPTS) : null;
+// The content-type is a constant for this route: res.type("html") re-ran a
+// mime lookup on every unmatched request, and the catch-all answers every
+// crawler probe and every dead asset URL, so the lookup was pure per-request
+// work. "text/html; charset=utf-8" is exactly what res.type("html") emitted,
+// so the header is byte-identical.
+const LOST_PAGE_TYPE = "text/html; charset=utf-8";
 app.use((_req, res) => {
+  res.status(404);
   if (lostPageBuf) {
-    res.status(404).type("html");
+    res.setHeader("content-type", LOST_PAGE_TYPE);
     if (lostPageGz && acceptsGzip(_req.headers["accept-encoding"])) {
       res.setHeader("content-encoding", "gzip");
       res.setHeader("vary", "accept-encoding");
+      // Explicit lengths on both branches: without content-length Node frames
+      // the response with chunked transfer encoding, which costs an extra
+      // header plus chunk framing (and the terminating zero-length chunk) on
+      // a body that is already fully in memory. The bytes and the status are
+      // unchanged either way.
+      res.setHeader("content-length", lostPageGz.length);
       res.end(lostPageGz);
     } else {
+      res.setHeader("content-length", lostPageBuf.length);
       res.end(lostPageBuf);
     }
   } else {
-    res.status(404).send("Not found");
+    res.send("Not found");
   }
 });
 
