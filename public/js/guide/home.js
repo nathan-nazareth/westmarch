@@ -248,7 +248,12 @@ const readingBanner = `
   // before comparing — the same folding the category keys already do.
   const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   $("toc-filter")?.addEventListener("input", (e) => {
-    const q = fold(e.target.value.trim());
+    const q = fold(
+       e.target.value
+         .replace(/[\u200B-\u200D\uFEFF]/g, "")
+         .replace(/^[\u0022\u0027`()[\]{}<>«»“”’]+|[\u0022\u0027`()[\]{}<>«»“”’]+$/g, "")
+         .trim()
+     );
     let anyVisible = 0;
     for (const sec of content().querySelectorAll(".toc-group")) {
       let visible = 0;
@@ -296,7 +301,19 @@ const readingBanner = `
     // row with the mouse. With nothing typed, or nothing matching, Enter does
     // nothing — the status line above already says a miss is a miss.
     if (e.key === "Enter") {
-      const q = fold(e.target.value.trim());
+      // Pasted names smuggle in the same wrapper junk the arena's query
+     // normaliser already handles — zero-width spaces, wrapping quotes, parens,
+     // brackets or emphasis marks ("`Gandalf`", "(Minas Tirith)") — which would
+     // ride into the fold as literal characters and miss every entry. Strip
+     // that family on both ends (interior kept, so no legitimate spelling is
+     // harmed) before the diacritic fold, so a pasted name filters the book
+     // exactly like a typed one.
+     const q = fold(
+       e.target.value
+         .replace(/[\u200B-\u200D\uFEFF]/g, "")
+         .replace(/^[\u0022\u0027`()[\]{}<>«»“”‘’]+|[\u0022\u0027`()[\]{}<>«»“”‘’]+$/g, "")
+         .trim()
+     );
       if (!q) return;
       const first = content().querySelector(".toc-group:not([hidden]) .toc-links a:not([hidden])");
       if (!first) return;
