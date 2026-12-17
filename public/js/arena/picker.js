@@ -1308,11 +1308,15 @@ export function wireSearchBoxes() {
           btn.click();
         }
       }
-      else if (list.length && /^[0-9]$/.test(e.key)) {
+      else if (list.length && /^[0-9]$/.test(e.key) && (Number(e.key) === 0 || Number(e.key) <= list.length)) {
         // Quick pick while the results are on screen: "3" adopts the third row
         // straight away instead of a walk of two-and-a-half arrow presses.
         // Only when a list is actually open — with none, the digit is an
-        // ordinary keystroke that narrows the search (the input default).
+        // ordinary keystroke that narrows the search (the input default). A
+        // digit with no matching row ("9" over a 4-row list) is the same
+        // ordinary keystroke: without the bound it preventDefaulted and
+        // adopted `list[8]` — undefined — a silent dead end instead of
+        // typing the digit and narrowing the search.
         // Mirror the Enter-pick flow exactly: adopt the row, move on to the
         // next slot, and cancel any pending debounce so a stale re-render
         // never pops a list back open over the settled pick.
