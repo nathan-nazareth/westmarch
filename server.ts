@@ -121,7 +121,11 @@ const dataFs: DataFs = {
     if (hit && now - hit.at < CONTENT_TTL_MS) return hit.entries;
     let entries: string[];
     try { entries = readdirSync(join(DATA, dir)); } catch { entries = []; }
-    dirCache.delete(dir);
+    // A genuine miss holds no entry, so an unconditional delete paid a hash
+    // probe on every cold listing for nothing; an expired entry (a hit with a
+    // stale stamp) still needs delete+set so insertion order tracks recency —
+    // the same invariant readText above keeps.
+    if (hit) dirCache.delete(dir);
     dirCache.set(dir, { at: now, entries });
     return entries;
   },
