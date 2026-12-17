@@ -2416,6 +2416,12 @@ iframe {
   border: 0;
 }
 
+/* A drawn canvas (canvas) never overflows its reading column either: it shrinks with the column and keeps its aspect ratio, the same cap the images and video already carry. */
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
