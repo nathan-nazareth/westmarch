@@ -2184,6 +2184,11 @@ optgroup:disabled {
   color: var(--gold-bright);
 }
 
+/* The arrows a scroll-snap carousel draws beside its dots (::scroll-button) take the same muted tone the dots and the other affordances already carry — the list markers, the disclosure triangle, a select's picker icon — so the carousel's controls recede behind the slides they move. Only the colour is claimed, exactly as the dots above claim nothing but their tone, so the button box keeps the engine's own size and spacing. A page that never sets scroll-marker-group never paints an arrow, and an engine without the pseudo-element drops the rule and keeps its own arrows. */
+::scroll-button {
+  color: var(--text-mute);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
