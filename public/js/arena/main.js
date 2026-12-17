@@ -40,6 +40,14 @@ function syncFloater() {
     btn.textContent = "m Rematch · w Swap · c Copy · n New";
     btn.disabled = false;
     btn.title = "Press M to fight again, W to swap the sides, C to copy the duel link, or N to start a new duel";
+  } else if (state.a && state.b && state.resolving) {
+    // A duel mid-resolve neither reads as "ready" nor as a mirror lock: the
+    // floater used to fall through to the "/ Replace" mirror branch and tell a
+    // reader to swap a warrior while the fight was unfolding — a dead-end cue
+    // that contradicted the board. Name the wait instead.
+    btn.textContent = "Fighting…";
+    btn.disabled = true;
+    btn.title = "The duel is unfolding — wait for the verdict to land";
   } else if (state.a && state.b && !$("fight-btn").disabled) {
     // Two ready warriors make resolve the next natural step; also name swap so
     // a reader who wants the order flipped knows how, without hunting for the
