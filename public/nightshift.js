@@ -153,7 +153,7 @@ function renderSession(s) {
     ? `<ul class="session-notes">${s.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`
     : "";
   return `
-    <article class="session" data-id="${esc(s.id)}">
+    <article class="session" tabindex="0" data-id="${esc(s.id)}">
       <header class="session-head">
         <h2 class="session-title">${esc(s.title)}</h2>
         ${pill}
@@ -339,6 +339,11 @@ function refreshBoard() {
     active instanceof Element && active.dataset && active.dataset.filter ? active.dataset.filter : null;
   const focusRetry =
     active instanceof Element && active.hasAttribute("data-nightshift-retry") ? "retry" : null;
+  // A keyboard reader parked on a session card itself (now a tab stop) would
+  // otherwise be dropped to the page body when the redraw replaces the card:
+  // remember which card owned the focus so it can be handed back by data-id.
+  const focusSession =
+    active instanceof Element ? active.closest("#content .session")?.dataset.id || null : null;
   return Promise.resolve(render()).finally(() => {
     refreshing = false;
     if (focusFilter) {
@@ -348,6 +353,15 @@ function refreshBoard() {
     if (focusRetry) {
       const door = document.querySelector("[data-nightshift-retry]");
       if (door) door.focus({ preventScroll: true });
+    }
+    // Hand focus back to the session card a keyboard reader was parked on:
+    // the card re-renders on every refresh, so its identity is the data-id.
+    // Scroll back to the card too, or the reader is left on a card that is no
+    // longer in view.
+    if (focusSession) {
+      const card = document.querySelector(`#content .session[data-id="${focusSession}"]`);
+      if (card) card.focus({ preventScroll: true });
+      if (card) card.scrollIntoView({ block: "nearest" });
     }
     const b = document.getElementById("refresh-btn");
     if (b) {
