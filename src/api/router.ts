@@ -1016,6 +1016,47 @@ const HOT_FIGHT_SCAN = 8;
   let l1FighterA: any = null;
   let l1FighterB: any = null;
   function fightCharacters(aName: string, bName: string): [any | null, any | null] {
+    // L1 name-pair mirror: the arena re-POSTs the same two names, so a
+    // repeat answers in two string compares — no data-version probe, no
+    // fighterNameMemo / fighterBySlug Map dispatches. The stored fighters
+    // are the very objects lookupFighter returns, so every resolved row is
+    // bit-identical; a null (unknown name) re-serves the same 404 the miss
+    // path builds. The slots reset on roster reseed below, so a reseeded
+    // roster can never answer from a stale row.
+    if (aName === l1NamesA && bName === l1NamesB) {
+      // Advance the probe gate on the hit path too: the reseed detection is
+      // driven by the dueling clock (one PRAGMA per 64 duels on the writable
+      // path), and a steady-state re-POST of the same pair would otherwise
+      // starve it — a reseeded roster would go unnoticed while the mirror
+      // kept serving its pre-reseed rows. The counter increment and AND are
+      // the same gate read the miss path pays; on the rare gate-open duel
+      // the probe below clears the mirror via its reseed branch, so the hit
+      // path can never answer from a stale row. The stored fighters stay the
+      // very objects lookupFighter returned.
+      if (writable) {
+        if ((++dataVersionProbeDuels & 63) === 0 || dataVersionProbeDuels === 1) {
+          const now = dateNow();
+          if (now >= dataVersionCheckExpiry) {
+            dataVersionCheckExpiry = now + DATA_VERSION_CHECK_MS;
+            try {
+              const v = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
+              if (v !== fightCharacterCache?.version) {
+                loadFighters();
+                fightCharacterCache = { version: v, results: new Map() };
+                hotLen = 0;
+                l1NamesA = "";
+                l1NamesB = "";
+                l1FighterA = null;
+                l1FighterB = null;
+              }
+            } catch {}
+          }
+        }
+      }
+      lookupPair[0] = l1FighterA;
+      lookupPair[1] = l1FighterB;
+      return lookupPair;
+    }
     // Rebuild only when another process has committed a new data version;
     // coalesce checks to avoid a DB round-trip on every duel.
     if (writable) {
@@ -1045,6 +1086,13 @@ const HOT_FIGHT_SCAN = 8;
               fightCharacterCache = { version: v, results: new Map() };
               // Stale results must not survive a roster reseed.
               hotLen = 0;
+              // A reseed swaps the resolved fighter rows, so the name-pair
+              // mirror must not serve the pre-reseed objects: reset it to
+              // the empty-name slots so the next duel re-resolves fresh.
+              l1NamesA = "";
+              l1NamesB = "";
+              l1FighterA = null;
+              l1FighterB = null;
             }
           } catch {}
         }
@@ -1064,6 +1112,17 @@ const HOT_FIGHT_SCAN = 8;
     // resolveName runs once per name string, not once per duel request.
     lookupPair[0] = lookupFighter(aName);
     lookupPair[1] = lookupFighter(bName);
+    // Refresh the L1 mirror so the next repeat of this exact name pair
+    // answers from the two string compares at the top of the function
+    // instead of re-running the data-version probe and both fighterNameMemo
+    // Map probes. The stored fighters are the very objects lookupFighter
+    // returned, so the mirror hands back bit-identical rows (nulls and all);
+    // it is reset on roster reseed above, so it can never outlive the rows
+    // it caches.
+    l1NamesA = aName;
+    l1NamesB = bName;
+    l1FighterA = lookupPair[0];
+    l1FighterB = lookupPair[1];
     return lookupPair;
   }
 
