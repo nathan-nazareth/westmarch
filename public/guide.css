@@ -1190,6 +1190,7 @@ mark { color: var(--ink); }
   .deep-body { transition: none; }
   .deep-gate { transition: none; }
   #search-drop { animation: none; }
+  .spoiler-toggle .lamp { transition: none; }
 }
 
 /* ---- High contrast / print friendliness ---- */
