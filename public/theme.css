@@ -2392,6 +2392,12 @@ address {
   color: inherit;
 }
 
+/* Embedded frames (iframe) take the same column cap as images and video and drop their default border, so an embedded page shrinks with the reading column and sits flush in the palette. */
+iframe {
+  max-width: 100%;
+  border: 0;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
