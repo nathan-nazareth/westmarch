@@ -2458,3 +2458,9 @@ del {
   }
 }
 
+
+/* A figure keeps a steady rhythm on the shared spacing scale, so an illustration and its caption sit in the reading column without ragged gaps. */
+figure {
+  margin: var(--sp-5) 0;
+}
+
