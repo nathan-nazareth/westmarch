@@ -2274,6 +2274,12 @@ details[open] > summary {
   color: var(--text);
 }
 
+/* Ruby annotations (rt) sit in the muted tone at a step under the base size, so a reading gloss recedes behind the word it sits over. */
+rt {
+  color: var(--text-mute);
+  font-size: 0.6em;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
