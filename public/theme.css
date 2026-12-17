@@ -2358,6 +2358,13 @@ optgroup {
   font-style: normal;
 }
 
+/* A table caption sits in the muted tone and aligns to the reading edge, so a table's title recedes behind its rows and reads with the column it sits in. */
+caption {
+  color: var(--text-mute);
+  text-align: start;
+  text-wrap: balance;
+}
+
 /* A live output readout (output) sets its figures in tabular numerals, so a value that updates beside a slider or a counter holds its width instead of jittering the line around it. */
 output {
   font-variant-numeric: tabular-nums;
