@@ -11,7 +11,7 @@ export function renderRequest(presetQuery = "", presetType = "other") {
   setTitle("Give Feedback");
   setDescription("Tell the keeper what the Red Book got wrong or left out — a suggestion, a correction, or a note on the stats.");
   content().innerHTML = `
-    <a class="backlink" href="/guide">← contents</a>
+    <a class="backlink" href="/guide" title="Back to the contents of the Red Book">← back to contents</a>
     <div class="article request-page">
       <p class="kicker">the margins of the book</p>
       <h1>Give Feedback</h1>

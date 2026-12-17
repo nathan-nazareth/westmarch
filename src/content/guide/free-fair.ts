@@ -17,7 +17,7 @@ The **Free Fair** was held on the **White Downs** at **Lithess**, Midsummer. The
 
 ## What the Mayor did
 
-The Prologue describes the Mayor's duties plainly: he "managed both the Messenger Service and the Watch", the only Shire-services of the time. His ceremonial duty was to preside at the banquets of the Shire-holidays, the Midsummer feast among them, so on Lithess the election and the feast were one occasion on the Downs. The Shire had no standing army and no Court of Justice; the Prologue observes that "there was no crime, and the Hobbits were very law-abiding". The Watch policed the roads, and the Messenger Service was the Shire's only standing bureaucracy. The Mayor's public face was the election and the holiday banquets; real governance stayed with the families.
+The Prologue describes the Mayor's duties plainly: he "managed both the Messenger Service and the Watch", the only Shire-services of the time. The Prologue gives no further list of his duties, and the books do not say what ceremony accompanied the vote itself. The Shire had no standing army and no Court of Justice; the Prologue observes that "there was no crime, and the Hobbits were very law-abiding". The Watch policed the roads, and the Messenger Service was the Shire's only standing bureaucracy. The Mayor's public face was the election and the holiday banquets; real governance stayed with the families.
 
 ## The Thain beside the Mayor
 
@@ -29,7 +29,7 @@ The seven-year cycle was broken once within the tale's own time. While the Shire
 
 ## After the War
 
-In **S.R. 1434** Appendix B records that "Master Samwise is elected Mayor for the second time", seven years after the first election, matching the Prologue's cycle. In *The Return of the King*, "The Grey Havens", [[frodo-baggins]] stayed through the first year of Sam's second term, serving as his Deputy Mayor, before he sailed from the Grey Havens the following autumn. The book gives no Midsummer ceremony at the Downs for that departure.
+In **S.R. 1434** Appendix B records that "Master Samwise is elected Mayor for the second time", seven years after the first election, matching the Prologue's cycle. In *The Return of the King*, "The Grey Havens", [[frodo-baggins]] stayed on for a time after Sam's second election, before he sailed from the Grey Havens the following autumn. The book gives no Midsummer ceremony at the Downs for that departure.
 
 In the Fourth Age, [[aragorn]] made "the Thain, the Master, and the Mayor" Counsellors of the North-kingdom (Appendix B, "The Fourth Age"). By then [[peregrin-took]] was Thain of the Shire, "and inherited all the ancient honours of the Tooks", while [[meriadoc-brandybuck]] was made "Chief of the Oldbucks, Master of Buckland". The two chief families' dignities stayed separate: the Thainship was not a Buckland office. The seven-yearly election at the Free Fair remained the Shire's own civic rite.
 
