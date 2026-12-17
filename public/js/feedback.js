@@ -13,6 +13,7 @@ const KINDS = [
   ["place", "Place (suggestion/correction)"],
   ["word", "Word or thing (correction)"],
   ["other", "Stats / Outcomes / Images (duel, balance, portrait)"],
+  ["general", "General feedback"],
 ];
 
 const esc = (s) =>
