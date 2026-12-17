@@ -158,7 +158,14 @@ window.route = route; // the retry button uses it
 // Links inside the book are handled in place, not by reloading the page.
 document.body.addEventListener("click", (e) => {
   // The retry button on a failed page.
-  if (e.target.closest("[data-retry]")) { route(); return; }
+  // Retrying a failed page re-renders it in place: move focus to the page's
+  // heading once it lands, so keyboard readers are not left on a vanished button.
+  if (e.target.closest("[data-retry]")) {
+    const main = document.getElementById("content");
+    route();
+    focusThePage(main, null);
+    return;
+  }
   // The spoiler gate: one click, one ending.
   const gate = e.target.closest(".deep-gate");
   if (gate) {
