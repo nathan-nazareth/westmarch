@@ -219,10 +219,23 @@ async function getRouter(env: Env, origin: string) {
         try { process.env[key] = value; } catch { /* read-only in some runtimes */ }
       }
     }
+    // The portrait hot path re-listed the bundled image names on every
+    // request: Object.values() walked the whole manifest and allocated a
+    // fresh array per call, although the bundled content is immutable for
+    // the isolate's lifetime (loadContent runs once, above, and getRouter
+    // memoizes the router it feeds). Build the list once, lazily, and hand
+    // back the same array reference, so a portrait request pays one
+    // reference read instead of a full manifest walk plus an allocation.
+    // The contents are byte-identical to what the per-call Object.values()
+    // produced, so portrait matching is unchanged.
+    let imageFileList: string[] | null = null;
     router = createRouter({
       db: dbFromQuery((sql) => sqliteDb().prepare(sql)),
       writable: false,
-      imageFiles: () => Object.values(content?.images ?? {}),
+      imageFiles: () => {
+        if (imageFileList === null) imageFileList = Object.values(content?.images ?? {});
+        return imageFileList;
+      },
       dataFs: dataFs(),
       requestEmail: env.REQUEST_EMAIL || "",
     });
