@@ -769,6 +769,8 @@ button:disabled { cursor: default; }
   transition: background var(--t-fast) var(--ease);
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--border); }
+/* The corner where a vertical and a horizontal bar meet takes the same bg floor as the track, so the empty square never shows the engine's default grey beside the palette. */
+::-webkit-scrollbar-corner { background: var(--bg); }
 /* The drag state rides the documented lift one step past the hover above —
    the dimmed neutral tier instead of the border it once shared — so grabbing
    the bar reads as a continuation of the hover signal, one lift, two states. */
