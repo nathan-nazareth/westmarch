@@ -2471,3 +2471,8 @@ figure > img {
   display: block;
 }
 
+/* Native form controls (checkboxes, radios, range sliders, progress fills) take the shared Westmarch gold through accent-color, so a ticked box or a slider's thumb sits inside the palette instead of the browser's default blue. An engine without the property keeps its own control colour. */
+:root {
+  accent-color: var(--gold);
+}
+
