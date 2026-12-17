@@ -2358,6 +2358,11 @@ optgroup {
   font-style: normal;
 }
 
+/* A live output readout (output) sets its figures in tabular numerals, so a value that updates beside a slider or a counter holds its width instead of jittering the line around it. */
+output {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
