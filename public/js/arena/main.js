@@ -1062,4 +1062,27 @@ document.addEventListener("click", (e) => {
       openInput.select();
     }
   }
+  // A fully staged famous duel used to leave the reader's hands parked on the
+  // link they had just activated: the board changed under them with no
+  // hand-off, so a keyboard reader had to tab back up to Resolve to fight the
+  // duel the link opened. Hand the keys to the Resolve button - the same
+  // focus + scroll + pulse hand-off the "f" shortcut gives - so one Enter
+  // starts the fight. Skipped while a duel is resolving, and when the pair is
+  // a mirror duel (Resolve is dead there, and the missing-side branch above
+  // owns the repair); the pulse is skipped under reduced motion like every
+  // other hand-off in the arena.
+  if (!missing && !state.resolving) {
+    const resolveBtn = $("fight-btn");
+    if (resolveBtn && !resolveBtn.disabled) {
+      resolveBtn.focus({ preventScroll: true });
+      resolveBtn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+      if (!REDUCED) {
+        const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+        resolveBtn.animate(
+          [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+          { duration: 500, easing: "ease-out" },
+        );
+      }
+    }
+  }
 });
