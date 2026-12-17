@@ -605,6 +605,13 @@ const PORTRAIT_CACHE_MAX = 64;
 // snapshot already assumes. Warm portraits skip the statSync syscall in between.
 const PORTRAIT_RESTAT_MS = 30_000;
 const portraitCache = new Map<string, { mtimeMs: number; statAt: number; etag: string; buf: Buffer }>();
+// Back-of-map key tracker: the warm-hit path re-inserts a portrait on every
+// request the way the image cache does, so Map insertion order tracks
+// recency between the 30 s re-stat horizons and the overflow eviction below
+// drops the coldest portrait instead of whatever was inserted first. The
+// just-inserted name is already at the back after a set, so a back hit pays
+// no reinsertion - the guard is one string compare on the hot path.
+let portraitMostRecent: string | null = null;
 function servePortrait(req: express.Request, res: express.Response, file: string, filePath: string, mime: string, status: number) {
   try {
     let entry = portraitCache.get(file);
@@ -613,6 +620,17 @@ function servePortrait(req: express.Request, res: express.Response, file: string
     // the re-stat horizon elapses. Staleness bound now matches the 30 s image
     // snapshot instead of every request paying for a directory stat.
     if (entry && now - entry.statAt < PORTRAIT_RESTAT_MS) {
+      // Warm-hit recency bump before the 304/200 answer: without it, a
+      // portrait requested only during its warm window kept its original
+      // insertion position and an overflow dropped the hottest file first,
+      // forcing a statSync plus a full re-read of a megabyte-scale asset.
+      // The delete+set keeps Map order tracking recency; a name already at
+      // the back (the tracker above) skips both.
+      if (portraitMostRecent !== file) {
+        portraitCache.delete(file);
+        portraitCache.set(file, entry);
+        portraitMostRecent = file;
+      }
       // A 304 revalidation is the steady-state portrait request: the browser
       // holds the one-week warm cache, so most portrait GETs carry an
       // If-None-Match that matches the etag. The RFC only requires the ETag
@@ -643,6 +661,11 @@ function servePortrait(req: express.Request, res: express.Response, file: string
         etag: `"${st.size}-${Math.round(st.mtimeMs)}"`,
         buf: readFileSync(filePath),
       };
+      // delete+set moves the key to the back even when it was already
+      // cached under a stale mtime, keeping Map order tracking recency
+      // (a plain set on an existing key would keep its old slot and the
+      // overflow eviction below could drop the file just refreshed).
+      portraitCache.delete(file);
       portraitCache.set(file, entry);
       // mtime-order eviction: Map insertion order tracks recency, so on
       // overflow drop the oldest-updated file - the one least likely to be
@@ -656,10 +679,16 @@ function servePortrait(req: express.Request, res: express.Response, file: string
         const oldestKey = portraitCache.keys().next().value;
         if (oldestKey !== undefined && oldestKey !== file) portraitCache.delete(oldestKey);
       }
+      portraitMostRecent = file;
     } else {
       // Unchanged on disk: just refresh the re-stat clock, no re-read.
+      // delete+set bumps recency like the warm-hit path: an unchanged set
+      // on an existing key would keep its original slot and let the
+      // overflow eviction drop a recently-requested portrait.
       entry.statAt = now;
+      portraitCache.delete(file);
       portraitCache.set(file, entry);
+      portraitMostRecent = file;
     }
     res.setHeader("content-type", mime);
     res.setHeader("content-length", entry.buf.length);
