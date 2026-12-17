@@ -1380,7 +1380,7 @@ export function wireSearchBoxes() {
                   const otherSide = side === "a" ? "b" : "a";
                   const other = state[otherSide]?.slug;
                   const tail = other && other !== c.slug ? `&${otherSide}=${esc(other)}` : "";
-                  return `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${tail}">${esc(c.name)}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>${aliasHint(c, q)}`;
+                  return `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${tail}${location.hash}">${esc(c.name)}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>${aliasHint(c, q)}`;
                 }).join(" or ")}?`
               : "";
             if (isOpponent) {

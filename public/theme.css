@@ -2064,6 +2064,13 @@ input[type="time"]:out-of-range {
   border-color: var(--ember);
 }
 
+/* An out-of-bounds field keeps its ember signal when keyboard focus lands on it, so the ring never re-tints a slipped reading back to the gold accent the border is warning against — the same quiet step the user-invalid field above already holds. Only the ring's colour changes: the shared :focus-visible rule keeps the width and set-off. An engine without the pseudo-class drops the rule and keeps the gold ring. */
+input[type="number"]:out-of-range:focus-visible,
+input[type="date"]:out-of-range:focus-visible,
+input[type="time"]:out-of-range:focus-visible {
+  outline-color: var(--ember);
+}
+
 /* Numeric columns that should align to the single tabular-numeric source the key-cap, inline code, output and time rules already carry: a .tabular-nums column keeps its digits one constant width down the column instead of re-declaring the variant per element — one source for every tabular step. */
 .tabular-nums,
 [tabular] {
