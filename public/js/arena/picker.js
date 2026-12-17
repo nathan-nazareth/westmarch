@@ -186,6 +186,13 @@ else wireSuggestionLinks();
 // stays silent while the reader is typing in a field, so a query that really
 // contains "/" still types through untouched.
 function wireQuickFocus() {
+  // Advertise the "/" shortcut on both fighter boxes so screen-reader and
+  // keyboard users can discover it without reading the docs. Set from JS, so
+  // the markup stays free of inline attributes.
+  for (const id of ["input-a", "input-b"]) {
+    const box = $(id);
+    if (box && !box.hasAttribute("aria-keyshortcuts")) box.setAttribute("aria-keyshortcuts", "/");
+  }
   document.addEventListener("keydown", (e) => {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
     const t = e.target;
