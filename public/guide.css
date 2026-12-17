@@ -92,7 +92,7 @@ mark { color: var(--ink); }
    or any new field reads quiet on the parchment rather than grey on bone. The
    guide-search placeholder's more specific rule keeps its own fade; the
    lamplit room warms the token the way it warms the selection wash. */
-::placeholder { color: var(--ink-faint); }
+::placeholder { color: var(--ink-faint); opacity: 1; /* pin the placeholder to full opacity so Firefox's default dimming never softens the ink tone; the search leaf's own fade still applies on focus */ }
 
 /* the page itself: a leaf of the Red Book */
 .book-page {
