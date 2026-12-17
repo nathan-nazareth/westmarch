@@ -211,9 +211,17 @@ function wireQuickFocus() {
     const target = a && !a.value.trim() ? a : b && !b.value.trim() ? b : a;
     if (!target) return;
     e.preventDefault();
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
-    if (typeof target.select === "function") target.select();
+    // Both boxes settled — the only shape that falls through to the first
+    // box above is a filled a beside a filled b — the next real action is
+    // the duel, not re-editing a warrior's name, so hand "/" to the armed
+    // Resolve button instead of selecting the first box: one more keypress
+    // from the fight rather than a stray overwrite of a settled name. A
+    // disabled Resolve (a duel in flight) keeps the first-box handoff.
+    const btn = $("fight-btn");
+    const dest = target === a && a.value.trim() && b && b.value.trim() && btn && !btn.disabled ? btn : target;
+    dest.focus({ preventScroll: true });
+    dest.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+    if (typeof dest.select === "function") dest.select();
   });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireQuickFocus, { once: true });
