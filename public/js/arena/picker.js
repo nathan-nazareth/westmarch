@@ -1,5 +1,5 @@
 // ── Picking a warrior: the search box, the dropdown, the duel cards ───────
-import { $, REDUCED, clean, disp, esc, hooks, isEldest, normalize, opponentOf, scrollBehavior, state, store, UNKNOWN } from "./core.js";
+import { $, REDUCED, clean, disp, esc, hooks, isEldest, normalize, opponentOf, scrollBehavior, showToast, state, store, UNKNOWN } from "./core.js";
 
 /** Marker matched fragments of `text` with `<mark>` so a name like “Tironwe” lights up inside
  *  “Luthien Tinuviel” as the user types — one pass per option, no RegExp recompile. */
@@ -305,14 +305,14 @@ export function pick(side, c, { setInput = false, quiet = false } = {}) {
   if (c.duellable === false) {
     closeDrop(side);
     const searchStatus = document.getElementById(`search-status-${side}`);
-    // The message names the remedy — make it a door, not just a hint: a link
-    // straight to the warrior's Red Book page, the same target the card's own
-    // guide link uses.
-    if (searchStatus)
-      searchStatus.innerHTML =
-        `There is not enough info about ${esc(c.name)}'s strength to fight — ` +
-        `<a href="/guide/character/${c.slug}">read their page in the Red Book</a> instead, ` +
-        `or type a different warrior's name to keep searching.`;
+    const msg =
+      `There is not enough info about ${esc(c.name)}'s strength to fight — ` +
+      `<a href="/guide/character/${c.slug}">read their page in the Red Book</a> instead, ` +
+      `or type a different warrior's name to keep searching.`;
+    // Keep the screen-reader status for accessibility.
+    if (searchStatus) searchStatus.innerHTML = msg;
+    // Also show a visible toast so sighted users see the reason.
+    showToast(msg, 4000);
     // Reset the slot on both doors (typed pick and dropdown click): a name
     // that cannot fight should never look filled in the search box, so the
     // clear button and the has-text chrome agree with the empty slot either
