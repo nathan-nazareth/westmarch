@@ -2297,6 +2297,13 @@ hr {
   cursor: progress;
 }
 
+/* Images and video never overflow their reading column: they shrink with the column and keep their aspect ratio, so a wide portrait or capture cannot push the layout sideways on a narrow screen. */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
