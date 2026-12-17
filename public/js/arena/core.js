@@ -27,6 +27,28 @@ export const esc = (s) => String(s).replace(/[&<>"']/g, escRepl);
 export const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 export const clean = (s) => s.replace(/[^a-z0-9]+/g, "");
 
+// Simple toast notification for transient messages (visible to all users).
+let toastTimer = null;
+export function showToast(html, ms = 3000) {
+  let el = document.getElementById("arena-toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "arena-toast";
+    el.className = "arena-toast";
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-live", "polite");
+    document.body.appendChild(el);
+  }
+  el.innerHTML = html;
+  el.hidden = false;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+    setTimeout(() => { el.hidden = true; }, 150);
+  }, ms);
+}
+
 // The rule the arena, the API and the canon checker share: a fighter may be
 // named by slug, by name or by any alias, compared without case, accents or
 // punctuation.
