@@ -1,3 +1,12 @@
+// [cron 2026-12-17 15:34] Arena duel validated: Barahir (68.7 power) vs Great Goblin (68.4 power) - Barahir
+// wins (raw 80.64 x 0.8516 Mortal-50/90 = 68.7 vs raw 68.74 x 0.9944 Tough-120/200 = 68.4, verdict identical
+// in both orders, engine canon note: null); consistent with lore (Barahir, lord of the House of Beor, who
+// held out a year in Dorthonion with twelve companions against Morgoth's hunters and cut the blade from
+// Curufin's dagger for Beren, over the Great Goblin of Goblin-town, chief of the goblins of the Misty
+// Mountains whom Gandalf slew in The Hobbit; no book pits the two in single combat); neither
+// src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry or override marking for this pairing, so the verdict
+// matches the books and no stat tweak was required. (seed 1797502635922)
 // [cron 2026-12-17 09:42] Arena duel validated: Arien (81.7 power) vs Fingon (81.2 power) - Arien
 // wins (raw 85.78 x 0.9525 Immortal-40000/50000 = 81.7 vs raw 86.31 x 0.9412 Immortal-3400/4500 = 81.2,
 // verdict identical in both orders, engine canon note: null); consistent with lore (the Sun-maiden of
