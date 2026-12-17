@@ -2272,6 +2272,11 @@ meter {
   accent-color: var(--gold-bright);
 }
 
+/* The track behind a native meter bar takes the same soft charcoal wash as the progress track, so a gauge's empty part sits in the palette like a value bar's does. */
+meter::-webkit-meter-bar {
+  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+}
+
 /* An open disclosure's summary lifts to the full bone tone, so the expanded
    item reads as the active one beside its closed siblings; the closed rows
    stay in the default text tier. */
