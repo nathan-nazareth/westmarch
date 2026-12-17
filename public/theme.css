@@ -1740,6 +1740,24 @@ abbr[title] {
   }
 }
 
+/* A reader who asks for less transparency gets the washes that sit over other
+   content drawn solid: the dialog scrim and the caption box drop their see-through
+   mix for the plain charcoal floor, so nothing shows through behind an opened
+   panel or a subtitle. Only the layers that cover something else change — the
+   in-flow gold washes (a selection, a highlighted passage, a search hit) already
+   sit on the surface they belong to and keep their mix. An engine that does not
+   know the media query keeps the translucent washes above. */
+@media (prefers-reduced-transparency: reduce) {
+  dialog::backdrop {
+    background: var(--bg);
+  }
+
+  ::cue,
+  ::cue-region {
+    background: var(--surface-1);
+  }
+}
+
 /* Search clear buttons show the pointer cursor, so the native cancel control in a search field reads as clickable like every other control. The two duplicate rules that once sat later in this sheet are consolidated into this single source, so a cursor refresh reaches the search clear control through the one rule the floor already carries. */
 input[type="search"]::-webkit-search-cancel-button {
   cursor: pointer;
