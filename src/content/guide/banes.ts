@@ -145,7 +145,7 @@ export const BANES: Record<string, string> = {
   golfimbul: "slain by Bandobras Took, called Bullroarer, at the Battle of Greenfields, where the goblin-chief's band was broken by the Took-hobbits of the Shire — 'The Lord of the Rings', Prologue, 'Concerning Hobbits'",
 
   // ── Beasts, orcs and other fell folk ──
-  smaug: "slain by Bard's black arrow while he lay on his hoard in Erebor, having just landed after visiting Lake-town; his body fell upon Dale and burned the town — 'The Hobbit', ch. 14",
+  smaug: "slain by [[bard-the-bowman|Bard]]'s black arrow as he flew over Lake-town, where he had come to burn the town; the dragon fell upon the town and died in its ruin, and his death ended the sack of Esgaroth — 'The Hobbit', ch. 13, 'Fire and Water'",
   scatha: "slain by Fram",
   "fell-beast": "slain by Éowyn at the Pelennor Fields",
   gorbag: "slain by Shagrat in the quarrel over the mithril-shirt",
