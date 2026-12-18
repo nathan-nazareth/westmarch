@@ -17,7 +17,7 @@ The **Free Fair** was held on the **White Downs** at **the Lithe** (see [[lithes
 
 ## What the Mayor did
 
-The Prologue describes the Mayor's duties plainly: he "managed both the Messenger Service and the Watch", the only Shire-services of the time. The Prologue gives no further list of his duties, and the books do not say what ceremony accompanied the vote itself. The Shire had no standing army and no Court of Justice; the Prologue observes that the Hobbits were a very law-abiding people, with little need of a court or a gaol. The Watch policed the roads, and the Messenger Service carried the Shire's post. The Prologue does not call either service a bureaucracy, and it offers no more than this, so the books give no account of the Mayor's daily work beyond the two services he managed; real governance, as the Prologue presents it, stayed with the families and their heads.
+The Prologue describes the Mayor's duties plainly: he "managed both the Messenger Service and the Watch", the only Shire-services of the time. The Prologue gives no further list of his duties, and the books do not say what ceremony accompanied the vote itself. The Shire had no standing army and no Court of Justice; the Prologue observes that the Hobbits were a very law-abiding people, with little need of a court or a gaol. The Watch policed the roads, and the Messenger Service carried the Shire's post. The Prologue does not call either service a bureaucracy, and it gives no account of the Mayor's daily work beyond these two services. Real governance, as the Prologue presents it, stayed with the families and their heads.
 
 ## The Thain beside the Mayor
 
