@@ -2476,3 +2476,8 @@ figure > img {
   accent-color: var(--gold);
 }
 
+/* An open details' summary keeps a small gap before its body, so an expanded disclosure breathes instead of touching the text it reveals. */
+details[open] > summary {
+  margin-bottom: 0.25em;
+}
+
