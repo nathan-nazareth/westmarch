@@ -2655,3 +2655,7 @@ select:user-invalid:focus-visible {
   outline-color: var(--ember);
 }
 
+
+tt {
+  font-family: var(--mono, ui-monospace, monospace);
+}
