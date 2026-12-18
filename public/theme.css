@@ -2282,6 +2282,12 @@ progress::-webkit-progress-bar {
   border-radius: var(--r-xs);
 }
 
+/* The filled part of a native progress bar paints the same lifted gold the track's accent rides, so the value fill matches the cue and focus lifts above instead of the engine's default blue fill. */
+progress::-webkit-progress-value {
+  background: var(--gold-bright);
+  border-radius: var(--r-xs);
+}
+
 meter {
   accent-color: var(--gold-bright);
 }

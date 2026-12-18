@@ -244,6 +244,16 @@ function normaliseQuery(q) {
       // just the ends, so a truncated name pasted from a sentence still finds
       // its fighter instead of falling through to the near-miss path.
       .replace(/\u2026+/g, "")
+      // Pasted names copied out of a two-line caption, a table cell or a
+      // rich-text card can carry a line break in the middle of the name —
+      // "Gandalf\nthe Grey" or "Gandalf \n the Grey". The whitespace-collapse
+      // below joins the half-tokens into one multi-word query, and the
+      // multi-word scorer's every-word-must-match average then demotes a
+      // clean hit: the bare "the" matches nothing and drags the mean down
+      // while the stray space survives as a token. A newline (or other
+      // non-space whitespace) is a join, not a word, so it glues the run
+      // together instead — the space-collapse step still tidies the result.
+      .replace(/[\u00A0\u2000-\u200A\u2028\u2029\u3000]+/g, "")
       // Stripping ellipses and edge punctuation can leave doubled or ragged
       // spaces inside a pasted name ("gandalf  the grey"); collapse all runs
       // of whitespace to single spaces so a pasted query reaches the scorer
