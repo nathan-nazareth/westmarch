@@ -208,16 +208,16 @@ html {
 }
 
 /* Touch controls skip the double-tap zoom wait (touch-action: manipulation), so a tap on a button or link fires without the 300ms pause and without pinching the page in the process; the same rule keeps text inputs zoomable for caret work. The pairing with the pointer-cursor rule below gives every tappable control one shared touch story: it shows the pointer, it registers the tap immediately, and it paints in the gold tap wash declared at the root. An engine without the property drops the rule and keeps its own tap timing. */
- button,
- summary,
- [role="button"],
- input[type="checkbox"],
- input[type="radio"],
- input[type="range"],
- a,
- select {
-   touch-action: manipulation;
- }
+button,
+summary,
+[role="button"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+a,
+select {
+  touch-action: manipulation;
+}
 
 /* Interactive controls show the pointer cursor, so buttons and summaries read as clickable. */
 button,
