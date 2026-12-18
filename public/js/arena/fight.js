@@ -107,7 +107,12 @@ function wireDuelKey() {
           const input = $("input-a");
           if (input) {
             input.focus({ preventScroll: true });
-            input.scrollIntoView({ block: "nearest" });
+            // The mirror-duel branch previously scrolled with the browser's
+            // unpinned smooth scroll-behavior: under prefers-reduced-motion a
+            // focus hop would glide instead of landing. Honour the reader's
+            // motion preference here too — the same scrollBehavior() hand-off
+            // the empty-slot branch above gives.
+            input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
             input.select();
           }
         }
