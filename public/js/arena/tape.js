@@ -77,13 +77,14 @@ export function updateCenter() {
   if (both && !wasBoth && tape.classList.contains("collapsed")) {
     tape.classList.remove("collapsed");
     tape.setAttribute("aria-collapsed", "false");
-    // The reader just named the last warrior from a search field and is
-    // likely out of sight of the tape: on this single re-open transition,
-    // a nearest-block scroll brings the comparison into view without yanking
-    // a reader who already sees it (no scroll on repeats — bothPrev gates it
-    // the same way the class removal is gated).
-    tape.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   }
+  // On the single transition from a half-picked duel into a full one, the
+  // tape becomes worth seeing for the first time: the reader who named the
+  // last fighter from a search box is likely parked out of sight of it, so
+  // a nearest-block scroll brings the fresh comparison into view without
+  // yanking a reader already looking at it (no scroll on repeats — bothPrev
+  // gates it). A re-open of a manually collapsed tape takes the same path.
+  if (both && !wasBoth) tape.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
   if (tapeToggle) {
     tapeToggle.hidden = !both;
     // The Eldest has no power to print — see the tape rows.
