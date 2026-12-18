@@ -300,6 +300,30 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// T folds or unfolds the tale of the tape from anywhere on the page: a keyboard
+// reader comparing two warriors can hide the rows without tabbing down to the
+// toggle button, then bring them back with the same key. The shortcut only arms
+// once both warriors stand (the toggle button is hidden until then) and never
+// fires while typing, so a name containing a T is left alone.
+document.addEventListener("keydown", (e) => {
+  if (e.defaultPrevented || e.repeat) return;
+  if (e.key.toLowerCase() !== "t" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t instanceof HTMLElement && (t.matches("input, textarea, select") || t.isContentEditable)) return;
+  const toggle = $("tape-toggle");
+  // A hidden toggle means there is no tape to fold: leave the key alone rather
+  // than swallowing it for a reader with only one warrior chosen.
+  if (!toggle || toggle.hidden) return;
+  e.preventDefault();
+  // Ride the button's own click so the folded state, its label and its
+  // aria-expanded all move through the one path that already owns them.
+  toggle.click();
+  // The toggle sits beside the tape, so a reader pressing T from the roster or
+  // a search box may not see the change: bring the button into view the same
+  // nearest-block, motion-aware way every other arena hand-off scrolls.
+  toggle.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+});
+
 /* ── Tools ── */
 
 // On arrival, put the keyboard where the next action is: the Resolve button
