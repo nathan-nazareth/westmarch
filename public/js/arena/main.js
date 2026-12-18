@@ -661,7 +661,10 @@ const newBtn = $("new-btn");
 newBtn.setAttribute("aria-keyshortcuts", "n");
 newBtn.title = "Press N to start a new duel";
 document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "n" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  // A held N auto-repeats: "n" with a verdict clears the board and re-arms
+  // it on every echo, so one physical press must mean one new duel — the
+  // same repeat guard "f", "/" and "t" already keep on their shortcuts.
+  if (e.key.toLowerCase() !== "n" || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if ($("verdict").hidden) {
@@ -703,7 +706,10 @@ if (rematchBtn) {
   rematchBtn.title = "Press M to fight the same two warriors again";
 }
 document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "m" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  // A held M auto-repeats: the in-flight guard stops a second resolve, but the
+  // echoes still hammer the rematch button and re-pulse it — one press, one
+  // rematch, the same repeat guard the "n" shortcut above keeps.
+  if (e.key.toLowerCase() !== "m" || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (!$("verdict").hidden && !state.resolving) {
@@ -751,7 +757,10 @@ if (vswapBtn) {
   vswapBtn.title = "Press W to swap the two sides";
 }
 document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "w" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  // Swap is a toggle: a held W auto-repeats and flips the lineup back and
+  // forth for as long as the key stays down — the same echo the "s" swap in
+  // tape.js already guards against, so one press means one swap here too.
+  if (e.key.toLowerCase() !== "w" || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if ($("verdict").hidden || state.resolving) return;
@@ -767,7 +776,10 @@ document.addEventListener("keydown", (e) => {
 // that still needs a warrior and says why on its status line — the same
 // never-a-no-op handoff the "n" and "m" shortcuts make.
 document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "c" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  // A held C auto-repeats and re-runs the clipboard write on every echo: the
+  // Copy button's own toast re-arms on repeats, so hold the key for a moment
+  // and it flaps "Copy failed" / "Copied" — one press, one copy.
+  if (e.key.toLowerCase() !== "c" || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (!state.a || !state.b) {
