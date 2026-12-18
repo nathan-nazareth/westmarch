@@ -31,12 +31,18 @@ export async function seedDatabase() {
   // references them by id.
   createSchema();
 
+  // `duellable = 1` is part of the update on purpose: a character can be
+  // promoted out of the stat-less folk rows into the duelable roster, and the
+  // row it already owns in this table was written with duellable = 0. Without
+  // the flag in the UPDATE, the promoted fighter would keep its stats and
+  // still be barred from the arena.
   const update = db.prepare(`
     UPDATE characters SET
       name = ?, aliases = ?, name_norm = ?, aliases_norm = ?, species = ?,
       faction = ?, strength = ?, mental = ?, weapon = ?, agility = ?,
       experience = ?, age = ?, max_age = ?, vigor = ?, power = ?, blurb = ?,
-      guide_desc = ?, guide_deep = ?, books = ?
+      guide_desc = ?, guide_deep = ?, books = ?,
+      duellable = 1
     WHERE id = ?
   `);
   const insert = db.prepare(`

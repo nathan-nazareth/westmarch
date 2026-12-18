@@ -190,6 +190,10 @@ mark { color: var(--ink); }
   outline-offset: var(--focus-offset);
 }
 .spacer { flex: 1; }
+/* Users who ask for reduced motion keep the arena link's colour and glow feedback but not its lift. */
+@media (prefers-reduced-motion: reduce) {
+  .arena-link:hover, .arena-link:active { transform: none; }
+}
 
 .guide-search { position: relative; flex: 1 1 240px; max-width: 400px; min-width: 200px; }
 .guide-search input {

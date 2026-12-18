@@ -239,7 +239,12 @@ if (input && !input.getAttribute("aria-label")) input.setAttribute("aria-label",
 setTimeout(() => {
   if (!input) return;
   const mac = /Mac/i.test(navigator.userAgent);
-  input.placeholder += `  /  ·  ${mac ? "⌘" : "Ctrl"}K`;
+  const hint = `/  ·  ${mac ? "⌘" : "Ctrl"}K`;
+  // Only add the shortcut hint once, and never leave a dangling separator
+  // on a box that has no placeholder of its own.
+  if (!input.placeholder.includes(hint)) {
+    input.placeholder = input.placeholder ? `${input.placeholder}  ${hint}` : hint;
+  }
 }, 500);
 input.setAttribute("role", "combobox");
 // The box offers a suggestion list as you type: say so, so screen readers
