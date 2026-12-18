@@ -2315,7 +2315,11 @@ rt {
 /* A horizontal rule draws its divider in the shared hairline token, so section breaks read as a quiet line in the palette instead of the engine's default inset grey. */
 hr {
   border: 0;
-  border-top: 1px solid var(--hairline);
+  /* The divider's stroke rides the shared --hairline token instead of a free 1px
+     literal, so a stroke refresh re-tunes this rule beside the divider floor and
+     every other hairline in this sheet — one source, as the earlier hr rule and
+     the input, button and card frames already hold. */
+  border-top: var(--hairline) solid var(--border-soft);
   color: inherit;
   /* The divider's hairline stays full-width inside its column, so a section break never overhangs the reading edge. */
   max-width: 100%;
@@ -2508,7 +2512,10 @@ bdi {
 /* A thematic break (hr) sits on the shared border tone with the same spacing step as a figure, so a section divider reads as a quiet rule in the palette instead of the engine's inset grey line. */
 hr {
   border: 0;
-  border-top: 1px solid var(--border);
+  /* The divider's stroke rides the shared --hairline token instead of a free 1px
+     literal, so a stroke refresh re-tunes this rule beside the two hr rules
+     above and every other hairline in this sheet — one source. */
+  border-top: var(--hairline) solid var(--border);
   margin: var(--sp-5) 0;
 }
 
