@@ -80,17 +80,28 @@ const pow = Math.pow;
 export function rawScore(
   s: Pick<Stats, "strength" | "mental" | "weapon" | "agility" | "experience">,
 ): number {
+  // Memoize the raw sum on the scoring object itself: the engine always
+  // re-scores the same roster fighter objects, so a steady-state call pays
+  // one property read instead of the five weighted multiplies. The value is
+  // a pure function of the five stats on `s`, so the stored cell is
+  // bit-identical to the recomputed value on the miss path below; the cell
+  // is scoped to the object, so no other fighter can ever read a foreign
+  // sum.
+  const f = s as Fighter;
+  const memoRaw = f._raw;
+  if (typeof memoRaw === "number") return memoRaw;
   // Destructure the five stats once per call: the body then multiplies true
   // locals instead of re-dispatching five property loads on `s` (called
   // twice per duel resolve, i.e. for every pairing the engine tests).
   const { strength, mental, weapon, agility, experience } = s;
-  return (
+  const raw =
     weapon * W_WEAPON +
     strength * W_STRENGTH +
     experience * W_EXP +
     mental * W_MENTAL +
-    agility * W_AGILITY
-  );
+    agility * W_AGILITY;
+  f._raw = raw;
+  return raw;
 }
 
 // Precompute the age-effect curve for every (age, maxAge, vigor) triple once
