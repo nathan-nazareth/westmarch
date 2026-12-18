@@ -1,3 +1,11 @@
+// [cron 2026-12-18 19:40] Arena duel validated: Ilmarë (68.7 power) vs Bergil (19.5 power) - Ilmarë wins
+// (raw 72.16 x 0.9525 Immortal-40000/50000 = 68.7 vs raw 28.52 x 0.6852 Mortal-10/90 = 19.5, verdict identical in
+// both orders, engine canon note: null); consistent with lore (Ilmarë, handmaid of Varda of the Valar's host and
+// the Brilliant of the Elven-titles, an Ainur of the higher order, over Bergil, the young boy of Minas Tirith,
+// Beregond's son who chased the Ring-wardens to the gate and has yet to be tried in war; no book pits the two in
+// single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak was
+// required. (seed 159379613)
 // [cron 2026-12-18 18:18] Arena duel validated: Brego (37.3 power) vs Théodred (72.6 power) - Théodred wins
 // (raw 46.20 x 0.8084 Mortal-55/90 = 37.3 vs raw 78.76 x 0.9223 Mortal-41/90 = 72.6, verdict identical in both
 // orders, engine canon note: null); consistent with lore (Théodred, crown prince of Rohan and son of Théoden,
