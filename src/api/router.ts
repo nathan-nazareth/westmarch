@@ -858,7 +858,12 @@ ${placeholders}`,
   // hot read path again - the probe is the only database read that
   // still runs on the steady-state guide/roster/portrait routes.
   let cachedDataVersion = -1;
-  let cachedDataVersionAt = -Infinity;
+  // Absolute deadline of the cached version instead of a relative timestamp:
+  // the hot check on every guide/roster/search/relations/portrait request
+  // becomes one subtraction-free compare (now < expiry) and no load of the
+  // window constant; the deadline is computed once per successful probe.
+  // -Infinity probes on the first call, matching the old -Infinity start.
+  let dataVersionExpiry = -Infinity;
   // Data-version probe window, ms: one PRAGMA round trip per window instead
   // of per request. The window is now 120 s (from 60 s): the probe is the
   // only database read still running on the steady-state guide/roster/
@@ -873,13 +878,13 @@ ${placeholders}`,
     // same retained intrinsic the writable duel path already hoisted: one
     // direct call instead of a per-probe global-object property lookup.
     const now = dateNow();
-    if (now - cachedDataVersionAt < DATA_VERSION_WINDOW_MS) return cachedDataVersion;
+    if (now < dataVersionExpiry) return cachedDataVersion;
     let version = -1;
     try {
       version = Number((q("PRAGMA data_version").get() as any)?.data_version ?? -1);
     } catch { version = -1; }
     cachedDataVersion = version;
-    cachedDataVersionAt = now;
+    dataVersionExpiry = now + DATA_VERSION_WINDOW_MS;
     return version;
   }
 
