@@ -806,6 +806,8 @@ button:disabled { cursor: default; }
    it transparent keeps the themed bar's quiet charcoal edge intact, matching
    the transparent track the webkit corner already rides. */
 ::-webkit-scrollbar-corner { background: transparent; }
+ /* The arrows a webkit scrollbar can paint at the bar's two ends (::-webkit-scrollbar-button) would otherwise keep the engine's own chevron in the quiet themed bar, so painting the button box transparent folds the arrows back into the track the corner already rides — the themed scrollbar holds its charcoal silhouette end to end. An engine without the pseudo-element drops the rule and never painted arrows to begin with. */
+::-webkit-scrollbar-button { background: transparent; }
 
 /* Reduced motion — the OS preference is honoured once, at the end of the
    shared floor: html drops smooth scrolling and every transition and
