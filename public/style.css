@@ -956,6 +956,10 @@ details.block p { font-size: .85rem; color: color-mix(in srgb, var(--parchment) 
   .verdict-bar .vfill { transition: none; }
   .copy-toast { transition: none; }
   .fight-btn.is-resolving { animation: none; }
+  /* The match-list dropdown holds the same entrance animation and smooth
+     scroll the guide's #search-drop already quietens under reduced motion,
+     so both sheets share one motion floor. */
+  .dropdown { animation: none; scroll-behavior: auto; }
 }
 
 /* Forced-colours (Windows High Contrast): keep panel edges and focus rings

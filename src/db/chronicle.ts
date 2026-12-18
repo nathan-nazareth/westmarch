@@ -347,7 +347,10 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
     trimStmtL1Db = db;
     trimStmtL1Stmt = delStmt;
   }
-  const res = delStmt.run(cutoff);
+  // bun:sqlite's run() always returns a result object carrying a numeric
+  // `changes`, so read it directly instead of the defensive `res?.changes ?? 0`
+  // branch this sole write path paid on every trim batch.
+  const res = delStmt.run(cutoff) as { changes: number };
   lastTrimmedTotal.set(db, total);
   // Both mirrors run under the guard read's refresh above (which set both
   // pairs to this handle), so the write path only moves the totals — the
@@ -355,5 +358,5 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // WeakMap, so a later hot-handle guard read never sees a stale level.
   trimL1Total = total;
   trimWmL1Total = total;
-  return res?.changes ?? 0;
+  return res.changes;
 }
