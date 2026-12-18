@@ -2523,3 +2523,8 @@ rt {
   font-size: 0.6em;
 }
 
+/* A bidi override (bdo) keeps its own embedding and unicode-bidi, so a forced-direction run never bleeds its direction into the words around it, the same isolation the bdi rule above gives a name. */
+bdo {
+  unicode-bidi: isolate-override;
+}
+
