@@ -398,7 +398,14 @@ export default {
         path: url.pathname,
         query: url.searchParams,
         body: request.method === "POST" ? await request.json().catch(() => null) : null,
-        headers: Object.fromEntries(request.headers),
+        // The router reads a fixed handful of header names, so resolve them
+        // lazily instead of materialising the whole incoming header set on
+        // every request (Object.fromEntries walked every entry and allocated
+        // a fresh pair array plus a fresh object per request). lazyHeaders
+        // returns Record<string, string | undefined> — exactly the shape
+        // ApiRequest.headers declares — and resolves the same values by
+        // lower-case name, so every read the router performs is unchanged.
+        headers: lazyHeaders(request.headers),
         acceptEncoding: request.headers.get("accept-encoding"),
       };
       return secure(toResponse(await handle(apiReq)));
