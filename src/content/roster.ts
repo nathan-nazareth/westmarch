@@ -1,3 +1,11 @@
+// [cron 2026-12-18 16:24] Arena duel validated: Gwindor (71.4 power) vs Uglúk (71.2 power) - Gwindor wins
+// (raw 96.53 x 0.7397 Immortal-800/4500 = 71.4 vs raw 71.22 x 1.00 Tough-110/200 = 71.2, verdict identical in
+// both orders, engine canon note: null); consistent with lore (Gwindor, son of Eärendil the Half-elven and brother
+// of Elrond and Elros, a Noldorin warrior of the house of the King of the Western Sea, over Uglúk the Uruk-hai of
+// Moria, one of the two goblins who bore the sword that killed Boromir in Mines of Moria; no book pits the two in
+// single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak was
+// required. (seed 1797591411)
 // [cron 2026-12-18 03:22] Arena duel validated: Bifur (61.6 power) vs Bert (54.1 power) - Bifur wins
 // (raw 72.02 x 0.8558 Tough-200/700 = 61.6 vs raw 56.57 x 0.9556 Tough-300/400 = 54.1, verdict identical
 // in both orders, engine canon note: null); consistent with lore (Bifur, the dwarf of Erebor who came out
