@@ -1,6 +1,6 @@
 // Arena stats for Holfast Gardner.
-// Set from The Lord of the Rings (Epilogue) and Unfinished Tales-era genealogy by reading the text — brief: scripts/tmp-statsctx/049-holfast-gardner.md
-// Only a grandson of Sam: Frodo-lad's son, a Gardner of Bag End, named in the Gamgee tree (home-5 S4, "Samwise Gardner" reverting to "Holfast") and never in action; a hobbit child of the Epilogue years, set low among the Shire's boys.
+// Set from The Lord of the Rings, Epilogue (Sam's household at Bag End, Elanor's birthday reading: Frodo-lad, Rosie-lass, Goldilocks, Pippin) by reading the text — brief: scripts/tmp-statsctx/049-holfast-gardner.md
+// Holfast is named in none of the four books, only in the Gamgee genealogy notes (home-5, S4); he is a young Shire hobbit of the Gardner line, low on deeds, so the numbers sit near the Shire's young hobbits.
 import type { Row } from "../types.js";
 
 export const row: Row = [
@@ -13,7 +13,7 @@ export const row: Row = [
   22,                       // weapon
   46,                       // agility
   10,                       // experience
-  14,                       // age
+  20,                       // age
   "Son of Frodo Gardner; a Gardner of Bag End.", // blurb
   [130, "M"],               // vigour is "I", "T" or "M"
 ];

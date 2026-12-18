@@ -1,6 +1,7 @@
 // Arena stats for Tobold Hornblower.
 // Set from The Lord of the Rings (Prologue, "Concerning Pipe-weed") by reading the text — brief: scripts/tmp-statsctx/038-tobold-hornblower.md
-// Book evidence: "Tobold Hornblower of Longbottom ... first grew the true pipe-weed"; "for ages ... he would not tell" and "he was no traveller ... never went further from the Shire than Bree". A herb-lore man, not a fighter, so WEAPON and EXP stay low; MENT carries his learning and steadiness. Age ~80 (old Toby, "to his dying day", in the days of Isengrim II).
+// Book evidence: he "first grew the true pipe-weed"; "he was no traveller", never further than Bree. A herb-lore man, not a fighter: WEAPON and EXP low, MENT carries his learning.
+// Age ~80 ("to his dying day", in the days of Isengrim II); maxAge 130 as the Hobbit peers.
 import type { Row } from "../types.js";
 
 export const row: Row = [
@@ -15,5 +16,5 @@ export const row: Row = [
   15,                   // experience
   80,                   // age
   "The first grower of pipe-weed in the Shire.", // one short line — reuse the brief's blurb unchanged
-  [100, "M"],           // vigour is "I", "T" or "M"
+  [130, "M"],           // vigour is "I", "T" or "M"
 ];

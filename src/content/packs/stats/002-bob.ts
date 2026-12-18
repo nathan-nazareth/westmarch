@@ -1,6 +1,6 @@
 // Arena stats for Bob.
-// Set from The Lord of the Rings (Fellowship, ch. 7 "At the Sign of the Prancing Pony") by reading the text — brief: scripts/tmp-statsctx/002-bob.md
-// Bob is only a stable-hand: he fetches the landlord's ponies, "routs out" help, and bargains sensibly with Bill Ferny; no arms or battle are recorded.
+// Set from The Lord of the Rings (Fellowship, Bk I ch. 9 "At the Sign of the Prancing Pony") by reading the text — brief: scripts/tmp-statsctx/002-bob.md
+// Bob is only a stable-hand: sent to "rout out" a pony, he returns after three hours with the news that only Bill Ferny has one; no arms or battle are recorded for him.
 import type { Row } from "../types.js";
 
 export const row: Row = [

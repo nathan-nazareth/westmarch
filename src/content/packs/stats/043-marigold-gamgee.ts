@@ -1,6 +1,6 @@
 // Arena stats for Marigold Gamgee.
 // Set from The Lord of the Rings by reading the text — brief: scripts/tmp-statsctx/043-marigold-gamgee.md
-// No deeds in the books: only named in Sam's longing in Mordor (LotR RK, "Rosie Cotton and her brothers, and the Gaffer and Marigold and all") and in the Appendix genealogy, where she is Sam's sister, wife of Young Tom Cotton. Set as a quiet Shire hobbit of Bagshot Row, near the Cotton peers.
+// No deeds in the books: named once, in Sam's longing in Mordor (LotR RK: "Rosie Cotton and her brothers, and the Gaffer and Marigold and all"), and as a Gamgee of Bagshot Row. No age given; the app's guide has her born before Sam, so age 42 sits her a little above Sam's 38, a quiet Shire hobbit below Rosie Cotton.
 import type { Row } from "../types.js";
 
 export const row: Row = [

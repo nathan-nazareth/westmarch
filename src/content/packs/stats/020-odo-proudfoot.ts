@@ -1,7 +1,7 @@
 // Arena stats for Odo Proudfoot.
 // Set from The Lord of the Rings by reading the text — brief: scripts/tmp-statsctx/020-odo-proudfoot.md
 // Fellowship I.1 (Bilbo's party): an elderly, large-footed Proudfoot who heckles from the back and stamps
-// his feet on the table; Appendix C gives him as 1304–1405, so about 97 at the party. A hobbit elder, not a fighter.
+// his feet on the table. The family table gives him as 1304–1405, so he is about 97 at the party: an elder, not a fighter.
 import type { Row } from "../types.js";
 
 export const row: Row = [

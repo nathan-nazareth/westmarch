@@ -1,6 +1,6 @@
 // Arena stats for Gorbadoc.
-// Set from The Lord of the Rings (Prologue, Bk I ch.1 and ch.4; Appendix genealogy) by reading the text — brief: scripts/tmp-statsctx/032-gorbadoc.md
-// Master of Brandy Hall: "the authority of the Master of the Hall... was still acknowledged"; "old Master Gorbadoc never had fewer than a couple of hundred relations"; "partial to his vittles... a mighty generous table". An old host and a household head, not a fighter; alive in Frodo's childhood, hence age ~110 on the Master's M curve.
+// Set from The Lord of the Rings (Prologue; Book I, "A Long-expected Party"; Appendix F genealogy) by reading the text — brief: scripts/tmp-statsctx/032-gorbadoc.md
+// "the authority of the Master of the Hall... was still acknowledged"; "old Master Gorbadoc... keeping a mighty generous table", "partial to his vittles". A household head and host, not a fighter; still living in Frodo's childhood, so age ~110 and mortal (M) curve.
 import type { Row } from "../types.js";
 
 export const row: Row = [

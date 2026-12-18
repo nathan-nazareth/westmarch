@@ -9,11 +9,11 @@ export const row: Row = [
   "Belladonna",       // aliases, comma-separated, or "" — exactly as the brief has it
   "Hobbit",           // species — exactly as the brief has it
   "the Shire",        // faction — exactly as the brief has it
-  40,                 // strength
-  68,                 // mental
-  40,                 // weapon
-  58,                 // agility
-  45,                 // experience
+  36,                 // strength
+  66,                 // mental
+  36,                 // weapon
+  50,                 // agility
+  40,                 // experience
   40,                 // age
   "Bilbo's mother; the Old Took's daughter who married a dull Baggins.",  // blurb
   [100, "M"],         // vigour is "I", "T" or "M"
