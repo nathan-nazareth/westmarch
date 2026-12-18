@@ -1,8 +1,8 @@
 // Arena stats for Mallor.
-// Set from The Lord of the Rings (the footnote on the Northern line of Kings, ending with Arvedui; Aragorn's
-// "Malbeth the Seer, in the days of Arvedui, last king at Fornost") and The Silmarillion (Arnor's realms).
-// Brief: scripts/tmp-statsctx/153-mallor.md
-// The four books name Mallor only in the Northern line of kings (no deed, no words); judged low as a king of a dwindling Dunadan realm.
+// Set from The Lord of the Rings (Appendix note on the Northern line of Kings, ending with Arvedui, last king
+// at Fornost) and The Silmarillion (the kingdom of Arnor). Brief: scripts/tmp-statsctx/153-mallor.md
+// The four books never name Mallor, only the kingdom and its line; no deed or word is recorded, so judged
+// as a mid-line king of a dwindling realm: solid, but not a great captain.
 import type { Row } from "../types.js";
 
 export const row: Row = [

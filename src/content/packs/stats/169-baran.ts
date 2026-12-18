@@ -1,6 +1,7 @@
 // Arena stats for Baran.
 // Set from The Silmarillion ("Of Men") by reading the text - brief: scripts/tmp-statsctx/169-baran.md
-// When Béor left Estolad to serve Finrod, "the rule of his folk he committed to Baran his elder son" (Estolad, lines 5721-5723); Baran is the grown, trusted heir of the house of Béor, a Man of the first generation, not a named warrior, and his numbers sit with Boromir and Bregolas of the same house.
+// Béor left Estolad to serve Finrod and "committed the rule of his folk to Baran his elder son" (Silmarillion, Of Men, Estolad); Baran is the grown heir who ruled a whole people, so his numbers sit with Bregolas and Boromir of the same house, a little above them for his trusted rule.
+// Note: the app's relation table names Boromir of Bëor as Baran's father; the books make Baran the son of Béor the Old, and Boromir a grandson of Béor.
 import type { Row } from "../types.js";
 
 export const row: Row = [
@@ -13,7 +14,7 @@ export const row: Row = [
   52,              // weapon
   48,              // agility
   44,              // experience
-  30,              // age
+  40,              // age
   "Bëor's son and the second chieftain of the First House.",  // one short line - reuse the brief's blurb unchanged
   [90, "M"],       // vigour is "I", "T" or "M"
 ];

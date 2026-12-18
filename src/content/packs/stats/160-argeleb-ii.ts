@@ -1,7 +1,7 @@
 // Arena stats for Argeleb II.
-// Set from The Lord of the Rings (Appendix A: "Argeleb II, the twentieth of the Northern line"; Prologue and Appendix B: in 1601 the high king at Fornost let the Hobbits cross the Baranduin, and "the Dark Plague (S.R. 37)" came after) by reading the text — brief: scripts/tmp-statsctx/160-argeleb-ii.md
-// The four books name him only as a king of the waning North, granting land, with no deed of arms. He is set a notch under his grandfather Argeleb I (68/74/74/66/68), with the Dúnedain 220 M override (Appendix A: the Dúnedain "lived still to twice the age of the oldest of other Men").
-// Age 60 is a mature king's age at the grant; the books give none, so it is chosen to sit in full-power band for a 220 M line.
+// Set from The Lord of the Rings (Prologue: the Hobbits crossed the Baranduin in T.A. 1601 "having obtained permission from the high king at Fornost"; Appendix A: "Argeleb II, the twentieth of the Northern line") by reading the text — brief: scripts/tmp-statsctx/160-argeleb-ii.md
+// The books name him only as the king who granted land in the waning North, with no deed of arms. He is set a notch under the earlier Argeleb I (68/74/74/66/68), an ancestor of his house and the Dúnedain 220 M override applies (Appendix A: the Dúnedain "lived still to twice the age of the oldest of other Men").
+// No age is given; 60 is a mature king's age at the grant, well inside the full-power band of a 220-year line.
 import type { Row } from "../types.js";
 
 export const row: Row = [

@@ -1,7 +1,7 @@
 // Arena stats for Eärnil I.
 // Set from the Gondor king-list in the History of Middle-earth corpus (.tmp-books/home/home-5.txt, king 13 "Earnil I") by reading the text — brief: scripts/tmp-statsctx/086-earnil-i.md
 // "born 736 lived 200 years ... repaired the ancient havens of Pelargir [added: and seized and fortified Umbar, 933]... lost with many ships and men in a great storm off Umbar"; Appendix A: "it was Earnil who captured Umbar".
-// Age 100 is mid-life: the taking of Umbar (933) falls in his last years (drowned 936, age 200), where a mortal's vigour has already fallen away, so the arena sets him in the prime of his navy-building. Judged a little below Eärnil II's land-victories.
+// The books date Umbar to 933 (age 197 of 200), but read literally that age would leave the vigour curve near zero. So age is set at 100, mid-life of his 200 years, a deliberate judgment; stats sit a little below Eärnil II's land-victories.
 import type { Row } from "../types.js";
 
 export const row: Row = [

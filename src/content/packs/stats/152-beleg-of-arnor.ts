@@ -1,6 +1,6 @@
 // Arena stats for Beleg of Arnor.
-// Set from The Peoples of Middle-earth (Heirs of Elendil king list, .tmp-books/home/home-5.txt ~L32845-32849) by reading the text — brief: scripts/tmp-statsctx/152-beleg-of-arnor.md
-// Book evidence: the twelfth king of the northern line, born 811, reigned after Amlaith (d. 946) and died 1029 at 218; no war or feat is recorded for his reign, only the decline of the realm and a shadow on Greenwood. Age 135 at accession; lifespan raised to the Dúnedain 220 of the Arthedain line (Tale of Years).
+// Set from The Peoples of Middle-earth ("The Heirs of Elendil", king list, .tmp-books/home/home-5.txt ~L32845-32849) by reading the text — brief: scripts/tmp-statsctx/152-beleg-of-arnor.md
+// Book evidence: the king list gives Beleg born 811, succeeding Amlaith (d. 946), and dying in 1029 after 218 years (the age the books leave him at, as with Isildur's 232). No feat of arms is recorded, only the shrinking of the realm, so the stats stay modest.
 import type { Row } from "../types.js";
 
 export const row: Row = [
@@ -8,12 +8,12 @@ export const row: Row = [
   "Beleg King",        // aliases, comma-separated, or "" — exactly as the brief has it
   "Man",               // species — exactly as the brief has it
   "Arnor",             // faction — exactly as the brief has it
-  70,                  // strength
-  75,                  // mental
-  70,                  // weapon
-  66,                  // agility
-  60,                  // experience
-  135,                 // age
+  62,                  // strength
+  70,                  // mental
+  66,                  // weapon
+  60,                  // agility
+  55,                  // experience
+  218,                 // age
   "Second King of Arthedain.", // one short line — reuse the brief's blurb unchanged
-  [220, "M"],          // vigour is "I", "T" or "M"
+  [220, "M"],          // Dúnedain lifespan of the Arthedain line, over the Man default of 90
 ];
