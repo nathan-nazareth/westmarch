@@ -61,7 +61,14 @@ function decorate(root) {
       span.className = "hint-word";
       // A keyboard reader has no pointer to hover or leave: make the word a
       // tab stop so the gloss lifts on focus exactly as it does on hover.
-      span.tabIndex = 0;
+      // Roving tabindex: a densely glossed chapter would otherwise add
+      // one tab stop per word, so a keyboard reader had to Tab through
+      // hundreds of terms to reach a link further down the page. Only
+      // the current term holds tabindex 0; the arrow and Home and End
+      // hoppers below move that stop along with the focus.
+      const tabbable = !(rovingWord && rovingWord.isConnected);
+      span.tabIndex = tabbable ? 0 : -1;
+      if (tabbable) rovingWord = span;
       span.dataset.key = map[m[0]] !== undefined ? m[0] : findKey(m[0]);
       span.textContent = m[0];
       frag.append(span);
@@ -80,6 +87,22 @@ let keyNorm = null;
 function findKey(matched) {
   keyNorm ??= new Map(Object.keys(map).map((k) => [dictNorm(k), k]));
   return keyNorm.get(dictNorm(matched)) ?? matched;
+}
+
+// Roving tabindex helpers: one tab stop stands for the whole term set.
+// decorate() seeds the first word of a freshly painted page; every later
+// focus move (arrows, Home and End, a click or a tap) hands the stop over
+// to the word the reader is actually on.
+let rovingWord = null;
+function claimRoving(word) {
+  if (rovingWord && rovingWord !== word) rovingWord.tabIndex = -1;
+  rovingWord = word;
+  word.tabIndex = 0;
+}
+function focusWord(word) {
+  if (!word) return;
+  claimRoving(word);
+  word.focus();
 }
 
 // ── The one tooltip ──
@@ -108,6 +131,10 @@ function showTip(word) {
   tip.textContent = gloss;
   if (tipFor && tipFor !== word) tipFor.removeAttribute("aria-describedby");
   tipFor = word;
+  // A word the reader pointed at, tapped or focused becomes the current
+  // stop, so the next Tab run leaves from there instead of from a stale
+  // term near the top of the page.
+  claimRoving(word);
   word.setAttribute("aria-describedby", tip.id);
   const r = word.getBoundingClientRect();
   tip.hidden = false;
@@ -193,7 +220,7 @@ document.addEventListener("keydown", (e) => {
   // hookup lifts each new word's gloss along the way.
   const next = words[e.key === "ArrowRight" ? (i + 1) % words.length : (i - 1 + words.length) % words.length];
   e.preventDefault();
-  next.focus();
+  focusWord(next);
 });
 
 // Home / End hop straight to the first / last glossed term of the page -
@@ -210,7 +237,7 @@ document.addEventListener("keydown", (e) => {
   const words = [...content().querySelectorAll(".hint-word")];
   if (words.indexOf(word) === -1) return;
   e.preventDefault();
-  (e.key === "Home" ? words[0] : words[words.length - 1]).focus();
+  focusWord(e.key === "Home" ? words[0] : words[words.length - 1]);
 });
 
 // ── Page hookup ──
