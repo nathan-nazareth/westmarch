@@ -12,7 +12,7 @@ export const row: Row = [
   68,              // mental
   60,              // weapon
   58,              // agility
-  38,              // experience
+  40,              // experience
   40,              // age
   "Second King of Gondor.", // blurb — reuse the brief's blurb unchanged
   [90, "M"],       // vigour is "I", "T" or "M"

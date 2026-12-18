@@ -1,7 +1,8 @@
 // Arena stats for Tarondor.
-// Set from The Silmarillion (Akallabêth, the decline of Gondor) by reading the text — brief: scripts/tmp-statsctx/095-tarondor.md
-// The books name no deed of Tarondor. They give the decline he inherited: Telemnar's days, the plague, the deserted
-// forts, Osgiliath in ruin, "the blood of the Nümenóreans mingled... their power and wisdom diminished". Err low, below Eärnil II.
+// Set from The Silmarillion (Of the Rings of Power and the Third Age) by reading the text — brief: scripts/tmp-statsctx/095-tarondor.md
+// The books name no deed of Tarondor (Telemnar is named only as the plague king; Tarondor is absent from LotR and Unfinished Tales).
+// They give the decline he inherited: the plague, deserted forts, Osgiliath in ruin, "the blood of the Nümenóreans
+// became much mingled... their power and wisdom was diminished". Err low, well below Eärnil II.
 import type { Row } from "../types.js";
 
 export const row: Row = [

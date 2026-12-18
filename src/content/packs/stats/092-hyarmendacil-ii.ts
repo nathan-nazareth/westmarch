@@ -1,7 +1,7 @@
 // Arena stats for Hyarmendacil II.
 // Set from the Appendix A king-list (home-5 notes) by reading the text — brief: scripts/tmp-statsctx/092-hyarmendacil-ii.md
-// Vinyarion, 24th king, "took the name Hyarmendakil II, after a great victory over Harad in vengeance for his father" (1551, age 160);
-// his father Aldamir fell to the Harad kings and Umbar's rebels. A Gondorian Man: lifespan override 240M (as Eldacar), age at the victory.
+// Gondor king-list (Appendix A notes): Vinyarion, 24th king, "took the name Hyarmendakil II, after a great victory over Harad in vengeance for his father" (1551, age 160).
+// His father Aldamir fell to the Harad kings. Lifespan 240M as Eldacar, a king of the same line; stats close to Eärnil II, the other victor of the Gondorian wars.
 import type { Row } from "../types.js";
 
 export const row: Row = [

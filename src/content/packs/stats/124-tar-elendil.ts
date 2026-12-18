@@ -1,6 +1,6 @@
 // Arena stats for Tar-Elendil.
 // Set from The Silmarillion (Akallabêth, the Kings of Númenor; Appendix, "Tar-Elendil") by reading the text — brief: scripts/tmp-statsctx/124-tar-elendil.md
-// Akallabêth names him only as "Tar-Elendil the fourth king of Nümenor", father of Silmarien, ancestress of the Lords of Andúnië; no deeds, no age. A grown Númenórean king of an early, still-uncorrupted line, set between Tar-Palantir and Tar-Minastir, with a judged age of 200.
+// Akallabêth names him only as "Tar-Elendil the fourth king of Nümenor", father of Silmarien, ancestress of the Lords of Andúnië; no deeds, no age. Placed as a grown king of the early line, before the Shadow grew, with a judged age of 200 and a T 500 vigour like the rest of the House of Elros.
 import type { Row } from "../types.js";
 
 export const row: Row = [

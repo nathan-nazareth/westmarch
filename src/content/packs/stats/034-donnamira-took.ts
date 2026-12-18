@@ -1,7 +1,7 @@
 // Arena stats for Donnamira Took.
-// Set from The Lord of the Rings (Prologue, Red Book family tree) and The Hobbit (Ch. 1) by reading the text — brief: scripts/tmp-statsctx/034-donnamira-took.md
-// Evidence: "second of the Old Took's daughters" (Prologue, the Took tree), a sister of the fabulous Belladonna Took, wife of Hugo Boffin;
-// no deeds recorded — a settled Took lady with the family's blood but a quiet life. Tree dates 1256–1348 give her age as 92 at death, Mortal vigour.
+// Set from The Lord of the Rings (Prologue, Red Book Took family tree) and The Hobbit (Ch. 1) by reading the text — brief: scripts/tmp-statsctx/034-donnamira-took.md
+// Evidence: the tree gives her as a Took daughter (1256–1348), sister of Belladonna Took (The Hobbit, Ch. 1: "one of the three remarkable daughters of the Old Took"), wife of Hugo Boffin;
+// no deeds recorded — a settled Took lady of the Shire. Age 92 from the tree dates; Mortal hobbit vigour, so mind and craft sit at the Shire's middling band.
 import type { Row } from "../types.js";
 
 export const row: Row = [

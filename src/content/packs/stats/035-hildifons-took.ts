@@ -1,7 +1,7 @@
 // Arena stats for Hildifons Took.
 // Set from The Lord of the Rings (Appendix C, Took genealogy) and The Hobbit by reading the text — brief: scripts/tmp-statsctx/035-hildifons-took.md
 // Appendix C lists him only as "Hildifons 1244 (went off on a journey and never returned)" among the Old Took's line; The Hobbit
-// gives the Took side its restless "Tookish" streak. No feat or age is recorded, so age 50 is a guess; no deeds, so he sits in the hobbit band, under Bilbo.
+// gives the Took side its restless "Tookish" streak. No feat or age is recorded, so age 50 is a guess; no deeds, so he sits in the hobbit band near Ted Sandyman and Rosie Cotton.
 import type { Row } from "../types.js";
 
 export const row: Row = [

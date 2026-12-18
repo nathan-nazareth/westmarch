@@ -1,7 +1,6 @@
 // Arena stats for Mardil.
-// Set from loTR (Faramir, The Two Towers; Appendix A, The Stewards) and The Silmarillion (Appendix: the Stewards) by reading the text — brief: scripts/tmp-statsctx/106-mardil.md
-// Mardil is "the good steward" who ruled Gondor for thirty years from 2050 when Earnur was lost, and restrained Earnur's first challenge.
-// He is a counsellor and governor more than a fighter: MENT and EXP high, arms and body steady, age 83 at the restraint of Earnur (2043); long-lived Númenórean blood, so vigour M with maxAge 120 (lived 120).
+// Set from loTR (Faramir's account of "Mardil, the good steward"; Denethor's Vorondil line) and The Silmarillion (the Stewards of Mardil's house) by reading the text — brief: scripts/tmp-statsctx/106-mardil.md
+// Mardil restrained Earnur's first challenge (2043, age 83) and ruled thirty years from 2050 (Appendix A, The Stewards): a governor and counsellor, not a champion, so MENT and EXP lead and arms are steady.
 import type { Row } from "../types.js";
 
 export const row: Row = [

@@ -1,7 +1,7 @@
 // Arena stats for Amandil.
 // Set from The Silmarillion (Akallabêth, the Downfall of Númenor) by reading the text — brief: scripts/tmp-statsctx/140-amandil.md
 // Silmarillion: Amandil was "councillor of the King" and "so noble, and had been so mighty a captain of the sea"; the one councillor who would not fawn on Sauron, the chief of the Faithful, who sailed alone into the West to plead for Men.
-// No feats of arms are told of him, so the numbers sit below his son Elendil (Elendil 322 in the roster) and near the Golden King; age 350 makes him the elder of Elendil.
+// No feats of arms are told of him, so the numbers sit under his son Elendil; age 350 is a judgement (the books give none), vigour T and max 500 match the Númenórean kings.
 import type { Row } from "../types.js";
 
 export const row: Row = [

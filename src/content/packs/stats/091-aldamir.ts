@@ -1,7 +1,7 @@
 // Arena stats for Aldamir.
-// Set from the Gondor king-list (Appendix A of The Lord of the Rings, as in .tmp-books/home/home-5.txt) by reading the text — brief: scripts/tmp-statsctx/091-aldamir.md
-// Aldamir, 23rd king in the list, second son of Eldakar: born 1330, lived 210 years, slain 1540 fighting the Haradrim.
-// Age 210 from the list; maxAge 240 matches Eldacar's Gondorian king-line override; mortal curve kept.
+// Set from the Gondor king-list in .tmp-books/home/home-5.txt (not in the four main books) — brief: scripts/tmp-statsctx/091-aldamir.md
+// "23. Aldamir. born 1330 lived 210 years +slain 1540": second son of Eldakar, fell in battle with the rebel kings of Harad.
+// Age 210 from the list; maxAge 240 matches Eldacar's line; mortal curve kept.
 import type { Row } from "../types.js";
 
 export const row: Row = [

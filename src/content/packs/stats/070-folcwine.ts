@@ -9,11 +9,11 @@ export const row: Row = [
   "",              // aliases, comma-separated, or "" — exactly as the brief has it
   "Man",           // species — exactly as the brief has it
   "Rohan",         // faction — exactly as the brief has it
-  66,              // strength
-  60,              // mental
-  70,              // weapon
-  60,              // agility
-  66,              // experience
+  60,              // strength
+  56,              // mental
+  62,              // weapon
+  56,              // agility
+  60,              // experience
   55,              // age
   "Fourteenth king; he repaid Gondor's old debt with his sons.", // one short line — reuse the brief's blurb unchanged
   [90, "M"],       // vigour is "I", "T" or "M"

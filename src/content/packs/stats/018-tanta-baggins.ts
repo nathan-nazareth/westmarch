@@ -1,6 +1,6 @@
 // Arena stats for Tanta Baggins.
-// Set from The Lord of the Rings (Appendix, family trees; Prologue, Bilbo's party guest list) by reading the text — brief: scripts/tmp-statsctx/018-tanta-baggins.md
-// Tanta appears only in the genealogy as "Tanta Hornblower" (wife of Largo), and among the hobbit kin at Bilbo's Party ("Hornblowers" in the guest list). No deed or age is given: a grown hobbit matron of the Shire, placed just under Lobelia and among the middling Baggins kin.
+// Set from The Lord of the Rings (Prologue, Bilbo's party guest list; Appendix, Hobbit family tree) by reading the text — brief: scripts/tmp-statsctx/018-tanta-baggins.md
+// Tanta is named only in the Appendix tree as "Tanta Hornblower", and the Hornblowers are among the distant kin at Bilbo's Party; no deed or age is given. A grown hobbit matron of the Shire, placed just under Lobelia among the minor Baggins kin.
 import type { Row } from "../types.js";
 
 export const row: Row = [

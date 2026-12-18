@@ -1,7 +1,7 @@
 // Arena stats for Telumehtar.
 // Set from the books (Silmarillion appendices, The Lord of the Rings) by reading the text — brief: scripts/tmp-statsctx/096-telumehtar.md
-// No book names Telumehtar; Umbar is "the nearest of their realms" that acknowledged Gondor's sway (LotR, Appendix / Pelargir),
-// and Gondor's Kings are a line of Men under Eärnil. Numbers err low, calibrated against Eärnil II and Beregond.
+// No book names Telumehtar. LotR (Two Towers, Faramir's Ithilien): Umbar was once "the nearest of their realms" under Gondor's sway;
+// Return of the King: the corsairs of Umbar are a fleet of Men of the south. Numbers err low, calibrated against Eärnil II and Beregond.
 import type { Row } from "../types.js";
 
 export const row: Row = [

@@ -162,6 +162,8 @@ document.body.addEventListener("click", (e) => {
   // heading once it lands, so keyboard readers are not left on a vanished button.
   if (e.target.closest("[data-retry]")) {
     const main = document.getElementById("content");
+    // Every page opens at its top, so a retried page does too, not mid-scroll.
+    window.scrollTo(0, 0);
     route();
     focusThePage(main, null);
     return;
