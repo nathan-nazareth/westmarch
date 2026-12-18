@@ -32,8 +32,12 @@ function syncFloater() {
   // new next-action cue until they refocus it manually.
   if (btn.getAttribute("aria-live") !== "polite") btn.setAttribute("aria-live", "polite");
   // Advertise the keys the floater names so assistive tech users can discover
-  // the same shortcuts sighted keyboard users see on the button label.
-  if (!btn.hasAttribute("aria-keyshortcuts")) btn.setAttribute("aria-keyshortcuts", "/ F S M W C N");
+  // the same shortcuts sighted keyboard users see on the button label. The
+  // advertised set must match the branch that just ran: an empty board can
+  // only "/", not "M C" — advertising dead keys on the button's static
+  // attributes promised shortcuts that would do nothing until the duel
+  // settled, so each branch now names its own working keys.
+  let keys = "";
   if (state.a && state.b && !$("verdict").hidden) {
     // A settled duel invites sharing as much as refighting: surface the copy
     // shortcut alongside rematch and the side swap so a result is one
@@ -42,6 +46,7 @@ function syncFloater() {
     // though the verdict strip's swap button already advertises it.
     btn.textContent = "m Rematch · w Swap · c Copy · n New";
     btn.disabled = false;
+    keys = "M W C N";
     btn.title = "Press M to fight again, W to swap the sides, C to copy the duel link, or N to start a new duel";
   } else if (state.a && state.b && state.resolving) {
     // A duel mid-resolve neither reads as "ready" nor as a mirror lock: the
@@ -57,6 +62,7 @@ function syncFloater() {
     // small button below the Resolve control.
     btn.textContent = "f Resolve · s Swap";
     btn.disabled = false;
+    keys = "F S";
     btn.title = "Press F to focus Resolve, then Enter to fight; press S to swap sides";
   } else if (state.a && state.b) {
     // Both slots are filled but the pair is a mirror duel, so Resolve is
@@ -66,6 +72,7 @@ function syncFloater() {
     // advertising it would promise a visible change that never comes.
     btn.textContent = "/ Replace";
     btn.disabled = false;
+    keys = "/";
     btn.title = "A mirror duel can't resolve — press / to replace a warrior";
   } else if (state.a || state.b) {
     // One side is already named: point at the open slot so the next move
@@ -78,13 +85,20 @@ function syncFloater() {
     // previously saw a label that hid their working key.
     btn.textContent = `/ or f Fill ${open}`;
     btn.disabled = false;
+    keys = "/ F";
     btn.title = `Press / or F to name warrior ${open} and complete the duel`;
   } else {
     // A fresh board needs both sides: the search shortcut is most useful.
     btn.textContent = "/ Search";
     btn.disabled = false;
+    keys = "/ F";
     btn.title = "Press / to search for a fighter, or F to start with warrior A";
   }
+  // Keep the advertised keyset in step with the label: a screen reader
+  // announcing the button hears exactly the shortcuts its own branch offers,
+  // and a resolving duel (keys "") drops the stale advertisement entirely.
+  if (keys) btn.setAttribute("aria-keyshortcuts", keys);
+  else btn.removeAttribute("aria-keyshortcuts");
 }
 
 export function toggleBoardVisibility(visible) {
