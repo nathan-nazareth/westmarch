@@ -2579,9 +2579,13 @@ time {
   font-variant-numeric: tabular-nums;
 }
 
-/* A disclosure summary shows the pointer, so a collapsed details reads as something that opens, the same affordance every other tappable control already gives. */
+/* A disclosure summary shows the pointer, so a collapsed details reads as something that opens, the same affordance every other tappable control already gives. A details that carries the disabled attribute keeps its summary on the default cursor, so a locked disclosure never looks tappable. */
 summary {
   cursor: pointer;
+}
+
+details[disabled] > summary {
+  cursor: auto;
 }
 
 /* A quotation's marks set upright even inside italic or slanted type, so an em-dash of quoted speech never carries the surrounding emphasis onto its punctuation — the classic printed-book behaviour; an engine without the quote pseudo-elements keeps its own marks. */
