@@ -58,7 +58,14 @@ function partHtml(part, numbered) {
   const chapters = part.chapters
     .map((ch, i) => chapterHtml(ch, part.chapters.length > 1 && numbered ? i + 1 : null))
     .join("");
-  return `<section class="reading-part"><h2>${esc(part.title)}</h2>${lede}${chapters}</section>`;
+  // A book page with its chapters open runs for many screens: by the end of a
+  // part the backlink and the Open/Close-all toggles at the top are far out of
+  // reach, and the only way back is a long scroll or a Home keypress. One
+  // quiet button at the foot of each part returns the reader to the top in a
+  // single click — or Enter/Space when the button has focus. It carries
+  // data-reading-top (not data-action) so the fold listeners never claim it.
+  const top = `<p class="reading-part-top"><button class="details-toggle" type="button" data-reading-top title="Back to the top of this book">↑ back to the top</button></p>`;
+  return `<section class="reading-part"><h2>${esc(part.title)}</h2>${lede}${chapters}${top}</section>`;
 }
 
 /** Open or close every chapter detail inside root, then restore the button text. */
@@ -156,6 +163,27 @@ document.addEventListener("click", (e) => {
   // a screen reader scanning left-to-right hears the fresh command first.
   const sibling = root.querySelector(`button[data-action="${open ? "close-all" : "open-all"}"]`);
   if (sibling) { btn.parentElement.insertBefore(btn, sibling.nextSibling); }
+});
+
+// One delegated listener covers the "back to the top" button at the foot of
+// every part, on any book page, and survives navigation the same way the fold
+// listeners do. It matches data-reading-top rather than data-action, so the
+// fold handler above never claims it.
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-reading-top]");
+  if (!btn) return;
+  const page = btn.closest(".reading-page");
+  if (!page) return;
+  const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  // Park the keys on the top toggles first, with preventScroll so the focus
+  // move does not cancel the scroll below; a keyboard reader is then one
+  // Enter from folding the book instead of stranded at the foot of a part.
+  page.querySelector("button[data-action]")?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior });
+  // If the page turns out to live inside a scrolling container rather than the
+  // window, the scroll above moves nothing: fall back to scrolling the page
+  // itself to the top so the button always does what its label promises.
+  if (page.getBoundingClientRect().top > window.innerHeight * 0.5) page.scrollIntoView({ block: "start", behavior });
 });
 
 // Keyboard mirrors of the two toggle buttons, scoped to a reading book page:

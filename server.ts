@@ -151,68 +151,72 @@ const GZIP_CACHE_MAX_BYTES = 2 * 1024 * 1024;
 // to build a fresh `{ level: 6 }` literal on every fresh compression, an
 // avoidable allocation on the JSON gzip hot path.
 const GZIP_OPTS = { level: 6 };
-const gzipCache = new Map<string, Buffer>();
+// Entries in LRU order — index 0 is the coldest, the last index the hottest.
+// The key is the exact JSON string, so a match is always a full-string
+// compare and can never serve another payload's bytes. The lookup walks at
+// most GZIP_CACHE_MAX_ENTRIES entries comparing lengths (integers) first,
+// which replaces the Map probe that re-hashed the whole — often 100 KB —
+// payload on every request that missed the L1 pair below.
+interface GzipEntry {
+  key: string;
+  buf: Buffer;
+}
+const gzipEntries: GzipEntry[] = [];
 let gzipCacheBytes = 0;
-// The LRU front (oldest key) is tracked explicitly so a cache hit compares
-// one string instead of allocating a fresh Map.keys() iterator on every
-// recurring JSON payload: the common hit lands mid-list, where eviction
-// cannot reach it, and the iterator recompute is paid only on the rare
-// front-hit refresh and the miss-path eviction loop below.
-let gzipFrontKey: string | null = null;
 // L1 pair: the JSON hot payloads re-GET the same gzip on every request, and
-// the full-string Map.get re-hashes the entire payload each time. The L1 pair
+// any deeper lookup costs a walk over the retained entries. The pair
 // retains the last key/value, so the recurring steady-state payload answers
-// with two identity compares before the Map is touched; the returned value
-// is the same Buffer object the cache holds, so the bytes are unchanged.
+// with one string compare before the entries array is touched; the returned
+// value is the same Buffer object the cache holds, so the bytes are
+// unchanged.
 let gzipL1Key: string | null = null;
 let gzipL1Buf: Buffer | null = null;
 function gzipCached(jsonStr: string): Buffer {
   if (gzipL1Key !== null && jsonStr === gzipL1Key) return gzipL1Buf!;
-  const hit = gzipCache.get(jsonStr);
-  if (hit) {
-    // Recency refresh only where eviction can reach it: an entry that is
-    // not the LRU front already survives this round of budget trimming, so
-    // reinserting it mid-list re-hashes the (often large) JSON key for no
-    // ordering benefit. Only the front entry — the one eviction would hit
-    // first — is moved to the back on a hit.
-    if (gzipFrontKey !== null && gzipCache.size > 1 && jsonStr === gzipFrontKey) {
-      gzipCache.delete(jsonStr);
-      gzipCache.set(jsonStr, hit);
-      gzipFrontKey = gzipCache.keys().next().value ?? null;
+  const entries = gzipEntries;
+  const len = jsonStr.length;
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    // Length first: one number compare rejects every payload of another
+    // size without touching its bytes, so only a same-size candidate pays
+    // the memcmp — and never the whole-string hash the Map key demanded.
+    if (entry.key.length !== len || entry.key !== jsonStr) continue;
+    const hit = entry.buf;
+    // Recency: a hit moves to the back so the drain below drops the coldest
+    // payload; an entry already at the back needs no move.
+    if (i !== entries.length - 1) {
+      entries.splice(i, 1);
+      entries.push(entry);
     }
     // Refresh the L1 pair on every hit: the recurring payload re-GETs the
-    // same key next time and answers at the entry check above, so the Map
-    // probe is skipped entirely. The stored value is the same Buffer the
-    // cache holds, so the bytes are unchanged.
+    // same key next time and answers at the entry check above, so the walk
+    // is skipped entirely. The stored value is the same Buffer the cache
+    // holds, so the bytes are unchanged.
     gzipL1Key = jsonStr;
     gzipL1Buf = hit;
     return hit;
   }
   const gz = gzipSync(jsonStr, GZIP_OPTS);
-  if (gzipCache.size === 0) gzipFrontKey = jsonStr;
-  gzipCache.set(jsonStr, gz);
-  gzipCacheBytes += jsonStr.length + gz.length;
+  entries.push({ key: jsonStr, buf: gz });
+  gzipCacheBytes += len + gz.length;
   // The fresh entry becomes the L1 pair: the recurring payload of the next
   // request (the common case for the memoized fight/stats bodies) skips the
-  // Map probe and the eviction walk entirely on its repeat read.
+  // entry walk and the eviction loop entirely on its repeat read.
   gzipL1Key = jsonStr;
   gzipL1Buf = gz;
   while (
-    gzipCache.size > GZIP_CACHE_MAX_ENTRIES ||
+    entries.length > GZIP_CACHE_MAX_ENTRIES ||
     gzipCacheBytes > GZIP_CACHE_MAX_BYTES
   ) {
-    const oldest = gzipFrontKey;
-    if (oldest === null) break;
-    const buf = gzipCache.get(oldest);
-    gzipCacheBytes -= oldest.length + (buf?.length ?? 0);
-    gzipCache.delete(oldest);
+    const oldest = entries.shift();
+    if (oldest === undefined) break;
+    gzipCacheBytes -= oldest.key.length + oldest.buf.length;
     // A payload larger than the whole byte budget can evict itself: clear
     // the L1 pair on that eviction so it never serves a dropped entry.
-    if (oldest === gzipL1Key) {
+    if (oldest.key === gzipL1Key) {
       gzipL1Key = null;
       gzipL1Buf = null;
     }
-    gzipFrontKey = gzipCache.keys().next().value ?? null;
   }
   return gz;
 }
