@@ -35,9 +35,10 @@ export async function renderTimeline() {
         ${total} deeds of ${eras.length} ages. Names and lands are links into the Red Book.
         The page tells the endings: read on only if you are ready.</p>
       <nav class="tl-chips" aria-label="Choose an age">
-        <button class="tl-chip active" data-era="all">All ages</button>
-        ${eras.map((e) => `<button class="tl-chip" data-era="${esc(e.id)}">${esc(CHIP_LABELS[e.id] || e.title)}</button>`).join("")}
+        <button class="tl-chip active" data-era="all" aria-pressed="true">All ages</button>
+        ${eras.map((e) => `<button class="tl-chip" data-era="${esc(e.id)}" aria-pressed="false">${esc(CHIP_LABELS[e.id] || e.title)}</button>`).join("")}
       </nav>
+      <p id="tl-status" class="quiet" role="status" aria-live="polite" hidden></p>
       <div class="tl-rail">
         ${eras.map((e) => `
           <section class="tl-era" id="tl-${esc(e.id)}">
@@ -65,10 +66,40 @@ export async function renderTimeline() {
   // so Back and refresh keep the choice.
   const chips = [...content().querySelectorAll(".tl-chip")];
   const sections = [...content().querySelectorAll(".tl-era")];
+  // A chip is a toggle, so it should say so itself: without aria-pressed the
+  // only sign of the chosen age is a colour, which a screen reader never sees.
+  // The polite status line then says what the tap just did — how much of the
+  // rail is now on the page — and the view moves to the head of the chosen
+  // age, because hiding the ages above the reader's scroll position shrinks
+  // the page under them and would otherwise strand them mid-list.
+  const statusEl = content().querySelector("#tl-status");
   const choose = (era, push = true) => {
-    for (const chip of chips) chip.classList.toggle("active", chip.dataset.era === era);
+    for (const chip of chips) {
+      const on = chip.dataset.era === era;
+      chip.classList.toggle("active", on);
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+    }
     for (const section of sections) {
       section.hidden = era !== "all" && section.id !== `tl-${era}`;
+    }
+    const shown = eras.find((e) => e.id === era);
+    const deeds = shown ? shown.events.length : total;
+    if (statusEl) {
+      statusEl.hidden = false;
+      statusEl.textContent = shown
+        ? `Showing ${shown.title} — ${deeds} deed${deeds === 1 ? "" : "s"}.`
+        : `Showing all ${eras.length} ages — ${total} deeds.`;
+    }
+    // Land on the head of what is now on the page, but only when it is out of
+    // sight: a chip tapped from the top of the page must not jolt the view
+    // when the chosen age already fills the screen.
+    const head = (shown ? sections.find((s) => s.id === `tl-${era}`) : sections[0])?.querySelector("h2");
+    if (head) {
+      const box = head.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > window.innerHeight) {
+        const calm = !!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+        head.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+      }
     }
     if (push) history.replaceState(null, "", era === "all" ? "/guide/timeline" : `/guide/timeline#${era}`);
   };

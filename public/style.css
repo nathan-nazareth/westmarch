@@ -652,7 +652,6 @@ details.block summary { cursor: pointer; color: var(--quiet); font-size: .85rem;
 details.block summary::marker { color: var(--gold); }
 details.block summary:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); border-radius: var(--radius-sm); }
 details.block summary:hover { color: var(--gold-bright); }
-details.block summary:focus-visible { outline: var(--focus-width) solid var(--gold-bright); outline-offset: var(--focus-offset); }
 details.block[open] summary { margin-bottom: 8px; }
 /* A disclosure's small print re-rides the sheet's own tokens instead of a frozen hex and a free leading: the tone is the parchment pulled 80% toward the panel (the mix lands within a step of the hex it replaces) and the leading is the shared --leading-base the arena body already rides, so a palette or type refresh reaches this note the way it reaches the rest of the sheet — one source, no new token. */
 details.block p { font-size: .85rem; color: color-mix(in srgb, var(--parchment) 80%, var(--panel)); line-height: var(--leading-base); margin: var(--space-2) 0; }
