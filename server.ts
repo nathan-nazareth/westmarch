@@ -845,13 +845,18 @@ app.use((req, res, next) => {
     }
   }
   const hit = entry!;
-  res.setHeader("content-type", type);
-  res.setHeader("cache-control", CACHE_ASSET);
+  // Revalidate first: the warm steady state of this route is the browser's
+  // ETag re-GET (a 304), and the /images middleware above already proves the
+  // ordering — the ETag is the only header a 304 must carry, so answer it
+  // before the content-type / cache-control writes the full-body path needs,
+  // exactly as the /images route does.
   res.setHeader("etag", hit.etag);
   if (req.headers["if-none-match"] === hit.etag) {
     res.status(304).end();
     return;
   }
+  res.setHeader("content-type", type);
+  res.setHeader("cache-control", CACHE_ASSET);
   res.setHeader("content-encoding", "gzip");
   res.setHeader("content-length", hit.gz.length);
   if (req.method === "HEAD") {
