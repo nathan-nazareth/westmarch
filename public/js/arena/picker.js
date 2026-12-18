@@ -1493,6 +1493,14 @@ export function wireSearchBoxes() {
               searchStatus.innerHTML = near.length
                 ? `No warriors found${missHint} — try a shorter name or a different spelling.`
                 : `No warriors found${missHint}.`;
+              // The box still holds the failed query, cursor at its end: the
+              // reader's next keystroke would append to the miss
+              // ("gandalfx") instead of replacing it. Select the whole query
+              // — the same handoff the blur-miss path gives — and bring the
+              // now link-carrying status line into view with the same nearest
+              // guard every other miss branch applies.
+              input.select();
+              searchStatus.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
             } else {
               // An emptied box with a warrior already standing on the other side
               // is not just an idle prompt: offer the few strongest candidates
