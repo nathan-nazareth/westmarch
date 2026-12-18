@@ -921,15 +921,28 @@ const IMAGE_MIME: Record<string, string> = {
   ".avif": "image/avif",
   ".ico": "image/x-icon",
 };
-const imageCache = new Map<string, { mtimeMs: number; statAt: number; etag: string; buf: Buffer }>();
+type ImageEntry = {
+  mtimeMs: number;
+  statAt: number;
+  etag: string;
+  buf: Buffer;
+  mime: string;
+  headers: Record<string, string | number>;
+};
+const imageCache = new Map<string, ImageEntry>();
 app.use("/images", (req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
   const name = req.path.replace(/^\/+/, "");
   if (!name || name.includes("..")) return next();
-  const mime = IMAGE_MIME[extname(name).toLowerCase()];
+  // A warm entry already carries the mime its extension resolved to, so the
+  // dominant case on this route — a revalidation of a portrait the browser
+  // already holds — skips extname() (a fresh substring allocation) plus the
+  // IMAGE_MIME dictionary lookup entirely. Only a cold or expired name
+  // resolves its extension, and it resolves to the same string as before.
+  let entry = imageCache.get(name);
+  const mime = entry ? entry.mime : IMAGE_MIME[extname(name).toLowerCase()];
   if (!mime) return next();
   try {
-    let entry = imageCache.get(name);
     const now = dataNow();
     if (!entry || now - entry.statAt >= IMAGE_RESTAT_MS) {
       // Bytes this name held before the refresh, so the byte budget stays
@@ -938,11 +951,26 @@ app.use("/images", (req, res, next) => {
       const filePath = join(IMAGES, name);
       const st = statSync(filePath);
       if (!entry || st.mtimeMs !== entry.mtimeMs) {
+        const buf = readFileSync(filePath);
+        const etag = `"${st.size}-${Math.round(st.mtimeMs)}"`;
         entry = {
           mtimeMs: st.mtimeMs,
           statAt: now,
-          etag: `"${st.size}-${Math.round(st.mtimeMs)}"`,
-          buf: readFileSync(filePath),
+          etag,
+          buf,
+          mime,
+          // The 200 header set is a pure function of this entry — the etag,
+          // the resolved mime, the cache-control constant and the body length
+          // — so it is built once here and kept on the entry. Every later body
+          // answer for this portrait writes the stored object instead of
+          // allocating a fresh four-key literal; the bytes on the wire are
+          // byte-identical.
+          headers: {
+            etag,
+            "content-type": mime,
+            "cache-control": CACHE_ASSET,
+            "content-length": buf.length,
+          },
         };
       } else {
         entry.statAt = now;
@@ -1006,12 +1034,7 @@ app.use("/images", (req, res, next) => {
     // whole header set in a single call, and merges with the etag already
     // stored above, so the answer on the wire is byte-identical: same 200,
     // same four headers, same body, and the same bodyless HEAD branch.
-    res.writeHead(200, {
-      etag: entry.etag,
-      "content-type": mime,
-      "cache-control": CACHE_ASSET,
-      "content-length": entry.buf.length,
-    });
+    res.writeHead(200, entry.headers);
     if (req.method === "HEAD") res.end();
     else res.end(entry.buf);
   } catch {
