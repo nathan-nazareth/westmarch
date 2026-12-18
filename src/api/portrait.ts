@@ -176,7 +176,12 @@ export function textWidth(text: string, size: number): number {
 
 /** The largest size at which `text` still fits within `maxWidth`. */
 export function fitFontSize(text: string, maxWidth: number, maxSize: number, minSize: number): number {
-  const width = textWidth(text, maxSize);
+  // Inline the textUnits call: cardFontSizes is the only in-module caller
+  // and it is the per-card-miss hot spot, so the one textWidth frame it
+  // allocated on every fit test is gone. The division order (maxSize *
+  // maxWidth) / width is unchanged, so every fitted size stays bit-identical.
+  const units = textUnits(text);
+  const width = (units * maxSize * WIDTH_MARGIN) / 1000;
   if (width <= maxWidth) return maxSize;
   return max(minSize, floor((maxSize * maxWidth) / width));
 }
