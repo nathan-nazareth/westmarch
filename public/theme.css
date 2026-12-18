@@ -2545,3 +2545,8 @@ output {
   padding: 0 0.25em;
 }
 
+/* A machine-readable value (data) keeps its figures in tabular spacing, so numbers in a column of stats line up digit for digit and never shift the reading column as they change. */
+data {
+  font-variant-numeric: tabular-nums;
+}
+
