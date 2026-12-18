@@ -462,6 +462,10 @@ input.setAttribute("autocomplete", "off");
 // Mobile keyboards show a "search" return key instead of "Enter", so a reader
 // on a phone can see that the box searches as they type.
 input.setAttribute("enterkeyhint", "search");
+// Tolkien names (Glorfindel, Thingol, Ungoliant) are not in any dictionary, so
+// the browser's spellchecker underlines every one of them as a typo. Switch it
+// off for the search box, where the reader is typing a name.
+input.setAttribute("spellcheck", "false");
 // Tie the box to the suggestion list it drives, so a screen reader announces
 // the list as the box's own results and says it is a list-style autocomplete.
 input.setAttribute("aria-controls", "search-drop");
