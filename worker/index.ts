@@ -247,6 +247,68 @@ async function getRouter(env: Env, origin: string) {
 // The same policy the dev server sends (see server.ts). The static pages
 // get theirs from
 // public/_headers; these cover the API's own responses.
+// ── Request headers, read lazily ───────────────────────────────────────────
+// The shared router (src/api/router.ts) never iterates a request's headers —
+// it only reads a fixed handful of names by exact (lower-case) key:
+// if-none-match, origin, host, x-forwarded-host, cf-connecting-ip,
+// x-forwarded-for, x-real-ip. Materialising the WHOLE incoming header set on
+// every request (Object.fromEntries over all entries — an O(all-headers)
+// iterator pass plus a fresh per-entry string array and object) paid that to
+// serve the two or so names actually read. This lazy record resolves each name
+// on first read, once per request, and is indistinguishable from the
+// materialised record for every access pattern the router uses (bracket read,
+// `in`, spread, Object.values/keys). Unknown names resolve to undefined,
+// exactly as the materialised form did, so the response bytes are unchanged.
+const HEADER_NAMES = [
+  "if-none-match", "origin", "host", "x-forwarded-host",
+  "cf-connecting-ip", "x-forwarded-for", "x-real-ip",
+];
+function lazyHeaders(h: Headers): Record<string, string | undefined> {
+  const vals = new Array<string | undefined>(HEADER_NAMES.length);
+  let names: string[] | null = null;
+  const resolveNames = (): string[] => {
+    if (names) return names!;
+    names = [];
+    let it: IterableIterator<[string, string]> | null = null;
+    const anyH = h as unknown as { entries?: () => IterableIterator<[string, string]> };
+    if (typeof anyH.entries === "function") it = anyH.entries();
+    else if (typeof h === "object" && h !== null && Symbol.iterator in (h as object)) it = (h as object)[Symbol.iterator]();
+    if (it) for (const [n] of it) names.push(n);
+    return names!;
+  };
+  const resolveVal = (name: string): string | undefined => {
+    for (let i = 0; i < HEADER_NAMES.length; i++)
+      if (HEADER_NAMES[i] === name) {
+        const v = vals[i];
+        if (v !== undefined || !names) return v;
+        vals[i] = h.get(name) ?? undefined;
+        return vals[i];
+      }
+    const all = resolveNames();
+    return all.includes(name) ? h.get(name) ?? undefined : undefined;
+  };
+  return new Proxy({} as Record<string, string | undefined>, {
+    get(_t, p, recv) {
+      if (typeof p === "string") return resolveVal(p);
+      return (recv as unknown as Record<PropertyKey, unknown>)[p];
+    },
+    has(_t, p) {
+      if (typeof p === "string") return resolveNames().includes(p);
+      return Object.hasOwn(recv, p);
+    },
+    ownKeys() {
+      return resolveNames();
+    },
+    getOwnPropertyDescriptor(_t, p) {
+      if (typeof p === "string") {
+        const inN = resolveNames().includes(p);
+        return { value: resolveVal(p), writable: true, enumerable: inN, configurable: true };
+      }
+      return Object.getOwnPropertyDescriptor(recv, p) ?? { value: undefined, writable: true, enumerable: false, configurable: true };
+    },
+  });
+}
+
 const SECURITY_HEADERS: Record<string, string> = {
   "content-security-policy": [
     "default-src 'self'",
