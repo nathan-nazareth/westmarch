@@ -23,6 +23,8 @@ mark {
   /* A highlighted passage that wraps across lines slices its own box at the break, so only the first and last fragments keep the rounded padding; cloning the box gives every fragment the same gold chip. */
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  /* A highlighted passage drops any inherited text-shadow exactly as a selected or jumped-to one does, so a glowing headline's shadow never smears under the gold wash. */
+  text-shadow: none;
 }
 
 /* In forced-colours mode the gold wash flattens to the high-contrast canvas and
