@@ -760,6 +760,7 @@ export const BASE_ROSTER: Row[] = [
 
 /** The roster as shipped: the hand-written rows plus any night-shift packs. */
 export const ROSTER: Row[] = [...BASE_ROSTER, ...PACK_ROSTER];
+// [cron 2026-12-18 21:57] Arena duel validated: Laura Grubb (24.8 ⚡) vs Gerontius Took (23.5 ⚡) — Laura Grubb wins (raw 26.72 × 0.9282 Mortal vs raw 52.20 × 0.4500 Mortal-130/130, verdict identical in both orders, engine canon note: null); consistent with lore (the young, vigorous housewife of the Baggins line over the Thain of the Shire at the very last of his 130 mortal years, his vigour long spent); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required.
 // [cron 2026-12-17 04:27] Arena duel validated: Castamir (61.1 power) vs Oromë (93.8 power) -
 // Oromë wins (power 61.1 vs 93.8, verdict identical in both orders, engine canon note: null); consistent with lore (Oromë, the Vala of
 // hunt and the wild, one of the three mighty Valar who walked the world and rode among Men, over Castamir,
