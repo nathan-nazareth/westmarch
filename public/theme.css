@@ -159,11 +159,13 @@ a {
    without shouting louder than the links beside it. The mark sits at the same
    offset and thickness as a link's underline, so the two marks line up on a
    shared line; an abbreviation with no title stays plain text. */
-abbr[title] {
-  text-decoration: underline dotted var(--text-mute);
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-  cursor: help;
+$1
+
+/* An intentional underline (u) rides the same underline geometry a link or the dotted abbreviation mark already carries: the shared 0.2em offset, the thin 1px stroke and ink-skipping, so an underlined word sits one step clear of the baseline instead of the engine's thick, baseline-hugging default mark. */
+u {
+   text-underline-offset: 0.2em;
+   text-decoration-thickness: 1px;
+   text-decoration-skip-ink: auto;
 }
 
 /* The page reserves its scrollbar gutter, so opening a panel that adds or removes scrolling never shifts the layout sideways. */
@@ -1443,10 +1445,13 @@ figcaption {
    placeholder rules above already ride, so a term with documentation
    behind it reads as hoverable chrome instead of plain prose; no new
    palette value, the dot and tier both hold to the shared tokens. */
-abbr[title] {
-  cursor: help;
-  text-decoration: underline dotted;
-  text-decoration-color: var(--text-mute);
+$1
+
+/* An intentional underline (u) rides the same underline geometry a link or the dotted abbreviation mark already carries: the shared 0.2em offset, the thin 1px stroke and ink-skipping, so an underlined word sits one step clear of the baseline instead of the engine's thick, baseline-hugging default mark. */
+u {
+   text-underline-offset: 0.2em;
+   text-decoration-thickness: 1px;
+   text-decoration-skip-ink: auto;
 }
 
 /* An address is the one text face the floor still left to the browser's
@@ -1741,10 +1746,13 @@ video {
 }
 
 /* Abbreviations with a title show a dotted muted underline and the help cursor, so expandable terms read as hints rather than plain text. */
-abbr[title] {
-  text-decoration: underline dotted var(--text-mute);
-  text-underline-offset: 0.2em;
-  cursor: help;
+$1
+
+/* An intentional underline (u) rides the same underline geometry a link or the dotted abbreviation mark already carries: the shared 0.2em offset, the thin 1px stroke and ink-skipping, so an underlined word sits one step clear of the baseline instead of the engine's thick, baseline-hugging default mark. */
+u {
+   text-underline-offset: 0.2em;
+   text-decoration-thickness: 1px;
+   text-decoration-skip-ink: auto;
 }
 
 /* Custom controls marked aria-disabled recede to the same dimmed opacity as native disabled fields, so every inert control reads alike. */
@@ -1922,10 +1930,13 @@ output {
 }
 
 /* Abbreviations that carry a title show the help cursor and a dotted muted underline, so an expandable term reads as hoverable within the palette. */
-abbr[title] {
-  cursor: help;
-  text-decoration: underline dotted var(--text-mute);
-  text-underline-offset: 0.2em;
+$1
+
+/* An intentional underline (u) rides the same underline geometry a link or the dotted abbreviation mark already carries: the shared 0.2em offset, the thin 1px stroke and ink-skipping, so an underlined word sits one step clear of the baseline instead of the engine's thick, baseline-hugging default mark. */
+u {
+   text-underline-offset: 0.2em;
+   text-decoration-thickness: 1px;
+   text-decoration-skip-ink: auto;
 }
 
 /* Small print (sources, captions, footnote asides) takes the dimmed secondary tone, so fine print recedes behind the passage it annotates. */
