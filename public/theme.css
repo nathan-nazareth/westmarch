@@ -2663,3 +2663,8 @@ select:user-invalid:focus-visible {
 tt {
   font-family: var(--mono, ui-monospace, monospace);
 }
+
+/* An italic-style span (i) rides the same typeface-italic fallback as em — the shared emphasis step — so a stylistic italic (a ship name, a work title) typesets in the same voice as an emphatic one instead of the engine's synthetic slant; an engine that honors the typeface italic keeps its own slant and drops the rule. */
+i {
+  font-style: italic;
+}
