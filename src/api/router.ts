@@ -356,12 +356,6 @@ ${placeholders}`,
   // the ms read amortizes to ~1 call per 64 duels — the stamp string and the
   // same-second burst behaviour are unchanged.
   let pendingStampDuels = 0;
-  // The pending-history ring's response version: bumped when the newest ring
-  // slot changes so the /api/fights poll and the pending page re-serve.
-  let pendingResponseVersion = 0;
-  // The last /api/fights poll version that was served: the poll only
-  // re-renders the page when this lags pendingResponseVersion.
-  let lastFightsPollVersion = 0;
   // The UTC second the current pendingStamp describes, advanced monotonically
   // by one on each refresh instead of re-derived from the wall clock. -1
   // until the first stamp, after which the refresh path pays a plain
@@ -1883,12 +1877,12 @@ const HOT_FIGHT_SCAN = 8;
         slot.loser = lName;
         slot.foughtAt = stamp;
         pendingSeq = pseq + 1; // write the sequence back once from the local: same value as pendingSeq++, one fewer closure-cell read per duel
-        // The newest ring slot changed, so the pending page changes too; the
-        // poll's version lands on that same post-increment value, so one
-        // compound statement writes both cells instead of two sequential
-        // closure-cell stores on every duel of the arena's hottest write
-        // route — the final values of both cells are byte-identical.
-        lastFightsPollVersion = ++pendingResponseVersion;
+        // The two former version cells (pendingResponseVersion /
+        // lastFightsPollVersion) wrote only into each other on the hot duel
+        // route and into no reader — the /api/fights poll memo keys on
+        // pendingSeq and dbFightsCacheBust, and the pending page keys on
+        // pendingSeq — so the per-duel ++ and its closure store dropped
+        // off the arena's hottest write route with no byte changed.
         // The chronicle is bounded: db/duels.db is committed and bundled into
         // the Worker, so it cannot carry every duel ever fought. Trim in
         // batches so the duel path stays cheap. MAX(id) still counts them all.
@@ -2098,7 +2092,6 @@ const HOT_FIGHT_SCAN = 8;
         rows.length = off;
       }
       lastFightsPollSeq = pendingSeq;
-      lastFightsPollVersion = pendingResponseVersion;
       lastFightsPollDbBust = dbFightsCacheBust;
       // Serialize once when the page changes; the unchanged-poll path returns
       // the remembered object, so the arena's most-polled endpoint leaves
