@@ -339,10 +339,11 @@ video {
   height: auto;
 }
 
-/* Embedded frames, canvases and audio players scale down with their column too, so an iframe, canvas or audio control never pushes the reading width sideways on narrow screens. */
+/* Embedded frames, canvases, audio players and value meters scale down with their column too, so an iframe, canvas, audio control or meter never pushes the reading width sideways on narrow screens. */
 iframe,
 canvas,
-audio {
+audio,
+meter {
   max-width: 100%;
 }
 
