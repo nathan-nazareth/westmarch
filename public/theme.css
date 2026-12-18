@@ -166,6 +166,12 @@ a {
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
   text-decoration-skip-ink: auto;
+  /* The underline rides just below the baseline on every engine
+  (text-underline-position: auto) and never creeps up into the letters when
+  a link turns bold or italic, so a styled link keeps the same quiet line
+  its siblings already hold. An engine without the property drops the
+  declaration and keeps its own placement. */
+  text-underline-position: auto;
 }
 
 /* An abbreviation that carries a gloss (abbr[title]) takes a dotted underline in
