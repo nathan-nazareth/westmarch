@@ -265,6 +265,9 @@ input.setAttribute("aria-controls", drop.id);
 input.setAttribute("aria-expanded", "false");
 drop.setAttribute("role", "listbox");
 let token = 0;
+let shownFor = -1; // the query whose results are on screen
+let warmed = false;
+let enterPending = false; // Enter pressed while results for the query were still loading
 let highlight = -1;
 const opts = () => [...drop.querySelectorAll(".opt")];
 function paintHighlight() {
@@ -298,6 +301,9 @@ function closeDrop() {
 }
 
 // One delegated listener handles suggestions on both mouse and touch devices.
+// Keep focus in the box while a suggestion is pressed: otherwise the blur
+// closes the list before the click lands (a press lasts longer than the blur timer).
+drop.addEventListener("mousedown", (e) => { if (e.target.closest(".opt")) e.preventDefault(); });
 drop.addEventListener("click", (e) => {
   const option = e.target.closest(".opt[data-guide-href]");
   if (!option) return;
@@ -311,12 +317,14 @@ input.addEventListener("input", () => {
   const q = input.value.trim();
   const t = ++token;
   highlight = -1;
+  enterPending = false;
   if (!q) { closeDrop(); return; }
   setTimeout(async () => {
     if (token !== t) return;
     const res = await getJson(`/api/guide/search?q=${encodeURIComponent(q)}`);
     if (token !== t) return;
     closeDrop();
+    shownFor = t;
     if (!Array.isArray(res)) {
       const div = document.createElement("div");
       div.className = "opt none";
@@ -389,6 +397,8 @@ input.addEventListener("input", () => {
     // row) in the order they are rendered.
     if (res.length) highlight = 0;
     paintHighlight();
+    // Enter pressed while loading: replay it through the same handler now.
+    if (enterPending) { enterPending = false; input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" })); }
   }, 80);
 });
 input.addEventListener("keydown", (e) => {
@@ -405,6 +415,7 @@ input.addEventListener("keydown", (e) => {
     paintHighlight();
   } else if (e.key === "Enter") {
     e.preventDefault();
+    if (shownFor !== token && input.value.trim()) { enterPending = true; return; }
     const selected = list[highlight] || list[0];
     if (selected?.dataset.guideHref) {
       pickOpt(selected);
@@ -459,7 +470,10 @@ input.addEventListener("blur", () => setTimeout(() => closeDrop(), 80));
 // Returning to a box that still holds a query reopens its suggestions: a
 // click away closes the list but keeps the query, so the reader should not
 // have to retype it to see the same results again.
+// The server builds the glossary on its first search (about 1.5 s cold). Warm it
+// once, when the reader first comes to the box, so their first real query is fast.
 input.addEventListener("focus", () => {
+  if (!warmed) { warmed = true; fetch("/api/guide/search?q=a").catch(() => {}); }
   if (input.value.trim() && !drop.innerHTML) input.dispatchEvent(new Event("input"));
 });
 // A mousedown outside the box that is not on a suggestion leaves the list
