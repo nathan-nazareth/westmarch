@@ -2550,6 +2550,11 @@ data {
   font-variant-numeric: tabular-nums;
 }
 
+/* A machine-readable date (time) keeps its figures in tabular spacing beside its data sibling, so a chronicle's stamps and timestamps line up digit for digit and never shift the reading column as they change. */
+time {
+  font-variant-numeric: tabular-nums;
+}
+
 /* A disclosure summary shows the pointer, so a collapsed details reads as something that opens, the same affordance every other tappable control already gives. */
 summary {
   cursor: pointer;
