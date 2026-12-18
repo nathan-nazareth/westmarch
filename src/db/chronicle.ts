@@ -38,12 +38,12 @@ const statementCache = new WeakMap<ChronicleDb, Map<string, ChronicleStatement>>
 // db is byte-identical to before and the value is the same plain number.
 let totalL1Db: ChronicleDb | null = null;
 let totalL1Stmt: ChronicleStatement | null = null;
-// The trim watermark below (trimL1Db/trimL1Total) is a single-slot last-used
-// (db, total) pair: steady-state trims on the hot handle repeat one database,
-// so the guard read costs two identity compares instead of a WeakMap hash,
-// while a second handle still misses to the WeakMap — the single source of
-// truth — and refreshes the pair, so a second handle can never run a stale
-// trim level owned by the first.
+// The trim watermark below (trimWmL1Db/trimWmL1Total) is a single-slot
+// last-used (db, total) pair: steady-state trims on the hot handle repeat one
+// database, so the guard read costs two identity compares instead of a
+// WeakMap hash, while a second handle still misses to the WeakMap — the
+// single source of truth — and refreshes the pair, so a second handle can
+// never run a stale trim level owned by the first.
 
 /** Rows of fight history the database keeps.
  *
@@ -220,20 +220,14 @@ const lastTrimmedTotal = new WeakMap<ChronicleDb, number>();
 // L1 mirror of the trim watermark for the single hot db handle: the
 // steady-state periodic trim that passes the below-cap guard pays one
 // WeakMap hash read on every call. The arena's hot path repeats one
-// handle, so a last-used (db, total) pair keeps that read at two identity
-// compares. The WeakMap remains the source of truth and is written on the
-// same path, so a second handle still gets its own watermark and can never
-// see a first handle's prepared DELETE (the same invariant the WeakMap-only
-// statement lookup relies on).
-let trimL1Db: ChronicleDb | null = null;
-let trimL1Total = -1;
-// Dedicated L1 pair for the hot handle's trim watermark read: the steady-state
-// periodic trim (below-cap guard and slack guard) re-reads the watermark on
-// every call, so a last-used (db, total) pair dedicated to the watermark keeps
-// that guard read at two identity compares. The shared trimL1 pair above stays
-// the write-path mirror used by the handle-switch refresh, which the dedicated
-// pair reads through lastTrimmedTotal on a miss, so the two can never run a
-// stale level.
+// handle, so a last-used (db, total) pair dedicated to the watermark keeps
+// that guard read at two identity compares. The WeakMap remains the source
+// of truth: a miss (a second handle or the first call) reads it and
+// refreshes the pair on the same path, so a second handle still gets its
+// own watermark and can never run a stale level. (The former shared trimL1
+// mirror pair was write-only — the guard read and the write path only ever
+// consulted this dedicated pair plus the WeakMap — so its stores were pure
+// write amplification on the hot trim path and are dropped.)
 let trimWmL1Db: ChronicleDb | null = null;
 let trimWmL1Total = -1;
 // Dedicated L1 pair for the hot handle's prepared DELETE: a hit keeps the
@@ -307,8 +301,6 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
     lastTrimmed = trimWmL1Total;
   } else {
     lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
-    trimL1Db = db;
-    trimL1Total = lastTrimmed;
     trimWmL1Db = db;
     trimWmL1Total = lastTrimmed;
   }
@@ -356,11 +348,10 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // branch this sole write path paid on every trim batch.
   const res = delStmt.run(cutoff) as { changes: number };
   lastTrimmedTotal.set(db, total);
-  // Both mirrors run under the guard read's refresh above (which set both
-  // pairs to this handle), so the write path only moves the totals — the
-  // dedicated watermark pair stays in lockstep with the shared one and the
-  // WeakMap, so a later hot-handle guard read never sees a stale level.
-  trimL1Total = total;
+  // The guard read's refresh above moved the dedicated watermark pair to this
+  // handle (hit or miss alike), so the write path only moves the total — the
+  // pair stays in lockstep with the WeakMap, so a later hot-handle guard read
+  // never sees a stale level.
   trimWmL1Total = total;
   return res.changes;
 }
