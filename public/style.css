@@ -1106,3 +1106,8 @@ html.is-glitching body {
   .dropdown, .card { animation: none; } /* entrance settles are decorative too; reduced-motion users see them appear instantly */
   .dropdown { scroll-behavior: auto; } /* the smooth scroll the match list rides is decorative; reduced-motion users get instant jumps instead */
 }
+
+/* A row in the fight tape takes a low-strength gold wash under the pointer, so the line under the cursor reads as one entry of the tape instead of blurring into its neighbours - the same quiet gold wash the shared floor already uses for highlighted passages. */
+.tape-row:hover {
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+}
