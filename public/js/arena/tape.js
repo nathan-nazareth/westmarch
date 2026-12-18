@@ -77,6 +77,10 @@ export function updateCenter() {
   if (both && !wasBoth && tape.classList.contains("collapsed")) {
     tape.classList.remove("collapsed");
     tape.setAttribute("aria-collapsed", "false");
+    // The rows were taken out of the tab order when the reader folded the tape
+    // (see toggleTape); re-opening must lift that too, or the comparison comes
+    // back visible but unreachable by keyboard.
+    tape.removeAttribute("inert");
   }
   // On the single transition from a half-picked duel into a full one, the
   // tape becomes worth seeing for the first time: the reader who named the
@@ -299,6 +303,21 @@ export function toggleTape() {
   if (!tape) return;
   const collapsed = tape.classList.toggle("collapsed");
   tape.setAttribute("aria-collapsed", String(collapsed));
+  // A folded tape keeps every row at tabindex="0" — `.tape.collapsed` only
+  // drops the box to zero height and fades it, so a keyboard reader who hid the
+  // comparison would keep tabbing into rows nobody can see, with tips opening
+  // off-screen and no way to tell where the focus went. `inert` takes the rows
+  // out of the tab order and the accessibility tree together, so a collapsed
+  // tape is simply skipped until it is re-opened (toggleTape below, or the
+  // half-picked → full transition in updateCenter, clears it again).
+  if (collapsed) tape.setAttribute("inert", "");
+  else tape.removeAttribute("inert");
+  // Focus parked on a row at the moment of the fold would otherwise be lost to
+  // an inert subtree: hand it to the toggle that just closed the tape, which is
+  // the control the reader pressed and the one that re-opens it.
+  if (collapsed && tapeToggle && tape.contains(document.activeElement)) {
+    tapeToggle.focus({ preventScroll: true });
+  }
   if (tapeToggle) {
     if (collapsed) {
       // Collapsed: the button invites the reader back — plain wording is enough
