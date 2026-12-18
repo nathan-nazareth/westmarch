@@ -223,6 +223,15 @@ const lastTrimmedTotal = new WeakMap<ChronicleDb, number>();
 // statement lookup relies on).
 let trimL1Db: ChronicleDb | null = null;
 let trimL1Total = -1;
+// Dedicated L1 pair for the hot handle's trim watermark read: the steady-state
+// periodic trim (below-cap guard and slack guard) re-reads the watermark on
+// every call, so a last-used (db, total) pair dedicated to the watermark keeps
+// that guard read at two identity compares. The shared trimL1 pair above stays
+// the write-path mirror used by the handle-switch refresh, which the dedicated
+// pair reads through lastTrimmedTotal on a miss, so the two can never run a
+// stale level.
+let trimWmL1Db: ChronicleDb | null = null;
+let trimWmL1Total = -1;
 // Dedicated L1 pair for the hot handle's prepared DELETE: a hit keeps the
 // trim write at one identity compare instead of the cachedStatement call
 // frame (its own weakL1 compare plus a WeakMap/Map fall-through when the
@@ -285,13 +294,19 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   // are refreshed on every read and the write path below updates both, so a
   // hit always sees the latest watermark and a handle switch can never run
   // a second handle's stale trim level.
+  // Dedicated watermark L1 pair: the steady-state periodic trim on the hot
+  // handle re-reads the watermark every call (most calls bail at the guard),
+  // so the hot handle pays two identity compares and one local read; a miss
+  // falls through to the WeakMap mirror refresh exactly as before.
   let lastTrimmed: number;
-  if (db === trimL1Db) {
-    lastTrimmed = trimL1Total;
+  if (db === trimWmL1Db) {
+    lastTrimmed = trimWmL1Total;
   } else {
     lastTrimmed = lastTrimmedTotal.get(db) ?? -1;
     trimL1Db = db;
     trimL1Total = lastTrimmed;
+    trimWmL1Db = db;
+    trimWmL1Total = lastTrimmed;
   }
   if (total - lastTrimmed < slack) return 0;
   // Batch trims to one write transaction per FIGHT_SLACK new duels: in
@@ -334,6 +349,11 @@ export function trimFights(db: ChronicleDb, knownTotal?: number): number {
   }
   const res = delStmt.run(cutoff);
   lastTrimmedTotal.set(db, total);
+  // Both mirrors run under the guard read's refresh above (which set both
+  // pairs to this handle), so the write path only moves the totals — the
+  // dedicated watermark pair stays in lockstep with the shared one and the
+  // WeakMap, so a later hot-handle guard read never sees a stale level.
   trimL1Total = total;
+  trimWmL1Total = total;
   return res?.changes ?? 0;
 }

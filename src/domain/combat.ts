@@ -264,17 +264,7 @@ export function powerScore(s: Stats): number {
   // read. The stored value is bit-identical to what the body computes.
   const f = s as Fighter;
   const memo = f.power;
-  if (typeof memo === "number") {
-    // A power memo only ever coexists with a raw memo written back by the
-    // same scoring path (the cold miss below writes f.power after f.raw has
-    // been resolved; scoreFighter's repeat path only reads both), so when the
-    // power memo is present the raw memo is too. Repeat scoring of a fully
-    // memoized fighter — the steady-state powerScore call after the first
-    // resolveFight — returns after two property reads instead of re-entering
-    // the cold-miss body and re-reading f.raw.
-    const memoRaw = f.raw;
-    if (typeof memoRaw === "number") return memo;
-  }
+  if (typeof memo === "number") return memo;
   // Defer the three age-related reads to the cache-miss path: on the common
   // cache-hit return above they were dead index-signature loads; the miss
   // body hoists them into locals (mirroring rawScore's stat destructure), so
