@@ -216,6 +216,15 @@ function hashCode(s: string): number {
 // string concatenations — a fresh allocation before the Map lookup on
 // every hit — for no extra discrimination power.
 const SVG_CACHE = new Map<string, string>();
+// L1 last-used mirror of SVG_CACHE: the arena repeats portrait requests for a
+// small set of slugs, and every repeat currently pays the Map's string-hash
+// dispatch. The (key, svg) pair keeps the hottest repeat at two identity
+// compares — the very same stored string, so the served card is unchanged. A
+// key mismatch (a different slug, or the first call) falls through to the
+// Map, which on every probe refreshes the pair, so the mirror and the cache
+// never disagree.
+let l1SvgKey = "";
+let l1Svg: string | undefined;
 // kindOf's mapping is a pure function of (slug, species), so no memo is kept
 // here: the SVG_CACHE hit at the top of portraitSVG returns before kindOf is
 // ever reached again for a slug, so a per-slug memo could never be read a
@@ -242,8 +251,19 @@ const STOP_WORD_SET = new Set(STOP_WORDS);
 
 export function portraitSVG(c: { slug: string; name: string; species: string; faction: string }): string {
   const key = c.slug;
+  // L1 hit: a repeat request for the same slug is two identity compares
+  // before the Map probe — the returned string is the cached object itself,
+  // so the card is byte-identical.
+  if (key === l1SvgKey) {
+    const hit = l1Svg;
+    if (hit !== undefined) return hit;
+  }
   const cached = SVG_CACHE.get(key);
-  if (cached !== undefined) return cached;
+  if (cached !== undefined) {
+    l1SvgKey = key;
+    l1Svg = cached;
+    return cached;
+  }
   const [dark, light] = SVG_PALETTES[c.species] ?? FALLBACK_PALETTE;
   const hue = hashCode(c.slug) % 36 - 18; // slight per-character variation
   // A word in the name may begin with & < > — the initials are the first
@@ -325,5 +345,9 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   <text x="200" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="${sizes.faction}" font-style="italic" fill="${light}" fill-opacity="0.8">${kind} · ${faction}</text>
 </svg>`;
   SVG_CACHE.set(key, svg);
+  // Refresh the L1 mirror on the store path: the next request for this slug
+  // then answers at the identity compares above, before the Map probe.
+  l1SvgKey = key;
+  l1Svg = svg;
   return svg;
 }
