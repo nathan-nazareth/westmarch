@@ -664,15 +664,14 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // every later duel against the same fighter object reads it in a single
   // property access instead of recomputing. Drops two call frames and two
   // redundant undefined checks off resolveFight's hot path.
-  // Read each side's power memo once: the hot path re-dispatched the fighter's
-  // `power` slot twice (the typeof test and the hit value or the write-back)
-  // straight off the index signature. The locals drop one load per side on
-  // the arena's hottest domain route; the memo-hit value and the miss
-  // write-back are bit-identical.
-  const paMemo = a.power;
-  const pa = typeof paMemo === "number" ? paMemo : (a.power = powerScore(a));
-  const pbMemo = b.power;
-  const pb = typeof pbMemo === "number" ? pbMemo : (b.power = powerScore(b));
+  // Delegate both sides to scoreFighter: the hot repeat path is a power-memo
+  // hit, and scoreFighter's memo-hit branch re-shares one stored Scored after
+  // two reads — cheaper than the inline memo's two `power` index-signature
+  // dispatches plus the typeof test per side — while the cold miss is the
+  // identical powerScore write-back. Every pa/pb value is bit-identical, so
+  // every verdict and printed power is unchanged.
+  const pa = scoreFighter(a).power;
+  const pb = scoreFighter(b).power;
   // Read slug once per fighter: the old body re-dispatched .slug on the index
   // signature four times (tie-breaker, firstSlug, secondSlug, winnerIsFirst)
   // and .name four times more for the returned FightSide objects — plain
