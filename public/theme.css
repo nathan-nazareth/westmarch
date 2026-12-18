@@ -323,13 +323,7 @@ select:read-only {
   cursor: text;
 }
 
-/* Superscript and subscript keep their line box, so footnote markers and chemical-style numerals never stretch the line height of the passage around them. */
-sup,
-sub {
-  line-height: 0;
-}
-
-/* The first hr rule that carried only the border reset now lives with the divider rule further down, so the one source for the hairline stroke and the section-break margins sits in one place. */
+/* The first hr rule that carried only the border reset now lives with the divider rule further down, so the one source for the hairline stroke and the section-break margins sits in one place. The earlier sup/sub line-box rule has moved the same way: the fuller sup, sub rule near the foot of the file carries both the line box and the smaller step, so the two no longer sit in two places. */
 
 /* Images, portraits and inline SVG never overflow their column, so narrow screens keep the reading width intact. */
 img,
