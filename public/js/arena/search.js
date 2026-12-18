@@ -243,6 +243,14 @@ function normaliseQuery(q) {
       // finds its fighter like a typed one does.
       .replace(/^[?!.,;:@\-–—_]+/, "")
       .replace(/[?!.,;:@\-–—_]+$/, "")
+       // Pasted names copied from a numbered list carry the enumerator
+       // along - "3. Gandalf" out of a reading-guide bullet, "2) Sauron"
+       // from a copied glossary entry. No roster name begins with a
+       // numeral, so strip a leading number plus its list separator
+       // (a dot or closing paren, with any spaces after it). Interior
+       // numerals stay, so a "Gandalf II" paste keeps its own spelling,
+       // and a bare leading digit with no separator is left alone.
+       .replace(/^\d+\s*[.)]\s*/, "")
       // Pasted and shared names often carry joining hyphens or dashes
       // ("gandalf-the-grey", a dash-trailing "Fëanor—"): strip them on
       // either end so the query reaches the scorer as a clean word run,
