@@ -469,6 +469,11 @@ document.addEventListener("keydown", (e) => {
         input.focus({ preventScroll: true });
         input.select();
         input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+        // Name the next step on the slot's status line, the way the "f" and
+        // "m" handoffs do: a reader sent here by Enter sees why the board
+        // would not resolve instead of a silent box.
+        const st = document.getElementById("search-status-b");
+        if (st) st.textContent = "Both warriors are the same - pick a different one, then F starts the duel.";
         return;
       }
     }
