@@ -2074,14 +2074,22 @@ const HOT_FIGHT_SCAN = 8;
         // one retained array, reset in place, carries the rows.
         const dst = (cachedDbFights = dbFightsBackfillRows);
         dbFightsCacheBust++; // a rebuilt DB page can change what a pending-only poll serves next
+        // Indexed assignment instead of push(): the rebuild walks the
+        // pooled rows and stores them in order, so a single length counter
+        // pays one slot write per row — push's per-row bounds check and
+        // length write drop off the backfill rebuild — with the same
+        // pooled rows in the same order ending up in the same array
+        // (rows.length is small, ≤ FIGHTS_PAGE_SIZE, so the final length
+        // is byte-identical).
         dst.length = 0;
+        let dstLen = 0;
         for (let i = 0; i < rows.length; i++) {
           const r = rows[i] as any;
           const row = dbRowPool[i];
           row.winner = names.get(r.winner_id) ?? "?";
           row.loser = names.get(r.loser_id) ?? "?";
           row.fought_at = r.fought_at;
-          dst.push(row);
+          dst[dstLen++] = row;
         }
       }
       // Reuse the pending-page buffer as the response array: when a poll needs
