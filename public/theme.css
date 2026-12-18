@@ -2491,3 +2491,10 @@ bdi {
   unicode-bidi: isolate;
 }
 
+/* A thematic break (hr) sits on the shared border tone with the same spacing step as a figure, so a section divider reads as a quiet rule in the palette instead of the engine's inset grey line. */
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: var(--sp-5) 0;
+}
+
