@@ -2528,3 +2528,12 @@ bdo {
   unicode-bidi: isolate-override;
 }
 
+/* A disabled control reads as unavailable: it shows the not-allowed cursor and recedes to a soft opacity, so a dimmed button never looks clickable. Uses only the shared palette and no inline style. */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
