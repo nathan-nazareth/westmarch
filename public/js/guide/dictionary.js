@@ -64,7 +64,9 @@ export async function renderDictionary(presetQuery = "") {
 
   function render(entries, q) {
     countEl.textContent = q
-      ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
+      ? (entries.length
+        ? `${entries.length} word${entries.length === 1 ? "" : "s"} found for “${filterInput.value.trim()}”`
+        : `No word matches “${filterInput.value.trim()}” yet`)
       : `${entries.length} words in the book`;
     let letter = null, html = "";
     for (const d of entries) {
