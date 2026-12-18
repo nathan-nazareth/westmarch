@@ -144,26 +144,27 @@ export function createRouter(platform: Platform) {
   // size chunks parse at most FIGHT_CHUNK_ROWS + 1 statements, once, and
   // keep the retained SQL tiny. Every chunk of one flush shares ONE
   // explicit transaction, so the journal write count per flush is the same.
-  // Raised to 128 rows: inside one explicit transaction the capped rollback
-  // journal is written once per CHANGED PAGE, not once per chunk, and the
-  // append-only fights table dirties the same trailing pages at any chunk
-  // size - so chunk size never buys journal savings, only fewer native
-  // statement.run() calls per flush. 128 is the largest power of two that
-  // still fits a steady-state FIGHT_SLACK (142-row) flush, so that flush
-  // is now 128 + 8 + 4 + 2 - four INSERTs instead of eleven 16-row plus
-  // one 6-row (twelve): ~70% fewer native calls per batch on the hottest
-  // DB write path, and a 128-row INSERT's placeholder list still parses
-  // once at construction like any other fixed size. The chunk table and
-  // the clz32 start index are generated from this constant, so the
-  // fixed-size statement set and the walk adapt automatically.
-  const FIGHT_CHUNK_ROWS = 128;
+  // Chunk size trades nothing against journal cost: inside one explicit
+  // transaction the capped rollback journal is written once per CHANGED
+  // PAGE, not once per chunk, and the append-only fights table dirties
+  // the same trailing pages at any chunk size - so chunk size only buys
+  // fewer native statement.run() calls per flush. Raised to 256 rows: a
+  // full FIGHT_SLACK (284-row) steady-state flush now decomposes to
+  // 256 + 128 + 32 - three INSERTs instead of the 128-row top chunk's
+  // 128 + 128 + 32, one fewer native call on every full-batch flush of
+  // the hottest DB write path. A 256-row INSERT's placeholder list
+  // (1024 placeholders) still parses once at construction like any
+  // other fixed size. The chunk table and the clz32 start index are
+  // generated from this constant, so the fixed-size statement set and
+  // the walk adapt automatically.
+  const FIGHT_CHUNK_ROWS = 256;
   // The statement table holds the eight fixed INSERT sizes in descending
   // powers of two, so the index of the largest prepared chunk that still
   // fits a flush of n rows is exactly 31 - clz32(n): the flush walk starts
   // directly at the fitting chunk instead of paying trial iterations over
   // the oversized ones on every flush of the hottest write path.
   const CHUNK_START_SHIFT = 31;
-  // Bound both statement preparation and retained SQL to eight fixed sizes.
+  // Bound both statement preparation and retained SQL to nine fixed sizes.
   // Decomposing a flush from largest to smallest preserves row order while
   // avoiding a separate cached INSERT statement for every possible remainder.
   // One flat typed statement table instead of an object array: every chunk
