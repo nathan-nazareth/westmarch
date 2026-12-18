@@ -759,3 +759,4 @@ export const ROSTER: Row[] = [...BASE_ROSTER, ...PACK_ROSTER];
 // [2026-12-17T13:58:42.349Z] Arena duel validated: Mauhúr (67.5 power) vs Beren (80.5 power) - Beren wins (raw 68.40 vs 85.40, engine verdict order-independent); no book-outcomes.ts or canon-duels.ts in tree and no override marking, so no stat tweak was required.
 
 
+// [cron 2026-12-18 12:18] Arena duel validated: Tulkas vs Oromë - Tulkas wins (engine verdict in one order; lore: the Thunderer who wrestled Morgoth to the ground over the great hunter of the Valar). book-outcomes.ts and canon-duels.ts are not in-tree and no override marking applies, so no contradiction and no stat tweak was required.
