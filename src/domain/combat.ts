@@ -141,18 +141,17 @@ const AGE_EFFECT: Float64Array = (() => {
 // plain string-compare branch (monomorphic for the JIT) plus one add and one
 // frozen-table read instead of a generic Record property lookup; the cells
 // are the same frozen values, so every power stays bit-identical.
-// Precomputed per-vigor-code table base: the row-major AGE_EFFECT layout
-// places code 0 (M) at offset 0, 1 (T) at 121 and 2 (I) at 242. A single
-// null-proto char→base read replaces the 3-way string-compare ternary the
-// in-band fast paths re-picked on every score (twice per duel plus every
-// standings build); the bases are the same frozen 0/121/242 the ternary
-// selected, and the ?? 0 keeps the ternary's fall-through for any value
-// outside the roster's M/T/I codes — every cell read stays bit-identical.
-const VIGOR_TABLE_BASE: Record<string, number> = Object.create(null);
-VIGOR_TABLE_BASE["M"] = 0;
-VIGOR_TABLE_BASE["T"] = 121;
-VIGOR_TABLE_BASE["I"] = 242;
-const vigorBase = (v: Vigor): number => VIGOR_TABLE_BASE[v] ?? 0;
+// The precomputed per-vigor-code table base: the row-major AGE_EFFECT layout
+// places code 0 (M) at offset 0, 1 (T) at 121 and 2 (I) at 242. The lookup
+// is a straight three-way strict-equality chain instead of a null-proto
+// dictionary read: a dictionary-mode property lookup hashes the key string
+// and probes the backing store on every score (twice per duel plus every
+// standings build), while the comparisons compile to pointer/length compares
+// against the constants — one or two of them for the roster's M/T/I codes,
+// and the trailing 0 keeps the old `?? 0` fall-through for any value outside
+// them, so every cell read stays bit-identical.
+const vigorBase = (v: Vigor): number =>
+  v === "M" ? 0 : v === "T" ? 121 : v === "I" ? 242 : 0;
 
 // Out-of-band fallback shared by ageEffect and scoreFighter: the original float
 // expressions, extracted so the integer fast paths pay no re-test of the
