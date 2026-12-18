@@ -219,6 +219,11 @@ function wireQuickFocus() {
       // "/" (no warrior name or alias contains one) into a settled query.
       if (other && t.value.trim() && other.value.trim()) {
         const btn = $("fight-btn");
+        // A resolving duel locks Resolve (state.resolving disables it): the
+        // "/" has no next action to hand off to while the board settles, so
+        // it types through untouched instead of falling through to a dead
+        // focus on the disabled button — the same inert-while-locked guard
+        // the tape's S-swap shortcut applies.
         if (btn && !btn.disabled) {
           e.preventDefault();
           btn.focus({ preventScroll: true });
