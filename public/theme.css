@@ -2481,3 +2481,8 @@ details[open] > summary {
   margin-bottom: 0.25em;
 }
 
+/* Ruby fallback parentheses (rp) sit in the muted tone, so an engine without ruby support shows the gloss's brackets as quietly as the gloss itself. */
+rp {
+  color: var(--text-mute);
+}
+
