@@ -882,7 +882,14 @@ function renderOptions(side, list, opponent, query = "") {
     div.innerHTML = `<span class="who">${mark(c.name, query)}${aka ? " <span class=\"what\">aka " + mark(aka, query) + "</span>" : ""}</span><span class=\"what\">${esc(c.kind ?? c.species)}${faction} · ${powerLabel(c)}</span>`;
     div.addEventListener("mouseenter", () => setActive(side, i));
     div.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, Math.min(activeIdx[side] + 1, list.length - 1)); }
+      // The input's own arrow door wraps both ways (Down past the last row
+      // returns to the first, Up past the first returns to the last), but a
+      // reader whose focus sits on an option got a dead key at the bottom:
+      // ArrowDown clamped while ArrowUp wrapped, so the same list behaved two
+      // different ways depending on where the hands happened to be. Wrap Down
+      // the way Up already does, and the way the input does, so a single arrow
+      // is a ring in either direction (PageDown/PageUp still clamp).
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(side, activeIdx[side] >= list.length - 1 ? 0 : activeIdx[side] + 1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); setActive(side, activeIdx[side] <= 0 ? list.length - 1 : activeIdx[side] - 1); }
       else if (e.key === "Home") { e.preventDefault(); setActive(side, 0); }
       else if (e.key === "End") { e.preventDefault(); setActive(side, list.length - 1); }
