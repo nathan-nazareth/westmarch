@@ -2588,12 +2588,13 @@ textarea:disabled {
   opacity: 0.55;
 }
 
-/* A calculation result (output) sits in the bone text tone on the shared surface wash with the small radius step, so a computed value reads as a quiet chip in the palette instead of inheriting its surroundings unmarked. */
+/* A calculation result (output) sits in the bone text tone on the shared surface wash with the small radius step, so a computed value reads as a quiet chip in the palette instead of inheriting its surroundings unmarked. It keeps its figures in tabular spacing exactly like its data and time siblings, so a result that updates — a duel tally, a timer — never shifts the column it sits beside as its digits change. */
 output {
   color: var(--text);
   background: color-mix(in srgb, var(--surface-1) 70%, transparent);
   border-radius: var(--r-xs);
   padding: 0 0.25em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* A machine-readable value (data) keeps its figures in tabular spacing, so numbers in a column of stats line up digit for digit and never shift the reading column as they change. */
