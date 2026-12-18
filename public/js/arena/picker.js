@@ -1220,7 +1220,21 @@ export function wireSearchBoxes() {
       if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
         if (state.a && state.b) {
-          $("fight-btn").click();
+          const btn = $("fight-btn");
+          // The same guarded door the F shortcut gives a locked button: with
+          // Resolve disabled (a mirror duel or a duel still unfolding) a bare
+          // .click() swallows the keypress as a silent no-op, so say why
+          // instead of leaving the reader guessing the board is dead.
+          if (btn.disabled) {
+            const status = document.getElementById(`search-status-${side}`);
+            if (status)
+              status.textContent =
+                state.a.slug === state.b.slug
+                  ? `${state.a.name} stands on both sides — no warrior duels himself. Clear one side to choose a new opponent.`
+                  : "The duel is still unfolding — wait for it to settle, then press Enter again.";
+            return;
+          }
+          btn.click();
         } else {
           const missingSide = state.a ? "b" : "a";
           const missingInput = $(`input-${missingSide}`);

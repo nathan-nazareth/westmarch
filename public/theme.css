@@ -1192,6 +1192,9 @@ dialog {
 /* A modal dialog lifts off its scrim with the same drop shadow the arena panel already rides — the same two spacing steps and the same bg-mix floor, so a modal's shadow stays single-sourced with the rest of the sheet when the scale is refreshed. */
 dialog:modal {
   box-shadow: 0 var(--sp-4) var(--sp-7) color-mix(in srgb, var(--bg) 45%, transparent);
+  /* A modal dialog centers on the viewport through its own margins rather than the engine's default inset, so a showModal() panel sits dead-centre in every viewport without a new literal — the same auto-centering story the page's flex layout already gives. */
+  inset: auto;
+  margin: auto;
 }
 dialog::backdrop {
   background: color-mix(in srgb, var(--bg) 72%, transparent);
