@@ -499,6 +499,9 @@ document.addEventListener("keydown", (e) => {
   const slash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
   const searchKey = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
   if ((!slash && !searchKey) || e.defaultPrevented) return;
+  // Keys pressed while an IME is composing text belong to the composition:
+  // a "/" typed mid-composition must not jump the reader out of their words.
+  if (e.isComposing) return;
   const t = e.target;
   // "/" pressed inside the guide's own search box used to be a silent no-op:
   // a reader mid-query had to reach for Ctrl+A to replace it. Select the
