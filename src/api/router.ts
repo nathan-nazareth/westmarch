@@ -703,11 +703,23 @@ ${placeholders}`,
   // prepare on demand without pinning — cached statements keep working.
   const STATEMENT_CACHE_LIMIT = 256;
   const statements = new Map<string, ReturnType<Db["prepare"]>>();
+  // The route set re-issues the same closed family of SQL strings on every
+  // request, so a last-used (sql, stmt) slot keeps the steady-state lookup at
+  // one string compare; a miss falls through to the Map cache unchanged and
+  // refreshes the slot on the same paths that populate it, so a repeat miss
+  // is byte-identical to a Map hit. Mirrors the single-slot L1 the
+  // cross-site memo and the chronicle statement cache already use.
+  let qL1Sql = "";
+  let qL1Stmt: ReturnType<Db["prepare"]> | null = null;
   const q = (sql: string) => {
+    if (sql === qL1Sql) return qL1Stmt!;
     let statement = statements.get(sql);
-    if (statement) return statement;
-    statement = db.prepare(sql);
-    if (statements.size < STATEMENT_CACHE_LIMIT) statements.set(sql, statement);
+    if (!statement) {
+      statement = db.prepare(sql);
+      if (statements.size < STATEMENT_CACHE_LIMIT) statements.set(sql, statement);
+    }
+    qL1Sql = sql;
+    qL1Stmt = statement;
     return statement;
   };
 

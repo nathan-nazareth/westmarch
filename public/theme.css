@@ -2296,6 +2296,8 @@ meter {
 meter::-webkit-meter-bar,
 meter::-moz-meter-bar {
   background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+  /* A gauge's track keeps the same xs radius step the progress bar's track already carries, so the two value bars sit on one shared radius scale instead of the engine's square-cornered meter box. */
+  border-radius: var(--r-xs);
 }
 
 /* An open disclosure's summary lifts to the full bone tone, so the expanded
