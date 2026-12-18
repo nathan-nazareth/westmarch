@@ -14,6 +14,6 @@ export const row: Row = [
   70,              // agility
   60,              // experience
   3000,            // age
-  "Daughter of [[Celeborn]] and Galadriel, wife of Elrond, and the mother of Arwen, Elladan and Elrohir. She rode on the Nine Riders' hunting, and for many years walked between Imladris and her mother's realm.", // blurb
+  "Daughter of [[Celeborn]] and Galadriel, wife of Elrond, and mother of Arwen, Elladan and Elrohir.", // blurb
   [4500, "I"],     // vigour is "I", "T" or "M"
 ];

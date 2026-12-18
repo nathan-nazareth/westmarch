@@ -31,6 +31,9 @@ function syncFloater() {
   // aria-live a keyboard or SR reader parking on the button never hears the
   // new next-action cue until they refocus it manually.
   if (btn.getAttribute("aria-live") !== "polite") btn.setAttribute("aria-live", "polite");
+  // Advertise the keys the floater names so assistive tech users can discover
+  // the same shortcuts sighted keyboard users see on the button label.
+  if (!btn.hasAttribute("aria-keyshortcuts")) btn.setAttribute("aria-keyshortcuts", "/ F S M W C N");
   if (state.a && state.b && !$("verdict").hidden) {
     // A settled duel invites sharing as much as refighting: surface the copy
     // shortcut alongside rematch and the side swap so a result is one

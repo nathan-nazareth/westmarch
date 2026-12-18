@@ -2446,6 +2446,12 @@ del {
   text-decoration-thickness: 1px;
 }
 
+/* Struck-through passages (s) that are no longer accurate sit in the muted tone with the same thin strike as a deletion, so they recede behind the current text instead of the engine's default grey. */
+s {
+  color: var(--text-mute);
+  text-decoration-thickness: 1px;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -2498,8 +2504,22 @@ hr {
   margin: var(--sp-5) 0;
 }
 
+/* Sample output (samp) sits in the monospace stack on the shared surface wash with the small radius step, so a quoted console line reads as a quiet chip in the palette beside the code it shows. */
+samp {
+  font-family: var(--mono, ui-monospace, monospace);
+  background: color-mix(in srgb, var(--surface-1) 70%, transparent);
+  border-radius: var(--r-xs);
+  padding: 0 0.25em;
+}
+
 /* Small print (small) sits in the muted tone, so fine notes and colophon lines recede behind the reading column they sit in. */
 small {
   color: var(--text-mute);
+}
+
+/* Ruby annotations (rt) sit in the muted tone at a smaller step, so a gloss above a word recedes behind the word it explains. */
+rt {
+  color: var(--text-mute);
+  font-size: 0.6em;
 }
 
