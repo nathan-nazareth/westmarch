@@ -106,7 +106,9 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
   // every-word average down, demoting the real name. Drop stopword words and
   // score on the name-bearing words alone; only real words (length >= 2) are
   // kept, so a stopword-only query still degrades to the single-word tier.
-  const STOP_RE = /^(the|a|an|de|la|les|van|el|los)$/;
+  // "of" is dropped too: many roster aliases carry it as a link ("Feanor of the Noldor"),
+  // and as a bare word it matches no name, only dragging a multi-word average down.
+  const STOP_RE = /^(the|a|an|de|la|les|van|el|los|of)$/;
   const words = String(query)
     .split(/\s+/)
     .map(clean)
