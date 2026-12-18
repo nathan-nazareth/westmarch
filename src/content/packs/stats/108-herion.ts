@@ -1,6 +1,6 @@
 // Arena stats for Herion.
-// Set from The Return of the King (Appendix A, the Ruling Stewards) and the Unfinished-era roll in home-5, by reading the text — brief: scripts/tmp-statsctx/108-herion.md
-// Herion, third Ruling Steward, son of Eradan: born 2037, succeeded his father in 2116 (age 79), died 2148 at 111 — a long-lived man of the purer Hurinionath blood. No deeds of his own are recorded, so his numbers are a steward's: mind and counsel first, the arms of a man who kept the threat of Minas Morgul at bay.
+// Set from The Return of the King, Appendix A (the Ruling Stewards; .tmp-books/home/home-5.txt), by reading the text — brief: scripts/tmp-statsctx/108-herion.md
+// "3. Herion. 2037 — 111 — 2148", son of Eradan of the Hurinionath, who ruled as Steward from 2116 at 79 for 32 years. No deeds of his own are recorded, so the numbers are a steward's: counsel and will first, the arms of a long-lived man of the purer blood.
 import type { Row } from "../types.js";
 
 export const row: Row = [
@@ -15,5 +15,5 @@ export const row: Row = [
   52,              // experience
   79,              // age
   "Third Ruling Steward.", // blurb — reuse the brief's blurb unchanged
-  [120, "T"],      // vigour is "I", "T" or "M"
+  [90, "M"],       // vigour is "I", "T" or "M" — Man default, as the Gondorian peers use
 ];

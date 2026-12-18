@@ -10,10 +10,10 @@ export const row: Row = [
   "Hobbit",          // species — exactly as the brief has it
   "the Shire",       // faction — exactly as the brief has it
   38,                // strength
-  60,                // mental
+  55,                // mental
   32,                // weapon
   44,                // agility
-  22,                // experience
+  15,                // experience
   92,                // age
   "One of the Old Took's daughters.",  // one short line — reuse the brief's blurb unchanged
   [130, "M"],        // vigour is "I", "T" or "M"

@@ -1,5 +1,5 @@
 // Arena stats for Polo Baggins.
-// Set from The Lord of the Rings (the Appendix genealogy of the Bagginses, where "Polo" is listed in the Ponto/Bingo line with no deeds) by reading the text — brief: scripts/tmp-statsctx/017-polo-baggins.md
+// Set from The Lord of the Rings (the Shire family-tree table at the end of the book, where "Polo" is listed in the Baggins line with no deeds) by reading the text — brief: scripts/tmp-statsctx/017-polo-baggins.md
 // Polo does no deed and appears in no scene; the books give only the family's Shire respectability (Bilbo's party, the Sackville-Bagginses' scowls), so he sits just below Bilbo and Lobelia among the Bagginses, with an adult's age and no record in arms.
 import type { Row } from "../types.js";
 

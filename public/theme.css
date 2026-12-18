@@ -2498,3 +2498,8 @@ hr {
   margin: var(--sp-5) 0;
 }
 
+/* Small print (small) sits in the muted tone, so fine notes and colophon lines recede behind the reading column they sit in. */
+small {
+  color: var(--text-mute);
+}
+

@@ -1,7 +1,7 @@
 // Arena stats for Belladonna Took.
 // Set from The Hobbit (1937) by reading the text — brief: scripts/tmp-statsctx/007-belladonna-took.md
-// The Hobbit, ch. 1: "the fabulous Belladonna Took, one of the three remarkable daughters of the Old Took"; the Took-clan "would go and have adventures", and she had them before marriage ("never had any adventures after she became Mrs. Bungo Baggins").
-// Gandalf calls her "poor Belladonna": she died young, before Bilbo's fifty years were out, so age is set at 40 — a mature hobbit, not a fighter, with a Took mind.
+// The Hobbit, ch. 1: "the fabulous Belladonna Took, one of the three remarkable daughters of the Old Took"; she had adventures before marriage ("never had any adventures after she became Mrs. Bungo Baggins"); no age given, so 40 is a guess.
+// Gandalf: "poor Belladonna" — dead, no deeds in arms. Mind and Took spirit carry her; no weapon or war in the text, so WEAPON and EXP sit low.
 import type { Row } from "../types.js";
 
 export const row: Row = [
@@ -11,8 +11,8 @@ export const row: Row = [
   "the Shire",        // faction — exactly as the brief has it
   36,                 // strength
   66,                 // mental
-  36,                 // weapon
-  50,                 // agility
+  40,                 // weapon
+  52,                 // agility
   40,                 // experience
   40,                 // age
   "Bilbo's mother; the Old Took's daughter who married a dull Baggins.",  // blurb

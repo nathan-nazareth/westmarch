@@ -1,6 +1,6 @@
 // Arena stats for Halfred Gamgee.
 // Set from The Lord of the Rings (Fellowship, "Concerning Hobbits" and the Gaffer at the Ivy Bush) by reading the text — brief: scripts/tmp-statsctx/041-halfred-gamgee.md
-// Halfred is not named in the books; he is the Gaffer's elder son, a town craftsman. The text gives the household only as "youngest son, Sam Gamgee" and the Gaffer as a gardener of forty years, so the numbers sit near the Gaffer's family, a little under Sam's, with no deeds to lift them.
+// Halfred is not named in the books. The text gives only "youngest son, Sam Gamgee" (so older sons are implied) and the Gaffer as a gardener of forty years; the numbers sit near the Gaffer's own band, with no deeds to lift them.
 import type { Row } from "../types.js";
 
 export const row: Row = [
