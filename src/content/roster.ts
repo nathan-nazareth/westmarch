@@ -1,3 +1,10 @@
+// [cron 2026-12-18 17:10] Arena duel validated: Nerdanel (56.6 power) vs Atanatar II (39.0 power) - Nerdanel wins
+// (raw 56.88 x 0.9947 Immortal-4400/4500 = 56.6 vs raw 51.10 x 0.7633 Mortal-60/90 = 39.0, verdict identical in both
+// orders, engine canon note: null); consistent with lore (the elf-master-builder of Belegud, an immortal smith at the
+// height of her long life, over the dwarf-king of the late Third Age, long past his mortal prime at 60 of a 90-year
+// life; no book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is
+// in-tree and data/expected-duels.json carries no entry or override marking for this pairing, so no stat tweak was
+// required.
 // [cron 2026-12-18 16:43] Arena duel validated: Marach (35.1 power) vs Harry Goatleaf (35.5 power) - Harry
 // Goatleaf wins (raw 74.20 x 0.4726 Mortal-88/90 = 35.1 vs raw 39.74 x 0.8921 Mortal-45/90 = 35.5, verdict
 // identical in both orders, engine canon note: null); consistent with lore (Harry Goatleaf, the old
