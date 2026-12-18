@@ -1142,6 +1142,18 @@ export function wireSearchBoxes() {
               const otherEmpty = side === "a" ? !state.b : !state.a;
               status.textContent = `${match.name} selected — ${otherEmpty ? "choose the other warrior." : "press F or Enter to start the duel."}`;
             }
+            // The 280 ms auto-pick lands while the hands are still parked in
+            // the box: the pick rewrites the field to the warrior's name but
+            // never re-selects it, so a stray keystroke typed right after the
+            // pick appends to the settled name instead of replacing it, and a
+            // reader deep on a long page gets the "selected" line off-screen.
+            // Re-select the standing name (the same hand-off the tab/digit pick
+            // paths give) and bring the status line into view, matching every
+            // other hand-off in this module.
+            input.focus({ preventScroll: true });
+            input.select();
+            input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+            status?.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
           }
         }, 280);
       }
