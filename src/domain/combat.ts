@@ -141,6 +141,18 @@ const AGE_EFFECT: Float64Array = (() => {
 // plain string-compare branch (monomorphic for the JIT) plus one add and one
 // frozen-table read instead of a generic Record property lookup; the cells
 // are the same frozen values, so every power stays bit-identical.
+// Precomputed per-vigor-code table base: the row-major AGE_EFFECT layout
+// places code 0 (M) at offset 0, 1 (T) at 121 and 2 (I) at 242. A single
+// null-proto char→base read replaces the 3-way string-compare ternary the
+// in-band fast paths re-picked on every score (twice per duel plus every
+// standings build); the bases are the same frozen 0/121/242 the ternary
+// selected, and the ?? 0 keeps the ternary's fall-through for any value
+// outside the roster's M/T/I codes — every cell read stays bit-identical.
+const VIGOR_TABLE_BASE: Record<string, number> = Object.create(null);
+VIGOR_TABLE_BASE["M"] = 0;
+VIGOR_TABLE_BASE["T"] = 121;
+VIGOR_TABLE_BASE["I"] = 242;
+const vigorBase = (v: Vigor): number => VIGOR_TABLE_BASE[v] ?? 0;
 
 // Out-of-band fallback shared by ageEffect and scoreFighter: the original float
 // expressions, extracted so the integer fast paths pay no re-test of the
@@ -181,7 +193,7 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
     // property lookup (two per duel, one per scored side) — the JIT keeps
     // the branch monomorphic, and the bases are the same frozen 0/121/242,
     // so the cell read stays bit-identical.
-    return AGE_EFFECT[(vigorIn === "T" ? 121 : vigorIn === "I" ? 242 : 0) + n * 11 + d];
+    return AGE_EFFECT[vigorBase(vigorIn) + n * 11 + d];
   }
   return outOfBandAgeEffect(ageIn, maxAgeIn, vigorIn);
 }
@@ -316,7 +328,7 @@ export function powerScore(s: Stats): number {
   // every one-decimal power stays bit-identical.
   const factor: number =
     n <= 10 && d <= 10 && (n | d) >= 0
-      ? AGE_EFFECT[(vigor === "T" ? 121 : vigor === "I" ? 242 : 0) + n * 11 + d]!
+      ? AGE_EFFECT[vigorBase(vigor) + n * 11 + d]!
       : outOfBandAgeEffect(age, maxAge, vigor);
   // Write the finished power back onto the fighter under its declared `power`
   // field — the same deterministic write-back cache powerOf and resolveFight
