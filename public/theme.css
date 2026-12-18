@@ -2386,6 +2386,11 @@ hr {
   outline-offset: 2px;
 }
 
+/* A pressed file picker's browse button lifts its wash one step, so the tap answers with the same hover/active cadence the other tappable controls already hold. */
+::file-selector-button:active {
+  background: var(--surface-1);
+}
+
 /* Images and video never overflow their reading column: they shrink with the column and keep their aspect ratio, so a wide portrait or capture cannot push the layout sideways on a narrow screen. */
 img,
 video {
