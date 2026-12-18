@@ -1,3 +1,4 @@
+// [cron 2026-12-19 01:11] Arena duel validated: Emeldir (29.4 power) vs Rómendacil I (38.6 power) - Rómendacil I wins (raw 58.85 x 0.5000 Mortal = 29.4 vs raw 77.24 x 0.5000 Mortal = 38.6, verdict identical in both orders, engine canon note: null); consistent with lore (Rómendacil I, the man whose house of Rómendacil was famed for its prowess, over Emeldir; no book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak was required. (seed 657306706)
 // [cron 2026-12-18 23:43] Arena duel validated: Aerin (36.3 power) vs Uldor the Accursed (63.1 power) - Uldor wins
 // (raw 39.05 x 0.9294 Mortal-40/90 = 36.3 vs raw 65.12 x 0.9684 Mortal-34/90 = 63.1, verdict identical in both
 // orders, engine canon note: null); consistent with lore (Uldor, the Easterling whose betrayal doomed the
