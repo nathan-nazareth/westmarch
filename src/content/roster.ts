@@ -1,3 +1,10 @@
+// [cron 2026-12-18 21:00] Arena duel validated: Yavanna (94.2 power) vs Tar-Súrion (64.4 power) - Yavanna wins
+// (raw 94.17 x 1.00 Immortal-60000/60000 = 94.2 vs raw 67.00 x 0.9612 Tough-240/500 = 64.4, verdict identical in
+// both orders, engine canon note: null); consistent with lore (Yavanna, a Vala of the higher order, keeper of
+// all growing things, over Tar-Súrion, ninth King of Númenor and a mortal man of the later days; no book pits
+// the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree
+// (retired to data/expected-duels.json), which carries no entry or override marking for this pairing, so no
+// stat tweak was required. (seed 1672351852)
 // [cron 2026-12-18 19:40] Arena duel validated: Ilmarë (68.7 power) vs Bergil (19.5 power) - Ilmarë wins
 // (raw 72.16 x 0.9525 Immortal-40000/50000 = 68.7 vs raw 28.52 x 0.6852 Mortal-10/90 = 19.5, verdict identical in
 // both orders, engine canon note: null); consistent with lore (Ilmarë, handmaid of Varda of the Valar's host and
