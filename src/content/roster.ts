@@ -1,3 +1,10 @@
+// [cron 2026-12-18 18:18] Arena duel validated: Brego (37.3 power) vs Théodred (72.6 power) - Théodred wins
+// (raw 46.20 x 0.8084 Mortal-55/90 = 37.3 vs raw 78.76 x 0.9223 Mortal-41/90 = 72.6, verdict identical in both
+// orders, engine canon note: null); consistent with lore (Théodred, crown prince of Rohan and son of Théoden,
+// over Brego, the dwarf-warrior of Belegost who fell at the Nirnaeth; no book pits the two in single combat);
+// neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry pairing the two and no override marking, so no stat
+// tweak was required. (seed 631505718)
 // [cron 2026-12-18 17:10] Arena duel validated: Nerdanel (56.6 power) vs Atanatar II (39.0 power) - Nerdanel wins
 // (raw 56.88 x 0.9947 Immortal-4400/4500 = 56.6 vs raw 51.10 x 0.7633 Mortal-60/90 = 39.0, verdict identical in both
 // orders, engine canon note: null); consistent with lore (the elf-master-builder of Belegud, an immortal smith at the
