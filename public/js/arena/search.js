@@ -107,8 +107,8 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
   // score on the name-bearing words alone; only real words (length >= 2) are
   // kept, so a stopword-only query still degrades to the single-word tier.
   // "of" is dropped too: many roster aliases carry it as a link ("Feanor of the Noldor"),
-  // and as a bare word it matches no name, only dragging a multi-word average down.
-  const STOP_RE = /^(the|a|an|de|la|les|van|el|los|of)$/;
+  // and as a bare word it matches no name, only dragging a multi-word average down. "vs" and "and" are pasted-in joiners ("Gandalf vs Sauron" or "Sauron and Mordor" copied out of a recap): no roster name or alias spells itself as one of these, so they score nothing but dilute the every-word average of the names that match.
+  const STOP_RE = /^(the|a|an|de|la|les|van|el|los|of|and|vs)$/;
   const words = String(query)
     .split(/\s+/)
     .map(clean)
