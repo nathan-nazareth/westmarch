@@ -345,9 +345,9 @@ h1 {
 .powerline .powernum { color: var(--gold-bright); font-size: 1.05rem; /* The power figure sits in tabular numerals like the tape figures above, so a number that changes after a duel (the ⚡ re-tune) keeps identical digit widths and never nudges the card's right edge sideways. */ font-variant-numeric: tabular-nums; }
 
 /* ── Card verdict states ── */
-.card.defeated { filter: saturate(.3) brightness(.62); transform: scale(.985); border-color: #5a2a22; }
+.card.defeated { filter: saturate(.3) brightness(.62); transform: scale(.985); /* the defeated card's dimmed stroke mixes the arena's own --blood token into its panel edge instead of a frozen #5a2a22 hex, so a blood or border refresh re-tints the verdict border the same way the .arena frame's --panel-edge already does */ border-color: color-mix(in srgb, var(--blood) 50%, var(--panel-edge)); }
 .card.defeated .fname { color: #b06a5a; }
-.card.victorious { border-color: var(--gold); box-shadow: 0 0 42px rgba(201, 162, 39, .35); }
+.card.victorious { /* the champion's glow rides the shared --gold accent through color-mix instead of the frozen rgba(201,162,39,.35) that duplicates it, so a gold refresh reaches the victorious card's halo beside the --gold-wash and every other derived wash the sheet already holds */ border-color: var(--gold); box-shadow: 0 0 42px color-mix(in srgb, var(--gold) 35%, transparent); }
 .card.victorious .portrait { transform: scale(1.03); }
 
 /* ── Center column: the tale of the tape ── */

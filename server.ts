@@ -36,7 +36,17 @@ function imageFiles(): string[] {
   const now = imageNow();
   if (!imageFilesSnapshot || now - imageFilesSnapshot.at >= IMAGE_FILES_TTL_MS) {
     const files = readdirSync(IMAGES);
-    imageFilesSnapshot = { at: now, files, names: new Set(files) };
+    // On refresh, keep the warm Set if the directory is unchanged: a fresh
+    // Set allocation on every 30 s scan is pure churn when nothing was
+    // dropped in. The test runs only on the refresh path (never the hot
+    // per-request imageHas), and the reused Set holds the same members, so
+    // every membership answer stays byte-identical.
+    const prev = imageFilesSnapshot;
+    const names =
+      prev && prev.files.length === files.length && files.every((f) => prev.names.has(f))
+        ? prev.names
+        : new Set(files);
+    imageFilesSnapshot = { at: now, files, names };
   }
   return imageFilesSnapshot.files;
 }
