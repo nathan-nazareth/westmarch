@@ -77,25 +77,32 @@ export async function boot() {
     // with empty search boxes and no ranks, and the only signal today was a
     // blank page. Distinguish "we are running on cache" from "there is no
     // roster at all" so the former is a no-op and the latter reads clearly.
-    if (cached && Array.isArray(cached.characters) && cached.characters.length) {
+    const cachedUsable = !!(cached && Array.isArray(cached.characters) && cached.characters.length);
+    if (cachedUsable) {
       console.warn("Westmarch arena: live roster fetch failed — running on the cached roster.");
     } else {
       console.warn("Westmarch arena: live roster fetch failed and no cached roster is available — the arena is running with no data.");
-      // A reader with no roster and a dead connection used to get the only
-      // signal there is: empty search boxes and no ranks, with the reason
-      // buried in the console. Say it where they are already looking — the
-      // status slot under each search box, the same live region prefill
-      // writes its arrival lines into — so a screen reader announces it and a
-      // mouse reader sees why the field is empty, together with the one thing
-      // that fixes it. A slot that does not exist is left alone.
-      for (const side of ["a", "b"]) {
-        const st = document.getElementById(`search-status-${side}`);
-        if (!st) continue;
-        if (!st.hasAttribute("role")) st.setAttribute("role", "status");
-        if (!st.hasAttribute("aria-live")) st.setAttribute("aria-live", "polite");
-        st.textContent =
-          "The roster could not be loaded, so there is nobody to pit against anyone yet. Check the connection and reload the page to try again.";
-      }
+    }
+  }
+  // A reader with no roster at all used to get the only signal there is: empty
+  // search boxes and no ranks, with the reason buried in the console — and not
+  // only when the network threw. A server that answered with an error status,
+  // or shipped a body carrying no characters, walked the very same silent dead
+  // end. So decide it once, after the fetch settles: say it where they are
+  // already looking — the status slot under each search box, the same live
+  // region prefill writes its arrival lines into — so a screen reader announces
+  // it and a mouse reader sees why the field is empty, together with the one
+  // thing that fixes it. A slot that does not exist is left alone, and a roster
+  // that did arrive (fresh or cached) leaves every status line untouched.
+  const liveCount = store.roster && Array.isArray(store.roster.characters) ? store.roster.characters.length : 0;
+  if (!liveCount) {
+    for (const side of ["a", "b"]) {
+      const st = document.getElementById(`search-status-${side}`);
+      if (!st) continue;
+      if (!st.hasAttribute("role")) st.setAttribute("role", "status");
+      if (!st.hasAttribute("aria-live")) st.setAttribute("aria-live", "polite");
+      st.textContent =
+        "The roster could not be loaded, so there is nobody to pit against anyone yet. Reload the page to try again — if it keeps failing, the roster is temporarily unavailable.";
     }
   }
   refreshFooter(); // the fight count is no longer part of the roster payload
