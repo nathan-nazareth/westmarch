@@ -339,7 +339,7 @@ input.addEventListener("input", () => {
     if (!res.length) {
       const div = document.createElement("div");
       div.className = "opt none";
-      div.innerHTML = `<span class="sub">no such name in the book</span>`;
+      div.innerHTML = `<span class="sub">no such name in the book: “${esc(q)}”</span>`;
       drop.appendChild(div);
       // Offer a way forward instead of a dead end: the glossary searches the
       // same words, so a reader who typed a term can look it up from here.
