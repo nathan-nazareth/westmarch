@@ -231,14 +231,39 @@ function readOpenChapters(slug) {
 }
 
 /** Re-open the chapters remembered for this book, if any. Hoisted, so the
- *  render above can call it. */
+ *  render above can call it. Also lands the reader where they were: the
+ *  reader's reading position is the first open chapter — chapters open top to
+ *  bottom, so after returning from a glossary link (or re-opening the book)
+ *  scrolling to the first open fold resumes the read instead of stranding the
+ *  reader at the book's head, far above the place they had reached. A fresh
+ *  visit with no remembered folds (the common case) is left untouched: the
+ *  page simply stays where the navigation put it.
+ *
+ *  The scroll runs before the browser's own default "jump to top" settles,
+ *  using an instant scroll so it never fights a reduced-motion setting, and
+ *  is clamped to the book page itself so a shell that scrolls in a container
+ *  (rather than the window) still lands on the fold, the same guard the
+ *  "back to the top" button at the foot of a part applies.
+ */
 function restoreOpenChapters(slug, page) {
   if (!page) return;
   const open = new Set(readOpenChapters(slug));
   if (!open.size) return;
-  page.querySelectorAll(".reading-chapter").forEach((el, i) => {
-    if (open.has(i)) el.setAttribute("open", "");
+  const chapters = [...page.querySelectorAll(".reading-chapter")];
+  let firstOpen = -1;
+  chapters.forEach((el, i) => {
+    if (open.has(i)) {
+      el.setAttribute("open", "");
+      if (firstOpen < 0) firstOpen = i;
+    }
   });
+  if (firstOpen < 0) return;
+  const target = chapters[firstOpen];
+  if (!target) return;
+  target.scrollIntoView({ block: "start", behavior: "auto" });
+  if (target.getBoundingClientRect().top > window.innerHeight * 0.5) {
+    page.scrollIntoView({ block: "start", behavior: "auto" });
+  }
 }
 
 // `toggle` does not bubble, so this delegated listener runs in the capture

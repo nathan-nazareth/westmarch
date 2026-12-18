@@ -2308,6 +2308,8 @@ progress::-webkit-progress-value {
 
 meter {
   accent-color: var(--gold-bright);
+  /* The meter clips its own value fill to the rounded track, exactly like the progress bar above, so a webkit engine never paints the square fill past the rounded meter edge and the two value bars keep one shape. */
+  overflow: hidden;
 }
 
 /* The track behind a native meter bar takes the same soft charcoal wash as the progress track, so a gauge's empty part sits in the palette like a value bar's does. */
