@@ -25,6 +25,20 @@ mark {
   box-decoration-break: clone;
 }
 
+/* In forced-colours mode the gold wash flattens to the high-contrast canvas and
+   a highlighted search hit would lose its signal entirely, so the chip falls
+   back to the OS Highlight pair — the same fallback the :focus-visible ring
+   already takes in the forced-colours block below, declared once on the shared
+   floor so no page has to re-derive it. A highlight over a jumped-to or
+   searched passage still reads as one mark. An engine that does not know the
+   system colour drops the declaration and keeps the flattened wash. */
+@media (forced-colors: active) {
+  mark {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
 /* A passage a text-fragment link jumps to (:target-text) takes the same low-strength gold as selection, so a shared link's highlight sits inside the palette instead of the browser's default yellow. */
 ::target-text {
   background: color-mix(in srgb, var(--gold) 22%, transparent);
