@@ -38,6 +38,10 @@ export function loadHints() {
 
 function decorate(root) {
   if (!re || !map) return;
+  // The decoration below replaces text nodes with fragments, so the cached
+  // hop list is stale the moment it starts: drop it and let the next
+  // keypress re-collect the fresh set of words.
+  hintWords = null;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
@@ -94,6 +98,17 @@ function findKey(matched) {
 // focus move (arrows, Home and End, a click or a tap) hands the stop over
 // to the word the reader is actually on.
 let rovingWord = null;
+// One shared list of the page's glossed terms for the arrow/Home/End
+// hoppers: a densely glossed chapter carries hundreds of terms, and
+// re-querying the whole content tree on every keypress repaid that walk
+// on each hop. The list is rebuilt after each decorate() pass (the only
+// moment the set of terms changes), so a hop between repaints reads it
+// from memory.
+let hintWords = null;
+function wordsOf() {
+  hintWords ??= [...content().querySelectorAll(".hint-word")];
+  return hintWords;
+}
 function claimRoving(word) {
   if (rovingWord && rovingWord !== word) rovingWord.tabIndex = -1;
   rovingWord = word;
@@ -210,7 +225,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
   const word = e.target.closest?.(".hint-word");
   if (!word) return;
-  const words = [...content().querySelectorAll(".hint-word")];
+  const words = wordsOf();
   const i = words.indexOf(word);
   if (i === -1) return;
   // Wrap at either end: on the last word, ArrowRight circles back to the
@@ -234,7 +249,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "Home" && e.key !== "End") return;
   const word = e.target.closest?.(".hint-word");
   if (!word) return;
-  const words = [...content().querySelectorAll(".hint-word")];
+  const words = wordsOf();
   if (words.indexOf(word) === -1) return;
   e.preventDefault();
   focusWord(e.key === "Home" ? words[0] : words[words.length - 1]);
