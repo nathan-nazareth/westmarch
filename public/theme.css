@@ -2429,10 +2429,10 @@ summary {
   cursor: pointer;
 }
 
-/* A keyboard-focused details' summary shows the gold focus ring, so a disclosure reached by Tab is visible without a pointer. */
+/* A keyboard-focused details' summary shows the lifted-gold focus ring, so a disclosure reached by Tab is visible without a pointer — the ring's colour, width and set-off ride the shared --gold-bright, --focus-width and --focus-offset tokens, the same single source the global :focus-visible rule already holds, so a ring refresh re-tunes this disclosure ring beside every other ring in one place. */
 summary:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--gold-bright);
+  outline-offset: var(--focus-offset);
 }
 
 /* Embedded frames (iframe) take the same column cap as images and video and drop their default border, so an embedded page shrinks with the reading column and sits flush in the palette. */
