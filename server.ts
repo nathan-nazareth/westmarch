@@ -1093,25 +1093,42 @@ const lostPageGz = lostPageBuf ? gzipSync(lostPageBuf, GZIP_OPTS) : null;
 // work. "text/html; charset=utf-8" is exactly what res.type("html") emitted,
 // so the header is byte-identical.
 const LOST_PAGE_TYPE = "text/html; charset=utf-8";
+// Prebuild both complete 404 header sets at construction: crawler probes of
+// dead routes paid a res.status(404) plus one setHeader() call per header —
+// each validating and re-storing its own entry — before the body write. A
+// single res.writeHead(404, headers) with the retained objects merges the
+// status and the whole set in one call; the on-wire answer is byte-identical
+// (same status, same header names and values, same body).
+const LOST_PAGE_HEAD_GZ: Record<string, string> | null =
+  lostPageGz && lostPageBuf
+    ? {
+        "content-type": LOST_PAGE_TYPE,
+        "content-encoding": "gzip",
+        vary: "accept-encoding",
+        // Explicit length: without content-length Node frames the response
+        // with chunked transfer encoding, an extra header plus chunk framing
+        // (and the terminating zero-length chunk) on a body already fully in
+        // memory. String form is what Node serializes on the wire.
+        "content-length": String(lostPageGz.length),
+      }
+    : null;
+const LOST_PAGE_HEAD_ID: Record<string, string> | null = lostPageBuf
+  ? {
+      "content-type": LOST_PAGE_TYPE,
+      "content-length": String(lostPageBuf.length),
+    }
+  : null;
 app.use((_req, res) => {
-  res.status(404);
   if (lostPageBuf) {
-    res.setHeader("content-type", LOST_PAGE_TYPE);
-    if (lostPageGz && acceptsGzip(_req.headers["accept-encoding"])) {
-      res.setHeader("content-encoding", "gzip");
-      res.setHeader("vary", "accept-encoding");
-      // Explicit lengths on both branches: without content-length Node frames
-      // the response with chunked transfer encoding, which costs an extra
-      // header plus chunk framing (and the terminating zero-length chunk) on
-      // a body that is already fully in memory. The bytes and the status are
-      // unchanged either way.
-      res.setHeader("content-length", lostPageGz.length);
-      res.end(lostPageGz);
+    if (LOST_PAGE_HEAD_GZ && acceptsGzip(_req.headers["accept-encoding"])) {
+      res.writeHead(404, LOST_PAGE_HEAD_GZ);
+      res.end(lostPageGz!);
     } else {
-      res.setHeader("content-length", lostPageBuf.length);
+      res.writeHead(404, LOST_PAGE_HEAD_ID!);
       res.end(lostPageBuf);
     }
   } else {
+    res.status(404);
     res.send("Not found");
   }
 });
