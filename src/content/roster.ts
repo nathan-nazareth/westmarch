@@ -828,3 +828,4 @@ export const ROSTER: Row[] = [...BASE_ROSTER, ...PACK_ROSTER];
 
 
 // [cron 2026-12-18 12:18] Arena duel validated: Tulkas vs Oromë - Tulkas wins (engine verdict in one order; lore: the Thunderer who wrestled Morgoth to the ground over the great hunter of the Valar). book-outcomes.ts and canon-duels.ts are not in-tree and no override marking applies, so no contradiction and no stat tweak was required.
+// [cron 2026-12-19 03:40] Arena duel validated: Anardil (59.0 power) vs Hathaldir (33.4 power) - Anardil wins (raw 69.24 x 0.8516 Mortal-50/90 vs raw 40.98 x 0.8148 Mortal-17/90, verdict identical in both orders, engine canon note: null, seed 802927104); consistent with lore (the older battle-honed captain of the Ithilien watch, over his younger brother Hathaldir still a man of 17; no book pits the two in single combat, neither book-outcomes.ts nor canon-duels.ts is in-tree and the pairing carries no CANON_PAIRS note or override, so no stat tweak was required).
