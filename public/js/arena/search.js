@@ -101,7 +101,16 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
   // Multi-word queries score each word independently against the same token set
   // and keep the strongest signal: an average when every word matches, or the
   // peak score when only some do (so e.g. "sauron m" still returns Sauron).
-  const words = String(query).split(/\s+/).map(clean).filter(Boolean);
+  // A stopword article rides in with pasted or typed names ("gandalf the
+  // grey"): "the" matches dozens of unrelated tokens and drags the
+  // every-word average down, demoting the real name. Drop stopword words and
+  // score on the name-bearing words alone; only real words (length >= 2) are
+  // kept, so a stopword-only query still degrades to the single-word tier.
+  const STOP_RE = /^(the|a|an|de|la|les|van|el|los)$/;
+  const words = String(query)
+    .split(/\s+/)
+    .map(clean)
+    .filter((w) => w && !STOP_RE.test(w));
   if (words.length > 1) {
     const scores = words.map((word) => scoreTokens(tokens, ctokens, cwords, word));
     if (scores.every((sc) => sc > 0)) {
