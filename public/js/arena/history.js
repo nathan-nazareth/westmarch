@@ -184,6 +184,19 @@ function wireHistoryList(ul) {
         // other hand-off scroll in the arena does.
         inputA.scrollIntoView({ block: "center", behavior: scrollBehavior() });
         inputA.select();
+        // The same hand-off pulse every other focus hand-off in the arena
+        // uses (prefill, the picker's suggestion door, the replay fallback
+        // door below): a brief outline glow makes the key hand-off visible to
+        // a mouse reader who tapped the empty-chronicle door, without stealing
+        // the focus a keyboard reader already owns. Skipped under reduced
+        // motion, and riding the shared --focus-width token like the rest.
+        if (!REDUCED) {
+          const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+          inputA.animate(
+            [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+            { duration: 500, easing: "ease-out" },
+          );
+        }
         // The empty chronicle's door is the arena's only hand-off without the
         // brief outline pulse: a mouse reader tapping "Choose two warriors"
         // got no visible cue that the search box just took their hands — the
