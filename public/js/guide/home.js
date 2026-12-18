@@ -247,6 +247,44 @@ const readingBanner = `
   // nothing, so the query and each name are both stripped of their diacritics
   // before comparing — the same folding the category keys already do.
   const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  // "Did you mean" for a filter miss: a miss on a decent-length query is
+  // usually a typo, so score the query against every entry name the book
+  // carries (the same diacritic-folded strings the filter compares with) and
+  // offer the closest few. Only short queries (≤ 3) skip the doors — there a
+  // single letter off is not a typo, just a search.
+  // One walk of the entries builds both the names to score and their links:
+  // dedupe by folded name so a name carried in two groups keeps one door, and
+  // keep the first (topmost) link so the doors open where the reader saw it.
+  const entryNames = [];
+  const hrefFor = new Map();
+  for (const a of content().querySelectorAll(".toc-group .toc-links a")) {
+    const n = a.textContent.trim();
+    if (!n || hrefFor.has(fold(n))) continue;
+    hrefFor.set(fold(n), a.getAttribute("href"));
+    entryNames.push(n);
+  }
+  const lev = (a, b) => {
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      for (let j = 1; j <= b.length; j++)
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  };
+  const suggestFor = (q, limit = 3) => {
+    const cap = Math.max(2, Math.floor(q.length / 3));
+    return [...new Set(
+      entryNames
+        .map((n) => [lev(q, fold(n)), n])
+        .filter(([d]) => d && d <= cap)
+        .sort((x, y) => x[0] - y[0])
+        .map(([, n]) => n),
+    )].slice(0, limit);
+  };
   $("toc-filter")?.addEventListener("input", (e) => {
     const q = fold(
        e.target.value
@@ -268,7 +306,27 @@ const readingBanner = `
     // A filter that hides everything reads as a broken book; say plainly that
     // no entry matched instead of leaving a wall of empty groups.
     const status = $("toc-filter-status");
-    if (status) status.hidden = !(q && anyVisible === 0);
+    if (status) {
+      if (q && anyVisible === 0) {
+        status.hidden = false;
+        // A miss on a decent-length query is often a typo: offer the closest
+        // entries as one-click doors instead of leaving the reader to retype
+        // what the book already carries. Every name in the DOM is scored
+        // (folded, like the filter itself), so a hit shows even when it sits
+        // in a group the filter just hid.
+        const doors = suggestFor(q)
+          .map((n) => {
+            const href = hrefFor.get(fold(n));
+            return href ? ` <a href="${esc(href)}">${esc(n)}</a>` : "";
+          })
+          .join("");
+        status.innerHTML =
+          "Nothing in the grouped entries answers that — try a shorter or better-spelled name." +
+          (doors ? ` Did you mean ${doors}?` : "");
+      } else {
+        status.hidden = true;
+      }
+    }
   });
   // A reader parked on the filter who typed a miss or a too-narrow query can
   // back out with one well-known key: Escape clears the text and re-shows every
