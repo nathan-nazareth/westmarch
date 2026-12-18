@@ -2594,3 +2594,18 @@ q::after {
   font-style: normal;
 }
 
+/* An intentional insertion (ins) rides the shared gold accent through color-mix instead of the engine's thick green underline, so a marked addition reads inside the palette the same way a highlighted passage already does; it keeps the shared underline geometry — the 0.2em offset, the thin 1px stroke and ink-skipping — so an inserted word lines up on the shared rule beside links. The deletion (del) recedes to the muted tone on the same geometry instead of the engine's default strike, so struck text sits one step behind the live reading column. */
+ins {
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--gold) 60%, transparent);
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: auto;
+}
+
+del {
+  color: var(--text-mute);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: auto;
+}
+
