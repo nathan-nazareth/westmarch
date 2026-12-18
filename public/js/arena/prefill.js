@@ -315,13 +315,23 @@ export function prefill() {
       const near = searchRoster(slug, standInSlug ?? null)
         .filter((c) => c.duellable !== false && c.slug !== standInSlug && c.slug !== otherSlug)
         .slice(0, 3);
-      if (near.length)
+      if (near.length) {
+        // A shared link may carry the sharer's chronicle view (?hist-offset /
+        // ?hist-asc); the URL rewrite at the end of prefill keeps both through
+        // every link it writes. The one-click doors must keep them too, or a
+        // tap on "did you mean" fixes the side but silently snaps the
+        // reader's chronicle back to the top in the default order.
+        const extra = ["hist-offset", "hist-asc"]
+          .map((k) => (params.get(k) !== null ? `&${k}=${esc(params.get(k))}` : ""))
+          .filter(Boolean)
+          .join("");
         msg += ` Did you mean ${near
           .map(
             (c) =>
-              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}${location.hash}">${esc(c.name)}${isEldest(c) ? ` ⚡${UNKNOWN}` : ` ⚡${c.power}`}</a>`,
+              `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}${extra}${location.hash}">${esc(c.name)}${isEldest(c) ? ` ⚡${UNKNOWN}` : ` ⚡${c.power}`}</a>`,
           )
           .join(" · ")}?`;
+      }
     }
     const status = document.getElementById(`search-status-${side}`);
     // Append as HTML, not textContent: the picker's miss line can already
