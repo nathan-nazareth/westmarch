@@ -2584,3 +2584,9 @@ summary {
   cursor: pointer;
 }
 
+/* A quotation's marks set upright even inside italic or slanted type, so an em-dash of quoted speech never carries the surrounding emphasis onto its punctuation — the classic printed-book behaviour; an engine without the quote pseudo-elements keeps its own marks. */
+q::before,
+q::after {
+  font-style: normal;
+}
+
