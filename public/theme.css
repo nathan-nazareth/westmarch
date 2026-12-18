@@ -1873,6 +1873,8 @@ del,
 s {
   color: var(--text-mute);
   text-decoration-color: var(--ember);
+  /* The strike line skips the letters it crosses, so a struck word stays legible under the rule — the same ink-skipping the link and underline rules already carry. */
+  text-decoration-skip-ink: auto;
 }
 
 ins {
