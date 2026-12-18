@@ -212,7 +212,12 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") hideTip();
 });
 document.addEventListener("pointerdown", (e) => {
-  if (!e.target.closest?.(".hint-word")) hideTip();
+  // Tapping the word itself keeps the tip: hideTip() takes it off, then the
+  // focusin hookup below re-anchors it to the tapped word (re-centered on its
+  // box), so a touch reader who re-taps the term they are on reads the gloss
+  // again instead of losing it — only a press on anything else dismisses.
+  const word = e.target.closest?.(".hint-word");
+  if (!word || tip?.hidden || tipFor !== word) hideTip();
 });
 // Hover alone never reaches a keyboard reader: focus in now shows the
 // gloss on the word the pointer would have rested on, and focus out takes
