@@ -2288,6 +2288,8 @@ optgroup:disabled {
 /* A native progress or meter bar paints its fill in the lifted gold the caret and the focus ring already carry, and its track in the same soft charcoal wash the cue region and the disabled fields sit on, so a value bar in the arena or on a form reads in the palette instead of the engine's default blue on white. An engine that keeps its own progress styling ignores the declarations and stays unchanged. */
 progress {
   accent-color: var(--gold-bright);
+  /* The fill and track round their own corners on the xs step, so the bar's overflow is clipped, otherwise a webkit engine paints the square value fill past the rounded track's edge and the two corners of the bar read square next to the rounded track beside it. */
+  overflow: hidden;
 }
 
 /* The track behind a native progress bar takes the same soft charcoal wash as the cue region, so the empty part of the bar sits in the palette instead of the engine's default grey. */
