@@ -137,6 +137,32 @@ function relTime(foughtAt) {
   return t.getFullYear() === new Date().getFullYear() ? label : `${s.slice(0, 4)}-${label}`;
 }
 
+/* The exact stamp behind a "… ago" label, spelled for a reader: the raw row
+   value is a machine string ("2026-12-11T03:15") that reads as debug output
+   when it is hovered. Formats in the reader's own locale when the stamp
+   parses, and hands the raw value back untouched when it does not, so a
+   mis-stamped row still shows whatever it carries instead of "Invalid Date". */
+function absTime(foughtAt) {
+  if (!foughtAt || foughtAt === "undefined" || foughtAt === "null") return "";
+  const raw = String(foughtAt);
+  const t = new Date(raw.slice(0, 16).replace(" ", "T"));
+  if (isNaN(t)) return raw;
+  try {
+    return t.toLocaleString(undefined, {
+      weekday: "short",
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch {
+    // A runtime without locale data falls back to the raw stamp: a hover that
+    // shows less than it did before is better than a hover that shows nothing.
+    return raw;
+  }
+}
+
 function wireHistoryList(ul) {
   if (historyClickWired) return;
   historyClickWired = true;
@@ -630,8 +656,9 @@ export async function loadHistory() {
     // Stamp the row with its fought_at so a light one-minute clock can refresh
     // the "… ago" labels without rebuilding the list.
     // The relative label re-stamps every minute; the title keeps the exact
-    // timestamp hoverable so a user can pin down when a fight actually happened.
-    const when = `<span class="when" data-when="${esc(f.fought_at)}" title="${esc(f.fought_at)}">${esc(relTime(f.fought_at))}</span>`;
+    // moment hoverable in a reader's own date format, so a user can pin down
+    // when a fight actually happened without reading a raw machine stamp.
+    const when = `<span class="when" data-when="${esc(f.fought_at)}" title="${esc(absTime(f.fought_at))}">${esc(relTime(f.fought_at))}</span>`;
     if (wa && lb && store.bySlug.has(wa) && store.bySlug.has(lb)) {
       html += `<li><button class="hist-row" type="button" title="Replay this matchup" data-winner-slug="${wa}" data-loser-slug="${lb}"><span>↻ Replay: <span class="w">${esc(f.winner)}</span> bested <span class="l">${esc(f.loser)}</span></span>${when}</button><button class="hist-copy" type="button" title="Copy a shareable link to this matchup" aria-label="Copy link: ${esc(f.winner)} vs ${esc(f.loser)}" data-copy-a="${wa}" data-copy-b="${lb}">⧉</button></li>`;
     } else {
