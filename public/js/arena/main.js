@@ -683,13 +683,19 @@ document.addEventListener("keydown", (e) => {
       // handoffs do: a reader sent here by "n" should see the finish line
       // instead of a silent box.
       const st = document.getElementById(`search-status-${side}`);
-      if (st)
+      if (st) {
         st.textContent =
           state.a && state.b
-            ? "Press F to resolve the current pair, or type a replacement here."
+            ? "Press F to resolve the current pair."
             : state.a
               ? "Choose the other warrior, then F starts the duel."
               : "Pick a warrior, then fill the other side.";
+        // A settled page can sit long enough that the slot's status line is
+        // just off-screen (a shared link or the "n" handoff both land readers
+        // there): bring the message into view the same "nearest" way the "f"
+        // shortcut's status update in this file does, so the cue actually shows.
+        st.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+      }
     }
     return;
   }

@@ -1450,7 +1450,10 @@ mark { color: var(--ink); }
   height: auto;
   clip: auto;
   margin: 0;
-  padding: .5rem 1rem;
+  /* The focused skip link's breathing room rides the shared spacing steps
+     instead of free 8px/16px literals, so a spacing-scale refresh re-tunes
+     the slab beside every other sp- step in the sheet — one source. */
+  padding: var(--sp-2) var(--sp-4);
   /* The focused skip link's slab rides the shared charcoal and gold tokens instead of two frozen hexes, so a palette refresh reaches the affordance the same way it reaches every other gold wash in the sheet — one accent source, no literal. */
   background: var(--surface-1, #14100a);
   color: var(--gold, #c9a227);
