@@ -2639,3 +2639,16 @@ del {
   text-decoration-skip-ink: auto;
 }
 
+/* A field the reader has left in a bad state (:user-invalid) takes the ember alert tone for its border, so a rejected entry reads inside the palette beside the misspelling squiggle instead of only the engine's own bubble. It waits on :user-invalid rather than :invalid, so a pristine empty field never looks wrong before anyone has typed into it, and a focused invalid field's ring takes the same ember, so the keyboard path sees the same signal as the mouse one. An engine without the pseudo-class drops both rules and keeps its own validation paint. */
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  border-color: color-mix(in srgb, var(--ember) 65%, var(--border));
+}
+
+input:user-invalid:focus-visible,
+textarea:user-invalid:focus-visible,
+select:user-invalid:focus-visible {
+  outline-color: var(--ember);
+}
+
