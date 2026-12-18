@@ -2486,3 +2486,8 @@ rp {
   color: var(--text-mute);
 }
 
+/* Bidirectional isolates (bdi) keep their own embedding, so a name written in the other direction never reorders the words around it in the reading column. */
+bdi {
+  unicode-bidi: isolate;
+}
+
