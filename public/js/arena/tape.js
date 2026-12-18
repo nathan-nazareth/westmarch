@@ -54,7 +54,7 @@ export function updateCenter() {
   // mid-pick sees not just who stands where but how the matchup leans —
   // the same ⚡ reading the tape's toggle button prints.
   const pwOf = (c) => `⚡${isEldest(c) ? UNKNOWN : (Number.isFinite(c.power) ? c.power.toFixed(1) : "—")}`;
-  if (both) document.title = `${state.a.name} ${pwOf(state.a)} vs ${state.b.name} ${pwOf(state.b)} — ${baseTitle}`;
+  if (both) document.title = `${state.a.name} ${pwOf(state.a)} vs ${state.b.name} ${pwOf(state.b)}${state.a.slug === state.b.slug ? " — the same warrior stands on both sides" : ""} — ${baseTitle}`;
   else if (state.a) document.title = `${state.a.name} ${pwOf(state.a)} — choose the challenger — ${baseTitle}`;
   else if (state.b) document.title = `${state.b.name} ${pwOf(state.b)} — choose the rival — ${baseTitle}`;
   else document.title = baseTitle;
