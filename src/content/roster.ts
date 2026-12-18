@@ -1,3 +1,12 @@
+// [cron 2026-12-18 16:43] Arena duel validated: Marach (35.1 power) vs Harry Goatleaf (35.5 power) - Harry
+// Goatleaf wins (raw 74.20 x 0.4726 Mortal-88/90 = 35.1 vs raw 39.74 x 0.8921 Mortal-45/90 = 35.5, verdict
+// identical in both orders, engine canon note: null); consistent with lore (Harry Goatleaf, the old
+// man-watchman of Bree's West-gate, who lived out his days in the Shire, over Marach, the Man, Chief of
+// the Third House and first patriarch of the Hadorians, long past his mortal prime at 88 of a 90-year
+// life; no book pits the two in single combat); neither
+// src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak
+// was required. (seed 1797591412)
 // [cron 2026-12-18 16:24] Arena duel validated: Gwindor (71.4 power) vs Uglúk (71.2 power) - Gwindor wins
 // (raw 96.53 x 0.7397 Immortal-800/4500 = 71.4 vs raw 71.22 x 1.00 Tough-110/200 = 71.2, verdict identical in
 // both orders, engine canon note: null); consistent with lore (Gwindor, son of Eärendil the Half-elven and brother
