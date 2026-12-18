@@ -137,6 +137,20 @@ const dataFs: DataFs = {
     // the same invariant readText above keeps.
     if (hit) dirCache.delete(dir);
     dirCache.set(dir, { at: now, entries });
+    if (dirCache.size > 1024) {
+      // Bound the directory-listing cache the same way readText bounds
+      // contentCache: without a cap a long-lived server retains one entry per
+      // distinct directory name forever, and the verse/night-shift listing
+      // routes' repeated listDir calls keep paying a growing hash table. Map
+      // iteration order is insertion order, so dropping from the front is
+      // cheap and keeps the 512 most-recent listings warm.
+      const evict = dirCache.keys();
+      for (let i = 0; i < 512; i++) {
+        const key = evict.next().value;
+        if (key === undefined) break;
+        dirCache.delete(key);
+      }
+    }
     return entries;
   },
 };
