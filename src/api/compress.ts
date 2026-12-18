@@ -34,11 +34,36 @@ const acceptsGzipCache = new Map<string, boolean>();
 // would relearn identically) and the boolean is unchanged for every input.
 let lastAcceptEncoding: string | null = null;
 let lastAcceptsGzip = false;
+// L2 slot for the second-hottest read: the local server answers more than one
+// visitor at a time, and the hot JSON path alternates between their recurring
+// Accept-Encoding values (a browser and a monitor, Chrome and Firefox), so the
+// single last-used slot above misses every other call and falls back to the
+// Map probe - which hashes the whole ~80-character header string on each of
+// them. A second slot keeps that alternation answering in one string compare,
+// the same L1/L2 shape the JSON gzip cache in server.ts already uses: a hit in
+// L2 promotes into L1 and demotes the old L1 into L2, and the Map-hit and
+// first-parse paths below demote the same way, so the slots always hold the
+// two most recently served values. The parse is deterministic per header
+// value, so both slots mirror the Map's cells exactly (they survive a cap
+// clear, which only forgets entries the parse would relearn identically) and
+// the boolean is unchanged for every input.
+let prevAcceptEncoding: string | null = null;
+let prevAcceptsGzip = false;
 export function acceptsGzip(acceptEncoding: string | null | undefined): boolean {
   if (!acceptEncoding) return false;
   if (acceptEncoding === lastAcceptEncoding) return lastAcceptsGzip;
+  if (acceptEncoding === prevAcceptEncoding) {
+    const hit = prevAcceptsGzip;
+    prevAcceptEncoding = lastAcceptEncoding;
+    prevAcceptsGzip = lastAcceptsGzip;
+    lastAcceptEncoding = acceptEncoding;
+    lastAcceptsGzip = hit;
+    return hit;
+  }
   const cached = acceptsGzipCache.get(acceptEncoding);
   if (cached !== undefined) {
+    prevAcceptEncoding = lastAcceptEncoding;
+    prevAcceptsGzip = lastAcceptsGzip;
     lastAcceptEncoding = acceptEncoding;
     lastAcceptsGzip = cached;
     return cached;
@@ -71,6 +96,8 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
   }
   if (acceptsGzipCache.size >= ACCEPTS_GZIP_CACHE_MAX) acceptsGzipCache.clear();
   acceptsGzipCache.set(acceptEncoding, result);
+  prevAcceptEncoding = lastAcceptEncoding;
+  prevAcceptsGzip = lastAcceptsGzip;
   lastAcceptEncoding = acceptEncoding;
   lastAcceptsGzip = result;
   return result;
