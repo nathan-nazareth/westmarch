@@ -37,6 +37,12 @@ mark {
     background: Highlight;
     color: HighlightText;
   }
+
+  /* In forced-colours mode the caption band's soft charcoal wash flattens to the high-contrast canvas and a captioned video's subtitles would lose their signal beside the mark chip's own fallback, so the cues fall back to the same OS Highlight pair the mark chip above already takes, declared once on the shared floor so no page has to re-derive it. An engine without the cue pseudo-element drops the declaration and keeps its own band. */
+  ::cue {
+    background: Highlight;
+    color: HighlightText;
+  }
 }
 
 /* A passage a text-fragment link jumps to (:target-text) takes the same low-strength gold as selection, so a shared link's highlight sits inside the palette instead of the browser's default yellow. */

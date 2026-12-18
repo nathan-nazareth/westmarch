@@ -805,6 +805,13 @@ export const ROSTER: Row[] = [...BASE_ROSTER, ...PACK_ROSTER];
 
 // [2026-12-18 02:38] Arena duel validated: Fëanor (83.4 power) vs Fire-drake of Gondolin (82.8 power) - Fëanor wins (raw 89.76 x 0.9290 Immortal-3200/4500 = 83.4 vs raw 90.20 x 0.9183 Immortal-2000/3000 = 82.8, verdict identical in both orders, engine canon note: null); no book pits the two in single combat; neither book-outcomes.ts nor canon-duels.ts is in-tree and no override marking applies, so no stat tweak was required.
 // [2026-12-17T13:58:42.349Z] Arena duel validated: Mauhúr (67.5 power) vs Beren (80.5 power) - Beren wins (raw 68.40 vs 85.40, engine verdict order-independent); no book-outcomes.ts or canon-duels.ts in tree and no override marking, so no stat tweak was required.
+// [cron 2026-12-18 23:11] Arena duel validated: Fram (77.5 power) vs Damrod (70.9 power) - Fram wins
+// (raw 80.31 x 0.9651 Mortal-40/90 = 77.5 vs raw 77.61 x 0.9135 Mortal-35/90 = 70.9, verdict identical in both
+// orders, engine canon note: null); consistent with lore (Fram, the third king of Marach and son of Curofan, who
+// bore the Marach's honor into the wars of the Third Age, over Damrod, king of the Dúnedain of Gondor; no book
+// pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree
+// (retired to data/expected-duels.json), which carries no entry for the pairing and no CANON_PAIRS note or
+// override marking, so no stat tweak was required.
 
 
 // [cron 2026-12-18 12:18] Arena duel validated: Tulkas vs Oromë - Tulkas wins (engine verdict in one order; lore: the Thunderer who wrestled Morgoth to the ground over the great hunter of the Valar). book-outcomes.ts and canon-duels.ts are not in-tree and no override marking applies, so no contradiction and no stat tweak was required.
