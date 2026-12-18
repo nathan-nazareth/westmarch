@@ -196,6 +196,23 @@ document.addEventListener("keydown", (e) => {
   next.focus();
 });
 
+// Home / End hop straight to the first / last glossed term of the page -
+// the keyboard reader's equivalent of jumping to the edge, but they keep
+// their hands on the term set instead of re-Tabbing through every word in
+// between. Intercepted only while a hint word actually has focus (the
+// e.target check), so Home / End in real inputs and on the page body keep
+// their native behaviour; the existing focus hookup lifts the landed
+// word's gloss along the way.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Home" && e.key !== "End") return;
+  const word = e.target.closest?.(".hint-word");
+  if (!word) return;
+  const words = [...content().querySelectorAll(".hint-word")];
+  if (words.indexOf(word) === -1) return;
+  e.preventDefault();
+  (e.key === "Home" ? words[0] : words[words.length - 1]).focus();
+});
+
 // ── Page hookup ──
 
 // Every page paints #content — watch it once, decorate whatever lands there.
