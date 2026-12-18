@@ -197,19 +197,6 @@ function wireHistoryList(ul) {
             { duration: 500, easing: "ease-out" },
           );
         }
-        // The empty chronicle's door is the arena's only hand-off without the
-        // brief outline pulse: a mouse reader tapping "Choose two warriors"
-        // got no visible cue that the search box just took their hands — the
-        // focus ring is keyboard-reader hardware. Add the same --focus-width
-        // pulse every other hand-off (prefill, the replay fallback, the
-        // Resolve button) uses, skipped under reduced motion the way they are.
-        if (!REDUCED) {
-          const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
-          inputA.animate(
-            [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
-            { duration: 500, easing: "ease-out" },
-          );
-        }
       }
       return;
     }
