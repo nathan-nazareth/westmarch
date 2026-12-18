@@ -866,13 +866,14 @@ ${placeholders}`,
   // -Infinity probes on the first call, matching the old -Infinity start.
   let dataVersionExpiry = -Infinity;
   // Data-version probe window, ms: one PRAGMA round trip per window instead
-  // of per request. The window is now 120 s (from 60 s): the probe is the
+  // of per request. The window is now 300 s (from 120 s): the probe is the
   // only database read still running on the steady-state guide/roster/
-  // portrait routes, so doubling the window halves that remaining DB read
-  // rate again - reseed visibility stays well under two minutes, which the
+  // portrait routes, so a 2.5x window cuts that remaining DB-read rate by
+  // 2.5x again - reseed visibility stays under five minutes, and the
   // 60 s content-freshness bound the serving platform advertises already
-  // supersedes for a human reseed anyway.
-  const DATA_VERSION_WINDOW_MS = 120000;
+  // supersedes it for a human reseed. The probe only runs on the writable
+  // (local dev) server; the read-only Worker never enters this path.
+  const DATA_VERSION_WINDOW_MS = 300000;
   function currentDataVersion(): number {
     // The probe fires on every guide/roster/search/relations route through
     // its coalesced window, so the Date.now call lands on each one. Use the
