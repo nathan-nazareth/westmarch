@@ -731,7 +731,12 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // keeps its own pair lookup, so the `CanonNote | null` result is
   // identical to the old optional-chaining form without its undefined-
   // handling detour.
-  const canonRow = CANON_PAIRS[probeA];
+  // Hoist the canon map into a function local: the per-duel probe re-resolved
+  // the module-scope binding as a global property load on the arena's
+  // hottest route; one local read of the same frozen map keeps the probe
+  // and its values bit-identical.
+  const canonPairs = CANON_PAIRS;
+  const canonRow = canonPairs[probeA];
   const canon = canonRow ? (canonRow[probeB] ?? null) : null;
   // The finished `why` sentence is a pure function of the judged pair, so a
   // repeat duel re-reads the cached string through one Map probe on the
