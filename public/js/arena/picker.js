@@ -211,6 +211,19 @@ function wireQuickFocus() {
         other.focus({ preventScroll: true });
         other.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         if (typeof other.select === "function") other.select();
+        return;
+      }
+      // Both boxes settled while the hands are still parked in one: give the
+      // same handoff the document-level path offers from anywhere - arm the
+      // enabled Resolve button one stroke from the fight instead of typing a
+      // "/" (no warrior name or alias contains one) into a settled query.
+      if (other && t.value.trim() && other.value.trim()) {
+        const btn = $("fight-btn");
+        if (btn && !btn.disabled) {
+          e.preventDefault();
+          btn.focus({ preventScroll: true });
+          btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+        }
       }
       return;
     }
