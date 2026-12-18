@@ -176,7 +176,17 @@ document.addEventListener("mouseover", (e) => {
   if (word) showTip(word);
 });
 document.addEventListener("mouseout", (e) => {
-  if (e.target.closest?.(".hint-word")) hideTip();
+  // The tip sits just above the word, so a reader who slides the pointer
+  // up onto it (to read a longer gloss) would otherwise lose it the
+  // instant the word leaves the pointer. Treat a move into the tip as a
+  // stay; a move away from both word and tip still dismisses.
+  const fromTip = e.target.closest?.(".hint-tip");
+  if (fromTip) {
+    if (!e.relatedTarget?.closest?.(".hint-word")) hideTip();
+    return;
+  }
+  const intoTip = e.relatedTarget?.closest?.(".hint-tip");
+  if (e.target.closest?.(".hint-word") && !intoTip) hideTip();
 });
 window.addEventListener("scroll", hideTip, { passive: true });
 window.addEventListener("blur", hideTip);
