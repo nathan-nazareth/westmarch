@@ -1,3 +1,12 @@
+// [cron 2026-12-18 23:43] Arena duel validated: Aerin (36.3 power) vs Uldor the Accursed (63.1 power) - Uldor wins
+// (raw 39.05 x 0.9294 Mortal-40/90 = 36.3 vs raw 65.12 x 0.9684 Mortal-34/90 = 63.1, verdict identical in both
+// orders, engine canon note: null); consistent with lore (Uldor, the Easterling whose betrayal doomed the
+// Nirnaeth Arnoediad and who carried Ulmo's curse, a battle-hardened man of the East with martial stats far
+// above Aerin, Húrin's kinswoman wedded to the Easterling Brodda whose noted act in the books was hiding
+// Morwen's bread from his own table - a minor, non-martial figure; no book pits the two in single combat);
+// neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry for the pairing and no CANON_PAIRS note or override
+// marking, so no stat tweak was required.
 // [cron 2026-12-18 21:00] Arena duel validated: Yavanna (94.2 power) vs Tar-Súrion (64.4 power) - Yavanna wins
 // (raw 94.17 x 1.00 Immortal-60000/60000 = 94.2 vs raw 67.00 x 0.9612 Tough-240/500 = 64.4, verdict identical in
 // both orders, engine canon note: null); consistent with lore (Yavanna, a Vala of the higher order, keeper of
