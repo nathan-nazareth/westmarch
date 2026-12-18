@@ -607,19 +607,12 @@ document.addEventListener("click", (e) => {
   swapSides();
 });
 
-// The swap button advertises its S shortcut to assistive tech, matching Resolve and Copy.
-  const swapBtnHint = $("swap-btn");
-  if (swapBtnHint) swapBtnHint.setAttribute("aria-keyshortcuts", "s");
-
-// "s" swaps the two sides for keyboard users.
-document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "s" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  if (!state.a || !state.b || state.resolving) return;
-  e.preventDefault();
-  swapSides();
-});
+// "s" from anywhere is owned by tape.js ("S to swap, from anywhere"): its
+// listener handles both the armed swap and the locked-state pulse, skips tape
+// rows / text fields / native selects, and guards key auto-repeat. A second
+// document-level "s" handler here double-fired on top of it — a plain S on
+// a settled duel swapped twice and landed back on the same lineup, reading
+// to the reader as a dead key — so the legacy copy was removed.
 // After a verdict, "n" starts the next duel without hunting for the button.
 const newBtn = $("new-btn");
 newBtn.setAttribute("aria-keyshortcuts", "n");
