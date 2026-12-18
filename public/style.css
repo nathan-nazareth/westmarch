@@ -487,7 +487,7 @@ h1 {
   font: inherit; font-size: .85rem;
   color: var(--parchment);
   background: transparent;
-  border: 1px solid var(--panel-edge);
+  border: var(--hairline) solid var(--panel-edge); /* the ghost button's stroke rides the shared --hairline token instead of a free 1px, the same single-source rule the .searchbox, .dropdown, .card and .search-clear borders above already follow */
   border-radius: var(--radius-lg);
   padding: var(--space-2) 13px;
   min-height: var(--control-height);
