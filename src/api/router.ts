@@ -2083,11 +2083,18 @@ const HOT_FIGHT_SCAN = 8;
         // is byte-identical).
         dst.length = 0;
         let dstLen = 0;
+        // Hoist the name-map lookup off the retained map onto one local: the
+        // backfill rebuild re-resolves `names.get` by property read on every
+        // per-row lookup — the arena's most-polled endpoint rebuilds this
+        // page on every flush batch — so one local drops two index-signature
+        // reads per row off the hot rebuild walk. The values are the same
+        // Map.prototype.get results, so every resolved name is byte-identical.
+        const nameGet = names.get;
         for (let i = 0; i < rows.length; i++) {
           const r = rows[i] as any;
           const row = dbRowPool[i];
-          row.winner = names.get(r.winner_id) ?? "?";
-          row.loser = names.get(r.loser_id) ?? "?";
+          row.winner = nameGet(r.winner_id) ?? "?";
+          row.loser = nameGet(r.loser_id) ?? "?";
           row.fought_at = r.fought_at;
           dst[dstLen++] = row;
         }
