@@ -53,7 +53,7 @@ export function updateCenter() {
   // The power figures ride the title too: a reader who backgrounds the tab
   // mid-pick sees not just who stands where but how the matchup leans —
   // the same ⚡ reading the tape's toggle button prints.
-  const pwOf = (c) => `⚡${isEldest(c) ? UNKNOWN : c.power}`;
+  const pwOf = (c) => `⚡${isEldest(c) ? UNKNOWN : (Number.isFinite(c.power) ? c.power.toFixed(1) : "—")}`;
   if (both) document.title = `${state.a.name} ${pwOf(state.a)} vs ${state.b.name} ${pwOf(state.b)} — ${baseTitle}`;
   else if (state.a) document.title = `${state.a.name} ${pwOf(state.a)} — choose the challenger — ${baseTitle}`;
   else if (state.b) document.title = `${state.b.name} ${pwOf(state.b)} — choose the rival — ${baseTitle}`;
@@ -88,7 +88,7 @@ export function updateCenter() {
   if (tapeToggle) {
     tapeToggle.hidden = !both;
     // The Eldest has no power to print — see the tape rows.
-    const pw = (c) => `⚡${isEldest(c) ? UNKNOWN : c.power}`;
+    const pw = (c) => `⚡${isEldest(c) ? UNKNOWN : (Number.isFinite(c.power) ? c.power.toFixed(1) : "—")}`;
     const winnerName = state.a && state.b ? `${state.a.name} ${pw(state.a)} · ${state.b.name} ${pw(state.b)}` : null;
     // Respect the collapsed state: re-rendering must not relabel a hidden tape
     // as open ("the tale of the tape — …") — it would lie about the button's
@@ -310,7 +310,7 @@ export function toggleTape() {
       // Expanded: restore the winner summary that updateCenter prints for the
       // auto-shown tape, so a manual expand reads as rich as a re-render
       // instead of dropping to a bare "Hide full comparison".
-      const pw = (c) => `⚡${isEldest(c) ? UNKNOWN : c.power}`;
+      const pw = (c) => `⚡${isEldest(c) ? UNKNOWN : (Number.isFinite(c.power) ? c.power.toFixed(1) : "—")}`;
       const both = state.a && state.b;
       if (both) {
         const summary = `${state.a.name} ${pw(state.a)} · ${state.b.name} ${pw(state.b)}`;
