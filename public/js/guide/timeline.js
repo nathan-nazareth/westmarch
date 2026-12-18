@@ -104,6 +104,29 @@ export async function renderTimeline() {
     if (push) history.replaceState(null, "", era === "all" ? "/guide/timeline" : `/guide/timeline#${era}`);
   };
   chips.forEach((chip) => chip.addEventListener("click", () => choose(chip.dataset.era || "all")));
+  // A chip bar is a row of choices, so a keyboard reader should be able to walk
+  // it with the arrow keys instead of tabbing past every chip to reach the next
+  // age. Left/Right step along the row and wrap at the ends; Home/End jump to
+  // the first and last chip. The keys only move the hands — Enter and Space
+  // still choose, exactly as a click does — so nothing is filtered behind the
+  // reader's back. Up/Down are left alone on purpose: they keep scrolling the
+  // page for a reader whose focus happens to rest on a chip. One delegated
+  // listener on the bar, so no chip is wired twice.
+  const chipBar = content().querySelector(".tl-chips");
+  chipBar?.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const at = chips.indexOf(document.activeElement);
+    if (at === -1 || chips.length === 0) return;
+    const last = chips.length - 1;
+    const to = e.key === "ArrowRight" ? (at === last ? 0 : at + 1)
+      : e.key === "ArrowLeft" ? (at === 0 ? last : at - 1)
+      : e.key === "Home" ? 0
+      : e.key === "End" ? last
+      : -1;
+    if (to === -1) return;
+    e.preventDefault();
+    chips[to].focus();
+  });
   // A link like /guide/timeline#first opens already filtered to that era.
   const fromHash = location.hash.replace(/^#/, "");
   if (fromHash && sections.some((s) => s.id === `tl-${fromHash}`)) choose(fromHash, false);
