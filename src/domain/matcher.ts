@@ -126,9 +126,16 @@ export function lev(a: string, b: string): number {
     // cur[j - 1] at that cell), so every distance — and every fuzzy verdict —
     // stays bit-for-bit identical. lev is the hottest code in the search path:
     // one call per candidate token per fuzzy branch of a 284-fighter scan.
+    // The row spans only the stripped middle: nn columns, not b's full n.
+    // Columns past nn read stale cells from the shared buffers (undefined
+    // outside them, so NaN cells) and could never feed column nn — the
+    // distance lives at prev[nn] and the DP only carries left-to-right — so
+    // those iterations were pure waste on every row, and they were most of
+    // the work exactly when a token shared a long suffix. Every distance,
+    // and every fuzzy verdict, is bit-for-bit unchanged.
     let diag = prev[0];
     let left = i;
-    for (let j = 1; j <= n; j++) {
+    for (let j = 1; j <= nn; j++) {
       const up = prev[j];
       const v = min(diag + (ai === bChars[j - 1] ? 0 : 1), up + 1, left + 1);
       cur[j] = v;
