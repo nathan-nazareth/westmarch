@@ -999,11 +999,21 @@ app.use("/images", (req, res, next) => {
       res.status(304).end();
       return;
     }
-    res.setHeader("content-type", mime);
-    res.setHeader("cache-control", CACHE_ASSET);
-    res.setHeader("content-length", entry.buf.length);
-    if (req.method === "HEAD") res.status(200).end();
-    else res.status(200).end(entry.buf);
+    // One header pass instead of four. This route is the server's hottest
+    // asset path, and every 200 answer paid four separate setHeader() calls
+    // before the body write — each one validating and re-storing its own
+    // header entry. res.writeHead(status, headers) takes the status and the
+    // whole header set in a single call, and merges with the etag already
+    // stored above, so the answer on the wire is byte-identical: same 200,
+    // same four headers, same body, and the same bodyless HEAD branch.
+    res.writeHead(200, {
+      etag: entry.etag,
+      "content-type": mime,
+      "cache-control": CACHE_ASSET,
+      "content-length": entry.buf.length,
+    });
+    if (req.method === "HEAD") res.end();
+    else res.end(entry.buf);
   } catch {
     next(); // file missing or unreadable: let express.static answer
   }
