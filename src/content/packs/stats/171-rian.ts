@@ -1,6 +1,7 @@
 // Arena stats for Rían.
 // Set from The Silmarillion, Children of Húrin and the Annals by reading the text — brief: scripts/tmp-statsctx/171-rian.md
-// Book evidence: "gentle of heart and loved neither hunting nor war… a singer and a maker of songs"; wedded two months before Unnumbered Tears; fled alone into the wild, was fostered-for-son by the Grey-elves, then laid herself down on the Haudh-en-Ndengin.
+// Book evidence: "gentle of heart and loved neither hunting nor war… a singer and a maker of songs" (Children of Húrin); she fled distraught into the wild, the Grey-elves of Mithrim fostered her son, and she laid herself down on the Haudh-en-Ndengin (Silmarillion, Of Túrin Turambar).
+// Low WEAPON and EXP: a woman of no martial practice who never fought; MENT carries her resolve in grief, age ~25 (Huor's wife, born a year after Huor).
 import type { Row } from "../types.js";
 
 export const row: Row = [
@@ -9,7 +10,7 @@ export const row: Row = [
   "Man",           // species — exactly as the brief has it
   "the First Age", // faction — exactly as the brief has it
   30,              // strength
-  75,              // mental
+  65,              // mental
   20,              // weapon
   35,              // agility
   20,              // experience

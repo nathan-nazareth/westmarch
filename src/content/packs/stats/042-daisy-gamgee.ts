@@ -1,6 +1,6 @@
 // Arena stats for Daisy Gamgee.
 // Set from The Lord of the Rings by reading the text - brief: scripts/tmp-statsctx/042-daisy-gamgee.md
-// Daisy is never named in the books; she is a Gamgee of Bagshot Row (old Ham Gamgee, the Gaffer, "and Marigold and all"). No deeds: she is the eldest daughter, older than Sam, so her numbers sit with the quiet, domestic end of the Gamgee household, a Shire hobbit with no warlike record.
+// Daisy is never named in the books; the Gaffer's household is (LotR I.1: old Ham Gamgee of Bagshot Row; RK: "the Gaffer and Marigold and all"). No deeds and no age given: the brief makes her the eldest daughter, older than Sam, so her numbers sit at the quiet, domestic end of the Gamgee household, a Shire hobbit with no warlike record.
 import type { Row } from "../types.js";
 
 export const row: Row = [

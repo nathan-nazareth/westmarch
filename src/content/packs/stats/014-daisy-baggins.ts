@@ -1,6 +1,6 @@
 // Arena stats for Daisy Baggins.
 // Set from The Lord of the Rings (Appendix C, the Baggins of Hobbiton family tree) by reading the text - brief: scripts/tmp-statsctx/014-daisy-baggins.md
-// Daisy appears only as a name in the Baggins genealogy (born 1350), with no deeds; she is an elderly Baggins lady of the Shire by the close of the Red Book, so her numbers sit at the quiet, unwarlike end of the Shire band, near Lobelia.
+// Daisy appears only as a name in the Baggins genealogy (born 1350, daughter of Dudo, wife of Griffo Boffin), with no deeds; at about 70 when the story ends in 1420 she sits at the quiet, unwarlike end of the Shire band, near Old Noakes.
 import type { Row } from "../types.js";
 
 export const row: Row = [

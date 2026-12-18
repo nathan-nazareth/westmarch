@@ -1,7 +1,7 @@
 // Arena stats for Elendur.
 // Set from The Silmarillion and The Lord of the Rings by reading the text — brief: scripts/tmp-statsctx/142-elendur.md
-// Silmarillion ("Of the Rings of Power"): Isildur's "three elder sons, Elendur, Aratan, and Ciryon", slain with him at the Gladden Fields, while Valandil, the youngest, stayed in Imladris. LotR II.2 (Boromir's tale): "the ruin of the Gladden Fields", Ohtar the esquire the sole witness.
-// Elendur is the eldest of Isildur's warrior sons, on campaign with his father: a Dúnadan prince in his prime, not a king and not described in battle alone; numbers sit below Húrin and Beren, above the Men of Galdor's line.
+// Silmarillion ("Of the Rings of Power"): Isildur's "three elder sons, Elendur, Aratan, and Ciryon", slain with him at the Gladden Fields while the youngest, Valandil, stayed in Imladris. LotR II.2 (Boromir's account): "the ruin of the Gladden Fields", the three elder sons lost on campaign with their father.
+// The books give no age for Elendur; 40 is a plausible prime for an eldest son on the Last Alliance campaign (Man, M, max 90). Numbers sit below Húrin and Beren (the great mortal fighters), near Barahir's and Galdor's band.
 import type { Row } from "../types.js";
 
 export const row: Row = [

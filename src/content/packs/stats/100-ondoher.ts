@@ -1,6 +1,7 @@
 // Arena stats for Ondoher.
-// Set from The Silmarillion (Appendix, the Kings of Gondor) and Unfinished Tales (the Line of Ondoher) by reading the text — brief: scripts/tmp-statsctx/100-ondoher.md
-// Evidence: "Ondohir [Ondoher] and both his sons Faramir and Artamir fell in battle against an alliance of the Wainriders and the Haradrim" in 1944; the king's own northern army was broken and Earnil, the southern captain, rescued it. No personal feats are recorded, so he is set as a fighting king of the waning line, below Earnil II (Eärnil) and level with the lords of his age.
+// Set from the Gondor king-line in the History of Middle-earth notes on the Kings (.tmp-books/home/home-5.txt, Ondohir entry) by reading the text — brief: scripts/tmp-statsctx/100-ondoher.md
+// Evidence: "Ondohir and both his sons Faramir and Artamir fell in battle against an alliance of the Wainriders and the Haradrim" (1944). No personal feat is recorded; he is a fighting king of a waning line, a little below Eärnil II, whose southern army won the victory that followed.
+// Age: the notes give 157 years (or 107 in another text), beyond the 90-year span set for Men, so age is set to 60, an old king at war.
 import type { Row } from "../types.js";
 
 export const row: Row = [

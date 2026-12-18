@@ -1,6 +1,6 @@
 // Arena stats for Carc.
 // Set from The Hobbit by reading the text — brief: scripts/tmp-statsctx/212-carc.md
-// Hobbit ch. 13 "Inside Information": Carc is "the old raven" whose son Róac says "Carc is dead, but he was well known to you once"; the dwarves' own "wise and famous pair, old Carc and his wife" kept the ravens of Ravenhill above the guard-chamber in Thrór's day. Carc's wisdom and memory are the core; his arms are not described.
+// Hobbit ch. 12 "Inside Information": Balin recalls "old Care and his wife" as a "wise and famous pair" of ravens above the guard-chamber on Ravenhill; Róac says "Carc is dead, but he was well known to you once." Carc is remembered for memory and counsel, not arms; the last sight of him is "getting blind" and "hardly" able to fly.
 import type { Row } from "../types.js";
 
 export const row: Row = [
@@ -9,11 +9,11 @@ export const row: Row = [
   "Raven",         // species — exactly as the brief has it
   "Erebor",        // faction — exactly as the brief has it
   20,              // strength
-  70,              // mental
-  12,              // weapon
-  75,              // agility
-  80,              // experience
-  170,             // age
+  72,              // mental
+  15,              // weapon
+  50,              // agility
+  78,              // experience
+  185,             // age
   "The old raven of Ravenhill, father of Roäc.",  // blurb
   [200, "T"],      // vigour is "I", "T" or "M"
 ];

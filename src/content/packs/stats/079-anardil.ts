@@ -1,6 +1,6 @@
 // Arena stats for Anardil.
-// Set from the Silmarillion (Akallabêth, the Heirs of Elendil) and The History of Middle-earth (home-5, the king-list of the Southern Line) by reading the text - brief: scripts/tmp-statsctx/079-anardil.md
-// Anardil is named in no book of the four: only the king-list gives him, sixth of the Southern Line, son of Eärendil, born T.A. 136 and dying T.A. 411, with no deed recorded. A long, quiet reign of a line still strong in arms, so he sits with the middling kings of Gondor (cf. Castamir, Eärnil II), not with the great warriors.
+// Set from The Silmarillion (Akallabêth, the Heirs of Elendil) and the king-list in The History of Middle-earth (home-5) by reading the text - brief: scripts/tmp-statsctx/079-anardil.md
+// Anardil is not named in the four books of the corpus' narrative; the king-list gives him as the sixth of the Southern Line, son of Eärendil, reigning T.A. 136-411, with no deed recorded. The Silmarillion says the line of Meneldil waned in later days, so he sits with the middling kings of Gondor (cf. Castamir, Eärnil II), not the great warriors.
 import type { Row } from "../types.js";
 
 export const row: Row = [
