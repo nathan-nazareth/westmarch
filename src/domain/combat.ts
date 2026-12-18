@@ -148,21 +148,15 @@ const AGE_EFFECT: Float64Array = (() => {
   return Float64Array.from(t);
 })();
 
-// powerScore and ageEffect's in-band fast path select the vigor base with a
-// plain string-compare branch (monomorphic for the JIT) plus one add and one
-// frozen-table read instead of a generic Record property lookup; the cells
-// are the same frozen values, so every power stays bit-identical.
-// The precomputed per-vigor-code table base: the row-major AGE_EFFECT layout
-// places code 0 (M) at offset 0, 1 (T) at 121 and 2 (I) at 242. The lookup
-// is a straight three-way strict-equality chain instead of a null-proto
-// dictionary read: a dictionary-mode property lookup hashes the key string
-// and probes the backing store on every score (twice per duel plus every
-// standings build), while the comparisons compile to pointer/length compares
-// against the constants — one or two of them for the roster's M/T/I codes,
-// and the trailing 0 keeps the old `?? 0` fall-through for any value outside
-// them, so every cell read stays bit-identical.
-const vigorBase = (v: Vigor): number =>
-  v === "M" ? 0 : v === "T" ? 121 : v === "I" ? 242 : 0;
+// The in-band fast paths (ageEffect and scoreFighter) select the vigor base
+// by inlining a monomorphic string-compare ternary directly at each call
+// site: the former module-scope function wrapper added a frame the
+// interpreted warm-up path (and the pre-JIT flush of every duel POST) paid
+// twice per duel plus every standings build. The straight three-way chain
+// keeps each call to pointer/length compares against the constants. The
+// row-major AGE_EFFECT layout places code 0 (M) at offset 0, 1 (T) at 121
+// and 2 (I) at 242; the trailing 0 keeps the old `?? 0` fall-through for
+// any value outside M/T/I, so every cell read stays bit-identical.
 
 // Out-of-band fallback shared by ageEffect and scoreFighter: the original float
 // expressions, extracted so the integer fast paths pay no re-test of the
@@ -203,7 +197,7 @@ export function ageEffect(ageIn: number, maxAgeIn: number, vigorIn: Vigor): numb
     // property lookup (two per duel, one per scored side) — the JIT keeps
     // the branch monomorphic, and the bases are the same frozen 0/121/242,
     // so the cell read stays bit-identical.
-    return AGE_EFFECT[vigorBase(vigorIn) + n * 11 + d];
+    return AGE_EFFECT[(vigorIn === "M" ? 0 : vigorIn === "T" ? 121 : vigorIn === "I" ? 242 : 0) + n * 11 + d];
   }
   return outOfBandAgeEffect(ageIn, maxAgeIn, vigorIn);
 }
@@ -338,7 +332,7 @@ export function powerScore(s: Stats): number {
   // every one-decimal power stays bit-identical.
   const factor: number =
     n <= 10 && d <= 10 && (n | d) >= 0
-      ? AGE_EFFECT[vigorBase(vigor) + n * 11 + d]!
+      ? AGE_EFFECT[(vigor === "M" ? 0 : vigor === "T" ? 121 : vigor === "I" ? 242 : 0) + n * 11 + d]!
       : outOfBandAgeEffect(age, maxAge, vigor);
   // Write the finished power back onto the fighter under its declared `power`
   // field — the same deterministic write-back cache powerOf and resolveFight
