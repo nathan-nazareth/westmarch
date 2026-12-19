@@ -1070,7 +1070,20 @@ app.use("/images", (req, res, next) => {
       // back hit pays the one delete+set on a short name key — negligible
       // next to the response write — and the entry object and the byte
       // accounting are unchanged either way.
-      if (imageCacheMostRecent !== name) {
+      // Skip the reinsertion entirely while neither budget is exceeded: the
+      // drain only ever evicts from the front, and it cannot run at all while
+      // the cache holds at most IMAGE_CACHE_MAX entries and
+      // IMAGE_CACHE_MAX_BYTES, so the recency order this delete+set maintains
+      // buys nothing on that request. In that steady state — the normal one,
+      // since the entry cap is sized to cover the whole images/ directory —
+      // every warm portrait GET drops the two Map hash probes and the
+      // re-insertion and answers with the same entry object and the same
+      // bytes. Once either budget is exceeded the refresh runs exactly as
+      // before, so eviction order under pressure is unchanged.
+      if (
+        imageCacheMostRecent !== name &&
+        (imageCache.size > IMAGE_CACHE_MAX || imageCacheBytes > IMAGE_CACHE_MAX_BYTES)
+      ) {
         imageCache.delete(name);
         imageCache.set(name, entry);
         imageCacheMostRecent = name;
