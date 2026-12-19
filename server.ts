@@ -477,25 +477,34 @@ app.use("/api", async (req, res) => {
         // headers object re-dispatches a property load on every JSON request
         // for a value held one scope up. The captured value is byte-for-byte
         // identical, so the compress/skip decision is unchanged.
+        // The content-type is identical on both compression outcomes: fold it
+        // into the single writeHead below with the status and the per-arm
+        // content-encoding/length headers. The asset and 404 routes above
+        // already answer through this one-call merge instead of a chain of
+        // setHeader() calls, and this is the hottest JSON delivery path on
+        // the server: each former setHeader validated and re-stored its own
+        // entry before the body write, and res.status() added a frame of its
+        // own. One writeHead(status, headers) lands the same status, the
+        // same header names and values and the same body — byte-identical on
+        // the wire — with the per-response header work folded into one call.
         const acceptsGz = acceptsGzip(apiReq.acceptEncoding);
-        // The content-type is identical on both compression outcomes: hoist
-        // the single setHeader off the per-branch paths so the hottest
-        // per-request work pays it once instead of in each arm.
-        res.setHeader("content-type", "application/json; charset=utf-8");
         if (acceptsGz && worthCompressing(jsonStr.length)) {
           const gz = gzipCached(jsonStr);
-          res.setHeader("content-encoding", "gzip");
-          // end() instead of send(): content-type, content-encoding and the
-          // length are all set here, so send()'s Buffer-branch bookkeeping
-          // (charset sniff, etag re-derivation) is pure overhead on the
-          // arena's hottest JSON delivery path — end() writes the same bytes
-          // with the same headers, one frame of work fewer per response.
-          res.setHeader("content-length", gz.length);
-          res.status(result.status).end(gz);
+          res.writeHead(result.status, {
+            "content-type": "application/json; charset=utf-8",
+            "content-encoding": "gzip",
+            // String form: Node serializes it on the wire exactly the way
+            // the setHeader number did.
+            "content-length": String(gz.length),
+          });
+          res.end(gz);
         } else {
           const buf = jsonBuffer(jsonStr);
-          res.setHeader("content-length", buf.length);
-          res.status(result.status).end(buf);
+          res.writeHead(result.status, {
+            "content-type": "application/json; charset=utf-8",
+            "content-length": String(buf.length),
+          });
+          res.end(buf);
         }
         break;
       }
