@@ -577,20 +577,18 @@ ${placeholders}`,
     // Hoist the trim level into a stack local: the no-op early-out is the
     // steady-state path for every periodic request, so the guard reads a stack
     // value instead of re-resolving the closure cell on each call.
-    if (!fightQueueLen) {
-      // Queue empty: only a due trim justifies opening the write
-      // transaction. The due test is the precomputed trimDueIdle flag, set
-      // at the end of every successful flush, so the steady-state no-op
-      // call (the dominant case: periodic probes between inline flushes)
-      // pays one boolean read here instead of re-reading the total and
-      // trimmed-level closure cells plus the two compares on every call.
-      // The flag is derived from the same slack test as the post-flush
-      // guard below, recomputed whenever totalFights advances, so it can
-      // never outdate the values the no-op path would have read — a queue-
-      // empty flush that is not due skips exactly the transactions the
-      // old arithmetic guard skipped.
-      if (!trimDueIdle) return;
-    }
+    // Queue empty and no trim due: nothing justifies opening the write
+    // transaction, so the steady-state no-op call (the dominant case:
+    // periodic probes between inline flushes) returns on one short-circuited
+    // two-boolean read instead of the nested-branch form the guard used to
+    // pay (an entered block plus a second conditional inside it). The due
+    // test is the precomputed trimDueIdle flag, set at the end of every
+    // successful flush, and derived from the same slack test as the
+    // post-flush guard below, recomputed whenever totalFights advances, so
+    // it can never outdate the values the no-op path would have read — a
+    // queue-empty flush that is not due skips exactly the transactions the
+    // old arithmetic guard skipped.
+    if (!fightQueueLen && !trimDueIdle) return;
     beginFightWrite.run();
     try {
       // Flush only when rows are queued: with an empty queue the walk inserts
