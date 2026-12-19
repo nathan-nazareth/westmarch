@@ -2781,3 +2781,14 @@ h6 {
   text-box-trim: trim-start;
   text-box-edge: cap;
 }
+
+/* Anchor jumps on a long page ease the scroll instead of teleporting the reader, so the gold wash of a jumped-to passage settles under a moving read rather than snapping into view all at once — the same quiet-motion rule the shared duration and ease tokens already hold for the transitions in both pages. The easing respects the OS motion setting: a reader who asks for reduced motion keeps the instant jump, and an engine without the property keeps its default step. */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
