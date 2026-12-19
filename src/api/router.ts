@@ -1691,10 +1691,18 @@ const HOT_FIGHT_SCAN = 8;
         const scanFrom = hotLen > HOT_FIGHT_SCAN ? hotLen - HOT_FIGHT_SCAN : 0;
         for (let i = hotLen - 1; i >= scanFrom; i--) {
           const ha = hotA[i];
-          const hb = hotB[i];
-          if ((ha === a && hb === b) || (ha === b && hb === a)) {
-            result = hotResult[i];
-            break;
+          // Guard the hotB load behind the a-slot compare: a and b are
+          // distinct (the self-duel check above 404s an identical pair), so
+          // a slot's a-field matching neither a nor b can never be a hit —
+          // the second load and the two b-compares are dropped on every
+          // cold slot of the arena's hottest write route, and a hot slot
+          // still lands on the identical result.
+          if (ha === a || ha === b) {
+            const hb = hotB[i];
+            if ((ha === a && hb === b) || (ha === b && hb === a)) {
+              result = hotResult[i];
+              break;
+            }
           }
         }
       }
