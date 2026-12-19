@@ -644,7 +644,7 @@ footer code { color: var(--gold); background: var(--panel-raised); /* The footer
 
 /* ── Canon-duel notes, famous duels, panels (appended) ── */
 .famous { margin: 0; text-align: center; font-size: .76rem; color: #5d5344; line-height: 1.9; }
-.famous a { color: var(--quiet); text-decoration: none; border-bottom: 1px dotted #4d4436; }
+.famous a { color: var(--quiet); text-decoration: none; border-bottom: var(--hairline) dotted var(--panel-edge); } /* the note link's dotted stroke rides the shared --hairline and --panel-edge tokens instead of a free 1px and a frozen hex, the same single-source rule the arena's CTA border already follows */
 .famous a:hover { color: var(--gold); border-bottom-color: var(--gold); }
 .verdict-canon-wrap { margin-top: 12px; padding-top: 10px; border-top: 1px solid #241d16; }
 .verdict-canon { margin: 0; font-size: .88rem; color: #cbbfa8; font-style: italic; line-height: 1.55; }
