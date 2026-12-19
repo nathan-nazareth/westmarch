@@ -186,6 +186,26 @@ document.addEventListener("click", (e) => {
   if (page.getBoundingClientRect().top > window.innerHeight * 0.5) page.scrollIntoView({ block: "start", behavior });
 });
 
+// Keyboard mirror of that same button: Home, when the reader is not typing,
+// jumps back to the top of the part and parks the keys on the fold toggles.
+// The native Home only moves the scroll — and moves nothing at all when the
+// page scrolls inside a container — so a keyboard reader who has run to the
+// foot of a long part was left there with no way back to the controls. It
+// carries the same guards as the "o"/"x" mirrors below and stays inert unless
+// the page actually offers the button, so native Home survives everywhere else.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Home" || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  const page = document.querySelector(".reading-page");
+  if (!page || !page.querySelector("button[data-reading-top]")) return;
+  e.preventDefault();
+  const behavior = scrollBehavior();
+  page.querySelector("button[data-action]")?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior });
+  if (page.getBoundingClientRect().top > window.innerHeight * 0.5) page.scrollIntoView({ block: "start", behavior });
+});
+
 // Keyboard mirrors of the two toggle buttons, scoped to a reading book page:
 // when the reader is not typing, "o" opens every chapter and "x" closes them,
 // so the whole book folds in one keypress without hunting for the buttons in
