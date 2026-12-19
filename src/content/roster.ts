@@ -5,6 +5,15 @@
 // since retired from frontier service; no book pits the two in single combat); neither
 // src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json),
 // which carries no entry or override marking for this pairing, so no stat tweak was required. (seed 99552300)
+// [cron 2026-12-20 00:19] Arena duel validated: Narmacil II (54.5 power) vs Ponto Baggins (29.0 power) -
+// Narmacil II wins (raw 71.48 x 0.7622 Mortal-60/90 = 54.5 vs raw 33.60 x 0.8631 Mortal-70/130 = 29.0, verdict
+// identical in both orders, deterministic engine verdict, engine canon note: null); consistent with lore
+// (Narmacil II, twenty-ninth King of Gondor of the House of Ecthelion - the Wainriders' victims named him the
+// twenty-ninth King - a king who commanded the White Tower at its height, over Ponto Baggins, a minor Baggins
+// relative of Bilbo's who kept to the Shire and never took a blade; no book pits the two in single combat);
+// neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak was
+// required. (seed 1454392774)
 // [cron 2026-12-19 21:43] Arena duel validated: Telchar (65.7 power) vs Minardil (48.6 power) - Telchar wins (raw
 // 67.53 x 0.9727 Tough-350/700 = 65.7 vs raw 70.36 x 0.6903 Mortal-180/240 = 48.6, verdict identical in both orders,
 // deterministic, engine canon note: null); consistent with lore (Telchar, the master-smith of Nogrod who forged
