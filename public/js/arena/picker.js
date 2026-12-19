@@ -231,6 +231,17 @@ function wireQuickFocus() {
         if (typeof other.select === "function") other.select();
         return;
       }
+      // The rival slot already holds a name and this one is still waiting:
+      // a slash can never be part of any warrior name or alias, so typing it
+      // here only glues the box — swallow it and re-select the empty field,
+      // so the reader's hands stay exactly where the next name will be typed
+      // instead of landing a stray character in the slot to be named.
+      if (other && !t.value.trim() && other.value.trim()) {
+        e.preventDefault();
+        t.focus({ preventScroll: true });
+        t.select();
+        return;
+      }
       // Both boxes settled while the hands are still parked in one: give the
       // same handoff the document-level path offers from anywhere - arm the
       // enabled Resolve button one stroke from the fight instead of typing a

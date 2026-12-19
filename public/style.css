@@ -219,6 +219,8 @@ h1 {
   transition: background var(--duration-fast) var(--ease);
 }
 .dropdown::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+/* An active drag on the list lifts the thumb one more step to the muted tone — the same base/hover/active signal the themed document scrollbar already holds, so grabbing the match list reads as the same quiet three-stage lift everywhere. */
+.dropdown::-webkit-scrollbar-thumb:active { background: var(--text-mute); }
 @keyframes dropdownIn {
   from { opacity: 0; transform: translateY(-4px); }
   to   { opacity: 1; transform: translateY(0); }
