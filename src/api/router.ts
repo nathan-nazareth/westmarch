@@ -1616,12 +1616,19 @@ const HOT_FIGHT_SCAN = 8;
 
     if (path === "/api/fight" && req.method === "POST") {
       const body = req.body as { a?: string; b?: string } | null;
+      // Hoist the two name fields into locals at the door: the check, the
+      // self-duel test and the resolver below each re-loaded body?.a /
+      // body?.b (one null guard plus a property read per use); one guarded
+      // load keeps the optional-chain off every subsequent use — same
+      // values, same branches, no behaviour change.
+      const aIn = body?.a;
+      const bIn = body?.b;
       // A name is a string: anything else — an object, a number, an array —
       // would throw deep in the matcher, so it is refused at the door.
-      if (typeof body?.a !== "string" || typeof body?.b !== "string" || !body.a || !body.b)
+      if (typeof aIn !== "string" || typeof bIn !== "string" || !aIn || !bIn)
         return json({ error: "Provide two fighters." }, 400);
-      if (body.a === body.b) return json({ error: "A warrior cannot duel himself." }, 400);
-      const [a, b] = fightCharacters(body.a, body.b);
+      if (aIn === bIn) return json({ error: "A warrior cannot duel himself." }, 400);
+      const [a, b] = fightCharacters(aIn, bIn);
       if (!a || !b) return json({ error: "Unknown fighter." }, 404);
       // Folk and relics have a page in the Red Book but no duel record: the
       // books never pitted them against a warrior, so the arena refuses.
