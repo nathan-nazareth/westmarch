@@ -303,9 +303,11 @@ input[type="range"] {
   -webkit-user-select: none;
 }
 
-/* Media players' native controls ride the same deep gold accent, so a video or audio scrubber and play badge read inside the palette beside the other value controls; the value bars themselves ride the lifted gold their own fills carry, one source further down, so no stale accent declaration competes with them. An engine that does not apply accent-color to media controls keeps its own native chrome. */
+/* Media players' native controls ride the same deep gold accent, so a video or audio scrubber and play badge read inside the palette beside the other value controls; progress and meter gauges join the same accent step, so a loading or load-average bar reads in the palette beside the value bars rather than in the engine's default blue. The value bars themselves ride the lifted gold their own fills carry, one source further down, so no stale accent declaration competes with them. An engine that does not apply accent-color to these controls keeps its own native chrome. */
 video,
-audio {
+audio,
+progress,
+meter {
   accent-color: var(--gold-deep);
 }
 

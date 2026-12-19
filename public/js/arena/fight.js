@@ -120,6 +120,12 @@ function wireDuelKey() {
             // the empty-slot branch above gives.
             input.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
             input.select();
+            // A mouse user pressing Enter on a mirror-staged board got only a
+            // silent focus shift: flash the input's outline the same brief way
+            // the empty-slot hand-off above does, so the replacement's landing
+            // spot is visible even when the input sat above the fold. Skipped
+            // under reduced motion, like every other pulse in the file.
+            if (!REDUCED) pulseOutline(input);
           }
         }
       } else {
