@@ -2668,3 +2668,10 @@ tt {
 i {
   font-style: italic;
 }
+
+/* A field the reader has left in a bad state also carries a faint ember wash behind its text, so a bad entry reads at a glance on the dark palette instead of leaning on the hairline border tint alone. It is painted as a flat background-image layer rather than a background-color, so the wash stacks over whatever surface the field already holds instead of replacing it, and it rides the same low-strength color-mix idiom the selection, mark and output washes already use. An engine without the pseudo-class drops the rule and keeps its own validation paint. */
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  background-image: linear-gradient(color-mix(in srgb, var(--ember) 8%, transparent), color-mix(in srgb, var(--ember) 8%, transparent));
+}
