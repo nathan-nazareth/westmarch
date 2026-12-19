@@ -91,6 +91,9 @@ mark {
    one wash; an engine that does not know the property keeps its own highlight. */
 :root {
   -webkit-tap-highlight-color: color-mix(in srgb, var(--gold) 18%, transparent);
+  /* The root pins text inflation to 100%, so a phone held in landscape never scales the shared type stack up behind the measure and line-height the page already set; every size on this floor is declared in rem, so nothing on desktop or Android moves. An engine that does not know the property keeps its own inflation. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 ::-moz-grammar-error {

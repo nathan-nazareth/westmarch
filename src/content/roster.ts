@@ -1,3 +1,11 @@
+// [cron 2026-12-19 21:43] Arena duel validated: Telchar (65.7 power) vs Minardil (48.6 power) - Telchar wins (raw
+// 67.53 x 0.9727 Tough-350/700 = 65.7 vs raw 70.36 x 0.6903 Mortal-180/240 = 48.6, verdict identical in both orders,
+// deterministic, engine canon note: null); consistent with lore (Telchar, the master-smith of Nogrod who forged
+// Angrist and Narsil and stands in the prime of his 700-year span, over Minardil, a King of Gondor of the House of
+// Anarion at 180 of his 240 years whose vigour has long run down - Minardil's raw score is the higher (70.36 to
+// 67.53) but the Mortal curve at his age takes his power far below; no book pits the two in single combat); neither
+// src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json),
+// which carries no entry or override marking for this pairing, so no stat tweak was required. (seed 202612191614)
 // [cron 2026-12-19 19:19] Arena duel validated: Melkor (Prime) (97.4 power) vs Holfast Gardner (24.7 power) -
 // Melkor wins (raw 97.44 x 0.9996 Immortal-60000/60000 = 97.4 vs raw 32.65 x 0.7565 Mortal = 24.7, verdict
 // identical in both orders, engine canon note: null); consistent with lore (Melkor at his prime, the mightiest

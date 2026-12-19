@@ -60,7 +60,16 @@ function mark(text, query) {
 
 // Folk of the Red Book are searchable but have no duel record: the books
 // never showed how strong they are, so there is nothing behind their ⚡.
-const powerLabel = (c) => (c.duellable === false ? `no duel record (Red Book)` : `⚡${isEldest(c) ? " " + UNKNOWN : " " + c.power}`);
+// The dropdown's power reads the same way the leaderboard's row does: one
+// decimal, never the raw float the roster happens to carry. A row whose power
+// is missing or non-numeric (a trimmed build, a stale cached roster) shows the
+// unknown mark instead of printing "⚡ undefined" into the suggestion list.
+const powerLabel = (c) => {
+  if (c.duellable === false) return `no duel record (Red Book)`;
+  if (isEldest(c)) return `⚡ ${UNKNOWN}`;
+  const p = c.power == null || c.power === "" ? NaN : Number(c.power);
+  return `⚡ ${Number.isFinite(p) ? p.toFixed(1) : UNKNOWN}`;
+};
 import { searchRoster, topScore } from "./search.js";
 import { clearResult } from "./fight.js";
 import { updateCenter } from "./tape.js";

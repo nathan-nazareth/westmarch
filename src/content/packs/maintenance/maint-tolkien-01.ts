@@ -89,11 +89,14 @@ export const pack: Pack = {
     ["Belecthor II", "", "Dúnedain", "Gondor", "m", "Twenty-first Ruling Steward of Gondor and the last of his line to pass a hundred years.", "Belecthor II is named twenty-first in the list of the Ruling Stewards of Gondor in The Heirs of Elendil. He was the only child and late-born son of Beregond and was born in the year 2752. The list notes that he lived 120 years and was the last of his line to pass the age of one hundred.", "He died in 2872 and the White Tree died with him in the court of Minas Tirith; no seedling could be found and the dead tree was left standing under the White Tower until the King should come."],
     ["Belemir", "", "Man", "House of Beor", "m", "Kinsman of Andreth who wedded Adanel, sister of Hador.", "Belemir of the House of Beor was the grandson of Belen, the second son of Beor the Old. He married Adanel, the sister of Hador, and joined the people of Aradan. Andreth the Wise-woman dwelt long in his house and there learned much of the lore of the People of Marach. Finrod Felagund was for a while a guest in Belemir's house, where he talked with Andreth of Men and their fates.", "The Hador table makes Beren the fifth child of Adanel and Belemir and Emeldir the third child of Beren, so that Belemir stands among the forefathers of Beren Erchamion. The books record no more of their fate."],
     ["Belen", "", "Man", "House of Beor", "m", "Second son of Beor the Old, to whom the wisdom of Beor was chiefly handed on.", "Belen was the second son of Beor the Old, the lord who led the first Men over the Blue Mountains into Beleriand. The wisdom of Beor, himself one of the wise, was chiefly transmitted to him. He was the father of Beldir and the grandfather of Belemir, the husband of Adanel.", "The books record no more of their fate."],
+    ["Beleth", "", "Man", "House of Beor", "m", "Daughter of Bregolas of the House of Beor, sister of Baragund and Belegund.", "Beleth is named in the genealogical tables of the House of Beor in The War of the Jewels, where she is marked as one of the daughters of the house. In the fuller second table she stands as a daughter of Bregolas and sister of Baragund and Belegund, while the first table sets her beside Boromir and Belegor among the children of Boron. A later note on the table indicates a remote descent from her leading to Erendis of Numenor.", "The books record no more of their fate."],
+    ["Belinda", "", "Hobbit", "the Shire", "m", "Draft-era wife of Inigo Baggins in the early Baggins family tree BA 4.", "Belinda Boffin appears in the early Baggins family tree BA 4 in The Peoples of Middle-earth as the wife of Inigo Baggins. In that table a second daughter of Inigo and Belinda, Laura, and her husband Togo Gaukroger stand in place of the earlier Togo Baggins and his wife Selina Gaukroger. In the revisions later entered on the same tree her name was changed to Berylla Boffin, while Inigo became Balbo Baggins.", "The books record no more of their fate."],
   ],
   females: [
     "adanel",
     "aelflaed-flaed",
     "andreth",
-    "beldis"
+    "beldis",
+    "beleth"
   ],
 };
