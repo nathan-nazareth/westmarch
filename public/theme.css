@@ -2714,3 +2714,20 @@ tfoot {
 summary {
   text-wrap: balance;
 }
+
+/* The dropdown list a customizable <select> opens (select::picker) takes the
+   shared surface, the hairline border and the xs radius the mark chip and the
+   cue band already ride, so an opened select's popover sits inside the palette
+   beside the muted arrow it drops from instead of the engine's default menu.
+   The rows keep the reading tone on that surface, and the box takes the first
+   spacing step so the list breathes without pulling the field away from the
+   control that opened it. An engine that does not know the pseudo-element drops
+   the rule and keeps its own menu, and a select still on the native appearance
+   never opens this box at all. */
+select::picker {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xs);
+  padding: var(--sp-1, 4px);
+  color: var(--text);
+}

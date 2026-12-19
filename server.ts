@@ -448,7 +448,14 @@ app.use("/api", async (req, res) => {
     const apiReq: ApiRequest = {
       method: req.method,
       path: qMark === -1 ? reqUrl : reqUrl.slice(0, qMark),
-      query: qMark === -1 ? EMPTY_QUERY : new URL(reqUrl, "http://" + (req.headers.host || `localhost:${PORT}`)).searchParams,
+      // URLSearchParams over the raw query text instead of
+      // new URL(reqUrl, base).searchParams: constructing a WHATWG URL re-parses
+      // and normalises the whole request target (scheme, host, path) only for
+      // its query to be read, and that allocation sat on every API request
+      // carrying a query string. A request target never carries a fragment, so
+      // the text after "?" is exactly what the URL's searchParams was built
+      // from - same parameters, same order, same decoding, no base URL to build.
+      query: qMark === -1 ? EMPTY_QUERY : new URLSearchParams(reqUrl.slice(qMark + 1)),
       body: req.method === "POST" ? req.body : null,
       headers: req.headers as Record<string, string | undefined>,
       acceptEncoding: req.headers["accept-encoding"] as string | undefined,
