@@ -70,6 +70,14 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
     return cached;
   }
   let result = false;
+  // A header carrying no "gzip" token anywhere cannot accept gzip, so one
+  // indexOf scan answers it without allocating the split array or any of the
+  // per-part slices below. The parse loop can only ever set result to true for
+  // a part whose trimmed token equals "gzip" - which requires that substring to
+  // be present - so skipping it when it is absent leaves the boolean identical
+  // for every input and costs nothing when gzip IS offered (the common case
+  // still parses exactly as before).
+  if (acceptEncoding.indexOf("gzip") !== -1) {
   for (const part of acceptEncoding.split(",")) {
     // The raw encoding is everything before the first ';' - scanning with
     // indexOf keeps the parse allocation-free (the old part.split(';') plus
@@ -94,6 +102,7 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
     }
     if (!refused) result = true;
     break;
+  }
   }
   if (acceptsGzipCache.size >= ACCEPTS_GZIP_CACHE_MAX) {
     // Evict the oldest half instead of clearing the whole map: a burst of
