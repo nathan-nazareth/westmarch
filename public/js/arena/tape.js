@@ -28,7 +28,12 @@ const TAPE = [
   { key: "experience", label: "Experience", weight: "experience", get: (c) => c.experience },
   { key: "mental", label: "Mental", weight: "mental", get: (c) => c.mental },
   { key: "agility", label: "Agility", weight: "agility", get: (c) => c.agility },
-  { key: "vigour", label: "Vigour", get: vigourOf, fmt: (v) => `${Math.round(v)}` },
+  // Print vigour with a percent sign: the row's bars already read as a share,
+  // so the bare integer "87" next to "Power 412.3" leaves a reader guessing
+  // what scale vigour lives on. "%": 100% = the warrior stands at full power,
+  // the drop is the vigour cost of their age — the cue the number now carries
+  // on its face instead of waiting for a hover.
+  { key: "vigour", label: "Vigour", get: vigourOf, fmt: (v) => `${Math.round(v)}%` },
 ];
 // Key the rows by key so markTapeLeads' per-iteration lookup is a map read
 // instead of a linear scan of the seven rows.
