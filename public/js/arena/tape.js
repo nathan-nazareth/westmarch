@@ -379,7 +379,8 @@ export function toggleTape() {
 const tapeEl = $("tape");
 if (tapeEl) {
   tapeEl.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") return;
+    const k = e.key;
+    if (k !== "ArrowDown" && k !== "ArrowUp" && k !== "Home" && k !== "End" && k !== "PageDown" && k !== "PageUp") return;
     const row = e.target.closest(".tape-row");
     if (!row) return;
     e.preventDefault();
@@ -387,10 +388,12 @@ if (tapeEl) {
     const i = rows.indexOf(row);
     // Arrow keys wrap at the ends: a reader tabbed onto the middle of the tape
     // can cycle through the whole comparison without re-tabbing from the top.
-    const next = e.key === "End" ? rows.length - 1
-      : e.key === "Home" ? 0
-      : e.key === "ArrowDown" ? (i + 1) % rows.length
-      : (i - 1 + rows.length) % rows.length;
+    // PageUp/PageDown jump five rows at a time the way page keys do in lists,
+    // still wrapping — a long chronicle tape is painful to walk row by row.
+    const step = k === "PageDown" ? 5 : k === "PageUp" ? -5 : k === "ArrowDown" ? 1 : k === "ArrowUp" ? -1 : 0;
+    const next = k === "End" ? rows.length - 1
+      : k === "Home" ? 0
+      : (((i + step) % rows.length) + rows.length) % rows.length;
     // A bare focus() moves only the active element: on a wrap (ArrowDown on the
     // last row, ArrowUp on the first) or a Home/End jump the stepped-to row can
     // land outside the viewport while the bars stay put. Bring it into view the
