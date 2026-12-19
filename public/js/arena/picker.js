@@ -220,14 +220,27 @@ function wireQuickFocus() {
       if (other && t.value.trim() && other.value.trim()) {
         const btn = $("fight-btn");
         // A resolving duel locks Resolve (state.resolving disables it): the
-        // "/" has no next action to hand off to while the board settles, so
-        // it types through untouched instead of falling through to a dead
-        // focus on the disabled button — the same inert-while-locked guard
-        // the tape's S-swap shortcut applies.
+        // "/" has no next action to hand off to while the board settles —
+        // but unlike the S-swap's inert path it previously just typed a
+        // slash into a settled name with no cue at all. Mirror the tape's
+        // S shortcut: swallow the key and point at the locked button, so
+        // the reader sees the wait instead of the key dying silently.
         if (btn && !btn.disabled) {
           e.preventDefault();
           btn.focus({ preventScroll: true });
           btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+        } else if (btn) {
+          // A trimmed build with no Resolve button keeps the slash free:
+          // nothing to point at, and the character is harmless in a box.
+          e.preventDefault();
+          btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+          if (!REDUCED) {
+            const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+            btn.animate(
+              [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+              { duration: 500, easing: "ease-out" },
+            );
+          }
         }
       }
       return;

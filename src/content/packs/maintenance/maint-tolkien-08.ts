@@ -6,5 +6,6 @@ export const pack: Pack = {
   id: "maint-tolkien-08",
   title: "Missing Red Book names, chunk 08/13",
   scope: "Every named individual of the seven books who has no page yet in the Red Book.",
-  folk: [],
+  folk: [
+  ],
 };
