@@ -260,6 +260,19 @@ function wireQuickFocus() {
     dest.focus({ preventScroll: true });
     dest.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     if (typeof dest.select === "function") dest.select();
+    // When the hand-off lands on the Resolve button, a brief outline pulse makes
+    // the "/" move visible to a mouse user — a focus on an already-visible
+    // button is otherwise easy to miss — the same cue the other hand-offs in
+    // this module give their destination. Skipped under reduced motion, the
+    // way the tape's locked-swap pulse is, and riding the shared --focus-width
+    // token like every other hand-off pulse in the arena.
+    if (dest === btn && !REDUCED) {
+      const fw = getComputedStyle(document.documentElement).getPropertyValue("--focus-width").trim() || "2px";
+      btn.animate(
+        [{ outline: `${fw} solid currentColor`, outlineOffset: fw }, { outline: "none" }],
+        { duration: 500, easing: "ease-out" },
+      );
+    }
   });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireQuickFocus, { once: true });
