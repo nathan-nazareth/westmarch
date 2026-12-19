@@ -165,6 +165,8 @@ li,
 blockquote,
 figcaption {
   text-wrap: pretty;
+  /* An opening quotation mark or bracket hangs into the margin at the start of a paragraph, so the reading column keeps its left edge on the text instead of the mark. An engine without the property drops the declaration and keeps the plain edge. */
+  hanging-punctuation: first last;
   /* Long analysis passages hyphenate at line ends, so the reading column keeps an even texture instead of wide gaps. */
   hyphens: auto;
   /* Hyphenation only breaks words of six letters or more, and never leaves fewer than three letters on either side of the break, so a short word stays whole and a fragment like "re-" never dangles at the end of a line. An engine without the property drops the declaration and keeps the plain hyphenation above. */
