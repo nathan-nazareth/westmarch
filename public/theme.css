@@ -296,6 +296,12 @@ option:disabled {
   color: var(--text-mute);
 }
 
+/* A disabled select withdraws the pointer cursor its live sibling keeps, so an inert dropdown reads as unavailable the moment it is locked — the same withdrawal the disabled button and input fields already take in the shared inert tier, and the quiet step the disabled checkbox and slider accent rules above already give the inert value controls, so a locked dropdown and a live one differ by one muted step instead of only by opacity. */
+select:disabled {
+  cursor: not-allowed;
+  accent-color: var(--text-mute);
+}
+
 /* Range slider thumbs show the pointer cursor like the other interactive controls, so the value control reads as pressable within the same family. */
 input[type="range"] {
   cursor: pointer;
