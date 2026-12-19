@@ -110,8 +110,9 @@ mark {
   background: color-mix(in srgb, var(--surface-1) 82%, transparent);
 }
 
-/* The scrim a native <dialog> draws behind itself (dialog::backdrop) takes the shared charcoal floor through color-mix instead of the engine's default black, so an opened panel's backdrop sits inside the palette beside the cue region's wash. An engine without the pseudo-element drops the rule and keeps its own scrim. */
-dialog::backdrop {
+/* The scrim a native <dialog> draws behind itself (dialog::backdrop), and the one a top-layer popover draws ([popover]::backdrop), take the shared charcoal floor through color-mix instead of the engine's default black, so an opened panel's backdrop sits inside the palette beside the cue region's wash. A page that paints its own dialog scrim still wins on specificity. An engine without the pseudo-element drops the rule and keeps its own scrim. */
+dialog::backdrop,
+[popover]::backdrop {
   background: color-mix(in srgb, var(--bg) 80%, transparent);
 }
 
