@@ -8,7 +8,7 @@ export async function renderCharacter(slug) {
     // A dead deep link is not a dead end: the glossary's index covers
     // people, places and words, so offer a pre-filled search door as well
     // as the contents page.
-    content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug)}">search the glossary</a>.</p>`;
+    content().innerHTML = `<p class="quiet">No such character. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug.replace(/[-_]+/g, " ").trim())}">search the glossary</a>.</p>`;
     return;
   }
   setTitle(d.name);
@@ -74,7 +74,7 @@ export async function renderPlace(slug) {
   const d = await getJson(`/api/guide/place/${slug}`);
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.name) {
-    content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug)}">search the glossary</a>.</p>`;
+    content().innerHTML = `<p class="quiet">No such place. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug.replace(/[-_]+/g, " ").trim())}">search the glossary</a>.</p>`;
     return;
   }
   setTitle(d.name);
@@ -100,7 +100,7 @@ export async function renderArticle(slug) {
   const d = await getJson(`/api/guide/article/${slug}`);
   if (failed(d)) return errorPanel("This page");
   if (notFound(d) || !d || !d.title) {
-    content().innerHTML = `<p class="quiet">No such article. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug)}">search the glossary</a>.</p>`;
+    content().innerHTML = `<p class="quiet">No such article. <a href="/guide">Contents</a> · <a href="/guide/glossary?q=${encodeURIComponent(slug.replace(/[-_]+/g, " ").trim())}">search the glossary</a>.</p>`;
     return;
   }
   setTitle(d.title);
