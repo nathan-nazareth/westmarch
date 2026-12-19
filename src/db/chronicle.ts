@@ -206,16 +206,15 @@ export function fightTotal(db: ChronicleDb): number {
   weakL1Db = db;
   weakL1Sql = SELECT_TOTAL_SQL;
   weakL1Stmt = stmt;
-  // The fall-through can run with totalL1Db already holding db (the inline
-  // L1 check missed only because the weak mirror just flipped to the trim
-  // DELETE): the cell then already holds the same prepared SELECT object
-  // (the statement cache is keyed on the handle), so guard the refresh and
-  // drop two module-scope stores from the steady-state alternating read —
-  // the .get() reads the identical statement either way.
-  if (totalL1Db !== db) {
-    totalL1Db = db;
-    totalL1Stmt = stmt;
-  }
+  // The fall-through is only reachable after branch one failed, i.e. with
+  // db !== totalL1Db, so the pair refresh below is unconditional: the old
+  // `if (totalL1Db !== db)` guard re-compared the same identity that
+  // branch one's failure already established and could never skip the
+  // stores, so it was dead code on every fall-through. Refreshing both
+  // cells unconditionally keeps the (db, SELECT) mirror invariant — a
+  // .get() afterwards reads the identical prepared statement either way.
+  totalL1Db = db;
+  totalL1Stmt = stmt;
   return stmt.get().n as number;
 }
 /** Drop every fight row older than the newest FIGHT_CAP. Idempotent.
