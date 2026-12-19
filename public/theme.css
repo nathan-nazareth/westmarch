@@ -2321,6 +2321,13 @@ progress {
   overflow: hidden;
 }
 
+/* The suggestions list a <datalist> floats over a text field (datalist) inherits the form controls' type stack, so a suggestion list typedets in the page's font instead of the engine's system font. An engine without the element drops the rule and keeps its own list. */
+datalist {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
 /* The track behind a native progress bar takes the same soft charcoal wash as the cue region, so the empty part of the bar sits in the palette instead of the engine's default grey. */
 progress::-webkit-progress-bar {
   background: color-mix(in srgb, var(--surface-1) 82%, transparent);
