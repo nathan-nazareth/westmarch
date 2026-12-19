@@ -1,3 +1,12 @@
+// [cron 2026-12-20 03:59] Arena duel validated: Uglúk (71.2 power) vs Robin Smallburrow (33.8 power) - Uglúk
+// wins (raw 71.22 x 1.0000 Tough-110/200 = 71.2 vs raw 34.20 x 0.9883 Mortal-38/130 = 33.8, verdict identical
+// in both orders, deterministic engine verdict, engine canon note: null); consistent with lore (the great
+// Uruk-hai captain of Saruman's host, who whipped the hobbits toward Isengard and met Eomer's axe at the
+// Hornburg, over Robin Smallburrow, the Shirriff of Hobbiton who went for the post for the walking and the
+// beer and whose only arms are the staff and feather of the Shire-police; no book pits the two in single
+// combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak was
+// required. (seed 272088729)
 // [cron 2026-12-19 22:26] Arena duel validated: Meneldil (69.2 power) vs Ohtar (43.8 power) - Meneldil wins
 // (⚡69.2 to ⚡43.8, led by weapon skill 84 to 52, deterministic engine verdict); consistent with lore
 // (Meneldil, Lord of Minas Tirith and father of Denethor, the steward who raised the White Tower, over Ohtar,

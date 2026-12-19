@@ -14,6 +14,12 @@ const _isNarrow = () => scrollBlock() === "start";
 // pair constantly, so hoisting the content-type header keeps the hot resolve
 // path off the fresh object-literal allocation on every duel.
 const FIGHT_HEADERS = { "content-type": "application/json" };
+// One retained body object for the duel POST, mirroring the retained headers
+// above: the arena re-POSTs the same pair constantly, and the old literal
+// `{ a: …, b: … }` allocated a fresh two-field object on every duel. The two
+// slug fields hold the same strings the arena already holds, so the
+// serialized body is byte-identical with one fewer allocation per duel.
+const FIGHT_BODY = { a: "", b: "" };
 
 /* Brief outline pulse that shares its width with every other focus ring in
    the arena: it reads the same --focus-width token the suggestion-pick
@@ -194,11 +200,13 @@ export async function resolveMatchup() {
   btn.setAttribute("aria-busy", "true");
 
   try {
+    FIGHT_BODY.a = state.a.slug;
+    FIGHT_BODY.b = state.b.slug;
     const [result] = await Promise.all([
       fetch("/api/fight", {
         method: "POST",
         headers: FIGHT_HEADERS,
-        body: JSON.stringify({ a: state.a.slug, b: state.b.slug }),
+        body: JSON.stringify(FIGHT_BODY),
       }).then(async (r) => {
         if (!r.ok) {
           const e = await r.json().catch(() => null);
