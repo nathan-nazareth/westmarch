@@ -279,6 +279,13 @@ document.addEventListener("toggle", (e) => {
   const open = [];
   page.querySelectorAll(".reading-chapter").forEach((d, i) => { if (d.open) open.push(i); });
   updateFoldStatus(page);
+  // A single fold from a summary click leaves the aggregate Open/Close-all
+  // buttons' aria-expanded stale: every caller of toggleAll keeps it honest,
+  // but this path (a native details toggle) previously did not, so a screen
+  // reader standing on "Open all chapters" would still announce the book as
+  // fully open after a fold just closed. syncToggleState walks the same
+  // element set updateFoldStatus just took — one pass, no second scan.
+  syncToggleState(page);
   try {
     sessionStorage.setItem(openStoreKey(slug), JSON.stringify(open));
   } catch {
