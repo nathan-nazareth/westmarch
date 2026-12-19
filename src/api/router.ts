@@ -765,20 +765,14 @@ ${placeholders}`,
   let lastCrossSiteVerdict = false;
   // Fast path for origin-less requests (tool traffic): an absent Origin
   // means "not cross-site" on every host, so the verdict is host-independent
-  // and the last verdict alone is the memo — a repeat origin-less request
-  // pays two raw-value compares and skips both header-map reads the main
-  // path pays below. A request that names an Origin falls through to the
-  // main path and is memoized there as usual.
-  let lastCrossSiteOriginAbsent = false;
-  let lastCrossSiteVerdictWhenAbsent = false;
+  // and constant false. The former origin-absent cells (the flag and its
+  // verdict memo) could only ever hold false, so a repeat origin-less
+  // request pays one header read, one falsy test and one constant return
+  // instead of two closure-cell reads; a request that names an Origin falls
+  // through to the main path and is memoized there as usual.
   function crossSitePost(headers: Record<string, string | undefined>): boolean {
     const origin = headers["origin"];
-    if (!origin) {
-      if (lastCrossSiteOriginAbsent) return lastCrossSiteVerdictWhenAbsent;
-      lastCrossSiteOriginAbsent = true;
-      lastCrossSiteVerdictWhenAbsent = false;
-      return false;
-    }
+    if (!origin) return false;
     // Take the first comma-delimited host without split()'s per-request array
     // allocation: find the first comma, slice it off, then trim + lowercase.
     // Byte-identical to the old split(",")[0].trim().toLowerCase() — a
