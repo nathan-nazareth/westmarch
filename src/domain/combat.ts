@@ -88,7 +88,16 @@ export function rawScore(
   // is scoped to the object, so no other fighter can ever read a foreign
   // sum.
   const f = s as Fighter;
-  const memoRaw = f._raw;
+  // ONE memo cell for the weighted sum, shared with scoreFighter, powerScore
+  // and resolveFight's tie-breaker. Those three read and write `f.raw`; this
+  // function used to keep a private second copy of the same value under
+  // `f._raw`, so a fighter first scored through rawScore (the tie-breaker
+  // path) and then through scoreFighter paid a second miss - an extra frame
+  // plus a redundant store - for a sum that was already on the object. Every
+  // in-engine caller only reaches this function when `f.raw` is not a number,
+  // and the value is a pure function of the five stats, so the cell holds the
+  // bit-identical sum for every input.
+  const memoRaw = f.raw;
   if (typeof memoRaw === "number") return memoRaw;
   // Destructure the five stats once per call: the body then multiplies true
   // locals instead of re-dispatching five property loads on `s` (called
@@ -100,7 +109,7 @@ export function rawScore(
     experience * W_EXP +
     mental * W_MENTAL +
     agility * W_AGILITY;
-  f._raw = raw;
+  f.raw = raw;
   return raw;
 }
 
