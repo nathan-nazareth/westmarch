@@ -528,8 +528,13 @@ ok(nonHuman === 0, "gender: every listed woman is human and in the roster");
 // batch flushes, counter) that a hot-path refactor once corrupted silently —
 // every write bound NULL and the bout was lost.
 {
-  const scratch = join(tmpdir(), "wm-chronicle-stress.db");
-  rmSync(scratch, { force: true });
+  const scratch = join(tmpdir(), `wm-chronicle-stress-${process.pid}.db`);
+  // Every run gets its own scratch file: a crashed run (or a live dev server)
+  // can still hold the previous run's file open, and deleting a locked file
+  // fails with EBUSY on Windows — a stale file is not worth failing over.
+  try {
+    rmSync(scratch, { force: true });
+  } catch {}
   copyFileSync(join(import.meta.dir, "..", "..", "db", "duels.db"), scratch);
   const copy = new Database(scratch);
   const before = fightTotal({ prepare: (sql: string) => copy.query(sql) } as any);
