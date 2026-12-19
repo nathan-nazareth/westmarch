@@ -2347,6 +2347,18 @@ meter::-moz-meter-bar {
   border-radius: var(--r-xs);
 }
 
+/* Firefox paints a meter's value fill through its own zone pseudo-elements, and the engine defaults sit outside the palette (a green optimum band beside the gold the WebKit fill already carries), so the optimum and under-zone fills take the same lifted gold the progress value rides, and the danger zone takes the shared ember warning tone the out-of-bounds fields already carry. An engine that does not know the pseudo-elements drops the rule and keeps its own fill. */
+meter::-moz-meter-optimum,
+meter::-moz-meter-sub {
+  background: var(--gold-bright);
+  border-radius: var(--r-xs);
+}
+
+meter::-moz-meter-danger {
+  background: var(--ember);
+  border-radius: var(--r-xs);
+}
+
 /* An open disclosure's summary lifts to the full bone tone, so the expanded
    item reads as the active one beside its closed siblings; the closed rows
    stay in the default text tier. */
