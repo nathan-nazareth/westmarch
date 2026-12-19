@@ -330,24 +330,31 @@ export function portraitSVG(c: { slug: string; name: string; species: string; fa
   const faction = xmlEscape(c.faction);
   const factionLine = kind + " · " + c.faction;
   const sizes = cardFontSizes(c.name, factionLine);
+  // The card's markup is written without the indentation the source carries:
+  // whitespace-only text nodes between SVG elements are never rendered, so the
+  // indentation was pure payload — retained in the Worker's heap for every
+  // cached card, copied on every card miss, and sent over the wire on every
+  // portrait response that misses the browser cache. The three <text> runs
+  // interpolate their content directly, so nothing inside a text element
+  // changes and the rendered card is identical.
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${dark}"/>
-      <stop offset="1" stop-color="${light}" stop-opacity="0.55"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.5">
-      <stop offset="0" stop-color="${light}" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="${light}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="400" height="480" fill="#0d0b08"/>
-  <rect width="400" height="480" fill="url(#g)" transform="rotate(${hue} 200 240) scale(1.4)" transform-origin="200 240"/>
-  <rect width="400" height="480" fill="url(#glow)"/>
-  <circle cx="200" cy="210" r="105" fill="none" stroke="${light}" stroke-opacity="0.5" stroke-width="3"/>
-  <text x="200" y="252" text-anchor="middle" font-family="Georgia, serif" font-size="120" fill="${light}" fill-opacity="0.9">${initials}</text>
-  <text x="200" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="${sizes.name}" fill="#f0e6d2">${name}</text>
-  <text x="200" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="${sizes.faction}" font-style="italic" fill="${light}" fill-opacity="0.8">${kind} · ${faction}</text>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="${dark}"/>
+<stop offset="1" stop-color="${light}" stop-opacity="0.55"/>
+</linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.38" r="0.5">
+<stop offset="0" stop-color="${light}" stop-opacity="0.35"/>
+<stop offset="1" stop-color="${light}" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="400" height="480" fill="#0d0b08"/>
+<rect width="400" height="480" fill="url(#g)" transform="rotate(${hue} 200 240) scale(1.4)" transform-origin="200 240"/>
+<rect width="400" height="480" fill="url(#glow)"/>
+<circle cx="200" cy="210" r="105" fill="none" stroke="${light}" stroke-opacity="0.5" stroke-width="3"/>
+<text x="200" y="252" text-anchor="middle" font-family="Georgia, serif" font-size="120" fill="${light}" fill-opacity="0.9">${initials}</text>
+<text x="200" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="${sizes.name}" fill="#f0e6d2">${name}</text>
+<text x="200" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="${sizes.faction}" font-style="italic" fill="${light}" fill-opacity="0.8">${kind} · ${faction}</text>
 </svg>`;
   SVG_CACHE.set(key, svg);
   // Refresh the L1 mirror on the store path: the next request for this slug
