@@ -235,8 +235,9 @@ export function scoreFighter(s: Stats, overridePower?: number): Scored {
     // the five-clamp expression above — instead of re-typing it here. The
     // value is bit-identical, and this branch is only reached on the cold
     // cache-miss path; the hot path returns the memoized `raw` above.
+    // rawScore already memoizes f.raw on its miss path, so no second store:
+    // the redundant write was pure per-miss write amplification.
     raw = rawScore(s);
-    f.raw = raw;
   }
   // Handle the rare override case up front: a caller-supplied power never
   // consults or writes the fighter's power memo, so it skips the memo reads
@@ -310,7 +311,6 @@ export function powerScore(s: Stats): number {
     // copies can no longer diverge. rawScore returns the identical value, so
     // the one-decimal power stays bit-identical.
     raw = rawScore(s);
-    f.raw = raw;
   }
   const n = age | 0, d = maxAge | 0;
   // Out-of-band values go straight to the shared fallback: ageEffect would
