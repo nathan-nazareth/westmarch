@@ -364,7 +364,15 @@ ${placeholders}`,
   // hottest write route pays one counter increment and one AND per duel, and
   // the ms read amortizes to ~1 call per 64 duels — the stamp string and the
   // same-second burst behaviour are unchanged.
-  let pendingStampDuels = 0;
+  // The counter starts at -1 so the first duel's probe reads 0 and the
+  // (0 & 63) === 0 boundary forces the initial stamp build through the
+  // refresh branch itself: the per-duel `stampSecond < 0` cold-start test
+  // (a closure-cell load plus a compare on every POST of the arena's
+  // hottest write route) is dropped - the very first duel refreshes exactly
+  // as the sentinel used to, the probe stays monotonic at 0, 64, 128, ...
+  // so the refresh cadence is unchanged, and the emitted stamps are the
+  // same wall-clock values on every path.
+  let pendingStampDuels = -1;
   // The UTC second the current pendingStamp describes, advanced monotonically
   // by one on each refresh instead of re-derived from the wall clock. -1
   // until the first stamp, after which the refresh path pays a plain
@@ -1774,7 +1782,7 @@ const HOT_FIGHT_SCAN = 8;
         // re-stamp only once it has been crossed: a same-second burst of
         // bouts pays one Date.now() call and a single range compare, and the
         // string build runs at most once per second instead of once per duel.
-        if ((stampProbe & 63) === 0 || stampSecond < 0) {
+        if ((stampProbe & 63) === 0) {
           // The hoisted intrinsic (same stack local the version probe uses):
           // the 64-duel stamp probe pays a direct call instead of a global-
           // object Date.now property lookup; Date.now is a stable intrinsic,
