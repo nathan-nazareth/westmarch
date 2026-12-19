@@ -1,3 +1,10 @@
+// [cron 2026-12-19 18:37] Arena duel validated: Radagast the Brown (77.5 power) vs Maglor (76.6 power) - Radagast wins
+// (raw 81.38 x 0.9525 Immortal-40000/50000 = 77.5 vs raw 81.06 x 0.9446 Immortal-3600/4500 = 76.6, verdict identical
+// in both orders, engine canon note: null); consistent with lore (Radagast the Brown, the last of the Istari sent to
+// watch against the Enemy, a Maia of the higher order in his forty-thousandth year, over Maglor, the mightiest singer
+// of the Noldor who wept at the Halls of Mandos; no book pits the two in single combat); data/expected-duels.json
+// carries the pairing with winner "Radagast the Brown" and the engine's verdict agrees - no stat tweak was required.
+// (seed 202612191837)
 // [cron 2026-12-19 17:57] Arena duel validated: Melkor (Prime) (97.4 power) vs Farin (49.2 power) - Melkor wins (raw 97.44 x 1.0000 Immortal-60000/60000 = 97.4 vs raw 60.80 x 0.8091 Tough-140/700 = 49.2, verdict identical in both orders, engine canon note: null); consistent with lore (Melkor at his prime, the mightiest being in existence, far over Farin, a Dwarf of Borin, of the line of Durin, who fought beside Thror against the Wargs of the Misty Mountains; no book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak was required. (seed 202612191757)
 // [cron 2026-12-19 16:33] Arena duel validated: Bilbo Baggins (35.7 power) vs Aerin (36.3 power) - Aerin wins
 // (raw 60.06 x 0.5944 Mortal-111/130 = 35.7 vs raw 39.05 x 0.9293 Mortal-40/90 = 36.3, verdict identical in both
