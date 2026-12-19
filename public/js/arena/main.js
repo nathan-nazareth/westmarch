@@ -88,11 +88,15 @@ function syncFloater() {
     keys = "/ F";
     btn.title = `Press / or F to name warrior ${open} and complete the duel`;
   } else {
-    // A fresh board needs both sides: the search shortcut is most useful.
-    btn.textContent = "/ Search";
+    // A fresh board needs both sides: the search shortcut is most useful, but
+    // the dice door ("r") is the fastest way to a finished lineup, so the
+    // floater advertises it too. The keyset must match what this branch can
+    // actually do, and "r" is bound document-level (randomMatchup, no
+    // obstacle on an empty board), so it is honest here.
+    btn.textContent = "/ Search · r Roll";
     btn.disabled = false;
-    keys = "/ F";
-    btn.title = "Press / to search for a fighter, or F to start with warrior A";
+    keys = "/ F R";
+    btn.title = "Press / to search for a fighter, F to start with warrior A, or R to roll a random matchup";
   }
   // Keep the advertised keyset in step with the label: a screen reader
   // announcing the button hears exactly the shortcuts its own branch offers,
