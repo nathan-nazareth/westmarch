@@ -80,6 +80,23 @@ export async function boot() {
     const cachedUsable = !!(cached && Array.isArray(cached.characters) && cached.characters.length);
     if (cachedUsable) {
       console.warn("Westmarch arena: live roster fetch failed — running on the cached roster.");
+      // A reader on a dead or offline connection can tell they are running on the
+      // cached roster only from the console today: say it in the same live status
+      // slots prefill writes into, so a screen reader hears it and a mouse reader
+      // sees why the data may be stale, together with the one thing that fixes it
+      // (a reload). Append, not overwrite — a cached arrival already ran prefill
+      // and may have left its own lines (the stand-in notice, the named-duel
+      // confirmation) in the slots, and clobbering them would lose those
+      // affordances.
+      for (const side of ["a", "b"]) {
+        const st = document.getElementById(`search-status-${side}`);
+        if (!st) continue;
+        if (!st.hasAttribute("role")) st.setAttribute("role", "status");
+        if (!st.hasAttribute("aria-live")) st.setAttribute("aria-live", "polite");
+        const msg =
+          "The live roster could not be reached — you are viewing the cached roster, which may be out of date. Reload the page to try again.";
+        st.textContent = st.textContent ? `${st.textContent} ${msg}` : msg;
+      }
     } else {
       console.warn("Westmarch arena: live roster fetch failed and no cached roster is available — the arena is running with no data.");
     }
