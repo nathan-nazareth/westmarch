@@ -1,3 +1,10 @@
+// [cron 2026-12-19 16:33] Arena duel validated: Bilbo Baggins (35.7 power) vs Aerin (36.3 power) - Aerin wins
+// (raw 60.06 x 0.5944 Mortal-111/130 = 35.7 vs raw 39.05 x 0.9293 Mortal-40/90 = 36.3, verdict identical in both
+// orders, engine canon note: null); a razor-close duel: the old Bilbo at 111 of his 130-year span is far outmatched
+// in raw skill but his vigour has run down, while Aerin, kinswoman of Hurin wedded to the Easterling Brodda, is at
+// 40 of 90 - no book pits the two in single combat and the margin is under a point of power; neither
+// src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json),
+// which carries no entry or override marking for this pairing, so no stat tweak was required. (seed 1797678324)
 // [cron 2026-12-19 14:16] Arena duel validated: Ungoliant (Unlight) (92.7 power) vs Ulfang the Black (54.0 power) -
 // Ungoliant wins (raw 95.44 x 0.9709 Immortal-35000/40000 = 92.7 vs raw 69.15 x 0.7812 Mortal-58/90 = 54.0,
 // verdict identical in both orders, engine canon note: null); consistent with lore (Ungoliant in her unlight
