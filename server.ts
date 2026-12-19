@@ -517,7 +517,12 @@ app.use("/api", async (req, res) => {
       }
       case "body": {
         const bodyStr = typeof result.body === "string" ? result.body : JSON.stringify(result.body);
-        res.setHeader("content-type", result.mime);
+        // The status and the mime type are decided here, so both are folded
+        // into the single writeHead() per arm below — the same merge the
+        // json arm above already runs. Each former setHeader() validated and
+        // re-stored its own entry and res.status() added its own frame on
+        // every body response; the wire output is unchanged (same status,
+        // same header names/values, same body bytes).
         const acceptsGz = acceptsGzip(apiReq.acceptEncoding);
         // The cached per-object measurements (see bodyPrepMemo above): a repeat
         // poll of a pooled result skips the full UTF-8 length scan and the
@@ -542,14 +547,20 @@ app.use("/api", async (req, res) => {
         if (acceptsGz && worthCompressing(prep.bytes)) {
           if (!prep.gz) prep.gz = gzipCached(bodyStr);
           const gz = prep.gz;
-          res.setHeader("content-encoding", "gzip");
-          res.setHeader("content-length", gz.length);
-          res.status(result.status).end(gz);
+          res.writeHead(result.status, {
+            "content-type": result.mime,
+            "content-encoding": "gzip",
+            "content-length": String(gz.length),
+          });
+          res.end(gz);
         } else {
           if (!prep.plain) prep.plain = Buffer.from(bodyStr, "utf8");
           const buf = prep.plain;
-          res.setHeader("content-length", buf.length);
-          res.status(result.status).end(buf);
+          res.writeHead(result.status, {
+            "content-type": result.mime,
+            "content-length": String(buf.length),
+          });
+          res.end(buf);
         }
         break;
       }
