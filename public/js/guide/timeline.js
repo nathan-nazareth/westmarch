@@ -59,11 +59,28 @@ export async function renderTimeline() {
             </ol>
           </section>`).join("")}
       </div>
+      <p class="tl-foot"><button type="button" class="tl-top" data-tl-top>Back to the ages</button></p>
     </div>`;
 
   // The era chips: "All ages" shows every era; a single chip shows one.
   // The chosen chip is marked active, and the address bar carries the era
   // so Back and refresh keep the choice.
+  // The rail is long and the chips that choose an age sit at its head, so a
+  // reader who has walked to the last deed of an age used to have to scroll
+  // the whole rail back up by hand to pick another. The foot of the rail
+  // carries one control that hands them straight back, and moves focus to the
+  // chosen chip so a keyboard reader continues from the choices rather than
+  // from the top of the document. One delegated listener on this render's own
+  // article, so it dies with the page and never stacks up across visits.
+  content().querySelector(".article.timeline")?.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-tl-top]")) return;
+    const bar = content().querySelector(".tl-chips");
+    if (!bar) return;
+    const calm = !!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    bar.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+    const chosen = bar.querySelector(".tl-chip.active") || bar.querySelector(".tl-chip");
+    if (chosen) chosen.focus({ preventScroll: true });
+  });
   const chips = [...content().querySelectorAll(".tl-chip")];
   const sections = [...content().querySelectorAll(".tl-era")];
   // A chip is a toggle, so it should say so itself: without aria-pressed the

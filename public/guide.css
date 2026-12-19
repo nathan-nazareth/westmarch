@@ -1336,6 +1336,21 @@ mark { color: var(--ink); }
 .tl-chip:hover { background: color-mix(in srgb, var(--rubric) 15%, transparent); }
 .tl-chip.active { color: var(--paper); background: var(--rubric); border-color: var(--rubric); }
 .tl-chip:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--focus-offset); }
+
+/* The foot of the timeline rail: one control that returns the reader to the
+   age chips, so walking to the last deed of an age does not end in a long
+   scroll back up by hand. It reads as the page's own quiet link line. */
+.tl-foot { margin: var(--space-4) 0 0; }
+.tl-top {
+  display: inline-block; margin: 0; padding: 0;
+  background: none; border: 0; border-bottom: 1px dashed transparent;
+  color: var(--ink-faint); font: inherit; font-size: .85rem; font-style: italic;
+  min-height: 44px; cursor: pointer;
+  transition: color var(--duration-fast) var(--ease), border-bottom-color var(--duration-fast) var(--ease);
+}
+.tl-top:hover { color: var(--rubric); border-bottom-color: var(--rubric-soft); }
+.tl-top:active { color: var(--rubric); border-bottom-color: var(--rubric); }
+.tl-top:focus-visible { outline: var(--focus-width) solid var(--rubric); outline-offset: var(--focus-offset); }
 .tl-era { margin: 0 0 var(--space-6); }
 .tl-era[hidden] { display: none; }
 .tl-era-head { border-bottom: 2px solid var(--paper-edge); padding-bottom: var(--space-2); margin-bottom: var(--space-3); }
