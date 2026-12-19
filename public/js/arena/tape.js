@@ -102,6 +102,13 @@ export function updateCenter() {
     // action too, not just the summary, so a cursor parked on the button says
     // what a click will do in both code paths.
     tapeToggle.title = winnerName ? (collapsed ? "The tale of the tape is hidden — click to expand" : `Hide the tale of the tape — ${winnerName}`) : "";
+    // Point assistive tech at the region this button folds and unfolds: a
+    // screen-reader reader tabbing onto the toggle hears only "expanded" or
+    // "collapsed" with no programmatic tie to the comparison rows it governs,
+    // and the toggle is the only control standing between them and the tape.
+    // Read the id off the element itself so the relationship cannot drift from
+    // the markup the way a hard-coded string could.
+    if (tape.id) tapeToggle.setAttribute("aria-controls", tape.id);
     // When the tape is collapsed its matchup names are out of sight too: a
     // mouse reader who has folded the tape has no standing cue for who is in
     // the field (the title tooltip only arrives on hover), so keep the names
