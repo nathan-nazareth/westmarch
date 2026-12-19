@@ -94,7 +94,23 @@ export function acceptsGzip(acceptEncoding: string | null | undefined): boolean 
     if (!refused) result = true;
     break;
   }
-  if (acceptsGzipCache.size >= ACCEPTS_GZIP_CACHE_MAX) acceptsGzipCache.clear();
+  if (acceptsGzipCache.size >= ACCEPTS_GZIP_CACHE_MAX) {
+    // Evict the oldest half instead of clearing the whole map: a burst of
+    // distinct Accept-Encoding values used to wipe every learned cell, so the
+    // next request carrying a browser's recurring header paid a fresh split
+    // plus scan even though its answer had been parsed moments earlier. Map
+    // iteration order is insertion order, so draining from the front keeps the
+    // 128 most recently learned headers warm, and one shared iterator covers
+    // the whole drain. The cache only memoizes a deterministic parse of the
+    // exact header string, so any eviction policy returns the same boolean for
+    // every input — only the number of re-parses changes.
+    const evict = acceptsGzipCache.keys();
+    for (let i = 0; i < ACCEPTS_GZIP_CACHE_MAX >> 1; i++) {
+      const key = evict.next().value;
+      if (key === undefined) break;
+      acceptsGzipCache.delete(key);
+    }
+  }
   acceptsGzipCache.set(acceptEncoding, result);
   prevAcceptEncoding = lastAcceptEncoding;
   prevAcceptsGzip = lastAcceptsGzip;
