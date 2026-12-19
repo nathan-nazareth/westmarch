@@ -690,7 +690,9 @@ document.addEventListener("keydown", (e) => {
       if (st) {
         st.textContent =
           state.a && state.b
-            ? "Press F to resolve the current pair."
+            ? state.a.slug === state.b.slug
+              ? "Both warriors are the same - pick a different one, then F starts the duel."
+              : "Press F to resolve the current pair."
             : state.a
               ? "Choose the other warrior, then F starts the duel."
               : "Pick a warrior, then fill the other side.";

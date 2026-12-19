@@ -1282,7 +1282,11 @@ mark { color: var(--ink); }
 .reading-ch-body { padding: 2px 2px 16px calc(1.8em + 12px); }
 .reading-help {
   margin-top: var(--space-3); padding: var(--space-3) 14px; border-left: 3px solid var(--rubric);
-  background: rgba(138, 47, 31, .08); border-radius: var(--radius-hair);
+  /* The help panel's wash rides the shared --rubric-wash token instead of a frozen
+     rgba that duplicates the light room's --rubric, so the lamplit leaf's warmer
+     rubric re-tints the panel the way the .reading-analysis ink wash above already
+     re-rides its token — one source, no frozen hex. */
+  background: var(--rubric-wash); border-radius: var(--radius-hair);
 }
 .reading-help p { margin: 6px 0 0; }
 .reading-analysis {
