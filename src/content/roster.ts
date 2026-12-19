@@ -1,3 +1,11 @@
+// [cron 2026-12-19 14:16] Arena duel validated: Ungoliant (Unlight) (92.7 power) vs Ulfang the Black (54.0 power) -
+// Ungoliant wins (raw 95.44 x 0.9709 Immortal-35000/40000 = 92.7 vs raw 69.15 x 0.7812 Mortal-58/90 = 54.0,
+// verdict identical in both orders, engine canon note: null); consistent with lore (Ungoliant in her unlight
+// shadow-weaver form, the vast darkness who fled the Two Trees' light and who shrouded Nargothrond, over Ulfang,
+// the Easterling spy-king who feigned friendship to the Noldor of Doriath and betrayed the Elves to Morgoth; no
+// book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is
+// in-tree (retired to data/expected-duels.json), which carries no entry or override marking for this pairing, so
+// no stat tweak was required. (seed 202612191416)
 // [cron 2026-12-19 13:41] Arena duel validated: Melkor (Prime) (97.4 power) vs Aerin (36.3 power) - Melkor wins
 // (raw 97.44 x 1.0000 Immortal-60000/60000 = 97.4 vs raw 39.05 x 0.9293 Mortal-40/90 = 36.3, verdict identical in
 // both orders, engine canon note: null); consistent with lore (Melkor at his prime, the Dark Lord, over Aerin,
