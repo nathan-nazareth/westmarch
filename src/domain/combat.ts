@@ -801,13 +801,12 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // and caches the same why string and result object.
     const resultCache = RESULT_INT_CACHE;
     const whyCache = WHY_INT_CACHE;
-    // Hoist the two sibling caps into plain locals next to the cache maps: the
-    // miss path probes each cache's .size against its module-scope cap const
-    // on every non-cached duel, and the locals keep that compare on the hot
-    // path off the module-binding read; the values are identical, so the
-    // bounded-set behavior is byte-for-byte unchanged.
-    const whyCap = WHY_INT_CACHE_CAP;
-    const resultCap = RESULT_INT_CACHE_CAP;
+    // The two sibling caps are read only at the miss paths below (the why
+    // cache's bounded set and the result cache's bounded set), so their
+    // initializer assignments no longer run on the int-key hit path: they
+    // are bound as locals at their single use sites instead. The values
+    // are the same module-scope consts, so the bounded-set behavior is
+    // byte-for-byte unchanged.
     // Whole-result fast path: a repeat duel of a cached pair re-shares one
     // stored FightResult instead of allocating the result object plus two
     // fresh FightSide objects on the arena's hottest route. The stored
@@ -851,6 +850,10 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
         // is the same function object, so the printed sentence is bit-identical.
         const explain = explainFight;
         why = explain(winnerF, wp, loserF, lp, winnerName, loserName);
+        // Bound the cap read to this miss block: the hot result-hit and
+        // why-hit paths above no longer initialize the local, so it is
+        // allocated only when the why sentence is actually computed.
+        const whyCap = WHY_INT_CACHE_CAP;
         if (whyCache.size < whyCap) whyCache.set(intKey, why);
         l1WhyInt = why;
       }
@@ -866,6 +869,10 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     // same int key, so a result hit always implies the why it embeds is the
     // same string the miss path would have read — one allocation per pair
     // for the whole cache's lifetime.
+    // Bound the cap read to the result-miss block: the local is initialized
+    // here, at the only site that compares it, instead of on every int-key
+    // hit path that skips the bounded set.
+    const resultCap = RESULT_INT_CACHE_CAP;
     if (resultCache.size < resultCap) resultCache.set(intKey, result);
     // Mirror the stored result into the L1 slot as well: the miss probe above
     // recorded l1ResultKey = intKey with l1Result = undefined, so without this

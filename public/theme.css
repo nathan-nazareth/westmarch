@@ -2425,9 +2425,10 @@ embed {
   max-width: 100%;
 }
 
-/* A search field's clear button (the x inside type="search") shows the pointer like the other tappable controls, so the clear affordance reads as clickable across engines. */
+/* A search field's clear button (the x inside type="search") shows the pointer like the other tappable controls, so the clear affordance reads as clickable across engines. The mark also refuses text selection, so a drag that starts on the button never paints a stray selection handle over the field the button clears. */
 input[type="search"]::-webkit-search-cancel-button {
   cursor: pointer;
+  user-select: none;
 }
 
 /* A disabled control shows the not-allowed pointer, so a control that cannot be pressed reads as inert rather than as a tappable affordance. */
