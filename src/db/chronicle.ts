@@ -170,10 +170,15 @@ export function fightTotal(db: ChronicleDb): number {
     // null-asserted module-cell load on every handle-switch counter read is
     // the only cost of the old form - the local keeps the refresh store and
     // the .get() on one value, byte-identical.
-    const total = weakL1Stmt!;
+    // The dedicated pair is already this handle's: cachedStatement wrote
+    // weakL1* and totalL1* together on every fall-through, so the only store
+    // this branch needs is the database cell (branch one's guard requires
+    // totalL1Db !== db to reach here, so that store cannot be dropped). The
+    // statement cell and its local mirror were pure write amplification —
+    // they held the very object weakL1Stmt holds — so the hot read runs
+    // straight through the mirror with the value unchanged.
     totalL1Db = db;
-    totalL1Stmt = total;
-    return total.get().n as number;
+    return weakL1Stmt!.get().n as number;
   }
   // The two inline L1 hits above have failed, so cachedStatement's own L1
   // check (the identical (db, sql) identity compare) is provably false on

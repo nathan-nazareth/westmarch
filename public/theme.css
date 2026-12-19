@@ -2698,3 +2698,8 @@ tfoot {
   color: var(--text-mute);
   font-variant-numeric: tabular-nums;
 }
+
+/* A disclosure's summary heading takes the same balanced wrap as the page headings above, so a long collapsed disclosure that breaks into two lines never leaves a single orphaned word on the second. An engine without the property keeps its plain fill. */
+summary {
+  text-wrap: balance;
+}
