@@ -2,7 +2,7 @@
 // The whole of Middle-earth in one index: every person (with their other
 // names), every place, every word the books invented, every article.
 // Filter by kind, or type to narrow it — the same search the header box uses.
-import { $, content, esc, setTitle, setDescription, getJson, failed, errorPanel, saveHub, dictLocal } from "./core.js";
+import { $, content, esc, setTitle, setDescription, getJson, failed, errorPanel, saveHub, dictLocal, scrollBehavior } from "./core.js";
 
 const GLOSS_KINDS = [
   { key: "all", label: "Everything", match: () => true },
@@ -98,7 +98,7 @@ export async function renderGlossary(presetQuery = "") {
   // a deliberate button tap snaps them to the top of the new list. Honors
   // reduced motion the same way the letter-rail jumps do.
   function scrollToList() {
-    listEl.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    listEl.scrollIntoView({ block: "start", behavior: scrollBehavior() });
   }
   filterInput.addEventListener("input", () => {
     clearTimeout(debounceTimer);
@@ -283,7 +283,7 @@ export async function renderGlossary(presetQuery = "") {
     if (!heading) return; // a letter with no visible entries stays a dead link
     e.preventDefault();
     heading.setAttribute("tabindex", "-1");
-    heading.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    heading.scrollIntoView({ block: "start", behavior: scrollBehavior() });
     heading.focus({ preventScroll: true }); // keyboard and screen-reader readers land on the letter itself
   });
 

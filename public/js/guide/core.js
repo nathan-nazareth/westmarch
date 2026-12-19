@@ -148,3 +148,10 @@ export function hubBackLink() {
 export const DICT_LS_KEY = "redbook-dictionary-additions";
 export const dictNorm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 export const dictLocal = () => { try { return JSON.parse(localStorage.getItem(DICT_LS_KEY) || "[]"); } catch { return []; } };
+// The guide's motion floor: the arena keeps the same promise in its own shared
+// scroll-behavior module, while the guide pages used to probe matchMedia
+// inline at each scroll hand-off - glossary, reading and timeline each wrote
+// their own copy of the reduced-motion check. One helper in core says them
+// all the same thing: smooth by default, an instant jump for the
+// reduced-motion reader.
+export const scrollBehavior = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");

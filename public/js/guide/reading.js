@@ -2,7 +2,7 @@
 // Index page lists the books; a book page lists its parts and chapters,
 // each chapter folded open into a short, spoiler-gentle summary.
 
-import { content, esc, setTitle, setDescription, getJson, errorPanel, saveHub } from "./core.js";
+import { content, esc, setTitle, setDescription, getJson, errorPanel, saveHub, scrollBehavior } from "./core.js";
 
 function bookCard(b) {
   const state = b.ready ? `${b.chapters} chapters` : `summaries on the way`;
@@ -174,7 +174,7 @@ document.addEventListener("click", (e) => {
   if (!btn) return;
   const page = btn.closest(".reading-page");
   if (!page) return;
-  const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const behavior = scrollBehavior();
   // Park the keys on the top toggles first, with preventScroll so the focus
   // move does not cancel the scroll below; a keyboard reader is then one
   // Enter from folding the book instead of stranded at the foot of a part.
