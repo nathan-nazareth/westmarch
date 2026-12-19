@@ -110,12 +110,14 @@ export const pack: Pack = {
     ["Borlad", "", "Man", "Easterlings", "s,m", "Eldest son of Bor the Easterling, who stayed faithful to Maedhros and Maglor.", "Borlad was the eldest of Bors three sons, whose father, chieftain of the Easterlings, made alliance with Maedhros and went to war against Morgoth. With his brothers he followed the princes and proved faithful, while the sons of Ulfang went over to the Enemy. In early drafts of the account he was named Borlas, before the name was changed.", "In the Nirnaeth Arnoediad he and his brothers slew Ulfast and Ulwarth, the traitor sons of Ulfang, and were themselves slain."],
     ["Borlas", "", "Man", "Gondor", "m", "Fourth Age man of Pen-arduin, son of Beregond, in the fragment The Last of the Eldar.", "In the fragment The Last of the Eldar, an unfinished sequel set a century after the fall of the Dark Tower, Borlas is an old man of Pen-arduin. He was the younger son of Beregond, the first Captain of the Guard of Prince Faramir, who had removed with his lord from the City to the Emyn Arnen; his own son Berelach served in the ships near Pelargir, and the old friends son Saelon brought Borlas rumours of a dark tree. In early versions of the account of the Nirnaeth the name Borlas also belonged to the eldest son of Bor the Easterling, later Borlad.", "The books record no more of their fate."],
     ["Boron", "", "Man", "House of Beor", "s,m", "Man of the House of Beor, father of Boromir, first lord of Ladros.", "In The Silmarillion, Boron is named only as the father of Boromir, who was the great-grandson of Beor the Old and first lord of the lordship of Ladros in Dorthonion, where the country of the people of Beor was given. In the genealogical tables of The War of the Jewels he stands as the father of Boromir, Belegor and Beleth. In the fragment of the account of Finrod and Andreth, Boron lord of the folk of Beor had lived, with Beor and Baran, beyond his ninetieth year.", "In the account of Finrod and Andreth, Boron had but lately died, and Finrod was grieved for him; the published Silmarillion records no more of his fate."],
+    ["Bregil", "", "Man", "House of Beor", "m", "Daughter of Boromir in the House of Beor, named in the first Beor genealogy table", "In the first genealogical table drawn up for the House of Beor, Bregil stands among the descendants of Boromir, son of Boron, of the Edain lords of Ladros. She is marked on the table as a daughter, as are her kin Beleth and Beldis. When the genealogy was later redrawn she was moved down a generation to stand as the daughter of Bregor, and the place of Boromir's daughter was taken by the new name Andreth.", "The books record no more of their fate."],
   ],
   females: [
     "adanel",
     "aelflaed-flaed",
     "andreth",
     "beldis",
-    "beleth"
+    "beleth",
+    "bregil"
   ],
 };
