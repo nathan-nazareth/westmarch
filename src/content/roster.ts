@@ -1,3 +1,10 @@
+// [cron 2026-12-19 19:19] Arena duel validated: Melkor (Prime) (97.4 power) vs Holfast Gardner (24.7 power) -
+// Melkor wins (raw 97.44 x 0.9996 Immortal-60000/60000 = 97.4 vs raw 32.65 x 0.7565 Mortal = 24.7, verdict
+// identical in both orders, engine canon note: null); consistent with lore (Melkor at his prime, the mightiest
+// being in existence, far over Holfast Gardner, a hobbit gardener; no book pits the two in single combat);
+// neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak was
+// required. (seed 202612191919)
 // [cron 2026-12-19 18:37] Arena duel validated: Radagast the Brown (77.5 power) vs Maglor (76.6 power) - Radagast wins
 // (raw 81.38 x 0.9525 Immortal-40000/50000 = 77.5 vs raw 81.06 x 0.9446 Immortal-3600/4500 = 76.6, verdict identical
 // in both orders, engine canon note: null); consistent with lore (Radagast the Brown, the last of the Istari sent to
