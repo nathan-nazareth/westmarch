@@ -498,7 +498,7 @@ ${placeholders}`,
       // DB-write path. The read order, slot order and values are unchanged,
       // so the bind values reaching the driver stay bit-identical.
       let src = offset;
-      while (remaining >= rowParams) {
+      while (remaining) {
         // Copy the chunk window into the retained bind buffer: args is a
         // plain array by design — the Worker's sql.js driver would bind a
         // typed array as a single blob — so it has no typed .set() method
