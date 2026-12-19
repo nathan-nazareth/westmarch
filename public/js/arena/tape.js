@@ -105,8 +105,16 @@ export function updateCenter() {
     const collapsed = tape.classList.contains("collapsed");
     // Keep the expanded tooltip consistent with toggleTape's wording — naming the
     // action too, not just the summary, so a cursor parked on the button says
-    // what a click will do in both code paths.
-    tapeToggle.title = winnerName ? (collapsed ? "The tale of the tape is hidden — click to expand" : `Hide the tale of the tape — ${winnerName}`) : "";
+    // what a click will do in both code paths. Name the T shortcut there too:
+    // the key works from anywhere in the arena (main.js owns the listener), but
+    // nothing on the page told a reader it existed, so the shortcut stayed
+    // invisible to everyone who had not already stumbled on it.
+    tapeToggle.title = winnerName ? (collapsed ? "The tale of the tape is hidden — click or press T to expand" : `Hide the tale of the tape (or press T) — ${winnerName}`) : "";
+    // …and hand the same shortcut to assistive tech the standard way, so a
+    // screen-reader reader tabbing onto the button hears it instead of having
+    // to go looking for the arena's keyboard help. Re-stamped on every update,
+    // so a toggle that rewrites the button cannot quietly drop it.
+    tapeToggle.setAttribute("aria-keyshortcuts", "T");
     // Point assistive tech at the region this button folds and unfolds: a
     // screen-reader reader tabbing onto the toggle hears only "expanded" or
     // "collapsed" with no programmatic tie to the comparison rows it governs,
