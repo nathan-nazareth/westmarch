@@ -418,6 +418,11 @@ dialog {
   outline: none;
 }
 
+/* A native button answers with the shared Westmarch gold through accent-color, so the engine's default blue chrome on a default-styled control sits inside the palette beside the checkbox, range and media accents already declared in this sheet; an engine that does not apply accent-color to button chrome keeps its own native paint, and a page that skins its button's border or background with its own rules still wins, so this floor only reaches a control that never got one. */
+button {
+  accent-color: var(--gold);
+}
+
 :root {
   color-scheme: dark;
 
