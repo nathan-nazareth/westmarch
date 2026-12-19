@@ -782,8 +782,14 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // domain path. The locals keep every branch bit-identical — the int path
   // reads the same numbers, the fallback still assigns on the first miss via
   // WHY_SLUG_COUNT++, so the stored keys and sentences are unchanged.
-  const idA = WHY_SLUG_IDS[probeA];
-  const idB = WHY_SLUG_IDS[probeB];
+  // Hoist the slug-id record into a function local: the int-key fast path
+  // probed it twice as a global property load on the arena's hottest domain
+  // route (the same global-scope detour the hoisted cache maps/caps above
+  // already removed). The local is the same frozen record, so every branch
+  // below reads bit-identical numbers.
+  const slugIds = WHY_SLUG_IDS;
+  const idA = slugIds[probeA];
+  const idB = slugIds[probeB];
   if (typeof idA === "number" && typeof idB === "number") {
     const intKey = (idA << 13) | idB;
     // Hoist the two int-keyed cache Maps into plain locals: the hot path
