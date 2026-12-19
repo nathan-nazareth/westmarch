@@ -181,6 +181,24 @@ document.body.addEventListener("click", (e) => {
   const a = e.target.closest("a");
   if (!a) return;
   const href = a.getAttribute("href");
+  // An in-page anchor link (#section — a contents row, a footnote, a "skip to"
+  // door) is left to the browser, which scrolls to the section and records the
+  // Back entry. But the reader's hands stay on the link they clicked, so the
+  // next Tab carries on from wherever that link sat in the page — often far
+  // above the section that just opened — and a screen reader announces nothing
+  // about where they landed. Hand the focus to the named section, the same
+  // welcome a /guide link gets, without preventing the default: the browser
+  // keeps its own scroll and history, and a link that opens in a new tab or
+  // window (or a modified click) is left entirely alone.
+  if (href && href.startsWith("#")) {
+    if ((a.target && a.target !== "_self") || a.hasAttribute("download") || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const target = document.getElementById(safeDecode(href.slice(1)));
+    // A named section that is not on this page (or one hidden inside a closed
+    // gate) simply keeps the browser's own behaviour; focusAnchor reports the
+    // miss so nothing is focused that the reader cannot see.
+    if (target) focusAnchor(target);
+    return;
+  }
   if (!href || !href.startsWith("/guide")) return;
   // Preserve native browser actions for new tabs, downloads, and modifier-clicks.
   if ((a.target && a.target !== "_self") || a.hasAttribute("download") || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

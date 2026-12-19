@@ -2731,3 +2731,17 @@ select::picker {
   padding: var(--sp-1, 4px);
   color: var(--text);
 }
+
+/* An abbreviation that carries a title (abbr[title]) keeps the dotted underline as its affordance but takes it in the muted tone on the shared underline geometry — the same 0.2em offset, thin stroke and ink-skipping an inserted word already rides — so the hint recedes behind the words it marks instead of cutting through them at full text strength. Hovering lifts the rule to the gold accent, the same signal a link's underline gives, and the pointer shows the help cursor, so the reader learns the tooltip is there. An abbreviation without a title draws no underline at all. */
+abbr[title] {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--text-mute);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: auto;
+  cursor: help;
+}
+
+abbr[title]:hover {
+  text-decoration-color: var(--gold);
+}
