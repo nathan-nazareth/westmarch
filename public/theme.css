@@ -2810,3 +2810,10 @@ abbr[title] {
   text-decoration-skip-ink: auto;
   cursor: help;
 }
+
+/* A ruby annotation (rt) takes the muted tone at the same three-quarter step the sup and sub marks already ride, so a gloss set over a word reads as an aside behind the word it explains instead of a second line of body text - the same recede the list markers and the placeholder hints already take. The annotation keeps a tight line box of its own so it never stretches the line it sits in. An engine without ruby support drops the rule and keeps its plain text. */
+rt {
+  color: var(--text-mute);
+  font-size: 0.75em;
+  line-height: 1.1;
+}
