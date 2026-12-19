@@ -471,7 +471,7 @@ h1 {
   margin: var(--sp-2) 0 0;
   text-align: center;
   font-size: .82rem;
-  color: var(--muted, rgba(160, 130, 60, .9));
+  color: var(--quiet); /* the hint's tone rides the arena's own --quiet muted token instead of the frozen rgba fallback it once carried, so a palette refresh reaches the waiting-for-pick line the way it reaches every other muted line in this sheet — the same single-source rule this sheet already holds */
 }
 
 @keyframes resolvePulse {
