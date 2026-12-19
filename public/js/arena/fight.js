@@ -599,7 +599,7 @@ export function clearResult() {
     // suggestion-pick path gives, so the next action is visible without
     // hunting for it. Skipped on a fresh resolve's opening clear, where no
     // panel was ever shown and the pulse would read as a random flash.
-    if (hadVerdict) {
+    if (hadVerdict && !REDUCED) {
       pulseOutline(btn);
     }
   } else {
@@ -622,8 +622,9 @@ export function clearResult() {
         // Match the outline pulse the Resolve-button hand-off gets above: a
         // just-cleared verdict leaves the reader's eye on the vanished panel,
         // so flash the focused input's outline the same brief way, marking
-        // where the next pick happens without hunting for it.
-        pulseOutline(inp);
+        // where the next pick happens without hunting for it. Skipped under
+        // reduced motion, like every other hand-off pulse in the file.
+        if (!REDUCED) pulseOutline(inp);
       }
     }
   }

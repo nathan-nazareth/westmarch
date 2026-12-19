@@ -790,6 +790,7 @@ const DRAGONS: Row[] = [
   ["Glaurung","Father of Dragons,the Great Worm","Dragon","Angband",94,92,95,60,89,2500,"First and father of dragons; cursed the children of Húrin with his eyes.",[3000,"I"]],
   ["Ancalagon","the Black,Ancalagon the Black","Dragon","Angband",100,92,100,92,100,1770,"Mightiest of dragon-kind; broke the towers of Thangorodrim when he fell.",[3000,"I"]],
   ["Smaug","Smaug the Golden,the Dragon","Dragon","the Lonely Mountain",95,79,91,75,84,2500,"Vast, old, and clever; all but one bare patch beneath the left foreleg.",[3000,"I"]],
+  // [cron 2026-12-19 23:00] Arena duel validated: Smaug (82.2 power) vs Andrág (61.4 power) - Smaug wins (raw 85.6 x 0.9608 Immortal-2500/3000 vs raw 64.21 x 0.9562 Mortal-36/90, verdict identical in both orders); consistent with lore (a vast dragon over a mortal Man of the Gaurwaith; no book-outcomes/canon-duels note or override marks the pairing, so no stat tweak was required).
   ["Scatha","Scatha the Worm","Dragon","Grey Mountains",92,62,89,67,81,3000,"Long-worm of the Grey Mountains; slain by Fram of the Éothéod.",[3000,"I"]],
   ["Fire-drake of Gondolin","","Dragon","Angband",100,72,100,82,92,2000,"Streamed over Gondolin's walls in a night of fire.",[3000,"I"]],
 ];
