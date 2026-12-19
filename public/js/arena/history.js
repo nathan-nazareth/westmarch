@@ -996,7 +996,10 @@ export function renderRanks() {
         const fallback = $("input-a");
         if (fallback) {
           fallback.focus({ preventScroll: true });
-          fallback.scrollIntoView({ block: "nearest" });
+          // Honor the reader's motion setting the way every other focus
+          // hand-off in the arena does: a reduced-motion reader gets an
+          // instant scrollIntoView instead of a smooth glide.
+          fallback.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
           // The same hand-off pulse every other focus hand-off in the arena
           // uses (prefill, clear, picker): skipped under reduced motion.
           if (!REDUCED) {
