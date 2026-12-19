@@ -2421,11 +2421,7 @@ hr {
   border-color: var(--gold);
 }
 
-/* A keyboard-focused file picker's browse button shows the gold focus ring, so an upload control reached by Tab is visible without a pointer. The ring's colour, width and set-off ride the shared --gold-bright, --focus-width and --focus-offset tokens instead of free 2px literals — the same single-source rule the earlier ::file-selector-button:focus-visible declaration already holds, so this later rule no longer re-pins the ring to literals a focus-token refresh would leave behind. */
-::file-selector-button:focus-visible {
-  outline: var(--focus-width) solid var(--gold-bright);
-  outline-offset: var(--focus-offset);
-}
+/* The ring a keyboard-focused file picker's browse button shows is pinned in the earlier ::file-selector-button:focus-visible rule, which already rides the shared --gold-bright, --focus-width and --focus-offset tokens — declared once so a focus-token refresh reaches the upload control with every other ring in one place. */
 
 /* A pressed file picker's browse button lifts its wash one step, so the tap answers with the same hover/active cadence the other tappable controls already hold. */
 ::file-selector-button:active {
