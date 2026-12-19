@@ -132,6 +132,7 @@ export const pack: Pack = {
     ["Columbus", "", "Hobbit", "Buckland", "m", "Draft-era Brandybuck name in the fifth genealogy, replaced by Gorgulas and Gorbulas.", "In the fifth version of the Brandybuck family tree, BR 5, a great many of the names were altered on the manuscript, and the change-list records the chain Columbus > Gorgulas > Gorbulas. The alteration belongs to the wave that replaced the Latin and Greek names of the Brandybuck tables with English ones, as in the final genealogy. Columbus is found nowhere else in the drafts or in the published book.", "The name Columbus was replaced first by Gorgulas and then by Gorbulas in the same revision and never reached the published genealogy; the books record no more of their fate."],
     ["Cotman", "Lothram", "Hobbit", "Buckland", "m", "Forebear of the Cotton family, named in early Shire family trees.", "In the early drafts of the Shire family trees, the Cotton line of Buckland traces its descent to a Lothram, which Christopher Tolkien renders Cotman. In one draft he is named Farmer Cotton's grandfather; in the later revised tree Cotman and Hob Gammidge marry as the parents of Wilcome Cotton and Hobson Gamgee. The name belongs to these early trees and never reaches the published genealogies.", "Cotman never reaches the published genealogies of the Cotton family, and the books record no more of their fate."],
     ["Crassus Burrows", "Crassus", "Hobbit", "the Shire", "m", "Burrows of the early Shire genealogies, son of Fulvus, renamed Milo Burrows.", "In the revision of the Baggins of Hobbiton table, Basilissa Brandybuck becomes the wife of Fulvus Burrows, and their son Crassus Burrows is added; on account of his marriage to Peony Baggins he appears in BA 4. The name belongs to the wave of classical Latin and Greek Shire names that were replaced with English ones before publication. The change-lists record Crassus Burrows > Milo Burrows.", "The name Crassus does not survive to the published genealogies; the row stands in The Peoples of Middle-earth as Milo Burrows, who marries Peony Baggins."],
+    ["Cwen", "", "Man", "the North Sea", "m", "Wife of Ottor Waefre in the early Eriol legend", "In the early Eriol legends of the Gnomes' Age, Ottor Waefre settled on the island of Heligoland in the North Sea and wedded a woman named Cwen. Their sons Hengest and Horsa grew into great chieftains; later, after Cwen's death, Ottor left his young children and took a new wife, Naimi, by whom he begot a third son, Heorrenda, in the land of Tol Eressea.", "The Eriol legend records only her death and Ottor's leaving of the children he had by her; the books record no more of her fate."],
   ],
   females: [
     "adanel",
@@ -139,6 +140,7 @@ export const pack: Pack = {
     "andreth",
     "beldis",
     "beleth",
-    "bregil"
+    "bregil",
+    "cwen"
   ],
 };

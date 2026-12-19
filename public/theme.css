@@ -2798,13 +2798,4 @@ option {
   background-color: var(--surface-1);
 }
 
-/* An abbreviation that carries a title takes a dotted underline on the muted tone and the help cursor, so a short form with a definition behind it reads as a term you can ask about instead of plain text. The underline rides the same geometry the ins, del and dfn rules already hold - the 0.2em offset, the thin 1px stroke and ink-skipping - so every marked run in the reading column lines up on one rule. An abbr without a title is left alone, and an engine that drops the attribute selector keeps its own default. */
-abbr[title] {
-  text-decoration: underline dotted var(--text-mute);
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-  text-decoration-skip-ink: auto;
-  cursor: help;
-}
-
 
