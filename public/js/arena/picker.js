@@ -191,7 +191,16 @@ function wireQuickFocus() {
   // the markup stays free of inline attributes.
   for (const id of ["input-a", "input-b"]) {
     const box = $(id);
-    if (box && !box.hasAttribute("aria-keyshortcuts")) box.setAttribute("aria-keyshortcuts", "/");
+    if (!box) continue;
+    if (!box.hasAttribute("aria-keyshortcuts")) box.setAttribute("aria-keyshortcuts", "/");
+    // Mobile keyboards show a "search" return key instead of "Enter", so a
+    // reader on a phone sees that the box searches as they type — the same
+    // touch the guide's header box carries.
+    if (!box.hasAttribute("enterkeyhint")) box.setAttribute("enterkeyhint", "search");
+    // Sighted readers get the shortcut as a tooltip (it is invisible otherwise
+    // on a box with only a placeholder), matching the guide box's hint. Only
+    // fills in a title the markup does not already set.
+    if (!box.title) box.title = "Search fighters (press / to jump here; Esc clears)";
   }
   document.addEventListener("keydown", (e) => {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
