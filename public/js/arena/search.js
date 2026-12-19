@@ -3,6 +3,15 @@
 import { clean, normalize, store } from "./core.js";
 
 const WORD_SPLIT_RE = /[^a-z0-9]+/;
+/** The multi-word path's splitter and stopword list are module constants, not
+ *  literals written inside scoreTokens: an ES regex literal is re-created every
+ *  time it is evaluated, and the scorer runs once per fighter (and once more
+ *  per word of a multi-word query) on every keystroke — so a burst of typing
+ *  rebuilt the same two patterns a few hundred times per character. Building
+ *  them once at load keeps the box's keystroke-to-list latency flat. The
+ *  stopword list itself is documented at its use site below. */
+const WHITESPACE_SPLIT_RE = /\s+/;
+const STOP_RE = /^(the|a|an|de|la|les|van|el|los|of|and|vs|versus)$/;
 /** Shared scratch rows for Levenshtein distance; one pair avoids O(n²) per-row
  *  heap allocation during every keystroke so a burst of typing pays only the
  *  growth cost once and reuses the backing buffer after that. */
@@ -112,9 +121,9 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
   // versus Sauron" copied out of a recap or a forum post): no roster name or
   // alias uses it as a word, so keeping it would only drag the every-word
   // average of the names that do match down toward nothing.
-  const STOP_RE = /^(the|a|an|de|la|les|van|el|los|of|and|vs|versus)$/;
+  // Stopwords live in the module-level STOP_RE (built once at load).
   const words = String(query)
-    .split(/\s+/)
+    .split(WHITESPACE_SPLIT_RE)
     .map(clean)
     .filter((w) => w && !STOP_RE.test(w));
   if (words.length > 1) {
