@@ -2629,11 +2629,7 @@ small {
   color: var(--text-mute);
 }
 
-/* Ruby annotations (rt) sit in the muted tone at a smaller step, so a gloss above a word recedes behind the word it explains. */
-rt {
-  color: var(--text-mute);
-  font-size: 0.6em;
-}
+/* The ruby annotation's muted step already sits on the floor above, so the second rt rule here is retired — one source for the rule, the same idiom this sheet keeps for the hairlines and the focus ring. */
 
 /* A bidi override (bdo) keeps its own embedding and unicode-bidi, so a forced-direction run never bleeds its direction into the words around it, the same isolation the bdi rule above gives a name. */
 bdo {
