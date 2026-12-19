@@ -679,8 +679,16 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // dispatches plus the typeof test per side — while the cold miss is the
   // identical powerScore write-back. Every pa/pb value is bit-identical, so
   // every verdict and printed power is unchanged.
-  const pa = scoreFighter(a).power;
-  const pb = scoreFighter(b).power;
+  // Hoist the scoreFighter reference into a function local: the two per-duel
+  // calls resolved the module-scope binding through the global scope on the
+  // arena's hottest route — the same global-scope detour this function
+  // already removed for the cache maps/caps and explainFight. The local is
+  // the very same exported function, so both sides' shared Scored pairs,
+  // the L0/L1 mirrors it refreshes and every one-decimal power stay
+  // bit-identical.
+  const scoreFighterFn = scoreFighter;
+  const pa = scoreFighterFn(a).power;
+  const pb = scoreFighterFn(b).power;
   // Read slug once per fighter: the old body re-dispatched .slug on the index
   // signature four times (tie-breaker, firstSlug, secondSlug, winnerIsFirst)
   // and .name four times more for the returned FightSide objects — plain
