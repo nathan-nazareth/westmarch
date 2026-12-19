@@ -431,8 +431,13 @@ h1 {
 /* Subtle hover lift on focusable tape rows signals interactivity — the row
    brightens slightly and gains a hairline highlight so keyboard users know
    each stat line is reachable by Tab before they reach for Enter. */
-.tape-row:not(.is-power):hover { background: rgba(201, 162, 39, .04); }
-.tape-row:focus-within { background: rgba(201, 162, 39, .07); }
+/* The tape-row hover and focus washes ride the shared --gold accent through
+   color-mix instead of the frozen rgba(201,162,39,…) hex that duplicates the
+   token, so a gold refresh reaches the tape's pointer wash the same way the
+   victorious card's halo and every other derived wash in this sheet already
+   follow — the one remaining frozen-gold spot in the tape section. */
+.tape-row:not(.is-power):hover { background: color-mix(in srgb, var(--gold) 4%, transparent); }
+.tape-row:focus-within { background: color-mix(in srgb, var(--gold) 7%, transparent); }
 
 /* ── Resolve button & tools ── */
 .fight-btn {

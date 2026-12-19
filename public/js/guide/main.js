@@ -241,6 +241,11 @@ document.addEventListener("keydown", (e) => {
     // With the suggestions already closed, a second Escape clears the query too.
     e.preventDefault();
     e.target.value = "";
+    // Re-assert focus after the clear: a keyboard reader who cleared the box
+    // to start over wants to type immediately, not retab to the field. The
+    // native Escape can leave focus ambiguous on some platforms, so hand the
+    // caret back to the empty box (preventScroll: the reader is already here).
+    e.target.focus({ preventScroll: true });
   }
 });
 
