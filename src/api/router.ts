@@ -2177,7 +2177,6 @@ const HOT_FIGHT_SCAN = 8;
     }
 
     if (path === "/api/stats") {
-      const n = characterTotal;
       if (writable) {
         // MAX(id), not COUNT(*): the rows are trimmed to keep the table
         // bounded, but the highest id still counts every duel ever judged.
@@ -2202,7 +2201,7 @@ const HOT_FIGHT_SCAN = 8;
       // once and reuse the ApiResult on every subsequent poll, keeping the
       // read-only stats loop off JSON.stringify entirely.
       if (readonlyStatsMemo === undefined)
-        readonlyStatsMemo = json({ characters: n, fights: 0, weights: WEIGHTS, readonly: true },
+        readonlyStatsMemo = json({ characters: characterTotal, fights: 0, weights: WEIGHTS, readonly: true },
           200, { "cache-control": GUIDE_CACHE });
       return readonlyStatsMemo;
     }
