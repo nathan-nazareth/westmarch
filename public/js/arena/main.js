@@ -721,7 +721,11 @@ document.addEventListener("keydown", (e) => {
   // rematch, the same repeat guard the "n" shortcut above keeps.
   if (e.key.toLowerCase() !== "m" || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
   const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  // A focused <select> owns "m" for its own type-ahead (jump to an option
+  // starting with M), and a focused tape row owns its keys for its own
+  // row-walk — the same guard tape.js's "s" swap applies to its own listener:
+  // a double-fire there would swap and re-swap in one press.
+  if (t instanceof Element && (t.closest(".tape-row") || t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
   if (!$("verdict").hidden && !state.resolving) {
     e.preventDefault();
     $("rematch-btn").click();
@@ -772,7 +776,10 @@ document.addEventListener("keydown", (e) => {
   // tape.js already guards against, so one press means one swap here too.
   if (e.key.toLowerCase() !== "w" || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
   const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  // Same guard the "s" swap in tape.js applies: a focused tape row owns its
+  // own keys (a double-fire would flip and re-flip the lineup in one press),
+  // and a focused <select> keeps W for its type-ahead.
+  if (t instanceof Element && (t.closest(".tape-row") || t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
   if ($("verdict").hidden || state.resolving) return;
   e.preventDefault();
   vswapBtn?.click();
@@ -791,7 +798,10 @@ document.addEventListener("keydown", (e) => {
   // and it flaps "Copy failed" / "Copied" — one press, one copy.
   if (e.key.toLowerCase() !== "c" || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
   const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  // Same guard the "s" swap in tape.js applies: a focused tape row owns its
+  // keys (a double-fire would copy the link while the row's own handler
+  // thinks it's walking rows), and a focused <select> keeps C for type-ahead.
+  if (t instanceof Element && (t.closest(".tape-row") || t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
   if (!state.a || !state.b) {
     const openSide = state.a ? "b" : "a";
     const input = $(`input-${openSide}`);

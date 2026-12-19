@@ -1942,6 +1942,8 @@ dfn {
   font-style: normal;
   text-decoration: underline dotted var(--gold-deep);
   text-underline-offset: 0.2em;
+  /* The dotted underline keeps the shared 1px stroke step the u, ins and del marks already hold, so a glossary term's mark lines up on the same thin line beside an underlined word instead of the engine's thick native default; an engine that keeps the property simply lands on that one step. */
+  text-decoration-thickness: 1px;
 }
 
 /* A defined term lifts its dotted underline one step on hover, so a glossary term in a passage answers the pointer the way the themed scrollbar thumb and the other controls already lift — the base deep gold stays until the pointer arrives, and nothing moves but the stroke. */
