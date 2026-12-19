@@ -25,19 +25,35 @@ export function renderRequest(presetQuery = "", presetType = "other") {
   // keyboard or screen-reader reader is stranded far from the new page.
   // Move focus to the page heading (without scrolling) so the reader starts
   // at the top of the feedback form.
+  // A deep link with a #fragment (a shared link to a field or section of the
+  // form) should keep its place; only a plain arrival settles to the top.
+  // Resolve the fragment target up front: when the link points at a specific
+  // field, the keys belong on that field, not on the page heading above it.
+  // The browser has already scrolled to the fragment, so focusing the heading
+  // (with preventScroll) stranded a keyboard reader's focus off-screen while
+  // the field they were linked to sat in view without the focus ring.
+  let fragTarget = null;
+  if (location.hash.length > 1) {
+    try {
+      fragTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    } catch {
+      // A malformed escape sequence ("#%") decodes to nothing usable: fall back
+      // to the ordinary heading hand-off instead of throwing at the render.
+      fragTarget = null;
+    }
+  }
   const heading = content().querySelector(".request-page h1");
-  if (heading) {
+  if (fragTarget && content().contains(fragTarget)) {
+    // Only a non-interactive target needs a tabindex to accept programmatic
+    // focus; a field, button or link is already focusable and must keep its
+    // own place in the tab order untouched.
+    if (!fragTarget.matches("a[href], button, input, select, textarea, [tabindex]")) {
+      fragTarget.setAttribute("tabindex", "-1");
+    }
+    fragTarget.focus({ preventScroll: true });
+  } else if (heading) {
     heading.setAttribute("tabindex", "-1");
     heading.focus({ preventScroll: true });
   }
-  // An SPA arrival also inherits the previous page's scroll position — a reader
-  // mid-way through a long guide page lands on the feedback page scrolled,
-  // with the form header above the fold. The heading focus above is
-  // deliberately preventScroll (it must not jump a settled mouse reader), so
-  // settle the document to the top ourselves: an instant jump, not an
-  // animated one, because the page content was just replaced and there is no
-  // old position worth easing away from.
-  // A deep link with a #fragment (a shared link to a field or section of the
-  // form) should keep its place; only a plain arrival settles to the top.
   if (!location.hash) window.scrollTo(0, 0);
 }
