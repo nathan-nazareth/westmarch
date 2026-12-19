@@ -124,6 +124,8 @@ dialog::backdrop {
 /* List markers take the muted tone, so bullets and numerals recede behind the text they introduce. */
 ::marker {
   color: var(--text-mute);
+  /* A marker drops any inherited text-shadow exactly as a selected, highlighted or jumped-to passage already does, so the shadow of a glowing heading never smears across the bullet or numeral it introduces. An engine that ignores the declaration on the marker keeps the muted colour above. */
+  text-shadow: none;
 }
 
 /* A keyboard shortcut (kbd) keeps its own box so the key-cap chip style the page rules draw never bleeds across a line break; the arena's hint chips carry their own surface and border, so the shared floor claims only the box, never the paint. */
