@@ -913,3 +913,12 @@ export const ROSTER: Row[] = [...BASE_ROSTER, ...PACK_ROSTER];
 // Fall and slew the Balrog in the Fountain of Ecthelion, over Gothmog, the Lord of Balrogs whose siege he broke; the
 // Silmarillion names Ecthelion in the duel); data/expected-duels.json carries the pairing with winner Ecthelion and the
 // engine's verdict agrees - no stat tweak was required. (seed 202612200055)
+
+// [cron 2026-12-20 01:54] Arena duel validated: Gothmog (85.2 power) vs Gandalf the Grey (68.4 power) - Gothmog wins
+// (raw 89.40 x 0.9525 Immortal-40000/50000 = 85.2 vs raw 68.37 x 1.0000 Immortal-40000/40000 = 68.4, verdict identical
+// in both orders, engine canon note: null); consistent with lore (the Lord of Balrogs, captain of Morgoth's host who
+// broke the siege of Gondolin, over the grey pilgrim as he walked to the Bridge - the Balrog of Moria is unnamed in
+// the text and never called Gothmog, and no book pits these two in single combat); neither
+// src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json), which
+// carries no entry or override marking for the pairing and whose surrounding standings agree (Ecthelion over Gothmog,
+// Feanor and Salmar over Gandalf the Grey), so no stat tweak was required. (seed 1797711899252)
