@@ -1314,6 +1314,16 @@ export function wireSearchBoxes() {
           if (next) { next.focus({ preventScroll: true }); next.select(); }
           return;
         }
+        // The mirror image: tabbing out of the b box with b still open carries
+        // the keys back to the filled a slot to adopt or type over, instead
+        // of the browser walking away from the empty slot the duel is waiting
+        // on. The same focus + select hand-off the a-side door gives.
+        if (side === "b" && !state.a) {
+          e.preventDefault();
+          const next = $("input-a");
+          if (next) { next.focus({ preventScroll: true }); next.select(); }
+          return;
+        }
         if (state.a && state.b) {
           e.preventDefault();
           const btn = $("fight-btn");
