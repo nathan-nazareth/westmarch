@@ -193,8 +193,18 @@ export function makeLinker(entities: LinkEntity[]): (text: string, selfSlug?: st
       // filter + map + two array allocations per wiki marker.
       let phraseHit: { slug: string; kind: "character" | "place"; phrase: string } | undefined;
       if (!bySlugHit) {
-        for (const p of phrases) {
-          if (slug.startsWith(p)) { phraseHit = byPhrase.get(p); break; }
+        // The longest-first scan is a prefix probe, not a phrase scan: the
+        // first key `p` in the longest-first array with slug.startsWith(p) is
+        // the longest phrase key that is a prefix of `slug` — and two keys of
+        // the same length can never both be prefixes of one string, so the
+        // array order picks exactly the longest prefix. Walking the slug's own
+        // prefixes from longest to shortest and probing the map therefore
+        // returns the identical entry (same key, same object) at O(slug.length)
+        // lookups instead of one startsWith per known phrase for every wiki
+        // marker on a guide page. An empty slug matches nothing, as before.
+        for (let len = slug.length; len > 0; len--) {
+          const hit = byPhrase.get(slug.slice(0, len));
+          if (hit) { phraseHit = hit; break; }
         }
       }
       const hit = bySlugHit ?? phraseHit;

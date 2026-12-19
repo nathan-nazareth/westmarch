@@ -2745,3 +2745,14 @@ abbr[title] {
 abbr[title]:hover {
   text-decoration-color: var(--gold);
 }
+
+/* A heading trims the half-leading above its capitals, so a title sits flush at the top of its own box and the space above it is exactly the margin the page set rather than that margin plus a stray band of leading. Only the start edge is trimmed, so a descender on the closing line keeps its room under the baseline and nothing can collide with the paragraph below it. An engine without the properties keeps its full line box. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-box-trim: trim-start;
+  text-box-edge: cap;
+}
