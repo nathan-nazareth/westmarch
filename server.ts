@@ -847,7 +847,10 @@ const ASSET_STAT_TTL_MS = 30_000;
 // Retained clock intrinsic: the hot asset path reads the time once per request,
 // and `Date.now` as a global-object property load is paid on each call.
 const assetNow = Date.now;
-const assetGzCache = new Map<string, { mtimeMs: number; size: number; at: number; etag: string; gz: Buffer }>();
+const assetGzCache = new Map<
+  string,
+  { mtimeMs: number; size: number; at: number; etag: string; gz: Buffer; headers: Record<string, string | number> }
+>();
 let assetGzBytes = 0;
 
 app.use((req, res, next) => {
@@ -888,12 +891,26 @@ app.use((req, res, next) => {
       if (entry) assetGzBytes -= entry.gz.length;
       // Same weak-validator shape express.static derives from the stat, so a
       // browser holding an ETag from the static mount still revalidates to a 304.
+      const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
+      // The 200 header set is a pure function of this entry - the etag, the
+      // resolved content type, the cache-control constant and the gzip length -
+      // so it is built once here and kept on the entry, mirroring the /images
+      // warm cache below: every later body answer writes the stored object in
+      // one res.writeHead() instead of five separate setHeader() calls, and
+      // the headers on the wire are byte-identical (same names, values, order).
       entry = {
         mtimeMs: st.mtimeMs,
         size: st.size,
         at: now,
-        etag: `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`,
+        etag,
         gz,
+        headers: {
+          etag,
+          "content-type": type,
+          "cache-control": CACHE_ASSET,
+          "content-encoding": "gzip",
+          "content-length": gz.length,
+        },
       };
       assetGzCache.delete(pathname);
       assetGzCache.set(pathname, entry);
@@ -923,15 +940,20 @@ app.use((req, res, next) => {
     res.status(304).end();
     return;
   }
-  res.setHeader("content-type", type);
-  res.setHeader("cache-control", CACHE_ASSET);
-  res.setHeader("content-encoding", "gzip");
-  res.setHeader("content-length", hit.gz.length);
+  // One header pass instead of four: this route's 200 answer is the browser's
+  // dominant asset fetch, and it paid five separate setHeader() calls before
+  // the body write — each validating and re-storing its own entry. The entry
+  // now carries the complete body header set built at cache-fill time (the
+  // same pure function of etag/type/CACHE_ASSET/gzip-length, byte-identical),
+  // so res.writeHead merges the status and the whole set in one call; the
+  // etag written above is already in the stored object, and HEAD still ends
+  // bodyless off the same stored headers.
+  res.writeHead(200, hit.headers);
   if (req.method === "HEAD") {
-    res.status(200).end();
+    res.end();
     return;
   }
-  res.status(200).end(hit.gz);
+  res.end(hit.gz);
 });
 
 app.use(express.static(PUBLIC, {
