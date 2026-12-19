@@ -2194,12 +2194,6 @@ ins {
   cursor: not-allowed;
 }
 
-/* A ruby annotation (rt) sits in the muted tone at a smaller size, so a gloss over a term recedes behind the base text it explains, like the other quiet captions in the palette — the legend, the optgroup label, the list marker. An engine without ruby support lays the annotation out inline, where the same smaller muted tone still reads as a gloss rather than as more of the sentence. */
-rt {
-  color: var(--text-mute);
-  font-size: 0.7em;
-  line-height: 1;
-}
 
 /* The fallback parentheses (rp) take the same muted tone as the annotation they wrap, so an engine that shows them reads as one quiet gloss around the term instead of two tones competing over the same word. */
 rp {
@@ -2390,7 +2384,9 @@ select:not(:disabled) {
 /* Ruby annotations (rt) sit in the muted tone at a step under the base size, so a reading gloss recedes behind the word it sits over. */
 rt {
   color: var(--text-mute);
-  font-size: 0.6em;
+  font-size: 0.75em;
+  /* A reading gloss keeps its own tight line box, so the annotation never stretches the line it sits over; the fuller rt rule that lived near the foot of the sheet retires into this one source, where the tone and the box hold together. */
+  line-height: 1.1;
 }
 
 /* A horizontal rule draws its divider in the shared hairline token, so section breaks read as a quiet line in the palette instead of the engine's default inset grey. */
@@ -2811,9 +2807,4 @@ abbr[title] {
   cursor: help;
 }
 
-/* A ruby annotation (rt) takes the muted tone at the same three-quarter step the sup and sub marks already ride, so a gloss set over a word reads as an aside behind the word it explains instead of a second line of body text - the same recede the list markers and the placeholder hints already take. The annotation keeps a tight line box of its own so it never stretches the line it sits in. An engine without ruby support drops the rule and keeps its plain text. */
-rt {
-  color: var(--text-mute);
-  font-size: 0.75em;
-  line-height: 1.1;
-}
+
