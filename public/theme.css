@@ -2573,7 +2573,7 @@ hr {
 
 /* Sample output (samp) sits in the monospace stack on the shared surface wash with the small radius step, so a quoted console line reads as a quiet chip in the palette beside the code it shows. */
 samp {
-  font-family: var(--mono, ui-monospace, monospace);
+  font-family: var(--font-mono);
   background: color-mix(in srgb, var(--surface-1) 70%, transparent);
   border-radius: var(--r-xs);
   padding: 0 0.25em;
@@ -2668,7 +2668,7 @@ select:user-invalid:focus-visible {
 
 
 tt {
-  font-family: var(--mono, ui-monospace, monospace);
+  font-family: var(--font-mono);
 }
 
 /* An italic-style span (i) rides the same typeface-italic fallback as em — the shared emphasis step — so a stylistic italic (a ship name, a work title) typesets in the same voice as an emphatic one instead of the engine's synthetic slant; an engine that honors the typeface italic keeps its own slant and drops the rule. */

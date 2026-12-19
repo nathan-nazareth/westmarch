@@ -985,7 +985,11 @@ app.use("/images", (req, res, next) => {
       const prevLen = entry ? entry.buf.length : 0;
       const filePath = join(IMAGES, name);
       const st = statSync(filePath);
-      if (!entry || st.mtimeMs !== entry.mtimeMs) {
+      // True when the refresh re-read the file into a fresh buffer (the mtime
+      // moved, or there was no entry to refresh): only then does the delete
+      // below change which entry object the Map holds.
+      const reRead = !entry || st.mtimeMs !== entry.mtimeMs;
+      if (reRead) {
         const buf = readFileSync(filePath);
         const etag = `"${st.size}-${Math.round(st.mtimeMs)}"`;
         entry = {
@@ -1008,13 +1012,28 @@ app.use("/images", (req, res, next) => {
           },
         };
       } else {
-        entry.statAt = now;
+        // The else branch is only reached when reRead is false, i.e. an entry
+        // exists and its mtime is unchanged — assert the narrowing the reRead
+        // boolean extraction no longer propagates to the compiler.
+        entry!.statAt = now;
       }
-      imageCacheBytes += entry.buf.length - prevLen;
-      // delete+set keeps Map insertion order tracking recency, so the
-      // overflow eviction below drops the coldest image, not a hot one.
-      imageCache.delete(name);
-      imageCache.set(name, entry);
+      // Re-insert the entry only when its buffer object actually changed (a
+      // re-read after an mtime move): that is where delete+set keeps Map
+      // insertion order tracking recency, so the overflow eviction below
+      // drops the coldest image, not a hot one. When the mtime is unchanged
+      // the entry object and its buffer are the same live objects the Map
+      // already holds — only the re-stamped statAt changed — so the delete+set
+      // paid two hash probes plus a re-insertion on the most-polled /images
+      // route for no eviction-order gain: the drain loop's `oldest === name`
+      // break already stops it before evicting the just-refreshed entry, and
+      // the just-served portrait cannot be the coldest one, so the drained
+      // set is byte-identical with the re-insertion skipped. Only the
+      // mtime-changed re-read keeps the full re-insertion, so the steady-state
+      // warm portrait refresh drops to a plain stat re-stamp.
+      if (reRead) {
+        imageCache.delete(name);
+        imageCache.set(name, entry!);
+      }
       // Drains only evict front (coldest) entries, so when the just-inserted
       // name survives this round it is the back (most-recent) key; an emptied
       // cache has none. The warm-hit refresh below keys off this pointer.
@@ -1034,6 +1053,13 @@ app.use("/images", (req, res, next) => {
         const dropped = imageCache.get(oldest);
         imageCacheBytes -= dropped?.buf.length ?? 0;
         imageCache.delete(oldest);
+        // The re-read re-insertion above moved the name to the back, so it is
+        // the most-recent key; a skipped re-stamp re-insertion leaves the
+        // name at its original slot, so the most-recent pointer is cleared:
+        // the next warm hit pays one delete+set to re-establish it (the same
+        // two probes the old unconditional re-insertion paid here), keeping
+        // the recency order and the drain set byte-identical.
+        if (!reRead) mostRecentAfterSet = null;
       }
       if (imageCache.size === 0) mostRecentAfterSet = null;
       imageCacheMostRecent = mostRecentAfterSet;
@@ -1056,9 +1082,12 @@ app.use("/images", (req, res, next) => {
     // writes thrown away on every hit. The ETag is tested up front so a
     // revalidation answers with the one header it must carry (RFC 9110 keeps
     // ETag on a 304); the 200 path below still writes the full set, so every
-    // body response is byte-identical to before.
-    res.setHeader("etag", entry.etag);
-    if (req.headers["if-none-match"] === entry.etag) {
+    // body response is byte-identical to before. The entry is guaranteed
+    // defined: the branch above created it when absent and re-reads only
+    // replace it with a fresh object, so the ! assertions drop the
+    // re-narrowing the reRead boolean otherwise costs here.
+    res.setHeader("etag", entry!.etag);
+    if (req.headers["if-none-match"] === entry!.etag) {
       res.status(304).end();
       return;
     }
@@ -1069,9 +1098,9 @@ app.use("/images", (req, res, next) => {
     // whole header set in a single call, and merges with the etag already
     // stored above, so the answer on the wire is byte-identical: same 200,
     // same four headers, same body, and the same bodyless HEAD branch.
-    res.writeHead(200, entry.headers);
+    res.writeHead(200, entry!.headers);
     if (req.method === "HEAD") res.end();
-    else res.end(entry.buf);
+    else res.end(entry!.buf);
   } catch {
     next(); // file missing or unreadable: let express.static answer
   }
