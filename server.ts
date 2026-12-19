@@ -956,7 +956,17 @@ type ImageEntry = {
 const imageCache = new Map<string, ImageEntry>();
 app.use("/images", (req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
-  const name = req.path.replace(/^\/+/, "");
+  // Strip the leading slashes without the regexp engine: this route is the
+  // server's hottest asset path — the arena's character cards poll portraits
+  // in bursts — and `/^\/+/` ran a regex match plus a fresh substring
+  // allocation on every single /images GET, warm hit and 304 alike. The
+  // manual loop removes exactly the same characters (every leading "/", in
+  // order, and nothing else) and charCodeAt(0) on an emptied string is NaN,
+  // which ends the loop, so the name handed to the cache lookup below is
+  // byte-identical for every path — including the double-slash and
+  // root-only cases that fall through to express.static.
+  let name = req.path;
+  while (name.charCodeAt(0) === 47) name = name.slice(1);
   if (!name || name.includes("..")) return next();
   // A warm entry already carries the mime its extension resolved to, so the
   // dominant case on this route — a revalidation of a portrait the browser

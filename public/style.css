@@ -267,6 +267,7 @@ h1 {
   transition: border-color var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease), filter var(--duration-slow) var(--ease), transform var(--duration) var(--ease), border-radius var(--duration) var(--ease);
   animation: cardIn var(--duration-slow) var(--ease-emphasized); /* matches the tape-fill settle so the card lands in the same curve the stat bars do */
   cursor: pointer;
+  touch-action: manipulation; /* the fighter card answers to a thumb immediately — the same 300ms double-tap-zoom suppression the guide CTA, clear button and floater already ride, so the arena holds one touch source */
 }
 .card:active { transform: translateY(0); }
 .card:hover {
