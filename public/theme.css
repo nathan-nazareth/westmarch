@@ -1352,7 +1352,10 @@ a:visited:focus-visible { color: var(--gold-deep); border-bottom-color: var(--go
   font-family: var(--font-mono);
   letter-spacing: 0.05em;
   background: var(--surface-2);
-  border: 1px solid var(--border-soft);
+  /* The chip's stroke rides the shared --hairline token the card, key-cap and
+     pre chrome already do, so a hairline refresh reaches the chip's frame in
+     one source instead of a free 1px literal. */
+  border: var(--hairline) solid var(--border-soft);
   color: var(--text-dim);
   /* Hover lift rides the same var(--t-fast) var(--ease) curve the cards already
      use, and lifts the wash one step up the charcoal stack exactly like the
