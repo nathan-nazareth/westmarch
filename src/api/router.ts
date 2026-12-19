@@ -290,8 +290,17 @@ ${placeholders}`,
   // the weight suffix on every count change of the arena's hot stats poll.
   // The emitted bytes are byte-identical.
   const STATS_BODY_SUFFIX = ',"weights":{"weapon":0.24,"strength":0.21,"experience":0.2,"mental":0.19,"agility":0.16}}';
-  const statsBodyOf = (fights: number): string =>
-    '{"characters":' + characterTotal + ',"fights":' + fights + STATS_BODY_SUFFIX;
+  // The stats body is a pure function of the fight count: the characters half
+  // is fixed for the router's life, so the per-change rebuild concatenates a
+  // retained two-piece body (prefix + count, then the weight suffix) instead
+  // of re-splicing the whole string around the character total on every count
+  // change of the arena's hot stats poll. The emitted bytes are byte-identical.
+  let characterTotal: number;
+  let statsBodyPrefix = "";
+  const statsBodyOf = (fights: number): string => {
+    if (!statsBodyPrefix) statsBodyPrefix = '{"characters":' + characterTotal + ',"fights":';
+    return statsBodyPrefix + fights + STATS_BODY_SUFFIX;
+  };
   // The writable stats response is one retained object: the body slot is
   // rewritten in place when the count changes, and an unchanged poll returns
   // the same reference forever — no per-change, per-poll object allocation
@@ -723,7 +732,7 @@ ${placeholders}`,
 
   // The roster is immutable for the lifetime of the router, so its count does
   // not need to rescan the characters table on every stats request.
-  const characterTotal = q("SELECT COUNT(*) AS n FROM characters").get().n;
+  characterTotal = q("SELECT COUNT(*) AS n FROM characters").get().n;
   // Lazy id → name table for the polled /api/fights endpoint. The roster is
   // immutable for the router's lifetime, so one table scan replaces two
   // index joins on every poll; it is built only on the first poll that
