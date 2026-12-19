@@ -897,9 +897,26 @@ function renderOptions(side, list, opponent, query = "") {
       // (so the dead end confirms the user's intent, not just "no match") and
       // name the one real remedy — retry with fewer characters — beside the
       // Red Book door, instead of a single generic link.
+      // A true miss with a typed query gets the same top-powers door the
+      // Enter-miss status line gives: the strongest three picks as one-click
+      // .sug links (the delegated listener already picks them in place, and the
+      // no-JS href preserves the standing opponent). A reader staring at the
+      // open drop has a way forward without clearing the box and re-typing —
+      // mirroring the "Strongest to try instead" remedy, just on the mouse path.
+      const top = query ? searchRoster("", opponent?.slug).slice(0, 3) : [];
+      const topHint = top.length
+        ? `. Strongest to try: ${top
+            .map((c) => {
+              const otherSide = side === "a" ? "b" : "a";
+              const other = state[otherSide]?.slug;
+              const tail = other && other !== c.slug ? `&${otherSide}=${esc(other)}` : "";
+              return `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${tail}${location.hash}">${esc(c.name)}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>`;
+            })
+            .join(" · ")}`
+        : "";
       none.innerHTML = opponent
         ? `<span class="what">${esc(opponent.name)} is already in this duel — choose another warrior</span>`
-        : `<span class="what">no warrior named ${query ? `“${esc(query)}”` : "that"} — <a href="/guide">try the Red Book</a>, or use a shorter name</span>`;
+        : `<span class="what">no warrior named ${query ? `“${esc(query)}”` : "that"} — <a href="/guide">try the Red Book</a>, or use a shorter name${topHint}</span>`;
       drop.appendChild(none);
     }
     $(`input-${side}`).setAttribute("aria-expanded", String(Boolean(closest)));
