@@ -1932,6 +1932,11 @@ dfn {
   text-underline-offset: 0.2em;
 }
 
+/* A defined term lifts its dotted underline one step on hover, so a glossary term in a passage answers the pointer the way the themed scrollbar thumb and the other controls already lift — the base deep gold stays until the pointer arrives, and nothing moves but the stroke. */
+dfn:hover {
+  text-decoration-color: var(--gold-bright);
+}
+
 /* Citations take the dimmed secondary tone in upright type, so a source credit reads as an attribution beside the passage rather than competing with it. */
 cite {
   font-style: normal;
