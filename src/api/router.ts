@@ -392,7 +392,18 @@ ${placeholders}`,
   // closure-cell reads plus two integer subtractions and two compares per
   // call. The flag is recomputed after every flush where totalFights
   // advanced, so it can never lag the counter the idle flush would read.
-  let trimDueIdle = totalFights - CAP >= SLACK;
+  // trimDueIdle flag removed: it was precomputed as `totalFights - CAP >=
+  // SLACK` and its sole write in flushAndTrimInTx's transaction body stored a
+  // constant false — when the inline trim fired, trimmedLevel = total makes
+  // total - trimmedLevel = 0 < slack, and when it did not fire the guard
+  // above just failed that same inequality, so the refresh could never
+  // re-arm the flag. The construction-time value is false on every cold
+  // start (fightTotal = 0 < CAP + SLACK), so the flag read in the idle
+  // early-out `!fightQueueLen && !trimDueIdle` was a constant false for the
+  // router's whole life: the early-out was equivalent to `!fightQueueLen`
+  // alone. Dropping the flag, its per-flush constant store and the idle
+  // early-out's second boolean read removes one write and one closure-cell
+  // load from the arena's hottest write path, byte-identical behaviour.
   // The duel version probe on the writable path calls Date.now() on every
   // POST /api/fight request; keep one retained reference to the intrinsic so
   // the hot probe pays a single direct call instead of a per-request
@@ -593,18 +604,15 @@ ${placeholders}`,
     // Hoist the trim level into a stack local: the no-op early-out is the
     // steady-state path for every periodic request, so the guard reads a stack
     // value instead of re-resolving the closure cell on each call.
-    // Queue empty and no trim due: nothing justifies opening the write
-    // transaction, so the steady-state no-op call (the dominant case:
-    // periodic probes between inline flushes) returns on one short-circuited
-    // two-boolean read instead of the nested-branch form the guard used to
-    // pay (an entered block plus a second conditional inside it). The due
-    // test is the precomputed trimDueIdle flag, set at the end of every
-    // successful flush, and derived from the same slack test as the
-    // post-flush guard below, recomputed whenever totalFights advances, so
-    // it can never outdate the values the no-op path would have read — a
-    // queue-empty flush that is not due skips exactly the transactions the
-    // old arithmetic guard skipped.
-    if (!fightQueueLen && !trimDueIdle) return;
+    // Queue empty: nothing justifies opening the write transaction, so the
+    // steady-state no-op call (the dominant case: periodic probes between
+    // inline flushes) returns on one short-circuited read of the queue
+    // counter. The precomputed trimDueIdle flag that gated the second
+    // disjunct was provably constant-false for the router's life (its only
+    // write stored false and no path ever re-armed it), so the early-out
+    // reads the queue counter alone — one fewer closure-cell load on the
+    // idle probe, byte-identical skip decision.
+    if (!fightQueueLen) return;
     beginFightWrite.run();
     try {
       // Flush only when rows are queued: with an empty queue the walk inserts
@@ -663,13 +671,10 @@ ${placeholders}`,
       // Above-cap test provably implied: trimmedLevel is -1 or a trimmed 
       // level past the cap, so total - trimmedLevel >= slack already forces 
       // total > cap - the redundant closure-cell read and compare are dropped.
-      // Provably always false at this point: when a trim just ran,
-      // trimmedLevel = total, so total - trimmedLevel = 0 < slack; when no
-      // trim ran, the guard above failed, which is this exact inequality.
-      // The refresh is a constant store, dropping one subtraction and one
-      // compare from every flush of the hottest write path - byte-identical
-      // steady state, since the idle early-out reads the same value either way.
-      trimDueIdle = false;
+      // trimDueIdle flag removed: its constant-false store lived here and
+      // its only reader was the idle early-out, which now tests fightQueueLen
+      // alone — one write and one closure-cell load off every flush of the
+      // hottest write path, byte-identical steady state.
       // Bust the deferred db-history cache and the pending-poll memo only
       // when the transaction actually changed the page: a flush advanced
       // totalFights or a trim fired (trimmedLevel moved). The no-op probe
