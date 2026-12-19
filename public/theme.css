@@ -2503,6 +2503,8 @@ sup,
 sub {
   line-height: 0;
   font-size: 0.75em;
+  /* A footnote marker never splits across the break — "1,2" stays one chip on one side of the line — so the marks ride the same no-split guarantee the kbd key-cap chip above already carries. */
+  white-space: nowrap;
 }
 
 /* Inserted and deleted passages (ins, del) take the gold and ember accents as
