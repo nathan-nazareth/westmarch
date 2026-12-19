@@ -328,6 +328,19 @@ const readingBanner = `
       }
     }
   });
+  // The filter's status line — the miss notice and its one-click "did you mean"
+  // doors — is written into the DOM after the page has painted, and a slot
+  // filled in after load is silent to a screen reader unless it is a live
+  // region: a keyboard reader who types a miss or a typo hears nothing and has
+  // no cue that doors appeared. Promote the line the same way the arena's
+  // prefill promotes its search-status slots (role + aria-live, only when
+  // nothing has claimed them), so a miss and its suggestions are heard the
+  // moment they land instead of the line going quiet again.
+  const tocStatus = $("toc-filter-status");
+  if (tocStatus) {
+    if (!tocStatus.hasAttribute("role")) tocStatus.setAttribute("role", "status");
+    if (!tocStatus.hasAttribute("aria-live")) tocStatus.setAttribute("aria-live", "polite");
+  }
   // A reader parked on the filter who typed a miss or a too-narrow query can
   // back out with one well-known key: Escape clears the text and re-shows every
   // row — the same quick-exit shape the night-shift board's narrowed views carry.

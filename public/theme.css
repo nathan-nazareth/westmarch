@@ -2526,10 +2526,18 @@ canvas {
 }
 
 /* Superscript and subscript marks (sup, sub) keep their own line box, so a footnote marker or chemical-style index never stretches the line height of the paragraph it sits in. */
-sup,
+sup {
+  line-height: 0;
+  font-size: 0.75em;
+  vertical-align: super;
+  /* A footnote marker never splits across the break — "1,2" stays one chip on one side of the line — so the marks ride the same no-split guarantee the kbd key-cap chip above already carries. */
+  white-space: nowrap;
+}
+
 sub {
   line-height: 0;
   font-size: 0.75em;
+  vertical-align: sub;
   /* A footnote marker never splits across the break — "1,2" stays one chip on one side of the line — so the marks ride the same no-split guarantee the kbd key-cap chip above already carries. */
   white-space: nowrap;
 }
