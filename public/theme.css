@@ -2675,3 +2675,9 @@ textarea:user-invalid,
 select:user-invalid {
   background-image: linear-gradient(color-mix(in srgb, var(--ember) 8%, transparent), color-mix(in srgb, var(--ember) 8%, transparent));
 }
+
+/* A table's footer rows (tfoot) recede to the muted tone, so a totals or summary row sits one step behind the data rows it summarises — the same recession the list markers, the disclosure triangle and a struck deletion already take. The footer keeps its figures in tabular spacing exactly like its data, time and output siblings, so a tally under a column lines up digit for digit and never shifts the column above it as its digits change. The shared floor claims only the tone and the figures; a page that paints its own footer still wins. */
+tfoot {
+  color: var(--text-mute);
+  font-variant-numeric: tabular-nums;
+}
