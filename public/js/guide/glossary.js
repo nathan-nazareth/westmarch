@@ -124,6 +124,19 @@ export async function renderGlossary(presetQuery = "") {
       syncClear();
       return;
     }
+    // ArrowDown hands the keyboard straight into the results: after typing a
+    // query the reader wants the first entry, and the way there by Tab runs
+    // through the kind buttons and the whole letter rail first. The pending
+    // debounce is flushed first, so the list the reader lands in is the one
+    // their query actually yields rather than the stale one from 150 ms ago.
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      clearTimeout(debounceTimer);
+      paint();
+      syncClear();
+      listEl.querySelector("a.gloss-name, a[data-gloss-suggest], a[href]")?.focus();
+      return;
+    }
     if (e.key !== "Escape") return;
     e.preventDefault();
     // With nothing typed, Escape hands focus back to the page (as the home
