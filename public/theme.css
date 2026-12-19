@@ -703,6 +703,7 @@ a:focus-visible {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
+summary:focus-visible,
 textarea:focus-visible {
   outline: var(--focus-width) solid var(--gold-bright);
   /* The ring's set-off step rides the shared --focus-offset token instead of a

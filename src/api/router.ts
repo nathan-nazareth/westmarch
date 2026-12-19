@@ -148,16 +148,15 @@ export function createRouter(platform: Platform) {
   // transaction the capped rollback journal is written once per CHANGED
   // PAGE, not once per chunk, and the append-only fights table dirties
   // the same trailing pages at any chunk size - so chunk size only buys
-  // fewer native statement.run() calls per flush. Raised to 256 rows: a
-  // full FIGHT_SLACK (284-row) steady-state flush now decomposes to
-  // 256 + 128 + 32 - three INSERTs instead of the 128-row top chunk's
-  // 128 + 128 + 32, one fewer native call on every full-batch flush of
-  // the hottest DB write path. A 256-row INSERT's placeholder list
-  // (1024 placeholders) still parses once at construction like any
-  // other fixed size. The chunk table and the clz32 start index are
-  // generated from this constant, so the fixed-size statement set and
-  // the walk adapt automatically.
-  const FIGHT_CHUNK_ROWS = 256;
+  // fewer native statement.run() calls per flush. Raised to 512 rows: a
+  // full FIGHT_SLACK (284-row) steady-state flush now runs as ONE 512-row
+  // INSERT instead of the 256-row top chunk's 256 + 128 + 32 - one fewer
+  // native call on every full-batch flush of the hottest DB write path. A
+  // 512-row INSERT's placeholder list (2048 placeholders) still parses
+  // once at construction like any other fixed size. The chunk table and
+  // the clz32 start index are generated from this constant, so the
+  // fixed-size statement set and the walk adapt automatically.
+  const FIGHT_CHUNK_ROWS = 512;
   // The statement table holds the eight fixed INSERT sizes in descending
   // powers of two, so the index of the largest prepared chunk that still
   // fits a flush of n rows is exactly 31 - clz32(n): the flush walk starts
