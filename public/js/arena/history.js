@@ -110,7 +110,10 @@ function relTime(foughtAt) {
       const label = String(foughtAt).slice(0, 16).replace("T", " ");
       return label;
     }
-    return daysA === 1 ? "tomorrow" : `in ${daysA} days`;
+    // Math.round can land the future band on 0 days (a fight hours out,
+    // e.g. ~20 hours from now): "in 0 days" reads as a broken label, so
+    // keep the day conversational with "today" the way the past side does.
+    return daysA === 1 ? "tomorrow" : daysA === 0 ? "today" : `in ${daysA} days`;
   }
   if (mins < 60) return `${mins} min ago`;
   const hrs = Math.round(mins / 60);
