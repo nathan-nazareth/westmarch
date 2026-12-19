@@ -2792,3 +2792,9 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* A select's native dropdown row (option) takes the reading tone on the shared surface wash, so a menu the engine still opens behind an uncustomized select reads inside the dark palette instead of the engine's white list - the same two-tone pairing the fieldset legend and the customizable select's picker box above already ride. A row locked by the page (option:disabled) keeps its own muted tone the earlier disabled-option rule already holds; an engine that honours the customizable-select picker box drops the native menu entirely and keeps its own rows. */
+option {
+  color: var(--text);
+  background-color: var(--surface-1);
+}

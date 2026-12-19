@@ -291,6 +291,19 @@ export async function renderGlossary(presetQuery = "") {
   // .sug[data-gloss-suggest] links (rendered in the empty state above) and
   // re-sets the filter to the suggested name in place — no page reload, the
   // reader stays in the glossary. The href is the no-JS fallback.
+  // A keyboard reader who Tabbed onto a suggestion link otherwise has no door
+  // that stays in the glossary: Enter or Space on the anchor would follow the
+  // ?q= href and repaint the whole page, dropping the reader out of the box.
+  // Route Enter/Space on the focused link through the same delegated click the
+  // mouse path uses (a synthetic click — no handler duplication), so a tabbed
+  // suggestion picks in place exactly like a tap does.
+  listEl.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const sug = e.target instanceof Element ? e.target.closest("a[data-gloss-suggest]") : null;
+    if (!sug) return;
+    e.preventDefault();
+    sug.click();
+  });
   listEl.addEventListener("click", (e) => {
     const sug = e.target instanceof Element ? e.target.closest("a[data-gloss-suggest]") : null;
     if (!sug) return;
