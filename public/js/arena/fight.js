@@ -95,6 +95,12 @@ function wireDuelKey() {
             // Select so the next keystroke types a name instead of appending
             // to a stand-in the backfill may have left behind.
             input.select();
+            // A mouse user pressing Enter on a not-ready board got only a
+            // silent focus shift: flash the input's outline the same brief
+            // way the dismissed-verdict and backfill hand-offs do, so the
+            // keystroke's landing spot is visible even when the input sat
+            // above the fold. Skipped under reduced motion.
+            if (!REDUCED) pulseOutline(input);
             return;
           }
         } else {
