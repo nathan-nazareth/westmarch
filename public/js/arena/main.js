@@ -236,7 +236,11 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("keydown", (e) => {
   const slash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
   const searchKey = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
-  if ((!slash && !searchKey) || e.defaultPrevented) return;
+  // Keys pressed while an IME is composing text belong to the composition: "/"
+  // or Ctrl+K mid-composition would yank the caret out of the field and drop
+  // the half-built name on the floor. Leave them alone, the same way the
+  // guide's header search guards its own shortcut.
+  if ((!slash && !searchKey) || e.defaultPrevented || e.isComposing) return;
   const target = e.target;
   const inField = target instanceof HTMLElement && (target.matches("input, textarea, select") || target.isContentEditable);
   // "/" pressed inside one of the arena's own search boxes used to be a silent

@@ -108,14 +108,14 @@ export const BANES: Record<string, string> = {
   brand: "slain defending Dale in the War of the Ring",
 
   // ── The Wise and the fell ──
-  gandalf: "slain by the Balrog on Zirakzigil, after the Fellowship's flight across the bridge of Khazad-dûm, when he struck the [[durins-bane|Balrog]] down and fell with it into the abyss — 'The Fellowship of the Ring', Book II, ch. 5, 'The Bridge of Khazad-dûm'; he returned clothed in white as Gandalf the White — 'The Two Towers', Book III, ch. 5, 'The White Rider'",
-  "gandalf-the-grey": "slain by the Balrog on Zirakzigil — and returned clothed in white",
+  gandalf: "fell with [[durins-bane|Durin's Bane]] after the Fellowship's flight across the Bridge of Khazad-dûm: alone on the bridge he stood against the Balrog, and the two went down together into the abyss beneath the halls — 'The Fellowship of the Ring', Book II, ch. 5, 'The Bridge of Khazad-dûm'; the fight went on down in the dark and up to a peak of fire high in the Misty Mountains, a peak the published text never names, and there, on the seventeenth of the Third Month, he cast the Balrog down and was cast down also — and returned clothed in white as Gandalf the White — 'The Two Towers', Book III, ch. 5, 'The White Rider'",
+  "gandalf-the-grey": "fell with [[durins-bane|Durin's Bane]] into the abyss of Khazad-dûm, casting it down on an unnamed peak of fire and being cast down himself — and returned clothed in white",
   saruman: "slain by Gríma at Bag End; his spirit wasted away westward",
   grima: "shot by the Hobbits' arrows at Bag End's gate",
   "witch-king-of-angmar": "slain by Éowyn and Merry at the Pelennor Fields",
   nazgul: "perished when the One Ring was destroyed in Mount Doom",
   khamul: "perished when the One Ring was destroyed in Mount Doom",
-  "durins-bane": "slain by Gandalf on Zirakzigil",
+  "durins-bane": "slain by Gandalf after the fall from the Bridge of Khazad-dûm: the fight went on from the abyss of the deep halls up to a peak of fire high in the Misty Mountains, a peak the published text never names, and there it was cast down on the seventeenth of the Third Month — 'The Two Towers', Book III, ch. 5, 'The White Rider'; it is the last Balrog of the later ages, for the histories name no other — 'The Return of the King', Appendix A, 'The Line of Durin'",
   gothmog: "Lord of Balrogs, slain by [[ecthelion|Ecthelion]] of the Fountain in the fountains of [[gondolin|Gondolin]] during the sack of the city — 'The Silmarillion', 'Of the Fall of Gondolin'",
 
   // ── The Shire ──
