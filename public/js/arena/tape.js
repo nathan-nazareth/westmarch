@@ -182,7 +182,7 @@ function renderTape() {
       ? " Press Enter or Space to start the duel, F to start it too, S to swap the sides, arrow keys to walk the rows, and Home or End to jump to the first or last row."
       : state.resolving
         ? " The duel is unfolding, so the row's keys are idle until it settles."
-        : " The same warrior stands on both sides, so the row's keys are idle. Use S to swap the sides.";
+        : " The same warrior stands on both sides, so the row's keys are idle, and S stays locked too — swapping identical warriors would not change the lineup. Choose two different warriors to unlock the row's keys.";
     div.setAttribute("aria-label", `${row.label} (${i + 1} of ${TAPE.length}): ${state.a.name} ${vaTxt}, ${state.b.name} ${vbTxt}${leadTxt}.${actionTxt}`);
     // A tip panel appears on focus so keyboard users who tab through the
     // tape see which side of the row leads — the same split the bars paint,

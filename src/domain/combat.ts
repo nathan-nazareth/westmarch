@@ -673,22 +673,17 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
   // every later duel against the same fighter object reads it in a single
   // property access instead of recomputing. Drops two call frames and two
   // redundant undefined checks off resolveFight's hot path.
-  // Delegate both sides to scoreFighter: the hot repeat path is a power-memo
-  // hit, and scoreFighter's memo-hit branch re-shares one stored Scored after
-  // two reads — cheaper than the inline memo's two `power` index-signature
-  // dispatches plus the typeof test per side — while the cold miss is the
-  // identical powerScore write-back. Every pa/pb value is bit-identical, so
-  // every verdict and printed power is unchanged.
-  // Hoist the scoreFighter reference into a function local: the two per-duel
-  // calls resolved the module-scope binding through the global scope on the
-  // arena's hottest route — the same global-scope detour this function
-  // already removed for the cache maps/caps and explainFight. The local is
-  // the very same exported function, so both sides' shared Scored pairs,
-  // the L0/L1 mirrors it refreshes and every one-decimal power stay
-  // bit-identical.
-  const scoreFighterFn = scoreFighter;
-  const pa = scoreFighterFn(a).power;
-  const pb = scoreFighterFn(b).power;
+  // The duel's only consumer is the .power value, so delegate the cold miss
+  // straight to powerScore instead of scoreFighter: the old call paid a frame
+  // plus the _scored Scored pair's read/guard/store on every first scoring,
+  // and its only in-engine callers (these two) no longer need the shared
+  // pair. Both reads land on the same power memo powerScore writes back, so
+  // the hot repeat duel is two index-signature reads with no call frame at
+  // all — one fewer frame per duel side on the arena's hottest route, every
+  // pa/pb value bit-identical.
+  const powerScoreFn = powerScore;
+  const pa = typeof a.power === "number" ? a.power : powerScoreFn(a);
+  const pb = typeof b.power === "number" ? b.power : powerScoreFn(b);
   // Read slug once per fighter: the old body re-dispatched .slug on the index
   // signature four times (tie-breaker, firstSlug, secondSlug, winnerIsFirst)
   // and .name four times more for the returned FightSide objects — plain
