@@ -531,6 +531,17 @@ export function updateFightButton() {
     // button's own text ("Resolve the duel") is the accessible name.
     if (btn.disabled) btn.setAttribute("aria-label", btn.title);
     else btn.removeAttribute("aria-label");
+    // The hover title never reaches a keyboard-only or touch reader parked
+    // off-screen, so mirror the same waiting-for wording into the always-
+    // visible hint line under the button: it shows only while the duel cannot
+    // start, and its polite live region makes a screen reader announce the
+    // new reason on each pick instead of going quiet.
+    const hint = $("fight-hint");
+    if (hint) {
+      const locked = !ready && !state.resolving;
+      hint.hidden = !locked;
+      if (locked) hint.textContent = btn.title;
+    }
   }
   const swap = $("swap-btn");
   if (swap) {

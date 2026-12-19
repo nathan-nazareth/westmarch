@@ -465,6 +465,14 @@ h1 {
   50% { box-shadow: 0 4px 32px rgba(201, 162, 39, .75), 0 0 0 4px rgba(201, 162, 39, .18); }
 }
 .fight-btn.is-ready { animation: readyPulse 1.6s var(--ease-emphasized) 1; }
+/* The always-visible hint under the Resolve button: a quiet, centred line
+   that says what the duel is waiting for for readers who never hover. */
+.fight-hint {
+  margin: var(--sp-2) 0 0;
+  text-align: center;
+  font-size: .82rem;
+  color: var(--muted, rgba(160, 130, 60, .9));
+}
 
 @keyframes resolvePulse {
   0%, 100% { box-shadow: 0 4px 18px rgba(201, 162, 39, .3); }
