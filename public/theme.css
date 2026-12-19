@@ -1439,15 +1439,7 @@ kbd:active { background: var(--surface-2); }
   outline-offset: var(--focus-offset); /* the ring's set-off step rides the shared --focus-offset token, the same single source the kbd and anchor rings above already hold */
 }
 
-/* Dividers — a quiet hairline in the charcoal stack, replacing the
-   browser's default heavy rule so breaks between sections stay subtle. */
-hr {
-  border: none;
-  /* The hairline stroke rides the shared --hairline token instead of a free
-     1px, so a stroke refresh re-tunes the divider in one source. */
-  border-top: var(--hairline) solid var(--border-soft);
-  margin: var(--sp-5) 0;
-}
+/* The middle divider rule that carried the border reset, the soft hairline and the section-break margins is retired: the one source for the divider's stroke now sits with the two later hr rules, so a stroke refresh re-tunes every hairline in one place instead of three. */
 
 /* Blockquotes — a hairline spine one step up the charcoal stack and the
    dimmed text tier, so quoted passages read as "lifted" without a new
