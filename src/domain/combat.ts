@@ -842,8 +842,13 @@ export function resolveFight(a: Fighter, b: Fighter): FightResult {
     if (why === undefined) {
       why = whyCache.get(intKey);
       l1WhyIntKey = intKey;
-      l1WhyInt = why;
-      if (why === undefined) {
+      if (why !== undefined) {
+        // L1 mirror refresh: store the cached sentence so the next same-key
+        // duel re-reads it in two property reads without the Map probe. The
+        // stored value is the very string the miss path would otherwise
+        // recompute, so the printed word is bit-identical.
+        l1WhyInt = why;
+      } else {
         // Hoist the explainFight reference into a local: the why-miss path is the
         // arena's only per-duel allocation site, and the call resolved the
         // module-scope binding through the global scope on every miss. The local
