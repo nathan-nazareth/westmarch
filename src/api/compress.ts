@@ -52,14 +52,15 @@ let prevAcceptsGzip = false;
 export function acceptsGzip(acceptEncoding: string | null | undefined): boolean {
   if (!acceptEncoding) return false;
   if (acceptEncoding === lastAcceptEncoding) return lastAcceptsGzip;
-  if (acceptEncoding === prevAcceptEncoding) {
-    const hit = prevAcceptsGzip;
-    prevAcceptEncoding = lastAcceptEncoding;
-    prevAcceptsGzip = lastAcceptsGzip;
-    lastAcceptEncoding = acceptEncoding;
-    lastAcceptsGzip = hit;
-    return hit;
-  }
+  // Second slot, no rotation: the alternating steady state (two visitors, each
+  // with its own recurring header) then pays one string compare and ZERO
+  // module-scope writes on every other call, where the promotion used to cost
+  // four stores plus a local on each L2 hit. Both slots mirror deterministic
+  // parse results for their own exact header value, so the boolean is
+  // byte-identical for every input — only which slot a value sits in changes,
+  // and a third distinct value still falls through to the Map probe below,
+  // which keeps rotating the slots exactly as before.
+  if (acceptEncoding === prevAcceptEncoding) return prevAcceptsGzip;
   const cached = acceptsGzipCache.get(acceptEncoding);
   if (cached !== undefined) {
     prevAcceptEncoding = lastAcceptEncoding;
