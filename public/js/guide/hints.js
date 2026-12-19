@@ -251,6 +251,12 @@ document.addEventListener("keydown", (e) => {
   const next = words[e.key === "ArrowRight" ? (i + 1) % words.length : (i - 1 + words.length) % words.length];
   e.preventDefault();
   focusWord(next);
+  // A densely glossed chapter can run terms well past the fold: hopping to one
+  // that is off-screen lifts its gloss into empty air and the reader's hands
+  // are on a word they cannot see. Bring the landed word into view so the tip
+  // (re-anchored to the word's box by the focusin hookup that follows) stays
+  // readable — a live matchMedia read costs one boolean, no resize listener.
+  next.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 
 // Home / End hop straight to the first / last glossed term of the page -
