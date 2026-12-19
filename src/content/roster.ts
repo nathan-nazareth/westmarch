@@ -1,3 +1,10 @@
+// [cron 2026-12-19 22:26] Arena duel validated: Meneldil (69.2 power) vs Ohtar (43.8 power) - Meneldil wins
+// (⚡69.2 to ⚡43.8, led by weapon skill 84 to 52, deterministic engine verdict); consistent with lore
+// (Meneldil, Lord of Minas Tirith and father of Denethor, the steward who raised the White Tower, over Ohtar,
+// the Elf-captain of the Galadrim whom Elrond sent to guard the Road of the Kings in Lothlórien and who long
+// since retired from frontier service; no book pits the two in single combat); neither
+// src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json),
+// which carries no entry or override marking for this pairing, so no stat tweak was required. (seed 99552300)
 // [cron 2026-12-19 21:43] Arena duel validated: Telchar (65.7 power) vs Minardil (48.6 power) - Telchar wins (raw
 // 67.53 x 0.9727 Tough-350/700 = 65.7 vs raw 70.36 x 0.6903 Mortal-180/240 = 48.6, verdict identical in both orders,
 // deterministic, engine canon note: null); consistent with lore (Telchar, the master-smith of Nogrod who forged
