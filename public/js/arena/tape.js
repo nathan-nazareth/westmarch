@@ -159,7 +159,7 @@ function renderTape() {
     // lineup, and the two states need different next moves (wait, or break the
     // mirror with S).
     const actionTxt = keysLive
-      ? " Press Enter or Space to start the duel, S to swap the sides, arrow keys to walk the rows, and Home or End to jump to the first or last row."
+      ? " Press Enter or Space to start the duel, F to start it too, S to swap the sides, arrow keys to walk the rows, and Home or End to jump to the first or last row."
       : state.resolving
         ? " The duel is unfolding, so the row's keys are idle until it settles."
         : " The same warrior stands on both sides, so the row's keys are idle. Use S to swap the sides.";
@@ -187,7 +187,7 @@ function renderTape() {
     // fighter" nudge the error banner prints, instead of a dead-end
     // "the keys are idle" with no next step named.
     const tipHint = keysLive
-      ? "Enter → duel · S → swap · ↑↓ walk · Home/End jump"
+      ? "Enter/F → duel · S → swap · ↑↓ walk · Home/End jump"
       : state.resolving
         ? "The duel is unfolding — the row's keys are idle"
         : "Choose two different warriors to unlock the rows' keys";
@@ -386,8 +386,26 @@ if (tapeEl) {
   // readiness so the shortcut is inert while a pick is incomplete or a duel
   // is already unfolding.
   tapeEl.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" && e.key !== " " && e.key.toLowerCase() !== "s") return;
+    // F is the duel-start shortcut advertised in the search boxes' hint text;
+    // a reader parked on a tape row after reading the stats would otherwise
+    // have to hunt the keyboard down to the boxes to fire it — meet them
+    // where the keys already are.
+    const k = e.key.toLowerCase();
+    if (e.key !== "Enter" && e.key !== " " && k !== "s" && k !== "f") return;
+    // A held F auto-repeats; one press must mean one duel, the same
+    // repeat guard the "n" and "f" shortcuts keep on their document paths.
+    if (k === "f" && e.repeat) return;
     if (!e.target.closest(".tape-row")) return;
+    // F on a focused row resolves the duel directly — but only when the
+    // Resolve button is actually live. A locked board (incomplete pick,
+    // mirror pair, a duel unfolding, or a verdict already showing) has a
+    // hand-off the document-level "f" listener owns (focus the rematch
+    // button, hand the caret to the open slot, …): leaving the press
+    // un-prevented lets that listener run, so the row's F is never a
+    // dead key either — it just lands on the same finish line the
+    // reader would have reached by tabbing to the board.
+    if (k === "f" && ($("fight-btn")?.disabled || $("verdict") && !$("verdict").hidden)) return;
+    if (k === "f") e.preventDefault();
     // S on a focused tape row fires the same swap the Swap button performs: a
     // keyboard reader tabbed through the comparison can reverse the lineup
     // without tabbing away from the tape.

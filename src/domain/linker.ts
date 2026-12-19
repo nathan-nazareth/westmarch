@@ -3,6 +3,10 @@ export const BOOK_NAMES: Record<string, string> = {
   h: "The Hobbit",
   l: "The Lord of the Rings",
   s: "The Silmarillion",
+  c: "The Children of Húrin",
+  g: "The Fall of Gondolin",
+  m: "The History of Middle-earth",
+  t: "The Letters of J.R.R. Tolkien",
 };
 
 export interface LinkEntity {

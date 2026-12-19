@@ -93,7 +93,7 @@ for (const c of chars) {
   if (c.guide_desc) scan("character", c.slug, "deep", c.guide_deep);
   checkWikiTargets("character", c.slug, "desc", c.guide_desc || c.blurb);
   checkWikiTargets("character", c.slug, "deep", c.guide_deep);
-  if (c.books && /[^hls,]/.test(c.books)) fail(`${c.slug}: bad books tag "${c.books}"`);
+  if (c.books && /[^hlscgmt,]/.test(c.books)) fail(`${c.slug}: bad books tag "${c.books}"`);
 }
 const places = db.query("SELECT slug, name, description, deep, region, books FROM places").all() as any[];
 for (const p of places) {

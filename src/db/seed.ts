@@ -85,7 +85,7 @@ export async function seedDatabase() {
     const guide = GUIDE[slug];
     // Book tags must be a clean subset of the tag set — they become the badges.
     const bookTag = guide ? guide[0] : "";
-    if (bookTag && /[^hlsubcgt,]/.test(bookTag)) throw new Error(`${name}: bad books tag "${bookTag}"`);
+    if (bookTag && /[^hlsubcgmt,]/.test(bookTag)) throw new Error(`${name}: bad books tag "${bookTag}"`);
     return [
       name, slug, aliasStr, normalize(name), normalize(aliasStr),
       species, faction, s, m, w, a, e, age, maxAge, vigor, power, blurb,
