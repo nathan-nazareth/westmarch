@@ -1061,7 +1061,7 @@ export function renderRanks() {
     // the warrior and rank. Fold the kind and power into the aria-label so the
     // row is fully self-describing without changing the visible layout.
     const kind = esc(c.kind ?? c.species);
-    li.innerHTML = `<a class="rank-link" href="/arena?${q}" title="${linkLabel}" aria-label="${esc(c.name)}, ranked ${rank} · ${kind}, power ${c.power}${partner ? `, versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${kind} · ⚡${c.power}</span>`;
+    li.innerHTML = `<a class="rank-link" href="/arena?${q}" title="${linkLabel}" aria-label="${esc(c.name)}, ranked ${rank} · ${kind}, power ${c.power.toFixed(1)}${partner ? `, versus ${esc(partner.name)}` : ""}"><span class="rk">${rank}.</span> ${esc(c.name)}</a> <span class="p">${kind} · ⚡${c.power.toFixed(1)}</span>`;
     return li;
   };
   top.innerHTML = bottom.innerHTML = "";

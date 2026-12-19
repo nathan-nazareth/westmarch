@@ -73,7 +73,7 @@ export const BANES: Record<string, string> = {
   huan: "died of wounds from the wolf-hunt with Carcharoth",
   glaurung: "slain by Túrin's sword in the ravine of Cabed-en-Aras",
   ancalagon: "cast down by Eärendil upon Thangorodrim",
-  azaghal: "slain in battle with Glaurung, having wounded him",
+  azaghal: "lord of Belegost in the Blue Mountains, of the line of Dûrin; his Dwarves marched to the field of the Nirnaeth Arnoediad to the aid of the Noldor, and when [[glaurung|Glaurung]] burst upon the battle, Azaghâl pierced the belly of the dragon, and the dragon, wounded, fled in anger, and Azaghâl died crushed beneath his foe; his Dwarves returned to the field, and the enemy let them pass, and they bore their lord away to the Blue Mountains and buried him with honour — 'The Silmarillion', 'Of the Fifth Battle: Nirnaeth Arnoediad'; the wounded dragon was not done with the world, for in later years he was set free by the Enemy and came to [[gondolin|Gondolin]], where he brought its ruin",
   celebrimbor: "slain when [[sauron|Sauron]]'s armies burned Eregion (SA 1697); the books record no manner of his death — the Silmarillion says only 'Eregion was laid waste, and Celebrimbor slain' — 'The Silmarillion', 'Of the Rings of Power and of the Third Age'; of the Three Rings he kept secret, Vilya passed to [[gil-galad|Gil-galad]] and later to [[elrond|Elrond]], Nenya to Galadriel, and Narya was kept by Cirdan until it came to Gandalf in the Third Age",
   "gil-galad": "slain by Sauron's burning hand in the siege of Barad-dûr",
 
