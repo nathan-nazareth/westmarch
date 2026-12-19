@@ -1175,8 +1175,17 @@ app.use("/images", (req, res, next) => {
     // defined: the branch above created it when absent and re-reads only
     // replace it with a fresh object, so the ! assertions drop the
     // re-narrowing the reRead boolean otherwise costs here.
-    res.setHeader("etag", entry!.etag);
+    // The ETag header write moved inside the 304 branch: every 200 answer
+    // already carries the etag in its retained `entry.headers` set, and
+    // writeHead merges that object over anything set earlier, so the old
+    // unconditional setHeader() validated and stored a header entry that the
+    // 200 write then overwrote — pure per-request work on the server's hottest
+    // asset path, paid on every portrait body answer. The revalidation branch
+    // still writes the one header RFC 9110 requires a 304 to carry, and the
+    // retained header set is untouched, so both answers stay byte-identical
+    // on the wire.
     if (req.headers["if-none-match"] === entry!.etag) {
+      res.setHeader("etag", entry!.etag);
       res.status(304).end();
       return;
     }
