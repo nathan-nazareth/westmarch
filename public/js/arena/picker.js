@@ -1617,7 +1617,7 @@ export function wireSearchBoxes() {
                   ? `. Strongest to take this side (click to pick): ${top
                       .map(
                         (c) =>
-                          `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}">${esc(c.name)}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>`,
+                          `<a class="sug" data-slug="${esc(c.slug)}" data-side="${side}" href="?${side}=${esc(c.slug)}${otherSlug ? `&${otherSide}=${esc(otherSlug)}` : ""}${location.hash}">${esc(c.name)}${c.duellable === false ? " · Red Book" : ` ${powerLabel(c)}`}</a>`,
                       )
                       .join(" · ")}`
                   : "";
