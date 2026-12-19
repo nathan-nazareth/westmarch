@@ -650,7 +650,7 @@ function serveShell(req: express.Request, res: express.Response, name: string) {
         buf: readFileSync(filePath),
         gz: null,
         filePath,
-        statAt: Date.now(),
+        statAt: dataNow(),
       };
       shellCache.set(name, warm);
     } catch {
