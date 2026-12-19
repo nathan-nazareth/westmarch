@@ -368,9 +368,34 @@ function memoJsonify(data: unknown): string {
 // byte-identical.
 const JSON_BUF_CACHE_MAX = 256;
 const jsonBufferMemo = new Map<string, Buffer>();
+// L1 / L2 slots for the two recurring plain-JSON payloads: the arena's
+// steady state serves a couple of memoized bodies to gzip-less clients, and
+// a Map.get() over a ~100 KB string key re-hashes the whole payload on
+// every request. Two identity slots keep the steady-state alternation at O(1)
+// — L1 holds the last-served key, L2 the one before it — the same slot
+// pattern the gzip cache above already runs, so a miss falls through to the
+// Map unchanged and the returned value is the very Buffer the cache holds.
+let jsonBufL1Key = "";
+let jsonBufL1: Buffer | null = null;
+let jsonBufL2Key = "";
+let jsonBufL2: Buffer | null = null;
 function jsonBuffer(jsonStr: string): Buffer {
+  if (jsonStr === jsonBufL1Key) return jsonBufL1!;
+  if (jsonStr === jsonBufL2Key) {
+    // Promote L2 into L1 and demote the old L1 into L2 — no Map probe on
+    // the steady-state alternation, and a null key can never equal a real
+    // payload (an empty body never reaches this function).
+    const k1 = jsonBufL1Key, b1 = jsonBufL1;
+    jsonBufL1Key = jsonBufL2Key; jsonBufL1 = jsonBufL2;
+    jsonBufL2Key = k1; jsonBufL2 = b1;
+    return jsonBufL1!;
+  }
   const hit = jsonBufferMemo.get(jsonStr);
-  if (hit !== undefined) return hit;
+  if (hit !== undefined) {
+    jsonBufL2Key = jsonBufL1Key; jsonBufL2 = jsonBufL1;
+    jsonBufL1Key = jsonStr; jsonBufL1 = hit;
+    return hit;
+  }
   const buf = Buffer.from(jsonStr, "utf8");
   if (jsonBufferMemo.size >= JSON_BUF_CACHE_MAX) {
     // Drop the coldest (first-inserted) entry; recency is tracked by the
@@ -380,6 +405,8 @@ function jsonBuffer(jsonStr: string): Buffer {
   }
   jsonBufferMemo.delete(jsonStr);
   jsonBufferMemo.set(jsonStr, buf);
+  jsonBufL2Key = jsonBufL1Key; jsonBufL2 = jsonBufL1;
+  jsonBufL1Key = jsonStr; jsonBufL1 = buf;
   return buf;
 }
 // The body arm's prepare-once memo. The router answers its hot routes (roster,
