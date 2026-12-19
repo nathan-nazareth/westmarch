@@ -131,6 +131,8 @@ h1 {
    so a palette refresh reaches both steps the same way. */
 .searchbox input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 40px var(--panel-raised) inset;
+  /* The autofill rule above outranks the plain :focus rule on equal specificity, so an autofilled field that is then focused would keep the parchment caret; lift it to the gold-bright accent the :focus rule already sets, so every focused filter shows one caret colour — the same single-source rule the focus ring already follows. */
+  caret-color: var(--gold-bright);
 }
 
 /* The clear-search affordance: a small × tucked inside the right end of the
