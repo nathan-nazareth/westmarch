@@ -1514,3 +1514,11 @@ touch-action: manipulation;
     --text-mute: #938a80;
   }
 }
+
+/* A gold caret keeps the typing point in the palette, matching the focus
+   ring and the text selection. */
+input,
+textarea,
+[contenteditable] {
+  caret-color: var(--gold-bright);
+}
