@@ -105,10 +105,13 @@ function relTime(foughtAt) {
     // bad clock skew, not an upcoming fight: "in 90 days" reads as a countdown
     // to nothing, so hand back the raw stamp for the far-future band and keep
     // the conversational label only for the genuinely near band. Same far-past
-    // date-label shape the function already prints for ancient rows.
+    // date-label shape the function already prints for ancient rows — including
+    // the year when the row belongs to another one: a bare "12-11 03:15" for a
+    // stamp dated a year out would otherwise read as a fight in this year, the
+    // very confusion the far-past branch below already guards against.
     if (daysA > 14) {
-      const label = String(foughtAt).slice(0, 16).replace("T", " ");
-      return label;
+      const label = s.slice(5, 16).replace("T", " ");
+      return t.getFullYear() === new Date().getFullYear() ? label : `${s.slice(0, 4)}-${label}`;
     }
     // Math.round can land the future band on 0 days (a fight hours out,
     // e.g. ~20 hours from now): "in 0 days" reads as a broken label, so
