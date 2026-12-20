@@ -1457,14 +1457,6 @@ h6 {
 text-box-trim: trim-start;
 text-box-edge: cap;
 }
-html {
-scroll-behavior: smooth;
-}
-@media (prefers-reduced-motion: reduce) {
-html {
-scroll-behavior: auto;
-}
-}
 option {
 color: var(--text);
 background-color: var(--surface-1);
