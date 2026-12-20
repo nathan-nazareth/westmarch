@@ -773,7 +773,15 @@ ${placeholders}`,
   // The retained backfill array: the /api/fights db-read rewrites it in place
   // on a cache miss instead of allocating a fresh .map() array each time.
   const dbFightsBackfillRows: { winner: string; loser: string; fought_at: string }[] = [];
-  const json = (data: unknown, status = 200, headers?: Record<string, string>): ApiResult =>
+  // The glossary route JSON view - the canon entries minus the internal text
+  // field - is a pure projection of a static list, so it is built once and
+  // the same array answers every poll instead of re-spreading every entry
+  // into a fresh object on each request. The adapter only serializes the
+  // array, so the emitted body is byte-identical, and a replaced canon list
+  // rebuilds the view from its new identity.
+  let glossaryJsonSource: unknown = null;
+  let glossaryJsonView: unknown[] | null = null;
+const json = (data: unknown, status = 200, headers?: Record<string, string>): ApiResult =>
     ({ type: "json", status, data, headers });
 
   /** True when a POST claims a cross-site origin. A browser always names
@@ -2527,7 +2535,12 @@ const HOT_FIGHT_SCAN = 8;
         // The whole index in one call: every person, place, word and article.
         // The search haystack stays on the server — the client filters on
         // name, aliases and gloss alone, so shipping it would double the payload.
-        return json(glossary().map(({ text, ...e }) => e), 200, cache);
+        const glossarySource = glossary();
+        if (glossaryJsonSource !== glossarySource) {
+          glossaryJsonSource = glossarySource;
+          glossaryJsonView = glossarySource.map(({ text, ...e }: any) => e);
+        }
+        return json(glossaryJsonView, 200, cache);
       }
 
       if (rest === "reading") {
