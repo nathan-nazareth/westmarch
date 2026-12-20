@@ -85,16 +85,19 @@ rawDb.exec("PRAGMA temp_store = MEMORY;");
 // keeps the same NORMAL-sync, TRUNCATE-journal behaviour - no new file, no
 // new fsync, no behaviour change, one fewer syscall class on the read hot
 // path.
-// Sized to 1 MB instead of 2: the database is ~1.9 MB on disk, but its
-// steady-state working set (the roster, glossary, place and relation
-// tables plus the bounded chronicle) is far smaller, and a read past the
-// mapped window simply falls back to read() - a slower path, not a
-// correctness change. Halving the window again saves the per-process
-// virtual-address reservation at no steady-state cost: the hot duel path
-// and every guide read keep the same one-fault-then-mmap behaviour, no new
-// file, no new fsync - and the Worker's bundled read-only copy on its
-// separate engine is unaffected by this handle's pragmas either way.
-rawDb.exec("PRAGMA mmap_size = 1048576;");
+// Sized to 2 MB: the database is ~1.9 MB on disk (~463 4 KB pages) and the
+// bounded chronicle can never grow it, so the whole file fits the window.
+// The old 1 MB window left ~207 pages past the mapping on the hot guide-read
+// path: every such read fell back to a read() syscall - the exact kernel
+// transition the mmap pragma exists to eliminate - so the mapping only
+// covered the first half of the file and the steady state paid for both the
+// 1 MB reservation and the slower fallback. 2 MB maps the entire database,
+// every guide read and the hot duel path's page traffic resolves in the
+// process address space with no read() fallback. The cost is 1 MB more of
+// virtual address reservation per process (not committed memory on a 64-bit
+// host); no new file, no new fsync, and the Worker's bundled read-only copy
+// on its separate engine is unaffected by this handle's pragmas either way.
+rawDb.exec("PRAGMA mmap_size = 2097152;");
 
 const stmtCache = new Map<string, StatementSync>();
 
