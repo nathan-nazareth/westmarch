@@ -721,7 +721,15 @@ const PORTRAIT_CACHE_MAX = 64;
 // only changes when a file is dropped in, the same 30 s horizon the imageFiles
 // snapshot already assumes. Warm portraits skip the statSync syscall in between.
 const PORTRAIT_RESTAT_MS = 30_000;
-const portraitCache = new Map<string, { mtimeMs: number; statAt: number; etag: string; buf: Buffer }>();
+// The 200 body header set is a pure function of the entry — the etag, the
+// mime, the cache-control constant and the body length — so it is built once
+// at entry creation and kept on the entry: every later body answer writes the
+// retained object through a single writeHead instead of four setHeader calls
+// that each validated and re-stored their own header entry on the arena's
+// hottest portrait route; the on-wire bytes are byte-identical.
+type PortraitEntry = { mtimeMs: number; statAt: number; etag: string; buf: Buffer; head: Record<string, string | number> };
+const PORTRAIT_HEAD = "public, max-age=604800, stale-while-revalidate=604800";
+const portraitCache = new Map<string, PortraitEntry>();
 // Back-of-map key tracker: the warm-hit path re-inserts a portrait on every
 // request the way the image cache does, so Map insertion order tracks
 // recency between the 30 s re-stat horizons and the overflow eviction below
@@ -758,25 +766,30 @@ function servePortrait(req: express.Request, res: express.Response, file: string
         res.status(304).end();
         return;
       }
-      res.setHeader("content-type", mime);
-      res.setHeader("content-length", entry.buf.length);
-      res.setHeader("etag", entry.etag);
-      res.setHeader("cache-control", "public, max-age=604800, stale-while-revalidate=604800");
-      // end() instead of send(): content-type, content-length, etag and
-      // cache-control are all set above, so send()'s Buffer-branch
-      // bookkeeping (charset sniff, etag re-derivation) is pure overhead on
-      // the arena's hottest delivery path — end() writes the same bytes
-      // with the same headers, one fewer frame of work per portrait GET.
-      res.status(status).end(entry.buf);
+      // One header pass instead of four: the retained entry carries its full
+      // 200 header set, so the warm portrait body answer writes the status and
+      // all four headers in a single writeHead call; res.status().end() still
+      // writes the same bytes with the same headers, one fewer frame and no
+      // per-header setHeader validation on the arena's hottest delivery path.
+      res.writeHead(status, entry.head);
+      res.end(entry.buf);
       return;
     }
     const st = statSync(filePath);
     if (!entry || st.mtimeMs !== entry.mtimeMs) {
+      const entryBuf = readFileSync(filePath);
+      const entryEtag = `"${st.size}-${Math.round(st.mtimeMs)}"`;
       entry = {
         mtimeMs: st.mtimeMs,
         statAt: now,
-        etag: `"${st.size}-${Math.round(st.mtimeMs)}"`,
-        buf: readFileSync(filePath),
+        etag: entryEtag,
+        buf: entryBuf,
+        head: {
+          "content-type": mime,
+          "content-length": entryBuf.length,
+          etag: entryEtag,
+          "cache-control": PORTRAIT_HEAD,
+        },
       };
       // delete+set moves the key to the back even when it was already
       // cached under a stale mtime, keeping Map order tracking recency
@@ -807,15 +820,18 @@ function servePortrait(req: express.Request, res: express.Response, file: string
       portraitCache.set(file, entry);
       portraitMostRecent = file;
     }
-    res.setHeader("content-type", mime);
-    res.setHeader("content-length", entry.buf.length);
-    res.setHeader("etag", entry.etag);
-    res.setHeader("cache-control", "public, max-age=604800, stale-while-revalidate=604800");
+    // One header pass instead of four: the entry's retained 200 header set
+    // carries content-type, content-length, etag and cache-control, so the
+    // full-body answer merges status and all four into a single writeHead —
+    // the 304 below still needs only its one mandatory header, exactly like
+    // the warm branch above, so every answer is byte-identical on the wire.
     if (req.headers["if-none-match"] === entry.etag) {
-      res.status(304).end();
+      res.writeHead(304, { etag: entry.etag });
+      res.end();
       return;
     }
-    res.status(status).end(entry.buf);
+    res.writeHead(status, entry.head);
+    res.end(entry.buf);
   } catch {
     res.status(404).send("Portrait not found");
   }
