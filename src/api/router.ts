@@ -207,7 +207,11 @@ ${placeholders}`,
   // Int32Array: zero-filled by default, 4-byte slots, no object-slot GC
   // overhead — the JIT bounds-checks every store and the chunk-copy loop
   // reads contiguous 32-bit words instead of 64-bit tagged heap cells.
-  let fightQueue = new Int32Array(FIGHT_QUEUE_MAX);
+  // Retained buffer, never reassigned: a const proves to the JIT that every
+  // closure (the hot duel append, the chunked flush walk) holds one stable
+  // object, so the hot write route's buffer load is an immutable cell read
+  // instead of a `let` capture it must defend against reassignment.
+  const fightQueue = new Int32Array(FIGHT_QUEUE_MAX);
   // The queue's logical length lives in a plain counter: the duel hot path
   // appends four slots and bumps the counter, never touching the array's
   // .length property, which the JIT treats as a slow array operation.
