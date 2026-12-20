@@ -1,3 +1,12 @@
+// [cron 2026-12-20 07:52] Arena duel validated: Amroth (65.9 power) vs Fimbrethil (48.5 power) -
+// Amroth wins (raw 64.34 x 1.0243 Immortal-5000/4500 = 65.9 vs raw 54.50 x 0.8902 Immortal-8000/14000 = 48.5,
+// verdict identical in both orders, deterministic engine verdict, engine canon note: null); consistent with
+// lore (Amroth, King of Lórien of the House of Finarfin, who drowned swimming to meet Nimrodel's returning
+// ship and whose body was found at the Golden-meadows and laid to rest beneath Nimrodel's tree, over
+// Fimbrethil, the Entwife beloved by Treebeard, a tree-mind of Fangorn with no combat record at all; no
+// book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts
+// is in-tree (retired to data/expected-duels.json), which carries no entry or override marking for this
+// pairing, so no stat tweak was required. (seed 289927580)
 // [cron 2026-12-20 05:54] Arena duel validated: Grimbeorn (60.0 power) vs Isengrim Took (43.8 power) -
 // Grimbeorn wins (raw 62.92 x 0.9532 Tough-65/140 = 60.0 vs raw 47.72 x 0.9182 Mortal-60/130 = 43.8, verdict
 // identical in both orders, deterministic engine verdict, engine canon note: null); consistent with lore
