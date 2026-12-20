@@ -16,7 +16,7 @@ const expected: [string, string, string][] = JSON.parse(await Bun.file(file).tex
 const db = new Database(join(import.meta.dir, "..", "..", "db", "duels.db"));
 db.exec("PRAGMA busy_timeout = 30000;");
 const roster = db.query(
-  "SELECT slug, name, aliases, species, power, strength, mental, weapon, agility, experience, age, max_age, vigor FROM characters",
+  "SELECT slug, name, aliases, species, power, strength, mental, weapon, agility, experience, age, max_age, vigor FROM characters WHERE duellable = 1",
 ).all() as any[];
 
 const fighters = new Map<string, any>();

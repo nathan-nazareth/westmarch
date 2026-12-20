@@ -78,6 +78,13 @@ export function createRouter(platform: Platform) {
   // on every periodic trim — avoids re-parsing the SQL string that is only
   // ever executed during batch flushes.
   const trimFightsWrite = db.prepare("DELETE FROM fights WHERE id <= ?");
+  // Pre-prepare the /api/fights db-backfill read: a backfill cache miss
+  // happens at most once per flush batch, but the most-polled endpoint
+  // should not re-parse the SQL string on every miss — bind the statement
+  // once at construction, mirroring trimFightsWrite above.
+  const dbFightsBackfill = db.prepare(
+    "SELECT winner_id, loser_id, fought_at FROM fights ORDER BY id DESC LIMIT 8",
+  );
   // One pre-prepared IN-query per exact id count (1..15) instead of one
   // 15-constant UNION bound with trailing NULLs: a backfill page carries at
   // most FIGHTS_PAGE_SIZE*2 distinct fighter ids, so the right-sized query
@@ -2067,7 +2074,7 @@ const HOT_FIGHT_SCAN = 8;
       // covers skips the read entirely, so the deferred fetch only happens on
       // the first poll that genuinely needs history the overlay does not hold.
       if (needFromDb > 0 && !cachedDbFights) {
-        const rows = dbFightsBackfillRows;
+        const rows = dbFightsBackfill.all();
         // Resolve the names of exactly the ids the backfill page carries — at
         // most 16 ids over at most 8 rows — instead of the full 284-row
         // characters table the first poll after a flush/trim used to scan on
@@ -2095,6 +2102,12 @@ const HOT_FIGHT_SCAN = 8;
         // already paid for — the most-polled endpoint's backfill path stops
         // binding 10+ NULL slots and scanning 14 extra UNION sub-selects
         // when the page holds few ids, with the same rows returned.
+        // Copy the deduped ids into the retained bind buffer: the
+        // right-sized statement binds exactly the slots the page carries, so
+        // the first `backfillNameIdCount` slots hold real ids and the trailing
+        // slots are irrelevant to the sliced bind list.
+        for (let i = 0; i < backfillNameIdCount; i++)
+          backfillNameArgs[i] = backfillNameIdScratch[i];
         const nameRows = charNamesBackfill[backfillNameIdCount - 1].all(
           ...backfillNameArgs.slice(0, backfillNameIdCount),
         );
@@ -2124,12 +2137,14 @@ const HOT_FIGHT_SCAN = 8;
         // page on every flush batch — so one local drops two index-signature
         // reads per row off the hot rebuild walk. The values are the same
         // Map.prototype.get results, so every resolved name is byte-identical.
-        const nameGet = names.get;
+        // A Map's .get must keep its receiver, so call it as a method instead
+        // of hoisting the unbound function (which would read `this` as
+        // undefined and throw on the most-polled endpoint's rare miss path).
         for (let i = 0; i < rows.length; i++) {
           const r = rows[i] as any;
           const row = dbRowPool[i];
-          row.winner = nameGet(r.winner_id) ?? "?";
-          row.loser = nameGet(r.loser_id) ?? "?";
+          row.winner = names.get(r.winner_id) ?? "?";
+          row.loser = names.get(r.loser_id) ?? "?";
           row.fought_at = r.fought_at;
           dst[dstLen++] = row;
         }
