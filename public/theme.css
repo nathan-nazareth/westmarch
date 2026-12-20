@@ -82,6 +82,13 @@ kbd {
 display: inline-block;
 white-space: nowrap;
 line-height: 1;
+font-family: var(--font-mono);
+font-size: 0.85em;
+background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+border: var(--hairline) solid var(--border);
+border-bottom-width: 2px;
+border-radius: var(--r-xs);
+padding: 0.1em 0.4em;
 }
 summary::marker,
 summary::-webkit-details-marker {
