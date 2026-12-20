@@ -1545,7 +1545,13 @@ export function wireSearchBoxes() {
           // browse) that the reader never confirmed. No real hit falls
           // through to the "did you mean" miss message below instead.
           if (q && topScore(q, opponentOf(side)?.slug) > 0)
-            choice = searchRoster(q, opponentOf(side)?.slug)[0] ?? null;
+            // The gate proves a duellable hit exists, but searchRoster's sort can
+            // surface a non-duellable Red Book form ahead of it (a higher name
+            // score outweighs the rankPower tiebreak) — adopt the first pickable
+            // warrior instead of a fighter who cannot step into the arena.
+            choice =
+              searchRoster(q, opponentOf(side)?.slug).find((c) => c.duellable !== false) ??
+              null;
           else if (!q) {
             // A blank box is not a miss: open the top-powers browse
             // dropdown (the same door a first arrow press gives) so a

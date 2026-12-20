@@ -2720,12 +2720,6 @@ select:user-invalid {
   border-color: color-mix(in srgb, var(--ember) 65%, var(--border));
 }
 
-input:user-invalid:focus-visible,
-textarea:user-invalid:focus-visible,
-select:user-invalid:focus-visible {
-  outline-color: var(--ember);
-}
-
 
 tt {
   font-family: var(--font-mono);
