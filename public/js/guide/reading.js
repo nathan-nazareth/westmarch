@@ -4,13 +4,29 @@
 
 import { content, esc, setTitle, setDescription, getJson, errorPanel, saveHub, scrollBehavior } from "./core.js";
 
+/** How many folds this session still remembers for a book, as a short shelf
+ *  suffix (" · 3 left open") — empty when there are none. readOpenChapters is
+ *  declared further down the module and already swallows a blocked or absent
+ *  sessionStorage, so a reader with no storage simply sees no hint. */
+function openLeft(slug) {
+  const n = readOpenChapters(slug).length;
+  return n ? ` · ${n} left open` : "";
+}
+
 function bookCard(b) {
   const state = b.ready ? `${b.chapters} chapters` : `summaries on the way`;
+  // A book whose folds this tab still remembers resumes where the reader left
+  // it — restoreOpenChapters re-opens them and scrolls to the first one on
+  // arrival — but the shelf itself said nothing about that, so a returning
+  // reader could not tell which book still held their place. Naming the count
+  // on the card lets the shelf answer "where was I?" at a glance, reusing the
+  // state line that is already there: no new markup, no new class.
+  const resume = openLeft(b.slug);
   return `
     <a class="reading-book${b.ready ? "" : " reading-book-soon"}" href="/guide/reading/${b.slug}">
       <span class="reading-book-title">${esc(b.title)}</span>
       <span class="reading-book-tag">${esc(b.tagline)}</span>
-      <span class="reading-book-state">${esc(state)}</span>
+      <span class="reading-book-state">${esc(state + resume)}</span>
     </a>`;
 }
 
