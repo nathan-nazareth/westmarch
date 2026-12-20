@@ -67,19 +67,19 @@ let contentDirs: Map<string, string[]> | null = null;
  * source stays free of generated files — `tsc` must pass on a fresh clone,
  * before anything has been prepared for a deploy.
  */
-async function loadContent(env: Env, origin: string): Promise<Content> {
-  if (content) return content;
+async function readContent(env: Env, origin: string): Promise<Content> {
   const empty: Content = { files: {}, images: {} };
+  let loaded: Content = empty;
   try {
     const res = await env.ASSETS.fetch(new URL("/data/index.json", origin));
-    if (res.ok) content = (await res.json()) as Content;
+    if (res.ok) loaded = (await res.json()) as Content;
     else console.error(`data/index.json: ${res.status}`);
   } catch (err) {
     console.error("data/index.json could not be read:", err);
   }
-  if (!content) content = empty;
+  content = loaded;
   const dirs = new Map<string, string[]>();
-  for (const key of Object.keys(content.files)) {
+  for (const key of Object.keys(loaded.files)) {
     const slash = key.lastIndexOf("/");
     const dir = slash === -1 ? "" : key.slice(0, slash);
     const out = dirs.get(dir);
@@ -87,7 +87,27 @@ async function loadContent(env: Env, origin: string): Promise<Content> {
     else dirs.set(dir, [key.slice(slash + 1)]);
   }
   contentDirs = dirs;
-  return content;
+  return loaded;
+}
+
+// Single-flight the load. `content` was only assigned once the asset fetch and
+// the ~1.9 MB JSON parse had finished, so every request that arrived while the
+// first one was still in flight missed the `if (content)` test and started its
+// own fetch + full parse of the same immutable bundle: a cold-start burst of N
+// concurrent requests paid N asset fetches and N parses. Memoizing the in-flight
+// promise collapses that to one, and the resolved value is the identical
+// Content object every caller received before. A rejected load clears the memo
+// so a later request retries instead of inheriting the failure for the
+// isolate's lifetime.
+let contentPromise: Promise<Content> | null = null;
+function loadContent(env: Env, origin: string): Promise<Content> {
+  if (!contentPromise) {
+    contentPromise = readContent(env, origin).catch((err) => {
+      contentPromise = null;
+      throw err;
+    });
+  }
+  return contentPromise;
 }
 
 const dataFs = (): DataFs => ({
