@@ -429,7 +429,16 @@ input.addEventListener("input", () => {
 input.addEventListener("keydown", (e) => {
   const list = opts();
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-    if (!list.length) return;
+    if (!list.length) {
+      // The suggestion fetch may still be in flight (or the box just regained
+      // focus with a query whose results were dismissed by a stray blur): a
+      // first arrow press would be a swallowed dead key. Re-run the input
+      // event to kick off the search now, so the arrow lands on a live list —
+      // the same "do not swallow the first arrow keypress" door the arena
+      // picker gives its boxes.
+      if (input.value.trim()) input.dispatchEvent(new Event("input"));
+      return;
+    }
     e.preventDefault();
     explicitNav = true;
     // With nothing highlighted yet (-1), ArrowUp should land on the last
