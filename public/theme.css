@@ -317,9 +317,11 @@ input[type="range"] {
 video,
 audio,
 progress,
-meter {
+meter,
+output {
   accent-color: var(--gold-deep);
 }
+
 
 /* Form controls inherit the page type stack, so inputs, selects, buttons and live output values never fall back to the browser's system font. */
 input,

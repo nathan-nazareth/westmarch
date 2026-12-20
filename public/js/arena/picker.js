@@ -1199,6 +1199,13 @@ export function wireSearchBoxes() {
       ) {
         pick(side, instant[0], { setInput: true });
         clearTimeout(searchTimer); // cancel the debounce — the pick is settled
+        // The instant pick settles the card the moment the exact name is
+        // completed, with the hands still in the box. Re-select the settled
+        // name so the next keystroke replaces it instead of appending to it —
+        // the same hand-off the debounced auto-pick path gives below — and
+        // bring the "… selected" line into view so a reader parked at the end
+        // of a long name sees the settle rather than a quiet card rewrite.
+        input.select();
         const status = document.getElementById(`search-status-${side}`);
         // The promise must check the *other* slot: the old `!state.b` looked at
         // the side just picked, so settling side b with side a still empty
@@ -1206,6 +1213,7 @@ export function wireSearchBoxes() {
         if (status) {
           const otherEmpty = side === "a" ? !state.b : !state.a;
           status.textContent = `${instant[0].name} selected — ${otherEmpty ? "choose the other warrior." : "press F or Enter to start the duel."}`;
+          status.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
         }
       } else {
         // A single unambiguous *partial* match waits briefly before choosing —
