@@ -112,6 +112,28 @@ export async function renderDictionary(presetQuery = "") {
   // clears the box, the same as the ✕ button, for readers who keep their
   // hands on the keys.
   filterInput.addEventListener("keydown", (e) => {
+    // ArrowDown / ArrowUp hand the keyboard straight into the results. After
+    // typing a word the reader wants the entry itself, and the way there by
+    // Tab runs past the clear button first. The pending debounce is flushed
+    // before the hand-off, so the list the reader lands in is the one their
+    // query actually yields rather than the stale one from 150 ms ago.
+    // ArrowDown opens at the first door — a "read the rest" button, or the
+    // empty state's add-it-yourself link when the word is a miss — and
+    // ArrowUp at the last: the same two-door shape the glossary's filter
+    // gives its list.
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      clearTimeout(timer);
+      const key = e.key;
+      load().then(() => {
+        const doors = [...listEl.querySelectorAll(".dict-more, .dict-add-link")];
+        if (!doors.length) return;
+        const target = key === "ArrowDown" ? doors[0] : doors[doors.length - 1];
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "nearest" });
+      }).catch(() => { /* a failed search already reports itself; no hand-off to make */ });
+      return;
+    }
     if (e.key === "Enter") {
       e.preventDefault();
       clearTimeout(timer);
