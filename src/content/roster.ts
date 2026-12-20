@@ -1,3 +1,11 @@
+// [cron 2026-12-20 05:54] Arena duel validated: Grimbeorn (60.0 power) vs Isengrim Took (43.8 power) -
+// Grimbeorn wins (raw 62.92 x 0.9532 Tough-65/140 = 60.0 vs raw 47.72 x 0.9182 Mortal-60/130 = 43.8, verdict
+// identical in both orders, deterministic engine verdict, engine canon note: null); consistent with lore
+// (Grimbeorn, son of Beorn, a skin-changer and lord of the Carrock who fought in the War of the Ring, over
+// Isengrim Took, the Thain who dug the Great Smials, a hobbit at sixty of his hundred and thirty years whose
+// blade was never drawn in war; no book pits the two in single combat); neither src/content/book-outcomes.ts
+// nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json), which carries no entry or
+// override marking for this pairing, so no stat tweak was required. (seed 1797726334138)
 // [cron 2026-12-20 05:34] Arena duel validated: Háma (68.2 power) vs Anardil (59.0 power) - Háma wins (raw
 // 73.40 x 0.9293 Mortal-40/90 = 68.2 vs raw 69.24 x 0.8516 Mortal-50/90 = 59.0, verdict identical in both
 // orders, deterministic engine verdict, engine canon note: null); consistent with lore (Háma, Théoden's
