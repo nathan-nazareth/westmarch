@@ -677,10 +677,6 @@ background var(--t-fast) var(--ease);
 }
 kbd:hover { border-color: var(--border); background: var(--surface-3); }
 kbd:active { background: var(--surface-2); }
-:focus-visible {
-outline: var(--focus-width) solid var(--gold-bright);
-outline-offset: var(--focus-offset);
-}
 blockquote {
 margin: 0 0 var(--sp-3);
 padding: var(--sp-2) 0 var(--sp-2) var(--sp-4);
