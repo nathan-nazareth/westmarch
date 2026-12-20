@@ -2850,3 +2850,20 @@ option {
     break-inside: avoid;
   }
 }
+
+/* Tappable controls answer on the first touch, so a tap on a link, a button or a
+   summary no longer waits out the engine's double-tap zoom window before it
+   fires — a quiet-motion claim beside the tap-highlight wash the root already
+   holds for the same touch. Pinch zoom and panning stay available on every one
+   of these controls, so only the double-tap shortcut is retired; a page that
+   wants that shortcut back on a control still wins by setting its own
+   touch-action. */
+a,
+button,
+input,
+select,
+textarea,
+summary,
+label {
+  touch-action: manipulation;
+}

@@ -301,6 +301,32 @@ export async function renderGlossary(presetQuery = "") {
   // Route Enter/Space on the focused link through the same delegated click the
   // mouse path uses (a synthetic click — no handler duplication), so a tabbed
   // suggestion picks in place exactly like a tap does.
+  // Arrow keys walk the results from inside the list. The filter box's
+  // ArrowDown/ArrowUp already hand the keyboard to the first/last entry, but
+  // once inside the results the only way forward was Tab — one stop per entry,
+  // with Shift+Tab the only door back out. ArrowDown/ArrowUp now move entry to
+  // entry the way any filtered list does, and ArrowUp from the top entry hands
+  // the keys back to the filter box so a keyboard reader can refine the query
+  // without hunting for the control that owns it. Focus (not scrollIntoView)
+  // does the scrolling, so the walked-to entry is always the one on screen.
+  listEl.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const links = [...listEl.querySelectorAll("a[href]")];
+    if (!links.length) return;
+    e.preventDefault(); // the arrows scroll the page by default; here they walk
+    const i = links.indexOf(document.activeElement);
+    if (e.key === "ArrowUp") {
+      if (i <= 0) { filterInput.focus(); return; }
+      links[i - 1].focus();
+      return;
+    }
+    // ArrowDown stops at the last entry: wrapping round to the top would skip
+    // the reading order the list is sorted in.
+    if (i === -1 || i === links.length - 1) return;
+    links[i + 1].focus();
+  });
+
   listEl.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
     const sug = e.target instanceof Element ? e.target.closest("a[data-gloss-suggest]") : null;
