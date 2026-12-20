@@ -2844,4 +2844,9 @@ option {
   pre {
     break-inside: avoid;
   }
+
+  /* A table row never splits across a page break, so a printed row's cells stay together on one page instead of a value riding overleaf from the label it belongs to — the same hold-together rule the figure, quotation and code block above already ride. This only bites where the page fragments, so nothing on screen moves; an engine without the property keeps its own pagination. */
+  tr {
+    break-inside: avoid;
+  }
 }

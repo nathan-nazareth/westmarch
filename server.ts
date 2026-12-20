@@ -1216,7 +1216,12 @@ app.use("/images", (req, res, next) => {
     // still writes the one header RFC 9110 requires a 304 to carry, and the
     // retained header set is untouched, so both answers stay byte-identical
     // on the wire.
-    if (req.headers["if-none-match"] === entry!.etag) {
+    // Read the entry into one local for the whole answer: the three branches
+    // below otherwise reload the `entry` cell and re-apply the non-null
+    // assertion on every access (etag, headers, buf) — one retained read
+    // keeps all four uses on a single value, byte-identical on the wire.
+    const served = entry!;
+    if (req.headers["if-none-match"] === served.etag) {
       // One header pass instead of two. Revalidation is the dominant answer
       // on this route, and setHeader() plus status() validated and stored the
       // header entry and the status code in separate passes before the bodyless
@@ -1224,7 +1229,7 @@ app.use("/images", (req, res, next) => {
       // requires a 304 to carry in a single call and merges with anything set
       // earlier, so the answer on the wire is byte-identical: same 304, same
       // etag, same bodyless end.
-      res.writeHead(304, { etag: entry!.etag });
+      res.writeHead(304, { etag: served.etag });
       res.end();
       return;
     }
@@ -1235,9 +1240,9 @@ app.use("/images", (req, res, next) => {
     // whole header set in a single call, and merges with the etag already
     // stored above, so the answer on the wire is byte-identical: same 200,
     // same four headers, same body, and the same bodyless HEAD branch.
-    res.writeHead(200, entry!.headers);
+    res.writeHead(200, served.headers);
     if (req.method === "HEAD") res.end();
-    else res.end(entry!.buf);
+    else res.end(served.buf);
   } catch {
     next(); // file missing or unreadable: let express.static answer
   }
