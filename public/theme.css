@@ -654,7 +654,7 @@ transition: border-color var(--t-fast) var(--ease),
 background var(--t-fast) var(--ease);
 }
 .card + .card { margin-top: var(--sp-3); }
-.card:hover { border-color: var(--border); background: var(--surface-2); }
+.card:hover, .card:focus-within { border-color: var(--border); background: var(--surface-2); }
 .card:focus-within { border-color: var(--gold-bright); }
 .chip {
 display: inline-block;
