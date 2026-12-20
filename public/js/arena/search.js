@@ -219,6 +219,13 @@ function normaliseQuery(q) {
       // boundaries, so "gan\u200Bdalf" still reaches the scorer garbled.
       // Remove them here so pasted names match exactly like typed ones.
       .replace(/[\u200B-\u200D\uFEFF]/g, "")
+      // Pasted names copied out of wiki or glossary pages can carry soft
+      // hyphens ("\u00AD") at the editor's word-break points: an invisible
+      // character the input box never shows, but the scorer's clean() keeps
+      // inside tokens, so "Gandalf\u00AD" would fall out of the exact and
+      // prefix tiers into the near-miss list. Strip it with the other
+      // invisible smugglers so a pasted name matches exactly like a typed one.
+      .replace(/\u00AD/g, "")
       // Pasted names sometimes arrive wrapped in parentheses — "(Gandalf)" or
       // "Gandalf (the Grey)" — a wiki or citation artifact. No roster name
       // spells itself with parentheses, so unwrap a leading or trailing
