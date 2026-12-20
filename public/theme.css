@@ -1301,7 +1301,8 @@ dialog::backdrop {
 a {
   color: var(--gold);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
+  /* The underline's stroke rides the shared hairline token the card frames and key-caps already hold, so a link's quiet border is one source with every other hairline stroke in the floor instead of a free 1px literal that could drift out of step with a hairline refresh. */
+  border-bottom: var(--hairline) solid transparent;
   transition: border-color var(--t-fast) var(--ease),
               color var(--t-fast) var(--ease);
 }
