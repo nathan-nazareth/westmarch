@@ -576,6 +576,18 @@ if (histUl) {
     e.preventDefault();
     moreBtn.click();
   });
+  // PageUp is PageDown's mirror: a keyboard reader who pages forward through a
+  // long chronicle has no paging key to come back the way down — the top of
+  // the section (clear, copy and the sort control) is one Tab back up the whole
+  // page. Bringing the chronicle's top into view on PageUp puts those controls
+  // back under the hands instead; the browser's one-screen page scroll is
+  // prevented so the press reads as "back to the controls", symmetric with the
+  // PageDown "forward a page" the reader just learned from this list.
+  histUl.addEventListener("keydown", (e) => {
+    if (e.key !== "PageUp" || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    (histUl.closest("section") ?? histUl).scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" });
+  });
 }
 
 export const recordMatchup = (winner, loser) => {
