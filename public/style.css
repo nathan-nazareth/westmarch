@@ -814,6 +814,7 @@ left: var(--space-4);
 right: auto;
 z-index: 60;
 padding: var(--sp-3) var(--sp-4);
+touch-action: manipulation;
 background: var(--panel);
 border: var(--hairline) solid var(--panel-edge);
 border-radius: var(--radius-pill);
