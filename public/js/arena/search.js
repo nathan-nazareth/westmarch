@@ -18,7 +18,7 @@ const STOP_RE = /^(the|a|an|de|la|les|van|el|los|of|and|or|vs|versus|against)$/;
 let levPrev = null;
 let levCur = null;
 
-function lev(a, b) {
+function lev(a, b, limit = Infinity) {
   const m = a.length, n = b.length;
   if (!m) return n; if (!n) return m;
   // Grow the scratch rows only when they first become too small, never shrink.
@@ -32,13 +32,23 @@ function lev(a, b) {
   for (let i = 1; i <= m; i++) {
     levCur[0] = i;
     const ai = a.charCodeAt(i - 1);
+    let rowMin = i;
     for (let j = 1; j <= n; j++) {
-      levCur[j] = Math.min(
+      const v = Math.min(
         levPrev[j] + 1,
         levCur[j - 1] + 1,
         levPrev[j - 1] + (ai === b.charCodeAt(j - 1) ? 0 : 1),
       );
+      levCur[j] = v;
+      if (v < rowMin) rowMin = v;
     }
+    // Exact cutoff. dp[i][j] >= dp[i-1][j] for every j, so a row minimum can
+    // never decrease as i grows: once a whole row is past limit the final
+    // distance is guaranteed to be past it too and the remaining rows are pure
+    // waste. limit + 1 keeps every caller that thresholds on the distance
+    // byte-identical while a keystroke burst stops paying the full O(m*n) fill
+    // for the distant pairs that make up most of the roster.
+    if (rowMin > limit) return limit + 1;
     // Swap references — zero allocation, no memcpy.
     const t = levPrev; levPrev = levCur; levCur = t;
   }
@@ -97,7 +107,7 @@ function scoreTokens(tokens, ctokens, cwords, qn, query = qn) {
       // the O(m·n) edit-work entirely and fall through without paying it.
       const maxLen = Math.max(qc.length, tc.length);
       if (Math.abs(qc.length - tc.length) <= maxLen * 0.45) {
-        const sim = 1 - lev(qc, tc) / maxLen;
+        const sim = 1 - lev(qc, tc, Math.floor(maxLen * 0.45)) / maxLen;
         if (sim >= 0.55) s = Math.round(sim * 60);
       }
     }
