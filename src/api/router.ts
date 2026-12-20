@@ -301,8 +301,10 @@ ${placeholders}`,
   // change of the arena's hot stats poll. The emitted bytes are byte-identical.
   let characterTotal: number;
   let statsBodyPrefix = "";
+  // The stats body prefix is filled eagerly below, the moment characterTotal
+  // is assigned: the hot rebuild of the arena's stats poll then pays a plain
+  // read instead of re-running the lazy-init branch the first call used to.
   const statsBodyOf = (fights: number): string => {
-    if (!statsBodyPrefix) statsBodyPrefix = '{"characters":' + characterTotal + ',"fights":';
     return statsBodyPrefix + fights + STATS_BODY_SUFFIX;
   };
   // The writable stats response is one retained object: the body slot is
@@ -746,6 +748,11 @@ ${placeholders}`,
   // The roster is immutable for the lifetime of the router, so its count does
   // not need to rescan the characters table on every stats request.
   characterTotal = q("SELECT COUNT(*) AS n FROM characters").get().n;
+  // Build the stats body prefix now, at the one point characterTotal is
+  // assigned: the hot stats rebuild above then reads a ready-made constant
+  // instead of paying the lazy-init branch its first call used to pay.
+  // Same concatenation, same string - the branch is gone from the poll.
+  statsBodyPrefix = '{"characters":' + characterTotal + ',"fights":';
   // Lazy id → name table for the polled /api/fights endpoint. The roster is
   // immutable for the router's lifetime, so one table scan replaces two
   // index joins on every poll; it is built only on the first poll that
