@@ -23,9 +23,21 @@ export function buildNameIndex(
 ): Map<string, string> {
   const index = new Map<string, string>();
   const kind = new Map<string, "name" | "alias">();
-  const power = new Map(characters.map((c) => [c.slug, c.power ?? 0]));
+  // The slug → power index is only consulted by `better`, which runs solely
+  // when two fighters collide on the same normalized key. Building it up front
+  // cost a Map plus one tuple array per fighter on every index build, so it is
+  // now built on the first collision instead: the common build pays neither.
+  // The lazy build fills the whole roster in order (later duplicates win,
+  // exactly as the old `new Map(characters.map(...))` did), so every `better`
+  // answer is unchanged.
+  let powerIndex: Map<string, number> | null = null;
 
   const better = (a: string, b: string) => {
+    let power = powerIndex;
+    if (power === null) {
+      power = powerIndex = new Map<string, number>();
+      for (const c of characters) power.set(c.slug, c.power ?? 0);
+    }
     const pa = power.get(a) ?? 0;
     const pb = power.get(b) ?? 0;
     return pa !== pb ? pa > pb : a < b;
