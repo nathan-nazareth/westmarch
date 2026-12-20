@@ -129,12 +129,16 @@ export async function renderGlossary(presetQuery = "") {
     // through the kind buttons and the whole letter rail first. The pending
     // debounce is flushed first, so the list the reader lands in is the one
     // their query actually yields rather than the stale one from 150 ms ago.
-    if (e.key === "ArrowDown") {
+    // ArrowUp lands on the last entry instead — the same two-door shape the
+    // arena's results lists give, so a reader who wants to walk the list in
+    // reverse (or is parked at the top and wants the end) has a key for it.
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       clearTimeout(debounceTimer);
       paint();
       syncClear();
-      listEl.querySelector("a.gloss-name, a[data-gloss-suggest], a[href]")?.focus();
+      const links = listEl.querySelectorAll("a.gloss-name, a[data-gloss-suggest], a[href]");
+      links[e.key === "ArrowUp" ? links.length - 1 : 0]?.focus();
       return;
     }
     if (e.key !== "Escape") return;
