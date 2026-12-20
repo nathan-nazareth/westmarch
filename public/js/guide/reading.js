@@ -243,6 +243,46 @@ document.addEventListener("keydown", (e) => {
   toggleAll(page, open);
 });
 
+// Keyboard chapter stepping: "j" walks down to the next chapter, "k" back up
+// to the previous one, so a reader on a long book page moves heading to
+// heading without tabbing through every link in between. Same shape as the
+// "o"/"x" mirrors above — delegated, scoped to a book page, inert while typing
+// — and it only moves focus and scroll, never folding or unfolding anything,
+// so the folds a reader left open stay exactly as they were.
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  const page = document.querySelector(".reading-page");
+  if (!page) return;
+  const chapters = [...page.querySelectorAll(".reading-chapter")];
+  if (!chapters.length) return;
+  const key = e.key.toLowerCase();
+  if (key !== "j" && key !== "k") return;
+  // The chapter the reader is "on" is the last one whose top has already
+  // passed the upper third of the viewport. A reader still standing above the
+  // first chapter has none yet, so both keys land on the first one — "j" from
+  // the top of the page opens at chapter one instead of skipping it.
+  const line = window.innerHeight * 0.35;
+  let at = -1;
+  chapters.forEach((d, i) => { if (d.getBoundingClientRect().top <= line) at = i; });
+  const target = key === "j"
+    ? chapters[Math.min(at + 1, chapters.length - 1)]
+    : chapters[at <= 0 ? 0 : at - 1];
+  // A chapter is a <details>; its <summary> is the focusable heading. Falling
+  // back to the chapter itself keeps the jump honest on markup that carries no
+  // summary — focus() on a non-focusable node is a harmless no-op.
+  const heading = target.querySelector("summary") || target;
+  e.preventDefault();
+  // Focus without the browser's own jump, then scroll deliberately, so the
+  // heading lands at the top of the viewport in both a window-scrolled page
+  // and one that scrolls inside a container. Reduced motion is honoured the
+  // same way the rest of the guide honours it.
+  const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  heading.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start", behavior });
+});
+
 // ── Remembering the folds a reader left open ────────────────────────────────
 // Opening three chapters, following a glossary link and coming Back used to
 // land on a freshly rendered page with every chapter shut again — the place
