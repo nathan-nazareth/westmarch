@@ -46,8 +46,8 @@ height: auto;
 clip: auto;
 margin: 0;
 padding: var(--sp-2) var(--sp-4);
-background: var(--surface-1, #14100a);
-color: var(--gold, #c9a227);
+background: var(--rubric);
+color: var(--paper);
 font-family: inherit;
 text-decoration: none;
 }
