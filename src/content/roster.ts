@@ -1,3 +1,13 @@
+// [cron 2026-12-20 10:53] Arena duel validated: Estë (92.2 power) vs Lobelia Sackville-Baggins (32.5 power) -
+// Estë wins (raw 92.23 x 1.0000 Immortal-60000-60000 = 92.2 vs raw 39.77 x 0.8172 Mortal-78-130 = 32.5,
+// verdict identical in both orders, deterministic engine verdict, engine canon note: null); consistent with
+// lore (Estë the Vala, healer of hurts and weariness and wife of Irmo, who dwells in Lórien in Valinor and
+// whose healing and sleep are beyond the reach of any mortal, over Lobelia Sackville-Baggins, a hobbit of the
+// Shire at seventy-eight of her hundred and thirty years whose whole record is an umbrella and a defiance of
+// the ruffians with spoons at the end of the War of the Ring; no book pits the two in single combat); neither
+// src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json),
+// which carries no entry or override marking for this pairing, so no stat tweak was required.
+// (seed 1797744302223)
 // [cron 2026-12-20 08:47] Arena duel validated: Dorlas (36.0 power) vs Mountain-troll of Gorgoroth (67.4 power) -
 // Mountain-troll of Gorgoroth wins (Dorlas raw 42.54 x 0.8463 Mortal-45/80 = 36.0 vs troll raw 68.13 x 0.9898
 // Tough-250/400 = 67.4, verdict identical in both orders, deterministic engine verdict, engine canon note:
