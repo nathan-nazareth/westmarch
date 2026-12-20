@@ -968,13 +968,3 @@ export const ROSTER: Row[] = [...BASE_ROSTER, ...PACK_ROSTER];
 // carries no entry or override marking for the pairing and whose surrounding standings agree (Ecthelion over Gothmog,
 // Feanor and Salmar over Gandalf the Grey), so no stat tweak was required. (seed 1797711899252)
 // [cron 2026-12-20 06:07] Arena duel validated: Fram (77.5 power) vs Mablung of Ithilien (70.9 power) - Fram wins (raw 83.35 x 0.9298 Mortal-40/90 = 77.5 vs raw 73.62 x 0.9628 Mortal-35/90 = 70.9, verdict identical in both orders, deterministic engine verdict, engine canon note: null); consistent with lore (Fram, son of Frumgar, lord of the Eotheod who slew Scatha the Worm and won her hoard, over Mablung, a ranger of Ithilien who kept watch on the South Road and whose whole record is a captain of the watch; no book pits the two in single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak was required. (seed 202612200607)
-// [cron 2026-12-20 08:47] Arena duel validated: Dorlas (36.0 power) vs Mountain-troll of Gorgoroth (67.4 power) -
-// Mountain-troll of Gorgoroth wins (Dorlas raw 42.54 x 0.8463 Mortal-45/80 = 36.0 vs troll raw 68.13 x 0.9898
-// Tough-250/400 = 67.4, verdict identical in both orders, deterministic engine verdict, engine canon note:
-// null); consistent with lore (the Mountain-troll of Gorgoroth, hammer-troll of the Black Gate who swung a
-// great hammer at the door of Minas Tirith and was finally felled by a halfling, the bred field-troops of
-// Sauron's last designs, over Dorlas the woodman of Brethil, whose fear failed Turin at Cabed-en-Aras, a man
-// at forty-five of his eighty years whose whole record is a betrayal on the hunt; no book pits the two in
-// single combat); neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
-// data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak
-// was required. (seed 1797736802)
