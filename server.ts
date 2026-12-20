@@ -63,7 +63,9 @@ function imageFiles(): string[] {
     }
     imageFilesSnapshot = { at: now, files, names: new Set(files) };
   }
-  return imageFilesSnapshot.files;
+  // Non-null by construction: either the TTL test above kept a live snapshot,
+  // or the block just rebuilt it. Same assertion imageHas() already uses.
+  return imageFilesSnapshot!.files;
 }
 // O(1) membership for the portrait hot path: the warm snapshot's Set answers
 // "is this file present?" without an O(n) Array.includes() scan over the whole
