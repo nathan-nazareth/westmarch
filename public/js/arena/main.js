@@ -621,9 +621,14 @@ function randomMatchup() {
   // A reader can be standing on the chronicle or leaderboard when they roll:
   // bring the fight button into view before focusing it, the same way a
   // replayed matchup does, so the next Enter actually lands on a visible control.
+  // A trimmed build without a Resolve button keeps the roll working — the board
+  // fills and the reader picks up the fight wherever the page offers it —
+  // instead of the "r" shortcut throwing on a null control mid-keydown.
   const btn = $("fight-btn");
-  btn.focus({ preventScroll: true });
-  btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+  if (btn) {
+    btn.focus({ preventScroll: true });
+    btn.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+  }
 }
 
 const randomBtn = $("random-btn");
