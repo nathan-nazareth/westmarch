@@ -137,6 +137,8 @@ kbd {
   display: inline-block;
   /* The chip also holds its own words on one line, so a key cap like "Ctrl + Shift" never splits mid-token and leaves half a cap on each side of a break. */
   white-space: nowrap;
+  /* A key-cap chip holds its own box on the surrounding line's baseline instead of inflating the line a taller cap would otherwise stretch — a box-metric claim beside the display and white-space above, so the page's own chip surface and border still own the paint. */
+  line-height: 1;
 }
 
 /* A details' disclosure triangle sits in the muted tone like the other list markers, so the open/close affordance recedes behind the summary text it introduces. Each engine gets its own rule: an engine without the WebKit marker drops only that rule. */
