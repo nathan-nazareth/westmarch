@@ -161,6 +161,10 @@ function absTime(foughtAt) {
       day: "numeric",
       hour: "2-digit",
       minute: "2-digit",
+      // The raw row stamp is a machine string with no zone; naming the zone on
+      // hover tells a reader comparing fights across days which zone a stamp
+      // belongs to instead of reading it as a bare wall-clock time.
+      timeZoneName: "short",
     });
   } catch {
     // A runtime without locale data falls back to the raw stamp: a hover that
