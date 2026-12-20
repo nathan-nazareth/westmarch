@@ -111,10 +111,20 @@ const matchMemo = new WeakMap();
 /** Pick the matching image filename from `files` for `keys`, or null. */
 export function matchPortraitFile(files, keys) {
   if (!files || !keys || keys.size === 0) return null;
-  const memo = matchMemo.get(keys);
-  if (memo !== undefined && memo.files === files) return memo.result;
+  // The memo object is allocated once per key-set and mutated on later
+  // misses instead of a fresh { files, result } allocation every time the
+  // server's files snapshot rotates (a data-version rescan): a portrait
+  // request against a resnapshotted directory then pays one WeakMap read
+  // and one re-scan, reusing the same two-slot object the key-set owns.
+  let memo = matchMemo.get(keys);
+  if (memo !== undefined) {
+    if (memo.files === files) return memo.result;
+    memo.files = files;
+    memo.result = scanPortraitFile(files, keys);
+    return memo.result;
+  }
   const result = scanPortraitFile(files, keys);
-  if (keys instanceof Set) matchMemo.set(keys, { files, result });
+  if (keys instanceof Set) matchMemo.set(keys, (memo = { files, result }));
   return result;
 }
 
