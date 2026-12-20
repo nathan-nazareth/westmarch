@@ -157,6 +157,15 @@ function textUnits(text: string): number {
       const code = text.charCodeAt(i);
       units += code < len ? byCode[code] : DEFAULT_CHAR_WIDTH;
     }
+    // Bound the cache: textUnits is reachable from the exported width helpers,
+    // which may be handed per-request text rather than roster names — an
+    // unbounded map would then hold every distinct string for the life of the
+    // Bun server and inside the Worker's heap. The roster's working set sits
+    // far below the cap, so the steady-state hit rate is unchanged; when a
+    // caller does feed unbounded text the map is dropped whole and refilled by
+    // the same pure scan, so every returned total — and therefore every
+    // rendered card — stays byte-identical.
+    if (UNIT_CACHE.size >= 512) UNIT_CACHE.clear();
     UNIT_CACHE.set(text, units);
   }
   return units;
