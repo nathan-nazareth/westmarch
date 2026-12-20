@@ -1,3 +1,12 @@
+// [cron 2026-12-20 05:34] Arena duel validated: Háma (68.2 power) vs Anardil (59.0 power) - Háma wins (raw
+// 73.40 x 0.9293 Mortal-40/90 = 68.2 vs raw 69.24 x 0.8516 Mortal-50/90 = 59.0, verdict identical in both
+// orders, deterministic engine verdict, engine canon note: null); consistent with lore (Háma, Théoden's
+// doorwarden and a Rohirrim captain who held the stair at Helm's Deep and fell there, in the prime of his
+// fortieth year, over Anardil, sixth King of Gondor at fifty of his ninety years, whose vigour has begun to
+// run down and whose whole record is a name on the roll of kings; no book pits the two in single combat);
+// neither src/content/book-outcomes.ts nor src/content/canon-duels.ts is in-tree (retired to
+// data/expected-duels.json), which carries no entry or override marking for this pairing, so no stat tweak
+// was required. (seed 202612200534)
 // [cron 2026-12-20 03:59] Arena duel validated: Uglúk (71.2 power) vs Robin Smallburrow (33.8 power) - Uglúk
 // wins (raw 71.22 x 1.0000 Tough-110/200 = 71.2 vs raw 34.20 x 0.9883 Mortal-38/130 = 33.8, verdict identical
 // in both orders, deterministic engine verdict, engine canon note: null); consistent with lore (the great
