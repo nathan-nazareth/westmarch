@@ -181,10 +181,14 @@ export function fightTotal(db: ChronicleDb): number {
     // path otherwise loads weakL1Stmt twice — once null-asserted for the
     // totalL1 store and again null-asserted for the .get() — one local keeps
     // the refresh store and the .get() on a single value, byte-identical.
-    const stmt = weakL1Stmt!;
+    // Read the second handle's counter statement into one local: the switch
+    // path otherwise loads weakL1Stmt null-asserted, stores it into the
+    // dedicated pair, and then reloads it for the .get() — one local keeps
+    // the refresh store and the read on a single value, byte-identical.
+    const stmt = weakL1Stmt;
     totalL1Db = db;
-    totalL1Stmt = stmt;
-    return stmt.get().n as number;
+    totalL1Stmt = stmt!;
+    return stmt!.get().n as number;
   }
   // The two inline L1 hits above have failed, so cachedStatement's own L1
   // check (the identical (db, sql) identity compare) is provably false on

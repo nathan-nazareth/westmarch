@@ -125,6 +125,15 @@ dialog::backdrop,
   opacity: 1;
 }
 
+ /* An autofilled field keeps the shared surface wash and the reading tone instead of the engine's yellow fill, so a browser-filled name or address box still sits inside the dark palette beside its sibling fields. The long transition freezes the engine's yellow repaint so only the wash shows; a field the user has not autofilled keeps the plain surface the page rules already hold. */
+ input:-webkit-autofill,
+ input:-webkit-autofill:hover,
+ input:-webkit-autofill:focus {
+   -webkit-text-fill-color: var(--text);
+   -webkit-box-shadow: 0 0 0 1000px var(--surface-1) inset;
+   transition: background-color 999999s ease-in-out 0s;
+ }
+
 /* List markers take the muted tone, so bullets and numerals recede behind the text they introduce. */
 ::marker {
   color: var(--text-mute);
