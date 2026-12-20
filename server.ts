@@ -34,20 +34,34 @@ let imageFilesSnapshot: { at: number; files: string[]; names: Set<string> } | nu
 const imageNow = Date.now;
 function imageFiles(): string[] {
   const now = imageNow();
-  if (!imageFilesSnapshot || now - imageFilesSnapshot.at >= IMAGE_FILES_TTL_MS) {
+  const snap = imageFilesSnapshot;
+  if (snap === null || now - snap.at >= IMAGE_FILES_TTL_MS) {
     const files = readdirSync(IMAGES);
     // On refresh, keep the warm Set *and* the warm listing array if the
     // directory is unchanged: a fresh Set plus a fresh files array on every
-    // 30 s scan is pure churn when nothing was dropped in. The test runs
-    // only on the refresh path (never the hot per-request imageHas), and the
-    // reused Set/array hold the same members in the same order, so every
-    // membership answer and every listing stays byte-identical.
-    const prev = imageFilesSnapshot;
-    if (prev !== null && prev.files.length === files.length && files.every((f) => prev.names.has(f))) {
-      imageFilesSnapshot = { at: now, files: prev.files, names: prev.names };
-    } else {
-      imageFilesSnapshot = { at: now, files, names: new Set(files) };
+    // 30 s scan is pure churn when nothing was dropped in. The membership
+    // test is a plain indexed loop instead of files.every(closure) — the
+    // rescan walks a directory holding hundreds of portraits, so the scan
+    // itself no longer allocates a closure or pays an every() frame per
+    // refresh. On an unchanged directory the retained snapshot is re-stamped
+    // in place rather than replaced by an identical fresh object, since
+    // nothing but this module holds a reference to it and imageHas() reads
+    // the module cell afresh on every request. Same members in the same
+    // order, so every membership answer and every listing is byte-identical.
+    if (snap !== null && snap.files.length === files.length) {
+      let unchanged = true;
+      for (let i = 0; i < files.length; i++) {
+        if (!snap.names.has(files[i])) {
+          unchanged = false;
+          break;
+        }
+      }
+      if (unchanged) {
+        snap.at = now;
+        return snap.files;
+      }
     }
+    imageFilesSnapshot = { at: now, files, names: new Set(files) };
   }
   return imageFilesSnapshot.files;
 }
