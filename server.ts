@@ -1185,8 +1185,15 @@ app.use("/images", (req, res, next) => {
     // retained header set is untouched, so both answers stay byte-identical
     // on the wire.
     if (req.headers["if-none-match"] === entry!.etag) {
-      res.setHeader("etag", entry!.etag);
-      res.status(304).end();
+      // One header pass instead of two. Revalidation is the dominant answer
+      // on this route, and setHeader() plus status() validated and stored the
+      // header entry and the status code in separate passes before the bodyless
+      // end. res.writeHead(304, …) takes the status and the one header RFC 9110
+      // requires a 304 to carry in a single call and merges with anything set
+      // earlier, so the answer on the wire is byte-identical: same 304, same
+      // etag, same bodyless end.
+      res.writeHead(304, { etag: entry!.etag });
+      res.end();
       return;
     }
     // One header pass instead of four. This route is the server's hottest

@@ -2799,3 +2799,29 @@ option {
 }
 
 
+
+/* In print a passage never strands a line: three lines stay together at the foot of a page and three carry over to the next, so a printed guide page reads as whole blocks instead of leaving a single line behind. A heading never sits alone at the bottom of a page while the passage it introduces starts overleaf, and a heading, figure, quotation or code block holds together rather than splitting across the break. These declarations only bite where the page fragments, so nothing on screen moves; an engine without the properties keeps its own pagination. */
+@media print {
+  p,
+  li,
+  blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  figure,
+  blockquote,
+  pre {
+    break-inside: avoid;
+  }
+}
