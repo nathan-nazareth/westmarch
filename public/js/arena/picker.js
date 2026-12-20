@@ -1013,6 +1013,24 @@ function renderOptions(side, list, opponent, query = "") {
         inp.focus({ preventScroll: true });
         inp.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       }
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing) {
+        // Type-to-return: with the focus parked on a result row (a pointer that
+        // clicked one and left the hands there, a screen reader that moved the
+        // caret onto it) every printable keystroke used to be swallowed, so a
+        // reader who simply went on typing a name saw nothing happen and had to
+        // hunt for the box again. Hand the keys back to the input and let the
+        // keystroke land there: the character is appended to the query the box
+        // already holds (a refinement, never a silent wipe of what was typed),
+        // and an input event is dispatched so the search runs exactly as if it
+        // had been typed at the box. Modified keys (Ctrl/Cmd/Alt shortcuts) and
+        // an IME composition are left alone, and Space/Enter still pick above.
+        e.preventDefault();
+        const inp = $(`input-${side}`);
+        if (!inp) return;
+        inp.focus({ preventScroll: true });
+        inp.value = `${inp.value}${e.key}`;
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+      }
     });
     drop.appendChild(div);
   });
