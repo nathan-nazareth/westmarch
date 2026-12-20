@@ -215,7 +215,15 @@ document.addEventListener("keydown", (e) => {
       missingInput.select();
     }
     const missingStatus = document.getElementById(`search-status-${missingSide}`);
-    if (missingStatus) missingStatus.textContent = "Choose the other warrior, then F starts the duel.";
+    if (missingStatus) {
+      missingStatus.textContent = "Choose the other warrior, then F starts the duel.";
+      // The status line can sit just off-screen on a long, settled page (a
+      // prefill or shared link already filled the other side): bring the
+      // message into view beside the box that just took the keys, the same
+      // guard the mirror-duel branch above applies to its own status line, so
+      // the reader sees the next step instead of only the empty field.
+      missingStatus.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+    }
   } else {
     // An empty board: F previously did nothing, which read as a dead key.
     // Hand the caret to side A's search box (the first slot to fill) and name
@@ -228,7 +236,13 @@ document.addEventListener("keydown", (e) => {
       firstInput.select();
     }
     const firstStatus = document.getElementById("search-status-a");
-    if (firstStatus) firstStatus.textContent = "Both sides are open — name a warrior, then F starts the duel.";
+    if (firstStatus) {
+      firstStatus.textContent = "Both sides are open — name a warrior, then F starts the duel.";
+      // Same guard as the branches above: an F pressed from the chronicle or the
+      // leaderboard far down a settled page would otherwise leave the hint off
+      // screen, so scroll it into view next to the box holding the caret.
+      firstStatus.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+    }
   }
 });
 
