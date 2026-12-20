@@ -185,10 +185,14 @@ export function fightTotal(db: ChronicleDb): number {
     // path otherwise loads weakL1Stmt null-asserted, stores it into the
     // dedicated pair, and then reloads it for the .get() — one local keeps
     // the refresh store and the read on a single value, byte-identical.
-    const stmt = weakL1Stmt;
+    // Reaching this branch proves weakL1Stmt live: weakL1Sql === SELECT_TOTAL_SQL
+    // is only ever stored together with its statement by cachedStatement and by
+    // this path's own refresh, so a single null-assert replaces the two redundant
+    // ones the old form paid — one on the store and one on the .get().
+    const stmt = weakL1Stmt!;
     totalL1Db = db;
-    totalL1Stmt = stmt!;
-    return stmt!.get().n as number;
+    totalL1Stmt = stmt;
+    return stmt.get().n as number;
   }
   // The two inline L1 hits above have failed, so cachedStatement's own L1
   // check (the identical (db, sql) identity compare) is provably false on
